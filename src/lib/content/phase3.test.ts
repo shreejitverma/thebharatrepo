@@ -239,7 +239,9 @@ describe('loader: debates and learning paths', () => {
     // The draft file is also kept out of every traced server bundle, from whichever content root it comes.
     const config = (await import('../../../next.config')).default;
     expect(config.outputFileTracingExcludes?.['*']).toContain('e2e/fixtures/content/debates/e2e-unpublished-fixture.yaml');
-  });
+    // It loads the whole real corpus inside the test (about 2 s locally at 1,688 entities, over 5 s on CI runners),
+    // so it gets a timeout that scales with the corpus instead of vitest's 5 s default.
+  }, 30_000);
 
   it('lets an article link a published debate and rejects a link to a draft', async () => {
     await inFixture('phase3', async () => {

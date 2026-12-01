@@ -200,6 +200,8 @@ export interface WheelSvgProps {
   /** Text in the hub; defaults to the wheel name and entry count. */
   core?: WheelCore;
   title?: string;
+  /** Entries the wheel stands for, when it draws fewer marks than that (the server placeholder draws none); defaults to items.length. */
+  count?: number;
   /** Rotation in radians for the first paint; the client turns the wheel from here without re-rendering. */
   rotation?: number;
   /** Draw the fixed indicator at the top that a selection spins to. */
@@ -285,7 +287,7 @@ function HubTag({ y, text, size }: { y: number; text: string; size: number }) {
   );
 }
 
-export default function WheelSvg({ items, kinds, lens, selectedId, core, title, rotation = 0, indicator = false, refs, onSelect, onHover, onRotorPointerDown, onRotorClick }: WheelSvgProps) {
+export default function WheelSvg({ items, kinds, lens, selectedId, core, title, count = items.length, rotation = 0, indicator = false, refs, onSelect, onHover, onRotorPointerDown, onRotorClick }: WheelSvgProps) {
   const ringW = (R_OUTER - R_INNER) / Math.max(kinds.length, 1);
   const ringIndex = new Map(kinds.map((k, i) => [k, i]));
   const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined;
@@ -307,7 +309,7 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
       className="kc-wheel"
       ref={refs?.container}
       role="img"
-      aria-label={title ?? `Kaalchakra wheel showing ${items.length} entries from the start of the kalpa to the present`}
+      aria-label={title ?? `Kaalchakra wheel showing ${count} entries from the start of the kalpa to the present`}
       data-interactive={interactive || undefined}
     >
       <svg className="kc-wheel__rotor" viewBox={`0 0 ${VB} ${VB}`} ref={refs?.rotor} style={rotorStyle} onPointerDown={onRotorPointerDown} onClick={onRotorClick} aria-hidden="true" focusable="false">
@@ -384,7 +386,7 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
         <circle cx={C} cy={C} r={R_INNER - 14} fill="var(--wheel-core)" />
         <circle cx={C} cy={C} r={R_INNER - 24} fill="none" stroke="var(--wheel-core-ring)" strokeWidth={1} opacity={0.7} />
         <HubLotus />
-        <Hub core={core} count={items.length} />
+        <Hub core={core} count={count} />
       </svg>
     </div>
   );
