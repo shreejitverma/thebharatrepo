@@ -1,0 +1,55 @@
+id: event.damodarpur-kokamukhasvamin-shrines
+type: event
+kind: dharma
+names:
+  en: Ribhupala obtains land for two Vishnu shrines
+  iast: Ṛbhupāla kā do Viṣṇu mandiroṃ ke lie bhūmi-kraya
+  native: ऋभुपाल का दो विष्णु मन्दिरों के लिए भूमि-क्रय
+  nativeLang: hi
+summary: Ribhupala obtained land for shrines of Kokamukhasvamin and Shvetavarahasvamin under
+  Budhagupta. The charter names him as the city’s leading merchant or banker.
+summaries:
+  kids: Ribhupala obtained land for two shrines. The grant is preserved on a copperplate.
+  teen: A leading merchant’s application for shrine land appears in an official district record. The
+    plate names two forms of Vishnu and shows how a private patron used the land administration.
+region: Damodarpur, Dinajpur region
+datings:
+  - method: epigraphic
+    range:
+      earliest: "475"
+      latest: "490"
+      precision: decade
+      circa: true
+    grade: C
+    label: Reign of Budhagupta
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Damodarpur copperplates of Budhagupta
+      - id: src.willis-2009-archaeology-of-hindu-ritual
+        locator: Damodarpur charters
+    note: The sheet for this transaction identifies the reigning king. An exact year for Ribhupala’s
+      purchase is uncertain.
+claims:
+  - text: The charter associates Ribhupala, identified as nagarashreshthin, with land for the two
+      named shrines.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Damodarpur copperplates of Budhagupta
+  - text: A separate, later plate provides for repairs and worship at the Shvetavarahasvamin shrine.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Damodarpur Copper-plate Inscription, year 224
+relations:
+  - kind: related-to
+    target: event.kumaragupta-gupta-damodarpur-sale
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - vaishnavism
+  - land-grant
+  - bengal
+review:
+  status: draft
+  author: codex-gpt-6

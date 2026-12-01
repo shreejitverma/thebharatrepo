@@ -1,0 +1,37 @@
+id: event.shringeri-receives-harihara-grant
+type: event
+kind: event
+names:
+  en: "Harihara I grants village revenues at Sringeri"
+summary: >-
+  In 1346 Harihara I and his brothers made a grant of villages to Bharatirtha and others at Sringeri. The inscription connects the endowment with a victory celebration of the early Vijayanagara rulers.
+summaries:
+  kids: >-
+    Harihara and his brothers gave villages to help support a religious community at Sringeri. An inscription records the gift.
+  teen: >-
+    The 1346 grant names Bharatirtha, his disciples and other recipients at Sringeri. It gives direct evidence for Sangama patronage and calls Sringeri a tirtha, or sacred place.
+region: "Sringeri, Karnataka"
+datings:
+  - method: epigraphic
+    range: { earliest: "1346", latest: "1346", precision: year, circa: false }
+    grade: A
+    label: "Dated Sringeri grant"
+    sources: [{ id: src.rice-1901-epigraphia-carnatica-kadur, locator: "Sringeri 1" }, src.kulke-1993-kings-and-cults]
+    note: >-
+      The inscription records the village grant in connection with the Sangama brothers' celebration of victory.
+claims:
+  - text: >-
+      The record describes a grant of nine villages to Bharatirtha, his disciples and other recipients at Sringeri.
+    grade: A
+    sources: [{ id: src.rice-1901-epigraphia-carnatica-kadur, locator: "Sringeri 1" }]
+  - text: >-
+      The inscription also records a grant by Kikkayitai, the widow of the Hoysala ruler Ballala III.
+    grade: A
+    sources: [src.madaio-2021-narrative-shape-orthopraxy, src.stoker-2016-polemics-and-patronage]
+relations:
+  - { kind: issued-by, target: person.harihara-i }
+  - { kind: related-to, target: person.bukka-i }
+  - { kind: related-to, target: polity.vijayanagara-empire }
+  - { kind: related-to, target: polity.hoysala-dynasty }
+tags: [sringeri,vijayanagara,land-grant,epigraphy]
+review: { status: draft, author: codex-gpt-6 }

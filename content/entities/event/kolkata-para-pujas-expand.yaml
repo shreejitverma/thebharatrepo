@@ -1,0 +1,26 @@
+id: event.kolkata-para-pujas-expand
+type: event
+kind: art
+names:
+  en: "A neighbourhood Sarbojanin Durga Puja is held in Bhowanipore"
+summary: "The Hugli district census handbook records a community Durga Puja at Balaram Basu Ghat Road in 1910. The Bhowanipore celebration was an early Calcutta example of the Sarbojanin, or public, form of organising the festival."
+summaries:
+  kids: "People in a Calcutta neighbourhood came together to organise a Durga Puja. A district history dates their celebration to 1910."
+  teen: "The Bhowanipore puja offers a dated example of the shift toward neighbourhood organisation. Public subscriptions and committees supported collective worship in the city."
+region: "Bhowanipore, Calcutta, now Kolkata"
+datings:
+  - method: documentary
+    range: { earliest: "1910", latest: "1910", precision: year, circa: false }
+    grade: B
+    label: "District census history of public puja"
+    sources: ["src.census-2011-hugli-handbook"]
+claims:
+  - text: "The Hugli handbook records a community puja at Balaram Basu Ghat Road in 1910."
+    grade: B
+    sources: ["src.census-2011-hugli-handbook"]
+  - text: "The handbook connects the term Sarbojanin, meaning for all, with the spread of public pujas in Calcutta."
+    grade: B
+    sources: ["src.census-2011-hugli-handbook"]
+relations:
+  - { kind: related-to, target: tradition.durga-puja-kolkata-unesco }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,24 @@
+id: event.rameswaram-outer-corridor-built
+type: event
+kind: dharma
+names:
+  en: "Setupati patrons complete the outer corridor at Rameswaram"
+summary: "The Setupati rulers of Ramnad built the great pillared corridor in the outer enclosure of the Ramanathaswamy temple. Bes and Branfoot associate its royal portraits with Muttu Ramalinga Setupati and his presentation of the dynasty."
+summaries:
+  kids: "The rulers of Ramnad built a long pillared passage at the Rameswaram temple. Its columns bear figures associated with those rulers."
+  teen: "The outer corridor belongs to the Setupati building programme. Its ensemble of royal figures presents a history of patronage within a route used by worshippers."
+region: "Rameswaram, Tamil Nadu"
+datings:
+  - method: art-historical
+    range: { earliest: "1760", latest: "1795", precision: decade, circa: true }
+    grade: B
+    label: "Late eighteenth-century Setupati building phase"
+    sources: ["src.bes-branfoot-2024-rameshvaram"]
+claims:
+  - text: "Bes and Branfoot associate portraits in the third enclosure corridor with Muttu Ramalinga Setupati's assertion of dynastic lineage."
+    grade: B
+    sources: [{ id: "src.bes-branfoot-2024-rameshvaram", locator: "Image, donor, portrait" }]
+relations:
+  - { kind: related-to, target: event.rameswaram-pamban-rail-opens }
+tags: ["pilgrimage","rameswaram","temple-architecture","setupati"]
+review: { status: draft, author: codex-gpt-6 }

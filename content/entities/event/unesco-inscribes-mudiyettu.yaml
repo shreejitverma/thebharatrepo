@@ -1,0 +1,26 @@
+id: event.unesco-inscribes-mudiyettu
+type: event
+kind: art
+names:
+  en: "UNESCO inscribes Kerala’s Mudiyettu ritual theatre"
+summary: "In 2010, UNESCO inscribed Mudiyettu on its Representative List of the Intangible Cultural Heritage of Humanity. The ritual drama enacts the goddess Kali’s battle with Darika in Kerala goddess temples."
+summaries:
+  kids: "In Mudiyettu, actors tell how the goddess Kali defeated Darika. UNESCO added this temple drama to its heritage list in 2010."
+  teen: "UNESCO’s 2010 decision recognised Mudiyettu as a community ritual performed in Kerala’s goddess temples. Senior performers train younger participants in preparing and staging the drama."
+region: "Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "2010", latest: "2010", precision: year, circa: false }
+    grade: A
+    label: "Intangible heritage inscription"
+    sources: ["src.unesco-2010-mudiyettu"]
+    note: "The Intergovernmental Committee inscribed it on the Representative List by Decision 5.COM 6.17 in 2010."
+claims:
+  - text: "The decision describes the battle of Kali and Darika and the ritual invocation of the goddess in a coloured powder image before the drama."
+    grade: A
+    sources: ["src.unesco-2010-mudiyettu"]
+  - text: "UNESCO’s decision identifies apprenticeship with senior performers as a means of transmitting Mudiyettu."
+    grade: A
+    sources: ["src.unesco-2010-mudiyettu"]
+tags: ["unesco","ritual-theatre"]
+review: { status: draft, author: "codex-gpt-6" }

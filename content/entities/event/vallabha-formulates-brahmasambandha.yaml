@@ -1,0 +1,34 @@
+id: event.vallabha-formulates-brahmasambandha
+type: event
+kind: dharma
+names:
+  en: "Vallabha institutes Brahmasambandha in Pushti Marg tradition"
+summary: >-
+  Pushti Marg accounts say that Vallabha received the Brahmasambandha formula from Krishna at Gokul and used it to initiate disciples. The rite expresses dedication to Krishna and became part of devotional life for householders.
+summaries:
+  kids: >-
+    A traditional story tells how Vallabha received a special prayer from Krishna. He used it to welcome people into a life of devotion.
+  teen: >-
+    In the Pushti Marg narrative, Krishna gives Vallabha the formula that establishes a devotee's relationship with him. The rite gives households a way to express commitment through service and dedication.
+region: "Gokul, Braj"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1450", latest: "1531", precision: century, circa: true }
+    grade: D
+    label: "Pushti Marg lineage chronology"
+    sources: [src.barz-1993-bhakti-sect-vallabhacarya, src.entwistle-1987-braj]
+    note: >-
+      The episode is placed in accounts of Vallabha's early activity in Braj. The traditional itinerary is uncertain.
+claims:
+  - text: >-
+      The Caurasi Vaishnavan ki Varta relates early initiations within the Pushti Marg. Barz discusses these lineage accounts alongside the Siddhantarahasya, which explains Brahmasambandha.
+    grade: B
+    sources: [src.barz-1993-bhakti-sect-vallabhacarya]
+  - text: >-
+      The narratives identify Damodardas Harsani as an early recipient of Vallabha's initiation.
+    grade: B
+    sources: [src.entwistle-1987-braj]
+relations:
+  - { kind: related-to, target: person.vallabhacharya }
+tags: [pushti-marg,krishna,initiation]
+review: { status: draft, author: codex-gpt-6 }

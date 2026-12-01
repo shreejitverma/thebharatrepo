@@ -1,0 +1,32 @@
+id: event.halhed-publishes-gentoo-code
+type: event
+kind: event
+names:
+  en: "Nathaniel Brassey Halhed publishes A Code of Gentoo Laws"
+summary: "Halhed published an English rendering of a legal digest compiled by Sanskrit scholars for East India Company use in Bengal. His translation was based on a Persian rendering of the Sanskrit compilation."
+summaries:
+  kids: "Scholars put together rules in Sanskrit. They were translated into Persian, and Halhed used that version to make an English book."
+  teen: "The Company's legal project relied on several kinds of expertise. Pandits compiled the Sanskrit digest, and a Persian translation served as the basis for Halhed's English text."
+region: "London and Bengal"
+datings:
+  - method: documentary
+    range: { earliest: "1776", latest: "1776", precision: year, circa: false }
+    grade: A
+    label: "London edition imprint"
+    sources: [src.halhed-1776-gentoo-laws]
+claims:
+  - text: "The 1776 edition explicitly describes its English text as translated through Persian from a Sanskrit original."
+    grade: A
+    sources: [src.halhed-1776-gentoo-laws]
+  - text: "Halhed's prefatory account describes the involvement of pandits in preparing the digest for the Company's administration."
+    grade: A
+    sources: [src.halhed-1776-gentoo-laws]
+relations:
+  - { kind: related-to, target: polity.east-india-company-rule }
+image:
+  commons: "File:Code of Gentoo Laws (1776, codeofgentoolaws00halh, Halhed).djvu"
+  alt: "Digitized copy of the 1776 edition of A Code of Gentoo Laws"
+  credit: "Nathaniel Brassey Halhed"
+  license: "Public domain"
+tags: [textual-transmission, colonial-law, translation, persian]
+review: { status: draft, author: "codex-gpt-6" }

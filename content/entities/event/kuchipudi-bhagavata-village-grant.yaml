@@ -1,0 +1,28 @@
+id: event.kuchipudi-bhagavata-village-grant
+type: event
+kind: art
+names:
+  en: "Kuchipudi troupe tradition remembers a royal village grant"
+summary: "Kuchipudi performers tell of a grant from the Golconda ruler Abul Hasan Tana Shah after he watched their troupe. The oral account places the grant in the late seventeenth century and connects land tenure with hereditary performance."
+summaries:
+  kids: "Dance families in Kuchipudi tell a story about a ruler who enjoyed their show and gave them land. The story explains how the village and its performers came to be linked."
+  teen: "Hereditary Kuchipudi performers recount a grant of their village by the last Qutb Shahi ruler. Dance historians study how versions of the story connect land rights, lineage and the obligations of performance."
+region: "Kuchipudi, Andhra Pradesh"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1601", latest: "1700", best: "1678", precision: century, circa: true }
+    grade: D
+    label: "Kuchipudi troupe tradition"
+    sources: ["src.kamath-2019-impersonations", "src.putcha-2013-historiography-kuchipudi"]
+    note: "Kamath records the performers’ account, which commonly gives 1678 as the year of the grant."
+claims:
+  - text: "Kamath records the seventeenth-century royal grant in the form in which performers tell it and examines its place in the history of the village’s dance lineages."
+    grade: B
+    sources: [{ id: "src.kamath-2019-impersonations", locator: "Introduction" }]
+  - text: "The account attributes the grant to Golconda’s Abul Hasan Tana Shah after a performance by a troupe of Brahmin men."
+    grade: D
+    sources: [{ id: "src.kamath-2019-impersonations", locator: "Introduction" }]
+relations:
+  - { kind: related-to, target: tradition.kuchipudi }
+  - { kind: related-to, target: polity.golconda-sultanate }
+review: { status: draft, author: "codex-gpt-6" }

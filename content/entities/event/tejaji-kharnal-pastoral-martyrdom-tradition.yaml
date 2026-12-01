@@ -1,0 +1,40 @@
+id: event.tejaji-kharnal-pastoral-martyrdom-tradition
+type: event
+kind: dharma
+names:
+  en: Marwar ballads tell of Tejaji's cattle defence and serpent vow
+summary: A Rajasthani oral epic tells how Tejaji, a hero associated with Kharnal, defended cattle and
+  willingly returned to a serpent to keep his promise. The story is sung as part of a living devotional
+  tradition.
+summaries:
+  kids: In a Marwar story, Tejaji helps recover stolen cattle and then returns to a snake to keep his promise.
+    People sing about him in Rajasthan.
+  teen: Tejaji's story survives in regional ballads with local variations. Field recordings and their
+    documentation preserve the oral narrative and its place in agrarian devotion.
+region: Nagaur and Marwar, Rajasthan
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "900"
+      latest: "1150"
+      precision: century
+      circa: true
+    grade: D
+    sources:
+      - id: src.turin-2013-oral-literature
+        locator: From Shrine to Stage
+    label: Medieval setting in Marwar oral tradition
+claims:
+  - text: Madan Meena documents the episode in sung versions of the Tejaji ballad and identifies Kharnal as the
+      hero's remembered birthplace.
+    grade: B
+    sources:
+      - id: src.turin-2013-oral-literature
+        locator: From Shrine to Stage
+tags:
+  - tejaji
+  - marwar
+  - oral-tradition
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,33 @@
+id: event.gaudapada-interprets-mandukya
+type: event
+kind: dharma
+names:
+  en: "Gaudapada develops non-origination in the Mandukya Karika"
+summary: >-
+  The verses attributed to Gaudapada place the Mandukya Upanishad within an early nondual account of reality. The collection argues that the self is unborn, and scholars debate the authorship and sequence of its chapters.
+summaries:
+  kids: >-
+    Gaudapada's verses explain a short Upanishad about the self. They ask whether the deepest reality ever begins or changes.
+  teen: >-
+    The Mandukya Karika develops ajati, the view that origination is absent at the ultimate level. Richard King distinguishes the earlier portion of the work from a possibly later fourth chapter.
+datings:
+  - method: textual-internal
+    range: { earliest: "500", latest: "700", precision: century, circa: true }
+    grade: C
+    label: "Early chapters of the Gaudapadiya Karika"
+    sources: [src.king-1995-early-advaita-vedanta-buddhism]
+    note: >-
+      This broad placement applies to the early layers associated with Gaudapada. King considers the fourth chapter separately.
+claims:
+  - text: >-
+      The first chapter follows the Mandukya Upanishad's treatment of waking, dreaming, deep sleep and the fourth. The argument about non-origination is explicit in the subsequent chapters.
+    grade: B
+    sources: [src.king-1995-early-advaita-vedanta-buddhism]
+  - text: >-
+      King argues that the fourth chapter may represent a later author working in the same intellectual tradition.
+    grade: C
+    sources: [src.king-1995-early-advaita-vedanta-buddhism]
+relations:
+  - { kind: commented-on, target: text.mandukya-upanishad }
+tags: [early-advaita,upanishad,non-origination]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,32 @@
+id: "event.un-mandaleshvara-shrine-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Paramara-period builders raise Chaubara Dera No. 1 at Un"
+summary: "Builders erected the temple now called Chaubara Dera No. 1 at Un in the Paramara period. Its pillared hall and surviving corner shrine reveal the design of a larger five-shrine foundation."
+summaries:
+  kids: "The builders planned a main shrine with four little ones around it. Just one of those smaller shrines still stands at the corner."
+  teen: "The Archaeological Survey linked the temple's architecture to the Udayesvara temple at Udaipur in Malwa. An inscription naming Udayaditya gives an additional clue to the period."
+region: "Khargone, Madhya Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "1050 CE"
+      latest: "1125 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late eleventh or early twelfth century"
+    sources: ["src.tripathi-1987-indian-archaeology-1984-85"]
+    note: "The ASI compares the building with the Udayesvara temple and notes a record of Paramara ruler Udayaditya at the site."
+claims:
+  - text: "The ASI survey describes the five-shrine plan and identifies the northwestern subsidiary shrine as the one that survives."
+    grade: "B"
+    sources: ["src.tripathi-1987-indian-archaeology-1984-85"]
+relations:
+  - kind: "related-to"
+    target: "polity.paramara-dynasty"
+tags: ["shaivism","paramaras","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,35 @@
+id: "event.draksharama-bhimeshvara-complex-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the main Bhimeshvara shrine at Draksharama"
+summary: "The main shrine at Draksharama took shape in the late Eastern Chalukya period. An influential attribution links it to Chalukya Bhima I, while the surviving dated temple records show the institution receiving endowments in later centuries."
+summaries:
+  kids: "A large stone Shiva temple rose in the Godavari delta. Later inscriptions show people making gifts to keep worship going there."
+  teen: "Historians compare the shrine with buildings associated with Chalukya Bhima I. The temple's later donations help date its use and growth, while the exact construction year remains uncertain."
+region: "Godavari delta, Andhra Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "890 CE"
+      latest: "1055 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Late Eastern Chalukya construction"
+    sources: ["src.talbot-2001-precolonial-india-in-practice"]
+    note: "The range accommodates the attribution to Bhima I, as discussed by Talbot, and uncertainty before the eleventh-century records."
+claims:
+  - text: "The main temple is attributed to Chalukya Bhima I in scholarship, partly through comparison with other Bhimeshvara foundations in the region."
+    grade: "C"
+    sources: ["src.talbot-2001-precolonial-india-in-practice"]
+  - text: "Inscriptions record donations at the Bhimeshvara temple during the medieval period."
+    grade: "A"
+    sources: ["src.talbot-2001-precolonial-india-in-practice"]
+relations:
+  - kind: "related-to"
+    target: "polity.eastern-chalukya-dynasty-of-vengi"
+tags: ["shaivism","godavari","temple-endowments"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

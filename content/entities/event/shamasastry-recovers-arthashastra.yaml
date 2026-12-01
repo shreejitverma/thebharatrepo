@@ -1,0 +1,37 @@
+id: event.shamasastry-recovers-arthashastra
+type: event
+kind: science
+names:
+  en: R. Shamasastry identifies an Arthashastra manuscript in Mysore
+summary: R. Shamasastry identified a palm-leaf manuscript of the Arthashastra at the Mysore Government Oriental Library in 1905. His Sanskrit edition followed in 1909.
+summaries:
+  kids: A scholar in Mysore recognized an old Sanskrit guide to government in a manuscript written on palm leaves.
+  teen: Shamasastry's identification and subsequent edition gave scholars direct access to a Sanskrit treatise on governance, law and political strategy.
+region: Mysore (Mysuru)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1905"
+      latest: "1905"
+      precision: year
+      circa: false
+    grade: B
+    label: Recovery chronology in Olivelle's introduction
+    sources:
+      - src.olivelle-2013-king-governance-law
+claims:
+  - text: Shamasastry published the Sanskrit text in 1909 and a complete English translation in 1915.
+    grade: B
+    sources:
+      - src.olivelle-2013-king-governance-law
+relations:
+  - kind: related-to
+    target: text.arthashastra
+  - kind: related-to
+    target: person.kautilya
+tags:
+  - textual-transmission
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

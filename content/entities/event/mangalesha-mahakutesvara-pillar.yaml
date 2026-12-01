@@ -1,0 +1,62 @@
+id: "event.mangalesha-mahakutesvara-pillar"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mangalesha records a gift to Shiva at Mahakuta"
+  iast: "Maṅgaleśasya Mahākūṭa-stambhābhilekhaḥ"
+  native: "मङ्गलेशस्य महाकूटस्तम्भाभिलेखः"
+  nativeLang: "sa-Deva"
+summary: "The Badami Chalukya ruler Mangalesha set up a pillar recording a gift to Shiva at Mahakuta. The Sanskrit record celebrates his victory over the Kalachuri ruler Buddharaja and dates the pillar to Mangalesha's fifth regnal year. Scholars differ on the equivalent Common Era date."
+summaries:
+  kids: "A stone pillar tells us that King Mangalesha made a gift to a Shiva shrine. It also tells how he wanted people to remember him as a warrior."
+  teen: "Mangalesha's pillar puts a gift to Shiva alongside an account of a military victory. The two belong to the same royal record, which helps historians see how the Chalukya court presented its rule."
+region: "Bagalkot, Karnataka"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "602 CE"
+      latest: "602 CE"
+      precision: "day"
+      circa: false
+    grade: "A"
+    label: "J. F. Fleet's calendar conversion"
+    sources:
+      - id: "src.fleet-1890-mahakuta-pillar"
+        locator: "p. 14"
+    note: "Fleet converts the full moon of Vaishakha in the Siddhartha year to 12 April 602 CE."
+  - method: "epigraphic"
+    range: { earliest: "601 CE", latest: "601 CE", precision: year, circa: false }
+    grade: "C"
+    label: "A. F. Rudolf Hoernle's chronology"
+    sources:
+      - { id: src.hoernle-1905-gurjara-clans, locator: "pp. 25-26" }
+    note: "Hoernle assigns the pillar inscription to 601 CE."
+  - method: "epigraphic"
+    range: { earliest: "595 CE", latest: "596 CE", precision: year, circa: true }
+    grade: "C"
+    label: "Shrinivas V. Padigar's chronology, cited by Parul Pandya Dhar"
+    sources:
+      - { id: src.dhar-2022-connected-histories, locator: "p. 150" }
+    note: "Dhar places the record in 595 or 596 CE, citing Padigar's edition."
+claims:
+  - text: "The inscription names Makutesvaranatha as the recipient of a grant and includes praise of Mangalesha's victory over Buddharaja."
+    grade: "A"
+    sources: ["src.fleet-1890-mahakuta-pillar"]
+  - text: "The grant identifies the deity of Makuta, while identifying the exact surviving temple connected to that grant requires architectural interpretation."
+    grade: "C"
+    sources: ["src.michell-2014-badami-aihole-pattadakal"]
+  - text: "Dhar identifies parallels with the Valmiki Ramayana and the Raghuvamsha in the inscription's royal eulogy."
+    grade: "B"
+    sources:
+      - { id: src.dhar-2022-connected-histories, locator: "p. 150" }
+relations:
+  - kind: "related-to"
+    target: "polity.chalukya-dynasty-of-badami"
+  - kind: "related-to"
+    target: "text.valmiki-ramayana"
+    note: "Dhar identifies wording from the epic in the inscription."
+debate: "Fleet's calendar conversion yields 602 CE. Hoernle gives 601 CE, while Dhar follows an earlier chronology of 595 or 596 CE."
+tags: ["shaivism","inscription","temple-patronage"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

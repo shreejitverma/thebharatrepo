@@ -1,0 +1,41 @@
+id: event.vaidya-edits-harivamsha
+type: event
+kind: science
+names:
+  en: The Bhandarkar Institute completes the critical Harivamsha edition
+summary: The Bhandarkar Oriental Research Institute completed its two-volume critical edition of the Harivamsha in 1971. The work edited by P. L. Vaidya treats the Harivamsha as the supplement to the Mahabharata and documents variants in its transmission.
+summaries:
+  kids: Editors finished a scholarly edition of the Harivamsha, a work that includes stories about Krishna's early life.
+  teen: The critical Harivamsha appeared in two volumes from 1969 to 1971. Its apparatus and appendices preserve material that differs from the editors' main text.
+region: Pune
+datings:
+  - method: documentary
+    range:
+      earliest: "1971"
+      latest: "1971"
+      precision: year
+      circa: false
+    grade: B
+    label: Bibliographic record of the two-volume edition
+    sources:
+      - src.uzh-indological-text-archive
+claims:
+  - text: The University of Zurich's text archive identifies Vaidya and colleagues as editors of the two-volume Pune edition dated 1969 to 1971.
+    grade: B
+    sources:
+      - src.uzh-indological-text-archive
+relations:
+  - kind: related-to
+    target: text.harivamsha
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: event.bori-releases-completed-mahabharata
+tags:
+  - textual-transmission
+  - critical-edition
+review:
+  status: draft
+  author: codex-gpt-6

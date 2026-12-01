@@ -1,0 +1,35 @@
+id: "event.chamba-lakshmi-narayana-program"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders establish the Lakshmi Narayana shrine at Chamba"
+summary: "A stone shrine for Vishnu was established at Chamba during the early history of the hill capital. Local court tradition ascribes its foundation to Sahilavarman. The larger group of temples developed over time."
+summaries:
+  kids: "Chamba's main temple for Vishnu stands in a group of stone shrines. A story passed down in Chamba says a king named Sahilavarman founded it."
+  teen: "The main shrine belongs to the early temple complex at Chamba. The attribution to Sahilavarman comes from local history, while studies of the site place the early buildings broadly in the ninth and tenth centuries."
+region: "Chamba, Himachal Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "850 CE"
+      latest: "1000 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early phase of the Chamba temple group"
+    sources: ["src.joshi-2025-chamba-shifted-capital","src.vogel-1994-antiquities-chamba"]
+    note: "The range reflects estimates for the early Lakshmi Narayana group and the traditional connection of its main shrine with the tenth-century capital."
+claims:
+  - text: "The stone temple group includes shrines to both Vishnu and Shiva; the principal Vishnu temple is known as Lakshmi Narayana."
+    grade: "B"
+    sources: ["src.vogel-1994-antiquities-chamba"]
+  - text: "The regional account preserved in scholarship credits Sahilavarman with founding the principal shrine."
+    grade: "C"
+    sources: ["src.vogel-1994-antiquities-chamba"]
+relations:
+  - kind: "related-to"
+    target: "polity.chamba-hill-state"
+tags: ["vaishnavism","western-himalaya","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

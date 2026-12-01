@@ -1,0 +1,39 @@
+id: event.krishnadevaraya-attends-kumbakonam-mahamaham
+type: event
+kind: dharma
+names:
+  en: Krishnadevaraya travels to Kumbakonam for Mahamaham
+  iast: makāmakattiṟkuk kumpakōṇam ceṉṟa kiruṣṇatēvarāyar
+  native: மகாமகத்திற்குக் கும்பகோணம் சென்ற கிருஷ்ணதேவராயர்
+  nativeLang: ta
+summary: >-
+  A Nagalapuram temple inscription records that the Vijayanagara ruler Krishnadevaraya stopped there
+  on his way to the Mahamaham bathing festival at Kumbakonam.
+  The record dates the journey to Shaka 1445, which spans parts of 1523 and 1524 CE.
+summaries:
+  kids: >-
+    A stone inscription tells us that King Krishnadevaraya stopped at Nagalapuram while travelling
+    to a sacred bathing festival at Kumbakonam.
+  teen: >-
+    The Nagalapuram inscription places the king on the road to Mahamaham.
+    A separate inscription at Kuttalam records a gift on a festival occasion, so the two records
+    establish different details about royal pilgrimage.
+region: Kumbakonam, Tamil Nadu
+datings:
+  - method: epigraphic
+    range: { earliest: "1523", latest: "1524", precision: year, circa: true }
+    grade: A
+    sources: [{ id: src.ayyar-1921-south-indian-festivities, locator: "p. 41, citing Madras Epigraphical collection no. 628 of 1904" }]
+    note: "The inscription gives the year as Shaka 1445, Svabhanu."
+claims:
+  - text: "The inscription is at the north gateway of the Vedanarayanaswami temple at Nagalapuram, where the king stopped en route."
+    grade: A
+    sources: [{ id: src.ayyar-1921-south-indian-festivities, locator: "p. 41" }]
+  - text: "Ayyar discusses a separate Kuttalam inscription that records a festival gift from Krishnadevaraya."
+    grade: A
+    sources: [{ id: src.ayyar-1921-south-indian-festivities, locator: "pp. 41-42" }]
+relations:
+  - { kind: related-to, target: person.krishnadevaraya }
+  - { kind: related-to, target: polity.vijayanagara-empire }
+tags: [pilgrimage, kumbakonam, mahamaham, inscription]
+review: { status: draft, author: codex-gpt-6 }

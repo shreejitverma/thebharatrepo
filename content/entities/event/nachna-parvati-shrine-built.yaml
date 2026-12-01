@@ -1,0 +1,44 @@
+id: event.nachna-parvati-shrine-built
+type: event
+kind: dharma
+names:
+  en: Builders raise the stone shrine known as the Parvati temple at Nachna
+  iast: Nacanā kā Pārvatī mandira-nirmāṇa
+  native: नचना का पार्वती मन्दिर-निर्माण
+  nativeLang: hi
+summary: Builders raised the stone temple now known as the Parvati temple above its surroundings
+  on a platform at Nachna. The plan includes space to walk around the central shrine.
+summaries:
+  kids: Builders made a stone shrine at Nachna with a raised base and room for people to walk around
+    the centre.
+  teen: The Gupta-period shrine at Nachna combines a raised platform with a passage for
+    circumambulation. Architectural comparisons place its construction approximately in the fifth
+    century.
+region: Nachna, Madhya Pradesh
+datings:
+  - method: art-historical
+    range:
+      earliest: "425"
+      latest: "500"
+      precision: century
+      circa: true
+    grade: C
+    label: Gupta-period architectural comparison
+    sources:
+      - src.williams-1982-art-of-gupta-india
+    note: The plan and carved stonework support a fifth-century placement, without a secure foundation
+      year.
+claims:
+  - text: A raised terrace and circumambulatory passage are among the architectural features of the
+      shrine known as the Parvati temple.
+    grade: B
+    sources:
+      - src.williams-1982-art-of-gupta-india
+relations: []
+tags:
+  - temple
+  - architecture
+  - gupta
+review:
+  status: draft
+  author: codex-gpt-6

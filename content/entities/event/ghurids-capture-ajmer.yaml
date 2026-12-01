@@ -1,0 +1,53 @@
+id: event.ghurids-capture-ajmer
+type: event
+kind: event
+names:
+  en: Ghurid forces take control of Ajmer after Tarain
+summary: The Ghurid victory at Tarain brought Ajmer, a Chahamana capital, under Ghurid power. A
+  local ruler initially held the city as a tributary, and Ghurid military control was consolidated
+  in the aftermath.
+summaries:
+  kids: After defeating the Chahamana king, the Ghurids took power over his capital at Ajmer.
+  teen: The 1192 battle of Tarain opened Ajmer to Ghurid control. The takeover involved an initial
+    tributary arrangement and subsequent assertion of direct authority.
+region: Ajmer, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1192"
+      latest: "1193"
+      precision: year
+      circa: true
+    grade: B
+    label: Ghurid takeover following the second battle of Tarain
+    sources:
+      - src.jackson-1999-delhi-sultanate
+      - src.wink-2002-al-hind-volume-2
+      - src.eaton-2000-temple-desecration
+    note: The range covers the initial submission and assertion of control in the aftermath of the
+      battle.
+claims:
+  - text: Ghurid victory over Prithviraja at the second battle of Tarain in 1192 made possible their
+      occupation of Ajmer.
+    grade: B
+    sources:
+      - src.jackson-1999-delhi-sultanate
+      - src.wink-2002-al-hind-volume-2
+  - text: Eaton catalogues temple desecration at Ajmer in 1193 in connection with the conquest.
+    grade: B
+    sources:
+      - src.eaton-2000-temple-desecration
+relations:
+  - kind: related-to
+    target: polity.ghurid-empire
+  - kind: related-to
+    target: polity.chahamana-dynasty
+  - kind: related-to
+    target: person.qutb-al-din-aybak
+tags:
+  - ajmer
+  - ghurid
+  - chahamana
+review:
+  status: draft
+  author: codex-gpt-6

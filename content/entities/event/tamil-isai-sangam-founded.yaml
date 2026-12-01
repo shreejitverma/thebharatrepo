@@ -1,0 +1,27 @@
+id: event.tamil-isai-sangam-founded
+type: event
+kind: art
+names:
+  en: "Supporters establish the Tamil Isai Sangam in Madras"
+summary: "Annamalai Chettiar and other supporters established the Tamil Isai Sangam in Madras in 1943. The organisation promoted a greater place for Tamil compositions in Carnatic concerts, including devotional songs."
+summaries:
+  kids: "Annamalai Chettiar and other supporters started a group to make Tamil songs a bigger part of concerts in Madras."
+  teen: "The Tamil Isai Sangam gave institutional form to a movement for Tamil-language music. Its organisers pressed for greater representation of Tamil compositions in a concert culture drawing on several languages."
+region: "Madras, now Chennai"
+datings:
+  - method: documentary
+    range: { earliest: "1943", latest: "1943", precision: year, circa: false }
+    grade: B
+    label: "Lakshmi Subramanian’s history of the Tamil Isai movement"
+    sources: ["src.subramanian-2007-tamil-isai-iyakkam"]
+claims:
+  - text: "The Sangam was formally established in Madras in 1943, following conferences and campaigns supporting Tamil music."
+    grade: B
+    sources: ["src.subramanian-2007-tamil-isai-iyakkam"]
+  - text: "The movement debated the place of Tamil songs in the Carnatic concert repertoire."
+    grade: B
+    sources: ["src.subramanian-2007-tamil-isai-iyakkam"]
+relations:
+  - { kind: related-to, target: tradition.carnatic-music }
+  - { kind: related-to, target: event.madras-music-conference-launches-academy }
+review: { status: draft, author: "codex-gpt-6" }

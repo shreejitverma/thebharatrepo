@@ -1,0 +1,64 @@
+id: event.jai-singh-performs-ashvamedha
+type: event
+kind: dharma
+names:
+  en: Sawai Jai Singh II sponsors an Ashvamedha
+summary: Sawai Jai Singh II is credited with sponsoring an Ashvamedha, a Vedic horse sacrifice associated
+  with kingship. Scholars differ on the dates and number of the ceremonies.
+summaries:
+  kids: A Jaipur ruler revived an old royal ceremony involving a horse. Historians compare several accounts
+    of when it took place.
+  teen: Sugata Ray reports a ceremony in 1734 and a further one in 1742. P. K. Gode argued for a later
+    ceremony on the basis of Sanskrit literary testimony, including a poet's account of taking part.
+region: Jaipur, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: 1734 CE
+      latest: 1734 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Earlier ceremony in the chronology of Sugata Ray and Jarosław Zapart
+    sources:
+      - src.ray-2014-colonial-frames
+      - src.zapart-2022-early-dadupanth
+    note: Ray distinguishes an earlier performance from a later sacrifice.
+  - method: textual-internal
+    range:
+      earliest: 1740 CE
+      latest: 1742 CE
+      precision: decade
+      circa: true
+    grade: C
+    label: D. C. Sircar's conditional date for any performance
+    sources:
+      - src.gode-1954-studies-indian-literary-history
+    note: Sircar doubted that Jai Singh performed the rite. If it took place, he suggested it happened after
+      1739 and before 1743. P. K. Gode quotes and disputes this assessment.
+claims:
+  - text: P. K. Gode presents the Ishvaravilasa Kavya as evidence from Krishna Kavi, who says he participated
+      in the ceremony.
+    grade: B
+    sources:
+      - src.gode-1954-studies-indian-literary-history
+  - text: Sugata Ray discusses a pillar erected in 1742 in connection with the royal sacrifice.
+    grade: B
+    sources:
+      - src.ray-2014-colonial-frames
+relations:
+  - kind: related-to
+    target: person.sawai-jai-singh-ii
+  - kind: related-to
+    target: event.jai-singh-founds-jaipur
+  - kind: related-to
+    target: text.yajurveda
+tags:
+  - ashvamedha
+  - royal-ritual
+debate: Sugata Ray reports a second performance in 1742, while Jarosław Zapart dates the second to 1741.
+  P. K. Gode argued for a performance around 1742 from Sanskrit testimony in response to D. C. Sircar's
+  scepticism.
+review:
+  status: draft
+  author: codex-gpt-6

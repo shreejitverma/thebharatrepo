@@ -1,0 +1,53 @@
+id: event.shrinathji-reaches-nathdwara
+type: event
+kind: dharma
+names:
+  en: "Shrinathji's image is installed at Nathdwara"
+summary: >-
+  The Shrinathji image from Govardhan was installed at Nathdwara in Mewar, establishing a center for the worship of Krishna in Pushti Marg. Sources differ on whether the installation fell in 1671 or 1672.
+summaries:
+  kids: >-
+    An image of Krishna called Shrinathji was brought from Braj to a new temple home in Mewar. The place became known as Nathdwara.
+  teen: >-
+    The transfer moved a central image of Pushti Marg worship from Govardhan in Braj to Mewar. Temple service at Nathdwara became closely associated with devotional paintings and hangings made for the image.
+region: "Nathdwara, Rajasthan"
+datings:
+  - method: documentary
+    range: { earliest: "1672", latest: "1672", precision: year, circa: false }
+    grade: B
+    label: Isabella Nardi's chronology
+    sources: [src.nardi-2009-text-in-indian-art]
+    note: >-
+      Isabella Nardi places the installation of the image at Nathdwara in early 1672.
+  - method: documentary
+    range: { earliest: "1671", latest: "1671", precision: year, circa: false }
+    grade: C
+    label: British Library catalogue chronology
+    sources: [src.british-library-johnson-51-4]
+    note: The catalogue entry for a later painting of the shrine gives 1671 as the installation year.
+claims:
+  - text: >-
+      The image was previously worshipped at Govardhan, the hill associated with Krishna's protection of the cowherds of Braj.
+    grade: B
+    sources: [src.entwistle-1987-braj, src.nardi-2009-text-in-indian-art]
+  - text: >-
+      Painted temple hangings called pichhavais were made for the worship of Shrinathji and became associated with his Nathdwara shrine.
+    grade: B
+    sources: [src.nardi-2009-text-in-indian-art]
+  - text: >-
+      Pauwels and Bachrach compare Vaishnava accounts of the transfer and examine the role of local political alliances and Mewar patronage.
+    grade: B
+    sources: [src.pauwels-bachrach-2018-krishna-images-exodus]
+relations:
+  - { kind: related-to, target: polity.mewar }
+  - { kind: related-to, target: person.vallabhacharya }
+  - { kind: related-to, target: person.krishna }
+image:
+  commons: "File:Ghasiram Hardev Sharma - The head priest (Tilakayat) Govardhanlalji makes offerings to Shri Nathji i - 2018.153 - Cleveland Museum of Art.tif"
+  alt: A painting from around 1890 showing Govardhan Lalji offering a lamp to Shrinathji at Nathdwara
+  credit: Attributed to Ghasiram Hardev Sharma, Cleveland Museum of Art
+  license: CC0 1.0
+debate: >-
+  Isabella Nardi gives 1672 for the installation. The British Library's catalogue entry for Krishna Worshipped under the Form of Srinathji gives 1671.
+tags: [pushti-marg,shrinathji,mewar]
+review: { status: draft, author: codex-gpt-6 }

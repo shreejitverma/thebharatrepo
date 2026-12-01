@@ -1,0 +1,27 @@
+id: event.sankardev-kalakshetra-opens
+type: event
+kind: art
+names:
+  en: "The Srimanta Sankaradeva Kalakshetra opens in Guwahati"
+summary: "President K. R. Narayanan inaugurated the Srimanta Sankaradeva Kalakshetra in Guwahati on 9 November 1998. The Assam government conceived the cultural complex as a venue for music, theatre, dance, literature and visual arts."
+summaries:
+  kids: "A cultural centre named for Sankaradeva opened in Guwahati in 1998. It gives people a place to share music, dance and other arts from Assam."
+  teen: "The Guwahati complex opened a decade after its foundation stone was laid. Assam’s planning documents describe its purpose as preserving and promoting the state’s cultural heritage."
+region: "Guwahati, Assam"
+datings:
+  - method: documentary
+    range: { earliest: "1998", latest: "1998", precision: day, circa: false }
+    grade: A
+    label: "Government of Assam chronology, 9 November"
+    sources: ["src.assam-srimanta-sankardev-kalakshetra-history"]
+claims:
+  - text: "The Assam government dates the opening by President K. R. Narayanan to 9 November 1998 and the laying of the foundation stone to 2 February 1988."
+    grade: A
+    sources: ["src.assam-srimanta-sankardev-kalakshetra-history"]
+  - text: "Assam’s Cultural Advisory Committee conceived the complex in 1986 as a centre for several arts."
+    grade: A
+    sources: ["src.assam-srimanta-sankardev-kalakshetra-history"]
+relations:
+  - { kind: related-to, target: person.sankardev }
+  - { kind: related-to, target: tradition.sattriya }
+review: { status: draft, author: "codex-gpt-6" }

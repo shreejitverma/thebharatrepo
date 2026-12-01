@@ -1,0 +1,39 @@
+id: event.moritz-winternitz-publishes-vedic-survey
+type: event
+kind: science
+names:
+  en: Moriz Winternitz publishes the first volume of his history of Indian literature
+summary: The opening volume of Moriz Winternitz's German history of Indian literature appeared around 1908 to 1909. It surveys Vedic literature, the Sanskrit epics and the Puranas.
+summaries:
+  kids: Winternitz wrote a history that helped German readers see how the Vedas and great Sanskrit epics fit into a larger story of Indian literature.
+  teen: The opening volume organized a wide range of Sanskrit works into a historical survey, treating collections such as the Vedas and the epics in their own literary settings.
+region: Leipzig
+datings:
+  - method: documentary
+    range:
+      earliest: "1908"
+      latest: "1909"
+      precision: year
+      circa: true
+    grade: B
+    label: First-volume copies and catalogue dates
+    sources:
+      - src.winternitz-1909-geschichte-der-indischen-litteratur
+claims:
+  - text: The first volume treats Vedic literature, the epics and the Puranas. GRETIL dates its source to 1908, while the Toronto copy is catalogued under 1909.
+    grade: B
+    sources:
+      - src.winternitz-1909-geschichte-der-indischen-litteratur
+relations:
+  - kind: related-to
+    target: text.rigveda
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: text.valmiki-ramayana
+tags:
+  - textual-transmission
+  - literary-history
+review:
+  status: draft
+  author: codex-gpt-6

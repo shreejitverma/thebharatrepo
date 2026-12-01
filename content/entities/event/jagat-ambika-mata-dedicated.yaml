@@ -1,0 +1,38 @@
+id: "event.jagat-ambika-mata-dedicated"
+type: "event"
+kind: "dharma"
+names:
+  en: "An inscription records temple work at Jagat"
+summary: "A tenth-century inscription at the Ambika temple in Jagat refers to a project involving the temple, a water source and a garden. Scholars have read the work as repair or renewal of the goddess shrine."
+summaries:
+  kids: "A short message in stone tells us that people took care of the goddess's temple at Jagat. It mentions a garden and a well, too."
+  teen: "The Jagat pillar inscription shows how people gave religious value to repairing a shrine and its surroundings. It gives historians evidence for work at the temple in the mid-tenth century."
+region: "Udaipur, Rajasthan"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "960 CE"
+      latest: "961 CE"
+      precision: "year"
+      circa: true
+    grade: "A"
+    label: "Vikrama year 1017"
+    sources: ["src.agrawala-1964-ambika-at-jagat","src.deva-1995-temples-of-india"]
+    note: "Agrawala reads Vikrama year 1017 on a pillar at the temple. He renders it as 960 CE, and Krishna Deva renders it as 961 CE."
+claims:
+  - text: "The inscription commends the renewal of features including a well, a pond, a garden and a hall, equating the merit of renovation with that of original construction."
+    grade: "A"
+    sources:
+      - { id: src.stein-2018-hegemony-of-heritage, locator: "p. 58" }
+  - text: "The surviving sculptural programme includes the goddess killing the buffalo demon."
+    grade: "B"
+    sources: ["src.stein-2018-hegemony-of-heritage"]
+relations:
+  - kind: "related-to"
+    target: "polity.mewar"
+  - kind: "related-to"
+    target: "concept.vikram-samvat"
+tags: ["shaktism","temple-patronage","inscriptions"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

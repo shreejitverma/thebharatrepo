@@ -1,0 +1,50 @@
+id: "event.sankardev-composes-kirtana-ghosha"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sankardev composes verses later gathered in the Kirtana Ghosha"
+  native: "শংকৰদেৱৰ কীৰ্তন ঘোষাৰ পদ ৰচনা"
+  iast: "Śaṅkaradevar Kīrtana Ghoṣār pada racanā"
+  nativeLang: "as"
+summary: "Sankardev composed Assamese narrative and praise verses that were gathered into the Kirtana Ghosha. Their refrains made stories of Krishna and other forms of Vishnu suitable for congregational chanting."
+summaries:
+  kids: "Sankardev wrote songs that groups could sing together. The songs told stories and gave everyone a line to repeat."
+  teen: "The Kirtana Ghosha pairs narrative verse with a refrain for congregational performance. The collection brings together compositions produced over an extended period."
+region: "Assam"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1490 CE"
+      latest: "1570 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Estimated span for Sankardev’s component verses"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+      - "src.sarma-1966-neo-vaisnavite-movement"
+    note: "The range covers the approximate period of composition of the component verses. The collected form followed later."
+claims:
+  - text: "The work’s sections use a recurring ghosha, or refrain, with narrative couplets for shared devotional recitation."
+    grade: "B"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+  - text: "The received collection brings together separately transmitted sections after Sankardev’s death."
+    grade: "B"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+relations:
+  - kind: "related-to"
+    target: "person.sankardev"
+  - kind: "related-to"
+    target: "tradition.ekasarana-dharma"
+  - kind: "related-to"
+    target: "text.bhagavata-purana"
+tags:
+  - "bhakti"
+  - "assamese"
+  - "kirtan"
+  - "krishna-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

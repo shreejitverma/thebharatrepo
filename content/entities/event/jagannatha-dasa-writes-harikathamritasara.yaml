@@ -1,0 +1,49 @@
+id: event.jagannatha-dasa-writes-harikathamritasara
+type: event
+kind: dharma
+names:
+  en: Jagannatha Dasa composes the Harikathamritasara
+  iast: Jagannāthadāsaru Harikathāmṛtasāravannu racisuvudu
+  native: ಜಗನ್ನಾಥದಾಸರು ಹರಿಕಥಾಮೃತಸಾರವನ್ನು ರಚಿಸುವುದು
+  nativeLang: kn
+summary: Jagannatha Dasa composes the Harikathamritasara, a Kannada verse exposition of Madhva
+  theology. The work makes questions about devotion, the soul and liberation part of the
+  Haridasa teaching repertoire.
+summaries:
+  kids: Jagannatha Dasa wrote Kannada verses to explain how people are related to Vishnu and how
+    they can worship him.
+  teen: The Harikathamritasara presents Dvaita theology in Kannada verse. Its treatment of
+    devotion and liberation became part of the repertoire of Haridasa teaching.
+region: Manvi and the Raichur region, Karnataka
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1750 CE
+      latest: 1809 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Later eighteenth-century Haridasa literary chronology
+    sources:
+      - src.sharma-2000-dvaita-school-history
+    note: The window covers Jagannatha Dasa’s mature work and extends through the end of his life.
+      The year in which Jagannatha completed the work is uncertain.
+claims:
+  - text: The Harikathamritasara presents Madhva teachings on devotion, liberation and differences
+      among souls.
+    grade: B
+    sources:
+      - src.sharma-2000-dvaita-school-history
+relations:
+  - kind: related-to
+    target: person.madhvacharya
+  - kind: related-to
+    target: event.vijaya-dasa-initiates-new-haridasa-cycle
+tags:
+  - bhakti
+  - kannada
+  - haridasa
+  - philosophy
+review:
+  status: draft
+  author: codex-gpt-6

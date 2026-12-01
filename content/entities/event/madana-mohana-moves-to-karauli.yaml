@@ -1,0 +1,44 @@
+id: event.madana-mohana-moves-to-karauli
+type: event
+kind: dharma
+names:
+  en: Gopal Singh establishes Madana Mohana's image at Karauli
+summary: Gopal Singh of Karauli received the Madana Mohana image associated with Vrindavan and
+  installed it at Karauli in the eighteenth century. Accounts associate the transfer with the Jaipur
+  court.
+summaries:
+  kids: A ruler brought a Krishna image to Karauli, where worshippers could visit it in a new temple.
+  teen: The new installation brought a Braj devotional image into a Rajput court. Dinesh Chandra Sen,
+    following F. S. Growse, associates Gopal Singh's acquisition of the image with Jaipur.
+region: Karauli, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1725"
+      latest: "1759"
+      precision: year
+      circa: true
+    grade: C
+    label: Gopal Singh's period of rule in Dinesh Chandra Sen's account
+    sources:
+      - src.sen-1917-vaisnava-literature
+    note: Karauli's district gazetteer places the transfer in 1742. The range is the broader reign-based
+      estimate from Sen.
+claims:
+  - text: Sen records that the image formerly worshipped in Vrindavan reached Karauli through Jaipur and
+      that Gopal Singh built a temple to receive it.
+    grade: B
+    sources:
+      - src.sen-1917-vaisnava-literature
+relations:
+  - kind: related-to
+    target: person.sawai-jai-singh-ii
+  - kind: related-to
+    target: event.govindadeva-image-moves-to-amber
+tags:
+  - karauli
+  - madana-mohana
+  - gaudiya-vaishnava
+review:
+  status: draft
+  author: codex-gpt-6

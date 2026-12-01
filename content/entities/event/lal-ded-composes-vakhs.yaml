@@ -1,0 +1,51 @@
+id: event.lal-ded-composes-vakhs
+type: event
+kind: dharma
+names:
+  en: Verses attributed to Lal Ded enter Kashmiri oral circulation
+  iast: Lalleśvarī ke vākhoṃ kā maukhika prasāra
+  native: लल्लेश्वरी के वाखों का मौखिक प्रसार
+  nativeLang: hi
+summary: >-
+  The short verse-sayings known as vakhs carry the voice of the Kashmiri ascetic Lal Ded into a vernacular tradition of recitation.
+  Scholars place the repertoire's beginnings in the fourteenth century, while the surviving versions reflect later transmission.
+summaries:
+  kids: >-
+    People in Kashmir learned and repeated short poems linked to a woman named Lal Ded.
+    The poems use everyday words to talk about yoga and what people can learn by looking within themselves.
+  teen: >-
+    Lal Ded's vakhs gave Shaiva ideas about yoga and self-knowledge a voice in spoken Kashmiri.
+    Scholars place the beginnings of the repertoire in the fourteenth century and compare later versions to see how recitation and copying shaped it.
+region: Kashmir Valley
+datings:
+  - method: textual-internal
+    range: { earliest: "1300 CE", latest: "1400 CE", precision: century, circa: true }
+    grade: C
+    label: Fourteenth-century beginnings in Grierson, Barnett and Odin
+    sources: [src.grierson-1920-lalla-vakyani, src.odin-2007-mystical-verses-of-lalla]
+    note: >-
+      The editors place Lal Ded and the beginnings of the Kashmiri repertoire in the fourteenth century.
+      Individual sayings have different transmission histories and cannot be assigned a single composition year.
+claims:
+  - text: >-
+      The vakhs express ideas about yoga and inward awareness in Kashmiri in the voice of a woman ascetic.
+    grade: B
+    sources:
+      - { id: src.odin-2007-mystical-verses-of-lalla, locator: Lalla and the Kashmīrī Śaiva Tradition }
+      - src.grierson-1920-lalla-vakyani
+  - text: >-
+      Grierson and Barnett's 1920 edition documents a recited version alongside readings from other witnesses.
+      Odin's concordance identifies parallels across several collections of the verse-sayings.
+    grade: A
+    sources:
+      - src.grierson-1920-lalla-vakyani
+      - { id: src.odin-2007-mystical-verses-of-lalla, locator: Concordance of Various Lalla Collections }
+  - text: >-
+      Dean Accardi identifies Muhammad Ali Raina's Tazkirat al-Arifin, dated 1587, as the earliest known written mention of Lal Ded herself.
+    grade: B
+    sources: [src.accardi-2017-embedded-mystics]
+relations:
+  - { kind: related-to, target: person.lalleshwari }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+tags: [kashmiri, vakhs, oral-transmission, shaiva-yoga]
+review: { status: draft, author: "codex-gpt-6" }

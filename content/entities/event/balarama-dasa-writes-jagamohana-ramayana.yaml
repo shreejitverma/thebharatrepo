@@ -1,0 +1,51 @@
+id: "event.balarama-dasa-writes-jagamohana-ramayana"
+type: "event"
+kind: "dharma"
+names:
+  en: "Balarama Dasa retells the Ramayana in Odia"
+  native: "ବଳରାମ ଦାସଙ୍କ ଜଗମୋହନ ରାମାୟଣ ରଚନା"
+  iast: "Baḷarāma Dāsaṅka Jagamohana Rāmāyaṇa racanā"
+  nativeLang: "or"
+summary: "Balarama Dasa composed the Jagamohana Ramayana in Odia around the turn of the sixteenth century. Its narrative frame and devotional language place the epic within the literary world of Jagannath."
+summaries:
+  kids: "Balarama Dasa told Rama’s story in Odia. In his poem, several storytellers help pass the story along."
+  teen: "The Jagamohana Ramayana preserves features of eastern Sanskrit Ramayana manuscripts and develops its own narrative frame. Joanna Williams gives about 1504 as the likely completion date."
+region: "Odisha"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1490 CE"
+      latest: "1510 CE"
+      best: "1504 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Joanna Williams’s estimated completion around 1504"
+    sources:
+      - "src.williams-1996-two-headed-deer"
+    note: "Williams gives 1504 tentatively, drawing on Odia literary scholarship."
+claims:
+  - text: "The Jagamohana Ramayana is also known as the Dandi Ramayana, a name referring to its meter."
+    grade: "B"
+    sources:
+      - id: "src.williams-1996-two-headed-deer"
+        locator: "Early Oriya Texts"
+  - text: "The Odia version gives its story to four narrators and treats Valmiki as the first narrator on earth."
+    grade: "B"
+    sources:
+      - "src.williams-1996-two-headed-deer"
+relations:
+  - kind: "related-to"
+    target: "text.valmiki-ramayana"
+  - kind: "related-to"
+    target: "tradition.jagannath-cult"
+  - kind: "related-to"
+    target: "polity.gajapati-dynasty"
+tags:
+  - "bhakti"
+  - "odia"
+  - "epic"
+  - "rama-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

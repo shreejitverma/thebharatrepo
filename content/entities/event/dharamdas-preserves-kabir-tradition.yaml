@@ -1,0 +1,61 @@
+id: "event.dharamdas-preserves-kabir-tradition"
+type: "event"
+kind: "dharma"
+names:
+  en: "Dharamdas’s followers consolidate a Kabir Panthi succession"
+  native: "धरमदासी कबीरपंथ की गुरु-परंपरा का गठन"
+  iast: "Dharamadāsī Kabīrapantha kī guru-paramparā kā gaṭhana"
+  nativeLang: "hi"
+summary: "The Dharamdasi branch of the Kabir Panth traced its succession to Dharamdas. Scholars disagree about when he lived and how early the succession emerged, while eighteenth-century witnesses show an established textual tradition."
+summaries:
+  kids: "Followers of Dharamdas passed on teachings they associated with Kabir. Scholars compare old books to work out when this branch took shape."
+  teen: "The Dharamdasi tradition links its teachers to Kabir through Dharamdas and his successors. A genealogy and manuscript evidence support different reconstructions of the lineage’s beginnings."
+region: "Central India"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1580 CE"
+      latest: "1680 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Imre Bangha’s early generational reconstruction"
+    sources:
+      - id: "src.burger-cattoni-2019-early-modern-india"
+        locator: "Shifts in Kabīr Contexts and Texts from Mughal to Modern Times"
+    note: "Bangha reads Raghavdas’s genealogy as evidence for a Dharamdas approximately contemporary to Dadu and subsequent generations of disciples."
+  - method: "textual-internal"
+    range:
+      earliest: "1700 CE"
+      latest: "1760 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Peter Friedlander’s eighteenth-century reconstruction"
+    sources:
+      - "src.friedlander-2015-kabir-panth"
+    note: "Friedlander places the merchant Dharamdas and the development of his following in the early eighteenth century."
+claims:
+  - text: "Raghavdas’s Bhaktamal records members of a succession associated with Dharamdas; a Jnansagar witness is dated to 1737."
+    grade: "B"
+    sources:
+      - id: "src.burger-cattoni-2019-early-modern-india"
+        locator: "Shifts in Kabīr Contexts and Texts from Mughal to Modern Times"
+  - text: "The branch’s sacred history presents Dharamdas as the recipient of revelations directly from Kabir."
+    grade: "D"
+    sources:
+      - "src.friedlander-2015-kabir-panth"
+relations:
+  - kind: "related-to"
+    target: "person.kabir"
+  - kind: "related-to"
+    target: "event.kabir-verses-copied-in-bijak"
+tags:
+  - "bhakti"
+  - "kabir-panth"
+  - "lineage"
+  - "central-india"
+debate: "Bangha’s comparison of generations points toward an earlier Dharamdasi lineage. Friedlander’s reconstruction puts its formative phase in the eighteenth century."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

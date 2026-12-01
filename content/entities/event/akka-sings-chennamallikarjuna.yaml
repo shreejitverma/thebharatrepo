@@ -1,0 +1,58 @@
+id: event.akka-sings-chennamallikarjuna
+type: event
+kind: dharma
+names:
+  en: Akka Mahadevi composes vachanas to Chennamallikarjuna
+  iast: Akkamahādēvi Cennamallikārjunanige vacanagaḷannu racisuvudu
+  native: ಅಕ್ಕಮಹಾದೇವಿ ಚೆನ್ನಮಲ್ಲಿಕಾರ್ಜುನನಿಗೆ ವಚನಗಳನ್ನು ರಚಿಸುವುದು
+  nativeLang: kn
+summary: The vachanas attributed to Akka Mahadevi address Shiva as Chennamallikarjuna. The
+  Kannada poems give bodily experience, longing and renunciation a central place in the
+  language of devotion.
+summaries:
+  kids: Akka Mahadevi wrote Kannada poems to Shiva, calling him Chennamallikarjuna. She
+    describes how much she longs to be close to him.
+  teen: In Akka’s vachanas, longing for Shiva gives language to the body and the decision to
+    leave ordinary attachments behind. The poems survive in a tradition transmitted after the
+    poet’s lifetime.
+region: Kannada-speaking Deccan
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1101 CE
+      latest: 1200 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Literary placement in the Sharana milieu
+    sources:
+      - src.ben-herut-2025-stories-shivas-saints
+      - src.ramanujan-1973-speaking-of-siva
+    note: The traditional attribution and early Kannada narratives connect the poems to the
+      twelfth-century Shaiva fellowship. The collected versions are later.
+claims:
+  - text: The poems attributed to Akka identify her deity through the recurring signature
+      Chennamallikarjuna.
+    grade: B
+    sources:
+      - src.ramanujan-1973-speaking-of-siva
+  - text: Harihara’s account of Mahadevi is among the earliest surviving narratives about her.
+    grade: B
+    sources:
+      - id: src.ben-herut-2025-stories-shivas-saints
+        locator: Revered Mahadevi, Who Left Her Husband for Shiva
+relations:
+  - kind: related-to
+    target: person.akka-mahadevi
+  - kind: related-to
+    target: text.vachana-sahitya
+  - kind: related-to
+    target: person.basava
+tags:
+  - bhakti
+  - kannada
+  - virashaiva
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

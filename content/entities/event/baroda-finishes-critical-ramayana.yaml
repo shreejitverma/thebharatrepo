@@ -1,0 +1,35 @@
+id: event.baroda-finishes-critical-ramayana
+type: event
+kind: science
+names:
+  en: Baroda completes the critical edition of the Valmiki Ramayana
+summary: The Oriental Institute at Baroda completed its seven-volume critical edition of the Valmiki Ramayana with the Uttarakanda in 1975. U. P. Shah edited the final volume.
+summaries:
+  kids: The Baroda team finished its Ramayana edition by publishing the epic's last book.
+  teen: The last volume completed an edition in which readers could compare the editors' chosen Sanskrit readings with variants from surviving manuscripts.
+region: Baroda (Vadodara)
+datings:
+  - method: documentary
+    range:
+      earliest: "1975"
+      latest: "1975"
+      precision: year
+      circa: false
+    grade: A
+    label: Final volume imprint
+    sources:
+      - src.shah-1975-uttarakanda
+claims:
+  - text: The seventh volume, edited by U. P. Shah, presents the Uttarakanda with a critical apparatus.
+    grade: A
+    sources:
+      - src.shah-1975-uttarakanda
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+tags:
+  - textual-transmission
+  - critical-edition
+review:
+  status: draft
+  author: codex-gpt-6

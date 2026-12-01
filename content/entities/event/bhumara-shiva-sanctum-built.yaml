@@ -1,0 +1,49 @@
+id: event.bhumara-shiva-sanctum-built
+type: event
+kind: dharma
+names:
+  en: Builders erect the Shiva temple at Bhumara
+  iast: Bhūmarā kā Śiva mandira-nirmāṇa
+  native: भूमरा का शिव मन्दिर-निर्माण
+  nativeLang: hi
+summary: Builders created a stone Shaiva sanctuary at Bhumara. Its doorway and surviving
+  single-faced linga preserve the relation between the temple’s carved setting and the image
+  worshipped within it.
+summaries:
+  kids: People built a stone temple for Shiva at Bhumara. Inside it stood a linga carved with a face.
+  teen: The Bhumara temple preserves evidence of a developed Gupta-period stone sanctuary. The date
+    is estimated from its sculpture and architecture.
+region: Bhumara, Madhya Pradesh
+datings:
+  - method: art-historical
+    range:
+      earliest: "475"
+      latest: "525"
+      precision: century
+      circa: true
+    grade: C
+    label: Late Gupta architectural and sculptural comparisons
+    sources:
+      - src.williams-1982-art-of-gupta-india
+      - src.banerji-1924-temple-siva-bhumara
+    note: Comparison with related central Indian temples places construction around the late fifth or
+      early sixth century.
+claims:
+  - text: The excavation publication documents the carved doorway and single-faced linga from the
+      shrine.
+    grade: A
+    sources:
+      - src.banerji-1924-temple-siva-bhumara
+relations: []
+image:
+  commons: "File:0122121 5th-century Bhumara Shiva Temple, Bharkuleshwar mandir, Bhumra Madhya Pradesh 005.jpg"
+  alt: Surviving stonework at the Shiva temple at Bhumara
+  credit: Ms Sarah Welch
+  license: CC0
+tags:
+  - shaivism
+  - architecture
+  - temple
+review:
+  status: draft
+  author: codex-gpt-6

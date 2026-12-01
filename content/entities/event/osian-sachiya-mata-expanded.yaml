@@ -1,0 +1,37 @@
+id: event.osian-sachiya-mata-expanded
+type: event
+kind: dharma
+names:
+  en: Builders expand the Sachiya Mata temple complex at Osian
+summary: The Sachiya Mata temple complex at Osian includes a building phase assigned to the twelfth century.
+  Earlier shrines survive within the compound.
+summaries:
+  kids: At Osian, people added to a temple compound that already held several shrines. Some of the older
+    buildings are still there.
+  teen: Krishna Deva places much of the main shrine around 1178 and identifies older subsidiary shrines.
+    The main temple has a large assembly hall and a passage for walking around the sanctum.
+region: Osian, Rajasthan
+datings:
+  - method: art-historical
+    range:
+      earliest: "1101"
+      latest: "1200"
+      best: "1178"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - { id: src.deva-1969-temples-of-north-india, locator: "pp. 31-32" }
+claims:
+  - text: Krishna Deva assigns the subsidiary shrines to an earlier phase and describes a later main
+      shrine with an ambulatory and an assembly hall.
+    grade: C
+    sources:
+      - { id: src.deva-1969-temples-of-north-india, locator: "pp. 31-32" }
+tags:
+  - osian
+  - sachiya-mata
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,47 @@
+id: "event.soyarabai-composes-mahar-abhangas"
+type: "event"
+kind: "dharma"
+names:
+  en: "Songs attributed to Soyarabai challenge ritual pollution"
+  native: "सोयराबाईंचे विटाळाविषयी अभंग"
+  iast: "Soyarābāīñce viṭāḷāviṣayī abhaṅga"
+  nativeLang: "mr"
+summary: "Marathi abhangas attributed to Soyarabai question ideas of bodily pollution and caste exclusion through devotion to Vitthal. Varkari memory places her with Chokhamela’s Mahar family in the fourteenth century."
+summaries:
+  kids: "Songs passed down under Soyarabai’s name ask why people treat some bodies as impure. They tell of her trust in Vitthal."
+  teen: "Soyarabai’s received songs speak from within a Mahar community stigmatized by caste rules. One song asks how a body all share can be the basis for singling out some people as polluting."
+region: "Maharashtra"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1300 CE"
+      latest: "1400 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Received medieval setting of the attributed verses"
+    sources:
+      - "src.daukes-2014-female-voices"
+    note: "The range reflects the association with Chokhamela’s generation. The surviving transmission leaves the authorship of individual verses open."
+claims:
+  - text: "A verse attributed to Soyarabai asks how the body can divide people into pure and impure when embodiment is shared."
+    grade: "B"
+    sources:
+      - "src.daukes-2014-female-voices"
+  - text: "Some verses use a signature identifying the speaker as the Mahari of Chokha."
+    grade: "B"
+    sources:
+      - "src.daukes-2014-female-voices"
+relations:
+  - kind: "related-to"
+    target: "person.chokhamela"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "marathi"
+  - "caste"
+  - "women-poets"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

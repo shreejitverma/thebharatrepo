@@ -1,0 +1,43 @@
+id: event.abbakka-chowta-resists-portuguese
+type: event
+kind: event
+names:
+  en: Abbakka Chowta resists the Portuguese expedition at Mangalore
+  iast: Maṅgaḷūrinalli Pōrcugīsara dāḷiyannu edurisida Abbakka Cauṭa
+  native: ಮಂಗಳೂರಿನಲ್ಲಿ ಪೋರ್ಚುಗೀಸರ ದಾಳಿಯನ್ನು ಎದುರಿಸಿದ ಅಬ್ಬಕ್ಕ ಚೌಟ
+  nativeLang: kn
+summary: >-
+  Abbakka Chowta, the queen of Ullal, resisted a Portuguese expedition against nearby Mangalore.
+  The Portuguese took the port in 1568 and began building the fort of São Sebastião.
+summaries:
+  kids: >-
+    Abbakka, the queen of Ullal, fought against a Portuguese force on the coast of what is now Karnataka.
+    The Portuguese captured nearby Mangalore and began building a fort.
+  teen: >-
+    The Portuguese viceroy organised an expedition to secure Mangalore and subdue the queen of Ullal.
+    Her resistance took place amid competition for control of the ports and maritime trade of South Kanara.
+region: South Kanara coast, Karnataka
+datings:
+  - method: scholarly-consensus
+    range: { earliest: '1568', latest: '1568', precision: year, circa: false }
+    grade: B
+    label: The Portuguese capture of Mangalore
+    sources:
+      - { id: src.silva-1957-christianity-in-canara, locator: 'p. 44' }
+      - src.vila-santa-2009-antao-de-noronha
+    note: Silva dates the fighting that led to the capture to January 1568. Vila-Santa dates the expedition's organisation to 1567.
+claims:
+  - text: Viceroy Antão de Noronha organised the expedition in 1567, aiming to establish a fort at Mangalore and punish the queen of Ullal.
+    grade: B
+    sources: [src.vila-santa-2009-antao-de-noronha]
+  - text: Silva, drawing on Francisco de Sousa's Jesuit chronicle, records the queen's defeat at Mangalore and the beginning of construction of São Sebastião fort.
+    grade: B
+    sources:
+      - { id: src.silva-1957-christianity-in-canara, locator: 'pp. 44-45' }
+      - src.vila-santa-2009-antao-de-noronha
+relations:
+  - kind: related-to
+    target: event.portuguese-conquest-of-goa
+    note: The expedition was organised by the Portuguese viceroy based in Goa.
+tags: [ullal, mangalore, portuguese-india, chowta]
+review: { status: draft, author: codex-gpt-6 }

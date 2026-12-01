@@ -1,0 +1,41 @@
+id: event.sane-guruji-fast-pandharpur-entry
+type: event
+kind: event
+names:
+  en: Sane Guruji fasts for Dalit entry to the Vitthal temple
+summary: Pandurang Sadashiv Sane, known as Sane Guruji, fasted in May 1947 as part of a campaign to open
+  Pandharpur's Vitthal shrine to Dalit worshippers. The campaign helped secure formal access later that
+  year.
+summaries:
+  kids: Sane Guruji stopped eating for ten days to demand that Dalit devotees be allowed inside the Vitthal
+    temple. The campaign helped open its doors.
+  teen: The fast brought wider attention to caste exclusion at Vitthal's shrine. Christian Lee Novetzke
+    distinguishes the official opening from the practical question of how access worked for worshippers.
+region: Pandharpur, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: "1947"
+      latest: "1947"
+      precision: year
+      circa: false
+    grade: B
+    sources:
+      - src.novetzke-2008-religion-public-memory
+    label: May 1947 fast
+claims:
+  - text: The campaign culminated in a ten-day fast calling for Dalit devotees to be admitted to the temple.
+    grade: B
+    sources:
+      - src.novetzke-2008-religion-public-memory
+relations:
+  - kind: related-to
+    target: tradition.pandharpur-wari
+tags:
+  - pandharpur
+  - vitthal
+  - temple-entry
+  - caste
+review:
+  status: draft
+  author: codex-gpt-6

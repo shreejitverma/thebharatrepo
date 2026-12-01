@@ -1,0 +1,36 @@
+id: event.ambaji-shakti-pitha-route-reorganized
+type: event
+kind: dharma
+names:
+  en: A Shakti Pitha pilgrimage circuit opens around Gabbar
+summary: A new route around Gabbar Hill brought representations of 51 Shakti Pithas into one pilgrimage
+  circuit at Ambaji. Gujarat Chief Minister Narendra Modi inaugurated it on 13 February 2014.
+summaries:
+  kids: A new walking route at Ambaji lets pilgrims visit shrines representing 51 places sacred to the Goddess.
+  teen: The Gabbar circuit brought replicas of geographically dispersed Goddess shrines together for a single
+    parikrama, or ritual circuit on foot.
+region: Ambaji, Gujarat
+datings:
+  - method: documentary
+    range:
+      earliest: "2014"
+      latest: "2014"
+      precision: day
+      circa: false
+    grade: B
+    label: 13 February 2014
+    sources:
+      - { id: src.grenner-2026-shakti-pithas, locator: "Chapter 5, Śakti-Pīṭhas Today" }
+claims:
+  - text: The circuit was built around Gabbar Hill to let visitors worship at representations of the 51 Shakti
+      Pithas.
+    grade: B
+    sources:
+      - { id: src.grenner-2026-shakti-pithas, locator: "Chapter 5, Śakti-Pīṭhas Today" }
+tags:
+  - ambaji
+  - shakti
+  - pilgrimage
+review:
+  status: draft
+  author: codex-gpt-6

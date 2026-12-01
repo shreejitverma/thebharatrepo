@@ -1,0 +1,32 @@
+id: "event.tiruttani-aparajita-dedication"
+type: "event"
+kind: "dharma"
+names:
+  en: "Nambi Appi builds a stone Shiva shrine at Tiruttani"
+summary: "A Tamil verse on the shrine at Tiruttani credits Nambi Appi with building the temple in dark granite. Another inscription naming him belongs to the reign of the late Pallava ruler Aparajita."
+summaries:
+  kids: "A stone inscription says Nambi Appi built this Shiva temple from dark granite. Another record at the temple helps show when he lived."
+  teen: "The building verse gives the patron and material. The next inscription names the same donor in Aparajita's reign, giving historians a way to place the shrine near the end of Pallava rule."
+region: "Tiruvallur, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "875 CE"
+      latest: "900 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Late Pallava reign of Aparajita"
+    sources: ["src.francis-2026-tiruttani-nambi-appi"]
+    note: "The edition connects Nambi Appi to a neighbouring record attributed to Aparajita."
+claims:
+  - text: "The Tamil building verse names Nambi Appi and describes his use of dark granite for the temple of Shiva at Tiruttani."
+    grade: "A"
+    sources: ["src.francis-2026-tiruttani-nambi-appi"]
+relations:
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+tags: ["shaivism","granite","tamil-epigraphy"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

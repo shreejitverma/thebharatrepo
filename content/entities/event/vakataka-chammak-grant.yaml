@@ -1,0 +1,48 @@
+id: event.vakataka-chammak-grant
+type: event
+kind: dharma
+names:
+  en: Pravarasena II grants Chammak to Brahmanas
+  iast: Pravarasena II kā Cammaka bhūmidāna
+  native: प्रवरसेन द्वितीय का चम्मक भूमिदान
+  nativeLang: hi
+summary: Pravarasena II assigned the village called Charmanka in the charter to a group of
+  Brahmanas. The Chammak plates set out privileges for the recipients and protections for the
+  grant.
+summaries:
+  kids: An engraved charter records how King Pravarasena gave a village to a group of Brahmanas and
+    set rules for the gift.
+  teen: The Chammak plates give the place of issue and a regnal date. Their clauses show how the
+    Vakataka court protected a substantial collective land grant.
+region: Vidarbha, Maharashtra
+datings:
+  - method: epigraphic
+    range:
+      earliest: "420"
+      latest: "460"
+      precision: century
+      circa: true
+    grade: C
+    label: Eighteenth regnal year of Pravarasena II
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 6, Chammak Plates of Pravarasena II
+    note: The regnal date is clear. Its calendar conversion depends on the reconstructed chronology of
+      Pravarasena’s reign.
+claims:
+  - text: The inscription was issued from Pravarapura and gives Charmanka in Bhojakata to a group
+      described as one thousand Brahmanas.
+    grade: A
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 6, Chammak Plates of Pravarasena II
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+tags:
+  - vakataka
+  - land-grant
+  - vidarbha
+review:
+  status: draft
+  author: codex-gpt-6

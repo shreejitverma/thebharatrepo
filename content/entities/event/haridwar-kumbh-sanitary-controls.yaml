@@ -1,0 +1,24 @@
+id: event.haridwar-kumbh-sanitary-controls
+type: event
+kind: event
+names:
+  en: "Colonial authorities impose sanitary controls at the Haridwar Kumbh"
+summary: "Colonial officials oversaw sanitation at the 1891 Haridwar Kumbh. An account in the Indian Medical Gazette describes controls on the fair and its arrangements for pilgrimage bathing."
+summaries:
+  kids: "At a crowded fair in Haridwar, officials made rules about cleanliness and where visitors could gather."
+  teen: "A contemporary medical editorial describes a programme of sanitary supervision at the 1891 Kumbh, including changes to the layout of parts of the fair."
+region: "Haridwar, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1891", latest: "1891", precision: year, circa: false }
+    grade: A
+    label: "Contemporary account of the 1891 fair"
+    sources: ["src.indian-medical-gazette-1891-hurdwar"]
+claims:
+  - text: "The Indian Medical Gazette identifies the sanitary commissioner for the North-Western Provinces as responsible for health arrangements at the 1891 fair."
+    grade: A
+    sources: ["src.indian-medical-gazette-1891-hurdwar"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","haridwar","public-health"]
+review: { status: draft, author: codex-gpt-6 }

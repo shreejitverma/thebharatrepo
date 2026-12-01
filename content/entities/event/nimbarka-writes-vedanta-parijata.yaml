@@ -1,0 +1,46 @@
+id: event.nimbarka-writes-vedanta-parijata
+type: event
+kind: dharma
+names:
+  en: "Nimbarka writes the Vedanta Parijata Saurabha"
+summary: >-
+  Nimbarka's Brahma Sutra commentary explains how selves and the world differ from Brahman while depending on it. Scholars disagree on the century in which he wrote it.
+summaries:
+  kids: >-
+    Nimbarka wrote that living things and the world are distinct and still depend on the same deepest reality. Scholars disagree about when he wrote his book.
+  teen: >-
+    The Vedanta Parijata Saurabha argues for natural difference and non-difference. Comparing its language and arguments with other commentaries gives different results for its date.
+datings:
+  - method: textual-internal
+    range: { earliest: "620", latest: "690", precision: century, circa: true }
+    grade: C
+    label: "Vijay Ramnarace's seventh-century chronology"
+    sources: [src.ramnarace-2015-vedantic-debut]
+    note: >-
+      Ramnarace proposes an early position for Nimbarka from comparisons across the commentarial tradition.
+  - method: textual-internal
+    range: { earliest: "1100", latest: "1200", precision: century, circa: true }
+    grade: C
+    label: "R. G. Bhandarkar's twelfth-century estimate"
+    sources: [src.uskokov-2018-nimbarka]
+    note: >-
+      Bhandarkar places Nimbarka after Ramanuja.
+  - method: textual-internal
+    range: { earliest: "1250", latest: "1400", precision: century, circa: true }
+    grade: C
+    label: "Aleksandar Uskokov's post-Madhva placement"
+    sources: [src.uskokov-2018-nimbarka]
+    note: >-
+      Uskokov argues for relative placement after Madhva. The range expresses a broad medieval horizon for this proposal.
+claims:
+  - text: >-
+      The commentary explains the relationship between Brahman, selves and the world in terms of both difference and non-difference.
+    grade: B
+    sources: [src.uskokov-2018-nimbarka, src.ramnarace-2015-vedantic-debut]
+relations:
+  - { kind: related-to, target: person.nimbarka }
+  - { kind: commented-on, target: text.brahma-sutras }
+debate: >-
+  The disputed sequence of Brahma Sutra commentaries underlies the disagreement. Ramnarace argues for a seventh-century placement, Bhandarkar for the twelfth century, and Uskokov for a date after Madhva.
+tags: [vedanta,bhedabheda,contested-date]
+review: { status: draft, author: codex-gpt-6 }

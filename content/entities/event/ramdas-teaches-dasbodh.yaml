@@ -1,0 +1,41 @@
+id: "event.ramdas-teaches-dasbodh"
+type: "event"
+kind: "dharma"
+names:
+  en: "Samarth Ramdas develops the Dasbodh discourses"
+  native: "समर्थ रामदासांची दासबोध रचना"
+  iast: "Samartha Rāmadāsāñcī Dāsabodha racanā"
+  nativeLang: "mr"
+summary: "In the later seventeenth century, Samarth Ramdas developed the Marathi discourses collected as Dasbodh. Religious instruction sits alongside counsel on how to read, write and exercise judgment."
+summaries:
+  kids: "Ramdas taught about devotion and everyday life in Marathi. His book offers advice on practical things such as reading and copying carefully."
+  teen: "Dasbodh stages instruction as a dialogue between teacher and disciple. Its treatment of writing and checking manuscripts places literacy inside a wider program of ethical and spiritual conduct."
+region: "Maharashtra"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1650 CE"
+      latest: "1682 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Later career of Samarth Ramdas"
+    sources:
+      - "src.nadkarni-1921-short-history-marathi-literature"
+      - "src.deshpande-2016-writerly-self"
+    note: "The sources place the discourse series in Ramdas’s mature seventeenth-century career."
+claims:
+  - text: "The Dasbodh gives detailed advice on how to write legibly, read attentively and check a copy against its exemplar."
+    grade: "B"
+    sources:
+      - "src.deshpande-2016-writerly-self"
+relations:
+  - kind: "related-to"
+    target: "person.samarth-ramdas"
+tags:
+  - "bhakti"
+  - "marathi"
+  - "rama-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

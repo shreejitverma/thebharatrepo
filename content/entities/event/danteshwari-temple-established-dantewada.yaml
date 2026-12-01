@@ -1,0 +1,47 @@
+id: event.danteshwari-temple-established-dantewada
+type: event
+kind: dharma
+names:
+  en: Kakatiya-linked patrons establish the Danteshwari temple
+summary: An Archaeological Survey of India survey places the original Danteshwari temple in the early
+  fourteenth century and offers two Kakatiya-linked attributions. Later rulers left records of patronage at
+  the shrine.
+summaries:
+  kids: A temple was built for Danteshwari at Dantewada several centuries ago. Archaeologists have suggested
+    two possible royal builders.
+  teen: The survey attributes the early shrine to either Prataparudra or Annamadeva. A later inscription
+    records Dikpaladeva's visit in 1703.
+region: Dantewada, Chhattisgarh
+datings:
+  - method: art-historical
+    range:
+      earliest: "1300"
+      latest: "1350"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.asi-1987-88-indian-archaeology
+    label: Early fourteenth-century shrine
+claims:
+  - text: The survey attributes the original temple to Prataparudra or Annamadeva.
+    grade: C
+    sources:
+      - src.asi-1987-88-indian-archaeology
+  - text: Inscribed slabs in the hall record a visit by ruler Dikpaladeva in 1703.
+    grade: A
+    sources:
+      - src.asi-1987-88-indian-archaeology
+relations:
+  - kind: related-to
+    target: polity.kakatiya-dynasty
+  - kind: related-to
+    target: event.purushottam-dev-founds-bastar-dasara
+tags:
+  - dantewada
+  - danteshwari
+  - bastar
+  - shakti
+review:
+  status: draft
+  author: codex-gpt-6

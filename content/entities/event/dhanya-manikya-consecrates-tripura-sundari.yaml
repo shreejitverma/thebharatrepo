@@ -1,0 +1,47 @@
+id: event.dhanya-manikya-consecrates-tripura-sundari
+type: event
+kind: dharma
+names:
+  en: Dhanya Manikya establishes the Tripura Sundari temple
+summary: A foundation inscription of Dhanya Manikya dates the Tripura Sundari temple to 1501. The royal
+  foundation established a major place of Goddess worship at the Manikya capital.
+summaries:
+  kids: A king called Dhanya Manikya founded a temple to the Goddess. A stone inscription helps historians
+    date it.
+  teen: The temple inscription gives Śaka 1423, conventionally cited as 1501 CE. The royal chronicle also
+    associates Dhanya Manikya with the installation of the deity.
+region: Udaipur, Tripura
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1501"
+      latest: "1501"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.gomati-tripura-sundari-temple
+    label: Dhanya Manikya's foundation inscription
+claims:
+  - text: The establishment of the shrine is recorded in Dhanya Manikya's temple inscription, which gives Śaka
+      1423.
+    grade: A
+    sources:
+      - src.gomati-tripura-sundari-temple
+  - text: The Manikya chronicle associates Dhanya Manikya with the installation of Tripura Sundari.
+    grade: B
+    sources:
+      - src.sinha-1896-rajmala-tripurar-itihas
+      - src.gomati-tripura-sundari-temple
+relations:
+  - kind: related-to
+    target: polity.manikya-dynasty
+  - kind: related-to
+    target: text.rajmala
+tags:
+  - tripura
+  - shakti
+  - manikya
+review:
+  status: draft
+  author: codex-gpt-6

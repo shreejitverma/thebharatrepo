@@ -1,0 +1,43 @@
+id: event.suraj-mal-takes-bharatpur-throne
+type: event
+kind: event
+names:
+  en: Suraj Mal succeeds Badan Singh at Bharatpur
+summary: Suraj Mal succeeded Badan Singh as ruler of Bharatpur in the mid-1750s. He had already
+  exercised substantial authority during Badan Singh's lifetime.
+summaries:
+  kids: Suraj Mal helped govern before he became Bharatpur's ruler. He took over formally after Badan
+    Singh died.
+  teen: Distinguishing effective control from formal succession helps explain how the Bharatpur state
+    consolidated. Suraj Mal was already an experienced political and military leader when he took
+    the title.
+region: Bharatpur, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1755"
+      latest: "1756"
+      precision: year
+      circa: true
+    grade: C
+    label: Formal transition after Badan Singh's rule
+    sources:
+      - src.sarkar-1984-history-of-jaipur
+      - src.gordon-1993-marathas-1600-1818
+    note: Historical accounts date the formal transition to the mid-1750s.
+claims:
+  - text: Suraj Mal exercised authority in Bharatpur before succeeding Badan Singh formally.
+    grade: B
+    sources:
+      - src.sarkar-1984-history-of-jaipur
+      - src.gordon-1993-marathas-1600-1818
+relations:
+  - kind: related-to
+    target: event.gokula-revolt-in-mathura
+tags:
+  - bharatpur
+  - jat
+  - succession
+review:
+  status: draft
+  author: codex-gpt-6

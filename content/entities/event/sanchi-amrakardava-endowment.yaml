@@ -1,0 +1,55 @@
+id: event.sanchi-amrakardava-endowment
+type: event
+kind: dharma
+names:
+  en: Amrakardava endows the Buddhist community at Sanchi
+  iast: Sāñcī meṃ Āmrakārdava kā Bauddha dāna
+  native: साँची में आम्रकार्दव का बौद्ध दान
+  nativeLang: hi
+summary: Amrakardava, a man in Chandragupta II’s service, endowed the Buddhist community at
+  Sanchi. His gift supported meals for monks and a lamp.
+summaries:
+  kids: A man who served the Gupta king gave money and property to support monks and keep a lamp
+    burning at Sanchi.
+  teen: An inscription on the Great Stupa’s railing records Amrakardava’s gift as well as his
+    service to Chandragupta II. It is a dated record of private Buddhist patronage.
+region: Sanchi, Madhya Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "412"
+      latest: "413"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 93
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Sanchi Stone Inscription of Chandragupta II
+    note: The inscription dates the gift to the fourth day of Bhadrapada in Gupta year 93.
+claims:
+  - text: The gift includes twenty-five dinaras and property called Ishvaravasaka. The record
+      allocates support to monks’ meals and a lamp.
+    grade: A
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Sanchi Stone Inscription of Chandragupta II
+relations:
+  - kind: related-to
+    target: person.chandragupta-ii
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: located-at
+    target: site.sanchi-stupa
+tags:
+  - sanchi
+  - buddhism
+  - endowment
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Sanchi, inscription of Chandragupta II.jpg
+  alt: The Gupta inscription recording Amrakardava’s endowment at Sanchi
+  credit: Zippymarmalade
+  license: CC BY-SA 3.0

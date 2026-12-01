@@ -1,0 +1,45 @@
+id: event.bappa-rawal-eklingji-foundation
+type: event
+kind: dharma
+names:
+  en: Mewar tradition traces Eklingji worship to Bappa Rawal
+summary: Mewar tradition connects Bappa Rawal, a remembered ancestor of the ruling line, with the worship of
+  Shiva as Eklingji. The account explains the dynasty's bond with the deity in sacred terms.
+summaries:
+  kids: A story from Mewar tells how Bappa Rawal came to worship Shiva as Eklingji. Later rulers remembered
+    him as an ancestor.
+  teen: The Ekalinga Mahatmya connects Bappa Rawal to Eklingji worship. Inscriptions attest to a Shaiva centre
+    in the tenth century, and the traditional story places Bappa earlier.
+region: Eklingji, Rajasthan
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "701"
+      latest: "800"
+      precision: century
+      circa: true
+    grade: D
+    sources:
+      - src.kapur-2002-state-formation-rajasthan
+    label: Mewar dynastic tradition
+claims:
+  - text: The Ekalinga Mahatmya, associated with the reign of Rana Raimal, is a late medieval witness to the
+      dynastic tradition linking Bappa to the deity.
+    grade: B
+    sources:
+      - src.kapur-2002-state-formation-rajasthan
+      - src.teuscher-2005-changing-eklingji
+  - text: The inscription of Naravahana attests to the Shaiva cult at Eklingji in the tenth century.
+    grade: A
+    sources:
+      - src.teuscher-2005-changing-eklingji
+relations:
+  - kind: related-to
+    target: polity.mewar
+tags:
+  - eklingji
+  - mewar
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

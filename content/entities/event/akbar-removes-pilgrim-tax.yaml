@@ -1,0 +1,47 @@
+id: event.akbar-removes-pilgrim-tax
+type: event
+kind: event
+names:
+  en: Akbar abolishes the tax on Hindu pilgrims
+summary: Akbar remitted taxes on pilgrims in 1563. Abu'l Fazl's court history ties the order to the
+  emperor's encounter with the levy at Mathura.
+summaries:
+  kids: People travelling to sacred places had to pay a tax. Akbar ordered officials to stop charging it.
+  teen: The Akbarnama portrays the decision as a response to a levy at Mathura and presents the
+    remission as applying across the empire.
+region: Mughal Empire
+datings:
+  - method: documentary
+    range:
+      earliest: "1563"
+      latest: "1563"
+      precision: year
+      circa: false
+    grade: A
+    label: Akbarnama account of the remission
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+      - src.richards-1993-mughal-empire
+claims:
+  - text: Abu'l Fazl reports that Akbar encountered the levy near Mathura and issued a wider order
+      remitting pilgrim taxes.
+    grade: A
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+  - text: The remission of the pilgrimage levy preceded the court's recorded remission of jizya.
+    grade: B
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+      - src.richards-1993-mughal-empire
+relations:
+  - kind: issued-by
+    target: person.akbar
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - akbar
+  - taxation
+  - pilgrimage
+review:
+  status: draft
+  author: codex-gpt-6

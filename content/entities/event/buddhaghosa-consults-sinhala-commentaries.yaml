@@ -1,0 +1,58 @@
+id: event.buddhaghosa-consults-sinhala-commentaries
+type: event
+kind: dharma
+names:
+  en: Buddhaghosa reworks Sinhala commentary for the Digha Nikaya
+  iast: Buddhaghoṣa kī Sumaṅgalavilāsinī-racanā
+  native: बुद्धघोष की सुमङ्गलविलासिनी-रचना
+  nativeLang: hi
+summary: Buddhaghosa drew on Sinhala monastic commentary in his Sumangalavilasini, a Pali
+  exposition of the Digha Nikaya. Its prologue explains how he intended to adapt that material.
+summaries:
+  kids: Buddhaghosa used explanations written in Sinhala to help people who read Pali understand
+    a collection of Buddhist teachings.
+  teen: In the prologue to his commentary on the Long Discourses, Buddhaghosa explains how he
+    would present Sinhala material in the language of the Pali canon.
+region: Anuradhapura, Sri Lanka
+datings:
+  - method: textual-internal
+    range:
+      earliest: "400 CE"
+      latest: "500 CE"
+      precision: century
+      circa: true
+    grade: C
+    label: Fifth-century Pali commentary
+    sources:
+      - src.heim-2013-forerunner-all-things
+      - src.hinuber-1996-handbook-of-pali-literature
+    note: The composition is placed within Buddhaghosa’s fifth-century commentarial work at the
+      Mahavihara in Sri Lanka.
+claims:
+  - text: The prologue explains that the author will render the Sinhala commentary in the language
+      of the canon and omit repeated explanations.
+    grade: A
+    sources:
+      - id: src.buddhaghosa-1886-sumangalavilasini
+        locator: "Part I, prologue"
+  - text: The Mahavamsa tells how Buddhaghosa obtained permission to consult the Sinhala commentaries
+      at the Mahavihara.
+    grade: D
+    sources:
+      - id: src.geiger-1912-mahavamsa
+        locator: Chapter XXXVII
+relations:
+  - kind: related-to
+    target: person.buddhaghosa
+  - kind: related-to
+    target: text.pali-canon
+    note: The Digha Nikaya is a collection within the Pali Canon.
+  - kind: related-to
+    target: text.mahavamsa
+tags:
+  - theravada
+  - pali
+  - commentary
+review:
+  status: draft
+  author: codex-gpt-6

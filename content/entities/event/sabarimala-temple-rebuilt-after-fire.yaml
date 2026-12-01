@@ -1,0 +1,23 @@
+id: event.sabarimala-temple-rebuilt-after-fire
+type: event
+kind: dharma
+names:
+  en: "Sabarimala restores its shrine after the 1950 fire"
+summary: "The Ayyappa shrine at Sabarimala was rebuilt after a destructive fire in 1950."
+summaries:
+  kids: "A fire badly damaged the Ayyappa shrine. The shrine was rebuilt so worship could resume."
+  teen: "Kerala Tourism records rebuilding after the 1950 fire and identifies the mid-twentieth century as a period of growth in the pilgrimage."
+region: "Sabarimala, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1950", latest: "1951", precision: year, circa: true }
+    grade: B
+    label: "Restoration following the 1950 fire"
+    sources: ["src.kerala-tourism-sabarimala-history"]
+    note: "The state tourism history dates the fire to 1950 and records rebuilding after it."
+claims:
+  - text: "Kerala Tourism reports that the temple was rebuilt following an arson attack in 1950."
+    grade: B
+    sources: ["src.kerala-tourism-sabarimala-history"]
+tags: ["pilgrimage","sabarimala","ayyappa","reconstruction"]
+review: { status: draft, author: codex-gpt-6 }

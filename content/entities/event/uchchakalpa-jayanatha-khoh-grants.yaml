@@ -1,0 +1,62 @@
+id: event.uchchakalpa-jayanatha-khoh-grants
+type: event
+kind: dharma
+names:
+  en: Sharvanatha grants a village to support shrines at Khoh
+  iast: Śarvanātha kā Khoha mandira-dāna
+  native: शर्वनाथ का खोह मन्दिर-दान
+  nativeLang: hi
+summary: The Uchchakalpa ruler Sharvanatha assigned village revenue for offerings and repairs at
+  shrines of Bhagavat and Aditya. The Khoh charter gives year 193. Scholars have proposed
+  different eras for that date.
+summaries:
+  kids: A ruler used the income from a village to help keep temples repaired and provide offerings
+    and lamps.
+  teen: The Khoh charter records what the grant was meant to fund, including worship and
+    maintenance. Its year is clear, but the charter gives no name for the era.
+region: Khoh, Madhya Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "512"
+      latest: "513"
+      precision: year
+      circa: true
+    grade: C
+    label: Gupta-era interpretation of year 193
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Khoh plate of Maharaja Sharvanatha, year 193
+      - src.mirashi-1955-kalachuri-chedi-inscriptions
+    note: Synchronism with the Parivrajaka ruler Hastin supports reading Uchchakalpa years in the
+      Gupta era, whose name is absent from this charter.
+  - method: epigraphic
+    range:
+      earliest: "441"
+      latest: "443"
+      precision: year
+      circa: true
+    grade: C
+    label: Earlier Kalachuri-era interpretation
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Khoh plate of Maharaja Sharvanatha, year 193
+      - src.mirashi-1955-kalachuri-chedi-inscriptions
+    note: Kielhorn and Fleet entertained the Kalachuri reckoning for the Uchchakalpa series. Applying
+      it to year 193 gives a mid-fifth-century date.
+claims:
+  - text: The year 193 charter provides for repairs, ritual offerings, incense, garlands and lamps.
+    grade: A
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Khoh plate of Maharaja Sharvanatha, year 193
+relations:
+  - kind: related-to
+    target: event.khoh-samkshobha-vaishnava-grant
+tags:
+  - uchchakalpa
+  - land-grant
+  - temple
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,40 @@
+id: event.bishnupur-jor-bangla-erected
+type: event
+kind: dharma
+names:
+  en: Raghunath Singh commissions the Jor Bangla temple
+summary: In 1655, Malla ruler Raghunath Singh commissioned the Jor Bangla temple, also called Keshta Rai.
+  Its builders joined two curved-roof forms derived from Bengali huts.
+summaries:
+  kids: Builders joined two shapes like Bengali cottages to make a temple with curved roofs. Fired-clay
+    pictures decorate its walls.
+  teen: The Jor Bangla temple adapted the double-hut form into a permanent brick shrine. One unit shelters the
+    entrance and the other houses the sanctum.
+region: Bishnupur, West Bengal
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1655"
+      latest: "1655"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.asi-1998-bishnupur-temples
+      - src.bankura-bishnupur-monuments
+claims:
+  - text: The temple's two joined curved-roof units are the porch and the shrine.
+    grade: B
+    sources:
+      - src.asi-1998-bishnupur-temples
+      - src.bankura-bishnupur-monuments
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - bishnupur
+  - malla
+  - terracotta
+review:
+  status: draft
+  author: codex-gpt-6

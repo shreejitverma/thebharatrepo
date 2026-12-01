@@ -1,0 +1,35 @@
+id: "event.gwalior-sas-bahu-vishnu-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mahipala's court records the completion of the larger Sas Bahu temple"
+summary: "A Sanskrit eulogy from the larger Sas Bahu temple at Gwalior records that Mahipala completed the Vishnu shrine begun by Padmapala. It also lists provisions for offerings, lamps and temple performers."
+summaries:
+  kids: "One ruler began the Vishnu temple and another finished it. A long stone inscription at Gwalior Fort remembers both men."
+  teen: "The inscription names the deity Padmanatha and connects the building to Padmapala and Mahipala. The eulogy has a Vikrama era date and describes a temple already receiving royal support."
+region: "Gwalior, Madhya Pradesh"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "1093 CE"
+      latest: "1094 CE"
+      precision: "year"
+      circa: true
+    grade: "A"
+    label: "Vikrama year 1150"
+    sources: ["src.kielhorn-1886-sasbahu-mahipala","src.willis-1997-inscriptions-of-gopaksetra"]
+    note: "The date belongs to the eulogy commemorating the completed shrine. Vikrama year 1150 overlaps 1093 and 1094 CE."
+claims:
+  - text: "The text states that Padmapala died during the work and that Mahipala fulfilled his vow to complete the shrine of Padmanatha."
+    grade: "A"
+    sources: ["src.kielhorn-1886-sasbahu-mahipala"]
+  - text: "The inscription records donations to provide food offerings and lights for Padmanatha, and arrangements to maintain performers at the shrine."
+    grade: "A"
+    sources: ["src.kielhorn-1886-sasbahu-mahipala"]
+relations:
+  - kind: "related-to"
+    target: "concept.vikram-samvat"
+tags: ["vaishnavism","kachchhapaghata","inscriptions"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

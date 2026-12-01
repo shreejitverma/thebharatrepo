@@ -1,0 +1,34 @@
+id: event.hit-harivamsha-establishes-radhavallabh
+type: event
+kind: dharma
+names:
+  en: "Radha Vallabha tradition credits Hit Harivamsha with installing its image"
+summary: >-
+  Radha Vallabha tradition credits Hit Harivamsha with installing the image of Radhavallabh at Seva Kunj in Vrindavan. Worship of the image became the focus of a lineage that gives Radha a central place in its hymns.
+summaries:
+  kids: >-
+    A tradition from Vrindavan tells how Hit Harivamsha set up an image called Radhavallabh for worship. His followers made Radha especially important in their songs.
+  teen: >-
+    The Radha Vallabha lineage takes its name from the image associated with Hit Harivamsha. Entwistle distinguishes this early worship from the later construction of a major temple at the site.
+region: "Vrindavan, Uttar Pradesh"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1525", latest: "1560", precision: century, circa: true }
+    grade: D
+    label: "Radha Vallabha lineage chronology"
+    sources: [{ id: src.entwistle-1987-braj, locator: "Hit Harivansh" }]
+    note: >-
+      The lineage account summarized by Alan Entwistle gives 1534 for the installation at Seva Kunj.
+claims:
+  - text: >-
+      Entwistle names Uttamdas's Hit Charitra and Jayakrishna's Hit Kul Sakha among the lineage sources for the story of Hit Harivamsha.
+    grade: B
+    sources: [{ id: src.entwistle-1987-braj, locator: "Hit Harivansh" }]
+  - text: >-
+      His lyric tradition emphasizes Radha and Krishna's pastimes in the groves of Vrindavan.
+    grade: B
+    sources: [{ id: src.entwistle-1987-braj, locator: "Hit Harivansh" }]
+relations:
+  - { kind: related-to, target: event.goswamis-settle-braj }
+tags: [radha-vallabha,braj,temple-worship]
+review: { status: draft, author: codex-gpt-6 }

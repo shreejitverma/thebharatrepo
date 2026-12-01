@@ -1,0 +1,53 @@
+id: event.kumaragupta-issues-peacock-type
+type: event
+kind: event
+names:
+  en: Kumaragupta I issues the Karttikeya gold coin type
+  iast: Kumāragupta I kī Kārttikeya svarṇamudrā
+  native: कुमारगुप्त प्रथम की कार्त्तिकेय स्वर्णमुद्रा
+  nativeLang: hi
+summary: Kumaragupta I issued gold coins showing the king feeding a peacock on one side and
+  Karttikeya riding the bird on the other. The issue is dated within his reign.
+summaries:
+  kids: A gold coin shows Kumaragupta feeding a peacock. Turn it over and Karttikeya is riding the
+    bird.
+  teen: The type associates royal imagery with Karttikeya, who was also known as Kumara. Its exact
+    minting year is uncertain.
+region: Gupta Empire
+datings:
+  - method: numismatic
+    range:
+      earliest: "415"
+      latest: "455"
+      precision: century
+      circa: true
+    grade: C
+    label: Kumaragupta I’s gold series
+    sources:
+      - id: src.altekar-1957-coinage-gupta-empire
+        locator: Kārtikeya Type
+      - id: src.allan-1914-gupta-coins
+        locator: § 101, Peacock Type
+    note: Altekar suggests that the type was introduced late in the reign. The full reign provides a
+      safer bound.
+claims:
+  - text: Surviving gold coins depict the king feeding a peacock and Karttikeya riding one, with the
+      legend Mahendrakumara on the reverse.
+    grade: A
+    sources:
+      - id: src.allan-1914-gupta-coins
+        locator: § 101, Peacock Type
+      - id: src.altekar-1957-coinage-gupta-empire
+        locator: Kārtikeya Type
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: artifact.gupta-gold-dinars
+tags:
+  - coinage
+  - karttikeya
+  - gupta
+review:
+  status: draft
+  author: codex-gpt-6

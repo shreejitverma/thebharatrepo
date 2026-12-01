@@ -1,0 +1,51 @@
+id: event.devi-ratanpur-temple-rebuilt
+type: event
+kind: dharma
+names:
+  en: Kalachuri patrons establish the Mahamaya temple at Ratanpur
+summary: Kalachuri patronage established a shrine to Mahamaya at Ratanpur. The district account and the
+  state archaeology inventory give different dates for the original construction.
+summaries:
+  kids: The Kalachuri rulers had a shrine to Mahamaya at Ratanpur. Historians and local records give different
+    dates for when it was built.
+  teen: The state archaeology inventory puts the earlier temple in the twelfth or thirteenth century and dates
+    the fortified courtyard to Maratha times. The district account credits the original foundation to the
+    eleventh-century ruler Ratnadeva I.
+region: Ratanpur, Chhattisgarh
+datings:
+  - method: art-historical
+    range:
+      earliest: "1101"
+      latest: "1300"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.chhattisgarh-protected-monuments
+    label: State archaeology inventory
+  - method: documentary
+    range:
+      earliest: "1001"
+      latest: "1100"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.bilaspur-ratanpur
+    label: Bilaspur district attribution to Ratnadeva I
+claims:
+  - text: The state inventory identifies Mahamaya as the patron deity of the Ratanpur Kalachuris and assigns the
+      fortified courtyard to the Maratha period.
+    grade: C
+    sources:
+      - src.chhattisgarh-protected-monuments
+debate: The state archaeology inventory places the original shrine in the twelfth or thirteenth century. The
+  Bilaspur district account attributes it to Ratnadeva I in the eleventh century.
+tags:
+  - ratanpur
+  - mahamaya
+  - kalachuri
+  - shakti
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,48 @@
+id: event.ranjit-singh-gilds-vishvanath
+type: event
+kind: dharma
+names:
+  en: Ranjit Singh sponsors gilding at Kashi Vishvanath
+summary: Maharaja Ranjit Singh of Lahore sponsored the gilding of the Vishvanath temple's roof
+  elements in the nineteenth century. Accounts date the gift and the visible gilding to the 1830s.
+summaries:
+  kids: A Sikh ruler gave gold to cover parts of the roof of an important Shiva temple in Banaras.
+  teen: The gilding added a conspicuous feature to a temple built under Ahilyabai Holkar. Sources
+    describe the donation and the architectural work at different points in the 1830s.
+region: Banaras, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1835"
+      latest: "1839"
+      precision: year
+      circa: true
+    grade: C
+    label: Donation and installation in the 1830s
+    sources:
+      - src.desai-2017-banaras-reconstructed
+      - src.singh-2025-kashi-vishvanatha
+    note: The precise year depends on whether the gift or the applied gilding is dated.
+claims:
+  - text: The gold covering on the temple's upper elements is associated with the patronage of Ranjit
+      Singh, ruler of the Sikh kingdom based in Lahore.
+    grade: B
+    sources:
+      - src.desai-2017-banaras-reconstructed
+      - src.singh-2025-kashi-vishvanatha
+relations:
+  - kind: related-to
+    target: person.ranjit-singh
+  - kind: related-to
+    target: polity.sikh-empire
+  - kind: related-to
+    target: polity.kashi
+  - kind: related-to
+    target: event.ahilyabai-builds-vishvanath
+tags:
+  - banaras
+  - vishvanath
+  - sikh-patronage
+review:
+  status: draft
+  author: codex-gpt-6

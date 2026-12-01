@@ -1,0 +1,50 @@
+id: event.govindadeva-image-moves-to-amber
+type: event
+kind: dharma
+names:
+  en: Govindadeva's image reaches Amber territory after leaving Braj
+summary: After leaving its temple in Braj, Govindadeva's image reached the vicinity of Amber by the
+  early eighteenth century. Records of patronage document stages in the move and later show the
+  deity at Jainivas, the future palace centre of Jaipur.
+summaries:
+  kids: People caring for an image of Krishna moved it from Braj to the area around Amber. Rulers gave
+    support for its worship along the way.
+  teen: Monika Horstmann compares grant records with accounts of the image's route. A 1714 grant for
+    the deity's residence helps establish when the image had reached the Amber area.
+region: Braj and Amber, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1713"
+      latest: "1715"
+      precision: year
+      circa: true
+    grade: C
+    label: Govindadeva at Kanak Bagh near Amber
+    sources:
+      - id: src.horstmann-1999-in-favour-of-govindadevaji
+        locator: introduction, pp. 19-21
+    note: The dated grant and local accounts place the deity near Amber in the mid-1710s.
+claims:
+  - text: A 1714 order provided for servants and maintenance at the deity's habitation near Amber.
+    grade: A
+    sources:
+      - id: src.horstmann-1999-in-favour-of-govindadevaji
+        locator: introduction, pp. 19-21
+  - text: By 1716 grant records place Govindadeva at Jainivas, later the site of Jaipur's palace centre.
+    grade: A
+    sources:
+      - id: src.horstmann-1999-in-favour-of-govindadevaji
+        locator: introduction, pp. 19-21
+relations:
+  - kind: related-to
+    target: person.sawai-jai-singh-ii
+  - kind: related-to
+    target: event.man-singh-builds-govindadeva
+tags:
+  - govindadeva
+  - amber
+  - jaipur
+review:
+  status: draft
+  author: codex-gpt-6

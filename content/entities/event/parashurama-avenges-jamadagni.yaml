@@ -1,0 +1,64 @@
+id: event.parashurama-avenges-jamadagni
+type: event
+kind: dharma
+names:
+  en: "Parashurama avenges the killing of Jamadagni"
+  iast: "Paraśurāmasya Jamadagnivadhapratikāra"
+  native: "परशुरामस्य जमदग्निवधप्रतिकार"
+summary: >-
+  In the Mahabharata, the sons of Kartavirya Arjuna kill the sage Jamadagni. His son Parashurama
+  retaliates, and the account expands the family feud into repeated campaigns against the ruling
+  warrior class.
+summaries:
+  kids: >-
+    In the Mahabharata, Parashurama returns to find that his father has been killed. He goes after
+    the men who did it, and the feud spreads beyond the two families.
+  teen: >-
+    The forest book of the Mahabharata links Jamadagni's killing to Parashurama's feud with
+    Kartavirya Arjuna's family. The story turns a reprisal into a conflict over the power of
+    warriors and Brahmins.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "975102 BCE", latest: "795102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta and Dvapara junction in the Mahabharata"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "1.2" }
+      - src.gonzalezreimann-2021-ramayana-and-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+    note: >-
+      The opening epic summary places the campaigns at a Treta-Dvapara junction. The bounds
+      illustrate this placement in the current cycle using both twilight intervals. The summary
+      leaves the cycle unnumbered.
+  - method: traditional-puranic
+    range: { earliest: "41043102 BCE", latest: "39747102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Nineteenth Treta in the Prabhasa Khanda"
+    sources:
+      - { id: src.tagare-2003-skanda-purana-part-19, locator: "Prabhasa Kshetra Mahatmya 19" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The received Skanda Purana places Jamadagni's son and his defeat of the warrior class in the
+      nineteenth Treta of Vaivasvata's age. The range uses the full yuga.
+claims:
+  - text: >-
+      In an early extended telling in the Mahabharata's forest book, Kartavirya's sons kill
+      Jamadagni while his son is away, prompting Parashurama's reprisal.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Jamadagnya episode" }
+      - { id: src.balkaran-2023-visions-revisions, locator: "Chapter 2, Adam Bowles" }
+  - text: >-
+      González-Reimann notes that the Mahabharata's opening summary locates Parashurama's campaigns
+      at a yuga junction, while the Narayaniya places him in Treta.
+    grade: B
+    sources:
+      - src.gonzalezreimann-2021-ramayana-and-yugas
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "1.2 and 12.326.77-78" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: text.skanda-purana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+tags: [itihasa, parashurama, jamadagni]
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,48 @@
+id: "event.charandas-organizes-devotional-order"
+type: "event"
+kind: "dharma"
+names:
+  en: "Charandas builds a devotional teaching community in Delhi"
+  native: "चरणदास दिल्ली में भक्ति समुदाय बनाते हैं"
+  iast: "Caraṇadāsa Dillī meṃ bhakti samudāya banāte haiṃ"
+  nativeLang: "hi"
+summary: "Charandas gathered disciples around a devotional teaching community in eighteenth-century Delhi. Sahajo Bai and Daya Bai became known for verse written in the lineage."
+summaries:
+  kids: "Charandas taught a group of followers in Delhi. Two women in his community, Sahajo Bai and Daya Bai, passed on their teachings through poetry."
+  teen: "Charandas’s Delhi community drew on Sant devotional and yogic teaching. The work of Sahajo Bai and Daya Bai shows women taking visible roles in transmitting the lineage."
+region: "Delhi"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1730 CE"
+      latest: "1780 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Formation during Charandas’s teaching career"
+    sources:
+      - id: "src.burger-cattoni-2019-early-modern-india"
+        locator: "Daniel Gold’s chapter on Charandas"
+    note: "Gold situates the Delhi community in Charandas’s eighteenth-century career, with no single securely dated founding act."
+claims:
+  - text: "Daniel Gold describes Charandas as an eighteenth-century Sant teacher based in Delhi and examines his community in the context of changing Sant traditions."
+    grade: "B"
+    sources:
+      - id: "src.burger-cattoni-2019-early-modern-india"
+        locator: "Daniel Gold’s chapter on Charandas"
+  - text: "Sahajo Bai’s verses preserve her devotion to Charandas and her role in transmitting his teaching."
+    grade: "B"
+    sources:
+      - "src.burger-cattoni-2019-early-modern-india"
+      - "src.sahajo-2001-sahaj-prakash"
+relations:
+  - kind: "related-to"
+    target: "event.sahajo-bai-completes-sahaj-prakash"
+tags:
+  - "bhakti"
+  - "delhi"
+  - "sant"
+  - "charandasi"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

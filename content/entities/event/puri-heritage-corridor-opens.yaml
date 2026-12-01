@@ -1,0 +1,25 @@
+id: event.puri-heritage-corridor-opens
+type: event
+kind: dharma
+names:
+  en: "The Jagannath temple heritage corridor opens"
+summary: "The Shree Mandira Parikrama Project opened around Puri's Jagannath temple on 17 January 2024. The project created a corridor beyond the outer temple wall and added facilities intended for pilgrims."
+summaries:
+  kids: "Puri opened a new space around the Jagannath temple where visitors can walk around the shrine."
+  teen: "The heritage corridor reorganised pedestrian space around the Meghanada Pacheri, the temple's outer wall. The implementing agency records the inauguration on 17 January."
+region: "Puri, Odisha"
+datings:
+  - method: documentary
+    range: { earliest: "2024", latest: "2024", precision: day, circa: false }
+    grade: A
+    label: "17 January 2024 inauguration"
+    sources: ["src.obcc-2024-shree-mandira-parikrama"]
+claims:
+  - text: "The implementing agency describes a 75-metre-wide zone measured from the outer edge of the Meghanada Pacheri."
+    grade: A
+    sources: ["src.obcc-2024-shree-mandira-parikrama"]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: ["pilgrimage","puri","pilgrim-infrastructure"]
+review: { status: draft, author: codex-gpt-6 }

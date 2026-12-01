@@ -1,0 +1,65 @@
+id: event.dvaraka-established
+type: event
+kind: site
+names:
+  en: "Krishna establishes Dvaraka for the Yadavas"
+  iast: "Dvārakāniveśana"
+  native: "द्वारकानिवेशन"
+summary: >-
+  In the Harivamsha, Krishna leaves Mathura and establishes Dvaraka as a refuge for the Vrishnis,
+  a Yadava clan. The tale shifts the clan's centre of power to a coastal city.
+summaries:
+  kids: >-
+    In the Harivamsha, Krishna makes a new home for his people at Dvaraka. They move there after
+    facing danger at Mathura.
+  teen: >-
+    The Harivamsha places the move to the coast in the aftermath of attacks on Mathura. The
+    Bhagavata Purana develops the foundation story in its own account of a stronghold in the sea.
+region: "Dvaraka on the western coast in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 85-86 and 89" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Harivamsha's early Kali setting at Mucukunda's awakening"
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "85.59" }
+      - { id: src.balkaran-2023-visions-revisions, locator: "Chapter 17, Christopher R. Austin" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      In the Harivamsha's account of Krishna's relocation, he tells Mucukunda that Kali has
+      arrived. The range is a broad marker for the opening of Kali in the conventional epoch
+      reckoning.
+claims:
+  - text: >-
+      The Harivamsha records Krishna departing from Mathura, settling Dvaraka and offering
+      reassurance to the Vrishnis.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 85-86 and 89" }
+  - text: >-
+      Christopher R. Austin notes that the Harivamsha has Krishna tell Mucukunda that Kali has
+      already arrived, although another passage puts the end of Dvapara at the night raid after
+      the great war.
+    grade: C
+    sources:
+      - { id: src.balkaran-2023-visions-revisions, locator: "Chapter 17, Christopher R. Austin" }
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: event.kamsa-slain }
+tags: ["krishna", "harivamsha", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,54 @@
+id: event.paramartha-arrives-china-texts
+type: event
+kind: science
+names:
+  en: Paramartha arrives in China with Buddhist texts
+  iast: Paramārtha kā Bauddha granthoṃ ke sātha Cīna āgamana
+  native: परमार्थ का बौद्ध ग्रन्थों के साथ चीन आगमन
+  nativeLang: hi
+summary: The Buddhist scholar Paramartha arrived at Nanhai by way of Funan with a collection of
+  texts. He went on to translate works associated with Yogachara under the Liang and their
+  successors.
+summaries:
+  kids: A Buddhist monk named Paramartha arrived in southern China carrying books. He later helped
+    readers there study them in Chinese.
+  teen: Chinese biographical sources distinguish Paramartha’s arrival at Nanhai in 546 from his
+    appearance at the Liang court in 548. His later translations included works associated with
+    Vasubandhu.
+region: Nanhai (Guangzhou), China
+datings:
+  - method: foreign-synchronism
+    range:
+      earliest: "546"
+      latest: "546"
+      precision: day
+      circa: true
+    grade: B
+    label: Liang chronology reconstructed by Diana Paul
+    sources:
+      - src.paul-1982-life-times-paramartha
+    note: Paul dates the arrival at Nanhai to September 25, 546, from the Chinese biographical records.
+claims:
+  - text: Chinese accounts place Paramartha’s journey through Funan and connect the transfer of texts
+      with a Liang mission seeking Buddhist texts and teachers.
+    grade: B
+    sources:
+      - src.paul-1982-life-times-paramartha
+  - text: Paramartha’s surviving Chinese translations include Vasubandhu’s commentary on the
+      Mahayanasamgraha.
+    grade: A
+    sources:
+      - src.paul-1982-life-times-paramartha
+relations:
+  - kind: related-to
+    target: person.vasubandhu
+  - kind: related-to
+    target: text.abhidharmakosha
+tags:
+  - buddhism
+  - translation
+  - yogachara
+  - china
+review:
+  status: draft
+  author: codex-gpt-6

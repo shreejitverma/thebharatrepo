@@ -1,0 +1,34 @@
+id: event.new-catalogus-catalogorum-launch
+type: event
+kind: science
+names:
+  en: The University of Madras publishes the first volume of the New Catalogus Catalogorum
+summary: The University of Madras issued the first numbered volume of the New Catalogus Catalogorum in 1949. The register helps readers trace Sanskrit works and authors across manuscript collections.
+summaries:
+  kids: A university made a reference book that helped people find out where handwritten copies of Sanskrit works were listed.
+  teen: The first volume covered entries beginning with the Sanskrit letter a. It extended earlier efforts to collate references from many manuscript catalogues in a single alphabetical register.
+region: Madras (Chennai)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1949"
+      latest: "1949"
+      precision: year
+      circa: false
+    grade: B
+    label: First numbered volume documented in the project history
+    sources:
+      - src.srinivas-2019-untapped-wealth
+claims:
+  - text: A provisional fascicle preceded the numbered series in 1937. The 1949 first volume was edited by C. Kunhan Raja with assistance from V. Raghavan.
+    grade: B
+    sources:
+      - src.srinivas-2019-untapped-wealth
+relations: []
+tags:
+  - textual-transmission
+  - catalogues
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

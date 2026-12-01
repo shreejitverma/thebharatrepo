@@ -1,0 +1,37 @@
+id: event.harirayji-writes-on-seva
+type: event
+kind: dharma
+names:
+  en: "Harirayji writes instructional letters on seva"
+summary: >-
+  Harirayji writes to his brother Gopeshvarji about seva, the practice of serving Krishna. The letters, collected as the Shikshapatra, address worries that can interrupt worship in daily life.
+summaries:
+  kids: >-
+    Harirayji wrote letters about serving Krishna. He explained how people could keep up their devotion when they were worried or busy.
+  teen: >-
+    Harirayji uses the letter form to address difficulties that can interrupt seva, or devotional service. The Sanskrit verses were transmitted with a commentary in Braj Bhasha.
+datings:
+  - method: textual-internal
+    range: { earliest: "1600", latest: "1720", precision: century, circa: true }
+    grade: C
+    label: "Approximate composition horizon of Harirayji's letters"
+    sources: [src.langerfeld-2013-hariray-teaching-letters]
+    note: >-
+      Langerfeld favors a late seventeenth-century date. The letters give few chronological clues, and estimates of Harirayji's lifetime extend into the early eighteenth century.
+claims:
+  - text: >-
+      Harirayji wrote the letters in Sanskrit verse. Gopeshvarji, their recipient, wrote the commentary in Braj Bhasha.
+    grade: B
+    sources:
+      - { id: src.bryant-2007-krishna-sourcebook, locator: "Paul Arney, The Bade Shikshapatra" }
+      - src.langerfeld-2013-hariray-teaching-letters
+  - text: >-
+      Langerfeld analyzes how the Sanskrit letters and Gopeshvarji's Braj Bhasha commentary treat anxiety and its effects on devotional practice.
+    grade: B
+    sources: [src.langerfeld-2013-hariray-teaching-letters]
+relations:
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: event.vallabha-formulates-brahmasambandha }
+  - { kind: related-to, target: event.vitthalnath-organizes-eight-poets }
+tags: [pushti-marg,seva,devotional-letters]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,25 @@
+id: event.pandharpur-hoysala-temple-grant
+type: event
+kind: dharma
+names:
+  en: "A Hoysala inscription records a gift to Vitthal at Pandharpur"
+summary: "An inscription in the Vitthal temple at Pandharpur records patronage by the Hoysala ruler Vira Someshvara in 1237. The record documents royal support for worship there in the thirteenth century."
+summaries:
+  kids: "A stone inscription at Pandharpur says a Hoysala king gave a gift to Vitthal."
+  teen: "The inscription of Vira Someshvara is dated to 1237. It provides a record of Hoysala patronage at the Vitthal temple."
+region: "Pandharpur, Maharashtra"
+datings:
+  - method: epigraphic
+    range: { earliest: "1237", latest: "1237", precision: year, circa: false }
+    grade: A
+    label: "Inscription of Vira Someshvara"
+    sources: ["src.dhere-2011-rise-of-a-folk-god"]
+claims:
+  - text: "Dhere discusses the 1237 inscription of Vira Someshvara, which survives on a beam in the temple's sixteen-pillared hall."
+    grade: A
+    sources: ["src.dhere-2011-rise-of-a-folk-god"]
+relations:
+  - { kind: related-to, target: polity.hoysala-dynasty }
+  - { kind: related-to, target: tradition.pandharpur-wari }
+tags: ["pilgrimage","pandharpur","vitthal","inscription"]
+review: { status: draft, author: codex-gpt-6 }

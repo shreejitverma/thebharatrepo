@@ -1,0 +1,32 @@
+id: event.lokacharya-writes-srivachanabhushana
+type: event
+kind: dharma
+names:
+  en: "Pillai Lokacharya writes the Srivachanabhushana"
+summary: >-
+  Pillai Lokacharya's Srivachanabhushana treats divine grace, dependence on God and the role of the teacher. The work became influential in the Sri Vaishnava tradition later called Tenkalai.
+summaries:
+  kids: >-
+    Pillai Lokacharya wrote about what it means to rely on God's kindness. He also explained why a spiritual teacher matters.
+  teen: >-
+    The Srivachanabhushana examines the relationship between divine grace and human effort in surrender. Its reception, including Manavala Mamuni's commentary, helped shape later Tenkalai teaching.
+region: "Tamil country"
+datings:
+  - method: textual-internal
+    range: { earliest: "1250", latest: "1325", precision: century, circa: true }
+    grade: C
+    label: "Late medieval Sri Vaishnava textual sequence"
+    sources: [src.raman-2007-self-surrender]
+    note: >-
+      The estimate follows the author's place among late thirteenth- and early fourteenth-century Sri Vaishnava teachers.
+claims:
+  - text: >-
+      The Srivachanabhushana treats surrender and dependence within a sequence of short statements in Manipravala.
+    grade: B
+    sources: [src.raman-2007-self-surrender]
+  - text: >-
+      Manavala Mamuni wrote a commentary on the Srivachanabhushana.
+    grade: B
+    sources: [src.raman-2007-self-surrender]
+tags: [sri-vaishnava,tenkalai,grace]
+review: { status: draft, author: codex-gpt-6 }

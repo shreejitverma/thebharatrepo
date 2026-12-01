@@ -1,0 +1,42 @@
+id: event.omkareshwar-mamleshwar-restored
+type: event
+kind: dharma
+names:
+  en: Maratha-period patrons repair the Mamleshwar complex
+summary: Several shrines at the Mamleshwar complex on the south bank of the Narmada underwent renewal in the
+  Maratha period. Jürgen Neuß associates the work with Peshwa patronage near the end of the eighteenth
+  century.
+summaries:
+  kids: Builders repaired several shrines by the Narmada River. Some parts of the temples are older than the
+    repairs.
+  teen: Jürgen Neuß distinguishes the late eighteenth-century repairs at Mamleshwar, or Amareshvara, from the
+    probable seventeenth-century rebuilding of the main island temple.
+region: Omkareshwar-Mandhata, Madhya Pradesh
+datings:
+  - method: art-historical
+    range:
+      earliest: "1775"
+      latest: "1810"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.neuss-2017-mandhatridurga
+    label: Maratha-period work in the Amareshvara complex
+claims:
+  - text: The survey groups work at the Amareshvara complex with repairs assigned to the late eighteenth century
+      and attributes the major reconstruction of the island Omkareshvara temple to an earlier phase.
+    grade: C
+    sources:
+      - src.neuss-2017-mandhatridurga
+relations:
+  - kind: related-to
+    target: polity.maratha-empire
+tags:
+  - omkareshwar
+  - mamleshwar
+  - narmada
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

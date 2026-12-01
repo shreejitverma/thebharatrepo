@@ -1,0 +1,47 @@
+id: event.marthanda-varma-dedicates-kingdom
+type: event
+kind: dharma
+names:
+  en: Marthanda Varma dedicates Travancore to Padmanabha
+summary: In 1750 Marthanda Varma dedicated Travancore to Padmanabha in a ceremony at the royal temple.
+  The dedication expressed the ruler's authority as service to the deity.
+summaries:
+  kids: Marthanda Varma held a ceremony at the temple of Padmanabha. He dedicated his kingdom to the deity
+    and ruled in his service.
+  teen: A deed preserved in translation records the dedication. The ruler gave his rights to Padmanabha in
+    a formal act that linked kingship with service to the temple's deity.
+region: Thiruvananthapuram, Kerala
+datings:
+  - method: documentary
+    range:
+      earliest: 1750 CE
+      latest: 1750 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Dedication deed of Kollam year 925
+    sources:
+      - src.sci-2020-padmanabhaswamy-judgment
+      - src.lannoy-1997-kulasekhara-perumals-travancore
+claims:
+  - text: The deed records the transfer to Padmanabha of lands, functions, rights and dignities within the
+      stated bounds of Travancore.
+    grade: A
+    sources:
+      - id: src.sci-2020-padmanabhaswamy-judgment
+        locator: Paragraph 7
+  - text: The title Padmanabha Dasa identifies the ruler as a servant of Padmanabha.
+    grade: B
+    sources:
+      - src.lannoy-1997-kulasekhara-perumals-travancore
+relations:
+  - kind: related-to
+    target: person.marthanda-varma
+  - kind: related-to
+    target: polity.kingdom-of-travancore
+tags:
+  - travancore
+  - thrippadidanam
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,27 @@
+id: event.kerala-adopts-onam-as-state-festival
+type: event
+kind: art
+names:
+  en: "Kerala declares Onam its state festival"
+summary: "In 1961, the Kerala government under Pattom Thanu Pillai declared Onam the state’s festival. The decision gave official backing to public celebrations of an existing festival."
+summaries:
+  kids: "Kerala chose Onam as its state festival in 1961. The government went on to support celebrations that people could attend together."
+  teen: "The 1961 decision brought state sponsorship to Onam alongside existing temple and household practices. Kerala Tourism credits the cabinet led by Pattom Thanu Pillai."
+region: "Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1961", latest: "1961", precision: year, circa: false }
+    grade: B
+    label: "Kerala Tourism’s account of the cabinet decision"
+    sources: ["src.kerala-tourism-onam-celebrations"]
+claims:
+  - text: "Kerala Tourism dates the declaration to 1961 and identifies Pattom Thanu Pillai as chief minister at the time."
+    grade: B
+    sources: ["src.kerala-tourism-onam-celebrations"]
+  - text: "Kerala Tourism describes the government’s subsequent organisation of public Onam celebrations."
+    grade: B
+    sources: ["src.kerala-tourism-onam-celebrations"]
+relations:
+  - { kind: related-to, target: event.tiruvalla-plates-endow-onam }
+  - { kind: related-to, target: event.thrikkakara-onam-offerings-recorded }
+review: { status: draft, author: "codex-gpt-6" }

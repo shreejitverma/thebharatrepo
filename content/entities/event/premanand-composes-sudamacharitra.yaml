@@ -1,0 +1,46 @@
+id: "event.premanand-composes-sudamacharitra"
+type: "event"
+kind: "dharma"
+names:
+  en: "Premanand composes the Gujarati Sudamacharitra"
+  native: "પ્રેમાનંદ સુદામાચરિત્ર રચે છે"
+  iast: "Premānanda Sudāmācaritra race che"
+  nativeLang: "gu"
+summary: "Premanand retold the story of Krishna and his impoverished friend Sudama in a late seventeenth-century Gujarati narrative poem. The work belongs to the akhyan genre of verse storytelling."
+summaries:
+  kids: "Premanand wrote a Gujarati poem about Krishna welcoming his old friend Sudama, who had very little money."
+  teen: "The Sudamacharitra develops an episode from the Bhagavata into a Gujarati narrative for performance. It gives dramatic form to the meeting of Krishna and his childhood friend."
+region: "Gujarat"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1670 CE"
+      latest: "1690 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late seventeenth-century Gujarati composition"
+    sources:
+      - "src.premanand-1898-sudama-charitra"
+      - "src.jhaveri-1914-milestones-gujarati"
+    note: "Jhaveri places the poem among Premanand’s narrative works. The exact composition year is treated as approximate."
+claims:
+  - text: "The poem centers on Sudama’s visit to Krishna and the welcome he receives."
+    grade: "B"
+    sources:
+      - "src.premanand-1898-sudama-charitra"
+  - text: "Jhaveri discusses the Sudamacharitra as one of Premanand’s narrative poems and notes its contemplative emphasis."
+    grade: "B"
+    sources:
+      - "src.jhaveri-1914-milestones-gujarati"
+relations:
+  - kind: "related-to"
+    target: "text.bhagavata-purana"
+tags:
+  - "bhakti"
+  - "gujarati"
+  - "akhyan"
+  - "krishna-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

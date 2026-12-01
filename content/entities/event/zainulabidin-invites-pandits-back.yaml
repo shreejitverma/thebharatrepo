@@ -1,0 +1,49 @@
+id: event.zainulabidin-invites-pandits-back
+type: event
+kind: dharma
+names:
+  en: Zain-ul-Abidin restores protections for Kashmiri Brahmanas
+summary: Jonaraja, writing at Zain-ul-Abidin's court, presents the sultan as reversing restrictions
+  on Kashmiri Brahmanas. His chronicle connects the change of rule with the return of people who had
+  left Kashmir.
+summaries:
+  kids: A chronicler says this sultan made it easier for Brahman families who had left Kashmir to come
+    home and practise their religion.
+  teen: The Sanskrit court chronicle describes a reversal of earlier policies and praises the sultan
+    as a protector. The author's position at court matters when assessing the scope of his account.
+region: Kashmir Valley
+datings:
+  - method: textual-internal
+    range:
+      earliest: "1420"
+      latest: "1459"
+      precision: decade
+      circa: true
+    grade: C
+    label: Restoration under Zain-ul-Abidin in Jonaraja's account
+    sources:
+      - src.slaje-2014-kingship-in-kasmir
+    note: The measures belong to the principal reign, during the period covered by Jonaraja's narrative.
+claims:
+  - text: Jonaraja credits Zain-ul-Abidin with reversing measures against Brahmanas and making it
+      possible for people who had left to return.
+    grade: B
+    sources:
+      - src.slaje-2014-kingship-in-kasmir
+relations:
+  - kind: related-to
+    target: person.zain-ul-abidin
+  - kind: related-to
+    target: tradition.kashmir-shaivism
+  - kind: related-to
+    target: text.rajatarangini
+    note: Jonaraja recounts these measures in his continuation of Kalhana's chronicle.
+  - kind: related-to
+    target: event.sikandar-kashmir-temple-attacks
+tags:
+  - kashmir
+  - brahmanas
+  - patronage
+review:
+  status: draft
+  author: codex-gpt-6

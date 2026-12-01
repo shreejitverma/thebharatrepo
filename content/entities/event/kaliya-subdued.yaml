@@ -1,0 +1,44 @@
+id: event.kaliya-subdued
+type: event
+kind: dharma
+names:
+  en: "Krishna subdues Kaliya in the Yamuna"
+  iast: "Kāliyadamana"
+  native: "कालियदमन"
+summary: >-
+  In the Harivamsha, Krishna subdues the serpent Kaliya and orders him to leave a dangerous pool
+  in the Yamuna. The episode joins a feat of strength to the protection of the cowherd community.
+summaries:
+  kids: >-
+    In the Harivamsha, a great serpent makes a pool unsafe. Krishna overpowers the serpent and
+    tells it to leave the river.
+  teen: >-
+    The Harivamsha places the encounter in a dangerous stretch of the Yamuna. Krishna subdues the
+    serpent and sends him away, allowing the community to use the water again.
+region: "Yamuna at Vraja in traditional geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 55-56" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Harivamsha gives an early extended account of Krishna confronting Kaliya, standing on
+      his heads and requiring him to leave the pool.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 55-56" }
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+tags: ["krishna", "harivamsha", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

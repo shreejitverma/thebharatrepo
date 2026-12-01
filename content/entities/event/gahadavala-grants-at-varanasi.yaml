@@ -1,0 +1,36 @@
+id: "event.gahadavala-grants-at-varanasi"
+type: "event"
+kind: "event"
+names:
+  en: "Gahadavala queen Nayanakelidevi grants a village to a Brahmana"
+summary: "In 1119 CE Queen Nayanakelidevi granted the village of Daravali to the Brahmana priest Jagusharman with King Govindachandra's consent. The copper plate was found at Kamauli near Varanasi."
+summaries:
+  kids: "A queen gave a village to a priest on the day of an eclipse. A message on a copper plate records her gift."
+  teen: "The Kamauli plate records the queen's grant with Govindachandra's consent. Its calendar details and reference to a solar eclipse allow the date to be identified."
+region: "Varanasi, Uttar Pradesh"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "1119 CE"
+      latest: "1119 CE"
+      precision: "day"
+      circa: false
+    grade: "A"
+    label: "Kamauli plate of Vikrama year 1176"
+    sources:
+      - id: "src.hultzsch-1897-epigraphia-indica-vol-4"
+        locator: "p. 108, grant F"
+    note: "Kielhorn converts the charter's eclipse date to 11 May 1119 CE."
+claims:
+  - text: "The charter records Queen Nayanakelidevi's gift of Daravali to the royal priest Jagusharman after bathing in the Ganga on the occasion of a solar eclipse."
+    grade: "A"
+    sources:
+      - id: "src.hultzsch-1897-epigraphia-indica-vol-4"
+        locator: "p. 108, grant F"
+relations:
+  - kind: "related-to"
+    target: "polity.gahadavala-dynasty"
+tags: ["copper-plates","land-grants","queenship"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

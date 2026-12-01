@@ -1,0 +1,45 @@
+id: "event.bhima-bhoi-sings-mahima"
+type: "event"
+kind: "dharma"
+names:
+  en: "Bhima Bhoi composes the Stuti Chintamani"
+  native: "ଭୀମ ଭୋଇଙ୍କ ସ୍ତୁତି ଚିନ୍ତାମଣି ରଚନା"
+  iast: "Bhīma Bhoiṅka Stuti Cintāmaṇi racanā"
+  nativeLang: "or"
+summary: "Bhima Bhoi composed the Odia devotional verses of the Stuti Chintamani in the late nineteenth century. His praise of the formless absolute gives a prominent place to compassion for suffering beings."
+summaries:
+  kids: "Bhima Bhoi wrote songs for people who worshipped the divine without giving it a shape. In his songs he asks for relief from suffering."
+  teen: "Bhima Bhoi’s Stuti Chintamani gives Mahima Dharma a poetic language of prayer and compassion. His verses were sung and recited in the communities to which he taught."
+region: "Western Odisha"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1870 CE"
+      latest: "1895 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Bhima Bhoi’s late nineteenth-century teaching career"
+    sources:
+      - "src.banerjee-dube-2003-reading-time"
+      - "src.mahanand-2022-bhima-bhoi"
+    note: "Banerjee-Dube situates his public teaching and verse circulation in the 1870s through the mid-1890s."
+claims:
+  - text: "The Stuti Chintamani presents the poet’s devotional concern with the suffering of living beings."
+    grade: "B"
+    sources:
+      - "src.bhoi-2010-verses-from-the-void"
+      - "src.mahanand-2022-bhima-bhoi"
+  - text: "Bhima Bhoi’s verses were sung or recited at religious gatherings linked to the spread of Mahima Dharma."
+    grade: "B"
+    sources:
+      - "src.banerjee-dube-2003-reading-time"
+relations: []
+tags:
+  - "bhakti"
+  - "odia"
+  - "mahima-dharma"
+  - "nirguna"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

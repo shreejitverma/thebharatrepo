@@ -1,0 +1,46 @@
+id: event.paes-witnesses-vijayanagara-mahanavami
+type: event
+kind: art
+names:
+  en: Domingo Paes witnesses Mahanavami at Vijayanagara
+summary: Domingo Paes describes a nine-day Mahanavami celebration at Krishnadevaraya's court. His
+  eyewitness account records court ritual, performances and the public display of military resources.
+summaries:
+  kids: A visitor from Portugal watched a festival that lasted nine days. He wrote about the ceremonies and
+    the people and animals he saw.
+  teen: Paes recorded dates for two successive festivals. Robert Sewell compared them with the Indian lunar
+    calendar and placed the Mahanavami Paes saw in 1520.
+region: Hampi, Karnataka
+datings:
+  - method: foreign-synchronism
+    range:
+      earliest: 1520 CE
+      latest: 1520 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Sewell's calendar correlation
+    sources:
+      - id: src.sewell-1900-forgotten-empire
+        locator: Date of the Battle
+    note: Sewell matched the September and October festival dates given by Paes to the lunar calendar for
+      1520.
+claims:
+  - text: Paes describes dancers, wrestlers and richly equipped elephants at the court festivities.
+    grade: A
+    sources:
+      - id: src.sewell-1900-forgotten-empire
+        locator: Chronicle of Domingo Paes
+relations:
+  - kind: located-at
+    target: site.hampi
+  - kind: related-to
+    target: person.krishnadevaraya
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - mahanavami
+  - court-festival
+review:
+  status: draft
+  author: codex-gpt-6

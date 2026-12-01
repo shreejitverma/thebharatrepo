@@ -1,0 +1,54 @@
+id: event.annamacharya-at-tirumala
+type: event
+kind: dharma
+names:
+  en: Annamacharya begins composing for Venkateshvara at Tirumala
+  iast: Annamācāryuḍu Tirumala Vēṅkaṭēśvaruniki saṅkīrtanalu raciṃcaḍaṃ āraṃbhiṃcaḍaṃ
+  native: అన్నమాచార్యుడు తిరుమల వేంకటేశ్వరునికి సంకీర్తనలు రచించడం ఆరంభించడం
+  nativeLang: te
+summary: Annamacharya begins a body of Telugu devotional song addressed to the deity of
+  Tirumala. The Tallapaka family’s later archive preserves songs of service, longing and
+  conversation with Venkateshvara.
+summaries:
+  kids: Annamacharya wrote Telugu songs to Venkateshvara, the god worshipped at Tirumala. His
+    family helped save many of the songs.
+  teen: Annamacharya’s songs give the deity of Tirumala an intimate place in everyday speech and
+    feeling. His grandson’s biography recounts the beginnings of that devotion in the language
+    of a saint’s life.
+region: Tirumala, Andhra Pradesh
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1420 CE
+      latest: 1500 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Fifteenth-century Tirumala literary setting
+    sources:
+      - src.annamayya-2005-god-on-the-hill
+    note: Narayana Rao and Shulman place Annamacharya’s writing at Tirumala in the fifteenth
+      century. The precise point when he began composing is uncertain.
+claims:
+  - text: Annamacharya’s Telugu songs invoke Venkateshvara, the deity of Tirumala.
+    grade: B
+    sources:
+      - src.annamayya-2005-god-on-the-hill
+  - text: His grandson Chinna Tirumalacharya’s biography preserves a family account of the poet’s
+      relationship with the shrine.
+    grade: B
+    sources:
+      - src.annamayya-2005-god-on-the-hill
+relations:
+  - kind: related-to
+    target: polity.vijayanagara-empire
+  - kind: related-to
+    target: tradition.carnatic-music
+tags:
+  - bhakti
+  - telugu
+  - tirumala
+  - devotional-song
+review:
+  status: draft
+  author: codex-gpt-6

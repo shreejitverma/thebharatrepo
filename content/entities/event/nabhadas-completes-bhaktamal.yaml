@@ -1,0 +1,52 @@
+id: "event.nabhadas-completes-bhaktamal"
+type: "event"
+kind: "dharma"
+names:
+  en: "Nabhadas assembles the Bhaktamal"
+  native: "नाभादास भक्तमाल रचते हैं"
+  iast: "Nābhādāsa Bhaktamāla racate haiṃ"
+  nativeLang: "hi"
+summary: "Nabhadas assembled the Bhaktamal around the turn of the seventeenth century. Its short Braj verses remember devotees drawn from multiple communities and periods."
+summaries:
+  kids: "Nabhadas wrote short verses about people known for their devotion. The title calls them a garland of devotees."
+  teen: "The Bhaktamal gathers names and brief portraits of devotees into a single work. Its compact verses became a framework for later writers to develop full stories of saints."
+region: "North India"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1590 CE"
+      latest: "1625 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Estimated compilation around 1600"
+    sources:
+      - "src.hawley-2015-storm-of-songs"
+      - "src.hare-2007-contested-community"
+    note: "The date is approximate and follows the place of the work in early north Indian devotional literature."
+claims:
+  - text: "The author calls himself Narayandas in the text. The later commentator Priyadas identifies him as Nabhadas."
+    grade: "B"
+    sources:
+      - "src.hare-2007-contested-community"
+  - text: "The collection places devotees with different lineages and social backgrounds within a shared devotional past."
+    grade: "B"
+    sources:
+      - "src.hawley-2015-storm-of-songs"
+relations:
+  - kind: "related-to"
+    target: "person.mirabai"
+  - kind: "related-to"
+    target: "person.kabir"
+  - kind: "related-to"
+    target: "person.ravidas"
+  - kind: "related-to"
+    target: "person.namdev"
+tags:
+  - "bhakti"
+  - "braj"
+  - "hagiography"
+  - "sant"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

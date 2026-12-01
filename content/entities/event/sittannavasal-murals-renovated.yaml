@@ -1,0 +1,35 @@
+id: "event.sittannavasal-murals-renovated"
+type: "event"
+kind: "dharma"
+names:
+  en: "Ilan Gautaman renovates the Jain cave at Sittannavasal"
+summary: "An inscription credits the Madurai teacher Ilan Gautaman with repairs and a new entrance hall at the Jain cave shrine under Pandya rule. The cave preserves paintings of a lotus pool, associated by some scholars with the renovation."
+summaries:
+  kids: "Ilan Gautaman had a cave temple repaired and added a hall in front. A painting inside shows a pool full of lotus flowers."
+  teen: "A Tamil inscription records repairs and construction at the Jain cave during the reign of Srimara Srivallabha. The relationship of the surviving paint layer to that campaign comes from art-historical interpretation."
+region: "Pudukkottai, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "815 CE"
+      latest: "862 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Reign of Srimara Srivallabha"
+    sources: ["src.ramanatha-ayyar-sittannavasal-inscription"]
+    note: "The inscription names the ruler for whom the teacher carried out the work."
+claims:
+  - text: "The inscription credits Ilan Gautaman of Madurai with repairing the inner hall and building a hall in front."
+    grade: "A"
+    sources: ["src.ramanatha-ayyar-sittannavasal-inscription"]
+  - text: "A repainting of the cave interior has been associated with the renovation, whose inscription describes building work."
+    grade: "C"
+    sources: ["src.huntington-1985-art-ancient-india","src.ramanatha-ayyar-sittannavasal-inscription"]
+relations:
+  - kind: "related-to"
+    target: "polity.pandya-dynasty"
+tags: ["jainism","mural-painting","temple-renovation"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

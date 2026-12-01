@@ -1,0 +1,58 @@
+id: event.tikkana-resumes-andhra-mahabharata
+type: event
+kind: dharma
+names:
+  en: Tikkana resumes the Telugu Mahabharata
+  iast: Tikkana Telugu Mahābhāratānni konasāgiṃcaḍaṃ
+  native: తిక్కన తెలుగు మహాభారతాన్ని కొనసాగించడం
+  nativeLang: te
+summary: Tikkana resumes the Telugu Mahabharata with the Virata book and renders the remaining
+  books through the epic’s conclusion. His invocation brings Hari and Hara together in the
+  figure of Harihara.
+summaries:
+  kids: Tikkana took up the Telugu Mahabharata where he could carry the story forward. He began
+    his part with the book about the Pandavas living in disguise.
+  teen: Tikkana starts with the fourth book and carries the epic through its conclusion. The
+    unfinished part of the third book would be supplied later. The work invokes Harihara, a
+    combined form of Vishnu and Shiva.
+region: Nellore region, Andhra Pradesh
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1201 CE
+      latest: 1300 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Thirteenth-century Telugu literary chronology
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Tikkana
+    note: Narayana Rao and Shulman place Tikkana in the thirteenth century and discuss his
+      relationship with the Nellore ruler Manumasiddhi.
+claims:
+  - text: Tikkana’s contribution runs from the Virata book through the end of the epic.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Tikkana
+  - text: The preface presents Harihara as the recipient of Tikkana’s Mahabharata.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Tikkana
+relations:
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: person.nannaya
+  - kind: related-to
+    target: event.nannaya-begins-andhra-mahabharata
+tags:
+  - bhakti
+  - telugu
+  - mahabharata
+  - harihara
+review:
+  status: draft
+  author: codex-gpt-6

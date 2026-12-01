@@ -1,0 +1,49 @@
+id: "event.ramdas-establishes-chaphal-worship"
+type: "event"
+kind: "dharma"
+names:
+  en: "Ramdas establishes Rama worship at Chaphal in Ramdasi memory"
+  native: "चाफळ येथे समर्थ रामदासांची रामोपासना स्थापना"
+  iast: "Cāphaḷa yethe Samartha Rāmadāsāñcī Rāmopāsanā sthāpanā"
+  nativeLang: "mr"
+summary: "Ramdasi accounts credit Samarth Ramdas with establishing worship of Rama at Chaphal in the mid-seventeenth century. Chaphal became a home for his following and its temple practices."
+summaries:
+  kids: "Followers of Ramdas remember him starting worship of Rama at Chaphal. The village became a place where people gathered to worship."
+  teen: "Chaphal is associated with the institutional development of Ramdas’s following. Ramdasi accounts place the founding of Rama worship there around 1648."
+region: "Chaphal, Maharashtra"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1625 CE"
+      latest: "1675 CE"
+      best: "1648 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Received Ramdasi foundation chronology"
+    sources:
+      - "src.gode-1954-studies-indian-literary-history"
+      - "src.deming-1928-ramdas-and-ramdasis"
+    note: "Gode gives Shaka 1570, corresponding to 1648 CE, for the temple foundation."
+claims:
+  - text: "Deming surveys early Ramdasi biographical materials, including an account attributed to the disciple Antaji Gopal that was preserved at Chaphal."
+    grade: "B"
+    sources:
+      - "src.deming-1928-ramdas-and-ramdasis"
+  - text: "A letter discussed by Gode places Ramdas’s associate Raghunatha at Chaphal in the later seventeenth century."
+    grade: "B"
+    sources:
+      - "src.gode-1954-studies-indian-literary-history"
+relations:
+  - kind: "related-to"
+    target: "person.samarth-ramdas"
+  - kind: "related-to"
+    target: "event.ramdas-teaches-dasbodh"
+tags:
+  - "bhakti"
+  - "rama-bhakti"
+  - "chaphal"
+  - "temple"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

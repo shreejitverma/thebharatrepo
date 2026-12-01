@@ -1,0 +1,51 @@
+id: "event.gangasati-teaches-panbai-samdhiyala"
+type: "event"
+kind: "dharma"
+names:
+  en: "Gangasati teaches Panbai through song in Saurashtra tradition"
+  native: "પરંપરામાં ગંગાસતી પાનબાઈને ભજનોથી શીખવે છે"
+  iast: "Paramparāmāṃ Gaṅgāsatī Pānabāīne bhajanothī śīkhave che"
+  nativeLang: "gu"
+summary: "Saurashtra tradition remembers Gangasati teaching Panbai at Samdhiyala through a sequence of Gujarati bhajans. The songs use the voice of a woman teacher to convey spiritual discipline and devotion."
+summaries:
+  kids: "Stories from Gujarat tell how Gangasati taught Panbai through songs. The songs explain how to practice devotion and learn from a teacher."
+  teen: "The tradition links Gangasati’s bhajans to her instruction of Panbai. The received setting is the later nineteenth century, and the form of the story reflects oral transmission."
+region: "Samdhiyala, Saurashtra, Gujarat"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1850 CE"
+      latest: "1900 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Received Saurashtra setting"
+    sources:
+      - "src.gangasati-1996-bhajanganga"
+      - id: "src.thaker-2001-gujarati-encyclopedia-vol-14"
+        locator: "Bhagat, Kahalsang"
+    note: "The received setting follows the chronology in which the teaching cycle occurred near Gangasati’s death in the 1890s."
+claims:
+  - text: "Dhairyachandra Buddha’s edition collects the bhajans attributed to Gangasati and provides commentary and biographical introduction."
+    grade: "B"
+    sources:
+      - "src.gangasati-1996-bhajanganga"
+  - text: "The account remembers Gangasati composing and explaining one bhajan a day to Panbai at Samdhiyala for fifty-two days."
+    grade: "D"
+    sources:
+      - id: "src.thaker-2001-gujarati-encyclopedia-vol-14"
+        locator: "Bhagat, Kahalsang"
+  - text: "V. P. Trivedi records the teaching episode in the Gujarati Vishwakosh entry on Kahalsang Bhagat, dated January 2001."
+    grade: "B"
+    sources:
+      - id: "src.thaker-2001-gujarati-encyclopedia-vol-14"
+        locator: "Bhagat, Kahalsang"
+relations: []
+tags:
+  - "bhakti"
+  - "gujarati"
+  - "oral-transmission"
+  - "women-teachers"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

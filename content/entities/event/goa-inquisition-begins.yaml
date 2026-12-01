@@ -1,0 +1,40 @@
+id: event.goa-inquisition-begins
+type: event
+kind: event
+names:
+  en: The Portuguese Holy Office opens its Goa tribunal
+summary: The Portuguese Inquisition established a tribunal in Goa in 1560. The Holy Office investigated
+  alleged departures from Catholic orthodoxy, including practices attributed to converts.
+summaries:
+  kids: Portuguese authorities opened a court in Goa in 1560 to judge whether people had broken Catholic
+    religious rules.
+  teen: Established in 1560, the Goa tribunal extended the Holy Office into Portuguese Asia. Its jurisdiction
+    over Christians had consequences for people who had converted and continued older religious practices.
+region: Goa
+datings:
+  - method: documentary
+    range:
+      earliest: "1560"
+      latest: "1560"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.paiva-2017-goa-inquisition-tribunal
+claims:
+  - text: Paiva traces the founding to several converging forces, including Portuguese imperial and
+      ecclesiastical policy.
+    grade: B
+    sources:
+      - src.paiva-2017-goa-inquisition-tribunal
+relations:
+  - kind: related-to
+    target: event.portuguese-conquest-of-goa
+tags:
+  - goa
+  - inquisition
+  - portuguese-rule
+  - conversion
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,58 @@
+id: "event.chokhamela-memorial-pandharpur"
+type: "event"
+kind: "dharma"
+names:
+  en: "Namdev lays Chokhamela’s remains at Pandharpur in Varkari memory"
+  native: "पंढरपुरातील चोखामेळ्यांची समाधी"
+  iast: "Paṇḍharpurātīla Cokhāmeḷyāñcī samādhī"
+  nativeLang: "mr"
+summary: "Varkari tradition tells how Namdev brought Chokhamela’s remains to the entrance of Vitthal’s temple at Pandharpur. The memorial holds together the poet’s devotion to Vitthal and the caste restrictions remembered in accounts of his life."
+summaries:
+  kids: "Varkaris tell how Namdev brought Chokhamela’s remains to the entrance of Vitthal’s temple. Pilgrims remember Chokhamela there today."
+  teen: "The story places Chokhamela’s remains at the threshold of a temple from which caste rules are said to have excluded him. The threshold became a place to honor his devotion."
+region: "Pandharpur, Maharashtra"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1300 CE"
+      latest: "1400 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Varkari chronology of Chokhamela’s memorial"
+    sources:
+      - "src.daukes-2014-female-voices"
+      - "src.mokashi-punekar-2010-on-the-threshold"
+    note: "The memorial’s origin is remembered in the setting of Chokhamela’s fourteenth-century life."
+claims:
+  - text: "Marathi songs attributed to Namdev, translated by Charlotte Vaudeville, tell of the recovery of Chokhamela’s remains and their burial at the temple gate. The date of the songs is uncertain."
+    grade: "B"
+    sources:
+      - { id: src.vaudeville-1996-myths-saints-and-legends, locator: "pp. 238-239" }
+  - text: "The story says Namdev identified Chokhamela’s remains by hearing them still repeat Vitthal’s name."
+    grade: "D"
+    sources:
+      - "src.daukes-2014-female-voices"
+  - text: "The memorial stands near the entrance of the Vitthal temple, where pilgrims can pay respects."
+    grade: "B"
+    sources:
+      - "src.daukes-2014-female-voices"
+      - "src.mokashi-punekar-2010-on-the-threshold"
+relations:
+  - kind: "related-to"
+    target: "person.chokhamela"
+  - kind: "related-to"
+    target: "person.namdev"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+  - kind: "related-to"
+    target: "event.soyarabai-composes-mahar-abhangas"
+    note: "Soyarabai belonged to Chokhamela’s household and the same devotional circle."
+tags:
+  - "bhakti"
+  - "hagiography"
+  - "pandharpur"
+  - "caste"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,27 @@
+id: event.bala-madras-music-academy-debut
+type: event
+kind: art
+names:
+  en: "Balasaraswati dances at the Madras Music Academy’s annual conference"
+summary: "The Music Academy’s programme lists a Bharatanatyam recital by T. Balasaraswati on 1 January 1939. The festival gave a hereditary performer a prominent place in a public concert series in Madras."
+summaries:
+  kids: "Balasaraswati danced Bharatanatyam at a music festival in Madras. The Academy printed her name on the programme for New Year’s Day in 1939."
+  teen: "The Academy’s conference programme documents Balasaraswati’s recital in its 1938 season, which continued into January 1939. It records how artists from hereditary dance lineages appeared in new cultural institutions."
+region: "Madras, now Chennai"
+datings:
+  - method: documentary
+    range: { earliest: "1939", latest: "1939", precision: day, circa: false }
+    grade: A
+    label: "Academy programme, 1 January 1939"
+    sources: [{ id: "src.music-academy-madras-1930-1940-programmes", locator: "Annual Conference and Concerts 1938" }]
+claims:
+  - text: "The 1938 conference programme schedules Balasaraswati’s Bharatanatyam recital for the evening of 1 January 1939."
+    grade: A
+    sources: [{ id: "src.music-academy-madras-1930-1940-programmes", locator: "Annual Conference and Concerts 1938" }]
+  - text: "The same archive lists a further Balasaraswati recital on 27 December 1939."
+    grade: A
+    sources: [{ id: "src.music-academy-madras-1930-1940-programmes", locator: "Annual Conference and Concerts 1939" }]
+relations:
+  - { kind: related-to, target: tradition.bharatanatyam }
+  - { kind: related-to, target: event.madras-music-conference-launches-academy }
+review: { status: draft, author: "codex-gpt-6" }

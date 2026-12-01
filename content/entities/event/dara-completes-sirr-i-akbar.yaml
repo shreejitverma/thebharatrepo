@@ -1,0 +1,46 @@
+id: event.dara-completes-sirr-i-akbar
+type: event
+kind: dharma
+names:
+  en: Dara Shikoh completes the Sirr-i-Akbar
+summary: Dara Shikoh completed the Sirr-i-Akbar, a Persian rendering of the Upanishads, in 1657. In
+  the preface he interprets these texts through his search for affinities between Sanskrit and
+  Islamic thought.
+summaries:
+  kids: Dara Shikoh worked with scholars to put a collection of Sanskrit teachings into Persian.
+  teen: Dara's translation project gathered Upanishadic texts and made them available to Persian
+    readers. His preface gives the project a theological purpose rooted in his reading of the Quran.
+region: Mughal India
+datings:
+  - method: documentary
+    range:
+      earliest: "1657"
+      latest: "1657"
+      precision: year
+      circa: false
+    grade: B
+    label: Completion of Dara's Persian Upanishad translation
+    sources:
+      - src.gandhi-2020-emperor-who-never-was
+      - src.alam-2021-mughals-and-the-sufis
+claims:
+  - text: Dara's preface associates the Upanishads with the hidden book mentioned in the Quran.
+    grade: A
+    sources:
+      - src.gandhi-2020-emperor-who-never-was
+relations:
+  - kind: related-to
+    target: person.dara-shikoh
+  - kind: related-to
+    target: text.sirr-i-akbar
+  - kind: related-to
+    target: text.upanishads
+  - kind: related-to
+    target: event.dara-commissions-yoga-vasistha
+tags:
+  - upanishads
+  - translation
+  - persian
+review:
+  status: draft
+  author: codex-gpt-6

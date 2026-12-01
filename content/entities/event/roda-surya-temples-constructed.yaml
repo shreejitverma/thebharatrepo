@@ -1,0 +1,30 @@
+id: "event.roda-surya-temples-constructed"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the early stone shrines at Roda"
+summary: "Builders at Roda erected several small stone shrines with curving towers. Their architectural profiles are evidence for the development of temple design in Gujarat before the main period of Chaulukya construction."
+summaries:
+  kids: "At Roda, builders made a group of small stone temples. Their towers curve upward above the shrines."
+  teen: "The shrines at Roda belong to a formative phase of Nagara design in Gujarat. Their doorway carvings and tower forms give historians evidence for dating the group."
+region: "Sabarkantha, Gujarat"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "750 CE"
+      latest: "900 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early Nagara phase in northern Gujarat"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+    note: "The buildings are dated through comparison of their sculpture and architectural forms."
+claims:
+  - text: "The group preserves multiple small sandstone temples whose superstructures illustrate early regional Nagara architecture."
+    grade: "B"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+relations: []
+tags: ["nagara","gujarat","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

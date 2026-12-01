@@ -1,0 +1,27 @@
+id: event.kodakkad-teyyam-training-initiative
+type: event
+kind: art
+names:
+  en: "K. K. N. Kurup and collaborators organise Theyyam training at Kodakkad"
+summary: "In 1967, K. K. N. Kurup and collaborators formed a cultural organisation at Kodakkad to stage theatrical adaptations of Theyyam and offer training across caste boundaries. Their initiative changed who could train for this form of performance."
+summaries:
+  kids: "A group in Kodakkad began teaching stage versions of Theyyam to people from different communities. The project began in 1967."
+  teen: "The Kodakkad initiative staged adaptations of a ritual usually performed by hereditary specialists. Its training policy opened an institutional setting to students from different caste backgrounds."
+region: "Kodakkad, Kasaragod, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1967", latest: "1967", precision: year, circa: false }
+    grade: B
+    label: "Pereira and Ziganshina’s history of Theyyam at Kodakkad"
+    sources: ["src.pereira-ziganshina-2020-north-malabar-teyyam"]
+claims:
+  - text: "The authors date the creation of the Kodakkad organisation to 1967 and describe its stated purpose of training performers without caste restrictions."
+    grade: B
+    sources: ["src.pereira-ziganshina-2020-north-malabar-teyyam"]
+  - text: "Its stage versions adapted the storylines and songs used in ritual performance."
+    grade: B
+    sources: ["src.pereira-ziganshina-2020-north-malabar-teyyam"]
+  - text: "In Kolattunad’s customary land system, hereditary performers held rights to perform within assigned territories and receive a share of produce for their service."
+    grade: B
+    sources: [{ id: "src.anjali-kawathekar-2023-teyyam-ritual-landscape", locator: "Cerujanmam land rights: The emergence of patronage in teyyam" }]
+review: { status: draft, author: "codex-gpt-6" }

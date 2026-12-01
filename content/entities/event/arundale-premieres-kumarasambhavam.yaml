@@ -1,0 +1,29 @@
+id: event.arundale-premieres-kumarasambhavam
+type: event
+kind: art
+names:
+  en: "Kalakshetra premieres Kumarasambhavam"
+summary: "In 1947, Rukmini Devi Arundale staged Kumarasambhavam as a dance drama at the Annie Besant centenary celebrations. It drew on Kalidasa’s Sanskrit poem about Shiva and Parvati."
+summaries:
+  kids: "Kalakshetra dancers brought a story about Shiva and Parvati to the stage. The performance adapted a poem by Kalidasa."
+  teen: "Kalakshetra’s 1947 Kumarasambhavam set parts of Kalidasa’s Sanskrit poem to music and choreography. Tiger Varadachariar composed the score for Rukmini Devi’s production."
+region: "Adyar, Madras, now Chennai"
+datings:
+  - method: documentary
+    range: { earliest: "1947", latest: "1947", precision: year, circa: false }
+    grade: B
+    label: "Kalakshetra production chronology"
+    sources: ["src.sarada-1985-kalakshetra-rukmini-devi"]
+claims:
+  - text: "The Kalakshetra reminiscences record the adaptation of Kalidasa’s Kumarasambhavam for the 1947 Besant centenary."
+    grade: B
+    sources: ["src.sarada-1985-kalakshetra-rukmini-devi"]
+  - text: "Tiger Varadachariar composed the music for the dance drama."
+    grade: B
+    sources: ["src.sarada-1985-kalakshetra-rukmini-devi"]
+relations:
+  - { kind: related-to, target: person.kalidasa }
+  - { kind: related-to, target: tradition.bharatanatyam }
+  - { kind: related-to, target: tradition.carnatic-music }
+  - { kind: related-to, target: event.rukmini-devi-adyar-debut }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,52 @@
+id: event.akbar-commissions-razmnama
+type: event
+kind: science
+names:
+  en: Akbar commissions the Persian Mahabharata
+summary: Akbar commissioned a Persian rendering of the Sanskrit Mahabharata in the early 1580s. The
+  resulting Razmnama was produced through collaboration between Sanskrit specialists and Persian
+  writers at the Mughal court.
+summaries:
+  kids: Akbar asked scholars to retell the Mahabharata in Persian. That let readers at his court
+    explore a story first told in Sanskrit.
+  teen: The translators worked across Sanskrit, spoken languages and Persian. Abu'l Fazl later wrote a
+    preface that explained the undertaking in terms of Akbar's ideas about knowledge and rule.
+region: Mughal court
+datings:
+  - method: documentary
+    range:
+      earliest: "1582"
+      latest: "1583"
+      precision: year
+      circa: true
+    grade: B
+    label: Beginning of the imperial translation project
+    sources:
+      - src.truschke-2016-culture-of-encounters
+    note: Court testimony places the start of the commission in the early 1580s. Illustrations and the
+      preface belong to later phases of the project.
+claims:
+  - text: Audrey Truschke describes the Razmnama as a collaboration in which Sanskrit specialists
+      explained the epic and Persian writers developed the translation.
+    grade: B
+    sources:
+      - src.truschke-2016-culture-of-encounters
+  - text: Abu'l Fazl's preface sets out an imperial rationale for making knowledge of the epic available
+      to Persian readers.
+    grade: A
+    sources:
+      - src.truschke-2016-culture-of-encounters
+relations:
+  - kind: issued-by
+    target: person.akbar
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: text.mahabharata
+tags:
+  - akbar
+  - translation
+  - mahabharata
+review:
+  status: draft
+  author: codex-gpt-6

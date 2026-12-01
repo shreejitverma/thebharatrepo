@@ -1,0 +1,29 @@
+id: event.bernier-describes-kashmir-pilgrimage
+type: event
+kind: dharma
+names:
+  en: "François Bernier sets out for an ice cave in Kashmir"
+summary: "François Bernier says he set out for a cave known for its ice formations during his stay in Kashmir. He turned back before reaching it. Vincent A. Smith's edition identifies the destination as Amarnath."
+summaries:
+  kids: "A French traveller heard about a cave with remarkable ice in Kashmir. He started toward it and had to turn back."
+  teen: "Bernier's account records his attempted journey to a cave. Its identification with Amarnath comes from an editor's annotation."
+region: "Kashmir"
+datings:
+  - method: documentary
+    range: { earliest: "1663", latest: "1665", precision: year, circa: true }
+    grade: A
+    label: "Bernier's journey with the Mughal court"
+    sources: ["src.bernier-1916-travels-mogul-empire"]
+    note: "The attempt belongs to Bernier's mid-1660s journey to Kashmir."
+claims:
+  - text: "Bernier describes setting out for an ice cave two days' journey from Sangsafed and returning when his patron summoned him."
+    grade: A
+    sources: ["src.bernier-1916-travels-mogul-empire"]
+  - text: "Editor Vincent A. Smith identifies the unnamed cave as Amarnath."
+    grade: C
+    sources: ["src.bernier-1916-travels-mogul-empire"]
+relations:
+  - { kind: related-to, target: polity.mughal-empire }
+  - { kind: related-to, target: event.amarnath-shrine-board-act }
+tags: ["pilgrimage","amarnath","kashmir","travel-account"]
+review: { status: draft, author: codex-gpt-6 }

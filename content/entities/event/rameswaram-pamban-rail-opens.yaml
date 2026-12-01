@@ -1,0 +1,22 @@
+id: event.rameswaram-pamban-rail-opens
+type: event
+kind: event
+names:
+  en: "The Pamban railway bridge opens to traffic"
+summary: "The original Pamban railway bridge opened in 1914 and linked Rameswaram island to the mainland by rail. Its moving central span let vessels pass through the strait."
+summaries:
+  kids: "A railway bridge opened across the sea in 1914. Trains could carry passengers toward Rameswaram, and a section of the bridge could open for boats."
+  teen: "The 1914 bridge connected the island's pilgrimage routes to the mainland railway. The original bridge used a rolling lift span to allow navigation."
+region: "Pamban Strait, Tamil Nadu"
+datings:
+  - method: documentary
+    range: { earliest: "1914", latest: "1914", precision: year, circa: false }
+    grade: B
+    label: "February 1914 opening recorded by the Rail Enthusiasts’ Society"
+    sources: ["src.rail-enthusiasts-society-pamban-bridge"]
+claims:
+  - text: "The Rail Enthusiasts’ Society dates the opening to February 1914 and documents the Scherzer span."
+    grade: B
+    sources: ["src.rail-enthusiasts-society-pamban-bridge"]
+tags: ["pilgrimage","rameswaram","pamban","railway"]
+review: { status: draft, author: codex-gpt-6 }

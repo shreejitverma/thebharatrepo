@@ -1,0 +1,41 @@
+id: event.raghudeva-rebuilds-hayagriva-madhava
+type: event
+kind: dharma
+names:
+  en: Raghudeva rebuilds the Hayagriva Madhava temple at Hajo
+summary: The Koch ruler Raghudeva rebuilt the Hayagriva Madhava temple in 1583. The later structure
+  incorporated the base of an earlier shrine on Manikut hill.
+summaries:
+  kids: A ruler named Raghudeva rebuilt a hilltop temple. Parts of the older temple can still be seen at its
+    base.
+  teen: An inscription dates Koch patronage at Hajo to 1583, while the older temple base preserves carved
+    elephants and relief mouldings.
+region: Hajo, Assam
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1583"
+      latest: "1583"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.asi-hayagriva-madhava-hajo
+    label: Raghudeva's rebuilding
+claims:
+  - text: The Archaeological Survey of India identifies elements of an earlier temple in the plinth beneath the
+      rebuilding attributed to Raghudeva.
+    grade: B
+    sources:
+      - src.asi-hayagriva-madhava-hajo
+relations:
+  - kind: related-to
+    target: polity.koch-dynasty
+tags:
+  - hajo
+  - assam
+  - vaishnavism
+  - koch
+review:
+  status: draft
+  author: codex-gpt-6

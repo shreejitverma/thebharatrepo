@@ -1,0 +1,40 @@
+id: event.ballala-ii-amriteshvara-amrithapura
+type: event
+kind: dharma
+names:
+  en: Commander Amita founds the Amriteshvara temple at Amrithapura
+summary: Amita, a commander serving Hoysala king Ballala II, founded the Shiva temple at Amrithapura in
+  1196. The donor is recorded in the inscription corpus for the former Kadur district.
+summaries:
+  kids: A commander named Amita built a Shiva temple at Amrithapura. An inscription records his gift.
+  teen: The Amriteshvara inscription identifies a military patron working under Ballala II. It makes the
+    temple a dated example of Hoysala patronage beyond the royal household.
+region: Amrithapura, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1196 CE
+      latest: 1196 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Amrithapura foundation inscription
+    sources:
+      - id: src.rice-1901-kadur-inscriptions
+        locator: Tarikere 45
+      - src.foekema-1996-complete-guide-hoysala-temples
+claims:
+  - text: The inscription attributes the temple to Amita under the Hoysala ruler Ballala II.
+    grade: A
+    sources:
+      - id: src.rice-1901-kadur-inscriptions
+        locator: Tarikere 45
+relations:
+  - kind: related-to
+    target: polity.hoysala-dynasty
+tags:
+  - shaiva
+  - hoysala
+review:
+  status: draft
+  author: codex-gpt-6

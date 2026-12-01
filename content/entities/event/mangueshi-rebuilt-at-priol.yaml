@@ -1,0 +1,41 @@
+id: event.mangueshi-rebuilt-at-priol
+type: event
+kind: dharma
+names:
+  en: Patrons rebuild the Mangueshi temple at Priol
+summary: The Mangueshi temple underwent another rebuilding in 1890, after earlier works at Priol. The site
+  continued the worship of an image brought from a former shrine in Portuguese territory.
+summaries:
+  kids: People renewed the Mangueshi temple in Priol in 1890. The shrine had already been rebuilt at the site
+    in earlier times.
+  teen: The Goa government records 1890 as one phase in the building history at Priol, where the community had
+    re-established worship after leaving its former temple site.
+region: Priol, Goa
+datings:
+  - method: documentary
+    range:
+      earliest: "1885"
+      latest: "1895"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.goa-mangueshi-temple
+    label: Goa government's reconstruction chronology
+claims:
+  - text: The Goa government records earlier rebuildings during the Maratha period and a further renovation in
+      1890.
+    grade: B
+    sources:
+      - src.goa-mangueshi-temple
+relations:
+  - kind: related-to
+    target: event.salcete-deities-moved-inland
+tags:
+  - goa
+  - priol
+  - mangueshi
+  - temple-restoration
+review:
+  status: draft
+  author: codex-gpt-6

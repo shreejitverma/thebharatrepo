@@ -1,0 +1,38 @@
+id: event.odisha-paippalada-manuscripts-identified
+type: event
+kind: science
+names:
+  en: Durgamohan Bhattacharyya identifies Paippalada manuscripts in Odisha
+summary: Durgamohan Bhattacharyya identified palm-leaf manuscripts of the Paippalada Atharvaveda in Odisha in the late 1950s. They gave editors additional copies to compare with the damaged Kashmiri witness.
+summaries:
+  kids: A scholar found palm-leaf copies of a version of the Atharvaveda in Odisha. Comparing them with a damaged copy helped readers make sense of difficult lines.
+  teen: The Odisha manuscripts changed the study of the Paippalada version by giving editors additional witnesses to a text previously studied chiefly through one damaged Kashmiri manuscript.
+region: Odisha
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1957"
+      latest: "1959"
+      precision: year
+      circa: true
+    grade: B
+    label: Late-1950s discovery and notices
+    sources:
+      - src.selva-2019-paippalada-research
+      - src.uzh-paippalada-state-of-affairs
+claims:
+  - text: The University of Zurich's Paippalada project dates Bhattacharyya's discovery to 1959, while Selva cites a notice from 1957 among Bhattacharyya's published reports.
+    grade: B
+    sources:
+      - src.selva-2019-paippalada-research
+      - src.uzh-paippalada-state-of-affairs
+relations:
+  - kind: related-to
+    target: text.atharvaveda
+tags:
+  - textual-transmission
+  - manuscripts
+  - vedas
+review:
+  status: draft
+  author: codex-gpt-6

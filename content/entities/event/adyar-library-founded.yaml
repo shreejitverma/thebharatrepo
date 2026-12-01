@@ -1,0 +1,34 @@
+id: event.adyar-library-founded
+type: event
+kind: site
+names:
+  en: Henry Steel Olcott establishes the Adyar Library
+summary: Henry Steel Olcott established the Adyar Library in 1886 with books from the Theosophical Society's founders. The library subsequently built a manuscript collection and published editions of Sanskrit works.
+summaries:
+  kids: A small collection of books in Adyar grew into a library that also cares for manuscripts written by hand.
+  teen: The library started with the founders' books. Its later manuscript holdings in several scripts and languages supported the study and publication of Sanskrit works.
+region: Adyar, Madras (Chennai)
+datings:
+  - method: documentary
+    range:
+      earliest: "1886"
+      latest: "1886"
+      precision: year
+      circa: false
+    grade: B
+    label: Founding year in the library's institutional history
+    sources:
+      - src.alrc-history
+claims:
+  - text: The library records that Olcott founded it in 1886 with an initial collection drawn from the founders' books.
+    grade: B
+    sources:
+      - src.alrc-history
+relations: []
+tags:
+  - textual-transmission
+  - libraries
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

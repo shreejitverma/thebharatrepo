@@ -1,0 +1,52 @@
+id: event.pulakeshin-first-fortifies-vatapi
+type: event
+kind: event
+names:
+  en: Pulakeshin I fortifies Vatapi
+  iast: Pulakeśin I kā Vātāpi durga
+  native: पुलकेशिन् प्रथम का वातापि दुर्ग
+  nativeLang: hi
+summary: Pulakeshin I fortified the hill at Vatapi, the early Chalukya capital. The cliff
+  inscription recording the work also describes him as a performer of the Ashvamedha and other
+  rites.
+summaries:
+  kids: Pulakeshin turned the hill at Badami into a stronghold. An inscription on the cliff records
+    his work.
+  teen: The Badami record links a dated fortification to the Chalukya ruler’s ritual credentials. It
+    gives a calendar year for the building work.
+region: Badami, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: "543"
+      latest: "543"
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka year 465
+    sources:
+      - &a1
+        id: src.asi-1947-epigraphia-indica-vol-27
+        locator: R. S. Panchamukhi, Badami Inscription of Chalikya Vallabhesvara
+    note: Panchamukhi’s edition converts the year of the fortification to 543 CE.
+claims:
+  - text: The cliff inscription calls the ruler Vallabheshvara and credits him with the Ashvamedha and
+      Hiranyagarbha rites.
+    grade: A
+    sources:
+      - *a1
+relations:
+  - kind: related-to
+    target: polity.chalukya-dynasty-of-badami
+  - kind: related-to
+    target: site.badami-caves
+    note: The inscription is in the north fort at Badami.
+  - kind: related-to
+    target: artifact.aihole-inscription
+tags:
+  - chalukya
+  - fortification
+  - ashvamedha
+review:
+  status: draft
+  author: codex-gpt-6

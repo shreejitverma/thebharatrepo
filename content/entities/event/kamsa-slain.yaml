@@ -1,0 +1,54 @@
+id: event.kamsa-slain
+type: event
+kind: dharma
+names:
+  en: "Krishna kills Kamsa"
+  iast: "Kaṃsavadha"
+  native: "कंसवध"
+summary: >-
+  In the Harivamsha, Krishna kills Kamsa at the arena in Mathura. The episode reverses Kamsa's
+  persecution of Krishna's family and leads to Ugrasena's restoration.
+summaries:
+  kids: >-
+    The Harivamsha tells how Krishna returns to Mathura and defeats Kamsa, the ruler who
+    threatened his family.
+  teen: >-
+    The Harivamsha unfolds the defeat of Kamsa as an arena narrative, while the earlier grammarian
+    Patanjali already knew the story as a subject of performance.
+region: "Mathura in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 72-78" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Harivamsha supplies an extended account of the wrestling arena, Kamsa's death and the
+      aftermath.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 72-78" }
+      - { id: src.taylor-2021-visnu-purana, locator: "Introduction, Relationship to other texts" }
+  - text: >-
+      The Mahabhashya already uses the killing of Kamsa as an example and discusses how it is
+      represented in performance.
+    grade: A
+    sources:
+      - { id: src.bryant-2007-krishna-sourcebook, locator: "Introduction, discussion of Mahabhashya 3.1.26" }
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: polity.surasena }
+  - { kind: related-to, target: text.mahabhashya }
+  - { kind: related-to, target: event.krishna-born-mathura }
+tags: ["krishna", "harivamsha", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

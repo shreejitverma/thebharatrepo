@@ -1,0 +1,48 @@
+id: event.shankara-four-seats-tradition
+type: event
+kind: dharma
+names:
+  en: "Shankara establishes four regional seats in monastic tradition"
+summary: >-
+  The four-seat Advaita tradition credits Shankara with establishing monastic centers at Sringeri, Dvaraka, Puri and Jyotirmath. The foundation accounts differ, and later monastic manuals link each directional seat to his teaching succession.
+summaries:
+  kids: >-
+    An Advaita tradition says Shankara started four centers for monks and teachers. The centers stand in four different parts of India.
+  teen: >-
+    Texts known as Mathamnayas assign a monastic seat to each direction. Different succession lists and narratives show how the institutions remembered their connections to Shankara.
+region: "Sringeri, Dvaraka, Puri and Jyotirmath"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "788", latest: "820", precision: century, circa: true }
+    grade: D
+    label: "Conventional chronology used in Advaita succession accounts"
+    sources: [src.clark-2006-dasanami-samnyasis, src.isayeva-1993-shankara-indian-philosophy]
+    note: >-
+      A Sringeri succession list discussed by Clark places the founder's life in 788 to 820 CE.
+  - method: traditional-sampradaya
+    range: { earliest: "600 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Early reckoning in Dvaraka succession accounts"
+    sources: [src.clark-2006-dasanami-samnyasis, src.isayeva-1993-shankara-indian-philosophy]
+    note: >-
+      Dvaraka succession lists present differing dates in the late first millennium BCE for the founder.
+claims:
+  - text: >-
+      Mathamnaya texts organize Shankara's succession around directional seats. Clark documents variation among their lists and assignments.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis]
+  - text: >-
+      Clark identifies Chidvilasa's Shankaravijaya-vilasa, probably from the late sixteenth or seventeenth century, as the earliest surviving victory narrative to describe four foundations.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis, src.bader-2000-conquest-four-quarters]
+  - text: >-
+      A Sringeri inscription of 1346 records patronage at an established sacred place and names Bharatirtha among the beneficiaries.
+    grade: A
+    sources: [{ id: src.rice-1901-epigraphia-carnatica-kadur, locator: "Sringeri 1" }]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: event.shringeri-receives-harihara-grant }
+debate: >-
+  The foundation accounts differ over which seats Shankara established. Clark treats the dated record of Sringeri and the formation of a common four-seat lineage claim as separate historical questions.
+tags: [advaita,matha,monastic-lineage]
+review: { status: draft, author: codex-gpt-6 }

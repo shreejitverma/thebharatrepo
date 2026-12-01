@@ -1,0 +1,42 @@
+id: event.siddharaja-expands-rudra-mahalaya
+type: event
+kind: dharma
+names:
+  en: Jayasimha Siddharaja sponsors work at the Rudra Mahalaya
+summary: The Rudra Mahalaya at Siddhpur was enlarged under Chaulukya patronage. Literary accounts
+  associate Jayasimha Siddharaja with a major building phase, and surviving elements document the scale
+  of the Shaiva complex.
+summaries:
+  kids: A ruler called Siddharaja helped build a large temple to Shiva at Siddhpur. Parts of the stone
+    complex survive.
+  teen: Alka Patel brings architectural remains and written accounts together to place Jayasimha's
+    patronage within several phases of construction. The project drew on Maru-Gurjara building forms.
+region: Siddhpur, Gujarat
+datings:
+  - method: art-historical
+    range:
+      earliest: 1101 CE
+      latest: 1144 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Chaulukya building phase under Jayasimha Siddharaja
+    sources:
+      - src.patel-2004-rudra-mahalaya
+      - src.burgess-cousens-1903-northern-gujarat
+    note: The early twelfth-century span represents work attributed to Jayasimha within a longer
+      architectural history.
+claims:
+  - text: The site retains parts of a large complex attributed in historical sources to Chaulukya patronage.
+    grade: B
+    sources:
+      - src.patel-2004-rudra-mahalaya
+relations:
+  - kind: related-to
+    target: polity.chaulukya-dynasty-gujarat
+tags:
+  - rudra-mahalaya
+  - shaiva
+review:
+  status: draft
+  author: codex-gpt-6

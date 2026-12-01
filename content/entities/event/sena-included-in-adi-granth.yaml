@@ -1,0 +1,48 @@
+id: "event.sena-included-in-adi-granth"
+type: "event"
+kind: "dharma"
+names:
+  en: "Guru Arjan’s Adi Granth includes a hymn attributed to Sena"
+  native: "ਆਦਿ ਗ੍ਰੰਥ ਵਿੱਚ ਭਗਤ ਸੈਣ ਦੀ ਬਾਣੀ"
+  iast: "Ādi Granth vic Bhagata Saiṇ dī bāṇī"
+  nativeLang: "pa"
+summary: "A hymn attributed to Sena, also known as Sain, was included in Guru Arjan’s Adi Granth. The hymn entered Sikh scriptural transmission with the canon compiled in 1604."
+summaries:
+  kids: "When Guru Arjan brought together hymns for the Adi Granth, the collection included a song by a poet known as Sena."
+  teen: "Sena’s attributed hymn is one of the compositions by Bhagats preserved in the Sikh canon. Its inclusion documents the reception of his devotional verse in Punjab."
+region: "Punjab"
+datings:
+  - method: "documentary"
+    range:
+      earliest: "1604 CE"
+      latest: "1604 CE"
+      precision: "year"
+      circa: false
+    grade: "B"
+    label: "Guru Arjan’s compilation of the Adi Granth"
+    sources:
+      - "src.singh-2003-guru-granth-sahib"
+      - "src.singh-2003-bhagats-guru-granth-sahib"
+    note: "The Kartarpur codex dates the compilation to 1604 CE. Scholarship identifies Sena among its Bhagat contributors."
+claims:
+  - text: "The received scripture contains one hymn attributed to Sain in the Dhanasari raga, at ang 695."
+    grade: "A"
+    sources:
+      - "src.singh-2003-bhagats-guru-granth-sahib"
+  - text: "Sikh tradition remembers Sena as a barber-saint, and his hymn participates in the broader scriptural inclusion of Bhagat verse."
+    grade: "B"
+    sources:
+      - "src.singh-2003-bhagats-guru-granth-sahib"
+relations:
+  - kind: "related-to"
+    target: "text.guru-granth-sahib"
+  - kind: "related-to"
+    target: "person.guru-arjan"
+tags:
+  - "bhakti"
+  - "sikhism"
+  - "scripture"
+  - "sant"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

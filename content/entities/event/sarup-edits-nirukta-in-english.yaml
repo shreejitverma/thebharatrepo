@@ -1,0 +1,40 @@
+id: event.sarup-edits-nirukta-in-english
+type: event
+kind: science
+names:
+  en: Lakshman Sarup begins publishing his critical Nirukta and English translation
+summary: Lakshman Sarup launched his edition and English translation of the Nighantu and Nirukta with an introduction published in 1920. The project presents a Vedic word list together with Yaska's explanations of its vocabulary.
+summaries:
+  kids: Sarup helped English readers understand an old Sanskrit word list and Yaska's explanations of the words in it.
+  teen: Sarup worked from manuscripts to edit and translate the Nighantu and Yaska's Nirukta. His notes show how manuscript evidence matters when interpreting difficult Vedic words.
+region: Oxford
+datings:
+  - method: documentary
+    range:
+      earliest: "1920"
+      latest: "1920"
+      precision: year
+      circa: false
+    grade: A
+    label: Opening installment imprint
+    sources:
+      - src.sarup-1920-nighantu-nirukta
+claims:
+  - text: The 1920 title page describes a critical edition prepared from manuscripts and an English translation with introduction and notes.
+    grade: A
+    sources:
+      - src.sarup-1920-nighantu-nirukta
+relations:
+  - kind: related-to
+    target: text.nirukta
+  - kind: related-to
+    target: person.yaska
+  - kind: related-to
+    target: text.vedangas
+tags:
+  - textual-transmission
+  - translation
+  - critical-edition
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,38 @@
+id: event.baroda-begins-publishing-critical-ramayana
+type: event
+kind: science
+names:
+  en: Baroda begins publishing the critical edition of the Valmiki Ramayana
+summary: The Oriental Institute at Baroda published the first fascicle of its critical Valmiki Ramayana in 1958. The opening installment, edited by G. H. Bhatt, presented the first ten chapters of the Balakanda.
+summaries:
+  kids: Scholars in Baroda compared handwritten copies of the Ramayana and published the opening chapters in 1958.
+  teen: The first installment shows how the Baroda editors presented their choice of Sanskrit readings together with alternatives from manuscript copies.
+region: Baroda (Vadodara)
+datings:
+  - method: documentary
+    range:
+      earliest: "1958"
+      latest: "1958"
+      precision: year
+      circa: false
+    grade: A
+    label: Imprint of the opening fascicle
+    sources:
+      - src.soas-1959-baroda-ramayana-fascicle-review
+claims:
+  - text: The full Balakanda volume is dated 1960. Its first fascicle had already appeared in 1958.
+    grade: A
+    sources:
+      - src.bhatt-1960-valmiki-ramayana
+      - src.soas-1959-baroda-ramayana-fascicle-review
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: event.baroda-finishes-critical-ramayana
+tags:
+  - textual-transmission
+  - critical-edition
+review:
+  status: draft
+  author: codex-gpt-6

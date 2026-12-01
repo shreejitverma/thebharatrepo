@@ -1,0 +1,26 @@
+id: event.ammannur-centre-founds-kutiyattam-training
+type: event
+kind: art
+names:
+  en: "The Ammannur Gurukulam opens for Kutiyattam training"
+summary: "The Ammannur Chachu Chakyar Smaraka Gurukulam began operating on 27 October 1982. The school provided a formal training setting for the theatre tradition maintained by the Ammannur Chakyar family."
+summaries:
+  kids: "A family of Kutiyattam performers helped open a school in 1982. Students could learn how to act in Kerala’s Sanskrit theatre."
+  teen: "The Gurukulam built on the Ammannur family’s inherited teaching practice through an institution supported by the Sangeet Natak Akademi. It began operating at Irinjalakuda in October 1982."
+region: "Irinjalakuda, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1982", latest: "1982", precision: day, circa: false }
+    grade: B
+    label: "Institutional history, 27 October 1982"
+    sources: ["src.kerala-tourism-2011-ammannur-gurukulam"]
+claims:
+  - text: "The centre began operating with support from the Sangeet Natak Akademi and was registered as a charitable society."
+    grade: B
+    sources: ["src.kerala-tourism-2011-ammannur-gurukulam"]
+  - text: "The school teaches Kutiyattam and allied forms associated with the Ammannur family’s repertoire."
+    grade: B
+    sources: ["src.kerala-tourism-2011-ammannur-gurukulam"]
+relations:
+  - { kind: related-to, target: tradition.koodiyattam }
+review: { status: draft, author: "codex-gpt-6" }

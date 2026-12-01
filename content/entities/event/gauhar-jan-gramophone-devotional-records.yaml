@@ -1,0 +1,26 @@
+id: event.gauhar-jan-gramophone-devotional-records
+type: event
+kind: art
+names:
+  en: "Gauhar Jaan records commercial gramophone discs in Calcutta"
+summary: "In 1902, Gauhar Jaan sang for the Gramophone Company’s recording expedition in Calcutta. Her early discs helped circulate Hindustani vocal performance through a new commercial medium."
+summaries:
+  kids: "Gauhar Jaan sang into a recording horn in Calcutta in 1902. People could then hear her singing at home on a gramophone."
+  teen: "Gauhar Jaan recorded during the Gramophone Company’s early Indian sessions. The brief sides brought music from professional singers’ repertoires to a record-buying public."
+region: "Calcutta, now Kolkata"
+datings:
+  - method: documentary
+    range: { earliest: "1902", latest: "1902", precision: year, circa: false }
+    grade: B
+    label: "Chronology of the Gramophone Company sessions"
+    sources: ["src.sampath-2010-my-name-is-gauhar-jaan"]
+claims:
+  - text: "Vikram Sampath places Gauhar Jaan’s early commercial gramophone sessions in Calcutta in November 1902."
+    grade: B
+    sources: ["src.sampath-2010-my-name-is-gauhar-jaan"]
+  - text: "The recordings preserve Hindustani vocal repertoire and Gauhar Jaan’s spoken identification at the end of recorded sides."
+    grade: B
+    sources: ["src.sampath-2010-my-name-is-gauhar-jaan"]
+relations:
+  - { kind: related-to, target: tradition.hindustani-classical-music }
+review: { status: draft, author: "codex-gpt-6" }

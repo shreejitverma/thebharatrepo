@@ -1,0 +1,24 @@
+id: event.national-school-of-drama-festival-first
+type: event
+kind: art
+names:
+  en: "The National School of Drama launches Bharat Rang Mahotsav"
+summary: "The National School of Drama held the inaugural Bharat Rang Mahotsav in 1999. It organised the national theatre festival as part of the celebrations marking fifty years of Indian independence."
+summaries:
+  kids: "The National School of Drama started a festival in 1999 where audiences could see plays from across India."
+  teen: "The first Bharat Rang Mahotsav gave theatre groups a shared stage. It began as a national festival and later added international productions."
+region: "New Delhi"
+datings:
+  - method: documentary
+    range: { earliest: "1999", latest: "1999", precision: year, circa: false }
+    grade: A
+    label: "Government of India report to the United Nations"
+    sources: [{ id: "src.india-2007-economic-social-cultural-rights-report", locator: "Paragraph 705" }]
+claims:
+  - text: "India’s report to the United Nations dates the first Bharat Rang Mahotsav to 1999 and identifies it as part of the independence jubilee."
+    grade: A
+    sources: [{ id: "src.india-2007-economic-social-cultural-rights-report", locator: "Paragraph 705" }]
+  - text: "The report describes the festival as an annual event that came to include theatre from other countries."
+    grade: A
+    sources: [{ id: "src.india-2007-economic-social-cultural-rights-report", locator: "Paragraph 705" }]
+review: { status: draft, author: "codex-gpt-6" }

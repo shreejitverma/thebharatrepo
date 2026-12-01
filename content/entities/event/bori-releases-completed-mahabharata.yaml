@@ -1,0 +1,35 @@
+id: event.bori-releases-completed-mahabharata
+type: event
+kind: science
+names:
+  en: The Bhandarkar Institute releases the completed Mahabharata critical edition
+summary: The Bhandarkar Oriental Research Institute released its completed Mahabharata critical edition on 22 September 1966. The edition covered the epic's eighteen books and recorded manuscript variants alongside the edited Sanskrit text.
+summaries:
+  kids: After years of comparing copies, the editors released a complete edition of the epic with notes showing where the copies differed.
+  teen: The 19-volume edition paired an edited Sanskrit text of the eighteen books with a critical apparatus so readers could inspect the manuscript evidence behind editorial decisions.
+region: Pune
+datings:
+  - method: documentary
+    range:
+      earliest: "1966"
+      latest: "1966"
+      precision: year
+      circa: false
+    grade: B
+    label: Release recorded by the institute
+    sources:
+      - src.bori-publication-department
+claims:
+  - text: The institute records that Sarvepalli Radhakrishnan released the completed edition on 22 September 1966.
+    grade: B
+    sources:
+      - src.bori-publication-department
+relations:
+  - kind: related-to
+    target: text.mahabharata
+tags:
+  - textual-transmission
+  - critical-edition
+review:
+  status: draft
+  author: codex-gpt-6

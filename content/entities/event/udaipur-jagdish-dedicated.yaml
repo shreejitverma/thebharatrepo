@@ -1,0 +1,44 @@
+id: event.udaipur-jagdish-dedicated
+type: event
+kind: dharma
+names:
+  en: Jagat Singh I installs Jagannatharaya at Udaipur
+summary: Jagat Singh I installed the image of Jagannatharaya, a form of Vishnu, in the Udaipur temple now
+  known as Jagdish. A group of engraved slabs records the installation.
+summaries:
+  kids: A ruler of Mewar placed an image of Vishnu in the Jagdish temple. The installation was recorded on
+    stone slabs.
+  teen: The inscriptions give the day of the Jagannatharaya installation in the Vikram calendar. They also
+    distinguish the principal shrine from the corner temples completed under Jagat Singh's successor.
+region: Udaipur, Rajasthan
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1652"
+      latest: "1652"
+      precision: day
+      circa: false
+    grade: A
+    sources:
+      - id: src.chakravarti-1938-epigraphia-indica-vol-24
+        locator: no. 11, pp. 57–58
+    label: 13 May 1652 in the published epigraphic conversion
+claims:
+  - text: Three slabs taken together record the installation of Jagannatharaya by Jagat Singh I. A fourth
+      describes the four corner shrines.
+    grade: A
+    sources:
+      - id: src.chakravarti-1938-epigraphia-indica-vol-24
+        locator: no. 11, pp. 57–58
+relations:
+  - kind: related-to
+    target: polity.mewar
+tags:
+  - udaipur
+  - jagdish
+  - mewar
+  - vaishnavism
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

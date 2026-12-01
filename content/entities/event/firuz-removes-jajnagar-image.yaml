@@ -1,0 +1,51 @@
+id: event.firuz-removes-jajnagar-image
+type: event
+kind: event
+names:
+  en: Firuz Shah Tughluq campaigns in Jajnagar
+summary: Firuz Shah Tughluq led a campaign in Jajnagar around 1360. Sultanate narratives associate
+  the expedition with attacks on sacred images, and the identification and fate of particular images
+  depend on the account used.
+summaries:
+  kids: A sultan from Delhi led an army into Odisha. Writers connected with the sultan's court told of
+    attacks on sacred images.
+  teen: Persian chroniclers present the Jajnagar expedition as a victory and use the treatment of
+    sacred objects to explain its significance. Their accounts leave gaps in the identification of
+    particular shrines and images.
+region: Odisha
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1359"
+      latest: "1361"
+      precision: year
+      circa: true
+    grade: C
+    label: Jajnagar expedition after the Bengal campaign
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.jackson-1999-delhi-sultanate
+    note: The sources place the campaign near the turn of the decade, with chronological variation in
+      modern reconstructions.
+claims:
+  - text: Richard Eaton includes an attack on the Jagannath shrine in his catalogue of temple
+      desecration, under Firuz Shah's Odisha campaign.
+    grade: B
+    sources:
+      - src.eaton-2000-temple-desecration
+relations:
+  - kind: related-to
+    target: polity.delhi-sultanate
+  - kind: related-to
+    target: polity.eastern-ganga-dynasty
+  - kind: related-to
+    target: site.jagannath-temple-puri
+debate: Eaton identifies the target with Puri. The reported fate of a particular image depends on
+  the reading and identification of the Sultanate narratives.
+tags:
+  - jajnagar
+  - odisha
+  - tughluq
+review:
+  status: draft
+  author: codex-gpt-6

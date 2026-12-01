@@ -1,0 +1,41 @@
+id: event.gajendra-calls-vishnu
+type: event
+kind: dharma
+names:
+  en: "Vishnu rescues Gajendra"
+  iast: "Gajendramokṣa"
+  native: "गजेन्द्रमोक्ष"
+summary: >-
+  In the Bhagavata Purana, an elephant king caught by a crocodile calls to the highest lord. Hari, a
+  form of Vishnu, comes to release him, making the rescue a story of refuge and surrender.
+summaries:
+  kids: >-
+    In a Puranic story, a crocodile grabs an elephant named Gajendra. When he can no longer free
+    himself, he calls for help and Vishnu comes to rescue him.
+  teen: >-
+    Gajendra's struggle in the Bhagavata Purana becomes a prayer when his strength fails. The rescue
+    illustrates what it means to seek refuge in Vishnu.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "1045875102 BCE", latest: "739155102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Tamasa manvantara in the Bhagavata Purana"
+    sources:
+      - { id: src.gretil-bhagavata-purana-8, locator: "8.1.27-32" }
+      - { id: src.taylor-2021-visnu-purana, locator: "3.1" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Bhagavata Purana introduces the rescue among Vishnu's deeds in the fourth manvantara, the
+      age of Tamasa. The bounds cover that age in the traditional scheme.
+claims:
+  - text: >-
+      Book Eight of the Bhagavata Purana gives the extended account of the rescue. It includes
+      Gajendra's prayer and Hari's arrival on Garuda.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-8, locator: "8.2-4" }
+relations:
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: cosmology.manvantara }
+tags: [purana, gajendra, devotion]
+review: { status: draft, author: "codex-gpt-6" }

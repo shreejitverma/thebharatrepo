@@ -1,0 +1,29 @@
+id: event.kalakshetra-begins-ramayana-dance-cycle
+type: event
+kind: art
+names:
+  en: "Kalakshetra opens its Ramayana dance cycle with Sita Swayamvaram"
+summary: "In the mid-1950s, Kalakshetra began staging Rukmini Devi Arundale’s Ramayana dance cycle with Sita Swayamvaram. The opening production used the episode in which Rama wins Sita’s hand."
+summaries:
+  kids: "Kalakshetra dancers began a series of Ramayana plays with the story of Rama and Sita’s marriage. Music and movement helped tell the story on stage."
+  teen: "Rukmini Devi opened a series of dance dramas based on the Ramayana with Sita Swayamvaram. Mysore Vasudevachar composed music for the production."
+region: "Madras, now Chennai"
+datings:
+  - method: documentary
+    range: { earliest: "1950", latest: "1960", precision: decade, circa: true }
+    grade: C
+    label: "Kalakshetra production chronology"
+    sources: ["src.sarada-1985-kalakshetra-rukmini-devi"]
+claims:
+  - text: "Kalakshetra lists Sita Swayamvaram among its recorded productions."
+    grade: A
+    sources: ["src.kalakshetra-publications"]
+  - text: "The dance drama opened the Ramayana series and used music composed by Mysore Vasudevachar."
+    grade: B
+    sources: ["src.sarada-1985-kalakshetra-rukmini-devi"]
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: tradition.bharatanatyam }
+  - { kind: related-to, target: event.arundale-premieres-kumarasambhavam }
+review: { status: draft, author: "codex-gpt-6" }

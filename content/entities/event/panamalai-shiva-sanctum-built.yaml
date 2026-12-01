@@ -1,0 +1,34 @@
+id: "event.panamalai-shiva-sanctum-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Rajasimha's builders erect the Talagirishvara temple at Panamalai"
+summary: "The early Pallava stone shrine at Panamalai belongs to the building programme associated with Narasimhavarman II, also known as Rajasimha. Its sculpture and surviving painting help connect it to the architecture of his reign."
+summaries:
+  kids: "Builders made a stone temple for Shiva at Panamalai. A small piece of its old wall painting survives."
+  teen: "Inscriptions and architecture associate Panamalai with Rajasimha's reign. The shrine preserves a Somaskanda image of Shiva with Uma and Skanda and traces of early Pallava painting."
+region: "Viluppuram, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "690 CE"
+      latest: "730 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Rajasimha-period structural work"
+    sources: ["src.chandra-1975-indian-temple-architecture","src.minakshi-1938-administration-social-life-pallavas"]
+    note: "The temple's forms and Pallava epigraphic associations place it in the building activity of Rajasimha's reign."
+claims:
+  - text: "Panamalai preserves Pallava-period wall painting and a Somaskanda panel in a shrine associated with Rajasimha."
+    grade: "B"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+relations:
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+  - kind: "located-at"
+    target: "site.kailasanathar-temple-kanchipuram"
+tags: ["shaivism","pallava","mural-painting"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

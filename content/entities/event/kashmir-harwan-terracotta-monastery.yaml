@@ -1,0 +1,77 @@
+id: event.kashmir-harwan-terracotta-monastery
+type: event
+kind: dharma
+names:
+  en: Patrons pave the Harwan courtyard with terracotta tiles
+  iast: Haravana meṃ mṛtphalakoṃ kā prāṅgaṇa
+  native: हरवन में मृत्फलकों का प्राङ्गण
+  nativeLang: hi
+summary: Workers laid moulded terracotta tiles around the apsidal shrine at Harwan. Kharoshthi
+  numerals on some tiles probably guided their placement. Scholars disagree on when the paving was
+  laid.
+summaries:
+  kids: People decorated a courtyard at Harwan with patterned clay tiles. Numbers helped workers put
+    some of the tiles in order.
+  teen: The tiles preserve figures and decorative motifs as well as Kharoshthi numerals. The script
+    and comparisons with Iranian ornament have led scholars to different estimates.
+region: Harwan, near Srinagar, Kashmir
+datings:
+  - method: epigraphic
+    range:
+      earliest: "275"
+      latest: "350"
+      precision: century
+      circa: true
+    grade: C
+    label: R. C. Kak’s Kharoshthi-based chronology
+    sources:
+      - id: src.kak-1933-ancient-monuments-kashmir
+        locator: Harwan
+    note: Kak connects the numbering system to continued use of Kharoshthi and estimates a date around
+      300 CE.
+  - method: art-historical
+    range:
+      earliest: "400"
+      latest: "500"
+      precision: century
+      circa: true
+    grade: C
+    label: Pran Gopal Paul’s fifth-century placement
+    sources:
+      - src.compareti-2009-iranian-elements-kashmir
+    note: Paul places the pavements in the fifth century. Compareti cites this chronology when
+      discussing the ornamental comparisons.
+  - method: art-historical
+    range:
+      earliest: "500"
+      latest: "600"
+      precision: century
+      circa: true
+    grade: C
+    label: Matteo Compareti’s later possibility
+    sources:
+      - src.compareti-2009-iranian-elements-kashmir
+    note: Compareti considers a sixth-century placement possible in view of Iranian ornamental
+      parallels.
+claims:
+  - text: Excavation documented a terracotta pavement at the apsidal shrine. Some tiles carry numbers
+      written in Kharoshthi.
+    grade: A
+    sources:
+      - id: src.kak-1933-ancient-monuments-kashmir
+        locator: Harwan
+relations: []
+tags:
+  - kashmir
+  - terracotta
+  - kharoshthi
+  - buddhism
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Terracotta tile with two ascetic figures, Harwan, Kashmir, 350-450 CE, Ashmolean
+    Museum, Oxford.jpg
+  alt: Moulded Harwan tile showing ascetics and bands of figures
+  credit: SpeakingArch
+  license: CC BY-SA 4.0

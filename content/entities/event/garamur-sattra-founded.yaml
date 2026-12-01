@@ -1,0 +1,47 @@
+id: event.garamur-sattra-founded
+type: event
+kind: dharma
+names:
+  en: Garamur Sattra takes shape under Ahom patronage
+summary: Garamur became one of the Vaishnava sattras at Majuli supported by Assam's Ahom kings. The
+  mid-seventeenth-century foundation is associated with Jayadhwaj Singha's reign.
+summaries:
+  kids: Kings of Assam helped establish a community of Krishna devotees at Garamur on Majuli island.
+  teen: Garamur developed as a royal sattra under Ahom patronage. It became a centre of Sattriya
+    performance and preserves manuscripts written on sanchi bark.
+region: Majuli, Assam
+datings:
+  - method: documentary
+    range:
+      earliest: "1650"
+      latest: "1665"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.sarma-1966-neo-vaisnavite-movement
+      - src.assam-tourism-satras
+    label: Mid-seventeenth-century royal foundation
+    note: Assam Tourism's guide to Majuli gives 1656 and associates the foundation with Jayadhwaj Singha.
+claims:
+  - text: The Assam Tourism account names Lakshmikantadeva as the founder and records patronage by the Ahom kings.
+    grade: B
+    sources:
+      - { id: src.assam-tourism-satras, locator: "Garamur Satra" }
+relations:
+  - kind: located-at
+    target: site.majuli-satras
+  - kind: patronised-by
+    target: polity.ahom-kingdom
+  - kind: related-to
+    target: tradition.ekasarana-dharma
+  - kind: related-to
+    target: tradition.sattriya
+tags:
+  - majuli
+  - garamur
+  - sattra
+  - ahom
+review:
+  status: draft
+  author: codex-gpt-6

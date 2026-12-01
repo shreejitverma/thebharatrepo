@@ -1,0 +1,40 @@
+id: event.ambika-konwari-builds-siva-dol
+type: event
+kind: dharma
+names:
+  en: Queen Ambika builds Siva Dol at Sivasagar
+summary: Queen Ambika, consort of the Ahom king Siva Singha, sponsored the Siva Dol and two neighbouring
+  temples on the southern bank of the Sivasagar tank.
+summaries:
+  kids: Queen Ambika had a temple to Shiva built beside a large tank. Two other temples stood beside it.
+  teen: Siva Dol is part of a coordinated royal project around a tank. India's heritage inventory
+    attributes the group to Ambika, a queen who exercised authority in the Ahom court.
+region: Sivasagar, Assam
+datings:
+  - method: documentary
+    range:
+      earliest: 1731 CE
+      latest: 1734 CE
+      precision: year
+      circa: true
+    grade: B
+    label: Indian heritage inventory
+    sources:
+      - src.unesco-2026-rangpur-sivasagar
+    note: The heritage inventory places the construction of the three temples between 1731 and 1734.
+claims:
+  - text: India's heritage submission attributes three temples on the tank's southern bank to Ambika,
+      dedicated to Shiva, the Goddess and Vishnu.
+    grade: B
+    sources:
+      - src.unesco-2026-rangpur-sivasagar
+relations:
+  - kind: related-to
+    target: polity.ahom-kingdom
+tags:
+  - ahom
+  - shaiva
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,55 @@
+id: event.malik-kafur-southern-expedition
+type: event
+kind: event
+names:
+  en: Malik Kafur campaigns in the Tamil country
+summary: Malik Kafur led Delhi Sultanate forces into Pandya territory in 1311 during a Pandya
+  succession conflict. Persian court writing documents the expedition, while histories of individual
+  shrines draw on records of varying date and reliability.
+summaries:
+  kids: An army from Delhi marched into the Tamil country while rival princes were fighting over who
+    should rule.
+  teen: Amir Khusrau's account celebrates a successful expedition for Alauddin Khalji. Tamil temple
+    accounts preserve local memories of disruption, and scholars differ on how to assign those
+    accounts to particular invasions.
+region: Tamil country
+datings:
+  - method: documentary
+    range:
+      earliest: "1311"
+      latest: "1311"
+      precision: year
+      circa: false
+    grade: A
+    label: Amir Khusrau and the Khalji campaign
+    sources:
+      - src.rao-2016-conquests-of-madurai
+      - src.sastri-1929-pandyan-kingdom
+claims:
+  - text: Amir Khusrau describes the campaign into the region he calls Ma'bar, then divided between
+      rival Pandya claimants.
+    grade: A
+    sources:
+      - src.rao-2016-conquests-of-madurai
+      - src.sastri-1929-pandyan-kingdom
+  - text: Ajay Rao associates the sack of Srirangam with Malik Kafur's raid, and distinguishes it from
+      the campaign that brought Madurai under Sultanate control.
+    grade: C
+    sources:
+      - src.rao-2016-conquests-of-madurai
+relations:
+  - kind: related-to
+    target: person.alauddin-khalji
+  - kind: related-to
+    target: polity.pandya-dynasty
+  - kind: related-to
+    target: polity.delhi-sultanate
+  - kind: related-to
+    target: site.srirangam-ranganathaswamy-temple
+tags:
+  - tamil-country
+  - khalji
+  - pandya
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,70 @@
+id: "event.jayadeva-songs-enter-puri-service"
+type: "event"
+kind: "dharma"
+names:
+  en: "Prataparudra prescribes Gita Govinda performances at Puri"
+  native: "ପୁରୀରେ ଗୀତଗୋବିନ୍ଦ ସେବା"
+  iast: "Purīre Gītagobinda sebā"
+  nativeLang: "or"
+summary: "Gajapati Prataparudra issued an order governing song and dance at offerings in the Jagannath temple at Puri. Scholars differ on whether the Odia inscription dates to 1499 or 1500 and on which Gita Govinda the text prescribes."
+summaries:
+  kids: "A king had an order carved at the Jagannath temple in Puri. It told performers which songs to sing when food was offered to the gods."
+  teen: "Prataparudra’s order assigned Gita Govinda songs to temple performances during food offerings. The inscription gives a date in a regnal calendar, and published conversions differ by a year."
+region: "Puri, Odisha"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "1499 CE"
+      latest: "1499 CE"
+      precision: "year"
+      circa: false
+    grade: "A"
+    label: "Barbara Stoler Miller’s conversion"
+    sources:
+      - "src.miller-1977-love-song-dark-lord"
+    note: "Miller dates the order on the Jayavijaya doorway to 1499 CE."
+  - method: "epigraphic"
+    range:
+      earliest: "1500 CE"
+      latest: "1500 CE"
+      precision: "year"
+      circa: false
+    grade: "C"
+    label: "Kanhu Charan Mishra’s regnal-year conversion"
+    sources:
+      - "src.mishra-1984-cult-of-jagannatha"
+    note: "Mishra assigns the fourth anka of Prataparudra to 1500 CE."
+claims:
+  - text: "The order prescribes song and dance at food offerings to Balabhadra and Jagannath and instructs performers unfamiliar with the songs to learn them."
+    grade: "A"
+    sources:
+      - "src.miller-1977-love-song-dark-lord"
+  - text: "The order gives a firm upper bound for the formal use of a Gita Govinda repertoire at Puri."
+    grade: "B"
+    sources:
+      - "src.miller-1977-love-song-dark-lord"
+      - "src.mishra-1984-cult-of-jagannatha"
+  - text: "Miller understands the work as Jayadeva’s Gita Govinda. G. N. Dash has argued that the order prescribes the Abhinava Gita Govinda associated with Prataparudra’s father."
+    grade: "C"
+    sources:
+      - "src.miller-1977-love-song-dark-lord"
+      - "src.eschmann-2014-cult-of-jagannatha"
+relations:
+  - kind: "located-at"
+    target: "site.jagannath-temple-puri"
+  - kind: "related-to"
+    target: "text.gita-govinda"
+  - kind: "related-to"
+    target: "person.jayadeva"
+  - kind: "related-to"
+    target: "polity.gajapati-dynasty"
+  - kind: "related-to"
+    target: "tradition.jagannath-cult"
+tags:
+  - "bhakti"
+  - "temple-music"
+  - "odisha"
+debate: "Miller and Mishra convert the regnal date differently. The identification of the prescribed work turns on how the named deity and the Gita Govinda are linked in the Odia wording."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

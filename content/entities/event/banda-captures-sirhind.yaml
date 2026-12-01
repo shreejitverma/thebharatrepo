@@ -1,0 +1,44 @@
+id: event.banda-captures-sirhind
+type: event
+kind: event
+names:
+  en: Banda Singh Bahadur takes Sirhind
+summary: In 1710 Banda Singh Bahadur's forces defeated the Mughal governor Wazir Khan and occupied
+  Sirhind. The conquest allowed Banda's movement to exercise authority in part of the Punjab.
+summaries:
+  kids: Banda Singh Bahadur's forces defeated the governor of Sirhind and took control of the town.
+  teen: Victory over Wazir Khan at Chappar Chiri opened Sirhind to Banda Singh Bahadur. The conquest
+    turned a military campaign into a challenge to Mughal district government.
+region: Sirhind, Punjab
+datings:
+  - method: documentary
+    range:
+      earliest: "1710"
+      latest: "1710"
+      precision: year
+      circa: false
+    grade: B
+    label: Chronology of Banda Singh Bahadur's campaign
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+claims:
+  - text: Banda Singh Bahadur defeated the Mughal governor Wazir Khan and took Sirhind in 1710.
+    grade: B
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+relations:
+  - kind: related-to
+    target: person.banda-singh-bahadur
+  - kind: related-to
+    target: person.guru-gobind-singh
+  - kind: related-to
+    target: tradition.sikh-gurus
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - sikh-history
+  - sirhind
+  - punjab
+review:
+  status: draft
+  author: codex-gpt-6

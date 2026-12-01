@@ -1,0 +1,65 @@
+id: event.bagh-subandhu-vihara-grants
+type: event
+kind: dharma
+names:
+  en: Subandhu endows the Kalayana Buddhist monastery
+  iast: Subandhu kā Kalāyana-vihāra dāna
+  native: सुबन्धु का कलायन-विहार दान
+  nativeLang: hi
+summary: A copperplate found at Bagh records Maharaja Subandhu’s gift to the Kalayana monastery
+  for worship, repairs and support of its residents. The date of the grant and the identification
+  of the monastery with a particular cave both remain uncertain.
+summaries:
+  kids: A ruler named Subandhu gave land to a Buddhist monastery. The gift helped provide food,
+    medicine and repairs.
+  teen: The plate came from the debris of Bagh Cave II. It describes the obligations of a monastic
+    endowment, while the missing date and the identity of the monastery leave room for debate.
+region: Bagh and Mahishmati, central India
+datings:
+  - method: epigraphic
+    range:
+      earliest: "400"
+      latest: "450"
+      precision: century
+      circa: true
+    grade: C
+    label: Kalachuri-era synchronism for Subandhu
+    sources:
+      - id: src.mirashi-1955-kalachuri-chedi-inscriptions
+        locator: Bagh Cave Plate of Subandhu
+      - src.hinuber-2018-second-subandhu-grant
+    note: Mirashi assigns Subandhu’s separate year 167 record to the Kalachuri era, around 417 CE. The
+      damaged Bagh plate cannot show how far from that year the grant fell.
+  - method: epigraphic
+    range:
+      earliest: "460"
+      latest: "510"
+      precision: century
+      circa: true
+    grade: C
+    label: Gupta-era synchronism for Subandhu
+    sources:
+      - src.hinuber-2018-second-subandhu-grant
+    note: Von Hinüber also considers the Gupta-era conversion of the separate year 167 record, around
+      486 to 487 CE. This would place the grant under a later fifth-century ruler of the same
+      name.
+claims:
+  - text: The charter was issued from Mahishmati and specifies supplies for Buddha worship and the
+      community, as well as repairs to the vihara.
+    grade: A
+    sources:
+      - id: src.mirashi-1955-kalachuri-chedi-inscriptions
+        locator: Bagh Cave Plate of Subandhu
+  - text: Oskar von Hinüber notes that neither Subandhu plate found at Bagh explicitly calls its
+      recipient a cave monastery.
+    grade: C
+    sources:
+      - src.hinuber-2018-second-subandhu-grant
+relations: []
+tags:
+  - buddhism
+  - land-grant
+  - malwa
+review:
+  status: draft
+  author: codex-gpt-6

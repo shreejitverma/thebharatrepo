@@ -1,0 +1,71 @@
+id: event.abhimanyu-enters-formation
+type: event
+kind: event
+names:
+  en: "Abhimanyu enters the Kaurava formation"
+  iast: "Abhimanyoś cakravyūhapraveśa"
+  native: "अभिमन्योश्चक्रव्यूहप्रवेश"
+summary: >-
+  In the Mahabharata, Abhimanyu enters the Kaurava battle formation while his allies are prevented
+  from following. He is surrounded and killed, prompting the epic to confront the conduct of his
+  opponents.
+summaries:
+  kids: >-
+    In the Mahabharata, Abhimanyu enters a battle formation and his allies are kept from joining
+    him. He is trapped, and his death leaves his family grieving.
+  teen: >-
+    The Drona Parvan places Abhimanyu's death after he enters a formation that his allies cannot
+    follow him into. The episode raises questions about what fighters owe to an isolated opponent.
+region: "Kurukshetra in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Drona Parvan 7.34-48" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. This reckoning
+      puts the war around 3138 BCE, counting back from the conventional Kali epoch.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Drona Parvan 7.34-48" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The Aihole
+      reckoning places the Bharata war around 3102 BCE. The bounds are a broad window inferred
+      from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Drona Parvan 7.34-48" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The
+      Yudhishthira era quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds
+      are a broad window inferred from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+claims:
+  - text: >-
+      The Drona Parvan of the Mahabharata describes Abhimanyu's entry into the formation,
+      Jayadratha barring his allies from following and the young warrior's death.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Drona Parvan 7.34-48" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: part-of, target: event.kurukshetra-war }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

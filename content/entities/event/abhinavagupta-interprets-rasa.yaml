@@ -1,0 +1,26 @@
+id: event.abhinavagupta-interprets-rasa
+type: event
+kind: art
+names:
+  en: "Abhinavagupta writes his commentary on the Natyashastra"
+summary: "Abhinavagupta wrote the Abhinavabharati around the turn of the eleventh century. His commentary on the Natyashastra examined how a spectator experiences rasa, the distinctive feeling evoked by a performance."
+summaries:
+  kids: "Abhinavagupta asked why a play can make us feel joy or sadness even when we know the story is being acted. He wrote about those feelings in a guide to an older book on theatre."
+  teen: "Abhinavagupta used his commentary on the Natyashastra to explain rasa from the spectator’s point of view. He considered earlier explanations before setting out his own account of aesthetic experience."
+region: "Kashmir"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "980", latest: "1020", best: "1000", precision: decade, circa: true }
+    grade: B
+    label: "Chronology of Abhinavagupta’s writings"
+    sources: [{ id: "src.pollock-2016-rasa-reader", locator: "Part III" }]
+    note: "Pollock places the writing of the commentary around 1000 CE."
+claims:
+  - text: "The commentary on the Natyashastra discusses earlier interpreters of Bharata’s rasa formula and develops an account centred on the audience’s aesthetic experience."
+    grade: B
+    sources: [{ id: "src.pollock-2016-rasa-reader", locator: "Part III" }]
+relations:
+  - { kind: related-to, target: person.abhinavagupta }
+  - { kind: commented-on, target: text.natyashastra }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+review: { status: draft, author: "codex-gpt-6" }

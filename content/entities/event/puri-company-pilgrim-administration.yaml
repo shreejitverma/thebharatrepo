@@ -1,0 +1,25 @@
+id: event.puri-company-pilgrim-administration
+type: event
+kind: event
+names:
+  en: "The East India Company regulates its pilgrim tax at Puri"
+summary: "In April 1806 the East India Company issued a regulation on the tax paid by pilgrims visiting Jagannath's temple at Puri. The measure formalised the levy under Company rule."
+summaries:
+  kids: "The East India Company made rules for collecting a tax from people visiting the Jagannath temple at Puri."
+  teen: "The 1806 regulation placed a levy on travel to the Jagannath temple within the Company's revenue system. The India Office Records preserve a printed copy."
+region: "Puri, then Bengal Presidency"
+datings:
+  - method: documentary
+    range: { earliest: "1806", latest: "1806", precision: day, circa: false }
+    grade: A
+    label: "Governor-General's regulation of 3 April 1806"
+    sources: ["src.british-library-jagannath-pilgrim-tax-records"]
+claims:
+  - text: "The British Library's India Office Records catalogue identifies a printed regulation of 3 April 1806 concerning the Jagannath pilgrim tax."
+    grade: A
+    sources: ["src.british-library-jagannath-pilgrim-tax-records"]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: ["pilgrimage","puri","pilgrim-tax"]
+review: { status: draft, author: codex-gpt-6 }

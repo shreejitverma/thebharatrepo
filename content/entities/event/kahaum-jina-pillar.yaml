@@ -1,0 +1,47 @@
+id: event.kahaum-jina-pillar
+type: event
+kind: dharma
+names:
+  en: Madra erects a Jain pillar at Kahaum
+  iast: Kahāuma meṃ Madra kā Jaina stambha
+  native: कहाऊम में मद्र का जैन स्तम्भ
+  nativeLang: hi
+summary: The Kahaum inscription credits Madra with setting up a stone pillar and images honouring
+  five Jinas. The dedication is dated to Skandagupta’s reign.
+summaries:
+  kids: Madra put up a pillar and images to honour five revered Jain teachers, called Jinas.
+  teen: The Kahaum dedication names its patron and commemorates five Jinas. It is a dated record of
+    Jain worship in the eastern Gangetic plain during Skandagupta’s reign.
+region: Kahaum, Deoria district, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "460"
+      latest: "461"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 141
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 29, Kahaum Stone Pillar Inscription
+    note: The pillar gives year 141 in the month of Jyeshtha under Skandagupta.
+claims:
+  - text: The donor Madra names five figures characterised as victors and credits himself with
+      erecting the stone pillar.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 29, Kahaum Stone Pillar Inscription
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: artifact.bhitari-pillar-inscription-skandagupta
+tags:
+  - jainism
+  - pillar
+  - dedication
+review:
+  status: draft
+  author: codex-gpt-6

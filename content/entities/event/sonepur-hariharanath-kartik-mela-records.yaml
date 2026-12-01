@@ -1,0 +1,24 @@
+id: event.sonepur-hariharanath-kartik-mela-records
+type: event
+kind: art
+names:
+  en: "Sevak Ram records the Sonepur Kartik Purnima fair in a watercolour"
+summary: "Sevak Ram’s watercolour dated 1809 depicts boats, fair tents and crowds at the Harihar Kshetra festival at Sonepur. An inscription on the reverse describes Kartik Purnima bathing at the confluence of the Gandak and Ganga."
+summaries:
+  kids: "Sevak Ram painted boats, people and tents at a fair in Bihar. The writing on the back says people came to bathe where two rivers meet."
+  teen: "A dated watercolour preserves a view of the Harihar Kshetra fair. Its inscription connects the crowds and river crossing with worship at the Gandak-Ganga confluence on the Kartik full moon."
+region: "Sonepur, Bihar"
+datings:
+  - method: documentary
+    range: { earliest: "1809", latest: "1809", precision: year, circa: false }
+    grade: A
+    label: "Date on Sevak Ram’s watercolour"
+    sources: ["src.ram-1809-harihar-kshetra-festival"]
+claims:
+  - text: "The British Library catalogues the watercolour as Add Or 15 and transcribes its description of bathing and devotion to Harihar Nath Mahadeo at the Gandak-Ganga confluence."
+    grade: A
+    sources: ["src.ram-1809-harihar-kshetra-festival"]
+  - text: "Anand Yang places Sonepur among the fairs where pilgrimage sustained seasonal commerce."
+    grade: B
+    sources: ["src.yang-1998-bazaar-india"]
+review: { status: draft, author: "codex-gpt-6" }

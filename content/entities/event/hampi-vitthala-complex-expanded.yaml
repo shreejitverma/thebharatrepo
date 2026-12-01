@@ -1,0 +1,54 @@
+id: event.hampi-vitthala-complex-expanded
+type: event
+kind: dharma
+names:
+  en: Vijayanagara patrons enlarge the Vitthala temple at Hampi
+summary: Royal and elite patrons enlarged an existing Vaishnava shrine at Hampi through a series of
+  sixteenth-century building projects. The works added entrance towers, shrines and ceremonial halls.
+summaries:
+  kids: Builders added tall gates, small shrines and large halls to a temple at Hampi. The work continued
+    for decades.
+  teen: The Vitthala temple grew in stages. Inscriptions and architectural research let historians trace
+    the expansion of a modest shrine into a major ceremonial complex.
+region: Hampi, Karnataka
+datings:
+  - method: art-historical
+    range:
+      earliest: 1513 CE
+      latest: 1554 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Documented building campaign
+    sources:
+      - src.lycett-2013-fall-of-vijayanagara
+      - id: src.eaton-2005-social-history-deccan
+        locator: p. 83
+    note: These endpoints delimit the major dated additions discussed in the architectural literature.
+claims:
+  - text: The sixteenth-century complex expanded around a smaller fifteenth-century shrine.
+    grade: B
+    sources:
+      - src.lycett-2013-fall-of-vijayanagara
+  - text: Dated works include entrance towers in 1513, a hundred-pillar pavilion in 1516 and a swing pavilion
+      in 1554.
+    grade: A
+    sources:
+      - id: src.eaton-2005-social-history-deccan
+        locator: p. 83
+relations:
+  - kind: located-at
+    target: site.hampi
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - vitthala
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Stone Chariot, Vitthala temple complex, Hampi.jpg
+  alt: Chariot-shaped stone shrine in the Vitthala temple courtyard at Hampi
+  credit: Kavita modi
+  license: CC BY-SA 4.0

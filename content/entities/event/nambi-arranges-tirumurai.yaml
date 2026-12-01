@@ -1,0 +1,65 @@
+id: event.nambi-arranges-tirumurai
+type: event
+kind: dharma
+names:
+  en: Nambiyandar Nambi arranges Shaiva hymns in Tamil tradition
+  iast: Nampiyāṇṭār Nampi Tirumuṟaikaḷait tokuttal
+  native: நம்பியாண்டார் நம்பி திருமுறைகளைத் தொகுத்தல்
+  nativeLang: ta
+summary: Tamil Shaiva tradition credits Nambiyandar Nambi with recovering and organizing the
+  Tevaram hymns under Chola patronage. The recovery story links the manuscripts to Chidambaram
+  and recalls the separate recovery of the melodies used to sing them.
+summaries:
+  kids: A Tamil Shaiva story tells how Nambi found hymns that had been shut away. It also tells
+    how people learned again how to sing them.
+  teen: The Tamil Shaiva recovery narrative makes Nambi and a Chola king central to the
+    transmission of the Tevaram. Temple inscriptions independently document hymn recitation in
+    the Chola period.
+region: Chidambaram, Tamil Nadu
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 1001 CE
+      latest: 1100 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Chola-era setting in Tamil Shaiva tradition
+    sources:
+      - src.shulman-2016-tamil-biography
+      - src.ifp-panniru-tirumurai
+    note: A widely told version associates Nambi with Rajaraja I. Accounts and their
+      identification of the royal patron vary.
+claims:
+  - text: The Tirumuraikanta Puranam, traditionally attributed to Umapati, tells of recovery at
+      Chidambaram and the rediscovery of melodic modes through a woman descended from a
+      saintly musician.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+      - src.shulman-2016-tamil-biography
+  - text: The first seven books of the mature Tirumurai contain the hymns of Sambandar, Appar and
+      Sundarar.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+      - src.peterson-1989-poems-to-siva
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: polity.chola-dynasty
+  - kind: located-at
+    target: site.chidambaram-nataraja-temple
+  - kind: related-to
+    target: person.rajaraja-i
+  - kind: related-to
+    target: event.sundarar-sings-devotees
+tags:
+  - bhakti
+  - tamil
+  - tevaram
+  - canon
+review:
+  status: draft
+  author: codex-gpt-6

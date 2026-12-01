@@ -1,0 +1,78 @@
+id: event.ashvatthama-attacks-camp
+type: event
+kind: event
+names:
+  en: "Ashvatthama attacks the sleeping Pandava camp"
+  iast: "Aśvatthāmnaḥ suptaśibirākramaṇa"
+  native: "अश्वत्थाम्नः सुप्तशिबिराक्रमण"
+summary: >-
+  In the Mahabharata, Ashvatthama attacks the sleeping camp of the Pandavas' allies after the main
+  battle. The slaughter extends the cycle of retaliation beyond the Kauravas' defeat.
+summaries:
+  kids: >-
+    In the Mahabharata, Ashvatthama strikes the camp at night after the battle is over. Many of
+    the people inside are killed while they sleep.
+  teen: >-
+    The Sauptika Parvan follows Ashvatthama's decision to attack after the main battle has ended.
+    It treats retaliation as a choice with consequences even when the contest for the throne is
+    decided.
+region: "Kurukshetra in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sauptika Parvan 10.1-8" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. This reckoning
+      puts the war around 3138 BCE, counting back from the conventional Kali epoch.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sauptika Parvan 10.1-8" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The Aihole
+      reckoning places the Bharata war around 3102 BCE. The bounds are a broad window inferred
+      from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sauptika Parvan 10.1-8" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The
+      Yudhishthira era quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds
+      are a broad window inferred from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+claims:
+  - text: >-
+      The Sauptika Parvan of the Mahabharata tells how Ashvatthama argues for a night attack and
+      how Kripa and Kritavarma accompany him to the camp.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sauptika Parvan 10.1-8" }
+  - text: >-
+      The Harivamsha has Brahma associate the slaughter of the sleeping warriors with the end of
+      Dvapara.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapter 43" }
+      - { id: src.balkaran-2023-visions-revisions, locator: "Chapter 17, Christopher R. Austin" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: event.kurukshetra-war }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

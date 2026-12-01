@@ -1,0 +1,25 @@
+id: event.albiruni-records-dipavali
+type: event
+kind: art
+names:
+  en: "Al-Biruni records Dipavali observance"
+summary: "Around 1030 CE, Al-Biruni described a Karttika new-moon festival he called Dibali. His account records gifts, visits to temples and the lighting of many lamps after dark."
+summaries:
+  kids: "A scholar named Al-Biruni wrote about a festival when people wore fine clothes, gave gifts and lit lamps at night. He called it Dibali."
+  teen: "Writing around 1030 CE, Al-Biruni placed Dibali on the Karttika new moon and described its lights and charitable giving. He also recorded a story connecting the festival with Bali."
+region: "Indian subcontinent"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1025", latest: "1035", best: "1030", precision: decade, circa: true }
+    grade: B
+    label: "Writing of Al-Biruni’s Indian account"
+    sources: [{ id: "src.sachau-1910-alberunis-india", locator: "Vol. 2, chapter LXXVI" }]
+    note: "The range places the act of recording the observance around 1030 CE."
+claims:
+  - text: "Al-Biruni describes people giving betel leaves and areca nuts, visiting temples, giving alms and lighting lamps at night."
+    grade: A
+    sources: [{ id: "src.sachau-1910-alberunis-india", locator: "Vol. 2, chapter LXXVI" }]
+relations:
+  - { kind: related-to, target: person.al-biruni }
+  - { kind: related-to, target: text.kitab-al-hind }
+review: { status: draft, author: "codex-gpt-6" }

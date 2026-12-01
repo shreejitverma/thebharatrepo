@@ -1,0 +1,35 @@
+id: event.narottama-kheturi-gathering
+type: event
+kind: art
+names:
+  en: "Gaudiya devotees gather at Kheturi in sectarian accounts"
+summary: >-
+  Gaudiya accounts describe Narottama Dasa and fellow teachers gathering devotees at Kheturi. The festival is remembered for bringing dispersed communities together through kirtan.
+summaries:
+  kids: >-
+    A Gaudiya story tells how devotees traveled to Kheturi to sing and worship together. The gathering helped people from different places feel part of one community.
+  teen: >-
+    Accounts of the Kheturi festival connect Narottama, Srinivasa and Shyamananda with a shared devotional gathering. Tony K. Stewart reads the stories as evidence for how dispersed followers understood their unity after Chaitanya.
+region: "Kheturi, present-day Bangladesh"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1575", latest: "1635", precision: century, circa: true }
+    grade: D
+    label: "Gaudiya accounts of Narottama's festival"
+    sources: [src.stewart-2011-replicating-vaisnava-worlds, src.stewart-2010-final-word-caitanya-caritamrta]
+    note: >-
+      The lineage narrative places the gathering in the generations after Chaitanya. Stewart argues for an early seventeenth-century setting.
+claims:
+  - text: >-
+      Stewart discusses the Kheturi festival through sectarian accounts, including the Narottamavilasa associated with the Bhaktiratnakara.
+    grade: B
+    sources: [src.stewart-2011-replicating-vaisnava-worlds]
+  - text: >-
+      The narratives portray kirtan as the practice through which the gathering reenacted the presence of Chaitanya's original community.
+    grade: B
+    sources: [src.stewart-2011-replicating-vaisnava-worlds]
+relations:
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+  - { kind: related-to, target: event.jiva-composes-sandarbhas }
+tags: [gaudiya-vaishnava,kirtan,festival]
+review: { status: draft, author: codex-gpt-6 }

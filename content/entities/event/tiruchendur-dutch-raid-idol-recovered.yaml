@@ -1,0 +1,30 @@
+id: event.tiruchendur-dutch-raid-idol-recovered
+type: event
+kind: dharma
+names:
+  en: "Tiruchendur reconsecrates the temple images returned after the Dutch raid"
+summary: "Tiruchendur reconsecrated its temple images in 1653 after they had been taken in a 1649 raid by the Dutch East India Company. A temple inscription names the Madurai Nayaka official Vadamalaiyappa Pillai, whom local tradition credits with recovering the image from the sea."
+summaries:
+  kids: "Temple images were taken during a Dutch raid at Tiruchendur. An official helped get them back, and a stone inscription records a ceremony for the recovered image."
+  teen: "Dutch records document negotiations for the return of the images. The Tiruchendur inscription records the image's ritual installation, while a local tradition tells of its recovery from the sea."
+region: "Tiruchendur, Tamil Nadu"
+datings:
+  - method: epigraphic
+    range: { earliest: "1653", latest: "1653", precision: year, circa: false }
+    grade: A
+    label: "Tiruchendur reconsecration inscription"
+    sources: ["src.vink-2015-encounters-opposite-coast", { id: "src.bes-branfoot-2024-rameshvaram", locator: "p. 354 and n. 86" }]
+claims:
+  - text: "A Tiruchendur inscription dated 1653 names Tirumalai Nayaka and Vadamalaiyappa Pillai in connection with the installation and ritual renewal of the recovered image."
+    grade: A
+    sources: ["src.vink-2015-encounters-opposite-coast"]
+  - text: "Bes and Branfoot document the Dutch seizure in February 1649, the return of the images and the reconsecration in early 1653."
+    grade: B
+    sources: [{ id: "src.bes-branfoot-2024-rameshvaram", locator: "p. 354 and n. 86" }]
+  - text: "Local tradition tells of Vadamalaiyappa Pillai recovering the image from the sea."
+    grade: D
+    sources: ["src.vink-2015-encounters-opposite-coast"]
+relations:
+  - { kind: related-to, target: polity.madurai-nayak-dynasty }
+tags: ["pilgrimage","murugan","tiruchendur"]
+review: { status: draft, author: codex-gpt-6 }

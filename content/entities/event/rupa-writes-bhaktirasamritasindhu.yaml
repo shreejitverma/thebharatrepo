@@ -1,0 +1,32 @@
+id: event.rupa-writes-bhaktirasamritasindhu
+type: event
+kind: dharma
+names:
+  en: "Rupa Goswami writes the Bhaktirasamritasindhu"
+summary: >-
+  Rupa Goswami sets out a theory of devotional rasa in the Bhaktirasamritasindhu. The work classifies ways of practicing Krishna devotion and the forms of emotion experienced in it.
+summaries:
+  kids: >-
+    Rupa wrote a book about different ways people feel and show love for Krishna. It describes feelings such as friendship and affection.
+  teen: >-
+    Rupa adapts the vocabulary of Sanskrit aesthetics to Krishna devotion. He distinguishes the practices and stages of bhakti from the organizing categories of devotional rasa.
+region: "Braj"
+datings:
+  - method: textual-internal
+    range: { earliest: "1535", latest: "1550", precision: decade, circa: true }
+    grade: C
+    label: "Composition around 1541 in Haberman's introduction"
+    sources: [{ id: src.gosvamin-2003-bhaktirasamrtasindhu, locator: "Introduction" }]
+    note: >-
+      Haberman places the composition around 1541.
+claims:
+  - text: >-
+      Rupa organizes the treatise into four divisions, treating kinds of devotion and the general, primary and secondary forms of devotional rasa.
+    grade: A
+    sources: [src.gosvamin-2003-bhaktirasamrtasindhu]
+relations:
+  - { kind: related-to, target: event.goswamis-settle-braj }
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+  - { kind: related-to, target: text.bhagavata-purana }
+tags: [gaudiya-vaishnava,rasa,bhakti]
+review: { status: draft, author: codex-gpt-6 }

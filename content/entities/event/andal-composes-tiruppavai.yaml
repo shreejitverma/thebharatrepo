@@ -1,0 +1,73 @@
+id: event.andal-composes-tiruppavai
+type: event
+kind: dharma
+names:
+  en: Andal composes the Tiruppavai
+  iast: Āṇṭāḷ Tiruppāvai iyaṟṟutal
+  native: ஆண்டாள் திருப்பாவை இயற்றுதல்
+  nativeLang: ta
+summary: Andal, also known as Kotai, composes a thirty-verse Tamil poem in which young women
+  wake their companions and seek Krishna together. The poem became part of winter worship in
+  the Tamil month of Margazhi. Its precise date is debated.
+summaries:
+  kids: In Andal’s poem, girls wake their friends before dawn and go together to sing to
+    Krishna. People recite the verses in winter.
+  teen: Andal turns a winter vow into a poem spoken by a group of young women. Its thirty verses
+    became a regular part of Margazhi observance in Sri Vaishnava worship.
+region: Srivilliputhur tradition, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 801 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Archana Venkatesan and Friedhelm Hardy
+    sources:
+      - src.venkatesan-2010-secret-garland
+      - src.hardy-1983-viraha-bhakti
+    note: Venkatesan places Kotai in the ninth century. Hardy’s relative chronology groups her
+      with Periyalvar.
+  - method: astronomical-reference
+    range:
+      earliest: 701 CE
+      latest: 800 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Eighth-century proposal reported by R. K. K. Rajarajan
+    sources:
+      - id: src.rajarajan-2013-vaishnava-divyadesas
+        locator: p. 43
+    note: Rajarajan cites Raju Kalidos’s reading of verse 13 as a reference to the rising of Venus
+      and setting of Jupiter around 731 CE. The line admits a poetic reading.
+claims:
+  - text: The thirty Tiruppavai verses move from the gathering of the girls to their appeal for
+      the privilege of serving Krishna.
+    grade: B
+    sources:
+      - src.venkatesan-2010-secret-garland
+  - text: The poem is recited during Margazhi in temples and in domestic worship.
+    grade: B
+    sources:
+      - src.venkatesan-2010-secret-garland
+relations:
+  - kind: related-to
+    target: person.andal
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: event.periyalvar-sings-pallandu
+tags:
+  - bhakti
+  - tamil
+  - margazhi
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6
+debate: Archana Venkatesan places Andal in the ninth century. R. K. K. Rajarajan reports an
+  eighth-century proposal that reads the sunrise imagery as an astronomical observation.

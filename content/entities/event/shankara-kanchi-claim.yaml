@@ -1,0 +1,37 @@
+id: event.shankara-kanchi-claim
+type: event
+kind: dharma
+names:
+  en: "Kanchi tradition places Shankara at its Kamakoti seat"
+summary: >-
+  The Kanchi Kamakoti lineage claims Adi Shankara as its first head. The claim is contested, and monastic lists and victory narratives allocate his final seat differently.
+summaries:
+  kids: >-
+    The Kanchi monastery remembers Shankara as its first teacher. Other communities tell different stories about where he finished teaching.
+  teen: >-
+    Kanchi's succession lists name Shankara as the seat's first head. The claim belongs to an ongoing disagreement about which institutions the teacher founded and where he spent his last years.
+region: "Kanchipuram, Tamil Nadu"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "600 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Kamakoti succession chronology"
+    sources: [src.clark-2006-dasanami-samnyasis]
+    note: >-
+      The Kanchi list cited by Clark places Shankara's tenure within a life reckoned from 509 to 477 BCE.
+claims:
+  - text: >-
+      Clark documents the Kanchi claim that Shankara headed a fifth seat himself while his disciples occupied the four directional seats.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis]
+  - text: >-
+      Clark discusses the Kanchi foundation story in the Madras recension of Anantanandagiri's Shankaravijaya. The Calcutta recension gives a different account centered on the succession at Sringeri.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: located-at, target: site.kanchipuram }
+debate: >-
+  Kamakoti proponents name Kanchi as Shankara's own seat. The four-direction Mathamnaya scheme lists Sringeri, Dvaraka, Puri and Jyotirmath, and other biographical narratives give a different location for his final years. These positions support different accounts of succession. Only the Kanchi claim supplies a date for this particular episode.
+tags: [advaita,matha,contested-tradition]
+review: { status: draft, author: codex-gpt-6 }

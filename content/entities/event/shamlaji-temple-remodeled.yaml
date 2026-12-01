@@ -1,0 +1,37 @@
+id: event.shamlaji-temple-remodeled
+type: event
+kind: dharma
+names:
+  en: Builders reconstruct the Vishnu temple at Shamlaji
+summary: Excavators assigned the reconstruction of the standing Vishnu shrine at Shamlaji to the sixteenth
+  century. They associated it with the last phase of the site's archaeological sequence.
+summaries:
+  kids: At Shamlaji, people rebuilt a temple to Vishnu. Archaeologists placed that work in the last part of
+    the site's long building history.
+  teen: The excavators at Shamlaji associated their fourth and final phase with the sixteenth-century
+    reconstruction of the standing Vishnu temple.
+region: Shamlaji, Gujarat
+datings:
+  - method: archaeological-stratigraphic
+    range:
+      earliest: "1501"
+      latest: "1600"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - id: src.ghosh-1964-indian-archaeology-1961-62
+        locator: p. 14
+claims:
+  - text: The excavation report associates Phase IV with the reconstruction of the standing temple.
+    grade: C
+    sources:
+      - id: src.ghosh-1964-indian-archaeology-1961-62
+        locator: p. 14
+tags:
+  - shamlaji
+  - vaishnavism
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6

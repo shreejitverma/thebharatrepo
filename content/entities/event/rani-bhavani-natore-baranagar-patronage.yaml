@@ -1,0 +1,46 @@
+id: event.rani-bhavani-natore-baranagar-patronage
+type: event
+kind: dharma
+names:
+  en: Rani Bhavani commissions the Char Bangla temples at Baranagar
+summary: Rani Bhavani of Natore sponsored the Char Bangla group of Shiva temples at Baranagar. The four
+  buildings use curved roof forms familiar from Bengali village architecture.
+summaries:
+  kids: Rani Bhavani had four Shiva temples built at Baranagar. Their roof shapes recall homes in Bengal,
+    and several walls carry carved clay panels.
+  teen: The Char Bangla group shows an eighteenth-century estate patron funding a local form of temple
+    architecture. The ASI dates the group to 1755.
+region: Baranagar, West Bengal
+datings:
+  - method: art-historical
+    range:
+      earliest: 1755 CE
+      latest: 1755 CE
+      precision: year
+      circa: false
+    grade: B
+    label: ASI chronology for the Char Bangla group
+    sources:
+      - src.asi-raiganj-char-bangla
+claims:
+  - text: The ASI attributes the four Shiva temples to Rani Bhavani and identifies their two-sloped Bengali
+      roof form.
+    grade: B
+    sources:
+      - src.asi-raiganj-char-bangla
+  - text: Vijayram Sen's account of a 1769 pilgrimage also credits Rani Bhavani with founding a Kali temple
+      and supporting charitable kitchens in Banaras.
+    grade: A
+    sources:
+      - id: src.curley-2020-styles-of-mastery
+        locator: Discussion of Tirthamangala, verses 771 to 776
+relations:
+  - kind: related-to
+    target: polity.bengal-nawabs
+tags:
+  - terracotta
+  - baranagar
+  - shaiva
+review:
+  status: draft
+  author: codex-gpt-6

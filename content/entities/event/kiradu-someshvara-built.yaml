@@ -1,0 +1,33 @@
+id: "event.kiradu-someshvara-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders erect the Someshvara temple at Kiradu"
+summary: "Builders raised a Shiva temple at Kiradu whose mouldings and carved figures illustrate the development of Maru-Gurjara architecture. Madhusudan Dhaky compared its details with the Sun temple at Modhera."
+summaries:
+  kids: "Builders covered the outside of the Shiva temple at Kiradu with carved bands and figures. Some details resemble carvings on other temples in western India."
+  teen: "Dhaky compares the Kiradu temple with early Maru-Gurjara buildings, including Modhera. The mouldings and the larger hall are evidence for how local builders developed this regional style."
+region: "Barmer, Rajasthan"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "1000 CE"
+      latest: "1050 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "M. A. Dhaky's early eleventh-century estimate"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+    note: "Dhaky compares the architectural forms of Someshvara with those of early Maru-Gurjara buildings."
+claims:
+  - text: "The base mouldings and ornament of the Someshvara temple contain features studied by Dhaky in tracing the emergence of Maru-Gurjara design."
+    grade: "B"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+relations:
+  - kind: "related-to"
+    target: "site.modhera-sun-temple"
+    note: "Dhaky compares architectural and ornamental features of the two temples."
+tags: ["shaivism","maru-gurjara","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

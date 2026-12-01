@@ -1,0 +1,32 @@
+id: "event.osian-harihara-dedicated"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders establish the early Harihara shrines at Osian"
+summary: "Builders erected stone shrines at Osian in the early Pratihara period. Their sculptural programmes include Harihara, the form that joins features of Vishnu and Shiva."
+summaries:
+  kids: "Some sculptures at Osian show Vishnu and Shiva together in one figure. Builders carved these images for stone temples."
+  teen: "Harihara images combine the attributes of two deities in one body. The temples' profiles and sculpture place them in the early phase of Osian's temple building."
+region: "Jodhpur, Rajasthan"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "725 CE"
+      latest: "850 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early Pratihara temple-building phase"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2","src.chandra-1975-indian-temple-architecture"]
+    note: "The architectural and sculptural comparisons date the early shrines within the eighth and ninth centuries."
+claims:
+  - text: "The shrines named for Harihara belong to an early building phase at Osian and preserve images of the composite deity."
+    grade: "B"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+relations:
+  - kind: "related-to"
+    target: "polity.gurjara-pratihara-dynasty"
+tags: ["harihara","nagara","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

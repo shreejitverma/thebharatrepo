@@ -1,0 +1,53 @@
+id: event.poonthanam-composes-jnanappana
+type: event
+kind: dharma
+names:
+  en: Poonthanam composes the Malayalam Jnanappana
+  iast: Pūntānaṃ Jñānappāna racikkunnu
+  native: പൂന്താനം ജ്ഞാനപ്പാന രചിക്കുന്നു
+  nativeLang: ml
+summary: Poonthanam composes a Malayalam poem that reflects on mortality, the instability of
+  worldly standing and devotion to Krishna. Literary historians place the Jnanappana around
+  the transition from the sixteenth to the seventeenth century.
+summaries:
+  kids: Poonthanam wrote a poem about how quickly life can change. He asks readers to remember
+    Krishna.
+  teen: The Jnanappana uses a Malayalam song form to ask what matters when wealth, rank and even
+    life can disappear. Its composition date is approximate.
+region: Kerala
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1570 CE
+      latest: 1640 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Early modern Malayalam devotional poetry
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+      - src.shibila-2024-unsung-annals-mappilas
+    note: The window reflects Poonthanam’s literary placement. The poem has no secure composition
+      year.
+claims:
+  - text: The Jnanappana uses Malayalam verse to reflect on impermanence and the devotional
+      recitation of Krishna’s names.
+    grade: B
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+  - text: Shibila A. cites T. T. Sreekumar’s view that the date of Jnanappana remains conjectural
+      and that the poem may be contemporary with or later than the Muhyudheen Mala.
+    grade: C
+    sources:
+      - src.shibila-2024-unsung-annals-mappilas
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - bhakti
+  - malayalam
+  - guruvayur
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

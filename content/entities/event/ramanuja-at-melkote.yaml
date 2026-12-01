@@ -1,0 +1,37 @@
+id: event.ramanuja-at-melkote
+type: event
+kind: dharma
+names:
+  en: "Ramanuja takes refuge at Melkote in Sri Vaishnava tradition"
+summary: >-
+  Sri Vaishnava accounts say that Ramanuja sought refuge in the Hoysala country and stayed at Melkote. They connect his residence with the worship of Narayana there and with the court of Vishnuvardhana.
+summaries:
+  kids: >-
+    A Sri Vaishnava story tells how Ramanuja went to live at Melkote in Karnataka. The place became an important center of worship for his followers.
+  teen: >-
+    Accounts of Ramanuja's departure from the Chola country link the spread of Sri Vaishnavism to Melkote and the Hoysalas. Historians compare the accounts because they differ in their details and were transmitted long after his lifetime.
+region: "Melkote, Karnataka"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1100", latest: "1137", precision: century, circa: true }
+    grade: D
+    label: "Sri Vaishnava lineage accounts"
+    sources: [src.carman-1974-theology-of-ramanuja, src.srivathsan-1995-persecution-of-ramanuja]
+    note: >-
+      The early twelfth-century setting is inferred from the traditional sequence of Ramanuja's life and the story's association with the Hoysala court.
+claims:
+  - text: >-
+      The Guruparamparaprabhavam lineage narratives and the Srirangam temple chronicle preserve accounts of Ramanuja's departure from the Chola country and his residence in the west.
+    grade: B
+    sources: [src.srivathsan-1995-persecution-of-ramanuja, src.carman-1974-theology-of-ramanuja]
+  - text: >-
+      A. Srivathsan compares versions that differ in their treatment of the persecution said to have led to his departure.
+    grade: B
+    sources: [src.srivathsan-1995-persecution-of-ramanuja]
+relations:
+  - { kind: related-to, target: person.ramanuja }
+  - { kind: related-to, target: person.vishnuvardhana-hoysala }
+  - { kind: related-to, target: polity.hoysala-dynasty }
+  - { kind: related-to, target: polity.chola-dynasty }
+tags: [sri-vaishnava,hoysala,hagiography]
+review: { status: draft, author: codex-gpt-6 }

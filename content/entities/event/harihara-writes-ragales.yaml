@@ -1,0 +1,58 @@
+id: event.harihara-writes-ragales
+type: event
+kind: dharma
+names:
+  en: Harihara composes Kannada narratives of Shiva’s devotees
+  iast: Harihara Śivabhaktara ragaḷegaḷannu racisuvudu
+  native: ಹರಿಹರ ಶಿವಭಕ್ತರ ರಗಳೆಗಳನ್ನು ರಚಿಸುವುದು
+  nativeLang: kn
+summary: Harihara composes verse narratives about Shiva’s devotees in Kannada ragale metre.
+  His collection brings figures from Tamil Shaiva tradition into conversation with local
+  devotees such as Basava and Mahadevi.
+summaries:
+  kids: Harihara wrote Kannada stories in verse about people who served Shiva, including saints
+    remembered in both the Tamil and Kannada countries.
+  teen: Harihara’s Ragales tell stories about both Tamil and Kannada Shaiva devotees. The work
+    is an early Kannada witness to the lives of the Sharanas and to the movement of saintly
+    stories across languages.
+region: Kannada-speaking Deccan
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1180 CE
+      latest: 1250 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Early Kannada Virashaiva narrative chronology
+    sources:
+      - src.ben-herut-2025-stories-shivas-saints
+      - src.fisher-2021-after-saiva-age
+    note: Recent scholarship places the surviving Ragales around the transition to the thirteenth
+      century.
+claims:
+  - text: The collection contains narratives of Basava, Allama Prabhu and Akka Mahadevi.
+    grade: B
+    sources:
+      - src.ben-herut-2025-stories-shivas-saints
+  - text: Harihara also reworks stories of Tamil Shaiva saints for a Kannada literary audience.
+    grade: B
+    sources:
+      - src.ben-herut-2025-stories-shivas-saints
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: person.basava
+  - kind: related-to
+    target: person.akka-mahadevi
+  - kind: related-to
+    target: text.vachana-sahitya
+tags:
+  - bhakti
+  - kannada
+  - virashaiva
+  - hagiography
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,26 @@
+id: event.hemkund-sahib-shrine-established
+type: event
+kind: site
+names:
+  en: "Sikh pilgrims build a gurdwara at Hemkund"
+summary: "Sikh pilgrims established a gurdwara on the shore of Hemkund in 1936. Kristina Myrvold traces the foundation to Sant Sohan Singh's identification of the lake and its seven surrounding peaks with a place described in the Bachitar Natak."
+summaries:
+  kids: "Sikh pilgrims built a gurdwara by a mountain lake after connecting the landscape with a description in a Sikh text."
+  teen: "In the 1930s Sant Sohan Singh searched for the place where, according to the Bachitar Natak, Guru Gobind Singh had meditated before birth. Myrvold dates the building of the gurdwara to 1936."
+region: "Hemkund, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1936", latest: "1936", precision: year, circa: false }
+    grade: B
+    label: "Foundation dated by Kristina Myrvold"
+    sources: ["src.myrvold-2007-inside-the-gurus-gate"]
+claims:
+  - text: "Myrvold reports that Sohan Singh identified the site by its seven peaks and that a gurdwara was built there in 1936."
+    grade: B
+    sources: ["src.myrvold-2007-inside-the-gurus-gate"]
+relations:
+  - { kind: related-to, target: tradition.sikh-gurus }
+  - { kind: related-to, target: person.guru-gobind-singh }
+  - { kind: related-to, target: text.dasam-granth }
+tags: ["pilgrimage","hemkund","sikh-pilgrimage","gurdwara"]
+review: { status: draft, author: codex-gpt-6 }

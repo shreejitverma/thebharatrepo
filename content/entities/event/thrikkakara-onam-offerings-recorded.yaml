@@ -1,0 +1,28 @@
+id: event.thrikkakara-onam-offerings-recorded
+type: event
+kind: dharma
+names:
+  en: "An inscription sets out Onam offerings at Thrikkakara"
+summary: "A stone record from the reign of Bhaskara Ravivarman documents arrangements for festival offerings and feeding at Thrikkakara. The shrine became a major centre of Onam celebration associated with Vamana."
+summaries:
+  kids: "A stone at Thrikkakara tells how people arranged food for temple worship during Onam. The temple is associated with Vamana, a form of Vishnu."
+  teen: "A Thrikkakara inscription from the Chera period ties donations and food offerings to the days leading up to Onam. It shows how a temple organised a festival through gifts and obligations."
+region: "Thrikkakara, Kerala"
+datings:
+  - method: epigraphic
+    range: { earliest: "975", latest: "1025", precision: century, circa: true }
+    grade: C
+    label: "Chera-period Thrikkakara inscriptions"
+    sources: [{ id: "src.rao-1916-travancore-archaeological-series-2", locator: "Tirukkakkarai inscriptions of Bhaskara Ravivarman, pp. 46-48" }]
+    note: "The range allows for alternative conversions of the king’s regnal dates."
+claims:
+  - text: "The inscription series from Thrikkakara documents festival offerings between Puradam and Onam in the reign of Bhaskara Ravivarman."
+    grade: A
+    sources: [{ id: "src.rao-1916-travancore-archaeological-series-2", locator: "Tirukkakkarai inscriptions of Bhaskara Ravivarman, pp. 46-48" }]
+  - text: "The Census monograph describes the association of the Thrikkakara shrine with Vamana and the Onam festival."
+    grade: B
+    sources: [{ id: "src.census-1961-onam-festival", locator: "Chapter IV" }]
+relations:
+  - { kind: related-to, target: polity.chera-dynasty }
+  - { kind: related-to, target: event.tiruvalla-plates-endow-onam }
+review: { status: draft, author: "codex-gpt-6" }

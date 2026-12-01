@@ -1,0 +1,26 @@
+id: event.gurus-organize-odissi-research-centre
+type: event
+kind: art
+names:
+  en: "Odisha gives the Odissi Research Centre autonomy"
+summary: "On 15 July 1986, the Government of Odisha made the Odissi Research Centre an autonomous body. The centre had begun work in 1984 to research and document Odissi dance and its music."
+summaries:
+  kids: "Odisha gave a centre for Odissi dance more control over its own work in 1986. Its team collected and recorded dances and music."
+  teen: "The Odissi Research Centre began work in 1984 and became autonomous two years later. Dancer Kumkum Mohanty recalls working with teachers to document and classify elements of the repertoire."
+region: "Bhubaneswar, Odisha"
+datings:
+  - method: documentary
+    range: { earliest: "1986", latest: "1986", precision: day, circa: false }
+    grade: A
+    label: "Kumkum Mohanty’s account, 15 July 1986"
+    sources: [{ id: "src.patnaik-hussain-2013-march-modern-odisha", locator: "Kumkum Mohanty, The Odissi Research Centre" }]
+claims:
+  - text: "Kumkum Mohanty dates the centre’s establishment to 24 February 1984 and its conversion into an autonomous body to 15 July 1986."
+    grade: A
+    sources: [{ id: "src.patnaik-hussain-2013-march-modern-odisha", locator: "Kumkum Mohanty, The Odissi Research Centre" }]
+  - text: "Mohanty records visits to temples in Puri to film dancers and document the history of their teachers."
+    grade: A
+    sources: [{ id: "src.patnaik-hussain-2013-march-modern-odisha", locator: "Kumkum Mohanty, The Odissi Research Centre" }]
+relations:
+  - { kind: related-to, target: tradition.odissi }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,51 @@
+id: "event.madhavdev-assembles-namghosha"
+type: "event"
+kind: "dharma"
+names:
+  en: "Madhavdev completes the Namghosha"
+  native: "মাধৱদেৱৰ নামঘোষা সম্পূৰ্ণ হয়"
+  iast: "Mādhavadevar Nāmaghoṣā sampūrṇa haẏa"
+  nativeLang: "as"
+summary: "Madhavdev completed the Namghosha near the end of his life in the late sixteenth century. Its Assamese verses give congregations a repertoire for chanting the divine name and expressing refuge and devotion."
+summaries:
+  kids: "Madhavdev wrote verses that people could chant together. They teach devotion by repeating and praising the divine name."
+  teen: "The Namghosha gives Assamese form to a devotional repertoire that includes material drawn from Sanskrit scripture. Its verses serve as both instruction and congregational praise."
+region: "Assam and Cooch Behar"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1570 CE"
+      latest: "1600 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late composition in Satyendranath Sarma’s literary history"
+    sources:
+      - "src.sarma-1985-madhavadeva"
+      - "src.neog-1965-sankaradeva-and-his-times"
+    note: "Sarma places the final touches in Madhavdev’s last years."
+claims:
+  - text: "The Namghosha draws on Sanskrit scriptural verse and includes Assamese compositions by Madhavdev."
+    grade: "B"
+    sources:
+      - "src.sarma-1985-madhavadeva"
+  - text: "The work supplies verses for worship in the Ekasarana tradition."
+    grade: "B"
+    sources:
+      - "src.sarma-1985-madhavadeva"
+      - "src.sarma-1966-neo-vaisnavite-movement"
+relations:
+  - kind: "related-to"
+    target: "tradition.ekasarana-dharma"
+  - kind: "related-to"
+    target: "text.bhagavata-purana"
+  - kind: "related-to"
+    target: "event.madhavdev-accepts-ekasarana"
+tags:
+  - "bhakti"
+  - "assamese"
+  - "namghar"
+  - "krishna-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,70 @@
+id: event.ramachandra-restores-jagannath-worship
+type: event
+kind: dharma
+names:
+  en: Ramachandra Deva reestablishes Jagannath worship at Puri
+summary: Ramachandra Deva of Khurda sponsored the installation of new Jagannath images at Puri. The
+  chronology is debated, in part because the images may initially have been worshipped at Khurda.
+summaries:
+  kids: A ruler named Ramachandra Deva helped bring worship back to Puri with new sacred images. The
+    images may have been kept at his fort first.
+  teen: Restoring the images helped Ramachandra claim the authority of earlier rulers associated with
+    Puri. Historians distinguish the making and initial worship of the images from their
+    installation at Puri.
+region: Puri, Odisha
+datings:
+  - method: textual-internal
+    range:
+      earliest: "1575"
+      latest: "1575"
+      precision: year
+      circa: true
+    grade: C
+    label: Usual 1575 chronology discussed by Hermann Kulke
+    sources:
+      - id: src.kulke-1974-kings-without-a-kingdom
+        locator: p. 63 n. 16
+    note: The conventional date may refer to an installation at Khurda.
+    primaryReason: The date represents an earlier published chronology for the reinstallation considered
+      against the later placement at Puri.
+  - method: scholarly-consensus
+    range:
+      earliest: "1580"
+      latest: "1595"
+      precision: decade
+      circa: true
+    grade: C
+    label: Kulke's later chronology for the installation at Puri
+    sources:
+      - src.kulke-1974-kings-without-a-kingdom
+      - src.eschmann-2014-cult-of-jagannatha
+    note: Kulke considers a transfer to Puri unlikely before 1580. The edited volume reports a date of
+      1590.
+claims:
+  - text: Kulke connects the installation of new wooden images at Puri with the legitimacy of the Khurda
+      rulers.
+    grade: B
+    sources:
+      - src.kulke-1974-kings-without-a-kingdom
+  - text: The Madala Panji recounts the ritual continuity of the deity through the preservation of a
+      sacred portion of the earlier image.
+    grade: B
+    sources:
+      - src.kulke-1974-kings-without-a-kingdom
+      - src.eschmann-2014-cult-of-jagannatha
+relations:
+  - kind: located-at
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: tradition.jagannath-cult
+  - kind: related-to
+    target: event.kalapahar-campaigns-in-odisha
+debate: An early chronology gives 1575. Hermann Kulke distinguishes an earlier installation at
+  Khurda from the move to Puri, which the edited Jagannath volume places in 1590.
+tags:
+  - puri
+  - jagannath
+  - khurda
+review:
+  status: draft
+  author: codex-gpt-6

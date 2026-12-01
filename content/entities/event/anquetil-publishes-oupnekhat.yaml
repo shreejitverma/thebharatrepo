@@ -1,0 +1,31 @@
+id: event.anquetil-publishes-oupnekhat
+type: event
+kind: dharma
+names:
+  en: "Anquetil-Duperron publishes the Latin Oupnek'hat"
+summary: "Anquetil-Duperron published his Latin Oupnek'hat in two volumes at Strasbourg. It transmitted a collection of Upanishads to readers of Latin through the Persian version associated with Dara Shikoh."
+summaries:
+  kids: "Anquetil-Duperron translated a Persian collection of the Upanishads into Latin and published it in two books."
+  teen: "The two volumes show one route by which the Upanishads reached European readers. Anquetil-Duperron worked through the Persian Sirr-i Akbar, which Dara Shikoh had commissioned from Sanskrit."
+region: "Strasbourg"
+datings:
+  - method: documentary
+    range: { earliest: "1801", latest: "1802", precision: year, circa: false }
+    grade: A
+    label: "Imprints of the two published volumes"
+    sources: [src.anquetil-duperron-1801-oupnekhat]
+    note: "The two volumes carry consecutive publication years."
+claims:
+  - text: "The Strasbourg edition appeared in two volumes and identifies Persian as the language from which its Latin text was rendered."
+    grade: A
+    sources: [src.anquetil-duperron-1801-oupnekhat]
+  - text: "The Persian collection behind the Latin translation was Dara Shikoh's Sirr-i Akbar."
+    grade: B
+    sources: [src.truschke-2016-culture-of-encounters, src.anquetil-duperron-1801-oupnekhat]
+relations:
+  - { kind: related-to, target: person.anquetil-duperron }
+  - { kind: related-to, target: person.dara-shikoh }
+  - { kind: related-to, target: text.sirr-i-akbar }
+  - { kind: related-to, target: text.upanishads }
+tags: [textual-transmission, upanishads, translation, latin]
+review: { status: draft, author: "codex-gpt-6" }

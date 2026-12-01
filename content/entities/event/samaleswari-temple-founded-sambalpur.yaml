@@ -1,0 +1,36 @@
+id: event.samaleswari-temple-founded-sambalpur
+type: event
+kind: dharma
+names:
+  en: The Chauhan court establishes a shrine to Samaleswari
+summary: The foundation of a shrine to Samaleswari at Sambalpur is associated with the Chauhan ruler Balaram Dev
+  in the sixteenth century. Odisha's heritage account attributes later work to Chhatra Sai Deo.
+summaries:
+  kids: The Chauhan court helped establish a shrine for the Goddess Samaleswari near the Mahanadi River.
+  teen: Odisha's heritage account distinguishes Balaram Dev's foundation from renovations attributed to
+    a later Chauhan ruler. The temple stands near the Mahanadi.
+region: Sambalpur, Odisha
+datings:
+  - method: documentary
+    range:
+      earliest: "1501"
+      latest: "1600"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.odisha-tourism-samaleswari-temple
+    label: Early Chauhan foundation
+claims:
+  - text: Odisha Tourism attributes the foundation to Balaram Dev and a later renovation to Chhatra Sai Deo.
+    grade: C
+    sources:
+      - src.odisha-tourism-samaleswari-temple
+tags:
+  - sambalpur
+  - samaleswari
+  - chauhan
+  - shakti
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,53 @@
+id: event.tughluq-army-takes-warangal
+type: event
+kind: event
+names:
+  en: Ulugh Khan takes Warangal and ends Kakatiya rule
+summary: Ulugh Khan's forces took Warangal in 1323 and ended Kakatiya rule. After the conquest,
+  parts of the former royal and ritual centre were dismantled or reused.
+summaries:
+  kids: An army from Delhi captured the Kakatiya capital. Some of the carved stones from its buildings
+    were reused.
+  teen: Warangal's capture made the city a provincial centre of the Delhi Sultanate. Its reused stones
+    and damaged royal temple complex allow historians to investigate how the site changed.
+region: Warangal, Telangana
+datings:
+  - method: documentary
+    range:
+      earliest: "1323"
+      latest: "1323"
+      precision: year
+      circa: false
+    grade: B
+    label: Tughluq conquest chronology
+    sources:
+      - src.jackson-1999-delhi-sultanate
+      - src.talbot-2001-precolonial-india-in-practice
+      - src.eaton-2013-power-memory-architecture
+claims:
+  - text: Warangal fell to Ulugh Khan, the future Muhammad bin Tughluq, in 1323.
+    grade: B
+    sources:
+      - src.jackson-1999-delhi-sultanate
+      - src.talbot-2001-precolonial-india-in-practice
+  - text: Eaton and Wagoner connect the dismantling of the Swayambhu Shiva temple and reuse of
+      architectural fragments with the transformation of the conquered capital.
+    grade: B
+    sources:
+      - src.eaton-2013-power-memory-architecture
+relations:
+  - kind: located-at
+    target: site.warangal-fort
+  - kind: related-to
+    target: polity.kakatiya-dynasty
+  - kind: related-to
+    target: polity.delhi-sultanate
+  - kind: related-to
+    target: polity.tughlaq-dynasty
+tags:
+  - warangal
+  - kakatiya
+  - tughluq
+review:
+  status: draft
+  author: codex-gpt-6

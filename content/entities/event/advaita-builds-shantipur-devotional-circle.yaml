@@ -1,0 +1,44 @@
+id: event.advaita-builds-shantipur-devotional-circle
+type: event
+kind: dharma
+names:
+  en: Advaita Acharya establishes a devotional circle at Shantipur
+summary: Advaita Acharya helped establish Shantipur as a centre of Krishna devotion in the period associated
+  with Chaitanya. A hereditary lineage of religious teachers developed there.
+summaries:
+  kids: People gathered around Advaita Acharya in Shantipur to worship Krishna. Teachers from his family
+    continued the tradition.
+  teen: Joseph O'Connell identifies the hereditary Goswami lineage of Shantipur with Advaita Acharya, a
+    prominent associate of Chaitanya. The beginnings of the circle are known through the early history of
+    that devotional community.
+region: Shantipur, West Bengal
+datings:
+  - method: textual-internal
+    range:
+      earliest: "1475"
+      latest: "1535"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.oconnell-2018-caitanya-vaisnavism-bengal
+      - src.stewart-2010-final-word-caitanya-caritamrta
+    label: Early Chaitanya movement
+claims:
+  - text: O'Connell identifies Shantipur as the seat of a hereditary Goswami lineage founded by Advaita, one of
+      Chaitanya's leading associates in Bengal.
+    grade: B
+    sources:
+      - src.oconnell-2018-caitanya-vaisnavism-bengal
+relations:
+  - kind: related-to
+    target: person.chaitanya-mahaprabhu
+  - kind: related-to
+    target: person.krishna
+tags:
+  - shantipur
+  - advaita-acharya
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

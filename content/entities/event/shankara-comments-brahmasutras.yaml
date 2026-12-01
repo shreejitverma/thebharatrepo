@@ -1,0 +1,50 @@
+id: event.shankara-comments-brahmasutras
+type: event
+kind: dharma
+names:
+  en: "Shankara writes his commentary on the Brahma Sutras"
+summary: >-
+  Shankara's Brahma Sutra commentary sets out a nondual interpretation of the Upanishads and connects liberation with knowledge of the self. Its composition date depends on competing reconstructions of Shankara's career.
+summaries:
+  kids: >-
+    Shankara wrote a guide to an old set of teachings. He argued that knowing the deepest truth about the self brings spiritual freedom.
+  teen: >-
+    Shankara opens his commentary with an account of superimposition, the confusion of the self with what belongs to the body and mind. The work became a point of departure for Vedanta interpreters from several schools.
+datings:
+  - method: textual-internal
+    range: { earliest: "700", latest: "750", precision: decade, circa: true }
+    grade: C
+    label: "Nakamura's early eighth-century chronology"
+    sources: [src.nakamura-1983-early-vedanta, src.dalal-2021-shankara]
+    note: >-
+      Nakamura's relative chronology places the author's activity in the earlier eighth century.
+  - method: textual-internal
+    range: { earliest: "756", latest: "772", precision: decade, circa: true }
+    grade: C
+    label: "Kengo Harimoto's proposed composition window"
+    sources: [src.uskokov-2018-early-advaita-dissertation]
+    note: >-
+      Harimoto identifies historical rulers in examples in the commentary and argues for this interval.
+  - method: textual-internal
+    range: { earliest: "788", latest: "820", precision: decade, circa: true }
+    grade: C
+    label: "Composition under the conventional chronology"
+    sources: [src.isayeva-1993-shankara-indian-philosophy]
+    note: >-
+      The conventional dates for Shankara's career provide a broad horizon for composition in that reconstruction.
+claims:
+  - text: >-
+      In the introductory discussion Shankara describes how the self and non-self are superimposed on one another.
+    grade: A
+    sources: [{ id: src.thibaut-1890-vedanta-sutras-shankara, locator: "Introduction to the commentary" }]
+  - text: >-
+      The Brahma Sutra commentary is among the core works scholars assign to Shankara.
+    grade: B
+    sources: [src.dalal-2021-shankara, src.isayeva-1993-shankara-indian-philosophy]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: commented-on, target: text.brahma-sutras }
+debate: >-
+  Nakamura's earlier chronology and the conventional 788 to 820 reckoning place the work in different periods of Shankara's career. Harimoto proposes 756 to 772 specifically for the commentary from its historical allusions.
+tags: [advaita,brahma-sutras,contested-date]
+review: { status: draft, author: codex-gpt-6 }

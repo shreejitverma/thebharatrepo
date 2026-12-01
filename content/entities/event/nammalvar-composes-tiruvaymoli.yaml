@@ -1,0 +1,83 @@
+id: event.nammalvar-composes-tiruvaymoli
+type: event
+kind: dharma
+names:
+  en: Nammalvar composes the Tiruvaymoli
+  iast: Nammāḻvār Tiruvāymoḻi iyaṟṟutal
+  native: நம்மாழ்வார் திருவாய்மொழி இயற்றுதல்
+  nativeLang: ta
+summary: Nammalvar gives voice to longing for Vishnu in the Tamil verses of the Tiruvaymoli.
+  Scholars place the composition in different centuries. The poem became a focus of Sri
+  Vaishnava recitation and commentary.
+summaries:
+  kids: Nammalvar wrote Tamil songs about loving and missing Vishnu. People still sing the
+    verses in worship.
+  teen: Nammalvar uses different voices to express longing for Vishnu. The verses became central
+    to Sri Vaishnava worship and interpretation, although their date remains disputed.
+region: Tamil country
+datings:
+  - method: textual-internal
+    range:
+      earliest: 701 CE
+      latest: 800 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Friedhelm Hardy’s relative chronology
+    sources:
+      - src.hardy-1983-viraha-bhakti
+      - src.ate-2019-tirumankai-shorter-works
+    note: Hardy places Nammalvar before Periyalvar and Andal on literary and devotional grounds.
+  - method: textual-internal
+    range:
+      earliest: 880 CE
+      latest: 930 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Kamil Zvelebil’s chronology
+    sources:
+      - src.zvelebil-1973-smile-of-murugan
+      - src.zvelebil-1992-companion-studies
+    note: Zvelebil places Nammalvar in the late ninth or early tenth century in his literary
+      chronology.
+  - method: textual-internal
+    range:
+      earliest: 901 CE
+      latest: 1000 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Vasudha Narayanan’s tenth-century placement
+    sources:
+      - src.narayanan-1994-vernacular-veda
+    note: Narayanan treats the Tiruvaymoli as a tenth-century Tamil poem in her study of its
+      ritual reception.
+claims:
+  - text: The Tiruvaymoli gives longing for Vishnu voices drawn from Tamil love poetry.
+    grade: B
+    sources:
+      - src.ramanujan-1981-hymns-for-the-drowning
+      - src.hardy-1983-viraha-bhakti
+  - text: The poem became a foundation for Sri Vaishnava temple recitation and successive layers
+      of commentary.
+    grade: B
+    sources:
+      - src.narayanan-1994-vernacular-veda
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: person.nathamuni
+  - kind: related-to
+    target: person.krishna
+debate: Hardy places Nammalvar in the eighth century. Zvelebil places him around the turn of
+  the tenth century, and Narayanan describes the poem as tenth-century.
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

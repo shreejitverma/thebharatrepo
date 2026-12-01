@@ -1,0 +1,47 @@
+id: "event.dadu-settles-naraina"
+type: "event"
+kind: "dharma"
+names:
+  en: "Dadu Dayal settles at Naraina in Dadupanth memory"
+  native: "नरैना में दादू दयाल का बसना"
+  iast: "Narainā meṃ Dādū Dayāl kā basanā"
+  nativeLang: "hi"
+summary: "An early Dadupanth biography places Dadu Dayal’s final settlement at Naraina around 1602. The town became a center for the order that preserved his teaching."
+summaries:
+  kids: "Dadu’s followers remember Naraina as the place where he settled near the end of his life. It became an important place for people who followed his teachings."
+  teen: "Jangopal’s biography places Dadu’s arrival at Naraina near the end of his life. Naraina’s later role as a Dadupanth headquarters helped sustain the community."
+region: "Naraina, Rajasthan"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1600 CE"
+      latest: "1650 CE"
+      best: "1602 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Jangopal’s Dadupanth chronology"
+    sources:
+      - "src.rajpurohit-2022-dadu-panth"
+    note: "The Dadu Janma Lila gives Vikram Samvat 1659, rendered as 1602 CE by Rajpurohit."
+claims:
+  - text: "Jangopal’s Dadu Janma Lila is an early source for the chronological sequence of Dadu’s later travels and settlement."
+    grade: "B"
+    sources:
+      - "src.rajpurohit-2022-dadu-panth"
+      - "src.zapart-2022-early-dadupanth"
+  - text: "After Dadu’s death, Naraina became an important center for the Dadupanth."
+    grade: "B"
+    sources:
+      - "src.rajpurohit-2022-dadu-panth"
+relations:
+  - kind: "related-to"
+    target: "person.dadu-dayal"
+tags:
+  - "bhakti"
+  - "dadupanth"
+  - "rajasthan"
+  - "sant"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

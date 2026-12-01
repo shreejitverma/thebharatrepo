@@ -1,0 +1,40 @@
+id: event.eggeling-finishes-shatapatha-translation
+type: event
+kind: dharma
+names:
+  en: Julius Eggeling publishes the final part of his Shatapatha Brahmana translation
+summary: Julius Eggeling's fifth and final Shatapatha Brahmana volume appeared in the Sacred Books of the East in 1900. It presents the closing ritual sections of the Madhyandina recension and refers readers to the series' Upanishad volumes for the Brihadaranyaka Upanishad.
+summaries:
+  kids: Eggeling published the last book in his English series about a Sanskrit work that explains Vedic ceremonies.
+  teen: The final installment translates the closing ritual sections of the Madhyandina text. Eggeling points readers to Max Müller's separate English translation for the Brihadaranyaka Upanishad.
+region: Oxford
+datings:
+  - method: documentary
+    range:
+      earliest: "1900"
+      latest: "1900"
+      precision: year
+      circa: false
+    grade: A
+    label: Final part imprint
+    sources:
+      - src.eggeling-1900-satapatha-brahmana-part-5
+claims:
+  - text: Part V carries the series number 44 and includes the Pravargya chapters of Book XIV.
+    grade: A
+    sources:
+      - src.eggeling-1900-satapatha-brahmana-part-5
+relations:
+  - kind: related-to
+    target: text.shatapatha-brahmana
+  - kind: related-to
+    target: text.brihadaranyaka-upanishad
+  - kind: related-to
+    target: event.sacred-books-series-launch
+tags:
+  - textual-transmission
+  - vedas
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

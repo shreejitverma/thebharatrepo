@@ -1,0 +1,48 @@
+id: "event.muktabai-addresses-changdev"
+type: "event"
+kind: "dharma"
+names:
+  en: "Muktabai teaches Changdev in Varkari memory"
+  native: "मुक्ताबाईंचा चांगदेवांना उपदेश"
+  iast: "Muktābāīñcā Cāṅgdevāṃnā upadeśa"
+  nativeLang: "mr"
+summary: "Varkari tradition remembers Muktabai guiding the yogi Changdev. The story gives a young woman the authority to teach an experienced ascetic."
+summaries:
+  kids: "A Varkari story tells how Muktabai helped a yogi named Changdev learn something he had missed. She became his teacher."
+  teen: "Mahipati’s account places Muktabai in a teaching relationship with Changdev. The reversal of their expected roles gives the story much of its force."
+region: "Maharashtra"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1250 CE"
+      latest: "1300 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Varkari chronology of Muktabai and Changdev"
+    sources:
+      - "src.mahipati-2007-stories-of-indian-saints"
+    note: "The encounter belongs to accounts of Dnyaneshwar’s generation."
+claims:
+  - text: "Mahipati’s eighteenth-century Bhaktavijaya preserves the teaching episode in its account of Changdev."
+    grade: "B"
+    sources:
+      - id: "src.mahipati-2007-stories-of-indian-saints"
+        locator: "ch. 22"
+  - text: "The Varkari account represents Muktabai as the yogi Changdev’s spiritual teacher."
+    grade: "D"
+    sources:
+      - "src.mahipati-2007-stories-of-indian-saints"
+relations:
+  - kind: "related-to"
+    target: "person.jnaneshwar"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "hagiography"
+  - "women-teachers"
+  - "varkari"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

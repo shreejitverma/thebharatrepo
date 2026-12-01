@@ -1,0 +1,45 @@
+id: event.ahilyabai-rebuilds-somnath-shrine
+type: event
+kind: dharma
+names:
+  en: Ahilyabai Holkar sponsors a new shrine at Somnath
+summary: Ahilyabai Holkar sponsored a Shiva shrine close to the ruined temple at Somnath in the late
+  eighteenth century. It provided a place for worship well before the twentieth-century
+  reconstruction.
+summaries:
+  kids: Ahilyabai paid for a Shiva shrine near the older temple at Somnath. People could worship there
+    long before the large temple was rebuilt.
+  teen: The Holkar foundation was a separate building near the ruined temple. Henry Cousens's
+    archaeological survey records the earlier and later structures at Prabhas Patan.
+region: Prabhas Patan, Gujarat
+datings:
+  - method: documentary
+    range:
+      earliest: "1780"
+      latest: "1790"
+      precision: year
+      circa: true
+    grade: C
+    label: Late eighteenth-century Holkar foundation
+    sources:
+      - src.cousens-1931-somanatha
+      - src.thapar-2005-somanatha
+claims:
+  - text: Henry Cousens records Ahilyabai's shrine near the ruined temple at Somnath.
+    grade: B
+    sources:
+      - src.cousens-1931-somanatha
+relations:
+  - kind: related-to
+    target: person.ahilyabai-holkar
+  - kind: related-to
+    target: site.somnath-temple
+  - kind: related-to
+    target: event.somnath-reconstruction-consecrated
+tags:
+  - somnath
+  - holkar
+  - shaiva
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,45 @@
+id: "event.kabir-maghar-death-tradition"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kabir dies at Maghar in lineage accounts"
+  native: "परंपरा में मगहर में कबीर का निधन"
+  iast: "Paramparā meṃ Magahara meṃ Kabīra kā nidhana"
+  nativeLang: "hi"
+summary: "Devotional accounts place Kabir’s death at Maghar. They connect his choice of place with his teaching that liberation depends on devotion, and some versions tell of disputes over his funeral."
+summaries:
+  kids: "Stories say Kabir chose to die at Maghar. They teach that love for the divine matters wherever a person may be."
+  teen: "The Maghar episode challenges the special salvific status sometimes assigned to dying in Banaras. Accounts of Kabir’s funeral vary and show how different communities claimed his legacy."
+region: "Maghar, Uttar Pradesh"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1450 CE"
+      latest: "1550 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Received Kabir chronologies"
+    sources:
+      - "src.lorenzen-1991-kabir-legends"
+    note: "Traditional life dates vary, and the range covers the late fifteenth- and early sixteenth-century settings."
+claims:
+  - text: "Anantadas’s Parachai includes an early version of Kabir’s death at Maghar."
+    grade: "B"
+    sources:
+      - "src.lorenzen-1991-kabir-legends"
+  - text: "In one funeral narrative, Hindu and Muslim followers dispute the disposition of the body and find flowers where it lay."
+    grade: "D"
+    sources:
+      - "src.lorenzen-1991-kabir-legends"
+relations:
+  - kind: "related-to"
+    target: "person.kabir"
+tags:
+  - "bhakti"
+  - "maghar"
+  - "hagiography"
+  - "kabir-panth"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

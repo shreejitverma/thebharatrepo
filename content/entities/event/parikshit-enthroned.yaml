@@ -1,0 +1,86 @@
+id: event.parikshit-enthroned
+type: event
+kind: event
+names:
+  en: "Parikshit succeeds to the Kuru throne"
+  iast: "Parīkṣidabhiṣeka"
+  native: "परीक्षिदभिषेक"
+summary: >-
+  In the Mahabharata, Yudhishthira installs Parikshit, Arjuna's grandson, before the Pandavas
+  leave on their final journey. The succession links the Pandavas to the line of Janamejaya.
+summaries:
+  kids: >-
+    In the Mahabharata, Yudhishthira makes Parikshit king before he and his brothers set out on
+    their last journey.
+  teen: >-
+    The Mahaprasthanika Parvan puts the consecration before the Pandavas' departure. It provides a
+    line of succession from Arjuna through his grandson Parikshit to the epic's royal listener
+    Janamejaya.
+region: "Hastinapura in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. This reckoning puts the war around 3138 BCE, counting back
+      from the conventional Kali epoch.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+  - method: traditional-puranic
+    range: { earliest: "3100 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. The Aihole reckoning places the Bharata war around 3102 BCE.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. The Yudhishthira era quoted by Kalhana places the Kuru
+      generation around 2449 BCE.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+claims:
+  - text: >-
+      The Mahaprasthanika Parvan of the Mahabharata records Parikshit's installation and names
+      Yuyutsu and Kripa in arrangements for the kingdom and its young king.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.doniger-2022-after-the-war, locator: "Book Seventeen" }
+  - text: >-
+      The Vishnu Purana links Parikshit's consecration to the Pandavas' response to Krishna's departure.
+      Its dynastic list also counts 1,015 years from Parikshit's birth to Nanda's coronation.
+    grade: A
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24.24-30" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: located-at, target: site.hastinapura, note: "The Kuru capital in the epic narrative." }
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: event.dvaraka-submerged }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

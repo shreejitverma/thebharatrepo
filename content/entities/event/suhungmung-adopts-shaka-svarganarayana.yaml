@@ -1,0 +1,46 @@
+id: event.suhungmung-adopts-shaka-svarganarayana
+type: event
+kind: event
+names:
+  en: Suhungmung adopts the title Svarganarayana
+summary: Ahom ruler Suhungmung adopted the Sanskritic title Svarganarayana during his reign. Historical
+  accounts also associate his reign with the adoption of Shaka-era reckoning.
+summaries:
+  kids: Suhungmung used a new royal title. Historians also link his reign to a change in the way the court
+    counted years.
+  teen: The royal title and the use of Shaka dating show a Tai Ahom court adopting forms used elsewhere in
+    the region. The sources place the changes within the reign.
+region: Upper Assam
+datings:
+  - method: documentary
+    range:
+      earliest: 1497 CE
+      latest: 1539 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Suhungmung's reign in accounts of Ahom history
+    sources:
+      - id: src.gait-1906-history-of-assam
+        locator: The Rise of the Ahom Kingdom
+      - src.baruah-1985-comprehensive-history-assam
+claims:
+  - text: Edward Gait identifies Svarga Narayana as a title taken by Suhungmung.
+    grade: B
+    sources:
+      - id: src.gait-1906-history-of-assam
+        locator: The Rise of the Ahom Kingdom
+  - text: Suhungmung's reign is also associated with the court's adoption of Shaka-era dating.
+    grade: B
+    sources:
+      - src.baruah-1985-comprehensive-history-assam
+relations:
+  - kind: related-to
+    target: polity.ahom-kingdom
+tags:
+  - ahom
+  - calendar
+  - royal-titles
+review:
+  status: draft
+  author: codex-gpt-6

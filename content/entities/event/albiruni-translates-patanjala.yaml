@@ -1,0 +1,30 @@
+id: event.albiruni-translates-patanjala
+type: event
+kind: dharma
+names:
+  en: "Al-Biruni translates Patanjali's yoga teaching into Arabic"
+summary: "Al-Biruni rendered Patanjali's yoga teaching into Arabic in the early eleventh century. He refers to the work as an existing translation in his account of India."
+summaries:
+  kids: "Al-Biruni put a Sanskrit work about yoga into Arabic so people who read Arabic could learn about its ideas."
+  teen: "Al-Biruni presented Patanjali's ideas about liberation in Arabic. His account of India refers to the translation and quotes from it, giving historians a way to place it in time."
+region: "Northwestern South Asia and Ghaznavid territories"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1000", latest: "1030", precision: decade, circa: true }
+    grade: B
+    label: "Early eleventh century, before the account of India"
+    sources: [src.pines-gelblum-1966-albiruni-patanjali, src.sachau-1910-alberunis-india]
+    note: "Al-Biruni describes the translation as already completed in his account of India, usually dated around 1030."
+claims:
+  - text: "Al-Biruni's account of India names his Arabic rendering of Patanjali and quotes from it."
+    grade: A
+    sources: [src.sachau-1910-alberunis-india, src.pines-gelblum-1966-albiruni-patanjali]
+  - text: "The Arabic work presents yoga teachings in a question-and-answer form and incorporates material that parallels Sanskrit commentary."
+    grade: B
+    sources: [src.pines-gelblum-1966-albiruni-patanjali]
+relations:
+  - { kind: related-to, target: person.al-biruni }
+  - { kind: related-to, target: text.yoga-sutras }
+  - { kind: related-to, target: text.kitab-al-hind }
+tags: [textual-transmission, yoga, translation, arabic]
+review: { status: draft, author: "codex-gpt-6" }

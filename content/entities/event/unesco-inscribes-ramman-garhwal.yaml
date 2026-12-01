@@ -1,0 +1,33 @@
+id: event.unesco-inscribes-ramman-garhwal
+type: event
+kind: art
+names:
+  en: "UNESCO inscribes Garhwal’s Ramman ritual theatre"
+summary: "In 2009, UNESCO added Ramman, the ritual theatre of Saloor-Dungra, to its Representative List of the Intangible Cultural Heritage of Humanity. The village festival honours Bhumiyal Devta with recitation, songs and masked dances."
+summaries:
+  kids: "Two villages in Garhwal honour their guardian deity with songs, stories and masked dances. UNESCO added the festival to its heritage list in 2009."
+  teen: "UNESCO’s 2009 decision recognised a festival organised by the two villages of Saloor-Dungra. Its performances bring the story of Rama together with local legends and rituals for Bhumiyal Devta."
+region: "Saloor-Dungra, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "2009", latest: "2009", precision: year, circa: false }
+    grade: A
+    label: "Intangible heritage inscription"
+    sources: ["src.unesco-2009-ramman"]
+    note: "The Intergovernmental Committee inscribed it on the Representative List by Decision 4.COM 13.43 in 2009."
+claims:
+  - text: "The UNESCO inventory places Ramman at the twin villages of Saloor-Dungra and identifies Bhumiyal Devta as the deity honoured there."
+    grade: A
+    sources: ["src.unesco-2009-ramman"]
+  - text: "Recitations of the Rama story, songs and masked dances form part of the festival."
+    grade: A
+    sources: ["src.unesco-2009-ramman"]
+relations:
+  - { kind: related-to, target: person.rama }
+tags: ["unesco","ritual-theatre"]
+image:
+  commons: "File:Ramman, religious festival and ritual theatre of the Garhwal Himalayas, India.jpg"
+  alt: "Performers at the Ramman ritual theatre festival in Garhwal"
+  credit: "Arvind Mudgil"
+  license: "CC BY-SA 3.0 IGO"
+review: { status: draft, author: "codex-gpt-6" }

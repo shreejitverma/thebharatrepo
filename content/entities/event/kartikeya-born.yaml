@@ -1,0 +1,53 @@
+id: event.kartikeya-born
+type: event
+kind: dharma
+names:
+  en: "Kartikeya is born to lead the gods"
+  iast: "Kārttikeyajanma"
+  native: "कार्त्तिकेयजन्म"
+summary: >-
+  In epic tradition, the child known as Skanda or Kartikeya grows into the gods' commander. Accounts
+  of his birth and upbringing give different roles to Agni, Shiva, Ganga and the Krittikas.
+summaries:
+  kids: >-
+    In the epic stories, a child called Skanda grows up to lead the gods' army. The storytellers
+    give different accounts of who helped bring him into the world.
+  teen: >-
+    The Mahabharata gives Skanda more than one birth story. In the Shalya Parvan, Agni and Ganga
+    carry the divine seed, the Krittikas nurse the boy, and the gods appoint him commander.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Birth of Skanda in the Vaivasvata wedding cycle"
+    sources:
+      - { id: src.tagare-2003-skanda-purana-part-19, locator: "Prabhasa Kshetra Mahatmya 19.59-67" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda, birth of Skanda" }
+      - src.gonzalezreimann-2021-ramayana-and-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Prabhasa Khanda situates Shiva's union with Parvati after the sixth manvantara. The
+      Balakanda relates Skanda's birth in connection with their union and puts the telling in Rama's
+      lifetime. Its narrative order supplies broad traditional bounds.
+claims:
+  - text: >-
+      Richard Mann compares three Mahabharata accounts of Skanda's birth. They give differing roles
+      to his parents and caregivers, including Agni, Svaha, Ganga and the Krittikas.
+    grade: B
+    sources:
+      - src.mann-2012-rise-of-mahasena
+  - text: >-
+      In the Shalya Parvan account, the gods consecrate Skanda as their commander at the pilgrimage
+      site described in Balarama's journey.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "9.43-45" }
+      - src.kropman-2019-consecration-of-kumara
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: text.skanda-purana }
+  - { kind: related-to, target: event.shiva-weds-parvati }
+  - { kind: related-to, target: cosmology.vaivasvata-manvantara }
+tags: [itihasa, kartikeya, skanda]
+review: { status: draft, author: "codex-gpt-6" }

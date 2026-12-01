@@ -1,0 +1,50 @@
+id: event.man-singh-installs-amber-shila-devi
+type: event
+kind: dharma
+names:
+  en: Man Singh installs Shila Devi at Amber
+summary: Raja Man Singh brought an image worshipped as Shila Devi from Bengal to Amber, where it became a
+  focus of Kachwaha court worship. Accounts differ on the circumstances of the transfer and the image's
+  earlier provenance.
+summaries:
+  kids: Man Singh brought an image of the Goddess from Bengal to Amber. Priests from Bengal continued to serve
+    at the shrine.
+  teen: Historians connect the installation at Amber to Man Singh's campaigns as a Mughal officer in Bengal.
+    Kumkum Chatterjee associates the deity with Kedar Rai of Sripur, while accounts of her origin also point
+    to Jessore.
+region: Amber, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1596"
+      latest: "1608"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.chatterjee-2013-goddess-encounters
+      - src.sreenivasan-2014-rethinking-kingship-amber
+    label: Transfer during Man Singh's Bengal career
+claims:
+  - text: Bengali Shakta Brahmins served Shila Devi at Amber, where descendants of the priests continued to
+      officiate into the twentieth century.
+    grade: B
+    sources:
+      - src.sreenivasan-2014-rethinking-kingship-amber
+  - text: Chatterjee associates the image brought to Amber with the Bengali ruler Kedar Rai of Sripur.
+    grade: C
+    sources:
+      - src.chatterjee-2013-goddess-encounters
+relations:
+  - kind: located-at
+    target: site.amber-fort
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - amber
+  - shila-devi
+  - kachwaha
+  - shakti
+review:
+  status: draft
+  author: codex-gpt-6

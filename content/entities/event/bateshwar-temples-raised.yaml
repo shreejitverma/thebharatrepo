@@ -1,0 +1,36 @@
+id: "event.bateshwar-temples-raised"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise clusters of sandstone shrines at Bateshwar"
+summary: "Several generations of builders raised small sandstone shrines at Bateshwar in the Chambal valley. The complex records an early medieval phase of regional Nagara temple building."
+summaries:
+  kids: "At Bateshwar, many small stone temples stand close together. Their builders fitted blocks of sandstone together to make walls and towers."
+  teen: "The shrines at Bateshwar preserve numerous variations on a small temple design. The earliest examples are placed within the early medieval architecture of the Gwalior and Morena region."
+region: "Morena, Madhya Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "750 CE"
+      latest: "1000 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early medieval Bateshwar construction phases"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2","src.india-2026-chambal-tentative-list"]
+    note: "The interval allows for more than one campaign of temple construction in the cluster."
+claims:
+  - text: "The complex preserves a concentration of small sandstone shrines, including temples with Shiva lingas and Vaishnava imagery."
+    grade: "B"
+    sources: ["src.india-2026-chambal-tentative-list"]
+relations:
+  - kind: "related-to"
+    target: "polity.gurjara-pratihara-dynasty"
+tags: ["chambal","nagara","sandstone"]
+location:
+  name: "Bateshwar"
+  lat: 26.4257
+  lon: 78.1962
+review:
+  status: "draft"
+  author: "codex-gpt-6"

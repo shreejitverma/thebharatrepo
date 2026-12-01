@@ -1,0 +1,55 @@
+id: event.govardhana-lifted
+type: event
+kind: dharma
+names:
+  en: "Krishna lifts Govardhana"
+  iast: "Govardhanoddhāra"
+  native: "गोवर्धनोद्धार"
+summary: >-
+  In the Harivamsha, Krishna urges the cowherds to honour Govardhana. When Indra sends a storm,
+  Krishna raises the mountain to shelter the people and their cattle.
+summaries:
+  kids: >-
+    In the Harivamsha, a fierce storm threatens the cowherds. Krishna holds up a mountain so the
+    people and animals can shelter beneath it.
+  teen: >-
+    The Harivamsha links the rescue to a change in ritual. Krishna asks the cowherds to honour the
+    mountain that sustains them, and Indra responds with rain.
+region: "Govardhana, Vraja in traditional geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 59-62" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Harivamsha presents worship of the mountain, Indra's storm and the lifting of Govardhana
+      as a continuous sequence.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 59-62" }
+  - text: >-
+      The Vishnu Purana also links the decision to honour the mountain with Indra's storm and the
+      protection of the herds.
+    grade: A
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "5.10-12" }
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+image:
+  commons: "File:Krishna Holds Up Mount Govardhan (MET 70694) cropped.png"
+  alt: "Mughal painting of Krishna sheltering the cowherds beneath Mount Govardhana"
+  credit: "Miskin, The Metropolitan Museum of Art"
+  license: "CC0 1.0"
+tags: ["krishna", "harivamsha", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

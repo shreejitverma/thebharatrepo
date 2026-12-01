@@ -1,0 +1,45 @@
+id: event.maratha-raiders-enter-sringeri
+type: event
+kind: event
+names:
+  en: Maratha horsemen plunder the Sringeri matha
+summary: Maratha raiders plundered Sringeri in 1791 during the Third Anglo-Mysore War.
+  Correspondence with Tipu Sultan documents loss at the monastery and the head of the matha's
+  efforts to obtain help.
+summaries:
+  kids: During a war, horsemen raided the monastery at Sringeri. Its head asked the ruler of Mysore
+    for help.
+  teen: The attack occurred amid military operations against Mysore. Letters preserved at Sringeri
+    document its effects and the monastery's appeal for support.
+region: Sringeri, Karnataka
+datings:
+  - method: documentary
+    range:
+      earliest: "1791"
+      latest: "1791"
+      precision: year
+      circa: false
+    grade: A
+    label: Sringeri correspondence during the Third Anglo-Mysore War
+    sources:
+      - src.simmons-2020-devotional-sovereignty
+claims:
+  - text: Correspondence discussed by Caleb Simmons records that raiders plundered the matha and
+      displaced the image of Sharada.
+    grade: A
+    sources:
+      - src.simmons-2020-devotional-sovereignty
+relations:
+  - kind: related-to
+    target: polity.maratha-empire
+  - kind: related-to
+    target: polity.kingdom-of-mysore
+  - kind: related-to
+    target: event.third-anglo-mysore-war
+tags:
+  - sringeri
+  - matha
+  - maratha
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,52 @@
+id: event.putana-defeated
+type: event
+kind: dharma
+names:
+  en: "The infant Krishna defeats Putana"
+  iast: "Pūtanāvadha"
+  native: "पूतनावध"
+summary: >-
+  The Harivamsha tells of the infant Krishna surviving Putana's attempt to nurse him. The
+  Bhagavata Purana retells the episode with Putana disguised as a woman.
+summaries:
+  kids: >-
+    In stories about Krishna's childhood, Putana tries to harm him by nursing him. The baby
+    survives, and the danger to the household ends.
+  teen: >-
+    The early Harivamsha version calls Putana a bird. The Bhagavata Purana gives her a human
+    disguise and interprets her act of nursing within its theology of devotion.
+region: "Vraja in traditional geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 50-51 and 65" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Harivamsha's account and retrospective description in Chapter 65 identify Putana as a
+      bird and connect her death to the infant's suckling.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 50-51 and 65" }
+  - text: >-
+      The Bhagavata Purana instead has Putana assume the appearance of a woman before approaching
+      the child.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.6" }
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: event.krishna-born-mathura }
+tags: ["krishna", "harivamsha", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

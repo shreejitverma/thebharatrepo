@@ -1,0 +1,45 @@
+id: event.tumain-brothers-build-shrine
+type: event
+kind: dharma
+names:
+  en: Harideva and his brothers build a temple at Tumbavana
+  iast: Tumbavana meṃ Harideva aura bhrātṛgaṇa kā mandira
+  native: तुम्बवन में हरिदेव और भ्रातृगण का मन्दिर
+  nativeLang: hi
+summary: A fragmentary stone inscription at Tumain records a temple built by five brothers at
+  Tumbavana. The record places their foundation in the reign of Kumaragupta I.
+summaries:
+  kids: Five brothers built a temple together. Their names survive in an inscription.
+  teen: The Tumain text records a family’s temple foundation and names Kumaragupta I. Damage to the
+    stone limits what can be recovered about the shrine.
+region: Tumain, Madhya Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "435"
+      latest: "436"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 116
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 20, Tumain Inscription of Kumaragupta I
+    note: The inscription gives 116 years of Gupta rule and names Kumaragupta I.
+claims:
+  - text: The inscription names the brothers Shrideva, Harideva, Dhanyadeva, Bhadradeva and
+      Sanghadeva, and describes their construction of a shrine.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 20, Tumain Inscription of Kumaragupta I
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - temple
+  - gupta
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

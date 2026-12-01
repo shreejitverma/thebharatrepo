@@ -1,0 +1,34 @@
+id: event.madhva-installs-udupi-krishna
+type: event
+kind: dharma
+names:
+  en: "Madhva installs Krishna at Udupi in lineage tradition"
+summary: >-
+  The Madhva lineage credits Madhva with installing a Krishna image at Udupi. The story ties his teaching succession to the worship now shared by eight monasteries.
+summaries:
+  kids: >-
+    A tradition from Udupi says Madhva installed an image of Krishna for worship. Eight monasteries are now connected with caring for its worship.
+  teen: >-
+    Madhva's Sanskrit biography presents the installation as part of his career. The account helps explain why service to the image and the authority of Madhva's successors are closely linked at Udupi.
+region: "Udupi, Karnataka"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1200", latest: "1320", precision: century, circa: true }
+    grade: D
+    label: "Madhva lineage reckoning"
+    sources: [src.sarma-2003-introduction-madhva-vedanta, src.stoker-2016-polemics-and-patronage]
+    note: >-
+      The range covers the period assigned to the installation under differing reckonings of Madhva's life.
+claims:
+  - text: >-
+      The installation is narrated in Narayana Pandita's Madhvavijaya, a Sanskrit biography of Madhva.
+    grade: B
+    sources: [src.sarma-2003-introduction-madhva-vedanta]
+  - text: >-
+      Valerie Stoker describes the image's installation as a lineage attribution and identifies the eight monasteries with the later rotation of worship.
+    grade: B
+    sources: [src.stoker-2016-polemics-and-patronage]
+relations:
+  - { kind: related-to, target: person.madhvacharya }
+tags: [dvaita,krishna,temple-service]
+review: { status: draft, author: codex-gpt-6 }

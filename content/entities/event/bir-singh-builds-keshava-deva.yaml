@@ -1,0 +1,56 @@
+id: event.bir-singh-builds-keshava-deva
+type: event
+kind: dharma
+names:
+  en: Bir Singh Deo sponsors Keshava Deva at Mathura
+summary: The Bundela ruler Bir Singh Deo sponsored a Krishna temple in red sandstone at the Katra in
+  Mathura during the reign of Jahangir. Seventeenth-century visitors described the building before
+  its demolition.
+summaries:
+  kids: Bir Singh Deo paid for a large red stone temple in Mathura. Travellers wrote down what it
+    looked like.
+  teen: Persian sources credit the Bundela ruler with the foundation, and Jean-Baptiste Tavernier
+    provides a visitor's description. His account helps reconstruct a building that no longer
+    stands.
+region: Mathura, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1605"
+      latest: "1627"
+      precision: decade
+      circa: true
+    grade: C
+    label: Foundation in Bir Singh Deo's reign
+    sources:
+      - id: src.entwistle-1987-braj
+        locator: pp. 175-176
+      - src.asher-1992-architecture-of-mughal-india
+    note: The patron's reign brackets the foundation, and descriptions by later travellers establish
+      that it had been built.
+claims:
+  - text: Alan Entwistle identifies Bir Singh Deo as the patron of the red sandstone Keshava Deva temple
+      at the Katra.
+    grade: B
+    sources:
+      - id: src.entwistle-1987-braj
+        locator: pp. 175-176
+      - src.asher-1992-architecture-of-mughal-india
+  - text: Tavernier describes the building's high platform and carved exterior after visiting Mathura
+      around 1650.
+    grade: A
+    sources:
+      - id: src.entwistle-1987-braj
+        locator: p. 176
+relations:
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.mathura-keshava-deva-demolished
+tags:
+  - mathura
+  - bundela
+  - keshava-deva
+review:
+  status: draft
+  author: codex-gpt-6

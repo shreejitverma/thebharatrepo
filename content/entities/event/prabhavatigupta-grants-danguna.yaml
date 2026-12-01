@@ -1,0 +1,52 @@
+id: event.prabhavatigupta-grants-danguna
+type: event
+kind: dharma
+names:
+  en: Prabhavatigupta grants Danguna to Chanalasvamin
+  iast: Prabhāvatīguptā kā Daṅguṇa dāna
+  native: प्रभावतीगुप्ता का दङ्गुण दान
+  nativeLang: hi
+summary: Acting during the minority of her son Divakarasena, Prabhavatigupta granted the village
+  of Danguna to the teacher Chanalasvamin. The Pune copperplates preserve the order and its
+  conditions.
+summaries:
+  kids: Queen Prabhavatigupta gave a village to a teacher named Chanalasvamin while her son was too
+    young to rule.
+  teen: The Pune plates show Prabhavatigupta exercising regental authority. They set out the
+    village’s privileges and identify her by her Gupta ancestry.
+region: Nandivardhana, Vidarbha
+datings:
+  - method: epigraphic
+    range:
+      earliest: "395"
+      latest: "425"
+      precision: decade
+      circa: true
+    grade: C
+    label: Regency of Prabhavatigupta
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 2, Poona Plates of Prabhavatigupta
+      - id: src.bakker-2019-holy-ground
+        locator: The Ramtek Inscriptions II
+    note: The charter gives a year 13 and names Divakarasena as crown prince. The queen’s regency
+      supplies the approximate CE placement.
+claims:
+  - text: The charter names Danguna and Chanalasvamin and was issued from Nandivardhana.
+    grade: A
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 2, Poona Plates of Prabhavatigupta
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: person.chandragupta-ii
+tags:
+  - vakataka
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

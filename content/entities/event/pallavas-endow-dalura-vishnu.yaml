@@ -1,0 +1,46 @@
+id: event.pallavas-endow-dalura-vishnu
+type: event
+kind: dharma
+names:
+  en: Charudevi grants land at Dalura to a Narayana shrine
+  iast: Cārudevī kā Dālūra bhūmidāna
+  native: चारुदेवी का दालूर भूमिदान
+  nativeLang: hi
+summary: Charudevi, the wife of Pallava crown prince Buddhavarman, endowed a Narayana shrine with
+  land at Dalura. The Gunapadeya plates locate the shrine at Kulimahataraka.
+summaries:
+  kids: Charudevi gave land to support a shrine for Narayana. The copper plates name the land and
+    the place of worship separately.
+  teen: The Gunapadeya grant records royal women’s participation in early Pallava endowments. It
+    separates the location of the donated land from that of the shrine.
+region: Early Pallava Andhra
+datings:
+  - method: epigraphic
+    range:
+      earliest: "330"
+      latest: "410"
+      precision: century
+      circa: true
+    grade: C
+    label: Early Pallava charter sequence
+    sources:
+      - src.francis-2026-gunapadeya-plates
+      - src.salomon-1998-indian-epigraphy
+    note: The undated order names Vijaya-Skandavarman. Palaeography and the succession place it
+      broadly in the fourth century.
+claims:
+  - text: Charudevi assigns land at Dalura, with exemptions, to Narayana at the temple of
+      Kulimahataraka.
+    grade: A
+    sources:
+      - src.francis-2026-gunapadeya-plates
+relations:
+  - kind: related-to
+    target: polity.pallava-dynasty
+tags:
+  - pallava
+  - vaishnavism
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

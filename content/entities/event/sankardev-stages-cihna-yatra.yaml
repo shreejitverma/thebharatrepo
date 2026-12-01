@@ -1,0 +1,64 @@
+id: "event.sankardev-stages-cihna-yatra"
+type: "event"
+kind: "art"
+names:
+  en: "Sankardev stages Chihna Yatra in Assamese lineage accounts"
+  native: "চিহ্নযাত্ৰাৰ অভিনয়"
+  iast: "Cihnayātrār abhinaya"
+  nativeLang: "as"
+summary: "Ekasarana memory attributes a pageant called Chihna Yatra to the young Sankardev. Later Assamese accounts describe painted scenes of Vishnu’s heavenly abodes accompanied by performance."
+summaries:
+  kids: "Assamese stories say Sankardev used paintings and performers to help people imagine Vishnu’s heavenly realms."
+  teen: "Later guru biographies remember Chihna Yatra as an experiment with visual and dramatic forms of devotion. The accounts place it at different points in Sankardev’s early career."
+region: "Bardowa, Assam"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1450 CE"
+      latest: "1490 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Ramacharana’s setting before the first pilgrimage"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+    note: "One account places the pageant in Sankardev’s youth, at the age of nineteen."
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1490 CE"
+      latest: "1520 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Bardowa and Katha Guru Charita setting after the pilgrimage"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+    note: "Later biographies set the pageant after his first pilgrimage."
+claims:
+  - text: "The Chihna Yatra story is preserved in later Assamese guru biographies, with differing accounts of when it was staged."
+    grade: "B"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+      - "src.neog-1973-sattriya-dances"
+  - text: "The pageant is said to have used paintings of Vishnu’s heavenly abodes as part of the performance."
+    grade: "D"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+relations:
+  - kind: "related-to"
+    target: "person.sankardev"
+  - kind: "related-to"
+    target: "tradition.ekasarana-dharma"
+  - kind: "related-to"
+    target: "tradition.sattriya"
+  - kind: "related-to"
+    target: "event.sankardev-establishes-bardowa-center"
+tags:
+  - "bhakti"
+  - "assam"
+  - "theatre"
+  - "hagiography"
+debate: "Ramacharana places the performance before the first pilgrimage. The Bardowa and Katha Guru Charita traditions place it after the pilgrimage."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,51 @@
+id: event.kalapahar-campaigns-in-odisha
+type: event
+kind: event
+names:
+  en: The Bengal Sultanate conquers Odisha in Kalapahar's campaign
+summary: Afghan forces of the Bengal Sultanate defeated the ruling power in Odisha in 1568. Later
+  Jagannath traditions associate the general Kalapahar with the loss of sacred images at Puri.
+summaries:
+  kids: An army from Bengal defeated Odisha's rulers. Stories kept at the Jagannath temple describe
+    how its sacred images were lost during the disruption.
+  teen: The political conquest is dated to 1568. Scholars compare Persian conquest narratives with the
+    Madala Panji and related temple accounts, which attach different meanings to what happened to
+    the images.
+region: Odisha
+datings:
+  - method: documentary
+    range:
+      earliest: "1568"
+      latest: "1568"
+      precision: year
+      circa: false
+    grade: B
+    label: Fall of the independent Odisha kingdom
+    sources:
+      - src.kulke-1974-kings-without-a-kingdom
+      - src.eschmann-2014-cult-of-jagannatha
+claims:
+  - text: The Bengal Sultanate's conquest of Odisha brought down the existing central power in 1568.
+    grade: B
+    sources:
+      - src.kulke-1974-kings-without-a-kingdom
+  - text: The Madala Panji tradition associates Kalapahar with the destruction of the wooden images and
+      places the survival of a sacred portion at the centre of its account.
+    grade: B
+    sources:
+      - src.kulke-1974-kings-without-a-kingdom
+      - src.eschmann-2014-cult-of-jagannatha
+relations:
+  - kind: related-to
+    target: polity.bengal-sultanate
+  - kind: related-to
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: tradition.jagannath-cult
+tags:
+  - odisha
+  - jagannath
+  - kalapahar
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,53 @@
+id: event.mihirakula-issues-shaiva-coins
+type: event
+kind: event
+names:
+  en: Mihirakula issues coins bearing bull emblems
+  iast: Mihirakula kī vṛṣabhāṅkita mudrāeṃ
+  native: मिहिरकुल की वृषभाङ्कित मुद्राएँ
+  nativeLang: hi
+summary: Mihirakula issued coins with bull imagery and legends wishing victory to the bull. A
+  trident on some types strengthens the association with Shaiva imagery.
+summaries:
+  kids: Mihirakula’s coins show a bull. Some also show a trident, a symbol associated with Shiva.
+  teen: Mihirakula’s coin types use bull imagery in the language of royal victory. Some examples
+    pair the bull with a trident, supporting a Shaiva reading.
+region: Northwestern and northern South Asia
+datings:
+  - method: numismatic
+    range:
+      earliest: "500"
+      latest: "550"
+      precision: century
+      circa: true
+    grade: C
+    label: Early sixth-century coin series
+    sources:
+      - id: src.rapson-1897-indian-coins
+        locator: §106
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A11, Sondhni Intact Pillar Inscription
+    note: The surviving examples are dated broadly by Mihirakula’s position in the Huna coin sequence
+      and the inscriptional chronology of his reign.
+claims:
+  - text: Rapson catalogues a coin naming Mihirakula with a bull standard and trident, and a copper
+      coin with a humped bull and a victory legend.
+    grade: A
+    sources:
+      - id: src.rapson-1897-indian-coins
+        locator: Plate IV, nos. 20–21
+  - text: The combination of bull and trident supports a Shaiva reading of the royal imagery.
+    grade: C
+    sources:
+      - id: src.rapson-1897-indian-coins
+        locator: §106
+relations:
+  - kind: related-to
+    target: event.toramana-expands-into-malwa
+tags:
+  - huna
+  - coinage
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

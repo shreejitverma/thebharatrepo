@@ -1,0 +1,44 @@
+id: "event.vidyapati-composes-maithili-songs"
+type: "event"
+kind: "dharma"
+names:
+  en: "Vidyapati composes love and devotional songs in Maithili"
+  native: "विद्यापतिक मैथिली पदसभक रचना"
+  iast: "Vidyāpatik Maithilī padasabhak racanā"
+  nativeLang: "mai"
+summary: "Vidyapati composed lyric verse in Maithili around the late fourteenth and fifteenth centuries. His songs, including lyrics of Radha and Krishna, became models for later Bengali Vaishnava poets and singers."
+summaries:
+  kids: "Vidyapati wrote songs in Maithili, including songs about Radha and Krishna. People in Bengal later sang songs in a style shaped by his verse."
+  teen: "Vidyapati wrote across several languages. His Maithili lyrics had a life beyond Mithila, giving poets and singers in Bengal a model for vernacular devotional song."
+region: "Mithila, north Bihar"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1370 CE"
+      latest: "1460 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Estimated span for the Maithili lyric tradition"
+    sources:
+      - "src.dhubert-2018-literary-history-bengal"
+      - "src.jha-2019-political-history-literature"
+    note: "The range follows the approximate chronology d’Hubert gives for the poet; no exact date is assigned to individual songs."
+claims:
+  - text: "Old Maithili songs attributed to Vidyapati occur in Bengali Vaishnava song collections and helped shape the literary idiom known as Brajabuli."
+    grade: "B"
+    sources:
+      - "src.dhubert-2018-literary-history-bengal"
+  - text: "Vidyapati’s wider literary career in Mithila included work in Sanskrit and Apabhramsha as well as vernacular lyric."
+    grade: "B"
+    sources:
+      - "src.jha-2019-political-history-literature"
+relations: []
+tags:
+  - "bhakti"
+  - "maithili"
+  - "krishna-bhakti"
+  - "bengali"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

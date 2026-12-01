@@ -1,0 +1,61 @@
+id: event.errana-completes-forest-book
+type: event
+kind: dharma
+names:
+  en: Errana supplies the rest of the Telugu Mahabharata’s forest book
+  iast: Errana Telugu Mahābhārata Araṇyaparvānni pūrti cēyaḍaṃ
+  native: ఎర్రన తెలుగు మహాభారత అరణ్యపర్వాన్ని పూర్తి చేయడం
+  nativeLang: te
+summary: Errana completes the Telugu rendering of the forest book left unfinished by Nannaya.
+  His contribution fills the gap before the point where Tikkana resumed the Mahabharata.
+summaries:
+  kids: Two poets had told most of the Mahabharata in Telugu. Errana filled in the missing part
+    of the book about the forest.
+  teen: Errana’s contribution completes the third book, making it possible to read continuously
+    from Nannaya’s opening to the fourth book, where Tikkana had taken up the epic.
+region: Andhra region
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1301 CE
+      latest: 1400 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Fourteenth-century Telugu literary chronology
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Errāpragada
+    note: Narayana Rao and Shulman place Errana in the fourteenth-century literary milieu of the
+      Reddi rulers.
+claims:
+  - text: Errana continues the third book from the point where Nannaya’s rendering stops.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Errāpragada
+  - text: Tikkana’s earlier contribution begins with the fourth book, leaving the remainder of the
+      forest book to be supplied.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Tikkana
+relations:
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: person.nannaya
+  - kind: related-to
+    target: polity.reddi-kingdom
+  - kind: related-to
+    target: event.tikkana-resumes-andhra-mahabharata
+  - kind: related-to
+    target: event.nannaya-begins-andhra-mahabharata
+tags:
+  - bhakti
+  - telugu
+  - mahabharata
+  - forest-book
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,26 @@
+id: event.mohiniyattam-kanak-rele-nalanda-institution
+type: event
+kind: art
+names:
+  en: "Kanak Rele establishes Nalanda Nritya Kala Mahavidyalaya"
+summary: "Kanak Rele established Nalanda Nritya Kala Mahavidyalaya in 1973, according to the college’s institutional history. The college made academic study and practical training in Mohiniyattam available through a university-affiliated programme."
+summaries:
+  kids: "Kanak Rele started a college where students could study Indian dance. One of the forms taught there is Mohiniyattam from Kerala."
+  teen: "Rele’s Nalanda college brought practical training and academic study into the same programme. Its affiliation with the University of Mumbai provided a formal qualification in classical dance."
+region: "Mumbai, Maharashtra"
+datings:
+  - method: documentary
+    range: { earliest: "1973", latest: "1973", precision: year, circa: false }
+    grade: B
+    label: "Nalanda college institutional history"
+    sources: ["src.nalanda-dance-college-institutional-history"]
+claims:
+  - text: "The college dates its establishment by Kanak Rele to 1973 and records its affiliation with the University of Mumbai."
+    grade: B
+    sources: ["src.nalanda-dance-college-institutional-history"]
+  - text: "The college offers formal training in Mohiniyattam as part of its performing arts programme."
+    grade: A
+    sources: ["src.nalanda-dance-college-institutional-history"]
+relations:
+  - { kind: related-to, target: tradition.mohiniyattam }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,62 @@
+id: event.nala-bhavadatta-nandivardhana-charter
+type: event
+kind: event
+names:
+  en: Bhavadattavarman issues a Nala charter from Nandivardhana
+  iast: Nandivardhana se Bhavadattavarman kā tāmraśāsana
+  native: नन्दिवर्धन से भवदत्तवर्मन् का ताम्रशासन
+  nativeLang: hi
+summary: Bhavadattavarman’s charter was issued from Nandivardhana and records a village gift he
+  made at Prayaga. It attests Nala authority at the former Vakataka capital, and scholars
+  differ on when that authority was established.
+summaries:
+  kids: A Nala king recorded a village gift he made at Prayaga. The copper plates also give the name
+    of the city from which he issued the order.
+  teen: The Rithapur plates distinguish the place of donation from the place of issue. Historians
+    use the latter to infer a temporary extension of Nala power into Vidarbha.
+region: Nandivardhana and Prayaga
+datings:
+  - method: epigraphic
+    range:
+      earliest: "450"
+      latest: "500"
+      precision: century
+      circa: true
+    grade: C
+    label: Vakataka synchronism
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: Introduction
+      - src.gupte-1927-rithapur-charter
+    note: Mirashi associates the charter with Nala intervention during the late Vakataka succession in
+      the fifth century.
+  - method: epigraphic
+    range:
+      earliest: "490"
+      latest: "550"
+      precision: century
+      circa: true
+    grade: C
+    label: Sircar’s later palaeographic placement
+    sources:
+      - id: src.bakker-2019-holy-ground
+        locator: The Ramtek Inscriptions II
+    note: Bakker discusses Sircar’s early sixth-century palaeographic dating, which can place the
+      occupation itself toward the end of the fifth century.
+claims:
+  - text: The charter names Nandivardhana as its place of issue and locates the gift at the confluence
+      of the Ganga and Yamuna at Prayaga.
+    grade: A
+    sources:
+      - id: src.gupte-1927-rithapur-charter
+        locator: lines 1–6
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+tags:
+  - nala
+  - vidarbha
+  - copperplate
+review:
+  status: draft
+  author: codex-gpt-6

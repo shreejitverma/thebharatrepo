@@ -1,0 +1,55 @@
+id: event.durga-kills-mahishasura
+type: event
+kind: dharma
+names:
+  en: "Durga defeats Mahishasura"
+  iast: "Mahiṣāsuramardana"
+  native: "महिषासुरमर्दन"
+summary: >-
+  In the Devi Mahatmya, the gods' radiance takes the form of a goddess when Mahishasura seizes their
+  domain. She defeats the buffalo-form ruler in battle, and the gods praise her as their protector.
+summaries:
+  kids: >-
+    In a story about the Goddess, Mahishasura drives the gods out of heaven. The Goddess challenges
+    him and wins the battle.
+  teen: >-
+    The Devi Mahatmya makes the gods' combined radiance visible as the Goddess. Her victory over
+    Mahishasura is widely depicted with the buffalo form that gives the episode its name.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "1972947102 BCE", latest: "1356051102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Battle recalled to Suratha in the second manvantara"
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Chapters 81 and 82-84" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Devi Mahatmya recounts the battle as past when the sage Medhas speaks to Suratha, whose
+      reign the frame places in the second manvantara. In the current kalpa reckoning, the dawn of
+      that kalpa and the end of the second manvantara are broad outer bounds.
+claims:
+  - text: >-
+      The Devi Mahatmya, embedded in the Markandeya Purana, gives a sustained account of the
+      Goddess's battle with Mahishasura and the gods' thanksgiving.
+    grade: A
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Chapters 82-84" }
+      - { id: src.coburn-1991-encountering-the-goddess, locator: "Devi Mahatmya, chapters 2-4" }
+  - text: >-
+      Yokochi compares the buffalo demon episode with other Goddess traditions and examines how the
+      warrior Goddess's mythology developed across texts.
+    grade: B
+    sources:
+      - { id: src.yokochi-2004-warrior-goddess, locator: "Discussion of the Devi Mahatmya and Mahishasura" }
+relations:
+  - { kind: related-to, target: text.devi-mahatmya }
+  - { kind: related-to, target: text.markandeya-purana }
+  - { kind: related-to, target: tradition.durga-puja-kolkata-unesco }
+  - { kind: related-to, target: site.mamallapuram, note: "The Mahishasuramardini cave has a Pallava relief of the battle." }
+image:
+  commons: "File:Conflict of Durga with Mahishasur Mahishasuramardini Cave Temple, Mamallapuram a photo by Nicholas and Co., c.1880.jpg"
+  alt: "Historic photograph of a Mamallapuram relief showing Durga riding a lion in battle with Mahishasura"
+  credit: "Nicholas and Co."
+  license: "Public domain"
+tags: [purana, devi, durga, mahishasura]
+review: { status: draft, author: "codex-gpt-6" }

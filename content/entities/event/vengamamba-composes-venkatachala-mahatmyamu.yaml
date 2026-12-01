@@ -1,0 +1,69 @@
+id: event.vengamamba-composes-venkatachala-mahatmyamu
+type: event
+kind: dharma
+names:
+  en: Tarigonda Vengamamba composes the Venkatachala Mahatmyamu
+  iast: Tarigoṇḍa Veṅgamāmba Vēṅkaṭācala Māhātmyānni raciṃcaḍaṃ
+  native: తరిగొండ వెంగమాంబ వేంకటాచల మాహాత్మ్యాన్ని రచించడం
+  nativeLang: te
+summary: Tarigonda Vengamamba composes a Telugu verse work on the sacred hill of Venkatachala.
+  The poem gathers stories about Tirumala and Venkateshvara. The poet’s chronology is
+  uncertain.
+summaries:
+  kids: Vengamamba wrote Telugu verses about the holy hill at Tirumala and the stories tied to it.
+  teen: Vengamamba’s Venkatachala Mahatmyamu makes Tirumala’s landscape and legends the subject
+    of a Telugu poem. Early Telugu literary history and temple tradition place her in
+    different generations.
+region: Tirumala, Andhra Pradesh
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1801 CE
+      latest: 1850 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Chenchiah and Bhujanga Rao’s literary chronology
+    sources:
+      - src.chenchiah-1928-history-telugu-literature
+      - src.vengamamba-1937-venkatachala-mahatmyamu
+    note: Their literary history groups Vengamamba with nineteenth-century writers. The surviving
+      edition supplies no firm composition year.
+  - method: traditional-sampradaya
+    range:
+      earliest: 1750 CE
+      latest: 1817 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Tirumala temple biographical tradition
+    sources:
+      - src.ttd-2017-vengamamba-birth-anniversary
+      - src.vengamamba-1937-venkatachala-mahatmyamu
+    note: The earlier placement follows the chronology preserved by the Tirumala temple’s
+      tradition for the poet’s mature work.
+claims:
+  - text: The Venkatachala Mahatmyamu is attributed to Tarigonda Vengamamba and tells stories
+      about the sacred hill and its deity.
+    grade: B
+    sources:
+      - src.vengamamba-1937-venkatachala-mahatmyamu
+      - src.chenchiah-1928-history-telugu-literature
+  - text: Tirumala Tirupati Devasthanams commemorated Vengamamba’s 287th birth anniversary in
+      2017, reflecting the temple’s reckoning of a birth in 1730.
+    grade: B
+    sources:
+      - src.ttd-2017-vengamamba-birth-anniversary
+relations:
+  - kind: related-to
+    target: event.annamacharya-at-tirumala
+debate: The earlier temple chronology and the nineteenth-century placement in early Telugu
+  literary history give different estimates for the time of composition.
+tags:
+  - bhakti
+  - telugu
+  - tirumala
+  - women-poets
+review:
+  status: draft
+  author: codex-gpt-6

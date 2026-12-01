@@ -1,0 +1,41 @@
+id: event.bir-hambir-builds-rasmancha
+type: event
+kind: art
+names:
+  en: Bir Hambir builds the Rasmancha at Bishnupur
+summary: The Malla ruler Bir Hambir had the Rasmancha built around 1600. The pavilion provided a shared
+  setting for the presentation of Krishna images during the Ras festival.
+summaries:
+  kids: During the Ras festival, people could see images of Krishna together in a pavilion built by King Bir
+    Hambir.
+  teen: The Rasmancha combines a broad laterite platform with a pyramidal roof. It served as a festival
+    pavilion where images from Bishnupur's shrines could be displayed.
+region: Bishnupur, West Bengal
+datings:
+  - method: art-historical
+    range:
+      earliest: "1590"
+      latest: "1610"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.asi-1998-bishnupur-temples
+      - src.bankura-bishnupur-monuments
+claims:
+  - text: The Rasmancha is attributed to Bir Hambir, and the district account connects its use with the Ras
+      festival.
+    grade: B
+    sources:
+      - src.bankura-bishnupur-monuments
+      - src.isi-bishnupur-heritage-image-database
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - bishnupur
+  - malla
+  - ras-festival
+review:
+  status: draft
+  author: codex-gpt-6

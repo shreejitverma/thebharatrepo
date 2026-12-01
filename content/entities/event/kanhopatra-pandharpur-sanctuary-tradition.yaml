@@ -1,0 +1,48 @@
+id: "event.kanhopatra-pandharpur-sanctuary-tradition"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kanhopatra takes refuge at Pandharpur in Varkari memory"
+  native: "कान्होपात्रेचा पंढरपूरचा आश्रय"
+  iast: "Kānhopātrecā Paṇḍharpūrcā āśraya"
+  nativeLang: "mr"
+summary: "Varkari hagiography remembers Kanhopatra seeking sanctuary with Vitthal at Pandharpur when a ruler’s men came to take her away. Mahipati’s version ends with her absorption into the deity’s image."
+summaries:
+  kids: "In a Varkari story, Kanhopatra goes to Vitthal’s temple for safety. She asks Vitthal to take her in, and the story says he grants her wish."
+  teen: "The Pandharpur story presents Kanhopatra’s choice of Vitthal as a claim to spiritual autonomy. In Mahipati’s telling, she escapes a ruler’s demands through union with the deity."
+region: "Pandharpur, Maharashtra"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1400 CE"
+      latest: "1500 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Varkari memory in a fifteenth-century setting"
+    sources:
+      - "src.mahipati-2007-stories-of-indian-saints"
+      - "src.daukes-2014-female-voices"
+    note: "The conventional setting follows Kanhopatra’s association with the court of Bidar."
+claims:
+  - text: "Mahipati’s eighteenth-century Bhaktavijaya narrates Kanhopatra’s refusal and final refuge in Vitthal’s temple."
+    grade: "B"
+    sources:
+      - id: "src.mahipati-2007-stories-of-indian-saints"
+        locator: "ch. 39"
+      - "src.daukes-2014-female-voices"
+  - text: "In Mahipati’s account, Kanhopatra is absorbed into Vitthal’s image after appealing to him."
+    grade: "D"
+    sources:
+      - "src.mahipati-2007-stories-of-indian-saints"
+relations:
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "hagiography"
+  - "pandharpur"
+  - "women-poets"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,39 @@
+id: event.kalighat-paintings-enter-museum-collection
+type: event
+kind: art
+names:
+  en: Rudyard Kipling gives the Kalighat paintings to the V&A
+summary: Rudyard Kipling gave his father's album of Indian popular art to the Victoria and Albert Museum in
+  1917. The gift included paintings produced at Kalighat in Kolkata.
+summaries:
+  kids: A museum received a book of pictures in 1917. Some of the paintings came from artists working at
+    Kalighat in Kolkata.
+  teen: The 1917 gift brought Lockwood Kipling's collection of Indian popular art to the V&A. It included
+    mid-nineteenth-century Kalighat paintings on paper.
+region: London, United Kingdom, and Kolkata, West Bengal
+datings:
+  - method: documentary
+    range:
+      earliest: "1917"
+      latest: "1917"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.vam-lockwood-kipling-collection
+claims:
+  - text: The museum records the 1917 gift and identifies Kalighat paintings of Krishna and Balarama and of
+      Durga confronting Mahishasura among its contents.
+    grade: A
+    sources:
+      - src.vam-lockwood-kipling-collection
+relations:
+  - kind: related-to
+    target: tradition.kalighat-painting
+tags:
+  - kalighat
+  - painting
+  - museum
+review:
+  status: draft
+  author: codex-gpt-6

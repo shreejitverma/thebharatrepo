@@ -1,0 +1,56 @@
+id: event.molla-composes-telugu-ramayana
+type: event
+kind: dharma
+names:
+  en: Atukuri Molla composes a Telugu Ramayana
+  iast: Ātukūri Molla Telugu Rāmāyaṇānni raciṃcaḍaṃ
+  native: ఆతుకూరి మొల్ల తెలుగు రామాయణాన్ని రచించడం
+  nativeLang: te
+summary: Atukuri Molla, remembered as a poet from a potter family, retells Rama’s story in
+  Telugu verse and prose. Her prologue identifies literary predecessors, and her retelling
+  makes its own choices about what episodes to include.
+summaries:
+  kids: Molla wrote Rama’s story in Telugu. She used verse and prose and chose how to tell the
+    story in her own way.
+  teen: Molla’s Telugu Ramayana blends verse and prose and ends with the war book. The tradition
+    about her potter-community background is an important part of how her work has been
+    remembered.
+region: Telugu-speaking Andhra country
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1450 CE
+      latest: 1550 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Late medieval Telugu literary chronology
+    sources:
+      - src.chenchiah-1928-history-telugu-literature
+    note: Literary histories place Molla around the transition from the fifteenth to the sixteenth
+      century, but her precise dates are uncertain.
+claims:
+  - text: Chenchiah and Bhujanga Rao identify Molla as a woman of the potter community who
+      composed a Telugu Ramayana.
+    grade: B
+    sources:
+      - src.chenchiah-1928-history-telugu-literature
+  - text: Molla’s retelling is a major example of adapting the Rama story into Telugu.
+    grade: B
+    sources:
+      - src.chenchiah-1928-history-telugu-literature
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: person.rama
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - bhakti
+  - telugu
+  - ramayana
+  - women-poets
+review:
+  status: draft
+  author: codex-gpt-6

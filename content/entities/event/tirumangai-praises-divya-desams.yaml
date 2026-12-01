@@ -1,0 +1,55 @@
+id: event.tirumangai-praises-divya-desams
+type: event
+kind: dharma
+names:
+  en: Tirumangai Alvar composes hymns to Vishnu’s shrines
+  iast: Tirumaṅkai Āḻvār Tirumāl talaṅkaḷaip pāṭutal
+  native: திருமங்கை ஆழ்வார் திருமால் தலங்களைப் பாடுதல்
+  nativeLang: ta
+summary: Tirumangai Alvar evokes Vishnu at multiple shrines in Tamil verse. The poems help
+  readers and worshippers imagine geographically dispersed temples as places in a shared
+  sacred landscape.
+summaries:
+  kids: Tirumangai wrote songs about Vishnu at many temples. Readers can follow the songs from
+    shrine to shrine.
+  teen: By naming and describing different shrines, Tirumangai’s poems make local forms of
+    Vishnu part of a shared map of devotion. Lynn Ate uses references to Pallava-era events to
+    place the poet in the eighth century.
+region: Tamil country
+datings:
+  - method: textual-internal
+    range:
+      earliest: 701 CE
+      latest: 800 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Lynn Ate’s eighth-century placement
+    sources:
+      - src.ate-2019-tirumankai-shorter-works
+      - src.hardy-1983-viraha-bhakti
+    note: Ate draws on the hymns’ allusions to Pallava-period political events and their relation
+      to other Alvar poems.
+claims:
+  - text: The Periya Tirumoli names and praises numerous shrines, including Naraiyur.
+    grade: B
+    sources:
+      - src.ate-2019-tirumankai-shorter-works
+      - src.narayanan-1994-vernacular-veda
+  - text: The hymns entered the collection used in Sri Vaishnava recitation.
+    grade: B
+    sources:
+      - src.narayanan-1994-vernacular-veda
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: site.srirangam-ranganathaswamy-temple
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - sacred-geography
+review:
+  status: draft
+  author: codex-gpt-6

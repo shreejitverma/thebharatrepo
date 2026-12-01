@@ -1,0 +1,45 @@
+id: event.bori-founded-in-pune
+type: event
+kind: science
+names:
+  en: The Bhandarkar Oriental Research Institute is founded in Pune
+summary: The Bhandarkar Oriental Research Institute was founded in Pune on 6 July 1917. Ramakrishna Gopal Bhandarkar donated his library to it that September.
+summaries:
+  kids: A research institute opened in Pune. The scholar it was named after gave it his own library.
+  teen: The institute opened on the eighty-first birthday of Ramakrishna Gopal Bhandarkar. His donation of books later in 1917 helped build its research collections.
+region: Pune
+datings:
+  - method: documentary
+    range:
+      earliest: "1917"
+      latest: "1917"
+      precision: year
+      circa: false
+    grade: B
+    label: Institute founding chronology
+    sources:
+      - src.bori-history
+claims:
+  - text: The institute dates its founding ceremony to 6 July 1917 and records the presentation of Bhandarkar's library in September.
+    grade: B
+    sources:
+      - src.bori-history
+relations:
+  - kind: related-to
+    target: event.bori-starts-mahabharata-collation
+  - kind: related-to
+    target: event.bori-releases-completed-mahabharata
+  - kind: related-to
+    target: event.rigveda-pune-manuscripts-unesco
+image:
+  commons: "File:Bhandarkar Oriental Research Institute.jpg"
+  alt: Traditional buildings on the Bhandarkar Oriental Research Institute campus in Pune
+  credit: AVasanth (WMF)
+  license: CC BY 4.0
+tags:
+  - textual-transmission
+  - manuscripts
+  - libraries
+review:
+  status: draft
+  author: codex-gpt-6

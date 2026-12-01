@@ -1,0 +1,42 @@
+id: event.salcete-deities-moved-inland
+type: event
+kind: dharma
+names:
+  en: Salcete worshippers move sacred images inland
+summary: During the sixteenth century, worshippers from Portuguese-ruled Salcete carried some temple images
+  into neighbouring territories. The relocations enabled communities to maintain worship at new sites
+  inland.
+summaries:
+  kids: When Portuguese officials restricted temple worship, some families took sacred images inland and found
+    new places to worship.
+  teen: Goa's changing borders mattered to religious practice. Moving images beyond Portuguese jurisdiction
+    allowed communities from Salcete to establish shrines in territories such as Ponda.
+region: Salcete and Ponda, Goa
+datings:
+  - method: documentary
+    range:
+      earliest: "1560"
+      latest: "1600"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.axelrod-fuerch-1996-flight-of-deities
+    label: Relocations from Portuguese Salcete
+claims:
+  - text: Temple communities moved sacred images outside Portuguese jurisdiction during a period of temple
+      suppression and conversion campaigns.
+    grade: B
+    sources:
+      - src.axelrod-fuerch-1996-flight-of-deities
+relations:
+  - kind: related-to
+    target: event.portuguese-conquest-of-goa
+tags:
+  - goa
+  - salcete
+  - sacred-images
+  - temple-relocation
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,52 @@
+id: event.umapati-completes-sivaprakasam
+type: event
+kind: dharma
+names:
+  en: Umapati Shivam writes the Sivaprakasam
+  iast: Umāpati Civam Civappirakācam iyaṟṟutal
+  native: உமாபதி சிவம் சிவப்பிரகாசம் இயற்றுதல்
+  nativeLang: ta
+summary: Umapati Shivam sets out Tamil Shaiva Siddhanta teachings in the Sivaprakasam, a verse
+  treatise on bondage, grace and liberation. It became part of the collection associated with
+  the Meykandar lineage.
+summaries:
+  kids: Umapati wrote a Tamil work about how people can receive Shiva’s grace and become free.
+  teen: The Sivaprakasam develops teachings on the soul, bondage and liberation in Tamil.
+    Umapati’s place in the early fourteenth century is anchored by a date in another work.
+region: Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1280 CE
+      latest: 1350 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Literary chronology of Umapati’s works
+    sources:
+      - src.raman-2022-transformation-tamil-religion
+    note: The approximate range reflects Umapati’s placement around the early fourteenth century.
+      A different work of his gives the date 1313.
+claims:
+  - text: The Sivaprakasam is included among the works by Umapati in the Tamil Shaiva Siddhanta
+      corpus.
+    grade: B
+    sources:
+      - src.raman-2022-transformation-tamil-religion
+  - text: Umapati’s Sankarpanirakaranam supplies the date 1313 CE.
+    grade: B
+    sources:
+      - src.raman-2022-transformation-tamil-religion
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: site.chidambaram-nataraja-temple
+tags:
+  - bhakti
+  - tamil
+  - shaiva-siddhanta
+  - philosophy
+review:
+  status: draft
+  author: codex-gpt-6

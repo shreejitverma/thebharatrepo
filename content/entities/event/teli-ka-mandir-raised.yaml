@@ -1,0 +1,32 @@
+id: "event.teli-ka-mandir-raised"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the Teli ka Mandir at Gwalior Fort"
+summary: "An early medieval temple now called the Teli ka Mandir was built on Gwalior Fort. Its high, oblong superstructure with a rounded crest is distinctive among regional temple towers."
+summaries:
+  kids: "This tall temple has a roof with a long, rounded top. It stands inside the fort at Gwalior."
+  teen: "Art historians compare the Teli ka Mandir's tall rectangular body and vaulted profile with other regional buildings. These comparisons place it within early medieval experimentation in temple form."
+region: "Gwalior, Madhya Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "725 CE"
+      latest: "850 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early medieval Gwalior architectural phase"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+    note: "The comparative date is based on masonry and sculptural style."
+claims:
+  - text: "The temple is distinguished by a high oblong tower capped with a vaulted, barrel-like form."
+    grade: "B"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+relations:
+  - kind: "related-to"
+    target: "polity.gurjara-pratihara-dynasty"
+tags: ["gwalior","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

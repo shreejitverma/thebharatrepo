@@ -1,0 +1,44 @@
+id: event.hoysala-vishnuvardhana-talakadu-kirtinarayana
+type: event
+kind: dharma
+names:
+  en: Vishnuvardhana establishes the Kirtinarayana temple at Talakadu
+summary: A later inscription at Talakadu associates the founding of the Kirtinarayana temple in 1117 with
+  the Hoysala ruler Vishnuvardhana. The Vaishnava foundation followed the Hoysala capture of the town
+  from Chola control.
+summaries:
+  kids: After taking Talakadu, the Hoysala king Vishnuvardhana built a temple to Vishnu there.
+  teen: A Tamil inscription carved in 1173 looks back to Vishnuvardhana's foundation in 1117. The temple's
+    plan and carving provide a second line of evidence for its early Hoysala date.
+region: Talakadu, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1117 CE
+      latest: 1117 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Foundation year reported by the Talakadu inscription
+    sources:
+      - id: src.asi-2022-hoysala-dossier
+        locator: Inventory no. 02
+    note: The dossier combines a retrospective record on the cornice and architectural evidence.
+claims:
+  - text: The dossier reports that the 1173 Tamil inscription on the cornice names Vishnuvardhana as the
+      founder and attributes the work to 1117.
+    grade: A
+    sources:
+      - id: src.asi-2022-hoysala-dossier
+        locator: Inventory no. 02
+relations:
+  - kind: related-to
+    target: person.vishnuvardhana-hoysala
+  - kind: related-to
+    target: polity.hoysala-dynasty
+tags:
+  - talakadu
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

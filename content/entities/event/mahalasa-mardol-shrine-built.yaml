@@ -1,0 +1,38 @@
+id: event.mahalasa-mardol-shrine-built
+type: event
+kind: dharma
+names:
+  en: Worshippers raise Mahalasa's temple at Mardol
+summary: A temple was built at Mardol for Mahalasa Narayani, a deity formerly worshipped at Verna in
+  Salcete. David Kowal groups the building with temples raised for relocated deities in late
+  eighteenth-century Ponda.
+summaries:
+  kids: People from Verna carried worship of Mahalasa to a new place. A temple for the deity was built at Mardol.
+  teen: Mahalasa's temple is one of the Ponda-area shrines that housed deities moved from Salcete.
+    Architectural historian David Kowal places the Mardol building in the late eighteenth century.
+region: Mardol, Goa
+datings:
+  - method: art-historical
+    range:
+      earliest: "1750"
+      latest: "1800"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.kanekar-2022-goan-temple
+claims:
+  - text: The art-historical survey identifies Verna as the former seat of the deity worshipped at Mardol.
+    grade: B
+    sources:
+      - src.kanekar-2022-goan-temple
+relations:
+  - kind: related-to
+    target: event.salcete-deities-moved-inland
+tags:
+  - goa
+  - mardol
+  - mahalasa
+review:
+  status: draft
+  author: codex-gpt-6

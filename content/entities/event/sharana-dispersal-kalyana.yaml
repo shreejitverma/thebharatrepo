@@ -1,0 +1,58 @@
+id: event.sharana-dispersal-kalyana
+type: event
+kind: dharma
+names:
+  en: Sharanas disperse from Kalyana in Virashaiva memory
+  iast: Kalyāṇadiṃda Śaraṇara caduruvike
+  native: ಕಲ್ಯಾಣದಿಂದ ಶರಣರ ಚದುರುವಿಕೆ
+  nativeLang: kn
+summary: Early Virashaiva narratives tell of the breakup of the community associated with
+  Basava at Kalyana and the dispersal of devotees after a crisis at Bijjala’s court. The
+  narratives differ in how they describe the crisis and its aftermath.
+summaries:
+  kids: A Kannada story tells how a group of Shiva’s devotees had to leave Kalyana after trouble
+    at the royal court.
+  teen: Harihara and Palkuriki Somanatha recount the crisis around Basava in different ways. The
+    dispersal is part of Virashaiva memory of how the Sharanas’ community spread beyond
+    Kalyana.
+region: Kalyana, present-day Basavakalyan, Karnataka
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 1150 CE
+      latest: 1200 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Virashaiva narrative setting
+    sources:
+      - src.ben-herut-2025-stories-shivas-saints
+      - src.narayanarao-1990-sivas-warriors
+    note: The stories are set in the world of Basava and the court of the Kalachuri king Bijjala.
+claims:
+  - text: Harihara’s Basavarajadevara Ragale is among the earliest surviving accounts to narrate
+      the dissolution and dispersal of Basava’s fellowship.
+    grade: B
+    sources:
+      - id: src.ben-herut-2025-stories-shivas-saints
+        locator: "The Divine Lord Basava: Leader, Saint, and Poet"
+      - src.fisher-2021-after-saiva-age
+  - text: The Kannada Ragale and the Telugu Basava Purana preserve differing accounts of Basava’s
+      final years.
+    grade: B
+    sources:
+      - src.ben-herut-2025-stories-shivas-saints
+      - src.narayanarao-1990-sivas-warriors
+relations:
+  - kind: related-to
+    target: person.basava
+  - kind: related-to
+    target: text.vachana-sahitya
+tags:
+  - bhakti
+  - kannada
+  - virashaiva
+  - hagiography
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,28 @@
+id: event.kulasekhara-reforms-kutiyattam
+type: event
+kind: art
+names:
+  en: "Kerala stage tradition credits Kulasekhara with adapting Sanskrit theatre"
+summary: "Kutiyattam tradition credits King Kulasekhara and his associate Tolan with adapting Sanskrit drama for the Kerala stage. The date and extent of the reforms remain debated."
+summaries:
+  kids: "Kerala performers tell of a king and his helper who changed how Sanskrit plays were performed. Their story is part of the history passed down by people who perform Kutiyattam."
+  teen: "Kutiyattam tradition links King Kulasekhara and Tolan to changes in the way Sanskrit plays were staged in Kerala. Scholars study play texts and performance manuals to trace the changes and assess the attribution."
+region: "Kerala"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "800", latest: "1200", precision: century, circa: true }
+    grade: D
+    label: "Kerala stage tradition"
+    sources: ["src.gopalakrishnan-2011-kutiyattam", "src.richmond-2002-kutiyattam"]
+    note: "The range gives the early medieval setting of the attribution across different identifications of Kulasekhara."
+claims:
+  - text: "Gopalakrishnan describes the stage tradition that associates Kulasekhara and Tolan with the reshaping of Sanskrit drama for Kerala audiences."
+    grade: B
+    sources: ["src.gopalakrishnan-2011-kutiyattam"]
+  - text: "Stage manuals, including the performance traditions associated with Kulasekhara’s plays, provide evidence for the local idiom in which the reforms are remembered."
+    grade: B
+    sources: ["src.gopalakrishnan-2011-kutiyattam", "src.richmond-2002-kutiyattam"]
+relations:
+  - { kind: related-to, target: tradition.koodiyattam }
+debate: "Kutiyattam histories differ on which Kulasekhara the attribution refers to and on when specific features of the Kerala stage took shape."
+review: { status: draft, author: "codex-gpt-6" }

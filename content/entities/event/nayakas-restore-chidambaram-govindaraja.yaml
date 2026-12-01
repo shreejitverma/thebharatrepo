@@ -1,0 +1,48 @@
+id: event.nayakas-restore-chidambaram-govindaraja
+type: event
+kind: dharma
+names:
+  en: The Gingee Nayaka court intervenes at Chidambaram's Govindaraja shrine
+summary: In 1597 the Gingee Nayakas backed changes at the Govindaraja shrine in Chidambaram. The
+  intervention met opposition from Shaiva priests and followed an earlier Vijayanagara phase of
+  patronage.
+summaries:
+  kids: The Gingee rulers wanted to make changes to a Vishnu shrine inside a larger temple. Some of the
+    temple's priests opposed the changes.
+  teen: Crispin Branfoot distinguishes Achyutaraya's earlier foundation from the Gingee court's later
+    intervention. The documented dispute concerned Vaishnava signs at the entrance and may also have
+    involved enlarging the shrine.
+region: Chidambaram, Tamil Nadu
+datings:
+  - method: documentary
+    range:
+      earliest: 1597 CE
+      latest: 1597 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Gingee intervention reported by the Jesuit Pimenta
+    sources:
+      - src.branfoot-2012-dynastic-genealogies
+    note: Branfoot uses Pimenta's account as evidence for the episode.
+claims:
+  - text: Branfoot identifies the 1597 intervention as support for placing Vaishnava signs at the shrine
+      entrance and treats an enlargement as possible.
+    grade: B
+    sources:
+      - src.branfoot-2012-dynastic-genealogies
+  - text: The Govindaraja shrine stands within the Chidambaram Nataraja precinct.
+    grade: B
+    sources:
+      - src.branfoot-2012-dynastic-genealogies
+relations:
+  - kind: located-at
+    target: site.chidambaram-nataraja-temple
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - chidambaram
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

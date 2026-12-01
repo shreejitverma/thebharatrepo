@@ -1,0 +1,69 @@
+id: event.karna-gives-armor
+type: event
+kind: dharma
+names:
+  en: "Karna gives away his armor and earrings"
+  iast: "Karṇasya kavacakuṇḍaladāna"
+  native: "कर्णस्य कवचकुण्डलदान"
+summary: >-
+  In the Mahabharata, Karna gives the disguised Indra the armor and earrings he was born with.
+  Indra grants him a weapon in return for surrendering his protection.
+summaries:
+  kids: >-
+    In the Mahabharata, Karna parts with the armor and earrings that protect him when a visitor
+    asks for them. The visitor is the god Indra.
+  teen: >-
+    The forest book has the Sun warn Karna about Indra's request. Karna still gives away his
+    protection, and the exchange tests the commitments behind his reputation for generosity.
+region: "Before the Kurukshetra campaign in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3138 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kundalaharana episode" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. This reckoning puts
+      the war around 3138 BCE, counting back from the conventional Kali epoch.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3102 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kundalaharana episode" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Aihole reckoning
+      places the Bharata war around 3102 BCE.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2449 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kundalaharana episode" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Yudhishthira era
+      quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds are a broad window
+      inferred from the epic sequence.
+      This window extends back from the conventional anchor to cover the preceding years.
+claims:
+  - text: >-
+      The Kundalaharana episode in the Mahabharata's forest book presents the Sun's warning,
+      Indra's approach as a Brahmin and Karna's exchange with him.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kundalaharana episode" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: event.kurukshetra-war }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

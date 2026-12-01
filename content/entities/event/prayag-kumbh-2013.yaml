@@ -1,0 +1,29 @@
+id: event.prayag-kumbh-2013
+type: event
+kind: art
+names:
+  en: "Prayag holds the 2013 Kumbh"
+summary: "A temporary city served pilgrims gathering at the Ganga and Yamuna confluence during the 2013 Kumbh. A Harvard team documented its layout, services and dismantling."
+summaries:
+  kids: "Workers set up a city of tents and temporary bridges for pilgrims at Prayag. Researchers studied how the city worked and how it was taken down."
+  teen: "The festival offered an example of temporary urban infrastructure. Researchers documented the arrangement of services during the fair and the recovery of materials afterward."
+region: "Allahabad (now Prayagraj), Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2013", latest: "2013", precision: year, circa: false }
+    grade: A
+    label: "2013 festival and field documentation"
+    sources: ["src.harvard-2013-kumbh-mapping"]
+claims:
+  - text: "The field project documented temporary bridges, electrical and lighting systems, and sanitation as parts of the festival city."
+    grade: A
+    sources: ["src.harvard-2013-kumbh-mapping"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+image:
+  commons: "File:Kumbh Mela Allahabad.jpg"
+  alt: "Pilgrims at the 2013 Kumbh Mela in Allahabad"
+  credit: "Seba Della y Sole Bossio"
+  license: "CC BY 2.0"
+tags: ["pilgrimage","prayagraj","kumbha-mela","infrastructure"]
+review: { status: draft, author: codex-gpt-6 }

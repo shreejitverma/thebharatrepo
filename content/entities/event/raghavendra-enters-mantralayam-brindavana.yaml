@@ -1,0 +1,32 @@
+id: event.raghavendra-enters-mantralayam-brindavana
+type: event
+kind: dharma
+names:
+  en: "Raghavendra's lineage marks his entry into the Mantralayam Brindavana"
+summary: >-
+  Dvaita tradition places Raghavendra's entry into his Brindavana, a sanctified memorial, at Mantralayam in 1671. The memorial became the focus of an annual observance and pilgrimage.
+summaries:
+  kids: >-
+    A tradition remembers a teacher named Raghavendra at a shrine in Mantralayam. Pilgrims come to the shrine to honor him.
+  teen: >-
+    The Mantralayam Brindavana anchors the commemoration of Raghavendra, a Madhva monastic head. The date comes from lineage chronology, and the annual observance recalls the episode.
+region: "Mantralayam, Andhra Pradesh"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1600", latest: "1700", precision: century, circa: true }
+    grade: D
+    label: "Mantralayam lineage reckoning"
+    sources: [src.census-1986-kurnool-handbook, src.fisher-2017-hindu-pluralism]
+    note: >-
+      The lineage places the episode in 1671.
+claims:
+  - text: >-
+      The Kurnool district handbook records the lineage date of 1671 and describes the annual Aradhana observance at the memorial.
+    grade: B
+    sources: [src.census-1986-kurnool-handbook]
+  - text: >-
+      Elaine Fisher identifies the Raghavendra Vijaya, written by Raghavendra's nephew Narayanacharya, as a biographical source for the pontificate.
+    grade: B
+    sources: [src.fisher-2017-hindu-pluralism]
+tags: [dvaita,memorial,pilgrimage]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,28 @@
+id: event.venkatamakhin-chaturdandi-melakarta-coded
+type: event
+kind: science
+names:
+  en: "Venkatamakhin sets out a seventy-two-mela scheme"
+summary: "Venkatamakhin set out seventy-two possible parent scales in the Chaturdandi Prakasika under Thanjavur Nayak patronage. The scheme became a basis for later Carnatic raga classification."
+summaries:
+  kids: "Venkatamakhin worked out seventy-two possible groups of notes. Later musicians used his ideas to organise the melodies they learned and sang."
+  teen: "Venkatamakhin’s seventeenth-century treatise worked out seventy-two melas, or parent scales. Later theorists developed and named systems based on that organising principle."
+region: "Thanjavur, Tamil Nadu"
+datings:
+  - method: textual-internal
+    range: { earliest: "1633", latest: "1673", precision: century, circa: true }
+    grade: C
+    label: "Patronage of Vijayaraghava Nayak"
+    sources: ["src.venkatamakhin-chaturdandi-prakasika", "src.subramanian-2006-tanjore-court-madras-music-academy"]
+    note: "The range follows the patron’s reign as given in the musicological literature."
+claims:
+  - text: "Venkatamakhin’s Chaturdandi Prakasika enumerates a theoretical set of seventy-two melas."
+    grade: A
+    sources: ["src.venkatamakhin-chaturdandi-prakasika"]
+  - text: "The classification of Carnatic ragas subsequently built on the distinction between parent scales and ragas derived from them."
+    grade: B
+    sources: ["src.subramanian-2006-tanjore-court-madras-music-academy", "src.venkatamakhin-chaturdandi-prakasika"]
+relations:
+  - { kind: related-to, target: tradition.carnatic-music }
+  - { kind: related-to, target: polity.thanjavur-nayak-kingdom }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,49 @@
+id: "event.sankardev-establishes-bardowa-center"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sankardev establishes a worship center at Bardowa in lineage tradition"
+  native: "বৰদোৱাত শংকৰদেৱৰ উপাসনা কেন্দ্ৰ স্থাপন"
+  iast: "Baradowāt Śaṅkaradevar upāsanā kendra sthāpana"
+  nativeLang: "as"
+summary: "Ekasarana lineage accounts remember Sankardev organizing communal worship at Bardowa. The gathering anticipates the prayer hall and sattra institutions that took shape as the tradition spread."
+summaries:
+  kids: "In Assam, people remember Sankardev bringing neighbors together at Bardowa to sing Krishna’s name and listen to religious teaching."
+  teen: "Lineage biographies place an early community of Sankardev’s followers at Bardowa. The story helps explain the place of shared recitation and public teaching in later Ekasarana institutions."
+region: "Bardowa, Assam"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1470 CE"
+      latest: "1520 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Bardowa in Ekasarana lineage accounts"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+      - "src.sarma-1966-neo-vaisnavite-movement"
+    note: "The accounts place the gathering in Sankardev’s Bardowa years, before his move to western Assam."
+claims:
+  - text: "Assamese guru biographies, including the Bardowa tradition, preserve the story of Sankardev’s worship community."
+    grade: "B"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+      - "src.sarma-1966-neo-vaisnavite-movement"
+  - text: "The sattra developed into an institution as the movement expanded beyond its early devotional gatherings."
+    grade: "B"
+    sources:
+      - "src.sarma-1966-neo-vaisnavite-movement"
+relations:
+  - kind: "related-to"
+    target: "person.sankardev"
+  - kind: "related-to"
+    target: "tradition.ekasarana-dharma"
+tags:
+  - "bhakti"
+  - "bardowa"
+  - "namghar"
+  - "assam"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

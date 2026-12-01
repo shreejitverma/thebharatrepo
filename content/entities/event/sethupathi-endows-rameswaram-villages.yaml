@@ -1,0 +1,41 @@
+id: event.sethupathi-endows-rameswaram-villages
+type: event
+kind: dharma
+names:
+  en: The early Sethupathis grant villages to the Rameswaram temple
+summary: Early Sethupathi rulers supported Ramanathaswami at Rameswaram through village grants recorded
+  on copper plates. These gifts provided resources for temple service at the island shrine.
+summaries:
+  kids: The Sethupathis gave villages to support a temple on an island. Copper plates preserve a record of
+    the gifts.
+  teen: Copper-plate grants document support from the early Sethupathis to the Rameswaram temple. Their
+    patronage of the island shrine helped express a regional political identity.
+region: Rameswaram, Tamil Nadu
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1604 CE
+      latest: 1610 CE
+      precision: year
+      circa: true
+    grade: A
+    label: Early Sethupathi copper-plate grants
+    sources:
+      - src.bes-branfoot-2024-rameshvaram
+    note: The published records cited by Bes and Branfoot run from Shaka 1526 to 1531.
+claims:
+  - text: Bes and Branfoot identify four copper-plate records of early Sethupathi activity from approximately
+      1604 or 1605 to 1610.
+    grade: A
+    sources:
+      - src.bes-branfoot-2024-rameshvaram
+relations:
+  - kind: related-to
+    target: polity.madurai-nayak-dynasty
+tags:
+  - rameswaram
+  - sethupathi
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

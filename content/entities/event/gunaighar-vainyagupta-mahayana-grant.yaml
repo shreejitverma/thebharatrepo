@@ -1,0 +1,49 @@
+id: event.gunaighar-vainyagupta-mahayana-grant
+type: event
+kind: dharma
+names:
+  en: Vainyagupta grants land to Mahayana monks
+  iast: Vainyagupta kā Guṇaighara bhūmidāna
+  native: वैन्यगुप्त का गुणैघर भूमिदान
+  nativeLang: hi
+summary: Vainyagupta authorized land for a Buddhist monastery associated with Avalokiteshvara and
+  a community identified in the charter as Mahayana. The plate names the monk Shantideva as its
+  founder.
+summaries:
+  kids: A ruler gave land to help Buddhist monks care for their monastery and make offerings.
+  teen: The Gunaighar plate specifies a Mahayana community and lists provisions for worship and
+    upkeep. It is dated in the Gupta era.
+region: Gunaighar, Cumilla, Bangladesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "507"
+      latest: "507"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 188
+    sources:
+      - src.balogh-2026-gunaighar-charter
+      - id: src.altekar-1957-coinage-gupta-empire
+        locator: Vainyagupta
+    note: The charter gives the 24th day of Pausha in Gupta year 188. Altekar dates the grant to 507
+      CE.
+claims:
+  - text: The plate assigns land at Rudradatta’s request and specifies offerings that include flowers,
+      lamps and incense.
+    grade: A
+    sources:
+      - id: src.balogh-2026-gunaighar-charter
+        locator: lines 3–9
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+    note: The charter uses the Gupta calendar era.
+tags:
+  - mahayana
+  - bengal
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

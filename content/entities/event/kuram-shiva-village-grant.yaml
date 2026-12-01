@@ -1,0 +1,43 @@
+id: "event.kuram-shiva-village-grant"
+type: "event"
+kind: "dharma"
+names:
+  en: "Paramesvaravarman I endows a Shiva temple at Kuram"
+summary: "The Pallava ruler Paramesvaravarman I granted a village whose shares supported Vedic Brahmanas, temple worship and repairs, and recitation of the Bharata. The Shiva temple at Kuram had been built by Vidyavinita."
+summaries:
+  kids: "A king gave village income to support a Shiva temple. Part of it helped pay for people to read the story of the Bharata aloud."
+  teen: "The Kuram copper plates divide the gift into shares with different purposes. They record an allocation for reciting the Bharata in a hall as well as allocations for rites and repairs."
+region: "Kanchipuram district, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "670 CE"
+      latest: "700 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Reign of Paramesvaravarman I"
+    sources:
+      - id: "src.hultzsch-1890-south-indian-inscriptions"
+        locator: "vol. I, no. 151"
+    note: "The charter belongs to the reign of the donor named in the text."
+claims:
+  - text: "The Sanskrit and Tamil charter records a grant of twenty-five shares and reserves one share for reading the Bharata in a hall."
+    grade: "A"
+    sources:
+      - id: "src.hultzsch-1890-south-indian-inscriptions"
+        locator: "vol. I, no. 151"
+  - text: "The charter identifies Vidyavinita as the builder and assigns income for rites and repairs."
+    grade: "A"
+    sources:
+      - id: "src.hultzsch-1890-south-indian-inscriptions"
+        locator: "vol. I, no. 151"
+relations:
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+  - kind: "related-to"
+    target: "text.mahabharata"
+tags: ["shaivism","copper-plates","temple-economy"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

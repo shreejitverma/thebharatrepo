@@ -1,0 +1,28 @@
+id: event.badrinath-post-earthquake-restoration
+type: event
+kind: dharma
+names:
+  en: "Badrinath temple undergoes repairs after the Garhwal earthquake"
+summary: "The 1803 Garhwal earthquake damaged the Badrinath shrine. Historical accounts describe early repairs, and researchers identify further work later in the nineteenth century."
+summaries:
+  kids: "An earthquake damaged the temple at Badrinath. A traveller later wrote about repairs to the building."
+  teen: "Roger Bilham cites James Baillie Fraser for early repair work. A separate survey reports further repairs in 1890."
+region: "Badrinath, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1803", latest: "1819", precision: decade, circa: true }
+    grade: B
+    label: "Repairs documented by James Baillie Fraser"
+    sources: ["src.bilham-2019-himalayan-earthquakes", "src.rajendran-2013-central-himalaya-earthquakes"]
+    note: "The 1803 earthquake damaged the temple. Fraser's account puts early repairs in evidence by 1819."
+claims:
+  - text: "Bilham cites Fraser's description of basic repairs in evidence by 1819."
+    grade: B
+    sources: ["src.bilham-2019-himalayan-earthquakes"]
+  - text: "Rajendran and colleagues report additional repairs to the temple in 1890."
+    grade: B
+    sources: ["src.rajendran-2013-central-himalaya-earthquakes"]
+relations:
+  - { kind: located-at, target: site.badrinath-temple }
+tags: ["pilgrimage","badrinath","earthquake","restoration"]
+review: { status: draft, author: codex-gpt-6 }

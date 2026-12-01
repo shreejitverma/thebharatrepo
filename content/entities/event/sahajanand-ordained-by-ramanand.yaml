@@ -1,0 +1,30 @@
+id: event.sahajanand-ordained-by-ramanand
+type: event
+kind: dharma
+names:
+  en: "Ramanand Swami initiates Sahajanand"
+summary: >-
+  In 1800 Ramanand Swami initiated the young ascetic later known as Swaminarayan. The ceremony brought Sahajanand into the Gujarati Vaishnava community whose leadership he soon inherited.
+summaries:
+  kids: >-
+    A teacher named Ramanand welcomed a young ascetic into his religious community. The young man took the name Sahajanand and later led the community.
+  teen: >-
+    Sahajanand's initiation at Piplana placed him in Ramanand Swami's Gujarati Vaishnava lineage. The initiation and the later transfer of leadership were distinct events.
+region: "Piplana, Gujarat"
+datings:
+  - method: documentary
+    range: { earliest: "1800", latest: "1800", precision: year, circa: false }
+    grade: B
+    label: "Initiation in Iva Girish Patel's chronology"
+    sources: [src.patel-2020-taming-the-mind, { id: src.williams-2018-swaminarayan-hinduism, locator: "The Beginnings of Swaminarayan Hinduism" }]
+    note: >-
+      Patel gives 1800 for the initiation. Williams places the ceremony between Sahajanand's arrival at Loj in 1799 and his appointment as successor in 1801.
+claims:
+  - text: >-
+      Ramanand initiated the ascetic previously called Nilkanth and gave him the name Sahajanand Swami.
+    grade: B
+    sources: [src.patel-2020-taming-the-mind, { id: src.williams-2018-swaminarayan-hinduism, locator: "The Beginnings of Swaminarayan Hinduism" }]
+relations:
+  - { kind: related-to, target: person.ramanuja, note: "Williams identifies Ramanand Swami with a Gujarati lineage that traced its teaching to Ramanuja." }
+tags: [swaminarayan,initiation,vaishnava]
+review: { status: draft, author: codex-gpt-6 }

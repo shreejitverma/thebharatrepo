@@ -1,0 +1,40 @@
+id: event.dwarka-main-sanctuary-rebuilt
+type: event
+kind: dharma
+names:
+  en: Builders raise the later Dwarkadhish temple
+summary: The Dwarkadhish complex on the Gomti creek took much of its present form in a late medieval
+  building phase. The chronology of the complex varies by building and by architectural element.
+summaries:
+  kids: The tall temple to Krishna in Dwarka was built in stages. Much of the complex people see today took
+    shape several centuries ago.
+  teen: The heritage survey places the visible phase of the Dwarkadhish complex around the fifteenth and
+    sixteenth centuries. Individual elements can belong to different periods.
+region: Dwarka, Gujarat
+datings:
+  - method: art-historical
+    range:
+      earliest: "1401"
+      latest: "1600"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.umc-2012-dwarkadhish-heritage-bylaws
+    label: Later phase of the standing complex
+claims:
+  - text: The heritage survey distinguishes the standing temple complex from the earlier structures identified
+      below and around it.
+    grade: C
+    sources:
+      - src.umc-2012-dwarkadhish-heritage-bylaws
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - dwarka
+  - krishna
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6

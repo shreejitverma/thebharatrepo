@@ -1,0 +1,30 @@
+id: "event.rajarani-sanctum-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders erect the Rajarani temple at Bhubaneswar"
+summary: "Builders raised the Rajarani temple at Bhubaneswar with a tower articulated by smaller forms and a richly sculpted exterior. Scholars place the building in the development of eleventh-century Odisha temple architecture."
+summaries:
+  kids: "From outside, the Rajarani tower looks as if it has smaller towers growing along its sides. The walls are covered with carved figures."
+  teen: "The Rajarani temple preserves evidence of experimentation with clustered tower forms at Bhubaneswar. Its sculpture and architectural profile provide the main clues to its date."
+region: "Bhubaneswar, Odisha"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "1000 CE"
+      latest: "1100 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Eleventh-century architectural phase"
+    sources: ["src.donaldson-1985-hindu-temple-art-orissa"]
+    note: "The construction is placed within the regional sequence by the architecture and sculpture."
+claims:
+  - text: "The sanctum tower incorporates clustered subsidiary spires, and the temple walls carry an extensive sculptural programme."
+    grade: "B"
+    sources: ["src.donaldson-1985-hindu-temple-art-orissa"]
+relations: []
+tags: ["kalinga","sculpture","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

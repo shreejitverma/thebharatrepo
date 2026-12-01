@@ -1,0 +1,69 @@
+id: event.gopanna-rebuilds-bhadrachalam
+type: event
+kind: dharma
+names:
+  en: Gopanna restores Rama worship at Bhadrachalam
+  iast: Gōpanna Bhadrācalamlō Rāmārādhananu punaruddhariṃcaḍaṃ
+  native: గోపన్న భద్రాచలంలో రామారాధనను పునరుద్ధరించడం
+  nativeLang: te
+summary: The revenue officer and Telugu composer Gopanna, remembered as Ramadasu, is credited
+  with restoring the Rama shrine at Bhadrachalam in the seventeenth century. Later accounts
+  differ on the financing and the circumstances of the work.
+summaries:
+  kids: Gopanna is remembered for helping restore a shrine to Rama at Bhadrachalam and for
+    singing Telugu songs to Rama.
+  teen: Biographers connect Gopanna with the Bhadrachalam shrine. Folklore says he was
+    imprisoned at Golconda for spending state revenue on the work, a story that survives in
+    several versions.
+region: Bhadrachalam, Telangana
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1650 CE
+      latest: 1687 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Qutb Shahi administrative setting
+    sources:
+      - id: src.rao-1988-ramadasu
+        locator: Builder of Temple and Moulder of Absolute Faith
+    note: Balantrapu Rajanikanta Rao dates Gopanna’s appointment and initial support for worship
+      earlier than traditions that connect the work with the reign of Abul Hasan.
+claims:
+  - text: The Sahitya Akademi biography associates Gopanna with securing provision for regular
+      worship at the Bhadrachalam shrine.
+    grade: C
+    sources:
+      - id: src.rao-1988-ramadasu
+        locator: Builder of Temple and Moulder of Absolute Faith
+  - text: The songs attributed to Ramadasu celebrate Rama and the sacred geography around
+      Bhadrachalam.
+    grade: B
+    sources:
+      - id: src.rao-1988-ramadasu
+        locator: Peoples Poet and Lyricist
+  - text: Faseeh and Jauhar identify the account of Gopanna diverting revenue to rebuild the
+      temple as a story with historical and hagiographic versions.
+    grade: B
+    sources:
+      - id: src.faseeh-2026-storytelling-golconda-fort
+        locator: Note 7
+relations:
+  - kind: related-to
+    target: person.rama
+  - kind: related-to
+    target: polity.golconda-sultanate
+  - kind: related-to
+    target: tradition.carnatic-music
+  - kind: related-to
+    target: site.golconda-fort
+    note: Site of imprisonment in the later story.
+tags:
+  - bhakti
+  - telugu
+  - ramadasu
+  - temple-patronage
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,36 @@
+id: event.geldner-rigveda-published
+type: event
+kind: science
+names:
+  en: Karl Friedrich Geldner's complete German Rigveda translation appears
+summary: Three Harvard Oriental Series volumes bearing 1951 imprints contain Karl Friedrich Geldner's complete German translation of the Rigveda. The translation appeared posthumously with a running commentary.
+summaries:
+  kids: Geldner's German translation gave readers all ten books of Rigveda hymns, with notes on the verses.
+  teen: The Harvard edition covered all ten books of the Rigveda across three translation volumes. A supplementary index appeared separately in 1957.
+region: Cambridge, Massachusetts
+datings:
+  - method: documentary
+    range:
+      earliest: "1951"
+      latest: "1951"
+      precision: year
+      circa: false
+    grade: A
+    label: Imprint of the three translation volumes
+    sources:
+      - src.geldner-1951-der-rig-veda
+claims:
+  - text: Harvard Oriental Series volumes 33 to 35 carry the translation. Volume 36, issued in 1957, contains an index and supplementary material.
+    grade: A
+    sources:
+      - src.geldner-1951-der-rig-veda
+relations:
+  - kind: related-to
+    target: text.rigveda
+tags:
+  - textual-transmission
+  - vedas
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

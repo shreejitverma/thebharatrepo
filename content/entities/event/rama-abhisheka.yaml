@@ -1,0 +1,58 @@
+id: event.rama-abhisheka
+type: event
+kind: dharma
+names:
+  en: "Rama is crowned in Ayodhya"
+  iast: "Rāmābhiṣeka"
+  native: "रामाभिषेक"
+summary: >-
+  In the Valmiki Ramayana, Rama is consecrated king in Ayodhya after his exile and return from
+  Lanka. The poem closes the book with a portrait of flourishing rule.
+summaries:
+  kids: >-
+    At the end of the battle story in the Ramayana, Rama returns home and is crowned king. The
+    poem describes how life improves for his people.
+  teen: >-
+    The Yuddhakanda ends with the consecration that the exile had interrupted. Its picture of a
+    flourishing kingdom is associated with the ideal of Rama Rajya, or Rama's rule.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2009-ramayana-yuddhakanda, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2009-ramayana-yuddhakanda, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Yuddhakanda of the Valmiki Ramayana recounts Rama's anointing and follows it with an
+      idealized account of the kingdom under his rule.
+    grade: A
+    sources:
+      - { id: src.goldman-2009-ramayana-yuddhakanda, locator: "Yuddhakanda" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: polity.kosala }
+  - { kind: related-to, target: event.bharata-rules-nandigram }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

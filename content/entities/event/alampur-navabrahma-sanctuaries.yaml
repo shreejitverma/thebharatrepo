@@ -1,0 +1,32 @@
+id: "event.alampur-navabrahma-sanctuaries"
+type: "event"
+kind: "dharma"
+names:
+  en: "Badami Chalukya patrons build the Navabrahma temples at Alampur"
+summary: "During the Badami Chalukya period, patrons built a group of nine stone temples at Alampur on the Tungabhadra. Their curving towers show how builders used northern Indian forms in the Deccan."
+summaries:
+  kids: "At Alampur, builders made a group of stone temples for Shiva. The sides of their towers curve as they rise."
+  teen: "Temple inscriptions connect work at Alampur to the Badami Chalukya court. The nine shrines also show how builders in the Deccan worked with northern temple forms."
+region: "Jogulamba Gadwal, Telangana"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "650 CE"
+      latest: "800 CE"
+      precision: "century"
+      circa: true
+    grade: "B"
+    label: "Badami Chalukya building phase"
+    sources: ["src.meister-1988-encyclopaedia-indian-temple-architecture-north-1"]
+    note: "Inscriptions anchor work in the group, and comparisons of the stone buildings place the collective phase in the late seventh and eighth centuries."
+claims:
+  - text: "The Navabrahma group applies northern curvilinear tower forms to stone shrines in the Tungabhadra valley."
+    grade: "B"
+    sources: ["src.meister-1988-encyclopaedia-indian-temple-architecture-north-1"]
+relations:
+  - kind: "related-to"
+    target: "polity.chalukya-dynasty-of-badami"
+tags: ["shaivism","temple-architecture","nagara"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

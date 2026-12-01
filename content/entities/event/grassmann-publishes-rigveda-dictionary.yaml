@@ -1,0 +1,25 @@
+id: event.grassmann-publishes-rigveda-dictionary
+type: event
+kind: science
+names:
+  en: "Hermann Grassmann completes publication of his Rigveda dictionary"
+summary: "Hermann Grassmann's Wörterbuch zum Rig-Veda was completed in 1875. The German-language dictionary organizes Vedic words and cites the hymn passages in which they appear."
+summaries:
+  kids: "Grassmann made a dictionary to help readers look up words in the Rigveda and find where the hymns use them."
+  teen: "Grassmann's dictionary gives readers references to individual hymns alongside meanings. Those references help readers compare how a rare word is used in different passages."
+region: "Leipzig"
+datings:
+  - method: documentary
+    range: { earliest: "1875", latest: "1875", precision: year, circa: false }
+    grade: A
+    label: "Date of the last published part"
+    sources: [src.grassmann-1873-worterbuch-zum-rig-veda]
+claims:
+  - text: "The dictionary appeared in six parts from 1873 to 1875 and gives references to the Rigveda under its Sanskrit headwords."
+    grade: A
+    sources: [src.grassmann-1873-worterbuch-zum-rig-veda]
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: concept.vedic-sanskrit }
+tags: [textual-transmission, rigveda, lexicography]
+review: { status: draft, author: "codex-gpt-6" }

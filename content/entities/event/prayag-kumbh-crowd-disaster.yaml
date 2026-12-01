@@ -1,0 +1,27 @@
+id: event.prayag-kumbh-crowd-disaster
+type: event
+kind: event
+names:
+  en: "A crowd crush strikes the Prayag Kumbh"
+summary: "Hundreds of pilgrims died in a crowd crush near the Sangam on 3 February 1954. The Uttar Pradesh government appointed an inquiry, and its account of responsibility was disputed."
+summaries:
+  kids: "During a busy bathing day at the Kumbh, many people died when crowds pressed together near the river. The state ordered an inquiry into what happened."
+  teen: "A crush at the first Allahabad Kumbh after Indian independence prompted an official inquiry. Historian Kama Maclean documents disputes over its allocation of responsibility."
+region: "Allahabad (now Prayagraj), Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1954", latest: "1954", precision: day, circa: false }
+    grade: A
+    label: "3 February 1954"
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 6" }]
+claims:
+  - text: "The crush occurred on the largest bathing day of the festival."
+    grade: A
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 6" }]
+  - text: "Maclean reports that the inquiry attributed much of the blame to a group of ascetics and that accounts circulating among the public disputed its findings."
+    grade: B
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 6" }]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","prayagraj","crowd-safety"]
+review: { status: draft, author: codex-gpt-6 }

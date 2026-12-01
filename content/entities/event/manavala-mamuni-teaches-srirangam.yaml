@@ -1,0 +1,33 @@
+id: event.manavala-mamuni-teaches-srirangam
+type: event
+kind: dharma
+names:
+  en: "Manavala Mamuni teaches the Tiruvaymoli at Srirangam in Tenkalai tradition"
+summary: >-
+  Tenkalai accounts remember Manavala Mamuni giving a sustained exposition of Nammalvar's Tiruvaymoli at Srirangam. The story links the public explanation of the Tamil hymns to the temple's ritual life.
+summaries:
+  kids: >-
+    A Srirangam tradition says Manavala Mamuni gathered people to hear him explain songs about Vishnu. The songs were written in Tamil.
+  teen: >-
+    In Tenkalai memory, Manavala Mamuni expounds the Tiruvaymoli through the Idu, a major commentary. The account shows why the community valued oral exposition alongside formal recitation.
+region: "Srirangam, Tamil Nadu"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1400", latest: "1450", precision: century, circa: true }
+    grade: D
+    label: "Tenkalai memory of Manavala Mamuni's teaching"
+    sources: [src.narayanan-1994-vernacular-veda, src.harirao-1967-srirangam-temple]
+    note: >-
+      The tradition places the exposition at Srirangam in the first half of the fifteenth century.
+claims:
+  - text: >-
+      Tenkalai lineage accounts connect Mamuni's teaching at Srirangam with the transmission of the Idu commentary on the Tiruvaymoli.
+    grade: B
+    sources: [src.narayanan-1994-vernacular-veda, src.harirao-1967-srirangam-temple]
+relations:
+  - { kind: located-at, target: site.srirangam-ranganathaswamy-temple }
+  - { kind: related-to, target: tradition.alvars }
+  - { kind: related-to, target: event.pillan-commentary-divyaprabandham }
+  - { kind: related-to, target: event.lokacharya-writes-srivachanabhushana }
+tags: [sri-vaishnava,tenkalai,oral-exegesis]
+review: { status: draft, author: codex-gpt-6 }

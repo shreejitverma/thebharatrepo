@@ -1,0 +1,36 @@
+id: event.ramananda-initiates-north-indian-disciples
+type: event
+kind: dharma
+names:
+  en: "Ramananda receives a circle of disciples in devotional tradition"
+summary: >-
+  North Indian devotional accounts list disciples from different social backgrounds under Ramananda. Later communities used these accounts to explain how devotional teaching was shared and transmitted.
+summaries:
+  kids: >-
+    Stories about Ramananda say he taught people from many kinds of families. Some stories name the poets Kabir and Ravidas among his followers.
+  teen: >-
+    Accounts of Ramananda's disciples connect several poet-saints to a shared teacher. The historical relationships are contested, and the lists show how later communities understood spiritual kinship.
+region: "Northern India"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1300", latest: "1500", precision: century, circa: true }
+    grade: D
+    label: "Late medieval setting in Ramanandi memory"
+    sources: [src.burghart-1978-founding-ramanandi-sect]
+    note: >-
+      The broad placement follows the remembered period of Ramananda and his claimed circle.
+claims:
+  - text: >-
+      Nabhadas's Bhaktamal names twelve disciples of Ramananda and is a key early witness for the collective lineage story.
+    grade: B
+    sources: [src.burghart-1978-founding-ramanandi-sect]
+  - text: >-
+      Burghart documents differences between the disciple list and later Ramanandi genealogies about the kind of affiliation claimed for some figures.
+    grade: B
+    sources: [src.burghart-1978-founding-ramanandi-sect]
+relations:
+  - { kind: related-to, target: person.ramananda }
+  - { kind: related-to, target: person.kabir }
+  - { kind: related-to, target: person.ravidas }
+tags: [ramanandi,rama-bhakti,hagiography]
+review: { status: draft, author: codex-gpt-6 }

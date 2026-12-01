@@ -1,0 +1,49 @@
+id: "event.amrita-devi-khejarli-tree-sacrifice"
+type: "event"
+kind: "event"
+names:
+  en: "Amrita Devi and other Bishnois die defending trees at Khejarli"
+  native: "खेजड़ली में अमृता देवी और बिश्नोइयों का बलिदान"
+  iast: "Khejaṛalī meṃ Amṛtā Devī aura Biśnoiyoṃ kā balidāna"
+  nativeLang: "hi"
+summary: "Bishnoi accounts remember Amrita Devi and other villagers dying at Khejarli while resisting the felling of khejri trees by a royal party in 1730. The community commemorates 363 people killed."
+summaries:
+  kids: "Amrita Devi and other villagers tried to save trees near their homes. Bishnois remember the people who died defending those trees."
+  teen: "At Khejarli, the Bishnoi obligation to protect living trees is remembered through a confrontation with the Jodhpur ruler’s felling party. Sources broadly place it in 1730 but vary on the exact day and details."
+region: "Khejarli, Rajasthan"
+datings:
+  - method: "scholarly-consensus"
+    range:
+      earliest: "1730 CE"
+      latest: "1730 CE"
+      precision: "year"
+      circa: false
+    grade: "B"
+    label: "Year used in environmental histories"
+    sources:
+      - "src.nadal-2022-ante-litteram-one-health"
+      - "src.sohel-naz-2024-bishnoi"
+    note: "The studies place the confrontation in 1730, while published day-level dates differ."
+claims:
+  - text: "Accounts identify the threatened trees as khejri and the felling party as acting for Maharaja Abhay Singh of Jodhpur."
+    grade: "B"
+    sources:
+      - "src.nadal-2022-ante-litteram-one-health"
+      - "src.sohel-naz-2024-bishnoi"
+  - text: "The received memorial count is 363 people, including Amrita Devi."
+    grade: "B"
+    sources:
+      - "src.nadal-2022-ante-litteram-one-health"
+relations:
+  - kind: "related-to"
+    target: "polity.marwar"
+  - kind: "related-to"
+    target: "event.jambhoji-founds-bishnoi-samrathal"
+tags:
+  - "bhakti"
+  - "bishnoi"
+  - "khejarli"
+  - "religious-ecology"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

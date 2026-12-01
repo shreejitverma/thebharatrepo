@@ -1,0 +1,24 @@
+id: event.ujjain-simhastha-2016
+type: event
+kind: art
+names:
+  en: "Ujjain holds the 2016 Simhastha"
+summary: "From 22 April to 21 May 2016, pilgrims gathered at Ujjain to bathe in the Shipra during the Simhastha. Temporary water diversions were used to support ritual bathing."
+summaries:
+  kids: "Pilgrims came to Ujjain to bathe in the Shipra River during a month-long festival. Water from another river was brought in to support the bathing."
+  teen: "The 2016 Simhastha brought pilgrims to the Shipra River and required water-management preparations near the bathing sites."
+region: "Ujjain, Madhya Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2016", latest: "2016", precision: year, circa: false }
+    grade: A
+    label: "22 April to 21 May 2016"
+    sources: ["src.hanna-2020-kshipra-water-quality"]
+claims:
+  - text: "A water quality study records the festival dates and documents a diversion of Narmada water into the Shipra during the fair."
+    grade: A
+    sources: ["src.hanna-2020-kshipra-water-quality"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","simhastha","ujjain"]
+review: { status: draft, author: codex-gpt-6 }

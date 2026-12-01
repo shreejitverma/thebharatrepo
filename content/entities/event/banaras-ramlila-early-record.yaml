@@ -1,0 +1,61 @@
+id: "event.banaras-ramlila-early-record"
+type: "event"
+kind: "art"
+names:
+  en: "Megha Bhagat sets up the Chitrakut Ramlila in Banaras tradition"
+  native: "चित्रकूट रामलीला की स्थापना"
+  iast: "Citrakūṭa Rāmalīlā kī sthāpanā"
+  nativeLang: "hi"
+summary: "Banaras performance traditions credit Megha Bhagat with the Chitrakut Ramlila. One account makes Tulsidas his collaborator, and another says Megha began the production after Tulsidas’s death."
+summaries:
+  kids: "People in Banaras tell how a devotee named Megha helped start a public play about Rama. The play is especially known for the meeting of Rama and his brother Bharat."
+  teen: "Chitrakut organizers remember the origin of their Banaras cycle through stories about Megha Bhagat. The accounts differ over whether he worked with Tulsidas or began the cycle after his teacher’s death."
+region: "Banaras, Uttar Pradesh"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1550 CE"
+      latest: "1623 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Megha and Tulsidas as collaborators"
+    sources:
+      - "src.lutgendorf-1991-life-of-a-text"
+    note: "One local version places the reorganization of an existing production in Tulsidas’s lifetime."
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1623 CE"
+      latest: "1650 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Megha as Tulsidas’s disciple"
+    sources:
+      - "src.lutgendorf-1991-life-of-a-text"
+    note: "The more widespread account dates the start shortly after Tulsidas’s death."
+claims:
+  - text: "Lutgendorf records both foundation stories and discusses performance features that suggest the Chitrakut cycle is old relative to many Banaras cycles."
+    grade: "B"
+    sources:
+      - id: "src.lutgendorf-1991-life-of-a-text"
+        locator: "pp. 257-258"
+  - text: "The reunion of Rama and Bharat is the principal public event of the Chitrakut cycle."
+    grade: "B"
+    sources:
+      - "src.lutgendorf-1991-life-of-a-text"
+relations:
+  - kind: "related-to"
+    target: "person.tulsidas"
+  - kind: "related-to"
+    target: "text.ramcharitmanas"
+  - kind: "related-to"
+    target: "tradition.ramlila-unesco-inscription"
+tags:
+  - "bhakti"
+  - "ramlila"
+  - "banaras"
+  - "performance"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

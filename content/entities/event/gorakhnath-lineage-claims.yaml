@@ -1,0 +1,40 @@
+id: event.gorakhnath-lineage-claims
+type: event
+kind: dharma
+names:
+  en: "The Kallesvara inscription names Gorakhnath in a teaching lineage"
+summary: >-
+  A grant inscribed in 1279 near the Kallesvara temple names Gorakhnath among the teachers in a yogi's lineage.
+  The inscription is early evidence for the standing of a teacher whom Nath ascetics remember as their founder.
+summaries:
+  kids: >-
+    When a yogi received a gift of land, a stone inscription named teachers in his tradition.
+    One of the names was Gorakhnath, whom Nath yogis honor as a founder.
+  teen: >-
+    The 1279 record names Gorakhnath alongside other teachers in a yogi's lineage.
+    It shows that his name already carried authority when the grant was made.
+region: Kalledevarapura, Jagalur, Karnataka
+datings:
+  - method: epigraphic
+    range: { earliest: "1279", latest: "1279", precision: year, circa: false }
+    grade: A
+    label: Kallesvara grant inscription
+    sources:
+      - { id: src.rice-1903-epigraphia-carnatica-chitaldroog, locator: "Jagalur 30" }
+    note: The inscription records the grant and names the lineage in Shaka year 1201, corresponding to 1279 CE.
+claims:
+  - text: >-
+      The grant names Gorakhnath and Chauranginath in the lineage of the yogi who received it during the reign of the Yadava king Ramachandra.
+    grade: A
+    sources:
+      - { id: src.rice-1903-epigraphia-carnatica-chitaldroog, locator: "Jagalur 30" }
+      - src.bouillier-2018-monastic-wanderers
+  - text: >-
+      Bouillier distinguishes the Nath tradition of Gorakhnath as founder from the early witnesses to his authority, including the grant and Jnaneshwar's Marathi commentary.
+    grade: B
+    sources: [src.bouillier-2018-monastic-wanderers]
+relations:
+  - { kind: related-to, target: polity.seuna-yadava-dynasty }
+  - { kind: related-to, target: text.jnaneshwari, note: Another early witness to Gorakhnath's place in a teaching lineage. }
+tags: [nath, yoga, inscription, lineage]
+review: { status: draft, author: codex-gpt-6 }

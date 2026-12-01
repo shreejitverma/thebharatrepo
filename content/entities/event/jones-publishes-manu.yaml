@@ -1,0 +1,26 @@
+id: event.jones-publishes-manu
+type: event
+kind: event
+names:
+  en: "William Jones's translation of Manu appears"
+summary: "William Jones's English Manusmriti appeared in Calcutta as Institutes of Hindu Law, or the Ordinances of Menu. The title page identifies Kulluka's commentary as the guide to the text."
+summaries:
+  kids: "William Jones translated a Sanskrit work about duties and rules into English. His book also drew on an earlier scholar's explanations."
+  teen: "Jones's translation presented the Manusmriti through the commentary of Kulluka. Its English title described the text as a system of religious and civil duties."
+region: "Calcutta"
+datings:
+  - method: documentary
+    range: { earliest: "1794", latest: "1794", precision: year, circa: false }
+    grade: A
+    label: "Calcutta edition imprint"
+    sources: [src.jones-1794-institutes-of-hindu-law]
+claims:
+  - text: "The 1794 edition was printed in Calcutta by order of the government and identifies Kulluka's gloss on its title page."
+    grade: A
+    sources: [src.jones-1794-institutes-of-hindu-law]
+relations:
+  - { kind: related-to, target: person.william-jones }
+  - { kind: related-to, target: text.manusmriti }
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: [textual-transmission, dharma, colonial-law, translation]
+review: { status: draft, author: "codex-gpt-6" }

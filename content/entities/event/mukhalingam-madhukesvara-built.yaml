@@ -1,0 +1,38 @@
+id: "event.mukhalingam-madhukesvara-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Eastern Ganga patrons establish the Madhukesvara shrine at Mukhalingam"
+summary: "Eastern Ganga patrons established a Shiva shrine at Mukhalingam under the name Madhukesvara. A later royal charter attributes its foundation to an ancestor, and the standing temple shares architectural forms with Odisha."
+summaries:
+  kids: "A Shiva temple rose in the river valley at Mukhalingam. An old royal record remembers a ruler who built a shrine for the god there."
+  teen: "A later Eastern Ganga charter names a founder for Madhukesvara. The inscription and the style of the surviving stonework provide different kinds of clues to the building's early history."
+region: "Srikakulam, Andhra Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "800 CE"
+      latest: "1000 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early Ganga architectural phase"
+    sources: ["src.donaldson-1985-hindu-temple-art-orissa","src.krishnarao-kalinganagara"]
+    note: "Comparisons with early Kalinga temples suggest a ninth- or tenth-century foundation. The later dynastic record identifies a patron."
+claims:
+  - text: "The Korni plates refer retrospectively to the construction of a temple of Shiva as Madhukesa by a Ganga ancestor."
+    grade: "B"
+    sources: ["src.krishnarao-kalinganagara"]
+  - text: "Inscriptions at Mukhalingam identify Madhukesvara with Kalinganagara, the name of a Ganga capital."
+    grade: "B"
+    sources: ["src.krishnarao-kalinganagara"]
+relations:
+  - kind: "related-to"
+    target: "polity.eastern-ganga-dynasty"
+  - kind: "related-to"
+    target: "person.anantavarman-chodaganga"
+    note: "His Korni plates recall the foundation."
+tags: ["shaivism","eastern-gangas","kalinga"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

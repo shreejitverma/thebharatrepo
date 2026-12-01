@@ -1,0 +1,55 @@
+id: event.aurangzeb-demolishes-vishvanath
+type: event
+kind: dharma
+names:
+  en: Aurangzeb's administration demolishes the Vishvanath temple at Banaras
+summary: A Mughal court chronicle reports that the Vishvanath temple at Banaras was demolished in
+  1669 under Aurangzeb. The event is documented, while historians have proposed different immediate
+  motives for targeting the temple.
+summaries:
+  kids: A Mughal court record says that officials pulled down a Shiva temple in Banaras during
+    Aurangzeb's reign.
+  teen: The court chronicle records an imperial order earlier in 1669 and later reports the demolition
+    of Vishvanath. Historians distinguish what the record says from explanations for choosing this
+    particular temple.
+region: Banaras, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1669"
+      latest: "1669"
+      precision: year
+      circa: false
+    grade: A
+    label: Demolition reported in the Maasir-i-Alamgiri
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.desai-2017-banaras-reconstructed
+claims:
+  - text: The Maasir-i-Alamgiri reports in September 1669 that imperial officers had demolished
+      Banaras's Vishvanath temple.
+    grade: A
+    sources:
+      - id: src.eaton-2000-temple-desecration
+        locator: case 69
+      - src.desai-2017-banaras-reconstructed
+  - text: Richard Eaton considers the temple's ties to Mughal elites in discussing political
+      explanations for the targeting.
+    grade: C
+    sources:
+      - src.eaton-2000-temple-desecration
+relations:
+  - kind: related-to
+    target: polity.kashi
+  - kind: related-to
+    target: polity.mughal-empire
+debate: The chronicle presents the earlier order in religious terms. Eaton considers the political
+  relationships of the temple's patrons when interpreting the choice of target. The record leaves
+  the immediate trigger open.
+tags:
+  - banaras
+  - vishvanath
+  - mughal
+review:
+  status: draft
+  author: codex-gpt-6

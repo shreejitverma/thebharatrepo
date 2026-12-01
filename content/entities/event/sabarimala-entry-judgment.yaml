@@ -1,0 +1,28 @@
+id: event.sabarimala-entry-judgment
+type: event
+kind: event
+names:
+  en: "The Supreme Court rules on women's entry at Sabarimala"
+summary: "By a four-to-one majority, the Supreme Court struck down the exclusion of women aged 10 to 50 from the Sabarimala temple. Justice Indu Malhotra dissented, giving weight to the worshippers' claim to religious autonomy."
+summaries:
+  kids: "India's Supreme Court ruled that women in the age group previously excluded could enter Sabarimala. Four judges supported the decision and one disagreed."
+  teen: "The judges considered the right to worship and the claim that Ayyappa devotees had the right to manage their own religious affairs. Justice Indu Malhotra dissented."
+region: "New Delhi and Sabarimala, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "2018", latest: "2018", precision: day, circa: false }
+    grade: A
+    label: "28 September 2018 judgment"
+    sources: ["src.supreme-court-2018-sabarimala-entry", "src.das-acevedo-2023-deities-rights"]
+claims:
+  - text: "The majority invalidated the age-based exclusion and Rule 3(b) of the Kerala Hindu Places of Public Worship (Authorisation of Entry) Rules."
+    grade: A
+    sources: ["src.supreme-court-2018-sabarimala-entry", "src.das-acevedo-2023-deities-rights"]
+  - text: "Justice Malhotra found that the petitioners lacked standing and that the devotees had a plausible claim to protection as a religious denomination."
+    grade: A
+    sources: [{ id: "src.supreme-court-2018-sabarimala-entry", locator: "Indu Malhotra, J., paragraph 16" }]
+relations:
+  - { kind: related-to, target: event.sabarimala-high-court-entry-order }
+  - { kind: related-to, target: event.constitution-adopted-and-commenced }
+tags: ["pilgrimage","sabarimala","temple-entry","constitutional-law"]
+review: { status: draft, author: codex-gpt-6 }

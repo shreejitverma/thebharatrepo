@@ -1,0 +1,42 @@
+id: event.tarakeswar-satyagraha-starts
+type: event
+kind: event
+names:
+  en: Activists launch the Tarakeswar Satyagraha
+summary: The 1924 Tarakeswar Satyagraha challenged the administration of the Taraknath shrine and its
+  associated monastic estate. The agitation drew religious reformers and political organisers, including
+  Chittaranjan Das.
+summaries:
+  kids: People gathered to demand changes in how the Tarakeswar temple and its property were managed.
+  teen: The Tarakeswar campaign used satyagraha to demand temple reform. It brought together monastic
+    reformers and political figures including Chittaranjan Das.
+region: Tarakeswar, West Bengal
+datings:
+  - method: documentary
+    range:
+      earliest: "1924"
+      latest: "1924"
+      precision: year
+      circa: false
+    grade: B
+    sources:
+      - src.bose-1935-indian-struggle
+claims:
+  - text: Subhas Chandra Bose dates Chittaranjan Das's campaign for public management of the temple and its
+      estate to 1924.
+    grade: B
+    sources:
+      - src.bose-1935-indian-struggle
+relations:
+  - kind: related-to
+    target: event.tarakeswar-temple-established
+  - kind: related-to
+    target: person.subhas-chandra-bose
+    note: Bose recorded the agitation in The Indian Struggle.
+tags:
+  - tarakeswar
+  - temple-governance
+  - satyagraha
+review:
+  status: draft
+  author: codex-gpt-6

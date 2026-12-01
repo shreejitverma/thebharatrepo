@@ -1,0 +1,40 @@
+id: event.olivelle-early-upanishads-published
+type: event
+kind: science
+names:
+  en: Patrick Olivelle publishes The Early Upanishads
+summary: Patrick Olivelle published an annotated edition and translation of the early Upanishads in 1998. It prints the Sanskrit alongside English and documents variant readings and editorial choices.
+summaries:
+  kids: Olivelle made a book of early Upanishads that lets readers compare the Sanskrit words and his English translation.
+  teen: The 1998 volume pairs the Sanskrit and English texts and records variant readings. It builds on Olivelle's English translation published in 1996.
+datings:
+  - method: documentary
+    range:
+      earliest: "1998"
+      latest: "1998"
+      precision: year
+      circa: false
+    grade: A
+    label: Oxford University Press edition
+    sources:
+      - src.olivelle-1998-early-upanisads
+claims:
+  - text: Oxford University Press identifies the 1998 work as the expanded annotated edition with Sanskrit, variant readings and explanations of textual choices.
+    grade: A
+    sources:
+      - src.olivelle-1998-early-upanisads
+relations:
+  - kind: related-to
+    target: text.upanishads
+  - kind: related-to
+    target: text.brihadaranyaka-upanishad
+  - kind: related-to
+    target: text.chandogya-upanishad
+tags:
+  - textual-transmission
+  - upanishads
+  - translation
+  - critical-edition
+review:
+  status: draft
+  author: codex-gpt-6

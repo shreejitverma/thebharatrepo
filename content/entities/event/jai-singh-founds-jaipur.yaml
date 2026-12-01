@@ -1,0 +1,43 @@
+id: event.jai-singh-founds-jaipur
+type: event
+kind: site
+names:
+  en: Sawai Jai Singh II founds Jaipur
+  native: सवाई जयसिंह द्वितीय ने जयपुर की स्थापना की
+  nativeLang: hi
+summary: Sawai Jai Singh II established Jaipur on a plain below the hills of Amber in 1727. The new
+  capital laid out markets, state-built temples and broad streets on a grid.
+summaries:
+  kids: Jai Singh planned a new city with straight streets, markets and temples. He founded it in 1727 and
+    called it Jaipur.
+  teen: Jaipur's planned streets incorporated markets, temples and royal buildings. The new capital gave
+    the Jaipur court room to develop commercial and ceremonial spaces together.
+region: Jaipur, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: 1727 CE
+      latest: 1727 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Foundation date in the World Heritage assessment
+    sources:
+      - src.unesco-2019-jaipur-city
+claims:
+  - text: The state built temples alongside markets, shops and residences on the main streets of the planned
+      capital.
+    grade: B
+    sources:
+      - src.unesco-2019-jaipur-city
+relations:
+  - kind: related-to
+    target: person.sawai-jai-singh-ii
+  - kind: related-to
+    target: site.amber-fort
+tags:
+  - jaipur
+  - urban-foundation
+review:
+  status: draft
+  author: codex-gpt-6

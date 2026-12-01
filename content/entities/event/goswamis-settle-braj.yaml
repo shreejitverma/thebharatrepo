@@ -1,0 +1,35 @@
+id: event.goswamis-settle-braj
+type: event
+kind: dharma
+names:
+  en: "Rupa and Sanatana Goswami settle in Braj"
+summary: >-
+  The brothers Rupa and Sanatana Goswami made Braj a base for Gaudiya writing and worship in the early sixteenth century. Their work helped link Krishna's stories with particular places in and around Vrindavan.
+summaries:
+  kids: >-
+    Two brothers went to live in the places where devotees remember stories about Krishna. Their writing and worship helped make Vrindavan a pilgrimage center.
+  teen: >-
+    Gaudiya accounts link the brothers' settlement to Chaitanya's instructions. Alan Entwistle places their activity within the wider development of pilgrimage sites and image worship across Braj.
+region: "Braj, northern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "1515", latest: "1540", precision: decade, circa: true }
+    grade: C
+    label: "Early Gaudiya activity in Braj"
+    sources: [src.entwistle-1987-braj, src.dimock-1999-caitanya-caritamrta]
+    note: >-
+      The bounds cover the brothers' successive arrivals and early activity.
+claims:
+  - text: >-
+      The Caitanya Caritamrita has Chaitanya instruct Rupa at Prayag and Sanatana at Varanasi, linking their subsequent work to his teaching.
+    grade: B
+    sources: [{ id: src.dimock-1999-caitanya-caritamrta, locator: "Madhya 19 and 20" }]
+  - text: >-
+      Entwistle links the Goswamis to the recovery of sacred sites and the development of worship associated with images such as Govindadeva and Madanamohana.
+    grade: B
+    sources: [src.entwistle-1987-braj]
+relations:
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+  - { kind: related-to, target: person.krishna }
+tags: [gaudiya-vaishnava,vrindavan,pilgrimage]
+review: { status: draft, author: codex-gpt-6 }

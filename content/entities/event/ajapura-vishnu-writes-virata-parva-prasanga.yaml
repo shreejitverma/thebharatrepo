@@ -1,0 +1,25 @@
+id: event.ajapura-vishnu-writes-virata-parva-prasanga
+type: event
+kind: art
+names:
+  en: "A Yakshagana Virata Parva is attributed to Vishnu of Ajapura"
+summary: "An early Kannada Yakshagana play on the Virata episode of the Mahabharata is attributed to Vishnu of Ajapura, near present-day Brahmavara. Scholars place the work around the middle of the sixteenth century."
+summaries:
+  kids: "A poet remembered as Vishnu of Ajapura turned part of the Mahabharata into a play. The story follows the Pandavas while they live in disguise."
+  teen: "The Virata Parva attributed to Vishnu of Ajapura is an early witness to Kannada Yakshagana’s use of the Mahabharata. Manuscript evidence informs the approximate date and the attribution."
+region: "Coastal Karnataka"
+datings:
+  - method: textual-internal
+    range: { earliest: "1540", latest: "1580", precision: decade, circa: true }
+    grade: C
+    label: "Yakshagana manuscript chronology"
+    sources: ["src.karanth-1997-yakshagana", "src.ashton-1977-yakshagana"]
+    note: "The range allows for uncertainty in the date of composition."
+claims:
+  - text: "The Kannada Virata Parva is counted among early surviving Yakshagana play texts and adapts the Mahabharata episode set in Virata’s kingdom."
+    grade: B
+    sources: ["src.karanth-1997-yakshagana", "src.ashton-1977-yakshagana"]
+relations:
+  - { kind: related-to, target: tradition.yakshagana }
+  - { kind: related-to, target: text.mahabharata }
+review: { status: draft, author: "codex-gpt-6" }

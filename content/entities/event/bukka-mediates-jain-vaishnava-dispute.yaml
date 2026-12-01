@@ -1,0 +1,47 @@
+id: event.bukka-mediates-jain-vaishnava-dispute
+type: event
+kind: event
+names:
+  en: Bukka I settles a dispute between Jains and Vaishnavas
+summary: A Kannada inscription at Shravanabelagola records a settlement under Bukka I in 1368. It
+  protected Jain ceremonial practices and assigned Vaishnava representatives responsibilities toward
+  the Jain community.
+summaries:
+  kids: Bukka heard a dispute about the way Jains could worship. A stone record says Jains could use
+    their traditional instruments in ceremonies.
+  teen: The settlement handled a religious dispute through specific rights and obligations. It is
+    preserved in a dated Kannada inscription that describes how its terms would be put into effect.
+region: Vijayanagara territories, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1368"
+      latest: "1368"
+      precision: year
+      circa: false
+    grade: A
+    label: Shravanabelagola inscription in Shaka 1290
+    sources:
+      - id: src.rice-1889-inscriptions-sravana-belgola
+        locator: no. 136
+claims:
+  - text: The inscription affirms the Jains' right to use their customary ceremonial instruments and
+      insignia.
+    grade: A
+    sources:
+      - id: src.rice-1889-inscriptions-sravana-belgola
+        locator: no. 136
+relations:
+  - kind: issued-by
+    target: person.bukka-i
+  - kind: related-to
+    target: site.shravanabelagola
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - jain
+  - vaishnava
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

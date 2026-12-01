@@ -1,0 +1,41 @@
+id: event.jejuri-holkar-khandoba-expansion
+type: event
+kind: dharma
+names:
+  en: Malhar Rao Holkar expands the Khandoba temple precinct
+summary: Malhar Rao Holkar sponsored additions to the hilltop Khandoba precinct at Jejuri, including parts
+  of the corridor around the shrine. Inscriptions distinguish several building phases in the mid-eighteenth
+  century.
+summaries:
+  kids: Malhar Rao Holkar helped build walkways around the hilltop temple at Jejuri. Stone inscriptions show
+    when some of the work was done.
+  teen: The Poona gazetteer cites inscriptions assigning work on the surrounding corridor to Malhar Rao
+    Holkar, with a section dated 1742 and other work dated between 1737 and 1756.
+region: Jejuri, Maharashtra
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1737"
+      latest: "1756"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.bombay-1885-poona-gazetteer
+    label: Inscribed dates for sections of the corridor
+claims:
+  - text: The gazetteer reports an inscription dating one section of the encircling corridor to 1742 and credits
+      it to Malhar Rao Holkar.
+    grade: A
+    sources:
+      - src.bombay-1885-poona-gazetteer
+relations:
+  - kind: related-to
+    target: polity.maratha-empire
+tags:
+  - jejuri
+  - khandoba
+  - holkar
+review:
+  status: draft
+  author: codex-gpt-6

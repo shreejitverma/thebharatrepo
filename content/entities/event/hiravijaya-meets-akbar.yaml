@@ -1,0 +1,49 @@
+id: event.hiravijaya-meets-akbar
+type: event
+kind: dharma
+names:
+  en: Hiravijaya Suri attends Akbar's court
+summary: Hiravijaya Suri, a leader of the Jain Tapa Gaccha, visited Akbar's court in the 1580s. Jain
+  accounts link the encounter with requests to restrict slaughter on particular occasions.
+summaries:
+  kids: A Jain teacher went to Akbar's court. Jain writers remember him speaking to the emperor about
+    protecting living creatures.
+  teen: Hiravijaya's visit brought a Jain mendicant leader into contact with Mughal court officials. Audrey
+    Truschke reads Jain narratives alongside the evidence of imperial dealings and distinguishes likely
+    exchanges from later literary elaboration.
+region: Fatehpur Sikri, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: 1583 CE
+      latest: 1585 CE
+      precision: year
+      circa: true
+    grade: B
+    label: Hiravijaya's first stay at Akbar's court
+    sources:
+      - src.truschke-2016-culture-of-encounters
+claims:
+  - text: Hiravijaya led the Tapa Gaccha and was among several Jain intellectuals who interacted with the
+      Mughal court.
+    grade: B
+    sources:
+      - src.truschke-2016-culture-of-encounters
+  - text: Jain authors credited Hiravijaya with helping obtain restrictions on killing animals on certain
+      days.
+    grade: B
+    sources:
+      - src.truschke-2016-culture-of-encounters
+relations:
+  - kind: related-to
+    target: person.akbar
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: located-at
+    target: site.fatehpur-sikri
+tags:
+  - jainism
+  - mughal-court
+review:
+  status: draft
+  author: codex-gpt-6

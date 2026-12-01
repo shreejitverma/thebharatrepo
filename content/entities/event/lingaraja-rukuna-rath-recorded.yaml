@@ -1,0 +1,36 @@
+id: event.lingaraja-rukuna-rath-recorded
+type: event
+kind: art
+names:
+  en: Puri's district gazetteer records the Lingaraja chariot procession
+  native: ଲିଙ୍ଗରାଜଙ୍କ ରୁକୁଣା ରଥଯାତ୍ରାର ଦଲିଲୀକରଣ
+  nativeLang: or
+summary: >-
+  The 1908 Puri district gazetteer described the annual Ashokashtami procession in Bhubaneswar.
+  It recorded that a chariot carried Lingaraja's processional image along the Bara Danda to the Rameshvara temple.
+summaries:
+  kids: >-
+    A district guide from 1908 tells how people pulled a chariot carrying an image of Shiva
+    from one temple to another in Bhubaneswar.
+  teen: >-
+    The colonial gazetteer describes the route, the four-wheeled chariot and the festival's
+    place in the lunar calendar. The entry documents a procession that was already an annual observance.
+region: Bhubaneswar, Odisha
+datings:
+  - method: documentary
+    range: { earliest: "1908", latest: "1908", precision: year, circa: false }
+    grade: A
+    label: District gazetteer's administrative record
+    sources:
+      - { id: src.omalley-1908-puri-gazetteer, locator: "Chapter XVI, Bhubaneswar, pp. 239-240" }
+claims:
+  - text: >-
+      The gazetteer describes how people drew a four-wheeled chariot to Rameshvara on the
+      eighth lunar day of the bright half of Chaitra and then brought the image back.
+    grade: A
+    sources:
+      - { id: src.omalley-1908-puri-gazetteer, locator: "Chapter XVI, Bhubaneswar, pp. 239-240" }
+relations:
+  - { kind: related-to, target: site.lingaraja-temple }
+tags: [bhubaneswar, lingaraja, chariot-festival, ashoka-ashtami]
+review: { status: draft, author: "codex-gpt-6" }

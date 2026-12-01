@@ -1,0 +1,45 @@
+id: event.mahmud-attacks-thanesar
+type: event
+kind: event
+names:
+  en: Mahmud of Ghazni raids Thanesar
+summary: Mahmud of Ghazni raided Thanesar early in the eleventh century. Al-Utbi's account centres
+  on the seizure of a sacred image known as Chakrasvamin.
+summaries:
+  kids: Mahmud's army attacked Thanesar. His court historian wrote that the soldiers carried away an
+    image worshipped there.
+  teen: Al-Utbi made the seizure of Thanesar's sacred image part of his account of Mahmud's victories.
+    Richard Davis reads the taking and display of such objects as a change in their political and
+    religious meaning.
+region: Thanesar, Haryana
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1013"
+      latest: "1015"
+      precision: year
+      circa: true
+    grade: C
+    label: Chronology of the Thanesar raid
+    sources:
+      - src.elliot-2014-history-of-india-vol-2
+      - src.wink-2002-al-hind-volume-2
+      - src.davis-1997-lives-of-indian-images
+    note: The raid is generally placed around 1014.
+claims:
+  - text: Al-Utbi describes the taking of the Chakrasvamin image at Thanesar and its transfer to Ghazni.
+    grade: A
+    sources:
+      - id: src.elliot-2014-history-of-india-vol-2
+        locator: Tarikh-i-Yamini
+      - src.davis-1997-lives-of-indian-images
+relations:
+  - kind: related-to
+    target: polity.ghaznavid-empire
+tags:
+  - ghaznavid
+  - thanesar
+  - sacred-images
+review:
+  status: draft
+  author: codex-gpt-6

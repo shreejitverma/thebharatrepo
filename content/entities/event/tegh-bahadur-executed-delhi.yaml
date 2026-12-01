@@ -1,0 +1,55 @@
+id: event.tegh-bahadur-executed-delhi
+type: event
+kind: event
+names:
+  en: Mughal authorities execute Guru Tegh Bahadur
+summary: The Mughal authorities executed Guru Tegh Bahadur in Delhi in 1675. Sikh accounts remember
+  his death as a defence of religious conscience, while explanations for the arrest and execution
+  differ across sources.
+summaries:
+  kids: Guru Tegh Bahadur was put to death in Delhi. Sikhs remember him for standing up for people's
+    freedom to follow their faith.
+  teen: Sources agree on the execution. Sikh tradition connects it to the defence of others' religious
+    practice, while historians also examine Persian accounts that describe the Guru's conflict with
+    Mughal authority.
+region: Delhi
+datings:
+  - method: documentary
+    range:
+      earliest: "1675"
+      latest: "1675"
+      precision: year
+      circa: false
+    grade: B
+    label: Sikh and Mughal-period chronologies
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+claims:
+  - text: Guru Tegh Bahadur, the ninth Sikh Guru, was executed at Delhi under Aurangzeb in 1675.
+    grade: B
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+  - text: Sikh accounts associate his death with the defence of religious practice, including that of
+      Kashmiri Brahmanas.
+    grade: B
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+relations:
+  - kind: related-to
+    target: person.guru-tegh-bahadur
+  - kind: related-to
+    target: person.guru-gobind-singh
+  - kind: related-to
+    target: tradition.sikh-gurus
+  - kind: related-to
+    target: polity.mughal-empire
+debate: Sikh accounts give the defence of religious conscience a central place. Persian narratives
+  cited in historical scholarship frame the confrontation in political terms. The immediate sequence
+  leading to the execution is less securely attested than the death itself.
+tags:
+  - sikh-history
+  - delhi
+  - execution
+review:
+  status: draft
+  author: codex-gpt-6

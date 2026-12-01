@@ -1,0 +1,40 @@
+id: event.rudra-singha-builds-joysagar-temple
+type: event
+kind: dharma
+names:
+  en: Rudra Singha builds the Vishnu temple at Joysagar
+summary: Ahom ruler Rudra Singha commissioned the Vishnu Dol at Joysagar. The temple stands on the bank
+  of a tank excavated in memory of his mother Joymoti.
+summaries:
+  kids: Rudra Singha built a temple to Vishnu beside a large tank. He had the tank dug in memory of his
+    mother.
+  teen: The project joined royal commemoration with Vaishnava worship. India's heritage inventory dates
+    Rudra Singha's Vishnu Dol to 1698.
+region: Joysagar, Assam
+datings:
+  - method: art-historical
+    range:
+      earliest: 1698 CE
+      latest: 1698 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Indian heritage inventory
+    sources:
+      - src.unesco-2026-rangpur-sivasagar
+    note: The inventory dates the Vishnu Dol to 1698 and the adjoining Shiva and Devi temples to 1699.
+claims:
+  - text: The Joy Dol, also called the Vishnu Dol, belongs to a group of shrines raised on the bank of the
+      Joysagar tank.
+    grade: B
+    sources:
+      - src.unesco-2026-rangpur-sivasagar
+relations:
+  - kind: related-to
+    target: polity.ahom-kingdom
+tags:
+  - ahom
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

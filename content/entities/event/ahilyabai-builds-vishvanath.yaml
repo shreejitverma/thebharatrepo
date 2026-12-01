@@ -1,0 +1,58 @@
+id: event.ahilyabai-builds-vishvanath
+type: event
+kind: dharma
+names:
+  en: Ahilyabai Holkar rebuilds Kashi Vishvanath
+summary: Ahilyabai Holkar sponsored the Vishvanath temple that stands in Banaras, near the site of
+  the earlier shrine. Published accounts place the rebuilding in the later 1770s or around 1780.
+summaries:
+  kids: Ahilyabai Holkar paid for a new Shiva temple near the site of the older one in Banaras.
+  teen: The project was part of the eighteenth-century growth of temple and pilgrimage patronage in
+    Banaras. Published dates vary between the earlier building work and the date assigned to
+    completion.
+region: Banaras, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1777"
+      latest: "1777"
+      precision: year
+      circa: true
+    grade: C
+    label: 1777 date for the rebuilt shrine
+    sources:
+      - src.desai-2017-banaras-reconstructed
+    note: This dates the eighteenth-century building attributed to Ahilyabai.
+  - method: scholarly-consensus
+    range:
+      earliest: "1780"
+      latest: "1780"
+      precision: year
+      circa: true
+    grade: C
+    label: Rana P. B. Singh and Pravin S. Rana on completion
+    sources:
+      - src.singh-2025-kashi-vishvanatha
+    note: Singh and Rana place completion around 1780.
+claims:
+  - text: The temple now used for Vishvanath worship was built under Ahilyabai Holkar's patronage near
+      the earlier shrine.
+    grade: B
+    sources:
+      - src.desai-2017-banaras-reconstructed
+      - src.singh-2025-kashi-vishvanatha
+relations:
+  - kind: related-to
+    target: person.ahilyabai-holkar
+  - kind: related-to
+    target: polity.kashi
+  - kind: related-to
+    target: event.aurangzeb-demolishes-vishvanath
+debate: The dates in published accounts cluster in the late 1770s. Singh and Rana give 1780 for completion.
+tags:
+  - banaras
+  - vishvanath
+  - holkar
+review:
+  status: draft
+  author: codex-gpt-6

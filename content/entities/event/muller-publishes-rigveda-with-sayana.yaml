@@ -1,0 +1,25 @@
+id: event.muller-publishes-rigveda-with-sayana
+type: event
+kind: dharma
+names:
+  en: "Max Müller publishes the Rigveda with Sayana's commentary"
+summary: "Max Müller's six-volume edition printed the Sanskrit Rigveda together with Sayana's commentary. Issued between 1849 and 1874, it brought the hymns and a major Sanskrit interpretation into the same printed work."
+summaries:
+  kids: "Müller printed the Rigveda hymns along with Sayana's explanations so readers could study them together."
+  teen: "Printing the Rigveda with Sayana's commentary gave scholars access to both the Vedic hymns and a detailed Sanskrit reading of their language and ritual context."
+region: "London"
+datings:
+  - method: documentary
+    range: { earliest: "1849", latest: "1874", precision: year, circa: false }
+    grade: A
+    label: "Imprints of the six volumes"
+    sources: [src.muller-1849-rig-veda-sanhita]
+claims:
+  - text: "The six-volume edition includes Sayana's commentary and credits the East India Company's patronage on its title page."
+    grade: A
+    sources: [src.muller-1849-rig-veda-sanhita]
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: [textual-transmission, rigveda, commentary, printing]
+review: { status: draft, author: "codex-gpt-6" }

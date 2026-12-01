@@ -1,0 +1,48 @@
+id: "event.jagannath-dasa-renders-bhagavata"
+type: "event"
+kind: "dharma"
+names:
+  en: "Jagannath Dasa renders the Bhagavata in Odia"
+  native: "ଜଗନ୍ନାଥ ଦାସଙ୍କ ଓଡ଼ିଆ ଭାଗବତ ରଚନା"
+  iast: "Jagannātha Dāsaṅka Oṛiā Bhāgabata racanā"
+  nativeLang: "or"
+summary: "In the first half of the sixteenth century, Jagannath Dasa recast the Bhagavata in Odia. The work became a focus of communal reading and recitation in Odisha."
+summaries:
+  kids: "Jagannath Dasa told the Bhagavata in Odia. People gathered to hear stories and teachings about Krishna in words they could follow."
+  teen: "Jagannath Dasa’s Odia Bhagavata made a Sanskrit devotional work available in a regional literary language. Village reading houses later made listening to the work a shared practice."
+region: "Odisha"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1500 CE"
+      latest: "1550 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Sixteenth-century vernacular composition"
+    sources:
+      - "src.mishra-2020-language-making-modern-india"
+      - "src.acharya-2024-odia-identity"
+    note: "The range follows Jagannath Dasa’s conventional working period and the literary history of the Odia version."
+claims:
+  - text: "Bhagabat gharas in Odia-speaking villages provided communal settings for the reading and listening associated with the work."
+    grade: "B"
+    sources:
+      - "src.mishra-2020-language-making-modern-india"
+  - text: "The Odia rendering presents the Bhagavata’s Krishna devotion in a literary setting shaped by Jagannath worship."
+    grade: "B"
+    sources:
+      - "src.acharya-2024-odia-identity"
+relations:
+  - kind: "related-to"
+    target: "text.bhagavata-purana"
+  - kind: "related-to"
+    target: "tradition.jagannath-cult"
+tags:
+  - "bhakti"
+  - "odia"
+  - "scripture"
+  - "recitation"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

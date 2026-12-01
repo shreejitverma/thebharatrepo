@@ -1,0 +1,53 @@
+id: event.mahmud-raids-mathura
+type: event
+kind: event
+names:
+  en: Mahmud of Ghazni raids Mathura and Kannauj
+summary: Mahmud of Ghazni's army raided Mathura and then Kannauj during the campaign of 1018 to
+  1019. The court historian al-Utbi describes the seizure of wealth and the destruction of temples
+  at Mathura.
+summaries:
+  kids: Mahmud's army struck two important cities. A writer at his court described the temples and the
+    riches his soldiers took.
+  teen: Al-Utbi's account places the sack of Mathura before the move on Kannauj. Inscriptions help
+    historians identify the ruler of Kannauj, whose name varies in manuscripts of the account.
+region: Upper Gangetic plain
+datings:
+  - method: documentary
+    range:
+      earliest: "1018"
+      latest: "1019"
+      precision: year
+      circa: true
+    grade: B
+    label: Ghaznavid campaign chronology
+    sources:
+      - src.smith-1909-gurjaras-of-rajputana
+      - src.wink-2002-al-hind-volume-2
+    note: Al-Utbi places the crossing of the Yamuna in December 1018. The range covers the expedition
+      through the following year.
+claims:
+  - text: Al-Utbi describes a march from the Yamuna through Mathura to Kannauj and reports the
+      destruction of temples at Mathura.
+    grade: B
+    sources:
+      - src.smith-1909-gurjaras-of-rajputana
+      - src.wink-2002-al-hind-volume-2
+  - text: Vincent Smith identifies the ruler of Kannauj as the Pratihara Rajyapala by comparing the
+      chronicle with inscriptions.
+    grade: B
+    sources:
+      - src.smith-1909-gurjaras-of-rajputana
+relations:
+  - kind: related-to
+    target: polity.ghaznavid-empire
+  - kind: related-to
+    target: polity.gurjara-pratihara-dynasty
+    note: The Pratihara ruler Rajyapala was at Kannauj during the campaign.
+tags:
+  - ghaznavid
+  - mathura
+  - kannauj
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,33 @@
+id: event.prayagraj-maha-kumbh-2025
+type: event
+kind: art
+names:
+  en: "Prayagraj holds the 2025 Maha Kumbh"
+summary: "The Maha Kumbh ran at Prayagraj from 13 January to 26 February 2025. A temporary city housed the festival, which also featured a digital experience centre."
+summaries:
+  kids: "People came to Prayagraj to bathe at the meeting of the rivers. The fair had temporary facilities and a centre where visitors could explore sacred stories using digital displays."
+  teen: "The 2025 Maha Kumbh paired temporary facilities for mass pilgrimage with digital services, including virtual exhibits about pilgrimage."
+region: "Prayagraj, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2025", latest: "2025", precision: year, circa: false }
+    grade: A
+    label: "13 January to 26 February 2025"
+    sources: ["src.lucia-2026-wonder-and-wondertrash"]
+claims:
+  - text: "Amanda Lucia dates the gathering from 13 January, Paush Purnima, to 26 February, Maha Shivaratri."
+    grade: A
+    sources: ["src.lucia-2026-wonder-and-wondertrash"]
+  - text: "Researchers documented the use of augmented and virtual reality in the Maha Kumbh Experience Centre."
+    grade: A
+    sources: ["src.chakraborty-biswal-2025-sacred-stories"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+  - { kind: related-to, target: event.prayagraj-mela-authority-created }
+image:
+  commons: "File:Prayagraj mahakumbh 2025.jpg"
+  alt: "The 2025 Maha Kumbh at Prayagraj"
+  credit: "Mauli2025"
+  license: "CC0 1.0"
+tags: ["pilgrimage","prayagraj","kumbha-mela","infrastructure"]
+review: { status: draft, author: codex-gpt-6 }

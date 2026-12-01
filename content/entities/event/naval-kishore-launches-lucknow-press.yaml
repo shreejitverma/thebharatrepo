@@ -1,0 +1,35 @@
+id: event.naval-kishore-launches-lucknow-press
+type: event
+kind: science
+names:
+  en: Munshi Naval Kishore opens his press in Lucknow
+summary: Munshi Naval Kishore established his press in Lucknow in 1858. The firm developed a multilingual catalogue that included Sanskrit works and editions of the Ramcharitmanas.
+summaries:
+  kids: Naval Kishore set up a printing press in Lucknow. It made books in several languages, including editions of Tulsidas's story of Rama.
+  teen: The Lucknow firm made religious and literary works part of commercial publishing across northern India. Its catalogue included Hindi, Sanskrit, Urdu and Persian materials.
+region: Lucknow
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1858"
+      latest: "1858"
+      precision: year
+      circa: false
+    grade: B
+    label: Founding date in Ulrike Stark's history
+    sources:
+      - src.stark-2007-empire-of-books
+claims:
+  - text: Stark's study traces the press's Lucknow beginnings to 1858 and documents its Hindi and Sanskrit publishing.
+    grade: B
+    sources:
+      - src.stark-2007-empire-of-books
+relations:
+  - kind: related-to
+    target: text.ramcharitmanas
+tags:
+  - textual-transmission
+  - print-history
+review:
+  status: draft
+  author: codex-gpt-6

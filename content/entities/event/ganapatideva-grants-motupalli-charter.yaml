@@ -1,0 +1,40 @@
+id: event.ganapatideva-grants-motupalli-charter
+type: event
+kind: event
+names:
+  en: Ganapatideva grants protection to merchants at Motupalli
+summary: Kakatiya king Ganapatideva issued an assurance of safety to merchants using Motupalli. His
+  pillar edict protects goods from shipwreck and sets duties on specified cargoes.
+summaries:
+  kids: A king promised to protect merchants who came by sea. His order was carved on a pillar at Motupalli.
+  teen: The edict gives merchants an assurance about wrecked cargo and publishes a schedule of duties. It
+    shows how the Kakatiya court sought to regulate a trading port.
+region: Motupalli, Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1244 CE
+      latest: 1245 CE
+      precision: year
+      circa: true
+    grade: A
+    label: Motupalli pillar edict, Shaka 1166
+    sources:
+      - src.hultzsch-1914-motupalli-inscription
+    note: The inscribed Indian year overlaps 1244 and 1245 CE.
+claims:
+  - text: Ganapatideva's edict renounces the confiscation of shipwrecked cargo and lists duties on goods
+      including spices and textiles.
+    grade: A
+    sources:
+      - id: src.hultzsch-1914-motupalli-inscription
+        locator: pp. 195-197
+relations:
+  - kind: related-to
+    target: polity.kakatiya-dynasty
+tags:
+  - maritime-trade
+  - charter
+review:
+  status: draft
+  author: codex-gpt-6

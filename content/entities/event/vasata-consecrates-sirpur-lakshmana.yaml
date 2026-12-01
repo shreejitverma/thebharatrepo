@@ -1,0 +1,44 @@
+id: "event.vasata-consecrates-sirpur-lakshmana"
+type: "event"
+kind: "dharma"
+names:
+  en: "Queen Vasata commissions the Lakshmana temple at Sirpur"
+summary: "Queen Vasata commissioned a Vishnu shrine at Sirpur in memory of her husband Harshagupta. The brick temple is known today as the Lakshmana temple. Scholars differ on its date."
+summaries:
+  kids: "Queen Vasata had a brick temple built for Vishnu to remember her husband. A stone inscription found there tells us about her gift."
+  teen: "An undated inscription names Vasata as the patron of the temple of Hari, another name for Vishnu. Scholars compare its letter shapes and the building with other monuments to estimate when it was built."
+region: "Mahasamund, Chhattisgarh"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "625 CE"
+      latest: "650 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Krishna Deva's estimate"
+    sources: ["src.meister-1988-encyclopaedia-indian-temple-architecture-north-1","src.bakker-2019-holy-ground"]
+    note: "Deva assigns both the inscription and the temple to this period by comparing the lettering and architecture."
+  - method: "art-historical"
+    range:
+      earliest: "595 CE"
+      latest: "605 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Donald Stadtner's estimate"
+    sources: ["src.bakker-2019-holy-ground"]
+    note: "Bakker reports Stadtner's earlier estimate for the same foundation."
+claims:
+  - text: "The Sirpur inscription names Vasata, mother of Mahashivagupta, as the widow who commissioned the temple of Hari and records arrangements for its upkeep."
+    grade: "A"
+    sources: ["src.bakker-2019-holy-ground"]
+  - text: "The brick shrine has a carved stone entrance, combining two materials in a single temple fabric."
+    grade: "B"
+    sources: ["src.meister-1988-encyclopaedia-indian-temple-architecture-north-1"]
+relations: []
+tags: ["vaishnavism","brick-temples","queenship"]
+debate: "Krishna Deva places the foundation about 625 to 650 CE, citing the lettering of the inscription. Donald Stadtner proposed about 595 to 605 CE on art-historical grounds. Both date the building through comparison because the surviving inscription gives no year."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

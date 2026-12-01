@@ -1,0 +1,42 @@
+id: event.savitri-reclaims-satyavan
+type: event
+kind: dharma
+names:
+  en: "Savitri wins Satyavan back from Yama"
+  iast: "Sāvitryā Satyavataḥ punarjīvana"
+  native: "सावित्र्या सत्यवतः पुनर्जीवन"
+summary: >-
+  In the Mahabharata, Savitri follows Yama after he takes Satyavan's life. Through her arguments
+  and the boons Yama grants, she wins back her husband's life.
+summaries:
+  kids: >-
+    In the Mahabharata, Savitri follows Yama, the lord of death, when he takes away her husband.
+    Her words persuade him to let Satyavan live.
+  teen: >-
+    The forest book presents Savitri as a skilled speaker who keeps walking beside Yama. The
+    sequence of boons makes her reasoning as important to the rescue as her devotion.
+region: "Madra and Shalva in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Vaivasvata genealogical setting before the Pandavas"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.277-283" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.1 and 4.4" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Mahabharata presents the story as earlier than the Pandavas. In the Puranic solar line,
+      Dyumatsena belongs to the lineage of Ikshvaku, son of Vaivasvata Manu. The bounds give the
+      full elapsed age of that Manu before the Kali epoch.
+claims:
+  - text: >-
+      The Savitri episode of the Mahabharata is narrated by Markandeya, who tells how Savitri
+      follows Yama and receives a succession of boons culminating in Satyavan's return to life.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.277-283" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

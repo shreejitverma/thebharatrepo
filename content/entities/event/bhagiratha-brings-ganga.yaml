@@ -1,0 +1,57 @@
+id: event.bhagiratha-brings-ganga
+type: event
+kind: dharma
+names:
+  en: "Bhagiratha brings the Ganga down to earth"
+  iast: "Bhagīrathena Gaṅgāvataraṇa"
+  native: "भगीरथेन गङ्गावतरण"
+summary: >-
+  In the Valmiki Ramayana, Bhagiratha brings the Ganga down from heaven to free Sagara's sons. Shiva
+  receives the falling river in his hair before it follows Bhagiratha to his ancestors' ashes.
+summaries:
+  kids: >-
+    In the Ramayana, Bhagiratha asks the Ganga to come down from heaven to help his ancestors. Shiva
+    catches the falling water in his hair, and the river follows Bhagiratha.
+  teen: >-
+    The Balakanda tells the Ganga's descent as a story of duty across generations. Bhagiratha's
+    efforts allow the river to reach Sagara's sons, whose ashes await its waters.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Solar lineage from Vaivasvata Manu to Rama"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.1-4" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+      - src.gonzalezreimann-2021-ramayana-and-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Vishnu Purana places Bhagiratha between Vaivasvata Manu and Rama. The start of this Manu's
+      age and the end of the current Treta supply broad outer bounds. Placing Rama in an earlier
+      Treta would move the upper bound back.
+claims:
+  - text: >-
+      Vishvamitra tells Rama the story of Sagara's descendants and the Ganga's descent in the
+      Valmiki Ramayana's Balakanda.
+    grade: A
+    sources:
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda, Sagara and Ganga episodes" }
+  - text: >-
+      The Vishnu Purana names Bhagiratha as the son of Dilipa and links his bringing the river to
+      earth with its name Bhagirathi.
+    grade: A
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.4.24-26" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: text.vishnu-purana }
+  - { kind: related-to, target: person.vaivasvata-manu }
+  - { kind: related-to, target: cosmology.vaivasvata-manvantara }
+  - { kind: related-to, target: site.mamallapuram, note: "The Descent of the Ganga is one interpretation of the site's great Pallava relief." }
+image:
+  commons: "File:Descent of the Ganges.jpg"
+  alt: "The open-air relief at Mamallapuram known as the Descent of the Ganga or Arjuna's Penance"
+  credit: "Ondřej Žváček"
+  license: "CC BY 2.5"
+tags: [itihasa, ramayana, ganga]
+review: { status: draft, author: "codex-gpt-6" }

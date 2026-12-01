@@ -1,0 +1,84 @@
+id: event.dvaraka-submerged
+type: event
+kind: dharma
+names:
+  en: "The sea covers Dvaraka after the Yadavas depart"
+  iast: "Dvārakāplāvana"
+  native: "द्वारकाप्लावन"
+summary: >-
+  In the Mahabharata, Arjuna leads survivors out of Dvaraka after the destruction of the Yadavas.
+  The sea covers the city as the departing company moves away.
+summaries:
+  kids: >-
+    In the Mahabharata, Arjuna takes survivors away from Dvaraka. As the group leaves, the sea
+    floods the city behind them.
+  teen: >-
+    The Mausala Parvan makes the flooding part of the end of the Yadava story. It follows the
+    survivors as Arjuna leads them from a city they expect to lose.
+region: "Dvaraka on the western coast in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.8" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. This reckoning puts the war around 3138 BCE, counting back
+      from the conventional Kali epoch.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+  - method: traditional-puranic
+    range: { earliest: "3100 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.8" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. The Aihole reckoning places the Bharata war around 3102 BCE.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.8" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. The Yudhishthira era quoted by Kalhana places the Kuru
+      generation around 2449 BCE.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+claims:
+  - text: >-
+      The Mausala Parvan of the Mahabharata places the flooding during the departure led by
+      Arjuna, with the sea advancing as the inhabitants leave.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.8" }
+      - { id: src.doniger-2022-after-the-war, locator: "Book Sixteen" }
+  - text: >-
+      In the Vishnu Purana account, the waters cover the city apart from Krishna's dwelling.
+    grade: A
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "5.38" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: text.vishnu-purana }
+  - { kind: related-to, target: event.dvaraka-established }
+  - { kind: related-to, target: event.kali-yuga-epoch }
+  - { kind: related-to, target: person.krishna }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

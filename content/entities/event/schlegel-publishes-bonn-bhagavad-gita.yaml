@@ -1,0 +1,25 @@
+id: event.schlegel-publishes-bonn-bhagavad-gita
+type: event
+kind: dharma
+names:
+  en: "August Wilhelm von Schlegel publishes the Bhagavad Gita at Bonn"
+summary: "August Wilhelm von Schlegel published the Bhagavad Gita in Devanagari and Latin at Bonn. The volume let readers with Latin compare his translation with a printed Sanskrit text."
+summaries:
+  kids: "Schlegel made a book that let people read the Bhagavad Gita in Sanskrit or Latin."
+  teen: "The 1823 Bonn edition gave readers both a Sanskrit text in Devanagari and a Latin translation, making the translator's choices open to comparison."
+region: "Bonn"
+datings:
+  - method: documentary
+    range: { earliest: "1823", latest: "1823", precision: year, circa: false }
+    grade: A
+    label: "Bonn edition imprint"
+    sources: [src.schlegel-1823-bhagavad-gita]
+claims:
+  - text: "The Bonn book contains Schlegel's Latin translation and prints the Sanskrit dialogue of Krishna and Arjuna in Devanagari."
+    grade: A
+    sources: [src.schlegel-1823-bhagavad-gita]
+relations:
+  - { kind: related-to, target: text.bhagavad-gita }
+  - { kind: related-to, target: text.mahabharata }
+tags: [textual-transmission, bhagavad-gita, translation, latin]
+review: { status: draft, author: "codex-gpt-6" }

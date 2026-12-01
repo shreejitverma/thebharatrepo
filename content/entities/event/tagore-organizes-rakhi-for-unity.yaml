@@ -1,0 +1,25 @@
+id: event.tagore-organizes-rakhi-for-unity
+type: event
+kind: event
+names:
+  en: "Rabindranath Tagore promotes rakhi tying during the Bengal partition protest"
+summary: "On 16 October 1905, when Bengal’s partition took effect, Rabindranath Tagore promoted the tying of rakhis as a public expression of unity. The ceremony adapted a familiar ritual for an anti-partition protest."
+summaries:
+  kids: "On the day Bengal was divided, Rabindranath Tagore asked people to tie threads around one another’s wrists as a sign of unity."
+  teen: "The 1905 anti-partition ceremony turned rakhi tying into a public symbol of solidarity. The Bengalee published appeals asking people to exchange rakhis regardless of class, caste or creed."
+region: "Calcutta, now Kolkata"
+datings:
+  - method: documentary
+    range: { earliest: "1905", latest: "1905", precision: day, circa: false }
+    grade: A
+    label: "16 October 1905, date of the protest ceremony"
+    sources: ["src.sarkar-1973-swadeshi-movement-in-bengal"]
+claims:
+  - text: "Sumit Sarkar cites contemporary reports of Tagore proposing a rakhi ceremony for Partition Day and appeals in The Bengalee inviting Bengalis to take part."
+    grade: A
+    sources: ["src.sarkar-1973-swadeshi-movement-in-bengal"]
+relations:
+  - { kind: related-to, target: event.partition-of-bengal-1905 }
+  - { kind: related-to, target: event.swadeshi-movement }
+  - { kind: related-to, target: event.tagore-nobel-1913 }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,24 @@
+id: event.haridwar-orders-clash
+type: event
+kind: event
+names:
+  en: "Shaiva and Vaishnava ascetics clash at the Haridwar fair"
+summary: "Shaiva sannyasis and Vaishnava bairagis fought at the Haridwar fair in 1760. Later accounts connect the conflict to precedence in ritual bathing and give differing estimates of the death toll."
+summaries:
+  kids: "Two groups of religious renouncers fought at Haridwar over who could bathe first. We have different accounts of how many people died."
+  teen: "The clash shows how the order of bathing processions could matter to ascetic groups. Later reports disagree on its human toll."
+region: "Haridwar, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1760", latest: "1760", precision: year, circa: false }
+    grade: B
+    label: "Clash reported in historical accounts"
+    sources: ["src.lochtefeld-2004-construction-kumbha-mela", "src.clark-2006-dasanami-samnyasis"]
+claims:
+  - text: "Historical studies identify the opposing groups as Shaiva sannyasis and Vaishnava bairagis."
+    grade: B
+    sources: ["src.lochtefeld-2004-construction-kumbha-mela", "src.clark-2006-dasanami-samnyasis"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","haridwar","ascetics"]
+review: { status: draft, author: codex-gpt-6 }

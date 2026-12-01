@@ -1,0 +1,49 @@
+id: event.karkala-vira-pandya-bahubali-consecration
+type: event
+kind: dharma
+names:
+  en: Vira Pandya consecrates the Bahubali image at Karkala
+summary: Vira Pandya consecrated the monolithic Bahubali image at Karkala in 1432. The inscription
+  credits the Jain teacher Lalitakirti with encouraging the work.
+summaries:
+  kids: Vira Pandya set up a large stone statue of Bahubali at Karkala. An inscription names the Jain
+    teacher who encouraged him.
+  teen: The consecration inscription ties the ruler Vira Pandya to the Jain teacher Lalitakirti. Its month,
+    weekday and lunar day allow the year to be converted from the Shaka calendar.
+region: Karkala, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1432 CE
+      latest: 1432 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Karkala inscription, Shaka 1353
+    sources:
+      - id: src.hultzsch-jaina-colossi
+        locator: p. 110
+    note: Kielhorn's conversion of the full calendrical details places the consecration in February 1432.
+claims:
+  - text: The inscription names Vira Pandya and identifies Lalitakirti as the teacher who prompted the
+      dedication.
+    grade: A
+    sources:
+      - id: src.hultzsch-jaina-colossi
+        locator: p. 110
+relations:
+  - kind: related-to
+    target: site.shravanabelagola
+    note: Another major site of Digambara monolithic images of Bahubali.
+tags:
+  - karkala
+  - bahubali
+  - digambara
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Gomateshwara Statue, Karkala.jpg
+  alt: Monolithic standing figure of Bahubali at Karkala
+  credit: Vaikoovery
+  license: CC BY-SA 3.0

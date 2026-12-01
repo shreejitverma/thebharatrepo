@@ -1,0 +1,27 @@
+id: event.allahabad-fair-adopts-kumbh-name
+type: event
+kind: dharma
+names:
+  en: "A colonial report records the Kumbh name at Prayag"
+summary: "In 1868 the Allahabad magistrate referred to a Kumbh fair planned for January 1870 and recalled a half Kumbh in 1866. Historian Kama Maclean reads the report as evidence of how the Kumbh designation emerged at an older pilgrimage fair."
+summaries:
+  kids: "An official writing in 1868 used the name Kumbh for a future fair at Prayag, where pilgrims had long gathered to bathe."
+  teen: "The report records the Kumbh designation by 1868. Maclean traces its adoption in Allahabad to a period of religious and political change after 1857."
+region: "Allahabad (now Prayagraj), Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1868", latest: "1868", precision: year, circa: false }
+    grade: A
+    label: "Allahabad magistrate's report"
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 3" }]
+claims:
+  - text: "The report uses the form 'Coomb' for the forthcoming 1870 fair and 'Ad Coomb' for the 1866 gathering."
+    grade: A
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 3" }]
+  - text: "Maclean argues that Allahabad pilgrimage priests adapted the Kumbh model from Haridwar."
+    grade: B
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 3" }]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","prayagraj","kumbha-mela"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,60 @@
+id: event.kanaka-sings-at-udupi
+type: event
+kind: dharma
+names:
+  en: Kanaka Dasa sings outside the Udupi shrine in local tradition
+  iast: Kanakadāsaru Uḍupiya Kṛṣṇa dēvālayada horage hāḍuvudu
+  native: ಕನಕದಾಸರು ಉಡುಪಿಯ ಕೃಷ್ಣ ದೇವಾಲಯದ ಹೊರಗೆ ಹಾಡುವುದು
+  nativeLang: kn
+summary: A tradition at Udupi tells how Kanaka Dasa sang outside the Krishna shrine after
+  being denied entry on account of caste. In the story he receives a view of Krishna from
+  outside through the opening called Kanakana Kindi.
+summaries:
+  kids: A story told at Udupi says that Kanaka sang to Krishna when he had to stay outside the
+    temple. The story says he was able to see Krishna through an opening.
+  teen: The Udupi narrative connects the viewing window with a devotee who was barred from
+    entering because of caste. Manu V. Devadevan discusses the episode as a Haridasa miracle
+    story.
+region: Udupi, Karnataka
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 1501 CE
+      latest: 1600 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Udupi Haridasa tradition
+    sources:
+      - src.devadevan-2016-prehistory-of-hinduism
+      - src.sharma-2000-dvaita-school-history
+    note: Local memory places the story in the generation associated with the sixteenth-century
+      Haridasa poets.
+claims:
+  - text: Manu V. Devadevan records the tradition in which Kanaka sings outside and the image
+      turns towards him.
+    grade: B
+    sources:
+      - id: src.devadevan-2016-prehistory-of-hinduism
+        locator: p. 120
+  - text: The window known as Kanakana Kindi is associated with this episode in the Udupi temple
+      setting.
+    grade: B
+    sources:
+      - id: src.devadevan-2016-prehistory-of-hinduism
+        locator: p. 120
+relations:
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: person.madhvacharya
+  - kind: related-to
+    target: person.purandara-dasa
+tags:
+  - bhakti
+  - kannada
+  - haridasa
+  - temple-access
+review:
+  status: draft
+  author: codex-gpt-6

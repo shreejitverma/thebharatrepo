@@ -1,0 +1,66 @@
+id: event.kalidasa-writes-shakuntala-play
+type: event
+kind: art
+names:
+  en: Kalidasa writes the Recognition of Shakuntala
+  iast: Kālidāsa kī Abhijñānaśākuntala-racanā
+  native: कालिदास की अभिज्ञानशाकुन्तल-रचना
+  nativeLang: hi
+summary: Kalidasa adapted the Mahabharata’s account of Shakuntala and Dushyanta into a Sanskrit
+  play in which a lost ring enables recognition. The date of composition is debated.
+summaries:
+  kids: Kalidasa turned an epic story into a play. A ring helps King Dushyanta remember Shakuntala.
+  teen: The play reworks an episode of the Mahabharata into a drama of separation and recognition.
+    Historians estimate when Kalidasa wrote from literary comparisons and inscriptions.
+region: South Asia
+datings:
+  - method: textual-internal
+    range:
+      earliest: "350"
+      latest: "475"
+      precision: century
+      circa: true
+    grade: C
+    label: Gupta-era literary placement
+    sources:
+      - src.lienhard-1984-history-classical-poetry
+      - src.pollock-2006-language-of-the-gods
+    note: Lienhard and Pollock discuss a Gupta setting for Kalidasa. Possible echoes in the Mandsaur
+      inscription provide a proposed upper bound for his activity.
+  - method: traditional-sampradaya
+    range:
+      earliest: "100 BCE"
+      latest: "1 BCE"
+      precision: century
+      circa: true
+    grade: D
+    label: Vikramaditya court tradition
+    sources:
+      - src.lienhard-1984-history-classical-poetry
+    note: The Nine Gems tradition places Kalidasa at the court of a Vikramaditya associated with the
+      first century BCE. The range follows that traditional placement of his activity.
+claims:
+  - text: The recovery of the ring reverses Dushyanta’s loss of memory, a central plot device of
+      Kalidasa’s adaptation.
+    grade: A
+    sources:
+      - id: src.miller-1984-theater-of-memory
+        locator: Sakuntala and the Ring of Recollection
+  - text: Ravikirti’s Aihole inscription praises Kalidasa alongside Bharavi, establishing that
+      Kalidasa’s reputation was already known by the seventh century.
+    grade: A
+    sources:
+      - src.kielhorn-1900-aihole-inscription
+relations:
+  - kind: related-to
+    target: person.kalidasa
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: artifact.aihole-inscription
+tags:
+  - sanskrit
+  - drama
+review:
+  status: draft
+  author: codex-gpt-6

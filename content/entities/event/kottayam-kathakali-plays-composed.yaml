@@ -1,0 +1,25 @@
+id: event.kottayam-kathakali-plays-composed
+type: event
+kind: art
+names:
+  en: "The Kottayam ruler composes four Kathakali plays"
+summary: "Kottayam Tampuran composed four plays based on the Mahabharata, probably in the late seventeenth or early eighteenth century. The works became central to the Kathakali training and performance repertoire."
+summaries:
+  kids: "A ruler in northern Kerala wrote four plays using stories from the Mahabharata. Kathakali performers still study and perform these plays."
+  teen: "The four Kottayam plays adapted Mahabharata episodes for Kathakali. Their demands on movement and expressive acting helped shape the training repertoire."
+region: "Northern Kerala"
+datings:
+  - method: textual-internal
+    range: { earliest: "1675", latest: "1725", precision: century, circa: true }
+    grade: C
+    label: "Phillip Zarrilli’s approximate period for Kottayam Tampuran"
+    sources: ["src.zarrilli-2000-kathakali-dance-drama"]
+    note: "The plays are placed within the playwright’s approximate period of activity."
+claims:
+  - text: "Zarrilli identifies Kalyanasaugandhikam and Kirmiravadham as two of the four formative plays by the Kottayam ruler and publishes their English translations."
+    grade: B
+    sources: ["src.zarrilli-2000-kathakali-dance-drama"]
+relations:
+  - { kind: related-to, target: tradition.kathakali }
+  - { kind: related-to, target: text.mahabharata }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,55 @@
+id: event.aurangzeb-confirms-banaras-brahman-rights
+type: event
+kind: event
+names:
+  en: Aurangzeb orders protection for Brahmanas in Banaras
+summary: A farman issued in 1659 directed a Mughal official to prevent unlawful interference with
+  Brahmanas and other Hindus in Banaras. Its stated rationale distinguished established temples from
+  new ones.
+summaries:
+  kids: Aurangzeb told a local official to stop people from interfering with Hindu worshippers in
+    Banaras.
+  teen: The order responds to a specific complaint in Banaras and explains its treatment of
+    established temples in legal terms. A copy is preserved at Bharat Kala Bhavan.
+region: Banaras, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1659"
+      latest: "1659"
+      precision: year
+      circa: false
+    grade: A
+    label: Banaras farman of 1659
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.truschke-2017-aurangzeb
+      - src.desai-2017-banaras-reconstructed
+claims:
+  - text: The farman directs the local official to prevent unlawful interference with Brahmanas and
+      other Hindu residents in the area.
+    grade: A
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.truschke-2017-aurangzeb
+      - src.desai-2017-banaras-reconstructed
+  - text: The order invokes a distinction between protecting established temples and restricting new
+      construction.
+    grade: A
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.truschke-2017-aurangzeb
+relations:
+  - kind: related-to
+    target: polity.kashi
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.aurangzeb-demolishes-vishvanath
+tags:
+  - banaras
+  - farman
+  - temples
+review:
+  status: draft
+  author: codex-gpt-6

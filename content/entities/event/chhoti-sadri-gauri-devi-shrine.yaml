@@ -1,0 +1,50 @@
+id: event.chhoti-sadri-gauri-devi-shrine
+type: event
+kind: dharma
+names:
+  en: Gauri dedicates a Goddess temple at Chhoti Sadri
+  iast: Choṭī Sādrī meṃ Gauri kā Devī mandira
+  native: छोटी सादड़ी में गौरि का देवी मन्दिर
+  nativeLang: hi
+summary: Maharaja Gauri of the Manavayani lineage inaugurated a temple for Devi. The Sanskrit
+  record praises the Goddess and gives a genealogy of Gauri’s family.
+summaries:
+  kids: A ruler named Gauri built a temple for the Goddess. An inscription there also tells readers
+    about his family.
+  teen: The dedication joins a hymn to the Goddess with a royal genealogy. Its Malava-era date
+    anchors the Manavayani lineage in the late fifth century.
+region: Chhoti Sadri, Rajasthan
+datings:
+  - method: epigraphic
+    range:
+      earliest: "490"
+      latest: "491"
+      precision: year
+      circa: false
+    grade: A
+    label: Malava year 547
+    sources:
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A7, Chhoti Sadri Inscription of Gauri
+    note: The record dates the temple’s inauguration to the bright fortnight of Magha in Malava year
+      547.
+claims:
+  - text: The dedication says Gauri built the temple to seek the Goddess’s favour.
+    grade: A
+    sources:
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A7, Chhoti Sadri Inscription of Gauri
+  - text: A separate, fragmentary Mandsaur record links Gauri’s excavation of a tank to the merit of
+      his deceased mother.
+    grade: A
+    sources:
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A8, Mandsaur Fragmentary Inscription of Gauri
+relations: []
+tags:
+  - devi
+  - temple
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,37 @@
+id: "event.pullamangai-brahmapurisvara-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Early Chola builders raise the Brahmapurisvara temple at Pullamangai"
+summary: "The stone shrine at Pullamangai was built in the early Chola period. It preserves small narrative reliefs as well as larger images in the niches around the Shiva sanctum."
+summaries:
+  kids: "Builders carved stories in tiny panels around this temple for Shiva. Some of the scenes come from the Ramayana."
+  teen: "Early Chola inscriptions refer to the deity as Tiru Alandurai Mahadevar. The building's base carries miniature narrative panels, while larger figures occupy its wall niches."
+region: "Thanjavur, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "900 CE"
+      latest: "950 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Early tenth-century Chola work"
+    sources: ["src.balasubrahmanyam-1971-early-chola-temples"]
+    note: "Architectural comparison and inscriptions probably belonging to Parantaka I support a date in the early tenth century."
+claims:
+  - text: "The inscriptions identify the deity as Tiru Alandurai Mahadevar."
+    grade: "A"
+    sources: ["src.balasubrahmanyam-1971-early-chola-temples"]
+  - text: "Narrative miniatures carved around the early structure include Ramayana scenes."
+    grade: "B"
+    sources: ["src.balasubrahmanyam-1971-early-chola-temples"]
+relations:
+  - kind: "related-to"
+    target: "polity.chola-dynasty"
+  - kind: "related-to"
+    target: "text.valmiki-ramayana"
+tags: ["shaivism","chola","narrative-sculpture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

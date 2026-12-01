@@ -1,0 +1,34 @@
+id: event.swaminarayan-establishes-two-seats
+type: event
+kind: dharma
+names:
+  en: "Swaminarayan designates the Ahmedabad and Vadtal seats"
+summary: >-
+  Sahajanand Swami gave two hereditary acharyas responsibility for territories centered on the temples of Ahmedabad and Vadtal. The arrangement governed the administration of temples and initiation within the community.
+summaries:
+  kids: >-
+    Swaminarayan appointed leaders for two parts of his community. One worked from Ahmedabad and the other from Vadtal.
+  teen: >-
+    The Desh Vibhag Lekh specifies how temples and territories were assigned to the two seats. The Shikshapatri also describes duties for the acharyas whom Sahajanand appointed.
+region: "Ahmedabad and Vadtal, Gujarat"
+datings:
+  - method: documentary
+    range: { earliest: "1824", latest: "1827", precision: year, circa: true }
+    grade: C
+    label: "Establishment of the hereditary seats in the 1820s"
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "Diocesan (Gadi) Organization" }, src.bodleian-shikshapatri-viewing]
+    note: >-
+      The establishment belongs to the period after the Vadtal temple was dedicated and around the time that the two offices are described in the Shikshapatri and the Lekh.
+claims:
+  - text: >-
+      The Lekh, as discussed by Williams, assigns the Ahmedabad seat to Ayodhyaprasad and the Vadtal seat to Raghuvir.
+    grade: A
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "Diocesan (Gadi) Organization" }]
+  - text: >-
+      The Shikshapatri gives religious and administrative instructions for the two acharyas.
+    grade: A
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "Shikshapatri verses 123 to 132" }]
+relations:
+  - { kind: related-to, target: event.swaminarayan-installs-ahmedabad-images }
+tags: [swaminarayan,succession,temple-administration]
+review: { status: draft, author: codex-gpt-6 }

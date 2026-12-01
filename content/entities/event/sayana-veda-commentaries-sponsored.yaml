@@ -1,0 +1,39 @@
+id: event.sayana-veda-commentaries-sponsored
+type: event
+kind: science
+names:
+  en: "Vijayanagara scholars undertake the Vedic commentaries associated with Sayana"
+summary: >-
+  A scholarly circle under Vijayanagara patronage produced a broad series of Vedic commentaries associated with Sayana. Their prefaces and inscriptions document links between the project and the early Vijayanagara court.
+summaries:
+  kids: >-
+    The rulers of Vijayanagara supported scholars who explained the Vedas. The group wrote guides that later readers could study alongside the old verses.
+  teen: >-
+    The prefaces describe royal encouragement for the commentarial undertaking. The corpus preserves a systematic interpretation of Vedic language and its links with ritual practice.
+region: "Vijayanagara, southern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "1350", latest: "1390", precision: decade, circa: true }
+    grade: C
+    label: "Bukka I's patronage and the scholars' subsequent activity"
+    sources: [src.stoker-2016-polemics-and-patronage, src.clark-2006-dasanami-samnyasis]
+    note: >-
+      The courtly setting of the project and the activity of the scholars place it in the second half of the fourteenth century.
+claims:
+  - text: >-
+      Stoker discusses the attribution of the Vedic commentarial undertaking to court patronage and inscriptions that record land grants to Sayana and his scholarly community.
+    grade: B
+    sources: [src.stoker-2016-polemics-and-patronage]
+  - text: >-
+      The introductory material to the Rigveda and Yajurveda commentaries connects the enterprise with Bukka's request for an exposition of the Vedas.
+    grade: A
+    sources: [src.clark-2006-dasanami-samnyasis]
+relations:
+  - { kind: related-to, target: polity.vijayanagara-empire }
+  - { kind: patronised-by, target: person.bukka-i }
+  - { kind: commented-on, target: text.rigveda }
+  - { kind: related-to, target: text.yajurveda }
+  - { kind: related-to, target: text.atharvaveda }
+  - { kind: related-to, target: text.samaveda }
+tags: [veda,sayana,court-patronage]
+review: { status: draft, author: codex-gpt-6 }

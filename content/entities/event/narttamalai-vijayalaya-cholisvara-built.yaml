@@ -1,0 +1,35 @@
+id: "event.narttamalai-vijayalaya-cholisvara-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the Vijayalaya Cholisvara shrine at Narttamalai"
+summary: "A stone Shiva temple with a circular inner shrine was built on the hill at Narttamalai. The name recalls the Cholas, while an inscription adduced for the structure associates its early history with local Mutharaiyar patronage."
+summaries:
+  kids: "A round room for worship sits inside this stone temple. An inscription gives clues about local chiefs who helped build or repair it."
+  teen: "The usual name associates the temple with Vijayalaya Chola. Archaeologists have proposed a Mutharaiyar origin using a building-and-repair inscription and the shrine's architecture."
+region: "Pudukkottai, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "825 CE"
+      latest: "900 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Ninth-century structure"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+    note: "The standing shrine is placed in the ninth century through its plan and early building record."
+claims:
+  - text: "The circular inner shrine is set within a square outer structure, with smaller shrines around the main building."
+    grade: "B"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+  - text: "A record about construction and renewal has been read as evidence of Mutharaiyar patronage for the temple now known as Vijayalaya Cholisvara."
+    grade: "C"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+relations:
+  - kind: "related-to"
+    target: "polity.chola-dynasty"
+tags: ["shaivism","mutharaiyars","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

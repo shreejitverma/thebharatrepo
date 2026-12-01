@@ -1,0 +1,62 @@
+id: event.krishna-dances-rasa
+type: event
+kind: art
+names:
+  en: "Krishna dances with the cowherd women"
+  iast: "Kṛṣṇasya rāsanṛtya"
+  native: "कृष्णस्य रासनृत्य"
+summary: >-
+  In the Bhagavata Purana, Krishna dances with the cowherd women on an autumn night. The episode
+  became a source for devotional interpretations and performances of the rasa dance.
+summaries:
+  kids: >-
+    The Bhagavata Purana tells of Krishna playing his flute and dancing with the cowherd women on
+    an autumn night.
+  teen: >-
+    The Bhagavata Purana devotes five chapters to the encounter and dance. The poem describes
+    Krishna appearing beside each woman in the circle, an image explored in later devotional
+    traditions.
+region: "Vraja in traditional geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.29-33" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Bhagavata Purana builds the encounter into a five-chapter sequence, ending in Chapter 33
+      with Krishna appearing between pairs of cowherd women.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.29-33" }
+  - text: >-
+      The Harivamsha and Vishnu Purana preserve shorter accounts of Krishna dancing with the
+      cowherd women.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapter 63" }
+      - { id: src.taylor-2021-visnu-purana, locator: "5.13" }
+  - text: >-
+      Bhagavata narratives about Krishna's life in Vraja have been developed in devotional
+      performance and dance.
+    grade: B
+    sources:
+      - src.gupta-2013-bhagavata-purana
+relations:
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: text.vishnu-purana }
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: text.gita-govinda }
+  - { kind: related-to, target: tradition.manipuri-dance }
+tags: ["krishna", "bhagavata-purana", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

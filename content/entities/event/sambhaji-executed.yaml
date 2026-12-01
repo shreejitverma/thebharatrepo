@@ -1,0 +1,49 @@
+id: event.sambhaji-executed
+type: event
+kind: event
+names:
+  en: Mughal authorities execute Chhatrapati Sambhaji
+summary: Mughal forces captured Sambhaji in 1689, and he was executed on Aurangzeb's order. The
+  Maratha leadership regrouped around Rajaram as the war continued.
+summaries:
+  kids: Sambhaji was captured and put to death during the war with the Mughals. The Marathas found
+    another leader and kept fighting.
+  teen: Sambhaji's capture and execution removed the reigning Maratha monarch. Rajaram's succession
+    and continuing resistance show that Maratha political institutions survived the loss.
+region: Western Deccan
+datings:
+  - method: documentary
+    range:
+      earliest: "1689"
+      latest: "1689"
+      precision: year
+      circa: false
+    grade: B
+    label: Mughal and Maratha campaign chronologies
+    sources:
+      - src.gordon-1993-marathas-1600-1818
+      - src.richards-1993-mughal-empire
+claims:
+  - text: Aurangzeb ordered Sambhaji's execution after his capture by Mughal forces in 1689.
+    grade: B
+    sources:
+      - src.gordon-1993-marathas-1600-1818
+      - src.richards-1993-mughal-empire
+  - text: Rajaram succeeded to the leadership and the Maratha war against the Mughals continued.
+    grade: B
+    sources:
+      - src.gordon-1993-marathas-1600-1818
+relations:
+  - kind: related-to
+    target: person.sambhaji
+  - kind: related-to
+    target: polity.maratha-empire
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - maratha
+  - deccan
+  - execution
+review:
+  status: draft
+  author: codex-gpt-6

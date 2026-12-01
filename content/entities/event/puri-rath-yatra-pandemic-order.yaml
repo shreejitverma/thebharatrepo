@@ -1,0 +1,25 @@
+id: event.puri-rath-yatra-pandemic-order
+type: event
+kind: event
+names:
+  en: "The Supreme Court allows a restricted Rath Yatra at Puri"
+summary: "During the COVID-19 pandemic, the Supreme Court modified an earlier order and allowed Puri's 2020 Rath Yatra under strict conditions. The Court limited participation and required testing of those pulling the chariots."
+summaries:
+  kids: "A court let Puri's chariots go through the streets during the pandemic. It limited how many people could pull each chariot."
+  teen: "The 22 June order allowed Puri's Rath Yatra to proceed with restricted participation. It required testing for people pulling chariots and capped the number of people who could take part."
+region: "Puri, Odisha"
+datings:
+  - method: documentary
+    range: { earliest: "2020", latest: "2020", precision: day, circa: false }
+    grade: A
+    label: "22 June 2020 Supreme Court order"
+    sources: ["src.supreme-court-2020-puri-rath-yatra"]
+claims:
+  - text: "The order capped the number of people pulling each chariot at 500 and required each of them to test negative for coronavirus."
+    grade: A
+    sources: ["src.supreme-court-2020-puri-rath-yatra"]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: ["pilgrimage","puri","rath-yatra","covid-19"]
+review: { status: draft, author: codex-gpt-6 }

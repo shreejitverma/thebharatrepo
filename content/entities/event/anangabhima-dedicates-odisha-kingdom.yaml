@@ -1,0 +1,47 @@
+id: event.anangabhima-dedicates-odisha-kingdom
+type: event
+kind: dharma
+names:
+  en: Anangabhima III acknowledges Purushottama as overlord
+summary: Hermann Kulke places Anangabhima III's dedication of his kingdom to Purushottama-Jagannatha
+  around 1230. Eastern Ganga inscriptions show a growing emphasis on the ruler's dependence on the deity
+  of Puri.
+summaries:
+  kids: A king of Odisha said he ruled in the service of Purushottama, the deity worshipped at Puri.
+  teen: Kulke reads a cluster of land grants and changes in royal titles around 1230 as evidence of a new
+    relationship between the Ganga king and Jagannatha. Later records explicitly name the deity as
+    overlord.
+region: Odisha
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1230 CE
+      latest: 1231 CE
+      precision: year
+      circa: true
+    grade: B
+    label: Hermann Kulke's reconstruction from the Ganga inscriptions
+    sources:
+      - src.kulke-1981-anangabhima-jagannath
+    note: Kulke places the development around a cluster of inscriptions dated 1230 and 1231.
+claims:
+  - text: Kulke treats the dedication to Purushottama as a formative development in the ideology inherited by
+      the later Gajapati rulers.
+    grade: B
+    sources:
+      - src.kulke-1981-anangabhima-jagannath
+relations:
+  - kind: related-to
+    target: polity.eastern-ganga-dynasty
+  - kind: related-to
+    target: polity.gajapati-dynasty
+  - kind: related-to
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: tradition.jagannath-cult
+tags:
+  - royal-ritual
+  - jagannath
+review:
+  status: draft
+  author: codex-gpt-6

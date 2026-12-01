@@ -1,0 +1,37 @@
+id: event.vadnagar-hatkeshwar-mahadev-built
+type: event
+kind: dharma
+names:
+  en: Builders raise the later Hatkeshwar Mahadev temple
+summary: Its carved hall combines features recalling Solanki architecture with details assigned to a later
+  building period. The architectural sequence of the Hatkeshwar Mahadev temple remains approximate.
+summaries:
+  kids: At a Shiva temple in Vadnagar, carved pillars and arches show how builders reused older styles in new
+    work.
+  teen: India's heritage dossier identifies an octagonal hall with scalloped arches and considers some details
+    post-Solanki. It dates those details approximately rather than giving a single foundation year.
+region: Vadnagar, Gujarat
+datings:
+  - method: art-historical
+    range:
+      earliest: "1401"
+      latest: "1700"
+      precision: century
+      circa: true
+    grade: C
+    sources:
+      - src.asi-2022-vadnagar-tentative-list
+    label: Post-Solanki architectural work
+claims:
+  - text: The heritage survey identifies some features of the Hatkeshwar temple as probably dating to the
+      fifteenth century or later.
+    grade: C
+    sources:
+      - src.asi-2022-vadnagar-tentative-list
+tags:
+  - vadnagar
+  - hatkeshwar
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

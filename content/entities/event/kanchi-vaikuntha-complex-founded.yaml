@@ -1,0 +1,41 @@
+id: "event.kanchi-vaikuntha-complex-founded"
+type: "event"
+kind: "dharma"
+names:
+  en: "Nandivarman II builds the Vaikuntha Perumal temple at Kanchipuram"
+summary: "The Pallava ruler Nandivarman II commissioned a multistoreyed Vishnu temple at Kanchipuram. Reliefs on its enclosure depict episodes from the Pallava dynasty and the ruler's career."
+summaries:
+  kids: "King Nandivarman built a temple for Vishnu. Lines of carved figures around it also tell stories about the king and his family."
+  teen: "The temple combines a multilevel Vishnu sanctuary with an enclosure covered in dynastic reliefs. Dennis Hudson interpreted the divine images and layout in relation to Pancharatra worship."
+region: "Kanchipuram, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "736 CE"
+      latest: "796 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Nandivarman II's reign"
+    sources: ["src.hudson-2008-body-of-god"]
+    note: "The patron and architectural programme place the foundation in the eighth-century reign of Nandivarman II."
+claims:
+  - text: "The reliefs along the enclosure portray events in Pallava dynastic history, including the career of Nandivarman Pallavamalla."
+    grade: "B"
+    sources: ["src.hudson-2008-body-of-god"]
+  - text: "Hudson interprets the layout and images in terms of Pancharatra doctrine and ritual."
+    grade: "C"
+    sources: ["src.hudson-2008-body-of-god"]
+relations:
+  - kind: "located-at"
+    target: "site.kanchipuram"
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+  - kind: "related-to"
+    target: "tradition.alvars"
+  - kind: "related-to"
+    target: "text.pancaratra-samhitas"
+tags: ["vaishnavism","pallava","dynastic-sculpture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

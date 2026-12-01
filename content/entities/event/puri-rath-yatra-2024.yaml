@@ -1,0 +1,35 @@
+id: event.puri-rath-yatra-2024
+type: event
+kind: art
+names:
+  en: Puri's Rath Yatra procession begins in 2024
+  native: ପୁରୀରେ ୨୦୨୪ ରଥଯାତ୍ରା ଆରମ୍ଭ
+  nativeLang: or
+summary: >-
+  On 7 July 2024, devotees began pulling the three festival chariots of Balabhadra, Subhadra
+  and Jagannath in Puri. The outward procession was scheduled over two days that year,
+  and President Droupadi Murmu joined the opening day's observance.
+summaries:
+  kids: >-
+    At Puri's festival, people pulled three big chariots, one for each of the three deities.
+    The president of India was there to take part.
+  teen: >-
+    The July 2024 procession brought Puri's temple rites onto the streets.
+    Akashvani reported that the chariots set out for the Gundicha temple on 7 July,
+    with the journey scheduled to continue the following day.
+region: Puri, Odisha
+datings:
+  - method: documentary
+    range: { earliest: "2024", latest: "2024", precision: day, circa: false }
+    grade: A
+    label: 7 July 2024
+    sources: [src.akashvani-2024-puri-rath-yatra]
+claims:
+  - text: Akashvani's correspondent reported that Puri's Gajapati Dibyasingha Deb swept the decks of the three chariots before they were pulled.
+    grade: A
+    sources: [src.akashvani-2024-puri-rath-yatra]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: [puri, jagannath, rath-yatra, chariot-festival]
+review: { status: draft, author: "codex-gpt-6" }

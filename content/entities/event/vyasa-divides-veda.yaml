@@ -1,0 +1,49 @@
+id: event.vyasa-divides-veda
+type: event
+kind: science
+names:
+  en: "Vyasa allocates the Veda to four pupils"
+  iast: "Vyāsasya vedavibhāga"
+  native: "व्यासस्य वेदविभाग"
+summary: >-
+  In the Vishnu Purana, Vyasa arranges the Veda into four and entrusts each collection to a pupil.
+  The account gives a traditional origin for distinct lines of recitation and teaching.
+summaries:
+  kids: >-
+    In a Puranic story, Vyasa arranges a large body of sacred learning into four collections. He
+    gives one to each of four students to pass on.
+  teen: >-
+    The Vishnu Purana treats the four Vedas as parts of a single inheritance. It uses Vyasa's four
+    pupils to explain how a shared body of learning came to be transmitted in distinct branches.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Vyasa in the twenty-eighth Dvapara"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "3.3-4" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Vishnu Purana assigns the division by Krishna Dvaipayana to the twenty-eighth Dvapara and
+      also describes the task as recurring in other cycles. The range covers the yuga of this
+      particular Vyasa.
+claims:
+  - text: >-
+      The Mahabharata names pupils to whom Vyasa taught the Vedas and the epic. The Vishnu Purana
+      specifies the allocation of the Rigveda to Paila, the Yajurveda to Vaishampayana, the Samaveda
+      to Jaimini and the Atharvaveda to Sumantu.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, account of Vyasa and his pupils" }
+      - { id: src.taylor-2021-visnu-purana, locator: "3.4.7-9" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: text.vishnu-purana }
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.yajurveda }
+  - { kind: related-to, target: text.samaveda }
+  - { kind: related-to, target: text.atharvaveda }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: tradition.vedic-oral-transmission }
+tags: [purana, vyasa, veda, oral-transmission]
+review: { status: draft, author: "codex-gpt-6" }

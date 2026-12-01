@@ -1,0 +1,48 @@
+id: event.chakrapalita-builds-vishnu-shrine
+type: event
+kind: dharma
+names:
+  en: Chakrapalita builds a Vishnu shrine near Girnar
+  iast: Giranāra meṃ Cakrapālita kā Viṣṇu-mandira
+  native: गिरनार में चक्रपालित का विष्णु-मन्दिर
+  nativeLang: hi
+summary: Chakrapalita commissioned a shrine for Vishnu near Girnar. The Junagadh rock preserves
+  the dedication alongside a separate record of his work repairing the Sudarshana reservoir.
+summaries:
+  kids: Chakrapalita had a temple built for Vishnu. Nearby, another inscription tells of his work to
+    repair a reservoir.
+  teen: The Girnar inscriptions record two distinct projects by the same Gupta official. The shrine
+    dedication names Vishnu as the bearer of the discus.
+region: Junagadh, Gujarat
+datings:
+  - method: epigraphic
+    range:
+      earliest: "457"
+      latest: "458"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 138
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 28, Junagadh Rock Inscription of Skandagupta
+    note: The second Junagadh record places the shrine in Gupta year 138.
+claims:
+  - text: The shrine verse credits Chakrapalita with making a house for the bearer of the discus. The
+      preceding part records the reservoir restoration.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 28, Junagadh Rock Inscription of Skandagupta
+relations:
+  - kind: located-at
+    target: site.junagadh-girnar-rock
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - vaishnavism
+  - temple
+  - junagadh
+review:
+  status: draft
+  author: codex-gpt-6

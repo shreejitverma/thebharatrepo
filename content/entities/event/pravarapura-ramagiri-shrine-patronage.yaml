@@ -1,0 +1,54 @@
+id: event.pravarapura-ramagiri-shrine-patronage
+type: event
+kind: dharma
+names:
+  en: Prabhavatigupta issues the Miregaon grant from Ramagiri
+  iast: Rāmagiri se Prabhāvatīguptā kā Miregāṃva dāna
+  native: रामगिरि से प्रभावतीगुप्ता का मिरेगाँव दान
+  nativeLang: hi
+summary: Prabhavatigupta’s Miregaon plates invoke the feet of the lord of Ramagiri when recording
+  a gift to Brahmanas. This is a distinct charter from the Riddhapur plates, which use a similar
+  formula.
+summaries:
+  kids: Prabhavatigupta made a land gift and named the sacred place of Ramagiri in the record.
+  teen: The Miregaon charter shows how a royal gift could be issued in the name of a pilgrimage
+    site. Other grants of the queen also invoke the lord of Ramagiri.
+region: Ramagiri, Vidarbha
+datings:
+  - method: epigraphic
+    range:
+      earliest: "425"
+      latest: "465"
+      precision: century
+      circa: true
+    grade: C
+    label: Twentieth regnal year of Pravarasena II
+    sources:
+      - src.shastri-1997-vakatakas
+      - id: src.bakker-2019-holy-ground
+        locator: The Ramtek Inscriptions II
+    note: The Miregaon charter dates to Pravarasena II’s year 20. Only relative chronology is secure.
+claims:
+  - text: The charter records a grant of Jalapuravataka to five Brahmanas and uses Ramagiri in its
+      issuing formula.
+    grade: A
+    sources:
+      - src.shastri-1997-vakatakas
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+  - kind: related-to
+    target: event.prabhavatigupta-grants-asvatthanagara
+  - kind: related-to
+    target: event.prabhavatigupta-grants-danguna
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: person.chandragupta-ii
+tags:
+  - vakataka
+  - ramagiri
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

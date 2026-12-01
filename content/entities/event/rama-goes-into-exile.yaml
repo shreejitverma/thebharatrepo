@@ -1,0 +1,57 @@
+id: event.rama-goes-into-exile
+type: event
+kind: dharma
+names:
+  en: "Rama leaves Ayodhya for exile"
+  iast: "Rāmavanagamana"
+  native: "रामवनगमन"
+summary: >-
+  In the Valmiki Ramayana, Rama leaves Ayodhya for fourteen years to honour Dasharatha's promise
+  to Kaikeyi. Sita and Lakshmana accompany him.
+summaries:
+  kids: >-
+    In the Ramayana, Rama goes away for fourteen years to keep a promise his father made. Sita and
+    Lakshmana choose to go with him.
+  teen: >-
+    The Ayodhyakanda turns the expected coronation into an exile. Rama accepts the cost of keeping
+    his father's word, while Sita and Lakshmana insist on sharing his journey.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Ayodhyakanda of the Valmiki Ramayana links Rama's departure to the two boons Kaikeyi
+      claims from Dasharatha, the throne for Bharata and fourteen years of exile for Rama.
+    grade: A
+    sources:
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: polity.kosala }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

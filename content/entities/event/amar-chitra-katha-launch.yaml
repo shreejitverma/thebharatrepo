@@ -1,0 +1,41 @@
+id: event.amar-chitra-katha-launch
+type: event
+kind: art
+names:
+  en: Anant Pai launches Amar Chitra Katha
+summary: Anant Pai launched Amar Chitra Katha in 1967. Krishna appeared as a separate milestone in the developing series, which went on to publish illustrated retellings for young readers.
+summaries:
+  kids: Anant Pai started a comic-book series. One early issue told the story of Krishna in pictures.
+  teen: The imprint began in 1967 and developed a line of illustrated stories drawn from religious literature, folklore and history. The publisher dates its Krishna issue to 1970.
+region: India
+datings:
+  - method: documentary
+    range:
+      earliest: "1967"
+      latest: "1967"
+      precision: year
+      circa: false
+    grade: B
+    label: Founding chronology
+    sources:
+      - src.mclain-2009-indias-immortal-comic-books
+      - src.amar-chitra-katha-history
+claims:
+  - text: The publisher's chronology distinguishes the 1967 founding from the 1970 release of Krishna.
+    grade: B
+    sources:
+      - src.amar-chitra-katha-history
+  - text: McLain documents how the series used illustrated stories to teach children about religion and history.
+    grade: B
+    sources:
+      - src.mclain-2009-indias-immortal-comic-books
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - textual-transmission
+  - comics
+  - print-history
+review:
+  status: draft
+  author: codex-gpt-6

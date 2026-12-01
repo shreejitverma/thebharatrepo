@@ -1,0 +1,60 @@
+id: event.nathamuni-collects-alvar-hymns
+type: event
+kind: dharma
+names:
+  en: Nathamuni gathers the Alvar hymns in lineage tradition
+  iast: Nātamuṉi Āḻvār pāṭalkaḷait tokuttal
+  native: நாதமுனி ஆழ்வார் பாடல்களைத் தொகுத்தல்
+  nativeLang: ta
+summary: Sri Vaishnava lineage accounts credit Nathamuni with recovering and arranging the
+  hymns of the Alvars. The narrative connects the authority of the Tamil collection with its
+  transmission through a lineage of teachers.
+summaries:
+  kids: Sri Vaishnava tradition tells how Nathamuni searched for more songs after hearing a few
+    Tamil verses. The story remembers him for passing on a collection of hymns.
+  teen: Lineage texts make Nathamuni’s recovery of the Alvar hymns a story about how a Tamil
+    scripture was transmitted. In the account, Nammalvar reveals the complete collection to
+    him.
+region: Tamil Nadu, especially Alvar Tirunagari in the tradition
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 901 CE
+      latest: 1000 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Sri Vaishnava lineage tradition
+    sources:
+      - src.narayanan-1994-vernacular-veda
+      - src.carman-1974-theology-of-ramanuja
+    note: The recovery is set in the remembered generation before Nathamuni’s grandson Yamuna.
+claims:
+  - text: The early Divyasuricarita tells of receiving Nammalvar’s works. The
+      Guruparamparaprabhavam expands the story into the recovery of the collected Alvar hymns.
+    grade: B
+    sources:
+      - id: src.anandakichenin-2018-sapphire-hued-lord
+        locator: Introduction
+      - src.narayanan-1994-vernacular-veda
+  - text: The lineage credits Nathamuni with arranging the Tamil corpus for musical performance
+      and recitation.
+    grade: B
+    sources:
+      - src.narayanan-1994-vernacular-veda
+      - src.carman-1974-theology-of-ramanuja
+relations:
+  - kind: related-to
+    target: person.nathamuni
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: event.nammalvar-composes-tiruvaymoli
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - canon
+review:
+  status: draft
+  author: codex-gpt-6

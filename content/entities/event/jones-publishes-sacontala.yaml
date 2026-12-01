@@ -1,0 +1,25 @@
+id: event.jones-publishes-sacontala
+type: event
+kind: art
+names:
+  en: "William Jones publishes his English Shakuntala"
+summary: "Joseph Cooper printed William Jones's English translation of Kalidasa's Shakuntala in Calcutta under the title Sacontalá, or, The Fatal Ring. The title page identifies both Sanskrit and Prakrit as languages of the play."
+summaries:
+  kids: "William Jones translated Kalidasa's play about Shakuntala so people could read it in English."
+  teen: "Jones published his English rendering of Kalidasa's drama in Calcutta. Its title page acknowledges that the play uses both Sanskrit and Prakrit."
+region: "Calcutta"
+datings:
+  - method: documentary
+    range: { earliest: "1789", latest: "1789", precision: year, circa: false }
+    grade: A
+    label: "Calcutta first-edition imprint"
+    sources: [src.jones-1789-sacontala]
+claims:
+  - text: "The Calcutta title page names Kalidasa's play and specifies translation from Sanskrit and Prakrit."
+    grade: A
+    sources: [src.jones-1789-sacontala]
+relations:
+  - { kind: related-to, target: person.william-jones }
+  - { kind: related-to, target: person.kalidasa }
+tags: [textual-transmission, sanskrit-drama, translation, english]
+review: { status: draft, author: "codex-gpt-6" }

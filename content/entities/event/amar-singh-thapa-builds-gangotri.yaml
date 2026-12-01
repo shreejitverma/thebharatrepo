@@ -1,0 +1,29 @@
+id: event.amar-singh-thapa-builds-gangotri
+type: event
+kind: dharma
+names:
+  en: "Amar Singh Thapa commissions a temple at Gangotri"
+summary: "Alex McKay dates Amar Singh Thapa's temple at Gangotri to the early nineteenth century. The shrine stood by the Bhagirathi, where pilgrims worship the river goddess Ganga."
+summaries:
+  kids: "A Gorkha commander ordered a temple built at Gangotri, beside a river where pilgrims worship Ganga."
+  teen: "Alex McKay places the Gorkha foundation around 1806. He identifies the standing building with a later phase of patronage from Jaipur."
+region: "Gangotri, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1804", latest: "1814", precision: decade, circa: true }
+    grade: C
+    label: "Alex McKay's reconstruction of the Gorkha-period foundation"
+    sources: ["src.mckay-2015-kailas-histories"]
+    note: "McKay places the construction around 1806, during Gorkha rule in Garhwal."
+claims:
+  - text: "McKay dates the construction to around 1806, shortly after the Gorkha conquest of Garhwal."
+    grade: C
+    sources: ["src.mckay-2015-kailas-histories"]
+  - text: "McKay attributes the standing temple to a later rebuilding under Sawai Madho Singh of Jaipur."
+    grade: B
+    sources: ["src.mckay-2015-kailas-histories"]
+relations:
+  - { kind: related-to, target: site.badrinath-temple }
+  - { kind: related-to, target: site.kedarnath-temple }
+tags: ["pilgrimage","gangotri","char-dham","garhwal"]
+review: { status: draft, author: codex-gpt-6 }

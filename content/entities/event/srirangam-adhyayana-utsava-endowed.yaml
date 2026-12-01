@@ -1,0 +1,62 @@
+id: event.srirangam-adhyayana-utsava-endowed
+type: event
+kind: dharma
+names:
+  en: Kalingarayar endows festival offerings at Srirangam
+  iast: Kāḷiṅkarāyar Tiruvaraṅkat tiruviḻāvukku nivantam aḷittal
+  native: காளிங்கராயர் திருவரங்கத் திருவிழாவுக்கு நிவந்தம் அளித்தல்
+  nativeLang: ta
+summary: At Srirangam, a Chola-period record documents a gift by Kalingarayar to support
+  offerings at festival observances that included the recitation of Tamil verse. The
+  inscription names the opening of a hymn by Kulasekhara.
+summaries:
+  kids: A donor at Srirangam gave money for festival offerings. The temple’s inscription also
+    names a Tamil hymn sung there.
+  teen: The Srirangam inscription links a financial endowment to offerings and to a festival
+    setting in which an Alvar hymn was recited. It gives direct evidence of Tamil verse in
+    temple ritual.
+region: Ranganathaswamy temple, Srirangam, Tamil Nadu
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1088 CE
+      latest: 1088 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Kulottunga I’s eighteenth regnal year
+    sources:
+      - id: src.south-indian-inscriptions-vol3-part2
+        locator: No. 70
+      - src.harirao-1967-srirangam-temple
+    note: The inscription dates the donation to Kulottunga I’s eighteenth regnal year, given as
+      1088 CE in the temple history.
+claims:
+  - text: The gift was six and a quarter kasu, with its interest to be used for festival offerings.
+    grade: A
+    sources:
+      - id: src.south-indian-inscriptions-vol3-part2
+        locator: No. 70
+  - text: The record refers to the recitation of the hymn beginning Tettarundiral, the second
+      decade of Kulasekhara’s Perumal Tirumoli.
+    grade: A
+    sources:
+      - id: src.south-indian-inscriptions-vol3-part2
+        locator: No. 70
+relations:
+  - kind: located-at
+    target: site.srirangam-ranganathaswamy-temple
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: event.chera-kulashekhara-rama-lament
+tags:
+  - bhakti
+  - tamil
+  - inscription
+  - temple-liturgy
+review:
+  status: draft
+  author: codex-gpt-6

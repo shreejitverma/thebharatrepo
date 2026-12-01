@@ -1,0 +1,45 @@
+id: event.orchha-rama-image-installed
+type: event
+kind: dharma
+names:
+  en: Orchha tradition places Rama's image in the royal palace
+summary: Orchha tradition relates that Queen Ganesh Kunwari brought an image of Rama from Ayodhya and
+  that worship took root in her palace. The story is set in the time of the Bundela ruler Madhukar Shah.
+summaries:
+  kids: A story told at Orchha says a queen brought an image of Rama to her palace. People there honour
+    Rama as a king.
+  teen: The Tikamgarh district handbook records the local origin story of the Ram Raja temple. It connects
+    the image's journey from Ayodhya with a palace that became a place of worship.
+region: Orchha, Madhya Pradesh
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 1501 CE
+      latest: 1600 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Orchha temple tradition
+    sources:
+      - src.census-2001-tikamgarh
+    note: The setting is the sixteenth-century reign of Madhukar Shah.
+claims:
+  - text: The local tradition credits Queen Ganesh Kunwari with bringing the image from Ayodhya.
+    grade: D
+    sources:
+      - src.census-2001-tikamgarh
+  - text: The district census handbook records the tradition in its account of places of interest in
+      Tikamgarh district.
+    grade: B
+    sources:
+      - src.census-2001-tikamgarh
+relations:
+  - kind: related-to
+    target: person.rama
+tags:
+  - orchha
+  - bundela
+  - temple-tradition
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,46 @@
+id: event.kapilendra-expands-jagannath-service
+type: event
+kind: dharma
+names:
+  en: Kapilendra Deva offers ornaments and vessels to Jagannath at Puri
+summary: An inscription at Puri records Kapilendra Deva's presentation of ornaments and vessels to
+  Jagannath. The gifts document Gajapati patronage of the temple in the ruler's later years.
+summaries:
+  kids: King Kapilendra gave ornaments and vessels to Jagannath's temple. A record carved there describes
+    the gifts.
+  teen: A Puri inscription dates the king's visit and gifts in the Anka system of regnal reckoning. The
+    offering placed royal wealth in the service of Jagannath.
+region: Puri, Odisha
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1466 CE
+      latest: 1466 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Puri temple inscription of Anka 41
+    sources:
+      - src.banerji-1930-history-of-orissa
+    note: Banerji places the visit and offering in December 1466.
+claims:
+  - text: The inscription records an offering of ornaments and vessels during Kapilendra's visit to worship
+      Jagannath.
+    grade: A
+    sources:
+      - src.banerji-1930-history-of-orissa
+relations:
+  - kind: related-to
+    target: person.kapilendra-deva
+  - kind: related-to
+    target: polity.gajapati-dynasty
+  - kind: located-at
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: tradition.jagannath-cult
+tags:
+  - jagannath
+  - temple-gifts
+review:
+  status: draft
+  author: codex-gpt-6

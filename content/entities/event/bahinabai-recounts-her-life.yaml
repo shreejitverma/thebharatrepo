@@ -1,0 +1,43 @@
+id: "event.bahinabai-recounts-her-life"
+type: "event"
+kind: "dharma"
+names:
+  en: "Bahinabai recounts her life in Marathi abhangas"
+  native: "बहिणाबाईंच्या आत्मचरित्रपर अभंगांची रचना"
+  iast: "Bahiṇābāīñcyā ātmacaritrapara abhaṅgāñcī racanā"
+  nativeLang: "mr"
+summary: "In the later seventeenth century, Bahinabai told her own story in Marathi devotional verse. Her poems explore the demands of marriage and her commitment to spiritual practice."
+summaries:
+  kids: "Bahinabai wrote poems about her family life and her devotion. The poems tell, in her own voice, how she tried to live with both."
+  teen: "Bahinabai’s autobiographical verse describes the duties expected of a wife and her commitment to Tukaram as a teacher. Anne Feldhaus reads these obligations together as central to her account."
+region: "Maharashtra"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1670 CE"
+      latest: "1700 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Later seventeenth-century autobiographical verse"
+    sources:
+      - "src.feldhaus-1982-wife-and-saint"
+    note: "The range follows the retrospect and the approach to death described in the autobiographical corpus."
+claims:
+  - text: "Bahinabai’s autobiographical abhangas describe tensions between her duties to her husband and her chosen devotional commitments."
+    grade: "B"
+    sources:
+      - "src.feldhaus-1982-wife-and-saint"
+relations:
+  - kind: "related-to"
+    target: "person.tukaram"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "marathi"
+  - "autobiography"
+  - "women-poets"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

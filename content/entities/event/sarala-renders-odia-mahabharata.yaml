@@ -1,0 +1,46 @@
+id: "event.sarala-renders-odia-mahabharata"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sarala Das composes the Odia Mahabharata"
+  native: "ସାରଳା ଦାସଙ୍କ ଓଡ଼ିଆ ମହାଭାରତ ରଚନା"
+  iast: "Sāraḷā Dāsaṅka Oṛiā Mahābhārata racanā"
+  nativeLang: "or"
+summary: "Sarala Das recast the Mahabharata in Odia in the fifteenth century. His version incorporates regional tales and connections to Jagannath while retelling the larger epic."
+summaries:
+  kids: "Sarala Das told the Mahabharata in Odia. He included stories that connected the epic with places and religious traditions familiar to his listeners."
+  teen: "Sarala Das’s Mahabharata is an Odia reworking with local narratives of its own. One episode links Krishna’s death to the presence of Jagannath at Puri."
+region: "Odisha"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1400 CE"
+      latest: "1500 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Fifteenth-century Odia epic composition"
+    sources:
+      - "src.williams-1996-two-headed-deer"
+    note: "Williams places Sarala’s work in fifteenth-century Odisha, roughly a generation before Balarama Dasa’s Ramayana."
+claims:
+  - text: "In Sarala’s epic, the hunter Jara follows the remains of Krishna to Puri, where they become associated with Jagannath."
+    grade: "B"
+    sources:
+      - id: "src.williams-1996-two-headed-deer"
+        locator: "Early Oriya Texts"
+relations:
+  - kind: "related-to"
+    target: "text.mahabharata"
+  - kind: "related-to"
+    target: "tradition.jagannath-cult"
+  - kind: "related-to"
+    target: "polity.gajapati-dynasty"
+tags:
+  - "bhakti"
+  - "odia"
+  - "epic"
+  - "jagannath"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

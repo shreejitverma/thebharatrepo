@@ -1,0 +1,63 @@
+id: event.kamban-presentation-srirangam
+type: event
+kind: dharma
+names:
+  en: Kamban presents his Ramayana at Srirangam in literary tradition
+  iast: Kampar Irāmāyaṇattait Tiruvaraṅkattil araṅkēṟṟutal
+  native: கம்பர் இராமாயணத்தைத் திருவரங்கத்தில் அரங்கேற்றுதல்
+  nativeLang: ta
+summary: Tamil literary tradition places the formal presentation of Kamban’s Ramavataram at
+  Srirangam. The account links the Tamil Rama epic to a temple audience and the approval of
+  local Vaishnava scholars.
+summaries:
+  kids: A Tamil story tells how the poet Kamban presented his version of Rama’s story at the
+    temple of Srirangam.
+  teen: Tamil literary memory places Kamban’s public presentation at Srirangam. The story
+    associates the authority of his retelling with the response of a Sri Vaishnava temple
+    audience.
+region: Srirangam, Tamil Nadu
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 801 CE
+      latest: 1200 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Tamil literary tradition
+    sources:
+      - id: src.shulman-2001-wisdom-of-poets
+        locator: From Author to Non-Author in Tamil Literary Legend
+      - src.zvelebil-1973-smile-of-murugan
+    note: Chronologies associated with Kamban place the event in different parts of the medieval
+      period.
+claims:
+  - text: David Shulman traces the story of Kamban seeking a public recitation at Srirangam to
+      Virachami Chettiyar’s Vinotaracamancari, published in 1876.
+    grade: B
+    sources:
+      - id: src.shulman-2001-wisdom-of-poets
+        locator: pp. 113-120
+  - text: The Ramavataram reworks the Rama story through Tamil literary forms and Vaishnava
+      devotional themes.
+    grade: B
+    sources:
+      - src.shulman-2016-tamil-biography
+      - src.zvelebil-1973-smile-of-murugan
+relations:
+  - kind: located-at
+    target: site.srirangam-ranganathaswamy-temple
+  - kind: related-to
+    target: text.kamba-ramayanam
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: person.rama
+tags:
+  - bhakti
+  - tamil
+  - ramayana
+  - literary-tradition
+review:
+  status: draft
+  author: codex-gpt-6

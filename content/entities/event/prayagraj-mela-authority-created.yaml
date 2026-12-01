@@ -1,0 +1,24 @@
+id: event.prayagraj-mela-authority-created
+type: event
+kind: event
+names:
+  en: "Uttar Pradesh constitutes the Prayagraj Mela Authority"
+summary: "The Uttar Pradesh government constituted an authority to organise the Maha Kumbh, Kumbh and Magh melas at Prayagraj by ordinance in November 2017. Legislation followed in 2018."
+summaries:
+  kids: "Uttar Pradesh set up a permanent body to organise the large fairs at Prayag."
+  teen: "An ordinance created the Prayagraj Mela Authority in 2017. The legislature followed with a statute numbered Act 5 of 2018."
+region: "Allahabad (now Prayagraj), Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2017", latest: "2017", precision: day, circa: false }
+    grade: A
+    label: "13 November 2017 ordinance"
+    sources: ["src.prayagraj-2017-mela-authority"]
+claims:
+  - text: "The divisional administration identifies Ordinance 4 of 2017 as the instrument that constituted the authority on 13 November."
+    grade: A
+    sources: ["src.prayagraj-2017-mela-authority"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","prayagraj","pilgrimage-administration"]
+review: { status: draft, author: codex-gpt-6 }

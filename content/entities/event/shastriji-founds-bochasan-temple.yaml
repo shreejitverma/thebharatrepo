@@ -1,0 +1,34 @@
+id: event.shastriji-founds-bochasan-temple
+type: event
+kind: dharma
+names:
+  en: "Shastriji Maharaj consecrates the Bochasan temple"
+summary: >-
+  In 1907 Shastriji Maharaj installed images of Swaminarayan and Gunatitanand Swami at Bochasan. The temple gave the new BAPS community a center for its Akshar-Purushottam form of worship.
+summaries:
+  kids: >-
+    Shastriji Maharaj opened a temple in Bochasan and placed two sacred images in its main shrine. It became the home of a new Swaminarayan community.
+  teen: >-
+    The Bochasan dedication made Shastriji Maharaj's interpretation visible in the arrangement of the central shrine. The new temple became the first major institutional center of BAPS.
+region: "Bochasan, Gujarat"
+datings:
+  - method: documentary
+    range: { earliest: "1907", latest: "1907", precision: year, circa: false }
+    grade: B
+    label: "Bochasan consecration"
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "Growth and schism" }, src.census-2015-anand-handbook]
+    note: >-
+      Williams dates the first Bochasan installation through the community's history and records its seventy-fifth anniversary in 1982.
+claims:
+  - text: >-
+      Williams identifies the images in Bochasan's central shrine as Swaminarayan and Gunatitanand Swami.
+    grade: B
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "Growth and schism" }]
+  - text: >-
+      The Anand district handbook records Yagnapurushdas and his followers establishing the Bochasan branch of the Swaminarayan community.
+    grade: B
+    sources: [src.census-2015-anand-handbook]
+relations:
+  - { kind: related-to, target: event.swaminarayan-establishes-two-seats }
+tags: [swaminarayan,baps,consecration]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,62 @@
+id: event.khoh-samkshobha-vaishnava-grant
+type: event
+kind: dharma
+names:
+  en: Samkshobha issues a Khoh grant invoking Vasudeva
+  iast: Saṃkṣobha kā Khoha tāmraśāsana
+  native: संक्षोभ का खोह ताम्रशासन
+  nativeLang: hi
+summary: The Parivrajaka ruler Samkshobha opens a land grant with homage to Vasudeva. The same
+  charter reserves revenue from half the village of Opani for the temple of the goddess
+  Pishtapuri. Epigraphists disagree on the last digit of its date.
+summaries:
+  kids: A ruler began a land grant by honouring Vasudeva. The gift helped people worship and repair
+    a Goddess temple.
+  teen: The Khoh charter combines a Vaishnava invocation with practical support for a Goddess
+    shrine. Editors disagree on the final digit of its calendar year.
+region: Khoh, Madhya Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "528"
+      latest: "529"
+      precision: year
+      circa: false
+    grade: B
+    label: Fleet, Gupta year 209
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Khoh plates of Maharaja Samkshobha
+      - id: src.hultzsch-1906-epigraphia-indica-vol-8
+        locator: Betul Plates of Samkshobha, introduction
+    note: Fleet reads year 209 in the opening. Kielhorn gives a conversion of 528 to 529 CE.
+  - method: epigraphic
+    range:
+      earliest: "527"
+      latest: "528"
+      precision: year
+      circa: true
+    grade: C
+    label: Alternative reading, Gupta year 208
+    sources:
+      - id: src.asi-1972-epigraphia-indica-39
+        locator: Note on Four Gupta-period Inscriptions, section 2
+    note: An Epigraphia Indica re-examination compares the unit sign with the numeral eight on the
+      Bhumara pillar.
+claims:
+  - text: The opening pays homage to Bhagavat Vasudeva, while the grant provides for offerings and
+      repairs at Pishtapuri’s shrine.
+    grade: A
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Khoh plates of Maharaja Samkshobha
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - vaishnavism
+  - shaktism
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

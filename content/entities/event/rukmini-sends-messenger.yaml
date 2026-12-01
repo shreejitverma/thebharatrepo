@@ -1,0 +1,46 @@
+id: event.rukmini-sends-messenger
+type: event
+kind: dharma
+names:
+  en: "Rukmini sends for Krishna before her wedding"
+  iast: "Rukmiṇīdūtapreṣaṇa"
+  native: "रुक्मिणीदूतप्रेषण"
+summary: >-
+  In the Bhagavata Purana, Rukmini sends a messenger to Krishna after learning that her brother
+  intends her to marry Shishupala. In her message she declares her choice and asks Krishna to
+  come.
+summaries:
+  kids: >-
+    The Bhagavata Purana tells how Rukmini sends Krishna a message. She asks him to come because
+    she wishes to marry him.
+  teen: >-
+    The Bhagavata Purana gives Rukmini's words directly through the messenger who delivers them.
+    Her declaration of choice gives her a central role in the marriage narrative.
+region: "Vidarbha and Dvaraka in Puranic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.52.20-43" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Bhagavata Purana preserves Rukmini's spoken message in seven verses carried to Krishna
+      by a Brahmin envoy.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.52.20-43" }
+relations:
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: event.dvaraka-established }
+tags: ["krishna", "bhagavata-purana", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

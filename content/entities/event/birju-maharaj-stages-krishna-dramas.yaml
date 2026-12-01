@@ -1,0 +1,29 @@
+id: event.birju-maharaj-stages-krishna-dramas
+type: event
+kind: art
+names:
+  en: "Birju Maharaj choreographs Krishnayan"
+summary: "Birju Maharaj choreographed Krishnayan in the 1970s, according to the repertory history maintained by his school, Kalashram. The full-length dance drama used Kathak to present stories of Krishna."
+summaries:
+  kids: "Birju Maharaj turned stories of Krishna into a long dance play called Krishnayan. He used the steps and gestures of Kathak to tell the story."
+  teen: "Krishnayan belongs to Birju Maharaj’s full-length dance dramas of the 1970s. The production put Kathak’s movement and expressive storytelling to work in an ensemble format."
+region: "New Delhi"
+datings:
+  - method: documentary
+    range: { earliest: "1970", latest: "1980", precision: decade, circa: true }
+    grade: B
+    label: "Kalashram’s chronology of Birju Maharaj’s choreography"
+    sources: ["src.kalashram-birju-maharaj-choreographer"]
+    note: "The repertory account places the work in the 1970s."
+claims:
+  - text: "Kalashram lists Krishnayan among Birju Maharaj’s full-length dance dramas of the 1970s."
+    grade: B
+    sources: ["src.kalashram-birju-maharaj-choreographer"]
+  - text: "Margaret Walker describes how Birju Maharaj and other choreographers adapted the inherited Kathak repertoire for group performance."
+    grade: B
+    sources: ["src.walker-2014-kathak-historical-perspective"]
+relations:
+  - { kind: related-to, target: tradition.kathak }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: event.kathak-kendra-established }
+review: { status: draft, author: "codex-gpt-6" }

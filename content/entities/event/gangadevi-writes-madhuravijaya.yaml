@@ -1,0 +1,50 @@
+id: event.gangadevi-writes-madhuravijaya
+type: event
+kind: dharma
+names:
+  en: Gangadevi composes the Madhuravijaya
+summary: Gangadevi composed the Sanskrit Madhuravijaya in the later fourteenth century, celebrating
+  Kumara Kampana's southern campaigns. The poem makes the condition of temples and rites part of its
+  account of legitimate rule.
+summaries:
+  kids: Gangadevi wrote a poem about a prince's campaign. In it, temples and their worship help
+    explain what she thought a ruler should protect.
+  teen: The Madhuravijaya is a court poem about Gangadevi's husband Kampana. Ajay Rao analyses its
+    accounts of threatened worship as literary and political arguments.
+region: Vijayanagara court and Tamil country
+datings:
+  - method: textual-internal
+    range:
+      earliest: "1370"
+      latest: "1400"
+      precision: decade
+      circa: true
+    grade: C
+    label: Composition in the later fourteenth century
+    sources:
+      - src.rao-2016-conquests-of-madurai
+    note: The poem celebrates Kampana's campaigns. Its composition can be placed broadly in their
+      aftermath.
+claims:
+  - text: The Madhuravijaya describes disruption at Srirangam among the wrongs that its hero is called
+      to redress.
+    grade: B
+    sources:
+      - src.rao-2016-conquests-of-madurai
+  - text: Rao reads the work as a courtly account that connects restored ritual with Vijayanagara
+      authority.
+    grade: B
+    sources:
+      - src.rao-2016-conquests-of-madurai
+relations:
+  - kind: related-to
+    target: polity.vijayanagara-empire
+  - kind: related-to
+    target: site.srirangam-ranganathaswamy-temple
+tags:
+  - sanskrit
+  - madhuravijaya
+  - vijayanagara
+review:
+  status: draft
+  author: codex-gpt-6

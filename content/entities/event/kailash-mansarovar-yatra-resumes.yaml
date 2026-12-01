@@ -1,0 +1,24 @@
+id: event.kailash-mansarovar-yatra-resumes
+type: event
+kind: event
+names:
+  en: "India and China resume the Kailash Mansarovar Yatra via Lipulekh"
+summary: "Under an arrangement between India and China, Indian pilgrims resumed organised travel across the Lipulekh Pass to Mount Kailash and Lake Mansarovar in 1981."
+summaries:
+  kids: "In 1981, pilgrims from India could again cross a high mountain pass to visit Mount Kailash and Lake Mansarovar."
+  teen: "The bilateral arrangement restored organised pilgrimage from India through Lipulekh. Alex McKay traces the negotiations and the departure of pilgrims later in 1981."
+region: "Lipulekh Pass and western Tibet"
+datings:
+  - method: documentary
+    range: { earliest: "1981", latest: "1981", precision: year, circa: false }
+    grade: B
+    label: "Resumption of cross-border travel in 1981"
+    sources: ["src.mckay-2015-kailas-histories"]
+claims:
+  - text: "McKay records that arrangements were finalised in 1981 and that a group subsequently departed via Almora and Lipulekh."
+    grade: B
+    sources: ["src.mckay-2015-kailas-histories"]
+relations:
+  - { kind: related-to, target: event.sino-indian-war-1962 }
+tags: ["pilgrimage","kailash","mansarovar","lipulekh"]
+review: { status: draft, author: codex-gpt-6 }

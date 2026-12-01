@@ -1,0 +1,67 @@
+id: event.valabhi-jain-council-writes-agamas
+type: event
+kind: dharma
+names:
+  en: Shvetambara tradition places the writing of the Agamas at Valabhi
+  iast: Valabhī Jaināgama-saṅkalana
+  native: वलभी जैनागम-संकलन
+summary: Shvetambara tradition credits Devarddhigani Kshamashramana with committing the teachings
+  to writing at Valabhi. The surviving accounts give different dates and leave the circumstances
+  uncertain.
+summaries:
+  kids: Shvetambara Jains tell how a teacher named Devarddhigani helped put teachings into writing
+    so they could be handed down.
+  teen: Later Shvetambara commentators link the written transmission of the Agamas to Valabhi. Their
+    different ways of counting from Mahavira’s death put the gathering in different periods.
+region: Valabhi, Gujarat
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "450"
+      latest: "550"
+      precision: century
+      circa: true
+    grade: D
+    label: Shvetambara reckoning, 980 years after Mahavira
+    sources:
+      - src.wiles-2006-dating-jaina-councils
+    note: Wiles reports conversions of Vira year 980 ranging from 454 to 543 CE.
+  - method: traditional-sampradaya
+    range:
+      earliest: "460"
+      latest: "560"
+      precision: century
+      circa: true
+    grade: D
+    label: Alternative Shvetambara reckoning, Vira year 993
+    sources:
+      - src.wiles-2006-dating-jaina-councils
+    note: Some commentators offer 993 as an alternative. Other accounts associate that year with a
+      different gathering at Mathura.
+claims:
+  - text: The early Jain commentaries name teachers involved in transmitting the canon. The Ayara
+      commentary mentions Devarddhigani by name.
+    grade: B
+    sources:
+      - id: src.wiles-2006-dating-jaina-councils
+        locator: §3
+  - text: Wiles identifies Jinaprabhamuni’s Kalpasutra commentary of 1307 CE as the earliest source he
+      found that connects a calendar reckoning with Devarddhigani’s redaction.
+    grade: B
+    sources:
+      - id: src.wiles-2006-dating-jaina-councils
+        locator: §10 and conclusion
+relations:
+  - kind: located-at
+    target: site.valabhi-centre-of-learning
+  - kind: related-to
+    target: text.jain-agamas
+  - kind: related-to
+    target: person.mahavira
+tags:
+  - jainism
+  - shvetambara
+  - canon
+review:
+  status: draft
+  author: codex-gpt-6

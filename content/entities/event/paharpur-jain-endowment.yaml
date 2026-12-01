@@ -1,0 +1,48 @@
+id: event.paharpur-jain-endowment
+type: event
+kind: dharma
+names:
+  en: Nathasharman and Rami endow Jain worship at Vatagohali
+  iast: Nāthaśarman aura Rāmī kā Jain pūjā-dāna
+  native: नाथशर्मन् और रामी का जैन पूजा-दान
+  nativeLang: hi
+summary: The Paharpur copperplate records that Nathasharman and his wife Rami bought land to
+  support Jain worship and a resting place at Vatagohali. It was recovered from the later Buddhist
+  complex at Paharpur.
+summaries:
+  kids: Nathasharman and Rami bought land so a Jain community could maintain worship and provide a
+    place to rest.
+  teen: The Paharpur plate records a couple’s application for a permanent endowment. The Jain
+    establishment named in the plate predates the Buddhist buildings where the plate was found.
+region: Paharpur area, Bangladesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "479"
+      latest: "479"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 159
+    sources:
+      - id: src.dikshit-1938-excavations-at-paharpur
+        locator: Chapter VI, Minor Antiquities
+    note: Dikshit’s excavation report converts the date on the charter to 479 CE.
+claims:
+  - text: The plate provides for worship of the Arhats and a rest facility at the monastery associated
+      with the Jain teacher Guhanandin.
+    grade: A
+    sources:
+      - id: src.dikshit-1938-excavations-at-paharpur
+        locator: Chapter VI, Minor Antiquities
+relations:
+  - kind: related-to
+    target: site.somapura-mahavihara
+    note: The plate was recovered at the later monastery site.
+tags:
+  - jainism
+  - land-grant
+  - bengal
+review:
+  status: draft
+  author: codex-gpt-6

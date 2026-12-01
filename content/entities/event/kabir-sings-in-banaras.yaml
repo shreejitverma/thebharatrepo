@@ -1,0 +1,46 @@
+id: "event.kabir-sings-in-banaras"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kabir teaches through songs associated with Banaras"
+  native: "बनारस में कबीर की वाणी"
+  iast: "Banāras meṃ Kabīr kī vāṇī"
+  nativeLang: "hi"
+summary: "Kabir’s north Indian song tradition associates his teaching with Banaras. Early collections transmit poems under his name that question religious authority, outward observance and claims to status."
+summaries:
+  kids: "Kabir’s songs ask sharp questions about people who think that customs or status make them wise. People remember him teaching in Banaras."
+  teen: "Early manuscript collections preserve songs under Kabir’s name, and Anantadas situates him in the world of Banaras. The songs survive in several versions, so attribution varies across the repertoire."
+region: "Banaras, Uttar Pradesh"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1400 CE"
+      latest: "1520 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Estimated period of Kabir’s teaching"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+      - "src.hess-1983-bijak-of-kabir"
+    note: "The range allows for uncertainty in Kabir’s active years and the later transmission of his verse."
+claims:
+  - text: "Early attributed poems survive in several north Indian collections, including the Fatehpur anthology."
+    grade: "B"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+  - text: "The Bijak contains songs that challenge Hindu and Muslim ritual authorities."
+    grade: "B"
+    sources:
+      - "src.hess-1983-bijak-of-kabir"
+relations:
+  - kind: "related-to"
+    target: "person.kabir"
+tags:
+  - "bhakti"
+  - "banaras"
+  - "sant"
+  - "oral-transmission"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,36 @@
+id: event.basava-kalyana-assembly
+type: event
+kind: dharma
+names:
+  en: "Basava gathers devotees at Kalyana in Lingayat tradition"
+summary: >-
+  Lingayat tradition remembers Basava and other Shiva devotees gathering for discussions at Kalyana. The assembly, known as Anubhava Mantapa, represents a setting where people from different occupations could share their religious experiences.
+summaries:
+  kids: >-
+    A Lingayat story tells how people with many kinds of work came together at Kalyana. They talked about what devotion to Shiva meant in their lives.
+  teen: >-
+    Stories about Basava's circle picture a community of Shiva devotees debating spiritual experience. Later Kannada works used dialogue to bring together sayings linked to members of that circle.
+region: "Kalyana, now Basavakalyan, Karnataka"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1100", latest: "1200", precision: century, circa: true }
+    grade: D
+    label: "Lingayat memory of the Kalyana community"
+    sources: [src.devadevan-2016-prehistory-of-hinduism, src.ramanujan-1973-speaking-of-siva]
+    note: >-
+      The customary setting is the era of Basava and the court of Bijjala II in the twelfth century.
+claims:
+  - text: >-
+      Harihara's Ragalegalu is an early written account of the Kannada Shiva devotees. Later works, including the Shunyasampadane, arrange vachanas into literary dialogues around Allama Prabhu and his peers.
+    grade: B
+    sources: [src.benherut-2018-sivas-saints, src.devadevan-2016-prehistory-of-hinduism]
+  - text: >-
+      Devadevan describes the remembered Kalyana assembly as a model that later devotees sought to re-create.
+    grade: B
+    sources: [src.devadevan-2016-prehistory-of-hinduism]
+relations:
+  - { kind: related-to, target: person.basava }
+  - { kind: related-to, target: text.vachana-sahitya }
+  - { kind: related-to, target: person.akka-mahadevi }
+tags: [lingayat,virashaiva,vachana]
+review: { status: draft, author: codex-gpt-6 }

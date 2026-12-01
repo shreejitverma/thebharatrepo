@@ -1,0 +1,46 @@
+id: event.kumaragupta-gupta-damodarpur-sale
+type: event
+kind: dharma
+names:
+  en: Gupta officials approve a land purchase for the Agnihotra
+  iast: Dāmodarapura meṃ Agnihotra ke lie bhūmi-kraya
+  native: दामोदरपुर में अग्निहोत्र के लिए भूमि-क्रय
+  nativeLang: hi
+summary: A Damodarpur copperplate records the approval of a Brahmana applicant’s purchase of
+  fallow land for the Agnihotra fire rite. The transaction took place under Kumaragupta I.
+summaries:
+  kids: A man asked to buy land to support a regular fire offering. Officials checked the land
+    records before approving the sale.
+  teen: The Damodarpur plate describes the price and purpose of a land purchase and names the
+    officials responsible. It documents how district procedures enabled ritual endowments.
+region: Damodarpur, Dinajpur region
+datings:
+  - method: epigraphic
+    range:
+      earliest: "443"
+      latest: "444"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 124
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 22, Damodarpur Copper-plate Inscription, year 124
+    note: The year 124 copperplate records the application and its authorization under Kumaragupta I.
+claims:
+  - text: The plate names the applicant Karpatika and records his request for land to support the
+      Agnihotra.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 22, Damodarpur Copper-plate Inscription, year 124
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - land-grant
+  - agnihotra
+  - bengal
+review:
+  status: draft
+  author: codex-gpt-6

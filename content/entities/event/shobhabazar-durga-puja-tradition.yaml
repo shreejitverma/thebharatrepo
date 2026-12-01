@@ -1,0 +1,29 @@
+id: event.shobhabazar-durga-puja-tradition
+type: event
+kind: art
+names:
+  en: "Shobhabazar household tradition recalls Nabakrishna Deb’s Durga Puja"
+summary: "The Deb household associates its Durga Puja with a celebration held by Nabakrishna Deb after the Battle of Plassey in 1757. Accounts differ on the details of the celebration and the role of Robert Clive."
+summaries:
+  kids: "A Kolkata family tells of a Durga Puja held by Nabakrishna Deb after the Battle of Plassey. Historians compare different accounts of the celebration."
+  teen: "The Shobhabazar account links a prominent household’s Durga Puja with the political changes of 1757. The story illustrates how festival histories preserve memories of patronage and colonial power."
+region: "Shobhabazar, Calcutta, now Kolkata"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1701", latest: "1800", best: "1757", precision: century, circa: true }
+    grade: D
+    label: "Shobhabazar household tradition"
+    sources: ["src.mcdermott-2011-revelry-rivalry-and-longing"]
+    note: "The household chronology identifies 1757, the year of Plassey."
+claims:
+  - text: "McDermott discusses the Shobhabazar account in the context of elite Durga Puja patronage and competing accounts of eighteenth-century festivities."
+    grade: B
+    sources: ["src.mcdermott-2011-revelry-rivalry-and-longing"]
+  - text: "The household tradition links the puja to Nabakrishna Deb and the East India Company’s victory at Plassey."
+    grade: D
+    sources: ["src.mcdermott-2011-revelry-rivalry-and-longing"]
+relations:
+  - { kind: related-to, target: tradition.durga-puja-kolkata-unesco }
+  - { kind: related-to, target: event.battle-of-plassey }
+debate: "Accounts differ over the circumstances of the celebration and the participation of Company officials."
+review: { status: draft, author: "codex-gpt-6" }

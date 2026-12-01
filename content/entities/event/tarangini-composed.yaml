@@ -1,0 +1,57 @@
+id: event.tarangini-composed
+type: event
+kind: art
+names:
+  en: Narayana Tirtha composes the Krishna Lila Tarangini
+  iast: Nārāyaṇa Tīrthuḍu Kṛṣṇalīlā Taraṅgiṇini raciṃcaḍaṃ
+  native: నారాయణ తీర్థుడు కృష్ణలీలా తరంగిణిని రచించడం
+  nativeLang: te
+summary: Narayana Tirtha composes a Sanskrit work that joins Krishna’s story to song and
+  performance. Its sections, called tarangas, carry the narrative from Krishna’s birth to his
+  marriage with Rukmini.
+summaries:
+  kids: Narayana Tirtha wrote a work with songs about Krishna’s life, from his birth to his
+    wedding.
+  teen: The Krishna Lila Tarangini combines Sanskrit narrative with pieces that can be sung and
+    danced. Its songs became part of South Indian devotional and performance repertoires.
+region: Andhra and the Kaveri delta
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1670 CE
+      latest: 1745 CE
+      precision: century
+      circa: true
+    grade: C
+    label: B. Natarajan’s chronology of Narayana Tirtha
+    sources:
+      - src.natarajan-1988-krishna-leela-tarangini
+    note: Natarajan reviews competing accounts of the author’s life. The approximate composition
+      window reflects the late seventeenth to early eighteenth-century placement.
+claims:
+  - text: The Sanskrit text combines narrative passages with songs in sections called tarangas.
+    grade: B
+    sources:
+      - src.natarajan-1988-krishna-leela-tarangini
+  - text: Its opening narrative follows episodes of Krishna’s childhood from the Bhagavata
+      tradition.
+    grade: B
+    sources:
+      - src.natarajan-1988-krishna-leela-tarangini
+relations:
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: text.bhagavata-purana
+  - kind: related-to
+    target: tradition.kuchipudi
+  - kind: related-to
+    target: tradition.carnatic-music
+tags:
+  - bhakti
+  - sanskrit
+  - song
+  - dance
+review:
+  status: draft
+  author: codex-gpt-6

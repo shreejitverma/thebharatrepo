@@ -1,0 +1,50 @@
+id: "event.balarama-dasa-composes-lakshmi-purana"
+type: "event"
+kind: "dharma"
+names:
+  en: "Balarama Dasa composes the Lakshmi Purana"
+  native: "ବଳରାମ ଦାସଙ୍କ ଲକ୍ଷ୍ମୀ ପୁରାଣ ରଚନା"
+  iast: "Baḷarāma Dāsaṅka Lakṣmī Purāṇa racanā"
+  nativeLang: "or"
+summary: "Balarama Dasa’s Odia Lakshmi Purana tells of Lakshmi visiting a woman stigmatized by caste. The visit and the goddess’s subsequent dispute with Jagannath and Balabhadra make exclusion and ritual privilege central to the story."
+summaries:
+  kids: "A poem tells how Lakshmi visits a devotee named Sriya even though others look down on her. Lakshmi insists that Sriya deserves respect."
+  teen: "The Lakshmi Purana uses a dispute among deities to test the rules by which people are excluded. Its narrative gives Sriya’s devotion a central place in the worship of Lakshmi."
+region: "Odisha"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1490 CE"
+      latest: "1530 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Composition in Balarama Dasa’s literary milieu"
+    sources:
+      - "src.mohanty-2008-lakshmi-purana"
+      - "src.williams-1996-two-headed-deer"
+    note: "The range follows Balarama’s active period around the turn of the sixteenth century."
+claims:
+  - text: "In the narrative, Lakshmi visits Sriya, whose community is treated as outside the bounds of ritual respectability."
+    grade: "B"
+    sources:
+      - "src.mohanty-2008-lakshmi-purana"
+  - text: "The action turns on Lakshmi’s refusal to accept caste-based restrictions on whom she may visit."
+    grade: "B"
+    sources:
+      - "src.mohanty-2008-lakshmi-purana"
+relations:
+  - kind: "related-to"
+    target: "tradition.jagannath-cult"
+  - kind: "related-to"
+    target: "site.jagannath-temple-puri"
+  - kind: "related-to"
+    target: "event.balarama-dasa-writes-jagamohana-ramayana"
+tags:
+  - "bhakti"
+  - "odia"
+  - "lakshmi"
+  - "caste"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

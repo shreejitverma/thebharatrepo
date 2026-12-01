@@ -1,0 +1,71 @@
+id: event.narasimha-defends-prahlada
+type: event
+kind: dharma
+names:
+  en: "Narasimha kills Hiranyakashipu and protects Prahlada"
+  iast: "Narasiṃhena Prahlādarakṣaṇa"
+  native: "नरसिंहेन प्रह्लादरक्षण"
+summary: >-
+  In the Bhagavata Purana, Vishnu emerges from a pillar as the man-lion Narasimha, kills
+  Hiranyakashipu and ends the persecution of the king's son Prahlada. Prahlada then approaches
+  Narasimha and praises him.
+summaries:
+  kids: >-
+    In a Puranic story, young Prahlada keeps his faith despite his father's threats. Vishnu appears
+    as a man with a lion's head and rescues him.
+  teen: >-
+    The Bhagavata Purana brings together a contest over sovereignty and a story of devotion.
+    Narasimha evades the protections granted to the king, while Prahlada responds with trust in
+    Vishnu.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "1662771102 BCE", latest: "1356051102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Daitya genealogy of the Vishnu Purana"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "1.20-21 and 3.1" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Vishnu Purana assigns Kashyapa's progeny, including Hiranyakashipu's family, to the second
+      manvantara. This gives the broad genealogical setting of the episode in that telling.
+  - method: traditional-puranic
+    range: { earliest: "428979102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Daitya genealogy of the Bhagavata Purana"
+    sources:
+      - { id: src.gretil-bhagavata-purana-4, locator: "4.30-31" }
+      - { id: src.gretil-bhagavata-purana-6, locator: "6.6 and 6.18" }
+      - { id: src.gretil-bhagavata-purana-7, locator: "7.1 and 7.8-10" }
+      - { id: src.gretil-bhagavata-purana-8, locator: "8.13 and 8.22-23" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      In the Bhagavata genealogy, Diti is a daughter of the reborn Daksha. The text places that
+      second birth in the sixth manvantara and has Prahlada reappear in Bali's story under the
+      seventh Manu. These links give broad bounds.
+claims:
+  - text: >-
+      The Harivamsha lists Narasimha among Vishnu's manifestations. The Vishnu Purana narrates
+      Prahlada's devotion and briefly reports Hiranyakashipu's death at Narasimha's hands.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapter 31" }
+      - { id: src.taylor-2021-visnu-purana, locator: "1.16-20" }
+      - src.soifer-1991-myths-of-narasimha-and-vamana
+  - text: >-
+      In the Bhagavata Purana, Narasimha emerges from a pillar after Hiranyakashipu challenges
+      Prahlada's assertion that Vishnu is everywhere.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-7, locator: "7.8-9" }
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: text.vishnu-purana }
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: event.vamana-asks-bali }
+image:
+  commons: "File:MET 2015 441 1 F.jpg"
+  alt: "Bengali print depicting Narasimha's defeat of Hiranyakashipu"
+  credit: "Unidentified artist, The Metropolitan Museum of Art"
+  license: "CC0 1.0"
+tags: [purana, narasimha, prahlada, devotion]
+review: { status: draft, author: "codex-gpt-6" }

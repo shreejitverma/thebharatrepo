@@ -1,0 +1,24 @@
+id: event.madras-enacts-ttd-law
+type: event
+kind: event
+names:
+  en: "Madras enacts the Tirumalai-Tirupati Devasthanams Act"
+summary: "Madras Act XIX of 1933, titled the Tirumalai-Tirupati Devasthanams Act, 1932, placed management of the temple under a committee. It ended the system in which the Hathiramji mahant held independent charge."
+summaries:
+  kids: "A Madras law put a committee in charge of managing the Tirumala temple, which had been run by the head of a monastery."
+  teen: "The Act's short title gives 1932, and its statute number is XIX of 1933. The law transferred management to a committee established under the new framework."
+region: "Tirumala and Tirupati, then Madras Presidency"
+datings:
+  - method: documentary
+    range: { earliest: "1933", latest: "1933", precision: year, circa: false }
+    grade: A
+    label: "Madras Act XIX of 1933"
+    sources: ["src.andhra-high-court-1957-mahant-dossjee"]
+claims:
+  - text: "The Andhra Pradesh High Court records that Madras Act XIX of 1933 constituted a corporate committee to manage the temples."
+    grade: A
+    sources: ["src.andhra-high-court-1957-mahant-dossjee"]
+relations:
+  - { kind: related-to, target: event.tirupati-hathiramji-administration }
+tags: ["pilgrimage","tirumala","temple-administration"]
+review: { status: draft, author: codex-gpt-6 }

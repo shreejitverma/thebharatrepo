@@ -1,0 +1,27 @@
+id: event.melattur-bhagavata-mela-repertoire
+type: event
+kind: art
+names:
+  en: "Venkatarama Sastri composes dance dramas for Melattur"
+summary: "Melattur’s Bhagavata Mela repertory credits Venkatarama Sastri with Telugu dance dramas including Prahlada Charitam. Their composition is generally placed around the late eighteenth and early nineteenth centuries."
+summaries:
+  kids: "Venkatarama Sastri wrote plays in Telugu for dancers and actors. One tells how the young devotee Prahlada is protected by Narasimha."
+  teen: "Venkatarama Sastri’s Telugu plays gave the Bhagavata Mela of Melattur a repertory for dance, song and drama. Prahlada Charitam became a central work in the village’s temple festival."
+region: "Melattur, Tamil Nadu"
+datings:
+  - method: textual-internal
+    range: { earliest: "1750", latest: "1830", precision: century, circa: true }
+    grade: C
+    label: "Approximate period of the Melattur repertory"
+    sources: ["src.jones-1963-bhagavata-mela-natakam"]
+    note: "The works are attributed to Sastri, whose life dates are reported differently."
+claims:
+  - text: "Clifford R. Jones describes the performance of Prahlada Charitam at the Melattur temple festival in 1960, evidence of the repertory’s later transmission."
+    grade: A
+    sources: ["src.jones-1963-bhagavata-mela-natakam"]
+  - text: "The repertory included Telugu dramas that told religious narratives through song, spoken drama and dance."
+    grade: B
+    sources: ["src.jones-1963-bhagavata-mela-natakam"]
+relations:
+  - { kind: related-to, target: tradition.kuchipudi }
+review: { status: draft, author: "codex-gpt-6" }

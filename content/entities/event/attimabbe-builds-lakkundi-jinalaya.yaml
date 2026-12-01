@@ -1,0 +1,35 @@
+id: "event.attimabbe-builds-lakkundi-jinalaya"
+type: "event"
+kind: "dharma"
+names:
+  en: "Attimabbe endows the Brahma Jinalaya at Lakkundi"
+summary: "A record dated 1007 CE documents Attimabbe's endowment for the Brahma Jinalaya at Lakkundi. The stone Jain temple is associated with her patronage in the reign of the Kalyani Chalukya ruler Satyashraya."
+summaries:
+  kids: "Attimabbe gave land to support a Jain temple at Lakkundi. A stone record names her and helps us date the gift."
+  teen: "The dated Lakkundi record ties a Jain temple to a prominent woman donor and her family. A later copy helps preserve information where the earlier inscription was damaged."
+region: "Gadag, Karnataka"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "1007 CE"
+      latest: "1007 CE"
+      precision: "year"
+      circa: false
+    grade: "A"
+    label: "Lakkundi endowment inscription"
+    sources: ["src.hegewald-2025-jaina-architecture-karnataka"]
+    note: "The dated record documents the land endowment associated with Attimabbe's foundation."
+claims:
+  - text: "The Lakkundi record attributes a land donation to Attimabbe and associates her with the establishment of the Brahma Jinalaya."
+    grade: "A"
+    sources: ["src.hegewald-2025-jaina-architecture-karnataka"]
+  - text: "A later inscription reproduces material from the earlier record, which survives in fragmentary form."
+    grade: "B"
+    sources: ["src.hegewald-2025-jaina-architecture-karnataka"]
+relations:
+  - kind: "related-to"
+    target: "polity.chalukya-dynasty-of-kalyani"
+tags: ["jainism","endowment","women-patrons"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

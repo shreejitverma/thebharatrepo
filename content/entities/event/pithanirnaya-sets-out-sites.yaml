@@ -1,0 +1,29 @@
+id: event.pithanirnaya-sets-out-sites
+type: event
+kind: dharma
+names:
+  en: "The Pithanirnaya sets out a list of Goddess sites"
+summary: "The Pithanirnaya lists places sacred to the Goddess and pairs their local goddesses with forms of Bhairava. Dines Chandra Sircar places the compilation around the turn of the eighteenth century, an estimate based on comparison with other accounts."
+summaries:
+  kids: "Writers made a list of sacred places where people worship the Goddess. The list tells readers which form of the Goddess and which Bhairava belong to each place."
+  teen: "The Pithanirnaya links geographically dispersed Goddess shrines in one textual scheme. Sircar's dating is approximate, and other Shakta lists count and identify the sites differently."
+region: "Eastern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "1690", latest: "1720", precision: decade, circa: true }
+    grade: C
+    label: "D. C. Sircar's estimate for the compilation"
+    sources: [{ id: "src.sircar-1948-sakta-pithas", locator: "p. 24" }]
+    note: "Sircar uses the history of Kalighat's prominence and comparison with other lists."
+claims:
+  - text: "The list links the places with the story of Sati and gives a local goddess and Bhairava for each site."
+    grade: B
+    sources: ["src.sircar-1948-sakta-pithas"]
+  - text: "Sircar uses Kalighat's appearance and the history of other pitha lists to place the compilation around 1690 to 1720."
+    grade: C
+    sources: [{ id: "src.sircar-1948-sakta-pithas", locator: "p. 24" }]
+relations:
+  - { kind: related-to, target: site.kamakhya-temple }
+  - { kind: related-to, target: event.srisailam-bhramaramba-recorded }
+tags: ["pilgrimage","shakti-pitha","shakta","sacred-geography"]
+review: { status: draft, author: codex-gpt-6 }

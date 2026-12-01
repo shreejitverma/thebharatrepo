@@ -1,0 +1,45 @@
+id: event.karamdanda-linga-endowed
+type: event
+kind: dharma
+names:
+  en: Prithivishena dedicates a Shiva linga at Karamdanda
+  iast: Karamdaṇḍā meṃ Pṛthivīṣeṇa kā Śivaliṅga dāna
+  native: करमदण्डा में पृथिवीषेण का शिवलिङ्ग दान
+  nativeLang: hi
+summary: An inscription on a Shiva linga names the Gupta officer Prithivishena as its dedicator.
+  It also names Brahmanas from Ayodhya in connection with the provision for worship.
+summaries:
+  kids: A Gupta official set up a Shiva linga. The words carved on it tell us his name.
+  teen: The inscription connects a personal Shaiva dedication to Gupta administration. It identifies
+    Prithivishena through the offices he held under Kumaragupta I.
+region: Karamdanda, Ayodhya region, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "436"
+      latest: "437"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 117
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 21, Karamdanda Stone Inscription
+    note: The linga bears the year 117 of Kumaragupta I’s era reckoning.
+claims:
+  - text: The inscription names Prithivishena as the son of Shikharasvamin and identifies the linga
+      with the lord Prithivishvara.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 21, Karamdanda Stone Inscription
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - shaivism
+  - linga
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

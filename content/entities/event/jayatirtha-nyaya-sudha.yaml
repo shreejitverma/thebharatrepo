@@ -1,0 +1,31 @@
+id: event.jayatirtha-nyaya-sudha
+type: event
+kind: dharma
+names:
+  en: "Jayatirtha writes the Nyayasudha"
+summary: >-
+  Jayatirtha's Nyayasudha expands Madhva's arguments in the Anuvyakhyana. The work gave the Dvaita tradition an extensive account of its philosophical positions and their objections.
+summaries:
+  kids: >-
+    Madhva wrote a book of arguments. Jayatirtha wrote a longer guide to the ideas and the questions people asked about them.
+  teen: >-
+    The Nyayasudha is a subcommentary in the Madhva tradition. Jayatirtha develops the Anuvyakhyana's arguments through sustained engagement with rivals, including Advaita and Nyaya thinkers.
+region: "Deccan"
+datings:
+  - method: textual-internal
+    range: { earliest: "1350", latest: "1400", precision: century, circa: true }
+    grade: C
+    label: "Fourteenth-century Madhva scholastic sequence"
+    sources: [src.sarma-2003-introduction-madhva-vedanta, src.pellegrini-2014-old-is-gold]
+    note: >-
+      The position after Madhva and before the generation of later Madhva polemic provides the broad horizon.
+claims:
+  - text: >-
+      The Nyayasudha is Jayatirtha's subcommentary on Madhva's Anuvyakhyana.
+    grade: B
+    sources: [src.sarma-2003-introduction-madhva-vedanta, src.pellegrini-2014-old-is-gold]
+relations:
+  - { kind: related-to, target: person.madhvacharya }
+  - { kind: related-to, target: text.brahma-sutras }
+tags: [dvaita,logic,commentary]
+review: { status: draft, author: codex-gpt-6 }

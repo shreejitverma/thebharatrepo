@@ -1,0 +1,40 @@
+id: event.raghunath-singh-builds-shyam-rai
+type: event
+kind: dharma
+names:
+  en: Raghunath Singh establishes the Shyam Rai temple
+summary: Malla ruler Raghunath Singh commissioned the Shyam Rai temple in 1643. Five towers rise above its
+  brick walls and terracotta reliefs.
+summaries:
+  kids: King Raghunath Singh built a temple to Krishna with five towers and pictures made from fired clay.
+  teen: The Shyam Rai temple is a dated example of the pancharatna, or five-towered, form. Its terracotta
+    reliefs include scenes associated with Krishna.
+region: Bishnupur, West Bengal
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1643"
+      latest: "1643"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.asi-1998-bishnupur-temples
+      - src.isi-bishnupur-heritage-image-database
+claims:
+  - text: The Shyam Rai temple is attributed to Raghunath Singh and has a central tower and four subsidiary
+      towers.
+    grade: B
+    sources:
+      - src.asi-1998-bishnupur-temples
+      - src.isi-bishnupur-heritage-image-database
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - bishnupur
+  - malla
+  - terracotta
+review:
+  status: draft
+  author: codex-gpt-6

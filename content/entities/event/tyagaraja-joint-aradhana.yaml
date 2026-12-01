@@ -1,0 +1,57 @@
+id: event.tyagaraja-joint-aradhana
+type: event
+kind: art
+names:
+  en: The rival Tyagaraja Aradhana groups hold a joint festival
+  iast: Tiyākarāja Ārātaṉaik kuḻukkaḷ iṇaintu viḻā naṭattutal
+  native: தியாகராஜ ஆராதனைக் குழுக்கள் இணைந்து விழா நடத்துதல்
+  nativeLang: ta
+summary: Three groups that had organized separate Tyagaraja observances come together for a
+  joint Aradhana at Tiruvaiyaru in 1941. A common committee provides the framework for the
+  consolidated music festival.
+summaries:
+  kids: Three groups came together to hold one festival for Tyagaraja in 1941. Musicians
+    gathered at his memorial in Tiruvaiyaru.
+  teen: The 1941 joint festival brought the rival Tiruvaiyaru celebrations under a common
+    committee. The gathering became a model for Tyagaraja festivals elsewhere.
+region: Tiruvaiyaru, Tamil Nadu
+datings:
+  - method: documentary
+    range:
+      earliest: 1941 CE
+      latest: 1941 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Festival history and golden-jubilee reckoning
+    sources:
+      - src.hansen-1996-performing-identities
+    note: Hansen dates the united celebration to 1941 and notes that its golden jubilee was
+      observed in 1991.
+claims:
+  - text: The three groups came together under the Sri Tyagabrahma Mahotsava Sabha.
+    grade: B
+    sources:
+      - src.hansen-1996-performing-identities
+  - text: Collective singing of the Pancharatna kritis became a public feature of the Tiruvaiyaru
+      festival.
+    grade: B
+    sources:
+      - src.hansen-1996-performing-identities
+relations:
+  - kind: related-to
+    target: person.tyagaraja
+  - kind: related-to
+    target: tradition.carnatic-music
+  - kind: related-to
+    target: event.tyagaraja-memorial-observances-begin
+  - kind: related-to
+    target: event.bangalore-nagarathnamma-acquires-samadhi-land
+tags:
+  - bhakti
+  - carnatic
+  - aradhana
+  - festival
+review:
+  status: draft
+  author: codex-gpt-6

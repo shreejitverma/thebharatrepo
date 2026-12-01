@@ -1,0 +1,61 @@
+id: event.bangalore-nagarathnamma-acquires-samadhi-land
+type: event
+kind: art
+names:
+  en: Bangalore Nagarathnamma acquires land for the Tyagaraja Aradhana
+  iast: Peṅkaḷūr Nākarattiṉammāḷ Tiyākarāja Ārātaṉaikku nilam peṟutal
+  native: பெங்களூர் நாகரத்தினம்மாள் தியாகராஜ ஆராதனைக்கு நிலம் பெறுதல்
+  nativeLang: ta
+summary: Carnatic musician Bangalore Nagarathnamma acquires and donates land near Tyagaraja’s
+  memorial to accommodate the growing festival. Kathryn Hansen places this acquisition around
+  1940 and connects it with the move toward a joint celebration.
+summaries:
+  kids: Nagarathnamma gave land near Tyagaraja’s memorial so more people could gather for the
+    music festival.
+  teen: Nagarathnamma’s land donation helped the festival accommodate larger crowds. Her earlier
+    patronage had funded a temple at the memorial and made space for women’s performances.
+region: Tiruvaiyaru, Tamil Nadu
+datings:
+  - method: documentary
+    range:
+      earliest: 1938 CE
+      latest: 1941 CE
+      precision: year
+      circa: true
+    grade: B
+    label: Kathryn Hansen’s account of the festival grounds
+    sources:
+      - src.hansen-1996-performing-identities
+    note: Hansen dates the acquisition and donation to around 1940, in the lead-up to the common
+      celebration.
+claims:
+  - text: Hansen distinguishes the temple consecrated in 1925 from the acquisition and donation of
+      a larger plot around 1940.
+    grade: B
+    sources:
+      - src.hansen-1996-performing-identities
+  - text: Nagarathnamma organized a celebration that gave women performers access after the two
+      existing festival groups excluded them.
+    grade: B
+    sources:
+      - src.hansen-1996-performing-identities
+relations:
+  - kind: related-to
+    target: person.tyagaraja
+  - kind: related-to
+    target: tradition.carnatic-music
+  - kind: related-to
+    target: event.tyagaraja-memorial-observances-begin
+tags:
+  - bhakti
+  - carnatic
+  - aradhana
+  - women-musicians
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Sri Tyagaraja Swamy Idol at samadhi mandir in Tiruvaiyaru.jpg
+  alt: Image of Tyagaraja at his memorial shrine in Tiruvaiyaru
+  credit: Msvamsi
+  license: CC BY-SA 3.0

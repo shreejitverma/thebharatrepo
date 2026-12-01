@@ -1,0 +1,36 @@
+id: event.doordarshan-debuts-mahabharat
+type: event
+kind: art
+names:
+  en: Doordarshan premieres B. R. Chopra's Mahabharat
+summary: Doordarshan began broadcasting B. R. Chopra's Hindi Mahabharat in October 1988. The serial adapted the Sanskrit epic for a national television audience.
+summaries:
+  kids: A television series brought the story of the Pandavas and Kauravas to viewers across India, one episode at a time.
+  teen: The national broadcaster carried Chopra's Hindi television adaptation of the Mahabharata. The serial used dialogue, music and recurring characters to tell the epic over many episodes.
+region: India
+datings:
+  - method: documentary
+    range:
+      earliest: "1988"
+      latest: "1988"
+      precision: year
+      circa: false
+    grade: B
+    label: First broadcast in October 1988
+    sources:
+      - src.lesniak-2018-epic-television
+claims:
+  - text: Lesniak dates the original Doordarshan run from October 1988 to June 1990.
+    grade: B
+    sources:
+      - src.lesniak-2018-epic-television
+relations:
+  - kind: related-to
+    target: text.mahabharata
+tags:
+  - textual-transmission
+  - television
+  - mahabharata
+review:
+  status: draft
+  author: codex-gpt-6

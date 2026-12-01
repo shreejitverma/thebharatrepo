@@ -1,0 +1,35 @@
+id: "event.mahendra-trichy-cave-founded"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mahendravarman I commissions the upper cave at Tiruchirappalli"
+summary: "The Pallava ruler Mahendravarman I commissioned the upper cave shrine at Tiruchirappalli. Its pillars and inscriptions frame a relief of Shiva receiving the Ganga in his hair."
+summaries:
+  kids: "Workers cut a temple into the high rock at Tiruchirappalli. Inside, they carved the story of Shiva catching the river Ganga in his hair."
+  teen: "The upper cave inscription names the patron by the title Lalitankura. Its image of Gangadhara and its inscriptions connect Pallava worship with the rocky hill above the Kaveri."
+region: "Tiruchirappalli, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "600 CE"
+      latest: "630 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Reign of Mahendravarman I"
+    sources: ["src.srinivasan-1964-pallava-cave-temples"]
+    note: "The Sanskrit record identifies the royal patron by the title Lalitankura."
+claims:
+  - text: "A Sanskrit verse names the cave Lalitankura-Pallavesvara-griha and says that Lalitankura made it."
+    grade: "A"
+    sources: ["src.srinivasan-1964-pallava-cave-temples"]
+  - text: "The upper cave includes a Gangadhara panel showing Shiva receiving the Ganga."
+    grade: "B"
+    sources: ["src.srinivasan-1964-pallava-cave-temples"]
+relations:
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+tags: ["shaivism","rock-cut","gangadhara"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

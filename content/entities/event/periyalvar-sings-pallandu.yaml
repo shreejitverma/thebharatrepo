@@ -1,0 +1,56 @@
+id: event.periyalvar-sings-pallandu
+type: event
+kind: dharma
+names:
+  en: Periyalvar composes the Tiruppallandu benediction
+  iast: Periyāḻvār Tiruppallāṇṭu pāṭutal
+  native: பெரியாழ்வார் திருப்பல்லாண்டு பாடுதல்
+  nativeLang: ta
+summary: Periyalvar composes the Tiruppallandu, a Tamil blessing addressed to Vishnu. The
+  hymn, usually placed in the early medieval period, opens the received arrangement of the Sri
+  Vaishnava collection.
+summaries:
+  kids: Periyalvar wrote a blessing for Vishnu. It is sung at the start of a collection of Tamil
+    hymns.
+  teen: In the Tiruppallandu the devotee asks that Vishnu and his emblems be blessed for many
+    years. The song’s position at the head of the collection gives that blessing a liturgical
+    role.
+region: Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 801 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Friedhelm Hardy’s relative chronology
+    sources:
+      - src.hardy-1983-viraha-bhakti
+      - src.ate-2019-tirumankai-shorter-works
+    note: Hardy groups Periyalvar with Andal on the basis of the elaboration of the Krishna
+      narratives and their place within the Alvar corpus.
+claims:
+  - text: The Tiruppallandu opens the received arrangement of the Four Thousand Tamil hymns.
+    grade: B
+    sources:
+      - src.narayanan-1994-vernacular-veda
+  - text: The hymn offers a blessing to Vishnu and includes his discus and conch in the
+      benediction.
+    grade: B
+    sources:
+      - src.narayanan-1994-vernacular-veda
+      - src.hardy-1983-viraha-bhakti
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: person.andal
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - benediction
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,44 @@
+id: event.narendradeva-endows-jagannath-tank
+type: event
+kind: dharma
+names:
+  en: Puri traditions recount the excavation of Narendra Tank
+summary: A Puri tradition credits Narendra Deva, described as a brother of the Gajapati king Kapilendra,
+  with excavating Narendra Tank. The site hosts part of Jagannath's annual Chandan Yatra.
+summaries:
+  kids: A story from Puri credits a king's brother with building a large tank. The tank is used for the
+    Chandan Yatra festival.
+  teen: The Gajapati-era account is a tradition about the tank's origin. The tank's continuing use for
+    Chandan Yatra links its waters, island shrine and bridge to temple worship.
+region: Puri, Odisha
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 1401 CE
+      latest: 1500 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Gajapati-era account of Narendra Deva
+    sources:
+      - src.tourism-narendra-pokhari
+    note: This version of the founding tradition places the excavation in Kapilendra Deva's time.
+claims:
+  - text: The Ministry of Tourism recounts the version crediting Narendra Deva and records the tank's use
+      during Chandan Yatra.
+    grade: B
+    sources:
+      - src.tourism-narendra-pokhari
+relations:
+  - kind: related-to
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: tradition.jagannath-cult
+  - kind: related-to
+    target: polity.gajapati-dynasty
+tags:
+  - puri
+  - ritual-tank
+review:
+  status: draft
+  author: codex-gpt-6

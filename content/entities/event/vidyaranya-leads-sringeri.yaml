@@ -1,0 +1,50 @@
+id: event.vidyaranya-leads-sringeri
+type: event
+kind: dharma
+names:
+  en: "Vidyaranya assumes leadership at Sringeri"
+summary: >-
+  Vidyaranya assumed leadership at Sringeri in the late fourteenth century, when the monastery had close ties with the Vijayanagara court. His accession date is disputed.
+summaries:
+  kids: >-
+    Vidyaranya led a monastery at Sringeri. Old records tell us that the rulers of Vijayanagara supported him and his community.
+  teen: >-
+    Sringeri's succession chronology places Vidyaranya's accession in 1380. Historians read an earlier grant from Kudupu as evidence that he was already in charge in 1375.
+region: "Sringeri, Karnataka"
+datings:
+  - method: epigraphic
+    range: { earliest: "1356", latest: "1375", precision: decade, circa: true }
+    grade: C
+    label: "Hermann Kulke and Matthew Clark's inscription-based chronology"
+    sources: [src.kulke-1993-kings-and-cults, src.clark-2006-dasanami-samnyasis]
+    note: >-
+      Kulke brackets the accession between grants naming Vidyatirtha in 1356 and Vidyaranya in 1375.
+      Clark places the beginning of Vidyaranya's term near the later end of the range.
+  - method: traditional-sampradaya
+    range: { earliest: "1380", latest: "1380", precision: year, circa: false }
+    grade: D
+    label: Sringeri succession chronology
+    sources: [src.shastry-1998-history-of-sringeri]
+    note: The traditional succession list places his accession in 1380.
+claims:
+  - text: >-
+      The 1375 Kudupu inscription records a grant of revenue from two villages to Vidyaranya.
+    grade: A
+    sources:
+      - { id: src.kulke-1993-kings-and-cults, locator: "Maharajas, Mahants and Historians" }
+  - text: >-
+      A 1384 grant by Harihara II names disciples of Vidyaranya.
+    grade: A
+    sources: [src.stoker-2016-polemics-and-patronage]
+  - text: >-
+      Harihara II made a grant for a Brahmin settlement named Vidyaranyapura in 1386.
+    grade: A
+    sources: [src.clark-2006-dasanami-samnyasis, src.madaio-2021-narrative-shape-orthopraxy]
+relations:
+  - { kind: related-to, target: polity.vijayanagara-empire }
+  - { kind: related-to, target: person.bukka-i }
+  - { kind: related-to, target: event.shringeri-receives-harihara-grant }
+debate: >-
+  Kulke and Clark read the Kudupu grant as evidence that Vidyaranya was already leading the matha by 1375. The monastic succession dates his accession to 1380.
+tags: [advaita,sringeri,vijayanagara]
+review: { status: draft, author: codex-gpt-6 }

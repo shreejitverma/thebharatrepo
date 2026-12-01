@@ -1,0 +1,22 @@
+id: event.vaishno-devi-train-to-katra
+type: event
+kind: event
+names:
+  en: "Passenger rail service reaches Katra"
+summary: "The Udhampur-Katra railway link opened in July 2014. The section brought passenger rail service to the base town for the Vaishno Devi pilgrimage."
+summaries:
+  kids: "A new railway line reached Katra, where many pilgrims start their journey up to Vaishno Devi."
+  teen: "The 2014 opening connected Katra to Udhampur by rail. Katra became a railhead for pilgrims headed to the shrine."
+region: "Katra, Jammu and Kashmir"
+datings:
+  - method: documentary
+    range: { earliest: "2014", latest: "2014", precision: year, circa: false }
+    grade: A
+    label: "July 2014 commissioning"
+    sources: [{ id: "src.pib-2025-new-india-samachar-february", locator: "p. 28" }]
+claims:
+  - text: "New India Samachar dates commissioning of the Udhampur-Katra section to July 2014 and identifies it as part of the Udhampur-Srinagar-Baramulla rail link."
+    grade: A
+    sources: [{ id: "src.pib-2025-new-india-samachar-february", locator: "p. 28" }]
+tags: ["pilgrimage","katra","vaishno-devi","railway"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,22 @@
+id: event.muktinath-jwala-mai-complex
+type: event
+kind: dharma
+names:
+  en: "Queen Subarna Prabha sponsors the central Muktinath shrine"
+summary: "The central pagoda shrine at Muktinath was built around 1814-15 under the patronage of Queen Subarna Prabha, according to anthropologist Holly Walters. The shrine is associated with Vishnu and Chenrezig at a site shared by Hindu and Buddhist pilgrims."
+summaries:
+  kids: "A queen sponsored a mountain temple at Muktinath where both Hindu and Buddhist pilgrims worship."
+  teen: "Walters dates the principal Vishnu-Chenrezig shrine to 1814-15. This building is one part of a larger pilgrimage complex with several shrines."
+region: "Mustang, Nepal"
+datings:
+  - method: documentary
+    range: { earliest: "1814", latest: "1815", precision: year, circa: true }
+    grade: B
+    label: "Construction dates reported by Holly Walters"
+    sources: [{ id: "src.walters-2020-shaligram-pilgrimage", locator: "Chapter 4" }]
+claims:
+  - text: "Walters identifies the main pagoda as the Vishnu-Chenrezig temple and credits Queen Subarna Prabha with its construction in 1814-15."
+    grade: B
+    sources: [{ id: "src.walters-2020-shaligram-pilgrimage", locator: "Chapter 4" }]
+tags: ["pilgrimage","muktinath","nepal","shaligram","buddhist-pilgrimage"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,44 @@
+id: event.goa-temple-repairs-decree
+type: event
+kind: event
+names:
+  en: Goa's viceroy prohibits temple construction and repair
+summary: A viceregal decree of 20 December 1566 prohibited the construction of new Hindu temples and the
+  repair of existing ones in Portuguese Goa. The decree restricted the ability of worshippers to maintain
+  their shrines.
+summaries:
+  kids: An official order stopped people from building new Hindu temples or repairing old ones in Portuguese Goa.
+  teen: The 1566 decree distinguished two prohibited activities, building new Hindu temples and repairing
+    those already in use. Its wording is documented in the Goa archives.
+region: Goa
+datings:
+  - method: documentary
+    range:
+      earliest: "1566"
+      latest: "1566"
+      precision: day
+      circa: false
+    grade: A
+    sources:
+      - id: src.axelrod-fuerch-1996-flight-of-deities
+        locator: note 72
+    label: 20 December 1566
+claims:
+  - text: The decree survives in the Goa archive's Monções series, where Axelrod and Fuerch identify it by date
+      and folio.
+    grade: A
+    sources:
+      - id: src.axelrod-fuerch-1996-flight-of-deities
+        locator: note 72
+relations:
+  - kind: related-to
+    target: event.salcete-deities-moved-inland
+  - kind: related-to
+    target: event.portuguese-conquest-of-goa
+tags:
+  - goa
+  - portuguese-rule
+  - temple-law
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,26 @@
+id: event.karanth-opens-yakshagana-training
+type: event
+kind: art
+names:
+  en: "Kota Shivarama Karanth helps open the Yakshagana Kendra in Udupi"
+summary: "Kota Shivarama Karanth and K. S. Haridasa Bhat helped establish a training centre for Yakshagana at Udupi. The centre dates the start of formal instruction under a government scheme to 1971."
+summaries:
+  kids: "Shivarama Karanth helped start a school where young people could learn the dance, music and acting used in Yakshagana."
+  teen: "The Udupi Yakshagana Kendra gave students systematic training in the northern Badagutittu style. Karanth and his collaborators designed the programme with professional troupe work in mind."
+region: "Udupi, Karnataka"
+datings:
+  - method: documentary
+    range: { earliest: "1971", latest: "1971", precision: year, circa: false }
+    grade: B
+    label: "Start of instruction under the Guru Scheme"
+    sources: ["src.yakshagana-kendra-udupi-history"]
+claims:
+  - text: "The Kendra reports that its Guru Scheme programme began in 1971 to train students for professional Yakshagana troupes."
+    grade: B
+    sources: ["src.yakshagana-kendra-udupi-history"]
+  - text: "Karanth worked with K. S. Haridasa Bhat, and the institution taught the northern Badagutittu style."
+    grade: B
+    sources: ["src.yakshagana-kendra-udupi-history"]
+relations:
+  - { kind: related-to, target: tradition.yakshagana }
+review: { status: draft, author: "codex-gpt-6" }

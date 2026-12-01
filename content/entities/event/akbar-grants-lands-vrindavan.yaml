@@ -1,0 +1,47 @@
+id: event.akbar-grants-lands-vrindavan
+type: event
+kind: event
+names:
+  en: Akbar confirms land and management rights for Vaishnava worship in Braj
+summary: An imperial order of 1568 protected holdings associated with the worship of Govindadeva and
+  entrusted their management to Jiva Goswami. It is among the Persian documents preserved by the
+  Vrindavan Goswamis.
+summaries:
+  kids: Akbar confirmed that a group caring for a Krishna shrine could keep using land that supported
+    its worship.
+  teen: An imperial order dated 1568 is one of the documents that Irfan Habib uses to trace the
+    property of the Chaitanya community. Other records document separate transactions and
+    confirmations.
+region: Braj, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1568"
+      latest: "1568"
+      precision: year
+      circa: false
+    grade: A
+    label: Akbar's farman preserved in the Vrindavan archive
+    sources:
+      - src.habib-2019-vrindavan-archives
+claims:
+  - text: The 1568 farman transferred management of holdings associated with Govindadeva worship to Jiva
+      Goswami.
+    grade: A
+    sources:
+      - id: src.habib-2019-vrindavan-archives
+        locator: farman no. 20 in the Vrindavan collection
+relations:
+  - kind: issued-by
+    target: person.akbar
+  - kind: related-to
+    target: person.chaitanya-mahaprabhu
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - vrindavan
+  - braj
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

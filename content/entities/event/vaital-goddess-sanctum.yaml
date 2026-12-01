@@ -1,0 +1,30 @@
+id: "event.vaital-goddess-sanctum"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders establish the Goddess shrine at Vaital Deul"
+summary: "Vaital Deul was built at Bhubaneswar with an elongated, barrel-shaped roof above its sanctum. A carved Chamunda in the sanctum identifies the temple with early Goddess worship."
+summaries:
+  kids: "This temple has a long, rounded roof above its shrine. Inside is an image of Chamunda, a form of the Goddess."
+  teen: "The elongated roof at Vaital Deul exemplifies the regional khakhara form. Art historians use the building and the Chamunda image to study early Shakta worship at Bhubaneswar."
+region: "Bhubaneswar, Odisha"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "750 CE"
+      latest: "850 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late eighth or early ninth century"
+    sources: ["src.dehejia-1979-early-stone-temples-orissa","src.donaldson-1985-hindu-temple-art-orissa"]
+    note: "The estimate comes from comparisons of architectural forms and the sculptural programme."
+claims:
+  - text: "The temple's elongated superstructure is of the khakhara form and the sanctum houses a Chamunda image."
+    grade: "B"
+    sources: ["src.donaldson-1985-hindu-temple-art-orissa"]
+relations: []
+tags: ["shaktism","chamunda","kalinga"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

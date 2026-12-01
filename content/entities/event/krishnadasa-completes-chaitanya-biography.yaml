@@ -1,0 +1,48 @@
+id: "event.krishnadasa-completes-chaitanya-biography"
+type: "event"
+kind: "dharma"
+names:
+  en: "Krishnadasa Kaviraja completes the Chaitanya Charitamrita"
+  native: "কৃষ্ণদাস কবিরাজ চৈতন্যচরিতামৃত সম্পূর্ণ করেন"
+  iast: "Kṛṣṇadāsa Kabirāja Caitanyacaritāmṛta sampūrṇa karena"
+  nativeLang: "bn"
+summary: "Krishnadasa Kaviraja completed the Bengali Chaitanya Charitamrita in the early seventeenth century. The work combines sacred biography with an account of Gaudiya Vaishnava theology and practice."
+summaries:
+  kids: "Krishnadasa wrote about Chaitanya and explained how his followers understood what he did and taught."
+  teen: "The Chaitanya Charitamrita brings together the story of Chaitanya, devotional practice and theological arguments. Its completion is generally placed in the opening decades of the seventeenth century."
+region: "Vrindavan and Bengal"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1600 CE"
+      latest: "1615 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Early seventeenth-century completion in Stewart’s chronology"
+    sources:
+      - "src.stewart-2010-final-word-caitanya-caritamrta"
+      - "src.stewart-chaitanya-literature"
+    note: "The interval reflects Stewart’s proposed early seventeenth-century dates across his studies of the work."
+claims:
+  - text: "The work builds a common account of Chaitanya for Gaudiya Vaishnava communities with different sacred biographies and teachings."
+    grade: "B"
+    sources:
+      - "src.stewart-2010-final-word-caitanya-caritamrta"
+  - text: "Krishnadasa interprets Chaitanya as embodying both Radha and Krishna."
+    grade: "B"
+    sources:
+      - "src.stewart-2010-final-word-caitanya-caritamrta"
+relations:
+  - kind: "related-to"
+    target: "person.chaitanya-mahaprabhu"
+  - kind: "related-to"
+    target: "event.vrindavanadas-writes-chaitanya-bhagavata"
+tags:
+  - "bhakti"
+  - "bengali"
+  - "gaudiya-vaishnavism"
+  - "hagiography"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

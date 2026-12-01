@@ -1,0 +1,86 @@
+id: event.tiruppan-sings-ranganatha
+type: event
+kind: dharma
+names:
+  en: Tiruppan Alvar composes a hymn on seeing Ranganatha
+  iast: Tiruppāṇāḻvār Amalaṉ Ātipirāṉ pāṭutal
+  native: திருப்பாணாழ்வார் அமலனாதிபிரான் பாடுதல்
+  nativeLang: ta
+summary: Tiruppan Alvar’s Amalan Adipiran follows the devotee’s gaze over the body of
+  Ranganatha. The ten verses entered the Sri Vaishnava canon. Their early medieval placement
+  remains debated.
+summaries:
+  kids: Tiruppan wrote ten verses about seeing Vishnu at Srirangam. The hymn begins at the
+    deity’s feet.
+  teen: The Amalan Adipiran moves from Ranganatha’s feet to his face. Its sustained attention to
+    seeing the deity became a subject for Sri Vaishnava commentary.
+region: Srirangam, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 901 CE
+      latest: 1000 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Tenth-century reading of Hardy’s sequence by Lynn Ate
+    sources:
+      - src.hardy-1983-viraha-bhakti
+      - src.ate-2019-tirumankai-shorter-works
+    note: Hardy places Tiruppan among the later Alvars on literary grounds, including the
+      prominence of Srirangam.
+  - method: textual-internal
+    range:
+      earliest: 801 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Suganya Anandakichenin’s ninth-century placement
+    sources:
+      - id: src.anandakichenin-2024-blemishless-lord
+        locator: Introduction
+    note: Anandakichenin uses the hymn’s language, style and subject in relation to the chronology
+      of the Alvar corpus.
+  - method: textual-internal
+    range:
+      earliest: 601 CE
+      latest: 800 CE
+      precision: century
+      circa: true
+    grade: C
+    label: R. K. K. Rajarajan’s middle group of the Alvars
+    sources:
+      - id: src.rajarajan-2013-vaishnava-divyadesas
+        locator: pp. 49-50
+    note: Rajarajan places Tiruppan among the seventh- and eighth-century poets in a chronology of
+      the shrines named in their hymns.
+claims:
+  - text: The ten-verse Amalan Adipiran describes the form of Ranganatha beginning with his feet.
+    grade: B
+    sources:
+      - src.narayanan-1994-vernacular-veda
+      - src.hopkins-2002-singing-body-of-god
+      - id: src.anandakichenin-2024-blemishless-lord
+        locator: Introduction
+  - text: Medieval commentaries on the ten verses include a reading by Vedanta Desika.
+    grade: B
+    sources:
+      - src.anandakichenin-2024-blemishless-lord
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: site.srirangam-ranganathaswamy-temple
+  - kind: related-to
+    target: event.desika-margazi-poems
+debate: Rajarajan places Tiruppan in the seventh or eighth century. Anandakichenin favours the
+  ninth century, while Ate’s reading of Hardy’s chronology places him in the tenth.
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - darshan
+review:
+  status: draft
+  author: codex-gpt-6

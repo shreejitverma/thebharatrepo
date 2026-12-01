@@ -1,0 +1,24 @@
+id: event.srisailam-bhramaramba-recorded
+type: event
+kind: dharma
+names:
+  en: "A Srisailam inscription records gifts to Mallikarjuna and Bhramaramba"
+summary: "An inscription in the Mallikarjuna temple records gifts by Malapa Nayaka to Mallikarjuna and the goddess Bhramaramba. The Archaeological Survey of India's edition converts its date to 14 January 1531."
+summaries:
+  kids: "A stone pillar at Srisailam records gifts to both Shiva and the goddess Bhramaramba."
+  teen: "The pillar inscription, issued during Achyuta's reign, documents patronage of both deities at Srisailam. It specifies different ritual gifts for each."
+region: "Srisailam, Andhra Pradesh"
+datings:
+  - method: epigraphic
+    range: { earliest: "1531", latest: "1531", precision: day, circa: false }
+    grade: A
+    label: "14 January 1531 in the corpus's calendar conversion"
+    sources: [{ id: "src.asi-south-indian-inscriptions-16", locator: "No. 94" }]
+claims:
+  - text: "The inscription registers fly-whisks for Mallikarjuna and ornamented cloth and eyes for Bhramaramba."
+    grade: A
+    sources: [{ id: "src.asi-south-indian-inscriptions-16", locator: "No. 94" }]
+relations:
+  - { kind: related-to, target: polity.vijayanagara-empire }
+tags: ["pilgrimage","srisailam","bhramaramba","inscription"]
+review: { status: draft, author: codex-gpt-6 }

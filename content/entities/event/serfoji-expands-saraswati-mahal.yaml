@@ -1,0 +1,42 @@
+id: event.serfoji-expands-saraswati-mahal
+type: event
+kind: science
+names:
+  en: Serfoji II expands the Sarasvati Mahal Library
+summary: Serfoji II enlarged the Thanjavur court library and built a collection of books on European
+  science. The library formed part of a wider court programme of collecting and studying natural
+  knowledge.
+summaries:
+  kids: Serfoji collected books at his court in Thanjavur. Some described scientific ideas he could read
+    about and explore there.
+  teen: Serfoji's library was part of a collection that also held scientific objects. Indira Viswanathan
+    Peterson traces the role of his education in shaping what he acquired.
+region: Thanjavur, Tamil Nadu
+datings:
+  - method: documentary
+    range:
+      earliest: 1798 CE
+      latest: 1832 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Acquisitions during Serfoji II's reign
+    sources:
+      - src.peterson-1999-cabinet-serfoji
+    note: Peterson places Serfoji's collecting programme within his reign.
+claims:
+  - text: Peterson studies Serfoji's library and scientific collection together, and connects them with his
+      pursuit of European science.
+    grade: B
+    sources:
+      - src.peterson-1999-cabinet-serfoji
+relations:
+  - kind: related-to
+    target: polity.thanjavur-nayak-kingdom
+tags:
+  - manuscripts
+  - libraries
+  - thanjavur
+review:
+  status: draft
+  author: codex-gpt-6

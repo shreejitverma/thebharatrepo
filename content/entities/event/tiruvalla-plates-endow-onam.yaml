@@ -1,0 +1,24 @@
+id: event.tiruvalla-plates-endow-onam
+type: event
+kind: dharma
+names:
+  en: "A donor endows Onam observances at Tiruvalla"
+summary: "A copper-plate record from Tiruvalla, cited in the Census of India’s Onam monograph, attributes a land endowment for Avani Onam to Chennan Kesavan. Its reported Malayalam Era date places it in the eleventh or early twelfth century."
+summaries:
+  kids: "Chennan Kesavan gave land to help pay for Onam at the Tiruvalla temple. The gift was recorded on a copper plate."
+  teen: "A Tiruvalla copper plate links land revenue with the costs of Avani Onam. The Census monograph places the endowment in the third century of the Malayalam Era."
+region: "Tiruvalla, Kerala"
+datings:
+  - method: epigraphic
+    range: { earliest: "1025", latest: "1125", precision: century, circa: true }
+    grade: C
+    label: "Third century of the Malayalam Era"
+    sources: [{ id: "src.census-1961-onam-festival", locator: "p. 7" }]
+    note: "The range converts the century assigned to the endowment in the Census monograph."
+claims:
+  - text: "The Census of India’s Onam monograph reports that Chennan Kesavan assigned the yield from land at Tiruvalla to cover the expenses of Avani Onam."
+    grade: B
+    sources: [{ id: "src.census-1961-onam-festival", locator: "p. 7" }]
+relations:
+  - { kind: related-to, target: polity.chera-dynasty }
+review: { status: draft, author: "codex-gpt-6" }

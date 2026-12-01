@@ -1,0 +1,48 @@
+id: event.tigawa-kankali-sanctum-built
+type: event
+kind: dharma
+names:
+  en: Builders raise the stone shrine at Tigawa
+  iast: Tigavā kā pāṣāṇa mandira
+  native: तिगवा का पाषाण मन्दिर
+  nativeLang: hi
+summary: Masons built the shrine now called the Kankali Devi temple with a square, flat-roofed
+  sanctuary and a pillared porch. Its Gupta-period date comes from comparison with other early
+  structural temples.
+summaries:
+  kids: The builders at Tigawa made a square stone shrine with a small porch held up by columns.
+  teen: The Tigawa shrine illustrates an early stone temple plan. Its flat slabs and porch show how
+    a small sanctuary could be built to last.
+region: Tigawa, Madhya Pradesh
+datings:
+  - method: art-historical
+    range:
+      earliest: "400"
+      latest: "500"
+      precision: century
+      circa: true
+    grade: C
+    label: Gupta temple comparisons
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: Architecture, Sculpture and Painting
+      - src.williams-1982-art-of-gupta-india
+    note: Mirashi suggests the middle of the fifth century from comparison with Sanchi and Eran. The
+      bounds allow for variation in architectural dating.
+claims:
+  - text: The surviving building has a square sanctuary with a flat stone roof and a pillared porch.
+    grade: A
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: Architecture, Sculpture and Painting
+relations:
+  - kind: related-to
+    target: site.sanchi-stupa
+    note: Temple 17 at Sanchi provides an architectural comparison.
+tags:
+  - gupta
+  - temple
+  - architecture
+review:
+  status: draft
+  author: codex-gpt-6

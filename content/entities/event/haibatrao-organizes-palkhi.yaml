@@ -1,0 +1,52 @@
+id: "event.haibatrao-organizes-palkhi"
+type: "event"
+kind: "dharma"
+names:
+  en: "Haibatrao Baba reorganizes Dnyaneshwar’s palkhi procession"
+  native: "हैबतरावबाबांनी ज्ञानेश्वरांच्या पालखीची केलेली पुनर्रचना"
+  iast: "Haibatarāvabābānnī Jñāneśvarāñcyā pālakhīcī kelelī punarracanā"
+  nativeLang: "mr"
+summary: "Around 1832, Haibatrao Baba Arphalkar organized a separate procession carrying Dnyaneshwar’s symbolic sandals from Alandi to Pandharpur. The procession gave pilgrim groups a lasting order and route."
+summaries:
+  kids: "Haibatrao Baba helped organize the walk from Alandi to Pandharpur. Pilgrims carried a palanquin for Dnyaneshwar and walked in groups."
+  teen: "The Alandi palkhi became a distinct procession in the early nineteenth century under Haibatrao Baba. Organizing its pilgrims and equipment helped give the annual march a durable structure."
+region: "Alandi to Pandharpur, Maharashtra"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1830 CE"
+      latest: "1835 CE"
+      best: "1832 CE"
+      precision: "year"
+      circa: true
+    grade: "C"
+    label: "Separate Alandi procession around 1832"
+    sources:
+      - "src.daukes-2014-female-voices"
+      - "src.mokashi-1987-palkhi"
+    note: "Daukes places the initiative in 1832. The surrounding years allow for the gradual transition to separate processions."
+claims:
+  - text: "Haibatrao Baba provided procession equipment and helped formalize the order of its groups of pilgrims."
+    grade: "B"
+    sources:
+      - "src.daukes-2014-female-voices"
+      - id: "src.mokashi-1987-palkhi"
+        locator: "p. 18"
+relations:
+  - kind: "related-to"
+    target: "person.jnaneshwar"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "pilgrimage"
+  - "palkhi"
+  - "alandi"
+review:
+  status: "draft"
+  author: "codex-gpt-6"
+image:
+  commons: "File:Alandi Palki 08.jpg"
+  alt: "Dnyaneshwar’s palanquin carried in a bullock cart during the later Alandi procession"
+  credit: "van j"
+  license: "CC BY 2.0"

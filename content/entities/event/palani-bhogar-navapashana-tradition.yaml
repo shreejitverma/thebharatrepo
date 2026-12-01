@@ -1,0 +1,39 @@
+id: event.palani-bhogar-navapashana-tradition
+type: event
+kind: dharma
+names:
+  en: Bhogar consecrates the Palani Murugan image (tradition)
+  iast: paḻaṉiyil pōkar murukaṉ cilaiyai niṟuviya marapu
+  native: பழனியில் போகர் முருகன் சிலையை நிறுவிய மரபு
+  nativeLang: ta
+summary: >-
+  Palani tradition attributes the making and consecration of the Dhandayudapani image, a form of Murugan, to the Tamil Siddha Bhogar.
+  The Pulipani lineage places the consecration in Dvapara Yuga.
+summaries:
+  kids: >-
+    A story told at Palani says that a holy man named Bhogar made a sacred image of Murugan
+    and set it up for worship on the hill.
+  teen: >-
+    The Palani tradition says Bhogar made the Murugan image from a mixture known as navapashana.
+    Layne Little traces the circulation of stories about the image's healing powers from the early twentieth century.
+region: Palani, Tamil Nadu
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: false }
+    grade: D
+    label: "Dvapara Yuga in the Pulipani lineage account"
+    note: "The endpoints mark the traditional span of Dvapara Yuga. The lineage account places the consecration within that age."
+    sources:
+      - { id: src.madras-high-court-2024-palani-lineage, locator: "Paragraph 43, exhibit A4" }
+      - src.burgess-1860-surya-siddhanta
+claims:
+  - text: "Little traces stories about the healing powers attributed to Bhogar's image to the early twentieth century."
+    grade: B
+    sources: [src.little-2022-nine-poisons]
+  - text: "A Pulipani Ashram book published in 1965, quoted in a Madras High Court judgment, places Bhogar's consecration of Dhandayudapani in Dvapara Yuga."
+    grade: A
+    sources: [{ id: src.madras-high-court-2024-palani-lineage, locator: "Paragraph 43, exhibit A4, p. 33" }]
+relations:
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+tags: [pilgrimage, palani, murugan, tamil-siddha]
+review: { status: draft, author: codex-gpt-6 }

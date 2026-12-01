@@ -1,0 +1,42 @@
+id: event.india-office-sanskrit-catalogue-appears
+type: event
+kind: science
+names:
+  en: Julius Eggeling publishes the first part of the India Office Sanskrit manuscript catalogue
+summary: Julius Eggeling published the first part of the India Office Library's Sanskrit manuscript catalogue in 1887. The opening part describes Vedic manuscripts in the collection.
+summaries:
+  kids: A catalogue helped readers find out which handwritten Vedic works were held in the India Office Library in London.
+  teen: Eggeling's opening fascicle identifies and describes Vedic manuscripts. The published descriptions offered readers a way to identify copies before consulting the manuscripts themselves.
+region: London
+datings:
+  - method: documentary
+    range:
+      earliest: "1887"
+      latest: "1887"
+      precision: year
+      circa: false
+    grade: A
+    label: Part I imprint
+    sources:
+      - src.eggeling-1887-india-office-sanskrit-catalogue
+claims:
+  - text: Part I is titled Vedic Manuscripts and was printed by order of the Secretary of State for India in Council.
+    grade: A
+    sources:
+      - src.eggeling-1887-india-office-sanskrit-catalogue
+relations:
+  - kind: related-to
+    target: text.rigveda
+  - kind: related-to
+    target: text.atharvaveda
+  - kind: related-to
+    target: text.yajurveda
+  - kind: related-to
+    target: text.samaveda
+tags:
+  - textual-transmission
+  - catalogues
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

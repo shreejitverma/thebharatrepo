@@ -1,0 +1,35 @@
+id: event.jamison-brereton-rigveda-published
+type: event
+kind: science
+names:
+  en: Stephanie Jamison and Joel Brereton publish their English Rigveda translation
+summary: Oxford University Press published Stephanie W. Jamison and Joel P. Brereton's complete English translation of the Rigveda in 2014. The editors introduce individual hymns and explain aspects of their language, imagery and ritual context.
+summaries:
+  kids: Two scholars translated the whole Rigveda into English and explained the setting and language of many of its hymns.
+  teen: The three-volume translation uses research on Vedic Sanskrit and ritual to help readers interpret hymns whose wording and imagery can be difficult.
+datings:
+  - method: documentary
+    range:
+      earliest: "2014"
+      latest: "2014"
+      precision: year
+      circa: false
+    grade: A
+    label: Oxford University Press edition
+    sources:
+      - src.jamison-brereton-2014-rigveda
+claims:
+  - text: The edition provides English translations of all ten books and introductions to individual hymns.
+    grade: A
+    sources:
+      - src.jamison-brereton-2014-rigveda
+relations:
+  - kind: related-to
+    target: text.rigveda
+tags:
+  - textual-transmission
+  - vedas
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

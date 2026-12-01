@@ -1,0 +1,25 @@
+id: event.sakthan-organizes-thrissur-pooram
+type: event
+kind: art
+names:
+  en: "Sakthan Thampuran organises the Thrissur Pooram"
+summary: "The district census handbook credits Sakthan Thampuran, ruler of Cochin, with starting the Thrissur Pooram around 1798. The festival brings processions from surrounding temples to the Vadakkumnathan temple precinct."
+summaries:
+  kids: "The ruler known as Sakthan Thampuran brought several temples together for a festival in Thrissur. Their processions meet near the Vadakkumnathan temple."
+  teen: "Kerala’s district census history dates Sakthan Thampuran’s festival to the end of the eighteenth century. It assembled temple processions around a shared ceremonial centre in Thrissur."
+region: "Thrissur, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1790", latest: "1805", best: "1798", precision: decade, circa: true }
+    grade: C
+    label: "Cochin ruler’s reign and district census chronology"
+    sources: ["src.census-2011-thrissur-handbook"]
+    note: "The district handbook gives 1798. The wider range reflects the ruler’s reign and the retrospective evidence."
+claims:
+  - text: "The Thrissur District Census Handbook attributes the start of the festival to Sakthan Thampuran, also known as Raja Rama Varma of Cochin."
+    grade: C
+    sources: ["src.census-2011-thrissur-handbook"]
+  - text: "The district handbook describes the festival at Vadakkumnathan and the participation of temples including Paramekkavu and Thiruvambady."
+    grade: A
+    sources: ["src.census-2011-thrissur-handbook"]
+review: { status: draft, author: "codex-gpt-6" }

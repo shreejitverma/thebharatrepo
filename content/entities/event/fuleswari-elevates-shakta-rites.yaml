@@ -1,0 +1,40 @@
+id: event.fuleswari-elevates-shakta-rites
+type: event
+kind: dharma
+names:
+  en: Queen Phuleswari commissions the temple group at Gaurisagar
+summary: Queen Phuleswari, consort of the Ahom king Siva Singha, sponsored the Gaurisagar temple group.
+  Its principal shrine honours Durga as Mahishasuramardini.
+summaries:
+  kids: Queen Phuleswari had temples built at Gaurisagar. The main shrine honours the goddess Durga.
+  teen: The Gaurisagar temple group gives material evidence of Phuleswari's patronage of Goddess worship.
+    The main shrine, the Devi Dol, stands on an eight-sided base.
+region: Upper Assam
+datings:
+  - method: documentary
+    range:
+      earliest: 1715 CE
+      latest: 1717 CE
+      precision: year
+      circa: true
+    grade: B
+    label: Indian heritage inventory for Gaurisagar
+    sources:
+      - src.unesco-2026-rangpur-sivasagar
+    note: The inventory places the temple construction between 1715 and 1717.
+claims:
+  - text: The heritage inventory attributes the Gaurisagar group to Phuleswari and identifies the principal
+      temple as the Devi Dol of Durga Mahishasuramardini.
+    grade: B
+    sources:
+      - src.unesco-2026-rangpur-sivasagar
+relations:
+  - kind: related-to
+    target: polity.ahom-kingdom
+tags:
+  - shakta
+  - sattra
+  - ahom
+review:
+  status: draft
+  author: codex-gpt-6

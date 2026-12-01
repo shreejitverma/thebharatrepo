@@ -1,0 +1,28 @@
+id: event.vallathol-establishes-kalamandalam
+type: event
+kind: art
+names:
+  en: "Vallathol and Mukunda Raja open Kerala Kalamandalam"
+summary: "Vallathol Narayana Menon and Mukunda Raja established Kerala Kalamandalam, which opened at Kunnamkulam in November 1930. It provided an institutional setting for training in and presenting Kathakali."
+summaries:
+  kids: "A poet and his collaborators opened a school for Kerala’s performing arts in 1930. Students could train there in Kathakali."
+  teen: "Kerala Kalamandalam provided an organised setting for Kathakali training as courtly and household patronage changed. The founders opened the school at Kunnamkulam, and it later moved to Cheruthuruthy."
+region: "Kunnamkulam, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1930", latest: "1930", precision: day, circa: false }
+    grade: B
+    label: "Institutional opening on 9 November"
+    sources: ["src.zarrilli-2000-kathakali-dance-drama", "src.kerala-kalamandalam-history"]
+claims:
+  - text: "Zarrilli dates the opening to 9 November 1930 and places the first site at a building belonging to Mukunda Raja’s family."
+    grade: B
+    sources: ["src.zarrilli-2000-kathakali-dance-drama", "src.kerala-kalamandalam-history"]
+  - text: "Kalamandalam provided a new basis for supporting Kathakali teaching and performance."
+    grade: B
+    sources: ["src.zarrilli-2000-kathakali-dance-drama"]
+relations:
+  - { kind: related-to, target: tradition.kathakali }
+  - { kind: related-to, target: tradition.mohiniyattam }
+  - { kind: related-to, target: tradition.koodiyattam }
+review: { status: draft, author: "codex-gpt-6" }

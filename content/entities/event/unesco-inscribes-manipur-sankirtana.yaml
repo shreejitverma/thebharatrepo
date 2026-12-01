@@ -1,0 +1,29 @@
+id: event.unesco-inscribes-manipur-sankirtana
+type: event
+kind: art
+names:
+  en: "UNESCO inscribes the Sankirtana of Manipur"
+summary: "In 2013, UNESCO added Manipur’s Sankirtana to its Representative List of the Intangible Cultural Heritage of Humanity. The Vaishnava practice combines ritual song, drumming and dance at festivals and life-cycle ceremonies."
+summaries:
+  kids: "People in Manipur sing, drum and dance to tell stories of Krishna. UNESCO added this practice, called Sankirtana, to its heritage list in 2013."
+  teen: "UNESCO recognised Manipur’s Sankirtana in 2013. Ensembles narrate Krishna’s life in song and dance, and the practice accompanies both public festivals and family ceremonies."
+region: "Manipur"
+datings:
+  - method: documentary
+    range: { earliest: "2013", latest: "2013", precision: year, circa: false }
+    grade: A
+    label: "Intangible heritage inscription"
+    sources: ["src.unesco-2013-manipur-sankirtana"]
+    note: "The Intergovernmental Committee inscribed it on the Representative List by Decision 8.COM 8.14 in 2013."
+claims:
+  - text: "UNESCO describes a typical ensemble of two drummers and about ten singer-dancers performing within a circle of devotees."
+    grade: A
+    sources: ["src.unesco-2013-manipur-sankirtana"]
+  - text: "Sankirtana accompanies Vaishnava festivities and rites marking stages of life in the Manipur plains."
+    grade: A
+    sources: ["src.unesco-2013-manipur-sankirtana"]
+relations:
+  - { kind: related-to, target: tradition.manipuri-dance }
+  - { kind: related-to, target: person.krishna }
+tags: ["unesco","sankirtana"]
+review: { status: draft, author: "codex-gpt-6" }

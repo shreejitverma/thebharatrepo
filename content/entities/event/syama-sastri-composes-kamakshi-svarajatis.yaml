@@ -1,0 +1,49 @@
+id: event.syama-sastri-composes-kamakshi-svarajatis
+type: event
+kind: art
+names:
+  en: Syama Sastri composes three svarajatis to Kamakshi
+  iast: Ciyāmā Cāstiri Kāmāṭciyaip pōṟṟum mūṉṟu cuvaracatikaḷai iyaṟṟutal
+  native: சியாமா சாஸ்திரி காமாட்சியைப் போற்றும் மூன்று சுவரசதிகளை இயற்றுதல்
+  nativeLang: ta
+summary: Syama Sastri composes three svarajatis in praise of the goddess Kamakshi. The pieces
+  set successive sections of text and melody in Bhairavi, Yadukulakambhoji and Todi.
+summaries:
+  kids: Syama Sastri wrote three pieces for the goddess Kamakshi. Each has a different set of
+    melodic patterns.
+  teen: The three Kamakshi svarajatis make goddess devotion part of an influential Carnatic
+    form. Each develops its own raga across a sequence of lyrical and melodic sections.
+region: Thanjavur region, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1780 CE
+      latest: 1827 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Syama Sastri’s active career
+    sources:
+      - src.tenijenhuis-2011-kirtana
+      - src.sambamoorthy-1934-syama-sastri
+    note: Music histories place these works within Syama Sastri’s mature career. The surviving
+      musical sources leave their individual dates open.
+claims:
+  - text: The pieces are known in the ragas Bhairavi, Yadukulakambhoji and Todi.
+    grade: B
+    sources:
+      - src.tenijenhuis-2011-kirtana
+      - src.sambamoorthy-1934-syama-sastri
+relations:
+  - kind: related-to
+    target: person.syama-sastri
+  - kind: related-to
+    target: tradition.carnatic-music
+tags:
+  - bhakti
+  - carnatic
+  - svarajati
+  - goddess-devotion
+review:
+  status: draft
+  author: codex-gpt-6

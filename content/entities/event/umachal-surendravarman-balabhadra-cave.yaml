@@ -1,0 +1,55 @@
+id: event.umachal-surendravarman-balabhadra-cave
+type: event
+kind: dharma
+names:
+  en: Surendravarman dedicates a cave shrine to Balabhadra on Umachal Hill
+  iast: Umācala meṃ Surendravarman kī Balabhadra-guhā
+  native: उमाचल में सुरेन्द्रवर्मन् की बलभद्र-गुहा
+  nativeLang: hi
+summary: A Sanskrit rock inscription credits Maharajadhiraja Surendravarman with constructing a
+  cave shrine for Balabhadrasvamin. Its lettering suggests a date around the late fifth or early
+  sixth century. The ruler’s place in the Varman genealogy remains uncertain.
+summaries:
+  kids: On a hill in Guwahati, an inscription tells of a king who made a cave shrine for Balabhadra.
+  teen: The short Umachal record names Balabhadra as the shrine’s deity. Historians use the shapes
+    of the letters to estimate when it was carved.
+region: Umachal Hill, Guwahati, Assam
+datings:
+  - method: epigraphic
+    range:
+      earliest: "450 CE"
+      latest: "540 CE"
+      precision: century
+      circa: true
+    grade: C
+    label: Palaeographic estimate
+    sources:
+      - &a1
+        id: src.asi-1955-epigraphia-indica-vol-31
+        locator: D. C. Sircar and P. D. Chaudhury, Umachal Rock Inscription of Surendravarman
+    note: The record gives no calendar year. Sircar and Chaudhury compare its script to the
+      somewhat later Barganga inscription of Bhutivarman, whose reign they place around 518 to
+      542 CE.
+claims:
+  - text: The four-line record names Surendravarman as the builder and Balabhadrasvamin as the deity.
+    grade: A
+    sources:
+      - *a1
+  - text: Sircar and Chaudhury tentatively identify Surendravarman with the Varman king
+      Mahendravarman, since both names invoke Indra. The identification remains uncertain.
+    grade: C
+    sources:
+      - *a1
+relations:
+  - kind: related-to
+    target: polity.kamarupa-kingdom
+  - kind: related-to
+    target: polity.varman-dynasty-of-kamarupa
+    note: Surendravarman’s identification with a ruler in the Varman genealogy is tentative.
+tags:
+  - balabhadra
+  - vaishnavism
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

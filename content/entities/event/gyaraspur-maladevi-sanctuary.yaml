@@ -1,0 +1,32 @@
+id: "event.gyaraspur-maladevi-sanctuary"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders construct the Maladevi temple at Gyaraspur"
+summary: "Builders raised the Maladevi temple on a terrace against a hillside at Gyaraspur. Its surviving sculpture includes Jain images, and the building belongs to the late Pratihara architectural tradition."
+summaries:
+  kids: "Builders made a level stone terrace on a hillside for this temple. You can still see Jain figures carved there."
+  teen: "The Maladevi temple combines built stonework with the rock of the hillside. Art historians use its architecture and sculpture to place it among late Pratihara-era monuments."
+region: "Vidisha, Madhya Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "875 CE"
+      latest: "975 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Late Pratihara stylistic phase"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+    note: "The range reflects comparison of the temple's architectural and sculptural features."
+claims:
+  - text: "The temple was built against the hillside on a raised platform and preserves Jain sculpture."
+    grade: "B"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+relations:
+  - kind: "related-to"
+    target: "polity.gurjara-pratihara-dynasty"
+tags: ["jainism","nagara","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,30 @@
+id: event.sureshvara-writes-naishkarmyasiddhi
+type: event
+kind: dharma
+names:
+  en: "Sureshvara writes the Naishkarmyasiddhi"
+summary: >-
+  Sureshvara argues in the Naishkarmyasiddhi that knowledge of the self brings liberation. The treatise helped early Advaita distinguish the preparatory role of action from the role of understanding.
+summaries:
+  kids: >-
+    Sureshvara wrote about how people find spiritual freedom. He explained why understanding the self matters on that path.
+  teen: >-
+    Sureshvara distinguishes activities that prepare a person for the pursuit of knowledge from the realization that removes ignorance. His argument illuminates an early disagreement about whether ritual and knowledge together produce liberation.
+datings:
+  - method: textual-internal
+    range: { earliest: "725", latest: "900", precision: century, circa: true }
+    grade: C
+    label: "Early post-Shankara Advaita"
+    sources: [src.andrijanic-2025-early-advaita-terms, src.clark-2006-dasanami-samnyasis]
+    note: >-
+      The work belongs to a generation of arguments closely engaged with Shankara. Its date moves with reconstructions of the early Advaita sequence.
+claims:
+  - text: >-
+      In the Naishkarmyasiddhi, Sureshvara names Shankara and develops his own account of the roles of action and knowledge.
+    grade: B
+    sources: [src.andrijanic-2025-early-advaita-terms, src.clark-2006-dasanami-samnyasis]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: event.shankara-comments-brahmasutras }
+tags: [advaita,liberation,ritual]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,56 @@
+id: event.shah-jahan-restricts-new-temple-building
+type: event
+kind: event
+names:
+  en: Shah Jahan orders action against specified new temples
+summary: The Padshahnama records an order against new temples under Shah Jahan in the early 1630s.
+  It reports demolitions in the Banaras region, and historians debate the implementation and scope
+  of the order.
+summaries:
+  kids: Shah Jahan's court history says officials were told to pull down certain recently built
+    temples. Other records from the time show support for some existing places of worship.
+  teen: The imperial chronicle reports a demolition order and gives a tally for Banaras. Michael
+    Calabria compares it with documents protecting worship and confirming grants in the same reign.
+region: Mughal Empire, including Banaras
+datings:
+  - method: documentary
+    range:
+      earliest: "1632"
+      latest: "1633"
+      precision: year
+      circa: true
+    grade: C
+    label: The order and its reported execution in the Padshahnama
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.calabria-2018-shah-jahan
+    note: The order and the report of implementation fall in the early 1630s.
+claims:
+  - text: The Padshahnama describes an imperial order concerning newly built temples and reports
+      demolitions in the Banaras region.
+    grade: A
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.calabria-2018-shah-jahan
+  - text: Calabria draws attention to grants and confirmations for Hindu institutions in 1633 and
+      cautions against a broad reading of the court chronicle.
+    grade: B
+    sources:
+      - src.calabria-2018-shah-jahan
+relations:
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: polity.kashi
+  - kind: related-to
+    target: artifact.shah-jahan-padshahnama
+debate: The court chronicle reports a large number of demolitions in the Banaras region. Calabria
+  contrasts its presentation with other contemporary decrees confirming grants for Hindu
+  institutions.
+tags:
+  - shah-jahan
+  - banaras
+  - temples
+review:
+  status: draft
+  author: codex-gpt-6

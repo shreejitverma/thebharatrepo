@@ -1,0 +1,28 @@
+id: event.kullu-raghunath-image-established
+type: event
+kind: dharma
+names:
+  en: "Kullu court tradition credits Jagat Singh with installing Raghunath’s image"
+summary: "Kullu court tradition attributes the installation of an image of Raghunath, a form of Rama, to Raja Jagat Singh. The image became the ritual focus of the Kullu Dasara assembly of regional deities."
+summaries:
+  kids: "People in Kullu tell how Raja Jagat Singh installed an image of Rama. During Dasara, representatives of local deities gather around Raghunath."
+  teen: "The remembered installation of Raghunath links the Kullu court with the valley’s worship and Dasara celebrations. The local festival history places the image’s arrival in the middle of the seventeenth century."
+region: "Sultanpur, Kullu, Himachal Pradesh"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1601", latest: "1700", precision: century, circa: true }
+    grade: D
+    label: "Kullu court and festival tradition"
+    sources: ["src.kullu-district-history", { id: "src.census-2001-kullu-handbook", locator: "Dussehra" }]
+    note: "The district census handbook transmits the account of the image arriving from Ayodhya during Jagat Singh’s reign, given as 1637 to 1672."
+claims:
+  - text: "The Kullu district census handbook records the tradition that the image was brought from Ayodhya and installed at the Raghunath temple in Sultanpur."
+    grade: D
+    sources: [{ id: "src.census-2001-kullu-handbook", locator: "Dussehra" }]
+  - text: "Ehud Halperin describes the assembly of local deities around Raghunath as part of the ritual constitution of the Kullu kingdom."
+    grade: B
+    sources: ["src.halperin-2025-center-of-power"]
+relations:
+  - { kind: related-to, target: polity.kullu-hill-state }
+  - { kind: related-to, target: person.rama }
+review: { status: draft, author: "codex-gpt-6" }

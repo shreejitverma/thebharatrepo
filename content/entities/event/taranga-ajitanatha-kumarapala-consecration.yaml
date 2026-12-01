@@ -1,0 +1,40 @@
+id: event.taranga-ajitanatha-kumarapala-consecration
+type: event
+kind: dharma
+names:
+  en: Kumarapala builds the Ajitanatha temple at Taranga
+summary: The Chaulukya ruler Kumarapala sponsored a hilltop Jain temple dedicated to Ajitanatha.
+  Architectural historian Harihar Singh dates the work to 1164.
+summaries:
+  kids: Kumarapala helped build a temple on Taranga hill for Ajitanatha, a revered Jain teacher.
+  teen: The surviving shrine documents Jain patronage under Kumarapala. Harihar Singh dates the building to
+    1164 and compares its architecture with other Chaulukya-period monuments.
+region: Taranga, Gujarat
+datings:
+  - method: art-historical
+    range:
+      earliest: 1164 CE
+      latest: 1164 CE
+      precision: year
+      circa: true
+    grade: C
+    label: Harihar Singh's dating
+    sources:
+      - src.singh-1982-jaina-temples-western-india
+    note: The date follows Singh's architectural history.
+claims:
+  - text: The main Jain temple at Taranga is dedicated to Ajitanatha and attributed to Kumarapala.
+    grade: B
+    sources:
+      - src.singh-1982-jaina-temples-western-india
+relations:
+  - kind: related-to
+    target: polity.chaulukya-dynasty-gujarat
+  - kind: related-to
+    target: person.hemachandra
+tags:
+  - taranga
+  - jainism
+review:
+  status: draft
+  author: codex-gpt-6

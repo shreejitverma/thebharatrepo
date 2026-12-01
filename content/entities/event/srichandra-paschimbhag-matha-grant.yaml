@@ -1,0 +1,52 @@
+id: "event.srichandra-paschimbhag-matha-grant"
+type: "event"
+kind: "dharma"
+names:
+  en: "Srichandra issues the Paschimbhag grant for religious establishments"
+summary: "In his fifth regnal year, the Chandra ruler Srichandra issued a copper-plate charter for land in the Sylhet region. It provides for Brahmanical monasteries, their teachers and students, and distinguishes land held by a Buddhist establishment. Its conversion to a Common Era date depends on the disputed chronology of Srichandra's reign."
+summaries:
+  kids: "King Srichandra gave land to support places of worship and learning. We know about the gift because his officials recorded it on copper."
+  teen: "The Paschimbhag plate gives the fifth year of Srichandra's reign. Historians place his accession in different years, so the charter has several possible dates in the early tenth century."
+region: "Sylhet region, Bangladesh"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "928 CE"
+      latest: "940 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Chandra chronology of Abdul Momin Chowdhury"
+    sources: ["src.chowdhury-1967-dynastic-history-bengal","src.furui-paschimbhag-sricandra"]
+    note: "Counting five regnal years from Chowdhury's approximate accession date of 930 CE places the charter in the mid-930s."
+  - method: "epigraphic"
+    range: { earliest: "924 CE", latest: "935 CE", precision: decade, circa: true }
+    grade: "C"
+    label: "D. C. Sircar, Benjamin Fleming and Alexis Sanderson"
+    sources:
+      - src.sanderson-2009-saiva-age
+      - { id: src.torricelli-2019-tilopa, locator: "pp. 44-45" }
+      - src.furui-paschimbhag-sricandra
+    note: "An approximate accession of 925 CE places the fifth year around 930 CE."
+  - method: "epigraphic"
+    range: { earliest: "904 CE", latest: "915 CE", precision: decade, circa: true }
+    grade: "C"
+    label: "R. C. Majumdar's earlier chronology"
+    sources:
+      - { id: src.torricelli-2019-tilopa, locator: "pp. 44-45" }
+      - src.furui-paschimbhag-sricandra
+    note: "Majumdar's approximate accession of 905 CE places the fifth year around 910 CE."
+claims:
+  - text: "The plate gives regnal year five, names beneficiaries and explicitly distinguishes land of the Three Jewels from other lands in the charter."
+    grade: "A"
+    sources: ["src.furui-paschimbhag-sricandra"]
+  - text: "Furui identifies one monastery dedicated to Brahma and two groups of four other Brahmanical monasteries, with land apportioned to teachers, pupils and service providers."
+    grade: "B"
+    sources:
+      - { id: src.furui-2024-mathas-in-bengal, locator: "pp. 11-12" }
+debate: "The inscription specifies year five. Chowdhury, Sircar and Majumdar offer different accession dates for Srichandra, giving rise to different Common Era estimates for the same charter."
+relations: []
+tags: ["copper-plates","bengal","mathas"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,80 @@
+id: event.manikkavacakar-tiruvacakam-songs
+type: event
+kind: dharma
+names:
+  en: Manikkavacakar composes songs of the Tiruvacakam
+  iast: Māṇikkavācakar Tiruvācakam pāṭutal
+  native: மாணிக்கவாசகர் திருவாசகம் பாடுதல்
+  nativeLang: ta
+summary: Manikkavacakar gives Tamil Shaiva devotion a voice of longing, surrender and
+  astonishment at Shiva’s grace. Scholars generally place the songs in the ninth century, with
+  some proposing a later date for parts of the collection.
+summaries:
+  kids: Manikkavacakar wrote Tamil songs about how it feels to love Shiva and receive his kindness.
+  teen: In the Tiruvacakam, Shiva’s grace can make the speaker dance in joy or feel bound to the
+    deity. Literary historians commonly place the core of the collection in the ninth century.
+region: Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 801 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Mainstream literary placement
+    sources:
+      - id: src.harris-2016-gracious-possession
+        locator: Introduction
+      - src.zvelebil-1973-smile-of-murugan
+    note: The ninth century is the position Harris reports as the prevailing scholarly dating.
+  - method: textual-internal
+    range:
+      earliest: 901 CE
+      latest: 1000 CE
+      precision: century
+      circa: true
+    grade: C
+    label: A. Gardner Harris’s later placement for some material
+    sources:
+      - id: src.harris-2016-gracious-possession
+        locator: Introduction
+    note: Harris associates some of the collection’s emphasis on the Tillai shrine with the rise
+      of Chola power in the tenth century.
+  - method: traditional-sampradaya
+    range:
+      earliest: 401 CE
+      latest: 500 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Tamil Shaiva chronology reported by Harris
+    sources:
+      - id: src.harris-2016-gracious-possession
+        locator: Introduction
+    note: Harris records a fifth-century placement in Tamil Shaiva tradition.
+claims:
+  - text: The Tiruvacakam is transmitted in the eighth book of the Tirumurai.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+  - text: Harris reads the poems’ dance and language of bondage as expressions of Shiva’s grace.
+    grade: B
+    sources:
+      - src.harris-2016-gracious-possession
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: site.chidambaram-nataraja-temple
+debate: Harris reports a fifth-century dating in Tamil Shaiva tradition and a ninth-century
+  scholarly consensus. He argues that the treatment of Tillai in some passages reflects the
+  tenth century.
+tags:
+  - bhakti
+  - tamil
+  - shaiva-poetry
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

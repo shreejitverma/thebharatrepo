@@ -1,0 +1,53 @@
+id: "event.eknath-edits-jnaneshwari"
+type: "event"
+kind: "dharma"
+names:
+  en: "Eknath prepares a corrected Dnyaneshwari"
+  native: "एकनाथांची ज्ञानेश्वरीची प्रतिशुद्धी"
+  iast: "Eknāthāñcī Jñāneśvarīcī pratiśuddhī"
+  nativeLang: "mr"
+summary: "Eknath prepared a corrected version of Dnyaneshwar’s Marathi commentary on the Bhagavad Gita around 1584. A colophon transmitted with manuscripts credits him with restoring readings he considered corrupted."
+summaries:
+  kids: "Eknath saw that copies of an older Marathi book had changed as people copied them. He prepared a version to correct the differences."
+  teen: "A colophon credits Eknath with correcting the Dnyaneshwari around 1584. Its account gives a rare view of how a Marathi devotional text was maintained through repeated copying."
+region: "Maharashtra"
+datings:
+  - method: "documentary"
+    range:
+      earliest: "1584 CE"
+      latest: "1584 CE"
+      precision: "year"
+      circa: false
+    grade: "B"
+    label: "Date transmitted with Eknath’s colophon"
+    sources:
+      - "src.keune-2015-eknath-in-context"
+    note: "Keune identifies the correction date given in the colophon transmitted with several manuscripts."
+claims:
+  - text: "The colophon associated with the revision credits Eknath with a deliberate correction of the transmitted text."
+    grade: "B"
+    sources:
+      - "src.keune-2015-eknath-in-context"
+  - text: "The edited work is Dnyaneshwar’s Marathi exposition of the Bhagavad Gita, a text central to Varkari teaching."
+    grade: "B"
+    sources:
+      - "src.novetzke-2016-quotidian-revolution"
+      - "src.daukes-2014-female-voices"
+relations:
+  - kind: "related-to"
+    target: "person.eknath"
+  - kind: "related-to"
+    target: "person.jnaneshwar"
+  - kind: "related-to"
+    target: "text.jnaneshwari"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+  - kind: "related-to"
+    target: "text.bhagavad-gita"
+tags:
+  - "bhakti"
+  - "marathi"
+  - "textual-transmission"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

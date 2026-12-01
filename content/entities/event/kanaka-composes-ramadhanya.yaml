@@ -1,0 +1,59 @@
+id: event.kanaka-composes-ramadhanya
+type: event
+kind: dharma
+names:
+  en: Kanaka Dasa composes the Ramadhanya Charite
+  iast: Kanakadāsaru Rāmadhānya Cariteyannu racisuvudu
+  native: ಕನಕದಾಸರು ರಾಮಧಾನ್ಯ ಚರಿತೆಯನ್ನು ರಚಿಸುವುದು
+  nativeLang: kn
+summary: Kanaka Dasa stages a dispute between rice and finger millet before Rama in the
+  Ramadhanya Charite. The Kannada poem uses the standing of familiar grains to make
+  distinctions of rank open to question.
+summaries:
+  kids: In Kanaka Dasa’s poem, rice and finger millet argue over which grain is better. They ask
+    Rama to judge.
+  teen: The Ramadhanya Charite turns a contest between rice and finger millet into an allegory
+    about status. The Kannada poem brings that question into a familiar scene of food and
+    judgment.
+region: Kannada-speaking South India
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1501 CE
+      latest: 1600 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Literary chronology of the Vijayanagara Haridasas
+    sources:
+      - src.rice-1921-history-of-kanarese-literature
+      - src.sharma-2000-dvaita-school-history
+    note: Rice places Kanaka in the generation of Purandara and the circle associated with Vyasa
+      Tirtha.
+claims:
+  - text: The poem presents a contest between rice and finger millet, with Rama as the judge.
+    grade: B
+    sources:
+      - id: src.rice-1921-history-of-kanarese-literature
+        locator: p. 80
+  - text: Rice identifies the association of the name ragi with Rama as part of the poem’s
+      literary invention.
+    grade: B
+    sources:
+      - id: src.rice-1921-history-of-kanarese-literature
+        locator: p. 80
+relations:
+  - kind: related-to
+    target: person.rama
+  - kind: related-to
+    target: person.madhvacharya
+  - kind: related-to
+    target: event.kanaka-sings-at-udupi
+tags:
+  - bhakti
+  - kannada
+  - haridasa
+  - allegory
+review:
+  status: draft
+  author: codex-gpt-6

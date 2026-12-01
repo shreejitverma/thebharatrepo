@@ -1,0 +1,24 @@
+id: event.subbulakshmi-sings-united-nations
+type: event
+kind: art
+names:
+  en: "M. S. Subbulakshmi sings at the United Nations"
+summary: "M. S. Subbulakshmi and her accompanists gave a concert in the United Nations General Assembly Hall on 23 October 1966. The recital was part of the celebration of United Nations Day."
+summaries:
+  kids: "In 1966, M. S. Subbulakshmi and her fellow musicians gave a concert at the United Nations in New York."
+  teen: "Subbulakshmi’s concert on 23 October 1966 brought a Carnatic ensemble to the General Assembly Hall. The United Nations photographic archive documents the recital."
+region: "New York, United States"
+datings:
+  - method: documentary
+    range: { earliest: "1966", latest: "1966", precision: day, circa: false }
+    grade: A
+    label: "United Nations photographic record, 23 October"
+    sources: ["src.un-1966-united-nations-day-concert"]
+claims:
+  - text: "The United Nations photograph and archival caption identify Subbulakshmi and her accompanists at the United Nations Day recital in New York."
+    grade: A
+    sources: ["src.un-1966-united-nations-day-concert"]
+relations:
+  - { kind: related-to, target: tradition.carnatic-music }
+  - { kind: related-to, target: event.m-s-subbulakshmi-meera-film-released }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,57 @@
+id: event.kumbha-builds-victory-tower
+type: event
+kind: dharma
+names:
+  en: Rana Kumbha raises the Vijaya Stambha at Chittor
+summary: Rana Kumbha sponsored the richly carved tower known as the Vijaya Stambha at Chittor. The
+  construction chronology and the interpretation of the tower's commemorative purpose have been
+  debated.
+summaries:
+  kids: Rana Kumbha had a tall stone tower built inside Chittor fort. Its carvings show gods and other
+    figures.
+  teen: The monument combines inscriptions of royal praise with a sculptural programme that includes
+    Vishnu. Historians have read it both in relation to military victories and in the setting of
+    Kumbha's temple patronage.
+region: Chittor, Rajasthan
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1440"
+      latest: "1460"
+      precision: decade
+      circa: true
+    grade: C
+    label: Construction within the span of the dated tower inscriptions
+    sources:
+      - src.somani-1976-history-of-mewar
+      - src.kapur-2002-state-formation-rajasthan
+    note: Published reconstructions place the building in the middle decades of the fifteenth century.
+      Dates recorded on the tower may relate to different phases.
+claims:
+  - text: Inscriptions associate the tower at Chittor with Rana Kumbha's patronage and include dynastic
+      praise.
+    grade: A
+    sources:
+      - src.somani-1976-history-of-mewar
+  - text: The tower's carved imagery and its situation among the fort's temples connect its royal
+      commemoration to devotional architecture.
+    grade: B
+    sources:
+      - src.somani-1976-history-of-mewar
+      - src.kapur-2002-state-formation-rajasthan
+relations:
+  - kind: located-at
+    target: site.chittorgarh-fort
+  - kind: related-to
+    target: person.rana-kumbha
+  - kind: related-to
+    target: polity.mewar
+debate: The monument is commonly read as a victory tower. The inscriptions also call it a tower of
+  fame, and its setting among associated temples supports a religious reading of the foundation.
+tags:
+  - chittor
+  - mewar
+  - vijaya-stambha
+review:
+  status: draft
+  author: codex-gpt-6

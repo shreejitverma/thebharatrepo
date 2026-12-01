@@ -1,0 +1,31 @@
+id: event.guptipara-barowari-puja-established
+type: event
+kind: art
+names:
+  en: "Guptipara tradition remembers an early subscription-funded goddess puja"
+summary: "Guptipara tradition remembers a group of organisers collecting subscriptions for a goddess puja in the late eighteenth century. Its exact date is uncertain, and the local worship is associated with Jagaddhatri as Bindhyabasini."
+summaries:
+  kids: "People in Guptipara tell of a group that raised money from neighbours to hold a goddess festival. Many families could help pay for it."
+  teen: "The Guptipara story connects barowari worship with collective subscriptions. An 1820 account in The Friend of India gives early written evidence for this form of celebration."
+region: "Guptipara, Hugli, West Bengal"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1750", latest: "1800", best: "1790", precision: century, circa: true }
+    grade: D
+    label: "Guptipara barowari tradition"
+    sources: ["src.census-2011-hugli-handbook", "src.hatcher-2018-imitation-then-and-now"]
+    note: "Hatcher associates the celebration with 1790. The broader range reflects the uncertainty of the founding tradition."
+claims:
+  - text: "The Hugli district handbook retells the story of twelve organisers who raised subscriptions for a public puja."
+    grade: B
+    sources: ["src.census-2011-hugli-handbook"]
+  - text: "Brian Hatcher cites The Friend of India’s 1820 account when tracing the early history of subscription-funded pujas."
+    grade: B
+    sources: ["src.hatcher-2018-imitation-then-and-now"]
+  - text: "McDermott distinguishes the Jagaddhatri festival associated with Guptipara from the form that collective Durga Puja assumed elsewhere."
+    grade: B
+    sources: ["src.mcdermott-2011-revelry-rivalry-and-longing"]
+relations:
+  - { kind: related-to, target: event.kolkata-para-pujas-expand }
+  - { kind: related-to, target: tradition.durga-puja-kolkata-unesco }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,39 @@
+id: event.swaminarayan-installs-ahmedabad-images
+type: event
+kind: dharma
+names:
+  en: "Swaminarayan consecrates the temple at Ahmedabad"
+summary: >-
+  Sahajanand Swami consecrated his community's first temple at Kalupur in Ahmedabad in 1822. The dedication to Nar-Narayan established a base for worship and leadership.
+summaries:
+  kids: >-
+    Swaminarayan opened a temple in Ahmedabad and dedicated it to Nar-Narayan. It was the first temple his community built.
+  teen: >-
+    Sahajanand's first temple gave the growing movement an institutional home in Ahmedabad. A near-contemporary report records his visit for the consecration.
+region: "Kalupur, Ahmedabad, Gujarat"
+datings:
+  - method: documentary
+    range: { earliest: "1822", latest: "1822", precision: day, circa: false }
+    grade: A
+    label: "Dedication on 24 February 1822"
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "The Beginnings of Swaminarayan Hinduism" }, src.amc-swaminarayan-mandir-kalupur]
+    note: >-
+      Williams dates the dedication to 24 February 1822 and discusses reports from the 1820s that describe the ceremony.
+claims:
+  - text: >-
+      A near-contemporary report discussed by Williams identifies Nar-Narayan as the dedication of the new temple.
+    grade: A
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "The Beginnings of Swaminarayan Hinduism" }]
+  - text: >-
+      Sahajanand's 1827 petition recalls the grant of a plot in Ahmedabad and the construction and dedication of the temple.
+    grade: A
+    sources: [{ id: src.williams-2018-swaminarayan-hinduism, locator: "The Beginnings of Swaminarayan Hinduism" }]
+relations:
+  - { kind: related-to, target: event.sahajanand-ordained-by-ramanand }
+image:
+  commons: "File:Shree Swaminarayan MandirKalupur Ahmedabad Gujarat.jpg"
+  alt: The Swaminarayan temple at Kalupur, Ahmedabad, in a 2016 photograph
+  credit: Pratik Patel (Pk Pratham)
+  license: CC BY-SA 4.0
+tags: [swaminarayan,kalupur,consecration]
+review: { status: draft, author: codex-gpt-6 }

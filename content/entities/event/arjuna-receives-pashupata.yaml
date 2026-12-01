@@ -1,0 +1,69 @@
+id: event.arjuna-receives-pashupata
+type: event
+kind: dharma
+names:
+  en: "Shiva grants Arjuna the Pashupata weapon"
+  iast: "Arjunasya Pāśupatāstralābha"
+  native: "अर्जुनस्य पाशुपतास्त्रलाभ"
+summary: >-
+  In the Mahabharata, Shiva appears to the ascetic Arjuna as a hunter and tests him. Shiva then
+  reveals himself and grants Arjuna the divine Pashupata weapon.
+summaries:
+  kids: >-
+    In the Mahabharata, Arjuna meets a hunter in the mountains. After testing him, the hunter
+    reveals that he is Shiva and gives Arjuna a divine gift.
+  teen: >-
+    The forest book places the gift after Arjuna's ascetic practice and encounter with Shiva in a
+    hunter's guise. The epic joins martial power to a test and to divine authorization.
+region: "Himalayas in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3138 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kairata episode" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. This reckoning puts
+      the war around 3138 BCE, counting back from the conventional Kali epoch.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3102 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kairata episode" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Aihole reckoning
+      places the Bharata war around 3102 BCE.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2449 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kairata episode" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Yudhishthira era
+      quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds are a broad window
+      inferred from the epic sequence.
+      This window extends back from the conventional anchor to cover the preceding years.
+claims:
+  - text: >-
+      The Kairata episode in the Mahabharata's forest book tells of the hunter's revelation as
+      Shiva and the grant of the Pashupata weapon.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Kairata episode" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: event.pandavas-lose-dice-game }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,65 @@
+id: event.mathura-guru-lingas-installed
+type: event
+kind: dharma
+names:
+  en: Uditacharya installs memorial lingas for his teachers
+  iast: Mathurā meṃ Uditācārya kī guru-liṅga pratiṣṭhā
+  native: मथुरा में उदिताचार्य की गुरु-लिङ्ग प्रतिष्ठा
+  nativeLang: hi
+summary: Uditacharya installed two lingas named for his teachers in a shrine at Mathura during
+  Chandragupta II’s reign. The inscription preserves a Shaiva line of teachers. Scholars disagree
+  over the calendar era used for the dedication.
+summaries:
+  kids: Uditacharya set up two sacred stones to honour his teachers. Their names were recorded on a
+    pillar.
+  teen: The Mathura pillar names the lingas Upamiteshvara and Kapileshvara and traces the teacher
+    lineage. Different readings of its calendar formula place the dedication several years apart.
+region: Mathura, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "380"
+      latest: "381"
+      precision: year
+      circa: false
+    grade: A
+    label: Bhandarkar and colleagues, Gupta year 61
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Mathura Stone Pillar Inscription of Chandragupta II
+    note: The revised Gupta corpus reads the date as year 61 of the Gupta era.
+  - method: epigraphic
+    range:
+      earliest: "388"
+      latest: "388"
+      precision: year
+      circa: true
+    grade: C
+    label: Harry Falk, continued Kushan reckoning
+    sources:
+      - src.falk-2004-kaniska-era-gupta-records
+    note: Falk reads year 61 as part of the locally continued Kanishka reckoning, which puts the
+      dedication around 388 CE.
+claims:
+  - text: The record says that Uditacharya installed Upamiteshvara and Kapileshvara in the shrine of
+      the teachers.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Mathura Stone Pillar Inscription of Chandragupta II
+  - text: The teacher genealogy is evidence for an early lineage identified with Pashupata Shaivism.
+    grade: B
+    sources:
+      - src.willis-2009-archaeology-of-hindu-ritual
+relations:
+  - kind: related-to
+    target: person.chandragupta-ii
+  - kind: related-to
+    target: polity.gupta-empire
+tags:
+  - mathura
+  - pashupata
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

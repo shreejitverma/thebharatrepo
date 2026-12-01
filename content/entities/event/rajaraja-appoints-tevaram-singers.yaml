@@ -1,0 +1,65 @@
+id: event.rajaraja-appoints-tevaram-singers
+type: event
+kind: dharma
+names:
+  en: Rajaraja provides for hymn reciters at Thanjavur
+  iast: Irācarācaṉ Tañcaiyil Tiruppatiyap pāṭakarkaḷukku nivantam aḷittal
+  native: இராசராசன் தஞ்சையில் திருப்பதியப் பாடகர்களுக்கு நிவந்தம் அளித்தல்
+  nativeLang: ta
+summary: Rajaraja I orders a daily allowance of paddy for forty-eight sacred hymn reciters and
+  two drummers at the royal temple at Thanjavur. The inscription says the reciters were
+  already appointed when the allowance was recorded.
+summaries:
+  kids: Rajaraja set aside rice for forty-eight temple singers and two drummers at Thanjavur.
+  teen: A Chola inscription records payment in paddy to a large body of hymn reciters and two
+    musicians. The list shows how the royal temple made Tamil song part of its regular
+    service.
+region: Brihadisvara temple, Thanjavur, Tamil Nadu
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1013 CE
+      latest: 1014 CE
+      precision: year
+      circa: true
+    grade: A
+    label: Rajaraja I’s twenty-ninth regnal year
+    sources:
+      - id: src.south-indian-inscriptions-vol2-part3
+        locator: No. 65
+    note: The inscription places the allowance in Rajaraja’s twenty-ninth regnal year. It says the
+      appointments had already been made.
+claims:
+  - text: The order names forty-eight reciters and two drummers and sets a daily allowance for
+      each.
+    grade: A
+    sources:
+      - id: src.south-indian-inscriptions-vol2-part3
+        locator: No. 65
+  - text: The inscription describes what the singers recited with the term tiruppatiyam.
+    grade: A
+    sources:
+      - id: src.south-indian-inscriptions-vol2-part3
+        locator: No. 65
+relations:
+  - kind: issued-by
+    target: person.rajaraja-i
+  - kind: located-at
+    target: site.brihadisvara-temple-thanjavur
+  - kind: related-to
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: tradition.nayanars
+tags:
+  - bhakti
+  - tamil
+  - inscription
+  - temple-liturgy
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Inscriptions at the Brihadisvara Temple, Thanjavur, Tamil Nadu, India (2016) 2.jpg
+  alt: Tamil inscriptions on the wall of the Brihadisvara temple at Thanjavur
+  credit: Nandhinikandhasamy
+  license: CC BY-SA 4.0

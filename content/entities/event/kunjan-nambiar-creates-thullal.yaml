@@ -1,0 +1,58 @@
+id: event.kunjan-nambiar-creates-thullal
+type: event
+kind: art
+names:
+  en: Kunjan Nambiar develops Thullal performance
+  iast: Kuñcan Nampyār Tuḷḷal rūpappeṭuttunnu
+  native: കുഞ്ചൻ നമ്പ്യാർ തുള്ളൽ രൂപപ്പെടുത്തുന്നു
+  nativeLang: ml
+summary: Kunjan Nambiar develops a performance form that combines Malayalam narrative verse,
+  movement and satire. Thullal brings epic characters into scenes that speak to the social
+  world of its audience.
+summaries:
+  kids: Kunjan Nambiar created performances that tell old stories with dancing, rhyme and jokes
+    in Malayalam.
+  teen: Thullal combines recited Malayalam verse and movement. Kunjan Nambiar’s comic treatment
+    of epic and Puranic episodes gives the performer scope to comment on contemporary manners.
+region: Kerala
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1730 CE
+      latest: 1760 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Eighteenth-century performance history
+    sources:
+      - id: src.devadevan-2018-clio-and-her-descendants
+        locator: Dynamics of Trade, Faith and the Politics of Cultural Enterprise in Early Modern
+          Kerala
+      - src.chaitanya-1971-history-of-malayalam-literature
+    note: Pius Malekandathil places the development of Ottan Thullal within Nambiar’s work under
+      the Chembakasseri and Travancore rulers.
+claims:
+  - text: Literary histories credit Kunjan Nambiar with developing Thullal as a form of Malayalam
+      verse and performance.
+    grade: B
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+      - src.devadevan-2018-clio-and-her-descendants
+  - text: The form is associated with satirical retellings of episodes from epic and Puranic
+      narratives.
+    grade: B
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+relations:
+  - kind: related-to
+    target: polity.kingdom-of-travancore
+  - kind: related-to
+    target: text.mahabharata
+tags:
+  - bhakti
+  - malayalam
+  - performance
+  - satire
+review:
+  status: draft
+  author: codex-gpt-6

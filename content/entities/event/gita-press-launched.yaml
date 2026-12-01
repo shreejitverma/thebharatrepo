@@ -1,0 +1,44 @@
+id: event.gita-press-launched
+type: event
+kind: dharma
+names:
+  en: Gita Press begins operations at Gorakhpur
+summary: Gita Press began operating in Gorakhpur in 1923. Its low-priced editions of the Bhagavad Gita and other devotional works became the basis of a much wider publishing program.
+summaries:
+  kids: A press in Gorakhpur began making inexpensive copies of the Bhagavad Gita so more people could buy and read it.
+  teen: Gita Press started with inexpensive editions of the Bhagavad Gita and developed a wider religious publishing program for readers across northern India.
+region: Gorakhpur
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1923"
+      latest: "1923"
+      precision: year
+      circa: false
+    grade: B
+    label: Launch documented by Akshaya Mukul
+    sources:
+      - src.mukul-2016-gita-press
+claims:
+  - text: Jaydayal Goyandka helped establish the Gorakhpur press to produce and distribute affordable religious books.
+    grade: B
+    sources:
+      - src.mukul-2016-gita-press
+relations:
+  - kind: related-to
+    target: text.bhagavad-gita
+  - kind: related-to
+    target: text.ramcharitmanas
+  - kind: related-to
+    target: event.kalyan-magazine-launched
+image:
+  commons: "File:Gita Press Gorakhpur outlet at Kanpur Railway Station.jpg"
+  alt: A later Gita Press book outlet at Kanpur Railway Station
+  credit: Suyash.dwivedi
+  license: CC BY-SA 4.0
+tags:
+  - textual-transmission
+  - print-history
+review:
+  status: draft
+  author: codex-gpt-6

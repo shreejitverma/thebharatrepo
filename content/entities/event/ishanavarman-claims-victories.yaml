@@ -1,0 +1,46 @@
+id: event.ishanavarman-claims-victories
+type: event
+kind: event
+names:
+  en: Suryavarman’s Haraha inscription proclaims Ishanavarman’s victories
+  iast: Harahā meṃ Īśānavarman kī vijaya-praśasti
+  native: हरहा में ईशानवर्मन् की विजय-प्रशस्ति
+  nativeLang: hi
+summary: A Sanskrit inscription associated with Suryavarman’s renovation of a Shiva temple praises
+  the victories of his father, the Maukhari ruler Ishanavarman. The text names the Andhras,
+  Shulikas and Gaudas in its account of his campaigns.
+summaries:
+  kids: When a prince repaired a Shiva temple, its stone inscription also told of battles won by his
+    father.
+  teen: The Haraha inscription combines temple restoration with praise of Maukhari power. Its
+    military statements give the court’s account of Ishanavarman’s successes.
+region: Haraha, Barabanki district, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "554"
+      latest: "554"
+      precision: year
+      circa: false
+    grade: A
+    label: Malava year 611 in the conventional conversion
+    sources:
+      - src.balogh-2026-haraha-edition
+      - id: src.bakker-2019-holy-ground
+        locator: The So-called Jaunpur Stone Inscription
+    note: The numbered year in the verse is generally assigned to the Malava or Vikrama era. This
+      dates the public commemoration.
+claims:
+  - text: The text attributes the temple repair to Suryavarman and describes Ishanavarman’s campaigns
+      against the Andhras, Shulikas and Gaudas.
+    grade: A
+    sources:
+      - src.balogh-2026-haraha-edition
+relations: []
+tags:
+  - maukhari
+  - inscription
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,72 @@
+id: event.bhattathiri-dates-narayaneeyam
+type: event
+kind: dharma
+names:
+  en: Melpathur Bhattathiri completes the Narayaneeyam
+  iast: Mēlppattūr Bhaṭṭatiri Nārāyaṇīyaṃ pūrttiyākkunnu
+  native: മേൽപ്പത്തൂർ ഭട്ടതിരി നാരായണീയം പൂർത്തിയാക്കുന്നു
+  nativeLang: ml
+summary: Melpathur Narayana Bhattathiri completes a Sanskrit condensation of the Bhagavata
+  Purana addressed to the deity of Guruvayur. The transmitted composition date has been
+  rendered as 1586 and 1587 CE.
+summaries:
+  kids: Bhattathiri put stories from the Bhagavata into a long poem of praise. People recite it
+    in devotion to Krishna at Guruvayur.
+  teen: The closing words of the Narayaneeyam encode a date. Kunjunni Raja reads the date as
+    1586 CE, while Tapasyananda’s translation gives 1587 CE.
+region: Guruvayur, Kerala
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1586 CE
+      latest: 1586 CE
+      precision: year
+      circa: false
+    grade: C
+    label: K. Kunjunni Raja’s reading of the closing chronogram
+    sources:
+      - id: src.raja-1980-kerala-sanskrit-literature
+        locator: p. 130
+    note: Raja interprets the phrase ayurarogyasaukhyam as a Kali day count that places completion
+      in 1586 CE.
+  - method: textual-internal
+    range:
+      earliest: 1587 CE
+      latest: 1587 CE
+      precision: year
+      circa: false
+    grade: C
+    label: Swami Tapasyananda’s calendar conversion
+    sources:
+      - id: src.bhattathiri-narayaneeyam-tapasyananda
+        locator: Introduction
+    note: The translation equates the transmitted date of 28 Vrischikam, Kollam year 763, with
+      1587 CE.
+claims:
+  - text: The Narayaneeyam condenses material from the Bhagavata Purana into a Sanskrit hymn
+      addressed to the deity of Guruvayur.
+    grade: B
+    sources:
+      - id: src.bhattathiri-narayaneeyam-tapasyananda
+        locator: Introduction
+      - src.raja-1980-kerala-sanskrit-literature
+  - text: Kunjunni Raja identifies the poem’s closing phrase as a chronogram recording completion.
+    grade: B
+    sources:
+      - id: src.raja-1980-kerala-sanskrit-literature
+        locator: p. 130
+relations:
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: text.bhagavata-purana
+debate: Kunjunni Raja converts the closing chronogram to 1586 CE. Tapasyananda’s translation
+  gives the completion year as 1587 CE.
+tags:
+  - bhakti
+  - sanskrit
+  - guruvayur
+  - chronogram
+review:
+  status: draft
+  author: codex-gpt-6

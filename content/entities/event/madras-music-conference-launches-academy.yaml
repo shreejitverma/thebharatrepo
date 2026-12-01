@@ -1,0 +1,27 @@
+id: event.madras-music-conference-launches-academy
+type: event
+kind: art
+names:
+  en: "The Music Academy, Madras, opens after the All-India Music Conference"
+summary: "The Music Academy opened in Madras on 18 August 1928 after a proposal discussed during the All-India Music Conference of December 1927. Its annual conferences, begun in 1929, helped give shape to the city’s December music season."
+summaries:
+  kids: "Musicians and listeners met in Madras in 1927 and discussed starting a music academy. It opened the following year and helped build the city’s yearly music festival."
+  teen: "The Academy grew out of a conference held alongside the 1927 Indian National Congress session. Its opening in 1928 created an institution for Carnatic music performance, teaching and debate."
+region: "Madras, now Chennai"
+datings:
+  - method: documentary
+    range: { earliest: "1928", latest: "1928", precision: day, circa: false }
+    grade: A
+    label: "Academy inauguration on 18 August"
+    sources: ["src.music-academy-madras-history"]
+claims:
+  - text: "The music conference associated with the December 1927 Congress session discussed the idea of establishing an academy."
+    grade: A
+    sources: ["src.music-academy-madras-history"]
+  - text: "C. P. Ramaswami Aiyar inaugurated the Academy at the YMCA auditorium on 18 August 1928, and annual conferences began in 1929."
+    grade: A
+    sources: ["src.music-academy-madras-history"]
+relations:
+  - { kind: related-to, target: tradition.carnatic-music }
+  - { kind: related-to, target: event.indian-national-congress }
+review: { status: draft, author: "codex-gpt-6" }

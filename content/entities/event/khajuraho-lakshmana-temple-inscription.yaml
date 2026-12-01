@@ -1,0 +1,49 @@
+id: event.khajuraho-lakshmana-temple-inscription
+type: event
+kind: dharma
+names:
+  en: An inscription commemorates the Lakshmana temple foundation at Khajuraho
+  iast: Khajurāho ke Lakṣmaṇa Mandir kā Śilālekh
+  native: खजुराहो के लक्ष्मण मंदिर का शिलालेख
+  nativeLang: hi
+summary: >-
+  A Sanskrit inscription from Dhanga's reign commemorates the foundation of the Lakshmana temple at Khajuraho.
+  It credits his predecessor Yashovarman with building the shrine and installing an image of Vishnu as Vaikuntha.
+summaries:
+  kids: >-
+    A message carved on stone tells who built a temple for Vishnu at Khajuraho.
+    It names King Yashovarman and says that he placed an image of Vishnu inside.
+  teen: >-
+    The Lakshmana temple inscription gives a date for the written memorial and describes Yashovarman's earlier temple foundation.
+    It also traces how he received the Vaikuntha image installed in the shrine.
+region: Khajuraho, Madhya Pradesh
+location: { name: Lakshmana temple, lat: 24.85222, lon: 79.9218 }
+datings:
+  - method: epigraphic
+    range: { earliest: "954 CE", latest: "954 CE", precision: year, circa: false }
+    grade: A
+    label: Vikrama year 1011
+    sources:
+      - { id: src.trivedi-1989-chandella-inscriptions, locator: "no. 98, line 28" }
+    note: H. V. Trivedi converts the recorded year to 954 CE using the expired Chaitra-based Vikrama reckoning.
+claims:
+  - text: The inscription credits Yashovarman with building a temple of Vishnu and installing the image of Vaikuntha that he received from Devapala.
+    grade: A
+    sources:
+      - { id: src.burgess-1892-epigraphia-indica-vol-1, locator: "Khajuraho inscription II, verses 42-43" }
+  - text: The Sanskrit eulogy traces the Chandela line from Nannuka to Dhanga, whom it describes as ruling.
+    grade: A
+    sources:
+      - { id: src.burgess-1892-epigraphia-indica-vol-1, locator: "Khajuraho inscription II, verses 10-22, 41 and 45" }
+relations:
+  - { kind: located-at, target: site.khajuraho }
+  - { kind: related-to, target: polity.chandela-dynasty }
+  - { kind: related-to, target: person.nannuka }
+  - { kind: related-to, target: concept.vikram-samvat }
+image:
+  commons: "File:Lakshmana Temple in Khajuraho.jpg"
+  alt: Stone towers of the Lakshmana temple on its raised platform at Khajuraho
+  credit: Chetansoni
+  license: CC BY-SA 4.0
+tags: [vaishnavism, chandela, inscriptions, temple-patronage]
+review: { status: draft, author: "codex-gpt-6" }

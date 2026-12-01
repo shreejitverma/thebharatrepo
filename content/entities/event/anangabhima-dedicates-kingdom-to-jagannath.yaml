@@ -1,0 +1,46 @@
+id: event.anangabhima-dedicates-kingdom-to-jagannath
+type: event
+kind: dharma
+names:
+  en: Anangabhima III dedicates his kingdom to Jagannath
+summary: Hermann Kulke dates Anangabhima III's ritual dedication of the Eastern Ganga kingdom to
+  Purushottama-Jagannath to 1230. Royal records describe the deity as sovereign and the king as his deputy.
+summaries:
+  kids: A king of Odisha declared that the god Jagannath was the ruler of his kingdom and that he served as
+    the god's deputy.
+  teen: Kulke places the formal dedication in 1230. Eastern Ganga records use the title rauta, or deputy, for
+    Anangabhima III and articulate a political role for Puri's deity.
+region: Puri, Odisha
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1230"
+      latest: "1231"
+      precision: year
+      circa: true
+    grade: C
+    sources:
+      - src.kulke-1981-anangabhima-jagannath
+    label: Hermann Kulke's reconstruction from Eastern Ganga inscriptions
+claims:
+  - text: Anangabhima III acknowledged Purushottama-Jagannath as his divine overlord and presented his own
+      authority as delegated.
+    grade: B
+    sources:
+      - src.kulke-1981-anangabhima-jagannath
+      - src.kulke-1993-kings-and-cults
+relations:
+  - kind: located-at
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: polity.eastern-ganga-dynasty
+  - kind: related-to
+    target: tradition.jagannath-cult
+tags:
+  - jagannath
+  - puri
+  - eastern-ganga
+  - kingship
+review:
+  status: draft
+  author: codex-gpt-6

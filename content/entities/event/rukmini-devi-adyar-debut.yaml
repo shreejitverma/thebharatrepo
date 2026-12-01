@@ -1,0 +1,27 @@
+id: event.rukmini-devi-adyar-debut
+type: event
+kind: art
+names:
+  en: "Rukmini Devi gives her public dance debut at Adyar"
+summary: "In December 1935, Rukmini Devi Arundale gave her public dance debut at the Theosophical Society’s Adyar Theatre. The performance preceded the establishment of the teaching institution that became Kalakshetra."
+summaries:
+  kids: "Rukmini Devi danced before a public audience at Adyar in 1935. She later opened a school that taught the dance to new students."
+  teen: "The 1935 Adyar recital brought Rukmini Devi and the dance then widely known as sadir before a Theosophical Society audience. It preceded her work in institutional Bharatanatyam education."
+region: "Adyar, Madras, now Chennai"
+datings:
+  - method: documentary
+    range: { earliest: "1935", latest: "1935", precision: year, circa: false }
+    grade: B
+    label: "Kalakshetra’s account of the Adyar recital"
+    sources: ["src.kalakshetra-founder"]
+claims:
+  - text: "Kalakshetra locates Rukmini Devi’s debut at the open-air Adyar Theatre in 1935."
+    grade: B
+    sources: ["src.kalakshetra-founder"]
+  - text: "Kalakshetra’s account describes her placing the musical accompanists to the side of the stage."
+    grade: B
+    sources: ["src.kalakshetra-founder"]
+relations:
+  - { kind: related-to, target: tradition.bharatanatyam }
+  - { kind: related-to, target: event.theosophical-society-adyar }
+review: { status: draft, author: "codex-gpt-6" }

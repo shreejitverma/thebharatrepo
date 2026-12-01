@@ -1,0 +1,42 @@
+id: event.pandharpur-temple-management-act
+type: event
+kind: event
+names:
+  en: The Pandharpur Temples Act receives presidential assent
+summary: The Pandharpur Temples Act, 1973, received presidential assent on 15 March 1974. It created a
+  statutory framework for management of the Vitthal and Rukmini temples and their associated shrines.
+summaries:
+  kids: A new law changed how the Vitthal and Rukmini temples were looked after. The President approved it in
+    1974.
+  teen: Maharashtra Act IX of 1974 established committee-based management for the Pandharpur shrines. The
+    President assented in March and the state gazette published that assent in April.
+region: Pandharpur, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: "1974"
+      latest: "1974"
+      precision: day
+      circa: false
+    grade: A
+    sources:
+      - src.maharashtra-1974-pandharpur-temples-act
+    label: 15 March 1974 assent
+claims:
+  - text: The Act provides for a managing committee and sets out arrangements for the property and
+      administration of the Vitthal and Rukmini shrines.
+    grade: A
+    sources:
+      - src.maharashtra-1974-pandharpur-temples-act
+relations:
+  - kind: related-to
+    target: tradition.pandharpur-wari
+  - kind: related-to
+    target: event.sane-guruji-fast-pandharpur-entry
+tags:
+  - pandharpur
+  - vitthal
+  - temple-law
+review:
+  status: draft
+  author: codex-gpt-6

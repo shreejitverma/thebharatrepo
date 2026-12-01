@@ -1,0 +1,71 @@
+id: event.draupadi-questions-assembly
+type: event
+kind: event
+names:
+  en: "Draupadi questions the legality of her wager"
+  iast: "Sabhāyāṃ Draupadyāḥ praśna"
+  native: "सभायां द्रौपद्याः प्रश्न"
+summary: >-
+  In the Mahabharata, Draupadi asks whether Yudhishthira had any right to stake her after losing
+  himself. Her challenge divides members of the Kuru assembly.
+summaries:
+  kids: >-
+    In the Mahabharata, Draupadi asks the court a difficult question. How could Yudhishthira bet
+    her in the game after he had already lost his own freedom?
+  teen: >-
+    The Sabha Parvan gives Draupadi a question about authority over herself and the order of the
+    wagers. The court hears conflicting answers about what dharma requires.
+region: "Kuru court in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3138 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Dyuta episode" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. This reckoning puts
+      the war around 3138 BCE, counting back from the conventional Kali epoch.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3102 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Dyuta episode" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Aihole reckoning
+      places the Bharata war around 3102 BCE.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2449 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Dyuta episode" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Yudhishthira era
+      quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds are a broad window
+      inferred from the epic sequence.
+      This window extends back from the conventional anchor to cover the preceding years.
+claims:
+  - text: >-
+      The Sabha Parvan of the Mahabharata gives Draupadi's question about who was lost first and
+      records disagreement in the assembly, including Vikarna's objection.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Dyuta episode" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: located-at, target: site.hastinapura, note: "The epic setting of the Kuru court." }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: event.pandavas-lose-dice-game }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

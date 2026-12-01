@@ -1,0 +1,38 @@
+id: event.keith-publishes-taittiriya-translation
+type: event
+kind: dharma
+names:
+  en: A. B. Keith publishes his English translation of the Taittiriya Samhita
+summary: A. B. Keith published his English translation of the Taittiriya Samhita in 1914 as The Veda of the Black Yajus School. The two volumes present ritual formulas alongside prose explaining their use.
+summaries:
+  kids: Keith translated a Vedic collection that includes words to say during ceremonies and explanations of what people do during them.
+  teen: Keith's translation gave English readers access to a Black Yajurveda text that combines ritual formulas with prose exposition. Harvard published it in two volumes.
+region: Cambridge, Massachusetts
+datings:
+  - method: documentary
+    range:
+      earliest: "1914"
+      latest: "1914"
+      precision: year
+      circa: false
+    grade: A
+    label: Harvard Oriental Series imprint
+    sources:
+      - src.keith-1914-veda-black-yajus-school
+claims:
+  - text: The translation appeared as volumes 18 and 19 of the Harvard Oriental Series.
+    grade: A
+    sources:
+      - src.keith-1914-veda-black-yajus-school
+relations:
+  - kind: related-to
+    target: text.krishna-yajurveda
+  - kind: related-to
+    target: text.yajurveda
+tags:
+  - textual-transmission
+  - vedas
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,37 @@
+id: "event.bhoja-begins-bhojpur-shrine"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders begin the monumental Shiva shrine at Bhojpur"
+summary: "Builders began a large Shiva temple at Bhojpur during the period of the Paramara ruler Bhoja. The shrine was left unfinished, and the surrounding rock preserves drawings that help reconstruct the planned building."
+summaries:
+  kids: "The builders at Bhojpur left a huge Shiva shrine unfinished. Drawings cut into nearby rock show some of the shapes they meant to build."
+  teen: "Adam Hardy measured the architectural drawings around Bhojpur and compared them with the standing temple. The drawings provide clues to parts of its intended form that were never finished."
+region: "Raisen, Madhya Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "1010 CE"
+      latest: "1055 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Bhoja's Paramara building programme"
+    sources: ["src.hardy-2015-bhojpur-drawings"]
+    note: "The conventional attribution places the project in Bhoja's reign in the first half of the eleventh century."
+claims:
+  - text: "The unfinished temple preserves a large linga and architectural outlines engraved on rock around the building site."
+    grade: "B"
+    sources: ["src.hardy-2015-bhojpur-drawings"]
+  - text: "Hardy identified a close correspondence between one of the drawings and the standing parts of the temple."
+    grade: "B"
+    sources: ["src.hardy-2015-bhojpur-drawings"]
+relations:
+  - kind: "related-to"
+    target: "polity.paramara-dynasty"
+  - kind: "related-to"
+    target: "event.samarangana-architecture-rules"
+tags: ["shaivism","paramaras","architectural-drawing"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,27 @@
+id: event.paluskar-gandharva-mahavidyalaya-lahore
+type: event
+kind: art
+names:
+  en: "Vishnu Digambar Paluskar opens the Gandharva Mahavidyalaya in Lahore"
+summary: "In 1901, Vishnu Digambar Paluskar opened the Gandharva Mahavidyalaya music school in Lahore. The school helped extend the teaching of Hindustani music to students outside established musician families."
+summaries:
+  kids: "Vishnu Digambar Paluskar opened a music school in Lahore in 1901. Students could learn Hindustani music in classes."
+  teen: "Paluskar’s school was part of a movement to make Hindustani music teachable in public institutions. Written materials and structured instruction supported that work."
+region: "Lahore, British India, now Pakistan"
+datings:
+  - method: documentary
+    range: { earliest: "1901", latest: "1901", precision: year, circa: false }
+    grade: B
+    label: "Histories of Hindustani music education"
+    sources: ["src.bakhle-2005-two-men-and-music", "src.van-der-linden-2022-hindu-nationalism-north-indian-music"]
+claims:
+  - text: "Paluskar founded the Lahore Gandharva Mahavidyalaya in 1901."
+    grade: B
+    sources: ["src.van-der-linden-2022-hindu-nationalism-north-indian-music", "src.bakhle-2005-two-men-and-music"]
+  - text: "His teaching movement used written materials and institutional curricula to spread music instruction."
+    grade: B
+    sources: ["src.bakhle-2005-two-men-and-music", "src.van-der-linden-2022-hindu-nationalism-north-indian-music"]
+relations:
+  - { kind: related-to, target: tradition.hindustani-classical-music }
+  - { kind: related-to, target: event.bhatkhande-all-india-music-conference }
+review: { status: draft, author: "codex-gpt-6" }

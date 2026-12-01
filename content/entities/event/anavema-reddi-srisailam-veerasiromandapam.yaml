@@ -1,0 +1,38 @@
+id: event.anavema-reddi-srisailam-veerasiromandapam
+type: event
+kind: dharma
+names:
+  en: Anavema Reddi builds the Viramantapa at Srisailam
+summary: An inscription from 1378 credits the Reddi ruler Anavema with the Viramantapa at Srisailam. The
+  building was dedicated for the religious merit of his uncle Annaya.
+summaries:
+  kids: Anavema Reddi built a hall at the Shiva shrine of Srisailam and dedicated its merit to his uncle.
+  teen: The dated record identifies both the builder of the hall and the relative whose merit the work was
+    meant to increase. It places the Reddi court within the patronage network of Srisailam.
+region: Srisailam, Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1378 CE
+      latest: 1378 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Srisailam inscription of Anavema Reddi
+    sources:
+      - src.sarma-1948-history-of-reddi-kingdoms
+claims:
+  - text: The Srisailam inscription records that the ruler erected the Viramantapa for the merit of his uncle
+      Annaya.
+    grade: A
+    sources:
+      - src.sarma-1948-history-of-reddi-kingdoms
+relations:
+  - kind: related-to
+    target: polity.reddi-kingdom
+tags:
+  - srisailam
+  - shaiva
+review:
+  status: draft
+  author: codex-gpt-6

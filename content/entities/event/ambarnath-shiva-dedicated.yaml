@@ -1,0 +1,44 @@
+id: "event.ambarnath-shiva-dedicated"
+type: "event"
+kind: "dharma"
+names:
+  en: "Shilahara officials complete a temple at Ambarnath"
+summary: "An inscription dated 1060 CE credits Shilahara officials with completing building work associated with Chhittaraja. V. V. Mirashi identifies their project with the standing Ambarnath Shiva temple, though earlier editors differed on what the damaged passage describes."
+summaries:
+  kids: "An inscription on a stone temple at Ambarnath helps us learn which rulers supported it. The temple is dedicated to Shiva."
+  teen: "The dated inscription ties building work to officials of the Shilahara court. Mirashi reads it as recording the completion of the Ambarnath Shiva temple by officials serving Mamvaniraja."
+region: "Thane, Maharashtra"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "1060 CE"
+      latest: "1060 CE"
+      precision: "year"
+      circa: false
+    grade: "C"
+    label: "Shaka year 982"
+    sources:
+      - id: "src.mirashi-1977-silahara-inscriptions"
+        locator: "no. 17"
+    note: "Mirashi interprets the record of Shaka 982, equivalent to 1060 CE, as dating the completion of work begun by Chhittaraja."
+claims:
+  - text: "The inscription names the ruler Mamvaniraja, several officials and the earlier ruler Chhittaraja."
+    grade: "A"
+    sources:
+      - id: "src.mirashi-1977-silahara-inscriptions"
+        locator: "no. 17"
+  - text: "Mirashi identifies the stone temple at Ambarnath with the project in the inscription. Bhagvanlal Indraji considered the possibility that the record referred to a building nearby."
+    grade: "C"
+    sources:
+      - id: "src.mirashi-1977-silahara-inscriptions"
+        locator: "no. 17, commentary"
+  - text: "The temple is classified within the Bhumija architectural tradition."
+    grade: "B"
+    sources: ["src.tadgell-2008-the-east"]
+relations:
+  - kind: "related-to"
+    target: "concept.shaka-era"
+tags: ["shaivism","bhumija","shilahara"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

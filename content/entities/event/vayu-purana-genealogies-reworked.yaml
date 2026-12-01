@@ -1,0 +1,73 @@
+id: event.vayu-purana-genealogies-reworked
+type: event
+kind: dharma
+names:
+  en: Redactors extend the Vayu Purana’s dynastic account to the early Guptas
+  iast: Vāyupurāṇa kī vaṃśāvalī meṃ Gupta vaṃśa
+  native: वायुपुराण की वंशावली में गुप्त वंश
+  nativeLang: hi
+summary: A layer of the dynastic account transmitted in the Vayu Purana names the early Guptas.
+  Its date is uncertain. Comparisons across related Puranas allow scholars to propose when this
+  layer took shape.
+summaries:
+  kids: The Vayu Purana tells about royal families. One part names the Guptas, giving historians a
+    clue to when it may have been added.
+  teen: Parallels across Puranas help reconstruct how their lists of rulers developed. The proposed
+    date refers to one layer of the genealogies.
+region: Northern India
+datings:
+  - method: textual-internal
+    range:
+      earliest: "320"
+      latest: "335"
+      precision: decade
+      circa: true
+    grade: C
+    label: F. E. Pargiter’s early Gupta reconstruction
+    sources:
+      - id: src.pargiter-1913-dynasties-kali-age
+        locator: Age of the Compilation of the Account
+    note: Pargiter puts the closing of the dynastic account just after Chandragupta I established his
+      kingdom, based on the territories named and the omission of Samudragupta’s conquests.
+    primaryReason: This reconstruction dates the incorporation of the early Gupta notice into the
+      dynastic account, the redaction under discussion.
+  - method: textual-internal
+    range:
+      earliest: "320"
+      latest: "450"
+      precision: century
+      circa: true
+    grade: C
+    label: Early Gupta horizon with allowance for later revision
+    sources:
+      - src.hazra-1940-puranic-records
+      - src.rocher-1986-puranas
+    note: The early Gupta reference gives a lower bound. Hazra places the differentiation of the
+      related Vayu and Brahmanda traditions around 400 CE, allowing for later transmission of
+      shared material.
+claims:
+  - text: The Vayu and Brahmanda Puranas transmit closely related dynastic lists, with corresponding
+      notices of Gupta rule.
+    grade: B
+    sources:
+      - src.pargiter-1913-dynasties-kali-age
+      - src.hazra-1940-puranic-records
+relations:
+  - kind: related-to
+    target: text.puranas
+  - kind: related-to
+    target: text.brahmanda-purana
+  - kind: related-to
+    target: text.vishnu-purana
+  - kind: related-to
+    target: polity.gupta-empire
+debate: Pargiter treated the political horizon at the end of the list as evidence for an early
+  fourth-century compilation. The transmission of shared material between Puranas leaves the date
+  of its incorporation into the Vayu recension less secure.
+tags:
+  - purana
+  - genealogy
+  - gupta
+review:
+  status: draft
+  author: codex-gpt-6

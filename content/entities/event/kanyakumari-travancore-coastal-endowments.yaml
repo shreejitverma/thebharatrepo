@@ -1,0 +1,24 @@
+id: event.kanyakumari-travancore-coastal-endowments
+type: event
+kind: dharma
+names:
+  en: "A Travancore ruler funds works at Kanyakumari's Bhagavati temple"
+summary: "A Tamil inscription at Kanyakumari records a contribution by the Travancore ruler Balarama Varman toward expenditure at the Bhagavati temple. The published edition dates the record to 1760-61."
+summaries:
+  kids: "A temple record says that a Travancore ruler gave money to help pay for work at the shrine of Bhagavati at Kanyakumari."
+  teen: "The Kanyakumari plate itemises temple expenditure and names a contribution from Balarama Varman. It gives direct evidence of Travancore patronage at the coastal shrine."
+region: "Kanyakumari, Tamil Nadu"
+datings:
+  - method: epigraphic
+    range: { earliest: "1760", latest: "1761", precision: year, circa: true }
+    grade: A
+    label: "Kanyakumari plate of Balarama Varman"
+    sources: [{ id: "src.nayar-mahalingam-1952-selected-malayalam-inscriptions", locator: "No. 25, pp. 121-124" }]
+claims:
+  - text: "The edition translates the ruler's contribution as 3,000 panam toward six items of temple expenditure."
+    grade: A
+    sources: [{ id: "src.nayar-mahalingam-1952-selected-malayalam-inscriptions", locator: "No. 25, p. 124" }]
+relations:
+  - { kind: issued-by, target: polity.kingdom-of-travancore }
+tags: ["pilgrimage","kanyakumari","bhagavati","inscription"]
+review: { status: draft, author: codex-gpt-6 }

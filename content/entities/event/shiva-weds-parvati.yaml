@@ -1,0 +1,52 @@
+id: event.shiva-weds-parvati
+type: event
+kind: dharma
+names:
+  en: "Shiva marries Parvati"
+  iast: "Śivapārvatīvivāha"
+  native: "शिवपार्वतीविवाह"
+summary: >-
+  In Kalidasa's Kumarasambhava, Parvati wins Shiva through ascetic practice. Their marriage joins
+  the ascetic god and the daughter of Himalaya, whose son the gods expect to defeat Taraka.
+summaries:
+  kids: >-
+    In Kalidasa's poem, Parvati goes through years of hard practice and wins Shiva's love. Their
+    wedding brings gods and sages together.
+  teen: >-
+    Kalidasa places a wedding at the centre of a poem about two ascetics. The gods need a son of
+    Shiva to face Taraka, while Parvati's choice and determination drive the marriage story.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Parvati in the Vaivasvata manvantara of the Prabhasa Khanda"
+    sources:
+      - { id: src.tagare-2003-skanda-purana-part-19, locator: "Prabhasa Kshetra Mahatmya 19.59-67" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda, birth of Skanda" }
+      - src.gonzalezreimann-2021-ramayana-and-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Prabhasa Khanda places Parvati's birth and Shiva's request for her hand after the sixth
+      manvantara. The Balakanda already presents them as a married pair in an account told to Rama.
+      Together these give a broad window before the close of Rama's Treta in the current-cycle
+      reckoning.
+claims:
+  - text: >-
+      Canto 7 of the Kumarasambhava gives a classical Sanskrit account of the marriage, from the
+      couple's preparations to the wedding rites.
+    grade: A
+    sources:
+      - { id: src.smith-2005-birth-of-kumara, locator: "Cantos 6-7" }
+  - text: >-
+      The Prabhasa Khanda links the union to Parvati's birth to Himavat after her former life as
+      Sati.
+    grade: A
+    sources:
+      - { id: src.tagare-2003-skanda-purana-part-19, locator: "Prabhasa Kshetra Mahatmya 19.54-67" }
+relations:
+  - { kind: related-to, target: person.kalidasa }
+  - { kind: related-to, target: text.skanda-purana }
+  - { kind: related-to, target: text.shiva-purana }
+  - { kind: related-to, target: cosmology.vaivasvata-manvantara }
+tags: [purana, shiva, parvati]
+review: { status: draft, author: "codex-gpt-6" }

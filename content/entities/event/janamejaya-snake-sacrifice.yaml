@@ -1,0 +1,86 @@
+id: event.janamejaya-snake-sacrifice
+type: event
+kind: dharma
+names:
+  en: "Astika stops Janamejaya's snake sacrifice"
+  iast: "Āstīkena sarpasatranivāraṇa"
+  native: "आस्तीकेन सर्पसत्रनिवारण"
+summary: >-
+  In the Mahabharata, Janamejaya holds a sacrifice to destroy snakes in retaliation for
+  Parikshit's death. Astika obtains a promise of a boon and uses it to stop the rite.
+summaries:
+  kids: >-
+    In the Mahabharata, a king begins a ceremony meant to destroy snakes. Astika asks the king for
+    a favour and persuades him to end it.
+  teen: >-
+    The Adi Parvan sets the epic's recitation at Janamejaya's sacrifice. Astika's intervention in
+    the ritual interrupts the king's attempt to avenge his father's death.
+region: "Janamejaya's sacrificial assembly in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3100 BCE", latest: "2900 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, Astika episode" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan 1.45.15-16" }
+    note: >-
+      The episode follows Parikshit's death in the next generation after the Pandavas' departure.
+      This reckoning puts the war around 3138 BCE, counting back from the conventional Kali epoch.
+      The epic gives Parikshit sixty years of rule and places the sacrifice in his son's reign.
+      The rounded bounds cover that later generation.
+  - method: traditional-puranic
+    range: { earliest: "3100 BCE", latest: "2900 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, Astika episode" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan 1.45.15-16" }
+    note: >-
+      The episode follows Parikshit's death in the next generation after the Pandavas' departure.
+      The Aihole reckoning places the Bharata war around 3102 BCE. The bounds are a broad window
+      inferred from the epic sequence.
+      The epic gives Parikshit sixty years of rule and places the sacrifice in his son's reign.
+      The rounded bounds cover that later generation.
+  - method: traditional-puranic
+    range: { earliest: "2400 BCE", latest: "2200 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, Astika episode" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan 1.45.15-16" }
+    note: >-
+      The episode follows Parikshit's death in the next generation after the Pandavas' departure.
+      The Yudhishthira era quoted by Kalhana places the Kuru generation around 2449 BCE. The
+      bounds are a broad window inferred from the epic sequence.
+      The epic gives Parikshit sixty years of rule and places the sacrifice in his son's reign.
+      The rounded bounds cover that later generation.
+claims:
+  - text: >-
+      The Adi Parvan of the Mahabharata tells how Astika asks Janamejaya to stop the sacrifice
+      while Takshaka, the snake associated with Parikshit's death, is still in danger.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, Astika episode" }
+  - text: >-
+      The sacrifice supplies the setting for Vaishampayana's narration of the Mahabharata to
+      Janamejaya.
+    grade: B
+    sources:
+      - { id: src.balkaran-2023-visions-revisions, locator: "Chapter 2, Adam Bowles" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: event.parikshit-enthroned }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

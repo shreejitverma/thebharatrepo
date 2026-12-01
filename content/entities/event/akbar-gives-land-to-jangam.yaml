@@ -1,0 +1,50 @@
+id: event.akbar-gives-land-to-jangam
+type: event
+kind: event
+names:
+  en: Akbar confirms land for the Shaiva Jangams in Banaras
+summary: An order attributed to Akbar in 1563 confirmed cultivated land for Arjun Jangam in Banaras.
+  The grant was among several involving the Jangambari matha that were later produced in court.
+summaries:
+  kids: Akbar told officials to let a Shaiva monastery keep land that helped support its work.
+  teen: The grant was a source of maintenance for a Virashaiva monastery. The surviving documentation
+    includes later copies and confirmations, which historians assess individually for authenticity.
+region: Banaras, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1563"
+      latest: "1563"
+      precision: year
+      circa: false
+    grade: B
+    label: Akbar's first confirmation for the Jangambari matha
+    sources:
+      - src.khan-2023-jangambari-math
+    note: Mohd. Motiur Rahman Khan dates the order to AH 971.
+claims:
+  - text: Khan describes the 1563 order as confirming land already held by Arjun Jangam and directing
+      officials to refrain from demanding additional taxes.
+    grade: B
+    sources:
+      - src.khan-2023-jangambari-math
+  - text: A separate confirmation ascribed to 1566 survives in a form whose terminology Khan regards as
+      suspect.
+    grade: C
+    sources:
+      - id: src.khan-2023-jangambari-math
+        locator: note 11
+relations:
+  - kind: issued-by
+    target: person.akbar
+  - kind: related-to
+    target: polity.kashi
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - banaras
+  - jangam
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

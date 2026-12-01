@@ -1,0 +1,54 @@
+id: event.sundarar-sings-devotees
+type: event
+kind: dharma
+names:
+  en: Sundarar sings the roll of Shiva’s devotees
+  iast: Cuntarar Tiruttoṇṭattokai pāṭutal
+  native: சுந்தரர் திருத்தொண்டத்தொகை பாடுதல்
+  nativeLang: ta
+summary: In the Tiruttondattokai, Sundarar names Shiva’s devotees and declares his service to
+  them. Later Tamil Shaiva authors used the hymn as a framework for longer accounts of the
+  saints.
+summaries:
+  kids: Sundarar sang a list of people devoted to Shiva. Later writers told longer stories about
+    the people he named.
+  teen: Sundarar describes himself as the servant of Shiva’s servants. His list in Tevaram 7.39
+    helped shape the later canon of Nayanar stories.
+region: Tamil country
+datings:
+  - method: textual-internal
+    range:
+      earliest: 701 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Early medieval Tamil Shaiva hymn chronology
+    sources:
+      - src.peterson-1989-poems-to-siva
+      - src.shulman-2016-tamil-biography
+    note: Literary histories place Sundarar in the eighth or ninth century. The hymn carries no
+      exact year.
+claims:
+  - text: The Tiruttondattokai survives as hymn 39 of the seventh book of the Tirumurai.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+      - src.peterson-1989-poems-to-siva
+  - text: Nambiyandar Nambi expands Sundarar’s list before Sekkizhar develops the lives in the
+      Periya Puranam.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+      - src.shulman-2016-tamil-biography
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+tags:
+  - bhakti
+  - tamil
+  - tevaram
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

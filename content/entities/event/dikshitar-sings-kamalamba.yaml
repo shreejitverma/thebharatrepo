@@ -1,0 +1,54 @@
+id: event.dikshitar-sings-kamalamba
+type: event
+kind: art
+names:
+  en: Muthuswami Dikshitar composes the Kamalamba Navavarana cycle
+  iast: Muttucuvāmi Tīṭcitar Kamalāmpā Navāvaraṇak kīrttaṉaikaḷai iyaṟṟutal
+  native: முத்துசுவாமி தீட்சிதர் கமலாம்பா நவாவரணக் கீர்த்தனைகளை இயற்றுதல்
+  nativeLang: ta
+summary: Muthuswami Dikshitar composes a Sanskrit cycle in praise of Kamalamba of Tiruvarur.
+  The songs set the nine enclosures of the Sri Chakra into a Carnatic musical sequence.
+summaries:
+  kids: Dikshitar wrote a group of songs to the goddess Kamalamba. Each main song follows one
+    part of a sacred design.
+  teen: The Kamalamba Navavarana cycle relates its nine principal compositions to the enclosures
+    of the Sri Chakra. The Sanskrit lyrics bring Sri Vidya ritual vocabulary into a body of
+    Carnatic music.
+region: Tiruvarur, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1795 CE
+      latest: 1835 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Dikshitar’s mature compositional period
+    sources:
+      - src.tenijenhuis-2011-kirtana
+    note: The published musical study places the cycle within Dikshitar’s career. The surviving
+      material gives no exact year of composition.
+claims:
+  - text: The cycle includes nine principal compositions associated with the nine enclosures of
+      the Sri Chakra.
+    grade: B
+    sources:
+      - id: src.tenijenhuis-2011-kirtana
+        locator: Kamalambika Navavarana Kirtana-s
+  - text: The songs address Kamalamba, the goddess associated with the Tiruvarur shrine.
+    grade: B
+    sources:
+      - src.tenijenhuis-2011-kirtana
+relations:
+  - kind: related-to
+    target: person.muthuswami-dikshitar
+  - kind: related-to
+    target: tradition.carnatic-music
+tags:
+  - bhakti
+  - sanskrit
+  - carnatic
+  - sri-vidya
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,49 @@
+id: "event.pandrethan-shiva-temple-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the stone Shiva temple at Pandrethan"
+summary: "Builders assembled the Pandrethan shrine from cut stone and gave it a pyramidal roof. Scholars disagree on the date, in part because an early tenth-century identification depends on linking the building to a shrine named in Kalhana's chronicle."
+summaries:
+  kids: "This stone temple near Srinagar has a roof like a stepped pyramid. Its carvings and shape give historians clues about its age."
+  teen: "Some studies date the temple to about 920 CE by following an older identification. Comparing the Shaiva imagery and architectural form with other Kashmiri temples has led to earlier estimates."
+region: "Srinagar, Jammu and Kashmir"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "700 CE"
+      latest: "900 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Susan Huntington's stylistic estimate"
+    sources: ["src.huntington-1985-art-ancient-india"]
+    note: "Huntington places the monument about the eighth or ninth century from comparisons of the sculpture."
+  - method: "textual-internal"
+    range:
+      earliest: "913 CE"
+      latest: "921 CE"
+      precision: "year"
+      circa: true
+    grade: "C"
+    label: "Ram Chandra Kak's identification"
+    sources: ["src.kak-1933-ancient-monuments-kashmir","src.bilham-2013-kashmir-landslide"]
+    note: "This dating identifies the standing temple with a foundation placed in the early tenth century by Kalhana's chronicle."
+    primaryReason: "The identification would date construction of the standing shrine itself."
+claims:
+  - text: "The surviving monument is a square masonry shrine with a pyramidal stone roof."
+    grade: "B"
+    sources: ["src.bilham-2013-kashmir-landslide"]
+  - text: "The early tenth-century dating depends on the identification with Meruvardhana's foundation, which Kalhana describes as a Vishnu shrine."
+    grade: "C"
+    sources: ["src.kak-1933-ancient-monuments-kashmir","src.stein-1900-rajatarangini"]
+relations:
+  - kind: "related-to"
+    target: "polity.karkota-dynasty"
+  - kind: "related-to"
+    target: "polity.utpala-dynasty"
+tags: ["shaivism","kashmiri-architecture","temple-architecture"]
+debate: "Kak linked the standing shrine to the monument ascribed to Meruvardhana in Kalhana's chronicle. Huntington assigns the existing building an earlier date by comparing its sculpture and Shaiva imagery with other Kashmiri works."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

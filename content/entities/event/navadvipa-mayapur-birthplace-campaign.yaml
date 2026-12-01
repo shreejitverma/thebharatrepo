@@ -1,0 +1,43 @@
+id: event.navadvipa-mayapur-birthplace-campaign
+type: event
+kind: dharma
+names:
+  en: Bhaktivinoda campaigns for Mayapur as Chaitanya's birthplace
+summary: Kedarnath Datta Bhaktivinoda identified a site across the river from Navadvipa as Chaitanya's
+  birthplace and organised support for it. The campaign helped establish Mayapur as a pilgrimage
+  destination.
+summaries:
+  kids: Bhaktivinoda believed he had found where Chaitanya was born. He worked with others to make the place a
+    pilgrimage site.
+  teen: Bhaktivinoda's identification of a site in 1888 became the basis of a public campaign. Historian
+    Varuni Bhatia studies how its advocates used devotion and historical argument to establish Mayapur as a
+    sacred place.
+region: Mayapur and Navadvipa, West Bengal
+datings:
+  - method: documentary
+    range:
+      earliest: "1888"
+      latest: "1899"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.bhatia-2017-utopia-and-a-birthplace
+    label: Identification and subsequent public campaign
+claims:
+  - text: Varuni Bhatia dates Bhaktivinoda's identification of the site to 1888 and analyses the making of
+      Mayapur as a sacred birthplace.
+    grade: B
+    sources:
+      - src.bhatia-2017-utopia-and-a-birthplace
+relations:
+  - kind: related-to
+    target: person.chaitanya-mahaprabhu
+tags:
+  - mayapur
+  - navadvipa
+  - chaitanya
+  - pilgrimage
+review:
+  status: draft
+  author: codex-gpt-6

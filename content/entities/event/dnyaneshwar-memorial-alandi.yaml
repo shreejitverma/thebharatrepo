@@ -1,0 +1,51 @@
+id: "event.dnyaneshwar-memorial-alandi"
+type: "event"
+kind: "dharma"
+names:
+  en: "Dnyaneshwar enters samadhi at Alandi in Varkari memory"
+  native: "आळंदीतील ज्ञानेश्वरांची समाधी"
+  iast: "Āḷandītīl Jñāneśvarāñcī samādhī"
+  nativeLang: "mr"
+summary: "Varkari tradition remembers Dnyaneshwar entering final samadhi at Alandi near the end of the thirteenth century. His shrine became a focus of pilgrimage and remembrance of the Marathi poet."
+summaries:
+  kids: "Varkaris tell how the poet Dnyaneshwar entered deep meditation for the last time at Alandi. Pilgrims still visit his shrine there."
+  teen: "Varkari accounts place Dnyaneshwar’s final samadhi at Alandi around 1296. Hagiography transmits the episode, and the shrine became a center of public devotion."
+region: "Alandi, Maharashtra"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1250 CE"
+      latest: "1300 CE"
+      best: "1296 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Varkari chronology"
+    sources:
+      - "src.novetzke-2016-quotidian-revolution"
+      - "src.mahipati-2007-stories-of-indian-saints"
+    note: "The received date is about 1296 CE."
+claims:
+  - text: "Mahipati relates the Alandi samadhi in the Bhaktavijaya, an eighteenth-century collection of saints’ lives."
+    grade: "B"
+    sources:
+      - "src.mahipati-2007-stories-of-indian-saints"
+  - text: "Alandi became a center for commemorating Dnyaneshwar, including a yearly observance of his samadhi."
+    grade: "B"
+    sources:
+      - "src.novetzke-2008-religion-public-memory"
+      - "src.daukes-2014-female-voices"
+relations:
+  - kind: "related-to"
+    target: "person.jnaneshwar"
+  - kind: "related-to"
+    target: "text.jnaneshwari"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "alandi"
+  - "varkari"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

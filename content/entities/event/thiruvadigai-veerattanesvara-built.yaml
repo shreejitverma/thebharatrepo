@@ -1,0 +1,34 @@
+id: "event.thiruvadigai-veerattanesvara-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Pallava builders raise the Veerattanesvara temple at Thiruvadigai"
+summary: "The early structural shrine at the Veerattanesvara temple belongs to the Pallava period. An inscription attributed to Paramesvaravarman II gives a clue to the date of the early work within the larger complex."
+summaries:
+  kids: "Part of the Shiva temple at Thiruvadigai was built in Pallava times. An old inscription helps historians study that early shrine."
+  teen: "The standing complex has a longer building history. The dating of its early Pallava shrine draws on the form of the building and an inscription attributed to Paramesvaravarman II."
+region: "Cuddalore, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "700 CE"
+      latest: "750 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Early eighth-century Pallava phase"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+    note: "The structural temple has been placed near the reign of Paramesvaravarman II using a regnal inscription and architectural comparisons."
+claims:
+  - text: "The architectural study in the volume edited by Pramod Chandra connects the early work to an inscription in the king's third regnal year and proposes that construction may have been completed under Paramesvaravarman II."
+    grade: "C"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+relations:
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+  - kind: "related-to"
+    target: "tradition.nayanars"
+tags: ["shaivism","structural-temples","pallava"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,48 @@
+id: "event.jambhoji-founds-bishnoi-samrathal"
+type: "event"
+kind: "dharma"
+names:
+  en: "Jambhoji sets out the Bishnoi precepts at Samrathal Dhora"
+  native: "समराथल धोरा में जाम्भोजी के उनतीस नियम"
+  iast: "Samarāthala Dhorā meṃ Jāmbhojī ke unatīsa niyama"
+  nativeLang: "hi"
+summary: "Bishnoi tradition places Jambhoji’s founding instruction at Samrathal Dhora in 1485. The community’s twenty-nine precepts connect religious and everyday duties with protection of living animals and trees."
+summaries:
+  kids: "Bishnois remember Jambhoji teaching twenty-nine rules. Some ask people to care for animals and protect living trees."
+  teen: "At Samrathal Dhora, the Bishnoi founding tradition remembers Jambhoji setting out rules of conduct. Scholars document how followers understand care for living things as religious practice."
+region: "Samrathal Dhora, Rajasthan"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1450 CE"
+      latest: "1500 CE"
+      best: "1485 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Bishnoi founding chronology"
+    sources:
+      - "src.nadal-2022-ante-litteram-one-health"
+    note: "The received date for the founding instruction at Samrathal is 1485 CE."
+claims:
+  - text: "James Wilson’s nineteenth-century settlement report records the tradition that Jambhoji took up teaching on a sandhill near Bikaner."
+    grade: "B"
+    sources:
+      - { id: src.wilson-1884-sirsa-settlement, locator: "p. 136" }
+  - text: "Bishnois understand the name of their community in relation to the twenty-nine precepts attributed to Jambhoji."
+    grade: "B"
+    sources:
+      - "src.nadal-2022-ante-litteram-one-health"
+  - text: "Precepts discussed in ethnographic research include prohibitions on killing animals and cutting green trees."
+    grade: "B"
+    sources:
+      - "src.nadal-2022-ante-litteram-one-health"
+relations: []
+tags:
+  - "bhakti"
+  - "bishnoi"
+  - "rajasthan"
+  - "religious-ecology"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

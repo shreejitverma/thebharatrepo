@@ -1,0 +1,54 @@
+id: event.prolaya-restores-vilasa-grant
+type: event
+kind: event
+names:
+  en: Prolaya Nayaka issues the Vilasa grant
+summary: Prolaya Nayaka granted Vilasa to a Brahmana recipient in a Sanskrit copper-plate charter
+  issued around 1330. The charter presents the gift as part of a restoration of order after the fall
+  of Kakatiya power.
+summaries:
+  kids: Prolaya Nayaka gave a village to a scholar. The gift and the ruler's reasons for making it
+    were recorded on copper plates.
+  teen: The charter records a land grant and describes the period after the Kakatiyas in sharply
+    partisan language. Cynthia Talbot reads the restoration of grants as part of the new ruler's
+    claim to authority.
+region: Godavari region, Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1325"
+      latest: "1335"
+      precision: decade
+      circa: true
+    grade: C
+    label: Approximate date of the Vilasa copper plates
+    sources:
+      - src.sircar-1958-epigraphia-indica-vol-32
+      - src.talbot-2001-precolonial-india-in-practice
+    note: The plates are dated approximately in the published edition and historical reconstruction.
+claims:
+  - text: The Sanskrit charter records Prolaya Nayaka's grant of Vilasa to Vennaya.
+    grade: A
+    sources:
+      - id: src.sircar-1958-epigraphia-indica-vol-32
+        locator: Vilasa Grant of Prolaya-Nayaka
+  - text: The charter links Prolaya's authority to the restoration of Brahmanical land grants after the
+      Kakatiya collapse.
+    grade: A
+    sources:
+      - src.sircar-1958-epigraphia-indica-vol-32
+      - src.talbot-2001-precolonial-india-in-practice
+relations:
+  - kind: related-to
+    target: polity.musunuri-nayakas
+  - kind: related-to
+    target: polity.kakatiya-dynasty
+  - kind: related-to
+    target: event.tughluq-army-takes-warangal
+tags:
+  - vilasa
+  - land-grant
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

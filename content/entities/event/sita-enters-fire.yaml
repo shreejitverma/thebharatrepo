@@ -1,0 +1,58 @@
+id: event.sita-enters-fire
+type: event
+kind: dharma
+names:
+  en: "Sita enters the fire after the Lanka battle"
+  iast: "Sītāgnipraveśa"
+  native: "सीताग्निप्रवेश"
+summary: >-
+  In the Valmiki Ramayana, Sita enters a fire after Rama publicly questions her following her
+  captivity. Agni brings her out unharmed and speaks on her behalf.
+summaries:
+  kids: >-
+    In the Ramayana, Sita speaks up after Rama questions her. The story says that the fire god
+    Agni brings her safely out of the flames.
+  teen: >-
+    The Yuddhakanda places Sita's reply and entry into the fire after the battle. Agni returns her
+    unharmed and testifies to her fidelity, a scene that later retellings reshape.
+region: "Lanka campaign in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2009-ramayana-yuddhakanda, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2009-ramayana-yuddhakanda, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Yuddhakanda of the Valmiki Ramayana records Sita ordering a pyre prepared and Agni
+      returning her with testimony to her conduct during captivity.
+    grade: A
+    sources:
+      - { id: src.goldman-2009-ramayana-yuddhakanda, locator: "Yuddhakanda" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: event.ravana-falls-in-lanka }
+  - { kind: related-to, target: text.ramcharitmanas }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

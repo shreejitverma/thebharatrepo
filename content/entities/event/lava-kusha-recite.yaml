@@ -1,0 +1,66 @@
+id: event.lava-kusha-recite
+type: event
+kind: art
+names:
+  en: "Lava and Kusha recite the Ramayana before Rama"
+  iast: "Lavakuśābhyāṃ Rāmāyaṇagāna"
+  native: "लवकुशाभ्यां रामायणगान"
+summary: >-
+  The Valmiki Ramayana portrays Lava and Kusha performing the poem before Rama. The closing book
+  places their recital at Rama's horse sacrifice.
+summaries:
+  kids: >-
+    In the Ramayana, Lava and Kusha sing the poem they learned from Valmiki. Rama hears the
+    brothers tell his own story.
+  teen: >-
+    The opening and closing books make the Ramayana part of its own plot. Rama hears Lava and
+    Kusha perform the poem, while the closing book provides the setting of his horse sacrifice.
+region: "Kosala in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda and Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda and Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Balakanda of the Valmiki Ramayana introduces the recital to Rama, and the Uttarakanda
+      returns to it in the account of his horse sacrifice.
+    grade: A
+    sources:
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda and Uttarakanda" }
+  - text: >-
+      Textual scholarship generally treats the framing books of the Valmiki Ramayana as later than
+      the core narrative of Books 2 to 6.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.brockington-1998-sanskrit-epics
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: tradition.shrauta-ritual }
+  - { kind: related-to, target: event.valmiki-composes-in-tradition }
+  - { kind: related-to, target: event.rama-abhisheka }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

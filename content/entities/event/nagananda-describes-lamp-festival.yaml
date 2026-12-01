@@ -1,0 +1,29 @@
+id: event.nagananda-describes-lamp-festival
+type: event
+kind: art
+names:
+  en: "The Nagananda portrays gifts for a lamp festival"
+summary: "The Sanskrit play Nagananda, attributed to Harsha, portrays a gift for a newly married couple at the Dipa-pratipad festival. The scene supplies early literary evidence for a festival associated with lights."
+summaries:
+  kids: "In a Sanskrit play called Nagananda, a king asks for a gift for a bride and groom during a festival of lamps."
+  teen: "In Act IV, a messenger asks Mitravasu to choose a gift for the bride and groom on Dipa-pratipad. The episode shows how a lamp festival could frame gift-giving in Sanskrit drama."
+region: "Northern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "600", latest: "700", precision: century, circa: true }
+    grade: C
+    label: "Approximate chronology of the Nagananda’s composition"
+    sources: ["src.keith-1924-sanskrit-drama"]
+    note: "The range allows for uncertainty within the period associated with the play’s attribution to Harsha."
+claims:
+  - text: "In Act IV, a messenger conveys King Vishvavasu’s wish to give a festival present to Malayavati and her groom."
+    grade: A
+    sources: [{ id: "src.boyd-1872-nagananda", locator: "Act IV" }]
+  - text: "Keith discusses Harsha’s authorship in connection with the account of the Chinese Buddhist pilgrim Yijing."
+    grade: B
+    sources: ["src.keith-1924-sanskrit-drama"]
+relations:
+  - { kind: related-to, target: person.harshavardhana }
+  - { kind: related-to, target: event.harsha-stages-spring-festival-in-ratnavali }
+  - { kind: related-to, target: event.albiruni-records-dipavali }
+review: { status: draft, author: "codex-gpt-6" }

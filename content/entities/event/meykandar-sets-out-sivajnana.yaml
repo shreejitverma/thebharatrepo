@@ -1,0 +1,47 @@
+id: event.meykandar-sets-out-sivajnana
+type: event
+kind: dharma
+names:
+  en: Meykandar composes the Sivajnanabodham
+  iast: Meykaṇṭār Civañāṉapōtam iyaṟṟutal
+  native: மெய்கண்டார் சிவஞானபோதம் இயற்றுதல்
+  nativeLang: ta
+summary: Meykandar sets out a compact Tamil teaching on Shiva, souls and bondage in the
+  Sivajnanabodham. The treatise became a reference point for later Shaiva Siddhanta authors.
+summaries:
+  kids: Meykandar wrote a short Tamil work about Shiva, the soul and what holds it back.
+  teen: The Sivajnanabodham uses a series of short statements to teach a view of Shiva, souls
+    and bondage. Later Tamil Shaiva Siddhanta writers developed its arguments.
+region: Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1201 CE
+      latest: 1300 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Relative chronology of the Meykandar lineage
+    sources:
+      - src.raman-2022-transformation-tamil-religion
+    note: Later treatises transmit and elaborate Meykandar’s teaching. Raman discusses the
+      uncertainties in assigning precise dates within the lineage.
+claims:
+  - text: The Sivajnanabodham is a short treatise that later Tamil Shaiva Siddhanta writers
+      treated as foundational.
+    grade: B
+    sources:
+      - src.raman-2022-transformation-tamil-religion
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: event.umapati-completes-sivaprakasam
+tags:
+  - bhakti
+  - tamil
+  - shaiva-siddhanta
+  - philosophy
+review:
+  status: draft
+  author: codex-gpt-6

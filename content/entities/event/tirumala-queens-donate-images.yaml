@@ -1,0 +1,53 @@
+id: event.tirumala-queens-donate-images
+type: event
+kind: dharma
+names:
+  en: Krishnadevaraya commissions portraits of himself and his queens at Tirumala
+summary: The Telugu Rayavachakamu associates Krishnadevaraya's temple visit in 1517 with the commission
+  of portraits of himself, Tirumaladevi and Chinnadevi. The life-sized metal images stand near the
+  entrance to the shrine.
+summaries:
+  kids: Three metal figures stand with folded hands at Tirumala. They show the king and two queens as
+    visitors offering respect.
+  teen: Crispin Branfoot connects the portraits with the royal visit of 1517 using the Rayavachakamu. The
+    portraits and their labels preserve the identities of both queens.
+region: Tirumala, Andhra Pradesh
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1517 CE
+      latest: 1517 CE
+      precision: year
+      circa: true
+    grade: C
+    label: Branfoot's reconstruction of the portrait commission
+    sources:
+      - src.branfoot-2018-heroic-rulers
+    note: The chronicle connects the commission with a royal visit dated by temple inscriptions.
+claims:
+  - text: The Telugu chronicle describes the king commissioning three metal images to attend on Venkateshvara.
+    grade: B
+    sources:
+      - id: src.aiyangar-1919-sources-vijayanagar-history
+        locator: Rayavachakamu
+      - src.branfoot-2018-heroic-rulers
+  - text: The surviving figures depict Krishnadevaraya flanked by Tirumaladevi and Chinnadevi.
+    grade: A
+    sources:
+      - src.branfoot-2018-heroic-rulers
+      - id: src.ramesan-1981-tirumala-temple
+        locator: Plate 5
+relations:
+  - kind: related-to
+    target: person.krishnadevaraya
+  - kind: related-to
+    target: polity.vijayanagara-empire
+  - kind: related-to
+    target: event.krishnadevaraya-makes-tirumala-gifts
+tags:
+  - bronze
+  - tirumala
+  - royal-portraiture
+review:
+  status: draft
+  author: codex-gpt-6

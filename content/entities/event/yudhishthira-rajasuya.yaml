@@ -1,0 +1,71 @@
+id: event.yudhishthira-rajasuya
+type: event
+kind: dharma
+names:
+  en: "Yudhishthira performs the Rajasuya"
+  iast: "Yudhiṣṭhirasya rājasūya"
+  native: "युधिष्ठिरस्य राजसूय"
+summary: >-
+  In the Mahabharata, Yudhishthira performs the Rajasuya, a royal consecration that asserts his
+  sovereignty. The gathering exposes rivalries, including over the honours given to Krishna.
+summaries:
+  kids: >-
+    In the Mahabharata, Yudhishthira holds a ceremony to mark his authority as a king. When
+    Krishna is honoured, another ruler objects.
+  teen: >-
+    The Sabha Parvan places a ceremony of sovereignty beside a dispute over who deserves the
+    highest honour. The assembly displays Yudhishthira's power and exposes its strains.
+region: "Indraprastha in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3138 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Rajasuya and Arghabhiharana episodes" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. This reckoning puts
+      the war around 3138 BCE, counting back from the conventional Kali epoch.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3102 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Rajasuya and Arghabhiharana episodes" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Aihole reckoning
+      places the Bharata war around 3102 BCE.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2449 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Rajasuya and Arghabhiharana episodes" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Yudhishthira era
+      quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds are a broad window
+      inferred from the epic sequence.
+      This window extends back from the conventional anchor to cover the preceding years.
+claims:
+  - text: >-
+      The Sabha Parvan of the Mahabharata narrates the Rajasuya and the objection Shishupala makes
+      to the honour accorded to Krishna.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Sabha Parvan, Rajasuya and Arghabhiharana episodes" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: tradition.shrauta-ritual }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: person.krishna }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,32 @@
+id: event.baladeva-writes-govinda-bhashya
+type: event
+kind: dharma
+names:
+  en: "Baladeva Vidyabhushana writes the Govinda Bhashya"
+summary: >-
+  Baladeva Vidyabhushana sets out a Gaudiya interpretation of the Brahma Sutras in the Govinda Bhashya. The work belongs to an era when court scrutiny of Vaishnava lineages gave debates about Vedanta institutional weight.
+summaries:
+  kids: >-
+    Baladeva wrote a guide to the Brahma Sutras for his school of Krishna devotion. It showed how his community understood the old teachings.
+  teen: >-
+    The Govinda Bhashya is a full Gaudiya reading of the Brahma Sutras. Kiyokazu Okita examines it in light of the Jaipur court's concerns about which lineages could claim authority.
+region: "Northern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "1725", latest: "1793", precision: century, circa: true }
+    grade: C
+    label: "Eighteenth-century setting of Baladeva's work"
+    sources: [{ id: src.okita-2014-hindu-theology, locator: "Baladeva's Govindabhāṣya" }]
+    note: >-
+      The range follows Baladeva's working horizon and the context of Jaipur's scrutiny of Vaishnava affiliations.
+claims:
+  - text: >-
+      Okita compares Baladeva's Brahma Sutra interpretation with earlier Gaudiya and Madhva theology to assess the relationship between intellectual inheritance and genealogical affiliation.
+    grade: B
+    sources: [{ id: src.okita-2014-hindu-theology, locator: "Baladeva's Govindabhāṣya" }]
+relations:
+  - { kind: commented-on, target: text.brahma-sutras }
+  - { kind: related-to, target: event.jiva-composes-sandarbhas }
+  - { kind: related-to, target: person.madhvacharya }
+tags: [gaudiya-vaishnava,vedanta,jaipur]
+review: { status: draft, author: codex-gpt-6 }

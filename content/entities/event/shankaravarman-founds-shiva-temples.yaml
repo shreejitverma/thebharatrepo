@@ -1,0 +1,48 @@
+id: "event.shankaravarman-founds-shiva-temples"
+type: "event"
+kind: "dharma"
+names:
+  en: "Shankaravarman's court builds Shiva temples at Pattan"
+summary: "Shankaravarman's court undertook the construction of Shiva temples at Shankarapattana, now Pattan. Kalhana connects the shrines to the king and Queen Sugandha, and excavation at Sugandhesa supports a late ninth-century start."
+summaries:
+  kids: "Two Shiva temples at Pattan are linked to a king and queen of Kashmir. Archaeologists studied charcoal near one temple's foundations to learn when work began."
+  teen: "Kalhana names two royal Shiva foundations at Shankarapattana. Radiocarbon measurements from deposits close to the Sugandhesa foundation provide an independent constraint on the start of building."
+region: "Baramulla, Jammu and Kashmir"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "883 CE"
+      latest: "902 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Utpala court programme under Shankaravarman"
+    sources:
+      - id: "src.stein-1900-rajatarangini"
+        locator: "Book V"
+      - "src.bilham-2013-kashmir-landslide"
+    note: "Kalhana assigns the foundations to the court of Shankaravarman, and results from Sugandhesa are consistent with the building programme beginning in his reign."
+claims:
+  - text: "Kalhana associates the two foundations with Shankaravarman and Queen Sugandha at the royal town of Shankarapattana."
+    grade: "B"
+    sources:
+      - id: "src.stein-1900-rajatarangini"
+        locator: "Book V"
+  - text: "Charcoal from a context abutting the Sugandhesa foundations led Bilham and Bali to place the beginning of construction before about 890 CE."
+    grade: "B"
+    sources:
+      - id: "src.bilham-2013-kashmir-landslide"
+        locator: "Sections 13-14"
+relations:
+  - kind: "related-to"
+    target: "polity.utpala-dynasty"
+  - kind: "related-to"
+    target: "text.rajatarangini"
+tags: ["shaivism","royal-patronage","kashmir"]
+location:
+  name: "Pattan"
+  lat: 34.153
+  lon: 74.563
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,72 @@
+id: event.bhishma-teaches-from-arrows
+type: event
+kind: dharma
+names:
+  en: "Bhishma teaches from the bed of arrows"
+  iast: "Śaraśayyāyāṃ Bhīṣmopadeśa"
+  native: "शरशय्यायां भीष्मोपदेश"
+summary: >-
+  In the Mahabharata, the wounded Bhishma instructs Yudhishthira while lying on a bed of arrows.
+  Their exchanges include teachings on kingship, duty and the giving of gifts.
+summaries:
+  kids: >-
+    In the Mahabharata, Yudhishthira listens to Bhishma after the battle. Bhishma gives advice
+    about ruling well and helping others.
+  teen: >-
+    The Shanti and Anushasana books turn the aftermath of war into a long inquiry about ruling,
+    living through crises and giving. Yudhishthira seeks this guidance from Bhishma before the
+    elder's death.
+region: "Kurukshetra in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Shanti and Anushasana Parvans" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. This reckoning
+      puts the war around 3138 BCE, counting back from the conventional Kali epoch.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Shanti and Anushasana Parvans" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The Aihole
+      reckoning places the Bharata war around 3102 BCE. The bounds are a broad window inferred
+      from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Shanti and Anushasana Parvans" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The
+      Yudhishthira era quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds
+      are a broad window inferred from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+claims:
+  - text: >-
+      The Shanti and Anushasana Parvans of the Mahabharata place extensive instructions and
+      illustrative stories in Bhishma's replies to Yudhishthira.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Shanti and Anushasana Parvans" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: event.kurukshetra-war }
+  - { kind: related-to, target: polity.kuru-kingdom }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

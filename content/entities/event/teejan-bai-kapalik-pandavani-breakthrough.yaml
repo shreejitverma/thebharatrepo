@@ -1,0 +1,27 @@
+id: event.teejan-bai-kapalik-pandavani-breakthrough
+type: event
+kind: art
+names:
+  en: "Teejan Bai performs Kapalik Pandavani in public at Chandrakhuri"
+summary: "The Fukuoka Prize biography dates Teejan Bai’s early public recital in Chandrakhuri to 1969. Her performance in the Kapalik style of Pandavani, a sung and acted retelling of the Mahabharata, challenged restrictions on women in a traditionally male repertoire."
+summaries:
+  kids: "As a teenager, Teejan Bai acted out stories from the Mahabharata while she sang. She chose a style of performance that was usually reserved for men."
+  teen: "Teejan Bai’s early public performance in Chandrakhuri used Kapalik Pandavani, a form of Chhattisgarhi epic storytelling that combines singing and acting. The Fukuoka Prize biography dates the recital to 1969."
+region: "Chandrakhuri, present-day Chhattisgarh"
+datings:
+  - method: documentary
+    range: { earliest: "1969", latest: "1969", precision: year, circa: false }
+    grade: C
+    label: "Fukuoka Prize biographical chronology"
+    sources: ["src.fukuoka-prize-2018-teejan-bai"]
+    note: "The prize committee’s 2018 press kit gives 1969 for the recital."
+claims:
+  - text: "The Fukuoka Prize biography identifies Chandrakhuri as the site of Bai’s first public Kapalik Pandavani recital."
+    grade: C
+    sources: ["src.fukuoka-prize-2018-teejan-bai"]
+  - text: "The prize citation describes her Pandavani as an oral performance of Mahabharata stories in Chhattisgarhi."
+    grade: A
+    sources: ["src.fukuoka-prize-2018-teejan-bai"]
+relations:
+  - { kind: related-to, target: text.mahabharata }
+review: { status: draft, author: "codex-gpt-6" }

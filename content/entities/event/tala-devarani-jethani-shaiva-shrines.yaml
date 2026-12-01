@@ -1,0 +1,74 @@
+id: event.tala-devarani-jethani-shaiva-shrines
+type: event
+kind: dharma
+names:
+  en: Builders raise the Devarani Shiva temple at Tala
+  iast: Tālā kā Devarānī Śiva mandira
+  native: ताला का देवरानी शिव मन्दिर
+  nativeLang: hi
+summary: The Devarani temple was built in stone beside the Maniyari River at Tala, near the
+  Jethani temple. Scholars disagree on its construction date. Its surviving sculpture belongs to
+  the early Shaiva landscape of Dakshina Kosala.
+summaries:
+  kids: Builders cut and carved stone for a Shiva temple at Tala. The remains of another temple
+    stand nearby.
+  teen: The two ruined Tala temples preserve different architectural designs. Scholars use
+    sculpture, architecture and regional dynastic history to estimate when the Devarani temple was
+    built.
+region: Tala, Chhattisgarh
+datings:
+  - method: art-historical
+    range:
+      earliest: "480"
+      latest: "530"
+      precision: century
+      circa: true
+    grade: C
+    label: Joanna Gottfried Williams
+    sources:
+      - src.williams-1982-art-of-gupta-india
+      - id: src.bakker-2019-holy-ground
+        locator: Observations on the History and Culture of Dakṣiṇa Kosala
+    note: Williams proposed this range by comparing the sculpture and architecture.
+  - method: art-historical
+    range:
+      earliest: "525"
+      latest: "550"
+      precision: decade
+      circa: true
+    grade: C
+    label: Donald Stadtner
+    sources:
+      - id: src.bakker-2019-holy-ground
+        locator: Observations on the History and Culture of Dakṣiṇa Kosala
+    note: Stadtner assigns construction to the second quarter of the sixth century.
+  - method: art-historical
+    range:
+      earliest: "550"
+      latest: "575"
+      precision: decade
+      circa: true
+    grade: C
+    label: Krishna Deva
+    sources:
+      - id: src.bakker-2019-holy-ground
+        locator: Observations on the History and Culture of Dakṣiṇa Kosala
+    note: Deva places the Devarani temple in the third quarter of the sixth century.
+claims:
+  - text: The Devarani and adjacent Jethani monuments represent distinct construction projects with
+      different architectural forms.
+    grade: B
+    sources:
+      - id: src.bakker-2019-holy-ground
+        locator: Observations on the History and Culture of Dakṣiṇa Kosala
+      - src.williams-1982-art-of-gupta-india
+relations:
+  - kind: related-to
+    target: event.sarabhapuriya-srivapur-vishnu-grants
+tags:
+  - shaivism
+  - temple
+  - dakshina-kosala
+review:
+  status: draft
+  author: codex-gpt-6

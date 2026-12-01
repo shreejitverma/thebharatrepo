@@ -1,0 +1,40 @@
+id: event.kashmiri-paippalada-manuscript-acquired
+type: event
+kind: science
+names:
+  en: Rudolf von Roth obtains a Kashmiri Paippalada manuscript on loan
+summary: Rudolf von Roth obtained the Kashmiri birch-bark manuscript of the Paippalada Atharvaveda on loan in the 1870s. He had already received a Devanagari transcript of the same manuscript in 1874.
+summaries:
+  kids: Roth first read a handwritten copy of a Vedic manuscript from Kashmir. He later received the fragile original, written on birch bark, on loan.
+  teen: The Devanagari transcript and the original Sharada manuscript reached Roth at different times. Together they gave scholars evidence for a distinct version of the Atharvaveda.
+region: Kashmir and Tübingen
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1875"
+      latest: "1876"
+      precision: year
+      circa: true
+    grade: B
+    label: Sequence of transcript and original loan
+    sources:
+      - src.selva-2019-paippalada-research
+      - src.whitney-1905-atharva-veda-samhita
+claims:
+  - text: A transcript made in Srinagar in 1873 reached Roth in November 1874. The Government of India later lent him the original birch-bark manuscript.
+    grade: B
+    sources:
+      - src.selva-2019-paippalada-research
+      - src.whitney-1905-atharva-veda-samhita
+relations:
+  - kind: related-to
+    target: text.atharvaveda
+  - kind: related-to
+    target: event.odisha-paippalada-manuscripts-identified
+tags:
+  - textual-transmission
+  - manuscripts
+  - vedas
+review:
+  status: draft
+  author: codex-gpt-6

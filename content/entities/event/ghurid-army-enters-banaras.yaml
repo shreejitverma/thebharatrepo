@@ -1,0 +1,46 @@
+id: event.ghurid-army-enters-banaras
+type: event
+kind: dharma
+names:
+  en: A Ghurid army attacks temples at Banaras
+summary: Persian chroniclers link attacks on temples in Banaras to the Ghurid defeat of the
+  Gahadavala king Jayachandra in 1194. The accounts establish the association with the conquest,
+  while the extent of the damage is uncertain.
+summaries:
+  kids: After winning a battle against a nearby king, an army went to Banaras. Old accounts report
+    damage to temples there.
+  teen: Historians connect the Banaras attacks to the defeat of Jayachandra at Chandawar. The
+    chroniclers describe the victory from the conquerors' perspective, so their language is evidence
+    of how they presented the campaign.
+region: Banaras, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1194"
+      latest: "1194"
+      precision: year
+      circa: false
+    grade: B
+    label: Ghurid campaign after Chandawar
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.jackson-1999-delhi-sultanate
+claims:
+  - text: Hasan Nizami's Taj al-Maasir links the Ghurid victory over Jayachandra with attacks on temples
+      in Banaras.
+    grade: B
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.jackson-1999-delhi-sultanate
+relations:
+  - kind: located-at
+    target: polity.kashi
+  - kind: related-to
+    target: polity.ghurid-empire
+tags:
+  - banaras
+  - ghurid
+  - temples
+review:
+  status: draft
+  author: codex-gpt-6

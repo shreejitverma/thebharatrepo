@@ -1,0 +1,43 @@
+id: "event.sinnar-gondeshvara-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders establish the Gondeshvara temple ensemble at Sinnar"
+summary: "Builders raised a Shiva temple with four subsidiary shrines at Sinnar. The central temple shows Bhumija forms adapted to the western Deccan, and scholars differ on its date."
+summaries:
+  kids: "A large Shiva shrine stands in the middle, with four smaller shrines near its corners. Together they make a group of five."
+  teen: "Gondeshvara shows how a Bhumija main shrine could be combined with four subsidiary shrines. Differences in which buildings scholars use for comparison have led to different dates."
+region: "Nashik, Maharashtra"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "1050 CE"
+      latest: "1200 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early Yadava-era comparison"
+    sources: ["src.tadgell-2008-the-east","src.verma-1970-yadavas-and-their-times"]
+    note: "The estimate follows the architectural comparison with early western Deccan and Malwa Bhumija temples and association with the Yadavas."
+  - method: "art-historical"
+    range:
+      earliest: "1200 CE"
+      latest: "1250 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Krishna Deva's early thirteenth-century chronology"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+    note: "Deva points to details in the hall roofs, the projection over the vestibule and the sculpture that resemble early thirteenth-century work."
+claims:
+  - text: "The Shiva temple stands at the centre of a five-shrine arrangement and is classed as Bhumija."
+    grade: "B"
+    sources: ["src.tadgell-2008-the-east","src.verma-1970-yadavas-and-their-times"]
+relations:
+  - kind: "related-to"
+    target: "polity.seuna-yadava-dynasty"
+tags: ["shaivism","bhumija","temple-architecture"]
+debate: "Christopher Tadgell discusses Gondeshvara with late eleventh- and early twelfth-century Deccan temples. Krishna Deva argues for an early thirteenth-century date by comparing details of the halls and sculpture with Karnataka examples."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

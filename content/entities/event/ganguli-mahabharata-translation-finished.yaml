@@ -1,0 +1,36 @@
+id: event.ganguli-mahabharata-translation-finished
+type: event
+kind: science
+names:
+  en: Kisari Mohan Ganguli's English Mahabharata translation reaches completion
+summary: The final installment of Kisari Mohan Ganguli's English prose Mahabharata appeared in Calcutta in 1896. The installments had begun in 1883 under publisher Pratap Chandra Roy, whose widow continued the publication after his death.
+summaries:
+  kids: Ganguli translated the whole Mahabharata into English. The long story came out in many parts, with the last part appearing in 1896.
+  teen: Published in installments from 1883 to 1896, Ganguli's translation gave English readers a complete prose rendering of the epic. Pratap Chandra Roy and his widow oversaw successive parts of the publication.
+region: Calcutta (Kolkata)
+datings:
+  - method: documentary
+    range:
+      earliest: "1896"
+      latest: "1896"
+      precision: year
+      circa: false
+    grade: B
+    label: Completion of the Calcutta publication
+    sources:
+      - src.ganguli-mahabharata-motilal
+claims:
+  - text: The publisher's account records that the final installment named Ganguli as translator and that Roy's widow published the last four books.
+    grade: B
+    sources:
+      - src.ganguli-mahabharata-motilal
+relations:
+  - kind: related-to
+    target: text.mahabharata
+tags:
+  - textual-transmission
+  - mahabharata
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

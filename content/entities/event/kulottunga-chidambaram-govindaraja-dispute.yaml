@@ -1,0 +1,55 @@
+id: event.kulottunga-chidambaram-govindaraja-dispute
+type: event
+kind: dharma
+names:
+  en: Kulottunga II removes the Govindaraja image during renovations at Chidambaram
+summary: A Chola court poem associates Kulottunga II's renovations at Chidambaram with the removal
+  of the Govindaraja image. Vaishnava accounts remember a sectarian episode, and the extent of the
+  changes to the shrine is debated.
+summaries:
+  kids: An old poem says a Chola king removed an image of Vishnu while making changes to a temple at
+    Chidambaram.
+  teen: Chola praise poetry and later Vaishnava accounts present the removal differently. Historians
+    use the court poem to place it in Kulottunga II's reign, while the physical changes are harder
+    to reconstruct.
+region: Chidambaram, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: "1133"
+      latest: "1150"
+      precision: decade
+      circa: true
+    grade: C
+    label: Kulottunga II's reign and Chola court poetry
+    sources:
+      - src.srivathsan-1995-persecution-of-ramanuja
+      - src.sastri-1955-the-colas
+    note: Ottakkuttar places the episode within the ruler's work at Chidambaram.
+claims:
+  - text: Ottakkuttar's Kulottunga Cholan Ula describes the removal of Govindaraja in the context of the
+      king's renovation of Chidambaram.
+    grade: B
+    sources:
+      - id: src.srivathsan-1995-persecution-of-ramanuja
+        locator: note 11
+      - src.sastri-1955-the-colas
+  - text: A. Srivathsan distinguishes the evidence for removal under Kulottunga II from the evidence
+      used to date the persecution associated with Ramanuja.
+    grade: B
+    sources:
+      - src.srivathsan-1995-persecution-of-ramanuja
+relations:
+  - kind: located-at
+    target: site.chidambaram-nataraja-temple
+  - kind: related-to
+    target: polity.chola-dynasty
+debate: Court poetry depicts the removal in celebratory language. Later Vaishnava accounts give the
+  episode a different significance, and the evidence leaves the extent of the alterations uncertain.
+tags:
+  - chola
+  - chidambaram
+  - govindaraja
+review:
+  status: draft
+  author: codex-gpt-6

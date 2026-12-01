@@ -1,0 +1,52 @@
+id: event.sati-body-pithas
+type: event
+kind: dharma
+names:
+  en: "Parts of Sati's body fall at the sites of the Shakti Pithas"
+  iast: "Satyā aṅgānāṃ śaktipīṭheṣu pāta"
+  native: "सत्या अङ्गानां शक्तिपीठेषु पात"
+summary: >-
+  In Shakta narratives, parts of Sati's body fall across the subcontinent after her death. The
+  places where they land become sacred seats of the Goddess, known as Shakti Pithas. Texts differ
+  over which places belong to the group.
+summaries:
+  kids: >-
+    In a story about the Goddess, pieces of Sati's body fall in different places. People honour
+    those places as sacred sites called Shakti Pithas.
+  teen: >-
+    The story connects scattered shrines through the body of one goddess. Different Sanskrit texts
+    associate different places and body parts, and the Pithanirnaya records an influential list of
+    fifty-one seats.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "1971219102 BCE", latest: "1664499102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Sati's setting in the first Manu's lineage"
+    sources:
+      - { id: src.grenner-2026-shakti-pithas, locator: "Chapter 3" }
+      - { id: src.gretil-bhagavata-purana-4, locator: "4.1-4 and 4.30.48-50" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The episode follows Sati's death in the Shakta telling. This range applies the Bhagavata
+      Purana's genealogy of Sati and Daksha to the Shakta account, using the first Manu's age as a
+      broad traditional window.
+claims:
+  - text: >-
+      Grenner traces the body-part explanation to early Shakta Puranic tellings in the Devi
+      Bhagavata and Kalika Puranas. The Kalika Purana explicitly matches particular body parts to
+      named sites.
+    grade: B
+    sources:
+      - { id: src.grenner-2026-shakti-pithas, locator: "Chapter 3.2" }
+  - text: >-
+      The Pithanirnaya enumerates fifty-one seats and pairs each with a form of the Goddess and a
+      Bhairava.
+    grade: A
+    sources:
+      - { id: src.grenner-2026-shakti-pithas, locator: "Chapter 4 and Appendix" }
+relations:
+  - { kind: related-to, target: event.daksha-sacrifice-disrupted }
+  - { kind: related-to, target: site.kamakhya-temple }
+  - { kind: related-to, target: cosmology.manvantara }
+tags: [purana, shakta, pilgrimage]
+review: { status: draft, author: "codex-gpt-6" }

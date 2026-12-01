@@ -1,0 +1,49 @@
+id: event.krishnadevaraya-makes-tirumala-gifts
+type: event
+kind: dharma
+names:
+  en: Krishnadevaraya and his queens make their first recorded gifts at Tirumala
+summary: In 1513, Krishnadevaraya visited the Venkateshvara temple with Chinnadevi and Tirumaladevi.
+  Temple inscriptions record the king's gifts and the queens' separate offerings.
+summaries:
+  kids: A king and two queens climbed to the temple at Tirumala. The words carved there tell us what each
+    of them gave.
+  teen: The inscriptions separate the king's gifts from those of the queens. They let historians identify
+    three patrons participating in the same temple visit.
+region: Tirumala, Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1513 CE
+      latest: 1513 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Tirumala temple gift inscriptions
+    sources:
+      - id: src.ramesan-1981-tirumala-temple
+        locator: His First visit to God Tiruvengalanatha
+    note: The first group of gift records dates to Shaka 1434, converted to 1513 CE.
+claims:
+  - text: The king gave a jeweled gold crown and 25 silver plates for waving lights. Each queen gave a gold
+      cup for offering milk.
+    grade: A
+    sources:
+      - id: src.ramesan-1981-tirumala-temple
+        locator: His First visit to God Tiruvengalanatha
+  - text: The temple registered these gifts in Telugu, Tamil and Kannada inscriptions.
+    grade: A
+    sources:
+      - id: src.ramesan-1981-tirumala-temple
+        locator: His First visit to God Tiruvengalanatha
+relations:
+  - kind: related-to
+    target: person.krishnadevaraya
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - tirumala
+  - temple-endowment
+review:
+  status: draft
+  author: codex-gpt-6

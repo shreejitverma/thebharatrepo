@@ -1,0 +1,38 @@
+id: event.anandashrama-sanskrit-series-begins
+type: event
+kind: science
+names:
+  en: The Anandashrama begins publishing its Sanskrit series
+summary: The Anandashrama began its Sanskrit publication program in Pune around 1888. The series made printed editions of Sanskrit works on subjects including the Upanishads, Vedanta and ritual available to readers.
+summaries:
+  kids: A Pune publishing house began making Sanskrit books, including books that explain older religious writings.
+  teen: The early Anandashrama program linked manuscript preservation with print. Its Sanskrit series eventually covered subjects including ritual, philosophy and religious law.
+region: Pune
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1888"
+      latest: "1889"
+      precision: year
+      circa: true
+    grade: B
+    label: Foundation and early publication program
+    sources:
+      - src.indiccat-anandashram-collection
+      - src.anandashram-publication-support
+claims:
+  - text: The Anandashram manuscript directory dates the institution's founding to 1888. Its publication catalogue documents series holdings in Veda, Upanishads, Vedanta and Dharmashastra.
+    grade: B
+    sources:
+      - src.indiccat-anandashram-collection
+      - src.anandashram-publication-support
+relations:
+  - kind: related-to
+    target: text.upanishads
+tags:
+  - textual-transmission
+  - print-history
+  - sanskrit
+review:
+  status: draft
+  author: codex-gpt-6

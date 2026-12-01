@@ -1,0 +1,25 @@
+id: event.gangasagar-infanticide-prohibition-regulation
+type: event
+kind: event
+names:
+  en: "The Bengal government prohibits child exposure at Sagar Island"
+summary: "Bengal Regulation VI of 1802 targeted the exposure of children to drowning at Sagar Island and other places on the Ganga. Its preamble describes reports of the practice and says it lacked sanction from Hindu law or religious orders."
+summaries:
+  kids: "The colonial government issued a rule to protect children from being left to drown at Sagar Island and elsewhere along the Ganga."
+  teen: "The Governor-General in Council issued Regulation VI after reports of child exposure. Its wording records the government's account of a practice and its decision to prohibit it."
+region: "Sagar Island and the lower Ganga, then Bengal Presidency"
+datings:
+  - method: documentary
+    range: { earliest: "1802", latest: "1802", precision: year, circa: false }
+    grade: A
+    label: "Bengal Regulation VI of 1802"
+    sources: [{ id: "src.ambedkar-untouchables-pax-britannica", locator: "Printed p. 126" }]
+claims:
+  - text: "The regulation's preamble names Sagar Island, Bansbaryah and Chaughadh."
+    grade: A
+    sources: [{ id: "src.ambedkar-untouchables-pax-britannica", locator: "Printed p. 126" }]
+relations:
+  - { kind: related-to, target: polity.east-india-company-rule }
+  - { kind: related-to, target: event.gangasagar-kapil-shrine-relocated }
+tags: ["pilgrimage","gangasagar","bengal-regulations"]
+review: { status: draft, author: codex-gpt-6 }

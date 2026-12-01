@@ -1,0 +1,50 @@
+id: event.devi-defeats-shumbha
+type: event
+kind: dharma
+names:
+  en: "The Goddess defeats Shumbha and Nishumbha"
+  iast: "Śumbhaniśumbhavadha"
+  native: "शुम्भनिशुम्भवध"
+summary: >-
+  In the Devi Mahatmya, the Goddess defeats the brothers Shumbha and Nishumbha after they take over
+  the gods' realm. Before her last duel, her other manifestations merge back into her.
+summaries:
+  kids: >-
+    In a story about the Goddess, two brothers take over the gods' home. The Goddess and her helpers
+    defeat them, and her helpers return to her.
+  teen: >-
+    The last duel in the Devi Mahatmya links combat to theology. Shumbha challenges the Goddess for
+    fighting with allies, and she draws those powers back into herself before facing him.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "1972947102 BCE", latest: "1356051102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Battle recalled to Suratha in the second manvantara"
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Chapters 81 and 85-91" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The sage Medhas tells of the victory as past in his conversation with Suratha. The frame
+      places their encounter in the second manvantara, giving the end of that age as the latest
+      bound in the current kalpa reckoning.
+claims:
+  - text: >-
+      The Devi Mahatmya recounts Nishumbha's defeat and then Shumbha's challenge. The Goddess
+      absorbs her manifestations into herself before the last duel.
+    grade: A
+    sources:
+      - { id: src.pargiter-1904-markandeya-purana, locator: "Chapters 89-90" }
+      - { id: src.coburn-1991-encountering-the-goddess, locator: "Devi Mahatmya, chapters 9-10" }
+  - text: >-
+      Yokochi compares the Devi Mahatmya's battle narrative with the myths of Kaushiki-Vindhyavasini
+      in the Skanda Purana.
+    grade: B
+    sources:
+      - { id: src.yokochi-2004-warrior-goddess, locator: "Comparative study of the Kaushiki-Vindhyavasini myth cycle" }
+relations:
+  - { kind: related-to, target: text.devi-mahatmya }
+  - { kind: related-to, target: text.markandeya-purana }
+  - { kind: related-to, target: text.skanda-purana }
+  - { kind: related-to, target: event.durga-kills-mahishasura }
+tags: [purana, devi, shumbha, nishumbha]
+review: { status: draft, author: "codex-gpt-6" }

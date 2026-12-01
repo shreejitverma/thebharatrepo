@@ -1,0 +1,50 @@
+id: event.manipur-govindaji-image-made
+type: event
+kind: dharma
+names:
+  en: Bhagyachandra installs Govindaji in the palace
+summary: The Manipur court chronicle records that Bhagyachandra installed the image of Govindaji at his
+  palace in 1776. Devotional accounts associate the image's making with a vision of Krishna and a
+  jackfruit tree at Kaina.
+summaries:
+  kids: Bhagyachandra placed a carved image of Krishna in his palace. People worshipped the image as
+    Govindaji.
+  teen: The chronicle distinguishes the installation in 1776 from the public consecration and Ras offering
+    at Langthabal in 1779.
+region: Manipur
+datings:
+  - method: documentary
+    range:
+      earliest: 1776 CE
+      latest: 1776 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Manipur court chronicle
+    sources:
+      - src.sebastian-2021-refashioning-kingship
+    note: The palace installation is recorded in November 1776.
+claims:
+  - text: The chronicle records the transport of wood from Kaina and the installation of Govindaji at the
+      palace.
+    grade: A
+    sources:
+      - src.sebastian-2021-refashioning-kingship
+  - text: The devotional narrative identifies the tree at Kaina with one shown to the king in a dream of
+      Krishna.
+    grade: D
+    sources:
+      - src.sebastian-2021-refashioning-kingship
+relations:
+  - kind: related-to
+    target: polity.manipur-kingdom
+  - kind: related-to
+    target: text.cheitharol-kumbaba
+  - kind: related-to
+    target: person.krishna
+tags:
+  - govindaji
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

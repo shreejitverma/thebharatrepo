@@ -1,0 +1,24 @@
+id: event.gangasagar-kapil-shrine-relocated
+type: event
+kind: dharma
+names:
+  en: "A new Kapil Muni temple is built at Gangasagar"
+summary: "A new Kapil Muni temple was built at Gangasagar after coastal erosion destroyed the earlier building. Geographer Sunando Bandyopadhyay dates the replacement to 1973 and places it about 1.5 kilometres inside the spring tide line at the time."
+summaries:
+  kids: "The sea eroded the ground where an earlier shrine stood. A new Kapil Muni temple went up farther inland."
+  teen: "The 1973 reconstruction moved the shrine inland. Bandyopadhyay documents the relocation in a study of changes to the Sagar Island shoreline."
+region: "Sagar Island, West Bengal"
+datings:
+  - method: documentary
+    range: { earliest: "1973", latest: "1973", precision: year, circa: false }
+    grade: B
+    label: "Construction year in Sunando Bandyopadhyay's coastal study"
+    sources: [{ id: "src.bandyopadhyay-1997-sagar-island-erosion", locator: "p. 56" }]
+claims:
+  - text: "Bandyopadhyay reports that the previous permanent building, put up in 1961, was destroyed by coastal erosion."
+    grade: B
+    sources: [{ id: "src.bandyopadhyay-1997-sagar-island-erosion", locator: "p. 56" }]
+relations:
+  - { kind: related-to, target: person.kapila }
+tags: ["pilgrimage","gangasagar","coastal-erosion","kapil-muni"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,77 @@
+id: event.ezhuthachan-ramayana-kilippattu
+type: event
+kind: dharma
+names:
+  en: Ezhuthachan composes the Malayalam Adhyatma Ramayanam
+  iast: Eḻuttacchan Adhyātmarāmāyaṇaṃ Kiḷippāṭṭŭ racikkunnu
+  native: എഴുത്തച്ഛൻ അധ്യാത്മരാമായണം കിളിപ്പാട്ട് രചിക്കുന്നു
+  nativeLang: ml
+summary: Ezhuthachan recasts the Sanskrit Adhyatma Ramayana in Malayalam using a bird-song
+  frame. The devotional retelling spread in manuscript and became a text for household
+  recitation. The composition date is disputed.
+summaries:
+  kids: Ezhuthachan retold Rama’s story in Malayalam as a song told by a bird. Many families
+    read it aloud at home.
+  teen: Ezhuthachan uses the kilippattu form, in which a bird tells the story, to present Rama
+    as the supreme deity. The work acquired a wide audience through manuscript copies and
+    devotional readings.
+region: Kerala
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1501 CE
+      latest: 1600 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Sixteenth-century placement in Malayalam literary history
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+      - id: src.pollock-2003-literary-cultures-in-history
+        locator: "Genre and Society: The Literary Culture of Premodern Kerala"
+    note: Chaitanya places the work within the sixteenth-century development of Malayalam
+      devotional literature.
+  - method: textual-internal
+    range:
+      earliest: 1575 CE
+      latest: 1650 CE
+      precision: century
+      circa: true
+    grade: C
+    label: A. J. Thomas’s later literary placement
+    sources:
+      - id: src.dhar-2024-multivalence-of-an-epic
+        locator: Making of a Language and the Making of a Bhakti Text
+    note: Thomas situates the work’s composition around the late sixteenth and early seventeenth
+      centuries.
+claims:
+  - text: The Malayalam work adapts the Sanskrit Adhyatma Ramayana using a bird-song narrative
+      frame.
+    grade: B
+    sources:
+      - src.chandran-2013-fugitive-reader
+      - id: src.pollock-2003-literary-cultures-in-history
+        locator: "Genre and Society: The Literary Culture of Premodern Kerala"
+  - text: Domestic devotional recitation helped sustain the work’s readership.
+    grade: B
+    sources:
+      - id: src.pollock-2003-literary-cultures-in-history
+        locator: "Genre and Society: The Literary Culture of Premodern Kerala"
+      - src.chandran-2013-fugitive-reader
+relations:
+  - kind: related-to
+    target: person.thunchaththu-ezhuthachan
+  - kind: related-to
+    target: person.rama
+  - kind: related-to
+    target: text.valmiki-ramayana
+tags:
+  - bhakti
+  - malayalam
+  - ramayana
+  - domestic-worship
+review:
+  status: draft
+  author: codex-gpt-6
+debate: Krishna Chaitanya places the work in sixteenth-century Malayalam literature. A. J.
+  Thomas allows for a composition around the turn of the seventeenth century.

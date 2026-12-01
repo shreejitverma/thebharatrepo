@@ -1,0 +1,68 @@
+id: event.karaikkal-ammaiyar-sings-tiruvalangadu
+type: event
+kind: dharma
+names:
+  en: Karaikkal Ammaiyar composes hymns on Tiruvalangadu
+  iast: Kāraikkāl Ammaiyār Tiruvālaṅkāṭṭup patikaṅkaḷ pāṭutal
+  native: காரைக்கால் அம்மையார் திருவாலங்காட்டுப் பதிகங்கள் பாடுதல்
+  nativeLang: ta
+summary: Karaikkal Ammaiyar’s two hymns on Tiruvalangadu imagine Shiva dancing in a cremation
+  ground among ghouls. Their date is approximate, and their setting belongs to the poems.
+summaries:
+  kids: Karaikkal Ammaiyar wrote songs that picture Shiva dancing in a place where the dead are
+    cremated. The eerie scene becomes a place of devotion.
+  teen: The Tiruvalangadu hymns bring the Tamil imagery of the cremation ground into a sustained
+    vision of Shiva’s dance. Sekkizhar later tells his own story of how the poet arrived
+    there.
+region: Tiruvalangadu in the hymns, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 501 CE
+      latest: 600 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Karen Pechilis’s early Tamil bhakti chronology
+    sources:
+      - src.pechilis-2012-interpreting-devotion
+      - src.zvelebil-1973-smile-of-murugan
+    note: Pechilis places the poetry attributed to Karaikkal Ammaiyar in the sixth century. The
+      hymns provide no exact composition date.
+  - method: textual-internal
+    range:
+      earliest: 501 CE
+      latest: 700 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Elaine Craddock’s broader early medieval range
+    sources:
+      - src.craddock-2010-sivas-demon-devotee
+    note: Craddock places the attributed poetry in the sixth or seventh century.
+claims:
+  - text: The two Tiruvalangadu hymns are preserved in the eleventh Tirumurai.
+    grade: B
+    sources:
+      - src.pechilis-2012-interpreting-devotion
+      - src.ifp-panniru-tirumurai
+  - text: The hymns give female ghouls a place among the witnesses to Shiva’s cremation-ground
+      dance.
+    grade: B
+    sources:
+      - src.pechilis-2012-interpreting-devotion
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: artifact.tiruvalangadu-shiva-nataraja
+tags:
+  - bhakti
+  - tamil
+  - shaiva-poetry
+  - tiruvalangadu
+review:
+  status: draft
+  author: codex-gpt-6
+debate: Karen Pechilis uses a sixth-century placement. Elaine Craddock allows for composition
+  in the sixth or seventh century.

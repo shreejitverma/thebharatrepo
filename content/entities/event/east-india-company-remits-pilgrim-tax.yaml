@@ -1,0 +1,25 @@
+id: event.east-india-company-remits-pilgrim-tax
+type: event
+kind: event
+names:
+  en: "The East India Company ends the Allahabad pilgrim tax"
+summary: "By 1840 the East India Company had abolished its tax on pilgrims at Allahabad. The tax had drawn the Company into the management of pilgrimage at the Sangam."
+summaries:
+  kids: "For years the East India Company charged people a tax when they came to Prayag on pilgrimage. By 1840 it had ended that tax."
+  teen: "Ending the levy removed one way the Company collected revenue from pilgrimage at the confluence, where Prayagwal priests also played a role."
+region: "Allahabad (now Prayagraj), Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1840", latest: "1840", precision: year, circa: false }
+    grade: B
+    label: "Abolition of the pilgrim levy"
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 2" }]
+claims:
+  - text: "Maclean documents Company collection of the levy and resistance to colonial intervention among the Prayagwal pilgrimage priests."
+    grade: B
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 2" }]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: ["pilgrimage","prayagraj","pilgrim-tax"]
+review: { status: draft, author: codex-gpt-6 }

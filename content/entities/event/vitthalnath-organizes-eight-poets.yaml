@@ -1,0 +1,38 @@
+id: event.vitthalnath-organizes-eight-poets
+type: event
+kind: art
+names:
+  en: "Pushti Marg tradition credits Vitthalnath with gathering eight singer-poets"
+summary: >-
+  Pushti Marg tradition credits Vitthalnath with bringing together the Ashtachhap, eight devotional poets associated with Vallabha and his son. Verses attributed to these poets became part of the repertoire of temple worship.
+summaries:
+  kids: >-
+    Pushti Marg remembers eight poets whose songs praise Krishna. A tradition says Vitthalnath brought their work together for worship.
+  teen: >-
+    The narrative links the Ashtachhap, or Eight Seals, to the lineages of Vallabha and Vitthalnath. The surviving evidence establishes their role in liturgical memory while leaving the date and organizer of the grouping uncertain.
+region: "Braj"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1530", latest: "1590", precision: century, circa: true }
+    grade: D
+    label: "Pushti Marg lineage account of the octad"
+    sources: [{ id: src.entwistle-1987-braj, locator: "The Ashtachhap poets" }, src.hawley-2015-storm-of-songs]
+    note: >-
+      The range places the attributed act within the traditional setting of Vitthalnath's leadership.
+claims:
+  - text: >-
+      Entwistle identifies a manuscript of the poets' varta biographies dated 1640 as the earliest source he found grouping the eight as disciples of Vallabha and Vitthalnath.
+    grade: B
+    sources: [{ id: src.entwistle-1987-braj, locator: "The Ashtachhap poets" }]
+  - text: >-
+      Anthologies group verses ascribed to the eight for use in Pushti Marg temple service.
+    grade: B
+    sources: [{ id: src.entwistle-1987-braj, locator: "The Ashtachhap poets" }]
+relations:
+  - { kind: related-to, target: person.vallabhacharya }
+  - { kind: related-to, target: person.surdas }
+  - { kind: related-to, target: event.vallabha-formulates-brahmasambandha }
+debate: >-
+  Pushti Marg memory names Vitthalnath as organizer. Entwistle treats his personal role in forming the octad as uncertain.
+tags: [pushti-marg,ashtachhap,braj-poetry]
+review: { status: draft, author: codex-gpt-6 }

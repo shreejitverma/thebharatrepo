@@ -1,0 +1,28 @@
+id: event.pushkar-maratha-rajput-ghats-rebuilt
+type: event
+kind: dharma
+names:
+  en: "Maratha patrons build stone ghats beside Jaipur's ghats at Pushkar"
+summary: "During the eighteenth century, Maratha patrons built stone bathing steps on the eastern shore of Pushkar Lake alongside ghats sponsored by Jaipur's rulers. Historian Elizabeth Thelen associates the Maratha work with the expansion of their power in Ajmer."
+summaries:
+  kids: "Rulers and officials paid for steps down to the sacred lake at Pushkar. Maratha patrons built some close to those supported by Jaipur."
+  teen: "Patronage by different courts shaped the eastern shore of Pushkar Lake. Thelen traces the Maratha construction to a new phase of political influence in nearby Ajmer."
+region: "Pushkar, Rajasthan"
+datings:
+  - method: documentary
+    range: { earliest: "1755", latest: "1785", precision: decade, circa: true }
+    grade: B
+    label: "Maratha patronage after the mid-century expansion into Ajmer"
+    sources: [{ id: "src.thelen-2022-urban-histories-rajasthan", locator: "Chapter 2" }]
+claims:
+  - text: "Thelen identifies Bangla Ghat and Shiv Ghat as Maratha works next to the Jaipur ghats."
+    grade: B
+    sources: [{ id: "src.thelen-2022-urban-histories-rajasthan", locator: "Chapter 2" }]
+  - text: "The Maratha scheme also placed a memorial pavilion to Jayappa Shinde between the ghats."
+    grade: B
+    sources: [{ id: "src.thelen-2022-urban-histories-rajasthan", locator: "Chapter 2" }]
+relations:
+  - { kind: related-to, target: polity.maratha-empire }
+  - { kind: related-to, target: event.jahangir-orders-pushkar-varaha-destroyed }
+tags: ["pilgrimage","pushkar","ghats","royal-patronage"]
+review: { status: draft, author: codex-gpt-6 }

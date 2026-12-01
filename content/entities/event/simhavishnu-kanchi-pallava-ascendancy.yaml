@@ -1,0 +1,56 @@
+id: event.simhavishnu-kanchi-pallava-ascendancy
+type: event
+kind: event
+names:
+  en: Simhavishnu extends Pallava rule into Chola country
+  iast: Siṃhaviṣṇu kā Cola deśa meṃ Pallava vistāra
+  native: सिंहविष्णु का चोल देश में पल्लव विस्तार
+  nativeLang: hi
+summary: Later Pallava charters credit Simhavishnu with success against the Cholas. Epigraphists
+  use these accounts and records of his son Mahendravarman to reconstruct the southward extension
+  of Pallava power toward the Kaveri.
+summaries:
+  kids: Later Pallava records tell how Simhavishnu extended his kingdom into lands ruled by the Cholas.
+  teen: Dynastic charters record the Pallava court’s memory of Simhavishnu’s victories. Inscriptions
+    from his son’s reign help historians assess how far Pallava authority reached.
+region: Northern Tamil Nadu and Kaveri basin
+datings:
+  - method: epigraphic
+    range:
+      earliest: "560"
+      latest: "610"
+      precision: century
+      circa: true
+    grade: C
+    label: Late sixth-century Pallava chronology
+    sources:
+      - src.minakshi-1938-administration-social-life-pallavas
+      - id: src.south-indian-inscriptions-vol2-part3
+        locator: Kasakudi plates, no. 73
+    note: The reign is estimated from the Pallava succession and its relation to Mahendravarman I.
+      Later records name the conquest without giving a campaign year.
+claims:
+  - text: The Kasakudi charter credits Simhavishnu with defeating the Cholas among several rulers.
+    grade: A
+    sources:
+      - id: src.south-indian-inscriptions-vol2-part3
+        locator: Kasakudi plates, no. 73
+  - text: Records from Mahendravarman I’s reign support the presence of Pallava authority as far south
+      as the Kaveri.
+    grade: C
+    sources:
+      - src.minakshi-1938-administration-social-life-pallavas
+relations:
+  - kind: related-to
+    target: polity.pallava-dynasty
+  - kind: related-to
+    target: site.kanchipuram
+  - kind: related-to
+    target: polity.early-cholas
+tags:
+  - pallava
+  - kaveri
+  - tamilakam
+review:
+  status: draft
+  author: codex-gpt-6

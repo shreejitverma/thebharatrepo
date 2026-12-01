@@ -1,0 +1,57 @@
+id: event.tiruvavaduturai-hymn-service
+type: event
+kind: dharma
+names:
+  en: Karralippichchan endows hymn recitation at Tiruvavaduturai
+  iast: Tiruvāvaṭutuṟaiyil Tiruppatiyam pāṭa nilakkoṭai
+  native: திருவாவடுதுறையில் திருப்பதியம் பாட நிலக்கொடை
+  nativeLang: ta
+summary: Karralippichchan allots land to support services at the Gomuktishvara temple at
+  Tiruvavaduturai, including a singer of sacred hymns. S. R. Balasubrahmanyam places the grant
+  in the reign of Parantaka I.
+summaries:
+  kids: A stone inscription says that some land was set aside to support a temple singer in
+    Tiruvavaduturai.
+  teen: The inscription allots six ma of land for a person singing the tiruppatiyam. The grant
+    shows how an early Chola temple supported hymn recitation.
+region: Gomuktishvara temple, Tiruvavaduturai, Tamil Nadu
+datings:
+  - method: epigraphic
+    range:
+      earliest: 909 CE
+      latest: 910 CE
+      precision: year
+      circa: true
+    grade: C
+    label: Balasubrahmanyam’s attribution to Parantaka I
+    sources:
+      - src.dharma-tiruvavatuturai-year-three
+      - id: src.balasubrahmanyam-1971-early-chola-temples
+        locator: Temples in Tiruvaduturai (Tiruvavaduturai)
+    note: The inscription names the third year of Parakesarivarman. Other inscriptions naming the
+      same donor support Balasubrahmanyam’s attribution to Parantaka I.
+claims:
+  - text: The inscription allocates six ma of land for one person to sing the tiruppatiyam.
+    grade: A
+    sources:
+      - src.dharma-tiruvavatuturai-year-three
+  - text: The distribution covered other temple services, including the supply of water and the
+      work of pipers.
+    grade: A
+    sources:
+      - src.dharma-tiruvavatuturai-year-three
+      - id: src.balasubrahmanyam-1971-early-chola-temples
+        locator: Temples in Tiruvaduturai (Tiruvavaduturai)
+relations:
+  - kind: related-to
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: tradition.nayanars
+tags:
+  - bhakti
+  - tamil
+  - inscription
+  - temple-liturgy
+review:
+  status: draft
+  author: codex-gpt-6

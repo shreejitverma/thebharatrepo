@@ -1,0 +1,48 @@
+id: event.rudra-singha-commissions-bengal-priests
+type: event
+kind: dharma
+names:
+  en: Ahom tradition recalls Rudra Singha inviting Krishnaram Bhattacharya
+summary: An Ahom court narrative remembers Rudra Singha inviting the Bengali Brahmin Krishnaram
+  Bhattacharya as a Shakta teacher. Hugh B. Urban discusses the story as part of the history of Goddess
+  worship and royal authority in Assam.
+summaries:
+  kids: A story about an Ahom king tells how he invited a teacher from Bengal to instruct him in worship of
+    the Goddess.
+  teen: Hugh B. Urban examines the invitation story alongside other Assamese accounts of royal engagement
+    with Shakta worship. One version remembers the king changing his mind about initiation.
+region: Upper Assam
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 1696 CE
+      latest: 1714 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Shakta tradition about Rudra Singha
+    sources:
+      - src.urban-2011-womb-of-tantra
+    note: The story is set during Rudra Singha's reign.
+claims:
+  - text: The Shakta account names Krishnaram Bhattacharya as the teacher invited to initiate Rudra Singha.
+    grade: D
+    sources:
+      - src.urban-2011-womb-of-tantra
+  - text: Urban records the invitation and the king's reported change of mind, citing versions published by
+      Sarma and Basu.
+    grade: B
+    sources:
+      - src.urban-2011-womb-of-tantra
+relations:
+  - kind: related-to
+    target: polity.ahom-kingdom
+  - kind: related-to
+    target: site.kamakhya-temple
+tags:
+  - shakta
+  - ahom
+  - ritual-teachers
+review:
+  status: draft
+  author: codex-gpt-6

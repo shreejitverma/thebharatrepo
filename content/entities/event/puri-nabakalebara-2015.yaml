@@ -1,0 +1,26 @@
+id: event.puri-nabakalebara-2015
+type: event
+kind: dharma
+names:
+  en: "Puri performs the 2015 Nabakalebara"
+summary: "Puri renewed the wooden images of Jagannath, Balabhadra, Subhadra and Sudarshana in 2015. The renewal took place nineteen years after the previous Nabakalebara and was followed by the Rath Yatra."
+summaries:
+  kids: "Temple workers at Puri replaced four sacred wooden images in 2015. The new images took part in the chariot festival that followed."
+  teen: "The first Nabakalebara of the twenty-first century took place in 2015. The ceremony renewed the temple's principal wooden images before their public chariot procession."
+region: "Puri, Odisha"
+datings:
+  - method: documentary
+    range: { earliest: "2015", latest: "2015", precision: year, circa: false }
+    grade: A
+    label: "2015 Nabakalebara"
+    sources: ["src.pattanayak-2015-nabakalebara"]
+claims:
+  - text: "A. K. Pattanayak's 2015 account identifies 1996 as the preceding Nabakalebara and records the 2015 renewal as the first of the new century."
+    grade: A
+    sources: ["src.pattanayak-2015-nabakalebara"]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+  - { kind: related-to, target: event.puri-nabakalebara-1996 }
+tags: ["pilgrimage","puri","nabakalebara","rath-yatra"]
+review: { status: draft, author: codex-gpt-6 }

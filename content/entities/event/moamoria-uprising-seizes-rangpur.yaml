@@ -1,0 +1,42 @@
+id: event.moamoria-uprising-seizes-rangpur
+type: event
+kind: event
+names:
+  en: Moamoria rebels seize the Ahom capital at Rangpur
+summary: In 1769 the Moamoria uprising seized Rangpur and removed Lakshmi Singha from power. Followers of
+  the Mayamara Vaishnava sattra were central to the revolt, which also drew on wider grievances against
+  Ahom officials.
+summaries:
+  kids: Rebels took the Ahom capital and captured the king. Many followed a Vaishnava religious community.
+  teen: The fall of Rangpur brought followers of the Mayamara sattra and other opponents of the court into
+    power for a short period. The capture was the first phase of a much longer conflict.
+region: Rangpur, Assam
+datings:
+  - method: documentary
+    range:
+      earliest: 1769 CE
+      latest: 1769 CE
+      precision: year
+      circa: false
+    grade: B
+    label: First capture of Rangpur in Baruah's history
+    sources:
+      - src.baruah-1985-comprehensive-history-assam
+      - src.gait-1906-history-of-assam
+claims:
+  - text: The rebels installed Ramakanta after displacing Lakshmi Singha. The royal court recovered power in
+      1770.
+    grade: B
+    sources:
+      - src.baruah-1985-comprehensive-history-assam
+      - src.gait-1906-history-of-assam
+relations:
+  - kind: related-to
+    target: polity.ahom-kingdom
+tags:
+  - moamoria
+  - ahom
+  - political-succession
+review:
+  status: draft
+  author: codex-gpt-6

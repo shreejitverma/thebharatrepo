@@ -1,0 +1,60 @@
+id: event.hisse-borala-devasena-tank
+type: event
+kind: event
+names:
+  en: Svamilladeva builds a reservoir at Hisse-Borala
+  iast: Hisse-Borālā meṃ Svāmilladeva kā jalāśaya
+  native: हिस्से-बोराला में स्वामिल्लदेव का जलाशय
+  nativeLang: hi
+summary: A stone inscription of the Vakataka ruler Devasena credits his officer Svamilladeva with
+  building a reservoir called Sudarshana. Scholars differ by a year in converting the inscription’s
+  Shaka date.
+summaries:
+  kids: A stone tells how an officer named Svamilladeva made a reservoir to hold water.
+  teen: The Hisse-Borala inscription describes a public work undertaken by an officer of Devasena.
+    Its Shaka date gives historians a calendar anchor for Vakataka Vidarbha.
+region: Hisse-Borala, Vidarbha
+datings:
+  - method: epigraphic
+    range:
+      earliest: "458"
+      latest: "459"
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka year 380, Richard Salomon’s conversion
+    sources:
+      - id: src.salomon-1998-indian-epigraphy
+        locator: Index of Inscriptions Cited, Hisse-Borala
+      - src.balogh-2026-hisse-borala-edition
+    note: Salomon converts the inscription’s Shaka year 380 to 458 to 459 CE.
+  - method: epigraphic
+    range:
+      earliest: "457"
+      latest: "458"
+      precision: year
+      circa: false
+    grade: B
+    label: Shaka year 380, Hans Bakker’s alternate conversion
+    sources:
+      - id: src.bakker-2019-holy-ground
+        locator: A New Interpretation of Rāmagiri Evidence
+    note: In his study of the Trivikrama temple, Bakker gives 457 to 458 CE for the same inscribed era
+      year.
+claims:
+  - text: The inscription credits Svamilladeva with establishing the reservoir and describes him as
+      obeying the king’s orders.
+    grade: A
+    sources:
+      - id: src.balogh-2026-hisse-borala-edition
+        locator: line 2
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+tags:
+  - vakataka
+  - waterworks
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

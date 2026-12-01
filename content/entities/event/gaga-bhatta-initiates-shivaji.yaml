@@ -1,0 +1,41 @@
+id: event.gaga-bhatta-initiates-shivaji
+type: event
+kind: dharma
+names:
+  en: Gaga Bhatta invests Shivaji with the sacred thread
+  iast: Śivājī Mahārājāñce mauñjībandhana
+  native: शिवाजी महाराजांचे मौंजीबंधन
+  nativeLang: mr
+summary: >-
+  In 1674, before Shivaji's coronation at Raigad, the Banaras scholar Gaga Bhatta officiated at his sacred-thread initiation.
+  The rite publicly affirmed a claim to Kshatriya status amid disagreement among scholars about eligibility for Vedic rites.
+summaries:
+  kids: >-
+    Before Shivaji was crowned, the scholar Gaga Bhatta led a ceremony in which Shivaji received a sacred thread.
+    The ceremony showed that Gaga Bhatta accepted Shivaji's right to be crowned using Vedic rites.
+  teen: >-
+    Shivaji received the sacred thread in a separate rite before his coronation.
+    Gaga Bhatta accepted his claim to Kshatriya status, part of a wider debate about who could receive Vedic initiation in the Kali age.
+region: Raigad, Maharashtra
+datings:
+  - method: scholarly-consensus
+    range: { earliest: '1674', latest: '1674', precision: year, circa: false }
+    grade: B
+    label: Sacred-thread initiation at Raigad
+    sources:
+      - { id: src.truschke-2021-language-of-history, locator: 'chapter 6' }
+      - src.deshpande-2010-ksatriyas-in-the-kali-age
+claims:
+  - text: Gaga Bhatta oversaw rites that included Shivaji's investiture with the sacred thread before the royal consecration.
+    grade: B
+    sources:
+      - { id: src.truschke-2021-language-of-history, locator: 'chapter 6' }
+  - text: Madhav Deshpande situates the initiation in a wider disagreement among Sanskrit jurists over whether Kshatriyas could retain or recover eligibility for Vedic rites in the Kali age.
+    grade: B
+    sources: [src.deshpande-2010-ksatriyas-in-the-kali-age]
+relations:
+  - { kind: related-to, target: person.shivaji }
+  - { kind: preceded, target: event.shivaji-coronation }
+  - { kind: related-to, target: polity.maratha-empire }
+tags: [shivaji, upanayana, rajyabhisheka, dharmashastra]
+review: { status: draft, author: codex-gpt-6 }

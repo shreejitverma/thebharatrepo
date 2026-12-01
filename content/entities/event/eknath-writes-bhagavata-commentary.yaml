@@ -1,0 +1,49 @@
+id: "event.eknath-writes-bhagavata-commentary"
+type: "event"
+kind: "dharma"
+names:
+  en: "Eknath completes his Marathi commentary on the Bhagavata"
+  native: "एकनाथ एकनाथी भागवत पूर्ण करतात"
+  iast: "Ekanātha Ekanāthī Bhāgavata pūrṇa karatāta"
+  nativeLang: "mr"
+summary: "Eknath completed the Eknathi Bhagavata in Banaras in 1573. The commentary interprets the eleventh book of the Bhagavata Purana, including Krishna’s teaching to Uddhava, in Marathi verse."
+summaries:
+  kids: "Eknath finished a Marathi book explaining a conversation between Krishna and Uddhava. It helped listeners follow teachings first written in Sanskrit."
+  teen: "Eknath made Book Eleven of the Bhagavata Purana accessible through a sustained Marathi commentary. Its colophon gives Banaras as the place of completion and dates the event in two calendars."
+region: "Banaras, Uttar Pradesh"
+datings:
+  - method: "documentary"
+    range:
+      earliest: "1573 CE"
+      latest: "1573 CE"
+      precision: "year"
+      circa: false
+    grade: "A"
+    label: "Completion date in Eknath’s colophon"
+    sources:
+      - "src.keune-2015-eknath-in-context"
+    note: "The commentary gives its date in the Vikram and Shalivahana eras and names Banaras."
+claims:
+  - text: "The colophon reports completion in Banaras and supplies dates in both calendars."
+    grade: "A"
+    sources:
+      - "src.keune-2015-eknath-in-context"
+  - text: "The Marathi work interprets the eleventh book of the Bhagavata Purana."
+    grade: "B"
+    sources:
+      - "src.keune-2017-eknath"
+relations:
+  - kind: "related-to"
+    target: "person.eknath"
+  - kind: "related-to"
+    target: "text.bhagavata-purana"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "marathi"
+  - "commentary"
+  - "banaras"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,35 @@
+id: "event.kolavati-dedicates-brahmeshvara"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kolavati Devi commissions the Brahmeshvara temple at Bhubaneswar"
+summary: "A Sanskrit inscription credits Kolavati Devi, mother of the Somavamshi ruler Uddyotakesarin, with building a shrine for Shiva as Brahmeshvara. The surviving complex has a main shrine and four smaller corner shrines."
+summaries:
+  kids: "A queen named Kolavati had a Shiva temple built. A stone record preserves her name, and four smaller shrines stand round the main one."
+  teen: "The inscription names a woman patron and gives a year within her son's reign. That regnal date helps place the commission in the mid-eleventh century."
+region: "Bhubaneswar, Odisha"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "1040 CE"
+      latest: "1065 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Foundation under Uddyotakesarin"
+    sources: ["src.wattelier-bricout-2026-brahmesvara-inscription","src.donaldson-1985-hindu-temple-art-orissa"]
+    note: "A dedication inscription dated to the king's eighteenth year records the building by his mother. Conversion to a common-era year is approximate."
+claims:
+  - text: "The Sanskrit record names Kolavati Devi as the patron of the Brahmeshvara shrine at Ekamra and is dated to Uddyotakesarin's eighteenth regnal year."
+    grade: "A"
+    sources: ["src.wattelier-bricout-2026-brahmesvara-inscription"]
+  - text: "The surviving temple complex has a main shrine with four subsidiary shrines at its corners."
+    grade: "B"
+    sources: ["src.donaldson-1985-hindu-temple-art-orissa"]
+relations:
+  - kind: "related-to"
+    target: "polity.somavamshi-dynasty"
+tags: ["shaivism","kalinga","women-patrons"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

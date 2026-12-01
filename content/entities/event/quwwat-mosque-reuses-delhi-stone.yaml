@@ -1,0 +1,52 @@
+id: event.quwwat-mosque-reuses-delhi-stone
+type: event
+kind: dharma
+names:
+  en: Builders reuse temple stone at the Quwwat al-Islam mosque
+summary: The early congregational mosque in Delhi's Qutb complex incorporated carved elements from
+  earlier temples. An inscription attributes the foundation to Qutb al-Din Aybak and records the use
+  of material from temples.
+summaries:
+  kids: Builders used carved stone from older temples to build part of a mosque. Some of those carved
+    pillars can still be seen.
+  teen: The early mosque combines reused columns with new work. Its inscription claims material from
+    twenty-seven temples, a statement historians read alongside the fabric of the monument.
+region: Delhi
+datings:
+  - method: art-historical
+    range:
+      earliest: "1192"
+      latest: "1199"
+      precision: decade
+      circa: true
+    grade: B
+    label: Early Ghurid phase of the Qutb mosque
+    sources:
+      - src.flood-2018-objects-of-translation
+      - src.jackson-1999-delhi-sultanate
+    note: The range covers the 1190s foundation phase, before later enlargements.
+claims:
+  - text: Carved pillars and other elements from earlier buildings survive in the mosque's early
+      colonnades.
+    grade: A
+    sources:
+      - src.flood-2018-objects-of-translation
+  - text: The mosque's foundation inscription claims the use of material from twenty-seven temples.
+    grade: A
+    sources:
+      - src.flood-2018-objects-of-translation
+      - src.jackson-1999-delhi-sultanate
+relations:
+  - kind: located-at
+    target: site.qutb-minar
+  - kind: related-to
+    target: person.qutb-al-din-aybak
+  - kind: related-to
+    target: polity.ghurid-empire
+tags:
+  - delhi
+  - spolia
+  - architecture
+review:
+  status: draft
+  author: codex-gpt-6

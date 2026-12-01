@@ -1,0 +1,41 @@
+id: event.ganapati-sastri-recovers-bhasa-plays
+type: event
+kind: art
+names:
+  en: T. Ganapati Sastri identifies Sanskrit plays he attributes to Bhasa
+summary: T. Ganapati Sastri identified Sanskrit plays in Travancore manuscripts and attributed thirteen of them to Bhasa. His publication of the Svapnavasavadatta in 1912 made one of the plays available for scrutiny.
+summaries:
+  kids: A scholar found handwritten copies of Sanskrit plays in Travancore. He thought they were written by the playwright Bhasa.
+  teen: Sastri's editions made a group of Sanskrit plays accessible in print. Scholars debated how far the evidence supports attributing the entire group to Bhasa.
+region: Travancore
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1909"
+      latest: "1912"
+      precision: year
+      circa: true
+    grade: C
+    label: Recovery and announcement in Travancore
+    sources:
+      - src.keith-1924-sanskrit-drama
+      - src.sastri-1912-svapnavasavadatta
+claims:
+  - text: Sastri's 1912 edition of the Svapnavasavadatta identifies Bhasa as its author on the title page.
+    grade: A
+    sources:
+      - src.sastri-1912-svapnavasavadatta
+  - text: Sastri attributed thirteen plays to Bhasa, an attribution that later scholarship debated.
+    grade: B
+    sources:
+      - src.keith-1924-sanskrit-drama
+relations:
+  - kind: related-to
+    target: tradition.koodiyattam
+tags:
+  - textual-transmission
+  - sanskrit-drama
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,38 @@
+id: event.khiching-kichakeswari-temple-restored
+type: event
+kind: dharma
+names:
+  en: Mayurbhanj completes the Kichakeswari temple reconstruction
+summary: The Mayurbhanj state completed the reconstructed Kichakeswari shrine in 1941 after several years of
+  work. The project followed excavation and used material from the earlier temple.
+summaries:
+  kids: Workers rebuilt the Kichakeswari temple using pieces from an older shrine. The main rebuilding
+    finished in 1941.
+  teen: Prabodh Kumar Mishra dates the principal rebuilding to 1935–1941. Masons used both original stones and
+    new stone from local quarries.
+region: Khiching, Odisha
+datings:
+  - method: documentary
+    range:
+      earliest: "1941"
+      latest: "1941"
+      precision: year
+      circa: false
+    grade: B
+    sources:
+      - src.mishra-1997-archaeology-of-mayurbhanj
+    label: Completion of the reconstruction
+claims:
+  - text: Prabodh Kumar Mishra attributes the principal rebuilding of 1935 to 1941 to Sailendra Prasad Bose
+      under Mayurbhanj state patronage.
+    grade: B
+    sources:
+      - src.mishra-1997-archaeology-of-mayurbhanj
+tags:
+  - khiching
+  - mayurbhanj
+  - kichakeswari
+  - reconstruction
+review:
+  status: draft
+  author: codex-gpt-6

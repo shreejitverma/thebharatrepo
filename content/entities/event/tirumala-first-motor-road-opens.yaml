@@ -1,0 +1,24 @@
+id: event.tirumala-first-motor-road-opens
+type: event
+kind: event
+names:
+  en: "Tirumala opens a motor road from Alipiri"
+summary: "A motor road from Alipiri to the hill shrine at Tirumala opened to traffic in 1944. The road provided a new way to reach the Venkateswara temple from the foothills."
+summaries:
+  kids: "A new mountain road meant people could ride in vehicles from Alipiri to the temple town of Tirumala."
+  teen: "The first motorable ghat road linked the foothills at Alipiri with Tirumala. The census town survey dates the opening to 1944."
+region: "Tirupati and Tirumala, Andhra Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1944", latest: "1944", precision: year, circa: false }
+    grade: B
+    label: "Opening date recorded in the census town survey"
+    sources: ["src.rao-1989-tirupati-tirumala-town-survey"]
+claims:
+  - text: "The census town survey describes the road as an asphalt route of about 20 kilometres and dates its opening to traffic to 1944."
+    grade: B
+    sources: ["src.rao-1989-tirupati-tirumala-town-survey"]
+relations:
+  - { kind: related-to, target: event.madras-enacts-ttd-law }
+tags: ["pilgrimage","tirumala","roads"]
+review: { status: draft, author: codex-gpt-6 }

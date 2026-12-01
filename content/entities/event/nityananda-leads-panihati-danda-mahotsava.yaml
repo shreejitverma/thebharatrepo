@@ -1,0 +1,33 @@
+id: event.nityananda-leads-panihati-danda-mahotsava
+type: event
+kind: art
+names:
+  en: "Nityananda and Raghunatha Dasa hold the Panihati feast in Gaudiya tradition"
+  iast: "Ciḍā-dadhi-mahotsava"
+  native: "চিড়া-দধি-মহোৎসব"
+  nativeLang: "bn"
+summary: >-
+  The Caitanya Caritamrita tells how Nityananda asked Raghunatha Dasa to feed a gathering at Panihati with flattened rice and curds. The episode is remembered in the Chida Dahi festival.
+summaries:
+  kids: >-
+    A Gaudiya story tells how Raghunatha fed a crowd with flattened rice and yogurt. A festival remembers the meal.
+  teen: >-
+    The Caitanya Caritamrita places the Panihati feast before Raghunatha Dasa joins Chaitanya at Puri. The narrative connects a shared meal with Nityananda's guidance and the practice of devotion.
+region: "Panihati, West Bengal"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1500", latest: "1550", precision: century, circa: true }
+    grade: D
+    label: "Gaudiya account of Raghunatha Dasa's early discipleship"
+    sources: [{ id: src.dimock-1999-caitanya-caritamrta, locator: "Antya 6" }]
+    note: >-
+      The story belongs to the early sixteenth-century sequence of Raghunatha's discipleship.
+claims:
+  - text: >-
+      Antya 6 of the Caitanya Caritamrita describes the Panihati feast, its food and Raghunatha Dasa's role as host at Nityananda's request.
+    grade: B
+    sources: [{ id: src.dimock-1999-caitanya-caritamrta, locator: "Antya 6" }]
+relations:
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+tags: [gaudiya-vaishnava,feast,festival]
+review: { status: draft, author: codex-gpt-6 }

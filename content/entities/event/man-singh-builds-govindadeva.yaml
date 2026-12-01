@@ -1,0 +1,50 @@
+id: event.man-singh-builds-govindadeva
+type: event
+kind: dharma
+names:
+  en: Man Singh sponsors the Govindadeva temple at Vrindavan
+summary: Man Singh of Amber sponsored the Govindadeva temple, consecrated at Vrindavan around 1590.
+  The red sandstone building gave the worship of Govindadeva a prominent architectural setting.
+summaries:
+  kids: Man Singh helped build a large red stone temple for Krishna worship in Vrindavan.
+  teen: A dated inscription names Man Singh's patronage during Akbar's reign. The building shows how
+    support by a Rajput ruler helped shape a major centre of Gaudiya Vaishnava worship.
+region: Vrindavan, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1590"
+      latest: "1590"
+      precision: year
+      circa: false
+    grade: A
+    label: Govindadeva temple inscription
+    sources:
+      - src.horstmann-1999-in-favour-of-govindadevaji
+      - src.asher-1992-architecture-of-mughal-india
+claims:
+  - text: The temple inscription identifies Man Singh as the patron and places the foundation in Akbar's
+      reign.
+    grade: A
+    sources:
+      - src.horstmann-1999-in-favour-of-govindadevaji
+      - src.asher-1992-architecture-of-mughal-india
+  - text: The foundation housed the worship of Govindadeva in Vrindavan before the image was moved to
+      Amber territory.
+    grade: B
+    sources:
+      - src.horstmann-1999-in-favour-of-govindadevaji
+relations:
+  - kind: related-to
+    target: person.akbar
+  - kind: related-to
+    target: person.chaitanya-mahaprabhu
+  - kind: related-to
+    target: event.akbar-grants-lands-vrindavan
+tags:
+  - vrindavan
+  - govindadeva
+  - temple
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,47 @@
+id: "event.sursagar-early-manuscript"
+type: "event"
+kind: "dharma"
+names:
+  en: "A Fatehpur scribe copies songs attributed to Surdas"
+  native: "फ़तेहपुर में सूरदास के पदों की प्रतिलिपि"
+  iast: "Fatehapura meṃ Sūradāsa ke padoṃ kī pratilipi"
+  nativeLang: "hi"
+summary: "A dated anthology copied at Fatehpur in 1582 preserves hundreds of songs bearing Surdas’s signature. It is an early benchmark for measuring the growth of the body of verse later collected as the Sursagar."
+summaries:
+  kids: "A copyist in Fatehpur wrote down songs known by Surdas’s name. The date in the book helps scholars see which songs were already being passed around in 1582."
+  teen: "The Fatehpur manuscript preserves an early layer of verse attributed to Surdas. Comparing it with later collections reveals how the repertoire expanded through singing and copying."
+region: "Fatehpur, Shekhawati, Rajasthan"
+datings:
+  - method: "documentary"
+    range:
+      earliest: "1582 CE"
+      latest: "1582 CE"
+      precision: "year"
+      circa: false
+    grade: "A"
+    label: "Dated Fatehpur anthology"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+      - "src.hawley-2015-storm-of-songs"
+    note: "The anthology carries a scribal date of Vikram Samvat 1639, equivalent to 1582 CE."
+claims:
+  - text: "The anthology records 239 items bearing Sur’s signature, including repeated songs."
+    grade: "A"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+  - text: "The later Sursagar tradition attributes many more poems to Surdas than the Fatehpur anthology records."
+    grade: "B"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+      - "src.hawley-2015-storm-of-songs"
+relations:
+  - kind: "related-to"
+    target: "person.surdas"
+tags:
+  - "bhakti"
+  - "manuscript"
+  - "rajasthan"
+  - "krishna-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

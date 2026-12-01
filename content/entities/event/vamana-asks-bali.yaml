@@ -1,0 +1,58 @@
+id: event.vamana-asks-bali
+type: event
+kind: dharma
+names:
+  en: "Vamana asks Bali for three strides of land"
+  iast: "Vāmanasya tripadabhūmiyācanā"
+  native: "वामनस्य त्रिपदभूमियाचना"
+summary: >-
+  In the Bhagavata Purana, Vishnu appears as the dwarf Vamana and asks King Bali for as much land as
+  he can cover in three strides. Bali agrees, and Vamana expands to encompass the earth and heavens.
+summaries:
+  kids: >-
+    In a Puranic story, a small visitor asks King Bali for three steps' worth of land. Bali agrees,
+    and the visitor grows until his steps cover the worlds.
+  teen: >-
+    The Bhagavata Purana turns a modest request into a test of royal generosity. Bali keeps his
+    promise despite learning that Vamana is Vishnu and that the gift will cost him his sovereignty.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Vamana in the Vaivasvata manvantara"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "3.1" }
+      - { id: src.gretil-bhagavata-purana-8, locator: "8.13 and 8.18-23" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Vishnu Purana places Vamana's birth and encounter with Bali in the seventh manvantara. The
+      range covers that age up to the Kali epoch, before Parikshit's hearing of the story in the
+      Bhagavata Purana.
+claims:
+  - text: >-
+      Rigveda 1.154 praises Vishnu's three strides. The Shatapatha Brahmana tells how the gods
+      recover land through Vishnu in dwarf form. The Valmiki Ramayana and Harivamsha connect
+      Vishnu's recovery of the worlds with Bali.
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "1.154" }
+      - { id: src.eggeling-1882-satapatha-brahmana-part-1, locator: "1.2.5" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Siddhashrama episode" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 31 and 42" }
+      - src.soifer-1991-myths-of-narasimha-and-vamana
+  - text: >-
+      In the Bhagavata Purana the request takes place during Bali's sacrifice, and the story ends
+      with Bali granted residence in Sutala.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-8, locator: "8.18-23" }
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.shatapatha-brahmana }
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: text.vishnu-purana }
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: cosmology.vaivasvata-manvantara }
+tags: [purana, vamana, bali]
+review: { status: draft, author: "codex-gpt-6" }

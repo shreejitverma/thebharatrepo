@@ -1,0 +1,53 @@
+id: event.gopanna-restores-ranganatha
+type: event
+kind: dharma
+names:
+  en: Gopanna restores Ranganatha's processional image to Srirangam
+summary: A temple inscription credits the Vijayanagara officer Gopanna with bringing Ranganatha's
+  processional image back to Srirangam. It names Tirumala and Gingee as places associated with the
+  image before its reinstallation.
+summaries:
+  kids: A commander named Gopanna brought a sacred image back to Srirangam so people could worship it
+    at its temple again.
+  teen: Two verses on a temple wall celebrate Gopanna's reinstallation of Ranganatha. Their date uses
+    a chronogram, a phrase whose syllables stand for numbers.
+region: Srirangam, Tamil Nadu
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1371"
+      latest: "1372"
+      precision: year
+      circa: true
+    grade: A
+    label: Shaka 1293 in the Srirangam inscription
+    sources:
+      - id: src.kielhorn-1900-aihole-inscription
+        locator: 'E. Hultzsch, no. 33, pp. 322-323'
+    note: The chronogram represents Shaka 1293, which spans parts of 1371 and 1372 CE.
+claims:
+  - text: The temple inscription credits Gopanna with reinstalling Ranganatha at Srirangam after
+      bringing the image from Tirumala and worshipping it at Gingee with Sri and Bhu.
+    grade: A
+    sources:
+      - id: src.kielhorn-1900-aihole-inscription
+        locator: 'E. Hultzsch, no. 33, verses 1-2'
+  - text: Ajay Rao situates the shrine's rehabilitation within Vijayanagara's cultivation of ties with
+      temple families.
+    grade: B
+    sources:
+      - src.rao-2016-conquests-of-madurai
+relations:
+  - kind: located-at
+    target: site.srirangam-ranganathaswamy-temple
+  - kind: related-to
+    target: polity.vijayanagara-empire
+  - kind: related-to
+    target: event.srirangam-image-removed
+tags:
+  - srirangam
+  - vijayanagara
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

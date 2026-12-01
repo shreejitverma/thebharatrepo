@@ -1,0 +1,47 @@
+id: event.sarabhapuriya-srivapur-vishnu-grants
+type: event
+kind: dharma
+names:
+  en: Sudevaraja grants Sunika village from Sripura
+  iast: Śrīpura se Sudevarāja kā Sunikā grāma-dāna
+  native: श्रीपुर से सुदेवराज का सुनिका ग्राम-दान
+  nativeLang: hi
+summary: The Sharabhapuriya ruler Sudevaraja granted the village of Sunika to the Brahmana
+  Pundarasvamin. Issued from Sripura, the Kauvatal charter declares the ruler’s devotion to Vishnu
+  and states the privileges attached to the grant.
+summaries:
+  kids: King Sudevaraja granted a village to Pundarasvamin. The copper plates record the gift and
+    the king’s devotion to Vishnu.
+  teen: The Kauvatal charter combines Vaishnava royal titulature with detailed terms for a grant to
+    a Brahmana. It places Sudevaraja’s administration at Sripura in his seventh regnal year.
+region: Sirpur, Chhattisgarh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "525"
+      latest: "580"
+      precision: century
+      circa: true
+    grade: C
+    label: Seventh regnal year of Sudevaraja
+    sources:
+      - id: src.bakker-2019-holy-ground
+        locator: Observations on the History and Culture of Dakṣiṇa Kosala
+      - src.bosma-2026-kauvatal-plates-sudevaraja
+    note: The plate gives regnal year 7. Bakker’s regional reconstruction supplies an approximate
+      sixth-century setting.
+claims:
+  - text: The charter names Pundarasvamin of the Vajasaneya school as the recipient of Sunika and
+      exempts the village from taxes.
+    grade: A
+    sources:
+      - id: src.bosma-2026-kauvatal-plates-sudevaraja
+        locator: 1v5–2r4
+relations: []
+tags:
+  - sharabhapuriya
+  - copperplate
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,52 @@
+id: event.tallapaka-songs-engraved
+type: event
+kind: dharma
+names:
+  en: The Tallapaka family has devotional songs engraved on copper
+  iast: Tāḷḷapāka kuṭumba saṅkīrtanalanu rāgirēkulapai cekkiṃcaḍaṃ
+  native: తాళ్లపాక కుటుంబ సంకీర్తనలను రాగిరేకులపై చెక్కించడం
+  nativeLang: te
+summary: The Tallapaka family has a large body of Telugu songs engraved on copper plates for
+  preservation at Tirumala. The archive retains lyrics by Annamacharya and other members of
+  the family in a durable form.
+summaries:
+  kids: Annamacharya’s family saved songs by having their Telugu words cut into copper plates at
+    Tirumala.
+  teen: Copper engraving gave the Tallapaka repertoire a durable archive. Its inscriptions
+    preserve devotional lyrics that a reader can compare with later performance traditions.
+region: Venkateshvara temple, Tirumala, Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1501 CE
+      latest: 1550 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Early sixteenth-century Tirumala copper-plate programme
+    sources:
+      - src.annamayya-2005-god-on-the-hill
+    note: The plates preserve the work of successive Tallapaka poets. Narayana Rao and Shulman
+      describe engraving in the period around or after Annamacharya’s death.
+claims:
+  - text: The Tirumala plates preserve Telugu songs of Annamacharya and other Tallapaka poets.
+    grade: A
+    sources:
+      - src.annamayya-2005-god-on-the-hill
+  - text: The copper archive was kept at the Venkateshvara temple.
+    grade: B
+    sources:
+      - src.annamayya-2005-god-on-the-hill
+relations:
+  - kind: related-to
+    target: event.annamacharya-at-tirumala
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - bhakti
+  - telugu
+  - tirumala
+  - copper-plates
+review:
+  status: draft
+  author: codex-gpt-6

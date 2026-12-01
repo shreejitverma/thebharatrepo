@@ -1,0 +1,50 @@
+id: event.pallava-hirahadagalli-confirmation
+type: event
+kind: dharma
+names:
+  en: Shivaskandavarman confirms an earlier Brahmana endowment
+  iast: Śivaskandavarman dvārā pūrva brāhmaṇa-dāna kī puṣṭi
+  native: शिवस्कन्दवर्मन् द्वारा पूर्व ब्राह्मण-दान की पुष्टि
+  nativeLang: hi
+summary: Shivaskandavarman confirmed and enlarged an earlier endowment in the village of
+  Chillarekakodumka. His Prakrit charter renews the privileges of the beneficiaries and lists
+  Vedic sacrifices among his royal credentials.
+summaries:
+  kids: Shivaskandavarman renewed an older gift and recorded who could share its produce.
+  teen: The Hirahadagalli plates show continuity across Pallava reigns. They record shares,
+    exemptions and the ruler’s claim to have performed Vedic sacrifices.
+region: Issued from Kanchipuram, found at Hire Hadagali, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: "290"
+      latest: "380"
+      precision: century
+      circa: true
+    grade: C
+    label: Eighth regnal year of Shivaskandavarman
+    sources:
+      - id: src.burgess-1892-epigraphia-indica-vol-1
+        locator: Hirahadagalli plates
+      - src.salomon-1998-indian-epigraphy
+    note: The charter names the king in his own eighth year, after the grant he issued as crown
+      prince. Early Pallava absolute dates are approximate.
+claims:
+  - text: The charter credits an earlier ruler called Bappa with the original donation and names the
+      Agnishtoma, Vajapeya and Ashvamedha among Shivaskandavarman’s rites.
+    grade: A
+    sources:
+      - id: src.burgess-1892-epigraphia-indica-vol-1
+        locator: Hirahadagalli plates
+relations:
+  - kind: related-to
+    target: polity.pallava-dynasty
+  - kind: related-to
+    target: site.kanchipuram
+tags:
+  - pallava
+  - prakrit
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

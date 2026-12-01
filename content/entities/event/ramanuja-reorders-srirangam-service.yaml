@@ -1,0 +1,35 @@
+id: event.ramanuja-reorders-srirangam-service
+type: event
+kind: dharma
+names:
+  en: "Srirangam tradition credits Ramanuja with reordering temple service"
+summary: >-
+  The Koil Olugu, Srirangam's temple chronicle, credits Ramanuja with organizing duties and establishing procedures for worship at the Ranganathaswamy temple. The account made him a model of temple administration in Sri Vaishnava memory.
+summaries:
+  kids: >-
+    A temple story says Ramanuja helped organize who would do different jobs at Srirangam. The jobs helped keep daily worship going.
+  teen: >-
+    Srirangam's temple chronicle gives Ramanuja a central role in assigning ritual and administrative duties. Its account shows how later temple communities understood his authority.
+region: "Srirangam, Tamil Nadu"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1100", latest: "1200", precision: century, circa: true }
+    grade: D
+    label: "Srirangam temple tradition"
+    sources: [src.srivathsan-1995-persecution-of-ramanuja, src.carman-1974-theology-of-ramanuja]
+    note: >-
+      The traditional setting follows the part of Ramanuja's life associated with service at Srirangam.
+claims:
+  - text: >-
+      The Koil Olugu records a detailed account of Ramanuja's administration and organization of temple service.
+    grade: B
+    sources: [src.hari-rao-1961-koil-olugu]
+  - text: >-
+      Parts of Srirangam's institutional history survive as later chronicle material whose sequence must be evaluated alongside inscriptions and other accounts.
+    grade: B
+    sources: [src.srivathsan-1995-persecution-of-ramanuja]
+relations:
+  - { kind: related-to, target: person.ramanuja }
+  - { kind: located-at, target: site.srirangam-ranganathaswamy-temple }
+tags: [sri-vaishnava,temple-service]
+review: { status: draft, author: codex-gpt-6 }

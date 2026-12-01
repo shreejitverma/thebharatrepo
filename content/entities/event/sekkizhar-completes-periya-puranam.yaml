@@ -1,0 +1,63 @@
+id: event.sekkizhar-completes-periya-puranam
+type: event
+kind: dharma
+names:
+  en: Sekkizhar completes the Periya Puranam
+  iast: Cēkkiḻār Periyapurāṇam iyaṟṟi muṭittal
+  native: சேக்கிழார் பெரியபுராணம் இயற்றி முடித்தல்
+  nativeLang: ta
+summary: Sekkizhar completes a Tamil poem on the lives of Shiva’s devotees in the milieu of
+  the Chola court. The Periya Puranam became the twelfth book of the Tirumurai. Accounts of a
+  formal public presentation belong to the tradition about the work.
+summaries:
+  kids: Sekkizhar wrote stories about people who devoted their lives to Shiva. The collection
+    became part of a set of Tamil sacred writings.
+  teen: Sekkizhar expands an earlier list of devotees into a poem about their lives. A royal
+    reference in its prologue helps scholars place the composition in the reign of Kulottunga
+    II.
+region: Chola country, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1133 CE
+      latest: 1150 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Kulottunga II’s reign in Tamil literary history
+    sources:
+      - src.zvelebil-1973-smile-of-murugan
+      - src.shulman-2016-tamil-biography
+    note: The prologue praises Anapaya for gilding a hall at Chidambaram. Scholars identify the
+      patron with Kulottunga II.
+claims:
+  - text: The Periya Puranam develops narratives around the devotees listed in Sundarar’s
+      Tiruttondattokai and expanded upon by Nambi.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+      - src.shulman-2016-tamil-biography
+  - text: The Periya Puranam forms the twelfth and final book of the Tamil Shaiva Tirumurai.
+    grade: B
+    sources:
+      - src.ifp-panniru-tirumurai
+      - src.peterson-1989-poems-to-siva
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: site.chidambaram-nataraja-temple
+  - kind: related-to
+    target: event.sundarar-sings-devotees
+  - kind: related-to
+    target: event.nambi-arranges-tirumurai
+tags:
+  - bhakti
+  - tamil
+  - chola
+  - shaiva-hagiography
+review:
+  status: draft
+  author: codex-gpt-6

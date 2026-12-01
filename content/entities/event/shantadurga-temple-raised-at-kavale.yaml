@@ -1,0 +1,41 @@
+id: event.shantadurga-temple-raised-at-kavale
+type: event
+kind: dharma
+names:
+  en: Patrons raise the Shantadurga temple at Kavale
+summary: The Shantadurga temple at Kavale was founded in the 1730s. The surviving complex subsequently
+  acquired features documented in nineteenth-century drawings, including a domed tower.
+summaries:
+  kids: People in Goa built a new temple to Shantadurga in the 1730s. The shrine had previously occupied a
+    smaller building.
+  teen: Amita Kanekar dates the foundation at Kavale to around the 1730s. Drawings from the nineteenth century
+    show a domed tower over the sanctum.
+region: Kavale, Goa
+datings:
+  - method: art-historical
+    range:
+      earliest: "1730"
+      latest: "1738"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.kanekar-2022-goan-temple
+claims:
+  - text: Kanekar distinguishes the eighteenth-century foundation from the question of when the temple acquired
+      its domed form.
+    grade: B
+    sources:
+      - src.kanekar-2022-goan-temple
+relations:
+  - kind: related-to
+    target: polity.maratha-empire
+  - kind: related-to
+    target: event.salcete-deities-moved-inland
+tags:
+  - goa
+  - kavale
+  - shantadurga
+review:
+  status: draft
+  author: codex-gpt-6

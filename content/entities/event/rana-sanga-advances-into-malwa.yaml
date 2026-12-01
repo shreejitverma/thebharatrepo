@@ -1,0 +1,43 @@
+id: event.rana-sanga-advances-into-malwa
+type: event
+kind: event
+names:
+  en: Rana Sanga defeats the Malwa sultan at Gagron
+summary: Rana Sanga intervened in support of Medini Rai and defeated Mahmud Khalji II of Malwa at
+  Gagron. Historians place the campaign in 1518 to 1519.
+summaries:
+  kids: The ruler of Mewar came to help an ally at Gagron and defeated the sultan of Malwa.
+  teen: The battle grew out of competition for power in Malwa. Mahmud Khalji II confronted Medini Rai,
+    whose alliance with Rana Sanga brought Mewar into the conflict.
+region: Gagron, Rajasthan
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1518"
+      latest: "1519"
+      precision: year
+      circa: true
+    grade: C
+    label: Ram Vallabh Somani's chronology
+    sources:
+      - id: src.somani-1976-history-of-mewar
+        locator: Battle of Gagron
+claims:
+  - text: Somani relates Mahmud Khalji II's advance against Gagron to his attempt to curtail Medini
+      Rai's power and records Sanga's intervention.
+    grade: B
+    sources:
+      - id: src.somani-1976-history-of-mewar
+        locator: Battle of Gagron
+relations:
+  - kind: related-to
+    target: person.rana-sanga
+  - kind: related-to
+    target: polity.mewar
+tags:
+  - mewar
+  - malwa
+  - gagron
+review:
+  status: draft
+  author: codex-gpt-6

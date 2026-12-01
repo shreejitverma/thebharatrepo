@@ -1,0 +1,34 @@
+id: event.ramanuja-writes-sri-bhashya
+type: event
+kind: dharma
+names:
+  en: "Ramanuja writes the Sri Bhashya"
+summary: >-
+  Ramanuja sets out a systematic interpretation of the Brahma Sutras in the Sri Bhashya. He explains how individual selves and the material world can be real and still depend completely on Brahman.
+summaries:
+  kids: >-
+    Ramanuja wrote a guide to a difficult set of teachings. He explained how all living things and the world depend on God.
+  teen: >-
+    The Sri Bhashya reads the Brahma Sutras within a theology in which Brahman is the inner self of a real, differentiated world. Ramanuja develops this reading through close argument with competing schools.
+datings:
+  - method: textual-internal
+    range: { earliest: "1075", latest: "1157", precision: century, circa: true }
+    grade: C
+    label: "Ramanuja's mature commentarial work"
+    sources: [src.carman-1974-theology-of-ramanuja, src.lipner-1986-face-of-truth]
+    note: >-
+      The dating is inferred from the author's broad working period and the commentary's relation to his other works.
+claims:
+  - text: >-
+      The commentary interprets the Brahma Sutras in dialogue with the Upanishads and several competing accounts of Brahman.
+    grade: A
+    sources: [src.thibaut-1904-vedanta-sutras-ramanuja]
+  - text: >-
+      Dependence on Brahman is expressed through the relation of a body to its indwelling self.
+    grade: B
+    sources: [src.carman-1974-theology-of-ramanuja, src.lipner-1986-face-of-truth]
+relations:
+  - { kind: related-to, target: person.ramanuja }
+  - { kind: commented-on, target: text.brahma-sutras }
+tags: [vedanta,vishishtadvaita,sri-vaishnava]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,58 @@
+id: event.nannaya-begins-andhra-mahabharata
+type: event
+kind: dharma
+names:
+  en: Nannaya begins the Telugu Mahabharata
+  iast: Nannaya Telugu Mahābhāratānni āraṃbhiṃcaḍaṃ
+  native: నన్నయ తెలుగు మహాభారతాన్ని ఆరంభించడం
+  nativeLang: te
+summary: Nannaya begins rendering the Mahabharata into Telugu under the Eastern Chalukya ruler
+  Rajaraja Narendra. The undertaking established a literary model that later Telugu poets
+  continued.
+summaries:
+  kids: King Rajaraja Narendra asked Nannaya to tell the Mahabharata in Telugu. Nannaya wrote
+    the opening books.
+  teen: Nannaya’s rendering blends verse and prose and names Rajaraja Narendra as patron. His
+    work set the opening shape of the Telugu epic that Tikkana and Errana would continue.
+region: Vengi, coastal Andhra Pradesh
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1022 CE
+      latest: 1061 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Reign of Rajaraja Narendra
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Nannaya
+      - src.pollock-2006-language-of-the-gods
+    note: The poem names Rajaraja Narendra as patron. The reign supplies the working interval for
+      the undertaking.
+claims:
+  - text: Nannaya completed the opening two books and part of the forest book.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Nannaya
+  - text: The opening frames the undertaking as a royal request.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Nannaya
+relations:
+  - kind: related-to
+    target: person.nannaya
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: polity.eastern-chalukya-dynasty-of-vengi
+tags:
+  - bhakti
+  - telugu
+  - mahabharata
+  - literary-patronage
+review:
+  status: draft
+  author: codex-gpt-6

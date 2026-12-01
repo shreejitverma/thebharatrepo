@@ -1,0 +1,79 @@
+id: event.pandavas-final-departure
+type: event
+kind: dharma
+names:
+  en: "The Pandavas set out on their final journey"
+  iast: "Pāṇḍavānāṃ mahāprasthāna"
+  native: "पाण्डवानां महाप्रस्थान"
+summary: >-
+  In the Mahabharata, the five Pandavas and Draupadi relinquish royal life and leave on a final
+  journey. A dog follows them, later becoming the focus of a test of loyalty.
+summaries:
+  kids: >-
+    In the Mahabharata, the Pandavas and Draupadi leave the kingdom on their last journey. A dog
+    follows them after the others turn back.
+  teen: >-
+    The Mahaprasthanika Parvan begins with royal succession and then follows the departing family.
+    The dog that accompanies them becomes a test of Yudhishthira's willingness to abandon a
+    companion.
+region: "Hastinapura and the route toward the Himalayas in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. This reckoning puts the war around 3138 BCE, counting back
+      from the conventional Kali epoch.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+  - method: traditional-puranic
+    range: { earliest: "3100 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. The Aihole reckoning places the Bharata war around 3102 BCE.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+    note: >-
+      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
+      the Mausala Parvan's reckoning. The Yudhishthira era quoted by Kalhana places the Kuru
+      generation around 2449 BCE.
+      The range is rounded to allow for this event following Krishna's departure in the
+      narrative sequence.
+claims:
+  - text: >-
+      The Mahaprasthanika Parvan of the Mahabharata says that the five brothers, Draupadi and a
+      dog continue when the people of the city turn back.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.doniger-2022-after-the-war, locator: "Book Seventeen" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: event.parikshit-enthroned }
+  - { kind: related-to, target: event.dvaraka-submerged }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

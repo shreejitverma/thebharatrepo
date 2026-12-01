@@ -1,0 +1,57 @@
+id: "event.chandidas-composes-krishna-verses"
+type: "event"
+kind: "dharma"
+names:
+  en: "The Sri Krishna Kirtan takes shape under the name Baru Chandidas"
+  native: "বড়ু চণ্ডীদাসের শ্রীকৃষ্ণকীর্তন রচনা"
+  iast: "Baṛu Caṇḍīdāser Śrīkṛṣṇakīrtan racanā"
+  nativeLang: "bn"
+summary: "The Sri Krishna Kirtan brings Radha and Krishna’s encounters into an extended Bengali song narrative. Its surviving witness bears the signature of Baru Chandidas, and scholars have proposed different composition dates."
+summaries:
+  kids: "An old Bengali poem tells the story of Radha and Krishna through songs. The copy that survives gives the poet’s name as Baru Chandidas."
+  teen: "The Sri Krishna Kirtan tells a connected story through songs assigned to characters. The name Baru Chandidas appears in a tradition where several poets used forms of the name Chandidas."
+region: "Bengal"
+datings:
+  - method: "linguistic"
+    range:
+      earliest: "1350 CE"
+      latest: "1400 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Thibaut d’Hubert’s late fourteenth-century placement"
+    sources:
+      - "src.dhubert-2018-literary-history-bengal"
+    note: "D’Hubert emphasizes the archaic idiom and the poem’s place in early Middle Bengali."
+  - method: "textual-internal"
+    range:
+      earliest: "1400 CE"
+      latest: "1500 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Fifteenth-century placement in M. H. Klaiman’s study"
+    sources:
+      - "src.chandidasa-1984-singing-glory-krishna"
+    note: "Klaiman situates the poem’s author and literary milieu around the middle of the fifteenth century."
+claims:
+  - text: "The surviving poem is organized into episodes, with voices including Radha, Krishna and the intermediary Barai."
+    grade: "B"
+    sources:
+      - "src.chandidasa-1984-singing-glory-krishna"
+  - text: "The signature Baru Chandidas is associated with this work, while the larger Chandidas song corpus includes distinct attributions."
+    grade: "B"
+    sources:
+      - "src.dhubert-2018-literary-history-bengal"
+      - "src.chandidasa-1984-singing-glory-krishna"
+relations:
+  - kind: "related-to"
+    target: "text.gita-govinda"
+tags:
+  - "bhakti"
+  - "bengali"
+  - "krishna-bhakti"
+debate: "The proposed dates range across the late fourteenth and fifteenth centuries. The identification of this poem’s author with other poets called Chandidas is disputed."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

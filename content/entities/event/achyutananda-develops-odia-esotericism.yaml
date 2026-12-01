@@ -1,0 +1,43 @@
+id: "event.achyutananda-develops-odia-esotericism"
+type: "event"
+kind: "dharma"
+names:
+  en: "Achyutananda gives the void a devotional voice in Odia"
+  native: "ଅଚ୍ୟୁତାନନ୍ଦଙ୍କ ଶୂନ୍ୟତତ୍ତ୍ୱ ରଚନା"
+  iast: "Acyutānandaṅka śūnyatattva racanā"
+  nativeLang: "or"
+summary: "The Odia Shunya Samhita attributed to Achyutananda joins devotional teaching with an account of the void. It belongs to a larger transmitted corpus with uncertain limits and attribution."
+summaries:
+  kids: "Achyutananda’s tradition speaks of a divine reality called the void. Its poems ask readers to think about how the divine can be present beyond what people see."
+  teen: "The Shunya Samhita brings together teachings on the void and a distinctively Odia devotional interpretation of Jagannath. The date refers to the estimated formation of this work within a larger attributed corpus."
+region: "Odisha"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1550 CE"
+      latest: "1580 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Tony Stewart’s estimate for the Shunya Samhita"
+    sources:
+      - "src.stewart-chaitanya-literature"
+    note: "Stewart places the Shunya Samhita in the late 1560s. The dates of other works under Achyutananda’s name remain separate questions."
+claims:
+  - text: "Stewart discusses the work among Odia texts that interpret divinity in relation to Jagannath and shunyata, the void."
+    grade: "B"
+    sources:
+      - "src.stewart-chaitanya-literature"
+relations:
+  - kind: "related-to"
+    target: "tradition.jagannath-cult"
+  - kind: "related-to"
+    target: "person.chaitanya-mahaprabhu"
+tags:
+  - "bhakti"
+  - "odia"
+  - "shunya"
+  - "yoga"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

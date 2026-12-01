@@ -1,0 +1,66 @@
+id: event.musunuri-reclaims-warangal
+type: event
+kind: event
+names:
+  en: Kapaya Nayaka takes control of Warangal
+summary: Kapaya Nayaka established control of the former Kakatiya capital after Tughluq rule. The
+  date of the transfer is debated, and a copper-plate grant places him at Warangal by 1346.
+summaries:
+  kids: Kapaya Nayaka took control of Warangal after it had been ruled from Delhi. A copper record
+    shows he was ruling there by 1346.
+  teen: Kapaya made Warangal his capital and invoked his Kakatiya predecessor in a grant. That
+    inscription supplies a firm endpoint for a transfer dated less precisely in narrative sources.
+region: Warangal, Telangana
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1336"
+      latest: "1337"
+      precision: year
+      circa: true
+    grade: C
+    label: Earlier reconstruction of the transfer of Warangal
+    sources:
+      - src.eaton-2013-power-memory-architecture
+      - src.sherwani-1953-bahmanis-of-deccan
+  - method: documentary
+    range:
+      earliest: "1343"
+      latest: "1346"
+      precision: year
+      circa: true
+    grade: C
+    label: Later narrative chronology and Prolavaram endpoint
+    sources:
+      - src.jackson-1999-delhi-sultanate
+      - src.talbot-2001-precolonial-india-in-practice
+    note: The latest bound is the date by which the Prolavaram plates place Kapaya at Warangal.
+claims:
+  - text: Kapaya's Prolavaram grant of 1346 places him at Warangal and likens him to the Kakatiya ruler
+      Prataparudra.
+    grade: A
+    sources:
+      - src.talbot-2001-precolonial-india-in-practice
+  - text: The transfer re-established Warangal as a regional capital under a successor to the Kakatiyas.
+    grade: B
+    sources:
+      - src.talbot-2001-precolonial-india-in-practice
+      - src.eaton-2013-power-memory-architecture
+relations:
+  - kind: located-at
+    target: site.warangal-fort
+  - kind: related-to
+    target: polity.musunuri-nayakas
+  - kind: related-to
+    target: polity.delhi-sultanate
+  - kind: related-to
+    target: event.tughluq-army-takes-warangal
+debate: The Prolavaram grant documents Kapaya's rule by 1346. Earlier dates for the transfer depend
+  on the reconstruction of regional and Persian narrative chronologies.
+tags:
+  - warangal
+  - musunuri
+  - telangana
+review:
+  status: draft
+  author: codex-gpt-6

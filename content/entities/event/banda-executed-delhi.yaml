@@ -1,0 +1,47 @@
+id: event.banda-executed-delhi
+type: event
+kind: event
+names:
+  en: Mughal authorities execute Banda Singh Bahadur
+summary: Banda Singh Bahadur was executed in Delhi in 1716 after his capture by Mughal forces. The
+  execution ended his leadership of the Sikh bid for territorial rule in Punjab.
+summaries:
+  kids: Mughal officials took Banda Singh Bahadur to Delhi and put him to death. Sikhs remembered him
+    and the people captured with him.
+  teen: The Mughal state brought Banda and other Sikh prisoners to Delhi after the siege of Gurdas
+    Nangal. His execution belongs to a sequence of public executions documented in contemporary
+    accounts.
+region: Delhi
+datings:
+  - method: documentary
+    range:
+      earliest: "1716"
+      latest: "1716"
+      precision: year
+      circa: false
+    grade: B
+    label: Mughal suppression of Banda Singh's movement
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+claims:
+  - text: Banda Singh Bahadur was captured after the siege of Gurdas Nangal and executed at Delhi in
+      1716 under Farrukhsiyar.
+    grade: B
+    sources:
+      - src.grewal-1990-sikhs-of-the-punjab
+relations:
+  - kind: related-to
+    target: person.banda-singh-bahadur
+  - kind: related-to
+    target: tradition.sikh-gurus
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.banda-captures-sirhind
+tags:
+  - sikh-history
+  - delhi
+  - execution
+review:
+  status: draft
+  author: codex-gpt-6

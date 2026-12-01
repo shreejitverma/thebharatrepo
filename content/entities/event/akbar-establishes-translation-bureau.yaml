@@ -1,0 +1,32 @@
+id: event.akbar-establishes-translation-bureau
+type: event
+kind: science
+names:
+  en: "Akbar establishes a court translation bureau at Fatehpur Sikri"
+summary: "Akbar organized a translation bureau, known as the Maktab Khana, at Fatehpur Sikri in the mid-1570s. Court sponsorship brought Sanskrit scholars and Persian writers together on projects that included an adaptation of the Mahabharata."
+summaries:
+  kids: "Emperor Akbar brought scholars together to help people at his court read Indian works in Persian. One of their projects was the Mahabharata."
+  teen: "Akbar's translation program brought scholars with different languages into the same court. The Persian Mahabharata, known as the Razmnama, was one of the resulting collaborations."
+region: "Fatehpur Sikri"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1570", latest: "1580", best: "1575", precision: decade, circa: true }
+    grade: B
+    label: "Mid-1570s foundation"
+    sources: [src.sarma-zamani-2019-persian-lilavati, src.truschke-2016-culture-of-encounters]
+    note: "S. R. Sarma and Maryam Zamani place the establishment around 1575. Individual commissions followed in the 1580s."
+claims:
+  - text: "Sarma and Zamani identify Fatehpur Sikri as the seat of the bureau and trace the Persian translation of Bhaskara's Lilavati to Akbar's court."
+    grade: B
+    sources: [src.sarma-zamani-2019-persian-lilavati]
+  - text: "The court commissioned the Razmnama in 1582. Sanskrit specialists and Persian writers contributed to its production."
+    grade: B
+    sources: [src.sarma-zamani-2019-persian-lilavati, src.truschke-2016-culture-of-encounters]
+relations:
+  - { kind: related-to, target: person.akbar }
+  - { kind: related-to, target: polity.mughal-empire }
+  - { kind: located-at, target: site.fatehpur-sikri }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: text.atharvaveda }
+tags: [textual-transmission, mughal, translation, persian]
+review: { status: draft, author: "codex-gpt-6" }

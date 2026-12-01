@@ -1,0 +1,41 @@
+id: event.ranoji-scindia-rebuilds-mahakal
+type: event
+kind: dharma
+names:
+  en: Ranoji Scindia's administration rebuilds the Mahakaleshwar temple
+summary: Mahakaleshwar's Maratha-period rebuilding is credited to Ramchandra Baba Shenvi, an administrator
+  of Ranoji Scindia. Accounts place the work in the decades of early Maratha rule in Ujjain.
+summaries:
+  kids: An official named Ramchandra helped rebuild the Shiva temple of Mahakaleshwar in Ujjain during Maratha
+    rule.
+  teen: The Mahakaleshwar rebuilding is associated with early Scindia rule in Malwa. The local census handbook
+    gives 1745, and the temple history places the start of the administration's work in the 1730s.
+region: Ujjain, Madhya Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1730"
+      latest: "1749"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.ujjain-mahakal-history
+    label: Early Maratha rule in Ujjain
+claims:
+  - text: The temple's historical account attributes the rebuilding to Ramchandra Baba Shenvi under Ranoji
+      Scindia's administration.
+    grade: C
+    sources:
+      - src.ujjain-mahakal-history
+relations:
+  - kind: related-to
+    target: polity.maratha-empire
+tags:
+  - ujjain
+  - mahakaleshwar
+  - shaivism
+  - maratha
+review:
+  status: draft
+  author: codex-gpt-6

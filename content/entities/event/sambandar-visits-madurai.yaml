@@ -1,0 +1,56 @@
+id: event.sambandar-visits-madurai
+type: event
+kind: dharma
+names:
+  en: Sambandar goes to Madurai in Shaiva tradition
+  iast: Campantar Maturaikkuc cellutal
+  native: சம்பந்தர் மதுரைக்குச் செல்லுதல்
+  nativeLang: ta
+summary: Tamil Shaiva hagiography tells of Sambandar travelling to Madurai, where the Pandya
+  queen and a minister seek his aid. In the narrative, his hymns and contests with Jain
+  ascetics bring the king to Shiva worship.
+summaries:
+  kids: In a Shaiva story, a queen and a minister ask the young poet Sambandar to come to
+    Madurai. He sings to Shiva there.
+  teen: Sambandar’s Madurai hymns are an early source for Shaiva and Jain rivalry in devotional
+    poetry. Sekkizhar’s later story expands that material into a contest over religious
+    authority at the Pandya court.
+region: Madurai, Tamil Nadu
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 601 CE
+      latest: 700 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Tamil Shaiva saint tradition
+    sources:
+      - src.peterson-1989-poems-to-siva
+    note: The story takes place in the traditional seventh-century Pandya setting of Sambandar’s
+      life.
+claims:
+  - text: Sambandar’s hymns address the Shiva shrine of Alavay at Madurai and include polemic
+      against Jain ascetics.
+    grade: B
+    sources:
+      - src.peterson-1989-poems-to-siva
+  - text: Sekkizhar’s twelfth-century Periya Puranam gives the developed account of the royal
+      illness and the contests.
+    grade: B
+    sources:
+      - src.peterson-1989-poems-to-siva
+      - src.shulman-2016-tamil-biography
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: related-to
+    target: polity.pandya-dynasty
+tags:
+  - bhakti
+  - tamil
+  - madurai
+  - shaiva-hagiography
+review:
+  status: draft
+  author: codex-gpt-6

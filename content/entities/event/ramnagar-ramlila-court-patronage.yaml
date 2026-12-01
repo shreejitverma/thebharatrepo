@@ -1,0 +1,48 @@
+id: "event.ramnagar-ramlila-court-patronage"
+type: "event"
+kind: "art"
+names:
+  en: "The Banaras court develops the Ramnagar Ramlila"
+  native: "बनारस दरबार रामनगर रामलीला को विकसित करता है"
+  iast: "Banārasa Darabāra Rāmanagara Rāmalīlā ko vikasita karatā hai"
+  nativeLang: "hi"
+summary: "Under Udit Narayan Singh in the early nineteenth century, the Banaras court developed a Ramlila at Ramnagar. The production used an extended festival calendar and multiple locations to stage the Ramcharitmanas."
+summaries:
+  kids: "At Ramnagar, people follow the story of Rama from place to place. The rulers of Banaras helped give this performance its large scale."
+  teen: "Court patronage expanded an existing regional performance model into an extended staging of the Ramcharitmanas. Ramnagar’s landscape became a set of locations through which performers and audiences moved."
+region: "Ramnagar, Uttar Pradesh"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1800 CE"
+      latest: "1835 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Development under Udit Narayan Singh"
+    sources:
+      - "src.lutgendorf-1991-life-of-a-text"
+    note: "Lutgendorf situates the early royal production in Udit Narayan Singh’s reign, which ended in 1835."
+claims:
+  - text: "Court patronage lengthened the production and incorporated recitation of the whole Ramcharitmanas."
+    grade: "B"
+    sources:
+      - id: "src.lutgendorf-1991-life-of-a-text"
+        locator: "Ramlila: The Audience as Actor"
+  - text: "The performance uses different sites as places in the epic and moves actors and audiences among them."
+    grade: "B"
+    sources:
+      - "src.lutgendorf-1991-life-of-a-text"
+relations:
+  - kind: "related-to"
+    target: "text.ramcharitmanas"
+  - kind: "related-to"
+    target: "tradition.ramlila-unesco-inscription"
+tags:
+  - "bhakti"
+  - "ramlila"
+  - "ramnagar"
+  - "performance"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

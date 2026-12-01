@@ -1,0 +1,40 @@
+id: event.gorkha-takes-kathmandu
+type: event
+kind: event
+names:
+  en: Prithvi Narayan Shah takes Kathmandu
+  native: पृथ्वीनारायण शाहले काठमाडौं कब्जा गरे
+  nativeLang: ne
+summary: Prithvi Narayan Shah of Gorkha entered Kathmandu in September 1768. The capture transferred the
+  Malla capital to Shah rule during the struggle for the Kathmandu Valley.
+summaries:
+  kids: The ruler of Gorkha took Kathmandu in 1768. It became the centre of the kingdom his successors
+    governed.
+  teen: The capture came during a wider campaign for the Kathmandu Valley. Control of Kathmandu gave the
+    Shah ruler a former Malla palace and a major ceremonial centre.
+region: Kathmandu, Nepal
+datings:
+  - method: documentary
+    range:
+      earliest: 1768 CE
+      latest: 1768 CE
+      precision: day
+      circa: false
+    grade: B
+    label: September 1768 in Whelpton's chronology
+    sources:
+      - src.whelpton-2005-unification-nepal
+    note: Whelpton gives 25 September 1768 for the entry into Kathmandu.
+claims:
+  - text: Kathmandu came under Shah control in 1768 and Bhaktapur fell the following year.
+    grade: B
+    sources:
+      - src.whelpton-2005-unification-nepal
+relations: []
+tags:
+  - gorkha
+  - kathmandu
+  - political-succession
+review:
+  status: draft
+  author: codex-gpt-6

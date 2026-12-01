@@ -1,0 +1,30 @@
+id: event.vijnanabhikshu-comments-samkhya
+type: event
+kind: dharma
+names:
+  en: "Vijnanabhikshu writes his commentary on the Samkhya Sutras"
+summary: >-
+  Vijnanabhikshu interprets the Samkhya Sutras in the Samkhyapravachana Bhashya. He treats Samkhya as a Vedic teaching that can be read in concert with Yoga and Vedanta.
+summaries:
+  kids: >-
+    Vijnanabhikshu wrote about three ways of thinking and practicing. He showed how he thought they could fit together.
+  teen: >-
+    Vijnanabhikshu's commentary presents Samkhya within a wider understanding of Vedic philosophy. His treatment of the system belongs to an effort to read Samkhya, Yoga and Vedanta as compatible teachings.
+datings:
+  - method: textual-internal
+    range: { earliest: "1500", latest: "1600", precision: century, circa: true }
+    grade: C
+    label: "Sixteenth-century placement in Nicholson's study"
+    sources: [src.nicholson-2010-unifying-hinduism]
+    note: >-
+      Nicholson places the commentator's intellectual project in the sixteenth century. The composition year of this commentary remains uncertain.
+claims:
+  - text: >-
+      Nicholson examines Vijnanabhikshu's reading of Samkhya as part of a program to reconcile multiple systems he accepts as Vedic.
+    grade: B
+    sources: [src.nicholson-2010-unifying-hinduism]
+relations:
+  - { kind: related-to, target: text.samkhya-karika }
+  - { kind: related-to, target: text.brahma-sutras }
+tags: [samkhya,yoga,vedanta]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,47 @@
+id: event.mewar-eklingji-sovereignty-articulated
+type: event
+kind: dharma
+names:
+  en: Mewar's court compiles the Ekalinga Mahatmya
+summary: The Ekalinga Mahatmya collects stories, dynastic genealogy and rules for worship around
+  Eklingji, Mewar's Shaiva shrine. Its editor assigns the compilation to the fifteenth-century Mewar
+  court.
+summaries:
+  kids: Writers at the court of Mewar brought together stories about a Shiva shrine, accounts of the rulers
+    and descriptions of festivals.
+  teen: The compilation ties the history of Mewar's ruling house to Eklingji. Nandini Sinha uses it
+    alongside inscriptions to study how the rulers represented their service to Shiva.
+region: Mewar, Rajasthan
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1401 CE
+      latest: 1500 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Premalata Sharma's dating of the court compilation
+    sources:
+      - id: src.sinha-1993-ekalingaji
+        locator: p. 161
+    note: Sinha reports the editor's attribution of the compilation to fifteenth-century Mewar.
+claims:
+  - text: The Ekalinga Mahatmya combines dynastic material with accounts of festivals and Pashupata rites.
+    grade: B
+    sources:
+      - src.sinha-1993-ekalingaji
+  - text: Sinha identifies inscriptions as further evidence that Mewar rulers publicly represented themselves
+      as servants of Eklingji.
+    grade: B
+    sources:
+      - src.sinha-1993-ekalingaji
+relations:
+  - kind: related-to
+    target: polity.mewar
+tags:
+  - eklingji
+  - shaiva
+  - royal-text
+review:
+  status: draft
+  author: codex-gpt-6

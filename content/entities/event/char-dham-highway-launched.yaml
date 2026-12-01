@@ -1,0 +1,29 @@
+id: event.char-dham-highway-launched
+type: event
+kind: event
+names:
+  en: "India launches the Char Dham highway project"
+summary: "The Char Dham highway project launched in December 2016 to improve road access to Yamunotri, Gangotri, Kedarnath and Badrinath. Geologists later studied how construction affected slope stability."
+summaries:
+  kids: "The Indian government started a road programme to make four mountain shrines easier to reach. Researchers later studied landslides along the route."
+  teen: "The 2016 programme planned improvements across a network of Uttarakhand highways. Researchers later compared landslide patterns along highway sections before and after road widening."
+region: "Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "2016", latest: "2016", precision: year, circa: false }
+    grade: B
+    label: "2016 project launch"
+    sources: ["src.saha-bera-2025-char-dham-highway"]
+claims:
+  - text: "The highway programme aimed to improve road connections to the four Himalayan pilgrimage destinations."
+    grade: B
+    sources: ["src.saha-bera-2025-char-dham-highway"]
+  - text: "Saha and Bera report an increase in mapped landslides along the Garhwal highway sections they studied after construction began."
+    grade: B
+    sources: ["src.saha-bera-2025-char-dham-highway"]
+relations:
+  - { kind: related-to, target: site.kedarnath-temple }
+  - { kind: related-to, target: site.badrinath-temple }
+  - { kind: related-to, target: event.amar-singh-thapa-builds-gangotri }
+tags: ["pilgrimage","char-dham","highways"]
+review: { status: draft, author: codex-gpt-6 }

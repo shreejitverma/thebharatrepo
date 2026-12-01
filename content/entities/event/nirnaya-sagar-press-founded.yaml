@@ -1,0 +1,34 @@
+id: event.nirnaya-sagar-press-founded
+type: event
+kind: science
+names:
+  en: Jawaji Dadaji establishes the Nirnaya Sagar Press
+summary: Jawaji Dadaji established the Nirnaya Sagar Press in Bombay in the late 1860s. Fiona Ross dates the press to 1869, five years after the founding of its associated type foundry.
+summaries:
+  kids: Jawaji Dadaji opened a printing press in Bombay. It used metal type made by the type foundry he had started earlier.
+  teen: Ross distinguishes the 1864 type foundry from the press it supplied. Their work put locally designed Devanagari metal type into circulation through books.
+region: Bombay (Mumbai)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1869"
+      latest: "1869"
+      precision: year
+      circa: false
+    grade: B
+    label: Founding chronology in Fiona Ross's printing history
+    sources:
+      - src.ross-2021-invisible-hands
+claims:
+  - text: Ross dates the type foundry to 1864 and the accompanying press to 1869, citing their role in the history of Devanagari metal type.
+    grade: B
+    sources:
+      - src.ross-2021-invisible-hands
+relations: []
+tags:
+  - textual-transmission
+  - print-history
+  - devanagari
+review:
+  status: draft
+  author: codex-gpt-6

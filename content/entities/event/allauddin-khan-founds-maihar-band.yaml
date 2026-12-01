@@ -1,0 +1,27 @@
+id: event.allauddin-khan-founds-maihar-band
+type: event
+kind: art
+names:
+  en: "Allauddin Khan forms the Maihar Band"
+summary: "Allauddin Khan formed an instrumental ensemble at Maihar around the time he entered the service of Maharaja Brijnath Singh in 1918. The Maihar Band arranged raga-based music for a group using instruments from several traditions."
+summaries:
+  kids: "Allauddin Khan brought musicians together in a band in Maihar. They played Indian melodies on instruments that included strings and percussion."
+  teen: "The Maihar Band drew on Allauddin Khan’s experience of both Hindustani music and orchestral ensembles. Its instrumentation reflected the musical worlds he had worked in before joining the Maihar court."
+region: "Maihar, Madhya Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1915", latest: "1925", best: "1918", precision: decade, circa: true }
+    grade: C
+    label: "Matthew Pritchard’s account of Khan’s move to Maihar"
+    sources: ["src.pritchard-2018-cultural-autonomy-indian-exception"]
+    note: "Pritchard associates the formation with Khan’s arrival at the court in 1918."
+claims:
+  - text: "Matthew Pritchard connects the band with Allauddin Khan’s move to Maihar in 1918 under court patronage."
+    grade: B
+    sources: ["src.pritchard-2018-cultural-autonomy-indian-exception"]
+  - text: "The ensemble used instruments including cello and xylophone in performances rooted in Indian musical practice."
+    grade: B
+    sources: ["src.pritchard-2018-cultural-autonomy-indian-exception"]
+relations:
+  - { kind: related-to, target: tradition.hindustani-classical-music }
+review: { status: draft, author: "codex-gpt-6" }

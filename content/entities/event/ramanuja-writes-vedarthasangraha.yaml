@@ -1,0 +1,31 @@
+id: event.ramanuja-writes-vedarthasangraha
+type: event
+kind: dharma
+names:
+  en: "Ramanuja writes the Vedarthasangraha"
+summary: >-
+  Ramanuja's Vedarthasangraha brings different Upanishadic statements into a single reading of Brahman and the world. It explains how plurality can belong to a cosmos whose inner self is Brahman.
+summaries:
+  kids: >-
+    Ramanuja read passages from several old books together. He explained how they could describe one reality that includes a world full of different things.
+  teen: >-
+    The Vedarthasangraha treats apparently divergent Upanishadic passages as parts of a coherent theology. Its argument offers a way to affirm both the unity of Brahman and the reality of selves and matter.
+datings:
+  - method: textual-internal
+    range: { earliest: "1075", latest: "1137", precision: century, circa: true }
+    grade: C
+    label: "Early work in Ramanuja's sequence"
+    sources: [src.carman-1974-theology-of-ramanuja, src.lipner-1986-face-of-truth]
+    note: >-
+      The Vedarthasangraha belongs to Ramanuja's main period of writing and precedes the Sri Bhashya, which refers to it.
+claims:
+  - text: >-
+      Ramanuja reconciles scriptural passages on unity and difference by treating selves and matter as dependent on Brahman.
+    grade: B
+    sources: [src.carman-1974-theology-of-ramanuja, src.lipner-1986-face-of-truth]
+relations:
+  - { kind: related-to, target: person.ramanuja }
+  - { kind: commented-on, target: text.upanishads }
+  - { kind: related-to, target: event.ramanuja-writes-sri-bhashya }
+tags: [sri-vaishnava,vedanta,upanishads]
+review: { status: draft, author: codex-gpt-6 }

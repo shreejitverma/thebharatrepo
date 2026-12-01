@@ -1,0 +1,25 @@
+id: event.nashik-festival-stampede
+type: event
+kind: event
+names:
+  en: "A crowd crush strikes the Nashik Kumbh"
+summary: "A fatal crowd crush occurred during the Nashik Kumbh in August 2003. The Comptroller and Auditor General later cited the disaster in its review of Maharashtra's emergency preparedness."
+summaries:
+  kids: "People died when a crowd pressed together at the Nashik Kumbh. A later government review considered how to plan for large gatherings."
+  teen: "The August 2003 disaster was a reference point for a later audit of crowd-management preparedness in Maharashtra."
+region: "Nashik, Maharashtra"
+datings:
+  - method: documentary
+    range: { earliest: "2003", latest: "2003", precision: year, circa: false }
+    grade: A
+    label: "August 2003 crowd disaster"
+    sources: [{ id: "src.cag-2019-maharashtra-general-social-sector", locator: "Chapter III, Preparedness for Disaster Management" }]
+claims:
+  - text: "The Comptroller and Auditor General identifies the August 2003 crush at the Nashik Kumbh when reviewing later crowd-management arrangements."
+    grade: A
+    sources: [{ id: "src.cag-2019-maharashtra-general-social-sector", locator: "Chapter III, Preparedness for Disaster Management" }]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+  - { kind: related-to, target: event.nashik-ascetic-bathing-sites-divided }
+tags: ["pilgrimage","nashik","crowd-safety"]
+review: { status: draft, author: codex-gpt-6 }

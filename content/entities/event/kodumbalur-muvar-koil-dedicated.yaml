@@ -1,0 +1,43 @@
+id: "event.kodumbalur-muvar-koil-dedicated"
+type: "event"
+kind: "dharma"
+names:
+  en: "Bhuti Vikramakesari builds the Muvar Koil shrines at Kodumbalur"
+summary: "The Irukkuvel chief Bhuti Vikramakesari commissioned three Shiva shrines at Kodumbalur. Scholars differ on whether the work belongs to the later ninth century or the later tenth century."
+summaries:
+  kids: "A chief had three Shiva shrines built. Two still stand, and an inscription tells us about the person who paid for them."
+  teen: "An inscription links the triple foundation to Bhuti Vikramakesari. Different readings of the chief's place among Pallava and Chola contemporaries have led to different dates for the same buildings."
+region: "Pudukkottai, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "870 CE"
+      latest: "905 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "K. V. Soundara Rajan's earlier chronology"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+    note: "This chronology connects the patron with early Chola rule under Aditya I."
+  - method: "art-historical"
+    range:
+      earliest: "950 CE"
+      latest: "980 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "S. R. Balasubrahmanyam's later chronology"
+    sources: ["src.balasubrahmanyam-1971-early-chola-temples"]
+    note: "This identification places the patron among the chiefs of the later tenth-century Chola period."
+claims:
+  - text: "The Sanskrit inscription credits Bhuti Vikramakesari with three shrines and describes an endowment to a Shaiva ascetic of the Kalamukha tradition."
+    grade: "A"
+    sources: ["src.balasubrahmanyam-1971-early-chola-temples"]
+relations:
+  - kind: "related-to"
+    target: "polity.chola-dynasty"
+tags: ["shaivism","kalamukha","irukkuvel"]
+debate: "K. V. Soundara Rajan places the work near Aditya I, while S. R. Balasubrahmanyam assigns it to the later tenth century. The dispute turns on how the patron in the temple inscription is identified."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

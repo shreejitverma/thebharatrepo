@@ -1,0 +1,44 @@
+id: event.puri-record-of-rights-prepared
+type: event
+kind: event
+names:
+  en: Puri's Record of Rights codifies temple workers' duties
+summary: A special officer working under the 1952 temple administration law compiled the rights and duties
+  of people serving the Jagannath temple. The record formalised hereditary roles connected with worship and
+  public festivals.
+summaries:
+  kids: An official wrote down who did which jobs at the Jagannath temple. Some families passed those jobs
+    down from one generation to the next.
+  teen: Puri's Record of Rights set down who was responsible for temple services and who was entitled
+    to shares of offerings. The record later informed the management of customary rites.
+region: Puri, Odisha
+datings:
+  - method: documentary
+    range:
+      earliest: "1952"
+      latest: "1955"
+      precision: year
+      circa: true
+    grade: A
+    label: Preparation under the 1952 temple administration law
+    sources:
+      - src.supreme-court-1997-chintamani-khuntia
+claims:
+  - text: The Supreme Court records that the special officer enumerated the duties of priests, temple
+      attendants and other workers, including the handling and division of offerings.
+    grade: A
+    sources:
+      - src.supreme-court-1997-chintamani-khuntia
+relations:
+  - kind: located-at
+    target: site.jagannath-temple-puri
+  - kind: related-to
+    target: tradition.jagannath-cult
+tags:
+  - puri
+  - jagannath
+  - ratha-yatra
+  - temple-governance
+review:
+  status: draft
+  author: codex-gpt-6

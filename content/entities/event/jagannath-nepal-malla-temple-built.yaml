@@ -1,0 +1,43 @@
+id: event.jagannath-nepal-malla-temple-built
+type: event
+kind: dharma
+names:
+  en: Pratap Malla inscribes a hymn on Kathmandu's Jagannath temple
+summary: In 1654 Pratap Malla had a hymn to Taleju as Kalika carved on the plinth of the Jagannath temple
+  in Kathmandu's palace square. The inscription documents his intervention at the existing temple.
+summaries:
+  kids: A king had a hymn to a goddess carved into the base of a temple. The temple stands near the palace
+    in Kathmandu.
+  teen: The 1654 inscription shows Pratap Malla using an existing Jagannath temple as a place to record
+    devotion to the royal goddess Taleju. It gives a securely dated intervention in the history of the
+    square.
+region: Kathmandu, Nepal
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1654 CE
+      latest: 1654 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Pratap Malla's inscription of Nepal Era 774
+    sources:
+      - id: src.slusser-1982-nepal-mandala
+        locator: Courts of the Three Kingdoms
+claims:
+  - text: Slusser identifies the inscription as a hymn to Taleju in her form as Kalika on the plinth of the
+      Jagannath temple.
+    grade: A
+    sources:
+      - id: src.slusser-1982-nepal-mandala
+        locator: Courts of the Three Kingdoms
+relations:
+  - kind: related-to
+    target: event.gorkha-takes-kathmandu
+tags:
+  - malla
+  - jagannath
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

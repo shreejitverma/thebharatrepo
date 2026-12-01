@@ -1,0 +1,59 @@
+id: event.sikandar-kashmir-temple-attacks
+type: event
+kind: dharma
+names:
+  en: Kashmir chronicles record temple attacks under Sultan Sikandar
+summary: Jonaraja attributes attacks on several Kashmir shrines, including Martand, to the reign of
+  Sultan Sikandar. The chronicles and surviving ruins leave the precise scope and sequence of the
+  damage open to interpretation.
+summaries:
+  kids: A Kashmir chronicler said sacred places were attacked under Sultan Sikandar. The ruins at
+    Martand show the temple suffered damage over its long history.
+  teen: Jonaraja wrote under a later ruler and named several affected shrines. Historians assess that
+    testimony alongside the buildings that survive and distinguish damage to images from the ruin of
+    entire complexes.
+region: Kashmir Valley
+datings:
+  - method: textual-internal
+    range:
+      earliest: "1389"
+      latest: "1413"
+      precision: decade
+      circa: true
+    grade: C
+    label: Jonaraja's account of Sikandar's reign
+    sources:
+      - src.slaje-2014-kingship-in-kasmir
+      - src.eaton-2019-india-persianate-age
+    note: The chronicle locates the episode in Sikandar's reign. The range dates the reported attacks
+      within that reign.
+claims:
+  - text: Jonaraja associates Sikandar's reign and the minister Suha Bhatta with attacks on sacred
+      institutions and names Martand among the affected shrines.
+    grade: B
+    sources:
+      - src.slaje-2014-kingship-in-kasmir
+      - src.eaton-2019-india-persianate-age
+  - text: Ram Chandra Kak observes that the manner of the destruction at Martand and Avantipur was
+      uncertain even with the ruins available for study.
+    grade: B
+    sources:
+      - src.kak-1933-ancient-monuments-kashmir
+relations:
+  - kind: related-to
+    target: site.martand-sun-temple
+  - kind: related-to
+    target: tradition.kashmir-shaivism
+  - kind: related-to
+    target: text.rajatarangini
+    note: Jonaraja records the attacks in his continuation of Kalhana's chronicle.
+debate: Richard Eaton reads the chronicle as evidence of a campaign against major temple complexes.
+  Ram Chandra Kak notes the uncertainty of reconstructing how the surviving ruins reached their
+  present condition.
+tags:
+  - kashmir
+  - martand
+  - temples
+review:
+  status: draft
+  author: codex-gpt-6

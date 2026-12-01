@@ -1,0 +1,40 @@
+id: event.muktabodha-founded
+type: event
+kind: science
+names:
+  en: The Muktabodha Indological Research Institute is established
+summary: The Muktabodha Indological Research Institute was inaugurated in 1997. It went on to make manuscript images and searchable texts available through a digital library that includes Shaiva and Tantric collections.
+summaries:
+  kids: Muktabodha began a project to help preserve old writings. Its later online library lets people see pictures of handwritten pages.
+  teen: The institute's preservation work developed into a digital library of manuscript images and electronic texts, including collections for the study of Shaiva and Tantric traditions.
+region: India and United States
+datings:
+  - method: documentary
+    range:
+      earliest: "1997"
+      latest: "1997"
+      precision: year
+      circa: false
+    grade: B
+    label: Institute inauguration date
+    sources:
+      - src.muktabodha-institute
+claims:
+  - text: The institute records its inauguration in 1997.
+    grade: B
+    sources:
+      - src.muktabodha-institute
+  - text: Its digital library records a 2003 launch announcement focused on Shaiva, Shakta and Vedic materials.
+    grade: B
+    sources:
+      - src.muktabodha-digital-library
+relations:
+  - kind: related-to
+    target: text.shaiva-agamas
+tags:
+  - textual-transmission
+  - manuscripts
+  - preservation
+review:
+  status: draft
+  author: codex-gpt-6

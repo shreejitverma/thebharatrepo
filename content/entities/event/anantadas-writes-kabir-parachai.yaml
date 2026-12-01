@@ -1,0 +1,46 @@
+id: "event.anantadas-writes-kabir-parachai"
+type: "event"
+kind: "dharma"
+names:
+  en: "Anantadas writes a devotional life of Kabir"
+  native: "अनंतदास कबीर की परचई रचते हैं"
+  iast: "Anantadāsa Kabīra kī Paracaī racate haiṃ"
+  nativeLang: "hi"
+summary: "Anantadas composed the Kabir Parachai around the end of the sixteenth century. It preserves an early Vaishnava telling of Kabir’s life and survives in manuscripts with variant readings."
+summaries:
+  kids: "Anantadas wrote down stories people told about Kabir. Different old copies help scholars see how the stories were passed on."
+  teen: "The Kabir Parachai preserves early devotional memory about Kabir. Comparing manuscript versions allows scholars to examine how the saint’s life was reshaped through copying."
+region: "North India"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1575 CE"
+      latest: "1620 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Anantadas’s active period and the Parachai cycle"
+    sources:
+      - "src.lorenzen-1991-kabir-legends"
+      - "src.zapart-2022-early-dadupanth"
+    note: "The work is generally placed around 1600 within Anantadas’s series of lives."
+claims:
+  - text: "Lorenzen compares more than a dozen manuscripts to edit and translate this early collection of Kabir legends."
+    grade: "B"
+    sources:
+      - "src.lorenzen-1991-kabir-legends"
+relations:
+  - kind: "related-to"
+    target: "person.kabir"
+  - kind: "related-to"
+    target: "person.ramananda"
+  - kind: "related-to"
+    target: "event.kabir-maghar-death-tradition"
+tags:
+  - "bhakti"
+  - "hagiography"
+  - "sant"
+  - "manuscript"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

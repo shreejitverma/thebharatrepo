@@ -1,0 +1,32 @@
+id: "event.kazhugumalai-vettuvan-koil-cut"
+type: "event"
+kind: "dharma"
+names:
+  en: "Pandya-period artisans carve Vettuvan Koil at Kazhugumalai"
+summary: "Pandya-period artisans cut the unfinished Vettuvan Koil shrine from the rock at Kazhugumalai. The isolated, sculpted upper part and rough lower work preserve evidence of how the carvers proceeded."
+summaries:
+  kids: "Carvers cut around and into a hill to make a shrine from one piece of rock. The lower parts were left unfinished."
+  teen: "Vettuvan Koil is a monolith cut out of the hill. The contrast between its carved tower and unfinished lower surfaces preserves clues to the sequence of work."
+region: "Thoothukudi, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "750 CE"
+      latest: "825 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late eighth or early ninth century"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+    note: "The southern temple survey places the beginning of work around 800 CE within early Pandya architectural development."
+claims:
+  - text: "The monument is an unfinished monolithic shrine with a sculpted upper structure."
+    grade: "B"
+    sources: ["src.chandra-1975-indian-temple-architecture"]
+relations:
+  - kind: "related-to"
+    target: "polity.pandya-dynasty"
+tags: ["shaivism","rock-cut","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

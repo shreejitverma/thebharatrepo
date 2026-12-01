@@ -1,0 +1,24 @@
+id: event.jahangir-orders-pushkar-varaha-destroyed
+type: event
+kind: event
+names:
+  en: "Jahangir orders the Varaha image at Pushkar destroyed"
+summary: "In his memoirs, Jahangir says that during his visit to Pushkar in 1613 he ordered an image of Varaha broken and thrown into the lake. He identifies Rana Shankar as the patron of the temple that housed it."
+summaries:
+  kids: "Emperor Jahangir wrote that he ordered a sacred image of Varaha at Pushkar to be broken and thrown into the lake."
+  teen: "The Tuzuk-i-Jahangiri records the ruler's own account of the order. It describes the image as a boar-headed form of Vishnu housed in a temple built by Rana Shankar."
+region: "Pushkar, Rajasthan"
+datings:
+  - method: documentary
+    range: { earliest: "1613", latest: "1613", precision: year, circa: false }
+    grade: A
+    label: "Eighth regnal year in the Tuzuk-i-Jahangiri"
+    sources: [{ id: "src.jahangir-1909-tuzuk", locator: "Vol. 1, eighth regnal year, entry for 7 Azar" }]
+claims:
+  - text: "The memoir records the order against the image in its account of Jahangir's visit to the Pushkar lake in his eighth regnal year."
+    grade: A
+    sources: [{ id: "src.jahangir-1909-tuzuk", locator: "Vol. 1, eighth regnal year, entry for 7 Azar" }]
+relations:
+  - { kind: related-to, target: polity.mughal-empire }
+tags: ["pilgrimage","pushkar","varaha","mughal"]
+review: { status: draft, author: codex-gpt-6 }

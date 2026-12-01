@@ -1,0 +1,38 @@
+id: event.orchha-chaturbhuj-temple-completed
+type: event
+kind: dharma
+names:
+  en: The Bundelas complete the Chaturbhuj temple at Orchha
+summary: The large Chaturbhuj temple dedicated to Vishnu was completed under Bir Singh Deo. Historians
+  differ over how much of the project originated under his father, Madhukar Shah.
+summaries:
+  kids: Bundela rulers built a large temple to Vishnu at Orchha. Historians agree on who finished it, but tell
+    different stories about who started it.
+  teen: The Chaturbhuj temple belongs to Bir Singh Deo's building programme. The lack of a known foundation
+    inscription leaves the role of his father Madhukar Shah open.
+region: Orchha, Madhya Pradesh
+datings:
+  - method: art-historical
+    range:
+      earliest: "1605"
+      latest: "1627"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.asher-2020-temples-and-tirthas
+    label: Completion attributed to Bir Singh Deo
+claims:
+  - text: Catherine Asher considers it possible that Madhukar Shah conceived the temple and Bir Singh Deo
+      executed it, while noting that scholars have also attributed the project entirely to Bir Singh.
+    grade: C
+    sources:
+      - src.asher-2020-temples-and-tirthas
+tags:
+  - orchha
+  - bundela
+  - vaishnavism
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6

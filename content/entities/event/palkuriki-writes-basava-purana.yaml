@@ -1,0 +1,58 @@
+id: event.palkuriki-writes-basava-purana
+type: event
+kind: dharma
+names:
+  en: Palkuriki Somanatha composes the Telugu Basava Purana
+  iast: Pālkuriki Sōmanāthuḍu Basava Purāṇaṃ raciṃcaḍaṃ
+  native: పాల్కురికి సోమనాథుడు బసవ పురాణం రచించడం
+  nativeLang: te
+summary: Palkuriki Somanatha composes a Telugu account of Basava and other devotees of Shiva.
+  The Basava Purana brought the remembered world of the Sharanas into a Telugu verse
+  narrative.
+summaries:
+  kids: Somanatha told the story of Basava and other people devoted to Shiva in Telugu verse.
+  teen: The Basava Purana uses Telugu couplets to recount Basava’s life alongside stories of
+    other devotees. It is an early textual witness to the Virashaiva tradition across the
+    Deccan.
+region: Telugu-speaking Deccan
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1201 CE
+      latest: 1300 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Telugu literary chronology
+    sources:
+      - src.narayanarao-1990-sivas-warriors
+      - src.fisher-2021-after-saiva-age
+    note: Velcheru Narayana Rao places Somanatha and his poem in the thirteenth century. Fisher
+      treats the work as an early thirteenth-century-or-later witness to Virashaiva
+      narratives.
+claims:
+  - text: The Basava Purana is written in Telugu dvipada couplets and combines Basava’s life with
+      accounts of other devotees.
+    grade: B
+    sources:
+      - src.narayanarao-1990-sivas-warriors
+      - src.narayanarao-2002-classical-telugu-poetry
+  - text: It is among the earliest extant works to narrate the deeds of Basava.
+    grade: B
+    sources:
+      - src.fisher-2021-after-saiva-age
+relations:
+  - kind: related-to
+    target: person.basava
+  - kind: related-to
+    target: text.vachana-sahitya
+  - kind: related-to
+    target: event.sharana-dispersal-kalyana
+tags:
+  - bhakti
+  - telugu
+  - virashaiva
+  - hagiography
+review:
+  status: draft
+  author: codex-gpt-6

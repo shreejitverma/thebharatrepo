@@ -1,0 +1,24 @@
+id: event.carey-prints-devanagari-hitopadesha
+type: event
+kind: science
+names:
+  en: "William Carey prints the Sanskrit Hitopadesha in Devanagari"
+summary: "William Carey issued the Sanskrit Hitopadesha at Serampore in Devanagari movable type. Scharf and Hyman identify the volume as an early attempt to use Devanagari type for a Sanskrit book in India."
+summaries:
+  kids: "Printers in Serampore used small pieces of type to print the Hitopadesha, a Sanskrit book of stories."
+  teen: "The Serampore Hitopadesha shows how printers adapted movable type for Sanskrit in Devanagari. Scharf and Hyman also document earlier experiments in printing the script."
+region: "Serampore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1804", latest: "1804", precision: year, circa: false }
+    grade: B
+    label: "Date of the Serampore edition"
+    sources: [src.scharf-hyman-2011-linguistic-issues]
+claims:
+  - text: "Scharf and Hyman identify the 1804 Sanskrit reader as an early book-length use of Devanagari movable type in India."
+    grade: B
+    sources: [{ id: src.scharf-hyman-2011-linguistic-issues, locator: "Section 2.1" }]
+relations:
+  - { kind: related-to, target: text.pancatantra }
+tags: [textual-transmission, printing, devanagari, sanskrit]
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,64 @@
+id: event.bodhidharma-china-transmission-accounts
+type: event
+kind: dharma
+names:
+  en: Chan tradition recounts Bodhidharma’s arrival in China
+  iast: Bodhidharma kā Cīna āgamana
+  native: बोधिधर्म का चीन आगमन
+  nativeLang: hi
+summary: Chan tradition remembers Bodhidharma as a teacher who came to China from abroad. Early
+  Chinese accounts differ about his origins and route, and the customary dates for his arrival
+  belong to lineage tradition.
+summaries:
+  kids: Chan Buddhists tell how a teacher named Bodhidharma travelled to China. Early writers told
+    different stories about where he came from.
+  teen: A sixth-century account places a monk called Bodhidharma at Luoyang. Later biographies
+    describe the teacher’s travels differently and make him central to Chan lineage history.
+region: China
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "420"
+      latest: "480"
+      precision: century
+      circa: true
+    grade: D
+    label: Arrival placed in the Liu Song period
+    sources:
+      - id: src.broughton-1999-bodhidharma-anthology
+        locator: Bodhidharma’s Biography
+    note: Daoxuan’s biography places the arrival in the south during the Liu Song dynasty.
+  - method: traditional-sampradaya
+    range:
+      earliest: "500"
+      latest: "550"
+      precision: century
+      circa: true
+    grade: D
+    label: Later Chan lineage chronology
+    sources:
+      - src.broughton-1999-bodhidharma-anthology
+      - src.mcrae-2003-seeing-through-zen
+    note: Later lineage accounts set his journey in the early sixth century and associate him with
+      Liang Emperor Wu.
+claims:
+  - text: Yang Xuanzhi’s Record of the Buddhist Monasteries of Luoyang, compiled in the sixth century,
+      describes a Bodhidharma from the western regions as Persian. The account associated with
+      Tanlin describes him as South Indian.
+    grade: B
+    sources:
+      - src.broughton-1999-bodhidharma-anthology
+  - text: The early accounts give no secure basis for identifying Bodhidharma with a Pallava royal
+      family.
+    grade: B
+    sources:
+      - src.broughton-1999-bodhidharma-anthology
+      - src.mcrae-2003-seeing-through-zen
+relations: []
+tags:
+  - chan
+  - buddhism
+  - china
+review:
+  status: draft
+  author: codex-gpt-6

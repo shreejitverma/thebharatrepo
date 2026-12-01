@@ -1,0 +1,37 @@
+id: event.tarakeswar-temple-established
+type: event
+kind: dharma
+names:
+  en: The Taraknath temple takes its later form at Tarakeswar
+summary: The standing Taraknath temple is generally dated to the early eighteenth century. The Hugli
+  district census handbook gives 1729 for the construction of the shrine around its Shiva linga.
+summaries:
+  kids: Builders put up the Taraknath temple around a sacred Shiva linga. The building has the curved roof of
+    a Bengali temple.
+  teen: The Hugli district handbook dates the standing at-chala temple to 1729. That date places an
+    architectural phase of the shrine and its distinctive Bengali roof.
+region: Tarakeswar, West Bengal
+datings:
+  - method: art-historical
+    range:
+      earliest: "1720"
+      latest: "1739"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.census-2011-hugli-handbook
+    label: Standing temple dated by the district handbook
+claims:
+  - text: The district handbook describes the temple as an at-chala building with a hall in front and gives 1729
+      for its construction.
+    grade: C
+    sources:
+      - src.census-2011-hugli-handbook
+tags:
+  - tarakeswar
+  - shaivism
+  - bengal
+review:
+  status: draft
+  author: codex-gpt-6

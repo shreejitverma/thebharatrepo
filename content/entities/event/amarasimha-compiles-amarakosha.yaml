@@ -1,0 +1,43 @@
+id: event.amarasimha-compiles-amarakosha
+type: event
+kind: science
+names:
+  en: Amarasimha compiles the Amarakosha
+  iast: Amarasiṃha kā Amarakośa-saṅkalana
+  native: अमरसिंह का अमरकोश-संकलन
+  nativeLang: hi
+summary: Amarasimha compiled a Sanskrit thesaurus in verse, arranging words by subject and
+  recording their grammatical gender. The date of this compilation is approximate.
+summaries:
+  kids: Amarasimha grouped Sanskrit words by what they meant and put them into verses learners could
+    remember.
+  teen: The Amarakosha combines subject groups and information about grammatical gender. Its verse
+    form helped scholars and students memorise vocabulary.
+region: South Asia
+datings:
+  - method: linguistic
+    range:
+      earliest: "450"
+      latest: "650"
+      precision: century
+      circa: true
+    grade: C
+    label: Leonid Kulikov’s approximate sixth-century placement
+    sources:
+      - src.kulikov-2022-lexicography-sanskrit
+    note: The absolute chronology of early Sanskrit lexicons is uncertain. Kulikov places this one
+      around the sixth century.
+claims:
+  - text: The Amarakosha is divided into three books, including one that groups words for heaven and
+      divine beings.
+    grade: A
+    sources:
+      - src.kulikov-2022-lexicography-sanskrit
+relations: []
+tags:
+  - sanskrit
+  - lexicography
+  - education
+review:
+  status: draft
+  author: codex-gpt-6

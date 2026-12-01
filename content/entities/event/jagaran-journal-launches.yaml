@@ -1,0 +1,43 @@
+id: event.jagaran-journal-launches
+type: event
+kind: art
+names:
+  en: Jagaran begins publication in the Surma Valley
+  native: সুরমা উপত্যকায় জাগরণ পত্রিকার প্রকাশনা শুরু
+  nativeLang: bn
+summary: >-
+  Jagaran was an early periodical of the Manipuri community in the Surma Valley.
+  Scholars differ on the launch year and on which languages appeared in its pages.
+summaries:
+  kids: >-
+    Manipuri readers in the Surma Valley had a new magazine called Jagaran in the 1920s.
+    Researchers give two different years for when it began.
+  teen: >-
+    Jagaran offered a print outlet for Manipuri readers outside Manipur. Loiya Leima Oinam
+    lists a Bengali and Manipuri monthly in 1924, while Snehangshu Shekhar Chanda describes
+    a magazine carrying Bishnupriya and Meitei writing in 1925.
+region: Surma Valley, Sylhet
+datings:
+  - method: documentary
+    range: { earliest: "1924", latest: "1924", precision: year, circa: false }
+    grade: C
+    label: Loiya Leima Oinam's account of early periodicals
+    sources:
+      - { id: src.leima-oinam-2024-manipur-periodicals, locator: "p. 13, note 1" }
+  - method: documentary
+    range: { earliest: "1925", latest: "1925", precision: year, circa: false }
+    grade: C
+    label: Snehangshu Shekhar Chanda's account of Manipuri literature in Sylhet
+    sources:
+      - { id: src.chanda-2021-endangered-language-sylhet, locator: "p. 20" }
+claims:
+  - text: Loiya Leima Oinam lists Masik Jagaran among early Bengali and Manipuri periodicals.
+    grade: C
+    sources:
+      - { id: src.leima-oinam-2024-manipur-periodicals, locator: "p. 13, note 1" }
+  - text: Snehangshu Shekhar Chanda credits Falguni Singha as editor and reports articles in Bishnupriya and Meitei.
+    grade: C
+    sources:
+      - { id: src.chanda-2021-endangered-language-sylhet, locator: "p. 20" }
+tags: [print-culture, bishnupriya-manipuri, meitei, sylhet]
+review: { status: draft, author: "codex-gpt-6" }

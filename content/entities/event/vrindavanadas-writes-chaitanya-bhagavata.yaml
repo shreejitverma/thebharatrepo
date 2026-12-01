@@ -1,0 +1,46 @@
+id: "event.vrindavanadas-writes-chaitanya-bhagavata"
+type: "event"
+kind: "dharma"
+names:
+  en: "Vrindavana Dasa writes the Chaitanya Bhagavata"
+  native: "বৃন্দাবন দাসের চৈতন্যভাগবত রচনা"
+  iast: "Vṛndāvana Dāser Caitanyabhāgavata racanā"
+  nativeLang: "bn"
+summary: "Vrindavana Dasa composed the Chaitanya Bhagavata around the middle of the sixteenth century. His Bengali sacred biography follows Chaitanya’s early life and remembers the spread of congregational kirtan."
+summaries:
+  kids: "Vrindavana Dasa wrote about Chaitanya’s early life. His book tells how gatherings of devotees sang together."
+  teen: "The Chaitanya Bhagavata gives an early Bengali account of Chaitanya’s Navadvipa years. It is evidence of how followers remembered his preaching and public kirtan."
+region: "Bengal"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1540 CE"
+      latest: "1550 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Mid-1540s in Tony Stewart’s reconstruction"
+    sources:
+      - "src.stewart-2010-final-word-caitanya-caritamrta"
+      - "src.stewart-chaitanya-literature"
+    note: "Stewart places the work among the first generation of Chaitanya biographies."
+claims:
+  - text: "The Bengali work treats Chaitanya’s early life and activity in Navadvipa at greater length than his final years."
+    grade: "B"
+    sources:
+      - "src.stewart-2010-final-word-caitanya-caritamrta"
+  - text: "Vrindavana Dasa’s work circulated under the title Chaitanya Mangala before it became commonly known as the Chaitanya Bhagavata."
+    grade: "B"
+    sources:
+      - "src.stewart-chaitanya-literature"
+relations:
+  - kind: "related-to"
+    target: "person.chaitanya-mahaprabhu"
+tags:
+  - "bhakti"
+  - "bengali"
+  - "gaudiya-vaishnavism"
+  - "kirtan"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,52 @@
+id: event.prabhavatigupta-grants-asvatthanagara
+type: event
+kind: dharma
+names:
+  en: Prabhavatigupta grants land at Asvatthanagara
+  iast: Prabhāvatīguptā kā Aśvatthanagara dāna
+  native: प्रभावतीगुप्ता का अश्वत्थनगर दान
+  nativeLang: hi
+summary: The Riddhapur plates record a donation of land and associated property at Asvatthanagara
+  by Prabhavatigupta in Pravarasena II’s nineteenth regnal year. She issued the grant from the
+  feet of the lord of Ramagiri.
+summaries:
+  kids: Years after serving as regent, Queen Prabhavatigupta gave land and buildings to support
+    Brahmana households.
+  teen: The Riddhapur charter shows the queen mother retaining the authority to issue a grant in her
+    adult son’s reign. Its invocation connects the gift to worship at Ramagiri.
+region: Vidarbha, Maharashtra
+datings:
+  - method: epigraphic
+    range:
+      earliest: "425"
+      latest: "460"
+      precision: decade
+      circa: true
+    grade: C
+    label: Nineteenth regnal year of Pravarasena II
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 8, Riddhapur Plates of Prabhavatigupta
+      - id: src.bakker-2019-holy-ground
+        locator: The Ramtek Inscriptions II
+    note: The royal year is specified. The absolute date depends on the reconstruction of the Vakataka
+      reign sequence.
+claims:
+  - text: The plates name Asvatthanagara, refer to Taittiriya Brahmanas and invoke the feet of the
+      lord of Ramagiri.
+    grade: A
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 8, Riddhapur Plates of Prabhavatigupta
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+  - kind: related-to
+    target: event.prabhavatigupta-grants-danguna
+tags:
+  - vakataka
+  - land-grant
+  - ramagiri
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,43 @@
+id: "event.narsinh-sings-krishna-in-gujarati"
+type: "event"
+kind: "dharma"
+names:
+  en: "Narsinh Mehta develops a Gujarati repertoire of Krishna songs"
+  native: "નરસિંહ મહેતાનાં કૃષ્ણપદોની રચના"
+  iast: "Narasiṃha Mahetānāṃ Kṛṣṇapadonī racanā"
+  nativeLang: "gu"
+summary: "Songs attributed to Narsinh Mehta made Krishna’s play and the experience of devotion subjects of Gujarati lyric. The repertoire is associated with a fifteenth-century poet and grew through performance and manuscript transmission."
+summaries:
+  kids: "Songs known by Narsinh’s name tell stories of Krishna in Gujarati. People kept them alive by singing them and writing them down."
+  teen: "Narsinh’s Gujarati repertoire includes lyrics about Krishna’s play as well as songs about ethical conduct and inward awareness. Manuscripts and performances transmit a shifting body of attributed verse."
+region: "Saurashtra, Gujarat"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1400 CE"
+      latest: "1500 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Fifteenth-century setting of the Narsinh corpus"
+    sources:
+      - "src.shukla-bhatt-2014-narasinha-mehta"
+    note: "The poet is situated in medieval Saurashtra, while individual song attributions rely on later witnesses."
+claims:
+  - text: "The repertoire includes Gujarati lyrics on Krishna’s dalliance and play, alongside devotional songs of reflection."
+    grade: "B"
+    sources:
+      - "src.shukla-bhatt-2014-narasinha-mehta"
+  - text: "Shukla-Bhatt compares manuscripts, hagiographies and sung performances to trace the transmission of the repertoire."
+    grade: "B"
+    sources:
+      - "src.shukla-bhatt-2014-narasinha-mehta"
+relations: []
+tags:
+  - "bhakti"
+  - "gujarati"
+  - "krishna-bhakti"
+  - "oral-transmission"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

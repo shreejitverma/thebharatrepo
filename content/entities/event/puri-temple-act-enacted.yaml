@@ -1,0 +1,25 @@
+id: event.puri-temple-act-enacted
+type: event
+kind: event
+names:
+  en: "Orissa enacts the Shri Jagannath Temple Act"
+summary: "The Shri Jagannath Temple Act of 1955 created a statutory framework for the management of the temple at Puri and its endowments. It entrusted a committee with the temple administration and the proper performance of its rites."
+summaries:
+  kids: "Orissa passed a law that placed the Jagannath temple's affairs under a committee and gave it duties connected with temple worship."
+  teen: "The 1955 law set up a managing committee and defined its responsibilities for the temple, its property and its daily and periodic rituals."
+region: "Puri, Orissa (now Odisha)"
+datings:
+  - method: documentary
+    range: { earliest: "1955", latest: "1955", precision: year, circa: false }
+    grade: A
+    label: "Orissa Act 11 of 1955"
+    sources: ["src.orissa-1955-jagannath-temple-act"]
+claims:
+  - text: "The Act assigns management to a committee and gives it responsibility for the performance of daily and periodic rites."
+    grade: A
+    sources: [{ id: "src.orissa-1955-jagannath-temple-act", locator: "Sections 5 and 15" }]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: ["pilgrimage","puri","temple-administration"]
+review: { status: draft, author: codex-gpt-6 }

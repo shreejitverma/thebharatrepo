@@ -1,0 +1,44 @@
+id: event.achyutaraya-crowned-tirumala
+type: event
+kind: dharma
+names:
+  en: Achyutaraya undergoes royal consecration at Tirumala
+summary: Achyutaraya underwent a coronation at the Venkateshvara temple as he sought to succeed
+  Krishnadevaraya. Further ceremonies at Srikalahasti and Vijayanagara followed.
+summaries:
+  kids: Achyutaraya went to Tirumala for a ceremony to become king. He later held ceremonies in two other
+    places.
+  teen: Tirumala was the first of several sites where Achyutaraya received royal consecration. N. Ramesan
+    connects the choice of temples with a disputed succession.
+region: Tirumala, Andhra Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: 1529 CE
+      latest: 1529 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Succession of Achyutaraya
+    sources:
+      - id: src.ramesan-1981-tirumala-temple
+        locator: Historical Background
+    note: Ramesan places the Tirumala rite immediately after Krishnadevaraya's death and before the ceremony
+      at Srikalahasti.
+claims:
+  - text: The sequence reported by Ramesan runs from Tirumala to Srikalahasti and then to the capital.
+    grade: B
+    sources:
+      - id: src.ramesan-1981-tirumala-temple
+        locator: Historical Background
+relations:
+  - kind: related-to
+    target: person.krishnadevaraya
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - royal-consecration
+  - tirumala
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,34 @@
+id: event.kalyan-magazine-launched
+type: event
+kind: dharma
+names:
+  en: The first issue of Kalyan appears
+summary: The Hindi monthly Kalyan debuted in Bombay in August 1926. It offered instruction on devotion and religious practice, and later became closely associated with Gita Press in Gorakhpur.
+summaries:
+  kids: Kalyan began as a magazine in Hindi about religious ideas and practice. Readers could get a new issue each month.
+  teen: Kalyan began in Bombay under Hanuman Prasad Poddar's editorship. The magazine complemented the low-priced books being printed in Gorakhpur.
+region: Bombay (Mumbai)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1926"
+      latest: "1926"
+      precision: year
+      circa: false
+    grade: B
+    label: Bombay issue documented by Akshaya Mukul
+    sources:
+      - src.mukul-2016-gita-press
+claims:
+  - text: Venkateshwar Press printed the August 1926 issue for the Bombay-based Satsang Bhavan.
+    grade: B
+    sources:
+      - src.mukul-2016-gita-press
+relations: []
+tags:
+  - textual-transmission
+  - magazines
+  - hindi
+review:
+  status: draft
+  author: codex-gpt-6

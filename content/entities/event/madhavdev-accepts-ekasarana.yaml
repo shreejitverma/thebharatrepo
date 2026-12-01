@@ -1,0 +1,48 @@
+id: "event.madhavdev-accepts-ekasarana"
+type: "event"
+kind: "dharma"
+names:
+  en: "Madhavdev becomes Sankardev’s disciple in Ekasarana memory"
+  native: "মাধৱদেৱৰ একশৰণ গ্ৰহণ"
+  iast: "Mādhavadevar ekaśaraṇa grahaṇa"
+  nativeLang: "as"
+summary: "Ekasarana biographies tell how Madhavdev met Sankardev and accepted his path of devotion. The encounter explains how a man associated with goddess worship became a principal teacher in the lineage."
+summaries:
+  kids: "An Assamese story tells how Madhavdev discussed worship with Sankardev and chose to become his student."
+  teen: "Ekasarana accounts present Madhavdev’s initiation as a turn from ritual sacrifice toward devotion to one divine refuge. The episode explains the relationship of teacher and successor in the lineage."
+region: "Brahmaputra Valley, Assam"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1500 CE"
+      latest: "1550 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Received Ekasarana chronology"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+      - "src.sarma-1966-neo-vaisnavite-movement"
+    note: "The biographies place the encounter early in Madhavdev’s adult life and within Sankardev’s teaching career."
+claims:
+  - text: "Daityari Thakur’s early guru biography, which recounts both teachers’ lives, preserves their encounter."
+    grade: "B"
+    sources:
+      - "src.neog-1965-sankaradeva-and-his-times"
+  - text: "The lineage account connects Madhavdev’s turn toward Sankardev with a dispute over an offering involving animal sacrifice."
+    grade: "D"
+    sources:
+      - "src.sarma-1966-neo-vaisnavite-movement"
+relations:
+  - kind: "related-to"
+    target: "person.sankardev"
+  - kind: "related-to"
+    target: "tradition.ekasarana-dharma"
+tags:
+  - "bhakti"
+  - "assam"
+  - "initiation"
+  - "hagiography"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

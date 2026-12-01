@@ -1,0 +1,24 @@
+id: event.ahilyabai-builds-vishnupad
+type: event
+kind: dharma
+names:
+  en: "Ahilyabai Holkar rebuilds the Vishnupad temple at Gaya"
+summary: "Ahilyabai Holkar sponsored the Vishnupad temple building at Gaya in 1787. The shrine houses a rock impression worshipped as Vishnu's footprint and is a focus of rites for ancestors."
+summaries:
+  kids: "Queen Ahilyabai paid for a temple at Gaya where people honour Vishnu's footprint and perform rites for their ancestors."
+  teen: "The Vishnupad temple at Gaya brings together Vishnu worship and pind daan, a rite of offerings for ancestors. Bihar Tourism credits Ahilyabai with the 1787 building."
+region: "Gaya, Bihar"
+datings:
+  - method: documentary
+    range: { earliest: "1787", latest: "1787", precision: year, circa: false }
+    grade: B
+    label: "Rebuilding dated by Bihar Tourism"
+    sources: [{ id: "src.glucklich-2008-strides-of-vishnu", locator: "Introduction, pp. 3-4" }, "src.bihar-tourism-vishnupad-temple"]
+claims:
+  - text: "Glucklich dates the building to 1787 and describes the offerings made for deceased relatives at the site."
+    grade: B
+    sources: [{ id: "src.glucklich-2008-strides-of-vishnu", locator: "Introduction, pp. 3-4" }, "src.bihar-tourism-vishnupad-temple"]
+relations:
+  - { kind: patronised-by, target: person.ahilyabai-holkar }
+tags: ["pilgrimage","gaya","vishnupad","temple-patronage"]
+review: { status: draft, author: codex-gpt-6 }

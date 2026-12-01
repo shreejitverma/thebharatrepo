@@ -1,0 +1,44 @@
+id: "event.sahajo-bai-completes-sahaj-prakash"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sahajo Bai completes the Sahaj Prakash"
+  native: "सहजो बाई का सहज प्रकाश पूरा होता है"
+  iast: "Sahajo Bāī kā Sahaja Prakāśa pūrā hotā hai"
+  nativeLang: "hi"
+summary: "Sahajo Bai composed the Sahaj Prakash, a Hindi verse work centered on devotion to her teacher, Charandas. A manuscript date reported as Vikram Samvat 1800 places the work around 1743 to 1744 CE."
+summaries:
+  kids: "Sahajo Bai wrote poems to explain what she had learned from her teacher. Her poems tell how devotion can become part of everyday life."
+  teen: "The Sahaj Prakash gives devotion to the guru a central place in spiritual life. A manuscript report gives a traditional calendar date that falls in the mid-eighteenth century."
+region: "Delhi and the Charandasi community"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1743 CE"
+      latest: "1744 CE"
+      precision: "year"
+      circa: true
+    grade: "C"
+    label: "Vikram Samvat 1800 in the manuscript record"
+    sources:
+      - id: "src.hiralal-1929-eleventh-hindi-manuscript-report"
+        locator: "p. 105, notice 171"
+    note: "Hiralal reads the detailed lunar date in the manuscript notice as February 1744. The range allows for the common year-only rendering of Samvat 1800."
+claims:
+  - text: "The collection teaches devotion to the guru and includes verses explicitly addressed to Charandas."
+    grade: "A"
+    sources:
+      - "src.sahajo-2001-sahaj-prakash"
+  - text: "Hiralal’s manuscript search records Sahajo’s affiliation with Charandas and cites an earlier catalogue notice for the date of the work."
+    grade: "B"
+    sources:
+      - "src.hiralal-1929-eleventh-hindi-manuscript-report"
+relations: []
+tags:
+  - "bhakti"
+  - "hindi"
+  - "women-poets"
+  - "charandasi"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

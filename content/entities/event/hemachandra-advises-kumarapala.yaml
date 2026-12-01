@@ -1,0 +1,45 @@
+id: event.hemachandra-advises-kumarapala
+type: event
+kind: dharma
+names:
+  en: Hemachandra presents the Yogashastra to Kumarapala
+summary: The Jain teacher Hemachandra presented his Yogashastra to the Chaulukya ruler Kumarapala. The
+  work sets out a path of ethical conduct and spiritual practice for a royal patron and other readers.
+summaries:
+  kids: A Jain scholar gave the king a book about how to live and practise Jain teachings.
+  teen: Hemachandra's presentation of the Yogashastra offers a concrete example of his relationship with
+    Kumarapala. The book brings together Jain ethics and practices of self-discipline.
+region: Patan, Gujarat
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1143 CE
+      latest: 1172 CE
+      precision: decade
+      circa: true
+    grade: B
+    label: Presentation during Kumarapala's reign
+    sources:
+      - id: src.hemacandra-2002-yogasastra
+        locator: Introduction
+    note: Olle Quarnström describes the completed work being presented to Kumarapala.
+claims:
+  - text: Quarnström identifies the Yogashastra as a systematic account of Shvetambara Jain practice
+      presented to Kumarapala.
+    grade: B
+    sources:
+      - id: src.hemacandra-2002-yogasastra
+        locator: Introduction
+relations:
+  - kind: related-to
+    target: person.hemachandra
+  - kind: related-to
+    target: site.patan-chaulukya-capital
+  - kind: related-to
+    target: polity.chaulukya-dynasty-gujarat
+tags:
+  - jainism
+  - court-learning
+review:
+  status: draft
+  author: codex-gpt-6

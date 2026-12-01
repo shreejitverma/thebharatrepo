@@ -1,0 +1,40 @@
+id: event.goldman-ramayana-translation-begins
+type: event
+kind: science
+names:
+  en: Robert Goldman publishes the first volume of the Princeton Ramayana translation
+summary: Robert P. Goldman's English translation of the Balakanda appeared in 1984 as the first volume of Princeton's Valmiki Ramayana. The translation and notes use the Sanskrit critical edition prepared at Baroda.
+summaries:
+  kids: Goldman translated the opening book of the Ramayana into English and added notes to help readers follow it.
+  teen: The first Princeton volume puts the Baroda editors' work into English. Its introduction and notes place the Balakanda in the wider history of the epic.
+region: Princeton
+datings:
+  - method: documentary
+    range:
+      earliest: "1984"
+      latest: "1984"
+      precision: year
+      circa: false
+    grade: A
+    label: Princeton University Press edition
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+claims:
+  - text: The opening volume is devoted to the Balakanda, the first book of the Sanskrit epic.
+    grade: A
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: event.baroda-begins-publishing-critical-ramayana
+  - kind: related-to
+    target: event.baroda-finishes-critical-ramayana
+tags:
+  - textual-transmission
+  - ramayana
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

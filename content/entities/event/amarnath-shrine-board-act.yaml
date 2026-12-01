@@ -1,0 +1,22 @@
+id: event.amarnath-shrine-board-act
+type: event
+kind: event
+names:
+  en: "Jammu and Kashmir legislates an Amarnath shrine board"
+summary: "Jammu and Kashmir enacted the Shri Amarnath Ji Shrine Act in 2000. It provided for a board to administer the cave pilgrimage and serve pilgrims."
+summaries:
+  kids: "Jammu and Kashmir passed a law to set up a board to manage the journey to the Amarnath cave and provide services for pilgrims."
+  teen: "The 2000 statute gave a shrine board responsibility for the seasonal pilgrimage, including accommodation and sanitation."
+region: "Jammu and Kashmir"
+datings:
+  - method: documentary
+    range: { earliest: "2000", latest: "2000", precision: year, circa: false }
+    grade: A
+    label: "Enactment of the 2000 Act"
+    sources: ["src.jammu-kashmir-high-court-2005-bathonia"]
+claims:
+  - text: "The Jammu and Kashmir High Court records that the 2000 Act assigned the management of the Amarnath Yatra to the board."
+    grade: A
+    sources: ["src.jammu-kashmir-high-court-2005-bathonia"]
+tags: ["pilgrimage","amarnath","shrine-board"]
+review: { status: draft, author: codex-gpt-6 }

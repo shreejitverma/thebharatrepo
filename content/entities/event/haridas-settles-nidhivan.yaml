@@ -1,0 +1,34 @@
+id: event.haridas-settles-nidhivan
+type: event
+kind: dharma
+names:
+  en: "Swami Haridas settles at Nidhivan"
+summary: >-
+  Swami Haridas made the grove of Nidhivan in Vrindavan a center of devotional life. The tradition around him linked sung poetry with worship in the role of Radha's companions.
+summaries:
+  kids: >-
+    Haridas lived in a grove at Vrindavan and wrote songs about Radha and Krishna. His followers remembered the grove as a place for devotion.
+  teen: >-
+    Entwistle reconstructs Haridas's residence at Nidhivan from the traditions of his followers. The community's sung poetry reflects devotion shaped by the perspective of Radha's companions, or sakhis.
+region: "Nidhivan, Vrindavan, Uttar Pradesh"
+datings:
+  - method: textual-internal
+    range: { earliest: "1510", latest: "1600", precision: century, circa: true }
+    grade: C
+    label: "Sixteenth-century activity in Entwistle's reconstruction"
+    sources: [{ id: src.entwistle-1987-braj, locator: "Swami Haridas" }]
+    note: >-
+      The estimate places the move within Haridas's period of activity. The biographical accounts leave the date of settlement uncertain.
+claims:
+  - text: >-
+      Entwistle identifies Nidhivan as Haridas's place of residence and describes the worship associated with the image later known as Banke Bihari.
+    grade: B
+    sources: [{ id: src.entwistle-1987-braj, locator: "Swami Haridas" }]
+  - text: >-
+      Haridas's followers cultivate the devotional stance of Radha's companions and transmit lyrics associated with him.
+    grade: B
+    sources: [src.entwistle-1987-braj]
+relations:
+  - { kind: related-to, target: event.hit-harivamsha-establishes-radhavallabh }
+tags: [braj,sakhi-devotion,krishna]
+review: { status: draft, author: codex-gpt-6 }

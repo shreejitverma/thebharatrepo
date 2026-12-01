@@ -1,0 +1,27 @@
+id: event.kedarnath-flood-and-rebuilding
+type: event
+kind: event
+names:
+  en: "Floods devastate Kedarnath"
+summary: "Floods and debris flows devastated Kedarnath in June 2013 while the main stone shrine remained standing. Reconstruction later included a protective wall near the temple and new riverbank facilities."
+summaries:
+  kids: "Water and debris rushed through Kedarnath and damaged much of the town. The stone shrine stayed standing, and later work included rebuilding nearby crossings."
+  teen: "Researchers documented the June 2013 flood and debris flows at Kedarnath. Reconstruction included work on the riverbank and a protective wall near the shrine."
+region: "Kedarnath, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "2013", latest: "2013", precision: year, circa: false }
+    grade: A
+    label: "16-17 June 2013"
+    sources: ["src.sati-gahalaut-2013-kedarnath-floods"]
+claims:
+  - text: "Sati and Gahalaut document the damage from flooding and debris flows on 16 and 17 June 2013."
+    grade: A
+    sources: ["src.sati-gahalaut-2013-kedarnath-floods"]
+  - text: "Luke Whitmore documents a protective wall behind the temple and a new bathing ghat and bridge on the Mandakini."
+    grade: A
+    sources: ["src.whitmore-2018-mountain-water-rock-god"]
+relations:
+  - { kind: located-at, target: site.kedarnath-temple }
+tags: ["pilgrimage","kedarnath","flood","reconstruction"]
+review: { status: draft, author: codex-gpt-6 }

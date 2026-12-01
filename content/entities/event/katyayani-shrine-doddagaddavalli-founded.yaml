@@ -1,0 +1,44 @@
+id: event.katyayani-shrine-doddagaddavalli-founded
+type: event
+kind: dharma
+names:
+  en: Kullahana Rahuta and his wife commission the Lakshmi temple at Doddagaddavalli
+summary: A merchant household commissioned the Lakshmi temple at Doddagaddavalli in 1113. The foundation
+  at the time of Vishnuvardhana brought several shrines together in one complex.
+summaries:
+  kids: A merchant and his wife paid to build a temple at Doddagaddavalli. It had several shrines,
+    including one for Lakshmi.
+  teen: The nomination dossier names the merchant Kullahana Rahuta and his wife as the patrons of the early
+    Hoysala temple. Their foundation documents the role of household wealth in temple construction.
+region: Doddagaddavalli, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1113 CE
+      latest: 1113 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Doddagaddavalli foundation record
+    sources:
+      - id: src.asi-2022-hoysala-dossier
+        locator: Inventory no. 12
+      - src.foekema-1996-complete-guide-hoysala-temples
+claims:
+  - text: The nomination dossier identifies Kullahana Rahuta and his wife, whose name it spells Sajajadevi,
+      as the commissioners of the temple.
+    grade: A
+    sources:
+      - id: src.asi-2022-hoysala-dossier
+        locator: Inventory no. 12
+relations:
+  - kind: related-to
+    target: person.vishnuvardhana-hoysala
+  - kind: related-to
+    target: polity.hoysala-dynasty
+tags:
+  - lakshmi
+  - merchant-patronage
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,61 @@
+id: event.nandanar-chidambaram-darshan-tradition
+type: event
+kind: dharma
+names:
+  en: Nandanar sees Shiva at Chidambaram in Shaiva tradition
+  iast: Nantaṉār Citamparattil Civaṉaik kāṇutal
+  native: நந்தனார் சிதம்பரத்தில் சிவனைக் காணுதல்
+  nativeLang: ta
+summary: Sekkizhar’s hagiography tells of Nandanar, a devotee from a Paraiyar community,
+  reaching the sanctum at Chidambaram. The story makes ritual access and the caste boundary at
+  the temple central to his devotion.
+summaries:
+  kids: A Shaiva story tells how Nandanar longed to see Shiva at Chidambaram. The rules about
+    who could enter the temple made this hard for him.
+  teen: The Periya Puranam places Nandanar outside the temple, then describes his passage
+    through fire before he enters. The episode ties devotion to the social barriers at the
+    temple threshold.
+region: Chidambaram, Tamil Nadu
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: 601 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: D
+    label: Early Nayanar setting in Tamil Shaiva tradition
+    sources:
+      - src.peterson-1989-poems-to-siva
+      - src.shulman-2016-tamil-biography
+    note: The story belongs to the remembered world of the early Nayanars. The twelfth-century
+      telling supplies no event year.
+claims:
+  - text: Sundarar’s list names the devotee as Tirunalaippovar. The developed Chidambaram
+      narrative appears in Sekkizhar’s twelfth-century Periya Puranam.
+    grade: B
+    sources:
+      - src.peterson-1989-poems-to-siva
+      - src.shulman-2016-tamil-biography
+      - src.ifp-panniru-tirumurai
+  - text: In Sekkizhar’s account, a fire ordeal precedes Nandanar’s entrance to see Shiva at
+      Chidambaram.
+    grade: B
+    sources:
+      - src.peterson-1989-poems-to-siva
+      - src.shulman-2016-tamil-biography
+relations:
+  - kind: related-to
+    target: tradition.nayanars
+  - kind: located-at
+    target: site.chidambaram-nataraja-temple
+  - kind: related-to
+    target: event.sekkizhar-completes-periya-puranam
+tags:
+  - bhakti
+  - tamil
+  - shaiva-hagiography
+  - temple-access
+review:
+  status: draft
+  author: codex-gpt-6

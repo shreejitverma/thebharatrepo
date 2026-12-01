@@ -1,0 +1,32 @@
+id: "event.mahendravarman-excavates-mandagapattu"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mahendravarman I commissions the Mandagapattu cave shrine"
+summary: "A Sanskrit inscription at Mandagapattu credits the Pallava ruler Mahendravarman I, using the title Vichitrachitta, with making a rock-cut shrine for Brahma, Shiva and Vishnu. It singles out the materials the builders could dispense with by carving living rock."
+summaries:
+  kids: "The king's workers carved rooms straight into a rock face. The inscription proudly says they built without brick, wood, metal or mortar."
+  teen: "The Mandagapattu inscription makes the building technique part of the royal dedication. It names three deities and the patron's royal title, which helps place the excavation in his reign."
+region: "Viluppuram, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "600 CE"
+      latest: "630 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Reign of Mahendravarman I"
+    sources: ["src.srinivasan-1964-pallava-cave-temples"]
+    note: "The cave inscription identifies the patron by his title Vichitrachitta, which provides a reign-level date."
+claims:
+  - text: "The Sanskrit dedication says that the temple for Brahma, Ishvara and Vishnu was made without brick, timber, metal or mortar."
+    grade: "A"
+    sources: ["src.srinivasan-1964-pallava-cave-temples"]
+relations:
+  - kind: "related-to"
+    target: "polity.pallava-dynasty"
+tags: ["rock-cut","pallava","sanskrit-epigraphy"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

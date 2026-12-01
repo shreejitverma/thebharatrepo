@@ -1,0 +1,56 @@
+id: event.yashodharman-claims-victory
+type: event
+kind: event
+names:
+  en: Yashodharman proclaims victory over Mihirakula at Sondhni
+  iast: Sondhanī meṃ Yaśodharmana kī vijaya-praśasti
+  native: सोंधनी में यशोधर्मन् की विजय-प्रशस्ति
+  nativeLang: hi
+summary: Yashodharman’s pillar inscriptions depict the Huna ruler Mihirakula bowing before him.
+  The undated proclamation is placed around the time of a separate dated inscription of his reign
+  at Mandsaur.
+summaries:
+  kids: A message on stone boasts that the ruler Mihirakula bowed to Yashodharman. The words were
+    written to praise Yashodharman’s power.
+  teen: The Sondhni pillars use Sanskrit court poetry to portray Mihirakula’s submission. Their
+    claims of universal sovereignty are part of the rhetoric of royal praise.
+region: Sondhni, near Mandsaur, Madhya Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "525"
+      latest: "540"
+      precision: decade
+      circa: true
+      best: "533"
+    grade: C
+    label: Synchronism with the dated Mandsaur record
+    sources:
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A10–A12
+    note: The Sondhni text has no year. A separate Mandsaur inscription dates Yashodharman’s rule to
+      Malava year 589, or 532 to 533 CE in Balogh’s edition.
+claims:
+  - text: The pillar poem credits Mihirakula with bowing to Yashodharman and opens by invoking Shiva’s
+      bull-marked banner.
+    grade: A
+    sources:
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A11, Sondhni Intact Pillar Inscription
+relations:
+  - kind: related-to
+    target: event.mihirakula-issues-shaiva-coins
+  - kind: related-to
+    target: tradition.malwa-culture
+tags:
+  - aulikaras
+  - huna
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Mandasor stone pillar inscription of Yashodharman.jpg
+  alt: Published rubbing of Yashodharman’s victory inscription on the Sondhni pillar
+  credit: John Faithfull Fleet
+  license: Public domain

@@ -1,0 +1,48 @@
+id: event.bilsad-mahasena-gateway
+type: event
+kind: dharma
+names:
+  en: Dhruvasharman builds a gateway for Mahasena at Bilsad
+  iast: Bilsāḍa meṃ Dhruvaśarman kā Mahāsena dvāra
+  native: बिलसाड़ में ध्रुवशर्मन् का महासेन द्वार
+  nativeLang: hi
+summary: A pillar inscription names Dhruvasharman as the donor of a gateway at Mahasena’s
+  sanctuary. It also mentions a charitable establishment associated with the project.
+summaries:
+  kids: Dhruvasharman had a gateway built at a shrine for Mahasena. The people who made it left a
+    record on stone.
+  teen: The Bilsad record describes work at a sanctuary for Mahasena, a name for Skanda. Its date
+    also documents Kumaragupta I’s rule.
+region: Bilsad, Etah district, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "415"
+      latest: "416"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 96
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Bilsad Stone Pillar Inscription of Kumaragupta I
+    note: The northern pillar dates the foundation to year 96 under Kumaragupta I.
+claims:
+  - text: The inscription names Dhruvasharman and describes a gateway and an associated charitable
+      establishment at Mahasena’s sanctuary.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Bilsad Stone Pillar Inscription of Kumaragupta I
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: event.kumaragupta-issues-peacock-type
+tags:
+  - skanda
+  - temple
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,48 @@
+id: "event.mira-leaves-mewar"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mirabai leaves Mewar in devotional accounts"
+  native: "भक्ति परंपरा में मीराबाई का मेवाड़ छोड़ना"
+  iast: "Bhakti paramparā meṃ Mīrābāī kā Mevāṛ choṛnā"
+  nativeLang: "hi"
+summary: "Sacred biographies remember Mirabai leaving Mewar in pursuit of devotion to Krishna. Later accounts associate her travels with Vrindavan and Dwarka, making pilgrimage a response to conflict with household expectations."
+summaries:
+  kids: "Stories say Mirabai left her royal household to worship Krishna. Some tell of her going to Vrindavan and Dwarka, places sacred to Krishna’s followers."
+  teen: "Early praise of Mirabai emphasizes the strength of her devotion. Later biographies tell a fuller story of departure and pilgrimage, with routes and episodes that vary across accounts."
+region: "Mewar, Vrindavan and Dwarka"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1500 CE"
+      latest: "1600 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Devotional chronology of Mirabai’s departure"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+    note: "The setting follows the received sixteenth-century life story."
+claims:
+  - text: "Nabhadas’s Bhaktamal is an early account of Mirabai’s devotion and describes hostility from her household. Later hagiography develops the pilgrimage narrative."
+    grade: "B"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+      - "src.hawley-2015-storm-of-songs"
+  - text: "Devotional accounts associate Mirabai’s departure with pilgrimages to Krishna’s places, especially Vrindavan and Dwarka."
+    grade: "D"
+    sources:
+      - "src.hawley-2005-three-bhakti-voices"
+relations:
+  - kind: "related-to"
+    target: "person.mirabai"
+  - kind: "related-to"
+    target: "polity.mewar"
+tags:
+  - "bhakti"
+  - "hagiography"
+  - "pilgrimage"
+  - "krishna-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

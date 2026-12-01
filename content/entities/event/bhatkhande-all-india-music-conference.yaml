@@ -1,0 +1,27 @@
+id: event.bhatkhande-all-india-music-conference
+type: event
+kind: art
+names:
+  en: "Vishnu Narayan Bhatkhande convenes the All-India Music Conference at Baroda"
+summary: "The First All-India Music Conference met at Baroda from 20 to 25 March 1916 under Gaekwad patronage. Bhatkhande and other delegates discussed raga classification, notation and music education."
+summaries:
+  kids: "Musicians and scholars met in Baroda to compare the ways they learned and taught Indian music. Their meeting lasted six days."
+  teen: "Bhatkhande helped bring musicians and scholars to Baroda in 1916. The proceedings show that raga classification and notation were debated across regional systems of music."
+region: "Baroda, now Vadodara"
+datings:
+  - method: documentary
+    range: { earliest: "1916", latest: "1916", precision: day, circa: false }
+    grade: A
+    label: "Contemporary conference proceedings"
+    sources: ["src.all-india-music-conference-1917-baroda-report"]
+claims:
+  - text: "The published proceedings place the meeting in Baroda from 20 to 25 March 1916 and preserve discussion of scales, ragas and notation."
+    grade: A
+    sources: ["src.all-india-music-conference-1917-baroda-report"]
+  - text: "Bhatkhande organised the conference under the patronage of Sayajirao Gaekwad III."
+    grade: B
+    sources: ["src.bakhle-2005-two-men-and-music", "src.all-india-music-conference-1917-baroda-report"]
+relations:
+  - { kind: related-to, target: tradition.hindustani-classical-music }
+  - { kind: related-to, target: tradition.carnatic-music }
+review: { status: draft, author: "codex-gpt-6" }

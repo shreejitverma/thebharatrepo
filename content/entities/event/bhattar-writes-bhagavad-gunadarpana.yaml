@@ -1,0 +1,31 @@
+id: event.bhattar-writes-bhagavad-gunadarpana
+type: event
+kind: dharma
+names:
+  en: "Parashara Bhattar writes the Bhagavad Gunadarpana"
+summary: >-
+  Parashara Bhattar interprets Vishnu's thousand names in the Bhagavad Gunadarpana. He reads the names as expressions of divine qualities and deeds within Sri Vaishnava theology.
+summaries:
+  kids: >-
+    A hymn praises Vishnu with a thousand names. Bhattar wrote a guide to what those names tell worshippers about Vishnu.
+  teen: >-
+    Bhattar's commentary applies Sri Vaishnava interpretation to a hymn transmitted in the Mahabharata. It uses the names to explain qualities that devotees associate with Vishnu.
+region: "Tamil country"
+datings:
+  - method: textual-internal
+    range: { earliest: "1100", latest: "1200", precision: century, circa: true }
+    grade: C
+    label: "Bhattar's twelfth-century literary activity"
+    sources: [src.padmanabhan-1995-parasara-bhatta, src.carman-1989-tamil-veda]
+    note: >-
+      The range reflects Bhattar's position in the generation after Ramanuja's early followers.
+claims:
+  - text: >-
+      The Bhagavad Gunadarpana interprets the Vishnu Sahasranama, a hymn in the Anushasana Parva of the Mahabharata.
+    grade: B
+    sources: [src.padmanabhan-1995-parasara-bhatta]
+relations:
+  - { kind: commented-on, target: text.mahabharata }
+  - { kind: located-at, target: site.srirangam-ranganathaswamy-temple }
+tags: [sri-vaishnava,vishnu,commentary]
+review: { status: draft, author: codex-gpt-6 }

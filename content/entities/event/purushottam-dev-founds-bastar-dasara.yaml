@@ -1,0 +1,47 @@
+id: event.purushottam-dev-founds-bastar-dasara
+type: event
+kind: art
+names:
+  en: Bastar tradition credits Purushottam Dev with the Dasara chariot procession
+summary: Bastar's foundation story says that Purushottam Dev brought the practice of a chariot procession to
+  his court after a pilgrimage to Puri. The festival honours Danteshwari and brings together participants
+  from across Bastar.
+summaries:
+  kids: A Bastar story tells how a king visited Puri and came home with a custom of pulling a festival
+    chariot. At Bastar Dasara, the chariot honours Danteshwari.
+  teen: A royal origin narrative links the Dasara chariot to Purushottam Dev's pilgrimage. The festival is
+    centred on Danteshwari and includes distinct ceremonies involving local communities.
+region: Bastar, Chhattisgarh
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "1401"
+      latest: "1500"
+      precision: century
+      circa: true
+    grade: D
+    sources:
+      - src.india-tourism-bastar-dussehra
+    label: Bastar festival tradition
+claims:
+  - text: Local tradition associates the festival's beginnings with the early fifteenth century under
+      Purushottam Dev.
+    grade: D
+    sources:
+      - src.india-tourism-bastar-dussehra
+  - text: A village survey published in 1965 records a version of the tradition in which Purushottam Dev
+      returns from Puri on a twelve-wheeled chariot.
+    grade: B
+    sources:
+      - { id: src.dubey-mohril-1965-village-survey-monographs, locator: "pp. 106-107" }
+relations:
+  - kind: related-to
+    target: site.jagannath-temple-puri
+tags:
+  - bastar
+  - dasara
+  - danteshwari
+  - chariot
+review:
+  status: draft
+  author: codex-gpt-6

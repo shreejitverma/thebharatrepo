@@ -1,0 +1,46 @@
+id: event.sudama-visits-krishna
+type: event
+kind: dharma
+names:
+  en: "Sudama brings Krishna a gift of beaten rice"
+  iast: "Sudāmnā Kṛṣṇadarśana"
+  native: "सुदाम्ना कृष्णदर्शन"
+summary: >-
+  In the Bhagavata Purana, an impoverished friend of Krishna, popularly called Sudama, visits him
+  at Dvaraka with a small gift of beaten rice. Krishna welcomes him with affection.
+summaries:
+  kids: >-
+    The Bhagavata Purana tells of Krishna's friend visiting him with a little rice. Krishna is
+    delighted by the gift because it was brought with love.
+  teen: >-
+    The Bhagavata Purana uses the gift of beaten rice to express the value of affection in
+    devotion. The story identifies the visitor as Krishna's former fellow student, now living in
+    poverty.
+region: "Dvaraka in Puranic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.80-81" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Bhagavata Purana identifies the visitor as a Brahmin friend of Krishna, and Krishna's
+      speech values a gift made with love regardless of its size.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.80-81" }
+relations:
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: event.dvaraka-established }
+tags: ["krishna", "bhagavata-purana", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

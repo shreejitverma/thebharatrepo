@@ -1,0 +1,50 @@
+id: event.cherusseri-composes-krishnagatha
+type: event
+kind: dharma
+names:
+  en: Cherusseri composes the Malayalam Krishnagatha
+  iast: Ceṟuśśēri Kṛṣṇagātha racikkunnu
+  native: ചെറുശ്ശേരി കൃഷ്ണഗാഥ രചിക്കുന്നു
+  nativeLang: ml
+summary: Cherusseri composes a Malayalam narrative poem about Krishna. Its storytelling brings
+  episodes from Krishna’s childhood into a vernacular poetic form.
+summaries:
+  kids: Cherusseri wrote Malayalam verses about Krishna, including stories about him as a child.
+  teen: The Krishnagatha gives Krishna’s story an enduring Malayalam verse form. Its treatment
+    of childhood episodes helped make Puranic narrative part of vernacular literary culture.
+region: Northern Kerala
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1401 CE
+      latest: 1500 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Fifteenth-century Malayalam literary chronology
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+      - id: src.pollock-2003-literary-cultures-in-history
+        locator: "Genre and Society: The Literary Culture of Premodern Kerala"
+    note: The literary histories place the Krishnagatha in the fifteenth century and associate it
+      with northern Kerala.
+claims:
+  - text: The Malayalam poem tells episodes of Krishna’s life drawn from the Bhagavata narrative.
+    grade: B
+    sources:
+      - src.chaitanya-1971-history-of-malayalam-literature
+      - id: src.pollock-2003-literary-cultures-in-history
+        locator: "Genre and Society: The Literary Culture of Premodern Kerala"
+relations:
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: text.bhagavata-purana
+tags:
+  - bhakti
+  - malayalam
+  - krishna
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

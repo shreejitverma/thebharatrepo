@@ -1,0 +1,38 @@
+id: event.serampore-prints-kasiram-mahabharata
+type: event
+kind: science
+names:
+  en: The Serampore press prints Kashiram Das's Bengali Mahabharata
+summary: A surviving 1802 Serampore imprint presents part of Kashiram Das's Bengali verse rendering of the Mahabharata. It is evidence of the epic's early circulation in Bengali print.
+summaries:
+  kids: Readers could buy printed parts of a Bengali verse retelling of the Mahabharata in Serampore.
+  teen: The Serampore imprint shows how an epic already circulating in Bengali verse entered print. The surviving item is part of a publication issued in separate volumes.
+region: Serampore
+datings:
+  - method: documentary
+    range:
+      earliest: "1802"
+      latest: "1802"
+      precision: year
+      circa: false
+    grade: A
+    label: Surviving Serampore imprint catalogued by Priolkar
+    sources:
+      - src.priolkar-1958-printing-press-in-india
+claims:
+  - text: Priolkar records an 1802 Serampore Mission Press imprint under the title The Mahabharat, a Poem.
+    grade: A
+    sources:
+      - src.priolkar-1958-printing-press-in-india
+relations:
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: event.serampore-valmiki-printing
+tags:
+  - textual-transmission
+  - bengali
+  - print-history
+review:
+  status: draft
+  author: codex-gpt-6

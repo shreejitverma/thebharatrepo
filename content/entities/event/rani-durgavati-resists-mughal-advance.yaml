@@ -1,0 +1,42 @@
+id: event.rani-durgavati-resists-mughal-advance
+type: event
+kind: event
+names:
+  en: Rani Durgavati resists the Mughal advance into Garha-Katanga
+summary: In 1564 Rani Durgavati led the defence of Garha-Katanga against an army led by the Mughal
+  officer Asaf Khan. She died during the campaign.
+summaries:
+  kids: Rani Durgavati led her soldiers when a Mughal army invaded her kingdom. She died during the
+    fighting.
+  teen: Abu'l Fazl narrates the Mughal campaign from the imperial court's perspective. The chronicle
+    nonetheless records Durgavati as a ruler who personally led the defence.
+region: Garha-Katanga, central India
+datings:
+  - method: documentary
+    range:
+      earliest: "1564"
+      latest: "1564"
+      precision: year
+      circa: false
+    grade: A
+    label: Akbarnama account of Asaf Khan's expedition
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+claims:
+  - text: The Akbarnama identifies Durgavati as the ruler of Garha-Katanga when Asaf Khan attacked and
+      describes her participation in battle.
+    grade: A
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+relations:
+  - kind: related-to
+    target: person.akbar
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - garha-katanga
+  - durgavati
+  - mughal
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,39 @@
+id: event.serampore-valmiki-printing
+type: event
+kind: science
+names:
+  en: The Serampore press begins publishing a Sanskrit Ramayana with English translation
+summary: In 1806 the Serampore press began publishing the Valmiki Ramayana in Sanskrit with an English prose translation and notes by William Carey and Joshua Marshman. Further volumes followed through 1810.
+summaries:
+  kids: Printers in Serampore made a book that let readers look at Sanskrit lines of the Ramayana and read the story in English.
+  teen: The Serampore project joined a printed Sanskrit text, an English prose rendering and explanatory notes. Its three volumes were issued from 1806 to 1810.
+region: Serampore
+datings:
+  - method: documentary
+    range:
+      earliest: "1806"
+      latest: "1806"
+      precision: year
+      circa: false
+    grade: A
+    label: Opening volume imprint
+    sources:
+      - src.carey-marshman-1806-ramayuna
+claims:
+  - text: The opening volume carries the Serampore imprint and the date 1806. Further volumes followed through 1810.
+    grade: A
+    sources:
+      - src.carey-marshman-1806-ramayuna
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: event.carey-prints-devanagari-hitopadesha
+tags:
+  - textual-transmission
+  - print-history
+  - ramayana
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

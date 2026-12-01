@@ -1,0 +1,59 @@
+id: "event.kabir-verses-copied-in-bijak"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kabir Panthi transmitters assemble the Bijak"
+  native: "कबीरपंथ में बीजक का संकलन"
+  iast: "Kabīrapantha meṃ Bījaka kā saṅkalana"
+  nativeLang: "hi"
+summary: "Kabir Panthi transmitters brought songs, sayings and longer poems into the collection called the Bijak. Scholars place the formation of its written recensions across the seventeenth and eighteenth centuries."
+summaries:
+  kids: "Followers of Kabir brought songs and short sayings together in a book called the Bijak. Different copies show how the collection changed."
+  teen: "The Bijak is a distinct branch of Kabir’s textual transmission. Earlier collections already contain some of its verses, and surviving Bijak manuscripts organize their material in different ways."
+region: "Eastern North India"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1580 CE"
+      latest: "1700 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early formation proposed in Bijak scholarship"
+    sources:
+      - "src.hess-1983-bijak-of-kabir"
+    note: "Hess and Singh discuss the likely formation of the collection in early Kabir Panthi transmission."
+  - method: "textual-internal"
+    range:
+      earliest: "1650 CE"
+      latest: "1800 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Imre Bangha’s wider range for written formation"
+    sources:
+      - id: "src.burger-cattoni-2019-early-modern-india"
+        locator: "Shifts in Kabīr Contexts and Texts from Mughal to Modern Times"
+    note: "Bangha allows a seventeenth- or eighteenth-century written formation on the evidence of other collections and manuscript recensions."
+claims:
+  - text: "The main forms collected include short couplets called sakhis, songs called sabads, and longer compositions called ramainis."
+    grade: "B"
+    sources:
+      - "src.hess-1983-bijak-of-kabir"
+  - text: "Some verse material also survives in earlier Sikh or Rajasthani witnesses, while the Bijak’s surviving manuscript recensions differ in arrangement."
+    grade: "B"
+    sources:
+      - id: "src.burger-cattoni-2019-early-modern-india"
+        locator: "Shifts in Kabīr Contexts and Texts from Mughal to Modern Times"
+relations:
+  - kind: "related-to"
+    target: "person.kabir"
+tags:
+  - "bhakti"
+  - "sant"
+  - "textual-transmission"
+  - "kabir-panth"
+debate: "The age of an individual verse and the formation of the collection are separate questions. Estimates differ because early parallels survive, while the compilers left no secure date for the anthology."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,26 @@
+id: event.bhimsen-joshi-launches-sawai-gandharva-festival
+type: event
+kind: art
+names:
+  en: "Bhimsen Joshi sings at the inaugural Sawai Gandharva Memorial"
+summary: "The Arya Sangeet Prasarak Mandal held its first Sawai Gandharva Memorial festival in Pune in 1953. Bhimsen Joshi, a disciple of Sawai Gandharva, sang raga Lalit at the event."
+summaries:
+  kids: "Bhimsen Joshi sang in Pune at a concert honouring his teacher. The memorial became a regular music festival."
+  teen: "The organisers’ archive distinguishes a tribute held shortly after Sawai Gandharva’s death from the first memorial festival in 1953. It lists Bhimsen Joshi, Nanasaheb Deshpande and Balasaheb Atre among the performers."
+region: "Pune, Maharashtra"
+datings:
+  - method: documentary
+    range: { earliest: "1953", latest: "1953", precision: year, circa: false }
+    grade: B
+    label: "Organisers’ concert chronology"
+    sources: ["src.arya-sangeet-prasarak-mandal-1953-sawai-memorial"]
+claims:
+  - text: "The festival archive places the 1953 event at Lakshmi Krida Mandir and lists raga Lalit for Joshi’s recital."
+    grade: B
+    sources: ["src.arya-sangeet-prasarak-mandal-1953-sawai-memorial"]
+  - text: "The Mandal records a separate memorial gathering for the unveiling of Sawai Gandharva’s portrait in 1952."
+    grade: B
+    sources: ["src.arya-sangeet-prasarak-mandal-1953-sawai-memorial"]
+relations:
+  - { kind: related-to, target: tradition.hindustani-classical-music }
+review: { status: draft, author: "codex-gpt-6" }

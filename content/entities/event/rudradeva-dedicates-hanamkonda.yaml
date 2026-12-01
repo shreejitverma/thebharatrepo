@@ -1,0 +1,40 @@
+id: event.rudradeva-dedicates-hanamkonda
+type: event
+kind: dharma
+names:
+  en: Rudradeva dedicates the Hanamkonda temple
+summary: The Hanamkonda foundation inscription records the Kakatiya ruler Rudradeva's installation of
+  images of Shiva, Vishnu and Surya in 1163. The site is now known as the Thousand Pillar Temple.
+summaries:
+  kids: Rudradeva set up images of Shiva, Vishnu and the sun god at a temple. The inscription there gives
+    the year.
+  teen: The foundation inscription identifies three deities and gives Shiva a name that echoes the king's
+    own. It links a multi-deity temple with Kakatiya royal authority.
+region: Hanamkonda, Telangana
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1163 CE
+      latest: 1163 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Hanamkonda inscription of Rudradeva
+    sources:
+      - src.talbot-2001-precolonial-india-in-practice
+claims:
+  - text: The dedication associates Rudradeva with the installation of Rudreshvara, Vasudeva and Surya.
+    grade: A
+    sources:
+      - src.talbot-2001-precolonial-india-in-practice
+relations:
+  - kind: related-to
+    target: person.rudradeva-kakatiya
+  - kind: related-to
+    target: polity.kakatiya-dynasty
+tags:
+  - founding-inscription
+  - kakatiya
+review:
+  status: draft
+  author: codex-gpt-6

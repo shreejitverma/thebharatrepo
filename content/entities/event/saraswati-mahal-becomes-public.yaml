@@ -1,0 +1,36 @@
+id: event.saraswati-mahal-becomes-public
+type: event
+kind: science
+names:
+  en: The Saraswati Mahal Library becomes a public library
+summary: The Saraswati Mahal Library in Thanjavur became a public library in 1918. The change opened a court collection of manuscripts and books to the public.
+summaries:
+  kids: A library that had belonged to the Thanjavur palace opened to the public. Its collection included books written by hand.
+  teen: Public status gave readers access to a collection accumulated under Thanjavur's rulers. The library preserves manuscripts as well as printed books.
+region: Thanjavur
+datings:
+  - method: documentary
+    range:
+      earliest: "1918"
+      latest: "1918"
+      precision: year
+      circa: false
+    grade: B
+    label: Public-library year in the district record
+    sources:
+      - src.thanjavur-saraswathi-mahal-library
+claims:
+  - text: The district administration identifies 1918 as the year the palace collection became a public library.
+    grade: B
+    sources:
+      - src.thanjavur-saraswathi-mahal-library
+relations:
+  - kind: related-to
+    target: polity.thanjavur-nayak-kingdom
+tags:
+  - textual-transmission
+  - libraries
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

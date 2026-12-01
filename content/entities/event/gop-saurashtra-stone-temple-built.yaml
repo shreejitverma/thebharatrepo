@@ -1,0 +1,63 @@
+id: event.gop-saurashtra-stone-temple-built
+type: event
+kind: dharma
+names:
+  en: Builders raise the stone temple at Gop
+  iast: Gopa kā pāṣāṇa mandira-nirmāṇa
+  native: गोप का पाषाण मन्दिर-निर्माण
+  nativeLang: hi
+summary: Masons built a stone sanctuary at Gop with a stepped pyramidal roof. Scholars date the
+  construction to the sixth or seventh century from comparisons with other early structural
+  temples in Gujarat.
+summaries:
+  kids: At Gop, builders made a stone shrine with a roof that rises in steps.
+  teen: Gop’s surviving sanctuary and unusual roof provide evidence for early stone temple design in
+    Saurashtra. Its age is estimated from architecture.
+region: Gop, Saurashtra, Gujarat
+datings:
+  - method: art-historical
+    range:
+      earliest: "500"
+      latest: "600"
+      precision: century
+      circa: true
+    grade: C
+    label: Sixth-century placement in the Maitraka temple sequence
+    sources:
+      - src.nanavati-1969-maitraka-saindhava-temples
+    note: Nanavati and Dhaky place Gop among the earliest structural temples of their Saurashtra
+      sequence.
+  - method: art-historical
+    range:
+      earliest: "600"
+      latest: "700"
+      precision: century
+      circa: true
+    grade: C
+    label: Himanshu Prabha Ray’s seventh-century attribution
+    sources:
+      - src.ray-2023-early-coastal-temples-gujarat
+    note: Ray places Gop in the seventh century in her survey of early coastal temples in Gujarat.
+claims:
+  - text: The sanctuary survives with a stepped pyramidal superstructure used to distinguish it from
+      other early shrines in the region.
+    grade: B
+    sources:
+      - src.nanavati-1969-maitraka-saindhava-temples
+relations:
+  - kind: related-to
+    target: polity.maitraka-dynasty
+tags:
+  - temple
+  - saurashtra
+  - architecture
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Gop Gupta-Tempel 1999.JPG
+  alt: The stone temple at Gop with its stepped pyramidal roof
+  credit: Arnold Betten
+  license: Public domain
+debate: The temple lacks a securely dated foundation record. Comparison with Maitraka-period
+  buildings has supported both sixth- and seventh-century placements.

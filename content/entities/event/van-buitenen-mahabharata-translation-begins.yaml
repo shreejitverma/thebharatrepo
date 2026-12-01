@@ -1,0 +1,38 @@
+id: event.van-buitenen-mahabharata-translation-begins
+type: event
+kind: science
+names:
+  en: J. A. B. van Buitenen publishes the first volume of his Mahabharata translation
+summary: J. A. B. van Buitenen's first Mahabharata translation volume appeared in 1973. It translates the Adi Parvan using the Bhandarkar Institute's Sanskrit critical edition.
+summaries:
+  kids: Van Buitenen published the opening book of the Mahabharata in English, working from a Sanskrit edition made by comparing handwritten copies.
+  teen: The volume brought the results of manuscript comparison at Pune into English. It also gave readers a concordance between the critical edition and the Bombay edition.
+region: Chicago
+datings:
+  - method: documentary
+    range:
+      earliest: "1973"
+      latest: "1973"
+      precision: year
+      circa: false
+    grade: A
+    label: University of Chicago Press edition
+    sources:
+      - src.van-buitenen-1973-mahabharata-book-of-the-beginning
+claims:
+  - text: The Book of the Beginning is the first volume of the University of Chicago Press translation.
+    grade: A
+    sources:
+      - src.van-buitenen-1973-mahabharata-book-of-the-beginning
+relations:
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: event.bori-releases-completed-mahabharata
+tags:
+  - textual-transmission
+  - mahabharata
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,28 @@
+id: event.colebrooke-publishes-veda-essay
+type: event
+kind: science
+names:
+  en: "Henry Thomas Colebrooke publishes his essay on the Vedas"
+summary: "Henry Thomas Colebrooke's essay on the Vedas appeared in the eighth volume of Asiatick Researches. It described the organization and contents of the Vedas for readers of the Asiatic Society's journal."
+summaries:
+  kids: "Colebrooke published an essay explaining how the Vedas are organized and what kinds of writing they contain."
+  teen: "In 1805 Colebrooke published an account of the Vedic corpus that described the divisions of the Vedas and discussed manuscripts available to scholars."
+region: "Calcutta"
+datings:
+  - method: documentary
+    range: { earliest: "1805", latest: "1805", precision: year, circa: false }
+    grade: A
+    label: "Asiatick Researches, Volume 8"
+    sources: [src.asiatic-society-1805-asiatick-researches-volume-8]
+claims:
+  - text: "The essay treats the four Vedas separately and discusses the evidence available for their contents."
+    grade: A
+    sources: [{ id: src.asiatic-society-1805-asiatick-researches-volume-8, locator: "pp. 377-498" }]
+relations:
+  - { kind: related-to, target: event.asiatic-society }
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.samaveda }
+  - { kind: related-to, target: text.yajurveda }
+  - { kind: related-to, target: text.atharvaveda }
+tags: [textual-transmission, vedic-studies, indology]
+review: { status: draft, author: "codex-gpt-6" }

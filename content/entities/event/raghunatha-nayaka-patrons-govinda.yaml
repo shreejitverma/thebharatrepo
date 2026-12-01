@@ -1,0 +1,46 @@
+id: event.raghunatha-nayaka-patrons-govinda
+type: event
+kind: art
+names:
+  en: Raghunatha Nayaka's court produces the Sangita Sudha
+summary: Raghunatha Nayaka and his minister Govinda Dikshita are associated with the production of the
+  Sanskrit music treatise Sangita Sudha. The court project records music theory under the Nayakas of
+  Thanjavur.
+summaries:
+  kids: A king and his minister supported the making of a book about music. It helped record how scholars
+    thought about melodies.
+  teen: The Sangita Sudha is transmitted under the name of Raghunatha Nayaka and is also attributed to his
+    minister Govinda Dikshita. The authorship problem is part of the evidence for collaboration at the
+    Nayaka court.
+region: Thanjavur, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1610 CE
+      latest: 1634 CE
+      precision: decade
+      circa: true
+    grade: B
+    label: The Thanjavur court of Raghunatha Nayaka
+    sources:
+      - src.vriddhagirisan-1942-nayaks-of-tanjore
+      - id: src.aiyangar-1919-sources-vijayanagar-history
+        locator: Extract 89
+claims:
+  - text: The treatise is associated with both Raghunatha and Govinda Dikshita in accounts of the musical and
+      literary activity of early seventeenth-century Thanjavur.
+    grade: B
+    sources:
+      - src.vriddhagirisan-1942-nayaks-of-tanjore
+      - id: src.aiyangar-1919-sources-vijayanagar-history
+        locator: Extract 89
+relations:
+  - kind: related-to
+    target: polity.thanjavur-nayak-kingdom
+tags:
+  - music-theory
+  - nayaka
+  - court-learning
+review:
+  status: draft
+  author: codex-gpt-6

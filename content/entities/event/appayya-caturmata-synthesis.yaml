@@ -1,0 +1,42 @@
+id: event.appayya-caturmata-synthesis
+type: event
+kind: dharma
+names:
+  en: "Appayya Dikshita compares four Vedanta interpretations"
+summary: >-
+  Appayya Dikshita summarizes four Vedanta schools in the Caturmatasarasangraha. By placing Shrikantha's Shaiva Vedanta alongside Dvaita, Vishishtadvaita and Advaita, he makes a case for its place in the field.
+summaries:
+  kids: >-
+    Appayya wrote a book explaining how four groups understood Vedanta. His book helped readers see where their ideas differed.
+  teen: >-
+    The Caturmatasarasangraha presents four accounts of Vedanta in a single work. Lawrence McCrea reads the inclusion of Shaiva Vedanta as part of Appayya's effort to establish Shrikantha's standing among major interpreters.
+region: "Southern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "1540", latest: "1600", precision: century, circa: true }
+    grade: C
+    label: "Mahalinga Sastri's earlier chronology discussed by Bronner"
+    sources: [src.mccrea-2016-appayyadiksitas-invention, src.bronner-2016-renaissance-man]
+    note: >-
+      Bronner discusses an earlier chronology grounded in Appayya's patrons and inscriptions. This gives a broad composition horizon.
+  - method: textual-internal
+    range: { earliest: "1570", latest: "1630", precision: century, circa: true }
+    grade: C
+    label: "Later chronology based on Shivananda's biography"
+    sources: [src.bronner-2016-renaissance-man]
+    note: >-
+      Older reconstructions use a horoscope in Shivananda's biography and allow a later window for Appayya's writings.
+claims:
+  - text: >-
+      The Caturmatasarasangraha summarizes the doctrines of Dvaita, Vishishtadvaita, Shaiva Vedanta and Advaita in verse.
+    grade: B
+    sources: [src.mccrea-2016-appayyadiksitas-invention]
+relations:
+  - { kind: related-to, target: text.brahma-sutras }
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: person.madhvacharya }
+  - { kind: related-to, target: person.ramanuja }
+debate: >-
+  Chronologies that draw on Appayya's patrons place his career earlier than estimates based on his biographer Shivananda's horoscope. The date of the work within that career remains uncertain.
+tags: [vedanta,comparative-philosophy,shaiva]
+review: { status: draft, author: codex-gpt-6 }

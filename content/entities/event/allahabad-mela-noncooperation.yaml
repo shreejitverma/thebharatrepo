@@ -1,0 +1,38 @@
+id: event.allahabad-mela-noncooperation
+type: event
+kind: event
+names:
+  en: Volunteers and nationalist leaders challenge bathing restrictions at Prayag
+  iast: prayāg mele meṃ snān par rok kā virodh
+  native: प्रयाग मेले में स्नान पर रोक का विरोध
+  nativeLang: hi
+summary: >-
+  At the January 1924 Prayag fair, volunteers prepared a bathing place near the Sangam, where a strong current had prompted restrictions.
+  Jawaharlal Nehru and Madan Mohan Malaviya were among those who defied the district authorities' order on access.
+summaries:
+  kids: >-
+    Volunteers at the Prayag fair prepared a place where people could bathe.
+    When officials kept it closed, some people, including Jawaharlal Nehru, challenged the order.
+  teen: >-
+    In January 1924, a dispute over bathing near the Sangam drew volunteers, municipal leaders and colonial officials into conflict.
+    Nehru acknowledged the risk from the current and argued that a bathing place prepared by volunteers could be used with precautions.
+region: Prayagraj, Uttar Pradesh
+datings:
+  - method: documentary
+    range: { earliest: "1924", latest: "1924", precision: day, circa: false }
+    grade: A
+    label: "14 January 1924"
+    sources: [{ id: src.nehru-1972-selected-works, locator: "First Series, vol. 2, pp. 39-40" }]
+    note: "Nehru's statement to the Allahabad Municipal Board on 15 January places the incident the preceding day."
+claims:
+  - text: "Nehru told the municipal board that volunteers prepared a bathing place after the government made a grant, and that district authorities continued to deny access to the Sangam."
+    grade: A
+    sources: [{ id: src.nehru-1972-selected-works, locator: "First Series, vol. 2, pp. 39-40" }]
+  - text: "Nehru referred to the prospect of arrest in his 25 January letter to A. T. Gidwani. The editors identify Malaviya among those who defied the order and state that the authorities took no action against them."
+    grade: A
+    sources: [{ id: src.nehru-1972-selected-works, locator: "First Series, vol. 2, pp. 136-137, n. 3" }]
+relations:
+  - { kind: related-to, target: person.jawaharlal-nehru }
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: [pilgrimage, prayag, colonial-india, bathing]
+review: { status: draft, author: codex-gpt-6 }

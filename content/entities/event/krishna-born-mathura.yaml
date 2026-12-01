@@ -1,0 +1,53 @@
+id: event.krishna-born-mathura
+type: event
+kind: dharma
+names:
+  en: "Krishna is born in Mathura"
+  iast: "Mathurāyāṃ Kṛṣṇajanma"
+  native: "मथुरायां कृष्णजन्म"
+summary: >-
+  In the Harivamsha, Krishna is born to Devaki and Vasudeva under Kamsa's rule. A child exchange
+  transfers him to the cowherd household of Nanda and Yashoda.
+summaries:
+  kids: >-
+    The Harivamsha tells how the baby Krishna is taken to safety. He grows up in the household of
+    the cowherds Nanda and Yashoda.
+  teen: >-
+    The Harivamsha gives an early extended version of the birth. The exchange of infants connects
+    Krishna's birth in Mathura with his upbringing among the cowherds.
+region: "Mathura in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Dvapara Yuga in Krishna's Puranic chronology"
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24 and 5.38" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 47-48" }
+    note: >-
+      This episode is placed in Krishna's life before his departure, which the Vishnu Purana
+      associates with the start of Kali. The range gives the full traditional Dvapara window; the
+      narrative places Krishna near its close.
+claims:
+  - text: >-
+      The Harivamsha gives an early extended birth narrative with Devaki and Yashoda giving birth
+      at the same time and the infants being exchanged.
+    grade: A
+    sources:
+      - { id: src.brodbeck-2019-krishnas-lineage, locator: "Chapters 47-48" }
+  - text: >-
+      The Chandogya Upanishad names a Krishna son of Devaki. Scholars debate that identification,
+      and the passage gives no birth narrative.
+    grade: C
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 3.17.6" }
+      - src.malinar-2007-bhagavadgita-doctrines-contexts
+relations:
+  - { kind: related-to, target: text.harivamsha }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: polity.surasena }
+  - { kind: related-to, target: text.chandogya-upanishad }
+tags: ["krishna", "harivamsha", "dvapara-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

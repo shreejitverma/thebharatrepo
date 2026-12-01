@@ -1,0 +1,36 @@
+id: event.abhinavagupta-receives-shambhunatha-kaula
+type: event
+kind: dharma
+names:
+  en: "Abhinavagupta receives Kaula instruction from Shambhunatha"
+summary: >-
+  Abhinavagupta identifies Shambhunatha as a key teacher in the Tantraloka. The Kashmiri author credits this training with shaping his account of Trika and its Kaula ritual transmission.
+summaries:
+  kids: >-
+    Abhinavagupta studied with a teacher named Shambhunatha. He later thanked his teacher in a book about the worship of Shiva.
+  teen: >-
+    In the Tantraloka, Abhinavagupta names teachers who passed on different strands of Shaiva learning. He singles out Shambhunatha in connection with his training in the Kaula teachings of Trika.
+region: "Kashmir"
+datings:
+  - method: textual-internal
+    range: { earliest: "960", latest: "1010", precision: century, circa: true }
+    grade: C
+    label: "Reconstructed sequence of study and authorship"
+    sources: [src.dupuche-2003-kula-ritual, src.sanderson-2009-saiva-age]
+    note: >-
+      Abhinavagupta describes the instruction retrospectively. Its broad date is inferred from the sequence of his training and writings.
+claims:
+  - text: >-
+      The Tantraloka invokes Shambhunatha in its opening and in its closing account of the author's teachers.
+    grade: A
+    sources: [src.dupuche-2003-kula-ritual]
+  - text: >-
+      Abhinavagupta associates Shambhunatha's teaching with the Kaula transmission of Trika.
+    grade: B
+    sources: [src.dupuche-2003-kula-ritual, src.sanderson-2009-saiva-age]
+relations:
+  - { kind: related-to, target: person.abhinavagupta }
+  - { kind: related-to, target: text.tantraloka }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+tags: [kashmir-shaivism,trika,kaula]
+review: { status: draft, author: codex-gpt-6 }

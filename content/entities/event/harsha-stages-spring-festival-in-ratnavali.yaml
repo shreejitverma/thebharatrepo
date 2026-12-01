@@ -1,0 +1,27 @@
+id: event.harsha-stages-spring-festival-in-ratnavali
+type: event
+kind: art
+names:
+  en: "The Ratnavali dramatises a spring festival"
+summary: "The Sanskrit play Ratnavali, traditionally attributed to Harsha, opens amid a spring festival at Udayana’s court. The staging calls for song, dancing and worship of Kama, offering a literary witness to courtly spring festivities."
+summaries:
+  kids: "In the play Ratnavali, people celebrate spring with songs and dancing. The characters also honour Kama, the god of love."
+  teen: "Act I of the Ratnavali uses a spring festival to bring the royal court and townspeople into the action. The play is usually placed in the seventh century and traditionally attributed to Harsha."
+region: "Northern India"
+datings:
+  - method: textual-internal
+    range: { earliest: "600", latest: "700", precision: century, circa: true }
+    grade: C
+    label: "Approximate chronology of the Ratnavali’s composition"
+    sources: ["src.keith-1924-sanskrit-drama"]
+    note: "The seventh-century placement follows the usual attribution to Harsha and allows for uncertainty over authorship."
+claims:
+  - text: "Act I depicts a spring celebration at the court of Udayana with public performance and worship of Kama."
+    grade: A
+    sources: [{ id: "src.wilson-1871-theatre-of-the-hindus", locator: "Ratnavali, Act I" }]
+  - text: "Keith discusses the traditional attribution to Harsha alongside later doubts over the authorship of the play."
+    grade: B
+    sources: ["src.keith-1924-sanskrit-drama"]
+relations:
+  - { kind: related-to, target: person.harshavardhana }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,36 @@
+id: event.deoghar-baidyanath-temple-rebuilt
+type: event
+kind: dharma
+names:
+  en: Puran Mal renews the Baidyanath temple at Deoghar
+summary: A Sanskrit inscription cited in the Monghyr district gazetteer links Puran Mal of Gidhaur to major
+  building work at Deoghar's Baidyanath temple near the end of the sixteenth century.
+summaries:
+  kids: A stone record connects a ruler called Puran Mal with the rebuilding of the Shiva temple at Deoghar.
+  teen: The Monghyr gazetteer dates the building associated with Puran Mal to 1596. It cites a Sanskrit
+    inscription in the shrine that calls him a king.
+region: Deoghar, Jharkhand
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1590"
+      latest: "1600"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.omalley-1909-monghyr-gazetteer
+    label: Inscription as reported by the district gazetteer
+claims:
+  - text: The Monghyr gazetteer credits Puran Mal of Gidhaur with the building dated there to 1596 and notes
+      that a Sanskrit inscription calls him nripati.
+    grade: C
+    sources:
+      - src.omalley-1909-monghyr-gazetteer
+tags:
+  - deoghar
+  - baidyanath
+  - shaivism
+review:
+  status: draft
+  author: codex-gpt-6

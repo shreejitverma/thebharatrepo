@@ -1,0 +1,34 @@
+id: event.kashi-nagari-pracharini-sabha-founded
+type: event
+kind: science
+names:
+  en: The Nagari Pracharini Sabha is founded in Banaras
+summary: The Nagari Pracharini Sabha was founded in Banaras in 1893 to promote Hindi and the Nagari script. Its manuscript searches and publications helped bring older Hindi literature into print.
+summaries:
+  kids: People in Banaras started a society to promote Hindi and the script used to write it. The society also looked for older handwritten books.
+  teen: The society combined a campaign for the Nagari script with manuscript searches and publication. Its choices helped shape the works later readers encountered as Hindi literary history.
+region: Banaras (Varanasi)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1893"
+      latest: "1893"
+      precision: year
+      circa: false
+    grade: B
+    label: Founding chronology in Orsini's history
+    sources:
+      - src.orsini-2002-hindi-public-sphere
+claims:
+  - text: The Sabha promoted Hindi and Nagari and organized searches for manuscripts whose contents could be catalogued or edited.
+    grade: B
+    sources:
+      - src.orsini-2002-hindi-public-sphere
+relations: []
+tags:
+  - textual-transmission
+  - hindi
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,50 @@
+id: event.mathura-keshava-deva-demolished
+type: event
+kind: dharma
+names:
+  en: Aurangzeb's administration demolishes Keshava Deva at Mathura
+summary: The Mughal court chronicle reports that Keshava Deva, a Krishna temple in Mathura, was
+  demolished in 1670. Its destruction followed unrest in the region, and a mosque was built at the
+  site.
+summaries:
+  kids: Officials pulled down a Krishna temple in Mathura on the emperor's orders. A mosque was built
+    there afterward.
+  teen: The Persian court chronicle celebrates the demolition. Richard Eaton also situates the event
+    in the aftermath of a rebellion in the Mathura district.
+region: Mathura, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1670"
+      latest: "1670"
+      precision: year
+      circa: false
+    grade: A
+    label: Imperial court account of the demolition
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.asher-1992-architecture-of-mughal-india
+claims:
+  - text: The Maasir-i-Alamgiri records the demolition and links the temple's construction to the
+      Bundela ruler Bir Singh Deo.
+    grade: A
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.asher-1992-architecture-of-mughal-india
+  - text: Eaton places the demolition shortly after the defeat of Gokula's uprising and treats that
+      sequence as relevant to the choice of target.
+    grade: C
+    sources:
+      - src.eaton-2000-temple-desecration
+relations:
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.aurangzeb-demolishes-vishvanath
+tags:
+  - mathura
+  - braj
+  - temples
+review:
+  status: draft
+  author: codex-gpt-6

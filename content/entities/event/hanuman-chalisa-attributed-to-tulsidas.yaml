@@ -1,0 +1,46 @@
+id: "event.hanuman-chalisa-attributed-to-tulsidas"
+type: "event"
+kind: "dharma"
+names:
+  en: "Devotional tradition credits Tulsidas with the Hanuman Chalisa"
+  native: "हनुमान चालीसा की तुलसीदास से परंपरागत संबद्धता"
+  iast: "Hanumān Cālīsā kī Tulsīdās se paramparāgata sambandhatā"
+  nativeLang: "hi"
+summary: "The widely recited Hanuman Chalisa names Tulsidas in its closing verse. Devotional tradition credits him with the hymn, and its early circulation and authorship remain uncertain."
+summaries:
+  kids: "Many people recite the Hanuman Chalisa. The hymn names Tulsidas near the end, and tradition remembers him as its poet."
+  teen: "The Chalisa’s closing signature transmits an attribution to Tulsidas. It is evidence for how the hymn presents itself, while the date of its earliest circulation remains unclear."
+region: "North India"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1500 CE"
+      latest: "1650 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Traditional attribution in Tulsidas’s era"
+    sources:
+      - "src.lutgendorf-2007-hanumans-tale"
+    note: "The dating reflects the traditional association with Tulsidas’s lifetime. The early circulation of the hymn is undated."
+claims:
+  - text: "The hymn’s closing doha bears the name Tulsidas."
+    grade: "A"
+    sources:
+      - id: "src.lutgendorf-2007-hanumans-tale"
+        locator: "Appendix, Two Poems in Praise of Hanuman"
+  - text: "Lutgendorf treats it as a poem attributed to Tulsidas and documents its wide recitation in modern Hanuman worship."
+    grade: "B"
+    sources:
+      - "src.lutgendorf-2007-hanumans-tale"
+relations:
+  - kind: "related-to"
+    target: "person.tulsidas"
+tags:
+  - "bhakti"
+  - "hanuman"
+  - "hymn"
+  - "rama-bhakti"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

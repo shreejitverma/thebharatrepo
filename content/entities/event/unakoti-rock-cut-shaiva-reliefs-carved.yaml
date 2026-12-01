@@ -1,0 +1,39 @@
+id: "event.unakoti-rock-cut-shaiva-reliefs-carved"
+type: "event"
+kind: "dharma"
+names:
+  en: "Artisans carve monumental Shiva reliefs at Unakoti"
+summary: "Artisans carved large images of Shiva and other deities into the rock at Unakoti. The Archaeological Survey of India's assessment places the principal reliefs in the eighth or ninth century by comparing sculptural styles."
+summaries:
+  kids: "Carvers at Unakoti made enormous faces and figures on the sides of a rocky hill. You can still see them above the pools and streams."
+  teen: "The carvers used cliff faces above the stream and pools as the surfaces for monumental images. The main rock reliefs are dated by style, while some freestanding sculptures are assigned to later centuries."
+region: "Unakoti, Tripura"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "700 CE"
+      latest: "900 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Stylistic dating of the principal reliefs"
+    sources: ["src.india-2022-unakoti-tentative-list"]
+    note: "The survey dates the large rock reliefs by style and discusses later portable sculptures separately."
+claims:
+  - text: "The site preserves monumental rock reliefs of Shiva and other figures, including Ganesha, along the hillside watercourse."
+    grade: "B"
+    sources: ["src.india-2022-unakoti-tentative-list"]
+relations: []
+tags: ["shaivism","rock-cut","sculpture"]
+location:
+  name: "Unakoti"
+  lat: 24.3167
+  lon: 92.0669
+image:
+  commons: "File:Rock-cut sculptures of Unakoti.jpg"
+  alt: "Monumental rock-cut figures on the hillside at Unakoti"
+  credit: "Parambrata Chakraborty"
+  license: "CC BY-SA 4.0"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

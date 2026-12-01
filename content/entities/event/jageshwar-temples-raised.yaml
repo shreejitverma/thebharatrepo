@@ -1,0 +1,30 @@
+id: "event.jageshwar-temples-raised"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise early stone shrines at Jageshwar"
+summary: "Builders raised stone shrines in the Jageshwar valley during the early medieval period. The surviving monuments show successive building campaigns and mark the growth of a centre of Shaiva worship in Kumaon."
+summaries:
+  kids: "People built small stone temples in the Jageshwar valley. The buildings grew into groups of shrines over many years."
+  teen: "Jageshwar's early shrines can be studied through their plans, stonework and images. The valley's temple groups include buildings from several periods."
+region: "Almora, Uttarakhand"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "700 CE"
+      latest: "1000 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Early temple-building phases in the Jageshwar valley"
+    sources: ["src.chanchani-2019-mountain-temples"]
+    note: "Stylistic comparison places early stone construction within this interval. Individual buildings in the valley have different chronologies."
+claims:
+  - text: "Field study identifies several clusters of stone temples and places them within the development of Shaiva sacred landscapes in the central Himalayas."
+    grade: "B"
+    sources: ["src.chanchani-2019-mountain-temples"]
+relations: []
+tags: ["shaivism","kumaon","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

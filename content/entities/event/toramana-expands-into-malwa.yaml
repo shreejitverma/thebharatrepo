@@ -1,0 +1,72 @@
+id: event.toramana-expands-into-malwa
+type: event
+kind: event
+names:
+  en: Toramana establishes authority at Eran
+  iast: Toramāṇa kā Eraṇa para ādhikāra
+  native: तोरमाण का एरण पर अधिकार
+  nativeLang: hi
+summary: A dedication at Eran dates itself to the first year of Toramana’s reign and calls him a
+  king of kings. It places a local Vaishnava patron within the expanding authority of a Huna
+  ruler. Historians differ on when Toramana established authority there.
+summaries:
+  kids: A dedication carved on a stone boar names Toramana as ruler. It shows that his power had
+    reached Eran.
+  teen: The Eran record names Toramana in a local dedication, giving evidence for his authority in
+    eastern Malwa. A separate record at Risthal helps bound the chronology.
+region: Eran, Madhya Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "490"
+      latest: "505"
+      precision: decade
+      circa: true
+    grade: C
+    label: J. F. Fleet and Pankaj Tandon’s late fifth-century reconstruction
+    sources:
+      - src.tandon-2020-coins-history-toramana
+    note: Tandon follows Fleet in placing the establishment of Toramana’s rule at Eran around 495
+      or shortly afterward. They interpret the inscription’s year 1 as the start of his rule there.
+  - method: epigraphic
+    range:
+      earliest: "510"
+      latest: "516"
+      precision: decade
+      circa: true
+    grade: C
+    label: Radhakumud Mookerji’s reconstruction from the Eran battle record
+    sources:
+      - id: src.mookerji-1959-gupta-empire
+        locator: p. 120
+      - id: src.balogh-2019-inscriptions-aulikaras
+        locator: A9, Risthal Inscription of Prakashadharman
+    note: Mookerji associates Huna ascendancy at Eran with the battle dated to 510 CE. By 515 to 516
+      CE, the Risthal inscription records Prakashadharman’s claim of victory over Toramana.
+claims:
+  - text: The Eran inscription names Toramana and credits Dhanyavishnu with providing a stone temple
+      for Narayana in his boar form.
+    grade: A
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Eran Stone Boar Inscription of Toramana
+  - text: Toramana’s name and regnal year establish the local recognition of his authority. The record
+      leaves the circumstances of the takeover open.
+    grade: C
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: Eran Stone Boar Inscription of Toramana
+relations:
+  - kind: related-to
+    target: artifact.eran-varaha-and-inscriptions
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: tradition.malwa-culture
+tags:
+  - huna
+  - malwa
+  - eran
+review:
+  status: draft
+  author: codex-gpt-6

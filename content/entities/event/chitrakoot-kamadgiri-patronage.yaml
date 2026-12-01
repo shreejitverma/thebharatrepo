@@ -1,0 +1,43 @@
+id: event.chitrakoot-kamadgiri-patronage
+type: event
+kind: dharma
+names:
+  en: Bundela patronage lays out the Kamadgiri pilgrimage path
+summary: A local historical account credits Chandra Kunwar, a queen of the Bundela ruler Chhatrasal, with
+  laying the Kamadgiri circuit in the early eighteenth century. The circuit links shrines around the sacred
+  hill.
+summaries:
+  kids: A queen is remembered for building a path around Kamadgiri Hill. Pilgrims use the path to visit
+    shrines around the hill.
+  teen: The Chitrakoot town survey reports a date of 1725 for the paving of the ritual circuit and attributes
+    the work to Chandra Kunwar.
+region: Chitrakoot, Uttar Pradesh and Madhya Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1720"
+      latest: "1730"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.census-chitrakut-dham-survey
+    label: Date reported in the town survey
+claims:
+  - text: The town survey attributes the laying of the Kamadgiri path to the Bundela queen Chandra Kunwar in
+      1725.
+    grade: C
+    sources:
+      - src.census-chitrakut-dham-survey
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: person.rama
+tags:
+  - chitrakoot
+  - bundela
+  - pilgrimage
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,43 @@
+id: "event.dayaram-composes-garbis"
+type: "event"
+kind: "art"
+names:
+  en: "Dayaram composes Gujarati garbis about Krishna"
+  native: "દયારામ કૃષ્ણભક્તિની ગરબીઓ રચે છે"
+  iast: "Dayārāma Kṛṣṇabhaktinī garabīo race che"
+  nativeLang: "gu"
+summary: "Dayaram composed Gujarati garbis that express devotion to Krishna in a form associated with communal singing and dance. His lyrics draw on the devotional world of the Pushti Marg."
+summaries:
+  kids: "Dayaram wrote songs about Krishna that people could sing while dancing. Some give a voice to Krishna’s friends and devotees."
+  teen: "Dayaram brought the world of Krishna and the cowherd women into Gujarati garbis. The sung form links poetic dialogue and the Pushti Marg’s devotional practice."
+region: "Gujarat"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1790 CE"
+      latest: "1852 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Composition during Dayaram’s literary career"
+    sources:
+      - "src.dwyer-2001-poetics-of-devotion"
+    note: "The estimate covers Dayaram’s adult career. Individual garbis circulated with varying levels of chronological evidence."
+claims:
+  - text: "Dayaram’s devotional lyrics use voices associated with Krishna and the cowherd women of Braj."
+    grade: "B"
+    sources:
+      - "src.dwyer-2001-poetics-of-devotion"
+  - text: "Dwyer situates the lyrics in Gujarati performance and in the literary and religious traditions of Krishna devotion associated with the Pushti Marg."
+    grade: "B"
+    sources:
+      - "src.dwyer-2001-poetics-of-devotion"
+relations: []
+tags:
+  - "bhakti"
+  - "gujarati"
+  - "garbi"
+  - "pushti-marg"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

@@ -1,0 +1,34 @@
+id: event.ignca-launches-kalakosha-series
+type: event
+kind: science
+names:
+  en: The IGNCA publishes the first Kalatattvakosha volume
+summary: The Indira Gandhi National Centre for the Arts began publishing the Kalatattvakosha in 1988 under its Kalakosha program. The opening volume examines concepts shared across Indian arts and intellectual traditions.
+summaries:
+  kids: A group of scholars made a reference book about words and ideas used in Indian arts.
+  teen: The opening book of the Kalatattvakosha traces terms such as prana and shilpa across texts and contexts. It forms part of a wider research and publication program at the IGNCA.
+region: New Delhi
+datings:
+  - method: documentary
+    range:
+      earliest: "1988"
+      latest: "1988"
+      precision: year
+      circa: false
+    grade: A
+    label: Opening volume imprint
+    sources:
+      - src.baumer-1988-kalatattvakosa
+claims:
+  - text: The 1988 volume was co-published by the IGNCA and Motilal Banarsidass, with Kapila Vatsyayan and Bettina Bäumer in editorial roles.
+    grade: A
+    sources:
+      - src.baumer-1988-kalatattvakosa
+relations: []
+tags:
+  - textual-transmission
+  - aesthetics
+  - reference-works
+review:
+  status: draft
+  author: codex-gpt-6

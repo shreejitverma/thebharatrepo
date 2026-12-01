@@ -1,0 +1,53 @@
+id: event.bhagyachandra-stages-ras-lila
+type: event
+kind: art
+names:
+  en: Bhagyachandra sponsors a Ras Lila at Langthabal
+summary: Manipur's court chronicle records a five-day Ras offering at Langthabal in 1779. The performance
+  is associated with the Maharas, which enacts Krishna's dance with the cowherd women.
+summaries:
+  kids: At the king's court, dancers performed a story about Krishna over five days. They offered the dance
+    to Govindaji, an image of Krishna.
+  teen: The court chronicle records the five-day performance and a ritual bathing of Govindaji. Later
+    performance tradition identifies the king's daughter Bimbavati with the role of Radha.
+region: Langthabal, Manipur
+datings:
+  - method: documentary
+    range:
+      earliest: 1779 CE
+      latest: 1779 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Langthabal entry in the Manipur court chronicle
+    sources:
+      - id: src.sebastian-2021-refashioning-kingship
+        locator: Section 4.1
+claims:
+  - text: The court chronicle records the ritual bathing of Govindaji in the performance enclosure and a Ras
+      dedication lasting five days.
+    grade: A
+    sources:
+      - src.sebastian-2021-refashioning-kingship
+  - text: Manipuri performance tradition remembers Bimbavati, Bhagyachandra's daughter, as Radha in the
+      Maharas.
+    grade: D
+    sources:
+      - src.sebastian-2021-refashioning-kingship
+relations:
+  - kind: related-to
+    target: polity.manipur-kingdom
+  - kind: related-to
+    target: text.cheitharol-kumbaba
+  - kind: related-to
+    target: tradition.manipuri-dance
+  - kind: related-to
+    target: text.bhagavata-purana
+  - kind: related-to
+    target: event.manipur-govindaji-image-made
+tags:
+  - krishna
+  - court-performance
+review:
+  status: draft
+  author: codex-gpt-6

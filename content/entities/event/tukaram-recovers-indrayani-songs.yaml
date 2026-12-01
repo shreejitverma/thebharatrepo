@@ -1,0 +1,48 @@
+id: "event.tukaram-recovers-indrayani-songs"
+type: "event"
+kind: "dharma"
+names:
+  en: "Tukaram’s songs return from the Indrayani in Varkari memory"
+  native: "इंद्रायणीतून तुकारामांच्या अभंगांची पुनर्प्राप्ती"
+  iast: "Indrāyaṇītūn Tukārāmāñcyā abhaṅgāñcī punarprāptī"
+  nativeLang: "mr"
+summary: "In Varkari hagiography, Tukaram’s books of verse resurface after he sinks them in the Indrayani River. The account presents the rescue of his poems as a vindication of his authority to teach through song."
+summaries:
+  kids: "A story about Tukaram says he put his books of songs into a river. When they came back, his followers saw their return as a sign that his songs mattered."
+  teen: "Mahipati relates how Tukaram’s manuscripts returned after thirteen days in the Indrayani. Richard Eaton reads the story in the context of disputes over who could speak and teach with religious authority."
+region: "Dehu, Maharashtra"
+datings:
+  - method: "traditional-sampradaya"
+    range:
+      earliest: "1600 CE"
+      latest: "1700 CE"
+      precision: "century"
+      circa: true
+    grade: "D"
+    label: "Varkari account set in Tukaram’s lifetime"
+    sources:
+      - "src.eaton-2005-social-history-deccan"
+    note: "The river episode is transmitted as part of Tukaram’s seventeenth-century life story."
+claims:
+  - text: "In the received story, opposition to Tukaram’s verse leads him to submerge his manuscripts, which then return to the surface."
+    grade: "D"
+    sources:
+      - "src.eaton-2005-social-history-deccan"
+  - text: "Richard Eaton discusses the story as preserved in verses attributed to Tukaram and elaborated by the eighteenth-century biographer Mahipati."
+    grade: "B"
+    sources:
+      - id: "src.eaton-2005-social-history-deccan"
+        locator: "pp. 135-136"
+relations:
+  - kind: "related-to"
+    target: "person.tukaram"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "dehu"
+  - "indrayani"
+  - "hagiography"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

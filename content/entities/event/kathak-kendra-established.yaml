@@ -1,0 +1,27 @@
+id: event.kathak-kendra-established
+type: event
+kind: art
+names:
+  en: "Kathak Kendra is established in Delhi"
+summary: "Kathak Kendra was established in Delhi in 1964. Its faculty developed courses that taught Kathak within a formal school programme."
+summaries:
+  kids: "In 1964 a dance school in Delhi began teaching Kathak, a form that uses rhythm, gesture and storytelling."
+  teen: "Reba Chatterjee designed a five-year diploma syllabus and taught a foundation course in the Lucknow gharana, or performance lineage."
+region: "New Delhi"
+datings:
+  - method: documentary
+    range: { earliest: "1964", latest: "1964", precision: year, circa: false }
+    grade: B
+    label: "Margaret Walker’s history of modern Kathak"
+    sources: ["src.walker-2014-kathak-historical-perspective"]
+claims:
+  - text: "Margaret Walker dates the establishment of the Delhi Kathak Kendra to 1964."
+    grade: B
+    sources: ["src.walker-2014-kathak-historical-perspective"]
+  - text: "Reba Chatterjee designed the five-year diploma syllabus and taught the foundation course in the Lucknow gharana."
+    grade: B
+    sources: ["src.walker-2014-kathak-historical-perspective"]
+relations:
+  - { kind: related-to, target: tradition.kathak }
+  - { kind: related-to, target: event.sangeet-natak-akademi-founded }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,31 @@
+id: event.uday-shankar-opens-almora-centre
+type: event
+kind: art
+names:
+  en: "Uday Shankar establishes a cultural centre at Almora"
+summary: "Uday Shankar established the India Cultural Centre at Almora, which scholars date to 1938 or 1939. The school taught dance and music from several regional traditions and encouraged students to develop new work."
+summaries:
+  kids: "Uday Shankar opened a school in the hills near Almora. Students learned different kinds of dance and music and used them to make new work."
+  teen: "Scholars give two founding years for Shankar’s Almora centre. Its teachers brought several Indian performance traditions into a school where students also developed new group work."
+region: "Simtola, Almora, present-day Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1939", latest: "1939", precision: year, circa: false }
+    grade: C
+    label: "Nilanjana Bhattacharjya’s chronology"
+    sources: ["src.bhattacharjya-2011-uday-shankar-modern-dance"]
+  - method: documentary
+    range: { earliest: "1938", latest: "1938", precision: year, circa: false }
+    grade: C
+    label: "Prarthana Purkayastha’s chronology"
+    sources: ["src.purkayastha-2015-women-in-revolutionary-theatre"]
+claims:
+  - text: "Shankar promoted creative experimentation alongside training in established approaches to Indian performance."
+    grade: B
+    sources: ["src.bhattacharjya-2011-uday-shankar-modern-dance"]
+relations:
+  - { kind: related-to, target: tradition.kathakali }
+  - { kind: related-to, target: tradition.bharatanatyam }
+  - { kind: related-to, target: tradition.manipuri-dance }
+debate: "Bhattacharjya gives 1939 for the centre’s establishment. Purkayastha places the setting up of the centre at Simtola in 1938."
+review: { status: draft, author: "codex-gpt-6" }

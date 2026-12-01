@@ -1,0 +1,48 @@
+id: "event.gopal-ata-establishes-kala-samhati"
+type: "event"
+kind: "dharma"
+names:
+  en: "Gopal Ata’s followers consolidate the Kala Samhati lineage"
+  native: "কাল সংহতিৰ গঠন"
+  iast: "Kāla Saṃhatir gaṭhana"
+  nativeLang: "as"
+summary: "Gopal Ata and his followers developed the sattra network that became the Kala Samhati branch of Ekasarana. Its formation belongs to the decades around the succession to Madhavdev."
+summaries:
+  kids: "After Madhavdev, followers of Gopal Ata formed a group of religious communities in Assam. People know their branch as the Kala Samhati."
+  teen: "The Kala Samhati developed through a network of sattras connected to Gopal Ata and his successors. Its accounts of authority preserve one response to the succession after Madhavdev."
+region: "Assam"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1590 CE"
+      latest: "1630 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Institutional formation around Madhavdev’s succession"
+    sources:
+      - "src.sarma-1966-neo-vaisnavite-movement"
+    note: "Sarma places Gopal Ata and the first generation of followers across the turn of the seventeenth century."
+claims:
+  - text: "Sarma traces the branch to Gopal Ata of Bhawanipura and records his establishment of a permanent sattra at Kalajhar."
+    grade: "B"
+    sources:
+      - id: "src.sarma-1966-neo-vaisnavite-movement"
+        locator: "pp. 84-85"
+  - text: "The branch’s followers maintain that Madhavdev nominated Gopal Ata to head the order after him."
+    grade: "D"
+    sources:
+      - "src.sarma-1966-neo-vaisnavite-movement"
+relations:
+  - kind: "related-to"
+    target: "tradition.ekasarana-dharma"
+  - kind: "related-to"
+    target: "event.madhavdev-accepts-ekasarana"
+tags:
+  - "bhakti"
+  - "assam"
+  - "sattra"
+  - "lineage"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

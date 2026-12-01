@@ -1,0 +1,32 @@
+id: event.chaitanya-settles-puri
+type: event
+kind: dharma
+names:
+  en: "Chaitanya makes Puri his home after his travels"
+summary: >-
+  Chaitanya made Puri his base in the years after his renunciation and pilgrimages. Early Gaudiya biographies connect his time there with Jagannath worship and visits by devotees from Bengal.
+summaries:
+  kids: >-
+    After traveling, Chaitanya made his home in Puri, where people worship Jagannath. Friends and followers came from Bengal to see him.
+  teen: >-
+    Chaitanya's biographers distinguish his initial arrival at Puri from the extended residence that followed his travels. The stories of his Puri years connect Gaudiya devotion with Jagannath's festival calendar.
+region: "Puri, Odisha"
+datings:
+  - method: textual-internal
+    range: { earliest: "1515", latest: "1518", precision: year, circa: true }
+    grade: C
+    label: "Sequence of pilgrimage and settlement"
+    sources: [src.dimock-1999-caitanya-caritamrta, src.entwistle-1987-braj, src.stewart-2010-final-word-caitanya-caritamrta]
+    note: >-
+      The range places the start of his settled residence after the journeys narrated in the middle section of the Caitanya Caritamrita.
+claims:
+  - text: >-
+      The Caitanya Caritamrita places Chaitanya in Puri for much of his later life and narrates his participation in Jagannath's chariot festival.
+    grade: B
+    sources: [{ id: src.dimock-1999-caitanya-caritamrta, locator: "Madhya 13 and Antya 1" }]
+relations:
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: [gaudiya-vaishnava,jagannath,pilgrimage]
+review: { status: draft, author: codex-gpt-6 }

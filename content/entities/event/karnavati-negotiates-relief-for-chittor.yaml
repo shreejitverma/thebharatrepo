@@ -1,0 +1,51 @@
+id: event.karnavati-negotiates-relief-for-chittor
+type: event
+kind: event
+names:
+  en: Karnavati negotiates relief from Bahadur Shah's first siege of Chittor
+summary: Accounts of Mewar place Karnavati in the negotiations that ended Bahadur Shah of Gujarat's
+  first siege of Chittor. The settlement left the fort in Mewar's hands until Bahadur Shah's later
+  campaign.
+summaries:
+  kids: Karnavati helped arrange an agreement that made an army leave Chittor. The sultan returned and
+    took the fort in a later campaign.
+  teen: The first siege ended in a negotiated withdrawal, distinct from the capture of 1535. The
+    sources give uneven detail on the settlement and the queen mother's role.
+region: Chittor, Rajasthan
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1532"
+      latest: "1533"
+      precision: year
+      circa: true
+    grade: C
+    label: First siege in Somani's history of Mewar
+    sources:
+      - src.somani-1976-history-of-mewar
+claims:
+  - text: Somani describes the queen mother's role in arranging terms during Bahadur Shah's first siege
+      of Chittor.
+    grade: C
+    sources:
+      - src.somani-1976-history-of-mewar
+  - text: The first settlement preceded the renewed campaign in which Bahadur Shah captured Chittor in
+      1535.
+    grade: B
+    sources:
+      - src.somani-1976-history-of-mewar
+      - src.sreenivasan-2007-rajput-queen
+relations:
+  - kind: located-at
+    target: site.chittorgarh-fort
+  - kind: related-to
+    target: polity.mewar
+  - kind: related-to
+    target: event.chittor-sieges
+tags:
+  - mewar
+  - chittor
+  - diplomacy
+review:
+  status: draft
+  author: codex-gpt-6

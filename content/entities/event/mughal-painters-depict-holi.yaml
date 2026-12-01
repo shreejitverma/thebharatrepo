@@ -1,0 +1,34 @@
+id: event.mughal-painters-depict-holi
+type: event
+kind: art
+names:
+  en: "A Mughal painter depicts Muhammad Shah presiding over Holi"
+summary: "An unidentified Mughal artist painted Emperor Muhammad Shah presiding over Holi in a work dated about 1725 to 1750 by the Los Angeles County Museum of Art. Its figures and coloured sprays show how a painter represented the festival at court."
+summaries:
+  kids: "A Mughal artist painted Emperor Muhammad Shah watching people play with colours during Holi."
+  teen: "The museum dates this Holi painting to the second quarter of the eighteenth century. It is visual evidence of how court painters represented festival festivities under Muhammad Shah."
+region: "Mughal North India"
+datings:
+  - method: art-historical
+    range: { earliest: "1725", latest: "1750", precision: decade, circa: true }
+    grade: C
+    label: "Los Angeles County Museum of Art catalogue dating"
+    sources: ["src.lacma-muhammad-shah-holi-painting"]
+    note: "The range places the making of the painting."
+claims:
+  - text: "The museum identifies the painting as a depiction of Emperor Muhammad Shah presiding over Holi and dates it to approximately 1725 to 1750."
+    grade: B
+    sources: ["src.lacma-muhammad-shah-holi-painting"]
+  - text: "The catalogue identifies another depiction of Muhammad Shah celebrating Holi in the Bodleian Library."
+    grade: A
+    sources: ["src.lacma-muhammad-shah-holi-painting"]
+relations:
+  - { kind: related-to, target: polity.mughal-empire }
+  - { kind: related-to, target: tradition.mughal-miniature-painting }
+  - { kind: related-to, target: event.mulla-farid-tabulates-holi }
+image:
+  commons: "File:Emperor Muhammad Shah (reigned 1719-48) Presides Over Celebrations of the Spring Festival of Colors (Holi Utsava) LACMA M.76.149.2.jpg"
+  alt: "Mughal miniature showing Muhammad Shah presiding over Holi festivities."
+  credit: "Unknown artist, Los Angeles County Museum of Art"
+  license: "Public domain"
+review: { status: draft, author: "codex-gpt-6" }

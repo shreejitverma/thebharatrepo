@@ -1,0 +1,24 @@
+id: event.mani-madhava-chakyar-performs-outside-temple
+type: event
+kind: art
+names:
+  en: "Mani Madhava Chakyar performs Kutiyattam outside a temple"
+summary: "Mani Madhava Chakyar led a Kutiyattam performance outside a temple in the mid-1950s. The move was part of a wider effort by performers to bring Kerala Sanskrit theatre to audiences beyond temple theatres."
+summaries:
+  kids: "Mani Madhava Chakyar and his troupe performed a Sanskrit play beyond the temple’s theatre. The new setting let more people see Kutiyattam."
+  teen: "Mani Madhava Chakyar’s mid-1950s performance helped broaden access to Kutiyattam. It came amid debates within the hereditary performing community about where the theatre could be staged."
+region: "Killikkurussimangalam, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1953", latest: "1958", best: "1955", precision: decade, circa: true }
+    grade: C
+    label: "Retrospective histories of Kutiyattam"
+    sources: ["src.gopalakrishnan-2011-kutiyattam", "src.richmond-2002-kutiyattam"]
+    note: "The performance is commonly placed in 1955."
+claims:
+  - text: "Accounts of modern Kutiyattam identify Mani Madhava Chakyar as one of the performers who brought the form beyond temple stages."
+    grade: B
+    sources: ["src.gopalakrishnan-2011-kutiyattam", "src.richmond-2002-kutiyattam"]
+relations:
+  - { kind: related-to, target: tradition.koodiyattam }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,51 @@
+id: event.gokula-revolt-in-mathura
+type: event
+kind: event
+names:
+  en: Gokula leads a Jat uprising in the Mathura region
+summary: Gokula, a local Jat landholder, led an uprising against Mughal authority in the Mathura
+  district in 1669. Imperial forces suppressed it by early 1670.
+summaries:
+  kids: Gokula led a rebellion near Mathura. Mughal forces defeated the rebels after months of
+    disturbance.
+  teen: The revolt brought local landholders and imperial authority into conflict. Historians differ
+    on the relative weight of agrarian grievances and religion in explaining the uprising and its
+    aftermath.
+region: Mathura district, Uttar Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1669"
+      latest: "1670"
+      precision: year
+      circa: true
+    grade: B
+    label: Opening of the uprising and its suppression
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.entwistle-1987-braj
+    note: The rising began in 1669 and was suppressed around the turn of 1670.
+claims:
+  - text: Eaton records a Jat uprising in the Mathura district in 1669 and the surrender or capture of
+      its leader in the following phase of the conflict.
+    grade: B
+    sources:
+      - src.eaton-2000-temple-desecration
+      - src.entwistle-1987-braj
+  - text: Eaton relates the later targeting of Keshava Deva to the rebellion's suppression as part of
+      his interpretation of Mughal temple policy.
+    grade: C
+    sources:
+      - src.eaton-2000-temple-desecration
+relations:
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.mathura-keshava-deva-demolished
+tags:
+  - braj
+  - jat
+  - mughal
+review:
+  status: draft
+  author: codex-gpt-6

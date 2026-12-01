@@ -1,0 +1,58 @@
+id: event.asanapat-satrubhanja-nataraja-record
+type: event
+kind: dharma
+names:
+  en: Satrubhanja commemorates his Shiva temple at Asanapat
+  iast: Asanapāṭa meṃ Śatrubhañja kā Śiva-mandira
+  native: असनपाट में शत्रुभञ्ज का शिव-मन्दिर
+  nativeLang: hi
+summary: An inscribed slab beneath a relief of dancing Shiva credits the Naga ruler Satrubhanja
+  with building a Shiva temple and supporting several kinds of religious practitioners. The date
+  of the monument is disputed.
+summaries:
+  kids: Beneath a carving of Shiva dancing, an inscription tells how a ruler supported a temple and
+    people who led religious lives.
+  teen: The Asanapat slab joins a dancing Shiva relief to a Sanskrit account of a ruler’s patronage.
+    Scholars have assigned it different dates from its script and sculpture.
+region: Asanapat, Keonjhar, Odisha
+datings:
+  - method: art-historical
+    range:
+      earliest: "500"
+      latest: "600"
+      precision: century
+      circa: true
+    grade: C
+    label: D. C. Sircar and C. Sivaramamurti, sixth century
+    sources:
+      - &a1
+        id: src.asi-1973-epigraphia-indica-vol-40-no-3
+        locator: D. C. Sircar, Asanapat Nataraja Image Inscription of Satrubhanja, pp. 121–126
+    note: Sivaramamurti dates the relief to the sixth century. Sircar favours the same period from
+      comparison with dated eastern Indian records.
+  - method: epigraphic
+    range:
+      earliest: "200"
+      latest: "400"
+      precision: century
+      circa: true
+    grade: C
+    label: Early palaeographic attribution associated with Rajaguru
+    sources:
+      - *a1
+    note: Sircar reports that the first edition appears to have assigned the lettering to the third or
+      fourth century.
+claims:
+  - text: The inscription describes a Shiva temple and provision for groups including wandering
+      ascetics and Buddhist monks.
+    grade: A
+    sources:
+      - *a1
+relations: []
+tags:
+  - shaivism
+  - odisha
+  - inscription
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,38 @@
+id: event.whitney-atharvaveda-posthumous-publication
+type: event
+kind: science
+names:
+  en: Harvard publishes William Dwight Whitney's Atharvaveda translation posthumously
+summary: Harvard published William Dwight Whitney's English Atharvaveda translation in 1905. Charles Rockwell Lanman edited Whitney's work after his death and brought it to press with a critical and explanatory commentary.
+summaries:
+  kids: After Whitney died, another scholar prepared his English translation of the Atharvaveda for publication.
+  teen: Lanman revised and edited Whitney's translation for the Harvard Oriental Series. Its commentary records variant readings and explains difficult hymns.
+region: Cambridge, Massachusetts
+datings:
+  - method: documentary
+    range:
+      earliest: "1905"
+      latest: "1905"
+      precision: year
+      circa: false
+    grade: A
+    label: Harvard Oriental Series imprint
+    sources:
+      - src.whitney-1905-atharva-veda-samhita
+claims:
+  - text: The title page credits Whitney as translator and Lanman with revising and editing his work.
+    grade: A
+    sources:
+      - src.whitney-1905-atharva-veda-samhita
+relations:
+  - kind: related-to
+    target: text.atharvaveda
+  - kind: related-to
+    target: event.kashmiri-paippalada-manuscript-acquired
+tags:
+  - textual-transmission
+  - vedas
+  - translation
+review:
+  status: draft
+  author: codex-gpt-6

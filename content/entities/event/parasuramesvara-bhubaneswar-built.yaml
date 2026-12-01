@@ -1,0 +1,30 @@
+id: "event.parasuramesvara-bhubaneswar-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders erect the Parasuramesvara temple at Bhubaneswar"
+summary: "Builders erected an early stone shrine for Shiva at Bhubaneswar, today known as Parasuramesvara. Its curving sanctum tower and low, oblong hall preserve an early stage in the development of regional temple design."
+summaries:
+  kids: "The Shiva temple has a tall tower above its shrine and a lower hall in front. Both parts are built of stone."
+  teen: "The Parasuramesvara temple pairs a curving sanctum tower with a rectangular hall. Archaeologists use the building's profile and sculpture to place it among seventh-century temples in Odisha."
+region: "Bhubaneswar, Odisha"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "625 CE"
+      latest: "700 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Seventh-century architectural phase"
+    sources: ["src.dehejia-1979-early-stone-temples-orissa","src.donaldson-1985-hindu-temple-art-orissa"]
+    note: "The chronology rests on comparison of architectural profiles and sculpture."
+claims:
+  - text: "The early stone shrine has a curving tower over its sanctum and a rectangular hall in front."
+    grade: "B"
+    sources: ["src.dehejia-1979-early-stone-temples-orissa","src.donaldson-1985-hindu-temple-art-orissa"]
+relations: []
+tags: ["shaivism","kalinga","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

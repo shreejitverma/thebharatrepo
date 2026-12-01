@@ -1,0 +1,44 @@
+id: event.madhusudana-answers-dvaita
+type: event
+kind: dharma
+names:
+  en: "Madhusudana Sarasvati answers the Nyayamrita"
+summary: >-
+  In the Advaitasiddhi, Madhusudana Sarasvati replies to the objections that Vyasatirtha raises against Advaita Vedanta. Estimates for the date of the reply depend on the disputed chronology of Madhusudana's career.
+summaries:
+  kids: >-
+    Vyasatirtha wrote a book challenging some ideas about reality. Madhusudana wrote another book that answered his arguments one by one.
+  teen: >-
+    The Advaitasiddhi answers the Nyayamrita on such questions as what it means to call the experienced world ultimately unreal. The response uses the technical language of contemporary Sanskrit logic.
+datings:
+  - method: textual-internal
+    range: { earliest: "1535", latest: "1570", precision: decade, circa: true }
+    grade: C
+    label: "Valerie Stoker's placement around 1550"
+    sources: [src.stoker-2016-polemics-and-patronage]
+    note: >-
+      Stoker places the composition of the reply around the middle of the sixteenth century.
+  - method: textual-internal
+    range: { earliest: "1570", latest: "1647", precision: century, circa: true }
+    grade: C
+    label: "Later career under P. C. Divanji's chronology"
+    sources: [src.nair-2020-translating-wisdom, src.gupta-2006-advaita-vedanta-vaisnavism, src.pellegrini-2014-old-is-gold]
+    note: >-
+      Divanji's later lifespan allows a later horizon for this mature work. The endpoints express an inference from that chronology.
+claims:
+  - text: >-
+      Madhusudana structures much of the Advaitasiddhi as a sequential reply to objections in the Nyayamrita.
+    grade: B
+    sources: [src.pellegrini-2014-old-is-gold, src.stoker-2016-polemics-and-patronage]
+  - text: >-
+      The reply deploys technical distinctions from Navya Nyaya in its defense of Advaita.
+    grade: B
+    sources: [src.pellegrini-2014-old-is-gold]
+relations:
+  - { kind: related-to, target: person.madhusudana-saraswati }
+  - { kind: related-to, target: event.vyasatirtha-completes-nyayamrita }
+  - { kind: related-to, target: tradition.navya-nyaya }
+debate: >-
+  Stoker dates the reply to about 1550. The later chronology proposed by Divanji, discussed by Nair, extends Madhusudana's working life into the seventeenth century and allows a later placement.
+tags: [advaita,dvaita,vedanta]
+review: { status: draft, author: codex-gpt-6 }

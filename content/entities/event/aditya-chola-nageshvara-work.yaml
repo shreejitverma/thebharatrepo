@@ -1,0 +1,43 @@
+id: "event.aditya-chola-nageshvara-work"
+type: "event"
+kind: "dharma"
+names:
+  en: "Early Chola builders raise the stone Nageshvara shrine at Kumbakonam"
+summary: "Builders erected the stone Shiva shrine at Kumbakonam during the early Chola period. Scholars differ on whether its main stone structure belongs to the time of Aditya I or that of Parantaka I."
+summaries:
+  kids: "Builders carved figures into the stone walls of the Shiva temple. Historians compare the figures and inscriptions to work out when the stone shrine was built."
+  teen: "Art historians place the stone shrine in different stages of early Chola building. Aschwin Lippe uses it as an example of late ninth-century sculpture, while Douglas Barrett places it around 910 CE."
+region: "Thanjavur, Tamil Nadu"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "875 CE"
+      latest: "905 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late ninth-century chronology summarized by Aschwin Lippe"
+    sources: ["src.lippe-1971-divine-images"]
+    note: "This dating places the stone work in the late ninth-century phase of early Chola sculpture."
+  - method: "art-historical"
+    range:
+      earliest: "907 CE"
+      latest: "925 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Douglas Barrett's early tenth-century estimate"
+    sources: ["src.barrett-1974-early-cola-architecture"]
+    note: "Barrett places the shrine about 910 CE, early in Parantaka I's reign."
+claims:
+  - text: "The later stone temple preserves sculpted figures set in exterior niches."
+    grade: "B"
+    sources: ["src.lippe-1971-divine-images","src.barrett-1974-early-cola-architecture"]
+relations:
+  - kind: "related-to"
+    target: "polity.chola-dynasty"
+tags: ["shaivism","early-chola","sculpture"]
+debate: "Lippe places the stone shrine near 886 CE in his study of Chola sculpture. Barrett places its main stone structure around 910 CE, early in the reign of Parantaka I."
+review:
+  status: "draft"
+  author: "codex-gpt-6"

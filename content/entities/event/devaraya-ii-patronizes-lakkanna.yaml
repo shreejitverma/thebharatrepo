@@ -1,0 +1,45 @@
+id: event.devaraya-ii-patronizes-lakkanna
+type: event
+kind: dharma
+names:
+  en: Lakkanna Dandesha composes the Shivatattvachintamani
+summary: Lakkanna Dandesha, a Vijayanagara commander and civil official, composed a Kannada compendium of
+  Virashaiva teachings. His role at the court of Devaraya II links the work with fifteenth-century
+  courtly learning.
+summaries:
+  kids: A commander named Lakkanna wrote a book in Kannada about the teachings and practices of Shiva
+    devotees.
+  teen: Lakkanna combined military and administrative duties with writing on Virashaiva practice. The
+    Shivatattvachintamani shows how Kannada religious learning circulated within the Vijayanagara court's
+    orbit.
+region: Vijayanagara, Karnataka
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1424 CE
+      latest: 1463 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Lakkanna's fifteenth-century period of activity
+    sources:
+      - src.devadevan-2019-forests-of-learning
+      - id: src.rice-1921-history-of-kanarese-literature
+        locator: Lingayat Writers
+    note: The range allows composition during or after Lakkanna's service for Devaraya II.
+claims:
+  - text: Devadevan identifies Lakkanna as an official of Devaraya II and describes the Shivatattvachintamani
+      as encyclopedic.
+    grade: B
+    sources:
+      - src.devadevan-2019-forests-of-learning
+relations:
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - virashaiva
+  - kannada
+  - court-learning
+review:
+  status: draft
+  author: codex-gpt-6

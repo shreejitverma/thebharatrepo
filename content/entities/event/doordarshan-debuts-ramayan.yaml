@@ -1,0 +1,40 @@
+id: event.doordarshan-debuts-ramayan
+type: event
+kind: art
+names:
+  en: Doordarshan premieres Ramanand Sagar's Ramayan
+summary: Doordarshan premiered Ramanand Sagar's Hindi serial Ramayan on 25 January 1987. The serial brought the story of Rama to a shared television audience through weekly broadcasts.
+summaries:
+  kids: India's public television channel began showing Rama's story. Families could watch a new part each week.
+  teen: Sagar adapted a story already told in many languages and media. Television gave audiences across regions a common time to follow the serial.
+region: India
+datings:
+  - method: documentary
+    range:
+      earliest: "1987"
+      latest: "1987"
+      precision: day
+      circa: false
+    grade: B
+    label: Premiere on 25 January 1987
+    sources:
+      - src.lutgendorf-2006-ramayana-on-air
+claims:
+  - text: Lutgendorf dates the Doordarshan premiere to 25 January 1987 and situates the show alongside Valmiki's Ramayana and Tulsidas's Ramcharitmanas.
+    grade: B
+    sources:
+      - src.lutgendorf-2006-ramayana-on-air
+relations:
+  - kind: related-to
+    target: text.valmiki-ramayana
+  - kind: related-to
+    target: text.ramcharitmanas
+  - kind: related-to
+    target: event.doordarshan-debuts-mahabharat
+tags:
+  - textual-transmission
+  - television
+  - ramayana
+review:
+  status: draft
+  author: codex-gpt-6

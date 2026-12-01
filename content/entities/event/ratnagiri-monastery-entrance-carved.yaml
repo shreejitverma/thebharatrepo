@@ -1,0 +1,30 @@
+id: "event.ratnagiri-monastery-entrance-carved"
+type: "event"
+kind: "dharma"
+names:
+  en: "Artisans carve the main monastery entrance at Ratnagiri"
+summary: "Artisans carved a stone entrance for the large Buddhist monastery at Ratnagiri. Its imagery and mouldings offer points of comparison with early medieval temple doorways in Odisha."
+summaries:
+  kids: "The people who built the monastery gave it a carved stone doorway. Its carving shows that builders of monasteries and temples shared some ideas."
+  teen: "The carved doorway of Monastery 1 belongs to the study of Ratnagiri's building phases. Debala Mitra compared its decoration with that of temples at Bhubaneswar."
+region: "Jajpur, Odisha"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "750 CE"
+      latest: "825 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Early architectural phase of Monastery 1"
+    sources: ["src.mitra-1981-ratnagiri"]
+    note: "Mitra's comparisons with temple ornament at Bhubaneswar place the early doorway near the end of the eighth century."
+claims:
+  - text: "The excavated entrance of Monastery 1 incorporates carved stonework within a mainly brick monastic complex."
+    grade: "B"
+    sources: ["src.mitra-1981-ratnagiri"]
+relations: []
+tags: ["buddhism","monastery","sculpture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

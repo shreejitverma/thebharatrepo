@@ -1,0 +1,67 @@
+id: event.akbar-removes-jizya
+type: event
+kind: event
+names:
+  en: Akbar orders the remission of jizya
+summary: Abu'l Fazl dates Akbar's remission of jizya, a tax on non-Muslim subjects, to 1564.
+  Historians disagree on whether that remission took place and when the tax was abolished for good.
+summaries:
+  kids: Akbar cancelled a tax that the government charged many people because they were not Muslim.
+    Later accounts leave questions about when the change became lasting.
+  teen: The Akbarnama places a remission in 1564. Some historians accept that date and identify a
+    later, second abolition, while others place the abolition in 1579.
+region: Mughal Empire
+datings:
+  - method: documentary
+    range:
+      earliest: "1564"
+      latest: "1564"
+      precision: year
+      circa: false
+    grade: A
+    label: The Akbarnama chronology, accepted by Satish Chandra
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+      - src.chandra-1969-jizyah
+    note: Abu'l Fazl records a remission in Akbar's ninth regnal year.
+    primaryReason: This dates the remission itself as presented in Abu'l Fazl's court chronicle.
+  - method: documentary
+    range:
+      earliest: "1579"
+      latest: "1579"
+      precision: year
+      circa: false
+    grade: C
+    label: Khaliq Ahmad Nizami and John F. Richards
+    sources:
+      - id: src.richards-1993-mughal-empire
+        locator: 'pp. 38-39 and note 9'
+    note: Richards places the abolition in 1579 and cites Nizami's reading that the 1564 entry is erroneous.
+claims:
+  - text: The Akbarnama records the remission of jizya separately from the remission of taxes on
+      pilgrims.
+    grade: A
+    sources:
+      - src.abulfazl-1907-akbarnama-vol-2
+  - text: Pratyay Nath discusses Iqtidar Alam Khan's account of a second abolition in 1580.
+    grade: B
+    sources:
+      - id: src.nath-2023-akbar-journeys-to-ajmer
+        locator: 'p. 293'
+relations:
+  - kind: issued-by
+    target: person.akbar
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.akbar-removes-pilgrim-tax
+debate: Satish Chandra accepts Abu'l Fazl's date of 1564. John F. Richards follows Khaliq Ahmad
+  Nizami in questioning that date and places the abolition in 1579. In the two-remission chronology
+  discussed by Pratyay Nath, Akbar abolished the tax a second time in 1580.
+tags:
+  - akbar
+  - jizya
+  - taxation
+review:
+  status: draft
+  author: codex-gpt-6

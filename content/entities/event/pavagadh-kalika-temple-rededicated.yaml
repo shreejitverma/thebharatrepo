@@ -1,0 +1,39 @@
+id: event.pavagadh-kalika-temple-rededicated
+type: event
+kind: dharma
+names:
+  en: The restored Kalika Mata shrine opens at Pavagadh
+summary: On 18 June 2022, Prime Minister Narendra Modi inaugurated the redeveloped Kalika Mata shrine on
+  Pavagadh Hill. The ceremony included the raising of the temple flag.
+summaries:
+  kids: After work on the hilltop temple, a ceremony at Pavagadh marked its opening and a flag was raised
+    above the shrine.
+  teen: The June 2022 inauguration marked the second phase of a public redevelopment project at the Kalika
+    Mata shrine. A temple flag was raised during the ceremony.
+region: Pavagadh, Gujarat
+datings:
+  - method: documentary
+    range:
+      earliest: "2022"
+      latest: "2022"
+      precision: day
+      circa: false
+    grade: A
+    sources:
+      - src.pib-2022-kalika-mata-inauguration
+    label: 18 June 2022
+claims:
+  - text: The government’s account records the inauguration and the raising of the temple flag on Pavagadh Hill.
+    grade: A
+    sources:
+      - src.pib-2022-kalika-mata-inauguration
+relations:
+  - kind: located-at
+    target: site.champaner-pavagadh
+tags:
+  - pavagadh
+  - shakti
+  - temple-restoration
+review:
+  status: draft
+  author: codex-gpt-6

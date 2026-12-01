@@ -1,0 +1,62 @@
+id: event.ghatotkacha-varahadeva-cave
+type: event
+kind: dharma
+names:
+  en: Varahadeva sponsors the Buddhist cave at Ghatotkacha
+  iast: Ghaṭotkaca meṃ Varāhadeva kā Bauddha guhā-dāna
+  native: घटोत्कच में वराहदेव का बौद्ध गुहा-दान
+  nativeLang: hi
+summary: Varahadeva, a minister of the Vakataka ruler Harishena, sponsored a Buddhist cave at
+  Ghatotkacha. Scholars disagree on the cave’s date, which depends in part on how they date
+  Harishena’s reign.
+summaries:
+  kids: Varahadeva helped create another Buddhist cave beyond Ajanta. An inscription there tells us
+    about him and his family.
+  teen: The damaged cave inscription gives a genealogy of Varahadeva, also known from Ajanta Cave
+    XVI. Competing dates for Harishena’s reign shift the chronology of the cave.
+region: Ghatotkacha, Maharashtra
+datings:
+  - method: epigraphic
+    range:
+      earliest: "475"
+      latest: "500"
+      precision: decade
+      circa: true
+    grade: C
+    label: V. V. Mirashi’s chronology of Harishena
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: No. 26, Ghatotkacha Cave Inscription of Varahadeva
+    note: The donor belongs to Harishena’s court, which Mirashi places approximately in these years.
+  - method: art-historical
+    range:
+      earliest: "460"
+      latest: "480"
+      precision: decade
+      circa: true
+    grade: C
+    label: Walter Spink’s shorter Vakataka cave chronology
+    sources:
+      - src.spink-2005-ajanta-end-of-golden-age
+    note: Spink synchronises work at Ghatotkacha and Ajanta within the earlier and shorter chronology
+      reconstructed from building sequences.
+claims:
+  - text: The inscription supplies a genealogy for Varahadeva, who is also named in the record at Cave
+      XVI at Ajanta.
+    grade: A
+    sources:
+      - id: src.mirashi-1963-inscriptions-vakatakas
+        locator: Nos. 25–26
+relations:
+  - kind: related-to
+    target: polity.vakataka-dynasty
+  - kind: related-to
+    target: site.ajanta-caves
+    note: Ajanta Cave XVI preserves a separate foundation by the same patron.
+tags:
+  - vakataka
+  - buddhism
+  - cave
+review:
+  status: draft
+  author: codex-gpt-6

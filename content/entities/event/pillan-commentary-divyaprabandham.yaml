@@ -1,0 +1,35 @@
+id: event.pillan-commentary-divyaprabandham
+type: event
+kind: dharma
+names:
+  en: "Pillan writes his commentary on Nammalvar's Tiruvaymoli"
+summary: >-
+  Tirukkurukai Piran Pillan wrote a sustained commentary on Nammalvar's Tamil Tiruvaymoli. The work gave the hymn collection an early full exposition in the Sri Vaishnava teaching tradition.
+summaries:
+  kids: >-
+    Pillan wrote a guide to a collection of Tamil songs. His guide helped readers study the songs closely.
+  teen: >-
+    Known as the Six Thousand, Pillan's commentary interprets the Tiruvaymoli in a learned Tamil and Sanskrit register. It helped establish this Alvar hymn collection as a text for sustained study.
+region: "Tamil country"
+datings:
+  - method: textual-internal
+    range: { earliest: "1080", latest: "1150", precision: century, circa: true }
+    grade: C
+    label: "Pillan's activity in Ramanuja's generation"
+    sources: [src.carman-1989-tamil-veda, src.narayanan-1994-vernacular-veda]
+    note: >-
+      The chronology follows the relationship of Pillan to Ramanuja and the sequence of early Tiruvaymoli exegesis.
+claims:
+  - text: >-
+      Carman and Narayanan identify Pillan's Six Thousand as the earliest surviving full commentary in the Tiruvaymoli commentarial tradition.
+    grade: B
+    sources: [src.carman-1989-tamil-veda]
+  - text: >-
+      Sri Vaishnava lineage accounts associate Ramanuja with the commissioning of Pillan's interpretation.
+    grade: B
+    sources: [src.carman-1989-tamil-veda, src.narayanan-1994-vernacular-veda]
+relations:
+  - { kind: related-to, target: person.ramanuja }
+  - { kind: related-to, target: tradition.alvars }
+tags: [sri-vaishnava,tamil-veda,commentary]
+review: { status: draft, author: codex-gpt-6 }

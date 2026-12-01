@@ -1,0 +1,46 @@
+id: event.shantala-endows-jain-foundation
+type: event
+kind: dharma
+names:
+  en: Queen Shantala endows a Jain shrine at Shravanabelagola
+summary: Hoysala queen Shantala sponsored the Savati Gandhavarana basadi and endowed it with land in
+  1123. The inscription identifies the shrine with the Jina Shantinatha.
+summaries:
+  kids: Queen Shantala built a Jain shrine and gave it land. The land helped support the people who cared
+    for the shrine.
+  teen: Queen Shantala's inscription names the shrine she had built and records land set aside to sustain
+    it. Her grant documents Jain patronage within the Hoysala royal household.
+region: Shravanabelagola, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1123 CE
+      latest: 1123 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Shantala's endowment inscription
+    sources:
+      - id: src.rice-1889-inscriptions-sravana-belgola
+        locator: No. 62
+      - src.hegewald-2025-jaina-architecture-karnataka
+claims:
+  - text: Shantala endowed the Savati Gandhavarana basadi, which she had caused to be built at
+      Shravanabelagola.
+    grade: A
+    sources:
+      - id: src.rice-1889-inscriptions-sravana-belgola
+        locator: No. 62
+relations:
+  - kind: located-at
+    target: site.shravanabelagola
+  - kind: related-to
+    target: person.vishnuvardhana-hoysala
+  - kind: related-to
+    target: polity.hoysala-dynasty
+tags:
+  - jainism
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

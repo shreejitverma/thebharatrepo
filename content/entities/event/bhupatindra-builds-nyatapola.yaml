@@ -1,0 +1,44 @@
+id: event.bhupatindra-builds-nyatapola
+type: event
+kind: dharma
+names:
+  en: Bhupatindra Malla completes the Nyatapola temple
+summary: Bhupatindra Malla commissioned Bhaktapur's five-roofed Nyatapola temple, which was consecrated
+  in 1702. A manuscript documents the temple's construction and dedication.
+summaries:
+  kids: The king of Bhaktapur had a temple built with five roofs. A written record describes how workers
+    built it and when it was dedicated.
+  teen: A manuscript follows the temple from the laying of the foundation to the placing of the pinnacle.
+    It gives unusually detailed evidence for a Malla building project.
+region: Bhaktapur, Nepal
+datings:
+  - method: documentary
+    range:
+      earliest: 1702 CE
+      latest: 1702 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Construction and consecration manuscript
+    sources:
+      - src.vaidya-2004-nyatapola-consecration
+      - src.bl-nyatapola-temple
+claims:
+  - text: The British Library catalogues the temple as the work of Bhupatindra Malla and dates its
+      consecration to 1702.
+    grade: B
+    sources:
+      - src.bl-nyatapola-temple
+relations: []
+tags:
+  - bhaktapur
+  - malla
+  - temple-architecture
+review:
+  status: draft
+  author: codex-gpt-6
+image:
+  commons: File:Nyatapola Temple in Bhaktapur.jpg
+  alt: Nyatapola temple rising in five tiers above Bhaktapur
+  credit: Satyamfxr
+  license: CC BY-SA 4.0

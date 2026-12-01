@@ -1,0 +1,24 @@
+id: event.vaishno-devi-board-takes-over
+type: event
+kind: event
+names:
+  en: "A shrine board takes over Vaishno Devi management"
+summary: "In 1986, a statutory board took over administration of the Vaishno Devi shrine from the Dharmarth Trust. A 1988 law replaced the original framework and vested management of the shrine and its fund in the board."
+summaries:
+  kids: "A board took charge of the Vaishno Devi shrine and its facilities for pilgrims travelling from Katra."
+  teen: "The law reorganised management of the shrine, its funds and associated property. The state legislature replaced the original 1986 framework with a new act in 1988."
+region: "Katra and Trikuta Hills, Jammu and Kashmir"
+datings:
+  - method: documentary
+    range: { earliest: "1986", latest: "1986", precision: year, circa: false }
+    grade: A
+    label: "1986 transfer under the Governor's Act"
+    sources: ["src.supreme-court-2004-chain-singh"]
+claims:
+  - text: "The Supreme Court records that Governor's Act XXXIII of 1986 preceded Act XVI of 1988 and that management of the shrine and its fund vested in the board."
+    grade: A
+    sources: ["src.supreme-court-2004-chain-singh"]
+relations:
+  - { kind: related-to, target: event.vaishno-devi-train-to-katra }
+tags: ["pilgrimage","vaishno-devi","shrine-board"]
+review: { status: draft, author: codex-gpt-6 }

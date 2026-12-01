@@ -1,0 +1,63 @@
+id: event.srirangam-image-removed
+type: event
+kind: dharma
+names:
+  en: Temple tradition recounts the removal of Ranganatha's processional image
+summary: Srirangam's temple tradition tells how devotees carried away Ranganatha's processional
+  image during a military incursion. The chronology and complete itinerary are debated, and a
+  separate inscription documents the image's return.
+summaries:
+  kids: Temple stories say people carried a sacred image away to protect it when an army came. A stone
+    inscription tells of its later return.
+  teen: The Koyil Olugu links the departure to an attack and names the teacher Pillai Lokacharya. The
+    inscription for the return names Tirumala and Gingee, giving historians evidence for part of the
+    journey.
+region: Srirangam, Tamil Nadu
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "1300"
+      latest: "1400"
+      precision: century
+      circa: true
+    grade: D
+    label: Srirangam temple tradition
+    sources:
+      - id: src.chakravarti-1938-epigraphia-indica-vol-24
+        locator: 'p. 98, discussion of the Koyil Olugu'
+    note: The temple tradition associates the departure with early fourteenth-century incursions. Its
+      chronology has been read in different ways.
+claims:
+  - text: The Koyil Olugu narrates the removal of the image and attributes its protection to Pillai
+      Lokacharya.
+    grade: B
+    sources:
+      - id: src.chakravarti-1938-epigraphia-indica-vol-24
+        locator: 'p. 98'
+  - text: The epigraphic commentary in Epigraphia Indica describes two episodes in the temple chronicle,
+      one associated with the 1311 raid and one with a later Tughluq incursion. It notes possible duplication
+      in the chronicle's account of the images.
+    grade: C
+    sources:
+      - id: src.chakravarti-1938-epigraphia-indica-vol-24
+        locator: 'p. 98 and notes 1 and 7'
+  - text: The return inscription names Tirumala and Gingee as stages before the reinstallation.
+    grade: A
+    sources:
+      - id: src.kielhorn-1900-aihole-inscription
+        locator: 'E. Hultzsch, no. 33, verses 1-2'
+relations:
+  - kind: located-at
+    target: site.srirangam-ranganathaswamy-temple
+  - kind: related-to
+    target: event.malik-kafur-southern-expedition
+debate: The Koyil Olugu associates Pillai Lokacharya with the later removal. The epigraphic commentary
+  raises the possibility of duplication between the two temple narratives, and the return inscription
+  supplies a partial itinerary.
+tags:
+  - srirangam
+  - srivaishnava
+  - temple-chronicle
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,24 @@
+id: event.sujan-rai-records-haridwar-kumbh
+type: event
+kind: dharma
+names:
+  en: "Sujan Rai records Haridwar's periodic bathing fair"
+summary: "In the Khulasat al-Tawarikh, Sujan Rai Bhandari describes pilgrimage at Haridwar and distinguishes the periodic Kumbh from the annual Vaisakhi observance."
+summaries:
+  kids: "A writer named Sujan Rai described two occasions when pilgrims gathered to bathe at Haridwar."
+  teen: "Sujan Rai's Persian chronicle gives historians an early record of the Kumbh as a distinct occasion at Haridwar."
+region: "Haridwar, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "1695", latest: "1696", precision: year, circa: true }
+    grade: B
+    label: "Late seventeenth-century Persian chronicle"
+    sources: ["src.lochtefeld-2004-construction-kumbha-mela"]
+claims:
+  - text: "James Lochtefeld identifies the Khulasat al-Tawarikh as a late seventeenth-century witness to the Haridwar Kumbh."
+    grade: B
+    sources: ["src.lochtefeld-2004-construction-kumbha-mela"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","haridwar","kumbha-mela"]
+review: { status: draft, author: codex-gpt-6 }

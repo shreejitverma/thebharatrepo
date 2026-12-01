@@ -1,0 +1,44 @@
+id: "event.chidambaram-parantaka-gilding"
+type: "event"
+kind: "dharma"
+names:
+  en: "Parantaka I gilds Shiva's hall at Chidambaram"
+summary: "Later Chola charters credit Parantaka I with gilding Shiva's small hall at Chidambaram. The gift became part of the dynasty's record of the king's religious patronage."
+summaries:
+  kids: "A Chola king had the roof of Shiva's hall covered in gold. Later royal records remembered his gift."
+  teen: "The Leiden and Tiruvalangadu grants credit Parantaka I with gilding the hall. Earlier Tamil hymns already call it golden, so the gift belongs to a longer history of embellishing the shrine."
+region: "Chidambaram, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "907 CE"
+      latest: "945 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Gilding within Parantaka I's reign"
+    sources:
+      - "src.kaimal-1999-shiva-nataraja"
+      - id: "src.shastri-1920-south-indian-inscriptions-vol-3-part-3"
+        locator: "no. 205, verse 53"
+    note: "Kaimal places the work after Parantaka took the throne and before 945 CE."
+claims:
+  - text: "The Tiruvalangadu plates commemorate Parantaka's gilding of Shiva's small hall."
+    grade: "A"
+    sources:
+      - id: "src.shastri-1920-south-indian-inscriptions-vol-3-part-3"
+        locator: "no. 205, verse 53"
+  - text: "Kaimal notes that Appar's hymns already describe the hall as golden, evidence that accounts of this feature predate Parantaka."
+    grade: "B"
+    sources: ["src.kaimal-1999-shiva-nataraja"]
+relations:
+  - kind: "located-at"
+    target: "site.chidambaram-nataraja-temple"
+  - kind: "related-to"
+    target: "polity.chola-dynasty"
+  - kind: "related-to"
+    target: "tradition.nayanars"
+tags: ["shaivism","nataraja","royal-patronage"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

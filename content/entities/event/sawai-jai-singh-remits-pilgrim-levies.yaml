@@ -1,0 +1,45 @@
+id: event.sawai-jai-singh-remits-pilgrim-levies
+type: event
+kind: event
+names:
+  en: Sawai Jai Singh secures a remission of the pilgrim tax at Gaya
+summary: Jadunath Sarkar records that Sawai Jai Singh obtained a Mughal order in 1728 remitting the
+  pilgrim tax at Gaya. The intervention shows a Rajput ruler petitioning the emperor over taxation
+  at a distant pilgrimage centre.
+summaries:
+  kids: People visiting Gaya had to pay a tax. The ruler of Jaipur asked the Mughal emperor to cancel
+    it and obtained an order to do so.
+  teen: The remission was granted under Muhammad Shah. Sarkar relates the order to Sawai Jai Singh's
+    influence at court and advocacy for pilgrims.
+region: Gaya, Bihar
+datings:
+  - method: documentary
+    range:
+      earliest: "1728"
+      latest: "1728"
+      precision: year
+      circa: false
+    grade: B
+    label: Jadunath Sarkar's account of the Mughal order
+    sources:
+      - src.sarkar-1984-history-of-jaipur
+claims:
+  - text: Sarkar dates the order to June 1728 and attributes it to Sawai Jai Singh's intervention with
+      Emperor Muhammad Shah.
+    grade: B
+    sources:
+      - src.sarkar-1984-history-of-jaipur
+relations:
+  - kind: related-to
+    target: person.sawai-jai-singh-ii
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.akbar-removes-pilgrim-tax
+tags:
+  - gaya
+  - pilgrimage
+  - taxation
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,51 @@
+id: event.pallava-mayidavolu-land-grant
+type: event
+kind: dharma
+names:
+  en: Shivaskandavarman grants Viripara to two Brahmanas
+  iast: Śivaskandavarman kā Viripara bhūmidāna
+  native: शिवस्कन्दवर्मन् का विरिपर भूमिदान
+  nativeLang: hi
+summary: As a Pallava crown prince, Shivaskandavarman gave Viripara to two Brahmanas and sent
+  notice to an official at Dhanyakataka. The Mayidavolu plates preserve the order in Prakrit.
+summaries:
+  kids: A Pallava prince gave a village to two Brahmanas and told a local officer about the gift.
+  teen: The Mayidavolu plates show a prince at Kanchi directing an official in Andhra. The grant
+    lists exemptions as well as the recipients.
+region: Andhra region, issued from Kanchipuram
+datings:
+  - method: epigraphic
+    range:
+      earliest: "280"
+      latest: "360"
+      precision: century
+      circa: true
+    grade: C
+    label: Early Pallava palaeography and sequence
+    sources:
+      - &a1
+        id: src.francis-2026-mayidavolu-plates
+        locator: Lines 1–11 and 25–31
+      - src.salomon-1998-indian-epigraphy
+    note: The text dates the grant to a year 10, probably of the prince’s predecessor. Salomon places
+      the early Pallava charter group broadly around the fourth century.
+claims:
+  - text: The order names Viripara in Andhrapatha, two beneficiaries of the Agniveshya lineage and an
+      official at Dhanyakataka.
+    grade: A
+    sources:
+      - *a1
+relations:
+  - kind: related-to
+    target: polity.pallava-dynasty
+  - kind: related-to
+    target: site.kanchipuram
+  - kind: related-to
+    target: event.pallava-hirahadagalli-confirmation
+tags:
+  - pallava
+  - prakrit
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

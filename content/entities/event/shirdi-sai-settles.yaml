@@ -1,0 +1,38 @@
+id: event.shirdi-sai-settles
+type: event
+kind: dharma
+names:
+  en: Sai Baba settles in Shirdi
+summary: Biographical accounts place Sai Baba's permanent settlement in Shirdi around the late 1850s. He
+  lived in a mosque there and attracted devotees from Hindu and Muslim backgrounds.
+summaries:
+  kids: Sai Baba made his home in Shirdi. People from more than one religious community came to see him there.
+  teen: Sai Baba's early chronology is uncertain. A biographical tradition and Karline McLain's reconstruction
+    place his permanent settlement in Shirdi around 1858.
+region: Shirdi, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: "1855"
+      latest: "1863"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.mclain-2016-afterlife-sai-baba
+      - src.rigopoulos-1993-life-teachings-sai-baba
+    label: Approximate date in published biographies
+claims:
+  - text: Biographers describe Shirdi as the centre of Sai Baba's adult devotional community and record his
+      residence in a mosque.
+    grade: B
+    sources:
+      - src.mclain-2016-afterlife-sai-baba
+      - src.rigopoulos-1993-life-teachings-sai-baba
+tags:
+  - shirdi
+  - sai-baba
+  - devotion
+review:
+  status: draft
+  author: codex-gpt-6

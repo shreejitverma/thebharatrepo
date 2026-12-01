@@ -1,0 +1,30 @@
+id: "event.masrur-sanctums-hewn"
+type: "event"
+kind: "dharma"
+names:
+  en: "Carvers hew the Masrur temple ensemble"
+summary: "Carvers cut a group of temple towers into a sandstone ridge at Masrur. Michael Meister observed that the smaller towers repeat forms from the central shrine and proposed an eighth-century date."
+summaries:
+  kids: "At Masrur, carvers turned part of a sandstone ridge into a group of temples. Look for the small towers gathered around the tall one."
+  teen: "Meister compared the carved forms at Masrur with other early northern temples. He also measured the plan to study how the carvers set out the central and surrounding shrines."
+region: "Kangra, Himachal Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "700 CE"
+      latest: "775 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Michael Meister's eighth-century estimate"
+    sources: ["src.meister-2006-masrur"]
+    note: "Meister dates the ensemble through comparison with regional buildings and their ornament."
+claims:
+  - text: "Meister found that the dimensions of the central sanctum help explain the layout and proportions of the surrounding shrines."
+    grade: "B"
+    sources: ["src.meister-2006-masrur"]
+relations: []
+tags: ["rock-cut","nagara","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

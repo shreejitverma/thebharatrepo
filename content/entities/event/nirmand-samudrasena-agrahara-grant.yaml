@@ -1,0 +1,36 @@
+id: "event.nirmand-samudrasena-agrahara-grant"
+type: "event"
+kind: "dharma"
+names:
+  en: "Samudrasena grants land for worship at Nirmand"
+summary: "The ruler Samudrasena issued a copper-plate charter providing land to Brahmanas versed in the Atharvaveda and supporting the worship of Shiva. The lettering places the charter approximately in the seventh century."
+summaries:
+  kids: "A ruler gave land so people could keep up worship at a Shiva temple. He recorded the gift on a copper plate."
+  teen: "The Nirmand charter links a grant to Atharvavedic Brahmanas with the upkeep of worship. Its letter forms allow an approximate date for the legal act even though there is no usable era year."
+region: "Kullu, Himachal Pradesh"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "600 CE"
+      latest: "700 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "John Faithfull Fleet's palaeographic estimate"
+    sources:
+      - id: "src.fleet-1888-inscriptions-early-gupta-kings"
+        locator: "pp. 286-291"
+    note: "Fleet compares the script with other early inscriptions to date the charter."
+claims:
+  - text: "The copper plate associates Atharvavedic Brahmanas with the maintenance of worship of Shiva as Mihiresvara."
+    grade: "A"
+    sources:
+      - id: "src.fleet-1888-inscriptions-early-gupta-kings"
+        locator: "pp. 286-291"
+relations:
+  - kind: "related-to"
+    target: "text.atharvaveda"
+tags: ["shaivism","land-grants","copper-plates"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

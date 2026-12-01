@@ -1,0 +1,52 @@
+id: event.dara-commissions-yoga-vasistha
+type: event
+kind: dharma
+names:
+  en: Dara Shikoh commissions a new Persian Yoga Vasishtha
+summary: In 1656 Dara Shikoh commissioned a Persian version of the Yoga Vasishtha, a Sanskrit
+  philosophical work. It followed earlier Persian versions and belongs to the prince's engagement
+  with Vedanta.
+summaries:
+  kids: A Mughal prince asked scholars for a new Persian version of a book about the mind and
+    spiritual freedom.
+  teen: Dara had access to several earlier Persian versions. Muzaffar Alam studies the new commission
+    through Dara's own account of his interest in the work and the translation's intellectual
+    setting.
+region: Mughal court
+datings:
+  - method: documentary
+    range:
+      earliest: "1656"
+      latest: "1656"
+      precision: year
+      circa: false
+    grade: B
+    label: Dara's new Persian translation project
+    sources:
+      - src.alam-2021-mughals-and-the-sufis
+      - src.gandhi-2020-emperor-who-never-was
+claims:
+  - text: Muzaffar Alam dates the new commission to 1656 and distinguishes it from Nizam Panipati's
+      rendering at the end of the sixteenth century.
+    grade: B
+    sources:
+      - src.alam-2021-mughals-and-the-sufis
+  - text: Dara's preface recounts a dream in which Rama and Vasishtha appear, making the dream part of
+      how he presents his engagement with the work.
+    grade: B
+    sources:
+      - src.alam-2021-mughals-and-the-sufis
+relations:
+  - kind: related-to
+    target: person.dara-shikoh
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.akbar-commissions-razmnama
+tags:
+  - translation
+  - vedanta
+  - persian
+review:
+  status: draft
+  author: codex-gpt-6

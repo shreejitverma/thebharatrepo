@@ -1,0 +1,50 @@
+id: event.govindadeva-enters-jaipur-palace
+type: event
+kind: dharma
+names:
+  en: Jai Singh II consecrates Govindadeva's shrine in Jaipur's palace precinct
+summary: A shrine for Govindadeva, a form of Krishna associated with Vrindavan, was consecrated in the
+  Jainivas area of Jaipur's palace precinct in 1739. The site gave the deity a central place at Jai Singh
+  II's new capital.
+summaries:
+  kids: Jai Singh placed a shrine for Krishna near his palace. The shrine was dedicated in 1739.
+  teen: The consecration was a step in transferring Govindadeva's worship to Jaipur. Royal grants show how
+    the court provided revenue for the shrine and its custodian.
+region: Jaipur, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: 1739 CE
+      latest: 1739 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Consecration at Jainivas
+    sources:
+      - id: src.horstmann-1999-in-favour-of-govinddevji
+        locator: The grants in historical perspective
+claims:
+  - text: Horstmann dates the consecration of the Jainivas shrine in the new palace precinct to 1739.
+    grade: B
+    sources:
+      - id: src.horstmann-1999-in-favour-of-govinddevji
+        locator: The grants in historical perspective
+  - text: A deed dated 27 December 1740 provided revenue for the temple and an allowance for its goswami.
+    grade: A
+    sources:
+      - id: src.horstmann-1999-in-favour-of-govinddevji
+        locator: The grants in historical perspective
+relations:
+  - kind: related-to
+    target: person.sawai-jai-singh-ii
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: event.jai-singh-founds-jaipur
+tags:
+  - govindadeva
+  - jaipur
+  - temple-endowment
+review:
+  status: draft
+  author: codex-gpt-6

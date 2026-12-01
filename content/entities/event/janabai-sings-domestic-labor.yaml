@@ -1,0 +1,48 @@
+id: "event.janabai-sings-domestic-labor"
+type: "event"
+kind: "dharma"
+names:
+  en: "Janabai’s attributed songs bring household work into devotion to Vitthal"
+  native: "जनाबाईंच्या अभंगांत घरकाम आणि विठ्ठलभक्ती"
+  iast: "Janābāīñcyā abhaṅgāṃta gharakāma āṇi Viṭṭhalabhaktī"
+  nativeLang: "mr"
+summary: "Abhangas passed down under Janabai’s name present household work as an occasion for intimacy with Vitthal. The received corpus draws on the voice of a woman remembered in Namdev’s household."
+summaries:
+  kids: "Songs in Janabai’s name imagine Vitthal helping with work at home. Grinding grain and doing other chores become ways to spend time with the god she loves."
+  teen: "In the Janabai repertoire, tasks such as grinding grain become scenes of companionship with Vitthal. The songs offer a devotional perspective from the household, and individual attributions remain uncertain."
+region: "Maharashtra"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1250 CE"
+      latest: "1400 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Estimated period for the early Janabai repertoire"
+    sources:
+      - "src.daukes-2014-female-voices"
+      - "src.novetzke-2008-religion-public-memory"
+    note: "The range follows Janabai’s association with Namdev’s generation; later transmission limits precision about individual poems."
+claims:
+  - text: "A group of abhangas attributed to Janabai centers on the handmill and grinding grain."
+    grade: "B"
+    sources:
+      - "src.daukes-2014-female-voices"
+  - text: "Several attributed songs portray Vitthal participating in the speaker’s domestic work."
+    grade: "B"
+    sources:
+      - "src.daukes-2014-female-voices"
+relations:
+  - kind: "related-to"
+    target: "person.namdev"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "women-poets"
+  - "marathi"
+  - "household-labor"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

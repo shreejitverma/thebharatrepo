@@ -1,0 +1,52 @@
+id: event.gobind-singh-addresses-aurangzeb
+type: event
+kind: dharma
+names:
+  en: Guru Gobind Singh addresses Aurangzeb in the Zafarnama
+summary: Guru Gobind Singh addressed Aurangzeb in the Zafarnama, a Persian verse letter composed
+  after the evacuation of Anandpur. The letter accuses imperial officers of breaking sworn
+  assurances and argues for the Guru's moral authority.
+summaries:
+  kids: The Guru wrote to the Mughal emperor because soldiers had broken a promise. He explained why
+    keeping one's word mattered.
+  teen: Written in Persian verse, the letter appeals to standards the emperor was expected to
+    recognize. J. S. Grewal places it in negotiations that continued after the conflict at Anandpur.
+region: Punjab and the Mughal court
+datings:
+  - method: documentary
+    range:
+      earliest: "1705"
+      latest: "1706"
+      precision: year
+      circa: true
+    grade: C
+    label: Letter after the evacuation of Anandpur
+    sources:
+      - src.grewal-2020-negotiations-with-aurangzeb
+      - src.grewal-1990-sikhs-of-the-punjab
+    note: The letter belongs to the period after the evacuation and before Aurangzeb's death in 1707.
+claims:
+  - text: The Zafarnama reproaches imperial officers for violating oaths made in connection with the
+      evacuation from Anandpur.
+    grade: A
+    sources:
+      - src.grewal-2020-negotiations-with-aurangzeb
+  - text: Grewal relates the letter to an invitation for the Guru to meet the emperor, a meeting
+      overtaken by Aurangzeb's death.
+    grade: B
+    sources:
+      - src.grewal-2020-negotiations-with-aurangzeb
+relations:
+  - kind: related-to
+    target: person.guru-gobind-singh
+  - kind: related-to
+    target: tradition.sikh-gurus
+  - kind: related-to
+    target: polity.mughal-empire
+tags:
+  - zafarnama
+  - persian
+  - sikh-history
+review:
+  status: draft
+  author: codex-gpt-6

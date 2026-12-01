@@ -1,0 +1,45 @@
+id: event.arunagirinathar-sings-tiruppukal
+type: event
+kind: dharma
+names:
+  en: Arunagirinathar composes the Tiruppukal hymns
+  iast: Aruṇakirinātar Tiruppukaḻ pāṭutal
+  native: அருணகிரிநாதர் திருப்புகழ் பாடுதல்
+  nativeLang: ta
+summary: Arunagirinathar composes Tamil hymns to Murugan with varied rhythmic patterns. The
+  collection known as Tiruppukal praises the deity at many shrines and became a repertoire for
+  devotional singing.
+summaries:
+  kids: Arunagirinathar wrote songs to Murugan. The songs use different rhythms and praise
+    Murugan in many places.
+  teen: The Tiruppukal gives Murugan worship a repertoire of hymns with elaborate rhythmic
+    patterns. Its songs also connect the deity with particular Tamil shrines.
+region: Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1401 CE
+      latest: 1500 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Kamil Zvelebil’s Tamil literary chronology
+    sources:
+      - src.zvelebil-1973-smile-of-murugan
+      - src.zvelebil-1992-companion-studies
+    note: The hymns are placed in the fifteenth century by literary history.
+claims:
+  - text: The Tiruppukal uses a wide variety of metres and praises Murugan at numerous shrines.
+    grade: B
+    sources:
+      - src.zvelebil-1973-smile-of-murugan
+      - src.zvelebil-1992-companion-studies
+relations: []
+tags:
+  - bhakti
+  - tamil
+  - murugan
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

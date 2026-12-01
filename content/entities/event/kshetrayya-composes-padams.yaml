@@ -1,0 +1,62 @@
+id: event.kshetrayya-composes-padams
+type: event
+kind: art
+names:
+  en: Kshetrayya composes padams invoking Muvva Gopala
+  iast: Kṣētrayya Muvvagōpāla padālanu raciṃcaḍaṃ
+  native: క్షేత్రయ్య మువ్వగోపాల పదాలను రచించడం
+  nativeLang: te
+summary: The Telugu padams associated with Kshetrayya invoke Krishna as Muvva Gopala. Their
+  voices of desire, anticipation and disappointment became part of South Indian music and
+  dance.
+summaries:
+  kids: Kshetrayya wrote Telugu songs that call Krishna Muvva Gopala. Singers and dancers use
+    them to tell stories of love and longing.
+  teen: Kshetrayya’s songs often speak in a woman’s voice and end by invoking Muvva Gopala.
+    References to contemporary rulers help place his poetry in the mid-seventeenth century.
+region: Telugu-speaking South India and the Nayaka courts
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1625 CE
+      latest: 1675 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Courtly references in a Kshetrayya padam
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Kṣetrayya
+    note: Narayana Rao and Shulman use references to Vijayaraghava Nayaka, Tirumala Nayaka and the
+      Golconda ruler to place the poet in the mid-seventeenth century.
+claims:
+  - text: Muvva Gopala appears as a recurring signature in the songs attributed to Kshetrayya.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Kṣetrayya
+  - text: The songs were transmitted in a repertoire of music and dance associated with
+      professional women performers.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Kṣetrayya
+relations:
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: tradition.carnatic-music
+  - kind: related-to
+    target: tradition.bharatanatyam
+  - kind: related-to
+    target: polity.thanjavur-nayak-kingdom
+  - kind: related-to
+    target: polity.golconda-sultanate
+tags:
+  - bhakti
+  - telugu
+  - padam
+  - dance
+review:
+  status: draft
+  author: codex-gpt-6

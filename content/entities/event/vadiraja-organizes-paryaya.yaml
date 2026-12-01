@@ -1,0 +1,30 @@
+id: event.vadiraja-organizes-paryaya
+type: event
+kind: dharma
+names:
+  en: "Udupi tradition credits Vadiraja with extending the paryaya rotation"
+summary: >-
+  Udupi's Madhva monasteries remember Vadiraja as the teacher who extended each turn administering Krishna worship to two years. The rotation distributes responsibility for temple service among eight mathas.
+summaries:
+  kids: >-
+    Eight monasteries take turns looking after worship at Udupi. A tradition says Vadiraja made each turn last two years.
+  teen: >-
+    Paryaya is the rotation of responsibility for the Krishna shrine. The Madhva tradition credits Vadiraja with changing the earlier arrangement to a two-year tenure for each matha.
+region: "Udupi, Karnataka"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1500", latest: "1600", precision: century, circa: true }
+    grade: D
+    label: "Udupi matha tradition"
+    sources: [src.stoker-2016-polemics-and-patronage]
+    note: >-
+      The sixteenth-century setting follows the period assigned to Vadiraja's activity.
+claims:
+  - text: >-
+      Stoker records the attribution to Vadiraja and describes how the cycle divides the supervision of worship among Udupi's Madhva monasteries.
+    grade: B
+    sources: [src.stoker-2016-polemics-and-patronage]
+relations:
+  - { kind: related-to, target: event.madhva-installs-udupi-krishna }
+tags: [dvaita,paryaya,temple-service]
+review: { status: draft, author: codex-gpt-6 }

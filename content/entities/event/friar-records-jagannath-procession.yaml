@@ -1,0 +1,28 @@
+id: event.friar-records-jagannath-procession
+type: event
+kind: dharma
+names:
+  en: "Odoric of Pordenone recounts an Indian chariot festival"
+summary: "In his travel account dictated at Padua in 1330, Odoric of Pordenone described an annual procession that carried a sacred image on a chariot. Historian Marianne O'Doherty identifies the Puri festival as a possible source of the story and allows that Odoric may have heard about it from others."
+summaries:
+  kids: "A medieval traveller told a story about people taking a sacred image through the streets in a chariot. Historians think he may have heard about Jagannath's festival at Puri."
+  teen: "Odoric's recording of the story is datable to 1330. The connection with Puri is plausible, and his presence at the Rath Yatra remains uncertain."
+region: "Padua, Italy, reporting on India"
+datings:
+  - method: documentary
+    range: { earliest: "1330", latest: "1330", precision: year, circa: false }
+    grade: A
+    label: "Dictation of Odoric's travel account at Padua"
+    sources: [{ id: "src.odoherty-2006-eyewitness-accounts-indies", locator: "pp. 57-59" }]
+claims:
+  - text: "Odoric's travel account describes an annual procession involving a sacred image carried in a chariot."
+    grade: A
+    sources: [{ id: "src.odoherty-2006-eyewitness-accounts-indies", locator: "p. 59" }]
+  - text: "O'Doherty suggests that the description could reflect knowledge of Jagannath's festival at Puri, possibly through reports."
+    grade: C
+    sources: [{ id: "src.odoherty-2006-eyewitness-accounts-indies", locator: "p. 59" }]
+relations:
+  - { kind: related-to, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: ["pilgrimage","puri","rath-yatra","travel-account"]
+review: { status: draft, author: codex-gpt-6 }

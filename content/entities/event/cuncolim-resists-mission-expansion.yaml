@@ -1,0 +1,41 @@
+id: event.cuncolim-resists-mission-expansion
+type: event
+kind: event
+names:
+  en: Cuncolim villagers and a Jesuit mission clash
+summary: In 1583, villagers at Cuncolim killed Jesuit missionaries and other Christians during a
+  confrontation over the mission's expansion. Portuguese authorities subsequently confiscated villages and
+  transferred them to Jesuit control.
+summaries:
+  kids: People in Cuncolim fought with a Christian mission over changes in their village. Missionaries and
+    other Christians were killed, and Portuguese officials later took control of several villages.
+  teen: The 1583 killings occurred amid conversion campaigns and conflicts over local authority. Colonial
+    records also document the confiscation and transfer of villages after the incident.
+region: Cuncolim, Goa
+datings:
+  - method: documentary
+    range:
+      earliest: "1583"
+      latest: "1583"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.axelrod-fuerch-1996-flight-of-deities
+claims:
+  - text: Axelrod and Fuerch place the killings in a dispute surrounding the erection of a cross and describe
+      subsequent confiscations in Salcete.
+    grade: B
+    sources:
+      - src.axelrod-fuerch-1996-flight-of-deities
+relations:
+  - kind: related-to
+    target: event.portuguese-conquest-of-goa
+tags:
+  - goa
+  - cuncolim
+  - jesuits
+  - salcete
+review:
+  status: draft
+  author: codex-gpt-6

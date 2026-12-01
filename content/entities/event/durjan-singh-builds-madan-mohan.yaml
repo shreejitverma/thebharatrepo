@@ -1,0 +1,39 @@
+id: event.durjan-singh-builds-madan-mohan
+type: event
+kind: dharma
+names:
+  en: Durjan Singh builds the Madan Mohan temple
+summary: Malla ruler Durjan Singh commissioned the Madan Mohan temple in 1694. The Krishna shrine uses a
+  single tower over a brick structure ornamented with terracotta.
+summaries:
+  kids: A Malla king built a temple to Krishna called Madan Mohan. It has one tower above its decorated walls.
+  teen: The temple made for Durjan Singh is an ekaratna, or single-towered, shrine. Its form differs from the
+    five towers of the earlier Shyam Rai temple.
+region: Bishnupur, West Bengal
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1694"
+      latest: "1694"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.bankura-bishnupur-monuments
+      - src.isi-bishnupur-heritage-image-database
+claims:
+  - text: The temple is attributed to Durjan Singh and classified as an ekaratna shrine.
+    grade: B
+    sources:
+      - src.bankura-bishnupur-monuments
+      - src.isi-bishnupur-heritage-image-database
+relations:
+  - kind: related-to
+    target: person.krishna
+tags:
+  - bishnupur
+  - malla
+  - terracotta
+review:
+  status: draft
+  author: codex-gpt-6

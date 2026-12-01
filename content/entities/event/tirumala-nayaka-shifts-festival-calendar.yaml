@@ -1,0 +1,45 @@
+id: event.tirumala-nayaka-shifts-festival-calendar
+type: event
+kind: art
+names:
+  en: Tirumala Nayaka reorganises Madurai's Chittirai festival
+summary: Tirumala Nayaka brought the wedding of Minakshi and Sundareshvara into the Chittirai festival
+  cycle. The change placed the wedding alongside the procession of the Vaishnava deity Alagar to the
+  Vaigai River.
+summaries:
+  kids: A ruler of Madurai put two celebrations in the same festival season. One honours the marriage of
+    Minakshi, and the other accompanies Alagar to the river.
+  teen: Tirumala Nayaka's calendar change linked festivals of two temple institutions without erasing their
+    separate rituals. Together they made the streets and riverbanks part of Madurai's ceremonial life.
+region: Madurai, Tamil Nadu
+datings:
+  - method: documentary
+    range:
+      earliest: 1623 CE
+      latest: 1659 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Calendar change under Tirumala Nayaka
+    sources:
+      - id: src.fisher-2017-hindu-pluralism
+        locator: The Tiruvilaiyatal Puranam in Seventeenth-century Madurai
+    note: Fisher attributes the change to Tirumala Nayaka's reign.
+claims:
+  - text: Fisher identifies the addition of the divine wedding to the Chittirai cycle as a reorganisation
+      under Tirumala Nayaka.
+    grade: B
+    sources:
+      - id: src.fisher-2017-hindu-pluralism
+        locator: The Tiruvilaiyatal Puranam in Seventeenth-century Madurai
+relations:
+  - kind: located-at
+    target: site.meenakshi-temple-madurai
+  - kind: related-to
+    target: polity.madurai-nayak-dynasty
+tags:
+  - chittirai
+  - temple-festival
+review:
+  status: draft
+  author: codex-gpt-6

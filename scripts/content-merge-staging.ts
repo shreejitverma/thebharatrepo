@@ -30,7 +30,9 @@ const batchArticles = path.join(batch, '_content');
 async function main() {
   // 1. Validate published content plus this batch.
   process.env.CONTENT_ROOTS = `content:${path.relative(ROOT, batch)}`;
-  process.env.ARTICLES_ROOT = fs.existsSync(batchArticles) ? path.relative(ROOT, batchArticles) : '';
+  // A batch without articles validates against the published articles, which debates and learning paths link to.
+  if (fs.existsSync(batchArticles)) process.env.ARTICLES_ROOT = path.relative(ROOT, batchArticles);
+  else delete process.env.ARTICLES_ROOT;
   const { loadContentUncached, sameWork } = await import('../src/lib/content/load');
   const { SourceSchema } = await import('../src/lib/content/schema');
   const g = loadContentUncached();

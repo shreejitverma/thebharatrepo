@@ -1,0 +1,64 @@
+id: event.rama-lifts-shiva-bow
+type: event
+kind: dharma
+names:
+  en: "Rama breaks Shiva's bow and wins Sita's hand"
+  iast: "Rāmeṇa Śivadhanurbhaṅga"
+  native: "रामेण शिवधनुर्भङ्ग"
+summary: >-
+  In the Valmiki Ramayana, King Janaka offers Sita in marriage to the man who can meet the trial
+  of Shiva's bow. Rama raises the bow and breaks it as he draws it.
+summaries:
+  kids: >-
+    In the Ramayana, King Janaka sets a trial with a mighty bow before Sita's marriage. Rama draws
+    it so far that it breaks.
+  teen: >-
+    In the Balakanda, lifting and drawing Shiva's bow is the test that Janaka sets. When the bow
+    breaks in Rama's hands, Janaka sends for Rama's family to arrange the marriage.
+region: "Mithila in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Balakanda of the Valmiki Ramayana describes Janaka's vow and the breaking of the bow as
+      Rama draws it in the assembly.
+    grade: A
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+  - text: >-
+      Textual scholarship generally treats the framing books of the Valmiki Ramayana as later than
+      the core narrative of Books 2 to 6.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.brockington-1998-sanskrit-epics
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: polity.videha }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "codex-gpt-6" }

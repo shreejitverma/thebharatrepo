@@ -1,0 +1,42 @@
+id: event.tripura-chaturdasha-deities-relocated
+type: event
+kind: dharma
+names:
+  en: Krishna Manikya re-establishes the fourteen-deity shrine at Old Agartala
+summary: Under Krishna Manikya, the cult of the fourteen deities was established at Old Agartala as the
+  Manikya court moved from Udaipur. The new shrine continued a collective form of royal worship.
+summaries:
+  kids: When Tripura's rulers moved their court, they set up a shrine for fourteen deities in their new home.
+  teen: Deepayan Chakraborty connects Krishna Manikya's re-establishment of the shrine to the move to Old
+    Agartala and traces the cult's relationship to local practices and Manikya kingship.
+region: Old Agartala, Tripura
+datings:
+  - method: documentary
+    range:
+      earliest: "1760"
+      latest: "1783"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.chakraborty-2018-legitimization-tripuri-state
+    label: Re-establishment during Krishna Manikya's reign
+claims:
+  - text: Chakraborty describes links between forms of worship among Tripura's hill communities and the
+      fourteen-deity cult maintained at the Manikya court.
+    grade: C
+    sources:
+      - src.chakraborty-2018-legitimization-tripuri-state
+relations:
+  - kind: related-to
+    target: polity.manikya-dynasty
+  - kind: related-to
+    target: text.rajmala
+tags:
+  - tripura
+  - chaturdasha-devata
+  - manikya
+  - kharchi
+review:
+  status: draft
+  author: codex-gpt-6

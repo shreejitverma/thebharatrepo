@@ -1,0 +1,69 @@
+id: event.tontaratippoti-sings-srirangam
+type: event
+kind: dharma
+names:
+  en: Tondaradippodi Alvar composes a hymn to wake Ranganatha
+  iast: Toṇṭaraṭippoṭi Āḻvār Tiruppaḷḷiyeḻucci pāṭutal
+  native: தொண்டரடிப்பொடி ஆழ்வார் திருப்பள்ளியெழுச்சி பாடுதல்
+  nativeLang: ta
+summary: In the Tiruppalliyezhuchi, Tondaradippodi Alvar describes the break of day and calls
+  on Ranganatha of Srirangam to rise. The date of composition remains disputed.
+summaries:
+  kids: Tondaradippodi wrote a morning song asking Ranganatha to wake as the sun rises at
+    Srirangam.
+  teen: The poem turns the sights and sounds of dawn into a call for Ranganatha to rise. Its
+    liturgical form is one clue in debates about where it belongs among the Alvar hymns.
+region: Srirangam, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 901 CE
+      latest: 1000 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Tenth-century reading of Hardy’s sequence by Lynn Ate
+    sources:
+      - src.hardy-1983-viraha-bhakti
+      - src.ate-2019-tirumankai-shorter-works
+    note: Hardy treats the elaborate ritual form and strong focus on Srirangam as signs of a later
+      stage of Alvar poetry.
+  - method: textual-internal
+    range:
+      earliest: 601 CE
+      latest: 800 CE
+      precision: century
+      circa: true
+    grade: C
+    label: R. K. K. Rajarajan’s middle group of the Alvars
+    sources:
+      - id: src.rajarajan-2013-vaishnava-divyadesas
+        locator: pp. 49-50
+    note: Rajarajan groups Tondaradippodi with earlier poets on the evidence of the sacred places
+      named in the corpus.
+claims:
+  - text: The Tiruppalliyezhuchi addresses the deity of Srirangam in the form of an awakening hymn.
+    grade: B
+    sources:
+      - src.hardy-1983-viraha-bhakti
+      - src.narayanan-1994-vernacular-veda
+  - text: A Chola-period record discussed by V. N. Hari Rao describes an endowment for reciting
+      the Tiruppalliyezhuchi and Tiruvaymoli at Srirangam.
+    grade: B
+    sources:
+      - src.harirao-1967-srirangam-temple
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: site.srirangam-ranganathaswamy-temple
+debate: Rajarajan places Tondaradippodi in the seventh or eighth century in his study of the
+  shrines. Lynn Ate’s reading of Hardy’s literary chronology places him in the tenth century.
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - temple-liturgy
+review:
+  status: draft
+  author: codex-gpt-6

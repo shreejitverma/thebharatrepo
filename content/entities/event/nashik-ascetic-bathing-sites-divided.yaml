@@ -1,0 +1,25 @@
+id: event.nashik-ascetic-bathing-sites-divided
+type: event
+kind: event
+names:
+  en: "The Peshwas separate ascetic bathing sites at the Nashik Simhastha"
+summary: "Following a clash between ascetic groups at Trimbak in 1789, the Peshwa administration is credited with setting distinct bathing arrangements. The division came to associate Shaiva ascetics with Trimbakeshwar and Vaishnava ascetics with Nashik."
+summaries:
+  kids: "After groups of pilgrims fought over bathing at Trimbak, authorities assigned them separate places to enter the water."
+  teen: "Peshwa-era records preserve decisions about ascetic bathing. The later pattern placed different orders at different sites along the Godavari."
+region: "Nashik and Trimbakeshwar, Maharashtra"
+datings:
+  - method: documentary
+    range: { earliest: "1789", latest: "1789", precision: year, circa: false }
+    grade: B
+    label: "Peshwa-era decisions after the Trimbak conflict"
+    sources: ["src.maharashtra-2026-nashik-kumbh-timeline", "src.lochtefeld-2004-construction-kumbha-mela"]
+claims:
+  - text: "The Maharashtra government's chronology dates the Trimbak conflict and Peshwa decision to September 1789."
+    grade: B
+    sources: ["src.maharashtra-2026-nashik-kumbh-timeline"]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+  - { kind: related-to, target: polity.maratha-empire }
+tags: ["pilgrimage","simhastha","nashik","trimbakeshwar"]
+review: { status: draft, author: codex-gpt-6 }

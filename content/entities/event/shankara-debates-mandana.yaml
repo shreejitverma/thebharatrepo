@@ -1,0 +1,34 @@
+id: event.shankara-debates-mandana
+type: event
+kind: dharma
+names:
+  en: "Shankara debates Mandana Mishra in Advaita tradition"
+summary: >-
+  Advaita victory narratives tell of a debate between Shankara and Mandana Mishra about religious action and liberating knowledge. In the Madhaviya Shankara Digvijaya, Mandana's wife judges the exchange.
+summaries:
+  kids: >-
+    In a traditional story, two teachers debate how people find spiritual freedom. Mandana's wife listens to both sides and judges the debate.
+  teen: >-
+    The victory narrative uses an encounter between two philosophers to dramatize the place of ritual action and knowledge. Their surviving philosophical writings and the later accounts of their meeting are different kinds of evidence.
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "700", latest: "820", precision: century, circa: true }
+    grade: D
+    label: "Advaita victory narratives in the conventional early medieval setting"
+    sources: [src.bader-2000-conquest-four-quarters, src.clark-2006-dasanami-samnyasis]
+    note: >-
+      The range places the story within a conventional setting for Shankara's teaching career. The narratives give the encounter its sequence.
+claims:
+  - text: >-
+      The Madhaviya Shankara Digvijaya presents Ubhaya Bharati as the judge and has Mandana embrace renunciation after the debate.
+    grade: B
+    sources: [src.bader-2000-conquest-four-quarters]
+  - text: >-
+      Matthew Clark distinguishes the biographical identification of Mandana with Sureshvara from evidence in the philosophers' writings, which also preserve differences in their views.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: person.mandana-mishra }
+tags: [advaita,mimamsa,hagiography]
+review: { status: draft, author: codex-gpt-6 }

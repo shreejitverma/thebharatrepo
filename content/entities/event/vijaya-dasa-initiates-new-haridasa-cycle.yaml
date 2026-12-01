@@ -1,0 +1,56 @@
+id: event.vijaya-dasa-initiates-new-haridasa-cycle
+type: event
+kind: dharma
+names:
+  en: Vijaya Dasa renews Kannada Haridasa teaching
+  iast: Vijayadāsaru Haridāsa bōdhaneyannu muṃduvarisuvudu
+  native: ವಿಜಯದಾಸರು ಹರಿದಾಸ ಬೋಧನೆಯನ್ನು ಮುಂದುವರಿಸುವುದು
+  nativeLang: kn
+summary: Vijaya Dasa builds an eighteenth-century Haridasa teaching circle and composes
+  Kannada devotional songs. His students and successors carry this repertoire of song and
+  Madhva teaching onward.
+summaries:
+  kids: Vijaya Dasa wrote Kannada songs and taught other people how to share their devotion to
+    Vishnu.
+  teen: Vijaya Dasa’s compositions and followers helped renew Haridasa teaching in the
+    eighteenth century. He identifies Vitthala in his songs through the signature Vijaya
+    Vitthala.
+region: Raichur region, Karnataka
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1701 CE
+      latest: 1760 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Eighteenth-century Haridasa revival
+    sources:
+      - src.sharma-2000-dvaita-school-history
+    note: The range places Vijaya’s teaching and composition in the generation between the older
+      Kannada Haridasa poets and Jagannatha Dasa.
+claims:
+  - text: Vijaya Dasa’s Kannada devotional compositions use the signature Vijaya Vitthala.
+    grade: B
+    sources:
+      - src.sharma-2000-dvaita-school-history
+  - text: The history of Dvaita literature groups Vijaya Dasa and his successors in a renewed
+      period of Haridasa teaching.
+    grade: B
+    sources:
+      - src.sharma-2000-dvaita-school-history
+relations:
+  - kind: related-to
+    target: person.madhvacharya
+  - kind: related-to
+    target: person.purandara-dasa
+  - kind: related-to
+    target: event.purandara-sings-in-kannada
+tags:
+  - bhakti
+  - kannada
+  - haridasa
+  - devotional-song
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,34 @@
+id: "event.kukkanur-navalinga-temples-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders establish the Navalinga shrines at Kukkanur"
+summary: "Builders at Kukkanur arranged nine sandstone shrines around a series of halls. The design belongs to the architectural transition from the Rashtrakuta period to the later Chalukyas."
+summaries:
+  kids: "Nine small stone shrines stand around a row of halls at Kukkanur. Their builders made each shrine with a square base."
+  teen: "The complex preserves the use of sandstone and pillars partly turned on a lathe. Those details help place the shrines in the transition to later Chalukya architecture."
+region: "Koppal, Karnataka"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "850 CE"
+      latest: "975 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Late Rashtrakuta architectural phase"
+    sources: ["src.hardy-1995-indian-temple-architecture"]
+    note: "The dating is comparative and includes the period before the later Chalukya building traditions took shape."
+claims:
+  - text: "The Navalinga group consists of nine small, square sandstone shrines organized around a row of halls."
+    grade: "B"
+    sources: ["src.hardy-1995-indian-temple-architecture"]
+relations:
+  - kind: "related-to"
+    target: "polity.rashtrakuta-dynasty"
+  - kind: "related-to"
+    target: "polity.chalukya-dynasty-of-kalyani"
+tags: ["shaivism","sandstone","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

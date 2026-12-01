@@ -1,0 +1,28 @@
+id: event.m-s-subbulakshmi-meera-film-released
+type: event
+kind: art
+names:
+  en: "The Tamil film Meera brings Subbulakshmi’s Mirabai to cinema audiences"
+summary: "The Tamil film Meera appeared in 1945 with M. S. Subbulakshmi playing the poet and Krishna devotee Mirabai. The film’s songs also reached listeners through gramophone records."
+summaries:
+  kids: "M. S. Subbulakshmi played Mirabai, a poet who sang to Krishna, in the 1945 Tamil film Meera. People could also listen to the songs on records."
+  teen: "The 1945 Tamil release of Meera used cinema and recorded song to present Mirabai’s devotion to Krishna. National Film Archive publicity material identifies Subbulakshmi as the lead."
+region: "Tamil-language cinema, India"
+datings:
+  - method: documentary
+    range: { earliest: "1945", latest: "1945", precision: year, circa: false }
+    grade: A
+    label: "National Film Archive of India release record"
+    sources: ["src.national-film-archive-1945-meera"]
+claims:
+  - text: "The archive identifies Meera as a 1945 Tamil film directed by Ellis R. Duncan and starring M. S. Subbulakshmi in the title role."
+    grade: A
+    sources: ["src.national-film-archive-1945-meera"]
+  - text: "The archive notes that songs from the film became popular on gramophone records."
+    grade: B
+    sources: ["src.national-film-archive-1945-meera"]
+relations:
+  - { kind: related-to, target: person.mirabai }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: tradition.carnatic-music }
+review: { status: draft, author: "codex-gpt-6" }

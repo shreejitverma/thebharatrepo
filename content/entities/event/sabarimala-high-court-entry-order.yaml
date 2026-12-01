@@ -1,0 +1,25 @@
+id: event.sabarimala-high-court-entry-order
+type: event
+kind: event
+names:
+  en: "The Kerala High Court upholds Sabarimala's age-based entry restriction"
+summary: "The Kerala High Court upheld Sabarimala's exclusion of women aged 10 to 50 and directed the Travancore Devaswom Board to enforce it throughout the year. The judges treated the restriction as a usage of the temple."
+summaries:
+  kids: "Kerala's High Court told the temple board to enforce its rule restricting entry for women in a specific age group."
+  teen: "In S. Mahendran, the High Court treated the exclusion as protected temple usage and ordered its enforcement. Its decision preceded the Supreme Court's 2018 ruling."
+region: "Sabarimala, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "1991", latest: "1991", precision: day, circa: false }
+    grade: A
+    label: "5 April 1991 judgment"
+    sources: ["src.kerala-high-court-1991-mahendran", "src.das-acevedo-2024-battle-for-sabarimala"]
+claims:
+  - text: "Counsel for the Woman Lawyers’ Federation invoked the statutory right of access to places of public worship. The court upheld the restriction and directed the board to enforce it throughout the year."
+    grade: A
+    sources: ["src.kerala-high-court-1991-mahendran"]
+relations:
+  - { kind: related-to, target: event.sabarimala-temple-rebuilt-after-fire }
+debate: "Counsel for the Woman Lawyers’ Federation argued that Kerala’s public worship law guaranteed equal access. The High Court accepted the restriction as a temple usage and ordered the board to enforce it year-round."
+tags: ["pilgrimage","sabarimala","temple-entry"]
+review: { status: draft, author: codex-gpt-6 }

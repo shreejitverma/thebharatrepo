@@ -1,0 +1,48 @@
+id: event.aurangzeb-restores-jizya
+type: event
+kind: event
+names:
+  en: Aurangzeb reimposes jizya
+summary: Aurangzeb reimposed jizya in 1679. Historical accounts record protests and indicate that
+  enforcement varied across the empire.
+summaries:
+  kids: Aurangzeb brought back a tax on many non-Muslim subjects. People in Delhi gathered to object.
+  teen: The decree revived a poll tax whose rates depended on means and whose rules allowed
+    exemptions. Contemporary accounts describe public protest, while surviving evidence points to
+    uneven collection.
+region: Mughal Empire
+datings:
+  - method: documentary
+    range:
+      earliest: "1679"
+      latest: "1679"
+      precision: year
+      circa: false
+    grade: A
+    label: Mughal fiscal decree and contemporary accounts
+    sources:
+      - src.chandra-1969-jizyah
+      - src.richards-1993-mughal-empire
+claims:
+  - text: The levy was restored in 1679 and provided for different rates and categories of exemption.
+    grade: A
+    sources:
+      - src.chandra-1969-jizyah
+  - text: Contemporary accounts record protests in Delhi, and John F. Richards describes enforcement as
+      uneven.
+    grade: B
+    sources:
+      - src.chandra-1969-jizyah
+      - src.richards-1993-mughal-empire
+relations:
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.akbar-removes-jizya
+tags:
+  - jizya
+  - taxation
+  - mughal
+review:
+  status: draft
+  author: codex-gpt-6

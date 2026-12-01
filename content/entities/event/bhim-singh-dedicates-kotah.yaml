@@ -1,0 +1,49 @@
+id: event.bhim-singh-dedicates-kotah
+type: event
+kind: dharma
+names:
+  en: Bhim Singh I recognises Brijnathji as ruler of Kotah
+summary: Bhim Singh I represented Brijnathji, a form of Krishna, as the ruler of Kotah and himself as the
+  deity's minister. Court painting depicts the relationship through the regalia given to the deity and
+  the service performed by the ruler.
+summaries:
+  kids: Bhim Singh honoured Krishna as the ruler of his kingdom. A painting shows him attending Krishna,
+    who sits on a throne.
+  teen: Bhim Singh's attachment to the Vallabha tradition gave royal service a devotional form. A painting
+    dated around 1719 to 1720 shows Brijnathji enthroned with the trappings of sovereignty.
+region: Kota, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: 1719 CE
+      latest: 1719 CE
+      precision: year
+      circa: true
+    grade: C
+    label: J. P. Losty's chronology for the declaration
+    sources:
+      - src.losty-2019-rajput-paintings
+claims:
+  - text: Losty dates the declaration of Brijnathji as ruler to 1719 and describes Bhim Singh's role as that
+      of a diwan or minister.
+    grade: B
+    sources:
+      - src.losty-2019-rajput-paintings
+  - text: The Philadelphia painting shows the ruler attending Brijnathji, who sits on a throne with royal
+      ornaments.
+    grade: A
+    sources:
+      - src.philadelphia-museum-bhim-singh-brijnathji
+relations:
+  - kind: related-to
+    target: person.krishna
+  - kind: related-to
+    target: person.vallabhacharya
+  - kind: related-to
+    target: tradition.rajput-painting
+tags:
+  - pusti-marg
+  - kotah
+review:
+  status: draft
+  author: codex-gpt-6

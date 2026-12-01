@@ -1,0 +1,25 @@
+id: event.puri-nabakalebara-1996
+type: event
+kind: dharma
+names:
+  en: "Puri renews Jagannath's wooden images in 1996"
+summary: "In the 1996 Nabakalebara, temple servitors renewed the wooden images of Jagannath, Balabhadra, Subhadra and Sudarshana. The renewal preceded the next ceremony at Puri by nineteen years."
+summaries:
+  kids: "Temple workers in Puri made new wooden images for Jagannath and three other sacred figures. They carried out ceremonies to replace the older images."
+  teen: "A. K. Pattanayak lists 1996 as the last Nabakalebara of the twentieth century and identifies the four images renewed in the rite."
+region: "Puri, Odisha"
+datings:
+  - method: documentary
+    range: { earliest: "1996", latest: "1996", precision: year, circa: false }
+    grade: A
+    label: "1996 renewal recorded by A. K. Pattanayak"
+    sources: ["src.pattanayak-2015-nabakalebara"]
+claims:
+  - text: "A. K. Pattanayak lists the 1996 Nabakalebara among six twentieth-century renewals at Puri."
+    grade: A
+    sources: ["src.pattanayak-2015-nabakalebara"]
+relations:
+  - { kind: located-at, target: site.jagannath-temple-puri }
+  - { kind: related-to, target: tradition.jagannath-cult }
+tags: ["pilgrimage","puri","nabakalebara"]
+review: { status: draft, author: codex-gpt-6 }

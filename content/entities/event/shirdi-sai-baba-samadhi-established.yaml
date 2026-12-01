@@ -1,0 +1,41 @@
+id: event.shirdi-sai-baba-samadhi-established
+type: event
+kind: dharma
+names:
+  en: Devotees inter Sai Baba in the Buti Wada
+summary: After Sai Baba died in 1918, his followers interred him in the Buti Wada in Shirdi. The burial
+  place became the focal point of what is now the Samadhi Mandir.
+summaries:
+  kids: When Sai Baba died, his followers buried him in a building in Shirdi. It became a shrine that people
+    visit to remember him.
+  teen: The interment placed Sai Baba's tomb in the Buti Wada. The building became a permanent centre for
+    pilgrimage and public worship after his death.
+region: Shirdi, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: "1918"
+      latest: "1918"
+      precision: year
+      circa: false
+    grade: B
+    sources:
+      - src.mclain-2016-afterlife-sai-baba
+      - src.rigopoulos-1993-life-teachings-sai-baba
+claims:
+  - text: Biographers identify the Buti Wada as Sai Baba's burial site and trace its later development as the
+      Samadhi Mandir.
+    grade: B
+    sources:
+      - src.mclain-2016-afterlife-sai-baba
+      - src.rigopoulos-1993-life-teachings-sai-baba
+relations:
+  - kind: related-to
+    target: event.shirdi-sai-settles
+tags:
+  - shirdi
+  - sai-baba
+  - samadhi
+review:
+  status: draft
+  author: codex-gpt-6

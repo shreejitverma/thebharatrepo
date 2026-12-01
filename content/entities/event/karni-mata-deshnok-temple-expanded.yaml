@@ -1,0 +1,36 @@
+id: event.karni-mata-deshnok-temple-expanded
+type: event
+kind: dharma
+names:
+  en: Ganga Singh adds carved portals to the Karni Mata temple
+summary: Ganga Singh of Bikaner is credited with erecting the carved portals at the Karni Mata temple in the
+  early twentieth century. His patronage continued a connection between Deshnok's shrine and the Bikaner
+  ruling house.
+summaries:
+  kids: A ruler of Bikaner named Ganga Singh had carved entrances built for the Karni Mata temple at Deshnok.
+  teen: India's Ministry of Tourism attributes the shrine's early twentieth-century carved portals to Ganga
+    Singh of Bikaner.
+region: Deshnok, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1900"
+      latest: "1943"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.rajasthan-tourism-karni-mata-temple
+claims:
+  - text: India's Ministry of Tourism attributes the carved portals to Ganga Singh's patronage in the early
+      twentieth century.
+    grade: C
+    sources:
+      - src.rajasthan-tourism-karni-mata-temple
+tags:
+  - deshnok
+  - bikaner
+  - karni-mata
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,52 @@
+id: event.daksha-sacrifice-disrupted
+type: event
+kind: dharma
+names:
+  en: "Shiva's followers disrupt Daksha's sacrifice"
+  iast: "Dakṣayajñavidhvaṃsa"
+  native: "दक्षयज्ञविध्वंस"
+summary: >-
+  In the Bhagavata Purana, Daksha excludes Shiva from his sacrifice. After Sati dies, Shiva sends
+  Virabhadra and his followers, who break up the rite. The Mahabharata preserves a different telling
+  of the clash.
+summaries:
+  kids: >-
+    In a Puranic story, Daksha leaves Shiva out of a ceremony. Shiva sends Virabhadra and his
+    followers to break it up. Later the ceremony is put right.
+  teen: >-
+    The Mahabharata and Bhagavata Purana both ask what happens when a sacrifice leaves Shiva out. In
+    the Puranic version, the quarrel also involves Daksha's daughter Sati and her marriage to Shiva.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "1971219102 BCE", latest: "1664499102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "First manvantara in the Bhagavata genealogy"
+    sources:
+      - { id: src.gretil-bhagavata-purana-4, locator: "4.1-7 and 4.30.48-50" }
+      - { id: src.taylor-2021-visnu-purana, locator: "1.7 and 3.1" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: >-
+      The Bhagavata Purana links Daksha's sacrifice to his first life, when he is married to
+      Prasuti, daughter of Svayambhuva Manu. The range uses the first Manu's full age in the
+      standard reckoning.
+claims:
+  - text: >-
+      The Shanti Parvan preserves an early account in which Uma, the mountain king's daughter, asks
+      why Shiva has no share in Daksha's sacrifice. The story ends with Shiva receiving a share.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "12.274" }
+      - { id: src.grenner-2026-shakti-pithas, locator: "Chapter 3" }
+  - text: >-
+      In the Bhagavata Purana, Virabhadra appears after Sati's death and leads Shiva's followers
+      against the sacrifice. The rite resumes after Daksha is restored.
+    grade: A
+    sources:
+      - { id: src.gretil-bhagavata-purana-4, locator: "4.4-7" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: text.skanda-purana }
+  - { kind: related-to, target: cosmology.manvantara }
+tags: [purana, daksha, shaiva]
+review: { status: draft, author: "codex-gpt-6" }

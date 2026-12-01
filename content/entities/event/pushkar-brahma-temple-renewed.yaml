@@ -1,0 +1,35 @@
+id: event.pushkar-brahma-temple-renewed
+type: event
+kind: dharma
+names:
+  en: Patrons renew Pushkar's Brahma temple
+summary: The Brahma temple at Pushkar underwent a major renewal conventionally dated to 1809. It preserved a
+  place of worship for Brahma near the pilgrimage lake.
+summaries:
+  kids: Builders renewed the temple to Brahma near Pushkar's lake in the early 1800s.
+  teen: The monument survey distinguishes the renewal assigned to 1809 from an earlier repair under Sawai Jai
+    Singh reported by an inscription.
+region: Pushkar, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: "1800"
+      latest: "1810"
+      precision: decade
+      circa: true
+    grade: C
+    sources:
+      - src.sarda-1911-ajmer
+    label: Early nineteenth-century reconstruction
+claims:
+  - text: The monument inventory assigns the latest of several historical repairs or reconstructions to 1809.
+    grade: C
+    sources:
+      - src.sarda-1911-ajmer
+tags:
+  - pushkar
+  - brahma
+  - temple-restoration
+review:
+  status: draft
+  author: codex-gpt-6

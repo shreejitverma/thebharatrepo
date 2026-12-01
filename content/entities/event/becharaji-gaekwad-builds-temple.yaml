@@ -1,0 +1,47 @@
+id: event.becharaji-gaekwad-builds-temple
+type: event
+kind: dharma
+names:
+  en: Manajirao Gaekwad completes the Bahuchara Mata temple
+summary: A bilingual inscription at the shrine records the completion of Manajirao Gaekwad's temple for
+  Bahuchara Mata. The project extended Gaekwad patronage of an established Goddess shrine.
+summaries:
+  kids: An inscription at the doorway says Manajirao Gaekwad had the temple completed. People had worshipped
+    Bahuchara Mata in the area before the new building.
+  teen: The completion inscription is in Sanskrit and Gujarati and gives Vikram Samvat 1839. Damajirao Gaekwad
+    had previously assigned village revenues to support the shrine.
+region: Becharaji, Gujarat
+datings:
+  - method: epigraphic
+    range:
+      earliest: "1782"
+      latest: "1783"
+      precision: year
+      circa: true
+    grade: A
+    sources:
+      - id: src.yagnik-2010-idea-of-gujarat
+        locator: The Lives of Bahuchara Mata, p. 87
+    label: Vikram Samvat 1839 in the completion inscription
+claims:
+  - text: The entrance inscription credits Manajirao Gaekwad with the completion of the temple.
+    grade: A
+    sources:
+      - id: src.yagnik-2010-idea-of-gujarat
+        locator: The Lives of Bahuchara Mata, p. 87
+  - text: Damajirao had earlier assigned the revenues of Bechar, Sankhalpur and Dodivada to support the shrine.
+    grade: B
+    sources:
+      - id: src.yagnik-2010-idea-of-gujarat
+        locator: The Lives of Bahuchara Mata, p. 87
+relations:
+  - kind: related-to
+    target: polity.maratha-empire
+tags:
+  - becharaji
+  - bahuchara-mata
+  - gaekwad
+  - shakti
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,45 @@
+id: event.vijayaraghava-sponsors-mannargudi
+type: event
+kind: dharma
+names:
+  en: Vijayaraghava Nayaka presents himself as Rajagopala's devotee at Mannargudi
+summary: Thanjavur ruler Vijayaraghava Nayaka's patronage of Rajagopala is visible in a royal bronze and
+  in court literature. The portrait presents the ruler worshipping Krishna at the temple.
+summaries:
+  kids: Vijayaraghava supported a temple to Krishna. A metal image shows the king at worship.
+  teen: Court works remember Vijayaraghava as Mannarudasa, servant of Rajagopala. A royal bronze at the
+    temple gives material form to this relationship.
+region: Mannargudi, Tamil Nadu
+datings:
+  - method: art-historical
+    range:
+      earliest: 1634 CE
+      latest: 1673 CE
+      precision: century
+      circa: true
+    grade: B
+    label: Vijayaraghava's reign and temple patronage
+    sources:
+      - src.vriddhagirisan-1942-nayaks-of-tanjore
+      - src.aiyangar-1919-sources-vijayanagar-history
+claims:
+  - text: Sources of Vijayanagar History records a bronze image of Vijayaraghava before Rajagopala in the
+      posture of worship.
+    grade: B
+    sources:
+      - src.aiyangar-1919-sources-vijayanagar-history
+  - text: Court literature associates Vijayaraghava with the name Mannarudasa, servant of the temple's deity.
+    grade: B
+    sources:
+      - src.vriddhagirisan-1942-nayaks-of-tanjore
+relations:
+  - kind: related-to
+    target: polity.thanjavur-nayak-kingdom
+  - kind: related-to
+    target: person.krishna
+tags:
+  - mannargudi
+  - nayaka
+review:
+  status: draft
+  author: codex-gpt-6

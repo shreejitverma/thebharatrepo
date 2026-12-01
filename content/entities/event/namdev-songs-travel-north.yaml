@@ -1,0 +1,48 @@
+id: "event.namdev-songs-travel-north"
+type: "event"
+kind: "dharma"
+names:
+  en: "Namdev’s songs enter north Indian devotional circulation"
+  native: "नामदेवांच्या पदांचा उत्तर भारतात प्रसार"
+  iast: "Nāmdevāñcyā padāñcā Uttar Bhāratāt prasār"
+  nativeLang: "mr"
+summary: "Songs attributed to Namdev circulated beyond Maharashtra and entered north Indian devotional collections. Hindi-language witnesses and the Sikh Adi Granth document his reception across regional and linguistic boundaries."
+summaries:
+  kids: "People in different parts of India learned songs they knew by Namdev’s name. Some of the songs became part of Sikh scripture."
+  teen: "Anantadas wrote about Namdev in northern India by the late sixteenth century, and hymns attributed to Namdev entered the 1604 Adi Granth. These records establish the northern reception of his songs."
+region: "Maharashtra, Rajasthan and Punjab"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1300 CE"
+      latest: "1600 CE"
+      precision: "century"
+      circa: true
+    grade: "C"
+    label: "Northern diffusion before canonical collection"
+    sources:
+      - "src.novetzke-2008-religion-public-memory"
+    note: "The interval covers possible transmission after the beginning of Namdev’s career and attested northern reception by the late sixteenth century."
+claims:
+  - text: "Novetzke distinguishes the Marathi, Hindi and Punjabi traditions that transmitted songs or stories under Namdev’s name."
+    grade: "B"
+    sources:
+      - "src.novetzke-2008-religion-public-memory"
+  - text: "The Adi Granth includes hymns under Namdev’s name, documenting a Sikh reception of his verse."
+    grade: "A"
+    sources:
+      - "src.singh-2003-guru-granth-sahib"
+relations:
+  - kind: "related-to"
+    target: "person.namdev"
+  - kind: "related-to"
+    target: "text.guru-granth-sahib"
+  - kind: "related-to"
+    target: "tradition.pandharpur-wari"
+tags:
+  - "bhakti"
+  - "namdev"
+  - "oral-transmission"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

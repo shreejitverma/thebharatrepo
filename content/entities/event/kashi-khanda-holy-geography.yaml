@@ -1,0 +1,35 @@
+id: event.kashi-khanda-holy-geography
+type: event
+kind: dharma
+names:
+  en: "Redactors reshape Kashi's sacred geography in the Kashi Khanda"
+summary: "The Kashi Khanda redactors presented Varanasi's sacred places through interconnected stories and praise of Shiva. Scholars disagree on when this reworking took shape."
+summaries:
+  kids: "Authors gathered stories about sacred places in Kashi and explained why they matter to worshippers of Shiva."
+  teen: "In the Kashi Khanda, inherited stories about Varanasi were reworked to give new prominence to Vishveshvara. Scholars differ on whether the text took shape around the eleventh century or in the late thirteenth to mid-fourteenth century."
+region: "Varanasi, Uttar Pradesh"
+datings:
+  - method: textual-internal
+    range: { earliest: "1275", latest: "1350", precision: century, circa: true }
+    grade: C
+    label: "Eck, Sukul and Bakker on the received version"
+    sources: ["src.smith-2007-kashikhanda-varanasi"]
+    note: "The dates estimate the development of the received redaction."
+  - method: textual-internal
+    range: { earliest: "1041", latest: "1120", precision: century, circa: true }
+    grade: C
+    label: "Travis L. Smith on a possible Kalacuri-era composition"
+    sources: ["src.smith-2007-kashikhanda-varanasi"]
+    note: "Smith links the composition to Karna Kalacuri and the Vishveshvara shrine, allowing for composition soon after the shrine was built."
+claims:
+  - text: "Travis L. Smith argues that the Kashi Khanda reworked older accounts of Varanasi and brought Vishveshvara into a sacred geography already shaped by Pashupata worship."
+    grade: B
+    sources: ["src.smith-2007-kashikhanda-varanasi"]
+  - text: "Smith notes that the thirteenth-century Caturvargacintamani quotes a Kashi Khanda whose cited verses are absent from the received version. Verses corresponding to the received text appear in the late fourteenth-century Madanaparijata."
+    grade: B
+    sources: [{ id: "src.smith-2007-kashikhanda-varanasi", locator: "pp. 100-101" }]
+relations:
+  - { kind: related-to, target: text.skanda-purana }
+debate: "Eck, Sukul and Bakker place the received Kashi Khanda within a range from the late thirteenth to the mid-fourteenth century. Smith proposes a Kalacuri-era composition based on the possible identification of Vishveshvara with Karna’s imperial temple and the text’s recasting of the Divodasa story. Hazra separately argues that some chapters predate 1300."
+tags: ["pilgrimage","kashi","sacred-geography","shaiva"]
+review: { status: draft, author: codex-gpt-6 }

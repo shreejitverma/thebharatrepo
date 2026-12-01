@@ -1,0 +1,49 @@
+id: event.bundela-court-commissions-virsinghdevcharit
+type: event
+kind: dharma
+names:
+  en: Keshavdas writes the Virsinghdevcharit at the Bundela court
+summary: Keshavdas composed the Virsinghdevcharit, a Braj poem about Bir Singh Deo, in 1607. The
+  court poem uses conventions of Sanskrit literary praise to describe Bundela kingship and the
+  ruler's rise under Jahangir.
+summaries:
+  kids: Keshavdas wrote a poem about the ruler of Orchha. He used an older style of praise to tell a
+    story about his own time.
+  teen: Allison Busch reads the poem as a historical narrative shaped by the conventions of court
+    poetry. It recounts Bir Singh Deo's ascent while presenting him in the terms of an ideal ruler.
+region: Orchha, Madhya Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1607"
+      latest: "1607"
+      precision: year
+      circa: false
+    grade: B
+    label: Allison Busch's chronology of Keshavdas's historical poems
+    sources:
+      - src.busch-2005-literary-responses
+      - src.entwistle-1987-braj
+claims:
+  - text: The Virsinghdevcharit recounts episodes surrounding Bir Singh Deo's accession and celebrates
+      his rule at Orchha.
+    grade: B
+    sources:
+      - src.busch-2005-literary-responses
+  - text: Busch identifies Sanskrit kavya as an important literary model for Keshavdas's Braj historical
+      poetry.
+    grade: B
+    sources:
+      - src.busch-2005-literary-responses
+relations:
+  - kind: related-to
+    target: polity.mughal-empire
+  - kind: related-to
+    target: event.bir-singh-builds-keshava-deva
+tags:
+  - braj
+  - keshavdas
+  - bundela
+review:
+  status: draft
+  author: codex-gpt-6

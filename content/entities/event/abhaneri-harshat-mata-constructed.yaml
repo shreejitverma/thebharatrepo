@@ -1,0 +1,32 @@
+id: "event.abhaneri-harshat-mata-constructed"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the Harshat Mata temple at Abhaneri"
+summary: "Builders raised an elaborately carved temple on a high platform at Abhaneri in the early medieval period. It stands beside Chand Baori, which preserves an early stepped water structure and later additions."
+summaries:
+  kids: "The builders gave the temple a high stone platform. Beside it, rows of steps go down into a deep well."
+  teen: "Art historians date the Harshat Mata temple through its platform, tower fragments and sculpture. Nearby Chand Baori preserves a different kind of building with several phases of work."
+region: "Dausa, Rajasthan"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "775 CE"
+      latest: "850 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late eighth to early ninth century"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+    note: "The dating follows stylistic comparisons for construction of the temple."
+claims:
+  - text: "Architectural and sculptural fragments help reconstruct the temple's original design and connect it to early medieval Rajasthan."
+    grade: "B"
+    sources: ["src.meister-dhaky-1991-encyclopaedia-indian-temple-architecture-north-2"]
+relations:
+  - kind: "related-to"
+    target: "polity.gurjara-pratihara-dynasty"
+tags: ["nagara","temples","water-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

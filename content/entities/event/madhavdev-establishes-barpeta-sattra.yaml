@@ -1,0 +1,41 @@
+id: event.madhavdev-establishes-barpeta-sattra
+type: event
+kind: dharma
+names:
+  en: Madhavdev establishes the Barpeta Sattra
+summary: Madhavdev founded a community of Krishna devotees at Barpeta near the end of the sixteenth century.
+  The sattra developed around a hall for congregational prayer and song.
+summaries:
+  kids: Madhavdev started a community at Barpeta where people could gather for prayer and sing together.
+  teen: The founding of the Barpeta Sattra, generally placed around 1583, made Barpeta an institutional centre
+    for Ekasarana worship. Its kirtan ghar is a hall for congregational prayer and singing.
+region: Barpeta, Assam
+datings:
+  - method: documentary
+    range:
+      earliest: "1582"
+      latest: "1584"
+      precision: year
+      circa: true
+    grade: C
+    sources:
+      - src.neog-1965-sankaradeva-and-his-times
+      - src.assam-tourism-barpeta
+claims:
+  - text: The Barpeta community traces its foundation to Madhavdev, a disciple of Sankardeva.
+    grade: B
+    sources:
+      - src.sarma-1966-neo-vaisnavite-movement
+      - src.assam-tourism-barpeta
+relations:
+  - kind: related-to
+    target: tradition.ekasarana-dharma
+  - kind: related-to
+    target: person.sankardev
+tags:
+  - barpeta
+  - sattra
+  - assam
+review:
+  status: draft
+  author: codex-gpt-6

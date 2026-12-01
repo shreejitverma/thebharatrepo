@@ -1,0 +1,22 @@
+id: event.pashupatinath-unesco-listing
+type: event
+kind: dharma
+names:
+  en: "UNESCO inscribes the Kathmandu Valley with Pashupatinath"
+summary: "In 1979 UNESCO inscribed the Kathmandu Valley on the World Heritage List. Pashupatinath, a Shiva temple precinct, was one of seven monument zones in the inscription."
+summaries:
+  kids: "UNESCO added seven historic areas in Nepal's Kathmandu Valley to its World Heritage List. One was the Pashupatinath temple area."
+  teen: "The 1979 inscription covered seven monument zones in one Kathmandu Valley property, including the Pashupatinath temple precinct."
+region: "Kathmandu Valley, Nepal"
+datings:
+  - method: documentary
+    range: { earliest: "1979", latest: "1979", precision: year, circa: false }
+    grade: A
+    label: "1979 World Heritage inscription"
+    sources: ["src.unesco-1979-kathmandu-valley"]
+claims:
+  - text: "UNESCO lists Pashupati among the seven zones of the Kathmandu Valley property and records the inscription year as 1979."
+    grade: A
+    sources: ["src.unesco-1979-kathmandu-valley"]
+tags: ["pilgrimage","pashupatinath","nepal","unesco"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,48 @@
+id: event.vatsyayana-composes-nyayabhashya
+type: event
+kind: dharma
+names:
+  en: Vatsyayana writes the Nyayabhashya
+  iast: Vātsyāyana kī Nyāyabhāṣya-racanā
+  native: वात्स्यायन की न्यायभाष्य-रचना
+  nativeLang: hi
+summary: Vatsyayana wrote the oldest surviving commentary on the Nyaya Sutra. The work elaborates
+  how people acquire knowledge, distinguish sound arguments and conduct philosophical debate.
+summaries:
+  kids: Vatsyayana explained an older book about reasoning. He showed how people can work out when
+    an argument makes sense.
+  teen: The Nyayabhashya develops the terse Nyaya Sutra into an account of inquiry and debate.
+    Philosophical comparisons give an approximate date for its composition.
+region: South Asia
+datings:
+  - method: textual-internal
+    range:
+      earliest: "350"
+      latest: "500"
+      precision: century
+      circa: true
+    grade: C
+    label: Late fourth- to fifth-century philosophical setting
+    sources:
+      - src.dasti-2023-vatsyayana-commentary
+      - src.preisendanz-2005-nyayasutra-commentarial-tradition
+    note: Comparison with other early works in Nyaya and the ensuing commentarial tradition supports a
+      broad estimate for Vatsyayana’s composition.
+claims:
+  - text: Vatsyayana’s commentary discusses perception, inference, comparison and testimony as means
+      of knowledge.
+    grade: A
+    sources:
+      - src.dasti-2017-nyaya-sutra
+relations:
+  - kind: related-to
+    target: person.vatsyayana-nyaya
+  - kind: commented-on
+    target: text.nyaya-sutras
+tags:
+  - nyaya
+  - philosophy
+  - sanskrit
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,43 @@
+id: "event.harshnath-vigraharaja-inscription"
+type: "event"
+kind: "dharma"
+names:
+  en: "Temple patrons record endowments at Harshnath"
+summary: "A stone inscription dated 973 CE records gifts to Shiva at Harshnath during the reign of Chahamana ruler Vigraharaja II. It also credits the Shaiva teacher Allata with building the shrine in the reign of Vigraharaja's father."
+summaries:
+  kids: "A stone record from Harshnath lists gifts that helped run a Shiva temple. It also remembers a teacher who helped build it."
+  teen: "The inscription was set up during Vigraharaja II's reign and recounts gifts made over time. It helps distinguish the earlier building of the shrine from the later recording of its endowments."
+region: "Sikar, Rajasthan"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "973 CE"
+      latest: "973 CE"
+      precision: "year"
+      circa: false
+    grade: "A"
+    label: "Vikrama year 1030"
+    sources:
+      - id: "src.burgess-1894-epigraphia-indica-vol-2"
+        locator: "no. 8"
+    note: "The date belongs to the endowment record, which was set up in Vigraharaja II's reign."
+claims:
+  - text: "The inscription lists gifts from the Chahamana rulers and others, including villages and resources to support temple services."
+    grade: "A"
+    sources:
+      - id: "src.burgess-1894-epigraphia-indica-vol-2"
+        locator: "no. 8"
+  - text: "The eulogy credits Allata with building the shrine in the time of Simharaja."
+    grade: "A"
+    sources:
+      - id: "src.burgess-1894-epigraphia-indica-vol-2"
+        locator: "no. 8"
+relations:
+  - kind: "related-to"
+    target: "polity.chahamana-dynasty"
+  - kind: "related-to"
+    target: "concept.vikram-samvat"
+tags: ["shaivism","inscription","land-grants"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

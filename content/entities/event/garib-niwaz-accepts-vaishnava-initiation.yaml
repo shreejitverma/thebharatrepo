@@ -1,0 +1,50 @@
+id: event.garib-niwaz-accepts-vaishnava-initiation
+type: event
+kind: dharma
+names:
+  en: Garib Niwaz accepts initiation from Gopal Das
+summary: The Manipur court chronicle records that Garib Niwaz and others accepted initiation from Gopal
+  Das in 1717. The court continued to sponsor local Meitei worship in the following years.
+summaries:
+  kids: The king of Manipur accepted a new religious teacher. He also continued to support shrines for
+    local gods.
+  teen: The court chronicle dates Gopal Das's initiation of Garib Niwaz to 1717. The king's later
+    association with the Ramanandi teacher Shanta Das was a separate development.
+region: Manipur
+datings:
+  - method: documentary
+    range:
+      earliest: 1717 CE
+      latest: 1717 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Manipur court chronicle
+    sources:
+      - id: src.parratt-2013-cheitharon-kumpapa
+        locator: Vol. 1, p. 126
+      - src.sebastian-2021-refashioning-kingship
+claims:
+  - text: The court chronicle places Gopal Das's initiation of the king and other participants in 1717.
+    grade: A
+    sources:
+      - id: src.parratt-2013-cheitharon-kumpapa
+        locator: Vol. 1, p. 126
+  - text: Rodney Sebastian identifies the affiliation with Gaudiya Vaishnavism from the Sanamahi Laikan and
+      distinguishes it from the king's subsequent Ramanandi initiation.
+    grade: B
+    sources:
+      - src.sebastian-2021-refashioning-kingship
+relations:
+  - kind: related-to
+    target: polity.manipur-kingdom
+  - kind: related-to
+    target: text.cheitharol-kumbaba
+  - kind: related-to
+    target: person.chaitanya-mahaprabhu
+tags:
+  - vaishnavism
+  - royal-initiation
+review:
+  status: draft
+  author: codex-gpt-6

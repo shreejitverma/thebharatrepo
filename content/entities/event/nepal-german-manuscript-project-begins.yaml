@@ -1,0 +1,36 @@
+id: event.nepal-german-manuscript-project-begins
+type: event
+kind: science
+names:
+  en: The Nepal-German Manuscript Preservation Project begins
+summary: Nepal and the German Research Council signed the agreement establishing the Nepal-German Manuscript Preservation Project on 16 February 1970. Its first photographic unit began working at Nepal's National Archives that year.
+summaries:
+  kids: Teams in Nepal photographed handwritten books onto film so their pages could still be read if the originals became damaged.
+  teen: The project established a photographic unit at the National Archives in Kathmandu and used microfilm to preserve copies of manuscripts for later study.
+region: Kathmandu, Nepal
+datings:
+  - method: documentary
+    range:
+      earliest: "1970"
+      latest: "1970"
+      precision: day
+      circa: false
+    grade: B
+    label: Agreement signed on 16 February 1970
+    sources:
+      - src.hamburg-history-ngmpp
+claims:
+  - text: The University of Hamburg records the signing on 16 February 1970 and the start of microfilming at the National Archives in the same year.
+    grade: B
+    sources:
+      - src.hamburg-history-ngmpp
+relations:
+  - kind: related-to
+    target: event.skandapurana-critical-edition-starts
+tags:
+  - textual-transmission
+  - manuscripts
+  - preservation
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,39 @@
+id: event.merchant-endows-shatrunjaya
+type: event
+kind: dharma
+names:
+  en: Samara Shah restores Adinatha worship on Shatrunjaya
+summary: The Jain merchant Samara Shah sponsored the restoration of Adinatha's shrine at Shatrunjaya.
+  Kakka Suri's fourteenth-century account describes the project and the pilgrimage connected with it.
+summaries:
+  kids: A merchant named Samara Shah helped repair a Jain temple on a sacred hill. Pilgrims travelled there
+    for the renewed worship.
+  teen: Kakka Suri's account links the temple's renewal with a collective pilgrimage and negotiations over
+    permission to rebuild. The episode shows how a Jain merchant mobilised money and political contacts.
+region: Shatrunjaya, Gujarat
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1314 CE
+      latest: 1315 CE
+      precision: year
+      circa: true
+    grade: B
+    label: Vikrama Samvat 1371 in the Jain account
+    sources:
+      - src.jain-2012-patrons-temples-and-pilgrimages
+    note: The calendar year straddles 1314 and 1315 in the Common Era.
+claims:
+  - text: Shalin Jain uses Kakka Suri's Nabhinandana-jinoddhara-prabandha to reconstruct the restoration,
+      from permission to rebuild to collective pilgrimage.
+    grade: B
+    sources:
+      - src.jain-2012-patrons-temples-and-pilgrimages
+relations: []
+tags:
+  - shatrunjaya
+  - jainism
+  - merchant-patronage
+review:
+  status: draft
+  author: codex-gpt-6

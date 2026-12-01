@@ -1,0 +1,41 @@
+id: event.peshwa-trimbakeshwar-rebuilding
+type: event
+kind: dharma
+names:
+  en: Balaji Baji Rao commissions the rebuilding of Trimbakeshwar
+summary: Balaji Baji Rao, known as Nana Saheb Peshwa, commissioned a new temple at the site of the older
+  Trimbakeshwar shrine. The project renewed a Shiva pilgrimage centre near the source of the Godavari.
+summaries:
+  kids: The Peshwa ordered a new temple where an older Shiva shrine stood near the start of the Godavari
+    River.
+  teen: Nashik's district council dates the start of reconstruction to 1755. The date refers to the
+    commissioning of the masonry temple at an existing pilgrimage site.
+region: Trimbak, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: 1755 CE
+      latest: 1755 CE
+      precision: year
+      circa: true
+    grade: C
+    label: Nashik district council's chronology
+    sources:
+      - src.nashik-trimbakeshwar-history
+    note: The district account gives 1755 as the beginning of a multi-year project.
+claims:
+  - text: The rebuilt shrine uses Nagara forms and is dedicated to Shiva as Trimbakeshwar.
+    grade: B
+    sources:
+      - src.nashik-trimbakeshwar-history
+relations:
+  - kind: related-to
+    target: polity.peshwa-government
+  - kind: related-to
+    target: polity.maratha-empire
+tags:
+  - jyotirlinga
+  - godavari
+review:
+  status: draft
+  author: codex-gpt-6

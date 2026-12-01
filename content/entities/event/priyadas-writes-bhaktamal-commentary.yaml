@@ -1,0 +1,45 @@
+id: "event.priyadas-writes-bhaktamal-commentary"
+type: "event"
+kind: "dharma"
+names:
+  en: "Priyadas completes his commentary on the Bhaktamal"
+  native: "प्रियादास भक्तमाल की टीका पूरी करते हैं"
+  iast: "Priyādāsa Bhaktamāla kī ṭīkā pūrī karate haiṃ"
+  nativeLang: "hi"
+summary: "Priyadas completed the Bhaktirasabodhini, his verse commentary on Nabhadas’s Bhaktamal, in 1712. The commentary expands short portraits of devotees into stories that shaped later remembrance."
+summaries:
+  kids: "Priyadas turned brief verses about devotees into longer stories. The last verse tells when he finished the book."
+  teen: "Priyadas’s commentary supplied narrative detail and miracles to many compact portraits in the Bhaktamal. Its final verse supplies the completion date."
+region: "North India"
+datings:
+  - method: "documentary"
+    range:
+      earliest: "1712 CE"
+      latest: "1712 CE"
+      precision: "year"
+      circa: false
+    grade: "A"
+    label: "Completion date in the final verse"
+    sources:
+      - "src.hare-2007-contested-community"
+    note: "Jamie Hare converts the final verse’s date in Vikram Samvat 1767 to 1712 CE."
+claims:
+  - text: "The final verse states the completion date in the Vikram calendar."
+    grade: "A"
+    sources:
+      - "src.hare-2007-contested-community"
+  - text: "Priyadas’s expansions present different emphases about who belongs in the devotional community and how exemplary devotion is expressed."
+    grade: "B"
+    sources:
+      - "src.hare-2007-contested-community"
+relations:
+  - kind: "related-to"
+    target: "event.nabhadas-completes-bhaktamal"
+tags:
+  - "bhakti"
+  - "braj"
+  - "hagiography"
+  - "commentary"
+review:
+  status: "draft"
+  author: "codex-gpt-6"

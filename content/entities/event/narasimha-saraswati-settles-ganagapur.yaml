@@ -1,0 +1,28 @@
+id: event.narasimha-saraswati-settles-ganagapur
+type: event
+kind: dharma
+names:
+  en: "Narasimha Saraswati settles at Ganagapur in Datta tradition"
+summary: >-
+  The Gurucharitra tells of Narasimha Saraswati's residence at Ganagapur. His connection with the site became central to pilgrimage in the Dattatreya tradition.
+summaries:
+  kids: >-
+    A traditional book tells how a teacher named Narasimha Saraswati stayed at Ganagapur. Devotees visit the town to remember him.
+  teen: >-
+    The Marathi Gurucharitra connects an ascetic teacher with a pilgrimage center used by householders. Antonio Rigopoulos studies this account as part of the growth of Dattatreya devotion.
+region: "Ganagapur, Karnataka"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1400", latest: "1500", precision: century, circa: true }
+    grade: D
+    label: "Datta lineage chronology"
+    sources: [src.raeside-1982-dattatreya, src.rigopoulos-1998-dattatreya]
+    note: >-
+      The customary mid-fifteenth-century placement follows Narasimha Saraswati's lineage biography.
+claims:
+  - text: >-
+      The Gurucharitra, attributed to Sarasvati Gangadhara, recounts Narasimha Saraswati's stay at Ganagapur. I. M. P. Raeside dates the narrative to at least a century after the traditional setting.
+    grade: B
+    sources: [src.raeside-1982-dattatreya, src.rigopoulos-1998-dattatreya]
+tags: [dattatreya,gurucharitra,pilgrimage]
+review: { status: draft, author: codex-gpt-6 }

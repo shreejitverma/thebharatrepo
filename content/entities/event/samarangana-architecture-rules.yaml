@@ -1,0 +1,35 @@
+id: "event.samarangana-architecture-rules"
+type: "event"
+kind: "science"
+names:
+  en: "Bhoja's court compiles rules for temple building"
+summary: "The Samarangana Sutradhara, a Sanskrit work attributed to the Paramara king Bhoja, compiles architectural knowledge including procedures for designing temples. Adam Hardy compared parts of the treatise with building practice in eleventh-century Malwa."
+summaries:
+  kids: "Scholars at Bhoja's court put ideas about buildings into a Sanskrit book. Parts of it describe how to lay out temples and shape their towers."
+  teen: "The temple chapters of the Samarangana Sutradhara describe designs and their proportions. Historians compare those instructions with actual buildings and drawings to understand medieval design practice."
+region: "Malwa, Madhya Pradesh"
+datings:
+  - method: "textual-internal"
+    range:
+      earliest: "1010 CE"
+      latest: "1055 CE"
+      precision: "decade"
+      circa: true
+    grade: "B"
+    label: "Compilation associated with Bhoja"
+    sources: ["src.hardy-2015-bhojpur-drawings"]
+    note: "The attribution in the work's colophons places the compilation in the intellectual setting of Bhoja's reign."
+claims:
+  - text: "The treatise is attributed in its colophons to Bhojadeva and includes chapters on temple forms and proportions."
+    grade: "B"
+    sources: ["src.hardy-2015-bhojpur-drawings"]
+  - text: "Hardy used the rules and the Bhojpur drawings as independent evidence of how architects conceived different temple designs."
+    grade: "B"
+    sources: ["src.hardy-2015-bhojpur-drawings"]
+relations:
+  - kind: "related-to"
+    target: "polity.paramara-dynasty"
+tags: ["architecture","sanskrit","paramaras"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

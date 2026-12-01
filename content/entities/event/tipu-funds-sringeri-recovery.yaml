@@ -1,0 +1,47 @@
+id: event.tipu-funds-sringeri-recovery
+type: event
+kind: dharma
+names:
+  en: Tipu Sultan orders aid for restoring worship at Sringeri
+summary: After the 1791 raid on Sringeri, Tipu Sultan ordered aid for the matha and the restoration
+  of Sharada's worship. His letters to the head of the monastery document the response.
+summaries:
+  kids: After the monastery was robbed, Tipu Sultan sent help so people could worship there again.
+  teen: Tipu's correspondence records material aid and concern for the reinstallation of Sharada.
+    Caleb Simmons situates the response within a relationship with the matha that predated the raid.
+region: Sringeri, Karnataka
+datings:
+  - method: documentary
+    range:
+      earliest: "1791"
+      latest: "1791"
+      precision: year
+      circa: false
+    grade: A
+    label: Tipu Sultan's orders after the Sringeri raid
+    sources:
+      - src.simmons-2020-devotional-sovereignty
+claims:
+  - text: Tipu's letters direct assistance for the matha and the restoration of Sharada's image.
+    grade: A
+    sources:
+      - src.simmons-2020-devotional-sovereignty
+  - text: The exchange followed years of correspondence and patronage between Tipu Sultan and the head
+      of Sringeri.
+    grade: B
+    sources:
+      - src.simmons-2020-devotional-sovereignty
+relations:
+  - kind: related-to
+    target: person.tipu-sultan
+  - kind: related-to
+    target: polity.kingdom-of-mysore
+  - kind: related-to
+    target: event.maratha-raiders-enter-sringeri
+tags:
+  - tipu-sultan
+  - sringeri
+  - patronage
+review:
+  status: draft
+  author: codex-gpt-6

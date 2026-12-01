@@ -1,0 +1,58 @@
+id: event.kampana-restores-madurai-worship
+type: event
+kind: event
+names:
+  en: Vijayanagara forces take Madurai under Kumara Kampana
+summary: Vijayanagara forces led by Kumara Kampana overcame the Madurai Sultanate in the later
+  fourteenth century. Gangadevi's court poem presents the conquest as a restoration of religious and
+  political order.
+summaries:
+  kids: Kampana's army won control of Madurai. A poem by Gangadevi celebrates the victory and tells
+    what she hoped it would restore.
+  teen: The conquest unfolded through campaigns whose precise endpoint is uncertain. A poem
+    celebrating Kampana and inscriptions documenting Vijayanagara intervention at temples offer
+    different kinds of evidence.
+region: Madurai, Tamil Nadu
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: "1368"
+      latest: "1378"
+      precision: year
+      circa: true
+    grade: C
+    label: Vijayanagara expansion into the far south
+    sources:
+      - src.rao-2016-conquests-of-madurai
+      - src.sastri-1976-history-of-south-india
+    note: The conquest is placed broadly around the early 1370s, within a longer transition in the
+      region.
+claims:
+  - text: The Madhuravijaya credits Kampana with overcoming the Sultanate at Madurai and gives
+      restoration of worship a prominent place.
+    grade: B
+    sources:
+      - src.rao-2016-conquests-of-madurai
+  - text: The dated Srirangam record directly attests reinstallation of Ranganatha by Kampana's officer
+      Gopanna in this period of Vijayanagara expansion.
+    grade: A
+    sources:
+      - id: src.kielhorn-1900-aihole-inscription
+        locator: 'E. Hultzsch, no. 33'
+      - src.rao-2016-conquests-of-madurai
+relations:
+  - kind: related-to
+    target: polity.vijayanagara-empire
+  - kind: related-to
+    target: site.meenakshi-temple-madurai
+  - kind: related-to
+    target: event.gangadevi-writes-madhuravijaya
+  - kind: related-to
+    target: event.gopanna-restores-ranganatha
+tags:
+  - madurai
+  - vijayanagara
+  - kampana
+review:
+  status: draft
+  author: codex-gpt-6

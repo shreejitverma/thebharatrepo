@@ -1,0 +1,46 @@
+id: event.ghaznavid-court-repurposes-indian-spolia
+type: event
+kind: dharma
+names:
+  en: A Brahma sculpture is reused at the Ghaznavid palace in Ghazni
+summary: Excavations at a Ghaznavid palace in Ghazni recovered a marble Brahma sculpture. Finbarr
+  Barry Flood discusses the excavator's inference that the statue may have been reused in a
+  threshold or pavement.
+summaries:
+  kids: A statue of Brahma was found in an old palace in Ghazni. Marks on it suggest someone may have
+    reused it as part of a floor or doorway.
+  teen: The Brahma figure has a palace findspot and visible wear. Its original Indian setting and the
+    circumstances of its transfer are uncertain.
+region: Ghazni, Afghanistan
+datings:
+  - method: archaeological-stratigraphic
+    range:
+      earliest: "1099"
+      latest: "1150"
+      precision: decade
+      circa: true
+    grade: C
+    label: Ghaznavid palace context
+    sources:
+      - src.flood-2018-objects-of-translation
+    note: The context is the palace associated with Masud III. The act of reuse is inferred from the
+      sculpture's condition.
+claims:
+  - text: Archaeologists recovered a marble Brahma figure from the palace at Ghazni.
+    grade: A
+    sources:
+      - src.flood-2018-objects-of-translation
+  - text: The interpretation as reused flooring or threshold material rests on the wear on the figure.
+    grade: C
+    sources:
+      - src.flood-2018-objects-of-translation
+relations:
+  - kind: related-to
+    target: polity.ghaznavid-empire
+tags:
+  - ghazni
+  - spolia
+  - sculpture
+review:
+  status: draft
+  author: codex-gpt-6

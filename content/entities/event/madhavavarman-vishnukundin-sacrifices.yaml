@@ -1,0 +1,85 @@
+id: event.madhavavarman-vishnukundin-sacrifices
+type: event
+kind: dharma
+names:
+  en: Madhavavarman’s Ipur charter proclaims his Vedic sacrifices
+  iast: Mādhavavarman kī Īpūru yajña-praśasti
+  native: माधववर्मन् की ईपूरु यज्ञ-प्रशस्ति
+  nativeLang: hi
+summary: The first Ipur charter credits the Vishnukundin Madhavavarman, son of Govindavarman, with
+  eleven Ashvamedha sacrifices and associates him with Hiranyagarbha. Scholars disagree on where
+  to place the charter’s issuer in the dynasty’s succession.
+summaries:
+  kids: A copperplate boasts that King Madhavavarman performed eleven horse sacrifices. Historians
+    study who issued the plate and when.
+  teen: The first Ipur charter uses claims of elaborate sacrifice to represent royal authority. One
+    scholarly dispute is whether its king was the dynasty’s earlier prominent Madhavavarman or a
+    later namesake.
+region: Ipur, Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "560 CE"
+      latest: "585 CE"
+      precision: decade
+      circa: true
+    grade: C
+    label: D. C. Sircar’s identification with the earlier Madhavavarman
+    sources:
+      - id: src.krishnasastri-1924-epigraphia-indica-vol-17
+        locator: Ipur Plates of Madhavavarman II, Set I
+      - src.sircar-1939-successors-satavahanas
+    note: Sircar identifies the issuer with Madhavavarman I, whose reign he estimates at about
+      535 to 585 CE. The charter’s year 37 falls late in that reign.
+  - method: epigraphic
+    range:
+      earliest: "550 CE"
+      latest: "570 CE"
+      precision: decade
+      circa: true
+    grade: C
+    label: V. V. Mirashi’s earlier chronology for Madhavavarman I
+    sources:
+      - id: src.chakravarti-1933-epigraphia-indica-vol-22
+        locator: V. V. Mirashi, Thakurdiya Plates of Maha-Pravararaja
+      - id: src.krishnasastri-1924-epigraphia-indica-vol-17
+        locator: Ipur Plates of Madhavavarman II, Set I
+    note: Mirashi identifies the rulers of the Polamuru and first Ipur charters. His estimate of an
+      accession around 525 CE puts the 37th regnal year in the middle of the sixth century.
+  - method: epigraphic
+    range:
+      earliest: "595 CE"
+      latest: "625 CE"
+      precision: decade
+      circa: true
+    grade: C
+    label: R. S. Panchamukhi’s later Madhavavarman
+    sources:
+      - id: src.asi-1936-epigraphia-indica-vol-23
+        locator: "R. S. Panchamukhi, Tandivada Grant of Prithivi-Maharaja, p. 95"
+    note: Panchamukhi assigns both charters to the later ruler Janashraya and dates his year 48
+      to 621 CE. In that reconstruction the Ipur charter of year 37 falls around 610 CE.
+claims:
+  - text: The first Ipur set credits its ruler with eleven horse sacrifices and describes him as
+      Hiranyagarbha-prasuta. The plates date the grant to his 37th regnal year.
+    grade: A
+    sources:
+      - id: src.krishnasastri-1924-epigraphia-indica-vol-17
+        locator: Ipur Plates of Madhavavarman II, Set I
+  - text: The Polamuru charter describes its ruler as associated with Hiranyagarbha and repeats the
+      claim of eleven horse sacrifices.
+    grade: A
+    sources:
+      - id: src.sircar-1939-successors-satavahanas
+        locator: Vishnukundin charters from Polamuru
+relations:
+  - kind: related-to
+    target: tradition.shrauta-ritual
+    note: The Ashvamedha is a Shrauta sacrifice.
+tags:
+  - vishnukundins
+  - ashvamedha
+  - vedic-ritual
+review:
+  status: draft
+  author: codex-gpt-6

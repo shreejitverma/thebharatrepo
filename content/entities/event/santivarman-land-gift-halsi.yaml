@@ -1,0 +1,49 @@
+id: event.santivarman-land-gift-halsi
+type: event
+kind: dharma
+names:
+  en: Mrigeshavarman endows Jain ascetics at Palasika
+  iast: Mṛgeśavarman kā Palāśikā Jaina dāna
+  native: मृगेशवर्मन् का पलाशिका जैन दान
+  nativeLang: hi
+summary: Kadamba king Mrigeshavarman endowed land for Jain ascetic communities at Palasika and
+  recorded a shrine built in honour of his father, Shantivarman. The charter names several groups
+  of Jain practitioners.
+summaries:
+  kids: A Kadamba king named Mrigeshavarman gave land to Jain communities and honoured his father
+    with a shrine.
+  teen: The Halasi plates identify Jain groups that benefited from a single royal grant. The issuer
+    was Mrigeshavarman, whose father Shantivarman is commemorated in the record.
+region: Halasi, Karnataka
+datings:
+  - method: epigraphic
+    range:
+      earliest: "470"
+      latest: "505"
+      precision: decade
+      circa: true
+    grade: C
+    label: Eighth regnal year of Mrigeshavarman
+    sources:
+      - id: src.gai-1996-inscriptions-early-kadambas
+        locator: Halsi grant of Mrigeshavarman, year 8
+    note: The year in the charter is relative to an approximately dated Kadamba reign.
+claims:
+  - text: The grant names the Yapaniyas, Nirgranthas and Kurchakas and connects the shrine with
+      Shantivarman.
+    grade: A
+    sources:
+      - id: src.gai-1996-inscriptions-early-kadambas
+        locator: Halsi grant of Mrigeshavarman, year 8
+relations:
+  - kind: related-to
+    target: polity.kadamba-dynasty
+  - kind: related-to
+    target: artifact.talagunda-pillar-inscription
+tags:
+  - kadamba
+  - jainism
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

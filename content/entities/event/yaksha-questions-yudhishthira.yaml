@@ -1,0 +1,70 @@
+id: event.yaksha-questions-yudhishthira
+type: event
+kind: dharma
+names:
+  en: "Yudhishthira answers the Yaksha's questions"
+  iast: "Yakṣapraśna"
+  native: "यक्षप्रश्न"
+summary: >-
+  In the Mahabharata, a Yaksha questions Yudhishthira at a forest pool where his brothers have
+  fallen. Yudhishthira answers and chooses Nakula for restoration, showing equal regard for both
+  mothers of the Pandavas.
+summaries:
+  kids: >-
+    In the Mahabharata, Yudhishthira answers a spirit's questions and can ask for one brother to
+    be restored. He chooses so that each of the family's two mothers will still have a son.
+  teen: >-
+    The forest book uses the test at the pool to connect knowledge with judgment. Yudhishthira's
+    choice of Nakula honours both Kunti and Madri, and the Yaksha restores all four brothers.
+region: "Forest exile in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3138 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.297-298" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. This reckoning puts
+      the war around 3138 BCE, counting back from the conventional Kali epoch.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3102 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.297-298" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Aihole reckoning
+      places the Bharata war around 3102 BCE.
+      This window extends back from the conventional anchor to cover the preceding years.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2449 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.297-298" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode belongs to the years of rivalry and exile before the war. The Yudhishthira era
+      quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds are a broad window
+      inferred from the epic sequence.
+      This window extends back from the conventional anchor to cover the preceding years.
+claims:
+  - text: >-
+      The Mahabharata's forest book places the questions at a pool and has Yudhishthira explain
+      his choice of Nakula by invoking fairness to both Kunti and Madri.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.297-298" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: event.pandavas-lose-dice-game }
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

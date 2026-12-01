@@ -1,0 +1,67 @@
+id: event.salankayana-vengi-chitraratha-grants
+type: event
+kind: dharma
+names:
+  en: Nandivarman II invokes Chitrarathasvamin in his Kolleru grant
+  iast: Nandivarman II ke Kolleru dāna meṃ Citrarathasvāmin
+  native: नन्दिवर्मन् द्वितीय के कोल्लेरु दान में चित्ररथस्वामिन्
+  nativeLang: hi
+summary: The Salankayana ruler Nandivarman II invoked his dynasty’s deity Chitrarathasvamin in a
+  charter granting a village to Brahmanas. Scholars have proposed both solar and Shaiva
+  identifications for the deity and differ on the date of the grant.
+summaries:
+  kids: A ruler of Vengi named Chitrarathasvamin, his family’s deity, in the record of a village gift.
+  teen: The Kolleru plates show the king invoking his family deity when granting a village. The
+    charter and the title attached to Chitrarathasvamin leave room for different interpretations
+    of the deity’s identity.
+region: Vengi, coastal Andhra Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "400"
+      latest: "500"
+      precision: century
+      circa: true
+    grade: C
+    label: D. C. Sircar’s fifth-century palaeographic placement
+    sources:
+      - id: src.sircar-1939-successors-satavahanas
+        locator: pp. 70–71, 92–93
+    note: The charter specifies the seventh regnal year. Sircar dates Nandivarman II’s records to
+      around the middle of the fifth century from their script.
+  - method: epigraphic
+    range:
+      earliest: "300"
+      latest: "400"
+      precision: century
+      circa: true
+    grade: C
+    label: A. C. Burnell’s fourth-century palaeographic placement
+    sources:
+      - id: src.sircar-1939-successors-satavahanas
+        locator: p. 71
+    note: Sircar reports Burnell’s earlier dating of the Kolleru plates on palaeographic grounds.
+claims:
+  - text: The Kolleru charter names Chitrarathasvamin in the royal titulature and gives
+      Videnurappallika to Brahmanas.
+    grade: A
+    sources:
+      - id: src.sircar-1939-successors-satavahanas
+        locator: pp. 70, 92–93
+  - text: K. V. Lakshmana Rao proposed a solar identification of Chitrarathasvamin. Sircar considered
+      a form of Shiva possible.
+    grade: C
+    sources:
+      - id: src.sircar-1939-successors-satavahanas
+        locator: pp. 83–84
+relations:
+  - kind: related-to
+    target: artifact.allahabad-pillar-inscription-samudragupta
+    note: The pillar names Hastivarman of Vengi, usually identified with the Salankayana ruler.
+tags:
+  - salankayana
+  - chitrarathasvamin
+  - land-grant
+review:
+  status: draft
+  author: codex-gpt-6

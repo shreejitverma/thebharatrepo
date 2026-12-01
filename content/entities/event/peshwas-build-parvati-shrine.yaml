@@ -1,0 +1,40 @@
+id: event.peshwas-build-parvati-shrine
+type: event
+kind: dharma
+names:
+  en: Balaji Baji Rao completes the Devdeveshvar temple on Parvati Hill
+summary: Peshwa Balaji Baji Rao completed the principal temple on Pune's Parvati Hill in 1749. The shrine
+  houses Shiva and Parvati and formed the centre of a larger hilltop complex.
+summaries:
+  kids: The Peshwa built a temple to Shiva and Parvati on a hill above Pune. Today several shrines stand on
+    the hill.
+  teen: The Peshwa's project created a hilltop centre for court worship at Pune. The main shrine,
+    Devdeveshvar, was completed in 1749.
+region: Pune, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: 1749 CE
+      latest: 1749 CE
+      precision: year
+      circa: false
+    grade: B
+    label: Project Tirtha survey
+    sources:
+      - src.niser-parvati-temple
+claims:
+  - text: The principal Shiva and Parvati shrine was built in dark stone under Balaji Baji Rao.
+    grade: B
+    sources:
+      - src.niser-parvati-temple
+relations:
+  - kind: related-to
+    target: polity.peshwa-government
+  - kind: related-to
+    target: polity.maratha-empire
+tags:
+  - pune
+  - shaiva
+review:
+  status: draft
+  author: codex-gpt-6

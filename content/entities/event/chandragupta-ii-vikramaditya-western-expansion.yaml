@@ -1,0 +1,62 @@
+id: event.chandragupta-ii-vikramaditya-western-expansion
+type: event
+kind: event
+names:
+  en: Chandragupta II annexes the Western Satrap territories
+  iast: Candragupta II kā paścimī vistāra
+  native: चन्द्रगुप्त द्वितीय का पश्चिमी विस्तार
+  nativeLang: hi
+summary: Chandragupta II brought Western Satrap territories under Gupta rule. His western silver
+  issues adapted Satrap coin designs and used the title Paramabhagavata, which expressed devotion
+  to Bhagavat, understood here as Vishnu.
+summaries:
+  kids: Chandragupta took over lands ruled by the Western Satraps. Some of his silver coins still
+    looked like the coins people there already knew.
+  teen: Gupta silver coins retained features of Satrap currency while naming the new ruler. The coin
+    sequence helps historians estimate when the takeover occurred.
+region: Malwa and Gujarat
+datings:
+  - method: numismatic
+    range:
+      earliest: "390"
+      latest: "415"
+      precision: decade
+      circa: true
+    grade: C
+    label: Succession of Satrap and Gupta silver issues
+    sources:
+      - id: src.altekar-1957-coinage-gupta-empire
+        locator: Silver Coins
+      - src.singh-2008-ancient-early-medieval-india
+    note: The western silver series belongs to the closing decades of the reign. Altekar reads Gupta
+      year 90 or later on the earliest dated examples he discusses.
+claims:
+  - text: Western silver issues use Satrap-style royal portraits, and some carry Chandragupta’s title
+      Paramabhagavata.
+    grade: A
+    sources:
+      - id: src.altekar-1957-coinage-gupta-empire
+        locator: Silver Coins
+  - text: The replacement of Satrap silver helps date the takeover. The conquest and the adoption of a
+      devotional title have separate evidentiary histories.
+    grade: C
+    sources:
+      - id: src.altekar-1957-coinage-gupta-empire
+        locator: Silver Coins
+      - src.singh-2008-ancient-early-medieval-india
+relations:
+  - kind: related-to
+    target: person.chandragupta-ii
+  - kind: related-to
+    target: polity.western-satraps
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: artifact.gupta-gold-dinars
+tags:
+  - gupta
+  - coinage
+  - vaishnavism
+review:
+  status: draft
+  author: codex-gpt-6

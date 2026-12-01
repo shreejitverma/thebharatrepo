@@ -1,0 +1,52 @@
+id: event.desika-margazi-poems
+type: event
+kind: dharma
+names:
+  en: Vedanta Desika composes the Tamil Navamanimalai
+  iast: Vētānta Tēcikar Navamaṇimālai iyaṟṟutal
+  native: வேதாந்த தேசிகர் நவமணிமாலை இயற்றுதல்
+  nativeLang: ta
+summary: Vedanta Desika composes the Navamanimalai, a Tamil garland of praise for Vishnu at
+  Tiruvahindrapuram. The poem draws on the Alvars and Tamil literary conventions to express
+  surrender to the deity.
+summaries:
+  kids: Vedanta Desika wrote a Tamil poem in praise of Vishnu. Its title compares the verses to
+    a garland of nine jewels.
+  teen: The Navamanimalai draws on Alvar poetry and classical Tamil conventions. It shows how a
+    theologian working in several languages used a Tamil poem to explore surrender.
+region: Tiruvahindrapuram, Tamil Nadu
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1301 CE
+      latest: 1370 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Steven Paul Hopkins’s literary chronology
+    sources:
+      - src.hopkins-2002-singing-body-of-god
+    note: The poem belongs to Desika’s fourteenth-century devotional writing. The available
+      literary evidence gives no exact year.
+claims:
+  - text: The Navamanimalai is a Tamil prabandham in praise of Vishnu at Tiruvahindrapuram.
+    grade: B
+    sources:
+      - src.hopkins-2002-singing-body-of-god
+  - text: Desika’s Tamil hymns draw on Alvar poetry and use Tamil love-poetry conventions.
+    grade: B
+    sources:
+      - src.hopkins-2002-singing-body-of-god
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: person.ramanuja
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

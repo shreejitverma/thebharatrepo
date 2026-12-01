@@ -1,0 +1,40 @@
+id: event.vastupala-girnar-neminatha-foundation
+type: event
+kind: dharma
+names:
+  en: Vastupala dedicates the Vastupala Vihara at Girnar
+summary: The minister Vastupala sponsored a three-part Jain temple complex at Girnar. Inscriptions
+  associate the building campaign with Vikrama Samvat 1288, conventionally placed in 1232.
+summaries:
+  kids: A minister named Vastupala built a group of three Jain shrines on Girnar hill. An inscription helps
+    date the work.
+  teen: The Vastupala Vihara preserves evidence of a minister's investment in a major Jain place of
+    pilgrimage. Girnar's several Jain shrines had distinct patrons and dedications.
+region: Girnar, Gujarat
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1232 CE
+      latest: 1232 CE
+      precision: year
+      circa: false
+    grade: A
+    label: Girnar inscriptions, Vikrama Samvat 1288
+    sources:
+      - id: src.singh-1982-jaina-temples-western-india
+        locator: Vastupalavihara at Girnar
+claims:
+  - text: Harihar Singh identifies the Vastupala Vihara as a Jain complex with three principal components.
+    grade: B
+    sources:
+      - id: src.singh-1982-jaina-temples-western-india
+        locator: Vastupalavihara at Girnar
+relations:
+  - kind: related-to
+    target: polity.chaulukya-dynasty-gujarat
+tags:
+  - girnar
+  - jainism
+review:
+  status: draft
+  author: codex-gpt-6

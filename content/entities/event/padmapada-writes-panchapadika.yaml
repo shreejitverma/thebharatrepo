@@ -1,0 +1,34 @@
+id: event.padmapada-writes-panchapadika
+type: event
+kind: dharma
+names:
+  en: "Padmapada writes the Panchapadika"
+summary: >-
+  Padmapada's Panchapadika explains the opening of Shankara's commentary on the Brahma Sutras. Its interpretations were developed further in the Vivarana line of Advaita.
+summaries:
+  kids: >-
+    Padmapada explained the beginning of Shankara's book. Later teachers used his explanations to work out their own ideas.
+  teen: >-
+    The surviving Panchapadika comments on the opening portion of Shankara's Brahma Sutra commentary. Later subcommentaries made it an important source for Advaita arguments about ignorance and experience.
+datings:
+  - method: textual-internal
+    range: { earliest: "750", latest: "900", precision: century, circa: true }
+    grade: C
+    label: "Early post-Shankara commentarial sequence"
+    sources: [src.andrijanic-2025-early-advaita-terms, src.clark-2006-dasanami-samnyasis]
+    note: >-
+      Padmapada names Shankara and works directly with his commentary. This sequence supports a broad date for the composition.
+claims:
+  - text: >-
+      Padmapada names Shankara in the third opening verse of the Panchapadika.
+    grade: A
+    sources: [src.andrijanic-2025-early-advaita-terms]
+  - text: >-
+      The Panchapadika supplied the text on which the Advaita Vivarana commentarial line developed.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: event.shankara-comments-brahmasutras }
+tags: [advaita,vivarana,commentary]
+review: { status: draft, author: codex-gpt-6 }

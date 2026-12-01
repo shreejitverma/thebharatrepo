@@ -1,0 +1,60 @@
+id: event.purandara-sings-in-kannada
+type: event
+kind: dharma
+names:
+  en: Purandara Dasa composes Kannada songs for Vitthala
+  iast: Purandaradāsaru Viṭhṭhalanigāgi Kannaḍa padagaḷannu racisuvudu
+  native: ಪುರಂದರದಾಸರು ವಿಠ್ಠಲನಿಗಾಗಿ ಕನ್ನಡ ಪದಗಳನ್ನು ರಚಿಸುವುದು
+  nativeLang: kn
+summary: Purandara Dasa gives Kannada Haridasa devotion a body of songs addressed to Vitthala.
+  The songs turn familiar situations into occasions for reflecting on conduct, service and
+  dependence on Vishnu.
+summaries:
+  kids: Purandara Dasa wrote Kannada songs to Vitthala. He used scenes from everyday life to ask
+    how people should live.
+  teen: Purandara Dasa’s Kannada songs make devotion and ethical judgment part of the same
+    musical practice. The recurring signature Purandara Vitthala names the god to whom the
+    songs are offered.
+region: Kannada-speaking Vijayanagara country
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1501 CE
+      latest: 1565 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Vijayanagara-period Haridasa chronology
+    sources:
+      - src.devadevan-2016-prehistory-of-hinduism
+      - src.jackson-2000-songs-three-saints
+    note: Literary histories place Purandara’s work in the circle associated with Vyasa Tirtha and
+      Kanaka Dasa.
+claims:
+  - text: The songs attributed to Purandara frequently use the signature Purandara Vitthala.
+    grade: B
+    sources:
+      - src.jackson-2000-songs-three-saints
+      - src.rice-1921-history-of-kanarese-literature
+  - text: His Kannada devotional repertoire includes criticism of hypocritical religious conduct.
+    grade: B
+    sources:
+      - src.jackson-2000-songs-three-saints
+      - src.devadevan-2016-prehistory-of-hinduism
+relations:
+  - kind: related-to
+    target: person.purandara-dasa
+  - kind: related-to
+    target: person.madhvacharya
+  - kind: related-to
+    target: tradition.carnatic-music
+  - kind: related-to
+    target: polity.vijayanagara-empire
+tags:
+  - bhakti
+  - kannada
+  - haridasa
+  - devotional-song
+review:
+  status: draft
+  author: codex-gpt-6

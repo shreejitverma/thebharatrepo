@@ -1,0 +1,36 @@
+id: event.sale-of-sanskrit-type-baburam
+type: event
+kind: science
+names:
+  en: Baburam opens a Sanskrit press in Kidderpore
+summary: Baburam began operating a Sanskrit press at Kidderpore in 1807. The press used Devanagari type and produced books in a format familiar from Indian manuscripts.
+summaries:
+  kids: Baburam set up a press for Sanskrit books. Some of its printed books kept the long shape of handwritten Indian books.
+  teen: Baburam's press used Devanagari movable type while retaining the pothi format. Printing technology and familiar ways of handling books could coexist in the same edition.
+region: Kidderpore, Calcutta (Kolkata)
+datings:
+  - method: documentary
+    range:
+      earliest: "1807"
+      latest: "1807"
+      precision: year
+      circa: false
+    grade: B
+    label: Start of operations in the BnF chronology
+    sources:
+      - src.bnf-printing-indias-texts
+claims:
+  - text: The Bibliothèque nationale de France dates the press's operation from 1807 and describes its Devanagari books in pothi format.
+    grade: B
+    sources:
+      - src.bnf-printing-indias-texts
+relations:
+  - kind: related-to
+    target: event.carey-prints-devanagari-hitopadesha
+tags:
+  - textual-transmission
+  - print-history
+  - devanagari
+review:
+  status: draft
+  author: codex-gpt-6

@@ -1,0 +1,24 @@
+id: event.tirupati-hathiramji-administration
+type: event
+kind: event
+names:
+  en: "The East India Company entrusts Tirumala to the Hathiramji mahant"
+summary: "In 1843, the East India Company entrusted administration of the Tirumala shrine to Sevadas, the head of the Hathiramji monastery. His successors administered the temple until statutory reorganisation in the twentieth century."
+summaries:
+  kids: "The East India Company put Sevadas, the head of a monastery, in charge of the Tirumala temple."
+  teen: "The 1843 transfer entrusted temple administration to the Hathiramji mahant. A later court judgment recounted that arrangement while considering the statutory changes that ended it."
+region: "Tirumala and Tirupati, then Madras Presidency"
+datings:
+  - method: documentary
+    range: { earliest: "1843", latest: "1843", precision: year, circa: false }
+    grade: B
+    label: "Administrative transfer recounted by the Andhra Pradesh High Court"
+    sources: ["src.andhra-high-court-1957-mahant-dossjee"]
+claims:
+  - text: "The Andhra Pradesh High Court traces the mahants' administration of the temple to the transfer of 1843."
+    grade: B
+    sources: ["src.andhra-high-court-1957-mahant-dossjee"]
+relations:
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: ["pilgrimage","tirumala","hathiramji","temple-administration"]
+review: { status: draft, author: codex-gpt-6 }

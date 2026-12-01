@@ -1,0 +1,55 @@
+id: event.dudda-vihara-valabhi-endowed
+type: event
+kind: dharma
+names:
+  en: Guhasena endows the monastery founded by Dudda
+  iast: Guhasena kā Ḍuḍḍā vihāra dāna
+  native: गुहसेन का डुड्डा विहार दान
+  nativeLang: hi
+summary: Maitraka king Guhasena endowed the Buddhist monastery connected with Dudda at Valabhi.
+  The year 240 grant lists manuscript acquisition among the purposes of the endowment.
+summaries:
+  kids: Guhasena gave resources to a Buddhist monastery connected with Dudda. Part of the gift
+    helped the monks buy books.
+  teen: Guhasena’s charter helps document royal support for a monastery founded by a woman of the
+    Maitraka family. It also names manuscripts among the expenses the grant could cover.
+region: Valabhi, Gujarat
+datings:
+  - method: epigraphic
+    range:
+      earliest: "559"
+      latest: "559"
+      precision: year
+      circa: false
+    grade: A
+    label: Valabhi year 240
+    sources:
+      - id: src.simini-2016-of-gods-and-books
+        locator: p. 143, n. 351
+      - src.schmiedchen-2026-guhasena-valabhipur-plates
+    note: The entry concerns Guhasena’s grant of year 240, which De Simini dates to 559 CE.
+claims:
+  - text: The grant names purchase of manuscripts of the Dharma among its purposes.
+    grade: A
+    sources:
+      - id: src.simini-2016-of-gods-and-books
+        locator: p. 143, n. 351
+      - id: src.schmiedchen-2026-guhasena-valabhipur-plates
+        locator: line 20
+  - text: The year 240 plates place the gift in the monastic setting associated with Dudda at Valabhi.
+    grade: A
+    sources:
+      - id: src.schmiedchen-2026-guhasena-valabhipur-plates
+        locator: line 17
+relations:
+  - kind: related-to
+    target: polity.maitraka-dynasty
+  - kind: located-at
+    target: site.valabhi-centre-of-learning
+tags:
+  - maitraka
+  - buddhism
+  - manuscripts
+review:
+  status: draft
+  author: codex-gpt-6

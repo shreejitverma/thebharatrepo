@@ -1,0 +1,84 @@
+id: event.krishna-teaches-arjuna
+type: event
+kind: dharma
+names:
+  en: "Krishna gives the Gita teaching at Kurukshetra"
+  iast: "Kurukṣetre Gītopadeśa"
+  native: "कुरुक्षेत्रे गीतोपदेश"
+summary: >-
+  In the Mahabharata, Arjuna hesitates before fighting his relatives, and Krishna teaches him on
+  the field of Kurukshetra. Their dialogue, the Bhagavad Gita, explores action, knowledge and
+  devotion.
+summaries:
+  kids: >-
+    In the Mahabharata, Arjuna sees his relatives on both sides of a battle and asks Krishna for
+    help. Their conversation is known as the Bhagavad Gita.
+  teen: >-
+    The Bhagavad Gita begins when Arjuna doubts whether he should fight. Krishna's reply explores
+    how to act without clinging to the results and develops teachings on knowledge and devotion.
+region: "Kurukshetra in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Puranic reckoning from Krishna's departure"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. This reckoning
+      puts the war around 3138 BCE, counting back from the conventional Kali epoch.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: "Reckoning from the Aihole inscription"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+      - src.kielhorn-1900-aihole-inscription
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The Aihole
+      reckoning places the Bharata war around 3102 BCE. The bounds are a broad window inferred
+      from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+  - method: traditional-puranic
+    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
+    grade: D
+    label: "Varahamihira's Yudhishthira reckoning"
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The episode is placed in the immediate sequence of the Kurukshetra campaign. The
+      Yudhishthira era quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds
+      are a broad window inferred from the epic sequence.
+      The range is a rounded window around the traditional anchor for this episode.
+claims:
+  - text: >-
+      The Bhishma Parvan of the Mahabharata contains the dialogue known as the Bhagavad Gita
+      within Sanjaya's account of the battlefield.
+    grade: A
+    sources:
+      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+  - text: >-
+      Malinar reads the Gita's discussion of action and detachment in the context of the debates
+      about war and peace that precede it in the epic.
+    grade: B
+    sources:
+      - { id: src.malinar-2007-bhagavadgita-doctrines-contexts, locator: "Chapters 2-4" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: text.bhagavad-gita }
+  - { kind: related-to, target: event.kurukshetra-war }
+image:
+  commons: "File:Krishna Arjuna Gita.jpg"
+  alt: "Gouache painting of Arjuna kneeling before Krishna beside his chariot"
+  credit: "Unknown artist, British Museum"
+  license: "Public domain"
+tags: ["itihasa", "mahabharata"]
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,40 @@
+id: event.kumarila-defends-vedic-authority
+type: event
+kind: dharma
+names:
+  en: "Kumarila defends Vedic authority in the Shlokavarttika"
+summary: >-
+  In the Shlokavarttika, Kumarila Bhatta explains how the Veda can give knowledge of dharma and disputes Buddhist accounts of perception. His verse commentary develops the arguments behind Mimamsa's interpretation of Vedic duties.
+summaries:
+  kids: >-
+    Kumarila wrote verses about how people know what is true. He used them to explain why the Vedas could teach people about religious duties.
+  teen: >-
+    Kumarila treats the Veda as a source of knowledge about dharma, a subject that sense perception cannot settle. In the same work he argues with Buddhist philosophers about what perception can tell us.
+datings:
+  - method: textual-internal
+    range: { earliest: "560", latest: "700", precision: century, circa: true }
+    grade: C
+    label: "Relative chronology of the Shlokavarttika"
+    sources: [{ id: src.taber-2005-hindu-critique-buddhist-epistemology, locator: "Introduction" }]
+    note: >-
+      John Taber places Kumarila in relation to Dignaga and to Buddhist writers who respond to him. The sequence gives a broad window for the work.
+claims:
+  - text: >-
+      The Shlokavarttika expounds the opening portion of Shabara's commentary on the Mimamsa Sutras.
+    grade: B
+    sources: [src.taber-2005-hindu-critique-buddhist-epistemology]
+  - text: >-
+      The perception chapter argues that perception can involve conceptual recognition and critiques the position associated with Dignaga.
+    grade: A
+    sources: [src.taber-2005-hindu-critique-buddhist-epistemology]
+  - text: >-
+      Seema K. Chauhan argues that Ravishena's Padmacarita of 676 CE answers Kumarila's interpretation of Mimamsa Sutra 1.1.2, placing that part of his commentary before 676 on her reading.
+    grade: C
+    sources: [src.chauhan-2023-jaina-refutations-of-kumarila]
+relations:
+  - { kind: related-to, target: person.kumarila-bhatta }
+  - { kind: related-to, target: person.dignaga }
+  - { kind: commented-on, target: text.shabara-bhashya }
+  - { kind: related-to, target: text.mimamsa-sutras }
+tags: [mimamsa,veda,epistemology]
+review: { status: draft, author: codex-gpt-6 }

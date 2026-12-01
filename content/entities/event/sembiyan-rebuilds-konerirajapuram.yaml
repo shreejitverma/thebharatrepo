@@ -1,0 +1,37 @@
+id: "event.sembiyan-rebuilds-konerirajapuram"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sembiyan Mahadevi rebuilds the Shiva temple at Konerirajapuram in stone"
+summary: "Sembiyan Mahadevi commissioned a stone rebuilding of the Shiva temple at Tirunallam, now Konerirajapuram. A Chola record says she undertook the work in the name of her late husband, Gandaraditya."
+summaries:
+  kids: "Queen Sembiyan Mahadevi had an older Shiva temple rebuilt in stone. She dedicated the work to the memory of her husband."
+  teen: "The Chola inscriptions describe a deliberate change to a stone temple under the queen's patronage. They also record the arrangements for maintaining the flower garden and services."
+region: "Mayiladuthurai, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range:
+      earliest: "970 CE"
+      latest: "974 CE"
+      precision: "year"
+      circa: true
+    grade: "B"
+    label: "Early years of Uttama Chola"
+    sources: ["src.balasubrahmanyam-1971-early-chola-temples"]
+    note: "The royal grant for the flower garden in Uttama Chola's third year places the stone rebuilding by the early 970s in Balasubrahmanyam's chronology."
+claims:
+  - text: "The temple inscription states that Sembiyan Mahadevi commissioned the stone shrine in the name of Gandaraditya."
+    grade: "A"
+    sources:
+      - { id: src.shastri-1920-south-indian-inscriptions-vol-3-part-3, locator: "no. 151" }
+  - text: "The inscription records that the queen bought land for a flower garden and that Uttama Chola assigned additional land for its upkeep."
+    grade: "A"
+    sources:
+      - { id: src.shastri-1920-south-indian-inscriptions-vol-3-part-3, locator: "no. 151" }
+relations:
+  - kind: "related-to"
+    target: "polity.chola-dynasty"
+tags: ["shaivism","women-patrons","temple-renovation"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

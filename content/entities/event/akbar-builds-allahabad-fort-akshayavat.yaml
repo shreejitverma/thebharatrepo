@@ -1,0 +1,29 @@
+id: event.akbar-builds-allahabad-fort-akshayavat
+type: event
+kind: event
+names:
+  en: "Akbar builds a fort at the Prayag confluence"
+summary: "Akbar built Allahabad Fort by the confluence of the Ganga and Yamuna. The sacred banyan known as Akshayavat lay within the fortified precinct, placing a site of worship inside a military enclosure."
+summaries:
+  kids: "Akbar built a fort where two rivers meet. Inside its walls stood a banyan tree that pilgrims held sacred."
+  teen: "Fortification put a sacred site inside a military precinct. Kama Maclean traces disputes over access to the Akshayavat shrine under later Company rule."
+region: "Allahabad (now Prayagraj), Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1583", latest: "1583", precision: year, circa: false }
+    grade: B
+    label: "Construction dated to 1583 in the state heritage account"
+    sources: ["src.uttar-pradesh-prayagraj-heritage-walk", { id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 2" }]
+claims:
+  - text: "The Uttar Pradesh heritage account gives 1583 for construction of Akbar's fort."
+    grade: B
+    sources: ["src.uttar-pradesh-prayagraj-heritage-walk"]
+  - text: "Maclean documents how the colonial garrison restricted access to a shrine inside the fort."
+    grade: B
+    sources: [{ id: "src.maclean-2008-pilgrimage-and-power", locator: "Chapter 2" }]
+relations:
+  - { kind: issued-by, target: person.akbar }
+  - { kind: related-to, target: polity.mughal-empire }
+  - { kind: related-to, target: tradition.kumbha-mela }
+tags: ["pilgrimage","prayagraj","akshayavat","fort"]
+review: { status: draft, author: codex-gpt-6 }

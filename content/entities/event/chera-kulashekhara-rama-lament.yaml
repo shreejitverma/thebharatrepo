@@ -1,0 +1,59 @@
+id: event.chera-kulashekhara-rama-lament
+type: event
+kind: dharma
+names:
+  en: Kulasekhara Alvar composes Dasharatha’s lament
+  iast: Kulacēkara Āḻvār Tacarataṉ pulampalaip pāṭutal
+  native: குலசேகர ஆழ்வார் தசரதன் புலம்பலைப் பாடுதல்
+  nativeLang: ta
+summary: Kulasekhara Alvar gives voice to Dasharatha’s grief after Rama leaves for exile in
+  the Perumal Tirumoli. A ninth-century placement is supported by literary comparison, and the
+  identification of the author with a particular Chera ruler remains disputed.
+summaries:
+  kids: Kulasekhara writes as if he were King Dasharatha, missing his son Rama after he leaves
+    home.
+  teen: The Perumal Tirumoli tells part of Rama’s story through Dasharatha’s grief. The poem’s
+    date is approximate, and scholars debate which historical figure, if any, can be
+    identified as its author.
+region: Tamil-speaking South India
+datings:
+  - method: textual-internal
+    range:
+      earliest: 801 CE
+      latest: 900 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Suganya Anandakichenin and Friedhelm Hardy
+    sources:
+      - src.anandakichenin-2018-sapphire-hued-lord
+      - src.hardy-1983-viraha-bhakti
+    note: Their placement of the work draws on its literary relationship to other Alvar hymns. The
+      identification with a named Chera king remains open.
+claims:
+  - text: The ninth decade of the Perumal Tirumoli is voiced as Dasharatha’s lament over Rama’s
+      departure.
+    grade: B
+    sources:
+      - id: src.anandakichenin-2018-sapphire-hued-lord
+        locator: Decade 9
+  - text: The ten decades of the Perumal Tirumoli entered the Sri Vaishnava collection of four
+      thousand compositions.
+    grade: B
+    sources:
+      - src.anandakichenin-2018-sapphire-hued-lord
+relations:
+  - kind: related-to
+    target: tradition.alvars
+  - kind: related-to
+    target: person.rama
+  - kind: related-to
+    target: text.valmiki-ramayana
+tags:
+  - bhakti
+  - tamil
+  - srivaishnava
+  - ramayana
+review:
+  status: draft
+  author: codex-gpt-6

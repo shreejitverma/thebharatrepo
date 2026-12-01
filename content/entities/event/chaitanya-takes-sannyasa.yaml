@@ -1,0 +1,34 @@
+id: event.chaitanya-takes-sannyasa
+type: event
+kind: dharma
+names:
+  en: "Chaitanya takes sannyasa at Katwa"
+summary: >-
+  Chaitanya took vows of renunciation under Keshava Bharati at Katwa around 1510. The step became a turning point in accounts of his devotional travels and teaching.
+summaries:
+  kids: >-
+    Chaitanya took vows to become a wandering religious teacher. He then traveled to places where people gathered to worship Krishna.
+  teen: >-
+    Chaitanya's biographers place his renunciation at Katwa and identify Keshava Bharati as his initiator. The date comes from the sequence of early Gaudiya accounts of his life.
+region: "Katwa, West Bengal"
+datings:
+  - method: textual-internal
+    range: { earliest: "1509", latest: "1511", precision: year, circa: true }
+    grade: C
+    label: "Reconstructed chronology of Chaitanya's renunciation"
+    sources: [src.stewart-2010-final-word-caitanya-caritamrta, src.dimock-1999-caitanya-caritamrta]
+    note: >-
+      The narrower placement follows the sequence of renunciation and journeys in the early biographies.
+claims:
+  - text: >-
+      The Caitanya Caritamrita narrates Chaitanya's departure for Katwa and identifies Keshava Bharati as the renunciant who initiates him.
+    grade: B
+    sources: [{ id: src.dimock-1999-caitanya-caritamrta, locator: "Adi 17 and Madhya 3" }]
+  - text: >-
+      The renunciation marks the transition from Chaitanya's Bengali household years to travel and residence outside Bengal in the Caitanya Caritamrita.
+    grade: B
+    sources: [src.stewart-2010-final-word-caitanya-caritamrta]
+relations:
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+tags: [gaudiya-vaishnava,renunciation]
+review: { status: draft, author: codex-gpt-6 }

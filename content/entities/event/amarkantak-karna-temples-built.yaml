@@ -1,0 +1,32 @@
+id: "event.amarkantak-karna-temples-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kalachuri-period builders erect the Karna temple at Amarkantak"
+summary: "Builders erected the three-shrine Karna temple near the source of the Narmada in the Kalachuri period. The patronage traditionally associated with the building remains uncertain."
+summaries:
+  kids: "Three stone shrines share a high platform near the source of the Narmada. The large hall that would have joined them was left unfinished."
+  teen: "The Karna temple's three shrines survive on one platform. Architectural chronology places the monument around the end of the eleventh century, while its name preserves an association with the Kalachuri ruler Karna."
+region: "Anuppur, Madhya Pradesh"
+datings:
+  - method: "art-historical"
+    range:
+      earliest: "1050 CE"
+      latest: "1125 CE"
+      precision: "decade"
+      circa: true
+    grade: "C"
+    label: "Late Kalachuri architectural phase"
+    sources: ["src.deva-1995-temples-of-india"]
+    note: "Deva places temples at Amarkantak around 1100 CE on stylistic grounds."
+claims:
+  - text: "The Karna temple has three shrines on a shared raised platform, with an unfinished hall."
+    grade: "B"
+    sources: ["src.india-2006-shahdol-district-handbook"]
+relations:
+  - kind: "related-to"
+    target: "polity.kalachuri-dynasty-tripuri"
+tags: ["kalachuri","narmada","temple-architecture"]
+review:
+  status: "draft"
+  author: "codex-gpt-6"

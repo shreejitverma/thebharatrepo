@@ -1,0 +1,44 @@
+id: event.vachaspati-writes-bhamati
+type: event
+kind: dharma
+names:
+  en: "Vachaspati Mishra writes the Bhamati"
+summary: >-
+  Vachaspati Mishra develops a distinctive interpretation of ignorance in the Bhamati, his commentary on Shankara's Brahma Sutra commentary. The century of his activity depends on how scholars read a date in another work.
+summaries:
+  kids: >-
+    Vachaspati wrote a guide to Shankara's ideas. An old date in another of his books gives historians two possible periods for his work.
+  teen: >-
+    The Bhamati anchors a line of Advaita interpretation that associates ignorance with the individual self. Reading Vachaspati's year 898 in two different calendar eras changes where scholars place his career.
+datings:
+  - method: textual-internal
+    range: { earliest: "800", latest: "900", precision: century, circa: true }
+    grade: C
+    label: "Earlier horizon under the Vikrama-era reading"
+    sources: [src.carpenter-2014-indian-buddhist-philosophy, src.ganeri-2017-oxford-handbook-indian-philosophy]
+    note: >-
+      The year 898 in a separate work corresponds to 841 CE if read in the Vikrama era. This indirectly bounds the Bhamati.
+  - method: textual-internal
+    range: { earliest: "900", latest: "1000", precision: century, circa: true }
+    grade: C
+    label: "Later horizon under the Shaka-era reading"
+    sources: [src.carpenter-2014-indian-buddhist-philosophy, src.stanford-language-india-chronology]
+    note: >-
+      The year 898 corresponds to 976 CE in the Shaka era. This reading places Vachaspati's commentarial activity later.
+claims:
+  - text: >-
+      The Bhamati is a subcommentary on Shankara's Brahma Sutra commentary.
+    grade: B
+    sources: [src.ganeri-2017-oxford-handbook-indian-philosophy]
+  - text: >-
+      The Bhamati and Vivarana lineages are associated with different accounts of the locus of ignorance.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis]
+relations:
+  - { kind: related-to, target: person.vachaspati-mishra }
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: event.shankara-comments-brahmasutras }
+debate: >-
+  The transmitted date is for Vachaspati's Nyayasuchinibandha. Its unnamed calendar era gives two working horizons for the Bhamati.
+tags: [advaita,bhamati,contested-date]
+review: { status: draft, author: codex-gpt-6 }

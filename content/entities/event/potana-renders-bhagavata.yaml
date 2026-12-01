@@ -1,0 +1,59 @@
+id: event.potana-renders-bhagavata
+type: event
+kind: dharma
+names:
+  en: Potana renders the Bhagavata into Telugu
+  iast: Pōtana Bhāgavatānni Telugulō raciṃcaḍaṃ
+  native: పోతన భాగవతాన్ని తెలుగులో రచించడం
+  nativeLang: te
+summary: Potana recasts the Sanskrit Bhagavata in Telugu, giving Puranic narrative a widely
+  read devotional form. The work uses the sound and cadence of Telugu verse to tell stories
+  such as Prahlada’s devotion to Vishnu.
+summaries:
+  kids: Potana retold stories about Vishnu in Telugu. One tells how a young devotee named
+    Prahlada keeps his faith.
+  teen: Potana’s Telugu Bhagavata gives familiar Sanskrit stories their own voice in Telugu
+    through rhythmic verse and devotional emphasis. It remained a major medium for reading and
+    reciting Puranic narrative.
+region: Telugu-speaking Deccan
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1401 CE
+      latest: 1500 CE
+      precision: century
+      circa: true
+    grade: C
+    label: Narayana Rao and Shulman’s Telugu literary chronology
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Bammĕra Potana
+    note: The editors place Potana in the fifteenth century among the Telugu poets who recast
+      Sanskrit Puranic narrative.
+claims:
+  - text: Potana’s Telugu Bhagavata adapts the Sanskrit Bhagavata Purana.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Bammĕra Potana
+  - text: Potana presents the act of composing as undertaken at Rama’s direction in the work’s
+      opening.
+    grade: B
+    sources:
+      - id: src.narayanarao-2002-classical-telugu-poetry
+        locator: Bammĕra Potana
+relations:
+  - kind: related-to
+    target: text.bhagavata-purana
+  - kind: related-to
+    target: person.rama
+  - kind: related-to
+    target: person.krishna
+tags:
+  - bhakti
+  - telugu
+  - bhagavata
+  - devotional-poetry
+review:
+  status: draft
+  author: codex-gpt-6

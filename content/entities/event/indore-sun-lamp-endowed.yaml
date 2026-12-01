@@ -1,0 +1,47 @@
+id: event.indore-sun-lamp-endowed
+type: event
+kind: dharma
+names:
+  en: Devavishnu endows a lamp for the Sun temple at Indrapura
+  iast: Indrapura meṃ Devaviṣṇu kā Sūrya-dīpa dāna
+  native: इन्द्रपुर में देवविष्णु का सूर्य-दीप दान
+  nativeLang: hi
+summary: Devavishnu placed an endowment with Indrapura’s guild of oil workers to keep a lamp
+  burning for the Sun deity. The copperplate sets out the guild’s continuing obligation.
+summaries:
+  kids: Devavishnu gave the local oil workers an endowment so they could keep a temple lamp burning.
+  teen: The Indor copperplate documents a guild’s religious and financial obligations. It specifies
+    how much oil the guild was to provide and protects the capital of the gift.
+region: Indor, Bulandshahr district, Uttar Pradesh
+datings:
+  - method: epigraphic
+    range:
+      earliest: "465"
+      latest: "466"
+      precision: year
+      circa: false
+    grade: A
+    label: Gupta year 146
+    sources:
+      - id: src.bhandarkar-1981-inscriptions-early-gupta-kings
+        locator: No. 30, Indore Copper-plate Inscription
+    note: The Indor charter gives the year 146 under Skandagupta.
+claims:
+  - text: The charter names Devavishnu, the guild headed by Jivanta, and an oil obligation measured as
+      two palas by weight.
+    grade: A
+    sources:
+      - id: src.fleet-1888-inscriptions-early-gupta-kings
+        locator: Indor Copper-plate Inscription of Skandagupta, year 146
+relations:
+  - kind: related-to
+    target: polity.gupta-empire
+  - kind: related-to
+    target: artifact.bhitari-pillar-inscription-skandagupta
+tags:
+  - surya
+  - guild
+  - endowment
+review:
+  status: draft
+  author: codex-gpt-6

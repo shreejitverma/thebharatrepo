@@ -1,0 +1,39 @@
+id: event.tarini-ghatagaon-shrine-patronage
+type: event
+kind: dharma
+names:
+  en: Keonjhar tradition connects Govinda Bhanja to Tarini's shrine
+summary: Tradition associates the establishment of Tarini at Ghatagaon with the Keonjhar ruler Govinda
+  Bhanja. Local accounts also describe relationships between the Goddess and forest communities.
+summaries:
+  kids: One story says a ruler helped bring the Goddess Tarini to Ghatagaon. Other local stories tell about
+    her ties to the people who lived in the forest.
+  teen: Cornelia Mallebrein records a royal foundation narrative and local accounts linking Tarini with
+    Sabaras and Kondh priests. She asks when the version connecting Govinda Bhanja with the Kanchi campaign
+    gained prominence.
+region: Ghatagaon, Odisha
+datings:
+  - method: traditional-sampradaya
+    range:
+      earliest: "1401"
+      latest: "1700"
+      precision: century
+      circa: true
+    grade: D
+    sources:
+      - src.mallebrein-2004-creating-a-kshetra
+    label: Keonjhar royal and temple tradition
+claims:
+  - text: Mallebrein documents the Govinda Bhanja story and considers how court genealogies may have promoted
+      its association with the Kanchi campaign.
+    grade: B
+    sources:
+      - src.mallebrein-2004-creating-a-kshetra
+tags:
+  - ghatagaon
+  - tarini
+  - keonjhar
+  - oral-tradition
+review:
+  status: draft
+  author: codex-gpt-6

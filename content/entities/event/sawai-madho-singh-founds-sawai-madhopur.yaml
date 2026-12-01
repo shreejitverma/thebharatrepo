@@ -1,0 +1,54 @@
+id: event.sawai-madho-singh-founds-sawai-madhopur
+type: event
+kind: site
+names:
+  en: Sawai Madho Singh I lays out Sawai Madhopur
+summary: Madho Singh I of Jaipur established the town that bears his name near Ranthambore. Published
+  accounts place its foundation or layout in either 1763 or 1765.
+summaries:
+  kids: The ruler Madho Singh planned a town near Ranthambore and gave it his name. Two records give
+    different years for its beginning.
+  teen: The organisers of the town's foundation-day festival give 1763, while the district census handbook
+    gives 1765. Both name Madho Singh I as the founder.
+region: Sawai Madhopur, Rajasthan
+datings:
+  - method: documentary
+    range:
+      earliest: 1763 CE
+      latest: 1763 CE
+      precision: year
+      circa: true
+    grade: C
+    label: Sawai Madhopur Utsav foundation-day chronology
+    sources:
+      - src.madhopur-utsav-foundation-history
+  - method: documentary
+    range:
+      earliest: 1765 CE
+      latest: 1765 CE
+      precision: year
+      circa: true
+    grade: C
+    label: District Census Handbook
+    sources:
+      - id: src.census-2011-sawai-madhopur
+        locator: Brief history of the district
+claims:
+  - text: Both accounts attribute the foundation to Madho Singh I of Jaipur.
+    grade: B
+    sources:
+      - src.madhopur-utsav-foundation-history
+      - src.census-2011-sawai-madhopur
+relations:
+  - kind: related-to
+    target: site.hill-forts-of-rajasthan
+  - kind: related-to
+    target: event.jai-singh-founds-jaipur
+tags:
+  - rajasthan
+  - urban-foundation
+debate: The foundation-day chronology published by the local festival organisers gives 1763. The district
+  census handbook uses 1765.
+review:
+  status: draft
+  author: codex-gpt-6

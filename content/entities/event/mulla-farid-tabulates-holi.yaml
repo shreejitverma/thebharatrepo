@@ -1,0 +1,34 @@
+id: event.mulla-farid-tabulates-holi
+type: event
+kind: science
+names:
+  en: "Mulla Farid’s astronomical tables record Holi"
+summary: "The Persian Zij compiled for Shah Jahan records Holi at the full moon of Phalguna. The chronology of the compilation remains debated because the chronicles’ date for Mulla Farid’s death precedes the year for which the star positions were calculated."
+summaries:
+  kids: "Mulla Farid’s astronomy book also lists festivals. It places Holi on the full moon of the month called Phalguna."
+  teen: "A Mughal astronomical handbook placed Holi in a Persian-language calendar. Chronicles date Farid’s death to 1629 or 1630, while the work also contains star positions calculated for 1631 or 1632."
+region: "Mughal North India"
+datings:
+  - method: textual-internal
+    range: { earliest: "1628", latest: "1630", precision: decade, circa: true }
+    grade: C
+    label: "Persian court chronicles’ chronology of Farid’s activity"
+    sources: [{ id: "src.misra-arzoumanov-2023-calendars-compliments-computations", locator: "Section 1.2" }]
+    note: "Shah Jahan’s epoch and the death date in the chronicles bracket Farid’s work on the compilation."
+  - method: textual-internal
+    range: { earliest: "1628", latest: "1632", precision: decade, circa: true }
+    grade: C
+    label: "Ghorī’s reading of the star tables"
+    sources: [{ id: "src.misra-arzoumanov-2023-calendars-compliments-computations", locator: "Section 1.2" }]
+    note: "Ghorī questions the reported death date in light of the star positions calculated for 1631 or 1632."
+claims:
+  - text: "The festival list places Holi on the full moon of the bright fortnight of Phalguna."
+    grade: A
+    sources: [{ id: "src.misra-arzoumanov-2023-calendars-compliments-computations", locator: "Section I.10" }]
+  - text: "The Persian Zij adapts the model of Ulugh Beg’s astronomical tables to an epoch tied to Shah Jahan’s accession year."
+    grade: B
+    sources: [{ id: "src.misra-arzoumanov-2023-calendars-compliments-computations", locator: "Section 1.2" }]
+relations:
+  - { kind: related-to, target: polity.mughal-empire }
+debate: "The Persian chronicles place Farid’s death in 1629 or 1630. Ghorī questions that chronology because the tables give star positions for 1631 or 1632."
+review: { status: draft, author: "codex-gpt-6" }

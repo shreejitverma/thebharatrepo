@@ -1,0 +1,46 @@
+id: event.shirdi-ram-navami-festival-organized
+type: event
+kind: art
+names:
+  en: Shirdi adds Rama Navami to its annual festival
+summary: Early biographical accounts describe Shirdi devotees adding a public Rama Navami observance to an
+  existing annual gathering associated with Sai Baba. The new observance included devotional storytelling
+  and song.
+summaries:
+  kids: People in Shirdi began celebrating Rama's birth during a fair already connected with Sai Baba. Singers
+    told Rama's story at the festival.
+  teen: Dabholkar's account places the addition of Rama Navami rituals in 1912 and describes the earlier fair.
+    The combined observance brought different devotional practices into the same public festival.
+region: Shirdi, Maharashtra
+datings:
+  - method: documentary
+    range:
+      earliest: "1911"
+      latest: "1913"
+      precision: year
+      circa: true
+    grade: C
+    sources:
+      - id: src.dabholkar-1999-shri-sai-satcharita
+        locator: chapter 6
+    label: Rama Navami observance in Dabholkar's account
+claims:
+  - text: The biographical narrative distinguishes the earlier fair from the introduction of a Rama Navami
+      kirtan and cradle ceremony.
+    grade: C
+    sources:
+      - id: src.dabholkar-1999-shri-sai-satcharita
+        locator: chapter 6
+relations:
+  - kind: related-to
+    target: event.shirdi-sai-settles
+  - kind: related-to
+    target: person.rama
+tags:
+  - shirdi
+  - sai-baba
+  - rama-navami
+  - festival
+review:
+  status: draft
+  author: codex-gpt-6

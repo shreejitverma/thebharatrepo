@@ -1,0 +1,29 @@
+id: event.kottarakkara-develops-ramanattam
+type: event
+kind: art
+names:
+  en: "Kerala stage tradition credits the ruler of Kottarakkara with developing Ramanattam"
+summary: "Kerala stage tradition credits the ruler of Kottarakkara with creating Ramanattam, a cycle of Malayalam plays drawn from the Ramayana. Historians identify the cycle as one of the formative strands of Kathakali."
+summaries:
+  kids: "A Kerala theatre tradition tells of a ruler who turned Rama’s story into a series of plays. Those plays helped shape Kathakali."
+  teen: "Performers attribute Ramanattam to a ruler at Kottarakkara. Its cycle of Rama plays is a source for the early Kathakali repertoire, whose development involved several courts."
+region: "Kottarakkara, Kerala"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1601", latest: "1700", precision: century, circa: true }
+    grade: D
+    label: "Kerala performance tradition"
+    sources: ["src.zarrilli-2000-kathakali-dance-drama"]
+    note: "The seventeenth century is the received setting of the attribution."
+claims:
+  - text: "Zarrilli records the Kottarakkara attribution and discusses Ramanattam alongside Krishnattam in his account of Kathakali’s development."
+    grade: B
+    sources: ["src.zarrilli-2000-kathakali-dance-drama"]
+  - text: "The Ramanattam repertory retells the Rama story in eight Malayalam plays."
+    grade: B
+    sources: ["src.zarrilli-2000-kathakali-dance-drama"]
+relations:
+  - { kind: related-to, target: tradition.kathakali }
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+review: { status: draft, author: "codex-gpt-6" }

@@ -1,0 +1,33 @@
+id: event.jiva-composes-sandarbhas
+type: event
+kind: dharma
+names:
+  en: "Jiva Goswami composes the Six Sandarbhas"
+summary: >-
+  Jiva Goswami develops a systematic account of Gaudiya theology in the Sandarbhas. The series takes the Bhagavata Purana as a central authority on reality, devotion and love of Krishna.
+summaries:
+  kids: >-
+    Jiva wrote a set of books that explained teachings from the Bhagavata Purana. He used them to show how devotion fits into a whole way of understanding the world.
+  teen: >-
+    The Sandarbhas establish the Bhagavata Purana's authority and use its verses to develop arguments about God, the self and devotion. Their engagement with Vedanta helped articulate a scholarly identity for the Gaudiya community.
+region: "Braj"
+datings:
+  - method: textual-internal
+    range: { earliest: "1550", latest: "1600", precision: century, circa: true }
+    grade: C
+    label: "Mature writings of a second-generation Braj theologian"
+    sources: [src.gupta-2006-making-space-for-vedanta, src.entwistle-1987-braj]
+    note: >-
+      The bound covers the late sixteenth-century development of Jiva's theological work.
+claims:
+  - text: >-
+      Gupta shows how the Sandarbhas treat the Bhagavata Purana as a way to interpret Vedanta and explicate the meaning of the Brahma Sutras.
+    grade: B
+    sources: [src.gupta-2006-making-space-for-vedanta]
+relations:
+  - { kind: related-to, target: text.bhagavata-purana }
+  - { kind: related-to, target: text.brahma-sutras }
+  - { kind: related-to, target: event.goswamis-settle-braj }
+  - { kind: related-to, target: event.rupa-writes-bhaktirasamritasindhu }
+tags: [gaudiya-vaishnava,bhagavata-purana,vedanta]
+review: { status: draft, author: codex-gpt-6 }

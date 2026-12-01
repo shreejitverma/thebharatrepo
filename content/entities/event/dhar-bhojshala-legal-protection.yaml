@@ -1,0 +1,45 @@
+id: event.dhar-bhojshala-legal-protection
+type: event
+kind: event
+names:
+  en: Parliament lists the Bhojshala and Kamal Maula Mosque for protection
+summary: The 1951 monuments law listed the Dhar complex under the names Bhojshala and Kamal Maula's Mosque.
+  Accounts of the site's legal status in the preceding princely-state period differ.
+summaries:
+  kids: In 1951, a national law put this historic building in Dhar on a list of protected places. The list
+    used both names for the site.
+  teen: The 1951 schedule provides a definite national listing. Later court proceedings record competing
+    arguments about the earlier application of the 1904 law in princely Dhar.
+region: Dhar, Madhya Pradesh
+datings:
+  - method: documentary
+    range:
+      earliest: "1951"
+      latest: "1951"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.mphc-2026-bhojshala-judgment
+    label: Listing in Act 71 of 1951
+claims:
+  - text: The Madhya Pradesh High Court records the site's listing under the 1951 Act in its account of
+      the monument's legal history.
+    grade: A
+    sources:
+      - { id: src.mphc-2026-bhojshala-judgment, locator: "paras. 130-131" }
+  - text: The Archaeological Survey of India argued that statutory protection applied from 1904.
+      Counsel for interveners argued that the parties had produced no protection notification predating 1951.
+    grade: A
+    sources:
+      - { id: src.mphc-2026-bhojshala-judgment, locator: "paras. 53 and 78" }
+relations:
+  - kind: related-to
+    target: polity.paramara-dynasty
+tags:
+  - dhar
+  - bhojshala
+  - heritage-law
+review:
+  status: draft
+  author: codex-gpt-6
