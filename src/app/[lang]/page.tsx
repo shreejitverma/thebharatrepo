@@ -81,7 +81,7 @@ export default async function Home({ params }: { params: Params }) {
           {CATEGORIES.map((c) => (
             <Link key={c} href={href(`/${c}`)} className="card">
               <h3>{t.labels.category[c]}</h3>
-              <p>{t.labels.categoryDescription[c]}</p>
+              <p>{t.common.categoryDescription[c]}</p>
               <p className="card__meta">{plural(locale, g.articles.filter((a) => a.category === c).length, h.articles)}</p>
             </Link>
           ))}

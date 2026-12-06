@@ -48,15 +48,6 @@
     "music": "Music",
     "language": "Language"
   },
-  "categoryDescription": {
-    "history": "Polities, peoples and turning points of the subcontinent, from the first stone tools to the Republic.",
-    "philosophy": "The Vedas, Upanishads, darshanas and the living traditions of thought.",
-    "science": "Mathematics, astronomy, medicine and metallurgy, with the evidence for each claim.",
-    "literature": "Itihasa, kavya, Sangam poetry and the literatures of every Indian language.",
-    "art-and-culture": "Architecture, sculpture, painting, dance, textiles and food.",
-    "music": "From Vedic chant to Hindustani and Carnatic classical traditions.",
-    "language": "Sanskrit and the languages of Bharat: scripts, grammar from Panini onward, and how the words carry the civilisation."
-  },
   "relation": {
     "part-of": "part of",
     "authored": "authored",
@@ -121,22 +112,5 @@
     "reviewed": "reviewed by {reviewer} on {date}",
     "machine-checked": "citations machine-checked, awaiting editor review",
     "draft": "draft, identifiers machine-verified, awaiting editor review"
-  },
-  "sourceType": {
-    "primary-text": "primary text",
-    "translation": "translation",
-    "inscription": "inscription",
-    "excavation-report": "excavation report",
-    "coin-catalogue": "coin catalogue",
-    "manuscript": "manuscript",
-    "foreign-account": "foreign account",
-    "journal-article": "journal article",
-    "book": "book",
-    "book-chapter": "book chapter",
-    "reference-work": "reference work",
-    "museum-record": "museum record",
-    "dataset": "dataset",
-    "government-record": "government record",
-    "web": "web"
   }
 }

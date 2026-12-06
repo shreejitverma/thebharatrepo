@@ -6,10 +6,6 @@
     "description": "The history, knowledge and living traditions of Bharat and Sanatana Dharma, every entry placed in time on the Kaalchakra and backed by graded, verifiable evidence."
   },
   "skipToContent": "Skip to content",
-  "draftNotice": {
-    "text": "Entries are drafted by AI models with machine-verified sources and are awaiting human editorial review.",
-    "link": "How we check"
-  },
   "nav": {
     "label": "Main",
     "kaalchakra": "Kaalchakra",
@@ -57,5 +53,31 @@
     "text": "There is no page at this address. It may have moved, or the link may be mistyped.",
     "home": "Go to the home page",
     "search": "Search the archive"
+  },
+  "categoryDescription": {
+    "history": "Polities, peoples and turning points of the subcontinent, from the first stone tools to the Republic.",
+    "philosophy": "The Vedas, Upanishads, darshanas and the living traditions of thought.",
+    "science": "Mathematics, astronomy, medicine and metallurgy, with the evidence for each claim.",
+    "literature": "Itihasa, kavya, Sangam poetry and the literatures of every Indian language.",
+    "art-and-culture": "Architecture, sculpture, painting, dance, textiles and food.",
+    "music": "From Vedic chant to Hindustani and Carnatic classical traditions.",
+    "language": "Sanskrit and the languages of Bharat: scripts, grammar from Panini onward, and how the words carry the civilisation."
+  },
+  "sourceType": {
+    "primary-text": "primary text",
+    "translation": "translation",
+    "inscription": "inscription",
+    "excavation-report": "excavation report",
+    "coin-catalogue": "coin catalogue",
+    "manuscript": "manuscript",
+    "foreign-account": "foreign account",
+    "journal-article": "journal article",
+    "book": "book",
+    "book-chapter": "book chapter",
+    "reference-work": "reference work",
+    "museum-record": "museum record",
+    "dataset": "dataset",
+    "government-record": "government record",
+    "web": "web"
   }
 }

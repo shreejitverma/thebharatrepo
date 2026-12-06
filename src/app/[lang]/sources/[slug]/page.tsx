@@ -130,7 +130,7 @@ export default async function SourcePage({ params }: { params: Params }) {
         <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>
       </nav>
       <div className="prose-wrap">
-        <p className="eyebrow">{capitalize(t.labels.sourceType[s.type])}</p>
+        <p className="eyebrow">{capitalize(t.common.sourceType[s.type])}</p>
         <h1>{s.title}</h1>
         <p className="source-citation" data-pagefind-ignore>
           <SourceCitation source={s} identifier={false} i18n={i18n} />

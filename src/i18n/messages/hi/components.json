@@ -69,13 +69,6 @@
     "copy": "लिंक कॉपी करें",
     "copied": "लिंक कॉपी हो गया"
   },
-  "readingLevel": {
-    "label": "पठन स्तर",
-    "showingFull": "पूर्ण पाठ दिखाया जा रहा है।",
-    "showingLevel": "{level} संस्करण दिखाया जा रहा है ({audience})।",
-    "missingShowingFull": "यहाँ अभी {level} संस्करण नहीं है; पूर्ण पाठ दिखाया जा रहा है।",
-    "missingShowingLevel": "यहाँ अभी {level} संस्करण नहीं है; {shown} संस्करण दिखाया जा रहा है।"
-  },
   "table": {
     "scrollable": "स्क्रॉल होने वाली तालिका",
     "reference": "संदर्भ {n}"

@@ -24,7 +24,7 @@ function isCategory(category: string): category is Cat {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category } = await params;
   const { locale, t } = await metadataI18n(params);
-  return isCategory(category) ? { title: t.labels.category[category], description: t.labels.categoryDescription[category], alternates: alternates(locale, `/${category}`) } : {};
+  return isCategory(category) ? { title: t.labels.category[category], description: t.common.categoryDescription[category], alternates: alternates(locale, `/${category}`) } : {};
 }
 
 export default async function CategoryPage({ params }: { params: Params }) {
@@ -39,7 +39,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
     <div className="main-content">
       <p className="eyebrow">{t.article.eyebrow}</p>
       <h1>{t.labels.category[category]}</h1>
-      <p className="lede" style={{ marginTop: 0 }}>{t.labels.categoryDescription[category]}</p>
+      <p className="lede" style={{ marginTop: 0 }}>{t.common.categoryDescription[category]}</p>
       {articles.length === 0 ? (
         <p className="empty">{t.article.empty}</p>
       ) : (

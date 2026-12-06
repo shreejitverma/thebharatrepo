@@ -34,7 +34,7 @@ export default async function SourcesPage({ params }: { params: Params }) {
             <li key={s.id} id={s.id}>
               <SourceCitation source={s} i18n={i18n} />
               <div className="muted">
-                {t.labels.sourceType[s.type]},{' '}
+                {t.common.sourceType[s.type]},{' '}
                 <Link href={href(sourceHref(s.id))} prefetch={false} aria-label={plural(locale, n, x.recordLabel, { title: s.title })}>
                   {plural(locale, n, x.recordLink)}
                 </Link>

@@ -137,7 +137,7 @@ export default async function EntityPage({ params }: { params: Params }) {
         <div>
           <h1 lang={lang}>{e.names.en}</h1>
           <EntityNames native={item.native} iast={item.iast} nativeLang={item.nativeLang} iastLang={item.iastLang} />
-          {levels.length > 1 ? <ReadingLevelSwitcher available={levels} terms={{ t: t.components.readingLevel, labels: t.labels.readingLevel, audience: t.labels.readingLevelAudience }} /> : null}
+          {levels.length > 1 ? <ReadingLevelSwitcher available={levels} terms={{ t: t.shared.readingLevel, labels: t.labels.readingLevel, audience: t.labels.readingLevelAudience }} /> : null}
           <LeveledText className="lede entity-lede" adult={e.summary} teen={e.summaries?.teen} kids={e.summaries?.kids} tagged audience={t.labels.readingLevelAudience} lang={lang} />
           {e.region ? <p className="muted">{fmt(x.region, { region: e.region })}</p> : null}
           {e.location ? (
@@ -272,7 +272,7 @@ export default async function EntityPage({ params }: { params: Params }) {
           {[...cited.values()].map((source) => (
             <li key={source.id}>
               <SourceCitation source={source} record i18n={i18n} />
-              <div className="muted">{t.labels.sourceType[source.type]}</div>
+              <div className="muted">{t.common.sourceType[source.type]}</div>
             </li>
           ))}
         </ul>

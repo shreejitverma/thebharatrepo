@@ -12,7 +12,7 @@ import type { CalendarSystem } from '@/lib/time';
 import PanelIntro from './PanelIntro';
 import { useLocale } from '@/i18n/LocaleContext';
 import { localePath } from '@/i18n/locales';
-import enCommon from '@/i18n/messages/en/common.json';
+import enShared from '@/i18n/messages/en/shared.json';
 import { formatDatingRange, summaryFor, visibleDatings, type Level, type View } from './shared';
 
 export interface PanelProps {
@@ -102,7 +102,7 @@ export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext,
           {copied ? 'Link copied' : 'Copy link'}
         </button>
       </p>
-      <DraftNotice className="review-note" t={enCommon.draftNotice} href={methodology} />
+      <DraftNotice className="review-note" t={enShared.draftNotice} href={methodology} />
       <div className="kc-panel__nav">
         <button type="button" className="btn" onClick={onPrev} disabled={!onPrev}>
           Earlier

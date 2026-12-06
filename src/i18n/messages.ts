@@ -7,6 +7,8 @@
  *
  * Server components read a namespace with getMessages(locale) and pass only the strings a client component
  * needs as props, so no page ships another language's strings or a namespace it does not use.
+ * Two English files are imported by client code as defaults for the interface that is not translated yet (the
+ * interactive Kaalchakra): labels.json and shared.json. Keep them small: every byte of them is in the browser bundle.
  *
  * To add a language: add it to LOCALES (locales.ts), copy messages/en/ to messages/<code>/, translate the
  * values, and register the directory below. See docs/i18n.md.
@@ -27,6 +29,7 @@ import enLabels from './messages/en/labels.json';
 import enLearn from './messages/en/learn.json';
 import enPages from './messages/en/pages.json';
 import enSearch from './messages/en/search.json';
+import enShared from './messages/en/shared.json';
 import enSources from './messages/en/sources.json';
 import enTime from './messages/en/time.json';
 
@@ -42,6 +45,7 @@ import hiLabels from './messages/hi/labels.json';
 import hiLearn from './messages/hi/learn.json';
 import hiPages from './messages/hi/pages.json';
 import hiSearch from './messages/hi/search.json';
+import hiShared from './messages/hi/shared.json';
 import hiSources from './messages/hi/sources.json';
 import hiTime from './messages/hi/time.json';
 
@@ -58,6 +62,7 @@ const en = {
   learn: enLearn,
   pages: enPages,
   search: enSearch,
+  shared: enShared,
   sources: enSources,
   time: enTime,
 };
@@ -78,6 +83,7 @@ const hi: Messages = {
   learn: hiLearn,
   pages: hiPages,
   search: hiSearch,
+  shared: hiShared,
   sources: hiSources,
   // Languages differ in their ordinal plural categories; TimeTerms types `ordinal` separately.
   time: hiTime as Messages['time'],

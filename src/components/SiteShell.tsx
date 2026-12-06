@@ -38,7 +38,7 @@ export default function SiteShell({ locale, switchTo, children }: { locale: Loca
         <LocaleProvider locale={locale}>
           <Header locale={locale} switchTo={switchTo} />
           <main id="main">
-            <DraftNotice className="draft-notice" t={t.common.draftNotice} href={localePath(locale, '/methodology')} />
+            <DraftNotice className="draft-notice" t={t.shared.draftNotice} href={localePath(locale, '/methodology')} />
             {children}
           </main>
           <Footer locale={locale} />

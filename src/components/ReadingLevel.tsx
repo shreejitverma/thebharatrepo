@@ -3,16 +3,16 @@
 import { useId, useSyncExternalStore } from 'react';
 import { READING_LEVELS, READING_LEVEL_AUDIENCE, READING_LEVEL_LABELS, type ReadingLevel } from '@/lib/content/labels';
 import { LEVEL_ATTRIBUTE, LEVEL_PARAM, LEVEL_STORAGE_KEY, parseLevel, shownLevel } from '@/lib/reading-level';
-import enComponents from '@/i18n/messages/en/components.json';
+import enShared from '@/i18n/messages/en/shared.json';
 
-/** The strings the switcher shows: `components.readingLevel` plus the level names and audiences from `labels`. */
+/** The strings the switcher shows: `shared.readingLevel` plus the level names and audiences from `labels`. */
 export interface ReadingLevelTerms {
-  t: typeof enComponents.readingLevel;
+  t: typeof enShared.readingLevel;
   labels: Record<ReadingLevel, string>;
   audience: Record<ReadingLevel, string>;
 }
 
-const EN_TERMS: ReadingLevelTerms = { t: enComponents.readingLevel, labels: READING_LEVEL_LABELS, audience: READING_LEVEL_AUDIENCE };
+const EN_TERMS: ReadingLevelTerms = { t: enShared.readingLevel, labels: READING_LEVEL_LABELS, audience: READING_LEVEL_AUDIENCE };
 
 const EVENT = 'tbr:reading-level';
 
