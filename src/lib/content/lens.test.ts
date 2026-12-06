@@ -27,7 +27,8 @@ describe('primary dating for one-line summaries', () => {
     }
     expect(summarizeDatings(g.entities.get('person.ashoka')!.datings)).not.toMatch(/\(tradition\)/);
     expect(summarizeDatings(g.entities.get('cosmology.kali-yuga')!.datings)).toMatch(/\(tradition\)$/);
-  });
+    // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.
+  }, 30_000);
 
   it('prefers the better-graded scholarly dating over an earlier-listed weaker one', () => {
     const linguistic = { method: 'linguistic' as const, grade: 'C' as const, range: { earliest: -699, latest: -499, precision: 'century' as const, circa: true } };

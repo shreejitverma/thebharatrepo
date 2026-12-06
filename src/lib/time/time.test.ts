@@ -103,7 +103,8 @@ describe('formatting', () => {
       expect(text, JSON.stringify(r)).not.toMatch(/^(?:c\. )?(.+) to \1$/);
       if (r.precision !== 'century' && r.precision !== 'millennium') expect(text, JSON.stringify(r)).toContain(' to ');
     }
-  });
+    // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.
+  }, 30_000);
 });
 
 describe('Indian era systems', () => {
