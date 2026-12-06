@@ -144,6 +144,11 @@ describe('_headers', () => {
         '  Content-Type: text/markdown; charset=utf-8',
         '/.well-known/api-catalog',
         '  Content-Type: application/linkset+json; charset=utf-8',
+        '/mcp/server-card',
+        '  Content-Type: application/mcp-server-card+json; charset=utf-8',
+        ...['/.well-known/mcp/server-card.json', '/.well-known/ai-catalog.json', '/.well-known/ard.json', '/.well-known/agent-skills/index.json'].flatMap((path) => [path, '  Content-Type: application/json; charset=utf-8']),
+        '/.well-known/agent-skills/research-the-archive/SKILL.md',
+        '  Content-Type: text/markdown; charset=utf-8',
         '',
       ].join('\n'),
     );
@@ -200,10 +205,27 @@ describe('agent discovery (src/lib/agents/discovery.ts)', () => {
     }
     expect(covered).toBe(rules.length);
     expect(Object.keys(negotiated)).toEqual(['/']);
-    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/api-catalog']);
-    // The home page's HTML names all four discovery files in one Link header.
+    expect(files.map(([path]) => path)).toEqual([
+      '/index.md',
+      '/auth.md',
+      '/.well-known/api-catalog',
+      '/mcp/server-card',
+      '/.well-known/mcp/server-card.json',
+      '/.well-known/ai-catalog.json',
+      '/.well-known/ard.json',
+      '/.well-known/agent-skills/index.json',
+      '/.well-known/agent-skills/research-the-archive/SKILL.md',
+    ]);
+    // The home page's HTML names the discovery files in one Link header.
     const link = routes.negotiated['/'].pageHeaders.Link;
-    for (const target of ['</index.md>; rel="alternate"; type="text/markdown"', '</.well-known/api-catalog>; rel="api-catalog"', '</llms.txt>; rel="describedby"; type="text/markdown"', '</auth.md>; rel="help"; type="text/markdown"']) {
+    for (const target of [
+      '</index.md>; rel="alternate"; type="text/markdown"',
+      '</.well-known/api-catalog>; rel="api-catalog"',
+      '</llms.txt>; rel="describedby"; type="text/markdown"',
+      '</auth.md>; rel="help"; type="text/markdown"',
+      '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+      '</mcp/server-card>; rel="service-desc"; type="application/mcp-server-card+json"',
+    ]) {
       expect(link).toContain(target);
     }
     expect(routes.negotiated['/'].markdownHeaders).toEqual({

@@ -23,9 +23,10 @@ import { SITEMAP_CHUNK_DIR } from './sitemap';
 
 /**
  * The top-level entries of public/ that scripts/build-agent-files.ts owns and replaces whole on every run (and that
- * .gitignore lists): the crawler files and one directory per first path segment of a Markdown rendition.
+ * .gitignore lists): the crawler files, the agent discovery files (.well-known, and mcp for the MCP Server Card) and one
+ * directory per first path segment of a Markdown rendition.
  */
-export const AGENT_FILE_ROOTS: readonly string[] = ['robots.txt', 'llms.txt', 'sitemap.xml', 'index.md', 'auth.md', '.well-known', SITEMAP_CHUNK_DIR, 'archive', 'sources', 'learn', 'debates', ...CATEGORIES];
+export const AGENT_FILE_ROOTS: readonly string[] = ['robots.txt', 'llms.txt', 'sitemap.xml', 'index.md', 'auth.md', '.well-known', 'mcp', SITEMAP_CHUNK_DIR, 'archive', 'sources', 'learn', 'debates', ...CATEGORIES];
 
 export type PageKind = 'home' | 'index' | 'entity' | 'article' | 'category' | 'source' | 'learning' | 'debate';
 

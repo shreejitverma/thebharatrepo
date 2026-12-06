@@ -1,36 +1,62 @@
 /**
  * Discovery files for AI agents, written as static files by scripts/build-agent-files.ts and served with the headers
- * in src/lib/agents/negotiation.ts:
+ * in src/lib/agents/negotiation.ts. Their addresses are in ./endpoints.ts.
  *
  *   public/index.md                   the home page as Markdown: the llms.txt reading guide under a frontmatter block,
  *                                     served at /index.md and at / for a request whose Accept names text/markdown
  *   public/.well-known/api-catalog    an RFC 9727 API catalog (application/linkset+json) naming the site's machine
- *                                     interfaces: the open data export and the Markdown renditions
+ *                                     interfaces: the open data export, the Markdown renditions, the MCP server and
+ *                                     Search for Agents
  *   public/auth.md                    how agents authenticate (https://workos.com/auth-md): they do not need to; every
  *                                     interface is public and read-only
+ *   public/mcp/server-card and public/.well-known/mcp/server-card.json
+ *                                     the MCP Server Card (SEP-2127), one document at both addresses
+ *   public/.well-known/ai-catalog.json and public/.well-known/ard.json
+ *                                     the AI Catalog (Agentic Resource Discovery): every interface with example queries
+ *   public/.well-known/agent-skills/index.json and .../<name>/SKILL.md
+ *                                     the Agent Skills Discovery index (v0.2.0) and its one skill, how to research and
+ *                                     cite the archive
  *
- * The site has no server API, accounts or OAuth: the catalog only lists what the static build publishes, so every
- * link in it resolves.
+ * Every link in these files resolves on the static build, except the endpoints the Cloudflare Worker answers in code
+ * (./endpoints.ts, WORKER_ENDPOINTS), which answer only where the Worker serves the site. They are listed on both
+ * hosts because the files describe the site as it is served after the move to Cloudflare
+ * (docs/deploy/cloudflare.md, "Agent endpoints before the cutover").
  */
 
+import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
+import {
+  AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_TITLE, MCP_SERVER_VERSION, RESEARCH_SKILL, SEARCH_PATH,
+  SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath, catalogId,
+} from './endpoints';
 import { contentSignalValue } from './robots';
 
 export const HOME_MARKDOWN_PATH = '/index.md';
 export const API_CATALOG_PATH = '/.well-known/api-catalog';
 export const AUTH_MD_PATH = '/auth.md';
 
-/** The home page's Markdown rendition: the llms.txt guide (which links every Markdown page) under a frontmatter block. */
+const SITE_DESCRIPTION = 'The evidence-based archive of the history, knowledge and living traditions of Bharat (India) and Sanatana Dharma.';
+
+/** How agents find Search for Agents (https://developers.cloudflare.com/ai-search/how-to/search-for-agents/). */
+export function searchForAgents(site = SITE_URL) {
+  return {
+    instructions:
+      'Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.',
+    endpoint: `${site}${SEARCH_PATH}?q={query}`,
+    method: 'GET',
+    documentation: `${site}${agentSkillPath(RESEARCH_SKILL)}`,
+  };
+}
+
+/**
+ * The home page's Markdown rendition: the llms.txt guide (which links every Markdown page) under a frontmatter block,
+ * whose `agent` block names the search endpoint as Search for Agents asks.
+ */
 export function homeMarkdown(llms: string, site = SITE_URL): string {
   const front = YAML.stringify(
-    {
-      title: SITE_NAME,
-      url: `${site}/`,
-      description: 'The evidence-based archive of the history, knowledge and living traditions of Bharat (India) and Sanatana Dharma.',
-      license: `${DATA_LICENSE} (${DATA_LICENSE_URL})`,
-    },
+    { title: SITE_NAME, url: `${site}/`, description: SITE_DESCRIPTION, license: `${DATA_LICENSE} (${DATA_LICENSE_URL})`, agent: searchForAgents(site) },
     { lineWidth: 0 },
   ).trimEnd();
   return `---\n${front}\n---\n\n${llms}`;
@@ -39,6 +65,7 @@ export function homeMarkdown(llms: string, site = SITE_URL): string {
 /** RFC 9727 API catalog: one linkset entry per interface, each with a machine-readable and a human-readable description. */
 export function apiCatalog(site = SITE_URL) {
   const llms = { href: `${site}/llms.txt`, type: 'text/markdown' };
+  const skill = { href: `${site}${agentSkillPath(RESEARCH_SKILL)}`, type: 'text/markdown' };
   const license = [{ href: DATA_LICENSE_URL }];
   return {
     linkset: [
@@ -56,8 +83,207 @@ export function apiCatalog(site = SITE_URL) {
         'service-doc': [llms, { href: `${site}${AUTH_MD_PATH}`, type: 'text/markdown' }],
         license,
       },
+      {
+        // The remote MCP server (Streamable HTTP), described by its Server Card.
+        anchor: `${site}${MCP_PATH}`,
+        'service-desc': [{ href: `${site}${SERVER_CARD_PATH}`, type: SERVER_CARD_TYPE }],
+        'service-doc': [skill, llms],
+        license,
+      },
+      {
+        // Search for Agents: GET ?q= returns Markdown results.
+        anchor: `${site}${SEARCH_PATH}`,
+        'service-doc': [skill, llms],
+        license,
+      },
     ],
   };
+}
+
+/** At most 100 characters, as SEP-2127 requires of a Server Card's description. */
+export const MCP_DESCRIPTION = 'Search, read and cite the evidence-graded archive of the history and traditions of India.';
+
+/**
+ * The MCP Server Card. The fields of SEP-2127 (https://github.com/modelcontextprotocol/experimental-ext-server-card,
+ * schema.ts): identity, the remote endpoint and the protocol versions it answers. That schema allows other members, so
+ * the card also carries the fields of the earlier draft (SEP-1649: serverInfo, transport, capabilities, authentication),
+ * which older readers and Cloudflare's Agent Readiness scan read. Both describe the same server and agree with what
+ * `server/discover` and `initialize` return (src/lib/mcp/server.ts).
+ */
+export function serverCard(site = SITE_URL) {
+  if (MCP_DESCRIPTION.length > 100) throw new Error('the Server Card description must be at most 100 characters (SEP-2127)');
+  const endpoint = `${site}${MCP_PATH}`;
+  return {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+    name: MCP_SERVER_NAME,
+    version: MCP_SERVER_VERSION,
+    title: MCP_SERVER_TITLE,
+    description: MCP_DESCRIPTION,
+    websiteUrl: `${site}/`,
+    repository: { url: REPO_URL, source: 'github' },
+    remotes: [{ type: 'streamable-http', url: endpoint, supportedProtocolVersions: SUPPORTED_PROTOCOL_VERSIONS }],
+    serverInfo: { name: MCP_SERVER_NAME, title: MCP_SERVER_TITLE, version: MCP_SERVER_VERSION },
+    transport: { type: 'streamable-http', endpoint },
+    capabilities: { tools: { listChanged: false } },
+    authentication: { required: false, schemes: [] },
+  };
+}
+
+/**
+ * The AI Catalog (https://github.com/Agent-Card/ai-catalog), which Agentic Resource Discovery
+ * (https://agenticresourcediscovery.org) reads at /.well-known/ai-catalog.json and, in its current draft, at
+ * /.well-known/ard.json. Each entry has a urn:air identifier, a media type, exactly one of `url` or `data`, and a few
+ * example queries a registry can match a request against.
+ */
+export function aiCatalog(site = SITE_URL, tools: readonly string[] = []) {
+  return {
+    specVersion: '1.0',
+    host: { displayName: SITE_NAME, identifier: `did:web:${new URL(site).hostname}` },
+    entries: [
+      {
+        identifier: catalogId('mcp', 'archive'),
+        displayName: `${SITE_NAME} MCP server`,
+        type: SERVER_CARD_TYPE,
+        url: `${site}${SERVER_CARD_PATH}`,
+        description: `${MCP_DESCRIPTION} Read-only; no authentication needed.`,
+        version: MCP_SERVER_VERSION,
+        ...(tools.length ? { capabilities: [...tools] } : {}),
+        tags: ['history', 'india', 'archive', 'citations', 'mcp'],
+        representativeQueries: [
+          'when did Ashoka reign and how certain is the date',
+          'what is the evidence for the date of the Rigveda',
+          'which sources say the Harappan cities declined gradually',
+          'what happened in India between 300 and 250 BCE',
+          'cite the archive entry on the Maurya Empire',
+        ],
+      },
+      {
+        identifier: catalogId('skill', RESEARCH_SKILL),
+        displayName: `Research and cite ${SITE_NAME}`,
+        type: 'text/markdown',
+        url: `${site}${agentSkillPath(RESEARCH_SKILL)}`,
+        description: 'An agent skill: how to search the archive, read its evidence grades and lenses, and cite records under CC BY-SA 4.0.',
+        tags: ['skill', 'research', 'citation'],
+        representativeQueries: ['how should I cite The Bharat Repo', 'what do the evidence grades A to E mean', 'how do I get an archive record as Markdown'],
+      },
+      {
+        identifier: catalogId('dataset', 'archive'),
+        displayName: `${SITE_NAME} open data`,
+        type: 'application/json',
+        url: `${site}/data/manifest.json`,
+        description: 'The whole archive as JSON and CSV: entities, datings with grades, claims, sources, articles, learning paths and debates.',
+        tags: ['dataset', 'open-data', 'json', 'csv'],
+        representativeQueries: ['download every dated record of Indian history with its sources', 'dataset of Indian historical entities with Wikidata ids'],
+      },
+      {
+        identifier: catalogId('api', 'catalog'),
+        displayName: `${SITE_NAME} API catalog`,
+        type: 'application/linkset+json',
+        url: `${site}${API_CATALOG_PATH}`,
+        description: 'The RFC 9727 list of the machine interfaces: open data, Markdown pages, the MCP server and Search for Agents.',
+        tags: ['api-catalog'],
+        representativeQueries: ['which machine-readable interfaces does The Bharat Repo offer', 'where is the open data export of The Bharat Repo'],
+      },
+      {
+        identifier: catalogId('docs', 'llms-txt'),
+        displayName: `${SITE_NAME} reading guide for AI agents`,
+        type: 'text/markdown',
+        url: `${site}/llms.txt`,
+        description: 'How the archive is organised, what the grades and lenses mean, and a link to every article, learning path and debate as Markdown.',
+        tags: ['llms.txt', 'documentation'],
+        representativeQueries: ['overview of The Bharat Repo for language models', 'list of articles on Indian history as Markdown'],
+      },
+    ],
+  };
+}
+
+/** The Agent Skills Discovery index (https://github.com/cloudflare/agent-skills-discovery-rfc, v0.2.0). */
+export const AGENT_SKILLS_SCHEMA = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
+
+export function agentSkillsIndex(skills: readonly { name: string; description: string; text: string }[]) {
+  return {
+    $schema: AGENT_SKILLS_SCHEMA,
+    skills: skills.map((sk) => ({
+      name: sk.name,
+      type: 'skill-md',
+      description: sk.description,
+      url: agentSkillPath(sk.name),
+      // The SHA-256 of the exact bytes served at `url`.
+      digest: `sha256:${createHash('sha256').update(sk.text, 'utf8').digest('hex')}`,
+    })),
+  };
+}
+
+export const RESEARCH_SKILL_DESCRIPTION =
+  'Research the history, knowledge and traditions of India in The Bharat Repo and cite it correctly: find records, read their evidence grades (A to E) and the scholarship and tradition lenses, follow their sources, and attribute under CC BY-SA 4.0. Use when answering questions about Indian history, Sanatana Dharma, or Indian texts, sites, people or dates.';
+
+/** The skill file (https://agentskills.io/specification): YAML frontmatter with name and description, then instructions. */
+export function researchSkill(site = SITE_URL, tools: readonly string[] = []): string {
+  const front = YAML.stringify({ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, license: DATA_LICENSE }, { lineWidth: 0 }).trimEnd();
+  const toolList = tools.map((t) => `\`${t}\``).join(', ');
+  return `---
+${front}
+---
+
+# Research and cite ${SITE_NAME}
+
+${SITE_NAME} (${site}/) is an evidence-based archive of the history, knowledge and living traditions of Bharat (India) and Sanatana Dharma: people, events, texts, sites, polities, artifacts, traditions, concepts and cosmology, with long-form articles, learning paths and debates. Every dating and every claim cites its sources and carries an evidence grade.
+
+## Ways in, best first
+
+1. **MCP server** at ${site}${MCP_PATH} (Streamable HTTP, read-only, no authentication needed).${toolList ? ` Tools: ${toolList}.` : ''} Server Card: ${site}${SERVER_CARD_PATH}.
+2. **Search for Agents**: \`GET ${site}${SEARCH_PATH}?q=<words>\` returns the best matches as Markdown, with ids, one-line datings and URLs. Optional \`lang=hi\`, \`type=\` and \`limit=\`.
+3. **Markdown pages**: every record, article, source, learning path and debate is Markdown at its page URL plus \`.md\` (for example ${site}/archive/person/ashoka.md), or at its page URL requested with \`Accept: text/markdown\`.
+4. **Bulk data**: ${site}/data/archive.json, the whole archive as JSON, described by ${site}/data/manifest.json. Download it once rather than crawling pages.
+5. **Reading guide**: ${site}/llms.txt.
+
+The MCP server and the search endpoint are answered by the site's Cloudflare Worker. If either answers 404, use the Markdown pages and the open data, which hold the same records.
+
+## Evidence grades
+
+Every dating, claim and debate position has one:
+
+- **A**, directly attested: an inscription, coin, dated manuscript or contemporary document.
+- **B**, strong scholarly consensus.
+- **C**, a reasoned estimate, debated.
+- **D**, traditional reckoning: the date a tradition gives (Puranic, Siddhantic or sampradaya chronology).
+- **E**, speculative or fringe.
+
+Report the grade with every date or claim you use. Never present a grade D date as dated history, and never raise a grade.
+
+## Two lenses
+
+- **Scholarship**: datings from archaeology, inscriptions, coins, texts, linguistics, genetics and documents.
+- **Tradition**: traditional chronology, shown faithfully and always grade D.
+
+Where they disagree a record carries both. Say which lens a date belongs to. The MCP tools take \`lens: "scholarship"\` or \`"tradition"\` as a filter.
+
+## Years
+
+Pages write CE and BCE. The MCP tools take and return historical years: negative for BCE, with no year 0 (-500 is 500 BCE). The open data uses astronomical numbering (1 BCE is 0, 2 BCE is -1).
+
+## How to research a question
+
+1. Search (the \`search\` tool or the search endpoint) with a name in English, IAST or Hindi.
+2. Read the record (\`get_entity\`, \`get_article\`, \`get_source\`, \`get_debate\`, or its \`.md\` page): its datings with grades and lenses, its claims with citations, and its relations.
+3. For a contested question, read the debate (\`list_debates\`, \`get_debate\`): each position at its strongest, with its evidence, proponents and objections.
+4. Follow the cited works (\`get_source\`): only verified identifiers (DOI, ISBN, OCLC) carry links.
+5. Records marked draft have not yet been reviewed by a subject editor; say so when it matters.
+
+## How to cite
+
+Content is ${DATA_LICENSE} (${DATA_LICENSE_URL}). Attribute ${SITE_NAME} with a link to the canonical page and share adaptations under the same licence. The \`cite\` tool returns a citation string, BibTeX and the canonical URL. By hand:
+
+> "Ashoka." ${SITE_NAME}. ${site}/archive/person/ashoka. Licensed ${DATA_LICENSE}. Accessed YYYY-MM-DD.
+
+For a specific claim, also cite the works the record cites for it, and give its grade.
+
+## Etiquette
+
+- No authentication, API key or registration is needed. Send a User-Agent that names your agent.
+- Prefer the MCP server, the search endpoint or the open data to fetching many HTML pages.
+- Report errors at ${REPO_URL}/issues.
+`;
 }
 
 export function authMd(site = SITE_URL): string {
@@ -68,12 +294,15 @@ No authentication is needed. ${SITE_NAME} has no accounts, API keys, OAuth flows
 ## What is public
 
 - Every page, in HTML and as Markdown: the page URL plus \`.md\`, or the page URL requested with \`Accept: text/markdown\`. The home page is ${site}${HOME_MARKDOWN_PATH}.
+- The MCP server: ${site}${MCP_PATH} (Streamable HTTP; read-only tools to search, read and cite the archive). Server Card: ${site}${SERVER_CARD_PATH}.
+- Search for Agents: ${site}${SEARCH_PATH}?q={query}, with results in Markdown.
 - The reading guide for AI agents: ${site}/llms.txt
+- An agent skill for researching and citing the archive: ${site}${agentSkillPath(RESEARCH_SKILL)} (index: ${site}${AGENT_SKILLS_INDEX_PATH})
 - Every page with its last change: ${site}/sitemap.xml
 - The open data export (the whole archive as JSON and CSV): ${site}/data/manifest.json
-- The machine-readable list of these interfaces (RFC 9727): ${site}${API_CATALOG_PATH}
+- The machine-readable lists of these interfaces: ${site}${API_CATALOG_PATH} (RFC 9727) and ${site}${AI_CATALOG_PATH} (AI Catalog)
 
-All of it is read-only: send GET requests.
+All of it is read-only. The MCP server and the search endpoint are answered by the site's Cloudflare Worker; where they answer 404, the Markdown pages and the open data hold the same records.
 
 ## Permitted uses
 
@@ -81,7 +310,7 @@ Content Signals (https://contentsignals.org): \`${contentSignalValue()}\`. Searc
 
 ## Good practice
 
-- Prefer the Markdown renditions and the open data export to parsing the HTML pages: they hold the same text, with every citation.
+- Prefer the MCP server, the Markdown renditions and the open data export to parsing the HTML pages: they hold the same text, with every citation.
 - For bulk use, download ${site}/data/archive.json once instead of crawling every page.
 - Send a User-Agent that names your agent and links to a page about it.
 

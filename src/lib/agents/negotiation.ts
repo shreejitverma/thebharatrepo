@@ -17,6 +17,9 @@ import { CATEGORIES } from '../content/labels';
 import { contentSignalValue } from './robots';
 import { SITE_URL } from '../content/site-url';
 import { API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH } from './discovery';
+import {
+  AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_TYPE, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath,
+} from './endpoints';
 
 const SLUG = '[a-z0-9-]+';
 
@@ -51,9 +54,10 @@ export function homeMarkdownRewrite() {
 }
 
 /**
- * Headers for the agent discovery files. The home page's HTML advertises its Markdown, the API catalog and llms.txt
- * in one Link header (Cloudflare's Agent Readiness scan and agents read it there); its Markdown points back at the
- * page; the extensionless API catalog gets its media type (RFC 9727) and open CORS so browser-based agents can read it.
+ * Headers for the agent discovery files. The home page's HTML advertises its Markdown, the API catalog, llms.txt,
+ * auth.md, the AI Catalog and the MCP Server Card in one Link header (Cloudflare's Agent Readiness scan and agents read
+ * it there); its Markdown points back at the page; each discovery file gets its media type (the extensionless ones
+ * have none otherwise) and open CORS so browser-based agents can read it.
  */
 export function discoveryHeaders() {
   const markdown = [
@@ -67,7 +71,11 @@ export function discoveryHeaders() {
     `<${API_CATALOG_PATH}>; rel="api-catalog"`,
     '</llms.txt>; rel="describedby"; type="text/markdown"',
     `<${AUTH_MD_PATH}>; rel="help"; type="text/markdown"`,
+    `<${AI_CATALOG_PATH}>; rel="ai-catalog"; type="application/json"`,
+    `<${SERVER_CARD_PATH}>; rel="service-desc"; type="${SERVER_CARD_TYPE}"`,
   ].join(', ');
+  const cors = { key: 'Access-Control-Allow-Origin', value: '*' };
+  const jsonFile = (source: string) => ({ source, headers: [{ key: 'Content-Type', value: 'application/json; charset=utf-8' }, cors] });
   return [
     { source: '/', missing: [ACCEPTS_MARKDOWN], headers: [{ key: 'Link', value: discovery }] },
     { source: '/', has: [ACCEPTS_MARKDOWN], headers: markdown },
@@ -75,11 +83,16 @@ export function discoveryHeaders() {
     { source: AUTH_MD_PATH, headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
     {
       source: API_CATALOG_PATH,
-      headers: [
-        { key: 'Content-Type', value: 'application/linkset+json; charset=utf-8' },
-        { key: 'Access-Control-Allow-Origin', value: '*' },
-      ],
+      headers: [{ key: 'Content-Type', value: 'application/linkset+json; charset=utf-8' }, cors],
     },
+    // The MCP Server Card: its own media type at the address SEP-2127 recommends, plain JSON at the well-known one.
+    { source: SERVER_CARD_PATH, headers: [{ key: 'Content-Type', value: `${SERVER_CARD_TYPE}; charset=utf-8` }, cors] },
+    jsonFile(SERVER_CARD_WELL_KNOWN_PATH),
+    // The AI Catalog: application/json and open CORS, as Agentic Resource Discovery readers expect.
+    jsonFile(AI_CATALOG_PATH),
+    jsonFile(ARD_PATH),
+    jsonFile(AGENT_SKILLS_INDEX_PATH),
+    { source: agentSkillPath(RESEARCH_SKILL), headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, cors] },
   ];
 }
 

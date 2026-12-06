@@ -175,7 +175,14 @@ describe('Markdown content negotiation', () => {
 });
 
 describe('the home page', () => {
-  const DISCOVERY = '</index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </auth.md>; rel="help"; type="text/markdown"';
+  const DISCOVERY = [
+    '</index.md>; rel="alternate"; type="text/markdown"',
+    '</.well-known/api-catalog>; rel="api-catalog"',
+    '</llms.txt>; rel="describedby"; type="text/markdown"',
+    '</auth.md>; rel="help"; type="text/markdown"',
+    '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+    '</mcp/server-card>; rel="service-desc"; type="application/mcp-server-card+json"',
+  ].join(', ');
 
   it('is served as its Markdown to a request that asks for it, with the headers of a Markdown rendition', async () => {
     for (const path of ['/', '/?utm=x']) {

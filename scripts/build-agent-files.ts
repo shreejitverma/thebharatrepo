@@ -4,7 +4,8 @@
  *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
  *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
- *   public/index.md, public/auth.md and public/.well-known/api-catalog
+ *   public/index.md, public/auth.md, public/.well-known/ (api-catalog, ai-catalog.json, ard.json, mcp/server-card.json,
+ *   agent-skills/) and public/mcp/server-card
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
@@ -25,7 +26,9 @@ import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
-import { apiCatalog, authMd, homeMarkdown } from '../src/lib/agents/discovery';
+import { RESEARCH_SKILL_DESCRIPTION, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from '../src/lib/agents/discovery';
+import { AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath } from '../src/lib/agents/endpoints';
+import { TOOL_NAMES } from '../src/lib/mcp/tools';
 import { contentFileDates } from './content-commit-date';
 
 async function main() {
@@ -55,12 +58,22 @@ async function main() {
   const markdownBytes = [...markdown.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
+  const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+  const skill = researchSkill(undefined, TOOL_NAMES);
+  const card = json(serverCard());
+  const catalog = json(aiCatalog(undefined, TOOL_NAMES));
   const files = new Map<string, string>([
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
     ['index.md', homeMarkdown(llms)],
     ['auth.md', authMd()],
-    ['.well-known/api-catalog', `${JSON.stringify(apiCatalog(), null, 2)}\n`],
+    ['.well-known/api-catalog', json(apiCatalog())],
+    [SERVER_CARD_PATH.slice(1), card],
+    [SERVER_CARD_WELL_KNOWN_PATH.slice(1), card],
+    [AI_CATALOG_PATH.slice(1), catalog],
+    [ARD_PATH.slice(1), catalog],
+    [agentSkillPath(RESEARCH_SKILL).slice(1), skill],
+    [AGENT_SKILLS_INDEX_PATH.slice(1), json(agentSkillsIndex([{ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, text: skill }]))],
     ...Object.entries(sitemaps),
     ...[...markdown].map(([url, text]) => [url.slice(1), text] as [string, string]),
   ]);

@@ -369,7 +369,8 @@ describe('Agent discovery files', () => {
     expect(linkset.length).toBeGreaterThanOrEqual(2);
     for (const entry of linkset) {
       expect(entry.anchor.startsWith(SITE)).toBe(true);
-      for (const link of [...entry['service-desc'], ...entry['service-doc']]) expect(link.href.startsWith(SITE), link.href).toBe(true);
+      const links: { href: string }[] = [...(('service-desc' in entry && entry['service-desc']) || []), ...entry['service-doc']];
+      for (const link of links) expect(link.href.startsWith(SITE), link.href).toBe(true);
     }
   });
 
