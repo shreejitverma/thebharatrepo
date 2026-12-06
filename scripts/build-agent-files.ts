@@ -4,6 +4,9 @@
  *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
  *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
+ *   public/.well-known/http-message-signatures-directory
+ *                                     the Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), when
+ *                                     src/lib/webbotauth/public-keys.json holds a valid key
  *   public/index.md, public/auth.md and public/.well-known/api-catalog
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
@@ -27,6 +30,8 @@ import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
 import { apiCatalog, authMd, homeMarkdown } from '../src/lib/agents/discovery';
 import { contentFileDates } from './content-commit-date';
+import { publishedDirectory } from '../src/lib/webbotauth/keys';
+import { DIRECTORY_PATH } from '../src/lib/webbotauth/signatures';
 
 async function main() {
   const started = performance.now();
@@ -55,7 +60,10 @@ async function main() {
   const markdownBytes = [...markdown.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
+  // The Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), only while a published key is valid.
+  const botKeys = await publishedDirectory();
   const files = new Map<string, string>([
+    ...(botKeys ? [[DIRECTORY_PATH.slice(1), botKeys] as [string, string]] : []),
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
     ['index.md', homeMarkdown(llms)],

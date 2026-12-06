@@ -17,6 +17,7 @@ import { CATEGORIES } from '../content/labels';
 import { contentSignalValue } from './robots';
 import { SITE_URL } from '../content/site-url';
 import { API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH } from './discovery';
+import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH } from '../webbotauth/signatures';
 
 const SLUG = '[a-z0-9-]+';
 
@@ -80,6 +81,8 @@ export function discoveryHeaders() {
         { key: 'Access-Control-Allow-Origin', value: '*' },
       ],
     },
+    // The Web Bot Auth key directory (src/lib/webbotauth/directory.ts): its media type is required, and the file has no extension.
+    { source: DIRECTORY_PATH, headers: [{ key: 'Content-Type', value: DIRECTORY_MEDIA_TYPE }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
   ];
 }
 

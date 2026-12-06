@@ -144,6 +144,8 @@ describe('_headers', () => {
         '  Content-Type: text/markdown; charset=utf-8',
         '/.well-known/api-catalog',
         '  Content-Type: application/linkset+json; charset=utf-8',
+        '/.well-known/http-message-signatures-directory',
+        '  Content-Type: application/http-message-signatures-directory+json',
         '',
       ].join('\n'),
     );
@@ -200,7 +202,7 @@ describe('agent discovery (src/lib/agents/discovery.ts)', () => {
     }
     expect(covered).toBe(rules.length);
     expect(Object.keys(negotiated)).toEqual(['/']);
-    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/api-catalog']);
+    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/api-catalog', '/.well-known/http-message-signatures-directory']);
     // The home page's HTML names all four discovery files in one Link header.
     const link = routes.negotiated['/'].pageHeaders.Link;
     for (const target of ['</index.md>; rel="alternate"; type="text/markdown"', '</.well-known/api-catalog>; rel="api-catalog"', '</llms.txt>; rel="describedby"; type="text/markdown"', '</auth.md>; rel="help"; type="text/markdown"']) {
