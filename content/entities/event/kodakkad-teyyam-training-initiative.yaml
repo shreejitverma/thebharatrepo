@@ -8,6 +8,7 @@ summaries:
   kids: "A group in Kodakkad began teaching stage versions of Theyyam to people from different communities. The project began in 1967."
   teen: "The Kodakkad initiative staged adaptations of a ritual usually performed by hereditary specialists. Its training policy opened an institutional setting to students from different caste backgrounds."
 region: "Kodakkad, Kasaragod, Kerala"
+location: { name: "Kodakkad, Kasaragod, Kerala", lat: 12.1998, lon: 75.2024 }
 datings:
   - method: documentary
     range: { earliest: "1967", latest: "1967", precision: year, circa: false }

@@ -8,6 +8,7 @@ summaries:
   kids: "People in Kullu tell how Raja Jagat Singh installed an image of Rama. During Dasara, representatives of local deities gather around Raghunath."
   teen: "The remembered installation of Raghunath links the Kullu court with the valley’s worship and Dasara celebrations. The local festival history places the image’s arrival in the middle of the seventeenth century."
 region: "Sultanpur, Kullu, Himachal Pradesh"
+location: { name: "Kullu (Sultanpur, traditional account)", lat: 31.9600, lon: 77.1000 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1601", latest: "1700", precision: century, circa: true }

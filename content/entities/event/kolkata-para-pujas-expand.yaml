@@ -8,6 +8,7 @@ summaries:
   kids: "People in a Calcutta neighbourhood came together to organise a Durga Puja. A district history dates their celebration to 1910."
   teen: "The Bhowanipore puja offers a dated example of the shift toward neighbourhood organisation. Public subscriptions and committees supported collective worship in the city."
 region: "Bhowanipore, Calcutta, now Kolkata"
+location: { name: "Bhowanipore, Kolkata", lat: 22.5300, lon: 88.3430 }
 datings:
   - method: documentary
     range: { earliest: "1910", latest: "1910", precision: year, circa: false }
