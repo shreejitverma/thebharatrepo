@@ -15,6 +15,7 @@
 
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../../i18n/locales';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
+import { MCP_PATH } from '../agents/mcp-constants';
 import { contentSignalValue } from '../agents/robots';
 import { CATEGORIES } from '../content/labels';
 import { entityHref, sourceHref } from '../content/hrefs';
@@ -160,6 +161,7 @@ export function workerRoutes(aliases: Aliases): WorkerRoutes {
  * fails when the two differ.
  *
  * - The home page, which is served as Markdown to a request that asks for it (discoveryRouting).
+ * - The MCP server for AI agents (src/lib/agents/mcp.ts), which no file answers.
  * - The Kaalchakra page in every language, for the deep links of merged entities.
  * - Every first path segment of an English page with a Markdown rendition, for content negotiation and the old
  *   pages of merged records. "/*" matches any depth below it.
@@ -173,7 +175,7 @@ export function workerFirstPatterns(): string[] {
     if (segment.startsWith(':category(')) return [...CATEGORIES];
     throw new Error(`Markdown page pattern starts with the parameter ${segment}, which cannot be listed as paths`);
   });
-  const patterns = [...Object.keys(discoveryRouting().negotiated), ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, '!/*.txt'];
+  const patterns = [...Object.keys(discoveryRouting().negotiated), MCP_PATH, ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, '!/*.txt'];
   if (patterns.length > LIMITS.workerFirstEntries) throw new Error(`run_worker_first would have ${patterns.length} entries; Cloudflare allows ${LIMITS.workerFirstEntries}`);
   return patterns;
 }

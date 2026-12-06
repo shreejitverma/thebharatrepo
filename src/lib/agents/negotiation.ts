@@ -16,7 +16,7 @@
 import { CATEGORIES } from '../content/labels';
 import { contentSignalValue } from './robots';
 import { SITE_URL } from '../content/site-url';
-import { API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH } from './discovery';
+import { AGENT_SKILLS_INDEX_PATH, API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH, MCP_SERVER_CARD_PATH, RESEARCH_SKILL_PATH } from './discovery';
 
 const SLUG = '[a-z0-9-]+';
 
@@ -73,6 +73,9 @@ export function discoveryHeaders() {
     { source: '/', has: [ACCEPTS_MARKDOWN], headers: markdown },
     { source: HOME_MARKDOWN_PATH, headers: markdown },
     { source: AUTH_MD_PATH, headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
+    { source: MCP_SERVER_CARD_PATH, headers: [{ key: 'Content-Type', value: 'application/mcp-server-card+json; charset=utf-8' }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
+    { source: AGENT_SKILLS_INDEX_PATH, headers: [{ key: 'Content-Type', value: 'application/json; charset=utf-8' }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
+    { source: RESEARCH_SKILL_PATH, headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
     {
       source: API_CATALOG_PATH,
       headers: [

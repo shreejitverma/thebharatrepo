@@ -32,6 +32,11 @@ assertPreviewNotDeployed();
 assertFixturesNotDeployed();
 
 /** Shared by both hosts. */
+/** Whether a rewrite or header rule matches on the Accept header (in `has` or `missing`). */
+function dependsOnAccept(rule: { has?: { type: string; key?: string }[]; missing?: { type: string; key?: string }[] }): boolean {
+  return [...(rule.has ?? []), ...(rule.missing ?? [])].some((c) => c.type === "header" && c.key?.toLowerCase() === "accept");
+}
+
 const base: NextConfig = {
   reactCompiler: true,
   // The root layout is under app/[lang], so no layout sits above an unmatched address: src/app/global-not-found.tsx
@@ -76,7 +81,10 @@ const serverConfig: NextConfig = {
   async rewrites() {
     const codes = LOCALE_CODES.join("|");
     return {
-      beforeFiles: [...markdownRewrites(), homeMarkdownRewrite()],
+      // Not on Vercel: its edge cache does not vary on Accept, so a Markdown response cached for one agent was served
+      // to every browser as plain text (6 Dec 2026). The Cloudflare Worker negotiates instead, sending Vary: Accept
+      // with no HTML caching; on Vercel the renditions stay reachable at <page>.md and through rel="alternate" links.
+      beforeFiles: process.env.VERCEL ? [] : [...markdownRewrites(), homeMarkdownRewrite()],
       afterFiles: [
         { source: "/", destination: `/${DEFAULT_LOCALE}` },
         // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
@@ -88,8 +96,18 @@ const serverConfig: NextConfig = {
   async headers() {
     return [
       ...IMMUTABLE_DIRECTORIES.map((dir) => ({ source: `${dir}/:file*`, headers: [{ key: "Cache-Control", value: IMMUTABLE }] })),
-      ...markdownHeaders(),
-      ...discoveryHeaders(),
+      // On Vercel, drop every rule that depends on the Accept header: its edge cache keys neither rewrites nor
+      // headers on Accept, so a Content-Type: text/markdown set for one agent was cached with the HTML page and sent
+      // to browsers, which then showed the home page as plain text (6 Dec 2026).
+      ...[...markdownHeaders(), ...discoveryHeaders()].flatMap((rule) =>
+        !process.env.VERCEL || !dependsOnAccept(rule)
+          ? [rule]
+          : // The home page's discovery Link header only excludes Markdown requests; with no negotiation on Vercel it
+            // can apply to every request.
+            rule.source === "/" && rule.missing && !rule.has
+            ? [{ source: rule.source, headers: rule.headers }]
+            : [],
+      ),
     ];
   },
   // out/ and build/ are the Cloudflare export of an earlier build in the same checkout (never present on Vercel).

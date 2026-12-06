@@ -37,6 +37,7 @@ export const AGENT_FILE_ROOTS: readonly string[] = [
   'index.md',
   'auth.md',
   '.well-known',
+  'agents',
   SITEMAP_CHUNK_DIR,
   'archive',
   'sources',

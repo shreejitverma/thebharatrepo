@@ -123,6 +123,9 @@ test.describe('search', () => {
     await expect(box).toBeFocused();
     await page.keyboard.type('maurya');
     await expect(status(page)).toHaveText(/results? for “maurya”/);
+    // The first six results render before the rest of the page is fetched; wait for the whole page, so End
+    // means the last result of the page rather than the last of the first batch.
+    await expect(page.locator('.search-results')).toHaveAttribute('aria-busy', 'false');
     const links = results(page).locator('a[data-result]');
     expect(await links.count()).toBeGreaterThan(1);
 
