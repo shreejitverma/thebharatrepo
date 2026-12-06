@@ -9,11 +9,14 @@ import {
   MAX_SPAN,
   MIN_SPAN,
   REGIONS,
+  basemapExtentText,
   clampTime,
+  comfortableSpan,
   maxSpanFor,
   datedWithin,
   entriesAt,
   extentsAt,
+  onBasemap,
   panRegion,
   parseRegion,
   regionBounds,
@@ -242,9 +245,70 @@ describe('revealing a place', () => {
     expect(revealPlace(view, size, edge)).toEqual({ lon: 60.5, lat: 22, span: 40 });
   });
   it('opens a deep link on the wide region only when the default would hide the place', () => {
-    expect(regionFor(delhi)).toBe(DEFAULT_REGION);
-    expect(regionFor(hattusa)).toBe('wide');
-    expect(regionFor(undefined)).toBe(DEFAULT_REGION);
+    expect(regionFor(delhi)).toEqual({ preset: DEFAULT_REGION });
+    expect(regionFor(hattusa)).toEqual({ preset: 'wide' });
+    expect(regionFor(undefined)).toEqual({ preset: DEFAULT_REGION });
     expect(containsPoint(regionBounds('wide'), hattusa.lon, hattusa.lat)).toBe(true);
+  });
+});
+
+describe('places at the edge of and beyond the basemap', () => {
+  // Inside the basemap but outside the wide region: far west, far east, and the far southeast.
+  const amsterdam = { name: 'Amsterdam', lat: 52.36, lon: 4.89 };
+  const guangzhou = { name: 'Guangzhou', lat: 23.13, lon: 113.26 };
+  const kyoto = { name: 'Kyoto', lat: 35.01, lon: 135.77 };
+  const bali = { name: 'Bali', lat: -8.34, lon: 115.09 };
+  // Beyond it, and in the strip just inside its cut edge.
+  const london = { name: 'London', lat: 51.51, lon: -0.13 };
+  const chicago = { name: 'Chicago', lat: 41.88, lon: -87.63 };
+  const cambridge = { name: 'Cambridge', lat: 52.21, lon: 0.12 };
+  const sizes = [size, { width: 1280, height: 580 }, { width: 341, height: 358 }, { width: 280, height: 294 }];
+  /** The place's distance from the nearest canvas edge, as a share of the canvas on that axis. */
+  const clearance = (r: Parameters<typeof resolveRegion>[0], s: { width: number; height: number }, place: { lon: number; lat: number }) => {
+    const p = project(resolveRegion(r, s), s, place.lon, place.lat);
+    return Math.min(p.x / s.width, 1 - p.x / s.width, p.y / s.height, 1 - p.y / s.height);
+  };
+
+  it('are on the basemap only when they lie inside its edges with room for a marker', () => {
+    for (const p of [amsterdam, guangzhou, kyoto, bali, { name: 'Delhi', lat: 28.6, lon: 77.2 }]) expect(onBasemap(p), p.name).toBe(true);
+    for (const p of [london, chicago, cambridge]) expect(onBasemap(p), p.name).toBe(false);
+    expect(onBasemap({ name: 'Tokyo', lat: 35.68, lon: 139.69 })).toBe(false);
+    expect(onBasemap({ name: 'Arkhangelsk', lat: 64.54, lon: 40.52 })).toBe(false);
+    expect(onBasemap({ name: 'Perth', lat: -31.95, lon: 115.86 })).toBe(false);
+    // Everything the basemap's own bounds hold, less the inset, is on it.
+    expect(onBasemap({ name: 'NW', lat: basemap.bounds.north - 0.5, lon: basemap.bounds.west + 0.5 })).toBe(true);
+    expect(onBasemap({ name: 'SE', lat: basemap.bounds.south + 0.5, lon: basemap.bounds.east - 0.5 })).toBe(true);
+  });
+
+  it('describe the extent in words', () => {
+    expect(basemapExtentText()).toBe('0° to 140°E and 20°S to 62°N');
+  });
+
+  it('open a deep link on a view that shows a place east or west of the wide region, clear of the edge, on any canvas', () => {
+    for (const place of [amsterdam, guangzhou, kyoto, bali]) {
+      const r = regionFor(place);
+      expect(r, place.name).toEqual({ lon: place.lon, lat: place.lat, span: Math.min(84, comfortableSpan(place)) });
+      for (const s of sizes) expect(clearance(r, s, place), `${place.name} on ${s.width}x${s.height}`).toBeGreaterThanOrEqual(1 / 17);
+    }
+    // Far from the edge, the zoom is the wide region's; near it, closer.
+    expect(regionFor(guangzhou)).toMatchObject({ span: 84 });
+    expect(comfortableSpan(amsterdam)).toBeCloseTo(4.89 * 16, 6);
+    expect(comfortableSpan({ name: 'Edge', lat: 30, lon: 0.5 })).toBeCloseTo(8, 6);
+  });
+
+  it('open a deep link on the default region when the place lies beyond the basemap', () => {
+    for (const place of [london, chicago, cambridge]) expect(regionFor(place), place.name).toEqual({ preset: DEFAULT_REGION });
+  });
+
+  it('are revealed by moving the map only when the map can show them', () => {
+    const r = { preset: DEFAULT_REGION } as const;
+    for (const place of [london, chicago, cambridge]) expect(revealPlace(r, size, place)).toBe(r);
+    // From the wide view, a place near the basemap's edge is brought in clear of it, zooming closer when it must.
+    for (const s of sizes) {
+      for (const place of [amsterdam, kyoto]) {
+        const next = revealPlace({ preset: 'wide' }, s, place);
+        expect(clearance(next, s, place), `${place.name} on ${s.width}x${s.height}`).toBeGreaterThanOrEqual(1 / 17);
+      }
+    }
   });
 });

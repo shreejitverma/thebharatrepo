@@ -2,6 +2,8 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import path from 'node:path';
+import { containsPoint } from '../src/lib/geo/projection';
+import { onBasemap, regionBounds } from '../src/components/kaalchakra/mapState';
 
 interface ArchiveEntity {
   id: string;
@@ -59,6 +61,22 @@ async function fitsViewport(page: Page, selector: string) {
 
 const status = (page: Page) => page.getByTestId('map-status');
 
+/** A control matched by its whole name: marker names (such as "Later Vedic ...") contain the control names as substrings. */
+const scrubberButton = (page: Page, name: string) => page.getByRole('group', { name: 'Time scrubber' }).getByRole('button', { name, exact: true });
+
+/** The selected marker for an entity, which must be drawn inside the map's canvas, not cut off at its edge. */
+async function expectSelectedMarkerInView(page: Page, id: string) {
+  const mark = page.locator(`.kc-map-svg .kc-mark[data-active="true"][data-id="${id}"]`);
+  await expect(mark).toHaveCount(1);
+  const svg = (await page.locator('.kc-map-svg').boundingBox())!;
+  // The marker's visible dot, not its larger focus ring or hit area.
+  const dot = (await mark.locator('circle').nth(2).boundingBox())!;
+  expect(dot.x).toBeGreaterThanOrEqual(svg.x);
+  expect(dot.y).toBeGreaterThanOrEqual(svg.y);
+  expect(dot.x + dot.width).toBeLessThanOrEqual(svg.x + svg.width);
+  expect(dot.y + dot.height).toBeLessThanOrEqual(svg.y + svg.height);
+}
+
 /** The number of entries the map says it shows. */
 async function mapCount(page: Page): Promise<number> {
   const text = (await status(page).locator('span').textContent()) ?? '';
@@ -99,18 +117,72 @@ test.describe('Map view', () => {
     const all = await entities(request);
     const placed = all.find((e) => e.location && e.location.lon > 62 && e.location.lon < 96 && e.location.lat > 8 && e.location.lat < 36)!;
     await page.goto(`/kaalchakra?view=map&id=${placed.id}`);
-    await expect(page.locator(`.kc-map-svg .kc-mark[data-active="true"][data-id="${placed.id}"]`)).toHaveCount(1);
+    await expectSelectedMarkerInView(page, placed.id);
     await expect(page.locator('.kc-panel h2')).toHaveText(placed.names.en);
-    // A place outside the default region opens on the wide region instead of being off screen.
-    const far = all.find((e) => e.location && e.location.lon < 55);
-    test.skip(!far, 'no entry lies west of the default region');
-    await page.goto(`/kaalchakra?view=map&id=${far!.id}`);
-    await expect(page.getByLabel('Region')).toHaveValue('wide');
-    await expect(page.locator(`.kc-map-svg .kc-mark[data-active="true"][data-id="${far!.id}"]`)).toHaveCount(1);
+    await expect(page.getByLabel('Region')).toHaveValue('subcontinent');
+    // A place west of the default region but on the basemap opens on the wide region when that holds it, else on a view
+    // centred on it, instead of being off screen.
+    const west = all.filter((e) => e.location && e.location.lon < 55 && onBasemap(e.location));
+    const far = [west.find((e) => containsPoint(regionBounds('wide'), e.location!.lon, e.location!.lat)), west.find((e) => !containsPoint(regionBounds('wide'), e.location!.lon, e.location!.lat))];
+    test.skip(!far[0] && !far[1], 'no entry on the basemap lies west of the default region');
+    for (const e of far) {
+      if (!e) continue;
+      await page.goto(`/kaalchakra?view=map&id=${e.id}`);
+      await expect(page.getByLabel('Region')).toHaveValue(e === far[0] ? 'wide' : 'custom');
+      await expectSelectedMarkerInView(page, e.id);
+      await expect(page.getByTestId('map-beyond')).toHaveCount(0);
+    }
+  });
+
+  test('a deep link to a place east of the wide region frames it on the basemap', async ({ page, request }) => {
+    const east = (await entities(request)).find((e) => e.location && e.location.lon > regionBounds('wide').east && onBasemap(e.location));
+    test.skip(!east, 'no entry on the basemap lies east of the wide region');
+    await page.goto(`/kaalchakra?view=map&id=${east!.id}`);
+    await expect(page.getByLabel('Region')).toHaveValue('custom');
+    await expectSelectedMarkerInView(page, east!.id);
+    await expect(page.locator('.kc-panel h2')).toHaveText(east!.names.en);
+    // The view it opens on is the canonical one for that link, so the address keeps no region.
+    await page.waitForTimeout(500);
+    expect(new URL(page.url()).searchParams.get('region')).toBeNull();
+  });
+
+  test('a place beyond the basemap is said to be beyond it, on its page and on the map, and never drawn at the edge', async ({ page, request }) => {
+    const beyond = (await entities(request)).find((e) => e.location && !onBasemap(e.location));
+    test.skip(!beyond, 'no entry lies beyond the basemap');
+    // The entity page does not offer a map that cannot show the place.
+    await openEntity(page, beyond!.id);
+    await expect(page.getByTestId('place-beyond-map')).toHaveText(/lies beyond the Kaalchakra map, which covers 0° to 140°E and 20°S to 62°N/);
+    await expect(page.getByRole('link', { name: 'Show on the map', exact: true })).toHaveCount(0);
+
+    // A deep link still selects the entry, keeps the default region, and says why it has no marker.
+    await page.goto(`/kaalchakra?view=map&id=${beyond!.id}`);
+    await expect(page.locator('.kc-panel h2')).toHaveText(beyond!.names.en);
+    await expect(page.getByLabel('Region')).toHaveValue('subcontinent');
+    await expect(page.getByTestId('map-beyond')).toContainText(`${beyond!.names.en} is placed at ${beyond!.location!.name}, beyond the edge of this map`);
+    await expect(page.locator(`.kc-map-svg [data-id="${beyond!.id}"]`)).toHaveCount(0);
+
+    // It is counted, and counted apart from the entries a pan would bring into view.
+    const total = await mapCount(page);
+    const note = (await page.locator('.kc-scale-note p').first().textContent()) ?? '';
+    const m = /^(\d+) of (\d+) entries are inside this view(?:; (\d+) lies? outside it and (?:is|are) in the list)?; (\d+) (?:is|are) placed beyond the edge of the map/.exec(note);
+    expect(m, `the scale note reads "${note}"`).not.toBeNull();
+    const [inView, all, outside, far] = [m![1], m![2], m![3] ?? '0', m![4]].map(Number);
+    expect(all).toBe(total);
+    expect(far).toBeGreaterThanOrEqual(1);
+    expect(inView + outside + far).toBe(all);
+
+    // A region in the link is kept, since no region could show the place, and clearing the selection clears the note.
+    await page.goto(`/kaalchakra?view=map&id=${beyond!.id}&region=ganga`);
+    await expect(page.getByTestId('map-beyond')).toBeVisible();
+    await expect(page.getByLabel('Region')).toHaveValue('ganga');
+    await page.locator('.kc-canvas').focus();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.kc-panel h2')).toHaveText('Places in time');
+    await expect(page.getByTestId('map-beyond')).toHaveCount(0);
   });
 
   test('the entity page links to its place on the map', async ({ page, request }) => {
-    const placed = (await entities(request)).find((e) => e.location)!;
+    const placed = (await entities(request)).find((e) => e.location && onBasemap(e.location))!;
     await openEntity(page, placed.id);
     await page.getByRole('link', { name: 'Show on the map' }).click();
     await expect(page).toHaveURL(/view=map/);
@@ -122,7 +194,7 @@ test.describe('Map view', () => {
     await expect(status(page).locator('strong')).toHaveText('All time');
     const all = await mapCount(page);
     expect(all).toBeGreaterThan(50);
-    await expect(page.getByRole('button', { name: 'All time' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(scrubberButton(page, 'All time')).toHaveAttribute('aria-pressed', 'true');
 
     // Keyboard: each arrow press moves the moment by one window.
     const slider = page.getByRole('slider', { name: 'Moment in time' });
@@ -138,9 +210,9 @@ test.describe('Map view', () => {
 
     // Buttons do the same for pointer and touch users.
     const before = await status(page).locator('strong').textContent();
-    await page.getByRole('button', { name: 'Earlier' }).click();
+    await scrubberButton(page, 'Earlier').click();
     await expect(status(page).locator('strong')).not.toHaveText(before ?? '');
-    await page.getByRole('button', { name: 'Later' }).click();
+    await scrubberButton(page, 'Later').click();
     await expect(status(page).locator('strong')).toHaveText(before ?? '');
 
     // A wider window shows at least as much as a narrower one around the same moment.
@@ -149,7 +221,7 @@ test.describe('Map view', () => {
     await expect(page).toHaveURL(/zoom=era/);
     expect(await mapCount(page)).toBeGreaterThanOrEqual(narrow);
 
-    await page.getByRole('button', { name: 'All time' }).click();
+    await scrubberButton(page, 'All time').click();
     await expect(status(page).locator('strong')).toHaveText('All time');
     await expect(page).not.toHaveURL(/[?&]t=/);
     expect(await mapCount(page)).toBe(all);
@@ -291,7 +363,7 @@ test.describe('Map view', () => {
     // The zoom buttons are reachable and reversible.
     await page.getByLabel('Region').selectOption('south');
     await expect(page).toHaveURL(/region=south/);
-    await page.getByRole('button', { name: 'Zoom out' }).click();
+    await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
     await expect(page.getByLabel('Region')).toHaveValue('custom');
   });
 
@@ -303,7 +375,7 @@ test.describe('Map view', () => {
     const focused = () => page.evaluate(() => ({ key: (document.activeElement as HTMLElement | null)?.dataset.key ?? null, visible: document.activeElement?.matches(':focus-visible') ?? false }));
 
     // Tab reaches the markers from the controls above the map.
-    await page.getByRole('button', { name: 'Zoom out' }).focus();
+    await page.getByRole('button', { name: 'Zoom out', exact: true }).focus();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
     const first = await focused();
@@ -392,7 +464,7 @@ test.describe('Map view', () => {
     // The first stop after the controls is the skip button: hidden until focused, then drawn over the map, naming the count.
     const skip = page.locator('.kc-map-skip');
     await expect(skip).not.toBeInViewport();
-    await page.getByRole('button', { name: 'Zoom out' }).focus();
+    await page.getByRole('button', { name: 'Zoom out', exact: true }).focus();
     await page.keyboard.press('Tab');
     await expect(skip).toBeFocused();
     await expect(skip).toHaveText(`Skip past the ${stops} markers on the map`);
@@ -613,7 +685,7 @@ test.describe('Map view', () => {
     await page.keyboard.press('Enter');
     await expect(list.locator('li button').first()).toBeFocused();
     // WebKit does not Tab to buttons by default, so focus moves to Close directly.
-    await list.getByRole('button', { name: 'Close' }).focus();
+    await list.getByRole('button', { name: 'Close', exact: true }).focus();
     await page.keyboard.press('Enter');
     await expect(list).toHaveCount(0);
     expect((await focusedInMap()).key).toBe(key);
@@ -719,7 +791,7 @@ test.describe('Map view', () => {
     await page.goto('/kaalchakra?view=map&region=wide');
     await expect(page.locator('.kc-map-svg')).toBeVisible();
     await coversCanvas();
-    const zoomOut = page.getByRole('button', { name: 'Zoom out' });
+    const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true });
     for (let i = 0; i < 8 && (await zoomOut.isEnabled()); i++) await zoomOut.click();
     await expect(zoomOut).toBeDisabled();
     await coversCanvas();

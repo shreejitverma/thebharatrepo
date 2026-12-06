@@ -24,7 +24,7 @@ import { LENSES, type Lens } from '@/lib/content/lens';
 import { yearToUnit } from '@/lib/time/scale';
 import type { CalendarSystem } from '@/lib/time';
 import type { UnitWindow } from '@/lib/time/scale';
-import { DEFAULT_REGION, DEFAULT_TIME_ZOOM, TIME_ZOOMS, clampTime, isPreset, parseRegion, regionFor, serialiseRegion, type MapRegion, type RegionId, type TimeZoom } from './mapState';
+import { DEFAULT_REGION, DEFAULT_TIME_ZOOM, TIME_ZOOMS, clampTime, parseRegion, regionFor, serialiseRegion, type MapRegion, type TimeZoom } from './mapState';
 import type { Level, View } from './shared';
 
 export const VIEWS: { id: View; label: string }[] = [
@@ -96,8 +96,8 @@ function nearestTo(items: ReadonlyMap<string, StateItem>, year: number, lens: Le
   return best;
 }
 
-/** The region a link without `region` opens on: the default, or the wide one when the selected place lies outside it. */
-function inferredRegion(sel: string | null, items: ReadonlyMap<string, StateItem>): RegionId {
+/** The region a link without `region` opens on: one that shows the selected place, if the map can show it (see regionFor). */
+function inferredRegion(sel: string | null, items: ReadonlyMap<string, StateItem>): MapRegion {
   return regionFor(sel ? items.get(sel)?.place : undefined);
 }
 
@@ -141,7 +141,7 @@ export function parseState(search: string, items: ReadonlyMap<string, StateItem>
   if (s.sel === null && s.t !== null && s.view !== 'map') s.sel = nearestTo(items, s.t, s.lens);
   const z = p.get('zoom');
   if (z && (TIME_ZOOMS as readonly string[]).includes(z)) s.zoom = z as TimeZoom;
-  s.region = parseRegion(p.get('region')) ?? { preset: inferredRegion(s.sel, items) };
+  s.region = parseRegion(p.get('region')) ?? inferredRegion(s.sel, items);
   return s;
 }
 
@@ -164,7 +164,8 @@ export function serialise(s: State, items: ReadonlyMap<string, StateItem>): stri
       if (s.zoom !== DEFAULT_TIME_ZOOM) p.set('zoom', s.zoom);
     }
     // The region is left out only when parsing would infer the same one, so a link always reopens the view it was made from.
-    if (!isPreset(s.region) || s.region.preset !== inferredRegion(s.sel, items)) p.set('region', serialiseRegion(s.region));
+    const region = serialiseRegion(s.region);
+    if (region !== serialiseRegion(inferredRegion(s.sel, items))) p.set('region', region);
   }
   return p.toString();
 }

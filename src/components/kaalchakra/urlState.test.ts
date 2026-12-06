@@ -7,6 +7,8 @@ const items = new Map([
   ['site.sanchi', { place: { name: 'Sanchi', lat: 23.48, lon: 77.74 } }],
   ['event.mitanni-treaty', { place: { name: 'Hattusa', lat: 40.02, lon: 34.62 } }],
   ['text.rigveda', {}],
+  ['event.paramartha-in-china', { place: { name: 'Guangzhou', lat: 23.13, lon: 113.26 } }],
+  ['event.round-table-conferences', { place: { name: 'London', lat: 51.51, lon: -0.13 } }],
 ]);
 
 const parse = (q: string) => parseState(q, items);
@@ -51,6 +53,10 @@ describe('parseState', () => {
     expect(parse('view=map&id=event.mitanni-treaty&region=south').region).toEqual({ preset: 'south' });
     expect(parse('view=map&id=text.rigveda').region).toEqual({ preset: 'subcontinent' });
   });
+  it('frames a place east of the wide region on a view centred on it, and a place beyond the map on the default region', () => {
+    expect(parse('view=map&id=event.paramartha-in-china').region).toEqual({ lon: 113.26, lat: 23.13, span: 84 });
+    expect(parse('view=map&id=event.round-table-conferences').region).toEqual({ preset: 'subcontinent' });
+  });
   it('reads the River window and the selection', () => {
     expect(parse('view=river&win=0.25000,0.50000&id=text.rigveda')).toMatchObject({ win: { start: 0.25, end: 0.5 }, sel: 'text.rigveda' });
   });
@@ -92,6 +98,12 @@ describe('serialise', () => {
     expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.mitanni-treaty' })).get('region')).toBe('subcontinent');
     expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.mitanni-treaty', region: { preset: 'wide' } })).get('region')).toBeNull();
     expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'site.sanchi' })).get('region')).toBeNull();
+    // A place east of the wide region opens on a view centred on it, which a link leaves out; a place beyond the map opens on the default.
+    const guangzhou = { ...DEFAULT, view: 'map' as const, sel: 'event.paramartha-in-china' };
+    expect(new URLSearchParams(serialise({ ...guangzhou, region: { lon: 113.26, lat: 23.13, span: 84 } })).get('region')).toBeNull();
+    expect(new URLSearchParams(serialise({ ...guangzhou, region: { preset: 'wide' } })).get('region')).toBe('wide');
+    expect(parse(serialise({ ...guangzhou, region: { lon: 113.26, lat: 23.13, span: 84 } })).region).toEqual({ lon: 113.26, lat: 23.13, span: 84 });
+    expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.round-table-conferences' })).get('region')).toBeNull();
   });
   it('round-trips the region with a selection outside the default region', () => {
     const states: State[] = [
