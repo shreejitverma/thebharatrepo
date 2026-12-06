@@ -76,7 +76,10 @@ const serverConfig: NextConfig = {
   async rewrites() {
     const codes = LOCALE_CODES.join("|");
     return {
-      beforeFiles: [...markdownRewrites(), homeMarkdownRewrite()],
+      // Not on Vercel: its edge cache does not vary on Accept, so a Markdown response cached for one agent was served
+      // to every browser as plain text (6 Dec 2026). The Cloudflare Worker negotiates instead, sending Vary: Accept
+      // with no HTML caching; on Vercel the renditions stay reachable at <page>.md and through rel="alternate" links.
+      beforeFiles: process.env.VERCEL ? [] : [...markdownRewrites(), homeMarkdownRewrite()],
       afterFiles: [
         { source: "/", destination: `/${DEFAULT_LOCALE}` },
         // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
