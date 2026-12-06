@@ -878,6 +878,8 @@ test.describe('files for search engines and AI agents', () => {
 
   for (const path of [ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka', '/debates/date-of-the-buddha']) {
     test(`${path} has a Markdown version, advertised by the page and served for Accept: text/markdown`, async ({ request, page }) => {
+      // Three requests and a full page load; a loaded Firefox runner took 22 s for the set.
+      test.slow();
       const md = await request.get(`${path}.md`);
       expect(md.status()).toBe(200);
       expect(md.headers()['content-type']).toBe('text/markdown; charset=utf-8');
