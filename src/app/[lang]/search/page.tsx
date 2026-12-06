@@ -8,6 +8,9 @@ import { CATEGORIES } from '@/lib/content/labels';
 import { PAGEFIND_URL } from '@/lib/search/pagefind';
 import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 import { rich } from '@/i18n/rich';
+import { plural } from '@/i18n/format';
+import { getGraph } from '@/lib/content/site';
+import { publishedDebates } from '@/lib/content/debates';
 
 type Params = Promise<{ lang: string }>;
 
@@ -72,7 +75,10 @@ function NoScriptFallback({ i18n }: { i18n: PageI18n }) {
 
 export default async function SearchPage({ params }: { params: Params }) {
   const i18n = await pageI18n(params);
-  const { t } = i18n;
+  const { t, locale } = i18n;
+  // Every page scripts/build-search.ts indexes, which is what the loaded search page reports as its record count.
+  const g = getGraph(locale);
+  const indexed = g.entities.size + g.articles.length + g.sources.size + g.learningPaths.length + publishedDebates(g.debates).length;
   // Fetch the Pagefind runtime while the page's own scripts load, instead of after hydration.
   preloadModule(PAGEFIND_URL, { as: 'script' });
   // Only the labels the filters and results show reach the browser, not the whole labels namespace.
@@ -82,7 +88,20 @@ export default async function SearchPage({ params }: { params: Params }) {
       <p className="eyebrow">{t.search.eyebrow}</p>
       <h1>{t.search.title}</h1>
       <NoScriptFallback i18n={i18n} />
-      <Suspense fallback={<p className="muted search-loading js-only">{t.search.loading}</p>}>
+      {/*
+        The fallback already says what the loaded page will say when nothing is searched for yet: how many records the
+        index holds and what to do. The count is known at build time. Painting that sentence with the page, at the size
+        it will have, keeps it from arriving seconds later as the largest text on a phone (in Hindi it is larger than
+        the notice above it), which is what Largest Contentful Paint would then report.
+      */}
+      <Suspense
+        fallback={
+          <div className="search-loading js-only">
+            <p className="muted">{t.search.loading}</p>
+            <p className="search-status">{plural(locale, indexed, t.search.ui.status.indexed)}</p>
+          </div>
+        }
+      >
         <Search t={t.search.ui} labels={{ kind, category, grade, gradeTitle, lens }} />
       </Suspense>
     </div>
