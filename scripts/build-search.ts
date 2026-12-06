@@ -153,7 +153,9 @@ async function main() {
         problems.push(`${url}: page has no data-pagefind-body`);
         continue;
       }
-      if (!content.includes(`<html lang="${LOCALES[locale].htmlLang}"`)) {
+      // Match the lang attribute wherever it sits in the <html> tag: Vercel's build adds data-dpl-id (its
+      // deployment id) before it, so a literal `<html lang="en"` check failed every page on Vercel (6 Dec 2026).
+      if (!new RegExp(`<html\\b[^>]*\\slang="${LOCALES[locale].htmlLang}"`).test(content)) {
         problems.push(
           `${url}: page is not marked <html lang="${LOCALES[locale].htmlLang}">, so it would land in another language's index` +
             (problems.length === 0 ? ` (file ${path.relative(ROOT, file)} begins: ${JSON.stringify(content.slice(0, 240))})` : ''),
