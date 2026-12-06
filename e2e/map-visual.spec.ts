@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { KC_ITEMS_URL } from '../src/lib/content/public-data';
+import { routeKaalchakraFixture } from './kaalchakra-fixture';
 
 /**
  * Visual regression of the Kaalchakra Map view, in the style of the Wheel and River snapshots.
@@ -41,7 +41,7 @@ const ROUTES_FIXTURE = JSON.stringify([
 ]);
 
 async function openMap(page: Page, query: string, entries: number, items = FIXTURE) {
-  await page.route(`**${KC_ITEMS_URL}`, (route) => route.fulfill({ contentType: 'application/json', body: items }));
+  await routeKaalchakraFixture(page, items);
   await page.goto(`/kaalchakra?view=map${query}`);
   const svg = page.locator('.kc-map-svg');
   await expect(svg).toBeVisible();

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { KC_ITEMS_URL } from '../src/lib/content/public-data';
+import { routeKaalchakraFixture } from './kaalchakra-fixture';
 
 /**
  * Visual regression of the Kaalchakra views. The items come from a fixed fixture rather than the live archive,
@@ -12,7 +12,7 @@ import { KC_ITEMS_URL } from '../src/lib/content/public-data';
 const FIXTURE = fs.readFileSync(path.join(__dirname, 'fixtures', 'kaalchakra.json'), 'utf8');
 
 async function openWithFixture(page: Page, query: string) {
-  await page.route(`**${KC_ITEMS_URL}`, (route) => route.fulfill({ contentType: 'application/json', body: FIXTURE }));
+  await routeKaalchakraFixture(page, FIXTURE);
   await page.goto(`/kaalchakra${query}`);
   await expect(page.locator('.kc-toolbar:not(.kc-skeleton)')).toBeVisible();
   await expect(page.locator('.kc-panel')).toContainText('39 entries currently shown');

@@ -1,7 +1,7 @@
 import { formatInCalendar, formatRange, formatYear, type CalendarSystem, type YearRange } from '@/lib/time';
 import { yearToUnit, unitToYear, SEGMENTS, type Segment } from '@/lib/time/scale';
 import { primaryAnchor, rankDatings, withTraditionMark, type Lens } from '@/lib/content/lens';
-import type { KcDating, KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreDating, KcCoreItem, KcEntryText } from '@/lib/content/kaalchakra';
 import type { Kind } from '@/lib/content/labels';
 
 export type View = 'wheel' | 'river' | 'list' | 'map';
@@ -34,18 +34,18 @@ export function kindColor(kind: Kind): string {
 }
 
 /** The fields of a dating that placement and ordering need. */
-export type PlacedDating = Pick<KcDating, 'lens' | 'grade' | 'earliest' | 'latest' | 'best'>;
+export type PlacedDating = Pick<KcCoreDating, 'lens' | 'grade' | 'earliest' | 'latest' | 'best'>;
 
 /** Minimal projection of an item that can be placed on the wheel or the river. */
 export interface PlacedItem<D extends PlacedDating = PlacedDating> {
   id: string;
   kind: Kind;
   datings: D[];
-  anchor: KcItem['anchor'];
+  anchor: KcCoreItem['anchor'];
 }
 
 /** Trimmed projection for static renders that never show names, summaries or notes. */
-export function toPlacedItem(item: KcItem): PlacedItem {
+export function toPlacedItem(item: KcCoreItem): PlacedItem {
   return {
     id: item.id,
     kind: item.kind,
@@ -55,8 +55,8 @@ export function toPlacedItem(item: KcItem): PlacedItem {
 }
 
 /** primaryAnchor for any projection; it reads only the anchor. */
-export function anchorIn(item: Pick<KcItem, 'anchor'>, lens: Lens): number | null {
-  return primaryAnchor(item as KcItem, lens);
+export function anchorIn(item: Pick<KcCoreItem, 'anchor'>, lens: Lens): number | null {
+  return primaryAnchor(item, lens);
 }
 
 /** Datings of an item visible in a lens, in the archive's rankDatings order. */
@@ -84,16 +84,16 @@ export function formatDatingRange(d: YearRange, cal: CalendarSystem): string {
 }
 
 /** One-line date label in a calendar, marked when the dating is a traditional reckoning. */
-export function formatDating(d: KcDating, cal: CalendarSystem): string {
+export function formatDating(d: KcCoreDating, cal: CalendarSystem): string {
   return withTraditionMark(formatDatingRange(d, cal), d.lens === 'tradition');
 }
 
-export function primaryDating(item: KcItem, lens: Lens): KcDating | undefined {
+export function primaryDating(item: KcCoreItem, lens: Lens): KcCoreDating | undefined {
   return visibleDatings(item, lens)[0];
 }
 
 /** Items placed in time order for a lens; items without a dating in the lens are dropped. */
-export function orderedItems<T extends Pick<KcItem, 'anchor'>>(items: T[], lens: Lens): T[] {
+export function orderedItems<T extends Pick<KcCoreItem, 'anchor'>>(items: T[], lens: Lens): T[] {
   return items
     .filter((i) => anchorIn(i, lens) !== null)
     .sort((a, b) => anchorIn(a, lens)! - anchorIn(b, lens)!);
@@ -115,7 +115,7 @@ export function hash(s: string): number {
   return h >>> 0;
 }
 
-export function summaryFor(item: KcItem, level: Level): string {
+export function summaryFor(item: Pick<KcEntryText, 'summary' | 'teen' | 'kids'>, level: Level): string {
   if (level === 'kids') return item.kids ?? item.teen ?? item.summary;
   if (level === 'teen') return item.teen ?? item.summary;
   return item.summary;

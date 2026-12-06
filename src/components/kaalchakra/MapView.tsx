@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import basemap from '@/data/basemap/south-asia.json';
 import GradeBadge from '@/components/GradeBadge';
 import { KIND_LABELS, ROUTE_KINDS, ROUTE_KIND_LABELS } from '@/lib/content/labels';
-import type { KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import { clusterPoints, type Cluster } from '@/lib/geo/cluster';
 import { clipPolyline, midpointOf, polylineLength } from '@/lib/geo/polyline';
@@ -73,9 +73,9 @@ export function mapSizeFor(width: number): Size {
 
 export interface MapViewProps {
   /** Entries with a place that pass the filters and the time window, in time order. */
-  items: KcItem[];
+  items: KcCoreItem[];
   /** Entries that pass the filters and the time window and carry an extent or a route, placed or not. */
-  overlayItems: KcItem[];
+  overlayItems: KcCoreItem[];
   /** Entries that pass the filters and the time window but have no recorded place. */
   unplaced: number;
   lens: Lens;
@@ -96,7 +96,7 @@ export interface MapViewProps {
 }
 
 interface Placed {
-  item: KcItem;
+  item: KcCoreItem;
   x: number;
   y: number;
   /** Placed only by traditional reckoning in the current lens. */
@@ -238,7 +238,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
     let outside = 0;
     // Entries placed beyond the basemap are never drawn: no pan or zoom can bring them into view.
     let beyond = 0;
-    let selectedBeyond: KcItem | undefined;
+    let selectedBeyond: KcCoreItem | undefined;
     for (const item of items) {
       if (!onBasemap(item.place!)) {
         beyond++;
@@ -388,7 +388,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
     return box.x1 - box.x0 < x.span && box.x0 > 4 && box.x1 < width - 4 && box.y0 > 4 && box.y1 < height - 4 && !layout.boxes.some((b) => overlaps(b, box));
   };
   /** A lone extent, or the selected entry's, is tinted; when several are drawn the rest are outlines (see the render). */
-  const tinted = (x: { item: KcItem }) => extents.length === 1 || x.item.id === selectedId;
+  const tinted = (x: { item: KcCoreItem }) => extents.length === 1 || x.item.id === selectedId;
   /** A route is named just above its midpoint, where the name stays on the canvas and covers no marker, cluster or other name. */
   const routeLabels = new Map<string, { x: number; y: number }>();
   const routeTaken: Box[] = [...layout.boxes, ...extents.filter(extentLabelShown).map(extentLabelBox)];
@@ -893,7 +893,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                   <button type="button" className="chip" aria-pressed={id === selectedId} onClick={() => onSelect(id)} style={{ color: kindColor(it.kind) }}>
                     <span className="chip__dot" aria-hidden="true" />
                     <span className="kc-map-open__name">
-                      {it.name}
+                      {it.lang ? <span lang={it.lang}>{it.name}</span> : it.name}
                       {d ? `, ${formatDating(d, cal)}` : ''}
                     </span>
                   </button>
@@ -918,10 +918,10 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                   <button type="button" onClick={() => onSelect(it.id)} aria-current={it.id === selectedId}>
                     <span className="kc-list__date">{d ? formatDating(d, cal) : ''}</span>
                     <span>
-                      {it.name}
+                      {it.lang ? <span lang={it.lang}>{it.name}</span> : it.name}
                       <br />
                       <span className="kc-list__kind">
-                        {it.place!.name} ({KIND_LABELS[it.kind]})
+                        {it.lang ? <span lang={it.lang}>{it.place!.name}</span> : it.place!.name} ({KIND_LABELS[it.kind]})
                       </span>
                     </span>
                     {d ? <GradeBadge grade={d.grade} showLabel={false} /> : <span />}

@@ -114,7 +114,7 @@ test.describe('English URLs are unchanged', () => {
   });
 
   test('static files are served as before, not rewritten into a language', async ({ request }) => {
-    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/kaalchakra.hi.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
+    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/hi/kaalchakra-names.json', '/data/hi/kaalchakra-search.json', '/data/hi/kaalchakra/person.ashoka.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
       expect((await request.get(path)).status(), path).toBe(200);
     }
   });
@@ -398,6 +398,88 @@ test.describe('Kaalchakra in Hindi', () => {
     await page.locator('.kc-toolbar button', { hasText: 'River' }).click();
     await expect(page).toHaveURL(/\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
     expect(errors).toEqual([]);
+  });
+
+  /** The Kaalchakra data files a page asks for, by path. */
+  function dataRequests(page: Page): string[] {
+    const data: string[] = [];
+    page.on('request', (r) => {
+      const { pathname } = new URL(r.url());
+      if (pathname.startsWith('/data/')) data.push(pathname);
+    });
+    return data;
+  }
+
+  test('the first paint loads the shared core and the Hindi names; text loads when it is used, in Hindi where it is translated', async ({ page }) => {
+    const errors = collectErrors(page);
+    const data = dataRequests(page);
+    await page.goto('/hi/kaalchakra?view=list');
+    await page.locator('.kc-list:not([aria-busy])').waitFor({ timeout: 30_000 });
+    // The preload hints and the fetches may each show as a request.
+    expect([...new Set(data)].sort()).toEqual(['/data/hi/kaalchakra-names.json', '/data/kaalchakra.json']);
+
+    // A translated entry is listed under its Hindi name, tagged as Hindi inside the English interface, and reads the Hindi text file.
+    const ashoka = page.locator('.kc-list button', { has: page.locator('span[lang="hi"]', { hasText: /^अशोक$/ }) });
+    await ashoka.click();
+    await expect(page.locator('.kc-panel h2')).toHaveText('अशोक');
+    await expect(page.locator('.kc-panel h2')).toHaveAttribute('lang', 'hi');
+    await expect(page.locator('.kc-panel__summary')).toHaveAttribute('lang', 'hi');
+    await expect(page.locator('.kc-panel__summary')).toContainText('मौर्य सम्राट');
+    expect(data).toContain('/data/hi/kaalchakra/person.ashoka.json');
+    expect(data).not.toContain('/data/kaalchakra/person.ashoka.json');
+    expect(data).not.toContain('/data/hi/kaalchakra-search.json');
+
+    // The filter reads the Hindi search file, and finds a translated entry by its Hindi name and by its English one.
+    const toggle = page.locator('.kc-filters-toggle');
+    if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+    const filter = page.getByLabel('Filter entries');
+    await filter.focus();
+    await expect.poll(() => data.includes('/data/hi/kaalchakra-search.json')).toBe(true);
+    expect(data).not.toContain('/data/kaalchakra-search.json');
+    for (const word of ['अशोक', 'Ashoka']) {
+      await filter.fill(word);
+      await expect(ashoka).toBeVisible();
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('an entry without a translation shows the English text, tagged as English, and links to its Hindi page', async ({ page, request }) => {
+    const errors = collectErrors(page);
+    const data = dataRequests(page);
+    const english = await (await request.get('/data/kaalchakra/person.chandragupta-maurya.json')).json();
+    expect((await request.get('/data/hi/kaalchakra/person.chandragupta-maurya.json')).status()).toBe(404);
+    await page.goto('/hi/kaalchakra?view=list&id=person.chandragupta-maurya');
+    await expect(page.locator('.kc-panel__summary')).toHaveText(english.summary, { timeout: 30_000 });
+    // Nothing in the panel claims to be Hindi: its English text takes the language of the interface around it.
+    await expect(page.locator('.kc-panel h2')).not.toHaveAttribute('lang', /.*/);
+    await expect(page.locator('.kc-panel__summary')).not.toHaveAttribute('lang', /.*/);
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.closest('[lang]')?.getAttribute('lang'))).toBe('en');
+    await expect(page.locator('.kc-panel a.btn--primary')).toHaveAttribute('href', '/hi/archive/person/chandragupta-maurya');
+    expect(data).toContain('/data/kaalchakra/person.chandragupta-maurya.json');
+    expect(data.filter((p) => p.startsWith('/data/hi/kaalchakra/'))).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test('a link to a translated entry paints its panel complete in Hindi, with no loading state', async ({ page, request }) => {
+    const text = await (await request.get('/data/hi/kaalchakra/person.ashoka.json')).json();
+    const core = await (await request.get('/data/kaalchakra.json')).json();
+    const names = await (await request.get('/data/hi/kaalchakra-names.json')).json();
+    const search = await (await request.get('/data/hi/kaalchakra-search.json')).json();
+    // One build wrote them all: text from another build is not shown beside the core.
+    expect([names.version, text.version, search.version]).toEqual([core.version, core.version, core.version]);
+    await page.goto('/hi/kaalchakra?view=list&id=person.ashoka');
+    await expect(page.locator('.kc-toolbar:not(.kc-skeleton)')).toBeVisible({ timeout: 30_000 });
+    // Read at once, without waiting: the panel arrives in the same commit as the live toolbar.
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text.summary);
+    expect(await page.locator('.kc-panel h2').evaluate((el) => el.textContent)).toBe(names.names['person.ashoka'].name);
+  });
+
+  test('the Map view draws a translated entry with its Hindi route and place names', async ({ page }) => {
+    const names = await (await page.request.get('/data/hi/kaalchakra-names.json')).json();
+    const maurya = names.names['polity.maurya-empire'];
+    await page.goto('/hi/kaalchakra?view=map&id=polity.maurya-empire');
+    await expect(page.locator('.kc-panel h2')).toHaveText(maurya.name, { timeout: 30_000 });
+    await expect(page.locator(`.kc-map [aria-label*="${maurya.routes[0]}"]`).first()).toBeAttached();
   });
 
   test('a merged entity keeps its Hindi deep link', async ({ request }) => {

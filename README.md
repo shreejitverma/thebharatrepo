@@ -115,16 +115,21 @@ and a hard load of search results (`/search?q=...`) paints its first result only
 Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate and the open data page.
 The Hindi site is held to the same budgets on its home page, Kaalchakra, a translated entity, a translated article and search.
 
-Kaalchakra as measured on 2026-12-05 (`npm run build` at 1,688 entities, with 12 extents and 4 routes, then `npx lhci autorun` on the two Kaalchakra URLs, median of three runs on the profile above, on a heavily loaded laptop):
+Kaalchakra as measured on 2026-12-06 (`npm run build` at 2,116 entities, with 12 extents and 4 routes, then `npx lhci autorun`, median of three runs on the profile above, on a heavily loaded laptop):
 
 | Page | JavaScript, compressed | Total transfer | LCP | TBT | CLS | Performance / accessibility |
 |---|---|---|---|---|---|---|
-| `/kaalchakra` (wheel) | 168.5 KB of 250 | 920.8 KB of 1,200 | 0.86 s | 35 ms | 0 | 1.00 / 1.00 |
-| `/kaalchakra?view=map` | 207.3 KB of 250 | 959.6 KB of 1,200 | 0.78 s | 15 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra` (wheel) | 175.7 KB of 250 | 471.4 KB of 1,200 | 0.92 s | 14 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra?view=map` | 215.3 KB of 250 | 510.9 KB of 1,200 | 0.91 s | 15 ms | 0 | 1.00 / 1.00 |
+| `/hi/kaalchakra` (wheel) | 175.7 KB of 250 | 641.1 KB of 1,200 | 0.91 s | 10 ms | 0 | 1.00 / 1.00 |
 
-The Map view adds one chunk, 38.8 KB compressed, holding the map code and its basemap.
+The Hindi page loads the same core and scripts as the English one and adds its names file (683 B); the rest of its larger transfer is the Devanagari font subsets it preloads.
+When each language had its own whole items file, `/hi/kaalchakra` transferred 1,332 KB, over the budget.
+
+The Map view adds one chunk, 39.6 KB compressed, holding the map code and its basemap.
 The List view renders its first 60 rows at once and the rest in tasks of 200, marked `aria-busy` until complete, so opening it no longer holds the main thread for the whole archive (in Chromium the longest task fell from about 105 ms to about 30 ms); every row then stays in the document for find in page, Tab order, screen readers and print.
-Most of the total transfer is the items file `public/data/kaalchakra.json`, 617.4 KB compressed (the extents and routes added about 8 KB), which grows with the archive; it is the first budget the next content wave will press on.
+The page loads only the Kaalchakra core before its first paint (see [Kaalchakra data files](#kaalchakra-data-files)): 108.3 KB transferred at 2,116 entities, about 51 bytes per entry, so the 1.2 MB budget leaves room for several times the archive.
+Before the core was split from the text, the single items file transferred 799.8 KB (2,860.5 KB raw) at the same 2,116 entities, and the two pages transferred 1,104.0 KB and 1,143.0 KB (one run each).
 Byte counts are deterministic for a given build; the timings vary with the machine, so CI's runs are the reference.
 
 The visual snapshots in `e2e/visual.spec.ts-snapshots/` and `e2e/map-visual.spec.ts-snapshots/` use fixed fixtures (`e2e/fixtures/`), so they change only when rendering changes.
@@ -224,7 +229,7 @@ Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,e
 - Escape on a focused marker hides its tooltip and clears the selection; in an open cluster list it closes the list and returns focus to the cluster.
 - On a touch screen one finger always scrolls the page (`touch-action: pan-y`), so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
   The e2e suite drives a real one-finger scroll on Pixel 7 (Chromium, through the DevTools protocol) and checks the same contract with dispatched touch and pointer events on Pixel 7 and iPhone 14 (WebKit).
-- The map code and its basemap load only when the Map view opens (`next/dynamic`); the items load from `public/data/kaalchakra.json`, not from the page.
+- The map code and its basemap load only when the Map view opens (`next/dynamic`); the entries load from the Kaalchakra core, `public/data/kaalchakra.json`, not from the page.
 - A moment shows entries whose dating overlaps the window; it does not claim that everything else had ceased to exist.
 - The basemap is physical geography only (land, lakes, rivers) and draws no modern political boundary.
 - A polity extent is drawn only where an entity carries sourced `extents` data (see `docs/editorial/STYLE.md`); none is inferred.
@@ -262,9 +267,42 @@ Only `manifest.json` depends on git: `contentCommitDate` is the UTC committer ti
 When the checkout cannot answer, because it has no `.git` or is a shallow clone (as on Vercel) whose history ends before that commit and its parent, the date is `null` and `contentCommitDateNote` says why; the build warns and continues rather than guess.
 
 The bundle is generated and gitignored, along with the rest of `public/data/`, and must be kept out of pull requests.
-Other build steps may write their own files there (for example `kaalchakra.json`); the export replaces only its own files and removes only the retired `index.html`.
-`public/data/kaalchakra.json` is the compact index the Kaalchakra fetches (written by `scripts/build-content.ts`); it is kept out of the page HTML so the page stays small as the archive grows.
-Each other language has its own file beside it (`kaalchakra.hi.json`), with translated names and summaries where they exist and links to that language's pages.
+Other build steps may write their own files there (for example the Kaalchakra data files below); the export replaces only its own files and removes only the retired `index.html`.
+
+## Kaalchakra data files
+
+The Kaalchakra fetches its entries from static files that `scripts/build-content.ts` writes into `public/data/` (encoding in `src/lib/content/kaalchakra-files.ts`), so the page HTML stays small as the archive grows.
+They are internal to the site; the open data bundle above is the stable export.
+Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with brotli in brackets:
+
+| File | Holds | Loaded | Raw | Compressed |
+|---|---|---|---|---|
+| `kaalchakra.json` (core) | per entry: id, kind, name, each dating's method, grade, range and precision, place, extents and routes | before the first paint | 581.1 KB | 107.8 KB (83.4 KB) |
+| `kaalchakra/<id>.json` (one per entry) | summaries (full, teen, kids), native and romanised names with their language tags, each dating's label and note | when the panel opens the entry; its Earlier and Later neighbours are requested with it | median 900 B | median 539 B |
+| `kaalchakra-search.json` | per entry, what the filter matches besides the name: romanised and native names, region, summary | when the filter is focused or used | 768.1 KB | 289.0 KB (227.5 KB) |
+
+- The text is about two thirds of the archive's bytes and only the panel and the filter read it, so it stays out of the first paint.
+- Fields the browser can derive are left out of the core: the lens of a dating (from its method) and of an extent or route (from its grade), the per-lens anchors and the entry's link.
+- A link with `id=` or `q=` waits for that entry's text or the search text before its first paint, so nothing moves when it arrives; a selection made later shows the drawn part of the panel at once and its text when it arrives.
+- Until the search text arrives, the filter matches names only.
+- Every file carries the content version of the build that wrote it (a hash of the index); text from another build is not shown beside the core, and the panel asks for a reload instead.
+- Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/data/<code>/` (below).
+- Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
+
+Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
+Sizes for Hindi with 4 of 2,116 entries translated (compressed as above):
+
+| File | Holds | Loaded | Raw | Compressed |
+|---|---|---|---|---|
+| `<code>/kaalchakra-names.json` | for each translated entry, what the core carries in English: its name and, where they differ, its place name and its extent and route labels | with the core, before the first paint | 683 B | 683 B (served as it is, below the size `next start` compresses) |
+| `<code>/kaalchakra/<id>.json` (one per translated entry) | the entry's text in that language, in the format of the English file | when the panel opens a translated entry | 3.0 to 4.4 KB | 1.0 to 1.3 KB |
+| `<code>/kaalchakra-search.json` | the filter's text for every entry: translated text and the English name for a translated entry, English text for the rest | when the filter is focused or used | 771.6 KB | 290.2 KB |
+
+- The names file is laid over the core in the browser (`applyNames`), which also points every entry's link at that language's pages, so `/hi/kaalchakra` transfers what `/kaalchakra` does plus the names.
+- An entry the names file does not list has no translation: the panel reads its English entry file, and the text stays English, which is the language the interactive views are tagged with; translated names and text are tagged with their own language.
+- A stale translation that still fits the English record is written like a current one; a translation that is set aside (see `docs/i18n.md`) is left out, so the entry is shown in English.
+- The names file is the only per-language cost before the first paint, and grows with the number of translated entries: about 170 bytes raw for each at the current sample of 4, before compression, which starts to apply as the file grows.
+- A translation's files carry the version of the core they were built beside, and the English files do not depend on what is translated.
 
 ## Licence
 

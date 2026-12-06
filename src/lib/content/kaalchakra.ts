@@ -1,17 +1,21 @@
 /**
- * Compact, serialisable index of the archive for the Kaalchakra views.
- * Built on the server at build time and passed to the client component as props.
+ * Compact, serialisable index of the archive for the Kaalchakra views, built on the server.
+ * Server pages read the full KcItem; the browser reads the same index split into the files of kaalchakra-files.ts:
+ * KcCoreItem, the part every view draws from, and KcEntryText, the text the panel and the text filter read.
  */
 
 import { isTraditional, type Entity, type Kind, type Grade, type DatingMethod, type RouteKind, type Source } from './schema';
 import { rangeAnchor, type Precision } from '../time';
 import { yearToUnit } from '../time/scale';
 import type { ContentGraph } from './load';
-import { primaryAnchor, rankDatings, type Lens } from './lens';
+import { lensAnchors, placingDating, primaryAnchor, type Lens } from './lens';
 import { nativeLang, romanisedLang } from './script';
+import { entityHref } from './hrefs';
 export { primaryAnchor };
+export { entityHref, sourceHref } from './hrefs';
 
-export interface KcDating {
+/** The part of a dating that the views draw from: placement, range and evidence grade. */
+export interface KcCoreDating {
   method: DatingMethod;
   grade: Grade;
   lens: Exclude<Lens, 'both'>;
@@ -20,6 +24,9 @@ export interface KcDating {
   best?: number;
   precision: Precision;
   circa: boolean;
+}
+
+export interface KcDating extends KcCoreDating {
   label?: string;
   note?: string;
 }
@@ -58,11 +65,31 @@ export interface KcRoute {
   note?: string;
 }
 
-export interface KcItem {
+/**
+ * What every Kaalchakra view needs to draw, filter by kind and lens, label and link an entry: the browser loads this
+ * for the whole archive before the first paint.
+ */
+export interface KcCoreItem {
   id: string;
   kind: Kind;
-  type: Entity['type'];
   name: string;
+  /**
+   * BCP 47 tag of the language of the name, the place name and the extent and route labels, when it is not English:
+   * set in the browser for the entries a translation names (applyNames in kaalchakra-files.ts).
+   */
+  lang?: string;
+  /** Present only for entities with coordinates; these are the entities the Map view can show. */
+  place?: KcPlace;
+  extents?: KcExtent[];
+  routes?: KcRoute[];
+  href: string;
+  datings: KcCoreDating[];
+  /** Placement anchor per lens (astronomical year), null when the entity has no dating in that lens. */
+  anchor: { scholarship: number | null; tradition: number | null };
+}
+
+/** The text of one entry that only the panel and the text filter read, loaded by the browser when they need it. */
+export interface KcEntryText {
   iast?: string;
   native?: string;
   /** BCP 47 tags for `native` and `iast` (see script.ts). */
@@ -71,35 +98,14 @@ export interface KcItem {
   summary: string;
   kids?: string;
   teen?: string;
+  /** The label and note of each dating, in the order of KcCoreItem.datings. */
+  datings: Pick<KcDating, 'label' | 'note'>[];
+}
+
+export interface KcItem extends KcCoreItem, Omit<KcEntryText, 'datings'> {
+  type: Entity['type'];
   region?: string;
-  /** Present only for entities with coordinates; these are the entities the Map view can show. */
-  place?: KcPlace;
-  extents?: KcExtent[];
-  routes?: KcRoute[];
-  href: string;
   datings: KcDating[];
-  /** Placement anchor per lens (astronomical year), null when the entity has no dating in that lens. */
-  anchor: { scholarship: number | null; tradition: number | null };
-}
-
-export function entityHref(id: string): string {
-  const [type, slug] = id.split('.');
-  return `/archive/${type}/${slug}`;
-}
-
-/** Page of a source and everything that cites it: src.<slug> -> /sources/<slug>. */
-export function sourceHref(id: string): string {
-  return `/sources/${id.replace(/^src\./, '')}`;
-}
-
-/** The dating that places an entity in one lens: the archive's rankDatings order (best grade first, ties in the author's order). */
-function placingDating<D extends KcDating>(datings: readonly D[]): D | undefined {
-  return rankDatings(datings, (d) => d.lens === 'tradition')[0];
-}
-
-function anchorFor(datings: KcDating[]): number | null {
-  const best = placingDating(datings);
-  return best ? rangeAnchor(best) : null;
 }
 
 /** `href` turns the entity's site path into the URL of the language the item is built for; the default is English. */
@@ -116,10 +122,7 @@ export function toKcItem(e: Entity, href: (path: string) => string = (path) => p
     label: d.label,
     note: d.note,
   }));
-  const anchor = {
-    scholarship: anchorFor(datings.filter((d) => d.lens === 'scholarship')),
-    tradition: anchorFor(datings.filter((d) => d.lens === 'tradition')),
-  };
+  const anchor = lensAnchors(datings);
   const langs = nameLangs(e, anchor.scholarship ?? anchor.tradition);
   return {
     id: e.id,

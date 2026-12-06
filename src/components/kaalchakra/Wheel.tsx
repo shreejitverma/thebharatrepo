@@ -2,7 +2,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KIND_LABELS, type Kind } from '@/lib/content/labels';
-import type { KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import type { CalendarSystem } from '@/lib/time';
 import WheelSvg, { SEGMENT_ANGLES, placeLabels } from './WheelSvg';
@@ -12,7 +12,7 @@ import { R_INNER, R_OUTER, VB, angleOf, coastDistance, nearestToAngle, nearestTo
 
 export interface WheelProps {
   /** Visible entries in time order. */
-  items: KcItem[];
+  items: KcCoreItem[];
   kinds: readonly Kind[];
   lens: Lens;
   selectedId: string | null;
