@@ -61,5 +61,5 @@ describe('primary dating for one-line summaries', () => {
     const kc = kcPrimary(item, 'both')!;
     expect(formatDating(kc, 'ce')).toBe(summarizeDatings(krishna.datings));
     // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.
-  }, 30_000);
+  });
 });

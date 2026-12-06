@@ -64,5 +64,5 @@ describe('real bibliography', () => {
     }
     expect(merged).toEqual([]);
     // Compares every pair of real sources that share a title word, which can pass vitest's 5 s default on a loaded machine.
-  }, 30_000);
+  });
 });
