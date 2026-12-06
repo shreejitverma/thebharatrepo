@@ -165,7 +165,7 @@ The figures below are `npm run build:cloudflare` on 2026-12-06, at 2,116 entitie
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
-| Files per Worker version | 68,183 | 100,000 | 68.2%, 31,817 to spare |
+| Files per Worker version | 68,195 | 100,000 | 68.2%, 31,805 to spare |
 | Largest file | 8.9 MiB (`data/archive.json`) | 25 MiB | 36% |
 | Total size | 1,651 MiB | none stated | |
 | `_redirects` static rules | 39 | 2,000 | 2% |
