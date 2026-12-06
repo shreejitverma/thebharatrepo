@@ -858,12 +858,37 @@ test.describe('files for search engines and AI agents', () => {
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toMatch(/^(application|text)\/xml/);
     const xml = await res.text();
-    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9" xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml">/);
     for (const path of ['/', '/kaalchakra', '/methodology', '/data', ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka']) {
       expect(xml).toContain(`<loc>${SITE}${path === '/' ? '/' : path}</loc>`);
     }
     expect(xml).not.toContain('/search');
     expect(xml).not.toContain('/print<');
+  });
+
+  test('sitemap.xml lists the Hindi pages that exist in Hindi, with their alternates, and never a page in the English fallback', async ({ request }) => {
+    test.slow();
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({ loc: m[1].match(/<loc>(.*?)<\/loc>/)![1], body: m[1] }));
+    const ashoka = urls.find((u) => u.loc === `${SITE}/hi/archive/person/ashoka`);
+    expect(ashoka).toBeDefined();
+    for (const [lang, href] of [['en', `${SITE}/archive/person/ashoka`], ['hi', `${SITE}/hi/archive/person/ashoka`], ['x-default', `${SITE}/archive/person/ashoka`]]) {
+      expect(ashoka!.body).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
+    }
+    for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources/thapar-2012-asoka-decline-mauryas']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
+    // An entity with no Hindi translation, and a debate (not translated): English only, with no alternates.
+    for (const path of ['/archive/person/adi-shankara', '/debates/date-of-the-buddha']) {
+      expect(urls.map((u) => u.loc)).not.toContain(`${SITE}/hi${path}`);
+      expect(urls.find((u) => u.loc === `${SITE}${path}`)!.body).not.toContain('xhtml:link');
+    }
+    // Every Hindi URL listed is a page of its own: served, and canonical to itself.
+    const hindi = urls.filter((u) => u.loc.startsWith(`${SITE}/hi/archive/`) || u.loc.startsWith(`${SITE}/hi/learn/`) || u.loc.startsWith(`${SITE}/hi/science/`));
+    expect(hindi.length).toBeGreaterThan(0);
+    for (const { loc } of hindi) {
+      const res = await request.get(loc.slice(SITE.length));
+      expect(res.status(), loc).toBe(200);
+      expect(await res.text(), loc).toContain(`<link rel="canonical" href="${loc}"/>`);
+    }
   });
 
   test('llms.txt is the reading guide, linking Markdown pages and the open data', async ({ request }) => {
@@ -900,6 +925,23 @@ test.describe('files for search engines and AI agents', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${path}`);
     });
   }
+
+  test('a Hindi page is HTML in Hindi, with Hindi structured data and no Markdown alternate', async ({ request }) => {
+    const path = '/archive/person/ashoka';
+    // Markdown negotiation is for the English URLs only: the Hindi URL stays HTML whatever the Accept header.
+    for (const accept of ['text/html', 'text/markdown']) {
+      const res = await request.get(`/hi${path}`, { headers: { Accept: accept } });
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toMatch(/^text\/html/);
+      expect(res.headers().link ?? '').not.toContain('text/markdown');
+      const html = await res.text();
+      expect(html).toMatch(/<html lang="hi"/);
+      expect(html).not.toContain('type="text/markdown"');
+      const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const webPage = data.flatMap((b) => b['@graph'] ?? [b]).find((n: { '@type': string }) => n['@type'] === 'WebPage');
+      expect(webPage).toMatchObject({ '@id': `${SITE}/hi${path}`, url: `${SITE}/hi${path}`, inLanguage: 'hi' });
+    }
+  });
 
   test('pages carry schema.org structured data', async ({ request }) => {
     // Read from the served HTML, as a crawler does, without rendering seven pages in the browser.

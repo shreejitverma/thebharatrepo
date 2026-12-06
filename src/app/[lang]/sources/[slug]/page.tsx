@@ -1,0 +1,323 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import GradeBadge from '@/components/GradeBadge';
+import SearchIndexMeta from '@/components/SearchIndexMeta';
+import SourceCitation from '@/components/SourceCitation';
+import JsonLd from '@/components/JsonLd';
+import { sourcePageJsonLd } from '@/lib/agents/jsonld';
+import { markdownAlternate } from '@/lib/agents/pages';
+import { getCitationIndex, getGraph } from '@/lib/content/site';
+import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
+import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
+import { debateHref } from '@/lib/content/debates';
+import { learnHref } from '@/lib/content/learning';
+import { articleRef, langAttr } from '@/lib/content/translations';
+import { sourceIdentifiers } from '@/lib/content/verification';
+import { formatRange, formatYear } from '@/lib/time';
+import { fmt, plural } from '@/i18n/format';
+import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
+import { rich } from '@/i18n/rich';
+import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
+
+type Params = Promise<{ lang: string; slug: string }>;
+
+export const dynamicParams = false;
+
+/** One page per source; the [lang] layout multiplies these by every language. */
+export function generateStaticParams() {
+  return [...getGraph().sources.keys()].map((id) => ({ slug: id.replace(/^src\./, '') }));
+}
+
+function find(locale: Locale, slug: string) {
+  return getGraph(locale).sources.get(`src.${slug}`);
+}
+
+/**
+ * A source's bibliographic fields are never translated and its page is interface text around them, so every
+ * language is a real translation of the page; an untranslated note is tagged as English where it is shown.
+ */
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const { locale, t } = await metadataI18n(params);
+  const s = find(locale, slug);
+  return s
+    ? {
+        title: s.title,
+        description: fmt(t.sources.record.description, { citation: formatSource(s) }),
+        alternates: { ...alternates(locale, sourceHref(s.id)), ...markdownAlternate(locale, sourceHref(s.id)) },
+      }
+    : {};
+}
+
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** "Cited by 2 articles, 3 archive records and 1 correction.", naming only the kinds that cite it; articles, records and corrections always. */
+function summary(c: CitedBy, { locale, t }: PageI18n): string {
+  const x = t.sources.record;
+  const parts = [
+    plural(locale, c.articles.length, x.counts.articles),
+    plural(locale, c.entities.length, x.counts.entities),
+    plural(locale, c.corrections.length, x.counts.corrections),
+    ...(c.quizzes.length ? [plural(locale, c.quizzes.length, x.counts.quizzes)] : []),
+    ...(c.debates.length ? [plural(locale, c.debates.length, x.counts.debates)] : []),
+  ];
+  return fmt(x.summary, { list: parts.slice(0, -1).join(x.listSeparator), last: parts[parts.length - 1] });
+}
+
+/** How an article cites the source: in its text, for its dating or both, with the locators it gives. */
+function articleDetail(inText: number, dating: boolean, locators: string[], { locale, t }: PageI18n): string {
+  const x = t.sources.record.articleUse;
+  const at = locators.length ? { locators: locators.join('; ') } : null;
+  if (inText) {
+    const forms = dating ? (at ? x.inTextAndDatingAt : x.inTextAndDating) : at ? x.inTextAt : x.inText;
+    return plural(locale, inText, forms, at ?? {});
+  }
+  return at ? fmt(x.datingAt, at) : x.dating;
+}
+
+function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the entity's text on this page. */ lang: string | undefined; i18n: PageI18n }) {
+  const { t, tf } = i18n;
+  const x = t.sources.record;
+  const locator = ctx.locator ? <span className="muted">, {fmt(x.citedAt, { locator: ctx.locator })}</span> : null;
+  if (ctx.kind === 'dating') {
+    const d = ctx.dating;
+    return (
+      <>
+        <span className="cited-by__what">{x.dating}</span> {formatRange(d.range, tf)}, {t.labels.method[d.method]}
+        {d.label ? <> (<span lang={lang}>{d.label}</span>)</> : ''} <GradeBadge grade={d.grade} showLabel={false} t={t.labels} />
+        {locator}
+      </>
+    );
+  }
+  if (ctx.kind === 'extent' || ctx.kind === 'route') {
+    const o = ctx.kind === 'extent' ? ctx.extent : ctx.route;
+    const name =
+      ctx.kind === 'route' ? (
+        rich(t.entity.route, { label: <span lang={lang}>{ctx.route.label}</span>, kind: t.labels.routeKind[ctx.route.kind] })
+      ) : ctx.extent.label ? (
+        <span lang={lang}>{ctx.extent.label}</span>
+      ) : (
+        t.entity.approximateExtent
+      );
+    return (
+      <>
+        <span className="cited-by__what">{ctx.kind === 'extent' ? x.extent : x.route}</span> {name}
+        {o.from !== undefined && o.to !== undefined ? ` (${fmt(tf.terms.range, { from: formatYear(o.from, 'year', false, 0, tf), to: formatYear(o.to, 'year', false, 0, tf) })})` : ''} <GradeBadge grade={o.grade} showLabel={false} t={t.labels} />
+        {locator}
+      </>
+    );
+  }
+  return (
+    <>
+      <span className="cited-by__what">{x.claim}</span> <span lang={lang}>{ctx.claim.text}</span> <GradeBadge grade={ctx.claim.grade} showLabel={false} t={t.labels} />
+      {locator}
+    </>
+  );
+}
+
+export default async function SourcePage({ params }: { params: Params }) {
+  const { slug } = await params;
+  const i18n = await pageI18n(params);
+  const { locale, t, href } = i18n;
+  const x = t.sources.record;
+  const s = find(locale, slug);
+  if (!s) notFound();
+  const g = getGraph(locale);
+  // Debates and corrections are not translated: their text is English on a page in any other language.
+  const english = locale === DEFAULT_LOCALE ? undefined : 'en';
+  const cited = getCitationIndex(locale).get(s.id) ?? emptyCitedBy();
+  const total = citedByCount(cited);
+  const ids = sourceIdentifiers(s);
+  const linked = ids.filter((i) => i.href).map((i) => i.kind);
+  const unlinkedNote = linked.length
+    ? linked.length === 1
+      ? fmt(x.unlinkedOne, { kind: linked[0] })
+      : fmt(x.unlinkedMany, { kinds: linked.slice(0, -1).join(x.listSeparator), last: linked[linked.length - 1] })
+    : x.unlinkedNone;
+  const people: [string, string[]][] = [
+    [x.authors, s.authors],
+    [x.editors, s.editors],
+  ];
+  const facts: [string, string | number | undefined][] = [
+    [x.year, s.year],
+    [x.publisher, s.publisher],
+    [x.journal, s.journal],
+    [x.volume, s.volume],
+    [x.pages, s.pages],
+    [x.corpus, s.corpus],
+  ];
+  const citedAt = (locators: string[]) => (locators.length ? <span className="muted">, {fmt(x.citedAt, { locator: locators.join('; ') })}</span> : null);
+
+  return (
+    <div className="main-content" data-pagefind-body>
+      <JsonLd data={sourcePageJsonLd(locale, s)} />
+      <SearchIndexMeta title={s.title} kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
+      <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
+        <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>
+      </nav>
+      <div className="prose-wrap">
+        <p className="eyebrow">{capitalize(t.common.sourceType[s.type])}</p>
+        <h1>{s.title}</h1>
+        <p className="source-citation" data-pagefind-ignore>
+          <SourceCitation source={s} identifier={false} i18n={i18n} />
+        </p>
+        <dl className="source-facts">
+          {people
+            .filter(([, v]) => v.length)
+            .map(([k, v]) => (
+              <div key={k}>
+                <dt data-pagefind-ignore>{k}</dt>
+                <dd>{v.join('; ')} </dd>
+              </div>
+            ))}
+          {facts
+            .filter(([, v]) => v !== undefined && v !== '')
+            .map(([k, v]) => (
+              <div key={k}>
+                <dt data-pagefind-ignore>{k}</dt>
+                <dd>{v} </dd>
+              </div>
+            ))}
+          <div data-pagefind-ignore>
+            <dt>{plural(locale, ids.length, x.identifiers)}</dt>
+            <dd>
+              <ul className="source-ids">
+                {ids.map((i) => (
+                  <li key={i.kind}>
+                    <span className="source-ids__kind">{i.kind}</span>{' '}
+                    {i.href ? (
+                      <a href={i.href} rel="noopener noreferrer" target="_blank">
+                        {i.value}
+                      </a>
+                    ) : (
+                      <>
+                        <span className="source-ids__value">{i.value}</span> <span className="muted">({unlinkedNote})</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          {s.note ? (
+            <div>
+              <dt data-pagefind-ignore>{x.note}</dt>
+              <dd lang={langAttr(g, s.id)}>{s.note} </dd>
+            </div>
+          ) : null}
+        </dl>
+      </div>
+
+      <section className="cited-by" aria-labelledby="cited-by" data-pagefind-ignore>
+        <h2 id="cited-by">{x.citedIn}</h2>
+        {total === 0 ? (
+          <p className="empty">{x.none}</p>
+        ) : (
+          <p className="muted cited-by__summary">{summary(cited, i18n)}</p>
+        )}
+
+        {cited.articles.length ? (
+          <>
+            <h3 id="cited-by-articles">{fmt(x.headings.articles, { count: cited.articles.length })}</h3>
+            <ul className="cited-by__list">
+              {cited.articles.map(({ article: a, inText, dating, locators }) => (
+                <li key={articleRef(a)}>
+                  <Link href={href(`/${a.category}/${a.slug}`)} lang={langAttr(g, articleRef(a))}>{a.title}</Link> <span className="muted">{t.labels.category[a.category]}</span>
+                  <div className="cited-by__detail">{articleDetail(inText, dating, locators, i18n)}</div>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {cited.entities.length ? (
+          <>
+            <h3 id="cited-by-entities">{fmt(x.headings.entities, { count: cited.entities.length })}</h3>
+            <ul className="cited-by__list">
+              {cited.entities.map(({ entity: e, contexts }) => (
+                <li key={e.id}>
+                  <Link href={href(entityHref(e.id))} lang={langAttr(g, e.id)}>{e.names.en}</Link> <span className="muted">{t.labels.kind[e.kind]}</span>
+                  <ul className="cited-by__contexts">
+                    {contexts.map((ctx) => (
+                      <li key={`${ctx.kind}-${ctx.index}`}>
+                        <Context ctx={ctx} lang={langAttr(g, e.id)} i18n={i18n} />
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {cited.quizzes.length ? (
+          <>
+            <h3 id="cited-by-quizzes">{fmt(x.headings.quizzes, { count: cited.quizzes.length })}</h3>
+            <ul className="cited-by__list">
+              {cited.quizzes.map(({ path, questions }) => (
+                <li key={path.id}>
+                  <Link href={href(`${learnHref(path)}#quiz`)} lang={langAttr(g, path.id)}>{path.title}</Link> <span className="muted">{fmt(x.level, { level: t.labels.readingLevel[path.level] })}</span>
+                  <ul className="cited-by__contexts">
+                    {questions.map((q) => (
+                      <li key={q.id}>
+                        <span className="cited-by__what">{x.question}</span> <span lang={langAttr(g, path.id)}>{q.question}</span>
+                        {q.locator ? <span className="muted">, {fmt(x.citedAt, { locator: q.locator })}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {cited.debates.length ? (
+          <>
+            <h3 id="cited-by-debates">{fmt(x.headings.debates, { count: cited.debates.length })}</h3>
+            <ul className="cited-by__list">
+              {cited.debates.map(({ debate: d, contexts }) => (
+                <li key={d.id}>
+                  <Link href={href(debateHref(d))} lang={english}>{d.title}</Link>
+                  <ul className="cited-by__contexts">
+                    {contexts.map((ctx) => (
+                      <li key={ctx.position ?? 'common'}>
+                        <span className="cited-by__what">{ctx.position ? x.position : x.commonGround}</span>{' '}
+                        {/* The common ground's label is interface text; a position's label is the debate's own English text. */}
+                        <Link href={href(`${debateHref(d)}#${ctx.position ?? 'common'}`)} prefetch={false} lang={ctx.position ? english : undefined}>
+                          {ctx.position ? ctx.label : x.commonGroundLabel}
+                        </Link>
+                        {citedAt(ctx.locators)}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+
+        {cited.corrections.length ? (
+          <>
+            <h3 id="cited-by-corrections">{fmt(x.headings.corrections, { count: cited.corrections.length })}</h3>
+            <ul className="cited-by__list">
+              {cited.corrections.map(({ correction: c, anchor, locator }) => (
+                <li key={anchor}>
+                  <Link href={href(`/corrections#${anchor}`)} prefetch={false} lang={english}>
+                    {c.date}, {c.target}
+                  </Link>
+                  <div className="cited-by__detail">
+                    <span lang={english}>{c.after}</span>
+                    {locator ? <span className="muted"> {fmt(x.correctionCitedAt, { locator })}</span> : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </section>
+    </div>
+  );
+}

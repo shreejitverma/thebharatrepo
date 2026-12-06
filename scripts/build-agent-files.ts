@@ -19,7 +19,7 @@ import { ROOT, loadContentUncached } from '../src/lib/content/load';
 import { buildCitationIndex } from '../src/lib/content/references';
 import { DATA_DIR, DATA_FILES, readManifest, type DataFile } from '../src/lib/content/open-data';
 import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages } from '../src/lib/agents/pages';
-import { buildSitemaps } from '../src/lib/agents/sitemap';
+import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
@@ -37,7 +37,11 @@ async function main() {
   const { dates, note } = await contentFileDates(ROOT);
   const archiveDate = dates.size ? [...dates.values()].reduce((a, b) => (b > a ? b : a)) : manifest.contentCommitDate;
   const pages = publicPages(g);
-  const sitemaps = buildSitemaps(pages.map((p) => ({ path: p.path, lastModified: pageLastModified(p, dates, archiveDate) })));
+  const localeOf = new Map(LOCALES.map((l) => [l.code, l]));
+  const sitemaps = buildSitemaps(
+    pages.map((p) => ({ path: p.path, versions: p.locales.map((code) => ({ locale: localeOf.get(code)!, lastModified: pageLastModified(p, dates, archiveDate, code) })) })),
+  );
+  const urls = pages.reduce((n, p) => n + p.locales.length, 0);
 
   const markdown = renderMarkdownPages({ graph: g, citedBy: buildCitationIndex(g) });
   const expected = pages.filter((p) => p.markdown).map((p) => markdownPath(p.path));
@@ -74,7 +78,7 @@ async function main() {
 
   const dated = pages.filter((p) => pageLastModified(p, dates, archiveDate)).length;
   console.log(
-    `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${pages.length} pages, ${dated} with a last-modified date), ` +
+    `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date), ` +
       `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB) in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   if (note) console.log(`warning: ${note} Pages whose files did not change within that history have no last-modified date in the sitemap.`);

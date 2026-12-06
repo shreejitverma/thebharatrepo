@@ -12,11 +12,19 @@
  *   `startDate` and `endDate` years.
  * - Source identifiers are written only as verified (content/verification.json): a DOI or ISBN always passes the build
  *   gate, a URL only when it is the source's sole identifier.
+ * - Languages: a page's data is built from the graph the page renders (getGraph(locale), a LocalizedGraph), so its
+ *   text is the page's text. URLs are the page's own language's URLs (/hi/... on a Hindi page). `inLanguage` is the
+ *   language the record's text is actually in: the page's language for a translation, English for a record shown in
+ *   the English fallback (whose canonical URL is then the English page; see alternates() in src/i18n/server.ts).
+ *   Each language edition is its own WebSite node (WEBSITE_ID for English, websiteId(locale) for the others), with its
+ *   own search; the Organization is one.
  */
 
-import type { Article, ContentGraph, LearningPathDoc } from '../content/load';
+import type { Article, LearningPathDoc } from '../content/load';
+import type { LocalizedGraph } from '../content/translations';
+import { articleRef } from '../content/translations';
 import { citationId, type CitationRef, type Entity, type Source } from '../content/schema';
-import { CATEGORY_LABELS, READING_LEVEL_LABELS, isTraditional } from '../content/labels';
+import { isTraditional } from '../content/labels';
 import { rankDatings, summarizeDatings } from '../content/lens';
 import { buildReferences, toCitationUse } from '../content/references';
 import { entityHref, sourceHref } from '../content/hrefs';
@@ -25,15 +33,30 @@ import { placementLabel } from '../content/debates';
 import { sourceIdentifiers, verifiedImage } from '../content/verification';
 import { DATA_FILES, DATA_LICENSE_URL, type DataFile, type Manifest } from '../content/open-data';
 import { SITE_NAME, SITE_URL } from '../content/site-url';
+import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from '../../i18n/locales';
+import { getMessages, timeFormat } from '../../i18n/messages';
 import { articleHref } from './pages';
 
 export type JsonLd = { [key: string]: unknown };
 
 const CONTEXT = 'https://schema.org';
-const LANGUAGE = 'en';
+
+/** What the builders read from the graph a page renders: its records, its language and the language of each record's text. */
+type Graph = Pick<LocalizedGraph, 'entities' | 'sources' | 'locale' | 'lang'>;
+
+/** Absolute URL of a language-free site path in a language: /archive in Hindi is https://.../hi/archive. */
+export function pageUrl(locale: Locale, path: string): string {
+  const local = localePath(locale, path);
+  return local === '/' ? `${SITE_URL}/` : `${SITE_URL}${local}`;
+}
+
+/** The WebSite node of a language edition, identified by its home page. */
+export function websiteId(locale: Locale): string {
+  return `${pageUrl(locale, '/')}#website`;
+}
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const WEBSITE_ID = websiteId(DEFAULT_LOCALE);
 
 const organizationRef = { '@id': ORGANIZATION_ID };
 
@@ -71,22 +94,24 @@ export function jsonLdHtml(data: JsonLd): string {
 
 /* ---------- The site ---------- */
 
-export function websiteJsonLd(description: string): JsonLd {
+/** The site in one language, with that language's search; the site's name and description from its message catalogue. */
+export function websiteJsonLd(locale: Locale): JsonLd {
+  const { site } = getMessages(locale).common;
   return compact({
     '@context': CONTEXT,
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': WEBSITE_ID,
-        url: `${SITE_URL}/`,
-        name: SITE_NAME,
-        description,
-        inLanguage: LANGUAGE,
+        '@id': websiteId(locale),
+        url: pageUrl(locale, '/'),
+        name: site.name,
+        description: site.description,
+        inLanguage: LOCALES[locale].htmlLang,
         license: DATA_LICENSE_URL,
         publisher: organizationRef,
         potentialAction: {
           '@type': 'SearchAction',
-          target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+          target: { '@type': 'EntryPoint', urlTemplate: `${pageUrl(locale, '/search')}?q={search_term_string}` },
           'query-input': 'required name=search_term_string',
         },
       },
@@ -154,18 +179,22 @@ export function sourceNode(s: Source, id?: string): JsonLd {
   });
 }
 
-/** The source record page: the work itself, described by this page. */
-export function sourcePageJsonLd(s: Source): JsonLd {
-  const page = `${SITE_URL}${sourceHref(s.id)}`;
+/**
+ * The source record page: the work itself, described by this page. A source page is interface text around
+ * bibliographic fields that are never translated, so it is a page of its own in every language (as its hreflang
+ * says): the page is in the page's language whatever the language of the work.
+ */
+export function sourcePageJsonLd(locale: Locale, s: Source): JsonLd {
+  const page = pageUrl(locale, sourceHref(s.id));
   return compact({
     '@context': CONTEXT,
     ...sourceNode(s, `${page}#work`),
-    mainEntityOfPage: { '@type': 'WebPage', '@id': page, url: page, isPartOf: { '@id': WEBSITE_ID } },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': page, url: page, inLanguage: LOCALES[locale].htmlLang, isPartOf: { '@id': websiteId(locale) } },
   });
 }
 
 /** Every source cited by these references, once each, in order of first use. */
-function citations(g: Pick<ContentGraph, 'sources'>, refs: Iterable<CitationRef>): JsonLd[] {
+function citations(g: Pick<Graph, 'sources'>, refs: Iterable<CitationRef>): JsonLd[] {
   const seen = new Set<string>();
   const out: JsonLd[] = [];
   for (const ref of refs) {
@@ -208,8 +237,8 @@ function isoYear(year: number): string | undefined {
   return year >= 1 && year <= 9999 ? String(Math.round(year)).padStart(4, '0') : undefined;
 }
 
-export function entityJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, e: Entity): JsonLd {
-  const page = `${SITE_URL}${entityHref(e.id)}`;
+export function entityJsonLd(g: Graph, e: Entity): JsonLd {
+  const page = pageUrl(g.locale, entityHref(e.id));
   const type = entitySchemaType(e);
   const img = e.image ? verifiedImage(e.image.commons) : null;
   const primary = rankDatings(e.datings, (d) => isTraditional(d.method))[0];
@@ -219,7 +248,7 @@ export function entityJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, e: E
         .filter((r) => r.kind === 'authored-by')
         .map((r) => g.entities.get(r.target))
         .filter((a) => a !== undefined)
-        .map((a) => ({ '@type': entitySchemaType(a), name: a.names.en, url: `${SITE_URL}${entityHref(a.id)}` }))
+        .map((a) => ({ '@type': entitySchemaType(a), name: a.names.en, url: pageUrl(g.locale, entityHref(a.id)) }))
     : [];
   const record = compact({
     '@type': type,
@@ -247,11 +276,11 @@ export function entityJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, e: E
         url: page,
         name: e.names.en,
         description: e.summary,
-        inLanguage: LANGUAGE,
-        isPartOf: { '@id': WEBSITE_ID },
+        inLanguage: g.lang(e.id),
+        isPartOf: { '@id': websiteId(g.locale) },
         publisher: organizationRef,
         license: DATA_LICENSE_URL,
-        temporalCoverage: summarizeDatings(e.datings),
+        temporalCoverage: summarizeDatings(e.datings, timeFormat(g.locale)),
         mainEntity: { '@id': `${page}#record` },
         citation: citations(g, refs),
       },
@@ -262,8 +291,8 @@ export function entityJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, e: E
 
 /* ---------- Articles ---------- */
 
-export function articleJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, a: Article): JsonLd {
-  const page = `${SITE_URL}${articleHref(a)}`;
+export function articleJsonLd(g: Graph, a: Article): JsonLd {
+  const page = pageUrl(g.locale, articleHref(a));
   const refs = buildReferences(a.inlineCitations, a.datings.flatMap((d) => d.sources.map(toCitationUse)));
   return compact({
     '@context': CONTEXT,
@@ -272,30 +301,32 @@ export function articleJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, a: 
     headline: a.title,
     description: a.summary,
     url: page,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': page, isPartOf: { '@id': WEBSITE_ID } },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': page, isPartOf: { '@id': websiteId(g.locale) } },
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
     author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
     publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
-    inLanguage: LANGUAGE,
+    inLanguage: g.lang(articleRef(a)),
     isAccessibleForFree: true,
     license: DATA_LICENSE_URL,
-    articleSection: CATEGORY_LABELS[a.category],
+    articleSection: getMessages(g.locale).labels.category[a.category],
     keywords: a.tags,
-    temporalCoverage: summarizeDatings(a.datings),
+    temporalCoverage: summarizeDatings(a.datings, timeFormat(g.locale)),
     about: a.entities
       .map((id) => g.entities.get(id))
       .filter((e) => e !== undefined)
-      .map((e) => ({ '@type': entitySchemaType(e), name: e.names.en, url: `${SITE_URL}${entityHref(e.id)}` })),
+      .map((e) => ({ '@type': entitySchemaType(e), name: e.names.en, url: pageUrl(g.locale, entityHref(e.id)) })),
     citation: citations(g, refs.map((r) => r.id)),
   });
 }
 
 /* ---------- Learning paths ---------- */
 
-export function learningJsonLd(g: Pick<ContentGraph, 'entities' | 'articles' | 'sources'>, p: LearningPathDoc): JsonLd {
-  const page = `${SITE_URL}${learnHref(p)}`;
+export function learningJsonLd(g: Graph & Pick<LocalizedGraph, 'articles'>, p: LearningPathDoc): JsonLd {
+  const page = pageUrl(g.locale, learnHref(p));
   const place = pathPlacement(g, p);
+  const t = getMessages(g.locale);
+  const level = t.labels.readingLevel[p.level];
   return compact({
     '@context': CONTEXT,
     '@type': 'Course',
@@ -304,19 +335,19 @@ export function learningJsonLd(g: Pick<ContentGraph, 'entities' | 'articles' | '
     description: p.summary,
     url: page,
     provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
-    inLanguage: LANGUAGE,
+    inLanguage: g.lang(p.id),
     isAccessibleForFree: true,
     license: DATA_LICENSE_URL,
-    educationalLevel: READING_LEVEL_LABELS[p.level],
+    educationalLevel: level,
     audience: { '@type': 'EducationalAudience', audienceType: p.audience },
     teaches: p.goals,
-    temporalCoverage: place ? placementLabel(place) : undefined,
-    syllabusSections: resolveSteps(g, p).map((s) => ({ '@type': 'Syllabus', name: s.title, description: s.step.note, url: `${SITE_URL}${s.href}` })),
+    temporalCoverage: place ? placementLabel(place, timeFormat(g.locale)) : undefined,
+    syllabusSections: resolveSteps(g, p).map((s) => ({ '@type': 'Syllabus', name: s.title, description: s.step.note, url: pageUrl(g.locale, s.href) })),
     hasPart: p.quiz.length
       ? {
           '@type': 'Quiz',
-          name: `${p.title}: quiz`,
-          educationalLevel: READING_LEVEL_LABELS[p.level],
+          name: `${p.title}: ${t.learn.path.quiz}`,
+          educationalLevel: level,
           hasPart: p.quiz.map((q) => {
             const correct = q.choices.find((c) => c.correct)!;
             return {
@@ -343,7 +374,15 @@ const ENCODING: Record<DataFile | 'manifest.json', string> = {
   'manifest.json': 'application/json',
 };
 
-export function datasetJsonLd(manifest: Manifest, sizes: Partial<Record<DataFile | 'manifest.json', number>> = {}): JsonLd {
+/**
+ * The open data, described on the /data page of a language. The Dataset is one, whatever the page's language: its
+ * description is English like its records, and `inLanguage` lists English and every language whose translations
+ * archive.json carries (`translations.<code>`).
+ */
+export function datasetJsonLd(
+  manifest: Manifest,
+  { sizes = {}, locale = DEFAULT_LOCALE, languages = [DEFAULT_LOCALE] }: { sizes?: Partial<Record<DataFile | 'manifest.json', number>>; locale?: Locale; languages?: readonly Locale[] } = {},
+): JsonLd {
   const file = (name: DataFile | 'manifest.json', label: string, description: string) => ({
     '@type': 'DataDownload',
     name: `${label} (${name})`,
@@ -359,12 +398,12 @@ export function datasetJsonLd(manifest: Manifest, sizes: Partial<Record<DataFile
     name: `${SITE_NAME} open data`,
     description:
       'Every entity (people, events, texts, sites, polities, artifacts, traditions, concepts, cosmology) in The Bharat Repo archive of the history of Bharat, with its datings, evidence grades from A (directly attested) to E (speculative), claims, relations and cited sources, plus the sources, article metadata, corrections, learning paths and published debates.',
-    url: `${SITE_URL}/data`,
+    url: pageUrl(locale, '/data'),
     license: DATA_LICENSE_URL,
     isAccessibleForFree: true,
     creator: organizationRef,
     publisher: organizationRef,
-    inLanguage: LANGUAGE,
+    inLanguage: languages.map((l) => LOCALES[l].htmlLang),
     version: String(manifest.schemaVersion),
     dateModified: manifest.contentCommitDate ?? undefined,
     spatialCoverage: { '@type': 'Place', name: 'Indian subcontinent' },

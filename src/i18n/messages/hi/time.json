@@ -1,0 +1,20 @@
+{
+  "present": "वर्तमान",
+  "circa": "लगभग {date}",
+  "billionYearsAgo": "{n} अरब वर्ष पूर्व",
+  "millionYearsAgo": "{n} मिलियन वर्ष पूर्व",
+  "ma": "{n} मिलियन वर्ष पूर्व",
+  "ka": "{n} हज़ार वर्ष पूर्व",
+  "millennium": "{ordinal} सहस्राब्दी {era}",
+  "century": "{ordinal} शताब्दी {era}",
+  "year": "{year} {era}",
+  "era": { "CE": "ईस्वी", "BCE": "ईसा पूर्व" },
+  "ordinal": { "one": "{count}ली", "two": "{count}री", "few": "{count}थी", "many": "{count}ठी", "other": "{count}वीं" },
+  "range": "{from} से {to}",
+  "rangeSameEra": "{from} से {to} {era}",
+  "yearsAgo": "{n} वर्ष पूर्व",
+  "vs": "विक्रम संवत् {n}",
+  "shaka": "शक संवत् {n}",
+  "kali": "कलि संवत् {n}",
+  "traditionMark": "{date} (परंपरा)"
+}

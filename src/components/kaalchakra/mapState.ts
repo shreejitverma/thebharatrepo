@@ -5,6 +5,7 @@
 
 import type { KcExtent, KcCoreItem, KcPlace, KcRoute } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
+import { fmt } from '@/i18n/format';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, SEGMENT_STARTS, segmentOf, unitToYear, yearToUnit } from '@/lib/time/scale';
 import { clampView, containsPoint, fitBounds, maxSpanWithin, mercatorY, panView, viewBounds, zoomView, type Bounds, type MapView, type Size } from '@/lib/geo/projection';
@@ -213,11 +214,19 @@ export function onBasemap(place: KcPlace): boolean {
   );
 }
 
+/** The words basemapExtentText is written in: the `basemap` group of the `map` messages, in the reader's language. */
+export interface BasemapTerms {
+  /** The sentence part, with {west}, {east}, {south} and {north}. */
+  extent: string;
+  equator: string;
+  compass: { N: string; S: string; E: string; W: string };
+}
+
 /** "0° to 140°E and 20°S to 62°N": the basemap's extent in words, for the readers told that a place lies beyond it. */
-export function basemapExtentText(): string {
-  const lon = (v: number) => (v === 0 ? '0°' : `${Math.abs(v)}°${v < 0 ? 'W' : 'E'}`);
-  const lat = (v: number) => (v === 0 ? 'the Equator' : `${Math.abs(v)}°${v < 0 ? 'S' : 'N'}`);
-  return `${lon(MAP_LIMITS.west)} to ${lon(MAP_LIMITS.east)} and ${lat(MAP_LIMITS.south)} to ${lat(MAP_LIMITS.north)}`;
+export function basemapExtentText(terms: BasemapTerms): string {
+  const lon = (v: number) => (v === 0 ? '0°' : `${Math.abs(v)}°${v < 0 ? terms.compass.W : terms.compass.E}`);
+  const lat = (v: number) => (v === 0 ? terms.equator : `${Math.abs(v)}°${v < 0 ? terms.compass.S : terms.compass.N}`);
+  return fmt(terms.extent, { west: lon(MAP_LIMITS.west), east: lon(MAP_LIMITS.east), south: lat(MAP_LIMITS.south), north: lat(MAP_LIMITS.north) });
 }
 
 /** The least share of the canvas kept between a framed place and the basemap's edge. */

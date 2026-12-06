@@ -1,15 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Metadata } from 'next';
 import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
 import { CATEGORIES } from '../content/labels';
 import type { Manifest } from '../content/open-data';
 import { robotsTxt } from './robots';
 import { buildSitemaps, LOCALES, type SitemapEntry } from './sitemap';
+import { LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, type PublicPage } from './pages';
 import { llmsTxt } from './llms';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, markdownHeaders, markdownRewrites } from './negotiation';
-import { fixtureGraph } from './__fixtures__/graph';
+import { fixtureGraph, i18nFixtureGraph } from './__fixtures__/graph';
 
 // The completeness test loads the whole corpus, which takes seconds on a loaded machine.
 vi.setConfig({ testTimeout: 60_000 });
@@ -70,8 +72,23 @@ describe('public pages', () => {
     ]);
   });
 
+  it('publishes interface and source pages in every language, and a record only in English and the languages it is translated into', () => {
+    const byPath = (g: Parameters<typeof publicPages>[0]) => new Map(publicPages(g).map((p) => [p.path, p]));
+    const english = byPath(fixtureGraph());
+    for (const path of ['/', '/archive', '/methodology', '/debates', '/history', '/sources/doe-2001-a-book']) expect(english.get(path)!.locales, path).toEqual(['en', 'hi']);
+    // No translations: every record page is English only, and a debate is English only whatever is translated.
+    for (const path of ['/archive/person/someone', '/history/fixture', '/learn/a-path', '/debates/approved-one']) expect(english.get(path)!.locales, path).toEqual(['en']);
+
+    const hindi = byPath(i18nFixtureGraph());
+    for (const path of ['/archive/person/someone', '/history/fixture', '/learn/a-path', '/sources/doe-2001-a-book']) expect(hindi.get(path)!.locales, path).toEqual(['en', 'hi']);
+    // A Hindi version is dated by its translation file as well as the English record.
+    expect(hindi.get('/archive/person/someone')!.translationFiles).toEqual({ hi: [expect.stringMatching(/content\/i18n\/hi\/entities\/person\/someone\.yaml$/)] });
+    expect(hindi.get('/archive')!.translationFiles!.hi).toHaveLength(1);
+    expect(hindi.get('/history')!.translationFiles!.hi).toEqual([expect.stringMatching(/i18n\/hi\/articles\/history\/fixture\.md$/)]);
+  });
+
   it('dates a page by the latest change among its files, and the archive pages by the archive', () => {
-    const page = (files: string[], wholeArchive = false): PublicPage => ({ path: '/x', kind: 'index', files, wholeArchive, markdown: false });
+    const page = (files: string[], wholeArchive = false): PublicPage => ({ path: '/x', kind: 'index', files, wholeArchive, markdown: false, locales: ['en', 'hi'], translationFiles: { hi: ['content/i18n/hi/c.yaml'] } });
     const dates = new Map([
       ['content/a.yaml', '2026-11-01T00:00:00.000Z'],
       ['content/b.yaml', '2026-11-03T00:00:00.000Z'],
@@ -84,6 +101,10 @@ describe('public pages', () => {
     expect(pageLastModified(page([]), dates, archive)).toBeNull();
     expect(pageLastModified(page([], true), dates, archive)).toBe(archive);
     expect(pageLastModified(page([], true), dates, null)).toBeNull();
+    // A language version also changes when its translation does; the English version does not.
+    const translated = new Map([...dates, ['content/i18n/hi/c.yaml', '2026-11-05T00:00:00.000Z']]);
+    expect(pageLastModified(page(['content/a.yaml']), translated, archive, 'hi')).toBe('2026-11-05T00:00:00.000Z');
+    expect(pageLastModified(page(['content/a.yaml']), translated, archive, 'en')).toBe('2026-11-01T00:00:00.000Z');
   });
 
   it('keeps the files the build owns in public/ out of git', () => {
@@ -98,11 +119,9 @@ describe('sitemap.xml', () => {
     vi.resetModules();
   });
 
-  const entries: SitemapEntry[] = [
-    { path: '/', lastModified: '2026-12-01T10:00:00.000Z' },
-    { path: '/archive/person/ashoka', lastModified: null },
-    { path: '/search?q=a&b', lastModified: '2026-11-01T00:00:00.000Z' },
-  ];
+  const [en, hi] = LOCALES;
+  const englishOnly = (path: string, lastModified: string | null): SitemapEntry => ({ path, versions: [{ locale: en, lastModified }] });
+  const entries: SitemapEntry[] = [englishOnly('/', '2026-12-01T10:00:00.000Z'), englishOnly('/archive/person/ashoka', null), englishOnly('/search?q=a&b', '2026-11-01T00:00:00.000Z')];
 
   it('writes one urlset with absolute URLs, escaped, and a last-modified date only where known', () => {
     const files = buildSitemaps(entries);
@@ -114,11 +133,17 @@ describe('sitemap.xml', () => {
         `  <url>\n    <loc>${SITE}/search?q=a&amp;b</loc>\n    <lastmod>2026-11-01T00:00:00Z</lastmod>\n  </url>\n` +
         '</urlset>\n',
     );
-    expect(LOCALES).toEqual([{ hreflang: 'en', prefix: '' }]);
+  });
+
+  it('takes its languages from the site\'s, the default first', () => {
+    expect(LOCALES).toEqual([
+      { code: 'en', hreflang: 'en', prefix: '' },
+      { code: 'hi', hreflang: 'hi', prefix: '/hi' },
+    ]);
   });
 
   it('splits into a sitemap index past the URL or byte limit, never splitting a page', () => {
-    const many = Array.from({ length: 5 }, (_, i) => ({ path: `/archive/person/p${i}`, lastModified: `2026-11-0${i + 1}T00:00:00.000Z` }));
+    const many = Array.from({ length: 5 }, (_, i) => englishOnly(`/archive/person/p${i}`, `2026-11-0${i + 1}T00:00:00.000Z`));
     const files = buildSitemaps(many, { limits: { maxUrls: 2, maxBytes: 1e6 } });
     expect(Object.keys(files)).toEqual(['sitemap.xml', 'sitemaps/1.xml', 'sitemaps/2.xml', 'sitemaps/3.xml']);
     expect(files['sitemap.xml']).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
@@ -133,18 +158,24 @@ describe('sitemap.xml', () => {
     expect(() => buildSitemaps(many, { limits: { maxUrls: 50_000, maxBytes: 150 } })).toThrow('alone exceeds');
   });
 
-  it('adds every language version and x-default once a second language is published', () => {
-    const locales = [
-      { hreflang: 'en', prefix: '' },
-      { hreflang: 'hi', prefix: '/hi' },
-    ];
-    const xml = buildSitemaps([{ path: '/', lastModified: null }, { path: '/archive/person/ashoka', lastModified: null }], { locales })['sitemap.xml'];
+  it('writes every language version of a page with its alternates and x-default, and none for a page in one language', () => {
+    const both = (path: string): SitemapEntry => ({ path, versions: [{ locale: en, lastModified: '2026-11-01T00:00:00.000Z' }, { locale: hi, lastModified: '2026-11-02T00:00:00.000Z' }] });
+    const xml = buildSitemaps([both('/'), both('/archive/person/ashoka'), englishOnly('/debates/a-question', null)])['sitemap.xml'];
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
-    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])).toEqual([`${SITE}/`, `${SITE}/hi`, `${SITE}/archive/person/ashoka`, `${SITE}/hi/archive/person/ashoka`]);
-    const ashoka = xml.slice(xml.indexOf(`<loc>${SITE}/hi/archive/person/ashoka</loc>`));
+    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])).toEqual([`${SITE}/`, `${SITE}/hi`, `${SITE}/archive/person/ashoka`, `${SITE}/hi/archive/person/ashoka`, `${SITE}/debates/a-question`]);
+    const ashoka = xml.slice(xml.indexOf(`<loc>${SITE}/hi/archive/person/ashoka</loc>`), xml.indexOf('</url>', xml.indexOf(`<loc>${SITE}/hi/archive/person/ashoka</loc>`)));
     expect(ashoka).toContain(`<xhtml:link rel="alternate" hreflang="en" href="${SITE}/archive/person/ashoka"/>`);
     expect(ashoka).toContain(`<xhtml:link rel="alternate" hreflang="hi" href="${SITE}/hi/archive/person/ashoka"/>`);
     expect(ashoka).toContain(`<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/archive/person/ashoka"/>`);
+    // Each version carries its own last change.
+    expect(ashoka).toContain('<lastmod>2026-11-02T00:00:00Z</lastmod>');
+    const debate = xml.slice(xml.indexOf(`<loc>${SITE}/debates/a-question</loc>`));
+    expect(debate).not.toContain('xhtml:link');
+    // A page split across sitemap files would lose its alternates: a chunk always holds every version of a page.
+    const parts = buildSitemaps([both('/a'), both('/b'), both('/c')], { limits: { maxUrls: 3, maxBytes: 1e6 } });
+    expect(Object.keys(parts)).toEqual(['sitemap.xml', 'sitemaps/1.xml', 'sitemaps/2.xml', 'sitemaps/3.xml']);
+    for (const [name, part] of Object.entries(parts)) if (name !== 'sitemap.xml') expect(part.match(/<url>/g)).toHaveLength(2);
+    expect(parts['sitemap.xml']).toContain(`<loc>${SITE}/sitemaps/1.xml</loc>\n    <lastmod>2026-11-02T00:00:00Z</lastmod>`);
   });
 
   it('holds every page the build prerenders from the real content, and nothing it does not', async () => {
@@ -159,13 +190,13 @@ describe('sitemap.xml', () => {
     const paths = new Set(pages.map((p) => p.path));
     expect(paths.size).toBe(pages.length);
 
-    // Every page each dynamic route prerenders: the routes' own generateStaticParams.
-    const entity = await import('../../app/archive/[type]/[slug]/page');
-    const article = await import('../../app/[category]/[slug]/page');
-    const category = await import('../../app/[category]/page');
-    const source = await import('../../app/sources/[slug]/page');
-    const learning = await import('../../app/learn/[slug]/page');
-    const debate = await import('../../app/debates/[slug]/page');
+    // Every page each dynamic route prerenders: the routes' own generateStaticParams (the [lang] layout multiplies them by every language).
+    const entity = await import('../../app/[lang]/archive/[type]/[slug]/page');
+    const article = await import('../../app/[lang]/[category]/[slug]/page');
+    const category = await import('../../app/[lang]/[category]/page');
+    const source = await import('../../app/[lang]/sources/[slug]/page');
+    const learning = await import('../../app/[lang]/learn/[slug]/page');
+    const debate = await import('../../app/[lang]/debates/[slug]/page');
     const built = [
       ...entity.generateStaticParams().map((p) => `/archive/${p.type}/${p.slug}`),
       ...article.generateStaticParams().map((p) => `/${p.category}/${p.slug}`),
@@ -185,13 +216,37 @@ describe('sitemap.xml', () => {
     expect([...paths].filter((p) => /^\/search|\/print$/.test(p))).toEqual([]);
     // Markdown renditions exist for exactly the content pages.
     expect(pages.filter((p) => p.markdown).length).toBe(g.entities.size + g.articles.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
-    expect(Buffer.byteLength(buildSitemaps(pages.map((p) => ({ path: p.path, lastModified: null })))['sitemap.xml'])).toBeLessThan(50 * 1024 * 1024);
+    const sitemap = buildSitemaps(pages.map((p) => ({ path: p.path, versions: p.locales.map((code) => ({ locale: LOCALES.find((l) => l.code === code)!, lastModified: null })) })))['sitemap.xml'];
+    expect(Buffer.byteLength(sitemap)).toBeLessThan(50 * 1024 * 1024);
+
+    // A page is listed in a language exactly when that language's page names itself as canonical (its hreflang set):
+    // the sitemap never lists a page that is a fallback copy of the English one. Checked against the pages' own metadata.
+    const routes: [RegExp, (m: RegExpMatchArray, lang: string) => Promise<Metadata>][] = [
+      [/^\/archive\/([a-z]+)\/([a-z0-9-]+)$/, (m, lang) => entity.generateMetadata({ params: Promise.resolve({ lang, type: m[1], slug: m[2] }) })],
+      [/^\/sources\/([a-z0-9-]+)$/, (m, lang) => source.generateMetadata({ params: Promise.resolve({ lang, slug: m[1] }) })],
+      [/^\/learn\/([a-z0-9-]+)$/, (m, lang) => learning.generateMetadata({ params: Promise.resolve({ lang, slug: m[1] }) })],
+      [/^\/debates\/([a-z0-9-]+)$/, (m, lang) => debate.generateMetadata({ params: Promise.resolve({ lang, slug: m[1] }) })],
+      [new RegExp(`^/(${CATEGORIES.join('|')})/([a-z0-9-]+)$`), (m, lang) => article.generateMetadata({ params: Promise.resolve({ lang, category: m[1], slug: m[2] }) })],
+    ];
+    const checked = { listed: 0, unlisted: 0 };
+    for (const page of pages.filter((p) => p.markdown)) {
+      const [re, metadata] = routes.find(([re]) => re.test(page.path))!;
+      for (const lang of LOCALE_CODES) {
+        const meta = await metadata(page.path.match(re)!, lang);
+        const self = meta.alternates?.canonical === localePath(lang as Locale, page.path);
+        expect(self, `${lang} ${page.path}`).toBe(page.locales.includes(lang));
+        checked[self ? 'listed' : 'unlisted'] += 1;
+      }
+    }
+    // Both kinds occur: the real content has Hindi translations and pages still in the English fallback.
+    expect(checked.listed).toBeGreaterThan(pages.filter((p) => p.markdown).length);
+    expect(checked.unlisted).toBeGreaterThan(0);
   });
 });
 
 describe('llms.txt', () => {
   const manifest: Manifest = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     contentCommitDate: '2026-12-01T00:00:00.000Z',
@@ -199,10 +254,11 @@ describe('llms.txt', () => {
     counts: { entities: 2, sources: 1, articles: 1, corrections: 0, datings: 2, debates: 1, learningPaths: 1 },
     sha256: { 'archive.json': 'a'.repeat(64), 'entities.csv': 'b'.repeat(64), 'datings.csv': 'c'.repeat(64), 'schema.json': 'd'.repeat(64) },
   };
+  const dataSizes = { 'archive.json': 8_000_000, 'entities.csv': 800_000, 'datings.csv': 820_000, 'schema.json': 49_000, 'manifest.json': 900 };
   const text = llmsTxt({
     graph: fixtureGraph(),
     manifest,
-    dataSizes: { 'archive.json': 8_000_000, 'entities.csv': 800_000, 'datings.csv': 820_000, 'schema.json': 49_000, 'manifest.json': 900 },
+    dataSizes,
     markdownBytes: 15_000_000,
   });
   const lines = text.split('\n');
@@ -230,6 +286,14 @@ describe('llms.txt', () => {
     expect(text).toContain('There is no llms-full.txt: the Markdown of every page together is 14.3 MB');
   });
 
+  it('names every other language, where its pages are and how much is translated', () => {
+    expect(text).toContain('### Languages');
+    expect(text).toContain(`- Hindi (हिन्दी) at ${SITE}/hi: every page's interface, and 0 records, 0 articles, 0 learning paths and 0 source notes translated so far. Search in it at ${SITE}/hi/search?q=.`);
+    const hindi = llmsTxt({ graph: i18nFixtureGraph(), manifest, dataSizes, markdownBytes: 1 });
+    expect(hindi).toContain(`- Hindi (हिन्दी) at ${SITE}/hi: every page's interface, and 1 record, 1 article, 1 learning path and 1 source note translated so far, for example ${SITE}/hi/archive/person/someone.`);
+    expect(hindi).toContain('archive.json also carries every translation, under `translations.<code>`');
+  });
+
   it('links content to its Markdown rendition and never names a draft debate', () => {
     expect(text).toContain(`- [Fixture article](${SITE}/history/fixture.md): History. A fixture article`);
     expect(text).toContain(`- [A fixture path](${SITE}/learn/a-path.md): Teen level`);
@@ -245,7 +309,9 @@ describe('Markdown content negotiation', () => {
   it('matches exactly the content pages, never their .md files or other pages', () => {
     const pages = ['/archive/person/ashoka', '/history/maurya-empire', '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka', '/debates/date-of-the-buddha'];
     for (const url of pages) expect(MARKDOWN_PAGE_PATTERNS.filter((p) => matches(p, url)), url).toHaveLength(1);
-    for (const url of ['/archive/person/ashoka.md', '/learn/how-we-date-ashoka/print', '/archive', '/data/archive.json', '/kaalchakra', '/search', '/notacategory/slug', '/_next/static/x']) {
+    // Never a page in another language, or the internal /en form (which redirects): the renditions are English.
+    const otherLanguages = LOCALE_CODES.flatMap((l) => pages.map((p) => `/${l}${p}`));
+    for (const url of ['/archive/person/ashoka.md', '/learn/how-we-date-ashoka/print', '/archive', '/data/archive.json', '/kaalchakra', '/search', '/notacategory/slug', '/_next/static/x', ...otherLanguages]) {
       expect(MARKDOWN_PAGE_PATTERNS.filter((p) => matches(p, url)), url).toEqual([]);
     }
     for (const url of pages) expect(MARKDOWN_PAGE_PATTERNS.filter((p) => matches(`${p}.md`, `${url}.md`)), url).toHaveLength(1);

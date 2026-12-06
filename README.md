@@ -18,6 +18,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 
 - Next.js 16 App Router, React 19, static generation for every page.
 - Content as YAML and Markdown in git, validated by Zod schemas at build time.
+- English at the unprefixed URLs and Hindi under `/hi`, both fully static, from one route tree (`src/app/[lang]/`), a typed message catalogue (`src/i18n/messages/`) and per-record translation files (`content/i18n/`); the design, how to add a language and how to translate are in [`docs/i18n.md`](docs/i18n.md).
 - Kaalchakra views (Wheel, River, Map, List) are hand-written SVG with no charting or mapping dependency.
 - The Map view draws an offline basemap derived from public-domain Natural Earth data (`src/data/basemap/`): no tiles, no API keys, no third-party requests.
 - The wheel's motion is a hand-rolled `requestAnimationFrame` loop (`src/components/kaalchakra/spin.ts`) with no animation library: every selection spins to the fixed indicator at the top, the rotating layer is turned with a CSS transform so frames cost no repaint, and reduced motion jumps instead.
@@ -35,20 +36,23 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 | `content/debates/<slug>.yaml` | One debate page; id `debate.<slug>`; built only when `published: true` (owner approval required) |
 | `content/learning/<slug>.yaml` | One learning path with its quiz; id `learn.<slug>` |
 | `_content/<category>/<slug>.md` | Articles, with inline citations `[@src.id, locator]` |
+| `content/i18n/<locale>/...` | Translations, one file per record and language: text only, never facts (`docs/i18n.md`) |
 
 ## Commands
 
 ```sh
 npm ci
 npm run dev                     # local site at http://localhost:3000 (predev writes the open data, Kaalchakra data and agent files)
-npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, route clipping, URL state, wheel motion, palette contrast)
+npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, route clipping, URL state, wheel motion, palette contrast, message catalogue, translations)
 npm run typecheck
 npm run lint
 npm run content:new -- <type> <slug>
 npm run content:new-source -- <slug>
 npm run content:check -- <file...> [--write-cache]
-npm run content:review-queue    # draft entities, articles, debates and learning paths awaiting human review, and every unpublished debate
-npm run content:validate        # schemas and cross-references; exit 1 on any problem
+npm run content:review-queue    # draft entities, articles, debates, learning paths and translations awaiting human review, and every unpublished debate
+npm run content:validate        # schemas, cross-references and translations; exit 1 on any problem (a stale translation is a warning)
+npm run i18n:status             # translation coverage per language, stale translations, what awaits review
+npm run i18n:scaffold -- <locale> <id...>  # write translation files with the English text to replace and its digest
 npm run content:report          # coverage: entities, grades, kinds, sources
 npm run content:verify-sources  # resolve every DOI, ISBN, OCLC, QID and Commons file, and each URL that is a source's only identifier; exit 1 on any mismatch
 npm run data:export             # generate JSON, CSV, JSON Schema and manifest
@@ -66,6 +70,7 @@ npm run dev:debates-preview     # local preview that renders unpublished debate 
 The e2e suite expects `npm run build:e2e` first and fails at once against a build without the fixture draft; Lighthouse expects `npm run build`.
 Set `E2E_PORT` or `LHCI_PORT` to avoid a port another server holds.
 After editing content during `npm run dev`, run `npm run content:build` to refresh the open data and the Kaalchakra data in `public/data/`.
+The unit tests fail if any language lacks a message, uses another placeholder than English or leaves a sentence untranslated (`src/i18n/messages.test.ts`).
 The Map view has visual snapshots (`e2e/map-visual.spec.ts`) drawn from a fixed fixture (`e2e/fixtures/kaalchakra-map.json`), so they change only when rendering changes.
 They are refreshed together with the Wheel and River snapshots; see [Quality gates](#quality-gates).
 
@@ -90,7 +95,7 @@ The loader rejects raw negative years in datings; write BCE years as `"N BCE"` s
 | Job | What fails it |
 |---|---|
 | verify | ESLint, `tsc --noEmit`, Vitest, `content:validate`, the offline source verification gate |
-| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable) and visual snapshots of the Wheel, River and Map (Chromium projects) |
+| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable), visual snapshots of the Wheel, River and Map (Chromium projects), and the languages (`e2e/i18n.spec.ts`): every route type in Hindi with the same axe and overflow checks, unchanged English URLs, the language switcher, translated and fallback content with its `lang` tags, `hreflang` and canonical URLs, search in each language and the Kaalchakra under `/hi` |
 | lighthouse | The production build, then Lighthouse CI on a throttled mid-tier Android profile, with the budgets below as hard gates |
 
 Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class phone, simulated slow 4G, 4x CPU):
@@ -100,24 +105,29 @@ Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class
 | Largest Contentful Paint | 2.0 s |
 | Total Blocking Time (lab stand-in for INP) | 200 ms |
 | Cumulative Layout Shift | 0.1 |
-| JavaScript, compressed | 250 KB on `/kaalchakra`, 160 KB on `/search`, 150 KB elsewhere |
+| JavaScript, compressed | 250 KB on `/kaalchakra`, 164 KB on `/search`, 150 KB elsewhere |
 | Total transfer | 1.2 MB |
 | Lighthouse performance / accessibility score | 0.9 / 0.95 |
 
 Three deliberate departures from the product brief, all measured:
 the brief's 100 KB JavaScript budget for article pages is below the roughly 128 KB that React 19 and the Next.js 16 App Router runtime ship on every page, so the gate is 150 KB;
-`/search` also carries Pagefind's runtime and the search interface, 153 KB in all, so it is held to 160 KB;
+`/search` also carries Pagefind's runtime and the search interface, 161.4 KB in all (158.4 KB before the language switcher and the per-language links, which add about 2 KB to every page), so it is held to 164 KB;
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 4.0 s LCP ratchet (measured 3.6 to 3.8 s) until search results are rendered on the server.
 Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate and the open data page.
+The Hindi site is held to the same budgets on its home page, Kaalchakra, a translated entity, a translated article and search.
 
-Kaalchakra as measured on 2026-12-06 (`npm run build` at 2,116 entities, with 12 extents and 4 routes, then `npx lhci autorun` on the two Kaalchakra URLs, median of three runs on the profile above, on a heavily loaded laptop):
+Kaalchakra as measured on 2026-12-06 (`npm run build` at 2,116 entities, with 12 extents and 4 routes, then `npx lhci autorun`, median of three runs on the profile above, on a heavily loaded laptop):
 
 | Page | JavaScript, compressed | Total transfer | LCP | TBT | CLS | Performance / accessibility |
 |---|---|---|---|---|---|---|
-| `/kaalchakra` (wheel) | 171.1 KB of 250 | 414.3 KB of 1,200 | 0.78 s | 20 ms | 0 | 1.00 / 1.00 |
-| `/kaalchakra?view=map` | 210.1 KB of 250 | 453.3 KB of 1,200 | 0.76 s | 17 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra` (wheel) | 175.7 KB of 250 | 471.4 KB of 1,200 | 0.92 s | 14 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra?view=map` | 215.3 KB of 250 | 510.9 KB of 1,200 | 0.91 s | 15 ms | 0 | 1.00 / 1.00 |
+| `/hi/kaalchakra` (wheel) | 175.7 KB of 250 | 641.1 KB of 1,200 | 0.91 s | 10 ms | 0 | 1.00 / 1.00 |
 
-The Map view adds one chunk, 39.0 KB compressed, holding the map code and its basemap.
+The Hindi page loads the same core and scripts as the English one and adds its names file (683 B); the rest of its larger transfer is the Devanagari font subsets it preloads.
+When each language had its own whole items file, `/hi/kaalchakra` transferred 1,332 KB, over the budget.
+
+The Map view adds one chunk, 39.6 KB compressed, holding the map code and its basemap.
 The List view renders its first 60 rows at once and the rest in tasks of 200, marked `aria-busy` until complete, so opening it no longer holds the main thread for the whole archive (in Chromium the longest task fell from about 105 ms to about 30 ms); every row then stays in the document for find in page, Tab order, screen readers and print.
 The page loads only the Kaalchakra core before its first paint (see [Kaalchakra data files](#kaalchakra-data-files)): 108.3 KB transferred at 2,116 entities, about 51 bytes per entry, so the 1.2 MB budget leaves room for several times the archive.
 Before the core was split from the text, the single items file transferred 799.8 KB (2,860.5 KB raw) at the same 2,116 entities, and the two pages transferred 1,104.0 KB and 1,143.0 KB (one run each).
@@ -141,6 +151,7 @@ Tests that run axe match labelled landmarks by their attributes, not by a named 
 
 Search is [Pagefind](https://pagefind.app), built inside `npm run build` itself, after content validation, the offline verification gate, the open data export and its round trip, and `next build`; none of these is a lifecycle script, so a package manager that ignores lifecycle scripts cannot skip them.
 `scripts/build-search.ts` reads the prerendered HTML that `next build` writes, indexes every entity, article, source and learning path page, and every published debate, under its real route, and writes `public/pagefind/`.
+It does so once per language: Pagefind keeps one index per `<html lang>` and the browser loads only the index of the page it is on, so `/search` returns English pages and `/hi/search` returns `/hi/...` pages, including those still shown in the English fallback; the build fails unless each language's index holds every page.
 A plain build writes each page to `.next/server/app/<route>.html`; with a deployment adapter, as on Vercel (`NEXT_ADAPTER_PATH`), Next 16.4 writes it to `.next/server/route-cache/APP_PAGE/<hash>/$/<route>.html` instead, and the script reads both layouts.
 The build fails if any expected page is missing or unindexed.
 On Vercel this is served because the Next.js builder collects `public/` only after the build command exits, and `vercel.json` pins that build command to `npm run build` so a dashboard override cannot drop the index; `vercel build` locally puts all of `public/pagefind/` in `.vercel/output/static/pagefind/`.
@@ -177,6 +188,12 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
 - Native-script names carry `lang` tags derived from their script (`src/lib/content/script.ts`); `content:validate` prints a warning with the count of entities missing `names.iast` or `names.native`.
 
 The content formats are specified in `docs/editorial/STYLE.md`, sections 12 to 14.
+
+## Languages
+
+English is served at the unprefixed URLs and Hindi under `/hi`; both are prerendered from the same routes, and a further language is one entry in `src/i18n/locales.ts`, one directory of messages and one directory of translations.
+A page in Hindi whose content has no translation yet shows the English original, says so, tags it `lang="en"`, and points its canonical URL at the English page.
+[`docs/i18n.md`](docs/i18n.md) has the design and its trade-offs, the steps to add a language, and the translation file formats.
 
 ## Time model
 
@@ -230,11 +247,12 @@ Every entity page draws its relations as a tree, merging both declarations of on
 
 ## Open data
 
-`npm run data:export` writes the download bundle to `public/data/`, and the `/data` page (`src/app/data/page.tsx`) lists it with sizes and checksums.
+`npm run data:export` writes the download bundle to `public/data/`, and the `/data` page (`src/app/[lang]/data/page.tsx`) lists it with sizes and checksums.
 `npm run build` regenerates it and then runs `npm run data:verify-export`, so no build ships a bundle that fails the round trip.
 `npm run dev` regenerates it first as well.
 
-- `archive.json` includes schema version 1, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths and published debates.
+- `archive.json` includes schema version 2, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
+  Version 2 added `translations`; every field of version 1 is unchanged.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
@@ -269,8 +287,23 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - A link with `id=` or `q=` waits for that entry's text or the search text before its first paint, so nothing moves when it arrives; a selection made later shows the drawn part of the panel at once and its text when it arrives.
 - Until the search text arrives, the filter matches names only.
 - Every file carries the content version of the build that wrote it (a hash of the index); text from another build is not shown beside the core, and the panel asks for a reload instead.
-- Only the entry and search files hold language-dependent text, so a translation adds its own copies of those and shares the core; a language whose names differ adds a small file of names by id, loaded with the core.
+- Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/data/<code>/` (below).
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
+
+Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
+Sizes for Hindi with 4 of 2,116 entries translated (compressed as above):
+
+| File | Holds | Loaded | Raw | Compressed |
+|---|---|---|---|---|
+| `<code>/kaalchakra-names.json` | for each translated entry, what the core carries in English: its name and, where they differ, its place name and its extent and route labels | with the core, before the first paint | 683 B | 683 B (served as it is, below the size `next start` compresses) |
+| `<code>/kaalchakra/<id>.json` (one per translated entry) | the entry's text in that language, in the format of the English file | when the panel opens a translated entry | 3.0 to 4.4 KB | 1.0 to 1.3 KB |
+| `<code>/kaalchakra-search.json` | the filter's text for every entry: translated text and the English name for a translated entry, English text for the rest | when the filter is focused or used | 771.6 KB | 290.2 KB |
+
+- The names file is laid over the core in the browser (`applyNames`), which also points every entry's link at that language's pages, so `/hi/kaalchakra` transfers what `/kaalchakra` does plus the names.
+- An entry the names file does not list has no translation: the panel reads its English entry file, and the text stays English, which is the language the interactive views are tagged with; translated names and text are tagged with their own language.
+- A stale translation that still fits the English record is written like a current one; a translation that is set aside (see `docs/i18n.md`) is left out, so the entry is shown in English.
+- The names file is the only per-language cost before the first paint, and grows with the number of translated entries: about 170 bytes raw for each at the current sample of 4, before compression, which starts to apply as the file grows.
+- A translation's files carry the version of the core they were built beside, and the English files do not depend on what is translated.
 
 ## For agents and crawlers
 
@@ -281,20 +314,30 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
 | URL | What |
 |---|---|
 | `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
-| `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack. `lastmod` is the last first-parent commit that changed the page's content files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`. `LOCALES` in `src/lib/agents/sitemap.ts` lists the languages; adding `{ hreflang: 'hi', prefix: '/hi' }` gives every URL its `xhtml:link` alternates and `x-default`. |
-| `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
-| `<page>.md` | A Markdown rendition of every entity, article, source, learning path and published debate, such as `/archive/person/ashoka.md`: YAML frontmatter, summary, datings with grades and lenses, claims with numbered citations, relations as links to other `.md` pages, the cited works with their verified identifiers, then review status, canonical URL, licence and how to cite. |
+| `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack, in every language it is published in (below). `lastmod` is the last first-parent commit that changed the page's content files, and for a language version also its translation files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`; the versions of one page always share a file. |
+| `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, the other languages and how much is translated into each, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
+| `<page>.md` | A Markdown rendition of every entity, article, source, learning path and published debate, such as `/archive/person/ashoka.md`: YAML frontmatter, summary, datings with grades and lenses, claims with numbered citations, relations as links to other `.md` pages, the cited works with their verified identifiers, then review status, canonical URL, licence and how to cite. English only. |
 
 - The same Markdown is served for the page URL when the request's `Accept` header names `text/markdown`: a `beforeFiles` rewrite in `next.config.ts` with a header condition (`src/lib/agents/negotiation.ts`), which Vercel runs as a static route.
   Browsers never send `text/markdown`, so they always get HTML.
+  The order matters: `beforeFiles` runs before the filesystem and before the language rewrites (`afterFiles`, which serve an unprefixed URL from `/en/...`), so `/archive/person/ashoka` asked for as Markdown becomes the `.md` file and is served as one, never rendered.
+  The patterns match unprefixed English paths only, so `/hi/...` pages always get HTML, and `/en/...` redirects (308) to the unprefixed URL before any rewrite.
   Cloudflare's Markdown for Agents converts only HTML, so it leaves these responses alone.
 - Each content page names its Markdown in `<link rel="alternate" type="text/markdown">` and in a `Link` response header; each Markdown response carries `Link: <page>; rel="canonical"`, `Content-Signal` and `Vary: Accept`.
   Next.js replaces any `Vary` added to the HTML pages with its own, and Cloudflare ignores `Vary`: a Cloudflare cache rule that caches HTML pages (by default Cloudflare does not) must bypass the cache when the `Accept` header contains `text/markdown`, or a browser could be served the Markdown stored under the page URL.
 - Pages carry schema.org JSON-LD (`src/lib/agents/jsonld.ts`): the home page a `WebSite` with a `SearchAction` to `/search?q=`, an entity page a `WebPage` whose `mainEntity` is a `Person`, `Event`, `LandmarksOrHistoricalBuildings`, `CreativeWork`, `AdministrativeArea` or `Organization`, articles an `Article` with its citations, sources a `Book`, `Chapter` or `ScholarlyArticle` with only verified ISBN, DOI and OCLC identifiers, learning paths a `Course` with its `Quiz`, and `/data` a `Dataset` with one `DataDownload` per file.
+- Languages: the structured data of a page is built from the graph the page renders, so it carries the page's text, and its URLs are the page's language's (`/hi/...`).
+  `inLanguage` is the language the record's text is in: `hi` on a translated Hindi page, `en` on a Hindi page that shows the English fallback.
+  Each language edition is its own `WebSite` (`https://www.thebharatrepo.com/#website`, `.../hi#website`) with its own `SearchAction`; the `Dataset` is one, and lists every language `archive.json` carries.
+- The sitemap lists a page in a language only where it is a page of its own there, as its `hreflang` alternates say (`docs/i18n.md`): interface pages and source pages in every language; an entity, article or learning path in English and each language with a usable translation of it; a debate in English only.
+  A Hindi URL that shows the English fallback is canonical to the English page, so it is never listed; a page in several languages lists each version with `xhtml:link` alternates for all of them and `x-default` (the English URL).
+  The languages come from `src/i18n/locales.ts` (`LOCALES` in `src/lib/agents/sitemap.ts` is derived from it); `src/lib/agents/crawl.test.ts` checks every content page's listed languages against its own `generateMetadata` canonical URL.
+- Markdown alternates are on English pages only: a rendition is English, so on a Hindi page a `type="text/markdown"` alternate would name another text as the same page in another format.
+  A Hindi page names its English version through `hreflang`, and that page names the Markdown; Hindi pages send no Markdown `Link` header either.
 - The generated files sit in public/ entries the script owns whole (`AGENT_FILE_ROOTS` in `src/lib/agents/pages.ts`, listed in `.gitignore`): `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/`, `archive/`, `sources/`, `learn/`, `debates/` and one directory per article category. Keep other files out of them.
 - The same Content Signals go out as a `Content-Signal` header on every Markdown response; both come from `CONTENT_SIGNALS` in `src/lib/agents/robots.ts`, so one edit changes both.
 
-Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 633 KB for 4,337 URLs, `llms.txt` 45 KB and `robots.txt` 1.5 KB, together 16.2 MB more in `public/` (20.9 MB to 37.1 MB).
+Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 2.6 MB (114 KB gzipped) for 6,455 URLs, 4,337 English and 2,118 Hindi (633 KB for the 4,337 English URLs alone; each page in two languages carries three `xhtml:link` alternates per version), `llms.txt` 46 KB and `robots.txt` 1.5 KB, together 18.1 MB more in `public/`.
 The step itself took 6 to 22 s on a heavily loaded laptop.
 The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
 

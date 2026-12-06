@@ -16,10 +16,12 @@ import {
   learningJsonLd,
   sourceNode,
   sourcePageJsonLd,
+  websiteId,
   websiteJsonLd,
   type JsonLd,
 } from './jsonld';
-import { fixtureGraph } from './__fixtures__/graph';
+import { localizeGraph } from '../content/translations';
+import { fixtureGraph, i18nFixtureGraph } from './__fixtures__/graph';
 
 const SITE = 'https://www.thebharatrepo.com';
 
@@ -49,14 +51,15 @@ function graphNode(data: JsonLd, type: string): JsonLd {
 }
 
 describe('JSON-LD', () => {
-  const g = fixtureGraph();
+  const g = localizeGraph(fixtureGraph(), 'en');
 
   it('describes the site with a search action', () => {
-    const data = websiteJsonLd('A description of the site.');
+    const data = websiteJsonLd('en');
     expectNoEmptyValues(data);
     expect(data['@context']).toBe('https://schema.org');
     const site = graphNode(data, 'WebSite');
-    expect(site).toMatchObject({ '@id': WEBSITE_ID, url: `${SITE}/`, name: 'The Bharat Repo', publisher: { '@id': ORGANIZATION_ID } });
+    expect(site).toMatchObject({ '@id': WEBSITE_ID, url: `${SITE}/`, name: 'The Bharat Repo', inLanguage: 'en', publisher: { '@id': ORGANIZATION_ID } });
+    expect(String(site.description)).toMatch(/^The history, knowledge and living traditions of Bharat/);
     expect(site.potentialAction).toEqual({
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/search?q={search_term_string}` },
@@ -134,9 +137,9 @@ describe('JSON-LD', () => {
     const unverified = sourceNode(g.sources.get('src.doe-2001-a-book')!);
     expect(unverified.isbn).toBeUndefined();
     expect(unverified.identifier).toBeUndefined();
-    const page = sourcePageJsonLd(g.sources.get('src.doe-2001-a-book')!);
+    const page = sourcePageJsonLd('en', g.sources.get('src.doe-2001-a-book')!);
     expectNoEmptyValues(page);
-    expect(page).toMatchObject({ '@context': 'https://schema.org', '@type': 'Book', '@id': `${SITE}/sources/doe-2001-a-book#work`, mainEntityOfPage: { '@id': `${SITE}/sources/doe-2001-a-book` } });
+    expect(page).toMatchObject({ '@context': 'https://schema.org', '@type': 'Book', '@id': `${SITE}/sources/doe-2001-a-book#work`, mainEntityOfPage: { '@id': `${SITE}/sources/doe-2001-a-book`, inLanguage: 'en' } });
   });
 
   it('describes a learning path as a Course with its quiz', () => {
@@ -162,7 +165,7 @@ describe('JSON-LD', () => {
 
   it('describes the open data as a Dataset with a download per file and its licence', () => {
     const manifest: Manifest = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       license: 'CC BY-SA 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       contentCommitDate: '2026-12-01T00:00:00.000Z',
@@ -170,9 +173,11 @@ describe('JSON-LD', () => {
       counts: { entities: 2, sources: 1, articles: 1, corrections: 0, datings: 2, debates: 1, learningPaths: 1 },
       sha256: { 'archive.json': 'a'.repeat(64), 'entities.csv': 'b'.repeat(64), 'datings.csv': 'c'.repeat(64), 'schema.json': 'd'.repeat(64) },
     };
-    const data = datasetJsonLd(manifest, { 'archive.json': 100 });
+    const data = datasetJsonLd(manifest, { sizes: { 'archive.json': 100 } });
     expectNoEmptyValues(data);
-    expect(data).toMatchObject({ '@type': 'Dataset', url: `${SITE}/data`, license: 'https://creativecommons.org/licenses/by-sa/4.0/', dateModified: '2026-12-01T00:00:00.000Z', isAccessibleForFree: true });
+    expect(data).toMatchObject({ '@type': 'Dataset', url: `${SITE}/data`, inLanguage: ['en'], license: 'https://creativecommons.org/licenses/by-sa/4.0/', dateModified: '2026-12-01T00:00:00.000Z', isAccessibleForFree: true });
+    // On the Hindi page: the same Dataset, at that page's URL, in every language archive.json carries.
+    expect(datasetJsonLd(manifest, { locale: 'hi', languages: ['en', 'hi'] })).toMatchObject({ '@id': `${SITE}/data#dataset`, url: `${SITE}/hi/data`, inLanguage: ['en', 'hi'] });
     expect(String(data.description).length).toBeGreaterThanOrEqual(50);
     const downloads = data.distribution as JsonLd[];
     expect(downloads.map((d) => [d.contentUrl, d.encodingFormat])).toEqual([
@@ -184,6 +189,37 @@ describe('JSON-LD', () => {
     ]);
     expect(downloads[0].contentSize).toBe('100 bytes');
     expect(datasetJsonLd({ ...manifest, contentCommitDate: null, contentCommitDateNote: 'unknown' }).dateModified).toBeUndefined();
+  });
+
+  it('describes a page in another language at its own URL, in the language its text is in', () => {
+    const content = i18nFixtureGraph();
+    const hi = localizeGraph(content, 'hi');
+    expect(websiteId('hi')).toBe(`${SITE}/hi#website`);
+    const site = graphNode(websiteJsonLd('hi'), 'WebSite');
+    expect(site).toMatchObject({ '@id': `${SITE}/hi#website`, url: `${SITE}/hi`, inLanguage: 'hi', potentialAction: { target: { urlTemplate: `${SITE}/hi/search?q={search_term_string}` } } });
+    expect(String(site.description)).toMatch(/[\u0900-\u097F]/);
+
+    // A translated record: Hindi text, the Hindi URL, inLanguage hi, its English name kept as an alternate name.
+    const person = entityJsonLd(hi, hi.entities.get('person.someone')!);
+    expectNoEmptyValues(person);
+    expect(graphNode(person, 'WebPage')).toMatchObject({ '@id': `${SITE}/hi/archive/person/someone`, inLanguage: 'hi', isPartOf: { '@id': `${SITE}/hi#website` } });
+    expect(graphNode(person, 'Person')).toMatchObject({ '@id': `${SITE}/hi/archive/person/someone#record`, name: 'कोई व्यक्ति' });
+    expect(graphNode(person, 'Person').alternateName).toContain('Someone');
+    expect(graphNode(person, 'WebPage').temporalCoverage).not.toBe('c. 268 to 233 BCE');
+
+    const article = articleJsonLd(hi, hi.articles[0]);
+    expect(article).toMatchObject({ url: `${SITE}/hi/history/fixture`, inLanguage: 'hi', about: [{ url: `${SITE}/hi/archive/person/someone`, name: 'कोई व्यक्ति' }] });
+    expect(article.articleSection).not.toBe('History');
+    const path = learningJsonLd(hi, hi.learningPaths[0]);
+    expect(path).toMatchObject({ url: `${SITE}/hi/learn/a-path`, inLanguage: 'hi' });
+    expect(path.educationalLevel).not.toBe('Teen');
+    expect(sourcePageJsonLd('hi', hi.sources.get('src.doe-2001-a-book')!)).toMatchObject({ mainEntityOfPage: { '@id': `${SITE}/hi/sources/doe-2001-a-book`, inLanguage: 'hi' } });
+
+    // A record shown in the English fallback on a Hindi page: still that page's URL, but its text is English.
+    const fallback = localizeGraph({ ...content, translations: new Map() }, 'hi');
+    const english = entityJsonLd(fallback, fallback.entities.get('person.someone')!);
+    expect(graphNode(english, 'WebPage')).toMatchObject({ '@id': `${SITE}/hi/archive/person/someone`, inLanguage: 'en', name: 'Someone' });
+    expect(articleJsonLd(fallback, fallback.articles[0]).inLanguage).toBe('en');
   });
 
   it('serialises safely inside a script element and drops empty values', () => {

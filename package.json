@@ -26,7 +26,9 @@
     "content:check": "tsx scripts/content-verify-sources.ts --check",
     "content:review-queue": "tsx scripts/content-review-queue.ts",
     "data:export": "tsx scripts/data.ts write",
-    "data:verify-export": "tsx scripts/data.ts verify"
+    "data:verify-export": "tsx scripts/data.ts verify",
+    "i18n:status": "tsx scripts/i18n.ts status",
+    "i18n:scaffold": "tsx scripts/i18n.ts scaffold"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

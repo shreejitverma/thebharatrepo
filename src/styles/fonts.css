@@ -6,7 +6,7 @@
  *
  * Noto Serif and Noto Sans are variable fonts: one file covers the weights the site uses, declared as a range.
  * Subsets with no character anywhere in the site (cyrillic-ext, greek-ext) are not shipped.
- * The latin files used above the fold are preloaded in src/app/layout.tsx.
+ * The files each language needs above the fold are preloaded by src/components/SiteShell.tsx (preloadFonts in src/i18n/locales.ts).
  * Licences and provenance: public/fonts/README.md. A changed file goes in a new directory (v2), because /fonts/* is cached as immutable.
  */
 

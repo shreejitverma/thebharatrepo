@@ -1,9 +1,9 @@
 import type { ContentRecords } from './load';
 import { ENTITY_TYPES, awaitingReview, type EntityType } from './labels';
 
-type ReviewGroup = EntityType | 'article' | 'debate' | 'learning-path';
+type ReviewGroup = EntityType | 'article' | 'debate' | 'learning-path' | 'translation';
 
-type QueueRecords = Pick<ContentRecords, 'entities' | 'articles'> & Partial<Pick<ContentRecords, 'debates' | 'learningPaths'>>;
+type QueueRecords = Pick<ContentRecords, 'entities' | 'articles'> & Partial<Pick<ContentRecords, 'debates' | 'learningPaths' | 'translations'>>;
 
 interface ReviewItem {
   id: string;
@@ -40,7 +40,14 @@ export function reviewQueue(records: QueueRecords): { type: ReviewGroup; items: 
   for (const lp of records.learningPaths ?? []) {
     if (awaitingReview(lp.review.status)) add('learning-path', { id: lp.id, title: lp.title, file: lp.file });
   }
-  return [...ENTITY_TYPES, 'article' as const, 'debate' as const, 'learning-path' as const].flatMap((type) => {
+  // A translation has its own review record: a reviewed English entry does not vouch for its Hindi text.
+  for (const t of records.translations ?? []) {
+    if (!awaitingReview(t.data.review.status)) continue;
+    const target = t.kind === 'articles' ? t.data.ref : t.data.id;
+    const title = t.kind === 'entities' ? t.data.name : t.kind === 'sources' ? t.data.note : t.data.title;
+    add('translation', { id: `${t.locale}:${target}`, title, file: t.file });
+  }
+  return [...ENTITY_TYPES, 'article' as const, 'debate' as const, 'learning-path' as const, 'translation' as const].flatMap((type) => {
     const items = groups.get(type);
     return items ? [{ type, items: items.sort((a, b) => a.id.localeCompare(b.id)) }] : [];
   });

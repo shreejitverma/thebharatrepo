@@ -1,0 +1,50 @@
+{
+  "metaTitle": "Debates",
+  "metaDescription": "Where credible positions disagree: each position at its strongest, with named proponents, graded evidence and what would change the picture.",
+  "eyebrow": "Debates",
+  "title": "Where the evidence is contested",
+  "lede": "Some questions are not settled. A debate page sets out every serious position at its strongest, names the scholars and traditions who hold it, grades the evidence each relies on, and says what new evidence would change the picture.",
+  "approvalNote": "Debate pages are published only after review and the owner's approval.",
+  "howGraded": "How evidence is graded",
+  "previewTitle": "Preview build.",
+  "previewText": "Unpublished debates are listed here for review only. They are not in the public site, the search index or the sitemap.",
+  "empty": "0 debates published yet. Drafts are under review and appear here once approved.",
+  "allDebates": "All debates",
+  "card": {
+    "positions": {
+      "one": "{count} position",
+      "other": "{count} positions"
+    },
+    "positionsPlaced": {
+      "one": "{count} position, {placement}",
+      "other": "{count} positions, {placement}"
+    },
+    "positionsDraft": {
+      "one": "{count} position, unpublished draft",
+      "other": "{count} positions, unpublished draft"
+    },
+    "positionsPlacedDraft": {
+      "one": "{count} position, {placement}, unpublished draft",
+      "other": "{count} positions, {placement}, unpublished draft"
+    }
+  },
+  "page": {
+    "breadcrumb": "Breadcrumb",
+    "draftTitle": "Unpublished draft.",
+    "draftText": "This debate page has not been approved for publication. It appears only in a local preview build for the owner's review, and is excluded from the public site, search and sitemap.",
+    "eyebrow": "Debate",
+    "glance": "Positions at a glance",
+    "glanceNote": "Each bar spans the dates that the position proposes, on one shared scale.",
+    "commonGround": "What every position accepts",
+    "positions": "The positions",
+    "positionsNote": "Each position is stated as its proponents would state it, with the evidence it relies on and the strongest objections it has to answer.",
+    "proponents": "Named proponents",
+    "evidence": "Evidence",
+    "objections": "Strongest objections",
+    "change": "What would change this",
+    "inArchive": "In the archive",
+    "article": "Article",
+    "approved": "Approved for publication by {by} on {date}.",
+    "notApproved": "Not yet approved for publication."
+  }
+}

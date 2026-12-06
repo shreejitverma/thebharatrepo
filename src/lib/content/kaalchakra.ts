@@ -73,6 +73,11 @@ export interface KcCoreItem {
   id: string;
   kind: Kind;
   name: string;
+  /**
+   * BCP 47 tag of the language of the name, the place name and the extent and route labels, when it is not English:
+   * set in the browser for the entries a translation names (applyNames in kaalchakra-files.ts).
+   */
+  lang?: string;
   /** Present only for entities with coordinates; these are the entities the Map view can show. */
   place?: KcPlace;
   extents?: KcExtent[];
@@ -103,7 +108,8 @@ export interface KcItem extends KcCoreItem, Omit<KcEntryText, 'datings'> {
   datings: KcDating[];
 }
 
-export function toKcItem(e: Entity): KcItem {
+/** `href` turns the entity's site path into the URL of the language the item is built for; the default is English. */
+export function toKcItem(e: Entity, href: (path: string) => string = (path) => path): KcItem {
   const datings: KcDating[] = e.datings.map((d) => ({
     method: d.method,
     grade: d.grade,
@@ -135,7 +141,7 @@ export function toKcItem(e: Entity): KcItem {
     // Grade D is reserved for traditional reckoning, so it decides the lens of an extent or route as it does for datings.
     extents: e.extents?.map((x) => ({ label: x.label, from: x.from, to: x.to, polygon: x.polygon, grade: x.grade, lens: x.grade === 'D' ? 'tradition' : 'scholarship', note: x.note })),
     routes: e.routes?.map((r) => ({ label: r.label, kind: r.kind, from: r.from, to: r.to, path: r.path, grade: r.grade, lens: r.grade === 'D' ? 'tradition' : 'scholarship', note: r.note })),
-    href: entityHref(e.id),
+    href: href(entityHref(e.id)),
     datings,
     anchor,
   };
@@ -147,9 +153,9 @@ export function nameLangs(e: Pick<Entity, 'names'>, anchorYear: number | null): 
   return { native: native ?? 'und', iast: romanisedLang(native) };
 }
 
-export function buildKaalchakraIndex(g: ContentGraph): KcItem[] {
+export function buildKaalchakraIndex(g: Pick<ContentGraph, 'entities'>, href?: (path: string) => string): KcItem[] {
   return [...g.entities.values()]
-    .map(toKcItem)
+    .map((e) => toKcItem(e, href))
     .sort((a, b) => (primaryAnchor(a, 'both') ?? 0) - (primaryAnchor(b, 'both') ?? 0));
 }
 

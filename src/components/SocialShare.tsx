@@ -1,11 +1,13 @@
 import CopyLinkButton from './CopyLinkButton';
 import { SITE_URL } from '@/lib/content/site-url';
+import type { PageI18n } from '@/i18n/server';
 
 type SocialShareProps = {
   title: string;
   category: string;
   slug: string;
   tags: string[];
+  i18n: PageI18n;
 };
 
 /** Query string from defined values, in the encoding each network's share endpoint expects. */
@@ -37,26 +39,27 @@ function Icon({ network }: { network: keyof typeof ICONS }) {
  * Plain share links, rendered on the server: no share library and no script beyond the copy button.
  * Each opens the network's own share page in a new tab.
  */
-export default function SocialShare({ title, category, slug, tags }: SocialShareProps) {
-  const shareUrl = `${SITE_URL}/${category}/${slug}`;
+export default function SocialShare({ title, category, slug, tags, i18n }: SocialShareProps) {
+  const t = i18n.t.components.share;
+  const shareUrl = `${SITE_URL}${i18n.href(`/${category}/${slug}`)}`;
   const hashtag = tags.length > 0 ? `#${tags[0].replace(/[^A-Za-z0-9]/g, '')}` : undefined;
   const links: { network: keyof typeof ICONS; label: string; href: string }[] = [
-    { network: 'facebook', label: 'Share on Facebook', href: `https://www.facebook.com/sharer/sharer.php${query({ u: shareUrl, hashtag })}` },
-    { network: 'x', label: 'Share on X', href: `https://x.com/intent/tweet${query({ url: shareUrl, text: title })}` },
-    { network: 'linkedin', label: 'Share on LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/${query({ url: shareUrl })}` },
-    { network: 'whatsapp', label: 'Share on WhatsApp', href: `https://wa.me/${query({ text: `${title} ${shareUrl}` })}` },
+    { network: 'facebook', label: t.facebook, href: `https://www.facebook.com/sharer/sharer.php${query({ u: shareUrl, hashtag })}` },
+    { network: 'x', label: t.x, href: `https://x.com/intent/tweet${query({ url: shareUrl, text: title })}` },
+    { network: 'linkedin', label: t.linkedin, href: `https://www.linkedin.com/sharing/share-offsite/${query({ url: shareUrl })}` },
+    { network: 'whatsapp', label: t.whatsapp, href: `https://wa.me/${query({ text: `${title} ${shareUrl}` })}` },
   ];
 
   return (
     <div className="social-share">
-      <h2 style={{ fontSize: '1.1rem', marginTop: 0 }}>Share this article</h2>
+      <h2 style={{ fontSize: '1.1rem', marginTop: 0 }}>{t.title}</h2>
       <div className="share-buttons">
         {links.map((l) => (
           <a key={l.network} className="share-buttons__link" href={l.href} aria-label={l.label} target="_blank" rel="noopener noreferrer">
             <Icon network={l.network} />
           </a>
         ))}
-        <CopyLinkButton url={shareUrl} />
+        <CopyLinkButton url={shareUrl} t={{ copy: t.copy, copied: t.copied }} />
       </div>
     </div>
   );

@@ -7,6 +7,8 @@
  * 2. Plans every write: new sources and entities are added; a source id that already exists is skipped
  *    only when it is the same work (same identifiers and title); any other collision is a conflict.
  *    Entity collisions are always conflicts. Articles replace the published article at the same path.
+ *    Translations (i18n/<locale>/...) are added like entities: an existing translation is updated in place in
+ *    content/i18n, never overwritten by a batch.
  * 3. Aborts on any conflict, otherwise writes everything. Corrections are appended without duplicates.
  * The staging verification cache is never copied: run content:verify-sources after merging.
  */
@@ -64,6 +66,13 @@ async function main() {
   for (const file of walk(path.join(batch, 'entities'))) {
     const target = path.join(CONTENT, 'entities', path.relative(path.join(batch, 'entities'), file));
     if (fs.existsSync(target)) conflicts.push(`entity ${path.relative(CONTENT, target)} already exists`);
+    else writes.push({ from: file, to: target });
+  }
+  const walkAll = (dir: string): string[] =>
+    !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkAll(path.join(dir, e.name)) : e.name.startsWith('.') ? [] : [path.join(dir, e.name)]));
+  for (const file of walkAll(path.join(batch, 'i18n'))) {
+    const target = path.join(CONTENT, 'i18n', path.relative(path.join(batch, 'i18n'), file));
+    if (fs.existsSync(target)) conflicts.push(`translation ${path.relative(CONTENT, target)} already exists; update it in place`);
     else writes.push({ from: file, to: target });
   }
   if (fs.existsSync(batchArticles)) {

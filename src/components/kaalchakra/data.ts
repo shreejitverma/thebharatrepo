@@ -1,11 +1,15 @@
 import { useSyncExternalStore } from 'react';
 import type { KcCoreItem, KcEntryText } from '@/lib/content/kaalchakra';
-import { decodeCore, isCoreFile, type KcEntryFile, type KcSearchFile } from '@/lib/content/kaalchakra-files';
-import { KC_ITEMS_URL, KC_SEARCH_URL, kcEntryTextUrl } from '@/lib/content/public-data';
+import { applyNames, decodeCore, isCoreFile, isNamesFile, type KcEntryFile, type KcNamesFile, type KcSearchFile } from '@/lib/content/kaalchakra-files';
+import { KC_ITEMS_URL, kcEntryTextUrl, kcNamesUrl, kcSearchUrl } from '@/lib/content/public-data';
+import { DEFAULT_LOCALE, localePath, type Locale } from '@/i18n/locales';
 
-export type ItemsResult = { ok: true; items: KcCoreItem[]; version: string } | { ok: false; error: string };
-export type EntryTextResult = { ok: true; text: KcEntryText; version: string } | { ok: false; error: string };
-export type SearchTextResult = { ok: true; text: Readonly<Record<string, string>>; version: string } | { ok: false; error: string };
+type Failure = { ok: false; error: string };
+export type ItemsResult = { ok: true; items: KcCoreItem[]; version: string } | Failure;
+/** `lang`: BCP 47 tag of the language the text is in when it is a translation; absent for the English text, which an untranslated entry shows in every language. */
+export type EntryTextResult = { ok: true; text: KcEntryText; version: string; lang?: string } | Failure;
+export type SearchTextResult = { ok: true; text: Readonly<Record<string, string>>; version: string } | Failure;
+type NamesResult = { ok: true; file: KcNamesFile } | Failure;
 
 /**
  * A request whose outcome is recorded on its promise once settled, so a component can read a loaded file
@@ -25,15 +29,19 @@ function notify() {
   for (const l of listeners) l();
 }
 
-function request<T>(url: string, parse: (file: unknown) => T): Tracked<T | { ok: false; error: string }> {
+function assertBrowser(): void {
   if (typeof window === 'undefined') throw new Error('Kaalchakra data loads in the browser only; the page must render its server fallback during prerendering');
-  const p: Tracked<T | { ok: false; error: string }> = fetch(url)
-    .then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json() as Promise<unknown>;
-    })
-    .then(parse)
-    .catch((e: unknown) => ({ ok: false as const, error: e instanceof Error ? e.message : String(e) }));
+}
+
+function fetchJson(url: string): Promise<unknown> {
+  return fetch(url).then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json() as Promise<unknown>;
+  });
+}
+
+function track<T>(work: Promise<T>): Tracked<T | Failure> {
+  const p: Tracked<T | Failure> = work.catch((e: unknown) => ({ ok: false as const, error: e instanceof Error ? e.message : String(e) }));
   void p.then((v) => {
     p.settled = v;
     notify();
@@ -41,38 +49,104 @@ function request<T>(url: string, parse: (file: unknown) => T): Tracked<T | { ok:
   return p;
 }
 
-let items: Tracked<ItemsResult> | null = null;
+let core: Tracked<ItemsResult> | null = null;
+
+/** The core, which every language shares: one request per page load. */
+function loadCore(): Tracked<ItemsResult> {
+  core ??= track(
+    fetchJson(KC_ITEMS_URL).then((file): ItemsResult => {
+      if (!isCoreFile(file)) throw new Error('unexpected file format');
+      return { ok: true, items: decodeCore(file), version: file.version };
+    }),
+  );
+  return core;
+}
+
+const names = new Map<Locale, Tracked<NamesResult>>();
+
+/** The names a translation gives its translated entries; null for English, whose names are in the core. */
+function loadNames(locale: Locale): Tracked<NamesResult> | null {
+  const url = kcNamesUrl(locale);
+  if (!url) return null;
+  let p = names.get(locale);
+  if (!p) {
+    p = track(
+      fetchJson(url).then((file): NamesResult => {
+        if (!isNamesFile(file)) throw new Error('unexpected file format');
+        return { ok: true, file };
+      }),
+    );
+    names.set(locale, p);
+  }
+  return p;
+}
+
+const items = new Map<Locale, Tracked<ItemsResult>>();
 
 /**
- * The core: one shared request per page load, so React `use` sees the same promise on every render and on client-side
- * navigation back to the Kaalchakra. On failure the error state offers a reload.
+ * Every entry as the views draw it in one language: the shared core and, for a translation, its names laid over it and
+ * its links pointed at that language's pages. One shared request per language and page load, so React `use` sees the
+ * same promise on every render and on client-side navigation back to the Kaalchakra. On failure the error state offers
+ * a reload. A names file that fails to load is a failure too: the views are never drawn half in one language by accident.
  */
-export function loadItems(): Promise<ItemsResult> {
-  items ??= request(KC_ITEMS_URL, (file): ItemsResult => {
-    if (!isCoreFile(file)) throw new Error('unexpected file format');
-    return { ok: true, items: decodeCore(file), version: file.version };
-  });
-  return items;
+export function loadItems(locale: Locale): Promise<ItemsResult> {
+  assertBrowser();
+  let p = items.get(locale);
+  if (p) return p;
+  const shared = loadCore();
+  const translation = loadNames(locale);
+  p = translation
+    ? track(
+        Promise.all([shared, translation]).then(([c, n]): ItemsResult => {
+          if (!c.ok) return c;
+          if (!n.ok) return { ok: false, error: `names: ${n.error}` };
+          // Written by another build (the site was deployed between the two requests), so the lists may not line up.
+          if (n.file.version !== c.version) return { ok: false, error: 'the archive was updated while this page loaded' };
+          return { ok: true, items: applyNames(c.items, n.file, (path) => localePath(locale, path)), version: c.version };
+        }),
+      )
+    : shared;
+  items.set(locale, p);
+  return p;
 }
 
 const entries = new Map<string, Tracked<EntryTextResult>>();
+const entryKey = (id: string, locale: Locale) => `${locale}/${id}`;
 
-function parseEntry(file: unknown): EntryTextResult {
+function parseEntry(file: unknown, lang?: string): EntryTextResult {
   const { version, ...text } = file as KcEntryFile;
   if (typeof version !== 'string' || typeof text.summary !== 'string' || !Array.isArray(text.datings)) throw new Error('unexpected file format');
-  return { ok: true, text, version };
+  return lang ? { ok: true, text, version, lang } : { ok: true, text, version };
 }
 
 /**
- * One entry's text, requested once per entry and page load. Safe to call during render: it only starts a request.
+ * A translation has an entry file only for the entries it names, so the request waits for the names file (a small file
+ * that arrives with the core) and then reads the translated text or, for an untranslated entry, the English text.
+ */
+function requestEntry(id: string, locale: Locale): Tracked<EntryTextResult> {
+  const translation = loadNames(locale);
+  if (!translation) return track(fetchJson(kcEntryTextUrl(id)).then((file) => parseEntry(file)));
+  return track(
+    translation.then((n) => {
+      if (!n.ok) throw new Error(`names: ${n.error}`);
+      const translated = Object.hasOwn(n.file.names, id);
+      return fetchJson(kcEntryTextUrl(id, translated ? locale : DEFAULT_LOCALE)).then((file) => parseEntry(file, translated ? n.file.lang : undefined));
+    }),
+  );
+}
+
+/**
+ * One entry's text, requested once per entry, language and page load. Safe to call during render: it only starts a request.
  * `retry` replaces a failed request with a new one; it leaves a pending or successful one alone.
  */
-export function loadEntryText(id: string, { retry = false } = {}): Promise<EntryTextResult> {
-  let p = entries.get(id);
+export function loadEntryText(id: string, locale: Locale, { retry = false } = {}): Promise<EntryTextResult> {
+  assertBrowser();
+  const key = entryKey(id, locale);
+  let p = entries.get(key);
   if (!p || (retry && p.settled?.ok === false)) {
     const replacing = p !== undefined;
-    p = request(kcEntryTextUrl(id), parseEntry);
-    entries.set(id, p);
+    p = requestEntry(id, locale);
+    entries.set(key, p);
     // Only a retry changes what the hooks read (a failure becomes pending again); a first request may start during render.
     if (replacing) notify();
   }
@@ -80,35 +154,40 @@ export function loadEntryText(id: string, { retry = false } = {}): Promise<Entry
 }
 
 /** The entry's text, or its failure, once its request has settled; undefined until then. Does not start a request. */
-export function useEntryTextResult(id: string | undefined): EntryTextResult | undefined {
+export function useEntryTextResult(id: string | undefined, locale: Locale): EntryTextResult | undefined {
   return useSyncExternalStore(
     subscribe,
-    () => (id ? entries.get(id)?.settled : undefined),
+    () => (id ? entries.get(entryKey(id, locale))?.settled : undefined),
     () => undefined,
   );
 }
 
-let search: Tracked<SearchTextResult> | null = null;
+const search = new Map<Locale, Tracked<SearchTextResult>>();
 
-/** The filter's text for every entry, requested once per page load; `retry` as for loadEntryText. */
-export function loadSearchText({ retry = false } = {}): Promise<SearchTextResult> {
-  if (!search || (retry && search.settled?.ok === false)) {
-    const replacing = search !== null;
-    search = request(KC_SEARCH_URL, (file): SearchTextResult => {
-      const f = file as KcSearchFile;
-      if (typeof f?.version !== 'string' || typeof f.text !== 'object' || f.text === null) throw new Error('unexpected file format');
-      return { ok: true, text: f.text, version: f.version };
-    });
+/** The filter's text for every entry in one language, requested once per page load; `retry` as for loadEntryText. */
+export function loadSearchText(locale: Locale, { retry = false } = {}): Promise<SearchTextResult> {
+  assertBrowser();
+  let p = search.get(locale);
+  if (!p || (retry && p.settled?.ok === false)) {
+    const replacing = p !== undefined;
+    p = track(
+      fetchJson(kcSearchUrl(locale)).then((file): SearchTextResult => {
+        const f = file as KcSearchFile;
+        if (typeof f?.version !== 'string' || typeof f.text !== 'object' || f.text === null) throw new Error('unexpected file format');
+        return { ok: true, text: f.text, version: f.version };
+      }),
+    );
+    search.set(locale, p);
     if (replacing) notify();
   }
-  return search;
+  return p;
 }
 
 /** The search text, or its failure, once its request has settled; undefined until then. Does not start a request. */
-export function useSearchTextResult(): SearchTextResult | undefined {
+export function useSearchTextResult(locale: Locale): SearchTextResult | undefined {
   return useSyncExternalStore(
     subscribe,
-    () => search?.settled,
+    () => search.get(locale)?.settled,
     () => undefined,
   );
 }

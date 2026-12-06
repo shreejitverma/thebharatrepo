@@ -1,0 +1,120 @@
+{
+  "grade": {
+    "A": "Directly attested",
+    "B": "Strong scholarly consensus",
+    "C": "Reasoned estimate, debated",
+    "D": "Traditional reckoning",
+    "E": "Speculative or fringe"
+  },
+  "gradeTitle": "Grade {grade}: {label}",
+  "method": {
+    "archaeological-radiocarbon": "Radiocarbon dating",
+    "archaeological-stratigraphic": "Stratigraphy",
+    "luminescence": "Luminescence dating",
+    "epigraphic": "Inscription",
+    "numismatic": "Coins",
+    "foreign-synchronism": "Foreign synchronism",
+    "textual-internal": "Internal textual evidence",
+    "linguistic": "Linguistic dating",
+    "astronomical-reference": "Astronomical reference",
+    "art-historical": "Art-historical style",
+    "genetic": "Genetic evidence",
+    "geological": "Geological dating",
+    "documentary": "Contemporary documents",
+    "scholarly-consensus": "Scholarly consensus",
+    "traditional-puranic": "Puranic reckoning",
+    "traditional-siddhantic": "Siddhantic reckoning",
+    "traditional-sampradaya": "Sampradaya tradition"
+  },
+  "kind": {
+    "cosmology": "Cosmology",
+    "prehistory": "Prehistory",
+    "civilisation": "Civilisations",
+    "polity": "Dynasties and states",
+    "text": "Texts",
+    "person": "People",
+    "science": "Science and mathematics",
+    "art": "Arts and architecture",
+    "dharma": "Dharma traditions",
+    "site": "Sites",
+    "event": "Events"
+  },
+  "category": {
+    "history": "History",
+    "philosophy": "Philosophy",
+    "science": "Science",
+    "literature": "Literature",
+    "art-and-culture": "Art and Culture",
+    "music": "Music",
+    "language": "Language"
+  },
+  "relation": {
+    "part-of": "part of",
+    "authored": "authored",
+    "authored-by": "authored by",
+    "ruled": "ruled",
+    "ruled-by": "ruled by",
+    "patronised": "patronised",
+    "patronised-by": "patronised by",
+    "succeeded": "succeeded",
+    "preceded": "preceded",
+    "commented-on": "commented on",
+    "located-at": "located at",
+    "excavated-at": "excavated at",
+    "issued-by": "issued by",
+    "founded": "founded",
+    "founded-by": "founded by",
+    "taught": "taught",
+    "student-of": "student of",
+    "influenced": "influenced",
+    "contemporary-of": "contemporary of",
+    "related-to": "related to"
+  },
+  "relationInbound": {
+    "part-of": "includes",
+    "authored": "authored by",
+    "authored-by": "authored",
+    "ruled": "ruled by",
+    "ruled-by": "ruled",
+    "patronised": "patronised by",
+    "patronised-by": "patronised",
+    "succeeded": "preceded",
+    "preceded": "succeeded",
+    "commented-on": "commented on by",
+    "located-at": "location of",
+    "excavated-at": "find place of",
+    "issued-by": "issued",
+    "founded": "founded by",
+    "founded-by": "founded",
+    "taught": "student of",
+    "student-of": "taught",
+    "influenced": "influenced by",
+    "contemporary-of": "contemporary of",
+    "related-to": "related to"
+  },
+  "routeKind": {
+    "trade": "trade route",
+    "pilgrimage": "pilgrimage route"
+  },
+  "readingLevel": {
+    "adult": "Full",
+    "teen": "Teen",
+    "kids": "Kids"
+  },
+  "readingLevelAudience": {
+    "adult": "Adults and researchers",
+    "teen": "Ages 13 to 17",
+    "kids": "Ages 8 to 12"
+  },
+  "lens": {
+    "both": "Both lenses",
+    "scholarship": "Scholarship",
+    "tradition": "Tradition"
+  },
+  "review": {
+    "published": "published after review by {reviewer} on {date}",
+    "reviewed": "reviewed by {reviewer} on {date}",
+    "machine-checked": "citations machine-checked, awaiting editor review",
+    "draft": "draft, identifiers machine-verified, awaiting editor review"
+  }
+}

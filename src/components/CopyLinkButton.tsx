@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-export default function CopyLinkButton({ url }: { url: string }) {
+export default function CopyLinkButton({ url, t }: { url: string; t: { copy: string; copied: string } }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -14,7 +14,7 @@ export default function CopyLinkButton({ url }: { url: string }) {
         )
       }
     >
-      {copied ? 'Link copied' : 'Copy link'}
+      {copied ? t.copied : t.copy}
     </button>
   );
 }

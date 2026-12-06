@@ -5,6 +5,7 @@ import { withTraditionMark } from '@/lib/content/lens';
 import { isTraditional, type DatingMethod } from '@/lib/content/labels';
 import { formatRange, type YearRange } from '@/lib/time';
 import { SEGMENTS, SEGMENT_STARTS, yearToUnit } from '@/lib/time/scale';
+import type { PageI18n } from '@/i18n/server';
 
 const W = 1000;
 
@@ -32,11 +33,13 @@ function ticksPath(items: KcItem[]): string {
  * lens-tagged span) on the full axis, with its neighbours in time.
  * Server component, no client JavaScript.
  */
-const GROUPS = [
-  { key: 'before', label: 'Before' },
-  { key: 'during', label: 'During' },
-  { key: 'after', label: 'After' },
-] as const;
+const GROUPS = ['before', 'during', 'after'] as const;
+
+/** The message for an empty group, by lens. */
+const NONE = {
+  scholarship: { before: 'noneBefore', during: 'noneDuring', after: 'noneAfter' },
+  tradition: { before: 'noneBeforeTradition', during: 'noneDuringTradition', after: 'noneAfterTradition' },
+} as const;
 
 /**
  * `dating` is the page's primary dating (lens.ts primaryDating), or a lens-tagged span for a debate or learning path.
@@ -48,12 +51,19 @@ export default function KaalchakraStrip({
   dating,
   selfId,
   focusHref,
+  i18n,
+  lang,
 }: {
   items: KcItem[];
   dating: { range: YearRange; method: DatingMethod } | { range: YearRange; lens: 'scholarship' | 'tradition' };
   selfId: string | null;
+  /** Locale-free Kaalchakra URL that opens at this place. */
   focusHref: string;
+  i18n: PageI18n;
+  /** Language of a neighbour's name, by entity id, when the page is not in English. */
+  lang?: (id: string) => string | undefined;
 }) {
+  const t = i18n.t.components.strip;
   const { range } = dating;
   const traditional = 'method' in dating ? isTraditional(dating.method) : dating.lens === 'tradition';
   const lens = traditional ? 'tradition' : 'scholarship';
@@ -63,12 +73,12 @@ export default function KaalchakraStrip({
   const markX = clamp(u0 * W, 0, W - markW);
   const nb = neighbours(items, range, selfId, lens, 3);
   return (
-    <section className="kc-strip" aria-label="Place in the Kaalchakra">
+    <section className="kc-strip" aria-label={t.label}>
       <div className="kc-strip__head">
-        <strong>Place in the Kaalchakra</strong>
-        <span className="muted">{withTraditionMark(formatRange(range), traditional)}</span>
-        <Link href={focusHref} prefetch={false}>
-          Open in the Kaalchakra
+        <strong>{t.label}</strong>
+        <span className="muted">{withTraditionMark(formatRange(range, i18n.tf), traditional, i18n.tf)}</span>
+        <Link href={i18n.href(focusHref)} prefetch={false}>
+          {t.open}
         </Link>
       </div>
       <svg viewBox={`0 0 ${W} 46`} preserveAspectRatio="none" aria-hidden="true">
@@ -81,23 +91,23 @@ export default function KaalchakraStrip({
       </svg>
       <div className="kc-strip__nb">
         {GROUPS.map((g) => (
-          <div key={g.key} data-neighbours={g.key}>
-            <span className="muted">{g.label}</span>
-            {nb[g.key].length ? (
+          <div key={g} data-neighbours={g}>
+            <span className="muted">{t[g]}</span>
+            {nb[g].length ? (
               <ul>
-                {nb[g.key].map((b) => (
+                {nb[g].map((b) => (
                   <li key={b.id}>
-                    <Link href={b.href}>{b.name}</Link>
+                    <Link href={b.href} lang={lang?.(b.id)}>{b.name}</Link>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="kc-strip__none">No entries {g.key === 'during' ? 'overlap this range' : `${g.key} this`}{lens === 'tradition' ? ' in traditional reckoning' : ''}.</p>
+              <p className="kc-strip__none">{t[NONE[lens][g]]}</p>
             )}
           </div>
         ))}
       </div>
-      {lens === 'tradition' ? <p className="kc-strip__lens">Placed by traditional reckoning; the neighbours shown are other traditional datings.</p> : null}
+      {lens === 'tradition' ? <p className="kc-strip__lens">{t.traditionNote}</p> : null}
     </section>
   );
 }

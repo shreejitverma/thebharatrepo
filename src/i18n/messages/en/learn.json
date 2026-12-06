@@ -1,0 +1,91 @@
+{
+  "index": {
+    "metaTitle": "Learn",
+    "metaDescription": "Learning paths across the Kaalchakra for young readers, students, teachers and parents: story first, then the evidence, with quizzes and printable packs.",
+    "eyebrow": "Learn",
+    "title": "Learning paths",
+    "lede": "Short journeys through the archive. Each step tells the story first, then shows how we know: the inscription, the coin, the text or the dig. Every path ends with a quiz that rewards reasoning about evidence, and every one can be printed as a pack for class or home.",
+    "privacy": "No accounts and no tracking: your progress is saved only in this browser.",
+    "empty": "0 learning paths yet.",
+    "allPaths": "All learning paths",
+    "cardAudience": "{audience}.",
+    "sentenceBreak": ". "
+  },
+  "path": {
+    "breadcrumb": "Breadcrumb",
+    "eyebrow": "Learning path",
+    "level": "{level} level",
+    "quizLength": {
+      "one": "{count}-question quiz",
+      "other": "{count}-question quiz"
+    },
+    "printable": "Printable pack",
+    "goToQuiz": "Go to the quiz",
+    "goals": "By the end you will be able to",
+    "steps": "The steps",
+    "stepsNote": "Summaries on this path are written for {audience}. Tick each step when you have finished it.",
+    "quiz": "Quiz",
+    "quizNote": "Every answer is explained, and every correct answer is backed by a cited source. Your answers stay on this device.",
+    "articleLabel": "Article:",
+    "readArticle": "Read the article",
+    "howDoWeKnow": "How do we know?",
+    "sourceLabel": "Source:",
+    "openEntry": "Open the full entry"
+  },
+  "print": {
+    "metaTitle": "{title} (printable pack)",
+    "back": "Back to the path",
+    "answerKeyNote": "The answer key prints on its own page.",
+    "eyebrow": "The Bharat Repo, learning pack",
+    "goals": "Learning goals",
+    "quizInstructions": "Choose one answer for each question. Then check your answers with the key on the last page.",
+    "answerKey": "Answer key",
+    "sources": "Sources",
+    "footer": "{audience}. From {url}. Content licensed CC BY-SA 4.0."
+  },
+  "progress": {
+    "stepCount": {
+      "one": "{count} steps",
+      "other": "{count} steps"
+    },
+    "allDone": {
+      "one": "All {count} steps done.",
+      "other": "All {count} steps done."
+    },
+    "someDone": {
+      "one": "{done} of {count} steps done.",
+      "other": "{done} of {count} steps done."
+    },
+    "summaryDone": {
+      "one": "{done} of {count} steps done",
+      "other": "{done} of {count} steps done"
+    },
+    "reset": "Reset progress",
+    "label": "Steps done",
+    "savedHere": "Progress is saved only in this browser.",
+    "done": "Done",
+    "doneFor": ": {title}",
+    "print": "Print this pack"
+  },
+  "quiz": {
+    "yourAnswerCorrect": "Your answer: correct",
+    "correctAnswer": "Correct answer",
+    "yourAnswerWrong": "Your answer: not correct",
+    "chooseFirst": "Choose an answer first.",
+    "correct": "Correct.",
+    "notQuite": "Not quite.",
+    "aboutYourAnswer": "About your answer:",
+    "howWeKnow": "How we know:",
+    "check": "Check answer",
+    "intro": {
+      "one": "{count} questions. Choose an answer, then check it.",
+      "other": "{count} questions. Choose an answer, then check it."
+    },
+    "result": "You answered {right} of {total} correctly.",
+    "partial": {
+      "one": "{right} of {count} checked answers correct so far; {remaining} to go.",
+      "other": "{right} of {count} checked answers correct so far; {remaining} to go."
+    },
+    "restart": "Start the quiz again"
+  }
+}

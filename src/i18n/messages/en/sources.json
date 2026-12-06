@@ -1,0 +1,107 @@
+{
+  "index": {
+    "title": "Bibliography",
+    "description": "Every work in The Bharat Repo bibliography, each identifier machine-verified.",
+    "eyebrow": "Bibliography",
+    "heading": "Sources",
+    "count": {
+      "one": "{count} work in the bibliography.",
+      "other": "{count} works in the bibliography."
+    },
+    "verified": "Every identifier below (DOI, ISBN, OCLC number or URL) has been machine-verified against its registry or page, and its title matched.",
+    "records": "Each source record lists every article, archive record, correction, learning-path quiz and published debate that cites it.",
+    "recordLink": {
+      "one": "source record, cited by {count} item",
+      "other": "source record, cited by {count} items"
+    },
+    "recordLabel": {
+      "one": "Source record, cited by {count} item: {title}",
+      "other": "Source record, cited by {count} items: {title}"
+    }
+  },
+  "record": {
+    "description": "{citation}. Every entity, article, correction, quiz and debate in The Bharat Repo that cites this source.",
+    "breadcrumb": "Breadcrumb",
+    "bibliography": "Bibliography",
+    "authors": "Authors",
+    "editors": "Editors",
+    "year": "Year",
+    "publisher": "Publisher",
+    "journal": "Journal",
+    "volume": "Volume",
+    "pages": "Pages",
+    "corpus": "Corpus",
+    "identifiers": {
+      "one": "Identifier",
+      "other": "Identifiers"
+    },
+    "unlinkedOne": "not linked: the {kind} is the verified identifier",
+    "unlinkedMany": "not linked: the {kinds} and {last} are the verified identifiers",
+    "unlinkedNone": "not linked: not verified",
+    "listSeparator": ", ",
+    "note": "Note",
+    "citedIn": "Cited in the archive",
+    "none": "0 records cite this source.",
+    "summary": "Cited by {list} and {last}.",
+    "counts": {
+      "articles": {
+        "one": "{count} article",
+        "other": "{count} articles"
+      },
+      "entities": {
+        "one": "{count} archive record",
+        "other": "{count} archive records"
+      },
+      "corrections": {
+        "one": "{count} correction",
+        "other": "{count} corrections"
+      },
+      "quizzes": {
+        "one": "{count} learning-path quiz",
+        "other": "{count} learning-path quizzes"
+      },
+      "debates": {
+        "one": "{count} debate",
+        "other": "{count} debates"
+      }
+    },
+    "headings": {
+      "articles": "Articles ({count})",
+      "entities": "Archive records ({count})",
+      "quizzes": "Learning-path quizzes ({count})",
+      "debates": "Debates ({count})",
+      "corrections": "Corrections ({count})"
+    },
+    "articleUse": {
+      "inText": {
+        "one": "Cited once in the text.",
+        "other": "Cited {count} times in the text."
+      },
+      "inTextAt": {
+        "one": "Cited once in the text, at {locators}.",
+        "other": "Cited {count} times in the text, at {locators}."
+      },
+      "inTextAndDating": {
+        "one": "Cited once in the text and for its dating.",
+        "other": "Cited {count} times in the text and for its dating."
+      },
+      "inTextAndDatingAt": {
+        "one": "Cited once in the text and for its dating, at {locators}.",
+        "other": "Cited {count} times in the text and for its dating, at {locators}."
+      },
+      "dating": "Cited for its dating.",
+      "datingAt": "Cited for its dating, at {locators}."
+    },
+    "dating": "Dating",
+    "claim": "Claim",
+    "extent": "Extent on the map",
+    "route": "Route on the map",
+    "question": "Question",
+    "position": "Position",
+    "commonGround": "Common ground",
+    "commonGroundLabel": "What every position accepts",
+    "citedAt": "cited at {locator}",
+    "correctionCitedAt": "Cited at {locator}.",
+    "level": "{level} level"
+  }
+}

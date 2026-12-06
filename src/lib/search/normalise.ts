@@ -23,14 +23,18 @@ export const ALIAS_MARK = '~';
 /** Letters NFD does not decompose into a base letter and a mark. */
 const FOLD: Record<string, string> = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
 
-/** Lowercase letters and digits only, diacritics removed, so "Ṛgveda." compares equal to "rgveda". */
+/**
+ * Lowercase letters and digits only, Latin diacritics removed, so "Ṛgveda." compares equal to "rgveda".
+ * Only the combining diacritical marks of Latin text (U+0300 to U+036F) are folded away: the vowel signs and
+ * virama of an Indic script are marks too, and dropping them would make "राम" and "रम" the same name.
+ */
 export function normaliseWord(w: string): string {
   return w
     .normalize('NFD')
-    .replace(/\p{M}/gu, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[ßæœøłđðþı]/g, (c) => FOLD[c])
-    .replace(/[^\p{L}\p{N}]/gu, '');
+    .replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 }
 
 /**

@@ -9,17 +9,19 @@
  */
 
 import type { ContentGraph } from '../content/load';
-import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_DESCRIPTIONS, GRADE_LABELS, KINDS, KIND_LABELS, READING_LEVEL_LABELS } from '../content/labels';
+import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_LABELS, KINDS, KIND_LABELS, READING_LEVEL_LABELS } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
 import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, type DataFile, type Manifest } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { entityHref } from '../content/hrefs';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
+import { getMessages } from '../../i18n/messages';
 import { articleHref, markdownPath } from './pages';
 import { escapeMarkdown } from './markdown';
 
 export interface LlmsInput {
-  graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths'>;
+  graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
   manifest: Manifest;
   /** Size in bytes of each open data file. */
   dataSizes: Record<DataFile | 'manifest.json', number>;
@@ -38,12 +40,33 @@ function size(bytes: number): string {
 
 const count = (n: number) => n.toLocaleString('en-US');
 
+/**
+ * One line per language other than English: where its pages are and how much content is translated into it. The
+ * interface of every page is translated; content without a translation is shown in English, marked, and is
+ * canonical to the English page.
+ */
+function languageLines(g: LlmsInput['graph'], site: string, example: string): string[] {
+  const english = new Intl.DisplayNames(['en'], { type: 'language' });
+  return LOCALE_CODES.filter((l): l is Locale => l !== DEFAULT_LOCALE).map((locale) => {
+    const set = g.translations.get(locale);
+    const n = (map: ReadonlyMap<string, unknown> | undefined, one: string, many: string) => `${count(map?.size ?? 0)} ${map?.size === 1 ? one : many}`;
+    const translated = set?.entities.has(example) ? example : set ? [...set.entities.keys()][0] : undefined;
+    return (
+      `- ${english.of(LOCALES[locale].htmlLang)} (${LOCALES[locale].name}) at ${site}${localePath(locale, '/')}: every page's interface, and ${n(set?.entities, 'record', 'records')}, ` +
+      `${n(set?.articles, 'article', 'articles')}, ${n(set?.learningPaths, 'learning path', 'learning paths')} and ${n(set?.sources, 'source note', 'source notes')} translated so far` +
+      `${translated ? `, for example ${site}${localePath(locale, entityHref(translated))}` : ''}. Search in it at ${site}${localePath(locale, '/search')}?q=.`
+    );
+  });
+}
+
 export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = SITE_URL }: LlmsInput): string {
   const md = (path: string) => `${site}${markdownPath(path)}`;
   const debates = publishedDebates(g.debates);
   const kinds = KINDS.map((k) => [k, [...g.entities.values()].filter((e) => e.kind === k).length] as const).filter(([, n]) => n > 0);
   const exampleEntity = g.entities.get('person.ashoka') ?? [...g.entities.values()][0];
   const example = entityHref(exampleEntity.id);
+  const grades = getMessages(DEFAULT_LOCALE).pages.methodology.grades.text;
+  const languages = languageLines(g, site, exampleEntity.id);
 
   const lines: string[] = [
     `# ${SITE_NAME}`,
@@ -55,7 +78,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '',
     '### Evidence grades',
     '',
-    ...GRADES.map((grade) => `- ${grade}, ${GRADE_LABELS[grade].toLowerCase()}: ${GRADE_DESCRIPTIONS[grade]}`),
+    ...GRADES.map((grade) => `- ${grade}, ${GRADE_LABELS[grade].toLowerCase()}: ${grades[grade]}`),
     '',
     'Datings are plural. The Scholarship lens holds datings from archaeology, inscriptions, coins, texts, linguistics, genetics and documents; the Tradition lens holds Puranic, Siddhantic and sampradaya chronology, always grade D, shown faithfully and never as dated history. Where they disagree both are shown. The first dating of a record (scholarship first, then the best grade) stands for it.',
     'Pages write years as CE and BCE; the open data uses astronomical year numbers (1 BCE is year 0, 2 BCE is year -1).',
@@ -68,6 +91,18 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     `- A Markdown page lists its datings and claims with grades, numbered citations, relations as links, and the cited works with their verified identifiers, then the review status, licence and how to cite. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
     `- There is no llms-full.txt: the Markdown of every page together is ${mb(markdownBytes)}, too large to read in one request. For the whole archive use archive.json (${size(dataSizes['archive.json'])}) under Open data below; for one record, its Markdown page.`,
     '',
+    ...(languages.length
+      ? [
+          '### Languages',
+          '',
+          `English, at the unprefixed URLs, is the source of every record. The site is also published in ${languages.length === 1 ? 'one other language' : `${languages.length} other languages`}, each under its language code:`,
+          '',
+          ...languages,
+          '- A page whose content is not translated yet shows the English text, marked as English, and names the English page as its canonical URL. Each page lists its versions in `<link rel="alternate" hreflang>`, and sitemap.xml lists every language version with its alternates.',
+          '- The Markdown versions, this file and the open data are English; archive.json also carries every translation, under `translations.<code>`.',
+          '',
+        ]
+      : []),
     '## Start here',
     '',
     `- [Methodology](${site}/methodology): how evidence is graded, the two lenses, dating methods, calendars and source verification`,

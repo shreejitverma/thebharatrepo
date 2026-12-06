@@ -4,7 +4,12 @@
  *
  * Reads the prerendered HTML that `next build` writes (see prerenderedPages), indexes every entity, article,
  * source, learning path and published debate page under its real route (Next serves /archive/event/x, not /archive/event/x.html), and
- * writes the browser index to public/pagefind. The Vercel Next.js builder collects public/ after the build
+ * writes the browser index to public/pagefind.
+ *
+ * One index per language: every page is prerendered once per language (src/i18n/locales.ts), Pagefind files each
+ * page under the language of its <html lang>, and its browser runtime loads only the index of the page it runs on.
+ * So /search finds English pages at their unprefixed URLs and /hi/search finds the /hi/... pages, including the
+ * ones still shown in the English fallback. The build fails unless every language's index holds every page. The Vercel Next.js builder collects public/ after the build
  * command exits (vercel.json pins that command to `npm run build`), and `next start` serves it, so the
  * index ships with the deployment without a static export.
  *
@@ -27,6 +32,8 @@ import { debateHref, debateSearchHrefs, debatesPreview } from '../src/lib/conten
 import { entityHref, sourceHref } from '../src/lib/content/kaalchakra';
 import { learningSearchHrefs } from '../src/lib/content/learning';
 import { EXACT_FILTER, exactFilterValues, exactHash, exactKeys } from '../src/lib/search/normalise';
+import { localizeGraph } from '../src/lib/content/translations';
+import { LOCALES, LOCALE_CODES, localePath } from '../src/i18n/locales';
 
 const ROOT = process.cwd();
 const SERVER_DIR = path.join(ROOT, '.next', 'server');
@@ -96,15 +103,19 @@ async function main() {
   const g = loadContentUncached();
   if (g.errors.length) fail(`${g.errors.length} content problem(s); run npm run content:validate`);
 
+  // Every route is prerendered under its language segment: /en/archive/x (served at /archive/x) and /hi/archive/x.
+  const prerendered = (locale: string, href: string) => `/${locale}${href === '/' ? '' : href}`;
+
   const preview = debatesPreview();
   if (!preview) {
     const leaked = g.debates
       .filter((d) => !d.published)
-      .flatMap((d) => [...pages].filter(([url]) => url === debateHref(d) || url.startsWith(`${debateHref(d)}/`)).map(([, file]) => `${path.relative(ROOT, file)} (${d.id})`));
+      .flatMap((d) => LOCALE_CODES.map((locale) => prerendered(locale, debateHref(d))).flatMap((route) => [...pages].filter(([url]) => url === route || url.startsWith(`${route}/`)).map(([, file]) => `${path.relative(ROOT, file)} (${d.id})`)));
     if (leaked.length) fail(`unpublished debate output in a public build, which must never ship:\n  ${leaked.join('\n  ')}`);
   }
 
   type PageType = 'entity' | 'article' | 'source' | 'learning' | 'debate';
+  /** Locale-free path -> page type, for every page that belongs in the index. */
   const expected = new Map<string, PageType>();
   for (const id of g.entities.keys()) expected.set(entityHref(id), 'entity');
   for (const a of g.articles) expected.set(`/${a.category}/${a.slug}`, 'article');
@@ -113,46 +124,58 @@ async function main() {
   // Published debates only: a draft is never indexed, even when a DEBATES_PREVIEW build has rendered it.
   for (const href of debateSearchHrefs(g)) expected.set(href, 'debate');
 
-  const { index, errors } = await pagefind.createIndex({ forceLanguage: 'en' });
+  // No forced language: Pagefind reads each page's <html lang> and keeps one index per language.
+  const { index, errors } = await pagefind.createIndex();
   if (!index || errors.length) fail(`could not create the index: ${errors.join('; ')}`);
 
-  // Alternate names an entity or debate page adds to its title in the `exact` filter; other pages use their title alone.
-  const pageNames = new Map<string, (string | undefined)[]>([
-    ...[...g.entities.values()].map((e): [string, (string | undefined)[]] => [entityHref(e.id), [e.names.iast, ...(e.names.alternates ?? [])]]),
-    ...g.debates.map((d): [string, (string | undefined)[]] => [debateHref(d), d.alternates ?? []]),
-  ]);
-  const keyByHash = new Map<string, string>();
-
   const counts: Record<PageType, number> = { entity: 0, article: 0, source: 0, learning: 0, debate: 0 };
+  const exactNames: Record<string, number> = {};
   const problems: string[] = [];
-  for (const [url, type] of expected) {
-    const file = pages.get(url);
-    if (!file) {
-      problems.push(`${url}: no prerendered HTML under ${path.relative(ROOT, SERVER_DIR)}`);
-      continue;
-    }
-    const content = fs.readFileSync(file, 'utf8');
-    if (!content.includes('data-pagefind-body')) {
-      problems.push(`${url}: page has no data-pagefind-body`);
-      continue;
-    }
-    const res = await index.addHTMLFile({ url, content });
-    if (res.errors.length) problems.push(`${url}: ${res.errors.join('; ')}`);
-    else if (!res.file.meta.title || !res.file.meta.kind) problems.push(`${url}: indexed without title or kind metadata`);
-    else {
-      const names = pageNames.get(url) ?? [];
-      const keys = exactKeys([res.file.meta.title, ...names]);
-      const want = [...new Set(exactFilterValues(res.file.meta.title, names))].sort().join(' ');
-      const got = [...new Set([...content.matchAll(EXACT_VALUE)].map((m) => m[1]))].sort().join(' ');
-      if (got !== want) problems.push(`${url}: exact-name filter [${got}] does not match its title and names [${want}]`);
-      for (const k of keys) {
-        const h = exactHash(k);
-        const prior = keyByHash.get(h);
-        if (prior !== undefined && prior !== k) problems.push(`${url}: exact-name hash ${h} is shared by "${prior}" and "${k}"; widen exactHash in src/lib/search/normalise.ts`);
-        keyByHash.set(h, k);
+  for (const locale of LOCALE_CODES) {
+    const lg = localizeGraph(g, locale);
+    // Alternate names an entity or debate page adds to its title in the `exact` filter; other pages use their title alone.
+    // Taken from the graph in this language: a translated entity is titled in the language and keeps its English name as an alternate.
+    const pageNames = new Map<string, (string | undefined)[]>([
+      ...[...lg.entities.values()].map((e): [string, (string | undefined)[]] => [entityHref(e.id), [e.names.iast, ...(e.names.alternates ?? [])]]),
+      ...lg.debates.map((d): [string, (string | undefined)[]] => [debateHref(d), d.alternates ?? []]),
+    ]);
+    // Each language has its own filter index, so a hash need only be unique within one language.
+    const keyByHash = new Map<string, string>();
+    for (const [href, type] of expected) {
+      const url = localePath(locale, href);
+      const file = pages.get(prerendered(locale, href));
+      if (!file) {
+        problems.push(`${url}: no prerendered HTML under ${path.relative(ROOT, SERVER_DIR)}`);
+        continue;
       }
-      counts[type]++;
+      const content = fs.readFileSync(file, 'utf8');
+      if (!content.includes('data-pagefind-body')) {
+        problems.push(`${url}: page has no data-pagefind-body`);
+        continue;
+      }
+      if (!content.includes(`<html lang="${LOCALES[locale].htmlLang}"`)) {
+        problems.push(`${url}: page is not marked <html lang="${LOCALES[locale].htmlLang}">, so it would land in another language's index`);
+        continue;
+      }
+      const res = await index.addHTMLFile({ url, content });
+      if (res.errors.length) problems.push(`${url}: ${res.errors.join('; ')}`);
+      else if (!res.file.meta.title || !res.file.meta.kind) problems.push(`${url}: indexed without title or kind metadata`);
+      else {
+        const names = pageNames.get(href) ?? [];
+        const keys = exactKeys([res.file.meta.title, ...names]);
+        const want = [...new Set(exactFilterValues(res.file.meta.title, names))].sort().join(' ');
+        const got = [...new Set([...content.matchAll(EXACT_VALUE)].map((m) => m[1]))].sort().join(' ');
+        if (got !== want) problems.push(`${url}: exact-name filter [${got}] does not match its title and names [${want}]`);
+        for (const k of keys) {
+          const h = exactHash(k);
+          const prior = keyByHash.get(h);
+          if (prior !== undefined && prior !== k) problems.push(`${url}: exact-name hash ${h} is shared by "${prior}" and "${k}"; widen exactHash in src/lib/search/normalise.ts`);
+          keyByHash.set(h, k);
+        }
+        if (locale === LOCALE_CODES[0]) counts[type]++;
+      }
     }
+    exactNames[locale] = keyByHash.size;
   }
   if (problems.length) {
     await pagefind.close();
@@ -164,6 +187,14 @@ async function main() {
   await pagefind.close();
   if (written.errors.length) fail(`writing the index failed: ${written.errors.join('; ')}`);
   if (!fs.existsSync(path.join(OUT_DIR, 'pagefind.js'))) fail('pagefind.js was not written');
+  // Pagefind records one index per language it found; each must hold every page, or a language would search a partial site.
+  const entry = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'pagefind-entry.json'), 'utf8')) as { languages: Record<string, { page_count: number }> };
+  for (const locale of LOCALE_CODES) {
+    const got = entry.languages[LOCALES[locale].htmlLang]?.page_count ?? 0;
+    if (got !== expected.size) fail(`the ${LOCALES[locale].htmlLang} index holds ${got} pages, expected ${expected.size}`);
+  }
+  const stray = Object.keys(entry.languages).filter((l) => !LOCALE_CODES.some((c) => LOCALES[c].htmlLang === l));
+  if (stray.length) fail(`the index has languages the site does not define: ${stray.join(', ')}`);
 
   const debates = { preview, roots: contentRoots().map((r) => path.relative(ROOT, r)), published: g.debates.filter((d) => d.published).map((d) => d.id), unpublished: g.debates.filter((d) => !d.published).map((d) => d.id) };
   fs.writeFileSync(DEBATES_BUILD, `${JSON.stringify(debates, null, 2)}\n`);
@@ -172,8 +203,8 @@ async function main() {
   const filters = dirSize(path.join(OUT_DIR, 'filter'));
   console.log(
     `build-search: indexed ${counts.entity} entities, ${counts.article} articles, ${counts.source} sources, ${counts.learning} learning paths, ${counts.debate} published debates ` +
-      `(${keyByHash.size} exact names); ${path.relative(ROOT, OUT_DIR)} has ${size.files} files, ${(size.bytes / 1024).toFixed(0)} KiB total, ` +
-      `of which the filter index (loaded by every search) is ${(filters.bytes / 1024).toFixed(1)} KiB`,
+      `in each of ${LOCALE_CODES.length} languages (exact names: ${LOCALE_CODES.map((l) => `${l} ${exactNames[l]}`).join(', ')}); ${path.relative(ROOT, OUT_DIR)} has ${size.files} files, ${(size.bytes / 1024).toFixed(0)} KiB total, ` +
+      `of which the filter indexes (one per language, loaded by every search in it) are ${(filters.bytes / 1024).toFixed(1)} KiB`,
   );
 }
 

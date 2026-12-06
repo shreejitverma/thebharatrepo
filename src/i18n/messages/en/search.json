@@ -1,0 +1,94 @@
+{
+  "metaTitle": "Search",
+  "metaDescription": "Search every entity, article and source in The Bharat Repo, filtered by kind, category, evidence grade and lens.",
+  "eyebrow": "Search",
+  "title": "Search the archive",
+  "loading": "Loading search...",
+  "noscript": {
+    "needsJs": "Search needs JavaScript",
+    "intro": "{needsJs}, because the index runs in your browser. Everything is still reachable without it:",
+    "archive": "{link}: every entity, grouped by kind and in time order.",
+    "archiveLink": "The archive",
+    "bibliography": "{link}: every source, each with a record of what cites it.",
+    "bibliographyLink": "The bibliography",
+    "categories": "Articles by category: {list}.",
+    "external": "Search this site with DuckDuckGo",
+    "externalSubmit": "Search externally"
+  },
+  "ui": {
+    "form": {
+      "label": "Archive",
+      "inputLabel": "Search entities, articles and sources",
+      "placeholder": "Ashoka, Rigveda, Harappa...",
+      "submit": "Search",
+      "hint": "Press {slash} to focus the search box, and {down} {up} to move through results."
+    },
+    "filters": {
+      "toggle": "Filters",
+      "toggleActive": "Filters ({count} active)",
+      "clear": "Clear filters",
+      "close": "Close filters",
+      "show": {
+        "one": "Show {count} result",
+        "other": "Show {count} results"
+      },
+      "showResults": "Show results"
+    },
+    "facet": {
+      "kind": "Kind",
+      "category": "Article category",
+      "grade": "Evidence grade",
+      "lens": "Lens"
+    },
+    "kind": {
+      "article": "Articles",
+      "source": "Sources",
+      "learning-path": "Learning paths",
+      "debate": "Debates"
+    },
+    "gradeOption": "Grade {grade}: ",
+    "status": {
+      "unavailable": "Search is unavailable: {error}.",
+      "loadingIndex": "Loading the search index...",
+      "indexed": {
+        "one": "{count} record indexed. Type a word or a name, or choose a filter to browse.",
+        "other": "{count} records indexed. Type a word or a name, or choose a filter to browse."
+      },
+      "idle": "Type a word or a name, or choose a filter to browse.",
+      "searching": "Searching...",
+      "resultsFor": {
+        "one": "{count} result for “{q}”.",
+        "other": "{count} results for “{q}”."
+      },
+      "resultsForFiltered": {
+        "one": "{count} result for “{q}” with {filters}.",
+        "other": "{count} results for “{q}” with {filters}."
+      },
+      "filterCount": {
+        "one": "{count} filter",
+        "other": "{count} filters"
+      },
+      "resultsFiltered": {
+        "one": "{count} result match these filters.",
+        "other": "{count} results match these filters."
+      }
+    },
+    "errors": {
+      "load": "the search index could not be loaded",
+      "search": "the search failed",
+      "more": "loading more results failed"
+    },
+    "unavailableHelp": "Browse the {archive}, the {bibliography} or the {kaalchakra} instead.",
+    "archiveLink": "archive",
+    "bibliographyLink": "bibliography",
+    "kaalchakraListLink": "Kaalchakra list",
+    "kaalchakraLink": "Kaalchakra",
+    "emptyHelp": "Try a shorter or more general term.",
+    "emptyHelpFiltered": "Try a shorter or more general term, or {clear}.",
+    "clearLink": "clear the filters",
+    "browseAlso": "You can also browse the {archive} or the {kaalchakra}.",
+    "results": "Search results",
+    "loadingMore": "Loading...",
+    "showMore": "Show {n} more of {remaining} remaining"
+  }
+}

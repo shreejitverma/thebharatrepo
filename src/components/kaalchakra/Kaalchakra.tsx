@@ -15,6 +15,8 @@ import Toolbar, { WheelScaleNote } from './Toolbar';
 import type { MapViewProps } from './MapView';
 import { setReadingLevel, useReadingLevel } from '@/components/ReadingLevel';
 import { loadEntryText, loadItems, loadSearchText, useSearchTextResult, type SearchTextResult } from './data';
+import { useLocale } from '@/i18n/LocaleContext';
+import { splitLocale, type Locale } from '@/i18n/locales';
 import { entriesAt, panRegion, resolveRegion, revealPlace, zoomRegion, type MapRegion, type TimeZoom } from './mapState';
 import { SEGMENTS, formatDating, orderedItems, primaryAnchor, primaryDating, segmentUnitBounds, yearToUnit } from './shared';
 import { hrefFor, parseState, serialise, type State } from './urlState';
@@ -64,15 +66,16 @@ interface Mount {
  */
 export default function Kaalchakra({ aliases = NO_ALIASES }: { aliases?: Readonly<Record<string, string>> }) {
   const search = useSearchParams().toString();
+  const locale = useLocale();
   // A link to an entry or a filter needs that text for its first paint: request it alongside the core, not after it.
   // Only an id shaped like an entity's, after the merged-entity aliases, is requested, so a malformed link costs no
   // request and logs no 404; KaalchakraMount waits on the selection the core confirms, requesting it then if need be.
   const linked = new URLSearchParams(search);
   const linkedId = linked.get('id');
   const liveId = linkedId && Object.hasOwn(aliases, linkedId) ? aliases[linkedId] : linkedId;
-  if (liveId && ENTITY_ID.test(liveId)) void loadEntryText(liveId);
-  if (linked.get('q')) void loadSearchText();
-  const result = use(loadItems());
+  if (liveId && ENTITY_ID.test(liveId)) void loadEntryText(liveId, locale);
+  if (linked.get('q')) void loadSearchText(locale);
+  const result = use(loadItems(locale));
   // A link into the Map view waits for the map's code as well, so the server wheel gives way to the map itself. Showing
   // "Loading the map." first put the panel on screen just under it, then the map pushed it down: a layout shift.
   if (new URLSearchParams(search).get('view') === 'map') use(loadMapView());
@@ -88,7 +91,7 @@ export default function Kaalchakra({ aliases = NO_ALIASES }: { aliases?: Readonl
       </div>
     );
   }
-  return <KaalchakraMount items={result.items} version={result.version} search={search} aliases={aliases} />;
+  return <KaalchakraMount items={result.items} version={result.version} locale={locale} search={search} aliases={aliases} />;
 }
 
 /**
@@ -98,22 +101,22 @@ export default function Kaalchakra({ aliases = NO_ALIASES }: { aliases?: Readonl
  * the parsed state replaces the current one in place, without a remount, so the wheel animates to it.
  * Its own debounced history writes are recognised and change nothing.
  */
-function KaalchakraMount({ items, version, search, aliases }: { items: KcCoreItem[]; version: string; search: string; aliases: Readonly<Record<string, string>> }) {
+function KaalchakraMount({ items, version, locale, search, aliases }: { items: KcCoreItem[]; version: string; locale: Locale; search: string; aliases: Readonly<Record<string, string>> }) {
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
   const [mount, setMount] = useState<Mount>(() => ({ seen: search, written: null, epoch: 0, state: parseState(search, byId, aliases) }));
   // The first paint of a link holds its panel and its filter results complete, so nothing moves when their text arrives.
   // The selection is the parsed one: an alias or a `t=` moment resolves to an entry only once the core is in.
   // Later selections load their text as they are made (see Panel).
   if (mount.epoch === 0) {
-    if (mount.state.sel) use(loadEntryText(mount.state.sel));
-    if (mount.state.q) use(loadSearchText());
+    if (mount.state.sel) use(loadEntryText(mount.state.sel, locale));
+    if (mount.state.q) use(loadSearchText(locale));
   }
   if (search !== mount.seen) {
     if (search === mount.written) setMount({ ...mount, seen: search });
     else setMount({ seen: search, written: null, epoch: mount.epoch + 1, state: parseState(search, byId, aliases) });
   }
   const onWrite = useCallback((query: string) => setMount((m) => ({ ...m, written: query })), []);
-  return <KaalchakraInner items={items} version={version} byId={byId} external={mount.state} epoch={mount.epoch} onWrite={onWrite} />;
+  return <KaalchakraInner items={items} version={version} locale={locale} byId={byId} external={mount.state} epoch={mount.epoch} onWrite={onWrite} />;
 }
 
 /** Changes that are worth their own history entry, so Back returns to them; filters and pans only replace. */
@@ -134,6 +137,7 @@ function reveal(win: UnitWindow, item: KcCoreItem, lens: Lens): UnitWindow {
 function KaalchakraInner({
   items,
   version,
+  locale,
   byId,
   external,
   epoch,
@@ -141,6 +145,7 @@ function KaalchakraInner({
 }: {
   items: KcCoreItem[];
   version: string;
+  locale: Locale;
   byId: ReadonlyMap<string, KcCoreItem>;
   external: State;
   epoch: number;
@@ -175,7 +180,7 @@ function KaalchakraInner({
     const navigation = isNavigation(committed.current, s);
     const write = () => {
       pendingWrite.current = null;
-      if (!window.location.pathname.startsWith('/kaalchakra')) return;
+      if (!splitLocale(window.location.pathname).path.startsWith('/kaalchakra')) return;
       if (query === new URLSearchParams(window.location.search).toString()) {
         committed.current = s;
         return;
@@ -220,12 +225,12 @@ function KaalchakraInner({
   // The filter matches names at once and, once the search text is in, the other names, the region and the summary as well.
   // The text is requested when the filter is first focused or used, so it is usually in before the first word is typed.
   // After a failure, focusing the filter again tries again.
-  const searchResult = useSearchTextResult();
-  const requestSearch = useCallback(() => void loadSearchText({ retry: true }), []);
+  const searchResult = useSearchTextResult(locale);
+  const requestSearch = useCallback(() => void loadSearchText(locale, { retry: true }), [locale]);
   const filtering = s.q.trim() !== '';
   useEffect(() => {
-    if (filtering) void loadSearchText();
-  }, [filtering]);
+    if (filtering) void loadSearchText(locale);
+  }, [filtering, locale]);
   const searchText = usableSearchText(searchResult, version);
   const haystacks = useMemo(() => new Map(items.map((i) => [i.id, `${i.name} ${searchText?.[i.id] ?? ''}`.toLowerCase()])), [items, searchText]);
   const words = useMemo(() => s.q.toLowerCase().split(/\s+/).filter(Boolean), [s.q]);
@@ -253,8 +258,8 @@ function KaalchakraInner({
   const prevId = selIdx > 0 ? shown[selIdx - 1].id : undefined;
   const nextId = selIdx >= 0 ? shown[selIdx + 1]?.id : undefined;
   useEffect(() => {
-    for (const id of [prevId, nextId]) if (id) void loadEntryText(id);
-  }, [prevId, nextId]);
+    for (const id of [prevId, nextId]) if (id) void loadEntryText(id, locale);
+  }, [prevId, nextId, locale]);
 
   // A hovered mark can unmount without a pointerleave when the items, view or window change.
   const [hoverCtx, setHoverCtx] = useState({ shown, view: s.view, win: s.win, region: s.region });
@@ -442,7 +447,7 @@ function KaalchakraInner({
           )}
           {hover && hoverItem ? (
             <div className="kc-tooltip" style={{ left: hover.x, top: hover.y }}>
-              <strong>{hoverItem.name}</strong>
+              <strong lang={hoverItem.lang}>{hoverItem.name}</strong>
               {hoverDating ? <div>{formatDating(hoverDating, s.cal)}</div> : null}
             </div>
           ) : null}

@@ -2,43 +2,48 @@ import Link from 'next/link';
 import { REPO_URL } from '@/lib/content/site-url';
 import { getGraph } from '@/lib/content/site';
 import { visibleDebates } from '@/lib/content/debates';
+import { localePath, type Locale } from '@/i18n/locales';
+import { getMessages } from '@/i18n/messages';
 
-// The archive-wide index routes are not prefetched; see NavLinks.
-export default function Footer() {
+// The archive-wide index routes are not prefetched; see Header.
+export default function Footer({ locale }: { locale: Locale }) {
+  const { common: t } = getMessages(locale);
+  const f = t.footer;
+  const href = (path: string) => localePath(locale, path);
   // The debates index is linked only once it lists something: owner approval publishes the first debate.
   const showDebates = visibleDebates(getGraph().debates).length > 0;
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
         <div>
-          <h2>The Bharat Repo</h2>
-          <p style={{ margin: 0 }}>The evidence-based archive of Bharat and Sanatana Dharma. Every entry placed in time, every claim graded and sourced.</p>
+          <h2>{t.site.name}</h2>
+          <p style={{ margin: 0 }}>{f.tagline}</p>
         </div>
         <div>
-          <h2>Explore</h2>
+          <h2>{f.explore}</h2>
           <ul>
-            <li><Link href="/kaalchakra" prefetch={false}>Kaalchakra</Link></li>
-            <li><Link href="/archive" prefetch={false}>Archive</Link></li>
-            <li><Link href="/learn" prefetch={false}>Learn</Link></li>
-            {showDebates ? <li><Link href="/debates" prefetch={false}>Debates</Link></li> : null}
-            <li><Link href="/search">Search</Link></li>
+            <li><Link href={href('/kaalchakra')} prefetch={false}>{t.nav.kaalchakra}</Link></li>
+            <li><Link href={href('/archive')} prefetch={false}>{t.nav.archive}</Link></li>
+            <li><Link href={href('/learn')} prefetch={false}>{t.nav.learn}</Link></li>
+            {showDebates ? <li><Link href={href('/debates')} prefetch={false}>{t.nav.debates}</Link></li> : null}
+            <li><Link href={href('/search')}>{f.search}</Link></li>
           </ul>
         </div>
         <div>
-          <h2>How we know</h2>
+          <h2>{f.howWeKnow}</h2>
           <ul>
-            <li><Link href="/methodology">Methodology and evidence grades</Link></li>
-            <li><Link href="/sources" prefetch={false}>Bibliography</Link></li>
-            <li><Link href="/corrections" prefetch={false}>Corrections log</Link></li>
+            <li><Link href={href('/methodology')}>{f.methodology}</Link></li>
+            <li><Link href={href('/sources')} prefetch={false}>{f.bibliography}</Link></li>
+            <li><Link href={href('/corrections')} prefetch={false}>{f.corrections}</Link></li>
           </ul>
         </div>
         <div>
-          <h2>Open</h2>
+          <h2>{f.open}</h2>
           <ul>
-            <li><Link href="/data">Open data</Link></li>
-            <li><a href={REPO_URL}>Source code (MIT)</a></li>
-            <li><a href={`${REPO_URL}/issues/new?labels=content`}>Report an error</a></li>
-            <li>Content licensed CC BY-SA 4.0</li>
+            <li><Link href={href('/data')}>{f.openData}</Link></li>
+            <li><a href={REPO_URL}>{f.sourceCode}</a></li>
+            <li><a href={`${REPO_URL}/issues/new?labels=content`}>{f.reportError}</a></li>
+            <li>{f.license}</li>
           </ul>
         </div>
       </div>

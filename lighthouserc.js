@@ -12,9 +12,10 @@
  *   Total transfer <= 1.2 MB per page, which catches font, image and data regressions.
  *
  * Two documented exceptions, both on the search page, where the search engine runs in the browser:
- *   JavaScript: /search carries Pagefind's runtime (pagefind.js, 13.4 KB compressed) and the search interface
- *   (6.3 KB) on top of the 133 KB every page ships, 153.3 KB in all. Neither can be dropped without dropping
- *   search, so /search is held to 160 KB; every other page stays at 150 KB.
+ *   JavaScript: /search carries Pagefind's runtime (pagefind.js, 13.4 KB compressed) and the search interface on top
+ *   of what every page ships, 161.4 KB in all. Neither can be dropped without dropping search. It measured 158.4 KB
+ *   before the site had languages; the language switcher and the per-language links add about 2 KB to every page,
+ *   so /search is held to 164 KB; every other page stays at 150 KB.
  *   LCP: a hard load of search results (/search?q=...) paints its first result only after hydration and a chain
  *   of downloads (runtime, index entry, engine and metadata, index chunk, result fragments), so it cannot reach
  *   2.0 s with a static, client-searched index; that needs server-rendered results. It is held to a ratchet just
@@ -23,6 +24,8 @@
  *
  * Page types measured: home, Kaalchakra (wheel and Map view), entity, article, search and search results, a source
  * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), and the open data page.
+ * The Hindi site (/hi, docs/i18n.md) is held to the same budgets on its home page, Kaalchakra, a translated entity,
+ * a translated article and search: it preloads other font subsets and renders Devanagari, so it is measured, not assumed.
  *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
  */
@@ -43,7 +46,15 @@ const pages = {
   learningPath: `${base}/learn/how-we-date-ashoka`,
   debate: `${base}/debates/date-of-the-mahabharata-war`,
   data: `${base}/data`,
+  hindiHome: `${base}/hi`,
+  hindiKaalchakra: `${base}/hi/kaalchakra`,
+  hindiEntity: `${base}/hi/archive/person/ashoka`,
+  hindiArticle: `${base}/hi/science/plastic-surgery`,
+  hindiSearch: `${base}/hi/search`,
 };
+
+/** A page's path may start with a language code; the budgets below apply to the page whatever its language. */
+const LANG = '(?:hi/)?';
 
 const everyPage = {
   'categories:performance': ['error', { minScore: 0.9, aggregationMethod: 'median' }],
@@ -87,11 +98,11 @@ module.exports = {
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 250 * KB, aggregationMethod: 'median' }] },
         },
         {
-          matchingUrlPattern: `^${base}/search`,
-          assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 160 * KB, aggregationMethod: 'median' }] },
+          matchingUrlPattern: `^${base}/${LANG}search`,
+          assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 164 * KB, aggregationMethod: 'median' }] },
         },
         {
-          matchingUrlPattern: `^${base}/(?!kaalchakra|search)`,
+          matchingUrlPattern: `^${base}/${LANG}(?!kaalchakra|search|hi/)`,
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 150 * KB, aggregationMethod: 'median' }] },
         },
       ],

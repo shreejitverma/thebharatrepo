@@ -1,0 +1,83 @@
+{
+  "site": {
+    "name": "The Bharat Repo",
+    "home": "The Bharat Repo, home",
+    "titleDefault": "The Bharat Repo: the evidence-based archive of Bharat",
+    "description": "The history, knowledge and living traditions of Bharat and Sanatana Dharma, every entry placed in time on the Kaalchakra and backed by graded, verifiable evidence."
+  },
+  "skipToContent": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "kaalchakra": "Kaalchakra",
+    "archive": "Archive",
+    "learn": "Learn",
+    "debates": "Debates"
+  },
+  "searchBar": {
+    "formLabel": "Site",
+    "label": "Search the archive",
+    "placeholder": "Search"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "footer": {
+    "tagline": "The evidence-based archive of Bharat and Sanatana Dharma. Every entry placed in time, every claim graded and sourced.",
+    "explore": "Explore",
+    "search": "Search",
+    "howWeKnow": "How we know",
+    "methodology": "Methodology and evidence grades",
+    "bibliography": "Bibliography",
+    "corrections": "Corrections log",
+    "open": "Open",
+    "openData": "Open data",
+    "sourceCode": "Source code (MIT)",
+    "reportError": "Report an error",
+    "license": "Content licensed CC BY-SA 4.0"
+  },
+  "translation": {
+    "fallback": "This page has not been translated into {language} yet. The English original is shown.",
+    "stale": "The English original has changed since this {language} translation was made, so the translation may be out of date.",
+    "readEnglish": "Read the English page"
+  },
+  "reviewNote": {
+    "status": "Review status: {status}.",
+    "translationStatus": "Translation review status: {status}.",
+    "lastUpdated": "Last updated {date}.",
+    "wikidata": "Wikidata:",
+    "reportError": "Report an error"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "Page not found",
+    "text": "There is no page at this address. It may have moved, or the link may be mistyped.",
+    "home": "Go to the home page",
+    "search": "Search the archive"
+  },
+  "categoryDescription": {
+    "history": "Polities, peoples and turning points of the subcontinent, from the first stone tools to the Republic.",
+    "philosophy": "The Vedas, Upanishads, darshanas and the living traditions of thought.",
+    "science": "Mathematics, astronomy, medicine and metallurgy, with the evidence for each claim.",
+    "literature": "Itihasa, kavya, Sangam poetry and the literatures of every Indian language.",
+    "art-and-culture": "Architecture, sculpture, painting, dance, textiles and food.",
+    "music": "From Vedic chant to Hindustani and Carnatic classical traditions.",
+    "language": "Sanskrit and the languages of Bharat: scripts, grammar from Panini onward, and how the words carry the civilisation."
+  },
+  "sourceType": {
+    "primary-text": "primary text",
+    "translation": "translation",
+    "inscription": "inscription",
+    "excavation-report": "excavation report",
+    "coin-catalogue": "coin catalogue",
+    "manuscript": "manuscript",
+    "foreign-account": "foreign account",
+    "journal-article": "journal article",
+    "book": "book",
+    "book-chapter": "book chapter",
+    "reference-work": "reference work",
+    "museum-record": "museum record",
+    "dataset": "dataset",
+    "government-record": "government record",
+    "web": "web"
+  }
+}

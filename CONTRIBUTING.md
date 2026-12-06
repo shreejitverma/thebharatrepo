@@ -2,6 +2,7 @@
 
 A content contribution adds a dated, sourced record to the archive.
 Read the [editorial standard](docs/editorial/STYLE.md) before preparing your entry.
+To translate an existing record into Hindi instead, follow [Translating content](docs/i18n.md#3-translating-content): `npm run i18n:scaffold -- hi <id>` writes the file to fill in, and `npm run content:validate` checks it.
 
 ## 1. Fork and set up the repository
 

@@ -7,7 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 
-export const DATA_SCHEMA_VERSION = 1;
+/**
+ * Version 2 added `translations` to archive.json (text of entities, sources, learning paths and article
+ * metadata in other languages). Every field of version 1 is unchanged.
+ */
+export const DATA_SCHEMA_VERSION = 2;
 export const DATA_LICENSE = 'CC BY-SA 4.0';
 export const DATA_LICENSE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';
 
@@ -21,7 +25,7 @@ export const DATA_FILES = {
   'archive.json': {
     label: 'Full archive',
     format: 'JSON',
-    description: 'Every entity with its datings, claims and relations, every source, article metadata with inline citations, the corrections log, the learning paths and the published debates.',
+    description: 'Every entity with its datings, claims and relations, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates and the translations of these records.',
   },
   'entities.csv': {
     label: 'Entities',

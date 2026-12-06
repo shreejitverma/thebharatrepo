@@ -92,7 +92,8 @@
   --measure: 70ch;
   --gutter: 16px;
 
-  --font-read: var(--font-serif), 'Noto Serif', Georgia, serif;
+  /* Devanagari falls through Noto Serif (which has no such glyphs) to Noto Serif Devanagari, so Hindi reading text is set in a serif too. */
+  --font-read: var(--font-serif), var(--font-deva), Georgia, serif;
   --font-ui: var(--font-sans), 'Noto Sans', system-ui, sans-serif;
   --font-display: var(--font-tiro), var(--font-serif), Georgia, serif;
 }
@@ -284,6 +285,19 @@ h3 {
   margin: 1.4em 0 0.4em;
 }
 
+/*
+ * Scripts with marks above and below the line (Devanagari and the other Indic scripts) need more leading than
+ * Latin text at the same size, or the vowel signs of one line touch the next. The root layout names the page's
+ * script; English text inside such a page simply sits a little more open.
+ */
+html:not([data-script='Latn']) body {
+  line-height: 1.65;
+}
+
+html:not([data-script='Latn']) :is(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+
 a {
   color: var(--accent);
   text-underline-offset: 0.18em;
@@ -429,6 +443,107 @@ a:hover {
   color: var(--ink-faint);
 }
 
+/*
+ * Language switcher: a disclosure showing the current language, its list opening below. The same size whatever
+ * the number of languages. The language is named beside the globe only where the navigation has its own row and
+ * the first row has room (600 to 1279 px). On a phone, and where everything shares one row, only the globe
+ * shows, so the brand, the eleven links and the search box keep their room; the name stays in the accessible name.
+ */
+.lang-switch {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.lang-switch summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lang-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switch summary:hover,
+.lang-switch details[open] summary {
+  color: var(--ink);
+  background: var(--bg-sunk);
+}
+
+.lang-switch svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+.lang-switch ul {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 6px;
+  min-width: 150px;
+  list-style: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+.lang-switch li a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.lang-switch li a:hover {
+  background: var(--bg-sunk);
+}
+
+.lang-switch li a[aria-current='true'] {
+  font-weight: 600;
+  background: var(--bg-sunk);
+}
+
+@media (max-width: 599px), (min-width: 1280px) {
+  .lang-switch__current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* One row: with the switcher beside them, the links and the search box sit a little closer so all eleven links still show. */
+@media (min-width: 1280px) {
+  .site-header__inner {
+    gap: 10px;
+  }
+  .site-nav a {
+    padding: 6px 4px;
+  }
+  .search-bar input {
+    width: 104px;
+  }
+}
+
 @media (max-width: 1279px) {
   .site-header__inner {
     flex-wrap: wrap;
@@ -460,8 +575,14 @@ a:hover {
     /* The row scrolls; fading its right edge shows there is more of it. */
     mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
   }
+  /* The search box takes what the brand and the language switcher leave, up to 150 px, so the three share one row on any phone. */
+  .search-bar {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 150px;
+  }
   .search-bar input {
-    width: 150px;
+    width: 100%;
   }
 }
 
@@ -474,9 +595,6 @@ a:hover {
 @media (max-width: 380px) {
   .brand__name {
     font-size: 1.05rem;
-  }
-  .search-bar input {
-    width: 120px;
   }
 }
 
@@ -729,6 +847,19 @@ a:hover {
 /* "How we check" stays on one line rather than splitting across the wrap. */
 .draft-notice a {
   white-space: nowrap;
+}
+
+/* Says that a page in another language shows the English original, or a translation the English has moved past. */
+.translation-notice {
+  max-width: 860px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunk);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .review-note {
@@ -3221,7 +3352,7 @@ a.source-record {
   }
 
   .site-nav a {
-    padding: 0 5px;
+    padding: 0 4px;
   }
 
   .relations li a {
@@ -3253,15 +3384,19 @@ a.source-record {
     min-height: 44px;
   }
 
+  .lang-switch summary,
+  .lang-switch li a {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .lang-switch li a {
+    justify-content: flex-start;
+  }
+
   details > summary {
     padding: 10px 0;
-  }
-}
-
-/* Touch tablets: the links keep their 44 px height but the tablet's tighter spacing, so the row still fits at 768 px. */
-@media (pointer: coarse) and (max-width: 1279px) {
-  .site-nav a {
-    padding: 0 4px;
   }
 }
 

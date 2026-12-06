@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import basemap from '@/data/basemap/south-asia.json';
+import { getMessages } from '@/i18n/messages';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, yearToUnit } from '@/lib/time/scale';
 import { containsPoint, project, viewBounds } from '@/lib/geo/projection';
@@ -314,7 +315,8 @@ describe('places at the edge of and beyond the basemap', () => {
   });
 
   it('describe the extent in words', () => {
-    expect(basemapExtentText()).toBe('0° to 140°E and 20°S to 62°N');
+    expect(basemapExtentText(getMessages('en').map.basemap)).toBe('0° to 140°E and 20°S to 62°N');
+    expect(basemapExtentText(getMessages('hi').map.basemap)).toBe('0° से 140°पू और 20°द से 62°उ');
   });
 
   it('open a deep link on a view that shows a place east or west of the wide region, clear of the edge, on any canvas', () => {

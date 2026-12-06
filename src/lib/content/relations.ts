@@ -168,14 +168,21 @@ export interface RelationGroup {
  * joins the two names. Outgoing and incoming declarations of the same fact become one edge.
  * `order` sorts the entities inside a group; the default is by id.
  */
-export function relationGroups(entities: ReadonlyMap<string, RelationSource>, inbound: ReadonlyMap<string, readonly { from: string; kind: string }[]>, id: string, order: (a: string, b: string) => number = (a, b) => a.localeCompare(b)): RelationGroup[] {
+export function relationGroups(
+  entities: ReadonlyMap<string, RelationSource>,
+  inbound: ReadonlyMap<string, readonly { from: string; kind: string }[]>,
+  id: string,
+  order: (a: string, b: string) => number = (a, b) => a.localeCompare(b),
+  /** The phrases in the page's language; English by default. */
+  labels: { out: Record<RelationKind, string>; in: Record<RelationKind, string> } = { out: RELATION_LABELS, in: RELATION_INBOUND_LABELS },
+): RelationGroup[] {
   const self = entities.get(id);
   if (!self) return [];
   /** fact key -> edge, so the second declaration of a fact upgrades the first instead of adding a row. */
   const byFact = new Map<string, { label: string; rank: number; edge: RelationEdge }>();
   const rank = (label: string, kind: RelationKind) => {
     // Groups follow the order of RELATION_KINDS, with the vaguest kind last.
-    const named = RELATION_KINDS.findIndex((k) => RELATION_LABELS[k] === label);
+    const named = RELATION_KINDS.findIndex((k) => labels.out[k] === label);
     return named >= 0 ? named : RELATION_KINDS.indexOf(kind) + 0.5;
   };
 
@@ -183,7 +190,7 @@ export function relationGroups(entities: ReadonlyMap<string, RelationSource>, in
     if (r.target === id || !entities.has(r.target)) continue;
     const k = keyOf(canonicalRelation(id, r.kind, r.target));
     if (byFact.has(k)) continue;
-    const label = RELATION_LABELS[r.kind];
+    const label = labels.out[r.kind];
     byFact.set(k, { label, rank: rank(label, r.kind), edge: { other: r.target, direction: 'out', note: r.note } });
   }
   for (const r of inbound.get(id) ?? []) {
@@ -195,7 +202,7 @@ export function relationGroups(entities: ReadonlyMap<string, RelationSource>, in
       if (existing.edge.direction === 'out') existing.edge.direction = 'both';
       continue;
     }
-    const label = RELATION_INBOUND_LABELS[kind];
+    const label = labels.in[kind];
     const note = entities.get(r.from)?.relations.find((x) => x.kind === kind && x.target === id)?.note;
     byFact.set(k, { label, rank: rank(label, kind), edge: { other: r.from, direction: 'in', note } });
   }
