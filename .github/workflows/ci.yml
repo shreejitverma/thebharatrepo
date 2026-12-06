@@ -10,7 +10,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a run on main: a newer push used to cancel the run that was deploying, so production lagged behind
+  # main for hours. Runs on main queue instead (GitHub keeps only the newest waiting one); branches still cancel.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
   NEXT_TELEMETRY_DISABLED: 1
@@ -213,6 +215,21 @@ jobs:
       - name: Deploy
         if: steps.cloudflare.outputs.configured == 'true'
         run: npm run deploy:cloudflare -- production
+      # Check production as a browser and an agent use it (scripts/verify-production.sh); on failure put the previous
+      # version back at once, so a bad deploy is live for minutes at most, and fail the run so it is seen.
+      - name: Verify production, roll back on failure
+        if: steps.cloudflare.outputs.configured == 'true'
+        run: |
+          sleep 20
+          if bash scripts/verify-production.sh https://www.thebharatrepo.com; then exit 0; fi
+          echo "First check failed; retrying once in 60 s in case the deploy was still propagating."
+          sleep 60
+          if bash scripts/verify-production.sh https://www.thebharatrepo.com; then exit 0; fi
+          echo "::error title=Production check failed::Rolling the Worker back to the previous version."
+          npx wrangler rollback --yes --message "verify-production failed for ${GITHUB_SHA::12}"
+          sleep 20
+          bash scripts/verify-production.sh https://www.thebharatrepo.com || echo "::error title=Still failing after rollback::See docs/deploy/cloudflare.md, Rollback."
+          exit 1
 
   # A preview version for a pull request from this repository: uploaded beside the deployed one, at its own workers.dev address, taking no traffic.
   # Off until the repository variable CLOUDFLARE_PREVIEWS is "true": the Worker must exist first (one production deploy), and the secrets must be set.

@@ -308,6 +308,17 @@ Each step up to step 4 changes nothing for visitors.
 
 Rollback to Vercel works only while Vercel is still deploying `main`, so keep the Vercel project until the steps below.
 
+## Production checks
+
+Cutover was done on 2026-12-06 with Option A: the Worker route `www.thebharatrepo.com/*`.
+The apex stays on Vercel, which redirects it to `www`; the Worker has no apex redirect of its own, so do not route the apex to it.
+
+- `scripts/verify-production.sh <base-url>` checks a deployed site as a browser and an agent use it: Markdown requests first, then every page type in both languages must come back to a browser as a styled HTML document; the Markdown negotiation, the agent discovery files, OAuth metadata, the MCP server and the entity count.
+- The `deploy-cloudflare` CI job runs it after every deploy. If it fails twice, the job runs `wrangler rollback` and fails, so a bad deploy is live for a few minutes at most.
+- `.github/workflows/production-monitor.yml` runs it every 30 minutes. A failure there means something outside the code changed (a zone setting, DNS, the route, a cache rule).
+- Runs on `main` are never cancelled by a newer push (they queue), so the latest green commit always reaches production.
+- Zone settings that matter: Browser Cache TTL "Respect Existing Headers" (a fixed TTL made browsers keep the 6 Dec 2026 plain-text pages for hours); no cache rule that caches HTML; AI Crawl Control allowing every crawler.
+
 ## After cutover
 
 Once the Worker has served production for long enough to trust it (two weeks is a reasonable minimum):
