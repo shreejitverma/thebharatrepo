@@ -12,6 +12,8 @@
  *   canonical to the English page and repeats its text by design, and a noindex page is not in the index.
  * - hreflang: every alternate a page names must name it back, with the same set of languages (Google ignores
  *   one-sided pairs).
+ * - Internal links: the caller says which links a kind of page must carry (scripts/seo-audit.ts: a record page links
+ *   its kind in the archive, the Kaalchakra and another record; an article links other articles).
  */
 
 export const TITLE_RANGE = [50, 65] as const;
@@ -31,6 +33,8 @@ export interface PageHead {
   ogImage: string | null;
   /** schema.org types of the page's JSON-LD blocks (top level and @graph). */
   jsonLdTypes: string[];
+  /** The href of every <a> in the page, as written (site paths are relative). */
+  links: string[];
 }
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
@@ -85,6 +89,7 @@ export function readHead(url: string, html: string): PageHead {
     noindex: robots ? /noindex/i.test(attr(robots, 'content') ?? '') : false,
     ogImage: og ? attr(og, 'content') : null,
     jsonLdTypes,
+    links: [...html.matchAll(/<a\s[^>]*href="([^"]*)"/gi)].map((m) => decodeEntities(m[1])),
   };
 }
 
@@ -119,7 +124,19 @@ function duplicates<K extends 'title' | 'description'>(pages: PageHead[], key: K
  * Audits a set of pages. `expectLang(url)` is the language a URL's page must declare; `contentPage(url)` says whether
  * it is a record or article page, which must carry a BreadcrumbList and an og:image.
  */
-export function audit(heads: readonly PageHead[], { expectLang, contentPage }: { expectLang: (url: string) => string; contentPage: (url: string) => boolean }): AuditReport {
+export function audit(
+  heads: readonly PageHead[],
+  {
+    expectLang,
+    contentPage,
+    linkProblems = () => [],
+  }: {
+    expectLang: (url: string) => string;
+    contentPage: (url: string) => boolean;
+    /** Internal links a page must have (its hub, the Kaalchakra, related pages), as problems; none by default. */
+    linkProblems?: (head: PageHead) => string[];
+  },
+): AuditReport {
   const errors: AuditProblem[] = [];
   const byUrl = new Map(heads.map((h) => [h.url, h]));
   for (const h of heads) {
@@ -131,6 +148,7 @@ export function audit(heads: readonly PageHead[], { expectLang, contentPage }: {
     if (h.lang !== expectLang(h.url)) err(`<html lang="${h.lang}">, expected "${expectLang(h.url)}"`);
     if (!h.ogImage) err('no og:image');
     if (contentPage(h.url) && !h.jsonLdTypes.includes('BreadcrumbList')) err('no BreadcrumbList');
+    for (const problem of linkProblems(h)) err(problem);
     // hreflang: every alternate names this page back, with the same languages.
     const own = Object.entries(h.hreflang);
     if (own.length && !Object.values(h.hreflang).includes(h.canonical ?? '')) err('the hreflang set does not include the canonical URL');

@@ -131,4 +131,11 @@ describe('page audit', () => {
     expect(r.duplicateTitles).toEqual([{ title: 'Same', urls: [en, hi, 'https://s/b'] }]);
     expect(r.titleShort.map((p) => p.url)).toEqual([en, hi, 'https://s/b']);
   });
+
+  it('reads the links of a page and reports the internal links the caller requires', () => {
+    const page = readHead(en, html({ ...ok, title: 'T', canonical: en }).replace('<h1>H</h1>', '<h1>H</h1><a href="/kaalchakra?id=x">K</a><a class="x" href="/archive#person">P</a>'));
+    expect(page.links).toEqual(['/kaalchakra?id=x', '/archive#person']);
+    const r = audit([page], { expectLang: () => 'en', contentPage: () => false, linkProblems: (h) => (h.links.some((l) => l.startsWith('/archive/')) ? [] : ['no link to another record']) });
+    expect(r.errors).toEqual([{ url: en, problem: 'no link to another record' }]);
+  });
 });

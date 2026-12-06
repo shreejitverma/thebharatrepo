@@ -15,6 +15,7 @@ import { articleJsonLd, breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { articleHref, markdownAlternate } from '@/lib/agents/pages';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
 import { renderArticle } from '@/lib/content/render';
+import { relatedArticles } from '@/lib/content/related';
 import { articleGradeSummary, toCitationUse } from '@/lib/content/references';
 import { entityHref } from '@/lib/content/kaalchakra';
 import { isTraditional, reviewStatusText } from '@/lib/content/labels';
@@ -90,6 +91,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const u = yearToUnit(primary.range.best ?? (primary.range.earliest + primary.range.latest) / 2);
   const focus = `/kaalchakra?view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`;
   const linked = a.entities.map((id) => g.entities.get(id)).filter((e) => e !== undefined);
+  const related = relatedArticles(g, a);
 
   return (
     <div className="main-content">
@@ -136,6 +138,21 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   <Link href={href(entityHref(e.id))}>
                     <span lang={langAttr(g, e.id)}>{e.names.en}</span>
                     <span>{summarizeDatings(e.datings, tf)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {related.length ? (
+          <section className="prose-wrap" aria-labelledby="related-reading" data-pagefind-ignore>
+            <h2 id="related-reading">{t.article.relatedReading}</h2>
+            <ul className="relations">
+              {related.map((r) => (
+                <li key={articleRef(r)}>
+                  <Link href={href(articleHref(r))}>
+                    <span lang={langAttr(g, articleRef(r))}>{r.title}</span>
+                    <span>{t.labels.category[r.category]}, {summarizeDatings(r.datings, tf)}</span>
                   </Link>
                 </li>
               ))}

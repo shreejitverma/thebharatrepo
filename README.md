@@ -384,7 +384,7 @@ A page that sets `openGraph` replaces the root layout's whole block, because Nex
 
 ### Titles and descriptions
 
-`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, or a record or article page without a `BreadcrumbList`.
+`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, a record or article page without a `BreadcrumbList`, an entity page without links to its kind in the archive, the Kaalchakra and another record, or an article without a link to another article.
 `--strict` exits 1 on any error, `--json <file>` writes the whole report.
 Uniqueness counts only indexable pages that are their own canonical, since a Hindi page in the English fallback repeats the English page by design.
 
@@ -394,6 +394,8 @@ The templates that make titles and descriptions (`src/lib/seo/text.ts`):
   `fitTitle` takes the fullest of these that is 50 to 65 characters with the site name, or without it, then the first that is not over 65, and never cuts a title.
 - Descriptions are the summary cut at a sentence boundary (the danda in Hindi, never at "c." before a year) to 160 characters, or at a word with an ellipsis when whole sentences would be under 120 (`metaDescription`); a source's citation is cut rather than the words in the page's language that follow it (`templateDescription`).
 - Index pages have their own meta titles and descriptions in the message catalogue.
+
+Internal links, checked by the same audit: every entity page links its kind in the archive (the breadcrumb), the Kaalchakra at its place ("Open in Kaalchakra" and, for a mapped place, "Show on the map"), its neighbours in time (the strip) and its related records (the relation tree); every article lists up to four other articles under "Related reading" (`src/lib/content/related.ts`), ranked by the records both are about, then by records related to its records, then by its category, nearest in time first, and never an unrelated one.
 
 ## Deployment
 

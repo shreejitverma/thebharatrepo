@@ -1,7 +1,8 @@
 /**
  * Audits the titles and meta of every built page (src/lib/seo/audit.ts): a unique <title> of 50 to 65 characters, a
  * unique meta description of 120 to 160, one <h1>, a canonical URL, reciprocal hreflang, <html lang> in the page's
- * language, an og:image, and a BreadcrumbList on record and article pages.
+ * language, an og:image, a BreadcrumbList on record and article pages, and the internal links of a record page (its kind
+ * in the archive, the Kaalchakra, another record) and of an article (other articles).
  *
  *   npx tsx scripts/seo-audit.ts                 the build in .next (npm run build)
  *   npx tsx scripts/seo-audit.ts --out            the Cloudflare export in out/ (npm run build:cloudflare)
@@ -18,6 +19,7 @@ import { ROOT } from '../src/lib/content/load';
 import { SITE_URL } from '../src/lib/content/site-url';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES } from '../src/i18n/locales';
 import { audit, readHead, type AuditProblem, type PageHead } from '../src/lib/seo/audit';
+import { CATEGORIES } from '../src/lib/content/labels';
 
 const args = process.argv.slice(2);
 const fromExport = args.includes('--out');
@@ -73,11 +75,24 @@ function main() {
     const l = localeOf(u);
     return l === DEFAULT_LOCALE ? p : p.slice(l.length + 1) || '/';
   };
+  const ARTICLE = new RegExp(`^/(${CATEGORIES.join('|')})/[^/#?]+$`);
   const report = audit(heads, {
     expectLang: (u) => LOCALES[localeOf(u)].htmlLang,
     contentPage: (u) => {
       const p = localPath(u);
       return /^\/(archive\/[^/]+\/[^/]+|sources\/[^/]+|learn\/[^/]+|debates\/[^/]+|[a-z-]+\/[^/]+)$/.test(p) && !p.endsWith('/print');
+    },
+    linkProblems: (h) => {
+      const path = h.url.slice(SITE_URL.length);
+      const prefix = path.slice(0, path.length - localPath(h.url).length);
+      const problems: string[] = [];
+      if (/^\/archive\/[^/]+\/[^/]+$/.test(localPath(h.url))) {
+        if (!h.links.some((l) => l.startsWith(`${prefix}/archive#`))) problems.push('no link to its kind in the archive');
+        if (!h.links.some((l) => l.startsWith(`${prefix}/kaalchakra`))) problems.push('no link to the Kaalchakra');
+        if (!h.links.some((l) => l !== path && /\/archive\/[^/]+\/[^/#?]+$/.test(l))) problems.push('no link to another record');
+      }
+      if (ARTICLE.test(localPath(h.url)) && !h.links.some((l) => l !== path && ARTICLE.test(l.slice(prefix.length)))) problems.push('no related reading');
+      return problems;
     },
   });
 
