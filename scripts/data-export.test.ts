@@ -7,7 +7,7 @@ import { add, commit, init } from 'isomorphic-git';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { assembleContent, readContentRecords } from '../src/lib/content/load';
 import { readManifest } from '../src/lib/content/open-data';
-import { NO_GIT_NOTE, SHALLOW_NOTE, contentCommitDate, type ContentCommitDate } from './content-commit-date';
+import { NO_GIT_NOTE, SHALLOW_NOTE, contentCommitDate, contentFileDates, type ContentCommitDate } from './content-commit-date';
 import { verifyDataExport, writeDataExport } from './data-export';
 
 const fixture = path.join(__dirname, '../src/lib/content/__fixtures__/ok');
@@ -271,5 +271,42 @@ describe('content commit date', () => {
     expect(await contentCommitDate(bare)).toEqual({ date: null, note: NO_GIT_NOTE });
     fs.writeFileSync(path.join(repo, '.git', 'HEAD'), 'ref: refs/heads/missing\n');
     await expect(contentCommitDate(repo)).rejects.toThrow('Cannot read the date of the last content change');
+  });
+
+  describe('per file', () => {
+    const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
+
+    /** Adds, after the history above: a second content file at t=400, an article at t=500, then an unrelated commit. */
+    beforeEach(async () => {
+      await commitFile('content/sub/other.yaml', 'id: event.other\n', 400);
+      await commitFile('_content/history/a.md', '# A\n', 500);
+      await commitFile('README.md', '# Readme, edited again\n', 600);
+    });
+
+    it('dates every content file by its last change, ignoring other files', async () => {
+      const { dates, note } = await contentFileDates(repo);
+      expect(note).toBeNull();
+      expect(Object.fromEntries(dates)).toEqual({
+        'content/record.yaml': iso(100),
+        'content/sub/other.yaml': iso(400),
+        '_content/history/a.md': iso(500),
+      });
+    });
+
+    it('dates only the files changed within a shallow clone, and says why the rest are missing', async () => {
+      // Depth 3 holds t=400 to t=600: t=400 is the shallow boundary, so its change cannot be told from an earlier one.
+      const { dates, note } = await contentFileDates(shallowClone(3));
+      expect(Object.fromEntries(dates)).toEqual({ '_content/history/a.md': iso(500) });
+      expect(note).toBe(SHALLOW_NOTE);
+      expect(Object.fromEntries((await contentFileDates(shallowClone(4))).dates)).toEqual({ 'content/sub/other.yaml': iso(400), '_content/history/a.md': iso(500) });
+    });
+
+    it('dates nothing without git metadata and fails loudly on a broken repository', async () => {
+      const bare = path.join(temp, 'no-git-files');
+      fs.mkdirSync(bare);
+      expect(await contentFileDates(bare)).toEqual({ dates: new Map(), note: NO_GIT_NOTE });
+      fs.writeFileSync(path.join(repo, '.git', 'HEAD'), 'ref: refs/heads/missing\n');
+      await expect(contentFileDates(repo)).rejects.toThrow('Cannot read the dates of content changes');
+    });
   });
 });
