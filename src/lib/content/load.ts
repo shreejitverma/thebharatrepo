@@ -19,6 +19,7 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { checkRelations, type RelationStats } from './relations';
 import { unfinishedFields } from './scaffold-markers';
+import { watchContent, type ContentWatch } from './watch';
 import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
 import type { z } from 'zod';
 import {
@@ -706,12 +707,26 @@ export function loadContentUncached(): ContentGraph {
   return assembleContent(records, errors);
 }
 
-let cache: ContentGraph | undefined;
+let cache: { graph: ContentGraph; watch?: ContentWatch; generation: number } | undefined;
 
-/** Cached loader for build-time use inside Next.js. */
+/**
+ * Cached loader for use inside Next.js. A page calls it several times per render (metadata, page, header, footer,
+ * the Kaalchakra index), and a load reads and validates every content file, seconds at 2,000+ entities.
+ * Under `next dev` the cache is rebuilt after any file under a content root or the articles root changes, so
+ * content edits show on the next request; it was once rebuilt on every call, which made each dev request
+ * re-read the corpus eight or nine times and take tens of seconds.
+ */
 export function loadContent(): ContentGraph {
-  if (!cache || process.env.NODE_ENV === 'development') cache = loadContentUncached();
-  return cache;
+  if (process.env.NODE_ENV !== 'development') {
+    cache ??= { graph: loadContentUncached(), generation: 0 };
+    return cache.graph;
+  }
+  const watch = watchContent([...contentRoots(), articlesDir()].filter((d): d is string => d !== null));
+  if (!watch.healthy || cache?.watch !== watch || cache.generation !== watch.generation) {
+    // The load is synchronous, so a change made while it runs is counted after it and triggers the next rebuild.
+    cache = { graph: loadContentUncached(), watch, generation: watch.generation };
+  }
+  return cache.graph;
 }
 
 /** Throws with every problem listed when content is invalid. Used by the Next.js build. */

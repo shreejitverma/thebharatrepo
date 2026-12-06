@@ -1,6 +1,6 @@
 /** Site-wide data helpers for server components. */
 
-import { loadContentOrThrow } from './load';
+import { loadContentOrThrow, type ContentGraph } from './load';
 import { buildKaalchakraIndex, type KcItem } from './kaalchakra';
 import { buildCitationIndex, type CitedBy } from './references';
 import { CATEGORY_LABELS, type Category } from './labels';
@@ -18,23 +18,26 @@ export const CATEGORY_META: Record<Category, { title: string; description: strin
   language: { title: CATEGORY_LABELS.language, description: 'Sanskrit and the languages of Bharat: scripts, grammar from Panini onward, and how the words carry the civilisation.' },
 };
 
-let index: KcItem[] | undefined;
-
 export function getGraph() {
   return loadContentOrThrow();
 }
 
+/** Derived from the graph, rebuilt only when loadContent returns a new graph (a content edit under `next dev`). */
+let index: { graph: ContentGraph; items: KcItem[] } | undefined;
+
 export function getIndex(): KcItem[] {
-  if (!index || process.env.NODE_ENV === 'development') index = buildKaalchakraIndex(getGraph());
-  return index;
+  const graph = getGraph();
+  if (index?.graph !== graph) index = { graph, items: buildKaalchakraIndex(graph) };
+  return index.items;
 }
 
-let citations: Map<string, CitedBy> | undefined;
+let citations: { graph: ContentGraph; bySource: Map<string, CitedBy> } | undefined;
 
 /** Source id -> every entity, article, correction, quiz and published debate that cites it. */
 export function getCitationIndex(): Map<string, CitedBy> {
-  if (!citations || process.env.NODE_ENV === 'development') citations = buildCitationIndex(getGraph());
-  return citations;
+  const graph = getGraph();
+  if (citations?.graph !== graph) citations = { graph, bySource: buildCitationIndex(graph) };
+  return citations.bySource;
 }
 
 export function issueUrl(title: string, body: string): string {
