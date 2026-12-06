@@ -23,6 +23,8 @@
  *
  * Page types measured: home, Kaalchakra (wheel and Map view), entity, article, search and search results, a source
  * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), and the open data page.
+ * The Hindi site (/hi, docs/i18n.md) is held to the same budgets on its home page, Kaalchakra, a translated entity,
+ * a translated article and search: it preloads other font subsets and renders Devanagari, so it is measured, not assumed.
  *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
  */
@@ -43,7 +45,15 @@ const pages = {
   learningPath: `${base}/learn/how-we-date-ashoka`,
   debate: `${base}/debates/date-of-the-mahabharata-war`,
   data: `${base}/data`,
+  hindiHome: `${base}/hi`,
+  hindiKaalchakra: `${base}/hi/kaalchakra`,
+  hindiEntity: `${base}/hi/archive/person/ashoka`,
+  hindiArticle: `${base}/hi/science/plastic-surgery`,
+  hindiSearch: `${base}/hi/search`,
 };
+
+/** A page's path may start with a language code; the budgets below apply to the page whatever its language. */
+const LANG = '(?:hi/)?';
 
 const everyPage = {
   'categories:performance': ['error', { minScore: 0.9, aggregationMethod: 'median' }],
@@ -87,11 +97,11 @@ module.exports = {
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 250 * KB, aggregationMethod: 'median' }] },
         },
         {
-          matchingUrlPattern: `^${base}/search`,
+          matchingUrlPattern: `^${base}/${LANG}search`,
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 160 * KB, aggregationMethod: 'median' }] },
         },
         {
-          matchingUrlPattern: `^${base}/(?!kaalchakra|search)`,
+          matchingUrlPattern: `^${base}/${LANG}(?!kaalchakra|search|hi/)`,
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 150 * KB, aggregationMethod: 'median' }] },
         },
       ],
