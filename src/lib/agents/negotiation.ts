@@ -60,7 +60,15 @@ export function homeMarkdownRewrite() {
  * it there); its Markdown points back at the page; each discovery file gets its media type (the extensionless ones
  * have none otherwise) and open CORS so browser-based agents can read it.
  */
-export function discoveryHeaders() {
+/** A next.config.ts header rule, with the request conditions it may carry. */
+export interface HeaderRule {
+  source: string;
+  has?: (typeof ACCEPTS_MARKDOWN)[];
+  missing?: (typeof ACCEPTS_MARKDOWN)[];
+  headers: { key: string; value: string }[];
+}
+
+export function discoveryHeaders(): HeaderRule[] {
   const markdown = [
     { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
     { key: 'Link', value: `<${SITE_URL}/>; rel="canonical"` },
