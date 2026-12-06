@@ -14,12 +14,16 @@
  */
 
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../../i18n/locales';
+import { WORKER_ENDPOINTS } from '../agents/endpoints';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
-import { MCP_PATH } from '../agents/mcp-constants';
 import { contentSignalValue } from '../agents/robots';
 import { CATEGORIES } from '../content/labels';
 import { entityHref, sourceHref } from '../content/hrefs';
 import { SITE_URL } from '../content/site-url';
+import { sourceIdentifiers } from '../content/verification';
+import type { Source } from '../content/schema';
+import type { AgentData } from '../mcp/worker';
+import type { IdentifierKind } from '../mcp/archive';
 import type { NegotiatedPage, WorkerRoutes } from './worker';
 
 export const LIMITS = {
@@ -156,16 +160,31 @@ export function workerRoutes(aliases: Aliases): WorkerRoutes {
 }
 
 /**
+ * Data the Worker's agent endpoints (src/lib/mcp/worker.ts) need that the open data export does not hold: which
+ * identifiers of each source passed the verification gate (content/verification.json), so `get_source` links only
+ * those, as the source pages do. Sources with no verified identifier are left out.
+ */
+export function agentData(sources: Iterable<Source>): AgentData {
+  const verifiedIdentifiers: Record<string, IdentifierKind[]> = {};
+  for (const s of sources) {
+    const kinds = sourceIdentifiers(s).filter((i) => i.href).map((i) => i.kind);
+    if (kinds.length) verifiedIdentifiers[s.id] = kinds;
+  }
+  return { verifiedIdentifiers };
+}
+
+/**
  * The paths the Worker runs for before the asset layer, for `assets.run_worker_first` in wrangler.jsonc. A static
  * file cannot be generated from here (Wrangler reads its configuration as it is), so src/lib/hosting/cloudflare.test.ts
  * fails when the two differ.
  *
  * - The home page, which is served as Markdown to a request that asks for it (discoveryRouting).
- * - The MCP server for AI agents (src/lib/agents/mcp.ts), which no file answers.
  * - The Kaalchakra page in every language, for the deep links of merged entities.
  * - Every first path segment of an English page with a Markdown rendition, for content negotiation and the old
  *   pages of merged records. "/*" matches any depth below it.
  * - The 404 page's own address, which the asset layer would serve with status 200.
+ * - The agent endpoints the Worker answers in code (WORKER_ENDPOINTS: the MCP server, Search for Agents). No file
+ *   exists there, so they would reach the Worker anyway; listing them keeps POST and OPTIONS away from the asset layer.
  * - Not the React Server Component payloads beside each page (".txt", fetched on every in-site navigation and
  *   prefetch): they need nothing from the Worker, and they are most of the requests on these paths.
  */
@@ -175,7 +194,7 @@ export function workerFirstPatterns(): string[] {
     if (segment.startsWith(':category(')) return [...CATEGORIES];
     throw new Error(`Markdown page pattern starts with the parameter ${segment}, which cannot be listed as paths`);
   });
-  const patterns = [...Object.keys(discoveryRouting().negotiated), MCP_PATH, ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, '!/*.txt'];
+  const patterns = [...Object.keys(discoveryRouting().negotiated), ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, ...WORKER_ENDPOINTS, '!/*.txt'];
   if (patterns.length > LIMITS.workerFirstEntries) throw new Error(`run_worker_first would have ${patterns.length} entries; Cloudflare allows ${LIMITS.workerFirstEntries}`);
   return patterns;
 }

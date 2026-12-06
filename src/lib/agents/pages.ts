@@ -26,18 +26,20 @@ export const FEED_FILE = 'feed.xml';
 
 /**
  * The entries of public/ that scripts/build-agent-files.ts owns and replaces whole on every run (and that .gitignore
- * lists): the crawler files and one directory per first path segment of a Markdown rendition, all at the top level,
- * and the Atom feeds of the other languages, which sit under the language's code (public/hi/feed.xml,
- * public/hi/history/feed.xml) and are owned file by file, as /hi itself is the language's pages.
+ * lists): the crawler files, the agent discovery files (.well-known, and mcp for the MCP Server Card) and one directory
+ * per first path segment of a Markdown rendition, all at the top level, and the Atom feeds of the other languages,
+ * which sit under the language's code (public/hi/feed.xml, public/hi/history/feed.xml) and are owned file by file, as
+ * /hi itself is the language's pages.
  */
 export const AGENT_FILE_ROOTS: readonly string[] = [
   'robots.txt',
   'llms.txt',
   'sitemap.xml',
-  'index.md',
+  'home.md',
   'auth.md',
   '.well-known',
   'agents',
+  'mcp',
   SITEMAP_CHUNK_DIR,
   'archive',
   'sources',

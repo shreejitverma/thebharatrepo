@@ -2,6 +2,7 @@ import { preload } from 'react-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DraftNotice from '@/components/DraftNotice';
+import WebMcp from '@/components/WebMcp';
 import { READING_LEVEL_BOOT_SCRIPT } from '@/lib/reading-level';
 import { LocaleProvider } from '@/i18n/LocaleContext';
 import { LOCALES, localePath, type Locale } from '@/i18n/locales';
@@ -45,6 +46,7 @@ export default function SiteShell({ locale, switchTo, children }: { locale: Loca
             {children}
           </main>
           <Footer locale={locale} />
+          <WebMcp />
         </LocaleProvider>
       </body>
     </html>

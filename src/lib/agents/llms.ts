@@ -20,6 +20,8 @@ import { getMessages } from '../../i18n/messages';
 import { articleHref, markdownPath } from './pages';
 import { escapeMarkdown } from './markdown';
 import { FEED_LIMIT, feedPath, feeds } from './feed';
+import { A2A_PATH, AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, MCP_PATH, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, agentSkillPath } from './endpoints';
+import { MCP_TOOL_NAMES } from './mcp-constants';
 
 export interface LlmsInput {
   graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
@@ -90,8 +92,17 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '- Requesting a page URL with an `Accept: text/markdown` header returns the same Markdown.',
     '- Each page names its Markdown version in `<link rel="alternate" type="text/markdown">` and in a `Link` response header.',
     `- A Markdown page lists its datings and claims with grades, numbered citations, relations as links, and the cited works with their verified identifiers, then the review status, licence and how to cite. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
-    `- An MCP server (Model Context Protocol, streamable HTTP, no authentication) is at ${site}/mcp: \`search_archive\` finds pages, \`read_page\` returns one as Markdown, \`browse_archive\` lists every page of a type. Server card: ${site}/.well-known/mcp/server-card.json. A skill describing how to research and cite the archive: ${site}/.well-known/agent-skills/research-the-bharat-repo/SKILL.md.`,
     `- There is no llms-full.txt: the Markdown of every page together is ${mb(markdownBytes)}, too large to read in one request. For the whole archive use archive.json (${size(dataSizes['archive.json'])}) under Open data below; for one record, its Markdown page.`,
+    '',
+    '### Interfaces for agents',
+    '',
+    `- MCP server: ${site}${MCP_PATH} (Streamable HTTP, read-only tools: ${MCP_TOOL_NAMES.join(', ')}). Server Card: ${site}${SERVER_CARD_PATH}.`,
+    `- A2A agent: ${site}${A2A_PATH}, described by ${site}${AGENT_CARD_PATH}; deterministic search, entries with citations, and citing.`,
+    `- Search for Agents: ${site}${SEARCH_PATH}?q={query} returns Markdown results.`,
+    `- Agent skill for researching and citing the archive: ${site}${agentSkillPath(RESEARCH_SKILL)} (index: ${site}${AGENT_SKILLS_INDEX_PATH}).`,
+    `- Catalogs of every interface: ${site}${AI_CATALOG_PATH} (AI Catalog) and ${site}/.well-known/api-catalog (RFC 9727).`,
+    `- No authentication is needed anywhere; registering is optional and only raises rate limits: ${site}/auth.md.`,
+    '- The MCP server, the A2A agent and the search endpoint are answered by the Cloudflare Worker; where they answer 404, use the Markdown pages and the open data.',
     '',
     ...(languages.length
       ? [

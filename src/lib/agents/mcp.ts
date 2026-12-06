@@ -6,6 +6,10 @@
  * search runs over /agents/index.json (src/lib/agents/agent-index.ts), and a page is its Markdown rendition. Every
  * result carries the page URL and its Markdown URL, for citation.
  *
+ * The record tools (get_entity, get_article, get_source, list_debates, get_debate, timeline, cite) answer with
+ * structured data from the open data export, /data/archive.json (src/lib/mcp/tools.ts, shared with the A2A agent):
+ * every dating with its grade, method and lens, every claim with its cited works, relations, and how to cite.
+ *
  * Discovery: /.well-known/mcp/server-card.json (src/lib/agents/discovery.ts) names this endpoint.
  *
  * No node or Next.js imports: this file is bundled into the Worker, and loaded only when /mcp is asked for.
@@ -15,6 +19,8 @@ import { createMcpHandler, McpServer, type CallToolResult } from '@modelcontextp
 import * as z from 'zod';
 import { AGENT_RECORD_TYPES, createAgentSearch, pagePath, type AgentIndex, type AgentSearch } from './agent-search';
 import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp-constants';
+import type { Archive } from '../mcp/archive';
+import { TOOLS, ToolError, checkArguments, type ToolDefinition } from '../mcp/tools';
 
 export { MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_VERSION, MCP_TOOL_NAMES } from './mcp-constants';
 
@@ -24,6 +30,39 @@ export interface McpSources {
   loadIndex(): Promise<AgentIndex>;
   /** A published text file by site path, such as /archive/person/ashoka.md, or null if there is none. */
   readText(path: string): Promise<string | null>;
+  /** The open data export, indexed (src/lib/mcp/archive.ts), for the record tools. Without it they are not offered. */
+  loadArchive?(): Promise<Archive>;
+  /** Today's date, YYYY-MM-DD, for "accessed" in citations. */
+  today?(): string;
+}
+
+/** The record tools of src/lib/mcp/tools.ts that the server offers; `search` is search_archive's job here. */
+export const RECORD_TOOLS: readonly ToolDefinition[] = TOOLS.filter((t) => t.name !== 'search');
+
+/** A zod schema for the small JSON Schema subset the record tools use, so the SDK lists and validates them. */
+export function zodFor(schema: Record<string, unknown>): z.ZodObject {
+  const properties = (schema.properties ?? {}) as Record<string, Record<string, unknown>>;
+  const required = new Set((schema.required as string[] | undefined) ?? []);
+  const shape: Record<string, z.ZodType> = {};
+  for (const [name, p] of Object.entries(properties)) {
+    let field: z.ZodType;
+    if (p.enum) field = z.enum(p.enum as [string, ...string[]]);
+    else if (p.type === 'string') {
+      let str = z.string();
+      if (typeof p.minLength === 'number') str = str.min(p.minLength);
+      if (typeof p.maxLength === 'number') str = str.max(p.maxLength);
+      field = str;
+    } else if (p.type === 'integer') {
+      let int = z.number().int();
+      if (typeof p.minimum === 'number') int = int.min(p.minimum);
+      if (typeof p.maximum === 'number') int = int.max(p.maximum);
+      field = int;
+    } else if (p.type === 'boolean') field = z.boolean();
+    else throw new Error(`record tool parameter ${name} has a type this converter does not know`);
+    if (typeof p.description === 'string') field = field.describe(p.description);
+    shape[name] = required.has(name) ? field : field.optional();
+  }
+  return z.object(shape).strict();
 }
 
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
@@ -42,7 +81,9 @@ export const MCP_INSTRUCTIONS =
   'Bharat (India) and Sanatana Dharma. Every dating and claim cites its sources and carries an evidence grade from A ' +
   '(directly attested) to E (speculative); traditional (Puranic) chronology is marked as tradition, never as dated ' +
   'history. Use search_archive to find pages, then read_page for the full record with its datings, graded claims and ' +
-  'citations. Cite the page URL and give the evidence grade when you repeat a claim. Content is CC BY-SA 4.0.';
+  'citations, or get_entity, get_article, get_source and get_debate for the same record as structured data; timeline ' +
+  'lists entities in a span of years (negative years are BCE, no year 0) and cite gives a citation, BibTeX and the ' +
+  'licence. Cite the page URL and give the evidence grade when you repeat a claim. Content is CC BY-SA 4.0.';
 
 function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): McpServer {
   const server = new McpServer(
@@ -88,7 +129,7 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
       if (page !== '/' && !(await search()).find(page)) {
         return failure(`There is no page at ${page}, or it has no Markdown version. Pages in other languages and index pages are HTML only; use search_archive to find the record.`);
       }
-      const markdown = await sources.readText(page === '/' ? '/index.md' : `${page}.md`);
+      const markdown = await sources.readText(page === '/' ? '/home.md' : `${page}.md`);
       return markdown === null ? failure(`The Markdown of ${page} could not be read.`) : text(markdown);
     },
   );
@@ -121,6 +162,26 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
       return text(`Pages by type: ${Object.entries(s.counts()).map(([t, n]) => `${t} ${n}`).join(', ')}.\n\n${guide ?? `The reading guide is at ${sources.site}/llms.txt.`}`);
     },
   );
+
+  if (sources.loadArchive) {
+    const loadArchive = sources.loadArchive;
+    const context = async () => ({ archive: await loadArchive(), markdown: sources.readText, today: sources.today ?? (() => new Date().toISOString().slice(0, 10)) });
+    for (const tool of RECORD_TOOLS) {
+      server.registerTool(
+        tool.name,
+        { title: tool.title, description: tool.description, inputSchema: zodFor(tool.inputSchema), annotations: tool.annotations },
+        async (args: Record<string, unknown>) => {
+          try {
+            const data = await tool.handler(checkArguments(tool.inputSchema, args), await context());
+            return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data };
+          } catch (error) {
+            if (error instanceof ToolError) return failure(`Error: ${error.message}`);
+            throw error;
+          }
+        },
+      );
+    }
+  }
 
   return server;
 }

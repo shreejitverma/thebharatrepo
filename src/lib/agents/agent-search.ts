@@ -197,7 +197,8 @@ export function pagePath(input: string, site: string): string | null {
   }
   if (!value.startsWith('/')) value = `/${value}`;
   value = value.replace(/\.md$/, '').replace(/(.)\/+$/, '$1');
-  if (value === '/index') value = '/';
+  // The home page's rendition is /home.md (not /index.md: Vercel served public/index.md as the directory index of /).
+  if (value === '/index' || value === '/home') value = '/';
   if (!/^\/[a-z0-9/_-]*$/.test(value) || value.includes('//') || value.includes('/../')) return null;
   return value;
 }

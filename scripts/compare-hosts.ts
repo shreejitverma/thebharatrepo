@@ -26,6 +26,9 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../src/i18n/locales';
+import {
+  AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, ARD_PATH, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, WORKER_ENDPOINTS, agentSkillPath,
+} from '../src/lib/agents/endpoints';
 import { publicPages, type PageKind } from '../src/lib/agents/pages';
 import { E2E_FIXTURE_ROOT, ROOT, loadContentUncached } from '../src/lib/content/load';
 import { aliasPagePaths } from '../src/lib/hosting/cloudflare';
@@ -64,7 +67,16 @@ interface Documented {
 const MARKDOWN_ALTERNATE = /rel="alternate"; type="text\/markdown"/;
 
 /** The differences between `next start` and the Cloudflare build that are known, explained, and accepted. */
+/** The static agent discovery files added beside the API catalog (src/lib/agents/discovery.ts). */
+const AGENT_FILES = [SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, AI_CATALOG_PATH, ARD_PATH, AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, agentSkillPath(RESEARCH_SKILL)];
+
 const DOCUMENTED: Documented[] = [
+  {
+    id: 'worker-endpoint',
+    reason:
+      'The agent endpoints (src/lib/agents/endpoints.ts: MCP, A2A, Search for Agents, OAuth, the signed bot key directory) are answered by the Cloudflare Worker in code. `next start` and Vercel have no route there and answer 404 until the cutover (docs/deploy/cloudflare.md, "Agent endpoints before the cutover").',
+    matches: (_field, a, b, probe) => probe.kind === 'worker endpoint' && a.status === 404 && b.status !== 404,
+  },
   {
     id: 'vary',
     reason:
@@ -101,6 +113,12 @@ const DOCUMENTED: Documented[] = [
     reason:
       'Asked for as Markdown, a record with no rendition is the 404 page with status 404 on both. Next.js still labels it by path pattern: the HTML of the 404 page goes out as text/markdown with a canonical Link and Content-Signal. The Worker sends it as the HTML it is, without them.',
     matches: (field, a, b) => ['link', 'contentSignal', 'contentType', 'body'].includes(field) && a.status === 404 && b.status === 404 && mediaType(a.contentType) === 'text/markdown' && mediaType(b.contentType) === 'text/html',
+  },
+  {
+    id: 'type-header-on-404',
+    reason:
+      'A discovery file that the build did not write (the bot key directory, while no key is published) is the 404 page with status 404 on both. Next.js still applies the header rule of that path, so the HTML goes out labelled with the file\'s media type. Cloudflare sends it as the HTML it is.',
+    matches: (field, a, b) => ['contentType', 'body'].includes(field) && a.status === 404 && b.status === 404 && mediaType(a.contentType) !== 'text/html' && mediaType(b.contentType) === 'text/html',
   },
   {
     id: 'icon-type',
@@ -181,13 +199,16 @@ function buildProbes(size: number): Probe[] {
   for (const accept of ['text/markdown', 'text/markdown, text/html;q=0.8', 'text/html;q=0.9, text/markdown;q=0.5']) add('home markdown negotiated', '/', { Accept: accept });
   add('home markdown negotiated', '/?from=compare', MARKDOWN);
   add('home page for a browser', '/', { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' });
-  for (const p of ['/index.md', '/auth.md', '/.well-known/api-catalog']) {
+  for (const p of ['/home.md', '/auth.md', '/.well-known/api-catalog', ...AGENT_FILES]) {
     add('agent discovery file', p);
     add('agent discovery file', p, MARKDOWN);
   }
+  // The endpoints the Worker answers in code: 404 from `next start` (and from Vercel), answered on Cloudflare.
+  for (const p of WORKER_ENDPOINTS) add('worker endpoint', p);
+  add('worker endpoint', `${SEARCH_PATH}?q=ashoka`);
   for (const locale of others) {
     add(`markdown never negotiated (${locale})`, localePath(locale, '/'), MARKDOWN);
-    for (const p of ['/index.md', '/auth.md', '/.well-known/api-catalog']) add('not found', `/${locale}${p}`);
+    for (const p of ['/home.md', '/auth.md', '/.well-known/api-catalog']) add('not found', `/${locale}${p}`);
   }
   add('not found', '/.well-known/no-such-file');
 

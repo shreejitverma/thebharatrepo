@@ -6,4 +6,8 @@
 export const MCP_PATH = '/mcp';
 export const MCP_SERVER_NAME = 'com.thebharatrepo/archive';
 export const MCP_SERVER_VERSION = '1.0.0';
-export const MCP_TOOL_NAMES = ['search_archive', 'read_page', 'browse_archive', 'get_overview'] as const;
+/**
+ * Every tool, in the order tools/list gives them: the page tools first (search over the agent index, any page as
+ * Markdown), then the structured record tools over the open data export (src/lib/mcp/tools.ts).
+ */
+export const MCP_TOOL_NAMES = ['search_archive', 'read_page', 'browse_archive', 'get_overview', 'get_entity', 'get_article', 'get_source', 'list_debates', 'get_debate', 'timeline', 'cite'] as const;

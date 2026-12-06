@@ -4,10 +4,12 @@
  *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
  *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
- *   public/index.md, public/auth.md and public/.well-known/api-catalog
+ *   public/.well-known/http-message-signatures-directory
+ *                                     the Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), when
+ *                                     src/lib/webbotauth/public-keys.json holds a valid key
+ *   public/home.md, public/auth.md, public/.well-known/ (api-catalog, ai-catalog.json, ard.json, mcp/server-card.json,
+ *   agent-card.json, agent-skills/) and public/mcp/server-card
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
- *   public/.well-known/mcp/server-card.json, public/.well-known/agent-skills/
- *                                     the MCP server card and the Agent Skills index with its skill (src/lib/agents/discovery.ts)
  *   public/agents/index.json          the search index of the MCP server (src/lib/agents/agent-index.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
@@ -33,9 +35,13 @@ import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
-import { AGENT_SKILLS_INDEX_PATH, MCP_SERVER_CARD_PATH, RESEARCH_SKILL_PATH, agentSkillsIndex, apiCatalog, authMd, homeMarkdown, mcpServerCard, researchSkill } from '../src/lib/agents/discovery';
+import { RESEARCH_SKILL_DESCRIPTION, agentCard, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from '../src/lib/agents/discovery';
+import { AGENT_CARD_PATH, AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath } from '../src/lib/agents/endpoints';
+import { MCP_TOOL_NAMES } from '../src/lib/agents/mcp-constants';
 import { AGENT_INDEX_PATH, buildAgentIndex } from '../src/lib/agents/agent-index';
 import { contentFileDates } from './content-commit-date';
+import { publishedDirectory } from '../src/lib/webbotauth/keys';
+import { DIRECTORY_PATH } from '../src/lib/webbotauth/signatures';
 
 async function main() {
   const started = performance.now();
@@ -64,6 +70,12 @@ async function main() {
   const markdownBytes = [...markdown.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
+  const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+  const skill = researchSkill(undefined, MCP_TOOL_NAMES);
+  const card = json(serverCard());
+  const catalog = json(aiCatalog(undefined, MCP_TOOL_NAMES));
+  // The Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), only while a published key is valid.
+  const botKeys = await publishedDirectory();
   const agentIndex = buildAgentIndex(g);
   const indexed = new Set(agentIndex.records.map((r) => markdownPath(r.path)));
   const unindexed = expected.filter((p) => !indexed.has(p));
@@ -75,14 +87,19 @@ async function main() {
     return [feedPath(locale, category).slice(1), atomFeed({ locale, category, entries, fallbackUpdated })] as [string, string];
   });
   const files = new Map<string, string>([
+    ...(botKeys ? [[DIRECTORY_PATH.slice(1), botKeys] as [string, string]] : []),
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
-    ['index.md', homeMarkdown(llms)],
+    ['home.md', homeMarkdown(llms)],
     ['auth.md', authMd()],
-    ['.well-known/api-catalog', `${JSON.stringify(apiCatalog(), null, 2)}\n`],
-    [MCP_SERVER_CARD_PATH.slice(1), `${JSON.stringify(mcpServerCard(), null, 2)}\n`],
-    [AGENT_SKILLS_INDEX_PATH.slice(1), `${JSON.stringify(agentSkillsIndex(), null, 2)}\n`],
-    [RESEARCH_SKILL_PATH.slice(1), researchSkill()],
+    ['.well-known/api-catalog', json(apiCatalog())],
+    [SERVER_CARD_PATH.slice(1), card],
+    [SERVER_CARD_WELL_KNOWN_PATH.slice(1), card],
+    [AI_CATALOG_PATH.slice(1), catalog],
+    [ARD_PATH.slice(1), catalog],
+    [AGENT_CARD_PATH.slice(1), json(agentCard())],
+    [agentSkillPath(RESEARCH_SKILL).slice(1), skill],
+    [AGENT_SKILLS_INDEX_PATH.slice(1), json(agentSkillsIndex([{ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, text: skill }]))],
     [AGENT_INDEX_PATH.slice(1), JSON.stringify(agentIndex)],
     ...Object.entries(sitemaps),
     ...atom,

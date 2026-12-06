@@ -11,7 +11,8 @@
  *    payloads (.txt) move with their pages: the browser asks for them at the page's public URL.
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
  *    /_not-found route is removed so that it is not a page.
- * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker.
+ * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
+ *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: the file count and the largest file are checked against Cloudflare's limits and reported with the
  *    room left.
  * 6. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
@@ -30,7 +31,7 @@ import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
 import { E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
-import { LIMITS, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
+import { LIMITS, agentData, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 
 export const OUT_DIR = path.join(ROOT, 'out');
@@ -126,6 +127,7 @@ function main() {
   const redirects = redirectsFile(aliases);
   const headers = headersFile();
   const routes = workerRoutes(aliases);
+  const agents = agentData(g.sources.values());
   const pagefind = path.join(ROOT, 'public', 'pagefind');
   if (!fs.existsSync(path.join(pagefind, 'pagefind.js'))) fail('public/pagefind has no search index: scripts/build-search.ts must run before this script');
 
@@ -156,6 +158,7 @@ function main() {
   fs.writeFileSync(path.join(OUT_DIR, '_headers'), headers);
   fs.mkdirSync(BUILD_DIR, { recursive: true });
   fs.writeFileSync(path.join(BUILD_DIR, 'routes.json'), `${JSON.stringify(routes, null, 2)}\n`);
+  fs.writeFileSync(path.join(BUILD_DIR, 'mcp.json'), `${JSON.stringify(agents)}\n`);
 
   // 5. Limits.
   let files = 0;

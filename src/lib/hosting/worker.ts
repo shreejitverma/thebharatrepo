@@ -19,22 +19,22 @@
  *    HTML page's Link to its Markdown. `_headers` rules do not apply to responses a Worker builds.
  * 5. The home page asked for as Markdown, and the Link header of its HTML that names the agent discovery files
  *    (src/lib/agents/discovery.ts): the same negotiation for one exact path, from the same rules as next.config.ts.
- * 6. The MCP server for AI agents at /mcp (src/lib/agents/mcp.ts), which a file host cannot answer at all. It is
- *    passed in as `options.mcp` and loaded only when /mcp is asked for, so the rest of the site never pays for it.
- * 7. The 404 page (src/app/global-not-found.tsx, exported as /404), with status 404, for every address that
+ * 6. The 404 page (src/app/global-not-found.tsx, exported as /404), with status 404, for every address that
  *    matches nothing, in any language. The asset layer could serve it by itself (`not_found_handling`), but it
  *    would then give it the `_headers` of the path asked for: a missing script under /_next/static, as a browser
  *    asks for after a deployment replaced it, would be a 404 that the browser may keep for a year.
+ * 7. The agent endpoints that no file can be (src/lib/agents/endpoints.ts): the MCP server at /mcp (src/lib/agents/mcp.ts,
+ *    loaded only when /mcp is asked for, so the rest of the site never pays for it), the A2A agent, Search for Agents,
+ *    the OAuth provider and the signed bot key directory, passed in as `endpoints` (src/lib/mcp/worker.ts) and given
+ *    the site's headers and noindex.
  *
  * No node or Next.js imports: this file is bundled into the Worker. Everything it knows about the content comes in
  * as WorkerRoutes, generated at build time (scripts/build-cloudflare.ts).
  */
 
-import { MCP_PATH } from '../agents/mcp-constants';
-
 /** A page at one exact path that is served as a Markdown file when the request's Accept names text/markdown. */
 export interface NegotiatedPage {
-  /** The Markdown file, such as "/index.md". */
+  /** The Markdown file, such as "/home.md". */
   markdown: string;
   /** Headers of the Markdown response. */
   markdownHeaders: Readonly<Record<string, string>>;
@@ -73,6 +73,15 @@ export interface Assets {
   fetch(request: Request): Promise<Response>;
 }
 
+/** The Worker's bindings and secrets (wrangler.jsonc, `wrangler secret put`), as endpoints read them. */
+export type WorkerEnv = Readonly<Record<string, unknown>>;
+
+/**
+ * A path the Worker answers in code, whatever the method (src/lib/mcp/worker.ts, src/lib/oauth/provider.ts). An
+ * endpoint that answers null declines the request, which is then routed like any other path (its file, or the 404 page).
+ */
+export type Endpoint = (request: Request, assets: Assets, env: WorkerEnv) => Promise<Response | null>;
+
 const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
 const PERMANENT_REDIRECT = 308;
 /** What the asset layer sends with every file that is not immutable: reuse only after asking again. */
@@ -96,15 +105,7 @@ function withPath(request: Request, pathname: string): Request {
   return new Request(url, request);
 }
 
-/** The MCP endpoint's path. */
-export const MCP_ENDPOINT = MCP_PATH;
-
-export interface HandlerOptions {
-  /** Serves /mcp. Without it /mcp is an ordinary path, which matches no file: the 404 page. */
-  mcp?: (request: Request, assets: Assets) => Promise<Response>;
-}
-
-export function createHandler(routes: WorkerRoutes, options: HandlerOptions = {}) {
+export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<string, Endpoint>> = {}) {
   const markdownPage = new RegExp(`^(?:${routes.markdownPages})$`);
   const kaalchakra = new Set(routes.kaalchakraPaths);
 
@@ -128,18 +129,15 @@ export function createHandler(routes: WorkerRoutes, options: HandlerOptions = {}
     });
   }
 
-  return async function handle(request: Request, assets: Assets): Promise<Response> {
+  return async function handle(request: Request, assets: Assets, env: WorkerEnv = {}): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
     const site = siteHeaders(url);
 
-    if (pathname === MCP_ENDPOINT && options.mcp) {
-      // An API, not a page: its own CORS and caching headers stand, and it is never indexed.
-      const response = await options.mcp(request, assets);
-      const out = new Response(response.body, response);
-      out.headers.set('X-Robots-Tag', 'noindex');
-      if (routes.headers['Strict-Transport-Security']) out.headers.set('Strict-Transport-Security', routes.headers['Strict-Transport-Security']);
-      return out;
+    // The agent endpoints: APIs, not pages, so never indexed; their own CORS and caching headers stand beside the site's.
+    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) {
+      const answer = await endpoints[pathname](request, assets, env);
+      if (answer) return withHeaders(answer, { ...site, 'X-Robots-Tag': 'noindex' });
     }
 
     if (kaalchakra.has(pathname)) {

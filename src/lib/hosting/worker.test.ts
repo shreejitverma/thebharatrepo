@@ -17,7 +17,7 @@ const handle = createHandler(routes);
 
 const FILES: Record<string, { type: string; body: string }> = {
   '/': { type: 'text/html; charset=utf-8', body: '<html lang="en">home' },
-  '/index.md': { type: 'text/markdown', body: '# The Bharat Repo' },
+  '/home.md': { type: 'text/markdown', body: '# The Bharat Repo' },
   '/hi': { type: 'text/html; charset=utf-8', body: '<html lang="hi">home' },
   '/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="en">kaalchakra' },
   '/hi/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="hi">kaalchakra' },
@@ -175,7 +175,14 @@ describe('Markdown content negotiation', () => {
 });
 
 describe('the home page', () => {
-  const DISCOVERY = '</index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </auth.md>; rel="help"; type="text/markdown"';
+  const DISCOVERY = [
+    '</home.md>; rel="alternate"; type="text/markdown"',
+    '</.well-known/api-catalog>; rel="api-catalog"',
+    '</llms.txt>; rel="describedby"; type="text/markdown"',
+    '</auth.md>; rel="help"; type="text/markdown"',
+    '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+    '</mcp/server-card>; rel="service-desc"; type="application/mcp-server-card+json"',
+  ].join(', ');
 
   it('is served as its Markdown to a request that asks for it, with the headers of a Markdown rendition', async () => {
     for (const path of ['/', '/?utm=x']) {
@@ -187,7 +194,7 @@ describe('the home page', () => {
       expect(response.headers.get('content-signal')).toBe('search=yes, ai-input=yes, ai-train=yes');
       expect(response.headers.get('vary')).toBe('Accept');
       expect(response.headers.get('access-control-allow-origin')).toBe('*');
-      expect(new URL(assets.requests[0].url).pathname).toBe('/index.md');
+      expect(new URL(assets.requests[0].url).pathname).toBe('/home.md');
     }
   });
 
@@ -259,7 +266,7 @@ describe('the MCP endpoint', () => {
     const seen: string[] = [];
     const files = fakeAssets();
     const withMcp = createHandler(routes, {
-      mcp: async (request, assets) => {
+      '/mcp': async (request, assets) => {
         seen.push(`${request.method} ${new URL(request.url).pathname} ${assets === files}`);
         return new Response('{}', { headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } });
       },

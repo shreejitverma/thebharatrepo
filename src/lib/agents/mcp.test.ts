@@ -1,5 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { createMcpEndpoint } from './mcp';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { SUPPORTED_PROTOCOL_VERSIONS as SDK_VERSIONS } from '@modelcontextprotocol/server';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadPublicContent, writeDataExport } from '../../../scripts/data-export';
+import { Archive, type ArchiveExport } from '../mcp/archive';
+import { SUPPORTED_PROTOCOL_VERSIONS } from './endpoints';
+import { MCP_TOOL_NAMES } from './mcp-constants';
+import { RECORD_TOOLS, createMcpEndpoint, zodFor } from './mcp';
 import type { AgentIndex } from './agent-search';
 
 const SITE = 'https://www.thebharatrepo.com';
@@ -12,7 +20,7 @@ const index: AgentIndex = {
 };
 const FILES: Record<string, string> = {
   '/archive/person/ashoka.md': '# Ashoka\n\nGrade A: the Maski edict names him.\n',
-  '/index.md': '# The Bharat Repo\n',
+  '/home.md': '# The Bharat Repo\n',
   '/llms.txt': '# The Bharat Repo\n\n> Evidence-based archive.\n',
 };
 
@@ -84,5 +92,68 @@ describe('MCP endpoint', () => {
     const response = await endpoint(new Request(`${SITE}/mcp`, { method: 'OPTIONS' }));
     expect(response.status).toBe(204);
     expect(response.headers.get('access-control-allow-methods')).toContain('POST');
+  });
+});
+
+describe('MCP endpoint with the record tools', () => {
+  let withArchive: (request: Request) => Promise<Response>;
+
+  beforeAll(() => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-mcp-sdk-'));
+    try {
+      writeDataExport(dir, loadPublicContent() as Parameters<typeof writeDataExport>[1], { date: '2026-12-01T00:00:00.000Z', note: null });
+      const archive = new Archive(JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8')) as ArchiveExport);
+      withArchive = createMcpEndpoint({ site: SITE, loadIndex: async () => index, readText: async (p) => FILES[p] ?? null, loadArchive: async () => archive, today: () => '2026-12-06' });
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  async function rpcWith(body: object) {
+    const response = await withArchive(new Request(`${SITE}/mcp`, { method: 'POST', headers: HEADERS, body: JSON.stringify(body) }));
+    const text = await response.text();
+    return JSON.parse(text.startsWith('{') ? text : text.split('\n').find((l) => l.startsWith('data: '))!.slice(6));
+  }
+
+  it('advertises the protocol versions of the SDK it is built on', () => {
+    expect(SUPPORTED_PROTOCOL_VERSIONS).toEqual(SDK_VERSIONS);
+  });
+
+  it('lists every tool, read-only, in the published order, with distinct names', async () => {
+    const { result } = await rpcWith({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
+    const tools = result.tools as { name: string; annotations?: { readOnlyHint?: boolean }; inputSchema: { properties: Record<string, unknown> } }[];
+    expect(tools.map((t) => t.name)).toEqual([...MCP_TOOL_NAMES]);
+    expect(new Set(tools.map((t) => t.name)).size).toBe(tools.length);
+    expect(tools.every((t) => t.annotations?.readOnlyHint)).toBe(true);
+    expect(Object.keys(tools.find((t) => t.name === 'timeline')!.inputSchema.properties)).toEqual(expect.arrayContaining(['from', 'to', 'lens', 'contained']));
+  });
+
+  it('returns a record with graded datings, cited claims and the page Markdown', async () => {
+    const { result } = await rpcWith({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_entity', arguments: { id: 'person.ashoka' } } });
+    expect(result.isError).toBeFalsy();
+    const data = result.structuredContent as { canonicalUrl: string; datings: { grade: string }[]; claims: { sources: unknown[] }[]; markdown: string };
+    expect(data.canonicalUrl).toBe(`${SITE}/archive/person/ashoka`);
+    expect(data.datings[0].grade).toMatch(/^[A-E]$/);
+    expect(data.claims[0].sources.length).toBeGreaterThan(0);
+    expect(data.markdown).toContain('Maski edict');
+    expect(JSON.parse(result.content[0].text)).toEqual(data);
+  });
+
+  it('reports an unknown record as a tool error and refuses bad arguments', async () => {
+    const missing = (await rpcWith({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_entity', arguments: { id: 'person.nobody-at-all' } } })).result;
+    expect(missing.isError).toBe(true);
+    expect(missing.content[0].text).toContain('Use the search tool');
+    const bad = await rpcWith({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'timeline', arguments: { from: 'old', to: 10 } } });
+    expect(bad.error ?? bad.result?.isError).toBeTruthy();
+  });
+
+  it("converts the record tools' schemas faithfully", () => {
+    const schema = zodFor({ type: 'object', properties: { id: { type: 'string', minLength: 1 }, n: { type: 'integer', minimum: 1, maximum: 3 }, lens: { type: 'string', enum: ['a', 'b'] } }, required: ['id'] });
+    expect(schema.safeParse({ id: 'x' }).success).toBe(true);
+    expect(schema.safeParse({ id: '' }).success).toBe(false);
+    expect(schema.safeParse({ id: 'x', n: 4 }).success).toBe(false);
+    expect(schema.safeParse({ id: 'x', lens: 'c' }).success).toBe(false);
+    expect(schema.safeParse({ id: 'x', other: 1 }).success).toBe(false);
+    expect(RECORD_TOOLS.map((t) => t.name)).toEqual(MCP_TOOL_NAMES.slice(4));
   });
 });
