@@ -1,10 +1,9 @@
 /**
  * robots.txt, written as a static file by scripts/build-agent-files.ts.
  *
- * Owner policy: search engines and AI assistants fetching a page for a person may read the whole site. AI training is
- * not granted here (ai-train=no): training crawlers are blocked by Cloudflare until its Pay per crawl admits the site,
- * and are then charged through it, all enforced at Cloudflare's edge, not in this file. Cloudflare's Bot Preference
- * Sync prepends its managed bot rules above this file's content, so the served robots.txt starts with them.
+ * Owner policy: search engines, AI assistants fetching a page for a person, and AI training crawlers may all read the
+ * whole site; robots.txt blocks and discourages no one. Cloudflare's Bot Preference Sync prepends its managed bot
+ * rules above this file's content, so the served robots.txt starts with them.
  *
  * Content Signals (https://contentsignals.org, Cloudflare's Content Signals Policy) state the permitted uses: the
  * comment block is the policy's standard text, and the Content-Signal line sits in the group it applies to.
@@ -16,7 +15,7 @@
 import { SITE_URL } from '../content/site-url';
 
 /** The permitted uses, in the order Cloudflare writes them. */
-export const CONTENT_SIGNALS = { search: 'yes', 'ai-input': 'yes', 'ai-train': 'no' } as const;
+export const CONTENT_SIGNALS = { search: 'yes', 'ai-input': 'yes', 'ai-train': 'yes' } as const;
 
 export function contentSignalValue(): string {
   return Object.entries(CONTENT_SIGNALS)
@@ -57,12 +56,9 @@ const CONTENT_SIGNALS_POLICY = `# As a condition of accessing this website, you 
 export function robotsTxt(site = SITE_URL): string {
   return `${CONTENT_SIGNALS_POLICY}
 
-# Search engines and AI agents acting for a person may read every page, including its Markdown
-# version at the page URL plus .md, and the open data in /data/. A guide for AI agents: ${site}/llms.txt
-#
-# AI training access is governed by Cloudflare, not by this file: training crawlers are blocked
-# until Cloudflare's pay per crawl admits this site, and are then charged through it. Cloudflare
-# prepends its managed bot rules above this file.
+# Every page, including its Markdown version at the page URL plus .md, and the open data in /data/.
+# A guide for AI agents: ${site}/llms.txt
+# Cloudflare (Bot Preference Sync) prepends its managed bot rules above this file.
 
 User-agent: *
 Content-Signal: ${contentSignalValue()}

@@ -848,7 +848,7 @@ test.describe('files for search engines and AI agents', () => {
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toMatch(/^text\/plain/);
     const text = await res.text();
-    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n');
+    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n');
     expect(text).not.toMatch(/^Disallow:/m);
     expect(text).toContain(`Sitemap: ${SITE}/sitemap.xml`);
   });
