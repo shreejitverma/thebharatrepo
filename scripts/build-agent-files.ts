@@ -22,6 +22,7 @@
  * swapped in whole, so no file of a deleted or renamed record survives.
  */
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -80,8 +81,10 @@ async function main() {
   const indexed = new Set(agentIndex.records.map((r) => markdownPath(r.path)));
   const unindexed = expected.filter((p) => !indexed.has(p));
   if (unindexed.length) throw new Error(`the MCP search index misses ${unindexed.length} Markdown page(s), such as ${unindexed[0]}`);
-  // Dated like the sitemap; a feed with no dated entry falls back to the archive's last change, else the build time.
-  const fallbackUpdated = archiveDate ?? new Date().toISOString();
+  // Dated like the sitemap; a feed with no dated entry falls back to the archive's last change, else the date of the
+  // commit being built. Never the build time: two builds of one commit must write the same bytes (the parity check
+  // between next start and the Cloudflare build compares them, and failed on the feeds of a shallow clone).
+  const fallbackUpdated = archiveDate ?? headCommitDate() ?? '2026-01-01T00:00:00Z';
   const atom = feeds(g).map(({ locale, category }) => {
     const entries = feedEntries({ pages, graph: localizeGraph(g, locale), dates, archiveDate, locale, category });
     return [feedPath(locale, category).slice(1), atomFeed({ locale, category, entries, fallbackUpdated })] as [string, string];
@@ -138,3 +141,13 @@ main().catch((error: Error) => {
   console.log(`error: build-agent-files: ${error.message}${error.cause instanceof Error ? `\n  ${error.cause.message}` : ''}`);
   process.exitCode = 1;
 });
+
+/** The committer date of HEAD (ISO 8601), which a shallow clone also has, or null outside a git checkout. */
+function headCommitDate(): string | null {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return date ? new Date(date).toISOString() : null;
+  } catch {
+    return null;
+  }
+}
