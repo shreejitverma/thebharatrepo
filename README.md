@@ -40,7 +40,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 
 ```sh
 npm ci
-npm run dev                     # local site at http://localhost:3000 (predev writes the open data and Kaalchakra data)
+npm run dev                     # local site at http://localhost:3000 (predev writes the open data, Kaalchakra data and agent files)
 npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, route clipping, URL state, wheel motion, palette contrast)
 npm run typecheck
 npm run lint
@@ -53,6 +53,7 @@ npm run content:report          # coverage: entities, grades, kinds, sources
 npm run content:verify-sources  # resolve every DOI, ISBN, OCLC, QID and Commons file, and each URL that is a source's only identifier; exit 1 on any mismatch
 npm run data:export             # generate JSON, CSV, JSON Schema and manifest
 npm run data:verify-export      # check checksums, re-import through the validators, and compare byte for byte
+npm run agents:build            # robots.txt, sitemap.xml, llms.txt and the Markdown page renditions (needs data:export first)
 npm run build                   # validate, offline verification gate, open data export and its round trip, then next build and the Pagefind index
 npm run build:e2e               # the same build plus the e2e fixture draft (e2e/fixtures/content), which the e2e suite proves never reaches the site
 npm run search:build            # rebuild only the Pagefind index from an existing .next build
@@ -270,6 +271,32 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - Every file carries the content version of the build that wrote it (a hash of the index); text from another build is not shown beside the core, and the panel asks for a reload instead.
 - Only the entry and search files hold language-dependent text, so a translation adds its own copies of those and shares the core; a language whose names differ adds a small file of names by id, loaded with the core.
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
+
+## For agents and crawlers
+
+Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read the whole site.
+Bulk AI training crawlers are charged through Cloudflare Pay per crawl, which is configured in Cloudflare, not in this repository.
+`scripts/build-agent-files.ts` (`npm run agents:build`, run by `content:build`) writes these as static files into `public/`, so no function serves them; the builders are pure functions in `src/lib/agents/`.
+
+| URL | What |
+|---|---|
+| `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. |
+| `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack. `lastmod` is the last first-parent commit that changed the page's content files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`. `LOCALES` in `src/lib/agents/sitemap.ts` lists the languages; adding `{ hreflang: 'hi', prefix: '/hi' }` gives every URL its `xhtml:link` alternates and `x-default`. |
+| `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
+| `<page>.md` | A Markdown rendition of every entity, article, source, learning path and published debate, such as `/archive/person/ashoka.md`: YAML frontmatter, summary, datings with grades and lenses, claims with numbered citations, relations as links to other `.md` pages, the cited works with their verified identifiers, then review status, canonical URL, licence and how to cite. |
+
+- The same Markdown is served for the page URL when the request's `Accept` header names `text/markdown`: a `beforeFiles` rewrite in `next.config.ts` with a header condition (`src/lib/agents/negotiation.ts`), which Vercel runs as a static route.
+  Browsers never send `text/markdown`, so they always get HTML.
+  Cloudflare's Markdown for Agents converts only HTML, so it leaves these responses alone.
+- Each content page names its Markdown in `<link rel="alternate" type="text/markdown">` and in a `Link` response header; each Markdown response carries `Link: <page>; rel="canonical"`, `Content-Signal` and `Vary: Accept`.
+  Next.js replaces any `Vary` added to the HTML pages with its own, and Cloudflare ignores `Vary`: a Cloudflare cache rule that caches HTML pages (by default Cloudflare does not) must bypass the cache when the `Accept` header contains `text/markdown`, or a browser could be served the Markdown stored under the page URL.
+- Pages carry schema.org JSON-LD (`src/lib/agents/jsonld.ts`): the home page a `WebSite` with a `SearchAction` to `/search?q=`, an entity page a `WebPage` whose `mainEntity` is a `Person`, `Event`, `LandmarksOrHistoricalBuildings`, `CreativeWork`, `AdministrativeArea` or `Organization`, articles an `Article` with its citations, sources a `Book`, `Chapter` or `ScholarlyArticle` with only verified ISBN, DOI and OCLC identifiers, learning paths a `Course` with its `Quiz`, and `/data` a `Dataset` with one `DataDownload` per file.
+- The generated files sit in public/ entries the script owns whole (`AGENT_FILE_ROOTS` in `src/lib/agents/pages.ts`, listed in `.gitignore`): `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/`, `archive/`, `sources/`, `learn/`, `debates/` and one directory per article category. Keep other files out of them.
+- Leave Cloudflare's managed robots.txt off: it would prepend a second Content Signals block to this one.
+
+Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 633 KB for 4,337 URLs, `llms.txt` 45 KB and `robots.txt` 1.5 KB, together 16.2 MB more in `public/` (20.9 MB to 37.1 MB).
+The step itself took 6 to 22 s on a heavily loaded laptop.
+The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
 
 ## Licence
 

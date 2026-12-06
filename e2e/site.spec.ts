@@ -840,6 +840,81 @@ test.describe('renamed sources keep their old URLs', () => {
   }
 });
 
+test.describe('files for search engines and AI agents', () => {
+  const SITE = 'https://www.thebharatrepo.com';
+
+  test('robots.txt allows every crawler, states the content signals and names the sitemap', async ({ request }) => {
+    const res = await request.get('/robots.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^text\/plain/);
+    const text = await res.text();
+    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n');
+    expect(text).not.toMatch(/^Disallow:/m);
+    expect(text).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  });
+
+  test('sitemap.xml lists the site pages and content pages, and no search or printable page', async ({ request }) => {
+    const res = await request.get('/sitemap.xml');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^(application|text)\/xml/);
+    const xml = await res.text();
+    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+    for (const path of ['/', '/kaalchakra', '/methodology', '/data', ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka']) {
+      expect(xml).toContain(`<loc>${SITE}${path === '/' ? '/' : path}</loc>`);
+    }
+    expect(xml).not.toContain('/search');
+    expect(xml).not.toContain('/print<');
+  });
+
+  test('llms.txt is the reading guide, linking Markdown pages and the open data', async ({ request }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^text\/plain/);
+    const text = await res.text();
+    expect(text.split('\n')[0]).toBe('# The Bharat Repo');
+    expect(text).toContain(`(${SITE}${ARTICLE_WITH_TABLE}.md)`);
+    expect(text).toContain(`(${SITE}/data/archive.json)`);
+  });
+
+  for (const path of [ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka', '/debates/date-of-the-buddha']) {
+    test(`${path} has a Markdown version, advertised by the page and served for Accept: text/markdown`, async ({ request, page }) => {
+      const md = await request.get(`${path}.md`);
+      expect(md.status()).toBe(200);
+      expect(md.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(md.headers().link).toBe(`<${SITE}${path}>; rel="canonical"`);
+      const text = await md.text();
+      expect(text).toMatch(new RegExp(`^---\\ntitle: .+\\nurl: ${SITE}${path}\\n`));
+      expect(text).toContain(`- Canonical page: ${SITE}${path}`);
+
+      const negotiated = await request.get(path, { headers: { Accept: 'text/markdown, text/html;q=0.8' } });
+      expect(negotiated.status()).toBe(200);
+      expect(negotiated.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(await negotiated.text()).toBe(text);
+
+      const html = await page.goto(path);
+      expect(html?.headers()['content-type']).toMatch(/^text\/html/);
+      expect(html?.headers().link).toContain(`<${path}.md>; rel="alternate"; type="text/markdown"`);
+      await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', `${SITE}${path}.md`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${path}`);
+    });
+  }
+
+  test('pages carry schema.org structured data', async ({ page }) => {
+    const types = async (path: string) => {
+      await page.goto(path);
+      const blocks = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((el) => JSON.parse(el.textContent ?? '')));
+      return blocks.flatMap((b) => (b['@graph'] ?? [b]).map((n: { '@type': string }) => n['@type']));
+    };
+    expect(await types('/')).toEqual(['WebSite', 'Organization']);
+    expect(await types(ENTITY)).toEqual(['WebPage', 'CreativeWork']);
+    expect(await types('/archive/person/ashoka')).toEqual(['WebPage', 'Person']);
+    expect(await types(ARTICLE_WITH_TABLE)).toEqual(['Article']);
+    expect(await types('/sources/thapar-2012-asoka-decline-mauryas')).toEqual(['Book']);
+    expect(await types('/learn/how-we-date-ashoka')).toEqual(['Course']);
+    expect(await types('/data')).toEqual(['Dataset']);
+  });
+});
+
 test('open data page links every export file, each matching its manifest checksum', async ({ page, request }) => {
   await page.goto('/data');
   await expect(page.getByRole('heading', { level: 1, name: 'Download the archive' })).toBeVisible();
