@@ -61,7 +61,7 @@ export function apiCatalog(site = SITE_URL) {
 }
 
 export function authMd(site = SITE_URL): string {
-  return `# Authentication for agents: ${SITE_NAME}
+  return `# ${SITE_NAME} auth.md
 
 No authentication is needed. ${SITE_NAME} has no accounts, API keys, OAuth flows or paid tiers, and nothing on the site is behind a login.
 
