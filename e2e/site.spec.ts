@@ -305,7 +305,9 @@ test.describe('navigation', () => {
     await page.locator('.kc-list button').first().click();
     const name = (await page.locator('.kc-panel h2').textContent())!.trim();
     await page.locator('.kc-panel .btn--primary').click();
-    await expect(page).toHaveURL(/\/archive\//);
+    // Poll the URL instead of toHaveURL: each failed toHaveURL retry snapshots the whole page's accessibility tree,
+    // which on the full List view blocks the very navigation being waited for (see e2e/wheel-motion.spec.ts).
+    await expect.poll(() => page.url()).toMatch(/\/archive\//);
     await expect(page.locator('h1')).toHaveText(name);
   });
 });
