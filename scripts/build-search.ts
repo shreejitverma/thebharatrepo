@@ -154,7 +154,10 @@ async function main() {
         continue;
       }
       if (!content.includes(`<html lang="${LOCALES[locale].htmlLang}"`)) {
-        problems.push(`${url}: page is not marked <html lang="${LOCALES[locale].htmlLang}">, so it would land in another language's index`);
+        problems.push(
+          `${url}: page is not marked <html lang="${LOCALES[locale].htmlLang}">, so it would land in another language's index` +
+            (problems.length === 0 ? ` (file ${path.relative(ROOT, file)} begins: ${JSON.stringify(content.slice(0, 240))})` : ''),
+        );
         continue;
       }
       const res = await index.addHTMLFile({ url, content });
