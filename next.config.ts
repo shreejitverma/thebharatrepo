@@ -32,6 +32,11 @@ assertPreviewNotDeployed();
 assertFixturesNotDeployed();
 
 /** Shared by both hosts. */
+/** Whether a rewrite or header rule matches on the Accept header (in `has` or `missing`). */
+function dependsOnAccept(rule: { has?: { type: string; key?: string }[]; missing?: { type: string; key?: string }[] }): boolean {
+  return [...(rule.has ?? []), ...(rule.missing ?? [])].some((c) => c.type === "header" && c.key?.toLowerCase() === "accept");
+}
+
 const base: NextConfig = {
   reactCompiler: true,
   // The root layout is under app/[lang], so no layout sits above an unmatched address: src/app/global-not-found.tsx
@@ -91,8 +96,18 @@ const serverConfig: NextConfig = {
   async headers() {
     return [
       ...IMMUTABLE_DIRECTORIES.map((dir) => ({ source: `${dir}/:file*`, headers: [{ key: "Cache-Control", value: IMMUTABLE }] })),
-      ...markdownHeaders(),
-      ...discoveryHeaders(),
+      // On Vercel, drop every rule that depends on the Accept header: its edge cache keys neither rewrites nor
+      // headers on Accept, so a Content-Type: text/markdown set for one agent was cached with the HTML page and sent
+      // to browsers, which then showed the home page as plain text (6 Dec 2026).
+      ...[...markdownHeaders(), ...discoveryHeaders()].flatMap((rule) =>
+        !process.env.VERCEL || !dependsOnAccept(rule)
+          ? [rule]
+          : // The home page's discovery Link header only excludes Markdown requests; with no negotiation on Vercel it
+            // can apply to every request.
+            rule.source === "/" && rule.missing && !rule.has
+            ? [{ source: rule.source, headers: rule.headers }]
+            : [],
+      ),
     ];
   },
   // out/ and build/ are the Cloudflare export of an earlier build in the same checkout (never present on Vercel).
