@@ -75,7 +75,7 @@ describe('pagePath', () => {
     expect(pagePath('archive/person/ashoka.md', SITE)).toBe('/archive/person/ashoka');
     expect(pagePath('https://thebharatrepo.com/archive/person/ashoka/', SITE)).toBe('/archive/person/ashoka');
     expect(pagePath('/', SITE)).toBe('/');
-    expect(pagePath('/index.md', SITE)).toBe('/');
+    expect(pagePath('/home.md', SITE)).toBe('/');
   });
 
   it('refuses another site, and anything that is not a plain path', () => {

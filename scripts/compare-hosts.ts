@@ -196,7 +196,7 @@ function buildProbes(size: number): Probe[] {
   for (const accept of ['text/markdown', 'text/markdown, text/html;q=0.8', 'text/html;q=0.9, text/markdown;q=0.5']) add('home markdown negotiated', '/', { Accept: accept });
   add('home markdown negotiated', '/?from=compare', MARKDOWN);
   add('home page for a browser', '/', { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' });
-  for (const p of ['/index.md', '/auth.md', '/.well-known/api-catalog', ...AGENT_FILES]) {
+  for (const p of ['/home.md', '/auth.md', '/.well-known/api-catalog', ...AGENT_FILES]) {
     add('agent discovery file', p);
     add('agent discovery file', p, MARKDOWN);
   }
@@ -205,7 +205,7 @@ function buildProbes(size: number): Probe[] {
   add('worker endpoint', `${SEARCH_PATH}?q=ashoka`);
   for (const locale of others) {
     add(`markdown never negotiated (${locale})`, localePath(locale, '/'), MARKDOWN);
-    for (const p of ['/index.md', '/auth.md', '/.well-known/api-catalog']) add('not found', `/${locale}${p}`);
+    for (const p of ['/home.md', '/auth.md', '/.well-known/api-catalog']) add('not found', `/${locale}${p}`);
   }
   add('not found', '/.well-known/no-such-file');
 

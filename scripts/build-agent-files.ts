@@ -7,7 +7,7 @@
  *   public/.well-known/http-message-signatures-directory
  *                                     the Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), when
  *                                     src/lib/webbotauth/public-keys.json holds a valid key
- *   public/index.md, public/auth.md, public/.well-known/ (api-catalog, ai-catalog.json, ard.json, mcp/server-card.json,
+ *   public/home.md, public/auth.md, public/.well-known/ (api-catalog, ai-catalog.json, ard.json, mcp/server-card.json,
  *   agent-card.json, agent-skills/) and public/mcp/server-card
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/agents/index.json          the search index of the MCP server (src/lib/agents/agent-index.ts)
@@ -79,7 +79,7 @@ async function main() {
     ...(botKeys ? [[DIRECTORY_PATH.slice(1), botKeys] as [string, string]] : []),
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
-    ['index.md', homeMarkdown(llms)],
+    ['home.md', homeMarkdown(llms)],
     ['auth.md', authMd()],
     ['.well-known/api-catalog', json(apiCatalog())],
     [SERVER_CARD_PATH.slice(1), card],

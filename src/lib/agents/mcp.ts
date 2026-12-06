@@ -129,7 +129,7 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
       if (page !== '/' && !(await search()).find(page)) {
         return failure(`There is no page at ${page}, or it has no Markdown version. Pages in other languages and index pages are HTML only; use search_archive to find the record.`);
       }
-      const markdown = await sources.readText(page === '/' ? '/index.md' : `${page}.md`);
+      const markdown = await sources.readText(page === '/' ? '/home.md' : `${page}.md`);
       return markdown === null ? failure(`The Markdown of ${page} could not be read.`) : text(markdown);
     },
   );

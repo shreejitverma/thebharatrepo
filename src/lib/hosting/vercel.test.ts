@@ -37,7 +37,7 @@ describe('next.config.ts on Vercel', () => {
     const home = headers.filter((h) => h.source === '/');
     expect(home).toHaveLength(1);
     expect(JSON.stringify(home[0])).toContain('rel=\\"api-catalog\\"');
-    expect(headers.some((h) => h.source === '/index.md')).toBe(true);
+    expect(headers.some((h) => h.source === '/home.md')).toBe(true);
   }, 60_000);
 
   it('keeps the negotiation for `next start`, where no shared cache sits in front', async () => {
