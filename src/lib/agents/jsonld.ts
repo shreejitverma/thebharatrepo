@@ -1,0 +1,378 @@
+/**
+ * schema.org structured data (JSON-LD) for the site's pages: the WebSite with its search, archive records, articles,
+ * sources, learning paths and the open data Dataset. Pure functions of the content, rendered by components/JsonLd.
+ *
+ * Choices:
+ * - Every record page is a WebPage (a CreativeWork, so it can carry `citation`, `license` and `temporalCoverage`) whose
+ *   `mainEntity` is the record itself, typed by what it is: Person, Event, LandmarksOrHistoricalBuildings for sites,
+ *   CreativeWork for texts and artifacts, AdministrativeArea for a polity with a known territory (a place or an
+ *   extent) and Organization for one without, and Thing for traditions, concepts and cosmology.
+ * - Dates are written as text (`temporalCoverage`, the page's own label such as "c. 268 to 232 BCE"), since schema.org
+ *   dates cannot express BCE years or ranges with circa. Only an Event wholly in the Common Era also gets ISO
+ *   `startDate` and `endDate` years.
+ * - Source identifiers are written only as verified (content/verification.json): a DOI or ISBN always passes the build
+ *   gate, a URL only when it is the source's sole identifier.
+ */
+
+import type { Article, ContentGraph, LearningPathDoc } from '../content/load';
+import { citationId, type CitationRef, type Entity, type Source } from '../content/schema';
+import { CATEGORY_LABELS, READING_LEVEL_LABELS, isTraditional } from '../content/labels';
+import { rankDatings, summarizeDatings } from '../content/lens';
+import { buildReferences, toCitationUse } from '../content/references';
+import { entityHref, sourceHref } from '../content/hrefs';
+import { learnHref, pathPlacement, resolveSteps } from '../content/learning';
+import { placementLabel } from '../content/debates';
+import { sourceIdentifiers, verifiedImage } from '../content/verification';
+import { DATA_FILES, DATA_LICENSE_URL, type DataFile, type Manifest } from '../content/open-data';
+import { SITE_NAME, SITE_URL } from '../content/site-url';
+import { articleHref } from './pages';
+
+export type JsonLd = { [key: string]: unknown };
+
+const CONTEXT = 'https://schema.org';
+const LANGUAGE = 'en';
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const organizationRef = { '@id': ORGANIZATION_ID };
+
+const organization: JsonLd = {
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon.svg`,
+  sameAs: ['https://github.com/shreejitverma/thebharatrepo'],
+};
+
+/** Drops undefined values, nulls and empty arrays, at any depth, so no property is written without a value. */
+export function compact<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(compact).filter((v) => v !== undefined && v !== null) as T;
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      const c = compact(v);
+      if (c === undefined || c === null || (Array.isArray(c) && c.length === 0)) continue;
+      out[k] = c;
+    }
+    return out as T;
+  }
+  return value;
+}
+
+/**
+ * JSON for an inline <script type="application/ld+json">: "<", ">" and "&" are escaped as JSON unicode escapes, so
+ * no text in the content (such as "</script>") can end the script element early. JSON.parse reads it back unchanged.
+ */
+export function jsonLdHtml(data: JsonLd): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+}
+
+/* ---------- The site ---------- */
+
+export function websiteJsonLd(description: string): JsonLd {
+  return compact({
+    '@context': CONTEXT,
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        description,
+        inLanguage: LANGUAGE,
+        license: DATA_LICENSE_URL,
+        publisher: organizationRef,
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+      organization,
+    ],
+  });
+}
+
+/* ---------- Sources ---------- */
+
+function sourceType(s: Source): string {
+  switch (s.type) {
+    case 'book':
+    case 'translation':
+    case 'reference-work':
+    case 'primary-text':
+      return 'Book';
+    case 'book-chapter':
+      return 'Chapter';
+    case 'journal-article':
+      return 'ScholarlyArticle';
+    case 'dataset':
+      return 'Dataset';
+    case 'web':
+      return 'WebPage';
+    case 'excavation-report':
+    case 'government-record':
+      return 'Report';
+    case 'manuscript':
+      return 'Manuscript';
+    default:
+      return 'CreativeWork';
+  }
+}
+
+/** A cited work as schema.org describes it, with its verified identifiers. */
+export function sourceNode(s: Source, id?: string): JsonLd {
+  const ids = sourceIdentifiers(s);
+  const verified = (kind: string) => ids.find((i) => i.kind === kind && i.href);
+  const doi = verified('DOI');
+  const isbn = verified('ISBN');
+  const oclc = verified('OCLC');
+  const url = verified('URL');
+  const type = sourceType(s);
+  return compact({
+    '@type': type,
+    '@id': id,
+    name: s.title,
+    author: s.authors.map((name) => ({ '@type': 'Person', name })),
+    editor: s.editors.map((name) => ({ '@type': 'Person', name })),
+    datePublished: s.year !== undefined ? isoYear(s.year) : undefined,
+    publisher: s.publisher ? { '@type': 'Organization', name: s.publisher } : undefined,
+    isPartOf: s.journal ? { '@type': 'Periodical', name: s.journal } : undefined,
+    volumeNumber: s.journal ? undefined : s.volume,
+    pagination: s.pages,
+    // isbn is a Book property; on other types the ISBN is written as an identifier.
+    isbn: isbn && type === 'Book' ? isbn.value : undefined,
+    identifier: [
+      doi ? { '@type': 'PropertyValue', propertyID: 'DOI', value: doi.value } : undefined,
+      isbn && type !== 'Book' ? { '@type': 'PropertyValue', propertyID: 'ISBN', value: isbn.value } : undefined,
+      oclc ? { '@type': 'PropertyValue', propertyID: 'OCLC', value: oclc.value } : undefined,
+    ],
+    sameAs: [doi?.href, oclc?.href],
+    url: url?.href,
+  });
+}
+
+/** The source record page: the work itself, described by this page. */
+export function sourcePageJsonLd(s: Source): JsonLd {
+  const page = `${SITE_URL}${sourceHref(s.id)}`;
+  return compact({
+    '@context': CONTEXT,
+    ...sourceNode(s, `${page}#work`),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': page, url: page, isPartOf: { '@id': WEBSITE_ID } },
+  });
+}
+
+/** Every source cited by these references, once each, in order of first use. */
+function citations(g: Pick<ContentGraph, 'sources'>, refs: Iterable<CitationRef>): JsonLd[] {
+  const seen = new Set<string>();
+  const out: JsonLd[] = [];
+  for (const ref of refs) {
+    const id = citationId(ref);
+    const s = g.sources.get(id);
+    if (!s || seen.has(id)) continue;
+    seen.add(id);
+    out.push(sourceNode(s));
+  }
+  return out;
+}
+
+/* ---------- Archive records ---------- */
+
+/** The schema.org type of an archive record (see the module comment). */
+export function entitySchemaType(e: Pick<Entity, 'type' | 'location' | 'extents'>): string {
+  switch (e.type) {
+    case 'person':
+      return 'Person';
+    case 'event':
+      return 'Event';
+    case 'site':
+      return 'LandmarksOrHistoricalBuildings';
+    case 'text':
+    case 'artifact':
+      return 'CreativeWork';
+    case 'polity':
+      return e.location || e.extents?.length ? 'AdministrativeArea' : 'Organization';
+    default:
+      return 'Thing';
+  }
+}
+
+function geo(location: NonNullable<Entity['location']>): JsonLd {
+  return { '@type': 'GeoCoordinates', latitude: location.lat, longitude: location.lon };
+}
+
+/** An ISO year for schema.org dates, only for a Common Era year (schema.org dates cannot express BCE). */
+function isoYear(year: number): string | undefined {
+  return year >= 1 && year <= 9999 ? String(Math.round(year)).padStart(4, '0') : undefined;
+}
+
+export function entityJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, e: Entity): JsonLd {
+  const page = `${SITE_URL}${entityHref(e.id)}`;
+  const type = entitySchemaType(e);
+  const img = e.image ? verifiedImage(e.image.commons) : null;
+  const primary = rankDatings(e.datings, (d) => isTraditional(d.method))[0];
+  const place = e.location ? { '@type': 'Place', name: e.location.name, geo: geo(e.location) } : undefined;
+  const authors = type === 'CreativeWork'
+    ? e.relations
+        .filter((r) => r.kind === 'authored-by')
+        .map((r) => g.entities.get(r.target))
+        .filter((a) => a !== undefined)
+        .map((a) => ({ '@type': entitySchemaType(a), name: a.names.en, url: `${SITE_URL}${entityHref(a.id)}` }))
+    : [];
+  const record = compact({
+    '@type': type,
+    '@id': `${page}#record`,
+    name: e.names.en,
+    alternateName: [e.names.iast, e.names.native, ...(e.names.alternates ?? [])].filter((n, i, all) => n && all.indexOf(n) === i),
+    description: e.summary,
+    url: page,
+    sameAs: e.wikidata ? [`https://www.wikidata.org/wiki/${e.wikidata}`] : undefined,
+    image: img?.thumb,
+    // Places carry their coordinates; an event or a person is located at a place.
+    geo: type === 'LandmarksOrHistoricalBuildings' || type === 'AdministrativeArea' ? (e.location ? geo(e.location) : undefined) : undefined,
+    location: type === 'Event' ? place : undefined,
+    startDate: type === 'Event' && !isTraditional(primary.method) && primary.range.earliest >= 1 ? isoYear(primary.range.earliest) : undefined,
+    endDate: type === 'Event' && !isTraditional(primary.method) && primary.range.earliest >= 1 ? isoYear(primary.range.latest) : undefined,
+    author: authors,
+  });
+  const refs = [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? [])].flatMap((x) => x.sources);
+  return compact({
+    '@context': CONTEXT,
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': page,
+        url: page,
+        name: e.names.en,
+        description: e.summary,
+        inLanguage: LANGUAGE,
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: organizationRef,
+        license: DATA_LICENSE_URL,
+        temporalCoverage: summarizeDatings(e.datings),
+        mainEntity: { '@id': `${page}#record` },
+        citation: citations(g, refs),
+      },
+      record,
+    ],
+  });
+}
+
+/* ---------- Articles ---------- */
+
+export function articleJsonLd(g: Pick<ContentGraph, 'entities' | 'sources'>, a: Article): JsonLd {
+  const page = `${SITE_URL}${articleHref(a)}`;
+  const refs = buildReferences(a.inlineCitations, a.datings.flatMap((d) => d.sources.map(toCitationUse)));
+  return compact({
+    '@context': CONTEXT,
+    '@type': 'Article',
+    '@id': `${page}#article`,
+    headline: a.title,
+    description: a.summary,
+    url: page,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': page, isPartOf: { '@id': WEBSITE_ID } },
+    datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
+    publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
+    inLanguage: LANGUAGE,
+    isAccessibleForFree: true,
+    license: DATA_LICENSE_URL,
+    articleSection: CATEGORY_LABELS[a.category],
+    keywords: a.tags,
+    temporalCoverage: summarizeDatings(a.datings),
+    about: a.entities
+      .map((id) => g.entities.get(id))
+      .filter((e) => e !== undefined)
+      .map((e) => ({ '@type': entitySchemaType(e), name: e.names.en, url: `${SITE_URL}${entityHref(e.id)}` })),
+    citation: citations(g, refs.map((r) => r.id)),
+  });
+}
+
+/* ---------- Learning paths ---------- */
+
+export function learningJsonLd(g: Pick<ContentGraph, 'entities' | 'articles' | 'sources'>, p: LearningPathDoc): JsonLd {
+  const page = `${SITE_URL}${learnHref(p)}`;
+  const place = pathPlacement(g, p);
+  return compact({
+    '@context': CONTEXT,
+    '@type': 'Course',
+    '@id': `${page}#course`,
+    name: p.title,
+    description: p.summary,
+    url: page,
+    provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+    inLanguage: LANGUAGE,
+    isAccessibleForFree: true,
+    license: DATA_LICENSE_URL,
+    educationalLevel: READING_LEVEL_LABELS[p.level],
+    audience: { '@type': 'EducationalAudience', audienceType: p.audience },
+    teaches: p.goals,
+    temporalCoverage: place ? placementLabel(place) : undefined,
+    syllabusSections: resolveSteps(g, p).map((s) => ({ '@type': 'Syllabus', name: s.title, description: s.step.note, url: `${SITE_URL}${s.href}` })),
+    hasPart: p.quiz.length
+      ? {
+          '@type': 'Quiz',
+          name: `${p.title}: quiz`,
+          educationalLevel: READING_LEVEL_LABELS[p.level],
+          hasPart: p.quiz.map((q) => {
+            const correct = q.choices.find((c) => c.correct)!;
+            return {
+              '@type': 'Question',
+              eduQuestionType: 'Multiple choice',
+              text: q.question,
+              acceptedAnswer: { '@type': 'Answer', text: correct.text, comment: { '@type': 'Comment', text: correct.explanation } },
+              suggestedAnswer: q.choices.filter((c) => !c.correct).map((c) => ({ '@type': 'Answer', text: c.text, comment: { '@type': 'Comment', text: c.explanation } })),
+              citation: citations(g, q.sources),
+            };
+          }),
+        }
+      : undefined,
+  });
+}
+
+/* ---------- Open data ---------- */
+
+const ENCODING: Record<DataFile | 'manifest.json', string> = {
+  'archive.json': 'application/json',
+  'entities.csv': 'text/csv',
+  'datings.csv': 'text/csv',
+  'schema.json': 'application/schema+json',
+  'manifest.json': 'application/json',
+};
+
+export function datasetJsonLd(manifest: Manifest, sizes: Partial<Record<DataFile | 'manifest.json', number>> = {}): JsonLd {
+  const file = (name: DataFile | 'manifest.json', label: string, description: string) => ({
+    '@type': 'DataDownload',
+    name: `${label} (${name})`,
+    description,
+    encodingFormat: ENCODING[name],
+    contentUrl: `${SITE_URL}/data/${name}`,
+    contentSize: sizes[name] !== undefined ? `${sizes[name]} bytes` : undefined,
+  });
+  return compact({
+    '@context': CONTEXT,
+    '@type': 'Dataset',
+    '@id': `${SITE_URL}/data#dataset`,
+    name: `${SITE_NAME} open data`,
+    description:
+      'Every entity (people, events, texts, sites, polities, artifacts, traditions, concepts, cosmology) in The Bharat Repo archive of the history of Bharat, with its datings, evidence grades from A (directly attested) to E (speculative), claims, relations and cited sources, plus the sources, article metadata, corrections, learning paths and published debates.',
+    url: `${SITE_URL}/data`,
+    license: DATA_LICENSE_URL,
+    isAccessibleForFree: true,
+    creator: organizationRef,
+    publisher: organizationRef,
+    inLanguage: LANGUAGE,
+    version: String(manifest.schemaVersion),
+    dateModified: manifest.contentCommitDate ?? undefined,
+    spatialCoverage: { '@type': 'Place', name: 'Indian subcontinent' },
+    keywords: ['India', 'Bharat', 'history', 'chronology', 'archaeology', 'Sanatana Dharma', 'evidence grades', 'open data'],
+    variableMeasured: ['dating method', 'evidence grade', 'earliest year', 'latest year', 'precision'],
+    distribution: [
+      ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => file(name, DATA_FILES[name].label, DATA_FILES[name].description)),
+      file('manifest.json', 'Manifest', 'The schema version, licence, record counts, content date and the SHA-256 checksum of every other file.'),
+    ],
+  });
+}

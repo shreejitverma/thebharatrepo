@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, formatCount, readManifest, type DataFile } from '@/lib/content/open-data';
 import { REPO_URL } from '@/lib/content/site-url';
+import JsonLd from '@/components/JsonLd';
+import { datasetJsonLd } from '@/lib/agents/jsonld';
 
 export const metadata: Metadata = {
   title: 'Open data',
@@ -37,6 +39,12 @@ export default function DataPage() {
 
   return (
     <div className="main-content data-page">
+      <JsonLd
+        data={datasetJsonLd(
+          manifest,
+          Object.fromEntries([...Object.keys(DATA_FILES), 'manifest.json'].map((name) => [name, fs.statSync(path.join(DATA_DIR, name)).size])),
+        )}
+      />
       <div className="prose-wrap">
         <p className="eyebrow">Open data</p>
         <h1>Download the archive</h1>

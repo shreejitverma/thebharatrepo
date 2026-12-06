@@ -10,7 +10,10 @@ import Quiz, { type QuizQuestionView } from '@/components/learn/Quiz';
 import { PathProgress, StepCard } from '@/components/learn/Progress';
 import { getGraph, getIndex, issueUrl } from '@/lib/content/site';
 import { placementLabel } from '@/lib/content/debates';
-import { citationViews, pathPlacement, resolveSteps, summaryAtLevel, type ResolvedStep } from '@/lib/content/learning';
+import { citationViews, learnHref, pathPlacement, resolveSteps, summaryAtLevel, type ResolvedStep } from '@/lib/content/learning';
+import JsonLd from '@/components/JsonLd';
+import { learningJsonLd } from '@/lib/agents/jsonld';
+import { contentPageAlternates } from '@/lib/agents/pages';
 import { primaryDating } from '@/lib/content/lens';
 import { toKcItem } from '@/lib/content/kaalchakra';
 import { READING_LEVEL_AUDIENCE, READING_LEVEL_LABELS, citationId, isTraditional, reviewStatusText } from '@/lib/content/schema';
@@ -30,7 +33,7 @@ function find(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = find(slug);
-  return p ? { title: p.title, description: p.summary, openGraph: { title: p.title, description: p.summary } } : {};
+  return p ? { title: p.title, description: p.summary, openGraph: { title: p.title, description: p.summary }, alternates: contentPageAlternates(learnHref(p)) } : {};
 }
 
 function StepBody({ s, level }: { s: ResolvedStep; level: 'adult' | 'teen' | 'kids' }) {
@@ -110,6 +113,7 @@ export default async function LearningPathPage({ params }: { params: Promise<{ s
 
   return (
     <div className="main-content" data-pagefind-body>
+      <JsonLd data={learningJsonLd(g, p)} />
       <SearchIndexMeta title={p.title} kind="learning-path" when={place ? placementLabel(place) : undefined} filters={{ kind: ['learning-path'] }} />
       <nav className="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
         <Link href="/learn">Learn</Link>

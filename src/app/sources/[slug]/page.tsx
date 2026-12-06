@@ -5,7 +5,10 @@ import GradeBadge from '@/components/GradeBadge';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import { CATEGORY_META, getCitationIndex, getGraph } from '@/lib/content/site';
-import { entityHref, formatSource } from '@/lib/content/kaalchakra';
+import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
+import JsonLd from '@/components/JsonLd';
+import { sourcePageJsonLd } from '@/lib/agents/jsonld';
+import { contentPageAlternates } from '@/lib/agents/pages';
 import { KIND_LABELS, METHOD_LABELS, ROUTE_KIND_LABELS } from '@/lib/content/labels';
 import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
 import { debateHref } from '@/lib/content/debates';
@@ -27,7 +30,13 @@ function find(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = find(slug);
-  return s ? { title: s.title, description: `${formatSource(s)}. Every entity, article, correction, quiz and debate in The Bharat Repo that cites this source.` } : {};
+  return s
+    ? {
+        title: s.title,
+        description: `${formatSource(s)}. Every entity, article, correction, quiz and debate in The Bharat Repo that cites this source.`,
+        alternates: contentPageAlternates(sourceHref(s.id)),
+      }
+    : {};
 }
 
 function typeLabel(type: string): string {
@@ -107,6 +116,7 @@ export default async function SourcePage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="main-content" data-pagefind-body>
+      <JsonLd data={sourcePageJsonLd(s)} />
       <SearchIndexMeta title={s.title} kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
       <nav className="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
         <Link href="/sources" prefetch={false}>Bibliography</Link>

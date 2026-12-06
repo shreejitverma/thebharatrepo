@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import WheelSvg from '@/components/kaalchakra/WheelSvg';
 import GradeBadge from '@/components/GradeBadge';
+import JsonLd from '@/components/JsonLd';
+import { websiteJsonLd } from '@/lib/agents/jsonld';
+import { SITE_DESCRIPTION } from '@/lib/content/site-url';
 import { CATEGORY_META, getGraph, getIndex } from '@/lib/content/site';
 import { CATEGORIES } from '@/lib/content/schema';
 import { KINDS, GRADE_LABELS, isTraditional } from '@/lib/content/labels';
@@ -15,6 +18,7 @@ export default function Home() {
 
   return (
     <div className="main-content">
+      <JsonLd data={websiteJsonLd(SITE_DESCRIPTION)} />
       <section className="home-hero">
         <div>
           <p className="eyebrow">The evidence-based archive of Bharat</p>

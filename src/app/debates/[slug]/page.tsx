@@ -7,7 +7,8 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import { getGraph, getIndex, issueUrl } from '@/lib/content/site';
-import { debatePlacement, placementLabel, visibleDebates } from '@/lib/content/debates';
+import { debateHref, debatePlacement, placementLabel, visibleDebates } from '@/lib/content/debates';
+import { contentPageAlternates } from '@/lib/agents/pages';
 import { formatDating, primaryDating } from '@/components/kaalchakra/shared';
 import { toKcItem } from '@/lib/content/kaalchakra';
 import { citationId, reviewStatusText, type CitationRef } from '@/lib/content/schema';
@@ -37,6 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: d.summary,
     openGraph: { title: d.title, description: d.summary },
     robots: d.published ? undefined : { index: false, follow: false },
+    // A draft has no Markdown rendition: only published debates are ever written out.
+    alternates: d.published ? contentPageAlternates(debateHref(d)) : undefined,
   };
 }
 

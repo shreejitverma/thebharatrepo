@@ -11,7 +11,10 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import RelationGraph from '@/components/RelationGraph';
 import SourceCitation from '@/components/SourceCitation';
-import { getGraph, getIndex, issueUrl, SITE_URL } from '@/lib/content/site';
+import JsonLd from '@/components/JsonLd';
+import { getGraph, getIndex, issueUrl } from '@/lib/content/site';
+import { entityJsonLd } from '@/lib/agents/jsonld';
+import { contentPageAlternates } from '@/lib/agents/pages';
 import { entityHref, primaryAnchor, toKcItem } from '@/lib/content/kaalchakra';
 import { debateHref, debatesForEntity } from '@/lib/content/debates';
 import { learnHref, pathsForEntity } from '@/lib/content/learning';
@@ -39,7 +42,7 @@ function find(type: string, slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ type: string; slug: string }> }): Promise<Metadata> {
   const { type, slug } = await params;
   const e = find(type, slug);
-  return e ? { title: e.names.en, description: e.summary, openGraph: { title: e.names.en, description: e.summary } } : {};
+  return e ? { title: e.names.en, description: e.summary, openGraph: { title: e.names.en, description: e.summary }, alternates: contentPageAlternates(entityHref(e.id)) } : {};
 }
 
 function coordinate(value: number, positive: string, negative: string): string {
@@ -87,16 +90,6 @@ export default async function EntityPage({ params }: { params: Promise<{ type: s
     const s = g.sources.get(citationId(ref));
     return s ? <SourceCitation source={s} locator={typeof ref === 'string' ? undefined : ref.locator} record /> : citationId(ref);
   };
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': e.type === 'person' ? 'Person' : e.type === 'site' ? 'Place' : e.type === 'text' ? 'CreativeWork' : 'Thing',
-    name: e.names.en,
-    alternateName: [e.names.iast, e.names.native].filter(Boolean),
-    description: e.summary,
-    url: `${SITE_URL}${entityHref(e.id)}`,
-    sameAs: e.wikidata ? [`https://www.wikidata.org/wiki/${e.wikidata}`] : undefined,
-  };
-
   return (
     <div className="main-content" data-pagefind-body>
       <SearchIndexMeta
@@ -110,7 +103,7 @@ export default async function EntityPage({ params }: { params: Promise<{ type: s
           lens: e.datings.map((d) => (isTraditional(d.method) ? 'tradition' : 'scholarship')),
         }}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={entityJsonLd(g, e)} />
       <nav className="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
         <Link href="/archive" prefetch={false}>Archive</Link> / <Link href={`/archive#${e.kind}`} prefetch={false}>{KIND_LABELS[e.kind]}</Link>
       </nav>

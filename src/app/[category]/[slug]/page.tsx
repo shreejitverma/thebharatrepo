@@ -7,6 +7,9 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import ArticleReferences from '@/components/ArticleReferences';
 import EvidenceSummary from '@/components/EvidenceSummary';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
+import JsonLd from '@/components/JsonLd';
+import { articleJsonLd } from '@/lib/agents/jsonld';
+import { articleHref, contentPageAlternates } from '@/lib/agents/pages';
 import { CATEGORY_META, getGraph, getIndex, issueUrl } from '@/lib/content/site';
 import { renderArticle } from '@/lib/content/render';
 import { articleGradeSummary, toCitationUse } from '@/lib/content/references';
@@ -28,7 +31,9 @@ function find(category: string, slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ category: string; slug: string }> }): Promise<Metadata> {
   const { category, slug } = await params;
   const a = find(category, slug);
-  return a ? { title: a.title, description: a.summary, openGraph: { title: a.title, description: a.summary, type: 'article' } } : {};
+  return a
+    ? { title: a.title, description: a.summary, openGraph: { title: a.title, description: a.summary, type: 'article' }, alternates: contentPageAlternates(articleHref(a)) }
+    : {};
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ category: string; slug: string }> }) {
@@ -54,6 +59,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ catego
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href={`/${a.category}`}>{meta.title}</Link>
       </nav>
+      <JsonLd data={articleJsonLd(g, a)} />
       <article className="article-layout" data-pagefind-body>
         <SearchIndexMeta
           title={a.title}
