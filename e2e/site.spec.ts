@@ -957,12 +957,35 @@ test.describe('files for search engines and AI agents', () => {
       return blocks.flatMap((b) => (b['@graph'] ?? [b]).map((n: { '@type': string }) => n['@type']));
     };
     expect(await types('/')).toEqual(['WebSite', 'Organization']);
-    expect(await types(ENTITY)).toEqual(['WebPage', 'CreativeWork']);
-    expect(await types('/archive/person/ashoka')).toEqual(['WebPage', 'Person']);
-    expect(await types(ARTICLE_WITH_TABLE)).toEqual(['Article']);
-    expect(await types('/sources/thapar-2012-asoka-decline-mauryas')).toEqual(['Book']);
-    expect(await types('/learn/how-we-date-ashoka')).toEqual(['Course']);
+    // Every content page also carries its breadcrumb trail.
+    expect(await types(ENTITY)).toEqual(['WebPage', 'CreativeWork', 'BreadcrumbList']);
+    expect(await types('/archive/person/ashoka')).toEqual(['WebPage', 'Person', 'BreadcrumbList']);
+    expect(await types(ARTICLE_WITH_TABLE)).toEqual(['Article', 'BreadcrumbList']);
+    expect(await types('/sources/thapar-2012-asoka-decline-mauryas')).toEqual(['Book', 'BreadcrumbList']);
+    expect(await types('/learn/how-we-date-ashoka')).toEqual(['Course', 'BreadcrumbList']);
+    expect(await types('/history')).toEqual(['BreadcrumbList']);
     expect(await types('/data')).toEqual(['Dataset']);
+  });
+
+  test('pages name a large social image that is served, and the language\'s Atom feed', async ({ request }) => {
+    for (const path of ['/', ARTICLE_WITH_TABLE, '/archive/person/ashoka', '/hi/history/maurya-empire']) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).toContain('<meta name="twitter:card" content="summary_large_image"/>');
+      const image = /<meta property="og:image" content="([^"]*)"/.exec(html)?.[1];
+      expect(image, path).toMatch(new RegExp(`^${SITE}/og/(en|hi)/.+\\.png$`));
+      expect(html, path).toMatch(/<meta property="og:image:alt" content="[^"]+"/);
+      const png = await request.get(image!.slice(SITE.length));
+      expect(png.status(), image).toBe(200);
+      expect(png.headers()['content-type']).toBe('image/png');
+      expect((await png.body()).length).toBeLessThan(80 * 1024);
+      const feed = path.startsWith('/hi') ? '/hi/feed.xml' : '/feed.xml';
+      expect(html, path).toMatch(new RegExp(`<link rel="alternate" type="application/atom\\+xml" title="[^"]+" href="${feed.replace(/[.]/g, '\\.')}"/>`));
+    }
+    for (const feed of ['/feed.xml', '/hi/feed.xml', '/history/feed.xml']) {
+      const response = await request.get(feed);
+      expect(response.status(), feed).toBe(200);
+      expect(await response.text()).toMatch(/^<\?xml version="1\.0" encoding="utf-8"\?>\n<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);
+    }
   });
 });
 
