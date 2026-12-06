@@ -899,10 +899,11 @@ test.describe('files for search engines and AI agents', () => {
     });
   }
 
-  test('pages carry schema.org structured data', async ({ page }) => {
+  test('pages carry schema.org structured data', async ({ request }) => {
+    // Read from the served HTML, as a crawler does, without rendering seven pages in the browser.
     const types = async (path: string) => {
-      await page.goto(path);
-      const blocks = await page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((el) => JSON.parse(el.textContent ?? '')));
+      const html = await (await request.get(path)).text();
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
       return blocks.flatMap((b) => (b['@graph'] ?? [b]).map((n: { '@type': string }) => n['@type']));
     };
     expect(await types('/')).toEqual(['WebSite', 'Organization']);
