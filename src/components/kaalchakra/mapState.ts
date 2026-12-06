@@ -3,7 +3,7 @@
  * viewport (`region` in the URL). No DOM and no React, so all of it is unit tested.
  */
 
-import type { KcExtent, KcItem, KcPlace, KcRoute } from '@/lib/content/kaalchakra';
+import type { KcExtent, KcCoreItem, KcPlace, KcRoute } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, SEGMENT_STARTS, segmentOf, unitToYear, yearToUnit } from '@/lib/time/scale';
@@ -105,12 +105,12 @@ function overlaysAt<T extends Overlay>(list: readonly T[] | undefined, lens: Len
 }
 
 /** Extents of an item to draw for a moment (see overlaysAt). */
-export function extentsAt(item: Pick<KcItem, 'extents'>, lens: Lens, t: number | null, zoom: TimeZoom): KcExtent[] {
+export function extentsAt(item: Pick<KcCoreItem, 'extents'>, lens: Lens, t: number | null, zoom: TimeZoom): KcExtent[] {
   return overlaysAt(item.extents, lens, t, zoom);
 }
 
 /** Routes of an item to draw for a moment (see overlaysAt). */
-export function routesAt(item: Pick<KcItem, 'routes'>, lens: Lens, t: number | null, zoom: TimeZoom): KcRoute[] {
+export function routesAt(item: Pick<KcCoreItem, 'routes'>, lens: Lens, t: number | null, zoom: TimeZoom): KcRoute[] {
   return overlaysAt(item.routes, lens, t, zoom);
 }
 
