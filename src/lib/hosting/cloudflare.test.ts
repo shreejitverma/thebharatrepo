@@ -135,7 +135,7 @@ describe('_headers', () => {
         '  X-Robots-Tag: noindex',
         ...['/_next/static/*', '/pagefind/fragment/*', '/pagefind/index/*', '/pagefind/filter/*', '/fonts/:version/*'].flatMap((path) => [path, '  Cache-Control: public, max-age=31536000, immutable']),
         ...['/pagefind/*.pf_meta', '/pagefind/*.pagefind', '/pagefind/fragment/*.pf_fragment', '/pagefind/index/*.pf_index', '/pagefind/filter/*.pf_filter'].flatMap((path) => [path, '  Content-Type: application/octet-stream']),
-        '/index.md',
+        '/home.md',
         '  Content-Type: text/markdown; charset=utf-8',
         '  Link: <https://www.thebharatrepo.com/>; rel="canonical"',
         '  Content-Signal: search=yes, ai-input=yes, ai-train=yes',
@@ -206,10 +206,10 @@ describe('agent discovery (src/lib/agents/discovery.ts)', () => {
     }
     expect(covered).toBe(rules.length);
     expect(Object.keys(negotiated)).toEqual(['/']);
-    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/mcp/server-card.json', '/.well-known/agent-skills/index.json', '/.well-known/agent-skills/research-the-bharat-repo/SKILL.md', '/.well-known/api-catalog']);
+    expect(files.map(([path]) => path)).toEqual(['/home.md', '/auth.md', '/.well-known/mcp/server-card.json', '/.well-known/agent-skills/index.json', '/.well-known/agent-skills/research-the-bharat-repo/SKILL.md', '/.well-known/api-catalog']);
     // The home page's HTML names all four discovery files in one Link header.
     const link = routes.negotiated['/'].pageHeaders.Link;
-    for (const target of ['</index.md>; rel="alternate"; type="text/markdown"', '</.well-known/api-catalog>; rel="api-catalog"', '</llms.txt>; rel="describedby"; type="text/markdown"', '</auth.md>; rel="help"; type="text/markdown"']) {
+    for (const target of ['</home.md>; rel="alternate"; type="text/markdown"', '</.well-known/api-catalog>; rel="api-catalog"', '</llms.txt>; rel="describedby"; type="text/markdown"', '</auth.md>; rel="help"; type="text/markdown"']) {
       expect(link).toContain(target);
     }
     expect(routes.negotiated['/'].markdownHeaders).toEqual({
@@ -255,7 +255,7 @@ describe('the Worker routes', () => {
       expect(workerRunsFirst(patterns, `${page.path}.txt`), page.path).toBe(false);
     }
     for (const path of [...Object.keys(routes.negotiated), ...routes.kaalchakraPaths, ...Object.keys(routes.pathRedirects), routes.notFoundPage]) expect(workerRunsFirst(patterns, path), path).toBe(true);
-    for (const path of ['/hi', '/index.md', '/index.txt', '/auth.md', '/.well-known/api-catalog', '/hi/archive/person/ashoka', '/search', '/data/archive.json', '/robots.txt', '/llms.txt', '/_next/static/chunks/a.js', '/archive/person/ashoka/__next._tree.txt']) {
+    for (const path of ['/hi', '/home.md', '/index.txt', '/auth.md', '/.well-known/api-catalog', '/hi/archive/person/ashoka', '/search', '/data/archive.json', '/robots.txt', '/llms.txt', '/_next/static/chunks/a.js', '/archive/person/ashoka/__next._tree.txt']) {
       expect(workerRunsFirst(patterns, path), path).toBe(false);
     }
   }, 30_000);

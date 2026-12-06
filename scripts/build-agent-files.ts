@@ -4,7 +4,7 @@
  *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
  *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
- *   public/index.md, public/auth.md and public/.well-known/api-catalog
+ *   public/home.md, public/auth.md and public/.well-known/api-catalog
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/.well-known/mcp/server-card.json, public/.well-known/agent-skills/
  *                                     the MCP server card and the Agent Skills index with its skill (src/lib/agents/discovery.ts)
@@ -66,7 +66,7 @@ async function main() {
   const files = new Map<string, string>([
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
-    ['index.md', homeMarkdown(llms)],
+    ['home.md', homeMarkdown(llms)],
     ['auth.md', authMd()],
     ['.well-known/api-catalog', `${JSON.stringify(apiCatalog(), null, 2)}\n`],
     [MCP_SERVER_CARD_PATH.slice(1), `${JSON.stringify(mcpServerCard(), null, 2)}\n`],

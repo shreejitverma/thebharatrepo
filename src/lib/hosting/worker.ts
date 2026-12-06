@@ -34,7 +34,7 @@ import { MCP_PATH } from '../agents/mcp-constants';
 
 /** A page at one exact path that is served as a Markdown file when the request's Accept names text/markdown. */
 export interface NegotiatedPage {
-  /** The Markdown file, such as "/index.md". */
+  /** The Markdown file, such as "/home.md". */
   markdown: string;
   /** Headers of the Markdown response. */
   markdownHeaders: Readonly<Record<string, string>>;

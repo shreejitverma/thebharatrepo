@@ -348,15 +348,15 @@ describe('Markdown content negotiation', () => {
 
 describe('Agent discovery files', () => {
   it('serves the home page as Markdown when asked, and advertises it, the API catalog and llms.txt otherwise', () => {
-    expect(homeMarkdownRewrite()).toEqual({ source: '/', destination: '/index.md', has: [ACCEPTS_MARKDOWN] });
+    expect(homeMarkdownRewrite()).toEqual({ source: '/', destination: '/home.md', has: [ACCEPTS_MARKDOWN] });
     const headers = discoveryHeaders();
     const html = headers.find((h) => h.source === '/' && 'missing' in h)!;
     const link = html.headers.find((h) => h.key === 'Link')!.value;
-    expect(link).toContain('</index.md>; rel="alternate"; type="text/markdown"');
+    expect(link).toContain('</home.md>; rel="alternate"; type="text/markdown"');
     expect(link).toContain('</.well-known/api-catalog>; rel="api-catalog"');
     expect(link).toContain('</llms.txt>; rel="describedby"');
     const negotiated = headers.find((h) => h.source === '/' && 'has' in h)!;
-    const md = headers.find((h) => h.source === '/index.md')!;
+    const md = headers.find((h) => h.source === '/home.md')!;
     expect(negotiated.headers).toEqual(md.headers);
     expect(md.headers).toContainEqual({ key: 'Content-Type', value: 'text/markdown; charset=utf-8' });
     expect(md.headers).toContainEqual({ key: 'Link', value: `<${SITE}/>; rel="canonical"` });

@@ -2,8 +2,8 @@
  * Discovery files for AI agents, written as static files by scripts/build-agent-files.ts and served with the headers
  * in src/lib/agents/negotiation.ts:
  *
- *   public/index.md                   the home page as Markdown: the llms.txt reading guide under a frontmatter block,
- *                                     served at /index.md and at / for a request whose Accept names text/markdown
+ *   public/home.md                   the home page as Markdown: the llms.txt reading guide under a frontmatter block,
+ *                                     served at /home.md and at / for a request whose Accept names text/markdown
  *   public/.well-known/api-catalog    an RFC 9727 API catalog (application/linkset+json) naming the site's machine
  *                                     interfaces: the open data export and the Markdown renditions
  *   public/auth.md                    how agents authenticate (https://workos.com/auth-md): they do not need to; every
@@ -25,7 +25,9 @@ import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { contentSignalValue } from './robots';
 import { MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_VERSION, MCP_TOOL_NAMES } from './mcp-constants';
 
-export const HOME_MARKDOWN_PATH = '/index.md';
+// Not /index.md: Vercel's static layer served public/index.md as the directory index of /, so browsers got the
+// home page as plain Markdown (6 Dec 2026).
+export const HOME_MARKDOWN_PATH = '/home.md';
 export const API_CATALOG_PATH = '/.well-known/api-catalog';
 export const AUTH_MD_PATH = '/auth.md';
 export const MCP_SERVER_CARD_PATH = '/.well-known/mcp/server-card.json';

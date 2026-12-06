@@ -12,7 +12,7 @@ const index: AgentIndex = {
 };
 const FILES: Record<string, string> = {
   '/archive/person/ashoka.md': '# Ashoka\n\nGrade A: the Maski edict names him.\n',
-  '/index.md': '# The Bharat Repo\n',
+  '/home.md': '# The Bharat Repo\n',
   '/llms.txt': '# The Bharat Repo\n\n> Evidence-based archive.\n',
 };
 

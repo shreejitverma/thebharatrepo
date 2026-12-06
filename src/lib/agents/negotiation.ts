@@ -43,7 +43,7 @@ export function markdownRewrites() {
 }
 
 /**
- * The home page asked for as Markdown is served public/index.md (src/lib/agents/discovery.ts). A beforeFiles rewrite,
+ * The home page asked for as Markdown is served public/home.md (src/lib/agents/discovery.ts). A beforeFiles rewrite,
  * so it runs before the afterFiles rewrite of / to the default language.
  */
 export function homeMarkdownRewrite() {
