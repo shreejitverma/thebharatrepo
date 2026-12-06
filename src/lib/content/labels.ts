@@ -60,6 +60,8 @@ export function isTraditional(method: DatingMethod): boolean {
 
 export const ENTITY_TYPES = ['event', 'person', 'text', 'site', 'polity', 'artifact', 'tradition', 'concept', 'cosmology'] as const;
 export type EntityType = (typeof ENTITY_TYPES)[number];
+/** An entity id: its type, a dot and a slug, such as artifact.ashoka-major-rock-edict-xiii. */
+export const ENTITY_ID = new RegExp(`^(${ENTITY_TYPES.join('|')})\\.[a-z0-9]+(?:-[a-z0-9]+)*$`);
 
 /** Rings of the Kaalchakra wheel, innermost first. */
 export const KINDS = [

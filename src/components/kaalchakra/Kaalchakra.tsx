@@ -2,7 +2,7 @@
 
 import { Suspense, use, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { KINDS, type Kind } from '@/lib/content/labels';
+import { ENTITY_ID, KINDS, type Kind } from '@/lib/content/labels';
 import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import type { Size } from '@/lib/geo/projection';
@@ -65,9 +65,12 @@ interface Mount {
 export default function Kaalchakra({ aliases = NO_ALIASES }: { aliases?: Readonly<Record<string, string>> }) {
   const search = useSearchParams().toString();
   // A link to an entry or a filter needs that text for its first paint: request it alongside the core, not after it.
+  // Only an id shaped like an entity's, after the merged-entity aliases, is requested, so a malformed link costs no
+  // request and logs no 404; KaalchakraMount waits on the selection the core confirms, requesting it then if need be.
   const linked = new URLSearchParams(search);
   const linkedId = linked.get('id');
-  if (linkedId) void loadEntryText(linkedId);
+  const liveId = linkedId && Object.hasOwn(aliases, linkedId) ? aliases[linkedId] : linkedId;
+  if (liveId && ENTITY_ID.test(liveId)) void loadEntryText(liveId);
   if (linked.get('q')) void loadSearchText();
   const result = use(loadItems());
   // A link into the Map view waits for the map's code as well, so the server wheel gives way to the map itself. Showing
