@@ -1,0 +1,47 @@
+id: "event.santisiri-builds-mahachaitya"
+type: "event"
+kind: "dharma"
+names:
+  en: "Chamtisiri sponsors work at Nagarjunakonda's Great Stupa"
+  iast: "Cāṃtiśriyā mahācaityanirmāṇam"
+  native: "चांतिश्रिया महाचैत्यनिर्माणम्"
+summary: >-
+  Prakrit pillar inscriptions at Nagarjunakonda record the Ikshvaku princess Chamtisiri's patronage of
+  the Great Stupa. The dedications are dated to the sixth regnal year of Virapurushadatta.
+summaries:
+  kids: >-
+    A princess named Chamtisiri helped provide a great Buddhist monument. Its stone pillars record her
+    gift.
+  teen: >-
+    The Great Stupa's ayaka pillars preserve dated records of Chamtisiri and other donors. The inscription
+    names the monk Ananda in connection with supervision of the building work.
+region: "Nagarjunakonda, Andhra Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "230 CE", latest: "285 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Virapurushadatta's sixth year"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "Great Stupa pillar inscriptions" }
+      - "src.kim-2024-constructing-buddhas-life"
+    note: >-
+      The surviving pillars name the regnal year. The wider calendar range reflects uncertainty in fixing the
+      king's accession.
+claims:
+  - text: >-
+      The dated ayaka pillar records identify Chamtisiri as a royal donor and sister of Chantamula.
+    grade: "A"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "Great Stupa pillar inscriptions" }
+  - text: >-
+      Two related pillar records name the monk Ananda as a supervisor of work on the monument.
+    grade: "A"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "Great Stupa pillar inscriptions" }
+      - "src.kim-2024-constructing-buddhas-life"
+relations:
+  - { kind: "related-to", target: "polity.andhra-ikshvaku-dynasty" }
+  - { kind: "related-to", target: "person.chantamula-i" }
+  - { kind: "related-to", target: "event.chantamula-performs-royal-sacrifices" }
+tags: ["buddhism", "nagarjunakonda", "stupa"]
+review: { status: "draft", author: "codex-gpt-6" }

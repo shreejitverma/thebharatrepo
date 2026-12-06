@@ -1,0 +1,49 @@
+id: "event.ghosundi-enclosure-dedicated"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sarvatata dedicates an enclosure to Sankarshana and Vasudeva"
+  iast: "Saṅkarṣaṇavāsudevayoḥ prākāranirmāṇam"
+  native: "सङ्कर्षणवासुदेवयोः प्राकारनिर्माणम्"
+summary: >-
+  Related inscription fragments from the Nagari area record the construction of a stone enclosure for
+  Sankarshana and Vasudeva. The record associates the dedication with Sarvatata and names a precinct of
+  Narayana.
+summaries:
+  kids: >-
+    A stone inscription says Sarvatata had an enclosure made to honour two deities together, Sankarshana
+    and Vasudeva.
+  teen: >-
+    The Ghosundi and Hathibada fragments preserve an early dedication to both deities in a Narayana
+    precinct. The stone links public worship with a patron also associated with the royal horse sacrifice.
+region: "Nagari and Ghosundi, Rajasthan"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "200 BCE", latest: "1 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Late early-historic Brahmi"
+    sources:
+      - { id: "src.chakravarti-1933-epigraphia-indica-vol-22", locator: "Hathi-Bada Brahmi Inscription at Nagari" }
+      - "src.salomon-1998-indian-epigraphy"
+    note: >-
+      The fragmentary record is undated. Its script and language place it in the later centuries BCE.
+claims:
+  - text: >-
+      The related inscription fragments name Sankarshana and Vasudeva together in the record of a stone
+      enclosure.
+    grade: "A"
+    sources:
+      - { id: "src.chakravarti-1933-epigraphia-indica-vol-22", locator: "Hathi-Bada Brahmi Inscription at Nagari" }
+  - text: >-
+      The reconstructed text associates the dedication with Sarvatata and refers to his performance of the
+      ashvamedha.
+    grade: "B"
+    sources:
+      - { id: "src.chakravarti-1933-epigraphia-indica-vol-22", locator: "Hathi-Bada Brahmi Inscription at Nagari" }
+relations:
+  - kind: "related-to"
+    target: "person.krishna"
+    note: "Later tradition identifies Vasudeva with Krishna. This inscription names Vasudeva."
+  - { kind: "related-to", target: "artifact.naneghat-cave-inscription" }
+tags: ["bhagavata", "vaishnavism", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

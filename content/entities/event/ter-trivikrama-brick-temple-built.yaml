@@ -1,0 +1,41 @@
+id: "event.ter-trivikrama-brick-temple-built"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the apsidal brick sanctuary at Ter"
+summary: >-
+  The surviving Trivikrama shrine at Ter incorporates a curved-ended brick sanctuary generally placed in
+  the early centuries CE. Scholars debate whether its earliest use was Buddhist, and architectural
+  comparisons leave the date approximate.
+summaries:
+  kids: >-
+    Builders made a brick sanctuary at Ter with a rounded end. It survives at a temple where Trivikrama is
+    worshipped today.
+  teen: >-
+    Ter's standing brick apse and vaulted roof preserve a structural form also seen in rock-cut shrines.
+    The shape is evidence for architectural practice, with its original religious use debated.
+region: "Ter (ancient Tagara), Maharashtra"
+datings:
+  - method: "art-historical"
+    range: { earliest: "101 CE", latest: "300 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early historic brick phase (George Michell)"
+    sources: ["src.michell-2013-southern-india", "src.ray-2004-apsidal-shrine"]
+    note: >-
+      Architectural comparisons place the surviving brick core approximately in the Satavahana period.
+claims:
+  - text: "The standing structure at Ter has a curved brick apse and a vaulted roof."
+    grade: "B"
+    sources: ["src.ray-2004-apsidal-shrine", "src.michell-2013-southern-india"]
+  - text: >-
+      Henry Cousens interpreted the building as a Buddhist chaitya later adapted for Trivikrama. Himanshu
+      Prabha Ray treats apsidal plans as part of an architectural vocabulary shared across cults.
+    grade: "C"
+    sources: ["src.ray-2004-apsidal-shrine"]
+relations:
+  - { kind: "related-to", target: "polity.satavahana-dynasty" }
+debate: >-
+  Cousens proposed a Buddhist origin followed by a Vaishnava conversion. Ray uses evidence from several
+  sites to challenge the inference of religious affiliation from the apsidal plan alone.
+tags: ["ter", "brick-architecture", "apsidal-shrine"]
+review: { status: "draft", author: "codex-gpt-6" }

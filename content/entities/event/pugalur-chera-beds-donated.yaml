@@ -1,0 +1,43 @@
+id: "event.pugalur-chera-beds-donated"
+type: "event"
+kind: "dharma"
+names:
+  en: "A Chera prince provides a stone shelter for an ascetic at Pugalur"
+summary: >-
+  Tamil-Brahmi inscriptions record a rock shelter prepared for the ascetic Chenkayapan when Ilankadunko
+  became heir. Their genealogy names three generations of the Irumporai Cheras.
+summaries:
+  kids: >-
+    An old Tamil inscription names a prince and records a place carved into the rock for an ascetic to use.
+  teen: >-
+    The Pugalur records link a rock shelter for an ascetic usually identified as Jain with the investiture
+    of a Chera heir. The family names provide an independent point of comparison for early Tamil royal
+    literature.
+region: "Pugalur near Karur, Tamil Nadu"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "100 CE", latest: "250 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early Common Era Tamil-Brahmi"
+    sources:
+      - { id: "src.mahadevan-2003-early-tamil-epigraphy", locator: "Pugalur inscriptions" }
+      - "src.singh-2008-ancient-early-medieval-india"
+    note: >-
+      Comparative lettering and the early Chera genealogy place the donation broadly around the second
+      century CE.
+claims:
+  - text: >-
+      The records name Ilankadunko, his father Perumkadunko and his grandfather Atan Cel Irumporai.
+    grade: "A"
+    sources:
+      - { id: "src.mahadevan-2003-early-tamil-epigraphy", locator: "Pugalur inscriptions" }
+  - text: >-
+      The texts connect the cutting of the rock shelter for Chenkayapan with Ilankadunko's elevation as heir.
+    grade: "B"
+    sources:
+      - { id: "src.mahadevan-2003-early-tamil-epigraphy", locator: "Pugalur inscriptions" }
+relations:
+  - { kind: "related-to", target: "polity.early-cheras" }
+  - { kind: "related-to", target: "artifact.tamil-brahmi-inscriptions" }
+tags: ["jainism", "tamil-brahmi", "chera"]
+review: { status: "draft", author: "codex-gpt-6" }

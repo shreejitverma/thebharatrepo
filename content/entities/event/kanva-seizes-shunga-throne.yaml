@@ -1,0 +1,46 @@
+id: "event.kanva-seizes-shunga-throne"
+type: "event"
+kind: "event"
+names:
+  en: "Vasudeva takes the Shunga throne in Puranic accounts"
+summary: >-
+  Puranic genealogies place Vasudeva at the head of the Kanva dynasty after the last Shunga ruler,
+  Devabhuti. Bana's later court narrative recounts the change as an intrigue involving Vasudeva.
+summaries:
+  kids: >-
+    Puranic king lists name Vasudeva as the ruler who followed the last Shunga king. A later writer tells a
+    story about how he took power.
+  teen: >-
+    The succession in the Puranic king lists and the court intrigue in Bana's Harshacharita are separate
+    accounts of the transition. Modern historians place the change roughly in the first century BCE.
+region: "Northern India"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "80 BCE", latest: "55 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Approximate accession horizon"
+    sources: ["src.singh-2008-ancient-early-medieval-india", "src.pargiter-1913-dynasties-kali-age"]
+    note: "The window follows the reconstructed transition out of the Shunga period."
+  - method: "traditional-puranic"
+    range: { earliest: "80 BCE", latest: "55 BCE", precision: "decade", circa: true }
+    grade: "D"
+    label: "Puranic first Kanva ruler"
+    sources: ["src.pargiter-1913-dynasties-kali-age"]
+    note: >-
+      The king list gives Vasudeva nine years after the last Shunga. The absolute window is the
+      conventional placement of that list.
+claims:
+  - text: "The Puranic lists place Vasudeva first among the Kanva rulers and assign him a reign of nine years."
+    grade: "D"
+    sources: ["src.pargiter-1913-dynasties-kali-age"]
+  - text: >-
+      Bana's Harshacharita tells a later court story about the death of the last Shunga king and the role of
+      his minister.
+    grade: "C"
+    sources: ["src.cowell-1897-harsa-carita", "src.singh-2008-ancient-early-medieval-india"]
+relations:
+  - { kind: "related-to", target: "person.vasudeva-kanva" }
+  - { kind: "related-to", target: "polity.kanva-dynasty" }
+  - { kind: "related-to", target: "polity.shunga-dynasty" }
+tags: ["kanva", "shunga", "accession"]
+review: { status: "draft", author: "codex-gpt-6" }

@@ -1,0 +1,49 @@
+id: "event.guntupalli-sada-king-donation"
+type: "event"
+kind: "dharma"
+names:
+  en: "Sri Sada's scribe donates a hall at Guntupalli"
+summary: >-
+  Four copies of a Brahmi inscription at Guntupalli record the gift of a hall by Chula-Goma, scribe to
+  Sri Sada. The inscriptions attest patronage by a royal official at a site that also preserves rock-cut
+  caves and stupas. The inscribed letter forms and reconstructions from coin evidence point to
+  different estimates for the donation.
+summaries:
+  kids: >-
+    A scribe named Chula-Goma gave a hall at Guntupalli. The same message was carved on four stone pillars.
+  teen: >-
+    The Guntupalli records name the donor and call Sri Sada a Mahameghavahana. The donation is evidence for
+    the ruler's circle and for a hall at the site.
+region: "Guntupalli, Andhra Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "200 BCE", latest: "150 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early Brahmi (P. R. Srinivasan and D. C. Sircar)"
+    sources:
+      - { id: "src.asi-1971-epigraphia-indica-vol-39", locator: "Some Brahmi Inscriptions from Guntupalli" }
+      - "src.baums-2016-early-inscriptions-andhradesa"
+    note: >-
+      Srinivasan compared the lettering with early Brahmi and assigned the inscription to the first
+      half of the second century BCE.
+  - method: "numismatic"
+    range: { earliest: "20 BCE", latest: "10 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reconstructed reign of Siri Sada (Shailendra Bhandare)"
+    sources: ["src.bhandare-2016-sada-coins"]
+    note: "Bhandare's reconstruction of the Sada line places the scribe's patron around the turn of the Common Era."
+claims:
+  - text: >-
+      Four copies name Chula-Goma, the ruler's scribe, as donor of a mandapa or hall.
+    grade: "A"
+    sources:
+      - { id: "src.asi-1971-epigraphia-indica-vol-39", locator: "Some Brahmi Inscriptions from Guntupalli" }
+  - text: "The ruler is named as Sri Sada with the title Mahameghavahana."
+    grade: "A"
+    sources:
+      - { id: "src.asi-1971-epigraphia-indica-vol-39", locator: "Some Brahmi Inscriptions from Guntupalli" }
+      - "src.baums-2016-early-inscriptions-andhradesa"
+relations:
+  - { kind: "related-to", target: "artifact.hathigumpha-inscription" }
+tags: ["andhra", "guntupalli", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

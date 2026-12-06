@@ -1,0 +1,48 @@
+id: "event.kanheri-yajnashri-cave-dedications"
+type: "event"
+kind: "dharma"
+names:
+  en: "The merchant Aparenu endows a cave and hall at Kanheri"
+summary: >-
+  An inscription in Cave 81 at Kanheri records that the merchant lay follower Aparenu of Kalyana had a
+  cave and an assembly hall excavated on Krishnagiri for the Buddhist sangha of the four quarters. Dated
+  in the sixteenth regnal year of Yajnashri Satakarni, it also records a cash endowment whose interest
+  paid for the monks' clothing.
+summaries:
+  kids: >-
+    A merchant from the port town of Kalyan paid for a cave and a meeting hall for Buddhist monks at
+    Kanheri. He also gave money so the monks could get new robes.
+  teen: >-
+    The Kanheri record shows how a port-town merchant family supported a monastery: it paid for rock-cut
+    rooms and invested 200 karshapanas at interest, together with a share of a field's produce, for the
+    monks' upkeep.
+region: "Kanheri (ancient Krishnagiri), Mumbai, Maharashtra"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "175 CE", latest: "205 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Sixteenth regnal year of Yajnashri Satakarni"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 27, Kanheri Cave Inscription of the Reign of Yajna Satakarni: Year 16" }
+      - "src.singh-2008-ancient-early-medieval-india"
+    note: >-
+      The inscription is dated by the king's regnal year. Its calendar year depends on the reconstructed
+      chronology of the late Satavahana kings, which places Yajnashri in the later second century CE.
+claims:
+  - text: >-
+      The record names the donor as the merchant lay follower Aparenu, son of Ananda, resident of Kalyana,
+      and dates the gift to the sixteenth year of Gautamiputra Yajnashri Satakarni.
+    grade: "A"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 27, Kanheri Cave Inscription of the Reign of Yajna Satakarni: Year 16" }
+  - text: >-
+      The donor deposited a permanent endowment of 200 karshapanas at one per cent interest a month and gave
+      his share of a field's produce, from which the monks were to receive money for clothing.
+    grade: "A"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 27, Kanheri Cave Inscription of the Reign of Yajna Satakarni: Year 16" }
+relations:
+  - { kind: "related-to", target: "polity.satavahana-dynasty" }
+  - { kind: "related-to", target: "artifact.satavahana-coins" }
+tags: ["buddhism", "kanheri", "endowment", "merchants"]
+review: { status: "draft", author: "codex-gpt-6" }

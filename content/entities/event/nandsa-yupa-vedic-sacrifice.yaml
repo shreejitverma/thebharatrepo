@@ -1,0 +1,46 @@
+id: "event.nandsa-yupa-vedic-sacrifice"
+type: "event"
+kind: "dharma"
+names:
+  en: "A patron raises a sacrificial pillar at Nandsa"
+  iast: "Nandsāyām ekaṣaṣṭirātrayajñasya yūpasthāpanam"
+  native: "नन्द्सायाम् एकषष्टिरात्रयज्ञस्य यूपस्थापनम्"
+summary: >-
+  The Nandsa inscription commemorates a stone yupa raised at the end of a sixty-one-night Vedic
+  sacrificial session. Editors read the sponsor's name as Soma or Nandisoma. The pillar dates the rite
+  to Krita year 282 and links him to the Malava community.
+summaries:
+  kids: >-
+    After a long Vedic ceremony, a patron put up a stone post. The writing gives the ceremony's length and
+    an old calendar date. Editors read his name in two ways.
+  teen: >-
+    The Nandsa yupa inscription names an Ekashashtiratra sacrificial session and refers to the Malavas. Its
+    Krita era-year can be converted to around 225 or 226 CE.
+region: "Nandsa, Bhilwara district, Rajasthan"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "225 CE", latest: "226 CE", precision: "year", circa: true }
+    grade: "B"
+    label: "Krita year 282"
+    sources:
+      - { id: "src.asi-1947-epigraphia-indica-vol-27", locator: "Nandsa Yupa Inscriptions" }
+      - { id: "src.balogh-2019-inscriptions-aulikaras", locator: "The Origin of the Aulikaras" }
+    note: >-
+      The day and era-year are written on the pillar. Modern conversions of the early Krita epoch place it
+      around 225 or 226 CE.
+claims:
+  - text: >-
+      The Nandsa inscription names an Ekashashtiratra session and records the erection of a stone yupa at the
+      tank.
+    grade: "A"
+    sources:
+      - { id: "src.asi-1947-epigraphia-indica-vol-27", locator: "Nandsa Yupa Inscriptions" }
+  - text: >-
+      Altekar read the sponsor's name as Shri Soma, while Balogh adopts the corrected reading Nandisoma.
+    grade: "B"
+    sources:
+      - { id: "src.balogh-2019-inscriptions-aulikaras", locator: "The Origin of the Aulikaras" }
+relations:
+  - { kind: "related-to", target: "tradition.shrauta-ritual" }
+tags: ["vedic-ritual", "yupa", "malava"]
+review: { status: "draft", author: "codex-gpt-6" }

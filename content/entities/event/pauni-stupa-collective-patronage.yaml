@@ -1,0 +1,40 @@
+id: "event.pauni-stupa-collective-patronage"
+type: "event"
+kind: "dharma"
+names:
+  en: "Donors furnish the Jagannatha Tekdi stupa with stone railings"
+  iast: "Paunī-stūpavedikādānam"
+  native: "पौनी-स्तूपवेदिकादानम्"
+summary: >-
+  The excavated railing and gateway fragments at Jagannatha Tekdi include short Brahmi inscriptions from
+  donors. They document collective patronage of a Buddhist stupa near the Wainganga River.
+summaries:
+  kids: >-
+    People helped furnish a stupa at Pauni with carved stone pieces. Some of the gifts still carry the
+    donors' names.
+  teen: >-
+    Short inscriptions on railing components preserve donations to a single Buddhist monument. The
+    sculpture and script help place this work within early stupa building in Vidarbha.
+region: "Pauni, Vidarbha, Maharashtra"
+datings:
+  - method: "archaeological-stratigraphic"
+    range: { earliest: "200 BCE", latest: "1 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early stone enclosure phase"
+    sources: ["src.deo-1972-pauni-excavation", "src.singh-2008-ancient-early-medieval-india"]
+    note: >-
+      The excavation and comparisons of the sculpture and Brahmi lettering place the railing works broadly in
+      the later centuries BCE.
+claims:
+  - text: >-
+      Railing pieces bear short Brahmi labels recording individual donations associated with the stupa.
+    grade: "A"
+    sources: ["src.deo-1972-pauni-excavation"]
+  - text: >-
+      The excavation recovered carved railing stones and fragments attributed to a gateway at Jagannatha
+      Tekdi.
+    grade: "B"
+    sources: ["src.deo-1972-pauni-excavation"]
+relations: []
+tags: ["buddhism", "vidarbha", "stupa"]
+review: { status: "draft", author: "codex-gpt-6" }

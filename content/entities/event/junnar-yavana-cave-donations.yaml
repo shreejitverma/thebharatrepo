@@ -1,0 +1,39 @@
+id: "event.junnar-yavana-cave-donations"
+type: "event"
+kind: "dharma"
+names:
+  en: "Irila and Chita donate facilities to the sangha at Junnar"
+summary: >-
+  Two cave inscriptions at Junnar record donations from people identified as Yavanas. Irila gives two
+  cisterns, and Chita gives a dining hall to the Buddhist community.
+summaries:
+  kids: >-
+    At the Junnar caves, Irila gave two places to hold water and Chita gave a dining hall. Old inscriptions
+    preserve their names.
+  teen: >-
+    The Junnar records show two donors described as Yavanas supporting practical needs in a western Deccan
+    monastery. The inscriptions give the gifts and names, while the precise origins of the donors remain
+    open.
+region: "Junnar, Maharashtra"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "1 CE", latest: "200 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early historic cave epigraphy"
+    sources: ["src.fergusson-burgess-1880-cave-temples-india", "src.singh-2008-ancient-early-medieval-india"]
+    note: >-
+      The donations are undated. The inscription forms and western Deccan cave sequence place them in the
+      early centuries CE.
+claims:
+  - text: >-
+      The Junnar cave records name Irila as the donor of two cisterns and Chita as the donor of a dining
+      hall.
+    grade: "A"
+    sources: ["src.fergusson-burgess-1880-cave-temples-india"]
+  - text: "Each of the two inscriptions describes its donor as a Yavana."
+    grade: "A"
+    sources: ["src.fergusson-burgess-1880-cave-temples-india"]
+relations:
+  - { kind: "related-to", target: "polity.satavahana-dynasty" }
+tags: ["buddhism", "junnar", "yavana"]
+review: { status: "draft", author: "codex-gpt-6" }

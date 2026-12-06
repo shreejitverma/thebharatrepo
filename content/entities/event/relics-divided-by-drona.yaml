@@ -1,0 +1,59 @@
+id: "event.relics-divided-by-drona"
+type: "event"
+kind: "dharma"
+names:
+  en: "Drona divides the Buddha's relics"
+summary: >-
+  The Mahaparinibbana Sutta recounts that Drona, a Brahmana, divided the Buddha's cremated remains among
+  eight claimants. The account gives several communities a shared origin for their relic shrines.
+summaries:
+  kids: >-
+    A Buddhist text tells how Drona shared the Buddha's remains among eight groups, which then built places
+    to honour them.
+  teen: >-
+    In the Pali account, rival claims to the Buddha's relics are resolved when Drona divides them into
+    eight shares. The story links different local stupas to the same cremation.
+region: "Kushinagar, Uttar Pradesh"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "490 BCE", latest: "480 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Corrected long chronology, immediately after the cremation"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 16" }
+    note: >-
+      The sutta places the division immediately after the cremation. The long chronology puts the death
+      around 486 to 483 BCE.
+  - method: "textual-internal"
+    range: { earliest: "420 BCE", latest: "380 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Short chronology, immediately after the cremation"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 16" }
+    note: >-
+      Cousins favours a death near 400 BCE, within about 420 to 380 BCE. The division follows that death.
+  - method: "traditional-sampradaya"
+    range: { earliest: "544 BCE", latest: "543 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Theravada relic narrative"
+    sources:
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 16" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      The narrative places the division immediately after the cremation, on the traditional epoch of 544
+      or 543 BCE.
+claims:
+  - text: >-
+      The Mahaparinibbana Sutta describes eight shares of the remains and also records separate monuments for
+      the vessel and the embers.
+    grade: "B"
+    sources:
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 16" }
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "related-to", target: "polity.malla" }
+  - { kind: "related-to", target: "event.buddha-dies-kushinagar" }
+tags: ["buddhism", "relics", "stupa"]
+review: { status: "draft", author: "codex-gpt-6" }

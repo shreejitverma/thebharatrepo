@@ -1,0 +1,46 @@
+id: "event.poompuhaar-sacrifice-described"
+type: "event"
+kind: "dharma"
+names:
+  en: "The poet of Pattinappalai describes Vedic offerings at Kaveripattinam"
+  iast: "Paṭṭiṉappālaiyil vēḷvi"
+  native: "பட்டினப்பாலையில் வேள்வி"
+  nativeLang: "ta"
+summary: >-
+  The Tamil poem Pattinappalai includes sacrificial fires in its portrayal of Kaveripattinam and the
+  Chola country. The poet places Brahmanical ritual alongside scenes of everyday life in the port.
+summaries:
+  kids: >-
+    An old Tamil poem describes a busy port and the smoke from offerings made in sacred fires.
+  teen: >-
+    Pattinappalai sets images of sacrificial fires among scenes of urban life and royal praise. Its date
+    places this literary description within the early Tamil poetic tradition.
+region: "Kaveripattinam (Poompuhar), Tamil Nadu"
+datings:
+  - method: "linguistic"
+    range: { earliest: "100 CE", latest: "400 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Pattinappalai among the nine earlier Pattuppattu poems"
+    sources:
+      - "src.zvelebil-1973-smile-of-murugan"
+      - "src.zvelebil-1992-companion-studies"
+      - { id: "src.chelliah-1946-pattupattu", locator: "Pattinappalai" }
+    note: >-
+      The archive places nine of the ten Pattuppattu poems, including Pattinappalai, in about the second to
+      fourth centuries CE. The description is dated with the poem.
+claims:
+  - text: >-
+      Pattinappalai describes the smoke from Brahmanical sacrificial fires within its depiction of the port
+      and its surroundings.
+    grade: "B"
+    sources:
+      - { id: "src.chelliah-1946-pattupattu", locator: "Pattinappalai" }
+  - text: "The poem is included among the ten long poems collected in the Pattuppattu."
+    grade: "B"
+    sources: ["src.zvelebil-1992-companion-studies", "src.chelliah-1946-pattupattu"]
+relations:
+  - { kind: "related-to", target: "text.pattuppattu" }
+  - { kind: "related-to", target: "polity.early-cholas" }
+  - { kind: "located-at", target: "site.poompuhar" }
+tags: ["sangam", "vedic-ritual", "kaveripattinam"]
+review: { status: "draft", author: "codex-gpt-6" }

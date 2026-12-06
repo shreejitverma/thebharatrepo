@@ -1,0 +1,42 @@
+id: "event.pushpadanta-bhutabali-shatkhandagama"
+type: "event"
+kind: "dharma"
+names:
+  en: "Pushpadanta and Bhutabali record the Shatkhandagama"
+  iast: "Ṣaṭkhaṇḍāgamasya nibandhanam"
+  native: "षट्खण्डागमस्य निबन्धनम्"
+summary: >-
+  Digambara tradition credits Pushpadanta and Bhutabali with putting teachings received from Dharasena
+  into writing as the Shatkhandagama. The account links the surviving scripture to a chain of oral
+  transmission.
+summaries:
+  kids: >-
+    Digambara Jains tell how two monks learned from Dharasena and wrote down teachings so others could
+    study them.
+  teen: >-
+    According to Digambara tradition, Dharasena entrusted what he remembered of the teaching to two monks.
+    The resulting six-part scripture is central to the Digambara account of how early teachings survived.
+region: "Girnar teaching tradition, Gujarat"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "1 CE", latest: "200 CE", precision: "century", circa: true }
+    grade: "D"
+    label: "Digambara transmission tradition"
+    sources: ["src.dundas-2002-the-jains", "src.jaini-1979-jaina-path-of-purification"]
+    note: >-
+      The traditional sequence places the two pupils and their teacher in the early centuries CE.
+claims:
+  - text: >-
+      Digambara accounts of the transmission attribute the teachings to Dharasena and their written
+      formulation to Pushpadanta and Bhutabali.
+    grade: "B"
+    sources: ["src.dundas-2002-the-jains", "src.jaini-1979-jaina-path-of-purification"]
+  - text: "Digambara tradition remembers Dharasena instructing the two monks at Girnar."
+    grade: "B"
+    sources: ["src.dundas-2002-the-jains", "src.jaini-1979-jaina-path-of-purification"]
+relations:
+  - kind: "related-to"
+    target: "text.jain-agamas"
+    note: "Digambara accounts present the Shatkhandagama as a written survival after the loss of the original canon. It is not one of the Shvetambara Angas."
+tags: ["jainism", "digambara", "scripture"]
+review: { status: "draft", author: "codex-gpt-6" }

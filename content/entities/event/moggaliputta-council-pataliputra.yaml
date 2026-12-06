@@ -1,0 +1,58 @@
+id: "event.moggaliputta-council-pataliputra"
+type: "event"
+kind: "dharma"
+names:
+  en: "Moggaliputta Tissa leads a council at Pataliputra"
+summary: >-
+  Theravada chronicles recount that Moggaliputta Tissa led a council under Ashoka after a dispute over
+  admission to the sangha. The Mahavamsa follows the council narrative with accounts of Buddhist
+  missions.
+summaries:
+  kids: >-
+    A Sri Lankan Buddhist chronicle tells how a monk named Moggaliputta Tissa led a meeting to settle
+    disagreements in the Buddhist community.
+  teen: >-
+    The Mahavamsa connects Ashoka's patronage, Moggaliputta Tissa's council and the dispatch of missions.
+    This sequence explains how the Sri Lankan tradition remembered its links to the Mauryan court.
+region: "Pataliputra (Patna), Bihar"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "260 BCE", latest: "248 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Seventeenth regnal year on the Greek-synchronised reign"
+    sources:
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapter V, verse 280" }
+      - "src.thapar-2012-asoka-decline-mauryas"
+    note: >-
+      The Mahavamsa says the council closed in the seventeenth year of the king's reign. Applied to a
+      consecration near 268 BCE, or an accession a few years earlier, that year falls in the middle of the
+      third century BCE. The conversion does not independently attest the council.
+  - method: "traditional-sampradaya"
+    range: { earliest: "308 BCE", latest: "307 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Uncorrected Sri Lankan chronicle count"
+    sources:
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapters V and XII" }
+    note: >-
+      The Dipavamsa counts year 236 after the Buddha, and the Mahavamsa closes the council in the
+      seventeenth year of the king's reign. Counted from the traditional epoch of 544 or 543 BCE, year 236
+      is 308 or 307 BCE. Geiger's equation of that year with 247 BCE uses a corrected death date, not this
+      epoch.
+claims:
+  - text: >-
+      The Mahavamsa's fifth chapter identifies Moggaliputta Tissa with the assembly and its account of
+      settling disputed teachings.
+    grade: "B"
+    sources:
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapter V" }
+  - text: >-
+      Ashoka's surviving Schism Edict directs that the sangha remain united and states a penalty for causing
+      a schism.
+    grade: "A"
+    sources:
+      - { id: "src.hultzsch-1925-inscriptions-of-asoka", locator: "Schism Edict" }
+relations:
+  - { kind: "related-to", target: "person.ashoka" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+tags: ["buddhism", "theravada", "council"]
+review: { status: "draft", author: "codex-gpt-6" }

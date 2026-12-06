@@ -1,0 +1,41 @@
+id: "event.bimbisara-offers-bamboo-grove"
+type: "event"
+kind: "dharma"
+names:
+  en: "Bimbisara offers the Bamboo Grove to the sangha"
+summary: >-
+  The Pali Vinaya recounts that Bimbisara gave the Bamboo Grove at Rajagriha to the Buddha and the
+  sangha. The episode supplies a precedent for accepting a park as monastic property.
+summaries:
+  kids: >-
+    Buddhist tradition says King Bimbisara gave a bamboo park to the Buddha and his followers as a place to
+    stay.
+  teen: >-
+    In the Pali Vinaya, Bimbisara chooses a park within reach of the town but quiet enough for retreat. The
+    gift models how a ruler could give a community of renunciants a place to live.
+region: "Rajgir, Bihar"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "589 BCE", latest: "543 BCE", precision: "decade", circa: true }
+    grade: "D"
+    label: "Theravada teaching career"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      The Pali Vinaya places the gift early in the teaching career. In the traditional chronology that
+      career runs from the awakening, forty-five years before the Parinirvana epoch of 544 or 543 BCE,
+      until that epoch.
+claims:
+  - text: >-
+      In the Mahavagga, the king personally offers the Bamboo Grove, and the Buddha subsequently permits the
+      sangha to accept parks.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+relations:
+  - { kind: "related-to", target: "person.bimbisara" }
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "related-to", target: "polity.magadha" }
+tags: ["buddhism", "monastic-patronage", "rajagriha"]
+review: { status: "draft", author: "codex-gpt-6" }

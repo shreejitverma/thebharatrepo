@@ -1,0 +1,59 @@
+id: "event.vaishali-vinaya-council"
+type: "event"
+kind: "dharma"
+names:
+  en: "Monks meet at Vaishali over Vinaya rules"
+summary: >-
+  Buddhist monastic traditions describe a council at Vaishali called to settle disagreements over
+  discipline. In the Pali account, the disputed practices include accepting gold and silver.
+summaries:
+  kids: >-
+    Buddhist tradition tells of monks gathering to settle disagreements about their rules, including
+    whether monks could accept money.
+  teen: >-
+    The Pali Vinaya describes a dispute over ten practices at Vaishali and an assembly that adjudicated
+    them. The surviving account places the dispute a century after the Buddha's death.
+region: "Vaishali, Bihar"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "390 BCE", latest: "380 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "A century after the corrected long-chronology death"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XII" }
+    note: >-
+      The Vinaya gives a round century after the death. Applied to a death around 486 to 483 BCE, that
+      century falls near 390 to 380 BCE.
+  - method: "textual-internal"
+    range: { earliest: "320 BCE", latest: "280 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "A century after the short-chronology death"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XII" }
+    note: >-
+      The same round century, applied to a death within about 420 to 380 BCE, falls within about 320 to
+      280 BCE.
+  - method: "traditional-sampradaya"
+    range: { earliest: "445 BCE", latest: "443 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Theravada Vinaya chronology"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XII" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      The Pali account places the meeting a hundred years after the final passing. Counted from the
+      traditional epoch of 544 or 543 BCE, that is about 444 or 443 BCE.
+claims:
+  - text: >-
+      The Pali Cullavagga's account of the seven hundred attributes the dispute to ten practices of the
+      Vajjian monks and relates the rejection of accepting gold and silver.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XII" }
+relations:
+  - { kind: "related-to", target: "polity.vajji-confederacy" }
+  - { kind: "related-to", target: "event.rajagriha-council" }
+tags: ["buddhism", "council", "vinaya"]
+review: { status: "draft", author: "codex-gpt-6" }
