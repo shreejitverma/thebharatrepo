@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import WheelSvg from '@/components/kaalchakra/WheelSvg';
 import GradeBadge from '@/components/GradeBadge';
+import JsonLd from '@/components/JsonLd';
+import { websiteJsonLd } from '@/lib/agents/jsonld';
 import { getGraph, getIndex } from '@/lib/content/site';
 import { CATEGORIES } from '@/lib/content/schema';
 import { GRADES, KINDS, isTraditional } from '@/lib/content/labels';
@@ -27,6 +29,7 @@ export default async function Home({ params }: { params: Params }) {
 
   return (
     <div className="main-content">
+      <JsonLd data={websiteJsonLd(locale)} />
       <section className="home-hero">
         <div>
           <p className="eyebrow">{h.eyebrow}</p>

@@ -42,7 +42,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 
 ```sh
 npm ci
-npm run dev                     # local site at http://localhost:3000 (predev writes the open data and Kaalchakra data)
+npm run dev                     # local site at http://localhost:3000 (predev writes the open data, Kaalchakra data and agent files)
 npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, route clipping, URL state, wheel motion, palette contrast, message catalogue, translations)
 npm run typecheck
 npm run lint
@@ -57,6 +57,7 @@ npm run content:report          # coverage: entities, grades, kinds, sources
 npm run content:verify-sources  # resolve every DOI, ISBN, OCLC, QID and Commons file, and each URL that is a source's only identifier; exit 1 on any mismatch
 npm run data:export             # generate JSON, CSV, JSON Schema and manifest
 npm run data:verify-export      # check checksums, re-import through the validators, and compare byte for byte
+npm run agents:build            # robots.txt, sitemap.xml, llms.txt and the Markdown page renditions (needs data:export first)
 npm run build                   # validate, offline verification gate, open data export and its round trip, then next build and the Pagefind index
 npm run build:e2e               # the same build plus the e2e fixture draft (e2e/fixtures/content), which the e2e suite proves never reaches the site
 npm run search:build            # rebuild only the Pagefind index from an existing .next build
@@ -303,6 +304,42 @@ Sizes for Hindi with 4 of 2,116 entries translated (compressed as above):
 - A stale translation that still fits the English record is written like a current one; a translation that is set aside (see `docs/i18n.md`) is left out, so the entry is shown in English.
 - The names file is the only per-language cost before the first paint, and grows with the number of translated entries: about 170 bytes raw for each at the current sample of 4, before compression, which starts to apply as the file grows.
 - A translation's files carry the version of the core they were built beside, and the English files do not depend on what is translated.
+
+## For agents and crawlers
+
+Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read the whole site; robots.txt blocks and discourages no one.
+Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudflare, not in this repository.
+`scripts/build-agent-files.ts` (`npm run agents:build`, run by `content:build`) writes these as static files into `public/`, so no function serves them; the builders are pure functions in `src/lib/agents/`.
+
+| URL | What |
+|---|---|
+| `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
+| `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack, in every language it is published in (below). `lastmod` is the last first-parent commit that changed the page's content files, and for a language version also its translation files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`; the versions of one page always share a file. |
+| `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, the other languages and how much is translated into each, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
+| `<page>.md` | A Markdown rendition of every entity, article, source, learning path and published debate, such as `/archive/person/ashoka.md`: YAML frontmatter, summary, datings with grades and lenses, claims with numbered citations, relations as links to other `.md` pages, the cited works with their verified identifiers, then review status, canonical URL, licence and how to cite. English only. |
+
+- The same Markdown is served for the page URL when the request's `Accept` header names `text/markdown`: a `beforeFiles` rewrite in `next.config.ts` with a header condition (`src/lib/agents/negotiation.ts`), which Vercel runs as a static route.
+  Browsers never send `text/markdown`, so they always get HTML.
+  The order matters: `beforeFiles` runs before the filesystem and before the language rewrites (`afterFiles`, which serve an unprefixed URL from `/en/...`), so `/archive/person/ashoka` asked for as Markdown becomes the `.md` file and is served as one, never rendered.
+  The patterns match unprefixed English paths only, so `/hi/...` pages always get HTML, and `/en/...` redirects (308) to the unprefixed URL before any rewrite.
+  Cloudflare's Markdown for Agents converts only HTML, so it leaves these responses alone.
+- Each content page names its Markdown in `<link rel="alternate" type="text/markdown">` and in a `Link` response header; each Markdown response carries `Link: <page>; rel="canonical"`, `Content-Signal` and `Vary: Accept`.
+  Next.js replaces any `Vary` added to the HTML pages with its own, and Cloudflare ignores `Vary`: a Cloudflare cache rule that caches HTML pages (by default Cloudflare does not) must bypass the cache when the `Accept` header contains `text/markdown`, or a browser could be served the Markdown stored under the page URL.
+- Pages carry schema.org JSON-LD (`src/lib/agents/jsonld.ts`): the home page a `WebSite` with a `SearchAction` to `/search?q=`, an entity page a `WebPage` whose `mainEntity` is a `Person`, `Event`, `LandmarksOrHistoricalBuildings`, `CreativeWork`, `AdministrativeArea` or `Organization`, articles an `Article` with its citations, sources a `Book`, `Chapter` or `ScholarlyArticle` with only verified ISBN, DOI and OCLC identifiers, learning paths a `Course` with its `Quiz`, and `/data` a `Dataset` with one `DataDownload` per file.
+- Languages: the structured data of a page is built from the graph the page renders, so it carries the page's text, and its URLs are the page's language's (`/hi/...`).
+  `inLanguage` is the language the record's text is in: `hi` on a translated Hindi page, `en` on a Hindi page that shows the English fallback.
+  Each language edition is its own `WebSite` (`https://www.thebharatrepo.com/#website`, `.../hi#website`) with its own `SearchAction`; the `Dataset` is one, and lists every language `archive.json` carries.
+- The sitemap lists a page in a language only where it is a page of its own there, as its `hreflang` alternates say (`docs/i18n.md`): interface pages and source pages in every language; an entity, article or learning path in English and each language with a usable translation of it; a debate in English only.
+  A Hindi URL that shows the English fallback is canonical to the English page, so it is never listed; a page in several languages lists each version with `xhtml:link` alternates for all of them and `x-default` (the English URL).
+  The languages come from `src/i18n/locales.ts` (`LOCALES` in `src/lib/agents/sitemap.ts` is derived from it); `src/lib/agents/crawl.test.ts` checks every content page's listed languages against its own `generateMetadata` canonical URL.
+- Markdown alternates are on English pages only: a rendition is English, so on a Hindi page a `type="text/markdown"` alternate would name another text as the same page in another format.
+  A Hindi page names its English version through `hreflang`, and that page names the Markdown; Hindi pages send no Markdown `Link` header either.
+- The generated files sit in public/ entries the script owns whole (`AGENT_FILE_ROOTS` in `src/lib/agents/pages.ts`, listed in `.gitignore`): `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/`, `archive/`, `sources/`, `learn/`, `debates/` and one directory per article category. Keep other files out of them.
+- The same Content Signals go out as a `Content-Signal` header on every Markdown response; both come from `CONTENT_SIGNALS` in `src/lib/agents/robots.ts`, so one edit changes both.
+
+Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 2.6 MB (114 KB gzipped) for 6,455 URLs, 4,337 English and 2,118 Hindi (633 KB for the 4,337 English URLs alone; each page in two languages carries three `xhtml:link` alternates per version), `llms.txt` 46 KB and `robots.txt` 1.5 KB, together 18.1 MB more in `public/`.
+The step itself took 6 to 22 s on a heavily loaded laptop.
+The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
 
 ## Licence
 

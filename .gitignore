@@ -46,6 +46,24 @@ next-env.d.ts
 /public/data/
 # staging directories of the open data export, left behind only if the export is killed
 /public/.data-export-*/
+# robots.txt, sitemaps, llms.txt and the Markdown page renditions, written by scripts/build-agent-files.ts,
+# which owns these public/ entries whole (its AGENT_FILE_ROOTS); keep other files out of them
+/public/robots.txt
+/public/llms.txt
+/public/sitemap.xml
+/public/sitemaps/
+/public/archive/
+/public/sources/
+/public/learn/
+/public/debates/
+/public/history/
+/public/philosophy/
+/public/science/
+/public/literature/
+/public/art-and-culture/
+/public/music/
+/public/language/
+/public/.agent-files-*/
 # staging directories of content:check --write-cache, left behind only if it is killed
 /content/.verification-*/
 /test-results/

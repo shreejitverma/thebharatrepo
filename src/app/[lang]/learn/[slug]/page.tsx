@@ -7,6 +7,9 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import TranslationNotice from '@/components/TranslationNotice';
+import JsonLd from '@/components/JsonLd';
+import { learningJsonLd } from '@/lib/agents/jsonld';
+import { markdownAlternate } from '@/lib/agents/pages';
 import Quiz, { type QuizQuestionView } from '@/components/learn/Quiz';
 import { PathProgress, StepCard } from '@/components/learn/Progress';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
@@ -41,7 +44,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!p) return {};
   // A path shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(p.id);
-  return { title: p.title, description: p.summary, openGraph: { title: p.title, description: p.summary }, alternates: alternates(locale, learnHref(p), translated) };
+  return {
+    title: p.title,
+    description: p.summary,
+    openGraph: { title: p.title, description: p.summary },
+    alternates: { ...alternates(locale, learnHref(p), translated), ...markdownAlternate(locale, learnHref(p)) },
+  };
 }
 
 /**
@@ -136,6 +144,7 @@ export default async function LearningPathPage({ params }: { params: Params }) {
 
   return (
     <div className="main-content" data-pagefind-body>
+      <JsonLd data={learningJsonLd(g, p)} />
       <SearchIndexMeta title={p.title} kind="learning-path" when={place ? placementLabel(place, tf) : undefined} filters={{ kind: ['learning-path'] }} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/learn')}>{t.common.nav.learn}</Link>

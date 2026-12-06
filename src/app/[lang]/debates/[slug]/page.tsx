@@ -9,6 +9,7 @@ import SourceCitation from '@/components/SourceCitation';
 import TranslationNotice from '@/components/TranslationNotice';
 import { getGraph, getIndex, issueUrl } from '@/lib/content/site';
 import { debateHref, debatePlacement, placementLabel, visibleDebates } from '@/lib/content/debates';
+import { markdownAlternate } from '@/lib/agents/pages';
 import { primaryDating } from '@/components/kaalchakra/shared';
 import { toKcItem } from '@/lib/content/kaalchakra';
 import { withTraditionMark } from '@/lib/content/lens';
@@ -46,8 +47,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: d.summary,
     openGraph: { title: d.title, description: d.summary },
     // Debates are not translated yet: a page in another language shows the English text, so it is not a translation
-    // and its canonical URL is the English page.
-    alternates: alternates(locale, debateHref(d), [DEFAULT_LOCALE]),
+    // and its canonical URL is the English page. A draft has no Markdown rendition: only published debates are written out.
+    alternates: { ...alternates(locale, debateHref(d), [DEFAULT_LOCALE]), ...(d.published ? markdownAlternate(locale, debateHref(d)) : {}) },
     robots: d.published ? undefined : { index: false, follow: false },
   };
 }

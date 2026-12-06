@@ -840,6 +840,126 @@ test.describe('renamed sources keep their old URLs', () => {
   }
 });
 
+test.describe('files for search engines and AI agents', () => {
+  const SITE = 'https://www.thebharatrepo.com';
+
+  test('robots.txt allows every crawler, states the content signals and names the sitemap', async ({ request }) => {
+    const res = await request.get('/robots.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^text\/plain/);
+    const text = await res.text();
+    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n');
+    expect(text).not.toMatch(/^Disallow:/m);
+    expect(text).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  });
+
+  test('sitemap.xml lists the site pages and content pages, and no search or printable page', async ({ request }) => {
+    const res = await request.get('/sitemap.xml');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^(application|text)\/xml/);
+    const xml = await res.text();
+    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9" xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml">/);
+    for (const path of ['/', '/kaalchakra', '/methodology', '/data', ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka']) {
+      expect(xml).toContain(`<loc>${SITE}${path === '/' ? '/' : path}</loc>`);
+    }
+    expect(xml).not.toContain('/search');
+    expect(xml).not.toContain('/print<');
+  });
+
+  test('sitemap.xml lists the Hindi pages that exist in Hindi, with their alternates, and never a page in the English fallback', async ({ request }) => {
+    test.slow();
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({ loc: m[1].match(/<loc>(.*?)<\/loc>/)![1], body: m[1] }));
+    const ashoka = urls.find((u) => u.loc === `${SITE}/hi/archive/person/ashoka`);
+    expect(ashoka).toBeDefined();
+    for (const [lang, href] of [['en', `${SITE}/archive/person/ashoka`], ['hi', `${SITE}/hi/archive/person/ashoka`], ['x-default', `${SITE}/archive/person/ashoka`]]) {
+      expect(ashoka!.body).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
+    }
+    for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources/thapar-2012-asoka-decline-mauryas']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
+    // An entity with no Hindi translation, and a debate (not translated): English only, with no alternates.
+    for (const path of ['/archive/person/adi-shankara', '/debates/date-of-the-buddha']) {
+      expect(urls.map((u) => u.loc)).not.toContain(`${SITE}/hi${path}`);
+      expect(urls.find((u) => u.loc === `${SITE}${path}`)!.body).not.toContain('xhtml:link');
+    }
+    // Every Hindi URL listed is a page of its own: served, and canonical to itself.
+    const hindi = urls.filter((u) => u.loc.startsWith(`${SITE}/hi/archive/`) || u.loc.startsWith(`${SITE}/hi/learn/`) || u.loc.startsWith(`${SITE}/hi/science/`));
+    expect(hindi.length).toBeGreaterThan(0);
+    for (const { loc } of hindi) {
+      const res = await request.get(loc.slice(SITE.length));
+      expect(res.status(), loc).toBe(200);
+      expect(await res.text(), loc).toContain(`<link rel="canonical" href="${loc}"/>`);
+    }
+  });
+
+  test('llms.txt is the reading guide, linking Markdown pages and the open data', async ({ request }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^text\/plain/);
+    const text = await res.text();
+    expect(text.split('\n')[0]).toBe('# The Bharat Repo');
+    expect(text).toContain(`(${SITE}${ARTICLE_WITH_TABLE}.md)`);
+    expect(text).toContain(`(${SITE}/data/archive.json)`);
+  });
+
+  for (const path of [ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka', '/debates/date-of-the-buddha']) {
+    test(`${path} has a Markdown version, advertised by the page and served for Accept: text/markdown`, async ({ request, page }) => {
+      // Three requests and a full page load; a loaded Firefox runner took 22 s for the set.
+      test.slow();
+      const md = await request.get(`${path}.md`);
+      expect(md.status()).toBe(200);
+      expect(md.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(md.headers().link).toBe(`<${SITE}${path}>; rel="canonical"`);
+      const text = await md.text();
+      expect(text).toMatch(new RegExp(`^---\\ntitle: .+\\nurl: ${SITE}${path}\\n`));
+      expect(text).toContain(`- Canonical page: ${SITE}${path}`);
+
+      const negotiated = await request.get(path, { headers: { Accept: 'text/markdown, text/html;q=0.8' } });
+      expect(negotiated.status()).toBe(200);
+      expect(negotiated.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(await negotiated.text()).toBe(text);
+
+      const html = await page.goto(path);
+      expect(html?.headers()['content-type']).toMatch(/^text\/html/);
+      expect(html?.headers().link).toContain(`<${path}.md>; rel="alternate"; type="text/markdown"`);
+      await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', `${SITE}${path}.md`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${path}`);
+    });
+  }
+
+  test('a Hindi page is HTML in Hindi, with Hindi structured data and no Markdown alternate', async ({ request }) => {
+    const path = '/archive/person/ashoka';
+    // Markdown negotiation is for the English URLs only: the Hindi URL stays HTML whatever the Accept header.
+    for (const accept of ['text/html', 'text/markdown']) {
+      const res = await request.get(`/hi${path}`, { headers: { Accept: accept } });
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toMatch(/^text\/html/);
+      expect(res.headers().link ?? '').not.toContain('text/markdown');
+      const html = await res.text();
+      expect(html).toMatch(/<html lang="hi"/);
+      expect(html).not.toContain('type="text/markdown"');
+      const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const webPage = data.flatMap((b) => b['@graph'] ?? [b]).find((n: { '@type': string }) => n['@type'] === 'WebPage');
+      expect(webPage).toMatchObject({ '@id': `${SITE}/hi${path}`, url: `${SITE}/hi${path}`, inLanguage: 'hi' });
+    }
+  });
+
+  test('pages carry schema.org structured data', async ({ request }) => {
+    // Read from the served HTML, as a crawler does, without rendering seven pages in the browser.
+    const types = async (path: string) => {
+      const html = await (await request.get(path)).text();
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      return blocks.flatMap((b) => (b['@graph'] ?? [b]).map((n: { '@type': string }) => n['@type']));
+    };
+    expect(await types('/')).toEqual(['WebSite', 'Organization']);
+    expect(await types(ENTITY)).toEqual(['WebPage', 'CreativeWork']);
+    expect(await types('/archive/person/ashoka')).toEqual(['WebPage', 'Person']);
+    expect(await types(ARTICLE_WITH_TABLE)).toEqual(['Article']);
+    expect(await types('/sources/thapar-2012-asoka-decline-mauryas')).toEqual(['Book']);
+    expect(await types('/learn/how-we-date-ashoka')).toEqual(['Course']);
+    expect(await types('/data')).toEqual(['Dataset']);
+  });
+});
+
 test('open data page links every export file, each matching its manifest checksum', async ({ page, request }) => {
   await page.goto('/data');
   await expect(page.getByRole('heading', { level: 1, name: 'Download the archive' })).toBeVisible();

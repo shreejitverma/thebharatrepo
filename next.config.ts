@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 import { assertPreviewNotDeployed } from "./src/lib/content/debates";
 import { contentRoots, loadContentUncached } from "./src/lib/content/load";
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
+import { markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from "./src/i18n/locales";
 
 /** Pagefind names its index, filter and fragment chunks by content hash, and fonts sit in versioned directories, so a URL never changes meaning. */
@@ -47,22 +48,36 @@ const nextConfig: NextConfig = {
     ];
   },
   /**
-   * Every route lives under app/[lang] (src/i18n/locales.ts). The default language keeps its unprefixed public
-   * URLs: a path that does not start with a language code is served from /en/<path>, so no existing URL changed
-   * when other languages were added, and no request is redirected. These run after public files and before the
-   * dynamic [lang] route (the array form of rewrites), so /fonts, /pagefind and /data are still served as files.
+   * Two kinds of rewrite, in this order:
+   *
+   * 1. beforeFiles: an English content page requested with `Accept: text/markdown` is served its Markdown rendition
+   *    (src/lib/agents/negotiation.ts), a static file in public/, so Vercel serves it with no function. These run
+   *    before the filesystem and before the language rewrites, and only match unprefixed English paths, so a
+   *    /hi/... page is never rewritten to Markdown (English is the only language with renditions).
+   * 2. afterFiles: every route lives under app/[lang] (src/i18n/locales.ts). The default language keeps its
+   *    unprefixed public URLs: a path that does not start with a language code is served from /en/<path>, so no
+   *    existing URL changed when other languages were added, and no request is redirected. These run after public
+   *    files and before the dynamic [lang] route, so /fonts, /pagefind, /data and the .md files are still served
+   *    as files.
    */
   async rewrites() {
     const codes = LOCALE_CODES.join("|");
-    return [
-      { source: "/", destination: `/${DEFAULT_LOCALE}` },
-      // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
-      { source: `/:first((?!(?:${codes})(?:[/]|$))[^/]+)/:rest*`, destination: `/${DEFAULT_LOCALE}/:first/:rest*` },
-    ];
+    return {
+      beforeFiles: markdownRewrites(),
+      afterFiles: [
+        { source: "/", destination: `/${DEFAULT_LOCALE}` },
+        // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
+        { source: `/:first((?!(?:${codes})(?:[/]|$))[^/]+)/:rest*`, destination: `/${DEFAULT_LOCALE}/:first/:rest*` },
+      ],
+      fallback: [],
+    };
   },
   async headers() {
     // Font files live in a versioned directory (public/fonts/v1) and are never edited in place.
-    return ["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable }));
+    return [
+      ...["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable })),
+      ...markdownHeaders(),
+    ];
   },
   outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**"] },
 };

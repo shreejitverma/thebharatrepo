@@ -105,6 +105,20 @@ test.describe('the unpublished fixture draft never reaches the public build', ()
     await page.goto('/data');
     await expect(page.locator('.data-counts div').filter({ hasText: /^debates/ }).locator('dd')).toHaveText(String(BUILD.published.length));
   });
+
+  test('the files for crawlers and agents list every published debate and not the draft', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const llms = await (await request.get('/llms.txt')).text();
+    for (const href of PUBLISHED) {
+      expect(sitemap).toContain(`<loc>https://www.thebharatrepo.com${href}</loc>`);
+      expect(llms).toContain(`https://www.thebharatrepo.com${href}.md`);
+      expect((await request.get(`${href}.md`)).status()).toBe(200);
+    }
+    expect(sitemap).not.toContain('e2e-unpublished-fixture');
+    expect(llms).not.toContain('e2e-unpublished-fixture');
+    expect((await request.get(`${FIXTURE}.md`)).status()).toBe(404);
+    expect((await request.get(FIXTURE, { headers: { Accept: 'text/markdown' } })).status()).toBe(404);
+  });
 });
 
 test.describe('search finds published debates', () => {

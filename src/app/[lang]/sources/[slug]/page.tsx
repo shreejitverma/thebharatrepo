@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import GradeBadge from '@/components/GradeBadge';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
+import JsonLd from '@/components/JsonLd';
+import { sourcePageJsonLd } from '@/lib/agents/jsonld';
+import { markdownAlternate } from '@/lib/agents/pages';
 import { getCitationIndex, getGraph } from '@/lib/content/site';
 import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
 import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
@@ -38,7 +41,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const { locale, t } = await metadataI18n(params);
   const s = find(locale, slug);
-  return s ? { title: s.title, description: fmt(t.sources.record.description, { citation: formatSource(s) }), alternates: alternates(locale, sourceHref(s.id)) } : {};
+  return s
+    ? {
+        title: s.title,
+        description: fmt(t.sources.record.description, { citation: formatSource(s) }),
+        alternates: { ...alternates(locale, sourceHref(s.id)), ...markdownAlternate(locale, sourceHref(s.id)) },
+      }
+    : {};
 }
 
 function capitalize(text: string): string {
@@ -144,6 +153,7 @@ export default async function SourcePage({ params }: { params: Params }) {
 
   return (
     <div className="main-content" data-pagefind-body>
+      <JsonLd data={sourcePageJsonLd(locale, s)} />
       <SearchIndexMeta title={s.title} kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>
