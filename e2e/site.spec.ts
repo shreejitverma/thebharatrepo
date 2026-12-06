@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
+import { untranslatedEntity } from './i18n-samples';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -876,8 +877,9 @@ test.describe('files for search engines and AI agents', () => {
       expect(ashoka!.body).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
     }
     for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources/thapar-2012-asoka-decline-mauryas']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
-    // An entity with no Hindi translation, and a debate (not translated): English only, with no alternates.
-    for (const path of ['/archive/person/adi-shankara', '/debates/date-of-the-buddha']) {
+    // An entity with no Hindi translation, chosen from the build because translation keeps growing (e2e/i18n-samples.ts),
+    // and a debate (debates are not translated): English only, with no alternates.
+    for (const path of [(await untranslatedEntity(request)).path, '/debates/date-of-the-buddha']) {
       expect(urls.map((u) => u.loc)).not.toContain(`${SITE}/hi${path}`);
       expect(urls.find((u) => u.loc === `${SITE}${path}`)!.body).not.toContain('xhtml:link');
     }
