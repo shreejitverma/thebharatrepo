@@ -1,0 +1,625 @@
+/**
+ * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 2, the
+ * same file anyone can download) indexed in memory for lookups, search and timelines, plus the one fact the export
+ * does not carry, which identifiers of each source passed the verification gate (build/cloudflare/mcp.json, written
+ * by scripts/build-cloudflare.ts from content/verification.json).
+ *
+ * No node or Next.js imports: this module is bundled into the Cloudflare Worker. Building the index from the real
+ * export takes tens of milliseconds and is done once per Worker isolate (src/lib/mcp/worker.ts).
+ */
+
+import hiTime from '../../i18n/messages/hi/time.json';
+import { LOCALES } from '../../i18n/locales';
+import { formatSource } from '../content/citation';
+import { entityHref, sourceHref } from '../content/hrefs';
+import {
+  CATEGORIES, ENTITY_TYPES, GRADES, GRADE_LABELS, KINDS, METHOD_LABELS, RELATION_INBOUND_LABELS, RELATION_LABELS, isTraditional,
+  type Category, type DatingMethod, type EntityType, type Grade, type Kind, type RelationKind,
+} from '../content/labels';
+import { rankDatings } from '../content/lens';
+import { DATA_LICENSE, DATA_LICENSE_URL, SITE_NAME, SITE_URL } from '../content/site-url';
+import { EN_TIME_FORMAT, formatRange, type TimeFormat, type TimeTerms, type YearRange } from '../time';
+
+/* ---------- The export's shape (the fields the server reads) ---------- */
+
+export type CitationRef = string | { id: string; locator?: string };
+export interface Review { status: string; author?: string | null; reviewer: string | null; lastReviewed: string | null }
+export interface ExportDating { grade: Grade; label: string; method: DatingMethod; note?: string; range: YearRange; sources: CitationRef[] }
+export interface ExportClaim { grade: Grade; text: string; sources: CitationRef[] }
+
+export interface ExportEntity {
+  id: string;
+  type: EntityType;
+  kind: Kind;
+  names: { en: string; iast?: string; native?: string };
+  aliases: string[];
+  summary: string;
+  region?: string;
+  location?: { lat: number; lon: number; name?: string };
+  wikidata?: string;
+  tags: string[];
+  datings: ExportDating[];
+  claims: ExportClaim[];
+  relations: { kind: RelationKind; target: string; note?: string }[];
+  debate?: string;
+  review: Review;
+}
+
+export interface ExportSource {
+  id: string;
+  type: string;
+  title: string;
+  authors: string[];
+  editors: string[];
+  year?: number;
+  doi?: string;
+  isbn?: string;
+  oclc?: string;
+  url?: string;
+  journal?: string;
+  volume?: string;
+  pages?: string;
+  publisher?: string;
+  corpus?: string;
+  note?: string;
+  aliases?: string[];
+}
+
+export interface ExportArticle {
+  category: Category;
+  slug: string;
+  title: string;
+  summary: string;
+  date: string;
+  updated?: string;
+  datings: ExportDating[];
+  entities: string[];
+  tags: string[];
+  readingLevel: string;
+  inlineCitations: { id: string; locator?: string }[];
+  review: Review;
+}
+
+export interface ExportDebate {
+  id: string;
+  title: string;
+  question: string;
+  summary: string;
+  tags: string[];
+  positions: {
+    id: string;
+    label: string;
+    lens: 'scholarship' | 'tradition';
+    grade: Grade;
+    evidence: { text: string; grade: Grade; sources: CitationRef[] }[];
+    proponents?: { name: string; role?: string; work?: { id: string; locator?: string } }[];
+    objections?: string[];
+  }[];
+  commonGround: { text: string; grade: Grade; sources: CitationRef[] }[];
+  whatWouldChangeThis: string[];
+  relatedEntities: string[];
+  relatedArticles: string[];
+  review: Review;
+}
+
+export interface ExportLearningPath {
+  id: string;
+  title: string;
+  summary: string;
+  level: string;
+  audience: string;
+  tags: string[];
+  focus?: YearRange;
+  goals: string[];
+  steps: { entity?: string; article?: string; title: string; note?: string }[];
+}
+
+export interface ExportEntityTranslation { id: string; name: string; summary: string; claims?: string[]; datings?: { label?: string; note?: string }[]; region?: string; place?: string }
+export interface ExportArticleTranslation { ref: string; title: string; summary: string }
+
+export interface ArchiveExport {
+  schemaVersion: number;
+  license: string;
+  entities: ExportEntity[];
+  sources: ExportSource[];
+  articles: ExportArticle[];
+  debates: ExportDebate[];
+  learningPaths: ExportLearningPath[];
+  translations: Partial<Record<string, { entities: ExportEntityTranslation[]; articles: ExportArticleTranslation[] }>>;
+}
+
+/** The identifier kinds of each source that passed the verification gate (sourceIdentifiers in verification.ts). */
+export type VerifiedIdentifiers = Readonly<Record<string, readonly IdentifierKind[]>>;
+export type IdentifierKind = 'DOI' | 'ISBN' | 'OCLC' | 'URL';
+
+/* ---------- Vocabulary ---------- */
+
+export const LANGS = ['en', 'hi'] as const;
+export type Lang = (typeof LANGS)[number];
+export const LENS_FILTERS = ['scholarship', 'tradition'] as const;
+export type LensFilter = (typeof LENS_FILTERS)[number];
+export const RECORD_CLASSES = ['article', 'source', 'learning-path', 'debate'] as const;
+/** What `type` filters on: an entity type, or one of the other kinds of record. */
+export const RECORD_TYPES = [...ENTITY_TYPES, ...RECORD_CLASSES] as const;
+export type RecordType = (typeof RECORD_TYPES)[number];
+export { CATEGORIES, ENTITY_TYPES, GRADES, KINDS };
+
+const HI_TIME_FORMAT: TimeFormat = { locale: LOCALES.hi.htmlLang, terms: hiTime as TimeTerms };
+export function timeFormat(lang: Lang): TimeFormat {
+  return lang === 'hi' ? HI_TIME_FORMAT : EN_TIME_FORMAT;
+}
+
+export function lensOf(method: DatingMethod): LensFilter {
+  return isTraditional(method) ? 'tradition' : 'scholarship';
+}
+
+/* ---------- Text matching ---------- */
+
+/**
+ * Lower case, compatibility forms, and no Latin diacritics, so "Ashoka" finds "Aśoka". Only the combining marks of
+ * the Latin block are dropped: Devanagari vowel signs are marks too, and dropping them would change the word.
+ */
+export function normalizeText(s: string): string {
+  return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+export function tokenize(s: string): string[] {
+  return normalizeText(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+}
+
+interface Field {
+  weight: number;
+  tokens: readonly string[];
+}
+
+/* ---------- The index ---------- */
+
+export type RecordKind = 'entity' | 'article' | 'source' | 'learning-path' | 'debate';
+
+/** One searchable record. */
+interface SearchDoc {
+  kind: RecordKind;
+  id: string;
+  type: RecordType;
+  entityKind?: Kind;
+  /** Lenses the record has datings in (empty for records without datings). */
+  lenses: ReadonlySet<LensFilter>;
+  /** Normalized names, for phrase bonuses. */
+  names: readonly string[];
+  fields: readonly Field[];
+}
+
+export interface RecordRef {
+  kind: RecordKind;
+  /** Entity, source, learning path or debate id; an article's "category/slug". */
+  id: string;
+}
+
+export class Archive {
+  readonly entities = new Map<string, ExportEntity>();
+  readonly sources = new Map<string, ExportSource>();
+  /** By "category/slug". */
+  readonly articles = new Map<string, ExportArticle>();
+  readonly debates = new Map<string, ExportDebate>();
+  readonly learningPaths = new Map<string, ExportLearningPath>();
+  /** Former ids of merged entities and renamed sources, to their current ids. */
+  readonly aliases = new Map<string, string>();
+  readonly hiEntities = new Map<string, ExportEntityTranslation>();
+  readonly hiArticles = new Map<string, ExportArticleTranslation>();
+  /** Entity id -> relations pointing at it from other entities. */
+  readonly inbound = new Map<string, { kind: RelationKind; source: string }[]>();
+  /** Source id -> ids of the entities, "category/slug" of the articles and ids of the debates citing it. */
+  readonly citedBy = new Map<string, { entities: Set<string>; articles: Set<string>; debates: Set<string> }>();
+  private readonly docs: SearchDoc[] = [];
+
+  constructor(
+    readonly data: ArchiveExport,
+    readonly verified: VerifiedIdentifiers = {},
+    readonly site: string = SITE_URL,
+  ) {
+    if (data.schemaVersion !== 2) throw new Error(`archive.json schema version ${data.schemaVersion}; this server reads version 2`);
+    for (const e of data.entities) this.entities.set(e.id, e);
+    for (const s of data.sources) this.sources.set(s.id, s);
+    for (const a of data.articles) this.articles.set(`${a.category}/${a.slug}`, a);
+    for (const d of data.debates) this.debates.set(d.id, d);
+    for (const p of data.learningPaths) this.learningPaths.set(p.id, p);
+    for (const e of data.entities) for (const old of e.aliases) this.aliases.set(old, e.id);
+    for (const s of data.sources) for (const old of s.aliases ?? []) this.aliases.set(old, s.id);
+    for (const t of data.translations.hi?.entities ?? []) this.hiEntities.set(t.id, t);
+    for (const t of data.translations.hi?.articles ?? []) this.hiArticles.set(t.ref, t);
+
+    const cite = (refs: readonly CitationRef[], add: (c: { entities: Set<string>; articles: Set<string>; debates: Set<string> }) => void) => {
+      for (const ref of refs) {
+        const id = typeof ref === 'string' ? ref : ref.id;
+        let c = this.citedBy.get(id);
+        if (!c) this.citedBy.set(id, (c = { entities: new Set(), articles: new Set(), debates: new Set() }));
+        add(c);
+      }
+    };
+    for (const e of data.entities) {
+      for (const r of e.relations) {
+        const list = this.inbound.get(r.target) ?? [];
+        list.push({ kind: r.kind, source: e.id });
+        this.inbound.set(r.target, list);
+      }
+      for (const x of [...e.datings, ...e.claims]) cite(x.sources, (c) => c.entities.add(e.id));
+    }
+    for (const a of data.articles) {
+      const ref = `${a.category}/${a.slug}`;
+      cite([...a.inlineCitations, ...a.datings.flatMap((d) => d.sources)], (c) => c.articles.add(ref));
+    }
+    for (const d of data.debates) {
+      const refs = [...d.commonGround.flatMap((g) => g.sources), ...d.positions.flatMap((p) => [...p.evidence.flatMap((e) => e.sources), ...(p.proponents ?? []).flatMap((x) => (x.work ? [x.work] : []))])];
+      cite(refs, (c) => c.debates.add(d.id));
+    }
+
+    this.buildSearch();
+  }
+
+  /* ----- Addresses ----- */
+
+  pagePath(ref: RecordRef): string {
+    switch (ref.kind) {
+      case 'entity':
+        return entityHref(ref.id);
+      case 'source':
+        return sourceHref(ref.id);
+      case 'article':
+        return `/${ref.id}`;
+      case 'learning-path':
+        return `/learn/${ref.id.replace(/^learn\./, '')}`;
+      case 'debate':
+        return `/debates/${ref.id.replace(/^debate\./, '')}`;
+    }
+  }
+
+  /** The canonical URL of a record's page in a language: the language's own page where the record is published in it. */
+  url(ref: RecordRef, lang: Lang = 'en'): string {
+    return `${this.site}${lang === 'hi' && this.publishedIn(ref, 'hi') ? '/hi' : ''}${this.pagePath(ref)}`;
+  }
+
+  /** The record's Markdown rendition (English). */
+  markdownUrl(ref: RecordRef): string {
+    return `${this.site}${this.pagePath(ref)}.md`;
+  }
+
+  /** Whether the record has its own page in the language (src/lib/agents/pages.ts): sources always; others when translated; debates in English only. */
+  publishedIn(ref: RecordRef, lang: Lang): boolean {
+    if (lang === 'en') return true;
+    if (ref.kind === 'source') return true;
+    if (ref.kind === 'entity') return this.hiEntities.has(ref.id);
+    if (ref.kind === 'article') return this.hiArticles.has(ref.id);
+    return false;
+  }
+
+  name(ref: RecordRef, lang: Lang = 'en'): string {
+    switch (ref.kind) {
+      case 'entity': {
+        const e = this.entities.get(ref.id);
+        if (!e) return ref.id;
+        return (lang === 'hi' && this.hiEntities.get(ref.id)?.name) || e.names.en;
+      }
+      case 'article': {
+        const a = this.articles.get(ref.id);
+        if (!a) return ref.id;
+        return (lang === 'hi' && this.hiArticles.get(ref.id)?.title) || a.title;
+      }
+      case 'source': {
+        const s = this.sources.get(ref.id);
+        return s ? s.title : ref.id;
+      }
+      case 'learning-path':
+        return this.learningPaths.get(ref.id)?.title ?? ref.id;
+      case 'debate':
+        return this.debates.get(ref.id)?.title ?? ref.id;
+    }
+  }
+
+  /**
+   * A record from an id or an address: "person.ashoka", "src.thapar-2002", "learn.x", "debate.x", "history/maurya-empire",
+   * "/archive/person/ashoka", "https://www.thebharatrepo.com/hi/sources/x.md", and the former ids and addresses of
+   * merged or renamed records. Null when it names nothing in the archive.
+   */
+  resolve(input: string): RecordRef | null {
+    let s = input.trim();
+    if (!s) return null;
+    const known = (ref: RecordRef | null): RecordRef | null => {
+      if (!ref) return null;
+      const map = { entity: this.entities, source: this.sources, article: this.articles, 'learning-path': this.learningPaths, debate: this.debates }[ref.kind];
+      if (map.has(ref.id)) return ref;
+      const current = this.aliases.get(ref.id);
+      return current && map.has(current) ? { kind: ref.kind, id: current } : null;
+    };
+    // An id.
+    if (/^src\.[a-z0-9-]+$/.test(s)) return known({ kind: 'source', id: s });
+    if (/^learn\.[a-z0-9-]+$/.test(s)) return known({ kind: 'learning-path', id: s });
+    if (/^debate\.[a-z0-9-]+$/.test(s)) return known({ kind: 'debate', id: s });
+    const entity = /^([a-z]+)\.([a-z0-9-]+)$/.exec(s);
+    if (entity && (ENTITY_TYPES as readonly string[]).includes(entity[1])) return known({ kind: 'entity', id: s });
+    // An address: drop the origin, the language prefix, ".md", a trailing slash, the query and the fragment.
+    try {
+      if (/^https?:\/\//i.test(s)) {
+        const url = new URL(s);
+        if (new URL(this.site).hostname.replace(/^www\./, '') !== url.hostname.replace(/^www\./, '')) return null;
+        s = url.pathname;
+      }
+    } catch {
+      return null;
+    }
+    s = s.replace(/[?#].*$/, '').replace(/\/+$/, '').replace(/\.md$/, '');
+    if (!s.startsWith('/')) s = `/${s}`;
+    s = s.replace(/^\/(?:hi|en)(?=\/)/, '');
+    const parts = s.split('/').slice(1);
+    if (parts[0] === 'archive' && parts.length === 3) return known({ kind: 'entity', id: `${parts[1]}.${parts[2]}` });
+    if (parts[0] === 'sources' && parts.length === 2) return known({ kind: 'source', id: `src.${parts[1]}` });
+    if (parts[0] === 'learn' && parts.length === 2) return known({ kind: 'learning-path', id: `learn.${parts[1]}` });
+    if (parts[0] === 'debates' && parts.length === 2) return known({ kind: 'debate', id: `debate.${parts[1]}` });
+    if ((CATEGORIES as readonly string[]).includes(parts[0]) && parts.length === 2) return known({ kind: 'article', id: `${parts[0]}/${parts[1]}` });
+    return null;
+  }
+
+  /* ----- Datings and citations ----- */
+
+  /** The datings of a record, best first (rankDatings: best grade, scholarship before tradition at a tie). */
+  ranked(datings: readonly ExportDating[]): ExportDating[] {
+    return rankDatings(datings, (d) => isTraditional(d.method));
+  }
+
+  /** One line: the primary dating, marked when it is a traditional reckoning; null for a record with no dating. */
+  datingLine(datings: readonly ExportDating[], lang: Lang = 'en'): string | null {
+    const d = this.ranked(datings)[0];
+    if (!d) return null;
+    const tf = timeFormat(lang);
+    const text = formatRange(d.range, tf);
+    return isTraditional(d.method) ? tf.terms.traditionMark.replace('{date}', text) : text;
+  }
+
+  dating(d: ExportDating, lang: Lang = 'en', hiLabel?: string) {
+    return {
+      label: (lang === 'hi' && hiLabel) || d.label,
+      when: formatRange(d.range, timeFormat(lang)),
+      earliest: historicalYear(d.range.earliest),
+      latest: historicalYear(d.range.latest),
+      circa: d.range.circa ?? false,
+      precision: d.range.precision,
+      grade: d.grade,
+      gradeLabel: GRADE_LABELS[d.grade],
+      method: d.method,
+      methodLabel: METHOD_LABELS[d.method],
+      lens: lensOf(d.method),
+      ...(d.note ? { note: d.note } : {}),
+      sources: this.citations(d.sources),
+    };
+  }
+
+  /** Each cited work with its locator, plain-text citation and source page. Unknown ids are kept, marked. */
+  citations(refs: readonly CitationRef[]) {
+    return refs.map((ref) => {
+      const id = typeof ref === 'string' ? ref : ref.id;
+      const locator = typeof ref === 'string' ? undefined : ref.locator;
+      const s = this.sources.get(id);
+      return { id, ...(locator ? { locator } : {}), citation: s ? formatSource(s) : `unknown source ${id}`, url: this.url({ kind: 'source', id }) };
+    });
+  }
+
+  /** A source's identifiers, each with whether the verification gate checked it, and a link only when it did. */
+  identifiers(s: ExportSource) {
+    const ok = new Set(this.verified[s.id] ?? []);
+    const out: { kind: IdentifierKind; value: string; verified: boolean; url?: string }[] = [];
+    const add = (kind: IdentifierKind, value: string | undefined, href: (v: string) => string) => {
+      if (!value) return;
+      const verified = ok.has(kind);
+      out.push({ kind, value, verified, ...(verified ? { url: href(value) } : {}) });
+    };
+    add('DOI', s.doi, (v) => `https://doi.org/${v}`);
+    add('ISBN', s.isbn, (v) => `https://openlibrary.org/isbn/${v}`);
+    add('OCLC', s.oclc, (v) => `https://search.worldcat.org/title/${v}`);
+    add('URL', s.url, (v) => v);
+    return out;
+  }
+
+  relations(id: string, lang: Lang = 'en') {
+    const e = this.entities.get(id);
+    const outbound = (e?.relations ?? []).map((r) => ({
+      direction: 'outbound' as const,
+      kind: r.kind,
+      label: RELATION_LABELS[r.kind],
+      id: r.target,
+      name: this.entities.has(r.target) ? this.name({ kind: 'entity', id: r.target }, lang) : r.target,
+      url: this.url({ kind: 'entity', id: r.target }, lang),
+      ...(r.note ? { note: r.note } : {}),
+    }));
+    const inbound = (this.inbound.get(id) ?? []).map((r) => ({
+      direction: 'inbound' as const,
+      kind: r.kind,
+      label: RELATION_INBOUND_LABELS[r.kind],
+      id: r.source,
+      name: this.name({ kind: 'entity', id: r.source }, lang),
+      url: this.url({ kind: 'entity', id: r.source }, lang),
+    }));
+    return [...outbound, ...inbound];
+  }
+
+  /* ----- Search ----- */
+
+  private buildSearch(): void {
+    const datingLenses = (datings: readonly ExportDating[]) => new Set(datings.map((d) => lensOf(d.method)));
+    for (const e of this.data.entities) {
+      const hi = this.hiEntities.get(e.id);
+      const names = [e.names.en, e.names.iast, e.names.native, hi?.name].filter((n): n is string => Boolean(n));
+      this.docs.push({
+        kind: 'entity',
+        id: e.id,
+        type: e.type,
+        entityKind: e.kind,
+        lenses: datingLenses(e.datings),
+        names: names.map(normalizeText),
+        fields: [
+          { weight: 10, tokens: tokenize(e.names.en) },
+          { weight: 8, tokens: tokenize([e.names.iast, e.names.native, hi?.name, ...e.aliases.map((a) => a.split('.')[1] ?? a)].filter(Boolean).join(' ')) },
+          { weight: 4, tokens: tokenize([...e.tags, e.region ?? '', e.location?.name ?? ''].join(' ')) },
+          { weight: 1, tokens: tokenize(`${e.summary} ${hi?.summary ?? ''}`) },
+        ],
+      });
+    }
+    for (const [ref, a] of this.articles) {
+      const hi = this.hiArticles.get(ref);
+      this.docs.push({
+        kind: 'article',
+        id: ref,
+        type: 'article',
+        lenses: datingLenses(a.datings),
+        names: [a.title, hi?.title].filter((n): n is string => Boolean(n)).map(normalizeText),
+        fields: [
+          { weight: 10, tokens: tokenize(`${a.title} ${hi?.title ?? ''}`) },
+          { weight: 4, tokens: tokenize([...a.tags, a.category].join(' ')) },
+          { weight: 1, tokens: tokenize(`${a.summary} ${hi?.summary ?? ''}`) },
+        ],
+      });
+    }
+    for (const s of this.data.sources) {
+      this.docs.push({
+        kind: 'source',
+        id: s.id,
+        type: 'source',
+        lenses: new Set(),
+        names: [normalizeText(s.title)],
+        fields: [
+          { weight: 8, tokens: tokenize(s.title) },
+          { weight: 6, tokens: tokenize([...s.authors, ...s.editors, s.corpus ?? ''].join(' ')) },
+          { weight: 3, tokens: tokenize([String(s.year ?? ''), s.journal ?? '', s.publisher ?? '', s.id.slice(4)].join(' ')) },
+          { weight: 1, tokens: tokenize(s.note ?? '') },
+        ],
+      });
+    }
+    for (const p of this.data.learningPaths) {
+      this.docs.push({
+        kind: 'learning-path',
+        id: p.id,
+        type: 'learning-path',
+        lenses: new Set(),
+        names: [normalizeText(p.title)],
+        fields: [
+          { weight: 10, tokens: tokenize(p.title) },
+          { weight: 4, tokens: tokenize([...p.tags, p.level].join(' ')) },
+          { weight: 1, tokens: tokenize(`${p.summary} ${p.goals.join(' ')}`) },
+        ],
+      });
+    }
+    for (const d of this.data.debates) {
+      this.docs.push({
+        kind: 'debate',
+        id: d.id,
+        type: 'debate',
+        lenses: new Set(d.positions.map((p) => p.lens)),
+        names: [normalizeText(d.title)],
+        fields: [
+          { weight: 10, tokens: tokenize(d.title) },
+          { weight: 5, tokens: tokenize(`${d.question} ${d.tags.join(' ')}`) },
+          { weight: 1, tokens: tokenize(`${d.summary} ${d.positions.map((p) => p.label).join(' ')}`) },
+        ],
+      });
+    }
+  }
+
+  /**
+   * Records matching every word of the query (a word matches a whole word of the record, or the start of one when it
+   * has three letters or more), best first: names weigh most, then alternative names, tags and places, then summaries;
+   * a name that is the whole query, or holds it, ranks higher still.
+   */
+  search(query: string, filter: { type?: RecordType; kind?: Kind; lens?: LensFilter } = {}): { ref: RecordRef; score: number }[] {
+    const words = [...new Set(tokenize(query))];
+    if (!words.length) return [];
+    const phrase = normalizeText(query.trim());
+    const hits: { ref: RecordRef; score: number; name: string }[] = [];
+    for (const doc of this.docs) {
+      if (filter.type && doc.type !== filter.type) continue;
+      if (filter.kind && doc.entityKind !== filter.kind) continue;
+      if (filter.lens && !doc.lenses.has(filter.lens)) continue;
+      let score = 0;
+      let all = true;
+      for (const w of words) {
+        let best = 0;
+        for (const f of doc.fields) {
+          if (f.weight <= best) continue;
+          for (const t of f.tokens) {
+            if (t === w) {
+              best = f.weight;
+              break;
+            }
+            if (w.length >= 3 && t.startsWith(w)) best = Math.max(best, f.weight * 0.6);
+          }
+        }
+        if (!best) {
+          all = false;
+          break;
+        }
+        score += best;
+      }
+      if (!all) continue;
+      if (doc.names.some((n) => n === phrase)) score += 30;
+      else if (doc.names.some((n) => n.includes(phrase))) score += 10;
+      if (doc.id === query.trim()) score += 100;
+      hits.push({ ref: { kind: doc.kind, id: doc.id }, score, name: doc.names[0] ?? doc.id });
+    }
+    const order: Record<RecordKind, number> = { entity: 0, article: 1, debate: 2, 'learning-path': 3, source: 4 };
+    hits.sort((a, b) => b.score - a.score || order[a.ref.kind] - order[b.ref.kind] || a.name.length - b.name.length || a.ref.id.localeCompare(b.ref.id));
+    return hits.map(({ ref, score }) => ({ ref, score }));
+  }
+
+  /* ----- Timeline ----- */
+
+  /**
+   * Entities with a dating that overlaps [from, to] (astronomical years, inclusive), or lies within it when `contained`,
+   * each with the best such dating.
+   * Sorted by the start of that dating, then by name.
+   */
+  timeline(from: number, to: number, filter: { type?: EntityType; kind?: Kind; lens?: LensFilter; contained?: boolean } = {}) {
+    const out: { entity: ExportEntity; dating: ExportDating }[] = [];
+    const matches = (r: YearRange) => (filter.contained ? r.earliest >= from && r.latest <= to : r.earliest <= to && r.latest >= from);
+    for (const e of this.data.entities) {
+      if (filter.type && e.type !== filter.type) continue;
+      if (filter.kind && e.kind !== filter.kind) continue;
+      const overlapping = e.datings.filter((d) => (!filter.lens || lensOf(d.method) === filter.lens) && matches(d.range));
+      const best = this.ranked(overlapping)[0];
+      if (best) out.push({ entity: e, dating: best });
+    }
+    out.sort((a, b) => a.dating.range.earliest - b.dating.range.earliest || a.dating.range.latest - b.dating.range.latest || a.entity.names.en.localeCompare(b.entity.names.en));
+    return out;
+  }
+
+  /* ----- Citing ----- */
+
+  /** How to cite a record of the archive: the page, the site, the licence. */
+  citeRecord(ref: RecordRef, accessed: string, lang: Lang = 'en') {
+    const title = this.name(ref, lang);
+    const url = this.url(ref, lang);
+    const year = accessed.slice(0, 4);
+    const text = `"${title}." ${SITE_NAME}. ${url}. Licensed ${DATA_LICENSE} (${DATA_LICENSE_URL}). Accessed ${accessed}.`;
+    const key = `thebharatrepo-${ref.id.replace(/[^a-z0-9]+/gi, '-')}`.replace(/-+$/, '');
+    const bibtex = [
+      `@misc{${key},`,
+      `  title = {${title.replace(/[{}]/g, '')}},`,
+      `  author = {{${SITE_NAME}}},`,
+      `  howpublished = {\\url{${url}}},`,
+      `  year = {${year}},`,
+      `  note = {Licensed ${DATA_LICENSE}. Accessed ${accessed}},`,
+      `}`,
+    ].join('\n');
+    return { title, url, text, bibtex, license: DATA_LICENSE, licenseUrl: DATA_LICENSE_URL, accessed };
+  }
+}
+
+/** Astronomical year (1 BCE = 0) to the historical numbering the tools speak (1 BCE = -1, no year 0). */
+export function historicalYear(astro: number): number {
+  return astro <= 0 ? astro - 1 : astro;
+}
+
+/** Historical year (negative for BCE, no year 0) to astronomical. */
+export function astronomicalYear(year: number): number {
+  return year < 0 ? year + 1 : year;
+}
+
+export function gradeLabel(grade: Grade): string {
+  return GRADE_LABELS[grade];
+}

@@ -23,6 +23,8 @@
  *    matches nothing, in any language. The asset layer could serve it by itself (`not_found_handling`), but it
  *    would then give it the `_headers` of the path asked for: a missing script under /_next/static, as a browser
  *    asks for after a deployment replaced it, would be a 404 that the browser may keep for a year.
+ * 7. The agent endpoints that no file can be (src/lib/agents/endpoints.ts): the MCP server at /mcp and Search for
+ *    Agents at /.well-known/search, passed in as `endpoints` (src/lib/mcp/worker.ts) and given the site's headers.
  *
  * No node or Next.js imports: this file is bundled into the Worker. Everything it knows about the content comes in
  * as WorkerRoutes, generated at build time (scripts/build-cloudflare.ts).
@@ -69,6 +71,9 @@ export interface Assets {
   fetch(request: Request): Promise<Response>;
 }
 
+/** A path the Worker answers in code, whatever the method (src/lib/mcp/worker.ts). */
+export type Endpoint = (request: Request, assets: Assets) => Promise<Response>;
+
 const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
 const PERMANENT_REDIRECT = 308;
 /** What the asset layer sends with every file that is not immutable: reuse only after asking again. */
@@ -92,7 +97,7 @@ function withPath(request: Request, pathname: string): Request {
   return new Request(url, request);
 }
 
-export function createHandler(routes: WorkerRoutes) {
+export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<string, Endpoint>> = {}) {
   const markdownPage = new RegExp(`^(?:${routes.markdownPages})$`);
   const kaalchakra = new Set(routes.kaalchakraPaths);
 
@@ -120,6 +125,8 @@ export function createHandler(routes: WorkerRoutes) {
     const url = new URL(request.url);
     const { pathname } = url;
     const site = siteHeaders(url);
+
+    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) return withHeaders(await endpoints[pathname](request, assets), site);
 
     if (kaalchakra.has(pathname)) {
       const id = url.searchParams.get('id');
