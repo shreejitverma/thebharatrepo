@@ -10,7 +10,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadPublicContent, writeDataExport } from '../../../scripts/data-export';
 import { agentData } from '../hosting/cloudflare';
 import { createHandler, type Assets, type WorkerRoutes } from '../hosting/worker';
-import { MCP_PATH, SEARCH_PATH, SUPPORTED_PROTOCOL_VERSIONS } from '../agents/endpoints';
+import { BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH, SUPPORTED_PROTOCOL_VERSIONS } from '../agents/endpoints';
+import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
 import { Archive, astronomicalYear, historicalYear, normalizeText, tokenize, type ArchiveExport } from './archive';
 import { searchResponse } from './search';
 import { ERRORS, createMcpServer, decodeHeaderValue, validOrigin } from './server';
@@ -420,6 +421,24 @@ describe('agent endpoints in the Worker', () => {
     expect(assets.fetched.filter((p) => p === ARCHIVE_PATH)).toHaveLength(1);
     const preview = await handle(new Request(`https://thebharatrepo.example.workers.dev${SEARCH_PATH}?q=harappa`), assets);
     expect(preview.headers.get('x-robots-tag')).toBe('noindex');
+  });
+
+  it('serves the bot key directory signed when the secret is set, and as the file otherwise', async () => {
+    expect(BOT_KEY_DIRECTORY_PATH).toBe(DIRECTORY_PATH);
+    const { privateJwk, publicJwk } = await generateEd25519Jwk();
+    const directory = JSON.stringify({ keys: [publicJwk] });
+    const endpoints = createAgentEndpoints({ verifiedIdentifiers: {} });
+    const req = () => new Request(`${SITE}${DIRECTORY_PATH}`);
+    const plain = await endpoints[DIRECTORY_PATH](req(), fakeAssets({ [DIRECTORY_PATH]: directory }), {});
+    expect(plain.headers.get('signature')).toBeNull();
+    expect(await plain.text()).toBe(directory);
+    const signed = await endpoints[DIRECTORY_PATH](req(), fakeAssets({ [DIRECTORY_PATH]: directory }), { WEB_BOT_AUTH_PRIVATE_KEY: JSON.stringify(privateJwk) });
+    expect(signed.status).toBe(200);
+    expect(signed.headers.get('content-type')).toBe(DIRECTORY_MEDIA_TYPE);
+    expect(signed.headers.get('signature-input')).toContain('tag="http-message-signatures-directory"');
+    expect(await signed.text()).toBe(directory);
+    const none = await endpoints[DIRECTORY_PATH](req(), fakeAssets({}), { WEB_BOT_AUTH_PRIVATE_KEY: JSON.stringify(privateJwk) });
+    expect(none.status).toBe(404);
   });
 
   it('retries a failed load on the next request, and reports it', async () => {

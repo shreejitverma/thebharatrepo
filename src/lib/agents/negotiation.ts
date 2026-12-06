@@ -20,6 +20,7 @@ import { API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH } from './discovery'
 import {
   AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_TYPE, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath,
 } from './endpoints';
+import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH } from '../webbotauth/signatures';
 
 const SLUG = '[a-z0-9-]+';
 
@@ -94,6 +95,8 @@ export function discoveryHeaders() {
     jsonFile(AGENT_SKILLS_INDEX_PATH),
     jsonFile(AGENT_CARD_PATH),
     { source: agentSkillPath(RESEARCH_SKILL), headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, cors] },
+    // The Web Bot Auth key directory (src/lib/webbotauth/directory.ts): its media type is required, and the file has no extension.
+    { source: DIRECTORY_PATH, headers: [{ key: 'Content-Type', value: DIRECTORY_MEDIA_TYPE }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
   ];
 }
 

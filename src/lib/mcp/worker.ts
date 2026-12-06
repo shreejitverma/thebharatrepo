@@ -14,7 +14,8 @@
  */
 
 import { createA2AServer } from '../a2a/server';
-import { A2A_PATH, AGENT_IDENTITY_PATH, MCP_PATH, OAUTH_REGISTER_PATH, SEARCH_PATH } from '../agents/endpoints';
+import { A2A_PATH, AGENT_IDENTITY_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, OAUTH_REGISTER_PATH, SEARCH_PATH } from '../agents/endpoints';
+import { signedDirectoryResponse } from '../webbotauth/directory';
 import { rateLimitKey, tooManyRequests, withinLimit } from '../agents/rate-limit';
 import { SITE_URL } from '../content/site-url';
 import type { Assets, Endpoint, WorkerEnv } from '../hosting/worker';
@@ -99,6 +100,21 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
     }
   };
   const a2a: Endpoint = (request, assets) => createA2AServer({ context: toolContext(archive, request, assets), onError: (error, method) => onError(error, `a2a ${method}`) })(request);
+  /**
+   * The bot's key directory: the published file, signed with WEB_BOT_AUTH_PRIVATE_KEY for the host asked for. Without
+   * the secret, or without a published file, the file (or its absence) as it is.
+   */
+  const botKeys: Endpoint = async (request, assets, env) => {
+    const file = await assets.fetch(request);
+    const secret = env.WEB_BOT_AUTH_PRIVATE_KEY;
+    if (file.status !== 200 || typeof secret !== 'string' || !secret || request.method !== 'GET') return file;
+    try {
+      return await signedDirectoryResponse(await file.text(), secret, new URL(request.url).host);
+    } catch (error) {
+      onError(error, 'bot key directory');
+      return assets.fetch(new Request(request.url, { method: 'GET' }));
+    }
+  };
   const oauth = createOAuthEndpoints(onError);
   return {
     ...oauth,
@@ -108,6 +124,7 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
     [MCP_PATH]: guarded(mcp, onError, true),
     [A2A_PATH]: guarded(a2a, onError, true, A2A_PATH),
     [SEARCH_PATH]: guarded(search, onError, false),
+    [BOT_KEY_DIRECTORY_PATH]: botKeys,
   };
 }
 

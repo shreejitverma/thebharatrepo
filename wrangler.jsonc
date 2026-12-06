@@ -63,6 +63,7 @@
       "/oauth/register",
       "/agent/identity",
       "/agent/identity/claim",
+      "/.well-known/http-message-signatures-directory",
       "!/*.txt"
     ]
   }

@@ -59,8 +59,14 @@ export const OAUTH_ENDPOINTS: readonly string[] = [
   AGENT_CLAIM_PATH,
 ];
 
+/**
+ * The Web Bot Auth key directory of the site's outbound bot (src/lib/webbotauth/). A static file on both hosts; on
+ * Cloudflare the Worker serves it signed, which a static file cannot be (the signature covers the request's host).
+ */
+export const BOT_KEY_DIRECTORY_PATH = '/.well-known/http-message-signatures-directory';
+
 /** The Worker's own endpoints: requests to them run the Worker before the asset layer (run_worker_first). */
-export const WORKER_ENDPOINTS: readonly string[] = [MCP_PATH, SEARCH_PATH, A2A_PATH, ...OAUTH_ENDPOINTS];
+export const WORKER_ENDPOINTS: readonly string[] = [MCP_PATH, SEARCH_PATH, A2A_PATH, ...OAUTH_ENDPOINTS, BOT_KEY_DIRECTORY_PATH];
 
 export function agentSkillPath(name: string): string {
   return `/.well-known/agent-skills/${name}/SKILL.md`;

@@ -4,8 +4,11 @@
  *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
  *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
+ *   public/.well-known/http-message-signatures-directory
+ *                                     the Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), when
+ *                                     src/lib/webbotauth/public-keys.json holds a valid key
  *   public/index.md, public/auth.md, public/.well-known/ (api-catalog, ai-catalog.json, ard.json, mcp/server-card.json,
- *   agent-skills/) and public/mcp/server-card
+ *   agent-card.json, agent-skills/) and public/mcp/server-card
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
@@ -30,6 +33,8 @@ import { RESEARCH_SKILL_DESCRIPTION, agentCard, agentSkillsIndex, aiCatalog, api
 import { AGENT_CARD_PATH, AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath } from '../src/lib/agents/endpoints';
 import { TOOL_NAMES } from '../src/lib/mcp/tools';
 import { contentFileDates } from './content-commit-date';
+import { publishedDirectory } from '../src/lib/webbotauth/keys';
+import { DIRECTORY_PATH } from '../src/lib/webbotauth/signatures';
 
 async function main() {
   const started = performance.now();
@@ -62,7 +67,10 @@ async function main() {
   const skill = researchSkill(undefined, TOOL_NAMES);
   const card = json(serverCard());
   const catalog = json(aiCatalog(undefined, TOOL_NAMES));
+  // The Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), only while a published key is valid.
+  const botKeys = await publishedDirectory();
   const files = new Map<string, string>([
+    ...(botKeys ? [[DIRECTORY_PATH.slice(1), botKeys] as [string, string]] : []),
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
     ['index.md', homeMarkdown(llms)],

@@ -149,6 +149,8 @@ describe('_headers', () => {
         ...['/.well-known/mcp/server-card.json', '/.well-known/ai-catalog.json', '/.well-known/ard.json', '/.well-known/agent-skills/index.json', '/.well-known/agent-card.json'].flatMap((path) => [path, '  Content-Type: application/json; charset=utf-8']),
         '/.well-known/agent-skills/research-the-archive/SKILL.md',
         '  Content-Type: text/markdown; charset=utf-8',
+        '/.well-known/http-message-signatures-directory',
+        '  Content-Type: application/http-message-signatures-directory+json',
         '',
       ].join('\n'),
     );
@@ -216,6 +218,7 @@ describe('agent discovery (src/lib/agents/discovery.ts)', () => {
       '/.well-known/agent-skills/index.json',
       '/.well-known/agent-card.json',
       '/.well-known/agent-skills/research-the-archive/SKILL.md',
+      '/.well-known/http-message-signatures-directory',
     ]);
     // The home page's HTML names the discovery files in one Link header.
     const link = routes.negotiated['/'].pageHeaders.Link;
