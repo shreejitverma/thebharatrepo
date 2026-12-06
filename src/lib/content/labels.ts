@@ -228,6 +228,15 @@ export const RELATION_INBOUND_LABELS: Record<RelationKind, string> = {
   'related-to': 'related to',
 };
 
+/** What a route on the Map view was used for; the map draws trade routes solid and pilgrimage routes dotted. */
+export const ROUTE_KINDS = ['trade', 'pilgrimage'] as const;
+export type RouteKind = (typeof ROUTE_KINDS)[number];
+
+export const ROUTE_KIND_LABELS: Record<RouteKind, string> = {
+  trade: 'trade route',
+  pilgrimage: 'pilgrimage route',
+};
+
 /** Reading levels, fullest first. Summaries: adult = `summary`, teen = `summaries.teen`, kids = `summaries.kids`. */
 export const READING_LEVELS = ['adult', 'teen', 'kids'] as const;
 export type ReadingLevel = (typeof READING_LEVELS)[number];

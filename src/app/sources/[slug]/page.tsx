@@ -6,13 +6,13 @@ import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import { CATEGORY_META, getCitationIndex, getGraph } from '@/lib/content/site';
 import { entityHref, formatSource } from '@/lib/content/kaalchakra';
-import { KIND_LABELS, METHOD_LABELS } from '@/lib/content/labels';
+import { KIND_LABELS, METHOD_LABELS, ROUTE_KIND_LABELS } from '@/lib/content/labels';
 import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
 import { debateHref } from '@/lib/content/debates';
 import { learnHref } from '@/lib/content/learning';
 import { READING_LEVEL_LABELS } from '@/lib/content/schema';
 import { sourceIdentifiers } from '@/lib/content/verification';
-import { formatRange } from '@/lib/time';
+import { formatRange, formatYear } from '@/lib/time';
 
 export const dynamicParams = false;
 
@@ -58,6 +58,17 @@ function Context({ ctx }: { ctx: EntityContext }) {
       <>
         <span className="cited-by__what">Dating</span> {formatRange(d.range)}, {METHOD_LABELS[d.method]}
         {d.label ? ` (${d.label})` : ''} <GradeBadge grade={d.grade} showLabel={false} />
+        {ctx.locator ? <span className="muted">, cited at {ctx.locator}</span> : null}
+      </>
+    );
+  }
+  if (ctx.kind === 'extent' || ctx.kind === 'route') {
+    const x = ctx.kind === 'extent' ? ctx.extent : ctx.route;
+    const name = ctx.kind === 'extent' ? (ctx.extent.label ?? 'Approximate extent') : `${ctx.route.label}, ${ROUTE_KIND_LABELS[ctx.route.kind]}`;
+    return (
+      <>
+        <span className="cited-by__what">{ctx.kind === 'extent' ? 'Extent on the map' : 'Route on the map'}</span> {name}
+        {x.from !== undefined && x.to !== undefined ? ` (${formatYear(x.from)} to ${formatYear(x.to)})` : ''} <GradeBadge grade={x.grade} showLabel={false} />
         {ctx.locator ? <span className="muted">, cited at {ctx.locator}</span> : null}
       </>
     );

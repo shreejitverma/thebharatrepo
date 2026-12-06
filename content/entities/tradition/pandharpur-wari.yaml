@@ -16,6 +16,27 @@ summaries:
     Varkari saints."
 region: "Maharashtra"
 location: { name: "Pandharpur (main seat)", lat: 17.6700, lon: 75.3300 }
+routes:
+  - label: "Jnaneshwar palkhi, Alandi to Pandharpur"
+    kind: "pilgrimage"
+    path:
+      - [73.9, 18.68]
+      - [73.86, 18.52]
+      - [74.03, 18.34]
+      - [74.16, 18.28]
+      - [74.19, 18.04]
+      - [74.44, 17.99]
+      - [74.76, 17.89]
+      - [74.91, 17.87]
+      - [75.07, 17.8]
+      - [75.33, 17.68]
+    grade: "C"
+    sources:
+      - "src.karve-1962-maharashtrian-pilgrimage"
+      - "src.mokashi-1987-palkhi"
+    note: "Drawn through the main halts of the palanquin procession that carries Jnaneshwar's padukas from Alandi:
+      Pune, Saswad, Jejuri, Lonand, Phaltan, Natepute, Malshiras and Velapur. The halts are those of the twentieth-century
+      procession that Karve and Mokashi walked with; the course of the medieval pilgrimage is not recorded."
 datings:
   - method: "scholarly-consensus"
     range:

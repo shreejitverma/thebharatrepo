@@ -336,6 +336,7 @@ describe('loader against fixtures', () => {
       const msgs = g.errors.map((e) => e.message);
       expect(msgs).toContain('datings[0]: unknown source src.nobody-1999-nothing');
       expect(msgs).toContain('extents[0]: unknown source src.nobody-1999-nothing');
+      expect(msgs).toContain('routes[0]: unknown source src.nobody-1999-nothing');
       expect(msgs).toContain('claims[0]: src.doe-1990-a-work is a former id of src.roe-1990-a-work; cite that id');
       expect(g.sourceAliases).toEqual(new Map([['src.doe-1990-a-work', 'src.roe-1990-a-work']]));
       // The relation graph's own checks are advisory warnings; the loader separately rejects a self relation and
@@ -505,5 +506,69 @@ describe('extents', () => {
     };
     expect(EntitySchema.parse(entity).extents).toBeUndefined();
     expect(EntitySchema.parse({ ...entity, extents: [extent] }).extents).toHaveLength(1);
+  });
+});
+
+describe('routes', () => {
+  const route = {
+    label: 'Uttarapatha',
+    kind: 'trade',
+    path: [
+      [72.8, 33.7],
+      [77.7, 27.5],
+      [85.1, 25.6],
+    ],
+    grade: 'C',
+    sources: ['src.x-2000-y'],
+  };
+  it('accepts a sourced, labelled line, with or without its own years', async () => {
+    const { RouteSchema } = await import('./schema');
+    expect(RouteSchema.safeParse(route).success).toBe(true);
+    expect(RouteSchema.safeParse({ ...route, kind: 'pilgrimage', path: route.path.slice(0, 2) }).success).toBe(true);
+    const dated = RouteSchema.parse({ ...route, from: '300 BCE', to: '200 CE', note: 'Traced from the plate.' });
+    expect([dated.from, dated.to]).toEqual([-299, 200]);
+  });
+  it('rejects an unsourced or unlabelled route, an unknown kind, too few or too many vertices, and bad coordinates', async () => {
+    const { RouteSchema } = await import('./schema');
+    expect(RouteSchema.safeParse({ ...route, sources: [] }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, label: '' }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, label: undefined }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, kind: 'military' }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, path: route.path.slice(0, 1) }).success).toBe(false);
+    const long = Array.from({ length: 201 }, (_, i) => [60 + i * 0.1, 20]);
+    expect(RouteSchema.safeParse({ ...route, path: long }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, path: long.slice(0, 200) }).success).toBe(true);
+    expect(RouteSchema.safeParse({ ...route, path: [[72.8, 33.7], [190, 25]] }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, path: [[72.8, 33.7], [85, -91]] }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, extra: true }).success).toBe(false);
+  });
+  it('rejects half a range, a reversed range and a vertex repeated in place', async () => {
+    const { RouteSchema } = await import('./schema');
+    expect(RouteSchema.safeParse({ ...route, from: '300 BCE' }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, to: '200 CE' }).success).toBe(false);
+    expect(RouteSchema.safeParse({ ...route, from: '200 CE', to: '300 BCE' }).success).toBe(false);
+    const repeated = RouteSchema.safeParse({ ...route, path: [route.path[0], route.path[1], route.path[1]] });
+    expect(repeated.success).toBe(false);
+    expect(repeated.error?.issues.map((i) => i.message)).toContain('vertex 2 repeats the vertex before it');
+  });
+  it('is optional on an entity, and carries into the Kaalchakra index with its lens', async () => {
+    const { toKcItem } = await import('./kaalchakra');
+    const entity = {
+      id: 'polity.x',
+      type: 'polity',
+      kind: 'polity',
+      names: { en: 'X' },
+      summary: 'A polity used to check that routes are optional.',
+      datings: [{ ...baseDating, method: 'epigraphic', grade: 'A' }],
+      review: { status: 'draft' },
+    };
+    expect(EntitySchema.parse(entity).routes).toBeUndefined();
+    const parsed = EntitySchema.parse({ ...entity, routes: [route, { ...route, label: 'Yatra', kind: 'pilgrimage', grade: 'D' }] });
+    const item = toKcItem(parsed);
+    expect(item.routes?.map((r) => [r.label, r.kind, r.lens])).toEqual([
+      ['Uttarapatha', 'trade', 'scholarship'],
+      ['Yatra', 'pilgrimage', 'tradition'],
+    ]);
+    expect(item.routes?.[0]).not.toHaveProperty('sources');
   });
 });

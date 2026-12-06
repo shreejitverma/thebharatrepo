@@ -14,6 +14,46 @@ summaries:
     Founded by Kujula Kadphises in the first century CE and reaching its zenith under Kanishka I (accession 127 CE), the Kushan Empire integrated Bactria, Gandhara and northern India into a trans-Asian commercial and religious network.
 region: Bactria, Gandhara and Northern India (Peshawar, Taxila, Mathura and the Gangetic plain)
 location: { name: "Mathura, Uttar Pradesh", lat: 27.492, lon: 77.673 }
+extents:
+  - label: Areas held at some time
+    from: "30 CE"
+    to: "300 CE"
+    polygon:
+      [
+      [58.35, 37.05], [58.88, 37.87], [60.14, 38.14], [61.71, 37.9], [62.53, 38.21], [62.63, 39.08],
+      [62.83, 39.97], [63.54, 40.44], [65.29, 40.62], [67.06, 40.44], [68.63, 40.16], [69.97, 39.78],
+      [71.13, 39.12], [75.12, 37.14], [76, 36.46], [76.66, 35.6], [77.01, 34.92], [76.91, 34.32],
+      [76.17, 34.49], [75.73, 34.31], [75.79, 33.88], [76.32, 33.46], [76.86, 32.77], [77.18, 32.01],
+      [77.11, 31.14], [77.52, 30.29], [81.91, 28.38], [82.78, 27.81], [83.41, 27.25], [84.22, 26.2],
+      [85, 25.71], [84.93, 25.3], [84.28, 24.95], [83.23, 25.12], [81.43, 25.02], [79.94, 24.71],
+      [78.99, 24.25], [77.96, 23.06], [77.43, 22.87], [77.17, 23.15], [77.1, 24.43], [77.19, 25.45],
+      [77.82, 26.47], [76.83, 27.67], [76.06, 28.4], [75.04, 29.07], [73.8, 29.65], [72.61, 29.37],
+      [71.02, 28.8], [69.62, 28.67], [68.38, 29.05], [67.52, 29.7], [66.44, 30.33], [65.16, 30.77],
+      [64.46, 31.42], [65.13, 32.83], [66.48, 33.78], [67.48, 34.33], [67.24, 34.67], [64.36, 34],
+      [61.85, 33.84], [60.3, 34.25], [59.58, 34.88], [58.91, 35.7],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate III.C.2, map b, p. 21"
+    note: >-
+      Traced from the plate's "limit of areas definitely included at some time within the Kusana Empire", c. 1-300 CE. It is a cumulative maximum, not the frontier at any one moment; areas of Kusana influence in the Tarim Basin and areas only probably included are left out, and frontiers are simplified.
+routes:
+  - label: Bactra to Mathura road
+    kind: trade
+    path:
+      [
+      [66.9, 36.76], [69.27, 34.99], [70.45, 34.42], [71.73, 34.17], [72.83, 33.75], [73.73, 32.93],
+      [74.53, 32.49], [75.7, 31.4], [76.83, 29.97], [77.24, 28.61], [77.67, 27.49],
+      ]
+    grade: C
+    sources:
+      - { id: src.schwartzberg-1978-historical-atlas-south-asia, locator: "Plate III.C.5, map a, p. 24" }
+    note: >-
+      The branch of the overland trade routes that brought Bactria into the Kushan heartland, drawn through the stops
+      on the plate's roads, named there after Ptolemy and the Periplus: Kapisa, Nagara, Proklais (Pushkalavati),
+      Taxila, Bucephala, Sagala, Ostobalasara (Sthanvishvara), Indabara (Indraprastha) and Modoura (Mathura). The plate
+      marks the crossing of the Hindu Kush only as the road to Bactria, so that stretch is drawn straight.
 datings:
   - method: epigraphic
     range: { earliest: 30, latest: 375, precision: decade, circa: true }

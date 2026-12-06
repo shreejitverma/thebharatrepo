@@ -17,6 +17,7 @@ import {
   entriesAt,
   extentsAt,
   onBasemap,
+  routesAt,
   panRegion,
   parseRegion,
   regionBounds,
@@ -128,6 +129,38 @@ describe('extents at a moment', () => {
   });
   it('returns nothing for an item without extents', () => {
     expect(extentsAt({}, 'both', null, 'century')).toEqual([]);
+  });
+});
+
+describe('routes at a moment', () => {
+  const line: [number, number][] = [
+    [72.8, 33.7],
+    [85.1, 25.6],
+  ];
+  const polity = {
+    routes: [
+      { label: 'mauryan road', kind: 'trade' as const, from: -321, to: -185, path: line, grade: 'C' as const, lens: 'scholarship' as const },
+      { label: 'mughal road', kind: 'trade' as const, from: 1540, to: 1707, path: line, grade: 'B' as const, lens: 'scholarship' as const },
+      { label: 'undated', kind: 'trade' as const, path: line, grade: 'C' as const, lens: 'scholarship' as const },
+      { label: 'yatra', kind: 'pilgrimage' as const, path: line, grade: 'D' as const, lens: 'tradition' as const },
+    ],
+  };
+  it('draws every route of the lens for all time', () => {
+    expect(routesAt(polity, 'both', null, 'century').map((r) => r.label)).toEqual(['mauryan road', 'mughal road', 'undated', 'yatra']);
+    expect(routesAt(polity, 'scholarship', null, 'century').map((r) => r.label)).toEqual(['mauryan road', 'mughal road', 'undated']);
+    expect(routesAt(polity, 'tradition', null, 'century').map((r) => r.label)).toEqual(['yatra']);
+  });
+  it('filters dated routes by the window, as extents are, and keeps undated ones', () => {
+    expect(routesAt(polity, 'scholarship', -250, 'century').map((r) => r.label)).toEqual(['mauryan road', 'undated']);
+    expect(routesAt(polity, 'both', 1600, 'decade').map((r) => r.label)).toEqual(['mughal road', 'undated', 'yatra']);
+    // The window's edge counts: a route that ends the year the window opens is still shown.
+    const win = timeWindow(-100, 'century');
+    expect(routesAt({ routes: [{ ...polity.routes[0], to: win.from }] }, 'both', -100, 'century')).toHaveLength(1);
+    expect(routesAt({ routes: [{ ...polity.routes[0], to: win.from - 1 }] }, 'both', -100, 'century')).toHaveLength(0);
+  });
+  it('returns nothing for an item without routes', () => {
+    expect(routesAt({}, 'both', null, 'century')).toEqual([]);
+    expect(routesAt({ routes: [] }, 'both', 0, 'era')).toEqual([]);
   });
 });
 
