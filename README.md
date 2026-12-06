@@ -109,15 +109,15 @@ the brief's 100 KB JavaScript budget for article pages is below the roughly 128 
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 4.0 s LCP ratchet (measured 3.6 to 3.8 s) until search results are rendered on the server.
 Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate and the open data page.
 
-Kaalchakra as measured on 2026-12-05 (`npm run build` at 1,688 entities, then `npx lhci autorun` on the two Kaalchakra URLs, median of three runs on the profile above, on a heavily loaded laptop):
+Kaalchakra as measured on 2026-12-05 (`npm run build` at 1,688 entities, with 12 extents and 4 routes, then `npx lhci autorun` on the two Kaalchakra URLs, median of three runs on the profile above, on a heavily loaded laptop):
 
 | Page | JavaScript, compressed | Total transfer | LCP | TBT | CLS | Performance / accessibility |
 |---|---|---|---|---|---|---|
-| `/kaalchakra` (wheel) | 168.5 KB of 250 | 912.6 KB of 1,200 | 0.77 s | 25 ms | 0 | 1.00 / 1.00 |
-| `/kaalchakra?view=map` | 206.0 KB of 250 | 950.2 KB of 1,200 | 0.79 s | 13 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra` (wheel) | 168.5 KB of 250 | 920.8 KB of 1,200 | 0.86 s | 35 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra?view=map` | 207.3 KB of 250 | 959.6 KB of 1,200 | 0.78 s | 15 ms | 0 | 1.00 / 1.00 |
 
-The Map view adds one chunk, 37.6 KB compressed, holding the map code and its basemap.
-Most of the total transfer is the items file `public/data/kaalchakra.json`, 609.5 KB compressed, which grows with the archive; it is the first budget the next content wave will press on.
+The Map view adds one chunk, 38.8 KB compressed, holding the map code and its basemap.
+Most of the total transfer is the items file `public/data/kaalchakra.json`, 617.4 KB compressed (the extents and routes added about 8 KB), which grows with the archive; it is the first budget the next content wave will press on.
 Byte counts are deterministic for a given build; the timings vary with the machine, so CI's runs are the reference.
 
 The visual snapshots in `e2e/visual.spec.ts-snapshots/` and `e2e/map-visual.spec.ts-snapshots/` use fixed fixtures (`e2e/fixtures/`), so they change only when rendering changes.
