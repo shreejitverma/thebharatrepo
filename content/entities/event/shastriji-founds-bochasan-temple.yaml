@@ -11,6 +11,7 @@ summaries:
   teen: >-
     The Bochasan dedication made Shastriji Maharaj's interpretation visible in the arrangement of the central shrine. The new temple became the first major institutional center of BAPS.
 region: "Bochasan, Gujarat"
+location: { name: "Bochasan, Gujarat", lat: 22.4097, lon: 72.8428 }
 datings:
   - method: documentary
     range: { earliest: "1907", latest: "1907", precision: year, circa: false }

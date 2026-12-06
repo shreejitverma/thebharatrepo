@@ -8,6 +8,7 @@ summaries:
   kids: "In 1966, M. S. Subbulakshmi and her fellow musicians gave a concert at the United Nations in New York."
   teen: "Subbulakshmi’s concert on 23 October 1966 brought a Carnatic ensemble to the General Assembly Hall. The United Nations photographic archive documents the recital."
 region: "New York, United States"
+location: { name: "United Nations Headquarters, New York", lat: 40.7496, lon: -73.9674 }
 datings:
   - method: documentary
     range: { earliest: "1966", latest: "1966", precision: day, circa: false }

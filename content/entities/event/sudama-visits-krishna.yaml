@@ -17,6 +17,7 @@ summaries:
     devotion. The story identifies the visitor as Krishna's former fellow student, now living in
     poverty.
 region: "Dvaraka in Puranic geography"
+location: { name: "Dwarka (traditional site)", lat: 22.2403, lon: 68.9686 }
 datings:
   - method: traditional-puranic
     range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
