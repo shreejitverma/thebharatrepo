@@ -130,7 +130,10 @@ An export does not change while it is served, so nothing is lost.
 ## Differences from Vercel
 
 `scripts/compare-hosts.ts` asks `next start` and the Cloudflare build for the same URLs and compares status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, and the body.
-Run on 2026-12-06 over 1,019 URLs (every site page in both languages, every alias redirect of both kinds in both languages, samples of every content kind as page, `.md` and negotiated, trailing slashes, `/en/...`, unknown addresses, open data, the search index, fonts, build assets, and `HEAD` requests), it found no difference outside this list:
+Run on 2026-12-06 over 1,304 URLs (every site page in both languages, every alias redirect of both kinds in both languages, samples of every content kind as page, `.md` and negotiated, trailing slashes, `/en/...`, unknown addresses, open data, the search index, fonts, build assets, `HEAD` requests, `robots.txt`, `sitemap.xml` and `llms.txt` byte for byte, every Atom feed and every Open Graph image), it found no difference outside this list.
+A page is compared by its language, title, meta description, `og:image`, feed link, canonical and `hreflang` links, `<h1>`, Markdown link and robots meta, so the social and search metadata cannot drift between hosts.
+The feeds, the images, `robots.txt` and the sitemap with its `lastmod` dates are files in `public/`, which the export copies, so the Cloudflare build serves the same bytes with no step of its own; both hosts send the feeds as `application/xml` and the images as `image/png`, so they add no documented difference.
+The list:
 
 | Difference | Reason | Visible to |
 |---|---|---|
@@ -158,9 +161,9 @@ The figures below are `npm run build:cloudflare` on 2026-12-06, at 2,116 entitie
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
-| Files per Worker version | 67,923 | 100,000 | 67.9%, 32,077 to spare |
+| Files per Worker version | 68,183 | 100,000 | 68.2%, 31,817 to spare |
 | Largest file | 8.9 MiB (`data/archive.json`) | 25 MiB | 36% |
-| Total size | 1,576 MiB | none stated | |
+| Total size | 1,651 MiB | none stated | |
 | `_redirects` static rules | 39 | 2,000 | 2% |
 | `_redirects` dynamic rules | 2 | 100 | 2% |
 | `_headers` rules | 15 | 100 | 15% |
@@ -169,7 +172,9 @@ The figures below are `npm run build:cloudflare` on 2026-12-06, at 2,116 entitie
 Workers Free allows 20,000 files, so the site needs Workers Paid.
 The limits were read from <https://developers.cloudflare.com/workers/platform/limits/#static-assets> on 2026-12-06.
 
-What the files are: 34,832 per-segment payloads (`__next.*.txt`, four per page), 8,714 page payloads and text files (`.txt`), 8,709 pages (`.html`), 8,642 search fragments, 4,322 Markdown renditions, 2,453 JSON files, and a few hundred others.
+What the files are: 34,832 per-segment payloads (`__next.*.txt`, four per page), 8,714 page payloads and text files (`.txt`), 8,709 pages (`.html`), 8,642 search fragments, 4,324 Markdown renditions, 2,453 JSON files, 241 Open Graph images (`og/`, 5.8 MiB), 16 Atom feeds, and a few hundred others.
+The social images and feeds added 260 files; the images are per page only where a page has its own title (articles, learning paths, debates, index and category pages), and entities share one per kind and language, because one per entity would have cost 4,232 files, about 4% of the limit, for an image that only repeats the page's title (README, "Social cards").
+The total size grew from 1,576 MiB with them and with the Open Graph, Twitter and breadcrumb markup that every page and its payload files now carry.
 Wrangler's own line, "Read 76,666 files from the assets directory", counts directories as well; the limit applies to files.
 Each record costs about 16 files: a page, five payload files and a search fragment in each of two languages, a Markdown rendition and its Kaalchakra text file per language.
 The room left is therefore about 2,000 more records at two languages, and a third language would not fit today.

@@ -105,7 +105,7 @@ The loader rejects raw negative years in datings; write BCE years as `"N BCE"` s
 | verify | ESLint, `tsc --noEmit`, Vitest, `content:validate`, the offline source verification gate |
 | e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable), visual snapshots of the Wheel, River and Map (Chromium projects), and the languages (`e2e/i18n.spec.ts`): every route type in Hindi with the same axe and overflow checks, unchanged English URLs, the language switcher, translated and fallback content with its `lang` tags, `hreflang` and canonical URLs, search in each language and the Kaalchakra under `/hi` |
 | lighthouse | The production build, then Lighthouse CI on a throttled mid-tier Android profile, with the budgets below as hard gates |
-| cloudflare | The static export behind the Worker, served locally in workerd: any difference from `next start` over about 1,000 URLs that `scripts/compare-hosts.ts` does not list as known (status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, body), and the Chromium Playwright project run against it |
+| cloudflare | The static export behind the Worker, served locally in workerd: any difference from `next start` over about 1,300 URLs (among them every Atom feed and Open Graph image) that `scripts/compare-hosts.ts` does not list as known (status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, body), and the Chromium Playwright project run against it |
 
 On `main`, after all of these pass, `deploy-cloudflare` builds with `npm run build:cloudflare` and deploys the Worker; `preview-cloudflare` uploads a preview version for a pull request when the repository variable `CLOUDFLARE_PREVIEWS` is `true`.
 Both skip with a notice until the repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets ([Deployment](#deployment)).
@@ -394,6 +394,19 @@ The templates that make titles and descriptions (`src/lib/seo/text.ts`):
   `fitTitle` takes the fullest of these that is 50 to 65 characters with the site name, or without it, then the first that is not over 65, and never cuts a title.
 - Descriptions are the summary cut at a sentence boundary (the danda in Hindi, never at "c." before a year) to 160 characters, or at a word with an ellipsis when whole sentences would be under 120 (`metaDescription`); a source's citation is cut rather than the words in the page's language that follow it (`templateDescription`).
 - Index pages have their own meta titles and descriptions in the message catalogue.
+
+Measured on the full build of 2026-12-06 (8,708 pages, 6,857 indexable and their own canonical), before and after:
+
+| | Before | After |
+|---|---|---|
+| Duplicate titles | 2,103 titles on 4,247 pages | 0 |
+| Duplicate descriptions | 0 | 0 |
+| Titles under 50 / over 65 characters | 2,365 / 3,157 | 427 / 2,499 |
+| Descriptions under 120 / over 160 characters | 41 / 6,180 | 35 / 0 |
+| Errors (missing fields, h1, lang, hreflang, breadcrumb, og:image, internal links) | 0 (160 articles without related reading, once that check existed) | 0 |
+
+The titles still over 65 characters are names and bibliographic titles that are long in themselves (1,173 English source titles and 174 entity names), written whole without the site name; those under 50 are short names whose fuller forms would pass 65.
+The descriptions under 120 are summaries that are short in themselves, which are not padded.
 
 Internal links, checked by the same audit: every entity page links its kind in the archive (the breadcrumb), the Kaalchakra at its place ("Open in Kaalchakra" and, for a mapped place, "Show on the map"), its neighbours in time (the strip) and its related records (the relation tree); every article lists up to four other articles under "Related reading" (`src/lib/content/related.ts`), ranked by the records both are about, then by records related to its records, then by its category, nearest in time first, and never an unrelated one.
 

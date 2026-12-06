@@ -17,7 +17,8 @@
  * two runs ask for the same URLs: every site page in every language, every redirect of a merged or renamed record
  * (path and Kaalchakra deep link, in every language), and a sample of each content kind as a page, as its .md, and
  * negotiated; trailing slashes, the internal /en form, unknown addresses, the open data, the search index, fonts,
- * and each server's own scripts and styles. `--sample <n>` sets the size of each content sample (default 24), and
+ * every Atom feed and Open Graph image, and each server's own scripts and styles. A page is compared by its language,
+ * title, description, og:image, feed link, canonical and hreflang links, h1, Markdown link and robots. `--sample <n>` sets the size of each content sample (default 24), and
  * `--wait <seconds>` waits that long for both servers to answer before it starts, for a job that has just started them.
  */
 
@@ -28,6 +29,8 @@ import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../src/i18n/locales';
 import { publicPages, type PageKind } from '../src/lib/agents/pages';
 import { E2E_FIXTURE_ROOT, ROOT, loadContentUncached } from '../src/lib/content/load';
 import { aliasPagePaths } from '../src/lib/hosting/cloudflare';
+import { feedPath, feeds } from '../src/lib/agents/feed';
+import { OG_DIR } from '../src/lib/seo/og';
 
 interface Probe {
   /** What the URL is an example of, for the summary. */
@@ -230,6 +233,13 @@ function buildProbes(size: number): Probe[] {
 
   // Files: crawler files, the open data, the search index, fonts.
   for (const p of ['/robots.txt', '/llms.txt', '/sitemap.xml', '/favicon.ico', '/icon.svg']) add('crawler and site file', p);
+  // Every Atom feed (src/lib/agents/feed.ts), and the Open Graph images: every one that is not an entity kind's, and those.
+  for (const f of feeds(g)) add('atom feed', feedPath(f.locale, f.category));
+  for (const locale of others) add('not found', `/${locale}/no-such-category/feed.xml`);
+  const og = path.join(ROOT, 'public', OG_DIR);
+  const ogFiles = (dir: string): string[] =>
+    fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? ogFiles(path.join(dir, e.name)) : [path.join(dir, e.name)])) : [];
+  for (const f of ogFiles(og)) add('open graph image', `/${OG_DIR}/${path.relative(og, f).split(path.sep).join('/')}`);
   const data = path.join(ROOT, 'public', 'data');
   for (const f of listFiles(data)) add('open data', `/data/${f}`);
   for (const f of sample(listFiles(path.join(data, 'kaalchakra')), size, rand)) add('kaalchakra data', `/data/kaalchakra/${f}`);
@@ -251,7 +261,10 @@ function pageIdentity(html: string): string {
   const h1 = pick(/<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, '');
   const hreflang = (html.match(/<link rel="alternate" hrefLang=/gi) ?? []).length;
   const markdown = pick(/<link rel="alternate" type="text\/markdown" href="([^"]*)"/);
-  return `lang=${pick(/<html[^>]* lang="([^"]*)"/)} title=${pick(/<title>([^<]*)<\/title>/)} canonical=${pick(/<link rel="canonical" href="([^"]*)"/)} h1=${h1} hreflang=${hreflang} markdown=${markdown} robots=${pick(/<meta name="robots" content="([^"]*)"/)}`;
+  const feed = pick(/<link rel="alternate" type="application\/atom\+xml"[^>]* href="([^"]*)"/);
+  const og = pick(/<meta property="og:image" content="([^"]*)"/);
+  const description = createHash('sha256').update(pick(/<meta name="description" content="([^"]*)"/)).digest('hex').slice(0, 12);
+  return `lang=${pick(/<html[^>]* lang="([^"]*)"/)} title=${pick(/<title>([^<]*)<\/title>/)} description=${description} og:image=${og} feed=${feed} canonical=${pick(/<link rel="canonical" href="([^"]*)"/)} h1=${h1} hreflang=${hreflang} markdown=${markdown} robots=${pick(/<meta name="robots" content="([^"]*)"/)}`;
 }
 
 async function ask(base: string, probe: Probe, method = 'GET'): Promise<Answer> {
