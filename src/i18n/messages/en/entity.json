@@ -28,5 +28,18 @@
   "sourcesNote": {
     "one": "{count} work is cited on this page. Each is listed above beside the dating or claim it supports.",
     "other": "{count} works are cited on this page. Each is listed above beside the dating or claim it supports."
+  },
+  "metaTitle": "{name} ({type}, {dating})",
+  "metaTitleDated": "{name} ({dating})",
+  "type": {
+    "event": "event",
+    "person": "person",
+    "text": "text",
+    "site": "site",
+    "polity": "dynasty or state",
+    "artifact": "artifact",
+    "tradition": "tradition",
+    "concept": "concept",
+    "cosmology": "cosmology"
   }
 }

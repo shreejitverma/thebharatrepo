@@ -1,7 +1,7 @@
 {
   "index": {
     "title": "Bibliography",
-    "description": "Every work in The Bharat Repo bibliography, each identifier machine-verified.",
+    "description": "Every work The Bharat Repo cites, from inscriptions and excavation reports to journal articles, with each DOI, ISBN and OCLC number machine-verified.",
     "eyebrow": "Bibliography",
     "heading": "Sources",
     "count": {
@@ -17,10 +17,12 @@
     "recordLabel": {
       "one": "Source record, cited by {count} item: {title}",
       "other": "Source record, cited by {count} items: {title}"
-    }
+    },
+    "metaTitle": "Bibliography of verified sources"
   },
   "record": {
     "description": "{citation}. Every entity, article, correction, quiz and debate in The Bharat Repo that cites this source.",
+    "descriptionShort": "{citation}. Every record in The Bharat Repo that cites it.",
     "breadcrumb": "Breadcrumb",
     "bibliography": "Bibliography",
     "authors": "Authors",
@@ -102,6 +104,8 @@
     "commonGroundLabel": "What every position accepts",
     "citedAt": "cited at {locator}",
     "correctionCitedAt": "Cited at {locator}.",
-    "level": "{level} level"
+    "level": "{level} level",
+    "metaTitle": "{title} ({type}, {detail})",
+    "metaTitleUndated": "{title} ({type})"
   }
 }

@@ -382,6 +382,19 @@ A page that sets `openGraph` replaces the root layout's whole block, because Nex
 - Articles also name their image in their `Article` JSON-LD (`image`), which Google recommends.
   The images are not loaded by any page, so they add only the meta tags to page weight.
 
+### Titles and descriptions
+
+`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, or a record or article page without a `BreadcrumbList`.
+`--strict` exits 1 on any error, `--json <file>` writes the whole report.
+Uniqueness counts only indexable pages that are their own canonical, since a Hindi page in the English fallback repeats the English page by design.
+
+The templates that make titles and descriptions (`src/lib/seo/text.ts`):
+
+- Titles name what a page is, because names repeat across the archive (a person, a book about them and an article about both): an entity is `Name (type, dating)`, an article `Title (category, dating)`, a learning path `Title (level)`, a source `Title (type, year)` or, undated, `Title (type, publisher)`, all in the page's language.
+  `fitTitle` takes the fullest of these that is 50 to 65 characters with the site name, or without it, then the first that is not over 65, and never cuts a title.
+- Descriptions are the summary cut at a sentence boundary (the danda in Hindi, never at "c." before a year) to 160 characters, or at a word with an ellipsis when whole sentences would be under 120 (`metaDescription`); a source's citation is cut rather than the words in the page's language that follow it (`templateDescription`).
+- Index pages have their own meta titles and descriptions in the message catalogue.
+
 ## Deployment
 
 Production is on Vercel, which builds `main` with `npm run build` (`vercel.json`) through its Git integration.

@@ -1,7 +1,7 @@
 {
   "corrections": {
     "title": "Corrections log",
-    "description": "Every substantive correction made to The Bharat Repo, with reasons and sources.",
+    "description": "Every substantive correction made to The Bharat Repo, with the date, the reason and the sources behind it, so that readers can see how the archive changes.",
     "eyebrow": "Corrections",
     "heading": "Corrections log",
     "lede": "When we get something wrong, we fix it in public.",
@@ -15,7 +15,8 @@
     "after": "After:",
     "why": "Why:",
     "sources": "Sources:",
-    "noSources": "No source cited for this correction."
+    "noSources": "No source cited for this correction.",
+    "metaTitle": "Corrections log: every substantive change"
   },
   "data": {
     "title": "Open data",
@@ -80,7 +81,8 @@
       "mistake": "Found a mistake? {request}, or see the {log}.",
       "request": "Request a correction",
       "log": "corrections log"
-    }
+    },
+    "metaTitle": "Open data: the whole archive as JSON and CSV"
   },
   "methodology": {
     "title": "Methodology",
@@ -159,6 +161,7 @@
       "text": "Grade meanings at a glance: {list}.",
       "item": "{grade}, {label}",
       "separator": "; "
-    }
+    },
+    "metaTitle": "Methodology: how evidence is graded and dated"
   }
 }

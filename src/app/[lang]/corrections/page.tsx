@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, t } = await metadataI18n(params);
   const alt = alternates(locale, '/corrections');
   return {
-    title: t.pages.corrections.title,
+    title: t.pages.corrections.metaTitle,
     description: t.pages.corrections.description,
     alternates: alt,
-    ...socialMetadata({ locale, title: t.pages.corrections.title, description: t.pages.corrections.description, image: sitePageOg(locale, 'corrections'), canonical: alt.canonical as string }),
+    ...socialMetadata({ locale, title: t.pages.corrections.metaTitle, description: t.pages.corrections.description, image: sitePageOg(locale, 'corrections'), canonical: alt.canonical as string }),
   };
 }
 

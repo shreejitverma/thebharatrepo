@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, templateDescription } from '@/lib/seo/text';
+import { DESCRIPTION_RANGE, length } from '@/lib/seo/audit';
 import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -44,13 +46,29 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, t } = await metadataI18n(params);
   const s = find(locale, slug);
   if (!s) return {};
-  const description = fmt(t.sources.record.description, { citation: formatSource(s) });
+  // The full sentence when it fits; else the short one, with the citation cut rather than the words in the page's language.
+  const citation = formatSource(s);
+  const full = templateDescription(t.sources.record.description, 'citation', citation, Infinity);
+  const description = length(full) <= DESCRIPTION_RANGE[1] ? full : templateDescription(t.sources.record.descriptionShort, 'citation', citation);
   const alt = alternates(locale, sourceHref(s.id));
+  // Works share titles with records and with each other (two books called "Vinaya Texts"); the kind of work and its
+  // year tell them apart, in the page's language, so the English and Hindi pages do not repeat one title either.
+  const type = t.common.sourceType[s.type];
+  const title = fitTitle(
+    s.year !== undefined
+      ? [fmt(t.sources.record.metaTitle, { title: s.title, type, detail: String(s.year) })]
+      : [
+          // An undated work (a web page) is told apart by its publisher, in full or its first part.
+          ...[...new Set(s.publisher ? [s.publisher, s.publisher.split(',')[0]] : [])].map((detail) => fmt(t.sources.record.metaTitle, { title: s.title, type, detail })),
+          fmt(t.sources.record.metaTitleUndated, { title: s.title, type }),
+        ],
+    t.common.site.name,
+  );
   return {
-    title: s.title,
+    title,
     description,
     alternates: { ...alt, ...markdownAlternate(locale, sourceHref(s.id)) },
-    ...socialMetadata({ locale, title: s.title, description, image: sitePageOg(locale, 'sources'), canonical: alt.canonical as string }),
+    ...socialMetadata({ locale, title: coreTitle(title), description, image: sitePageOg(locale, 'sources'), canonical: alt.canonical as string }),
   };
 }
 

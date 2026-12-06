@@ -3,5 +3,8 @@
   "empty": "0 articles in this category yet.",
   "breadcrumb": "Breadcrumb",
   "when": "When, and how we know",
-  "inArchive": "In the archive"
+  "inArchive": "In the archive",
+  "metaTitle": "{title} ({category}, {dating})",
+  "metaTitleDated": "{title} ({dating})",
+  "categoryMetaTitle": "{category}: articles graded by evidence"
 }

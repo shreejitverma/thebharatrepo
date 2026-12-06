@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
+import { metaDescription } from '@/lib/seo/text';
 import { debateOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -48,8 +49,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!d) return {};
   return {
     title: d.title,
-    description: d.summary,
-    ...socialMetadata({ locale, title: d.title, description: d.summary, image: debateOg(locale, d), canonical: alternates(locale, debateHref(d), [DEFAULT_LOCALE]).canonical as string }),
+    description: metaDescription(d.summary),
+    ...socialMetadata({ locale, title: d.title, description: metaDescription(d.summary), image: debateOg(locale, d), canonical: alternates(locale, debateHref(d), [DEFAULT_LOCALE]).canonical as string }),
     // Debates are not translated yet: a page in another language shows the English text, so it is not a translation
     // and its canonical URL is the English page. A draft has no Markdown rendition: only published debates are written out.
     alternates: { ...alternates(locale, debateHref(d), [DEFAULT_LOCALE]), ...(d.published ? markdownAlternate(locale, debateHref(d)) : {}) },

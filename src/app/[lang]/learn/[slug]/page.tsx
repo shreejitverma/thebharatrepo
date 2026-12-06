@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, metaDescription } from '@/lib/seo/text';
 import { learningOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -41,17 +42,20 @@ function find(locale: Locale, slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const { locale } = await metadataI18n(params);
+  const { locale, t } = await metadataI18n(params);
   const p = find(locale, slug);
   if (!p) return {};
   // A path shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(p.id);
   const alt = alternates(locale, learnHref(p), translated);
+  // One path is written for several reading levels under one title, so the title names the level.
+  const title = fitTitle([fmt(t.learn.path.metaTitle, { title: p.title, level: t.labels.readingLevel[p.level] })], t.common.site.name);
+  const description = metaDescription(p.summary);
   return {
-    title: p.title,
-    description: p.summary,
+    title,
+    description,
     alternates: { ...alt, ...markdownAlternate(locale, learnHref(p)) },
-    ...socialMetadata({ locale, title: p.title, description: p.summary, image: learningOg(getGraph, locale, p), canonical: alt.canonical as string }),
+    ...socialMetadata({ locale, title: coreTitle(title), description, image: learningOg(getGraph, locale, p), canonical: alt.canonical as string }),
   };
 }
 

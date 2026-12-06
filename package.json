@@ -23,6 +23,7 @@
     "content:build": "tsx scripts/build-content.ts && npm run data:export && npm run agents:build && npm run og:build",
     "agents:build": "tsx scripts/build-agent-files.ts",
     "og:build": "tsx scripts/build-og-images.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts",
     "search:build": "tsx scripts/build-search.ts",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { CATEGORIES } from '@/lib/content/schema';
+import { fmt } from '@/i18n/format';
 import { getGraph } from '@/lib/content/site';
 import { primaryDating, summarizeDatings } from '@/lib/content/lens';
 import { articleRef, langAttr } from '@/lib/content/translations';
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { category } = await params;
   const { locale, t } = await metadataI18n(params);
   if (!isCategory(category)) return {};
-  const title = t.labels.category[category];
+  const title = fmt(t.article.categoryMetaTitle, { category: t.labels.category[category] });
   const description = t.common.categoryDescription[category];
   const alt = alternates(locale, `/${category}`);
   // The category's own Atom feed, where it has articles in this language (the site-wide feed is linked from every page).

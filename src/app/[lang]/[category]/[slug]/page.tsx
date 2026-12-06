@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, metaDescription } from '@/lib/seo/text';
 import { articleOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -39,20 +40,27 @@ function find(locale: Locale, category: string, slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category, slug } = await params;
-  const { locale, t } = await metadataI18n(params);
+  const { locale, t, tf } = await metadataI18n(params);
   const a = find(locale, category, slug);
   if (!a) return {};
   // An article shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(articleRef(a));
   const alt = alternates(locale, articleHref(a), translated);
+  // An article often shares its subject's name with an archive record, so its title also says what it is and when.
+  const dating = summarizeDatings(a.datings, tf);
+  const title = fitTitle(
+    [fmt(t.article.metaTitle, { title: a.title, category: t.labels.category[a.category], dating }), fmt(t.article.metaTitleDated, { title: a.title, dating }), a.title],
+    t.common.site.name,
+  );
+  const description = metaDescription(a.summary);
   return {
-    title: a.title,
-    description: a.summary,
+    title,
+    description,
     alternates: { ...alt, ...markdownAlternate(locale, articleHref(a)) },
     ...socialMetadata({
       locale,
-      title: a.title,
-      description: a.summary,
+      title: coreTitle(title),
+      description,
       image: articleOg(getGraph, locale, a),
       canonical: alt.canonical as string,
       article: { publishedTime: a.date, modifiedTime: a.updated ?? a.date, section: t.labels.category[a.category], tags: a.tags },
