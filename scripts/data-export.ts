@@ -16,6 +16,12 @@ import {
 import {
   ArticleFrontmatterSchema, CATEGORIES, CorrectionSchema, DebateSchema, EntitySchema, LearningPathSchema, SLUG, SOURCE_ID, SourceSchema,
 } from '../src/lib/content/schema';
+import {
+  ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, SourceTranslationSchema,
+  type TranslationRecord,
+} from '../src/lib/content/translations';
+import { ARTICLE_REF } from '../src/lib/content/schema';
+import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../src/i18n/locales';
 import type { ContentCommitDate } from './content-commit-date';
 
 const ArticleMetadataSchema = ArticleFrontmatterSchema.extend({
@@ -37,6 +43,26 @@ const PublishedDebateSchema = DebateSchema.refine((debate) => debate.published, 
   message: 'only published debates belong in the export',
 });
 
+/** An article translation as exported: its text metadata, like the English articles, without the body. */
+const ArticleTranslationMetadataSchema = ArticleTranslationFrontmatterSchema.extend({
+  ref: z.string().regex(ARTICLE_REF, 'article references look like history/maurya-empire'),
+});
+
+/**
+ * Translations of the records above, by language code. Each carries text only and names the record it
+ * translates (`id`, or `ref` for an article) and the digest of the English text it was made from (`basis`).
+ * A language with no translation yet has no key.
+ */
+const TranslationsSchema = z.partialRecord(
+  z.enum(LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE) as [Locale, ...Locale[]]),
+  z.strictObject({
+    entities: z.array(EntityTranslationSchema),
+    sources: z.array(SourceTranslationSchema),
+    learningPaths: z.array(LearningPathTranslationSchema),
+    articles: z.array(ArticleTranslationMetadataSchema),
+  }),
+);
+
 /**
  * archive.json is a pure function of the validated content, so its bytes change only when content does.
  * The content commit date, which depends on the checkout's git history, lives in manifest.json alone.
@@ -50,6 +76,7 @@ const ArchiveSchema = z.strictObject({
   corrections: z.array(CorrectionSchema),
   debates: z.array(PublishedDebateSchema),
   learningPaths: z.array(LearningPathSchema),
+  translations: TranslationsSchema,
 });
 
 function json(value: unknown): string {
@@ -93,6 +120,20 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   };
   const debates = publishedDebates(graph.debates).map(authored).sort(byId);
   const learningPaths = graph.learningPaths.map(authored).sort(byId);
+  // Every usable translation (see assembleTranslations): a stale one that no longer fits its record is not exported.
+  const translations = Object.fromEntries(
+    [...graph.translations].sort(([a], [b]) => compare(a, b)).map(([locale, set]) => [
+      locale,
+      {
+        entities: [...set.entities.values()].map((t) => t.data).sort(byId),
+        sources: [...set.sources.values()].map((t) => t.data).sort(byId),
+        learningPaths: [...set.learningPaths.values()].map((t) => t.data).sort(byId),
+        articles: [...set.articles.values()]
+          .map(({ data }) => ({ ref: data.ref, basis: data.basis, title: data.title, summary: data.summary, review: data.review }))
+          .sort((a, b) => compare(a.ref, b.ref)),
+      },
+    ]),
+  );
   const datings = entities.flatMap((entity) => {
     const primary = primaryDating(entity.datings);
     return entity.datings.map((dating, index) => ({
@@ -119,7 +160,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const csvOptions = { header: true, record_delimiter: 'windows' } as const;
   const files: Record<DataFile, string> = {
     'archive.json': json(ArchiveSchema.parse({
-      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths,
+      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, translations,
     })),
     'entities.csv': csv(entities.map((entity) => ({
       id: entity.id, type: entity.type, kind: entity.kind, name: entity.names.en, primaryDate: summarizeDatings(entity.datings),
@@ -202,6 +243,17 @@ export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetad
     corrections: imported.corrections.map((data) => ({ data, file: 'content/corrections.yaml' })),
     debates: imported.debates.map((data) => ({ ...data, slug: data.id.slice('debate.'.length), file: `content/debates/${data.id.slice('debate.'.length)}.yaml` })),
     learningPaths: imported.learningPaths.map((data) => ({ ...data, slug: data.id.slice('learn.'.length), file: `content/learning/${data.id.slice('learn.'.length)}.yaml` })),
+    translations: Object.entries(imported.translations).flatMap(([code, set]): TranslationRecord[] => {
+      const locale = code as Locale;
+      const dir = `content/i18n/${locale}`;
+      return [
+        ...set.entities.map((data): TranslationRecord => ({ locale, kind: 'entities', file: `${dir}/entities/${data.id.replace('.', '/')}.yaml`, data })),
+        ...set.sources.map((data): TranslationRecord => ({ locale, kind: 'sources', file: `${dir}/sources/${data.id.slice(4)}.yaml`, data })),
+        ...set.learningPaths.map((data): TranslationRecord => ({ locale, kind: 'learning', file: `${dir}/learning/${data.id.slice('learn.'.length)}.yaml`, data })),
+        // The export carries no article bodies, in either language, so a re-imported translation has none to check.
+        ...set.articles.map((data): TranslationRecord => ({ locale, kind: 'articles', file: `${dir}/articles/${data.ref}.md`, data: { ...data, body: '', inlineCitations: [], links: [] } })),
+      ];
+    }),
   });
   assertValid(reloaded, 'Export re-import');
   const roundTrip = artifactContents(reloaded, {

@@ -57,6 +57,45 @@ function replaceArchive(update: (archive: ReturnType<typeof JSON.parse>) => void
   fs.writeFileSync(path.join(temp, 'manifest.json'), JSON.stringify(manifest));
 }
 
+describe('translations in the export', () => {
+  const i18n = path.join(__dirname, '../src/lib/content/__fixtures__/i18n');
+
+  function translatedGraph() {
+    const { records, errors } = readContentRecords([path.join(i18n, 'content')], path.join(i18n, '_content'));
+    for (const article of records.articles) article.file = `_content/${article.category}/${article.slug}.md`;
+    const graph = assembleContent(records, errors);
+    expect(graph.errors).toEqual([]);
+    return graph;
+  }
+
+  it('carries every usable translation by language, article translations without their body, and round-trips', () => {
+    const graph = translatedGraph();
+    writeDataExport(temp, graph, known);
+    const { translations } = JSON.parse(contents('archive.json'));
+    expect(Object.keys(translations)).toEqual(['hi']);
+    expect(translations.hi.entities).toEqual([expect.objectContaining({ id: 'person.someone', name: 'कोई व्यक्ति', basis: 'a2dcd0483fc3c094', claims: ['इस काल्पनिक व्यक्ति का नाम एक अभिलेख में आता है।'] })]);
+    expect(translations.hi.sources).toEqual([expect.objectContaining({ id: 'src.doe-2001-a-book', note: 'दूसरा संस्करण, नई भूमिका के साथ।' })]);
+    expect(translations.hi.learningPaths[0]).toMatchObject({ id: 'learn.a-path', title: 'एक काल्पनिक पथ' });
+    expect(translations.hi.articles).toEqual([{ ref: 'history/fixture', basis: '3386a49712479879', title: 'काल्पनिक लेख', summary: expect.stringContaining('काल्पनिक लेख'), review: expect.objectContaining({ status: 'draft' }) }]);
+    // A translation holds text only: no field of the export repeats a fact of the English record.
+    expect(Object.keys(translations.hi.entities[0]).sort()).toEqual(['basis', 'claims', 'id', 'name', 'review', 'summaries', 'summary']);
+    expect(JSON.parse(contents('schema.json')).properties.translations.type).toBe('object');
+    expect(() => verifyDataExport(temp, graph, known)).not.toThrow();
+  });
+
+  it('is an empty object when nothing is translated, and rejects a translation of a record that is not in the archive', () => {
+    writeDataExport(temp, fixtureGraph(), known);
+    expect(JSON.parse(contents('archive.json')).translations).toEqual({});
+
+    const graph = translatedGraph();
+    writeDataExport(temp, graph, known);
+    replaceArchive((archive) => {
+      archive.translations.hi.entities[0].id = 'person.nobody';
+    });
+    expect(() => verifyDataExport(temp, graph, known)).toThrow(/translates unknown entity person\.nobody/);
+  });
+});
+
 describe('open data export', () => {
   it('writes a JSON and CSV export, schema and checksummed manifest that verify', () => {
     const graph = fixtureGraph();
@@ -66,7 +105,7 @@ describe('open data export', () => {
     expect(fs.readdirSync(temp).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
 
     const archive = JSON.parse(contents('archive.json'));
-    expect(archive).toMatchObject({ schemaVersion: 1, license: 'CC BY-SA 4.0', corrections: [] });
+    expect(archive).toMatchObject({ schemaVersion: 2, license: 'CC BY-SA 4.0', corrections: [] });
     expect(archive.entities.map((e: { id: string }) => e.id)).toEqual(['event.thing', 'person.someone']);
     expect(archive.articles[0]).not.toHaveProperty('body');
     expect(archive.articles[0].inlineCitations).toEqual([{ id: 'src.doe-2001-a-book', locator: 'p. 12' }, { id: 'src.doe-2001-a-book' }]);
