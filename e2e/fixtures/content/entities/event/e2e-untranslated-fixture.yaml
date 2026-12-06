@@ -1,0 +1,32 @@
+# Test fixture, not content. It is loaded only when CONTENT_ROOTS names e2e/fixtures/content (npm run build:e2e,
+# and the Playwright preview server), never by `npm run build` or a deployment (assertFixturesNotDeployed), and the
+# open data export never reads it (loadPublicContent). It is a published entity that no language translates, so the
+# English-fallback tests in e2e/i18n.spec.ts keep a subject once every real record is translated
+# (e2e/i18n-samples.ts). Never add a translation of it under content/i18n/.
+id: event.e2e-untranslated-fixture
+type: event
+kind: event
+names:
+  en: "Test fixture: an entry without a translation"
+summary: >-
+  A test fixture that stands in for a record not yet translated. It exists only in the end-to-end test build,
+  where every language other than English shows it in the English fallback.
+region: India
+datings:
+  - method: documentary
+    range:
+      earliest: "2000"
+      latest: "2000"
+      precision: year
+      circa: false
+    grade: A
+    sources:
+      - src.isro-faq
+claims:
+  - text: The fixture cites a real source so that its citation resolves exactly as a real record's would.
+    grade: A
+    sources:
+      - src.isro-faq
+tags:
+  - test-fixture
+review: { status: draft, author: test-fixture }

@@ -246,6 +246,42 @@ describe('loader: debates and learning paths', () => {
     // so it gets a timeout that scales with the corpus instead of vitest's 5 s default.
   }, 30_000);
 
+  it('publishes the never-translated e2e fixture entity only in a build that loads the fixture root, never in the open data export', async () => {
+    // The English-fallback subject of e2e/i18n.spec.ts once every real record is translated (e2e/i18n-samples.ts).
+    const FIXTURE_ENTITY = 'event.e2e-untranslated-fixture';
+    vi.stubEnv('CONTENT_ROOTS', 'content:e2e/fixtures/content');
+    vi.resetModules();
+    const { loadContentUncached } = await import('./load');
+    const { localizeGraph } = await import('./translations');
+    const { loadPublicContent } = await import('../../../scripts/data-export');
+    const g = loadContentUncached();
+    expect(g.errors).toEqual([]);
+    expect(g.entities.get(FIXTURE_ENTITY)?.names.en).toMatch(/^Test fixture: /);
+    // No language translates it, so every language other than English shows it in the English fallback.
+    expect(localizeGraph(g, 'hi').state(FIXTURE_ENTITY)).toBe('fallback');
+    // The export reads the real content only, whatever CONTENT_ROOTS says, so even the e2e build never exports it.
+    expect(loadPublicContent().entities.has(FIXTURE_ENTITY)).toBe(false);
+  }, 30_000);
+
+  it('never loads the e2e fixture content in a deployment build', async () => {
+    const fs = await import('node:fs');
+    const { CONTENT_DIR, assertFixturesNotDeployed, contentRoots } = await import('./load');
+    // The deployment builds with `npm run build`, which names no content root, so it reads content/ alone.
+    expect(JSON.parse(fs.readFileSync('vercel.json', 'utf8')).buildCommand).toBe('npm run build');
+    expect(JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts.build).not.toContain('CONTENT_ROOTS');
+    expect(contentRoots({})).toEqual([CONTENT_DIR]);
+    // Allowed: the e2e build in CI and locally. Refused: a Vercel build that names the fixture root, in any form.
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', CI: 'true', NODE_ENV: 'production' })).not.toThrow();
+    expect(() => assertFixturesNotDeployed({ VERCEL: '1' })).not.toThrow();
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', VERCEL: '1' })).toThrow(/must never be deployed/);
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content/', VERCEL_ENV: 'preview' })).toThrow(/must never be deployed/);
+    // Next.js evaluates next.config.ts on every build, so loading it is what stops such a build.
+    vi.stubEnv('CONTENT_ROOTS', 'content:e2e/fixtures/content');
+    vi.stubEnv('VERCEL', '1');
+    vi.resetModules();
+    await expect(import('../../../next.config')).rejects.toThrow(/must never be deployed/);
+  });
+
   it('lets an article link a published debate and rejects a link to a draft', async () => {
     await inFixture('phase3', async () => {
       const { readContentRecords, assembleContent } = await import('./load');

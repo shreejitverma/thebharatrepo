@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { assertPreviewNotDeployed } from "./src/lib/content/debates";
-import { contentRoots, loadContentUncached } from "./src/lib/content/load";
+import { assertFixturesNotDeployed, contentRoots, loadContentUncached } from "./src/lib/content/load";
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
 import { markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from "./src/i18n/locales";
@@ -30,6 +30,7 @@ function unpublishedDebateFiles(): string[] {
 }
 
 assertPreviewNotDeployed();
+assertFixturesNotDeployed();
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
