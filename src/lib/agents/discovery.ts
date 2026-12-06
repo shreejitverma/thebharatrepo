@@ -8,19 +8,30 @@
  *                                     interfaces: the open data export and the Markdown renditions
  *   public/auth.md                    how agents authenticate (https://workos.com/auth-md): they do not need to; every
  *                                     interface is public and read-only
+ *   public/.well-known/mcp/server-card.json
+ *                                     the MCP server card naming the read-only MCP endpoint at /mcp (src/lib/agents/mcp.ts)
+ *   public/.well-known/agent-skills/index.json and public/.well-known/agent-skills/<name>/SKILL.md
+ *                                     an Agent Skills discovery index (agentskills.io) with one skill: how to research
+ *                                     with the archive and cite it
  *
- * The site has no server API, accounts or OAuth: the catalog only lists what the static build publishes, so every
- * link in it resolves.
+ * The site has no accounts or OAuth. Its one server interface is the read-only MCP endpoint, which the Cloudflare
+ * Worker serves; everything else in the catalog is a file the static build publishes, so every link in it resolves.
  */
 
+import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { contentSignalValue } from './robots';
+import { MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_VERSION, MCP_TOOL_NAMES } from './mcp-constants';
 
 export const HOME_MARKDOWN_PATH = '/index.md';
 export const API_CATALOG_PATH = '/.well-known/api-catalog';
 export const AUTH_MD_PATH = '/auth.md';
+export const MCP_SERVER_CARD_PATH = '/.well-known/mcp/server-card.json';
+export const AGENT_SKILLS_INDEX_PATH = '/.well-known/agent-skills/index.json';
+export const RESEARCH_SKILL = 'research-the-bharat-repo';
+export const RESEARCH_SKILL_PATH = `/.well-known/agent-skills/${RESEARCH_SKILL}/SKILL.md`;
 
 /** The home page's Markdown rendition: the llms.txt guide (which links every Markdown page) under a frontmatter block. */
 export function homeMarkdown(llms: string, site = SITE_URL): string {
@@ -50,6 +61,13 @@ export function apiCatalog(site = SITE_URL) {
         license,
       },
       {
+        // The read-only MCP server: search the archive and read any page as Markdown.
+        anchor: `${site}${MCP_PATH}`,
+        'service-desc': [{ href: `${site}${MCP_SERVER_CARD_PATH}`, type: 'application/json' }],
+        'service-doc': [{ href: `${site}${RESEARCH_SKILL_PATH}`, type: 'text/markdown' }, llms],
+        license,
+      },
+      {
         // Every content page as Markdown at its URL plus .md, or at its URL with Accept: text/markdown.
         anchor: `${site}/`,
         'service-desc': [{ href: `${site}/sitemap.xml`, type: 'application/xml' }],
@@ -71,9 +89,10 @@ No authentication is needed. ${SITE_NAME} has no accounts, API keys, OAuth flows
 - The reading guide for AI agents: ${site}/llms.txt
 - Every page with its last change: ${site}/sitemap.xml
 - The open data export (the whole archive as JSON and CSV): ${site}/data/manifest.json
+- An MCP server (Model Context Protocol, streamable HTTP, stateless) at ${site}${MCP_PATH}, with tools to search the archive and read any page as Markdown. Its server card: ${site}${MCP_SERVER_CARD_PATH}
 - The machine-readable list of these interfaces (RFC 9727): ${site}${API_CATALOG_PATH}
 
-All of it is read-only: send GET requests.
+All of it is read-only: send GET requests, or MCP requests to ${site}${MCP_PATH}. No token, header or registration is needed for any of it.
 
 ## Permitted uses
 
@@ -89,4 +108,72 @@ Content Signals (https://contentsignals.org): \`${contentSignalValue()}\`. Searc
 
 Corrections and questions: ${REPO_URL}/issues
 `;
+}
+
+/** MCP server card (https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json) for the /mcp endpoint. */
+export function mcpServerCard(site = SITE_URL) {
+  return {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+    name: MCP_SERVER_NAME,
+    version: MCP_SERVER_VERSION,
+    title: SITE_NAME,
+    description:
+      'Read-only MCP server for The Bharat Repo, the evidence-based archive of the history, knowledge and living traditions of ' +
+      `Bharat (India): search every record, article, learning path, debate and source, and read any page as Markdown with its graded claims and citations. Tools: ${MCP_TOOL_NAMES.join(', ')}. No authentication.`,
+    websiteUrl: `${site}/`,
+    repository: { url: REPO_URL, source: 'github' },
+    icons: [{ src: `${site}/icon.svg`, mimeType: 'image/svg+xml' }],
+    remotes: [{ type: 'streamable-http', url: `${site}${MCP_PATH}` }],
+  };
+}
+
+/** The research skill (https://agentskills.io): how an agent should use the archive and cite it. */
+export function researchSkill(site = SITE_URL): string {
+  return `---
+name: ${RESEARCH_SKILL}
+description: Research the history, texts, people, places and traditions of India with The Bharat Repo, an evidence-graded archive, and cite it correctly. Use when a question touches Indian history, Sanskrit or regional texts, dynasties, archaeology, dating controversies or Hindu, Buddhist and Jain traditions.
+---
+
+# Research with ${SITE_NAME}
+
+${SITE_NAME} (${site}) is an evidence-based archive of Bharat (India). Every dating and claim cites its sources and carries an evidence grade, from A (directly attested) to E (speculative). Traditional (Puranic, Siddhantic, sampradaya) chronology is kept, marked as tradition and always grade D; it is never presented as dated history.
+
+## Find
+
+- MCP: connect to ${site}${MCP_PATH} (streamable HTTP, no authentication). Call \`search_archive\` with a few keywords, then \`read_page\` on the best result. \`browse_archive\` lists every page of one type; \`get_overview\` explains the grades and lenses.
+- Without MCP: every record, article, learning path, debate and source page has Markdown at its URL plus \`.md\`, for example ${site}/archive/person/ashoka.md. The reading guide is ${site}/llms.txt.
+- In bulk: the whole archive is ${site}/data/archive.json (described by ${site}/data/manifest.json). Download it once rather than crawling.
+
+## Answer
+
+1. Prefer graded claims (A and B) for statements of fact; say when the best evidence is C, D or E.
+2. When scholarship and tradition disagree on a date, give both and say which is which.
+3. Do not turn a traditional reckoning into a calendar date.
+4. Mention that a page is a draft when the page says it is not yet reviewed.
+
+## Cite
+
+Cite the page by title and URL, for example: ${SITE_NAME}, "Ashoka", ${site}/archive/person/ashoka. For a specific claim, also cite the works the page lists for it and give its grade. Content is ${DATA_LICENSE} (${DATA_LICENSE_URL}): attribute with a link.
+
+## Report errors
+
+${REPO_URL}/issues
+`;
+}
+
+/** Agent Skills discovery index (https://agentskills.io), with each skill file's SHA-256 digest. */
+export function agentSkillsIndex(site = SITE_URL) {
+  const markdown = researchSkill(site);
+  return {
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: [
+      {
+        name: RESEARCH_SKILL,
+        type: 'skill-md',
+        description: 'Research Indian history, texts and traditions with The Bharat Repo and cite its evidence-graded pages.',
+        url: RESEARCH_SKILL_PATH,
+        digest: `sha256:${createHash('sha256').update(markdown).digest('hex')}`,
+      },
+    ],
+  };
 }

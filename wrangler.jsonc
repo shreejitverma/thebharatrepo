@@ -28,6 +28,7 @@
     // Server Component payloads.
     "run_worker_first": [
       "/",
+      "/mcp",
       "/kaalchakra",
       "/hi/kaalchakra",
       "/archive/*",
