@@ -806,10 +806,23 @@ export function loadContentUncached(): ContentGraph {
 }
 
 let cache: ContentGraph | undefined;
+let loadedAt = 0;
 
-/** Cached loader for build-time use inside Next.js. */
+/**
+ * How long a loaded graph is reused in development. One request asks for the content many times (the layout, the
+ * page, its metadata, and each language's view of it), and reading several thousand files for each of them made
+ * every page in `next dev` take that many times longer. Within two seconds it is the same content; an edit shows
+ * on the next request after that.
+ */
+const DEV_REUSE_MS = 2000;
+
+/** Cached loader for build-time use inside Next.js. In development the content is re-read, at most once every DEV_REUSE_MS. */
 export function loadContent(): ContentGraph {
-  if (!cache || process.env.NODE_ENV === 'development') cache = loadContentUncached();
+  const expired = process.env.NODE_ENV === 'development' && Date.now() - loadedAt > DEV_REUSE_MS;
+  if (!cache || expired) {
+    cache = loadContentUncached();
+    loadedAt = Date.now();
+  }
   return cache;
 }
 

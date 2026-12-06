@@ -1,6 +1,6 @@
 /** Site-wide data helpers for server components. */
 
-import { loadContentOrThrow } from './load';
+import { loadContentOrThrow, type ContentGraph } from './load';
 import { buildKaalchakraIndex, type KcItem } from './kaalchakra';
 import { buildCitationIndex, type CitedBy } from './references';
 import { localizeGraph, type LocalizedGraph } from './translations';
@@ -9,14 +9,22 @@ import { DEFAULT_LOCALE, LOCALE_CODES, localePath, type Locale } from '../../i18
 import { REPO_URL } from './site-url';
 export { SITE_URL, REPO_URL } from './site-url';
 
-const dev = () => process.env.NODE_ENV === 'development';
-
-/** One value per language, rebuilt on every call in development so content edits show without a restart. */
+/**
+ * One value per language, derived from the loaded content and kept until the content is loaded again. In
+ * production that is once; in development the loader re-reads the files as they change (see loadContent), and
+ * everything derived here follows, so content edits show without a restart.
+ */
 function perLocale<T>(build: (locale: Locale) => T): (locale?: Locale) => T {
   const cache = new Map<Locale, T>();
+  let from: ContentGraph | undefined;
   return (locale = DEFAULT_LOCALE) => {
+    const content = loadContentOrThrow();
+    if (content !== from) {
+      cache.clear();
+      from = content;
+    }
     let value = cache.get(locale);
-    if (value === undefined || dev()) cache.set(locale, (value = build(locale)));
+    if (value === undefined) cache.set(locale, (value = build(locale)));
     return value;
   };
 }
