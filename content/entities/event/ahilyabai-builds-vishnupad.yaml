@@ -8,6 +8,7 @@ summaries:
   kids: "Queen Ahilyabai paid for a temple at Gaya where people honour Vishnu's footprint and perform rites for their ancestors."
   teen: "The Vishnupad temple at Gaya brings together Vishnu worship and pind daan, a rite of offerings for ancestors. Bihar Tourism credits Ahilyabai with the 1787 building."
 region: "Gaya, Bihar"
+location: { name: "Gaya (Vishnupad temple)", lat: 24.7500, lon: 85.0167 }
 datings:
   - method: documentary
     range: { earliest: "1787", latest: "1787", precision: year, circa: false }

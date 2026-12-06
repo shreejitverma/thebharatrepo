@@ -8,6 +8,7 @@ summaries:
   kids: "A Gorkha commander ordered a temple built at Gangotri, beside a river where pilgrims worship Ganga."
   teen: "Alex McKay places the Gorkha foundation around 1806. He identifies the standing building with a later phase of patronage from Jaipur."
 region: "Gangotri, Uttarakhand"
+location: { name: "Gangotri, Uttarakhand", lat: 30.9800, lon: 78.9300 }
 datings:
   - method: documentary
     range: { earliest: "1804", latest: "1814", precision: decade, circa: true }

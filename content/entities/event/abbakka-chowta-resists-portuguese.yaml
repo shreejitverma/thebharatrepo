@@ -17,6 +17,7 @@ summaries:
     The Portuguese viceroy organised an expedition to secure Mangalore and subdue the queen of Ullal.
     Her resistance took place amid competition for control of the ports and maritime trade of South Kanara.
 region: South Kanara coast, Karnataka
+location: { name: "Mangaluru (Mangalore), Karnataka", lat: 12.8717, lon: 74.8425 }
 datings:
   - method: scholarly-consensus
     range: { earliest: '1568', latest: '1568', precision: year, circa: false }
