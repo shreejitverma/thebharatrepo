@@ -365,6 +365,17 @@ test.describe('Kaalchakra server placeholder', () => {
     release();
     await expect(page.getByRole('group', { name: 'View' })).toBeVisible();
   });
+
+  test('the RSC payload carries the placeholder, not the items, so a soft navigation stays small', async ({ request }) => {
+    // A soft navigation to /kaalchakra downloads this payload before the router commits the URL. It holds the
+    // placeholder (about 37 KB), which does not grow with the archive; when the placeholder drew every mark it was
+    // 944 KB. The items load on the client from KC_ITEMS_URL.
+    const res = await request.get('/kaalchakra', { headers: { RSC: '1' } });
+    expect(res.headers()['content-type']).toContain('text/x-component');
+    const body = await res.body();
+    expect(body.toString('utf8')).not.toContain('kc-mark');
+    expect(body.length).toBeLessThan(64 * 1024);
+  });
 });
 
 test.describe('Kaalchakra', () => {
