@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { expectUrl } from './url';
 
 async function noSeriousA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
@@ -58,7 +59,7 @@ test.describe('search', () => {
     await expect(status(page)).toContainText('records indexed');
     await page.getByLabel('Search entities, articles and sources').fill('Rigveda');
     await expect(status(page)).toHaveText(/results? for “Rigveda”/);
-    await expect(page).toHaveURL(/\/search\?q=Rigveda$/);
+    await expectUrl(page, /\/search\?q=Rigveda$/);
     await expect(results(page).first()).toBeVisible();
   });
 
@@ -67,7 +68,7 @@ test.describe('search', () => {
     const box = page.getByRole('search', { name: 'Site' }).getByRole('searchbox');
     await box.fill('Chola');
     await box.press('Enter');
-    await expect(page).toHaveURL(/\/search\?q=Chola$/);
+    await expectUrl(page, /\/search\?q=Chola$/);
     await expect(status(page)).toHaveText(/results? for “Chola”/);
   });
 
@@ -78,7 +79,7 @@ test.describe('search', () => {
 
     await openFilters(page);
     await page.getByRole('group', { name: 'Kind' }).getByLabel(/^Articles/).check();
-    await expect(page).toHaveURL(/kind=article/);
+    await expectUrl(page, /kind=article/);
     await expect(status(page)).toHaveText(/results? for “ashoka” with 1 filter\./);
     const articles = Number((await status(page).textContent())!.match(/^(\d+)/)![1]);
     expect(articles).toBeGreaterThan(0);
@@ -89,12 +90,12 @@ test.describe('search', () => {
     await expect(page.getByRole('group', { name: 'Kind' }).getByLabel(/^People/)).toBeVisible();
 
     await page.getByRole('group', { name: 'Article category' }).getByLabel(/^History/).check();
-    await expect(page).toHaveURL(/kind=article&category=history/);
+    await expectUrl(page, /kind=article&category=history/);
     await expect(status(page)).toHaveText(/with 2 filters\./);
     for (const href of await results(page).locator('a[data-result]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) expect(href).toMatch(/^\/history\//);
 
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(page).toHaveURL(/\/search\?q=ashoka$/);
+    await expectUrl(page, /\/search\?q=ashoka$/);
     await expect(status(page)).toHaveText(`${all} results for “ashoka”.`);
   });
 
@@ -142,7 +143,7 @@ test.describe('search', () => {
     await page.keyboard.press('ArrowDown');
     const href = await links.nth(0).getAttribute('href');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expectUrl(page, new RegExp(`${href}$`));
   });
 
   test('the reading-level audience labels are not indexed, so "ages" never matches them', async ({ page }) => {
@@ -317,7 +318,7 @@ test.describe('references', () => {
     const cite = page.locator('sup.cite a').first();
     const citeId = await cite.getAttribute('id');
     await cite.click();
-    await expect(page).toHaveURL(/#ref-\d+$/);
+    await expectUrl(page, /#ref-\d+$/);
     await expect(page.locator(`.references a.references__back[href="#${citeId}"]`)).toHaveCount(1);
 
     // Fragment targets land below the sticky header, not under it.
@@ -354,7 +355,7 @@ test.describe('references', () => {
     await page.goto('/history/maurya-empire');
     const title = await page.locator('h1').textContent();
     await page.locator('.references a.source-record').first().click();
-    await expect(page).toHaveURL(/\/sources\/[a-z0-9-]+$/);
+    await expectUrl(page, /\/sources\/[a-z0-9-]+$/);
     await expect(page.getByRole('heading', { name: 'Cited in the archive' })).toBeVisible();
     await expect(page.locator('.cited-by__summary')).toHaveText(/^Cited by \d+ articles?, \d+ archive records?,? (and )?\d+ corrections?(,? (and )?\d+ learning-path quiz(zes)?)?(,? (and )?\d+ debates?)?\.$/);
     await expect(page.locator('.cited-by').getByRole('link', { name: title!, exact: true })).toHaveAttribute('href', '/history/maurya-empire');
@@ -381,11 +382,11 @@ test.describe('references', () => {
     await page.goto('/corrections');
     const record = page.locator('.correction a.source-record').first();
     await record.click();
-    await expect(page).toHaveURL(/\/sources\//);
+    await expectUrl(page, /\/sources\//);
     const link = page.locator('.cited-by a[href^="/corrections#correction-"]').first();
     const href = await link.getAttribute('href');
     await link.click();
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expectUrl(page, new RegExp(`${href}$`));
     await expect(page.locator(href!.replace('/corrections', ''))).toBeVisible();
   });
 

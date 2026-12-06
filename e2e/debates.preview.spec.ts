@@ -6,6 +6,7 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { expectUrl } from './url';
 
 const DRAFT = '/debates/e2e-unpublished-fixture';
 const PUBLISHED = '/debates/date-of-the-buddha';
@@ -86,7 +87,7 @@ test('related entity pages link the draft in the preview build, marked as a draf
   await expect(page.locator(`a[href="${DRAFT}"]`)).toContainText('unpublished draft');
   await expect(page.locator(`a[href="${PUBLISHED}"]`)).not.toContainText('unpublished draft');
   await page.locator(`a[href="${DRAFT}"]`).click();
-  await expect(page).toHaveURL(DRAFT, { timeout: 30_000 });
+  await expectUrl(page, DRAFT, { timeout: 30_000 });
 });
 
 test('a source cited by the draft never lists it, even in the preview build', async ({ page }) => {

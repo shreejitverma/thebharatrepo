@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
+import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
 const ENTITY = '/archive/artifact/ashoka-major-rock-edict-xiii';
@@ -70,7 +71,7 @@ async function listCount(page: Page): Promise<number> {
 
 /** The address bar follows the state after a short debounce. */
 async function settledUrl(page: Page, pattern: RegExp): Promise<URL> {
-  await expect(page).toHaveURL(pattern);
+  await expectUrl(page, pattern);
   return new URL(page.url());
 }
 
@@ -214,7 +215,7 @@ test.describe('content pages', () => {
     await page.goto('/');
     await page.getByRole('searchbox', { name: 'Search the archive' }).fill('Ashoka');
     await page.getByRole('searchbox', { name: 'Search the archive' }).press('Enter');
-    await expect(page).toHaveURL(/\/search\?q=Ashoka/);
+    await expectUrl(page, /\/search\?q=Ashoka/);
     await expect(page.locator('.search-result').first()).toBeVisible();
   });
 });
@@ -226,17 +227,17 @@ test.describe('navigation', () => {
     const nav = page.getByRole('navigation', { name: 'Main' });
 
     await nav.getByRole('link', { name: 'Kaalchakra' }).click();
-    await expect(page).toHaveURL(/\/kaalchakra$/);
+    await expectUrl(page, /\/kaalchakra$/);
     await expect(page.locator('h1')).toHaveText('The wheel of time');
     await expect(page.locator('.kc-toolbar:not(.kc-skeleton)')).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Kaalchakra' })).toHaveAttribute('aria-current', 'page');
 
     await nav.getByRole('link', { name: 'Archive' }).click();
-    await expect(page).toHaveURL(/\/archive$/);
+    await expectUrl(page, /\/archive$/);
     await expect(nav.getByRole('link', { name: 'Archive' })).toHaveAttribute('aria-current', 'page');
 
     await nav.getByRole('link', { name: 'History' }).click();
-    await expect(page).toHaveURL(/\/history$/);
+    await expectUrl(page, /\/history$/);
     const article = page.locator('a.card').first();
     const title = (await article.locator('h2, h3').first().textContent())!.trim();
     await article.click();
@@ -245,9 +246,9 @@ test.describe('navigation', () => {
     await expect(nav.getByRole('link', { name: 'History' })).toHaveAttribute('aria-current', 'page');
 
     await page.goBack();
-    await expect(page).toHaveURL(/\/history$/);
+    await expectUrl(page, /\/history$/);
     await page.getByRole('link', { name: 'The Bharat Repo, home' }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await expectUrl(page, /\/$/);
     expect(errors).toEqual([]);
   });
 
@@ -276,9 +277,7 @@ test.describe('navigation', () => {
       ['Corrections log', '/corrections'],
     ] as const) {
       await footer.getByRole('link', { name }).click();
-      // Poll the URL: a failed toHaveURL retry snapshots the accessibility tree of the page being left, and the
-      // bibliography lists every source, so the snapshot blocks the navigation being waited for.
-      await expect.poll(() => page.url()).toMatch(new RegExp(`${path}$`));
+      await expectUrl(page, new RegExp(`${path}$`));
       await expect(page.locator('h1')).toBeVisible();
     }
   });
@@ -289,7 +288,7 @@ test.describe('navigation', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#main$/);
+    await expectUrl(page, /#main$/);
   });
 
   test('an entity page opens the Kaalchakra focused on it', async ({ page }) => {
@@ -307,9 +306,7 @@ test.describe('navigation', () => {
     await page.locator('.kc-list button').first().click();
     const name = (await page.locator('.kc-panel h2').textContent())!.trim();
     await page.locator('.kc-panel .btn--primary').click();
-    // Poll the URL instead of toHaveURL: each failed toHaveURL retry snapshots the whole page's accessibility tree,
-    // which on the full List view blocks the very navigation being waited for (see e2e/wheel-motion.spec.ts).
-    await expect.poll(() => page.url()).toMatch(/\/archive\//);
+    await expectUrl(page, /\/archive\//);
     await expect(page.locator('h1')).toHaveText(name);
   });
 });
@@ -401,7 +398,7 @@ test.describe('Kaalchakra', () => {
     await mark.click({ force: true });
     const heading = page.locator('.kc-panel h2');
     await expect(heading).not.toHaveText('One wheel, two lenses');
-    await expect(page).toHaveURL(/[?&]id=/);
+    await expectUrl(page, /[?&]id=/);
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible();
   });
 
@@ -482,7 +479,7 @@ test.describe('Kaalchakra', () => {
     await openKaalchakra(page, '?view=list');
     await showFilters(page);
     await page.getByLabel('Filter entries').fill('zzzzqqqq');
-    await expect(page.getByText('0 entries match these filters.')).toBeVisible();
+    await page.getByText('0 entries match these filters.').waitFor();
   });
 
   test('kind filters narrow every view and are reflected in the URL', async ({ page }) => {
@@ -544,7 +541,7 @@ test.describe('Kaalchakra', () => {
       await page.getByRole('button', { name: 'Zoom out' }).click();
       await expect(range).toHaveText(whole);
       // The whole axis is the default, so it leaves the URL.
-      await expect(page).not.toHaveURL(/win=/);
+      await expectUrl(page, /win=/, { isNot: true });
     });
 
     test('the keyboard zooms and pans the river', async ({ page }) => {
@@ -568,7 +565,7 @@ test.describe('Kaalchakra', () => {
       await expect(page.locator('.kc-river')).toBeVisible();
       await expect(viewButton(page, 'River')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.kc-river-controls span')).toContainText('BCE');
-      await expect(page).toHaveURL(/view=river/);
+      await expectUrl(page, /view=river/);
     });
   });
 
@@ -579,13 +576,13 @@ test.describe('Kaalchakra', () => {
 
       await lensButton(page, 'Tradition').click();
       await expect(lensButton(page, 'Tradition')).toHaveAttribute('aria-pressed', 'true');
-      await expect(page).toHaveURL(/lens=tradition/);
+      await expectUrl(page, /lens=tradition/);
       await expect.poll(() => listCount(page)).toBeLessThan(all);
       const trad = await listCount(page);
       expect(trad).toBeGreaterThan(0);
 
       await lensButton(page, 'Scholarship').click();
-      await expect(page).toHaveURL(/lens=scholarship/);
+      await expectUrl(page, /lens=scholarship/);
       await expect.poll(() => listCount(page)).toBeLessThan(all);
       const schol = await listCount(page);
       expect(schol).toBeGreaterThan(trad);
@@ -594,7 +591,7 @@ test.describe('Kaalchakra', () => {
 
       await lensButton(page, 'Both lenses').click();
       await expect.poll(() => listCount(page)).toBe(all);
-      await expect(page).not.toHaveURL(/lens=/);
+      await expectUrl(page, /lens=/, { isNot: true });
     });
 
     test('the selected record shows only the datings of the current lens', async ({ page }) => {
@@ -653,7 +650,7 @@ test.describe('Kaalchakra', () => {
       const href = await firstEntityHref(page);
       const [, , type, slug] = href.split('/');
       await openKaalchakra(page, `?view=list&id=${type}.${slug}`);
-      await expect(page.locator('.kc-list')).toBeVisible();
+      await page.locator('.kc-list').waitFor();
       await expect(page.locator('.kc-list button[aria-current="true"]')).toHaveCount(1);
       await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', href);
     });
@@ -661,13 +658,12 @@ test.describe('Kaalchakra', () => {
     test('Back and Forward restore earlier states', async ({ page }) => {
       await openKaalchakra(page, '?view=list&lens=tradition');
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
-      // Poll the URL, as when leaving the full List view for an entity page (see "a record in the Kaalchakra links to its entity page").
-      await expect.poll(() => page.url()).toMatch(/\/archive$/);
+      await expectUrl(page, /\/archive$/);
       await page.goBack();
-      await expect(page.locator('.kc-list')).toBeVisible();
+      await page.locator('.kc-list').waitFor();
       await expect(lensButton(page, 'Tradition')).toHaveAttribute('aria-pressed', 'true');
       await page.goForward();
-      await expect.poll(() => page.url()).toMatch(/\/archive$/);
+      await expectUrl(page, /\/archive$/);
     });
 
     test('malformed parameters fall back to the defaults without errors', async ({ page }) => {
@@ -696,7 +692,7 @@ test.describe('Kaalchakra', () => {
       await openKaalchakra(page, '?view=list');
       const total = Number((await page.locator('.kc-intro').textContent())!.match(/^(\d+) entries/)![1]);
       const list = page.locator('.kc-canvas > .kc-list');
-      await expect(list).toBeVisible();
+      await list.waitFor();
       const first = await list.boundingBox();
       await listComplete(page);
       await expect(list.locator('li')).toHaveCount(total);
@@ -733,7 +729,7 @@ test.describe('Kaalchakra', () => {
 
       test('the list is the default view, and links say so', async ({ page }) => {
         await openKaalchakra(page);
-        await expect(page.locator('.kc-list')).toBeVisible();
+        await page.locator('.kc-list').waitFor();
         await expect(viewButton(page, 'List')).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('.kc-canvas .kc-wheel')).toHaveCount(0);
         // A shared link must open the list for everyone, not only for readers who prefer reduced motion.
@@ -811,7 +807,7 @@ test.describe('merged entities keep their old URLs', () => {
     expect(res.status()).toBe(308);
     expect(new URL(res.headers()['location'], 'http://x').pathname).toBe(NEW);
     await page.goto(OLD);
-    await expect(page).toHaveURL(NEW);
+    await expectUrl(page, NEW);
     await expect(page.locator('h1')).toHaveText('Ghaggar-Hakra Palaeochannel and the Sarasvati Identification');
   });
 
@@ -824,7 +820,7 @@ test.describe('merged entities keep their old URLs', () => {
     await page.goto('/kaalchakra?view=list&id=event.dholavira-unesco-inscription');
     await expect(page.locator('.kc-list button[aria-current="true"]')).toHaveCount(1);
     await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', '/archive/site/dholavira');
-    await expect(page).toHaveURL(/[?&]id=site\.dholavira(&|$)/);
+    await expectUrl(page, /[?&]id=site\.dholavira(&|$)/);
   });
 });
 
@@ -838,7 +834,7 @@ test.describe('renamed sources keep their old URLs', () => {
       expect(res.status()).toBe(308);
       expect(new URL(res.headers()['location'], 'http://x').pathname).toBe(now);
       await page.goto(old);
-      await expect(page).toHaveURL(now);
+      await expectUrl(page, now);
       await expect(page.locator('h1')).toHaveText(title);
     });
   }

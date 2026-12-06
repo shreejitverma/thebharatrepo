@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { expectUrl } from './url';
 
 const PATH = '/learn/how-we-date-ashoka';
 const BUDDHA = '/archive/person/gautama-buddha';
@@ -64,7 +65,7 @@ test.describe('reading level switcher', () => {
     await expect(group.getByRole('button', { name: 'Teen' })).toHaveAttribute('aria-pressed', 'true');
     await expect(lede.locator('[data-rl="teen"]')).toBeVisible();
     await expect(lede.locator('[data-rl="adult"]')).toBeHidden();
-    await expect(page).toHaveURL(/[?&]level=teen/);
+    await expectUrl(page, /[?&]level=teen/);
 
     // Stored per viewer: a fresh visit without the parameter keeps the choice.
     await page.goto('/archive/person/ashoka');
@@ -82,7 +83,7 @@ test.describe('reading level switcher', () => {
 
     await page.getByRole('group', { name: 'Reading level' }).getByRole('button', { name: 'Full' }).click();
     await expect(page.locator('.entity-lede [data-rl="adult"]')).toBeVisible();
-    await expect(page).not.toHaveURL(/level=/);
+    await expectUrl(page, /level=/, { isNot: true });
     await noSeriousA11yViolations(page);
     expect(errors).toEqual([]);
   });
@@ -108,7 +109,7 @@ test.describe('learning path', () => {
     await page.goto('/learn');
     await expect(page.locator('h1')).toHaveText('Learning paths');
     await page.locator(`a.card[href="${PATH}"]`).click();
-    await expect(page).toHaveURL(PATH);
+    await expectUrl(page, PATH);
     await expect(page.locator('h1')).toHaveText('How do we know when Ashoka lived?');
   });
 

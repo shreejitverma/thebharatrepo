@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { expectUrl } from './url';
 
 const FIXTURE_ID = 'debate.e2e-unpublished-fixture';
 const FIXTURE = '/debates/e2e-unpublished-fixture';
@@ -141,7 +142,7 @@ test.describe('search finds published debates', () => {
     const toggle = page.locator('.search-filters-toggle');
     if (await toggle.isVisible()) await toggle.click();
     await page.getByRole('group', { name: 'Kind' }).getByLabel(/^Debates/).check();
-    await expect(page).toHaveURL(/kind=debate/);
+    await expectUrl(page, /kind=debate/);
     await expect(status(page)).toHaveText(/results? for “date” with 1 filter\./);
     const hrefs = await results(page).evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThan(1);
