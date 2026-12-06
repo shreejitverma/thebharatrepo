@@ -66,3 +66,14 @@ test('map, keyboard focus on a marker', async ({ page, isMobile }) => {
   await expect(page.locator('.kc-map-svg .kc-mark:focus-visible')).toHaveCount(1);
   await expect(page.locator('.kc-map-frame')).toHaveScreenshot('map-focus.png', SNAPSHOT);
 });
+
+test('map, keyboard focus on a cluster', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'keyboard focus is a desktop concern');
+  await openMap(page, '', 47);
+  // Arrives by Tab, so the ring is drawn as for a reader tabbing through the map.
+  await page.locator('.kc-map-svg .kc-map-cluster').first().focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.kc-map-svg .kc-map-cluster:focus-visible')).toHaveCount(1);
+  await expect(page.locator('.kc-map-frame')).toHaveScreenshot('map-cluster-focus.png', SNAPSHOT);
+});
