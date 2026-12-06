@@ -46,10 +46,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, t } = await metadataI18n(params);
   const s = find(locale, slug);
   if (!s) return {};
-  // The full sentence when it fits; else the short one, with the citation cut rather than the words in the page's language.
+  // The full sentence when it fits; else the short one with the whole citation, when that reaches 120 characters; else the
+  // full sentence with the citation cut. Either way the words in the page's language are kept whole.
   const citation = formatSource(s);
+  const [min, max] = DESCRIPTION_RANGE;
   const full = templateDescription(t.sources.record.description, 'citation', citation, Infinity);
-  const description = length(full) <= DESCRIPTION_RANGE[1] ? full : templateDescription(t.sources.record.descriptionShort, 'citation', citation);
+  const short = templateDescription(t.sources.record.descriptionShort, 'citation', citation);
+  const description = length(full) <= max ? full : length(short) >= min ? short : templateDescription(t.sources.record.description, 'citation', citation);
   const alt = alternates(locale, sourceHref(s.id));
   // Works share titles with records and with each other (two books called "Vinaya Texts"); the kind of work and its
   // year tell them apart, in the page's language, so the English and Hindi pages do not repeat one title either.
