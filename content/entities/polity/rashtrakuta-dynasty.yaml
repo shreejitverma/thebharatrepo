@@ -19,6 +19,29 @@ summaries:
     learning as well as monumental art.
 region: Deccan, Maharashtra and Karnataka
 location: { name: Manyakheta (Malkhed), lat: 17.19, lon: 77.16 }
+extents:
+  - label: Areas held at some time, with feudatories
+    from: "753 CE"
+    to: "975 CE"
+    polygon:
+      [
+      [71.29, 24.76], [72.04, 24.63], [72.72, 24.25], [73.19, 23.85], [73.56, 23.68], [73.93, 23.73],
+      [74.38, 23.54], [74.51, 23.07], [74.71, 22.66], [75.15, 22.47], [76.54, 22.69], [77.26, 22.93],
+      [78.08, 22.53], [79.36, 22.43], [79.9, 22.2], [80.15, 21.46], [79.9, 20.25], [80.02, 18.56],
+      [80.65, 17.35], [80.52, 16.86], [79.88, 16.62], [79.24, 16.5], [78.72, 16.14], [78.6, 15.65],
+      [78.72, 14.94], [79.03, 14.33], [79.46, 13.85], [80.08, 13.73], [80.21, 13.36], [80.14, 12.76],
+      [79.61, 11.44], [79.54, 11.08], [79.17, 10.84], [78.67, 10.9], [78.18, 11.08], [77.81, 11.44],
+      [77.64, 11.85], [77.33, 12.15], [76.33, 11.91], [75.96, 12.13], [75.2, 12.3], [74.99, 12.5],
+      [74.6, 13.4], [74.55, 13.97], [73.8, 15.4], [72.87, 18.64], [72.83, 20.4], [72.65, 21.7],
+      [71.82, 21.76], [71.52, 22.05], [71.03, 22.88], [70.64, 23.25], [70.53, 23.71], [70.73, 24.2],
+      [71.15, 24.54],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate IV.1, map c, p. 31"
+    note: >-
+      Traced from the plate's "maximum extent of areas at some time under firm control of Rastrakutas (including feudatories)", c. 750-975. It is a cumulative maximum, not the frontier at any one moment; areas only tributary and the northern expeditions are left out, and frontiers are simplified.
 datings:
   - method: epigraphic
     range: { earliest: "753 CE", latest: "982 CE", precision: decade, circa: true }

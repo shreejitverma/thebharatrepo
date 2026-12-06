@@ -19,6 +19,25 @@ summaries:
     Dharmapala and Devapala funded monasteries and fought for control of north India, and Pala art
     influenced Buddhist art in Tibet, Nepal and Southeast Asia.
 region: Bengal and Bihar
+extents:
+  - label: Areas held at some time, with feudatories
+    from: "750 CE"
+    to: "975 CE"
+    polygon:
+      [
+      [83.54, 27.64], [84.29, 27.77], [84.88, 27.4], [88.03, 26.64], [88.8, 26.17], [90.14, 25.05],
+      [90.59, 24.54], [90.67, 24.06], [90.55, 23.79], [90.26, 23.58], [90.05, 23.19], [89.64, 22.99],
+      [88.56, 22.63], [88.26, 22.42], [87.75, 21.77], [87.26, 21.6], [86.96, 21.35], [86.75, 20.69],
+      [86.55, 20.47], [86.06, 20.13], [85.58, 19.96], [84.74, 20.52], [83.51, 21.16], [83.85, 21.6],
+      [83.82, 21.95], [84.02, 22.48], [84.72, 23.71], [84.05, 23.99], [83.95, 24.52], [84.01, 25.23],
+      [83.54, 27.2],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate IV.1, map c, p. 31"
+    note: >-
+      Traced from the plate's "maximum extent of areas at some time under Pala rule (including feudatories)", c. 750-975. It is a cumulative maximum, not the frontier at any one moment; the wider area of nominal Pala suzerainty claimed about 790-800 is left out, and frontiers are simplified.
 datings:
   - method: epigraphic
     range: { earliest: "750 CE", latest: "1170 CE", precision: decade, circa: true }

@@ -14,6 +14,29 @@ summaries:
     Ruling from Paithan and Amaravati, the Satavahanas bridged northern and southern India, fought the Western Kshatrapas for control of western ports, and pioneered royal tax-exempt land grants to Buddhist and Brahmanical institutions.
 region: Deccan plateau (Maharashtra, Telangana, Andhra Pradesh and parts of Madhya Pradesh and Karnataka)
 location: { name: "Paithan (ancient Pratishthana)", lat: 19.476, lon: 75.386 }
+extents:
+  - label: Areas held at some time
+    from: "1 CE"
+    to: "225 CE"
+    polygon:
+      [
+      [76.64, 25.95], [75.86, 26.47], [75.1, 26.56], [73.58, 26.06], [72.07, 25.76], [71.62, 25.42],
+      [71.1, 24.14], [71.04, 23.81], [71.53, 23.29], [71.17, 22.95], [70.51, 22.73], [70.15, 22.45],
+      [68.99, 22.2], [69.32, 21.75], [70.49, 20.87], [71.22, 20.81], [71.94, 21.13], [72.37, 21.53],
+      [72.32, 22.39], [72.68, 22.47], [72.94, 21.81], [72.87, 20.09], [72.91, 19.1], [73.53, 16],
+      [73.75, 15.44], [74.18, 14.76], [74.7, 14.2], [75.63, 13.63], [76.74, 13.17], [77.94, 12.78],
+      [79.82, 11.82], [80.34, 12.57], [80.36, 13.24], [80.17, 13.68], [80.04, 14.21], [80.22, 15.47],
+      [80.54, 15.75], [80.98, 16.32], [82.23, 16.78], [82.45, 17.06], [82.89, 17.34], [84.37, 18.65],
+      [84.11, 18.72], [83.57, 18.39], [82.59, 17.59], [82.15, 17.32], [81.74, 17.46], [81.34, 17.96],
+      [81.04, 18.54], [80.95, 19.32], [81.08, 20.1], [81.1, 20.68], [80.15, 22.72], [79.18, 23.6],
+      [78.73, 24.19], [78.4, 24.87], [78.07, 25.37], [77.62, 25.85], [77.27, 26.09],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate III.C.2, map b, p. 21"
+    note: >-
+      Traced from the plate's "probable maximum limit of areas at some time under Satavahana rule", c. 1-300 CE. It is a cumulative maximum, including Saurashtra and Malwa contested with the Western Satraps, not the frontier at any one moment; frontiers are simplified.
 datings:
   - method: epigraphic
     range: { earliest: "100 BCE", latest: 225, precision: decade, circa: true }

@@ -23,6 +23,29 @@ location:
   name: Hampi (Vijayanagara, principal imperial capital)
   lat: 15.34
   lon: 76.46
+extents:
+  - label: Under the Tuluva kings
+    from: "1509 CE"
+    to: "1565 CE"
+    polygon:
+      [
+      [74.16, 15.38], [74.26, 16.47], [74.58, 16.57], [75.04, 16.5], [75.51, 16.3], [75.96, 16.21],
+      [77.61, 16.53], [78.49, 16.83], [79.11, 16.77], [79.58, 16.55], [80.03, 16.6], [80.48, 16.48],
+      [81.04, 16.13], [80.35, 15.7], [80.19, 15.5], [80.07, 15], [80.17, 14.5], [80.17, 14],
+      [80.3, 13.5], [80.28, 13], [80.16, 12.5], [79.86, 12], [79.77, 11.5], [79.85, 11],
+      [79.85, 10.3], [79.22, 10.14], [79.02, 9.63], [78.58, 9.38], [78.32, 9.12], [78.06, 8.54],
+      [77.75, 8.41], [77.43, 8.44], [77.12, 8.58], [76.62, 9.14], [76.51, 9.52], [76.56, 9.83],
+      [76.82, 9.97], [77.32, 10.05], [77.69, 10.19], [77.76, 10.5], [77.56, 10.69], [77.12, 10.8],
+      [76.93, 11.11], [76.93, 11.5], [76.72, 11.75], [76.27, 11.99], [75.94, 12.3], [75.62, 12.47],
+      [74.99, 12.5], [74.6, 13.4], [74.52, 14],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate V.4, map e, p. 40"
+      - src.stein-1989-vijayanagara
+    note: >-
+      Traced from the plate's "maximum extent of area at some time within Vijayanagara domain during Tuluva and Aravidu dynasties", which was widest under Krishnadevaraya. The Kerala coast and Sri Lanka, which the plate shows only as tributary, and Portuguese Goa are left out; frontiers are simplified.
 datings:
   - method: scholarly-consensus
     range:

@@ -13,6 +13,61 @@ summaries:
     but its borders and strength changed over time.
   teen: Mughal rule began under Babur and expanded under later emperors. Regional
     powers and changing imperial authority shaped its long history.
+extents:
+  - label: Under Akbar, c. 1605
+    from: "1595 CE"
+    to: "1605 CE"
+    polygon:
+      [
+      [65.48, 25.21], [66.18, 27.06], [66.05, 28.6], [64.91, 29.75], [64.3, 30.11], [62.61, 30.21],
+      [62.76, 30.54], [63.43, 30.67], [63.85, 31.11], [63.94, 32.56], [64.48, 32.91], [66.2, 33.34],
+      [67.07, 34.09], [67.37, 34.72], [67.93, 35.05], [69.67, 35.46], [70.26, 34.73], [72.72, 34.04],
+      [73.39, 34.69], [74.08, 35], [75.15, 34.94], [75.87, 34.6], [76.14, 33.82], [76.05, 33.03],
+      [77.05, 30.57], [77.63, 29.97], [82.85, 27.71], [86.68, 26.74], [87.27, 26.03], [88, 25.93],
+      [89.32, 25.38], [91.9, 25.03], [92.08, 24.68], [90.76, 23.73], [90.58, 22.98], [89.8, 21.9],
+      [87.5, 21.6], [87, 21.3], [86.67, 20.27], [85.5, 19.65], [85.43, 20.52], [86.11, 21.39],
+      [86.56, 21.53], [86.85, 21.85], [86.39, 23.06], [86.57, 24.56], [86.24, 24.72], [84.1, 24.55],
+      [83.67, 24.66], [83.35, 25.06], [82.01, 24.88], [80.16, 24.95], [79.54, 25.22], [78.62, 25.12],
+      [78.05, 24.79], [78.41, 23.65], [78.2, 21.99], [78.88, 20.34], [79.15, 19.14], [79.04, 18.67],
+      [78.65, 18.48], [76.29, 19.03], [75.6, 20.12], [74.7, 20.83], [73.61, 20.95], [72.73, 20.13],
+      [72.6, 22.3], [72.15, 21.77], [72.1, 21.2], [70.98, 20.72], [70.37, 20.91], [68.97, 22.24],
+      [69.08, 22.47], [70.05, 22.55], [70.8, 24.2], [69.5, 24.4], [68.6, 24.2], [68.2, 23.8],
+      [67.6, 23.85], [66.65, 25.4],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate VI.A.2, map a, p. 45"
+      - src.richards-1993-mughal-empire
+    note: >-
+      Traced from the plate's "limit of area integrated within the Empire" in 1605, including Qandahar and Kashmir. Areas only partially integrated (Gondwana, Jharkhand, Garhwal, Kumaon, Koch) are left out; unsubdued Mewar lies inside the outline because a single ring cannot show it as a hole. Frontiers are simplified.
+  - label: Under Aurangzeb, c. 1707
+    from: "1690 CE"
+    to: "1707 CE"
+    polygon:
+      [
+      [66.92, 25.45], [67.19, 25.95], [67.09, 27.63], [68.41, 28.94], [69.89, 29.39], [70.48, 29.94],
+      [70.8, 32.06], [70.06, 33.32], [68.75, 33.07], [67.97, 32.06], [67.66, 32.22], [67.26, 34.53],
+      [69.49, 34.97], [69.91, 34.78], [71.43, 35.17], [72.98, 34.41], [73.79, 35.05], [74.61, 35.16],
+      [75.42, 36.06], [78.12, 34.44], [79.04, 33.11], [78.11, 32.82], [77.94, 30.66], [79.49, 30.27],
+      [79.96, 29.25], [82.55, 27.67], [85.91, 27.05], [92.83, 27.2], [92.81, 26.85], [90.47, 26.16],
+      [90.14, 25.63], [91.96, 25.24], [91.66, 23.6], [92.25, 21.9], [92.17, 21], [91.5, 22.7],
+      [90.6, 22.6], [89.8, 21.9], [87, 21.3], [86.67, 20.27], [85.5, 19.65], [85.63, 20.96],
+      [86.54, 21.9], [86.71, 22.74], [86.16, 24.97], [84.96, 25.28], [78.44, 25.48], [78.14, 24.92],
+      [79.06, 23.41], [78.03, 22.44], [77.89, 21.74], [78.86, 19.48], [79.77, 19.27], [81.39, 17.75],
+      [84.35, 20.23], [84.8, 19.95], [83.3, 17.69], [82.25, 16.95], [82.3, 16.6], [80.19, 15.5],
+      [80.16, 12.5], [79.54, 10.96], [79.11, 10.74], [78.86, 11.73], [78.41, 11.95], [77.7, 13.16],
+      [76.68, 13.48], [75.4, 14.76], [74.37, 14.24], [72.87, 18.64], [72.6, 22.3], [72.1, 21.2],
+      [70.98, 20.72], [70.37, 20.91], [68.97, 22.24], [70.05, 22.55], [70.8, 24.2], [69.5, 24.4],
+      [68.2, 23.8], [67.6, 23.85],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate VI.A.3, map c, p. 46"
+      - src.richards-1993-mughal-empire
+    note: >-
+      Traced from the plate's 1605 integrated limit, its limit of areas added since 1605 (the Deccan sultanates, Karnatak, Chittagong and Ladakh), and its limit of the Empire in 1707 where different (Qandahar and the Pathan hills lost). Areas of Maratha and tribal revolt and the tributary Gond states are left out; to keep those states outside a single outline, the Ganjam coast between Orissa and the former Golkonda lands is also left out. The plate is a small inset, so frontiers are approximate to about half a degree.
 datings:
   - method: scholarly-consensus
     range:
