@@ -1,0 +1,43 @@
+id: "event.chandragupta-seleucus-treaty"
+type: "event"
+kind: "event"
+names:
+  en: "Chandragupta and Seleucus conclude a settlement"
+summary: >-
+  Chandragupta Maurya and Seleucus I reached an agreement after Seleucus campaigned east of his Iranian
+  territories. Classical authors link the settlement to the transfer of war elephants, while the exact
+  territorial terms remain uncertain.
+summaries:
+  kids: >-
+    Two rulers, Chandragupta and Seleucus, reached an agreement after a dispute. Ancient writers say
+    Seleucus received hundreds of war elephants.
+  teen: >-
+    Greek and Roman authors preserve pieces of the settlement between Chandragupta and Seleucus. Later
+    diplomatic contact is associated with Megasthenes, whose account discusses Indian philosophers and
+    ascetics.
+region: "Northwestern subcontinent and the Hindu Kush frontier"
+datings:
+  - method: "foreign-synchronism"
+    range: { earliest: "305 BCE", latest: "303 BCE", precision: "year", circa: true }
+    grade: "B"
+    label: "Seleucid eastern campaign and settlement"
+    sources: ["src.singh-2008-ancient-early-medieval-india", "src.thapar-2012-asoka-decline-mauryas"]
+    note: >-
+      The agreement follows Seleucus's eastern campaign and predates the Battle of Ipsus in 301 BCE.
+claims:
+  - text: >-
+      Classical accounts report that Seleucus received 500 elephants, while the extent and terms of any
+      territorial transfer remain debated.
+    grade: "B"
+    sources: ["src.singh-2008-ancient-early-medieval-india", "src.thapar-2012-asoka-decline-mauryas"]
+  - text: >-
+      Megasthenes visited Chandragupta's court, and fragments of his Indica include descriptions of Indian
+      religious specialists.
+    grade: "B"
+    sources: ["src.singh-2008-ancient-early-medieval-india"]
+relations:
+  - { kind: "related-to", target: "person.chandragupta-maurya" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+  - { kind: "related-to", target: "text.megasthenes-indica" }
+tags: ["maurya", "seleucids", "diplomacy"]
+review: { status: "draft", author: "codex-gpt-6" }

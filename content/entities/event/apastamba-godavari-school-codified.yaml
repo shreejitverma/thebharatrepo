@@ -1,0 +1,46 @@
+id: event.apastamba-godavari-school-codified
+type: event
+kind: dharma
+names:
+  en: "Apastamba teachers compile a southern Kalpa corpus"
+  iast: "Āpastamba-kalpa"
+  native: "आपस्तम्ब-कल्प"
+summary: "Teachers of the Apastamba branch of the Taittiriya Black Yajurveda compiled a unified thirty-book Kalpasutra covering solemn sacrifice, domestic rites, dharma, and altar geometry. Its date and whether the school originated in the Andhra-Godavari region or moved south from northern India remain debated."
+summaries:
+  kids: "Teachers of the Apastamba school compiled a complete set of rule books for public sacrifices, home ceremonies, law, and altar geometry. Their tradition became deeply rooted in southern India."
+  teen: "Apastamba's thirty-prashna Kalpasutra joins Shrauta, Grihya, Dharma, and Shulba manuals in one Taittiriya corpus. Georg Buhler and Michael Witzel link the school's stronghold to the Andhra-Deccan region, while Patrick Olivelle places the Dharmasutra in the third to second centuries BCE."
+region: "Deccan and Andhra-Godavari zone (peninsular Taittiriya transmission)"
+datings:
+  - method: textual-internal
+    range: { earliest: "300 BCE", latest: "150 BCE", precision: century, circa: true }
+    grade: C
+    label: "Olivelle's revised chronology for the early Dharmasutras"
+    sources:
+      - src.olivelle-1999-dharmasutras
+    note: "Patrick Olivelle places the earliest surviving Dharmasutras, beginning with Apastamba, between the early third and mid-second centuries BCE on textual-internal grounds; the downward revision remains debated among specialists."
+  - method: textual-internal
+    range: { earliest: "500 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Older Indological chronology (Buhler and Kane)"
+    sources:
+      - src.kane-1930-history-of-dharmasastra-vol-1
+      - src.buhler-1879-sacred-laws-aryas-part-1
+    note: "Georg Buhler and P. V. Kane placed the Apastamba Kalpa corpus higher in the mid-first millennium BCE (roughly fifth to fourth centuries BCE) on linguistic and sutra-stylistic grounds."
+claims:
+  - text: "The Apastamba Kalpasutra of the Taittiriya Krishna Yajurveda integrates thirty prashnas spanning the Shrautasutra (1-24), Mantrapatha and Grihyasutra (25-27), Dharmasutra (28-29), and Shulbasutra (30)."
+    grade: A
+    sources:
+      - src.buhler-1879-sacred-laws-aryas-part-1
+      - src.olivelle-1999-dharmasutras
+      - src.gonda-1975-vedic-literature
+  - text: "Georg Buhler argued from regional customs for an Andhra origin between the Godavari and Krishna rivers, and Michael Witzel's Vedic school localization places Apastamba's later stronghold in peninsular India, though Olivelle notes possible northern roots prior to southward settlement."
+    grade: C
+    sources:
+      - src.buhler-1879-sacred-laws-aryas-part-1
+      - src.olivelle-1999-dharmasutras
+      - { id: src.pollet-1987-india-ancient-world, locator: "pp. 173-213" }
+relations:
+  - { kind: related-to, target: text.apastamba-shulbasutra, note: "The Sulbasutra is the mathematical manual of the same Kalpa school." }
+  - { kind: related-to, target: event.vedic-schools-diverge }
+tags: ["apastamba", "kalpa", "dharmasutra"]
+review: { status: draft, author: "grok-4.7" }

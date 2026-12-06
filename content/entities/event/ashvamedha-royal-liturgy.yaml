@@ -1,0 +1,38 @@
+id: event.ashvamedha-royal-liturgy
+type: event
+kind: dharma
+names:
+  en: "Yajurvedic schools codify the horse sacrifice"
+  iast: "Aśvamedha-kalpa"
+  native: "अश्वमेध-कल्प"
+summary: "Yajurvedic manuals set out the ashvamedha, a royal horse sacrifice in which a consecrated horse roams for a year before it is offered. The rite displays a king's claim over the land the horse crosses and binds that claim to priestly performance."
+summaries:
+  kids: "Vedic priests wrote careful rules for a king's horse sacrifice. A special horse was let loose for a year, guarded by soldiers, and then offered in a great ceremony."
+  teen: "The Shatapatha Brahmana and the Yajurveda give the ashvamedha its full order: consecration, a year of roaming, and a closing sacrifice. The liturgy turns a claim to territory into a public ritual."
+region: "Kuru-Panchala and the wider Vedic ritual network"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Yajurvedic codification of the horse sacrifice"
+    sources:
+      - src.eggeling-1900-satapatha-brahmana-part-5
+      - src.gonda-1980-vedic-ritual
+      - src.proferes-2007-vedic-ideals-sovereignty
+    note: "The full liturgical sequence spans the Black Yajurveda Samhitas and Taittiriya Brahmana through Book 13 of the Shatapatha Brahmana (c. 1000 to 600 BCE). Earlier Rigvedic hymns (1.162-163) praise royal horse offerings without setting out the year-long Yajurvedic procedure."
+claims:
+  - text: "Shatapatha Brahmana book 13 prescribes the ashvamedha in detail, including the horse's year abroad, the guardians, and the closing offerings."
+    grade: A
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "book 13" }
+  - text: "The rite enacts sovereignty: the horse's wanderings and the king's gifts display rule that priests authorise through sacrifice."
+    grade: B
+    sources:
+      - src.proferes-2007-vedic-ideals-sovereignty
+      - src.gonda-1980-vedic-ritual
+relations:
+  - { kind: related-to, target: text.yajurveda }
+  - { kind: related-to, target: tradition.shrauta-ritual }
+  - { kind: related-to, target: polity.kuru-kingdom }
+tags: ["ashvamedha", "sacrifice", "kingship"]
+review: { status: draft, author: "grok-4.7" }

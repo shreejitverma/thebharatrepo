@@ -1,0 +1,40 @@
+id: "event.pushyamitra-overthrows-brihadratha"
+type: "event"
+kind: "event"
+names:
+  en: "Pushyamitra overthrows Brihadratha"
+summary: >-
+  Ancient dynastic accounts say the commander Pushyamitra killed Brihadratha, the last Maurya ruler, and
+  took power. The transfer marks the beginning of the Shunga dynasty.
+summaries:
+  kids: >-
+    Ancient accounts say a commander named Pushyamitra took the throne from the last Maurya king and
+    started a new dynasty.
+  teen: >-
+    A later court account ascribes Brihadratha's death to a military review. Historians place the
+    Maurya-Shunga transition in the early second century BCE using reconstructed dynastic chronology.
+region: "Northern India"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "190 BCE", latest: "180 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reconstructed Maurya-Shunga transition"
+    sources: ["src.pargiter-1913-dynasties-kali-age", "src.singh-2008-ancient-early-medieval-india", "src.thapar-2012-asoka-decline-mauryas"]
+    note: >-
+      Puranic dynastic sequence and estimates for the end of Maurya rule place the change of dynasty around
+      185 BCE.
+claims:
+  - text: >-
+      Puranic dynastic lists name Pushyamitra after Brihadratha and identify him as a military commander.
+    grade: "C"
+    sources: ["src.pargiter-1913-dynasties-kali-age"]
+  - text: >-
+      Bana's later Harshacharita places the killing during a review of the troops.
+    grade: "C"
+    sources: ["src.cowell-1897-harsa-carita"]
+relations:
+  - { kind: "related-to", target: "person.pushyamitra-shunga" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+  - { kind: "related-to", target: "polity.shunga-dynasty" }
+tags: ["maurya", "shunga", "accession"]
+review: { status: "draft", author: "codex-gpt-6" }

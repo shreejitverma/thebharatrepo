@@ -1,0 +1,47 @@
+id: "event.mat-kushana-devakula-established"
+type: "event"
+kind: "dharma"
+names:
+  en: "A Kushana official establishes the Mat devakula"
+summary: >-
+  A statue inscription records a Kushana official establishing a devakula, or deity-house, at Mat near
+  Mathura. Royal portraits recovered there make it possible to study dynastic representation, while the
+  specific practices of the sanctuary remain uncertain.
+summaries:
+  kids: >-
+    An old inscription tells of a sanctuary at Mat. Statues of Kushana rulers found there help show what
+    the place was used to display.
+  teen: >-
+    The Mat pedestal inscription records a sanctuary and associated facilities, and another record
+    describes repairs under Huvishka. Harry Falk reads the earlier royal name as Vima Taktu.
+region: "Mat, Mathura district, Uttar Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "75 CE", latest: "125 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early Kushana foundation under Vima Taktu (Harry Falk)"
+    sources:
+      - "src.falk-2014-inscriptions-of-the-kushans"
+      - { id: "src.luders-1961-mathura-inscriptions", locator: "Mat inscriptions" }
+      - "src.singh-2004-cults-shrines-mathura"
+    note: >-
+      Falk reads Vima Taktu's name on the dedicatory pedestal. A later repair record from Huvishka's reign
+      gives an upper bound for the original building.
+claims:
+  - text: >-
+      Harry Falk reads the pedestal inscription as a bakanapati installing a park with a sanctuary by order
+      of the king, and identifies the seated statue as Vima Taktu.
+    grade: "B"
+    sources:
+      - "src.falk-2014-inscriptions-of-the-kushans"
+      - { id: "src.luders-1961-mathura-inscriptions", locator: "Mat inscriptions" }
+  - text: >-
+      The combination of royal statues and the dedicatory inscription supports a dynastic interpretation of
+      the complex. The exact rites remain uncertain.
+    grade: "C"
+    sources: ["src.singh-2004-cults-shrines-mathura", "src.falk-2014-inscriptions-of-the-kushans"]
+relations:
+  - { kind: "related-to", target: "polity.kushan-empire" }
+  - { kind: "related-to", target: "tradition.mathura-art" }
+tags: ["kushana", "mathura", "dynastic-sanctuary"]
+review: { status: "draft", author: "codex-gpt-6" }

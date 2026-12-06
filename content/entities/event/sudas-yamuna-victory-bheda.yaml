@@ -1,0 +1,38 @@
+id: event.sudas-yamuna-victory-bheda
+type: event
+kind: event
+names:
+  en: "Sudas defeats Bheda on the Yamuna"
+  iast: "Sudāso Yamunā-vijaya"
+  native: "सुदास यमुना-विजय"
+summary: "Rigveda 7.18, after the battle on the Parushni, says that on the Yamuna Sudas, helped by Indra and the Tritsus, defeated Bheda, and that the Ajas, Shigrus and Yakshus brought him tribute. The hymn remembers a further Bharata advance toward the Ganga-Yamuna doab. It is textual memory, not an excavated battle."
+summaries:
+  kids: "A Rigveda hymn says that after a great battle in the Punjab, chief Sudas won again beside the Yamuna River. The poet names the leader he defeated as Bheda."
+  teen: "Rigveda 7.18 pairs Sudas's famous victory on the Parushni with a later fight on the Yamuna, where Bheda is defeated and the Ajas, Shigrus and Yakshus bring tribute. Historians read this as a memory of Bharata movement east."
+region: "Yamuna river, in the hymn's geography"
+datings:
+  - method: textual-internal
+    range: { earliest: "1500 BCE", latest: "1200 BCE", best: "1300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Middle Rigvedic textual-internal horizon"
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.witzel-1997-early-sanskritization-kuru
+      - src.singh-2008-ancient-early-medieval-india
+    note: "The Yamuna episode stands in the same Vasishtha hymn as the Parushni battle. Mainstream reading places that family-book layer in the middle Rigvedic horizon."
+claims:
+  - text: "Rigveda 7.18.19 says that the Yamuna and the Tritsus helped Indra, who there despoiled Bheda, and that the Ajas, Shigrus and Yakshus brought heads of horses as tribute."
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "7.18.19" }
+  - text: "The hymn treats the Yamuna fight as a sequel to the victory on the Parushni, extending Bharata success eastward."
+    grade: B
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.witzel-1997-early-sanskritization-kuru
+relations:
+  - { kind: related-to, target: event.dasarajna }
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.bharata-puru-kuru-coalescence }
+tags: ["sudas", "yamuna", "bheda", "rigveda"]
+review: { status: draft, author: "grok-4.7" }

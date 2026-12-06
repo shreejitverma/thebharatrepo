@@ -1,0 +1,44 @@
+id: "event.kosambi-ghositarama-endowments"
+type: "event"
+kind: "dharma"
+names:
+  en: "A patron installs a carved stone at Ghositarama"
+summary: >-
+  A fragmentary inscription records a stone made for the Buddha's residence in the Ghositarama at
+  Kaushambi. The find connects the monastery named in Buddhist literature with material evidence of
+  patronage at the site.
+summaries:
+  kids: >-
+    A piece of carved stone carries the name of a Buddhist monastery at Kaushambi. Someone had the stone
+    made for a place there associated with the Buddha.
+  teen: >-
+    The Ghositarama inscription names a monk and records a carved stone associated with the Buddha's
+    residence. It is a specific donation within the longer archaeological history of the complex.
+region: "Kaushambi, Uttar Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "1 CE", latest: "100 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Brahmi of about the first century CE"
+    sources:
+      - { id: "src.sircar-1961-epigraphia-indica-vol-34", locator: "Buddhist Inscription from Kausambi" }
+    note: >-
+      A. Ghosh dated the letter forms to about the first century CE. The stone is a footprint slab recording
+      Phagula, a disciple of the monk Dhara, at the Buddha's residence in Ghositarama.
+claims:
+  - text: >-
+      The damaged inscription names Ghositarama and Phagula, a disciple of the monk Dhara.
+    grade: "A"
+    sources:
+      - { id: "src.sircar-1961-epigraphia-indica-vol-34", locator: "Buddhist Inscription from Kausambi" }
+  - text: >-
+      The surviving object is a carved footprint slab, and Ghosh identifies it with the stone made in the
+      donation record.
+    grade: "B"
+    sources:
+      - { id: "src.sircar-1961-epigraphia-indica-vol-34", locator: "Buddhist Inscription from Kausambi" }
+relations:
+  - { kind: "related-to", target: "polity.vatsa" }
+  - { kind: "related-to", target: "person.gautama-buddha" }
+tags: ["buddhism", "monastic-patronage", "kaushambi"]
+review: { status: "draft", author: "codex-gpt-6" }

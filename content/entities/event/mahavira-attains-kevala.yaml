@@ -1,0 +1,47 @@
+id: "event.mahavira-attains-kevala"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mahavira attains kevala knowledge"
+  iast: "Mahāvīrasya kevalajñānaprāptiḥ"
+  native: "महावीरस्य केवलज्ञानप्राप्तिः"
+summary: >-
+  Jain tradition recounts that Mahavira attained kevala jnana, or perfect knowledge, after years of
+  ascetic practice. The episode explains the authority with which the Jina subsequently teaches.
+summaries:
+  kids: >-
+    Jain texts say Mahavira gained perfect knowledge after years of living as an ascetic. This is when the
+    story presents him as a teacher who understands all things.
+  teen: >-
+    In the Jain account, Mahavira's long discipline culminates in kevala jnana. The Kalpa Sutra gives the
+    episode a precise ritual setting within the life story.
+region: "Eastern Gangetic plain"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "558 BCE", latest: "557 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Shvetambara life reckoned from the Vira Nirvana era"
+    sources:
+      - { id: "src.jacobi-1884-jaina-sutras-part-1", locator: "Kalpa Sutra, Life of Mahavira" }
+      - "src.dundas-2002-the-jains"
+    note: >-
+      The Shvetambara life counts birth in 599 BCE, renunciation at thirty, and kevala after about twelve
+      years of asceticism, near 557 BCE, thirty years before the liberation reckoned in 527 BCE. This is
+      the Vira Nirvana era, not the Vikrama era.
+claims:
+  - text: >-
+      The Acharanga Sutra and the Kalpa Sutra preserve accounts of Mahavira attaining the knowledge of a
+      Jina.
+    grade: "B"
+    sources: ["src.jacobi-1884-jaina-sutras-part-1"]
+  - text: >-
+      The Kalpa Sutra situates the attainment under a sal tree near the Rijupalika river.
+    grade: "B"
+    sources:
+      - { id: "src.jacobi-1884-jaina-sutras-part-1", locator: "Kalpa Sutra, Life of Mahavira" }
+relations:
+  - { kind: "related-to", target: "person.mahavira" }
+  - { kind: "related-to", target: "text.acharanga-sutra" }
+  - { kind: "related-to", target: "text.kalpa-sutra" }
+tags: ["jainism", "shramana", "kevala-jnana"]
+review: { status: "draft", author: "codex-gpt-6" }

@@ -1,0 +1,38 @@
+id: event.vedic-schools-diverge
+type: event
+kind: dharma
+names:
+  en: "Vedic transmission differentiates into regional schools"
+  iast: "Śākhā-bheda"
+  native: "शाखा-भेद"
+summary: "Vedic recitation split into shakhas, schools that kept their own hymn order, ritual manuals and habits of pronunciation. By the late Vedic centuries the Rigveda, Yajurveda, Samaveda and Atharvaveda each had named branches."
+summaries:
+  kids: "Families of priests memorised the Vedas in their own schools. Each school kept small differences in the prayers, the tunes and the rules of the ceremonies."
+  teen: "A shakha is a Vedic school with its own recension and ritual handbook. Between about 1000 and 500 BCE those schools spread with their communities, so the same Veda was no longer recited in only one way."
+region: "Northern India, later also the Deccan"
+datings:
+  - method: linguistic
+    range: { earliest: "1000 BCE", latest: "500 BCE", precision: century, circa: true }
+    grade: C
+    label: "Differentiation of Vedic shakhas"
+    sources:
+      - src.gonda-1975-vedic-literature
+      - src.pollet-1987-india-ancient-world
+      - src.flood-2003-blackwell-companion-hinduism
+    note: "Jan Gonda surveyed the named recensions and their lost sister schools. Michael Witzel's localisation study, in the Pollet volume, ties several schools to regions. The range is that process of branching, not the life of one book."
+claims:
+  - text: "Each Veda is preserved in one or more shakhas, and many schools named in old lists no longer have a living recitation."
+    grade: A
+    sources:
+      - src.gonda-1975-vedic-literature
+  - text: "Witzel maps Vedic schools onto regions of northern and peninsular India from clues inside the texts."
+    grade: B
+    sources:
+      - { id: src.pollet-1987-india-ancient-world, locator: "pp. 173-213" }
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.yajurveda }
+  - { kind: related-to, target: text.samaveda }
+  - { kind: related-to, target: text.atharvaveda }
+tags: ["shakha", "oral-transmission", "veda"]
+review: { status: draft, author: "grok-4.7" }

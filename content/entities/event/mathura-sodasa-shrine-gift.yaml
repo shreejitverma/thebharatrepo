@@ -1,0 +1,38 @@
+id: "event.mathura-sodasa-shrine-gift"
+type: "event"
+kind: "dharma"
+names:
+  en: "Vasu dedicates a gateway and railing to Vasudeva at Mathura"
+summary: >-
+  A carved doorjamb records Vasu's donation of a gateway and railing to the sanctuary of Vasudeva in
+  Sodasa's reign. The gift provides an early point of reference for the architecture of Vasudeva worship.
+summaries:
+  kids: >-
+    An inscribed door stone tells how Vasu gave a gateway and railing to a place devoted to Vasudeva.
+  teen: >-
+    The doorjamb names the sanctuary of Bhagavat Vasudeva and places the donor Vasu in the reign of the
+    great satrap Sodasa. The record shows how private donors furnished a public place of worship.
+region: "Mathura, Uttar Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "1 CE", latest: "50 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Sodasa's reign"
+    sources: ["src.luders-1961-mathura-inscriptions", "src.singh-2004-cults-shrines-mathura"]
+    note: >-
+      The donation is assigned to the early first century CE through its naming of Sodasa and comparison with
+      his other records.
+claims:
+  - text: >-
+      The damaged doorjamb inscription names Vasu and records a gateway and railing in the sanctuary of
+      Vasudeva.
+    grade: "A"
+    sources: ["src.luders-1961-mathura-inscriptions", "src.singh-2004-cults-shrines-mathura"]
+relations:
+  - kind: "related-to"
+    target: "person.krishna"
+    note: "Later tradition identifies Vasudeva with Krishna. This doorjamb names Vasudeva."
+  - { kind: "related-to", target: "tradition.mathura-art" }
+  - { kind: "related-to", target: "event.mora-vrishni-shrine" }
+tags: ["vaishnavism", "mathura", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

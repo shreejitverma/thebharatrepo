@@ -1,0 +1,58 @@
+id: "event.buddha-dies-kushinagar"
+type: "event"
+kind: "dharma"
+names:
+  en: "The Buddha dies at Kushinagar"
+  iast: "Kuśinagare buddhasya parinirvāṇam"
+  native: "कुशिनगरे बुद्धस्य परिनिर्वाणम्"
+summary: >-
+  Early Buddhist accounts place the Buddha's final passing, or parinirvana, among the Mallas at
+  Kushinagar. Historians disagree on the date, with major reconstructions placing it near either 485 BCE
+  or 400 BCE.
+summaries:
+  kids: >-
+    Buddhist accounts say the Buddha died at Kushinagar. Historians use old records to work out when he
+    died and have reached different answers.
+  teen: >-
+    The Mahaparinibbana Sutta locates the Buddha's death at Kusinara. The corrected long and short
+    chronologies place the event decades apart because they reckon differently from Ashoka's reign.
+region: "Kushinagar, Uttar Pradesh"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "490 BCE", latest: "480 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Corrected long chronology (Wilhelm Geiger and others)"
+    sources: ["src.cousins-1996-dating-historical-buddha", "src.geiger-1912-mahavamsa"]
+    note: >-
+      Reckoning approximately 218 years back from Ashoka's consecration gives a date around 486 to 483 BCE.
+  - method: "textual-internal"
+    range: { earliest: "420 BCE", latest: "380 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Short chronology (L. S. Cousins, Heinz Bechert and others)"
+    sources: ["src.cousins-1996-dating-historical-buddha"]
+    note: >-
+      Cousins favours a date near 400 BCE, drawing on shorter transmission lists and comparing the
+      chronological traditions.
+  - method: "traditional-sampradaya"
+    range: { earliest: "544 BCE", latest: "543 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Theravada Buddhist Era"
+    sources: ["src.cousins-1996-dating-historical-buddha"]
+    note: "The traditional epoch counts from 544 or 543 BCE."
+claims:
+  - text: >-
+      The Mahaparinibbana Sutta recounts the Buddha's death in the Mallas' sal grove at Kusinara and the
+      arrangements for his funeral.
+    grade: "B"
+    sources:
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 16" }
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "related-to", target: "polity.malla" }
+  - { kind: "related-to", target: "event.rajagriha-council" }
+debate: >-
+  The corrected long chronology works back from Ashoka using the Sri Lankan chronicles. Short-chronology
+  reconstructions weigh other transmission lists and traditions, with Cousins preferring a date near 400
+  BCE.
+tags: ["buddhism", "parinirvana", "contested-chronology"]
+review: { status: "draft", author: "codex-gpt-6" }

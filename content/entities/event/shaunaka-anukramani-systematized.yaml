@@ -1,0 +1,37 @@
+id: event.shaunaka-anukramani-systematized
+type: event
+kind: science
+names:
+  en: "Shaunaka's lineage and Katyayana compile Rigvedic indices"
+  iast: "Anukramaṇī"
+  native: "अनुक्रमणी"
+summary: "Anukramanis are indices of Rigvedic seer, deity, meter and verse count. The Brihaddevata, attributed to Shaunaka, expands hymn-by-hymn lore. Katyayana's Sarvanukramani is a separate, tighter index. They are school checks on the oral collection. Their dates are contested: Macdonell placed the Brihaddevata around 400 BCE, while later work argues that its recensions are much younger."
+summaries:
+  kids: "Vedic teachers made lists that say who composed each Rigveda hymn, which god it praises, and which meter it uses. Those lists helped them notice if a hymn was lost or miscounted."
+  teen: "Arthur Macdonell edited both the Sarvanukramani ascribed to Katyayana and the Brihaddevata ascribed to Shaunaka. Laurie Patton reads the Brihaddevata as a canonical commentary in index form. The indices fix seer, meter and hymn counts for reciters."
+region: "Rigvedic schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "600 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Macdonell's chronology of the Rigvedic indices"
+    sources:
+      - src.macdonell-1886-katyayana-sarvanukramani
+      - src.macdonell-1904-brhad-devata
+      - src.patton-1996-myth-as-argument
+    note: "Macdonell published Katyayana's Sarvanukramani and the Brihaddevata of Shaunaka. The range follows his placement of the Brihaddevata around 400 BCE, perhaps earlier, with the older Shaunaka indices before it. Muneo Tokunaga later argued that the surviving recensions of the Brihaddevata are first-millennium CE reworkings, so the range is debated. Shaunaka and Katyayana are not the same author."
+claims:
+  - text: "The Sarvanukramani lists, for each Rigvedic hymn, the seer, the deity, the meter and the verse count."
+    grade: A
+    sources:
+      - src.macdonell-1886-katyayana-sarvanukramani
+  - text: "The Brihaddevata, which Macdonell edited as a work attributed to Shaunaka, expands such index data into mythological narrative. Patton studies it as commentary."
+    grade: B
+    sources:
+      - src.macdonell-1904-brhad-devata
+      - src.patton-1996-myth-as-argument
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.padapatha-compiled }
+tags: ["anukramani", "shaunaka", "katyayana"]
+review: { status: draft, author: "grok-4.7" }

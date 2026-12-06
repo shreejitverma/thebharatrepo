@@ -1,0 +1,37 @@
+id: event.paippalada-recension-emerges
+type: event
+kind: dharma
+names:
+  en: "Paippalada transmitters establish a distinct Atharvavedic recension"
+  iast: "Paippalāda-śākhā"
+  native: "पैप्पलाद-शाखा"
+summary: "The Paippalada school transmitted an Atharvaveda with its own hymn order and many different readings from the Shaunaka book. Orissa and Kashmir manuscripts preserve that recension. It shows that early Atharvavedic transmission was already plural."
+summaries:
+  kids: "There was more than one Atharvaveda. The Paippalada school kept the same kind of hymns in a different order, and its books survived in Kashmir and Odisha."
+  teen: "The Paippalada Samhita is a second Atharvaveda, not a copy of the Shaunaka text. Griffiths and Schmiedchen's volume gathers historical and philological work on that school and its manuscripts."
+region: "Atharvavedic transmission, later preserved in Kashmir and Odisha"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Separate Paippalada arrangement of Atharvan hymns"
+    sources:
+      - src.griffiths-schmiedchen-2007-atharvaveda-paippaladasakha
+      - src.bloomfield-1899-atharvaveda
+      - src.gonda-1975-vedic-literature
+    note: "Bloomfield already treated Paippalada as a second Samhita. The 2007 conference volume edits the historical study of that recension. The range is the early first-millennium branching, not the date of the surviving manuscripts."
+claims:
+  - text: "The Paippalada recension differs from the Shaunaka Atharvaveda in hymn order, verse text and the amount of material it keeps."
+    grade: A
+    sources:
+      - src.bloomfield-1899-atharvaveda
+      - src.griffiths-schmiedchen-2007-atharvaveda-paippaladasakha
+  - text: "Living knowledge of the recension depends on Kashmiri and Oriya manuscripts studied in modern philology, which are copies, not the old oral split itself."
+    grade: B
+    sources:
+      - src.griffiths-schmiedchen-2007-atharvaveda-paippaladasakha
+relations:
+  - { kind: related-to, target: text.atharvaveda }
+  - { kind: related-to, target: event.shaunakiya-atharvaveda-arranged }
+tags: ["paippalada", "atharvaveda", "shakha"]
+review: { status: draft, author: "grok-4.7" }

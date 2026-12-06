@@ -1,0 +1,37 @@
+id: event.sarasvata-sattra-vinashana-journey
+type: event
+kind: dharma
+names:
+  en: "Soma ritualists march from Vinashana toward Plaksha Prasravana"
+  iast: "Sārasvata-sattra"
+  native: "सारस्वत-सत्त्र"
+summary: "The Panchavimsha Brahmana describes a Sarasvati sattra that begins at Vinashana, where the river disappears in the desert, and moves upstream toward Plaksha Prasravana. The march is a sacrificial journey along the river's course."
+summaries:
+  kids: "Vedic priests described a long group sacrifice that walked along the Sarasvati River. It started where the river vanished in the sand and moved upstream toward its source."
+  teen: "Panchavimsha Brahmana 25.10 sets a sattra from Vinashana, the Sarasvati's disappearance, toward Plaksha Prasravana. The rite turns the river's course into a path of Soma offerings."
+region: "Sarasvati course, from the desert disappearance upstream"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "700 BCE", precision: century, circa: true }
+    grade: C
+    label: "Brahmana prescription of the upstream sattra"
+    sources:
+      - src.caland-1931-pancavimsa-brahmana
+      - src.gonda-1975-vedic-literature
+    note: "Willem Caland translated the Panchavimsha account of sacrificial movement along the Sarasvati. The range is the early first-millennium Brahmana horizon of that manual."
+claims:
+  - text: "Panchavimsha Brahmana 25.10 prescribes a sattra that starts at Vinashana, where the Sarasvati is lost in the sand, and proceeds toward Plaksha Prasravana."
+    grade: A
+    sources:
+      - { id: src.caland-1931-pancavimsa-brahmana, locator: "25.10" }
+  - text: "The itinerary is ritual geography. It does not by itself date the drying of the river."
+    grade: B
+    sources:
+      - src.caland-1931-pancavimsa-brahmana
+      - src.gonda-1975-vedic-literature
+relations:
+  - { kind: related-to, target: tradition.soma-ritual }
+  - { kind: related-to, target: concept.ghaggar-hakra-sarasvati-debate }
+  - { kind: related-to, target: text.samaveda }
+tags: ["sarasvati", "sattra", "vinashana"]
+review: { status: draft, author: "grok-4.7" }

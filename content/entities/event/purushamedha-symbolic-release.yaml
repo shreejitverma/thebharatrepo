@@ -1,0 +1,38 @@
+id: event.purushamedha-symbolic-release
+type: event
+kind: dharma
+names:
+  en: "White Yajurvedic ritualists prescribe release in the Purushamedha"
+  iast: "Puruṣamedha-utsarga"
+  native: "पुरुषमेध-उत्सर्ग"
+summary: "In the Shatapatha Brahmana the human sacrifice, the Purushamedha, follows the pattern of the horse sacrifice and then releases the human participants. A voice forbids consummating the killing, and offerings are made instead. The White Yajurvedic manual records a symbolic rite, while the Shankhayana Shrautasutra describes a real human sacrifice."
+summaries:
+  kids: "In one Vedic rite, people were chosen as if they would be sacrificed, like the horse in a royal ceremony. The rule book then says to set them free and offer other gifts instead."
+  teen: "Shatapatha Brahmana 13.6.2 builds a human sacrifice on the horse-sacrifice model, then has a voice warn that if the killing were completed, man would eat man. The chosen people are dismissed, and oblations stand in for the killing."
+region: "Kuru-Panchala ritual literature"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "600 BCE", best: "800 BCE", precision: century, circa: true }
+    grade: C
+    label: "Middle to late Vedic prose horizon"
+    sources:
+      - src.eggeling-1900-satapatha-brahmana-part-5
+      - src.gonda-1980-vedic-ritual
+      - src.gonda-1975-vedic-literature
+    note: "The range is the middle and late Vedic prose horizon in which these ritual manuals took shape, judged from language, geography and ritual development."
+claims:
+  - text: "Shatapatha Brahmana 13.6.2 has a voice, after the fire is carried round the human victims, declare that they should not be consummated, because man would eat man hereafter. They are set free and oblations are offered."
+    grade: A
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "13.6.2" }
+  - text: "The Shatapatha presents the Purushamedha as a five-day Soma rite first performed by Purusha Narayana to surpass all beings; Eggeling notes that its arrangements were developed from the horse sacrifice, and that the White Yajurveda makes it symbolic while the Shankhayana Shrautasutra makes it a real human sacrifice."
+    grade: B
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "13.6.1 and introduction" }
+      - src.gonda-1980-vedic-ritual
+relations:
+  - { kind: related-to, target: text.shatapatha-brahmana }
+  - { kind: related-to, target: tradition.shrauta-ritual }
+  - { kind: related-to, target: event.ashvamedha-royal-liturgy }
+tags: ["purushamedha", "shatapatha", "sacrifice"]
+review: { status: draft, author: "grok-4.7" }

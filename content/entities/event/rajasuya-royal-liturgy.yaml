@@ -1,0 +1,37 @@
+id: event.rajasuya-royal-liturgy
+type: event
+kind: dharma
+names:
+  en: "Yajurvedic schools codify the royal consecration"
+  iast: "Rājasūya-kalpa"
+  native: "राजसूय-कल्प"
+summary: "The rajasuya is the Vedic royal consecration. Yajurvedic texts lay out its unctions, chariot drive, dicing and gifts. The ceremony makes a king through priestly authorisation rather than through a battle narrative alone."
+summaries:
+  kids: "Vedic priests had a long ceremony for making a king. He was sprinkled with special water, drove a chariot, and gave gifts, while the priests spoke the prayers."
+  teen: "The rajasuya, set out in the Yajurveda and explained by J. C. Heesterman, joins unction, a ritual chariot raid, a dice game and lavish gifts. Kingship in the liturgy depends on priests as well as on force."
+region: "Kuru-Panchala ritual literature"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "700 BCE", precision: century, circa: true }
+    grade: C
+    label: "Yajurvedic codification of the rajasuya"
+    sources:
+      - src.heesterman-1957-ancient-indian-royal-consecration
+      - src.eggeling-1894-satapatha-brahmana-part-3
+      - src.proferes-2007-vedic-ideals-sovereignty
+    note: "Heesterman reconstructed the consecration from the Yajus texts. The range matches the early first-millennium manual horizon of those texts."
+claims:
+  - text: "The Shatapatha Brahmana treats the rajasuya as a sequence of Soma rites, unctions, a chariot drive and a dice ceremony centred on the king."
+    grade: A
+    sources:
+      - { id: src.eggeling-1894-satapatha-brahmana-part-3, locator: "book 5" }
+  - text: "Heesterman reads the consecration as a ritual theory of kingship in which priestly and royal roles are bound together."
+    grade: B
+    sources:
+      - src.heesterman-1957-ancient-indian-royal-consecration
+relations:
+  - { kind: related-to, target: text.yajurveda }
+  - { kind: related-to, target: tradition.shrauta-ritual }
+  - { kind: related-to, target: text.shatapatha-brahmana }
+tags: ["rajasuya", "consecration", "kingship"]
+review: { status: draft, author: "grok-4.7" }

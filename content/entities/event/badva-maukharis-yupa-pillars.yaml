@@ -1,0 +1,39 @@
+id: "event.badva-maukharis-yupa-pillars"
+type: "event"
+kind: "dharma"
+names:
+  en: "Maukhari brothers raise sacrificial pillars at Badva"
+summary: >-
+  Three sacrificial pillars from Badva name Maukhari brothers and record a three-night Vedic sacrifice.
+  Their Krita era date places the dedications in the third century CE.
+summaries:
+  kids: >-
+    Three brothers are named on stone posts at Badva. The writing remembers a Vedic ceremony that lasted
+    three nights.
+  teen: >-
+    The Badva yupas connect the Maukhari family to the Triratra sacrifice. Their shared era-year anchors
+    the dedication near 239 CE.
+region: "Badva, Baran district, Rajasthan"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "238 CE", latest: "239 CE", precision: "year", circa: true }
+    grade: "B"
+    label: "Krita year 295"
+    sources:
+      - { id: "src.asi-1936-epigraphia-indica-vol-23", locator: "Three Maukhari Inscriptions on Yupas: Krita Year 295" }
+      - { id: "src.balogh-2019-inscriptions-aulikaras", locator: "The Origin of the Aulikaras" }
+    note: >-
+      The inscriptions date the dedications to year 295. Balogh's conversion gives 238 CE, while another
+      conventional conversion gives 239 CE.
+claims:
+  - text: >-
+      The three yupa inscriptions name Balavardhana, Somadeva and Balasimha, sons of the commander Bala, and
+      record the Triratra.
+    grade: "A"
+    sources:
+      - { id: "src.asi-1936-epigraphia-indica-vol-23", locator: "Three Maukhari Inscriptions on Yupas: Krita Year 295" }
+relations:
+  - { kind: "related-to", target: "event.nandsa-yupa-vedic-sacrifice" }
+  - { kind: "related-to", target: "tradition.shrauta-ritual" }
+tags: ["vedic-ritual", "yupa", "maukhari"]
+review: { status: "draft", author: "codex-gpt-6" }

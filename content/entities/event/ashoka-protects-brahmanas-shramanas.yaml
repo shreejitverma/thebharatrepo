@@ -1,0 +1,48 @@
+id: "event.ashoka-protects-brahmanas-shramanas"
+type: "event"
+kind: "dharma"
+names:
+  en: "Ashoka calls for respect for Brahmanas and shramanas"
+  iast: "Aśokasya brāhmaṇaśramaṇasatkāropadeśaḥ"
+  native: "अशोकस्य ब्राह्मणश्रमणसत्कारोपदेशः"
+summary: >-
+  Ashoka's Major Rock Edicts name Brahmanas and shramanas as groups deserving generosity and respectful
+  treatment. Edict XII also urges restraint in speech and respect across religious communities.
+summaries:
+  kids: >-
+    Ashoka had messages carved saying people should give generously to Brahmanas and wandering religious
+    teachers. He also urged people to speak respectfully about other communities.
+  teen: >-
+    Ashoka's Major Rock Edicts place gifts to Brahmanas and shramanas alongside other duties of dhamma. The
+    rock inscriptions describe a royal ethical policy addressed to people from multiple traditions.
+region: "Mauryan Empire"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "260 BCE", latest: "250 BCE", precision: "decade", circa: true }
+    grade: "B"
+    label: "Major Rock Edict programme"
+    sources:
+      - { id: "src.hultzsch-1925-inscriptions-of-asoka", locator: "Major Rock Edicts III and XII" }
+      - "src.thapar-2012-asoka-decline-mauryas"
+    note: >-
+      Edict III places its order twelve years after consecration. Other examples belong to the same broadly
+      mid-third-century edict programme.
+claims:
+  - text: >-
+      Major Rock Edict III includes generosity to Brahmanas and shramanas among the duties officials are
+      instructed to teach.
+    grade: "A"
+    sources:
+      - { id: "src.hultzsch-1925-inscriptions-of-asoka", locator: "Major Rock Edict III" }
+  - text: >-
+      Major Rock Edict XII calls for restraint in speech and encourages people to hear the teachings of other
+      religious communities.
+    grade: "A"
+    sources:
+      - { id: "src.hultzsch-1925-inscriptions-of-asoka", locator: "Major Rock Edict XII" }
+relations:
+  - { kind: "issued-by", target: "person.ashoka" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+  - { kind: "related-to", target: "artifact.ashoka-major-rock-edict-xiii" }
+tags: ["ashoka", "dhamma", "rock-edicts"]
+review: { status: "draft", author: "codex-gpt-6" }

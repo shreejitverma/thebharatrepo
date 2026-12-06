@@ -1,0 +1,61 @@
+id: "event.ajatashatru-war-vajji"
+type: "event"
+kind: "event"
+names:
+  en: "Ajatashatru campaigns against the Vajji confederacy"
+summary: >-
+  Historical reconstructions associate Ajatashatru's reign with Magadha's defeat of the Vajji
+  confederacy. Early Buddhist literature frames the proposed campaign through a discussion of the Vajjis'
+  assemblies and the practices that sustain their cohesion.
+summaries:
+  kids: >-
+    Ajatashatru wanted to defeat the Vajjis. A Buddhist account uses his plans to explain how the Vajjis
+    stayed strong by meeting and acting together.
+  teen: >-
+    The Mahaparinibbana Sutta opens with Ajatashatru planning an attack on the Vajjis. Historians pair this
+    account with other traditions to reconstruct the conflict within Magadha's expansion.
+region: "Magadha and Vaishali, Bihar"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "500 BCE", latest: "460 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reign window in the corrected long chronology"
+    sources:
+      - "src.singh-2008-ancient-early-medieval-india"
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapter II" }
+    note: >-
+      The earlier window follows the regnal framework that places the Buddha's death during Ajatashatru's
+      reign near 485 BCE.
+  - method: "textual-internal"
+    range: { earliest: "420 BCE", latest: "370 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reign window in the short chronology"
+    sources:
+      - "src.singh-2008-ancient-early-medieval-india"
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapter II" }
+    note: >-
+      Moving the Buddha's death to near 400 BCE places the reign and its campaign around the turn of the
+      fifth and fourth centuries BCE.
+claims:
+  - text: >-
+      The Mahaparinibbana Sutta has Ajatashatru send his minister Vassakara to the Buddha and records
+      conditions associated with the Vajjis' continued strength.
+    grade: "B"
+    sources:
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 16" }
+  - text: >-
+      Upinder Singh reconstructs Ajatashatru's war with the confederacy using Buddhist and Jain accounts.
+    grade: "C"
+    sources: ["src.singh-2008-ancient-early-medieval-india"]
+relations:
+  - { kind: "related-to", target: "polity.vajji-confederacy" }
+  - { kind: "related-to", target: "polity.magadha" }
+  - { kind: "related-to", target: "person.bimbisara" }
+  - { kind: "related-to", target: "person.gautama-buddha" }
+debate: >-
+  The date depends on the reconstruction of Ajatashatru's reign. The sources give narrative and regnal
+  context for the war, with no agreed absolute year.
+tags: ["magadha", "vajji", "war"]
+review: { status: "draft", author: "codex-gpt-6" }

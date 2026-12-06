@@ -1,0 +1,55 @@
+id: "event.bimbisara-acquires-anga"
+type: "event"
+kind: "event"
+names:
+  en: "Bimbisara annexes Anga"
+summary: >-
+  Historians reconstruct Bimbisara's annexation of Anga as an early stage of Magadha's expansion
+  eastward. The timing depends on how the reigns of the early Magadhan kings are tied to the debated date
+  of the Buddha.
+summaries:
+  kids: >-
+    King Bimbisara brought Anga under Magadha's rule. This extended his kingdom east toward the lower
+    Ganges.
+  teen: >-
+    Absorbing Anga brought Champa and its position on eastern river routes under Magadha's rule. The
+    available chronology places the annexation within Bimbisara's reign, whose dates vary among
+    reconstructions.
+region: "Magadha and Anga, eastern Gangetic plain"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "550 BCE", latest: "490 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reign window in the corrected long chronology"
+    sources:
+      - "src.singh-2008-ancient-early-medieval-india"
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapter II" }
+    note: >-
+      The earlier reconstruction places the annexation in Bimbisara's reign across the sixth and fifth
+      centuries BCE.
+  - method: "textual-internal"
+    range: { earliest: "470 BCE", latest: "405 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reign window in the short chronology"
+    sources:
+      - "src.singh-2008-ancient-early-medieval-india"
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.geiger-1912-mahavamsa", locator: "Chapter II" }
+    note: >-
+      Reckoning Bimbisara's reign from a death of the Buddha near 400 BCE moves the possible window later.
+claims:
+  - text: >-
+      Upinder Singh identifies Champa as the capital of Anga and places its annexation under Bimbisara.
+    grade: "B"
+    sources: ["src.singh-2008-ancient-early-medieval-india"]
+relations:
+  - { kind: "related-to", target: "person.bimbisara" }
+  - { kind: "related-to", target: "polity.magadha" }
+  - { kind: "related-to", target: "polity.anga" }
+  - { kind: "related-to", target: "polity.haryanka-dynasty" }
+debate: >-
+  The event is placed within Bimbisara's reign in each reconstruction. The disagreement concerns the
+  chronological anchor provided by the Buddha's death.
+tags: ["magadha", "anga", "annexation"]
+review: { status: "draft", author: "codex-gpt-6" }

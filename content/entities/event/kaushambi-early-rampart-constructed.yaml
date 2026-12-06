@@ -1,0 +1,48 @@
+id: event.kaushambi-early-rampart-constructed
+type: event
+kind: event
+names:
+  en: "Builders raise earthen and brick ramparts at Kaushambi"
+  iast: "Kauśāmbī-prākāra"
+  native: "कौशाम्बी-प्राकार"
+summary: "G. R. Sharma's 1957-59 excavations at Kaushambi on the Yamuna exposed a monumental earthen rampart faced with baked-brick revetments. Sharma dated the earliest rampart phase to circa 1025 BCE, whereas subsequent archaeologists including George Erdosy and F. R. Allchin revised the fortification downward to the early historic Northern Black Polished Ware horizon."
+summaries:
+  kids: "At Kaushambi beside the Yamuna, excavators uncovered huge packed-earth walls faced with baked brick. The first excavator thought they began around 1025 BCE, while later archaeologists placed the fortifications centuries later."
+  teen: "G. R. Sharma's 1960 report on Kaushambi proposed an initial rampart date around 1025 BCE. Later urban studies by George Erdosy and the Allchins rejected that early chronology, placing the monumental defences in the seventh to fourth centuries BCE."
+region: "Kaushambi on the Yamuna (Prayagraj/Kaushambi region, Uttar Pradesh)"
+location:
+  name: "Kaushambi (Kosam)"
+  lat: 25.34
+  lon: 81.39
+datings:
+  - method: archaeological-stratigraphic
+    range: { earliest: "700 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: B
+    label: "Reassessed early historic fortification horizon (Erdosy and Allchin)"
+    sources:
+      - src.erdosy-1988-urbanisation-early-historic-india
+      - src.allchin-1995-archaeology-early-historic-south-asia
+    note: "Reassessments by George Erdosy, F. R. Allchin, and other archaeologists reject Sharma's pre-1000 BCE chronology and place Kaushambi's monumental rampart construction in the early historic period alongside Northern Black Polished Ware urbanisation."
+  - method: archaeological-stratigraphic
+    range: { earliest: "1025 BCE", latest: "500 BCE", precision: century, circa: true }
+    grade: C
+    label: "Excavator's early rampart sequence (G. R. Sharma)"
+    sources:
+      - src.sharma-1960-excavations-at-kausambi
+    note: "Counting backward across structural sub-periods, G. R. Sharma dated the initial earthen rampart at Kaushambi to circa 1025 BCE and its brick revetment phases across the early-to-mid first millennium BCE; this high chronology is widely disputed."
+claims:
+  - text: "Sharma's report publishes the 1957-59 work on Kaushambi's defences and on a structure he identified as the hawk-shaped altar of the Purushamedha."
+    grade: A
+    sources:
+      - src.sharma-1960-excavations-at-kausambi
+  - text: "The date of the first rampart is disputed. The excavator's early centuries and the later downward revision are both in print, and the pottery in the rampart fills is the main evidence either way."
+    grade: B
+    sources:
+      - src.sharma-1960-excavations-at-kausambi
+      - src.erdosy-1988-urbanisation-early-historic-india
+relations:
+  - { kind: related-to, target: polity.vatsa }
+  - { kind: related-to, target: event.purushamedha-symbolic-release }
+  - { kind: related-to, target: event.nichakshu-relocates-kuru-capital }
+tags: ["kaushambi", "rampart", "excavation"]
+review: { status: draft, author: "grok-4.7" }

@@ -1,0 +1,40 @@
+id: event.kautsa-challenges-mantra-meaning
+type: event
+kind: dharma
+names:
+  en: "Kautsa argues that liturgical mantras lack literal sense"
+  iast: "Kautsa-mantra-vāda"
+  native: "कौत्स-मन्त्र-वाद"
+summary: "Yaska reports a thinker named Kautsa who held that Vedic mantras have no literal meaning because their word order is fixed, some forms are obscure, and ritual use does not depend on understanding. The Nirukta exists in part as Yaska's reply. The debate is known from that reply."
+summaries:
+  kids: "A thinker named Kautsa said the old sacrificial verses did not have to mean anything in ordinary language. Yaska wrote his word-explanations partly to answer that claim."
+  teen: "In the Nirukta, Yaska quotes Kautsa's reasons for calling mantras meaningless and then rejects them. Kahrs's study of nirvacana shows how that reply became a method for explaining Vedic words."
+region: "Vedic exegetical schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "700 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Kautsa's thesis as Yaska preserves it"
+    sources:
+      - src.sarup-1920-nighantu-nirukta
+      - src.kahrs-1998-indian-semantic-analysis
+    note: "Kautsa's argument is known because Yaska states and answers it. The range matches the broad linguistic placement of Yaska and of the debate he records. It is not a separate life date for Kautsa."
+claims:
+  - text: "Yaska's Nirukta sets out Kautsa's claim that mantras are meaningless and then gives Yaska's counter-arguments."
+    grade: A
+    sources:
+      - { id: src.sarup-1920-nighantu-nirukta, locator: "Nirukta 1.15" }
+  - text: "Kahrs treats Yaska's reply as part of the founding of the Indian nirvacana method of semantic analysis."
+    grade: B
+    sources:
+      - src.kahrs-1998-indian-semantic-analysis
+  - text: "In modern ritual theory Frits Staal argued that Vedic ritual is rule-governed activity without meaning, a thesis often set beside Kautsa's."
+    grade: B
+    sources:
+      - src.staal-1979-meaninglessness-of-ritual
+relations:
+  - { kind: related-to, target: person.yaska }
+  - { kind: related-to, target: text.nirukta }
+  - { kind: related-to, target: event.nighantu-glosses-assembled }
+tags: ["kautsa", "yaska", "mantra"]
+review: { status: draft, author: "grok-4.7" }

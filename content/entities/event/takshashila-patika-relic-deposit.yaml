@@ -1,0 +1,76 @@
+id: "event.takshashila-patika-relic-deposit"
+type: "event"
+kind: "dharma"
+names:
+  en: "Patika deposits relics at Taxila"
+summary: >-
+  A Kharoshthi copper plate records Patika establishing relics of the Buddha at Taxila. Its formula names
+  Maues and gives year 78, but the conversion of that year is disputed.
+summaries:
+  kids: >-
+    A copper record says Patika placed a relic of the Buddha at Taxila. The record gives a date in an old
+    calendar.
+  teen: >-
+    Patika's copper plate ties Buddhist patronage to the family of a regional satrap. Historians disagree
+    about the starting point of the era named alongside Maues.
+region: "Taxila, Punjab, Pakistan"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "110 BCE", latest: "105 BCE", precision: "year", circa: true }
+    grade: "C"
+    label: "Yavana-era conversion discussed by Jason Neelis"
+    sources:
+      - { id: "src.neelis-2011-early-buddhist-transmission", locator: "Chapter Two" }
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Taxila Copper-Plate Inscription of Patika" }
+    note: >-
+      Counting from the proposed Yavana epoch near 185 BCE gives a date around 108 BCE.
+    primaryReason: "This dates the same donation under a proposed conversion of year 78."
+  - method: "epigraphic"
+    range: { earliest: "97 BCE", latest: "92 BCE", precision: "year", circa: true }
+    grade: "C"
+    label: "Eucratides-era conversion discussed by Jason Neelis"
+    sources:
+      - { id: "src.neelis-2011-early-buddhist-transmission", locator: "Chapter Two" }
+    note: "Counting from the proposed Eucratides epoch near 172 BCE gives a date around 95 BCE."
+    primaryReason: "This dates the same donation under a proposed conversion of year 78."
+  - method: "epigraphic"
+    range: { earliest: "80 BCE", latest: "75 BCE", precision: "year", circa: true }
+    grade: "C"
+    label: "Old Shaka conversion discussed by Jason Neelis"
+    sources:
+      - { id: "src.neelis-2011-early-buddhist-transmission", locator: "Chapter Two" }
+    note: "Counting from the proposed Old Shaka epoch near 155 BCE gives a date around 78 BCE."
+    primaryReason: "This dates the same inscription under an alternative conversion of its era."
+  - method: "epigraphic"
+    range: { earliest: "10 BCE", latest: "20 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Separate Maues reckoning (Robert Senior and others)"
+    sources:
+      - { id: "src.neelis-2011-early-buddhist-transmission", locator: "Chapter Two" }
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Taxila Copper-Plate Inscription of Patika" }
+    note: >-
+      Proposals that associate year 78 with an era founded by Maues can place the deposit near the turn of
+      the Common Era.
+    primaryReason: "This dates the same inscription under an alternative conversion of its era."
+claims:
+  - text: >-
+      The plate identifies Patika as the son of Liaka Kusulaka and records the establishment of Buddhist
+      relics at Taxila.
+    grade: "A"
+    sources:
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Taxila Copper-Plate Inscription of Patika" }
+  - text: >-
+      The date formula contains year 78 and the name of the great king Moga, or Maues.
+    grade: "A"
+    sources:
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Taxila Copper-Plate Inscription of Patika" }
+relations:
+  - { kind: "located-at", target: "site.taxila" }
+  - { kind: "related-to", target: "polity.indo-scythian-kingdoms" }
+  - { kind: "related-to", target: "person.maues" }
+  - { kind: "related-to", target: "person.gautama-buddha" }
+debate: >-
+  Scholars have proposed several established epochs and a separate reckoning linked to Maues. The copper
+  plate secures the era-year and ruler's name, with the calendar conversion unresolved.
+tags: ["taxila", "relics", "kharoshthi"]
+review: { status: "draft", author: "codex-gpt-6" }

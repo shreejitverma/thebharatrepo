@@ -1,0 +1,41 @@
+id: event.nichakshu-relocates-kuru-capital
+type: event
+kind: event
+names:
+  en: "Nichakshu shifts the Kuru seat to Kaushambi"
+  iast: "Nicakṣu-Kauśāmbī-niveśa"
+  native: "निचक्षु-कौशाम्बी-निवेश"
+summary: "Puranic genealogies say that when the Ganga carried away Hastinapura, the Bharata king Nichakshu abandoned it and lived at Kaushambi. B. B. Lal compared that story with a flood that ended the Painted Grey Ware town at Hastinapura. The move remains a traditional account. Archaeology does not name the king."
+summaries:
+  kids: "Old royal lists say a flood washed away Hastinapura while Nichakshu was king, and that he then lived at Kaushambi on the Yamuna. Digging at Hastinapura did find a flood, but it does not name the king."
+  teen: "The Puranas place Nichakshu several generations after Parikshit and say a Ganga flood drove the Kuru seat from Hastinapura to Kaushambi. Lal's excavation found that the Painted Grey Ware settlement there ended in a flood. He noted the similarity. He did not prove the king's reign."
+region: "Hastinapura to Kaushambi"
+location:
+  name: "Kaushambi (Kosam)"
+  lat: 25.34
+  lon: 81.39
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "2000 BCE", precision: millennium, circa: true }
+    grade: D
+    label: "Puranic placement several generations after Parikshit"
+    sources:
+      - src.raychaudhuri-1923-political-history-ancient-india
+      - src.wilson-1840-vishnu-purana
+    note: "The Puranas put Nichakshu in the early Kali generations after Parikshit, whose traditional frame begins at the epoch of 3102 BCE. They do not give Nichakshu a calendar year. The wide window is that genealogical place, not an archaeological date."
+claims:
+  - text: "Puranic genealogies, as Raychaudhuri reports them, say that a flood of the Ganga destroyed Hastinapura and that Nichakshu thereafter dwelt at Kaushambi."
+    grade: B
+    sources:
+      - src.raychaudhuri-1923-political-history-ancient-india
+  - text: "Lal's Hastinapura report describes a flood that cut the Painted Grey Ware occupation, and he compares that layer with the Puranic flood story without treating the comparison as proof of the king's reign."
+    grade: B
+    sources:
+      - src.lal-1955-excavation-hastinapura
+relations:
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: polity.vatsa }
+  - { kind: related-to, target: site.hastinapura, note: "The Puranic account starts from the loss of Hastinapura to the Ganga." }
+  - { kind: related-to, target: text.puranas }
+tags: ["nichakshu", "hastinapura", "kaushambi"]
+review: { status: draft, author: "grok-4.7" }

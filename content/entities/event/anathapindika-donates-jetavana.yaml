@@ -1,0 +1,40 @@
+id: "event.anathapindika-donates-jetavana"
+type: "event"
+kind: "dharma"
+names:
+  en: "Anathapindika gives Jetavana to the sangha"
+summary: >-
+  The Pali Vinaya recounts that the householder Anathapindika acquired Prince Jeta's grove and dedicated
+  it to the Buddhist sangha. The gift became a model of lay support for a monastic community.
+summaries:
+  kids: >-
+    Buddhist tradition tells how a wealthy supporter bought a grove from a prince and gave it to the
+    community as a place to live and study.
+  teen: >-
+    In the Vinaya story, Anathapindika obtains the land by covering it with coins. The account presents the
+    gift as a permanent resource for the sangha.
+region: "Shravasti, Uttar Pradesh"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "589 BCE", latest: "543 BCE", precision: "decade", circa: true }
+    grade: "D"
+    label: "Theravada teaching career"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga VI" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      The Pali Vinaya situates the donation during the teaching career at Shravasti. In the traditional
+      chronology that career runs from the awakening, forty-five years before the Parinirvana epoch of
+      544 or 543 BCE, until that epoch.
+claims:
+  - text: >-
+      The Cullavagga tells how Anathapindika acquired the grove, had accommodation built there and dedicated
+      it to the sangha.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga VI" }
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "related-to", target: "polity.kosala" }
+tags: ["buddhism", "monastic-patronage", "shravasti"]
+review: { status: "draft", author: "codex-gpt-6" }

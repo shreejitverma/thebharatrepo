@@ -1,0 +1,36 @@
+id: event.padapatha-compiled
+type: event
+kind: science
+names:
+  en: "Rigvedic reciters establish the word-by-word text"
+  iast: "Śākalya-padapāṭha"
+  native: "शाकल्य-पदपाठ"
+summary: "Shakalya's Padapatha analyses the continuous Rigveda into separate words, undoing the sandhi joins of recitation. It gave teachers a way to recover each word under the sung or spoken line. The analysed text is a product of Rigvedic schooling."
+summaries:
+  kids: "Vedic reciters did not only chant the hymns in a flowing line. A teacher named Shakalya also broke each line into single words so students could see where one word ended and the next began."
+  teen: "The Padapatha of Shakalya is the word-by-word Rigveda. Hermann Oldenberg used it, with the continuous Samhita text, to study how hymn language was preserved. It is a school tool against loss and mis-division of words."
+region: "Shakala Rigvedic schools"
+datings:
+  - method: linguistic
+    range: { earliest: "700 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Shakalya's analysed Rigveda"
+    sources:
+      - src.oldenberg-1888-hymnen-des-rigveda
+      - src.gonda-1975-vedic-literature
+    note: "Oldenberg's Prolegomena depends on the Padapatha as an analysed form of the received hymns. The range is the first-millennium schoolwork that produced that analysis."
+claims:
+  - text: "The Padapatha separates the words of the Rigveda and restores forms that sandhi joins in continuous recitation."
+    grade: A
+    sources:
+      - src.oldenberg-1888-hymnen-des-rigveda
+      - src.gonda-1975-vedic-literature
+  - text: "Tradition names Shakalya as the author of the Padapatha used by the Shakala school."
+    grade: B
+    sources:
+      - src.gonda-1975-vedic-literature
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.pratishakhya-rules-codified }
+tags: ["padapatha", "shakalya", "rigveda"]
+review: { status: draft, author: "grok-4.7" }

@@ -1,0 +1,75 @@
+id: "event.buddha-preaches-isipatana"
+type: "event"
+kind: "dharma"
+names:
+  en: "The Buddha teaches at the Deer Park"
+  iast: "Ṛṣipatane dharmacakrapravartanam"
+  native: "ऋषिपतने धर्मचक्रप्रवर्तनम्"
+summary: >-
+  Buddhist accounts place the Buddha's first sermon at the Deer Park at Isipatana. The sermon describes a
+  middle way between sensual indulgence and self-mortification and introduces the Four Noble Truths.
+summaries:
+  kids: >-
+    Buddhist tradition says the Buddha met five ascetics in a deer park. He taught them a path to
+    understand suffering and bring it to an end.
+  teen: >-
+    The first-sermon tradition locates the Buddha's teaching at Isipatana, now identified with Sarnath. Its
+    middle way responds to extreme ascetic practice and presents an Eightfold Path grounded in conduct,
+    meditation and understanding.
+region: "Isipatana (Sarnath), Uttar Pradesh"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "531 BCE", latest: "528 BCE", precision: "year", circa: true }
+    grade: "C"
+    label: "Corrected long chronology, shortly after the awakening"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+    note: >-
+      The Vinaya places the first teaching in the weeks after the awakening. Counted from a death around
+      486 to 483 BCE, that awakening falls in 531 to 528 BCE.
+    primaryReason: "Competing chronology of the same sermon, counted back from the long-chronology death."
+  - method: "textual-internal"
+    range: { earliest: "465 BCE", latest: "425 BCE", best: "445 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Short chronology, shortly after the awakening"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+    note: >-
+      Cousins favours a death near 400 BCE, within about 420 to 380 BCE. The sermon follows the awakening
+      placed near 445 BCE on that count.
+  - method: "traditional-sampradaya"
+    range: { earliest: "589 BCE", latest: "588 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Theravada biographical chronology"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      In Theravada traditional chronology the first teaching follows the awakening at age thirty-five,
+      forty-five years before the 544 or 543 BCE Parinirvana epoch.
+claims:
+  - text: >-
+      The Pali Vinaya preserves the teaching to the group of five at the Deer Park, including the middle way
+      and the truths about suffering.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+  - text: >-
+      The discourse presents the Eightfold Path as the practice leading to the cessation of suffering.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "located-at", target: "site.sarnath" }
+  - { kind: "related-to", target: "artifact.sarnath-preaching-buddha" }
+  - { kind: "related-to", target: "event.buddha-awakens-bodh-gaya" }
+image:
+  commons: "File:Buddha in Sarnath Museum (Dhammajak Mutra).jpg"
+  alt: "Later sandstone sculpture of the Buddha teaching, in the Sarnath Museum"
+  credit: "Tevaprapas Makklay"
+  license: "CC BY-SA 3.0"
+tags: ["buddhism", "shramana", "sarnath"]
+review: { status: "draft", author: "codex-gpt-6" }

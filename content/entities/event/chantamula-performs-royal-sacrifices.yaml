@@ -1,0 +1,46 @@
+id: "event.chantamula-performs-royal-sacrifices"
+type: "event"
+kind: "dharma"
+names:
+  en: "Chantamula performs royal Vedic sacrifices"
+summary: >-
+  Ikshvaku inscriptions credit the ruler Chantamula with performing the ashvamedha and other Vedic rites.
+  Some of the records that preserve his titles were set up by patrons of Buddhist institutions.
+summaries:
+  kids: >-
+    Old inscriptions remember King Chantamula for holding Vedic ceremonies. Some were carved on gifts made
+    by his family for Buddhist worship.
+  teen: >-
+    The list of sacrifices appears in the titulature of Chantamula in later Ikshvaku records at
+    Nagarjunakonda. It preserves the language of Vedic kingship at a court also known for Buddhist
+    donations.
+region: "Lower Krishna valley, Andhra Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "220 CE", latest: "260 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reconstructed reign of the first Andhra Ikshvaku"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "Prakrit Inscriptions from a Buddhist Site at Nagarjunikonda" }
+      - "src.sircar-1939-successors-satavahanas"
+      - "src.singh-2008-ancient-early-medieval-india"
+    note: >-
+      The rites predate the inscriptions of his successors that commemorate them. Their placement uses the
+      reconstructed chronology of the early Ikshvaku reigns.
+claims:
+  - text: >-
+      The pillar records credit Chantamula with the Agnihotra, Agnishtoma, Vajapeya and Ashvamedha.
+    grade: "A"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "Prakrit Inscriptions from a Buddhist Site at Nagarjunikonda" }
+  - text: >-
+      Some of the texts that list his sacrifices also document his sister Chamtisiri's patronage of the Great
+      Stupa.
+    grade: "A"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "Prakrit Inscriptions from a Buddhist Site at Nagarjunikonda" }
+relations:
+  - { kind: "related-to", target: "person.chantamula-i" }
+  - { kind: "related-to", target: "polity.andhra-ikshvaku-dynasty" }
+tags: ["ikshvaku", "vedic-ritual", "ashvamedha"]
+review: { status: "draft", author: "codex-gpt-6" }

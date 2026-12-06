@@ -1,0 +1,48 @@
+id: "event.kodavali-chandashati-well-grant"
+type: "event"
+kind: "dharma"
+names:
+  en: "An amatya records a pious gift at Kodavali under Chandasati"
+summary: >-
+  A weathered Prakrit inscription cut on a rock near the remains of a probable Buddhist stupa at Kodavali,
+  near Pithapuram, records a pious gift made by an amatya, a royal officer, in the reign of the late
+  Satavahana king Vasishthiputra Chandasati. Editors disagree on the regnal year and on the nature of the
+  gift.
+summaries:
+  kids: >-
+    Near an old Buddhist mound in Andhra, a royal officer had words carved on a rock to record a gift he
+    made while King Chandasati ruled.
+  teen: >-
+    The Kodavali record is one of the few inscriptions of Chandasati, a late Satavahana ruler in the
+    Godavari region. Its damaged letters leave the year and the exact gift uncertain, but the officer's
+    title is clear.
+region: "Kodavali near Pithapuram, East Godavari, Andhra Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "190 CE", latest: "225 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Late Satavahana regnal year, probably 11"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 33, Kodavali Rock Inscription of the Reign of Chandasvati" }
+      - "src.sircar-1939-successors-satavahanas"
+    note: >-
+      Mirashi reads the indistinct regnal year as probably 11 and places the lettering in the second or
+      third century CE. The range follows the reconstructed position of Chandasati among the last
+      Satavahana kings.
+claims:
+  - text: >-
+      The inscription is dated in the reign of Vasishthiputra Chandasati and records a pious gift
+      established by an amatya, whom Mirashi names Sasamikhagu.
+    grade: "B"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 33, Kodavali Rock Inscription of the Reign of Chandasvati" }
+  - text: >-
+      Sten Konow, H. Krishna Sastri and Mirashi read the damaged text differently; Konow took it to record
+      an earthen house built by the officer, a reading Mirashi rejects.
+    grade: "C"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 33, Kodavali Rock Inscription of the Reign of Chandasvati" }
+relations:
+  - { kind: "related-to", target: "polity.satavahana-dynasty" }
+tags: ["andhra", "satavahana", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

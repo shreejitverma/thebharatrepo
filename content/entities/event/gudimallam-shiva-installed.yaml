@@ -1,0 +1,60 @@
+id: "event.gudimallam-shiva-installed"
+type: "event"
+kind: "dharma"
+names:
+  en: "A figured linga is installed at Gudimallam"
+  iast: "Guḍimallame śivaliṅgapratiṣṭhā"
+  native: "गुडिमल्लमे शिवलिङ्गप्रतिष्ठा"
+summary: >-
+  The Gudimallam linga combines the aniconic shaft with a carved standing figure identified as Shiva.
+  Archaeological and stylistic readings differ on when the image was made and first set up.
+summaries:
+  kids: >-
+    The stone linga at Gudimallam has a figure of Shiva carved onto it. Archaeologists study the ground
+    around it to learn when it may have been placed there.
+  teen: >-
+    Excavation distinguished an early open-air installation from a later apsidal brick phase. This sequence
+    provides context for the Gudimallam image, whose age has also been judged from its carving style.
+region: "Gudimallam, Andhra Pradesh"
+datings:
+  - method: "archaeological-stratigraphic"
+    range: { earliest: "200 BCE", latest: "1 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Open-air phase proposed by I. K. Sarma and the Archaeological Survey of India"
+    sources: ["src.asi-1979-indian-archaeology-1973-74", "src.srinivasan-1984-unhinging-siva"]
+    note: >-
+      The excavators inferred an early railing around the open-air linga from associated remains and dated
+      this phase to the second or first century BCE.
+  - method: "art-historical"
+    range: { earliest: "1 CE", latest: "100 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "First-century CE stylistic placement (Gritli von Mitterwallner)"
+    sources: ["src.srinivasan-1984-unhinging-siva"]
+    note: >-
+      As discussed by Doris Srinivasan, von Mitterwallner assigned the carving to the first century CE
+      on stylistic grounds. This would also place its installation in the Common Era.
+claims:
+  - text: >-
+      The excavation report describes a brick apsidal structure raised around the linga in a subsequent
+      phase.
+    grade: "B"
+    sources: ["src.asi-1979-indian-archaeology-1973-74"]
+  - text: >-
+      The shaft carries a standing figure holding a ram and an axe, the attributes read in the literature as
+      an early representation of Shiva.
+    grade: "B"
+    sources:
+      - { id: "src.rao-1911-five-bana-inscriptions-gudimallam", locator: "p. 104" }
+      - "src.srinivasan-1984-unhinging-siva"
+relations: []
+debate: >-
+  The excavators placed the open-air setting in the later centuries BCE. Gritli von Mitterwallner
+  argued for a first-century CE date for the sculpture, which would move its earliest possible
+  installation later.
+image:
+  commons: "File:Parasurameswara Swamy Shiva temple Gudimallam, ancient Shiva Linga, Yarpedu, Chittoor Andhra Pradesh - 6.jpg"
+  alt: "View of the Parasurameswara temple at Gudimallam"
+  credit: "Ms Sarah Welch"
+  license: "CC BY-SA 4.0"
+tags: ["gudimallam", "shaivism", "linga"]
+review: { status: "draft", author: "codex-gpt-6" }

@@ -1,0 +1,38 @@
+id: event.magadha-kikata-cultural-frontier-attested
+type: event
+kind: event
+names:
+  en: "Vedic hymns mark a frontier with Kikata and Magadha"
+  iast: "Kīkaṭa-Magadha-sīmā"
+  native: "कीकट-मगध-सीमा"
+summary: "Rigveda 3.53 speaks of Kikata as a land whose cattle Indra should recover, and later Atharvavedic prose treats Magadha as a people on the eastern edge of Vedic society. The passages record ritual and cultural distance. They are not a conquest diary."
+summaries:
+  kids: "Early Vedic poems talk about Kikata and, later, Magadha as peoples to the east who stood outside the usual sacrifices. The hymns argue with those neighbours. They do not give a battle report."
+  teen: "Rigveda 3.53.14 asks what Indra's cattle are doing among the Kikatas. Atharvavedic texts name Magadha in ways that keep the region culturally distinct from Kuru-Panchala sacrifice. Historians read both as an eastern frontier of Vedic settlement."
+region: "Eastern fringe of Vedic settlement, Kikata and Magadha"
+datings:
+  - method: textual-internal
+    range: { earliest: "1200 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Rigvedic and Atharvavedic notices of the eastern fringe"
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.whitney-1905-atharva-veda-samhita
+      - src.witzel-1997-early-sanskritization-kuru
+    note: "The Kikata verse sits in a family-book hymn, and Magadha notices continue in Atharvavedic texts. The wide range covers both layers without collapsing them into one campaign."
+claims:
+  - text: "Rigveda 3.53.14 asks what cattle are doing among the Kikatas and names their chief Pramaganda, a verse widely read as an early notice of a non-Vedic group to the east."
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "3.53.14" }
+  - text: "Atharvaveda 5.22.14 wishes malarial fever (takman) away to the Gandharis, Mujavants, Angas, and Magadhas, while Book 15, the Vratya book, gives the Vratya a magadha (a man of Magadha, or bard) as companion."
+    grade: A
+    sources:
+      - { id: src.whitney-1905-atharva-veda-samhita, locator: "5.22.14 and Book 15" }
+      - src.bloomfield-1899-atharvaveda
+relations:
+  - { kind: related-to, target: polity.magadha }
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.atharvaveda }
+tags: ["magadha", "kikata", "frontier"]
+review: { status: draft, author: "grok-4.7" }

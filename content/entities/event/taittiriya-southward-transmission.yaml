@@ -1,0 +1,37 @@
+id: event.taittiriya-southward-transmission
+type: event
+kind: dharma
+names:
+  en: "The Taittiriya Yajurveda takes root south of the Vindhyas"
+  iast: "Taittirīya-dakṣiṇa-pravāha"
+  native: "तैत्तिरीय-दक्षिण-प्रवाह"
+summary: "The Taittiriya school of the Black Yajurveda became the Vedic recitation of much of the Deccan and the Tamil country. Michael Witzel's localisation of Vedic schools traces that southern hold. Living Taittiriya recitation is later evidence of the same school, not the date of its arrival."
+summaries:
+  kids: "A branch of the Yajurveda called Taittiriya became the Veda most priests recited in southern India. Families there still chant it in the old way."
+  teen: "The Black Yajurveda of the Taittiriyas, translated in Arthur Berriedale Keith's Veda of the Black Yajus School, spread south of the Vindhyas. Witzel's map of Vedic schools treats the Deccan and the far south as Taittiriya country."
+region: "Deccan and southern India"
+datings:
+  - method: linguistic
+    range: { earliest: "600 BCE", latest: "200 BCE", precision: century, circa: true }
+    grade: C
+    label: "Southern establishment of Taittiriya transmission"
+    sources:
+      - src.keith-1914-veda-black-yajus-school
+      - src.pollet-1987-india-ancient-world
+      - src.gonda-1975-vedic-literature
+    note: "Keith translated the Taittiriya Samhita. Witzel's localisation essay places the school's later geography in the peninsula. The range is the mid to late first millennium BCE spread, not the date of medieval southern inscriptions."
+claims:
+  - text: "The Taittiriya Samhita is a Black Yajurveda, with mantras and explanation mixed in one collection."
+    grade: A
+    sources:
+      - src.keith-1914-veda-black-yajus-school
+      - src.gonda-1975-vedic-literature
+  - text: "Witzel's survey of where Vedic schools are found places Taittiriya transmission south of the Vindhyas, including the Deccan and the Tamil region."
+    grade: B
+    sources:
+      - { id: src.pollet-1987-india-ancient-world, locator: "pp. 173-213" }
+relations:
+  - { kind: related-to, target: text.krishna-yajurveda }
+  - { kind: related-to, target: event.vedic-schools-diverge }
+tags: ["taittiriya", "yajurveda", "deccan"]
+review: { status: draft, author: "grok-4.7" }

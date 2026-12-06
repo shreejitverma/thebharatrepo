@@ -1,0 +1,76 @@
+id: "event.devni-mori-stupa-relic-deposit"
+type: "event"
+kind: "dharma"
+names:
+  en: "Monks build the Devni Mori Mahastupa and enshrine its relic casket"
+summary: >-
+  A stone relic casket found inside the great stupa at Devni Mori in northern Gujarat states in Sanskrit
+  verse that the stupa was built in year 127 of the Kathika kings, in the reign of a king Rudrasena, and
+  that the casket holding relics of the Buddha was laid beneath its floor. The calendar date is contested:
+  read in the Shaka era it falls in 205 to 206 CE, but coins found in the stupa favour 375 to 377 CE.
+summaries:
+  kids: >-
+    Archaeologists digging a large Buddhist mound in Gujarat found a stone box inside it. Writing on the
+    box says monks built the stupa and placed relics of the Buddha under its floor.
+  teen: >-
+    The Devni Mori casket names the monks who oversaw the work and the king Rudrasena, and gives the year
+    127 of an era called Kathika. Silver coins of the Western Kshatrapa Vishvasena (reigned c. 293 to 304 CE)
+    found beneath the casket show the stupa cannot precede the late third century CE, ruling out the early
+    Shaka reading.
+region: "Devni Mori near Shamlaji, Aravalli district, Gujarat"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "375 CE", latest: "377 CE", precision: "year", circa: true }
+    grade: "B"
+    label: "Kathika year 127 in the era of 248 to 249 CE (excavators' revised view; V. V. Mirashi)"
+    sources:
+      - { id: "src.mehta-1966-excavation-at-devnimori", locator: "Inscriptions" }
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 65, Devni-Mori Casket Inscription of the Reign of Rudrasena" }
+    note: >-
+      Mehta and Chowdhary provisionally equated the Kathika era with the era beginning in 248 to 249 CE,
+      giving 375 CE. Mirashi, reading it as the Abhira era, gives 376 to 377 CE. Both rely on the coin
+      hoard found below the casket, whose latest issues are of Vishvasena.
+  - method: "epigraphic"
+    range: { earliest: "205 CE", latest: "206 CE", precision: "year", circa: true }
+    grade: "C"
+    label: "Kathika year 127 as a Shaka-era date (first published reading)"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 65, Devni-Mori Casket Inscription of the Reign of Rudrasena" }
+      - { id: "src.mehta-1966-excavation-at-devnimori", locator: "Inscriptions" }
+    note: >-
+      The first editors identified Rudrasena with the Western Kshatrapa Rudrasena I and referred year 127
+      to the Shaka era. They abandoned this after the coins from the stupa core were studied.
+claims:
+  - text: >-
+      The casket inscription dates the building of the Mahastupa to year 127 of the Kathika kings in the
+      reign of Rudrasena, names the monks Agnivarman and Sudarshana in connection with overseeing the work,
+      and says Varaha, son of Sena, placed the relic casket.
+    grade: "A"
+    sources:
+      - { id: "src.mehta-1966-excavation-at-devnimori", locator: "Inscriptions" }
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "No. 65, Devni-Mori Casket Inscription of the Reign of Rudrasena" }
+  - text: >-
+      A pot of eight silver coins found below the relic casket ends with issues of the Western Kshatrapa
+      Vishvasena (reigned c. 293 to 304 CE), showing that the stupa core cannot precede the late third
+      century CE.
+    grade: "B"
+    sources:
+      - { id: "src.mehta-1966-excavation-at-devnimori", locator: "Inscriptions" }
+  - text: >-
+      The casket and stupa were found during excavations by the M.S. University of Baroda between 1960 and
+      1963.
+    grade: "A"
+    sources: ["src.mehta-1966-excavation-at-devnimori"]
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - kind: "related-to"
+    target: "polity.western-satraps"
+    note: "The link is a pot of Western Kshatrapa coins under the casket, and an abandoned reading of Rudrasena as Rudrasena I. The preferred reading names a Kathika king."
+debate: >-
+  The first editors read year 127 as a Shaka date of 205 to 206 CE under the Western Kshatrapa Rudrasena I.
+  The coin evidence from the stupa core led the excavators and Mirashi to a later era beginning in 248 to
+  249 CE and a date near 376 CE; the identity of the Kathika era remains unproven. Editors also differ on a
+  phrase in the verse, reading Pasantikapalli as the monastic locality (Mehta and Chowdhary) or splitting it
+  into two monk overseers, Pasantika and Padda (Mirashi).
+tags: ["buddhism", "gujarat", "relics", "stupa"]
+review: { status: "draft", author: "claude-opus-5-5" }

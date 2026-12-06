@@ -1,0 +1,43 @@
+id: "event.bhattiprolu-relic-casket-deposited"
+type: "event"
+kind: "dharma"
+names:
+  en: "Donors enshrine Buddhist relics at Bhattiprolu"
+summary: >-
+  Inscribed caskets from the Bhattiprolu stupa record Buddhist relic deposits and name contributors
+  associated with King Kubiraka. Their lettering preserves a distinctive southern form of Brahmi.
+summaries:
+  kids: >-
+    At Bhattiprolu, donors placed Buddhist relics in nested containers. The writing on the caskets
+    preserves names of people who helped.
+  teen: >-
+    The Bhattiprolu records connect relic enshrinement with organised local giving. Their Brahmi letter
+    forms are important for the history of writing in the southern subcontinent.
+region: "Bhattiprolu, Andhra Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "300 BCE", latest: "100 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Palaeography of the Bhattiprolu inscriptions"
+    sources:
+      - { id: "src.burgess-1894-epigraphia-indica-vol-2", locator: "The Bhattiprolu Inscriptions" }
+      - "src.salomon-1998-indian-epigraphy"
+    note: >-
+      The deposits carry no calendar year. Bühler and Salomon place the archaic southern Brahmi variant of
+      the caskets in the third to second centuries BCE.
+claims:
+  - text: >-
+      The inscriptions on the caskets and crystal vessel refer to relics and record a group associated with
+      Kubiraka, styled king.
+    grade: "A"
+    sources:
+      - { id: "src.burgess-1894-epigraphia-indica-vol-2", locator: "The Bhattiprolu Inscriptions" }
+  - text: >-
+      The Bhattiprolu records preserve a local Brahmi variant with distinctive vowel notation.
+    grade: "B"
+    sources: ["src.salomon-1998-indian-epigraphy"]
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "related-to", target: "concept.brahmi-to-gupta-script" }
+tags: ["buddhism", "andhra", "relics"]
+review: { status: "draft", author: "codex-gpt-6" }

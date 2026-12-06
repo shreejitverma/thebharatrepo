@@ -1,0 +1,43 @@
+id: "event.pushyamitra-horse-sacrifices"
+type: "event"
+kind: "dharma"
+names:
+  en: "Pushyamitra performs two horse sacrifices"
+  iast: "Puṣyamitrasya dviraśvamedhaḥ"
+  native: "पुष्यमित्रस्य द्विरश्वमेधः"
+summary: >-
+  Dhanadeva's later Ayodhya inscription credits the Shunga founder Pushyamitra with two ashvamedhas, or
+  royal horse sacrifices. The record preserves a memory of Vedic ritual as part of Shunga sovereignty.
+summaries:
+  kids: >-
+    An old inscription remembers King Pushyamitra for holding two important Vedic ceremonies called horse
+    sacrifices.
+  teen: >-
+    The Ayodhya inscription calls Pushyamitra a commander and credits him with two ashvamedhas. His
+    reconstructed reign places the ceremonies in the second century BCE.
+region: "Shunga-ruled northern India"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "190 BCE", latest: "145 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Reconstructed reign of Pushyamitra"
+    sources:
+      - "src.singh-2008-ancient-early-medieval-india"
+      - "src.thapar-2012-asoka-decline-mauryas"
+      - { id: "src.sircar-1942-select-inscriptions-vol-1", locator: "Ayodhya Stone Inscription of Dhanadeva" }
+    note: >-
+      The rites belong to the Shunga founder's reign, within which their specific years are uncertain.
+claims:
+  - text: >-
+      Dhanadeva's Ayodhya inscription calls Pushyamitra a commander and describes him as having performed the
+      ashvamedha twice.
+    grade: "A"
+    sources:
+      - { id: "src.sircar-1942-select-inscriptions-vol-1", locator: "Ayodhya Stone Inscription of Dhanadeva" }
+      - "src.salomon-1998-indian-epigraphy"
+relations:
+  - { kind: "related-to", target: "person.pushyamitra-shunga" }
+  - { kind: "related-to", target: "polity.shunga-dynasty" }
+  - { kind: "related-to", target: "event.pushyamitra-overthrows-brihadratha" }
+tags: ["shunga", "vedic-ritual", "ashvamedha"]
+review: { status: "draft", author: "codex-gpt-6" }

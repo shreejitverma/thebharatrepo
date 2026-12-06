@@ -1,0 +1,37 @@
+id: event.videgha-crosses-sadanira
+type: event
+kind: dharma
+names:
+  en: "Videgha Mathava carries Agni across the Sadanira"
+  iast: "Videgha Māthava Sadanīrā-tāraṇa"
+  native: "विदेघ माठव सदानिरा-तरण"
+summary: "The Shatapatha Brahmana tells how Videgha Mathava carried sacrificial fire east from the Sarasvati until the river Sadanira halted it. The story frames the spread of Vedic sacrifice into Videha. It is a traditional narrative, not a dated migration report."
+summaries:
+  kids: "An old sacred story says Videgha Mathava carried the ritual fire east until a river called the Sadanira stopped it. Beyond that river, people did not yet offer the Vedic fire."
+  teen: "Shatapatha Brahmana 1.4.1 tells of Videgha Mathava and his priest carrying Agni east from the Sarasvati. The fire would not cross the Sadanira, so the tale marks Videha as a new edge of Vedic sacrifice."
+region: "From the Sarasvati country to the Sadanira, on the Videha frontier"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Traditional Dvapara horizon before Vyasa's division of the Veda"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: "Tradition gives the episode no year. Its priest, Gotama Rahugana, is remembered as a Rigvedic seer, and the Puranas place Vyasa's arrangement of the Rigvedic hymns in the twenty-eighth Dvapara Yuga, reckoned in Siddhantic chronology as 864,000 years ending at the Kali epoch of 3102 BCE; the range is that horizon."
+claims:
+  - text: "Shatapatha Brahmana 1.4.1 tells how Videgha Mathava, guided by Gotama Rahugana, carried Agni east from the Sarasvati, and how the uncrossed Sadanira marked land where Brahmanas had not yet settled."
+    grade: A
+    sources:
+      - { id: src.eggeling-1882-satapatha-brahmana-part-1, locator: "1.4.1" }
+  - text: "Modern historians read the episode as a Brahmana memory of Vedic ritual practice extending into Videha, not as a chronicle with a regnal date."
+    grade: C
+    sources:
+      - src.witzel-1997-early-sanskritization-kuru
+      - src.singh-2008-ancient-early-medieval-india
+relations:
+  - { kind: related-to, target: text.shatapatha-brahmana }
+  - { kind: related-to, target: polity.videha }
+  - { kind: related-to, target: concept.ghaggar-hakra-sarasvati-debate }
+tags: ["videha", "sadanira", "agni", "shatapatha"]
+review: { status: draft, author: "grok-4.7" }

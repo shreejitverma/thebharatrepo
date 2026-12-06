@@ -1,0 +1,46 @@
+id: "event.sonkh-naga-temple-founded"
+type: "event"
+kind: "dharma"
+names:
+  en: "Builders raise the Kushana-period Naga shrine at Sonkh"
+summary: >-
+  During Kushana occupation, builders raised a brick shrine associated with Naga worship on the site
+  of an older sanctuary at Sonkh. Sculpted serpent figures and architectural fragments survive from
+  the later shrine.
+summaries:
+  kids: >-
+    Builders at Sonkh put up a shrine decorated with carvings of serpent beings called Nagas.
+    Archaeologists found the remains of an older building underneath.
+  teen: >-
+    Excavators call the structure Apsidal Temple 2. Its older foundations are pre-Kushana, while the
+    sculpture and other finds show that the Kushana-period building served Naga worship.
+region: "Sonkh, Mathura district, Uttar Pradesh"
+datings:
+  - method: "archaeological-stratigraphic"
+    range: { earliest: "100 CE", latest: "175 CE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Härtel's Kushana phase of Apsidal Temple 2"
+    sources:
+      - { id: "src.hartel-1993-excavations-at-sonkh", locator: "Apsidal Temple No. 2" }
+      - "src.singh-2004-cults-shrines-mathura"
+    note: >-
+      Stratigraphy, brick dimensions, sculpture and coins place the upper shrine near the beginning of
+      the Kanishka era.
+claims:
+  - text: >-
+      The upper shrine incorporates remains of an earlier sanctuary dating to the first century BCE.
+    grade: "B"
+    sources:
+      - { id: "src.hartel-1993-excavations-at-sonkh", locator: "Apsidal Temple No. 2" }
+      - "src.singh-2004-cults-shrines-mathura"
+  - text: >-
+      Serpent imagery associated with the sanctuary supports the interpretation that it served Naga worship.
+    grade: "B"
+    sources:
+      - { id: "src.hartel-1993-excavations-at-sonkh", locator: "Apsidal Temple No. 2" }
+      - "src.singh-2004-cults-shrines-mathura"
+relations:
+  - { kind: "related-to", target: "tradition.mathura-art" }
+  - { kind: "related-to", target: "polity.kushan-empire" }
+tags: ["sonkh", "naga", "temple"]
+review: { status: "draft", author: "codex-gpt-6" }

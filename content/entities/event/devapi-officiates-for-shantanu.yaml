@@ -1,0 +1,42 @@
+id: event.devapi-officiates-for-shantanu
+type: event
+kind: dharma
+names:
+  en: "Devapi acts as hotri for Shantanu in a drought"
+  iast: "Devāpi-Śantanu-hotra"
+  native: "देवापि-शंतनु-होत्र"
+summary: "Rigveda 10.98 is Devapi's hymn asking the gods for rain on behalf of King Shantanu. Yaska retells the setting as a drought in which the elder brother, barred from the throne, serves as hotri priest. The episode is traditional."
+summaries:
+  kids: "A Rigveda hymn shows Devapi praying for rain for King Shantanu during a long drought. Later teachers said the two men were brothers, and that the priest had given up the throne."
+  teen: "Rigveda 10.98 is a rain hymn spoken by Devapi for Shantanu. Yaska's Nirukta supplies the story that a twelve-year drought followed a disputed succession and that Devapi then officiated for his brother."
+region: "Kuru country, in the traditional story"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3300 BCE", latest: "3102 BCE", precision: century, circa: true }
+    grade: D
+    label: "Late Dvapara Kuru genealogy before the Bharata war"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: "In Puranic genealogy (Vishnu Purana 4.20), Devapi and Shantanu are Kuru brothers three generations before the Pandavas (Shantanu is their great-grandfather) and the Kurukshetra war, placing the drought and rain rite near the close of the Dvapara Yuga before the 3102 BCE Kali epoch."
+claims:
+  - text: "Rigveda 10.98 is attributed to Devapi Arshtishena, who invokes Brihaspati and the gods to send rain for Shantanu."
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "10.98" }
+  - text: "Yaska's Nirukta 2.10 narrates that when the younger brother Shantanu assumed the Kuru throne while elder Devapi practised austerity, Parjanya withheld rain for twelve years until Devapi served as Shantanu's purohita and recited the rain hymn."
+    grade: A
+    sources:
+      - { id: src.sarup-1920-nighantu-nirukta, locator: "Nirukta 2.10" }
+  - text: "Modern philology places Mandala 10 of the Rigveda around 1200 to 1000 BCE and Yaska's Nirukta around 700 to 400 BCE; these date the hymn and its commentary rather than historical reigns."
+    grade: C
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.sarup-1920-nighantu-nirukta
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.nirukta }
+  - { kind: related-to, target: person.yaska }
+  - { kind: related-to, target: polity.kuru-kingdom }
+tags: ["devapi", "shantanu", "rain"]
+review: { status: draft, author: "grok-4.7" }
