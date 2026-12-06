@@ -8,6 +8,7 @@ summaries:
   kids: "Balasaraswati danced Bharatanatyam at a music festival in Madras. The Academy printed her name on the programme for New Year’s Day in 1939."
   teen: "The Academy’s conference programme documents Balasaraswati’s recital in its 1938 season, which continued into January 1939. It records how artists from hereditary dance lineages appeared in new cultural institutions."
 region: "Madras, now Chennai"
+location: { name: "Music Academy, Chennai (Madras)", lat: 13.0459, lon: 80.2595 }
 datings:
   - method: documentary
     range: { earliest: "1939", latest: "1939", precision: day, circa: false }

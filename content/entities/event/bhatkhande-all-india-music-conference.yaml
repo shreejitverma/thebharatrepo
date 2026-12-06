@@ -8,6 +8,7 @@ summaries:
   kids: "Musicians and scholars met in Baroda to compare the ways they learned and taught Indian music. Their meeting lasted six days."
   teen: "Bhatkhande helped bring musicians and scholars to Baroda in 1916. The proceedings show that raga classification and notation were debated across regional systems of music."
 region: "Baroda, now Vadodara"
+location: { name: "Vadodara (Baroda)", lat: 22.3000, lon: 73.2000 }
 datings:
   - method: documentary
     range: { earliest: "1916", latest: "1916", precision: day, circa: false }
