@@ -8,6 +8,7 @@ summaries:
   kids: "For years the East India Company charged people a tax when they came to Prayag on pilgrimage. By 1840 it had ended that tax."
   teen: "Ending the levy removed one way the Company collected revenue from pilgrimage at the confluence, where Prayagwal priests also played a role."
 region: "Allahabad (now Prayagraj), Uttar Pradesh"
+location: { name: "Prayagraj (Allahabad)", lat: 25.4500, lon: 81.8500 }
 datings:
   - method: documentary
     range: { earliest: "1840", latest: "1840", precision: year, circa: false }
