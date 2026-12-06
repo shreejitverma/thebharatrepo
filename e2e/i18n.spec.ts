@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { onBasemap } from '../src/components/kaalchakra/mapState';
+import { expectUrl } from './url';
 
 /**
  * Languages: Hindi under /hi beside English at the unprefixed URLs (src/i18n/locales.ts, docs/i18n.md).
@@ -174,11 +175,11 @@ test.describe('language switcher', () => {
     await page.goto(TRANSLATED_ENTITY);
     await expect(page.locator('.lang-switch summary')).toContainText('English');
     await switchTo(page, 'हिन्दी');
-    await expect(page).toHaveURL(new RegExp(`/hi${TRANSLATED_ENTITY}$`));
+    await expectUrl(page, new RegExp(`/hi${TRANSLATED_ENTITY}$`));
     await expect(page.locator('h1')).toHaveText('अशोक');
     await expect(page.locator('.lang-switch li a[aria-current="true"]')).toHaveText('हिन्दी');
     await switchTo(page, 'English');
-    await expect(page).toHaveURL(new RegExp(`${TRANSLATED_ENTITY}$`));
+    await expectUrl(page, new RegExp(`${TRANSLATED_ENTITY}$`));
     await expect(page.locator('h1')).toHaveText('Ashoka');
   });
 
@@ -186,7 +187,7 @@ test.describe('language switcher', () => {
     await page.goto('/kaalchakra?view=list&id=person.ashoka');
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible({ timeout: 20_000 });
     await switchTo(page, 'हिन्दी');
-    await expect(page).toHaveURL(/\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
     // The interactive Kaalchakra replaces its server placeholder once its code and items have loaded.
     await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
   });
@@ -380,7 +381,7 @@ test.describe('search in each language', () => {
     await page.goto('/hi/methodology');
     await page.locator('#site-search').fill('Maurya');
     await page.locator('#site-search').press('Enter');
-    await expect(page).toHaveURL(/\/hi\/search\?q=Maurya$/);
+    await expectUrl(page, /\/hi\/search\?q=Maurya$/);
     await expect(page.locator('.search-result').first()).toBeVisible();
   });
 });
@@ -396,7 +397,7 @@ test.describe('Kaalchakra in Hindi', () => {
     await expect(page.locator('.kc-page [lang="en"] .kc-toolbar')).toBeVisible();
     // Changing the view rewrites the address in place, still under /hi.
     await page.locator('.kc-toolbar button', { hasText: 'River' }).click();
-    await expect(page).toHaveURL(/\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
     expect(errors).toEqual([]);
   });
 
