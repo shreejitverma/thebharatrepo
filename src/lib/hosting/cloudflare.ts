@@ -14,12 +14,12 @@
  */
 
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../../i18n/locales';
-import { MARKDOWN_PAGE_PATTERNS } from '../agents/negotiation';
+import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
 import { contentSignalValue } from '../agents/robots';
 import { CATEGORIES } from '../content/labels';
 import { entityHref, sourceHref } from '../content/hrefs';
 import { SITE_URL } from '../content/site-url';
-import type { WorkerRoutes } from './worker';
+import type { NegotiatedPage, WorkerRoutes } from './worker';
 
 export const LIMITS = {
   staticRedirects: 2000,
@@ -99,9 +99,50 @@ export function markdownPagesPattern(patterns: readonly string[] = MARKDOWN_PAGE
     .join('|');
 }
 
+/**
+ * The agent discovery rules of next.config.ts (discoveryHeaders and homeMarkdownRewrite in
+ * src/lib/agents/negotiation.ts), split by who applies each on Cloudflare:
+ *
+ * - a rule that depends on the Accept header belongs to a page negotiated at one exact path, which the Worker serves:
+ *   its Markdown file comes from the rewrite, the `has` rule gives the Markdown's headers and the `missing` rule the
+ *   HTML page's;
+ * - a rule with no condition is a file the asset layer serves, so it becomes a `_headers` rule. A header that every
+ *   file already gets (SITE_HEADERS) is left out, because `_headers` would join the two values into one.
+ *
+ * It throws on a rule of any other shape, so a rule added to next.config.ts cannot be silently missing here.
+ */
+export function discoveryRouting(): { negotiated: Record<string, NegotiatedPage>; files: [string, Record<string, string>][] } {
+  const rewrites = [homeMarkdownRewrite()];
+  const negotiated: Record<string, { markdown: string; markdownHeaders: Record<string, string>; pageHeaders: Record<string, string> }> = {};
+  const files: [string, Record<string, string>][] = [];
+  const record = (headers: readonly { key: string; value: string }[]) => Object.fromEntries(headers.map((h) => [h.key, h.value]));
+  for (const rule of discoveryHeaders()) {
+    if (/[:*(]/.test(rule.source)) throw new Error(`discovery header rule ${rule.source} is a pattern; the Cloudflare routing only takes exact paths`);
+    const has = 'has' in rule ? rule.has : undefined;
+    const missing = 'missing' in rule ? rule.missing : undefined;
+    const condition = has ?? missing;
+    if (!condition) {
+      files.push([rule.source, Object.fromEntries(Object.entries(record(rule.headers)).filter(([name, value]) => SITE_HEADERS[name] !== value))]);
+      continue;
+    }
+    const rewrite = rewrites.find((r) => r.source === rule.source);
+    if ((has && missing) || condition.length !== 1 || condition[0] !== ACCEPTS_MARKDOWN || !rewrite) {
+      throw new Error(`discovery header rule for ${rule.source} has a condition the Cloudflare Worker does not implement`);
+    }
+    const page = (negotiated[rule.source] ??= { markdown: rewrite.destination, markdownHeaders: {}, pageHeaders: {} });
+    Object.assign(has ? page.markdownHeaders : page.pageHeaders, record(rule.headers));
+  }
+  for (const rewrite of rewrites) {
+    if (rewrite.has.length !== 1 || rewrite.has[0] !== ACCEPTS_MARKDOWN) throw new Error(`the rewrite of ${rewrite.source} has a condition the Cloudflare Worker does not implement`);
+    negotiated[rewrite.source] ??= { markdown: rewrite.destination, markdownHeaders: {}, pageHeaders: {} };
+  }
+  return { negotiated, files };
+}
+
 export function workerRoutes(aliases: Aliases): WorkerRoutes {
   return {
     markdownPages: markdownPagesPattern(),
+    negotiated: discoveryRouting().negotiated,
     kaalchakraPaths: LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')),
     kaalchakraAliases: Object.fromEntries(sorted(aliases.entities)),
     pathRedirects: Object.fromEntries(aliasPagePaths(aliases)),
@@ -118,6 +159,7 @@ export function workerRoutes(aliases: Aliases): WorkerRoutes {
  * file cannot be generated from here (Wrangler reads its configuration as it is), so src/lib/hosting/cloudflare.test.ts
  * fails when the two differ.
  *
+ * - The home page, which is served as Markdown to a request that asks for it (discoveryRouting).
  * - The Kaalchakra page in every language, for the deep links of merged entities.
  * - Every first path segment of an English page with a Markdown rendition, for content negotiation and the old
  *   pages of merged records. "/*" matches any depth below it.
@@ -131,7 +173,7 @@ export function workerFirstPatterns(): string[] {
     if (segment.startsWith(':category(')) return [...CATEGORIES];
     throw new Error(`Markdown page pattern starts with the parameter ${segment}, which cannot be listed as paths`);
   });
-  const patterns = [...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, '!/*.txt'];
+  const patterns = [...Object.keys(discoveryRouting().negotiated), ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, '!/*.txt'];
   if (patterns.length > LIMITS.workerFirstEntries) throw new Error(`run_worker_first would have ${patterns.length} entries; Cloudflare allows ${LIMITS.workerFirstEntries}`);
   return patterns;
 }
@@ -182,7 +224,9 @@ export function redirectsFile(aliases: Aliases): string {
 
 /**
  * The `_headers` file, for the responses the asset layer serves on its own. The Worker sets the headers of the
- * responses it handles (the Markdown renditions and the English content pages), where these rules do not apply.
+ * responses it handles (the Markdown renditions, the English content pages and the home page), where these rules do
+ * not apply. The agent discovery files (the home page's Markdown, auth.md, the API catalog) are plain files, so
+ * their headers are here.
  */
 export function headersFile(): string {
   const rules: [string, Record<string, string>][] = [
@@ -190,6 +234,7 @@ export function headersFile(): string {
     [WORKERS_DEV_HOSTS, { 'X-Robots-Tag': 'noindex' }],
     ...[NEXT_STATIC, ...IMMUTABLE_DIRECTORIES].map((dir) => [`${dir}/*`, { 'Cache-Control': IMMUTABLE }] as [string, Record<string, string>]),
     ...BINARY_FILES.map((files) => [files, { 'Content-Type': 'application/octet-stream' }] as [string, Record<string, string>]),
+    ...discoveryRouting().files,
   ];
   if (rules.length > LIMITS.headerRules) throw new Error(`_headers would hold ${rules.length} rules; Cloudflare allows ${LIMITS.headerRules}`);
   const lines = ['# Generated by scripts/build-cloudflare.ts from src/lib/hosting/cloudflare.ts. Do not edit.'];

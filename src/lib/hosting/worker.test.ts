@@ -16,6 +16,9 @@ const routes = workerRoutes({
 const handle = createHandler(routes);
 
 const FILES: Record<string, { type: string; body: string }> = {
+  '/': { type: 'text/html; charset=utf-8', body: '<html lang="en">home' },
+  '/index.md': { type: 'text/markdown', body: '# The Bharat Repo' },
+  '/hi': { type: 'text/html; charset=utf-8', body: '<html lang="hi">home' },
   '/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="en">kaalchakra' },
   '/hi/kaalchakra': { type: 'text/html; charset=utf-8', body: '<html lang="hi">kaalchakra' },
   '/archive/person/ashoka': { type: 'text/html; charset=utf-8', body: '<html lang="en">Ashoka' },
@@ -171,10 +174,47 @@ describe('Markdown content negotiation', () => {
   });
 });
 
+describe('the home page', () => {
+  const DISCOVERY = '</index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog", </llms.txt>; rel="describedby"; type="text/markdown", </auth.md>; rel="help"; type="text/markdown"';
+
+  it('is served as its Markdown to a request that asks for it, with the headers of a Markdown rendition', async () => {
+    for (const path of ['/', '/?utm=x']) {
+      const { response, assets } = await get(path, { Accept: 'text/markdown, text/html;q=0.8' });
+      expect(response.status).toBe(200);
+      expect(await response.text()).toBe('# The Bharat Repo');
+      expect(response.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
+      expect(response.headers.get('link')).toBe(`<${SITE}/>; rel="canonical"`);
+      expect(response.headers.get('content-signal')).toBe('search=yes, ai-input=yes, ai-train=yes');
+      expect(response.headers.get('vary')).toBe('Accept');
+      expect(response.headers.get('access-control-allow-origin')).toBe('*');
+      expect(new URL(assets.requests[0].url).pathname).toBe('/index.md');
+    }
+  });
+
+  it('is served as HTML to a browser, naming the discovery files in one Link header', async () => {
+    for (const headers of [undefined, { Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' }]) {
+      const { response } = await get('/', headers);
+      expect(response.status).toBe(200);
+      expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8');
+      expect(await response.text()).toContain('<html lang="en">');
+      expect(response.headers.get('link')).toBe(DISCOVERY);
+      expect(response.headers.get('vary')).toBe('Accept');
+      expect(response.headers.get('content-signal')).toBeNull();
+    }
+  });
+
+  it('in another language is never Markdown and carries no discovery Link', async () => {
+    const { response } = await get('/hi', { Accept: 'text/markdown' });
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('<html lang="hi">');
+    expect(response.headers.get('link')).toBeNull();
+  });
+});
+
 describe('the Worker\'s own workers.dev addresses', () => {
   it('serve a copy of the site that search engines must not index; the public host is indexable', async () => {
     const assets = fakeAssets();
-    for (const path of ['/archive/person/ashoka', '/archive/person/ashoka.md', '/no-such-page', '/kaalchakra?id=event.dholavira-unesco-inscription', '/kaalchakra']) {
+    for (const path of ['/', '/archive/person/ashoka', '/archive/person/ashoka.md', '/no-such-page', '/kaalchakra?id=event.dholavira-unesco-inscription', '/kaalchakra']) {
       for (const host of ['thebharatrepo.example.workers.dev', 'pr-12-thebharatrepo.example.workers.dev']) {
         expect((await handle(new Request(`https://${host}${path}`), assets)).headers.get('x-robots-tag'), `${host}${path}`).toBe('noindex');
       }

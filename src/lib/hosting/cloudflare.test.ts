@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ACCEPTS_MARKDOWN, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
 import { publicPages } from '../agents/pages';
 import { loadContentUncached } from '../content/load';
 import { aliasRedirects, sourceAliasRedirects } from '../content/redirects';
-import { LIMITS, aliasPagePaths, headersFile, markdownPagesPattern, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
+import { LIMITS, SITE_HEADERS, aliasPagePaths, discoveryRouting, headersFile, markdownPagesPattern, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
 import { cloudflareBuild, deploymentHost } from './target';
 
 /** wrangler.jsonc with its comment lines dropped; no value in it holds "//" at the start of a line. */
@@ -134,9 +135,83 @@ describe('_headers', () => {
         '  X-Robots-Tag: noindex',
         ...['/_next/static/*', '/pagefind/fragment/*', '/pagefind/index/*', '/pagefind/filter/*', '/fonts/:version/*'].flatMap((path) => [path, '  Cache-Control: public, max-age=31536000, immutable']),
         ...['/pagefind/*.pf_meta', '/pagefind/*.pagefind', '/pagefind/fragment/*.pf_fragment', '/pagefind/index/*.pf_index', '/pagefind/filter/*.pf_filter'].flatMap((path) => [path, '  Content-Type: application/octet-stream']),
+        '/index.md',
+        '  Content-Type: text/markdown; charset=utf-8',
+        '  Link: <https://www.thebharatrepo.com/>; rel="canonical"',
+        '  Content-Signal: search=yes, ai-input=yes, ai-train=yes',
+        '  Vary: Accept',
+        '/auth.md',
+        '  Content-Type: text/markdown; charset=utf-8',
+        '/.well-known/api-catalog',
+        '  Content-Type: application/linkset+json; charset=utf-8',
         '',
       ].join('\n'),
     );
+  });
+});
+
+describe('agent discovery (src/lib/agents/discovery.ts)', () => {
+  /** The `_headers` file as path to headers. */
+  function headerRules(): Map<string, Record<string, string>> {
+    const rules = new Map<string, Record<string, string>>();
+    let current: Record<string, string> = {};
+    for (const line of headersFile().split('\n')) {
+      if (!line || line.startsWith('#')) continue;
+      if (!line.startsWith(' ')) rules.set(line, (current = {}));
+      else current[line.slice(2, line.indexOf(': '))] = line.slice(line.indexOf(': ') + 2);
+    }
+    return rules;
+  }
+
+  it('next.config.ts takes its discovery rules from the shared source', async () => {
+    vi.resetModules();
+    const server = (await import('../../../next.config')).default;
+    const headers = await server.headers!();
+    for (const rule of discoveryHeaders()) expect(headers, rule.source).toContainEqual(rule);
+    const rewrites = (await server.rewrites!()) as { beforeFiles: unknown[] };
+    expect(rewrites.beforeFiles).toContainEqual(homeMarkdownRewrite());
+  });
+
+  it('Cloudflare applies every discovery rule next.config.ts gives Vercel: the Worker the negotiated ones, _headers the files', () => {
+    const rules = discoveryHeaders();
+    const { negotiated, files } = discoveryRouting();
+    const routes = workerRoutes({ entities: new Map(), sources: new Map() });
+    const served = headerRules();
+    let covered = 0;
+    for (const rule of rules) {
+      const expected = Object.fromEntries(rule.headers.map((h) => [h.key, h.value]));
+      const conditional = 'has' in rule || 'missing' in rule;
+      if (conditional) {
+        // Depends on Accept: the Worker serves this path, with the Markdown file the rewrite names.
+        const page = routes.negotiated[rule.source];
+        expect(page, rule.source).toBeDefined();
+        expect(page.markdown).toBe(homeMarkdownRewrite().destination);
+        expect('has' in rule ? page.markdownHeaders : page.pageHeaders, rule.source).toEqual(expected);
+        expect(('has' in rule ? rule.has : rule.missing)?.[0]).toBe(ACCEPTS_MARKDOWN);
+        expect(workerFirstPatterns()).toContain(rule.source);
+      } else {
+        // A plain file: every header is in its own `_headers` rule, or is one every file gets.
+        const own = served.get(rule.source) ?? {};
+        for (const [name, value] of Object.entries(expected)) expect(own[name] ?? SITE_HEADERS[name], `${rule.source} ${name}`).toBe(value);
+        // Never both: `_headers` would join the two values ("*, *").
+        for (const name of Object.keys(own)) expect(SITE_HEADERS[name], `${rule.source} ${name}`).toBeUndefined();
+      }
+      covered += 1;
+    }
+    expect(covered).toBe(rules.length);
+    expect(Object.keys(negotiated)).toEqual(['/']);
+    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/api-catalog']);
+    // The home page's HTML names all four discovery files in one Link header.
+    const link = routes.negotiated['/'].pageHeaders.Link;
+    for (const target of ['</index.md>; rel="alternate"; type="text/markdown"', '</.well-known/api-catalog>; rel="api-catalog"', '</llms.txt>; rel="describedby"; type="text/markdown"', '</auth.md>; rel="help"; type="text/markdown"']) {
+      expect(link).toContain(target);
+    }
+    expect(routes.negotiated['/'].markdownHeaders).toEqual({
+      'Content-Type': 'text/markdown; charset=utf-8',
+      Link: '<https://www.thebharatrepo.com/>; rel="canonical"',
+      'Content-Signal': 'search=yes, ai-input=yes, ai-train=yes',
+      Vary: 'Accept',
+    });
   });
 });
 
@@ -173,8 +248,8 @@ describe('the Worker routes', () => {
       expect(workerRunsFirst(patterns, `${page.path}.md`), page.path).toBe(true);
       expect(workerRunsFirst(patterns, `${page.path}.txt`), page.path).toBe(false);
     }
-    for (const path of [...routes.kaalchakraPaths, ...Object.keys(routes.pathRedirects), routes.notFoundPage]) expect(workerRunsFirst(patterns, path), path).toBe(true);
-    for (const path of ['/', '/hi', '/hi/archive/person/ashoka', '/search', '/data/archive.json', '/robots.txt', '/llms.txt', '/_next/static/chunks/a.js', '/archive/person/ashoka/__next._tree.txt']) {
+    for (const path of [...Object.keys(routes.negotiated), ...routes.kaalchakraPaths, ...Object.keys(routes.pathRedirects), routes.notFoundPage]) expect(workerRunsFirst(patterns, path), path).toBe(true);
+    for (const path of ['/hi', '/index.md', '/index.txt', '/auth.md', '/.well-known/api-catalog', '/hi/archive/person/ashoka', '/search', '/data/archive.json', '/robots.txt', '/llms.txt', '/_next/static/chunks/a.js', '/archive/person/ashoka/__next._tree.txt']) {
       expect(workerRunsFirst(patterns, path), path).toBe(false);
     }
   }, 30_000);

@@ -174,6 +174,20 @@ function buildProbes(size: number): Probe[] {
   add('query string', '/hi/kaalchakra?view=list&id=person.ashoka');
   add('query string', '/search?q=Harappa');
 
+  // The home page as Markdown and the agent discovery files (src/lib/agents/discovery.ts).
+  for (const accept of ['text/markdown', 'text/markdown, text/html;q=0.8', 'text/html;q=0.9, text/markdown;q=0.5']) add('home markdown negotiated', '/', { Accept: accept });
+  add('home markdown negotiated', '/?from=compare', MARKDOWN);
+  add('home page for a browser', '/', { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' });
+  for (const p of ['/index.md', '/auth.md', '/.well-known/api-catalog']) {
+    add('agent discovery file', p);
+    add('agent discovery file', p, MARKDOWN);
+  }
+  for (const locale of others) {
+    add(`markdown never negotiated (${locale})`, localePath(locale, '/'), MARKDOWN);
+    for (const p of ['/index.md', '/auth.md', '/.well-known/api-catalog']) add('not found', `/${locale}${p}`);
+  }
+  add('not found', '/.well-known/no-such-file');
+
   // A sample of each content kind: the page in every language, its Markdown, and the page negotiated.
   const kinds: PageKind[] = ['entity', 'article', 'source', 'learning', 'debate'];
   for (const kind of kinds) {
@@ -340,7 +354,10 @@ async function main() {
   });
 
   // HEAD answers like GET, for a page, a negotiated page and a file.
-  const heads = probes.filter((p) => ['entity page', 'markdown negotiated', 'markdown file', 'open data', 'alias redirect'].includes(p.kind)).slice(0, 40);
+  const heads = [
+    ...probes.filter((p) => ['home markdown negotiated', 'home page for a browser', 'agent discovery file'].includes(p.kind)),
+    ...probes.filter((p) => ['entity page', 'markdown negotiated', 'markdown file', 'open data', 'alias redirect'].includes(p.kind)).slice(0, 40),
+  ];
   await pool(heads, 8, async (probe) => {
     const [a, b] = await Promise.all([ask(reference, probe, 'HEAD'), ask(candidate, probe, 'HEAD')]);
     note('HEAD request');

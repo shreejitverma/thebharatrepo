@@ -17,7 +17,9 @@
  *    so they are never served as Markdown.
  * 4. The headers of those responses: the Markdown's content type, canonical Link, Content-Signal and Vary, and the
  *    HTML page's Link to its Markdown. `_headers` rules do not apply to responses a Worker builds.
- * 5. The 404 page (src/app/global-not-found.tsx, exported as /404), with status 404, for every address that
+ * 5. The home page asked for as Markdown, and the Link header of its HTML that names the agent discovery files
+ *    (src/lib/agents/discovery.ts): the same negotiation for one exact path, from the same rules as next.config.ts.
+ * 6. The 404 page (src/app/global-not-found.tsx, exported as /404), with status 404, for every address that
  *    matches nothing, in any language. The asset layer could serve it by itself (`not_found_handling`), but it
  *    would then give it the `_headers` of the path asked for: a missing script under /_next/static, as a browser
  *    asks for after a deployment replaced it, would be a 404 that the browser may keep for a year.
@@ -26,9 +28,21 @@
  * as WorkerRoutes, generated at build time (scripts/build-cloudflare.ts).
  */
 
+/** A page at one exact path that is served as a Markdown file when the request's Accept names text/markdown. */
+export interface NegotiatedPage {
+  /** The Markdown file, such as "/index.md". */
+  markdown: string;
+  /** Headers of the Markdown response. */
+  markdownHeaders: Readonly<Record<string, string>>;
+  /** Headers of the page served as HTML. */
+  pageHeaders: Readonly<Record<string, string>>;
+}
+
 export interface WorkerRoutes {
   /** Source of a regular expression matching, whole, the path of every English page kind that has a Markdown rendition. */
   markdownPages: string;
+  /** Pages negotiated by exact path: the home page, "/". */
+  negotiated: Readonly<Record<string, NegotiatedPage>>;
   /** The Kaalchakra page in every language: "/kaalchakra", "/hi/kaalchakra". */
   kaalchakraPaths: readonly string[];
   /** Entity id of a merged entity to the id of the entity it was merged into. */
@@ -121,6 +135,15 @@ export function createHandler(routes: WorkerRoutes) {
 
     // The asset layer serves the 404 page with 200 when it is asked for by name.
     if (pathname === routes.notFoundPage) return notFound(request, assets, site);
+
+    if (Object.prototype.hasOwnProperty.call(routes.negotiated, pathname)) {
+      const page = routes.negotiated[pathname];
+      const markdown = acceptsMarkdown(request);
+      const response = await assets.fetch(markdown ? withPath(request, page.markdown) : request);
+      if (response.status === 404) return notFound(request, assets, { ...site, Vary: 'Accept' });
+      if (response.status !== 200 && response.status !== 304) return withHeaders(response, site);
+      return withHeaders(response, { ...site, ...(markdown ? page.markdownHeaders : page.pageHeaders), Vary: 'Accept' });
+    }
 
     const isMarkdownFile = pathname.endsWith('.md') && markdownPage.test(pathname.slice(0, -'.md'.length));
     const isPage = markdownPage.test(pathname);
