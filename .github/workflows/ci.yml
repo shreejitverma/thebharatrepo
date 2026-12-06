@@ -15,8 +15,10 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: 1
 
-# Parallel jobs: verify, one e2e job per Playwright project, and Lighthouse. Lighthouse runs alone on its runner so Playwright never competes with it for CPU,
-# which would skew the simulated-throttling metrics its budgets gate on.
+# Parallel jobs: verify, one e2e job per Playwright project, Lighthouse, and the Cloudflare build. Lighthouse runs alone on its runner so Playwright never
+# competes with it for CPU, which would skew the simulated-throttling metrics its budgets gate on.
+# After them, on main only, the site is deployed to Cloudflare Workers; a pull request can get a preview version. Both skip, with a notice, until the
+# repository has the Cloudflare secrets. Vercel deploys from its own Git integration, independently of this workflow, until cutover (docs/deploy/cloudflare.md).
 jobs:
   verify:
     name: Lint, types, unit tests, content gates
@@ -113,3 +115,145 @@ jobs:
           # upload-artifact v4 skips dot-directories unless told otherwise, so without this nothing was uploaded.
           include-hidden-files: true
           retention-days: 14
+
+  # The site as Cloudflare serves it (docs/deploy/cloudflare.md): the static export behind the Worker, run locally in workerd. Two checks: it answers
+  # the same as `next start`, URL by URL (scripts/compare-hosts.ts lists the known differences and fails on any other), and the Chromium suite passes on it.
+  cloudflare:
+    name: Cloudflare build (parity with next start, Playwright on Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    env:
+      WRANGLER_SEND_METRICS: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-cloudflare-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'content/**', '_content/**', 'e2e/fixtures/content/**') }}
+          restore-keys: next-cloudflare-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      # The export first: both builds write .next, the Cloudflare one is complete in out/, and `next start` needs the second.
+      - name: Build the static export for Cloudflare, with the e2e fixture draft
+        run: npm run build:cloudflare:e2e
+      - name: Build for next start, the reference
+        run: npm run build:e2e
+      - name: Compare next start with the Cloudflare build, URL by URL
+        run: |
+          npx next start -p 4717 > next-start.log 2>&1 &
+          npx tsx scripts/cloudflare-serve.ts --port 8788 > cloudflare-serve.log 2>&1 &
+          npx tsx scripts/compare-hosts.ts http://localhost:4717 http://localhost:8788 --wait 240
+        env:
+          CONTENT_ROOTS: content:e2e/fixtures/content
+          HOME: /root
+      - name: Playwright on Chromium against the Cloudflare build
+        run: npx playwright test --project=desktop
+        env:
+          E2E_TARGET: cloudflare
+          HOME: /root
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-report
+          path: |
+            playwright-report/
+            test-results/
+            next-start.log
+            cloudflare-serve.log
+          retention-days: 7
+
+  # Production deploy to Cloudflare Workers: main only, and only after every other job passed. It builds for itself, without the e2e fixture content,
+  # and scripts/cloudflare-deploy.ts refuses any other build. Until the Worker has the public hostnames (the cutover in docs/deploy/cloudflare.md) this
+  # only updates its workers.dev address, so it is safe to run beside Vercel.
+  deploy-cloudflare:
+    name: Deploy to Cloudflare Workers
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, e2e, lighthouse, cloudflare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check for the Cloudflare secrets
+        id: cloudflare
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Cloudflare deploy skipped::The repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not both set, so nothing was deployed. See docs/deploy/cloudflare.md, One-time setup."
+          fi
+      # The whole history, so that the sitemap can date every page by its last commit (scripts/content-commit-date.ts).
+      - if: steps.cloudflare.outputs.configured == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - if: steps.cloudflare.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.cloudflare.outputs.configured == 'true'
+        run: npm ci
+      - if: steps.cloudflare.outputs.configured == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-cloudflare-deploy-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'content/**', '_content/**') }}
+          restore-keys: next-cloudflare-deploy-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - name: Build the static export for Cloudflare
+        if: steps.cloudflare.outputs.configured == 'true'
+        run: npm run build:cloudflare
+      - name: Deploy
+        if: steps.cloudflare.outputs.configured == 'true'
+        run: npm run deploy:cloudflare -- production
+
+  # A preview version for a pull request from this repository: uploaded beside the deployed one, at its own workers.dev address, taking no traffic.
+  # Off until the repository variable CLOUDFLARE_PREVIEWS is "true": the Worker must exist first (one production deploy), and the secrets must be set.
+  preview-cloudflare:
+    name: Cloudflare preview version
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.CLOUDFLARE_PREVIEWS == 'true'
+    needs: [verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check for the Cloudflare secrets
+        id: cloudflare
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Cloudflare preview skipped::The repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not both set, so no preview was uploaded. See docs/deploy/cloudflare.md, One-time setup."
+          fi
+      - if: steps.cloudflare.outputs.configured == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - if: steps.cloudflare.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.cloudflare.outputs.configured == 'true'
+        run: npm ci
+      - name: Build the static export for Cloudflare
+        if: steps.cloudflare.outputs.configured == 'true'
+        run: npm run build:cloudflare
+      - name: Upload the preview version
+        if: steps.cloudflare.outputs.configured == 'true'
+        # bash, so that a failed upload fails the step through the pipe (pipefail).
+        shell: bash
+        run: |
+          npm run deploy:cloudflare -- preview "pr-${{ github.event.pull_request.number }}" | tee preview.log
+          echo "Cloudflare preview version for this pull request:" >> "$GITHUB_STEP_SUMMARY"
+          grep -o 'https://[^ ]*workers\.dev[^ ]*' preview.log | sort -u | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY" || true
