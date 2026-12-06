@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { categoryOg } from '@/lib/seo/og';
+import { ATOM_TYPE, feedPath, feedTitle, hasCategoryFeed } from '@/lib/agents/feed';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
@@ -32,7 +33,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const title = t.labels.category[category];
   const description = t.common.categoryDescription[category];
   const alt = alternates(locale, `/${category}`);
-  return { title, description, alternates: alt, ...socialMetadata({ locale, title, description, image: categoryOg(locale, category), canonical: alt.canonical as string }) };
+  // The category's own Atom feed, where it has articles in this language (the site-wide feed is linked from every page).
+  const feed = hasCategoryFeed(getGraph(), locale, category) ? { types: { [ATOM_TYPE]: [{ url: feedPath(locale, category), title: feedTitle(locale, category) }] } } : {};
+  return { title, description, alternates: { ...alt, ...feed }, ...socialMetadata({ locale, title, description, image: categoryOg(locale, category), canonical: alt.canonical as string }) };
 }
 
 export default async function CategoryPage({ params }: { params: Params }) {

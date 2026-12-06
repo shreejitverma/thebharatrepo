@@ -17,6 +17,8 @@ import YAML from 'yaml';
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { contentSignalValue } from './robots';
+import { ATOM_TYPE, feedPath } from './feed';
+import { DEFAULT_LOCALE } from '../../i18n/locales';
 
 export const HOME_MARKDOWN_PATH = '/index.md';
 export const API_CATALOG_PATH = '/.well-known/api-catalog';
@@ -50,6 +52,14 @@ export function apiCatalog(site = SITE_URL) {
         license,
       },
       {
+        // The newest added or changed records and articles, as an Atom feed (RFC 4287); each language and each
+        // article category has its own, which the feed's HTML pages name in <link rel="alternate">.
+        anchor: `${site}${feedPath(DEFAULT_LOCALE)}`,
+        'service-desc': [{ href: `${site}${feedPath(DEFAULT_LOCALE)}`, type: ATOM_TYPE }],
+        'service-doc': [llms],
+        license,
+      },
+      {
         // Every content page as Markdown at its URL plus .md, or at its URL with Accept: text/markdown.
         anchor: `${site}/`,
         'service-desc': [{ href: `${site}/sitemap.xml`, type: 'application/xml' }],
@@ -70,6 +80,7 @@ No authentication is needed. ${SITE_NAME} has no accounts, API keys, OAuth flows
 - Every page, in HTML and as Markdown: the page URL plus \`.md\`, or the page URL requested with \`Accept: text/markdown\`. The home page is ${site}${HOME_MARKDOWN_PATH}.
 - The reading guide for AI agents: ${site}/llms.txt
 - Every page with its last change: ${site}/sitemap.xml
+- The newest added or changed records and articles, as an Atom feed: ${site}${feedPath(DEFAULT_LOCALE)}
 - The open data export (the whole archive as JSON and CSV): ${site}/data/manifest.json
 - The machine-readable list of these interfaces (RFC 9727): ${site}${API_CATALOG_PATH}
 

@@ -19,6 +19,7 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath, type Locale } from '
 import { getMessages } from '../../i18n/messages';
 import { articleHref, markdownPath } from './pages';
 import { escapeMarkdown } from './markdown';
+import { FEED_LIMIT, feedPath, feeds } from './feed';
 
 export interface LlmsInput {
   graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
@@ -148,6 +149,9 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '## Optional',
     '',
     `- [Sitemap](${site}/sitemap.xml): every public page, with its last change`,
+    ...feeds(g)
+      .filter((f) => !f.category)
+      .map((f) => `- [${f.locale === DEFAULT_LOCALE ? 'Atom feed' : `Atom feed in ${new Intl.DisplayNames(['en'], { type: 'language' }).of(LOCALES[f.locale].htmlLang)}`}](${site}${feedPath(f.locale)}): the ${FEED_LIMIT} newest added or changed records and articles${f.locale === DEFAULT_LOCALE ? `; each article category has its own, such as ${site}${feedPath(f.locale, 'history')}` : ''}`),
     `- [Learning paths index](${site}/learn)`,
     ...(debates.length ? [`- [Debates index](${site}/debates)`] : []),
     `- [Source repository](${REPO_URL}): the content as YAML and Markdown, with its full history`,

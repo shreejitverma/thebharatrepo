@@ -72,6 +72,10 @@ next-env.d.ts
 /public/music/
 /public/language/
 /public/.agent-files-*/
+# Atom feeds: the language's at /public/feed.xml or /public/<code>/feed.xml, a category's one level further down
+/public/feed.xml
+/public/*/feed.xml
+/public/*/*/feed.xml
 # Open Graph images, written by scripts/build-og-images.ts, which owns public/og/ whole
 /public/og/
 /public/.og-*/

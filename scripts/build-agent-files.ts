@@ -8,6 +8,9 @@
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
+ *   public/feed.xml, public/<code>/feed.xml and public/[<code>/]<category>/feed.xml
+ *                                     Atom feeds of the newest added or changed records and articles, per language
+ *                                     and per article category (src/lib/agents/feed.ts)
  *
  * Runs in `npm run content:build`, after the open data export, whose manifest and file sizes llms.txt reports.
  * It owns exactly the top-level public/ entries in AGENT_FILE_ROOTS: each is rebuilt in a staging directory and
@@ -20,7 +23,9 @@ import { performance } from 'node:perf_hooks';
 import { ROOT, loadContentUncached } from '../src/lib/content/load';
 import { buildCitationIndex } from '../src/lib/content/references';
 import { DATA_DIR, DATA_FILES, readManifest, type DataFile } from '../src/lib/content/open-data';
-import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages } from '../src/lib/agents/pages';
+import { AGENT_FILE_ROOTS, agentFileRoot, markdownPath, pageLastModified, publicPages } from '../src/lib/agents/pages';
+import { atomFeed, feedEntries, feedPath, feeds } from '../src/lib/agents/feed';
+import { localizeGraph } from '../src/lib/content/translations';
 import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
@@ -55,6 +60,12 @@ async function main() {
   const markdownBytes = [...markdown.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
+  // Dated like the sitemap; a feed with no dated entry falls back to the archive's last change, else the build time.
+  const fallbackUpdated = archiveDate ?? new Date().toISOString();
+  const atom = feeds(g).map(({ locale, category }) => {
+    const entries = feedEntries({ pages, graph: localizeGraph(g, locale), dates, archiveDate, locale, category });
+    return [feedPath(locale, category).slice(1), atomFeed({ locale, category, entries, fallbackUpdated })] as [string, string];
+  });
   const files = new Map<string, string>([
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
@@ -62,6 +73,7 @@ async function main() {
     ['auth.md', authMd()],
     ['.well-known/api-catalog', `${JSON.stringify(apiCatalog(), null, 2)}\n`],
     ...Object.entries(sitemaps),
+    ...atom,
     ...[...markdown].map(([url, text]) => [url.slice(1), text] as [string, string]),
   ]);
 
@@ -69,15 +81,17 @@ async function main() {
   const staging = fs.mkdtempSync(path.join(pub, '.agent-files-'));
   try {
     for (const [name, text] of files) {
-      const root = name.split('/')[0];
-      if (!AGENT_FILE_ROOTS.includes(root)) throw new Error(`${name} is outside the public/ entries this script owns`);
+      if (!agentFileRoot(name)) throw new Error(`${name} is outside the public/ entries this script owns`);
       const file = path.join(staging, ...name.split('/'));
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, text);
     }
     for (const root of AGENT_FILE_ROOTS) {
       fs.rmSync(path.join(pub, root), { recursive: true, force: true });
-      if (fs.existsSync(path.join(staging, root))) fs.renameSync(path.join(staging, root), path.join(pub, root));
+      if (!fs.existsSync(path.join(staging, root))) continue;
+      // A root under a directory this script does not own (public/hi/feed.xml) needs that directory first.
+      fs.mkdirSync(path.dirname(path.join(pub, root)), { recursive: true });
+      fs.renameSync(path.join(staging, root), path.join(pub, root));
     }
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
@@ -86,7 +100,7 @@ async function main() {
   const dated = pages.filter((p) => pageLastModified(p, dates, archiveDate)).length;
   console.log(
     `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date), ` +
-      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB) in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), ${atom.length} Atom feeds in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   if (note) console.log(`warning: ${note} Pages whose files did not change within that history have no last-modified date in the sitemap.`);
 }

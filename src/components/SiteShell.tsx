@@ -6,6 +6,7 @@ import { READING_LEVEL_BOOT_SCRIPT } from '@/lib/reading-level';
 import { LocaleProvider } from '@/i18n/LocaleContext';
 import { LOCALES, localePath, type Locale } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
+import { ATOM_TYPE, feedPath, feedTitle } from '@/lib/agents/feed';
 
 /**
  * The whole document around a page: <html> in the page's language, the header, the editorial notice and the
@@ -30,6 +31,8 @@ export default function SiteShell({ locale, switchTo, children }: { locale: Loca
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.setAttribute('data-js','')" }} />
         <script dangerouslySetInnerHTML={{ __html: READING_LEVEL_BOOT_SCRIPT }} />
+        {/* The language's Atom feed of new and changed records and articles (src/lib/agents/feed.ts), for feed readers to discover. */}
+        <link rel="alternate" type={ATOM_TYPE} title={feedTitle(locale)} href={feedPath(locale)} />
       </head>
       <body>
         <a className="skip-link" href="#main">

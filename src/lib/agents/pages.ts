@@ -21,11 +21,36 @@ import { learnHref } from '../content/learning';
 import { entityHref, sourceHref } from '../content/hrefs';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
 
+/** File name of an Atom feed (src/lib/agents/feed.ts), here because the feeds are among the files this list owns. */
+export const FEED_FILE = 'feed.xml';
+
 /**
- * The top-level entries of public/ that scripts/build-agent-files.ts owns and replaces whole on every run (and that
- * .gitignore lists): the crawler files and one directory per first path segment of a Markdown rendition.
+ * The entries of public/ that scripts/build-agent-files.ts owns and replaces whole on every run (and that .gitignore
+ * lists): the crawler files and one directory per first path segment of a Markdown rendition, all at the top level,
+ * and the Atom feeds of the other languages, which sit under the language's code (public/hi/feed.xml,
+ * public/hi/history/feed.xml) and are owned file by file, as /hi itself is the language's pages.
  */
-export const AGENT_FILE_ROOTS: readonly string[] = ['robots.txt', 'llms.txt', 'sitemap.xml', 'index.md', 'auth.md', '.well-known', SITEMAP_CHUNK_DIR, 'archive', 'sources', 'learn', 'debates', ...CATEGORIES];
+export const AGENT_FILE_ROOTS: readonly string[] = [
+  'robots.txt',
+  'llms.txt',
+  'sitemap.xml',
+  'index.md',
+  'auth.md',
+  '.well-known',
+  SITEMAP_CHUNK_DIR,
+  'archive',
+  'sources',
+  'learn',
+  'debates',
+  ...CATEGORIES,
+  FEED_FILE,
+  ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).flatMap((l) => [`${l}/${FEED_FILE}`, ...CATEGORIES.map((c) => `${l}/${c}/${FEED_FILE}`)]),
+];
+
+/** The owned entry a file written by scripts/build-agent-files.ts falls under, or undefined when it is outside them all. */
+export function agentFileRoot(name: string): string | undefined {
+  return AGENT_FILE_ROOTS.find((root) => name === root || name.startsWith(`${root}/`));
+}
 
 export type PageKind = 'home' | 'index' | 'entity' | 'article' | 'category' | 'source' | 'learning' | 'debate';
 

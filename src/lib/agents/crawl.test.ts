@@ -110,7 +110,12 @@ describe('public pages', () => {
 
   it('keeps the files the build owns in public/ out of git', () => {
     const ignored = fs.readFileSync(path.join(process.cwd(), '.gitignore'), 'utf8').split('\n');
-    for (const root of AGENT_FILE_ROOTS) expect(ignored, root).toContain(root.includes('.') ? `/public/${root}` : `/public/${root}/`);
+    // A line matches as git reads an anchored pattern: "*" stands for any name within one path segment.
+    const patterns = ignored.filter((l) => l.startsWith('/public/')).map((l) => new RegExp(`^${l.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*')}$`));
+    for (const root of AGENT_FILE_ROOTS) {
+      const entry = root.includes('.') ? `/public/${root}` : `/public/${root}/`;
+      expect(patterns.some((p) => p.test(entry)), root).toBe(true);
+    }
   });
 });
 
