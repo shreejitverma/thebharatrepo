@@ -12,6 +12,8 @@ export default function LeveledText({
   kids,
   className,
   tagged = false,
+  audience = READING_LEVEL_AUDIENCE,
+  lang,
 }: {
   adult: string;
   teen?: string;
@@ -19,6 +21,10 @@ export default function LeveledText({
   className?: string;
   /** Label each version with its audience, for pages where the level must be explicit. */
   tagged?: boolean;
+  /** The audience labels in the page's language; English by default. */
+  audience?: Record<ReadingLevel, string>;
+  /** Language of the text when it differs from the page's (an untranslated record). */
+  lang?: string;
 }) {
   const versions: [ReadingLevel, string | undefined][] = [
     ['adult', adult],
@@ -32,11 +38,11 @@ export default function LeveledText({
           <p key={level} data-rl={level}>
             {tagged && level !== 'adult' ? (
               <span data-pagefind-ignore>
-                <span className="rl__tag">{READING_LEVEL_AUDIENCE[level]}</span>
+                <span className="rl__tag">{audience[level]}</span>
                 <span className="visually-hidden">: </span>
               </span>
             ) : null}
-            {text}
+            {lang ? <span lang={lang}>{text}</span> : text}
           </p>
         ) : null,
       )}

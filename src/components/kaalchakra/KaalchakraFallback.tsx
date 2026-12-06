@@ -16,7 +16,7 @@ const ALL_KINDS = new Set(KINDS);
  * The wheel is drawn without its marks: they do not change its size, and at well over a thousand entries they made
  * this placeholder most of the page weight and parse time (Lighthouse TBT), only to be replaced on hydration.
  */
-export default function KaalchakraFallback({ items }: { items: KcItem[] }) {
+export default function KaalchakraFallback({ items, href = (path) => path }: { items: KcItem[]; /** The URL of a site path in the page's language. */ href?: (path: string) => string }) {
   const placed = orderedItems(items, DEFAULT.lens);
   return (
     <div className="kc">
@@ -26,11 +26,11 @@ export default function KaalchakraFallback({ items }: { items: KcItem[] }) {
           <WheelSvg items={[]} count={placed.length} kinds={KINDS} lens={DEFAULT.lens} selectedId={null} />
           <WheelScaleNote />
         </div>
-        <PanelIntro view={DEFAULT.view} total={placed.length}>
+        <PanelIntro view={DEFAULT.view} total={placed.length} methodologyHref={href('/methodology')}>
           {/* Only without JavaScript, so it takes no space while the interactive Kaalchakra loads. */}
           <noscript>
             <p>
-              <Link href="/archive" prefetch={false}>
+              <Link href={href('/archive')} prefetch={false}>
                 Browse every entry in the archive
               </Link>
             </p>

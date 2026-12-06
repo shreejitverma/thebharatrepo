@@ -15,8 +15,17 @@
  * Every file carries the version of the build that wrote it; a text file whose version differs from the core's comes
  * from another build and is not used.
  *
- * Only the text files depend on the language: a translation adds its own entry and search files, and the core is
- * shared. A language whose names differ would add a small file of names by id, loaded with the core.
+ * Only text depends on the language, so every language shares the core, and a translation adds three kinds of file
+ * under /data/<code>/ (URLs in public-data.ts):
+ *
+ *   names    /data/<code>/kaalchakra-names.json   for each translated entry, the text the core carries in English: its
+ *                                                 name and, where they differ, its place name and the labels of its
+ *                                                 extents and routes. Loaded with the core and laid over it (applyNames).
+ *   entry    /data/<code>/kaalchakra/<id>.json    the text of one translated entry, in the same format as the English
+ *                                                 file. Only translated entries have one: an entry absent from the
+ *                                                 names file reads the English entry file, and its text is English.
+ *   search   /data/<code>/kaalchakra-search.json  the filter's text for every entry in that language: the translated text
+ *                                                 and the English name of a translated entry, English text for the rest.
  *
  * Client-safe: no zod, no Node modules.
  */
@@ -55,6 +64,25 @@ export interface KcSearchFile {
   version: string;
   /** Entry id -> the text the filter matches besides the name. */
   text: Record<string, string>;
+}
+
+/** What the core carries in English for one entry, in another language. Absent members are as in the core. */
+export interface WireNames {
+  name: string;
+  /** The name of the entry's place. */
+  place?: string;
+  /** One label per extent of the core, in its order; null where the extent has none. */
+  extents?: (string | null)[];
+  /** One label per route of the core, in its order. */
+  routes?: string[];
+}
+
+export interface KcNamesFile {
+  version: string;
+  /** BCP 47 tag of the language the names are in. */
+  lang: string;
+  /** Entry id -> its names, for the translated entries only. Every other entry is shown in English. */
+  names: Record<string, WireNames>;
 }
 
 /** Drops undefined members, so an absent field is absent from the object and not merely undefined. */
@@ -102,8 +130,66 @@ export function searchTextOf(i: Pick<KcItem, 'iast' | 'native' | 'region' | 'sum
   return `${i.iast ?? ''} ${i.native ?? ''} ${i.region ?? ''} ${i.summary}`;
 }
 
-export function encodeSearch(items: readonly KcItem[], version: string): KcSearchFile {
-  return { version, text: Object.fromEntries(items.map((i) => [i.id, searchTextOf(i)])) };
+/**
+ * `alsoNamed` gives further names an entry is found by, by id: a translation lists the English name of each translated
+ * entry there, so the filter still finds an entry by the name the core has for it.
+ */
+export function encodeSearch(items: readonly KcItem[], version: string, alsoNamed?: ReadonlyMap<string, string>): KcSearchFile {
+  return {
+    version,
+    text: Object.fromEntries(
+      items.map((i) => {
+        const other = alsoNamed?.get(i.id);
+        return [i.id, other && other !== i.name ? `${other} ${searchTextOf(i)}` : searchTextOf(i)];
+      }),
+    ),
+  };
+}
+
+const same = (a: readonly unknown[], b: readonly unknown[]) => a.length === b.length && a.every((x, k) => x === b[k]);
+
+/**
+ * The names file of a translation. `translated` holds the translated entries as that language reads them, and
+ * `english` the same entries (at least) as the core has them; only what differs from the core is written.
+ */
+export function encodeNames(english: readonly KcItem[], translated: readonly KcItem[], version: string, lang: string): KcNamesFile {
+  const source = new Map(english.map((i) => [i.id, i]));
+  const names: Record<string, WireNames> = {};
+  for (const t of translated) {
+    const e = source.get(t.id);
+    if (!e) throw new Error(`encodeNames: ${t.id} is not in the English index`);
+    const extents = t.extents?.map((x) => x.label ?? null);
+    const routes = t.routes?.map((r) => r.label);
+    names[t.id] = defined({
+      name: t.name,
+      place: t.place && t.place.name !== e.place?.name ? t.place.name : undefined,
+      extents: extents && !same(extents, e.extents?.map((x) => x.label ?? null) ?? []) ? extents : undefined,
+      routes: routes && !same(routes, e.routes?.map((r) => r.label) ?? []) ? routes : undefined,
+    });
+  }
+  return { version, lang, names };
+}
+
+/**
+ * The core as a translation shows it: the names file laid over it, and every link through `href`, which gives the URL
+ * of a site path in that language. An entry the file names carries `lang`, the language of its name and labels; the
+ * others keep the core's English text and no `lang`.
+ */
+export function applyNames(items: readonly KcCoreItem[], file: KcNamesFile, href: (path: string) => string): KcCoreItem[] {
+  return items.map((item) => {
+    const linked = { ...item, href: href(item.href) };
+    if (!Object.hasOwn(file.names, item.id)) return linked;
+    const n = file.names[item.id];
+    return {
+      ...linked,
+      name: n.name,
+      lang: file.lang,
+      ...(item.place && n.place ? { place: { ...item.place, name: n.place } } : {}),
+      // A list of another length belongs to another build's core; the version check keeps such a file out, and this keeps a label off the wrong shape.
+      ...(item.extents && n.extents?.length === item.extents.length ? { extents: item.extents.map((x, k) => (n.extents![k] === null ? x : { ...x, label: n.extents![k]! })) } : {}),
+      ...(item.routes && n.routes?.length === item.routes.length ? { routes: item.routes.map((r, k) => ({ ...r, label: n.routes![k] })) } : {}),
+    };
+  });
 }
 
 const lensOfGrade = (grade: KcExtent['grade']) => grade === 'D' ? ('tradition' as const) : ('scholarship' as const);
@@ -129,4 +215,11 @@ export function decodeCore(file: KcCoreFile): KcCoreItem[] {
 /** True when a parsed file has the shape of a core file; anything else is reported as a load error, not drawn. */
 export function isCoreFile(x: unknown): x is KcCoreFile {
   return typeof x === 'object' && x !== null && typeof (x as KcCoreFile).version === 'string' && Array.isArray((x as KcCoreFile).items);
+}
+
+/** True when a parsed file has the shape of a names file. */
+export function isNamesFile(x: unknown): x is KcNamesFile {
+  if (typeof x !== 'object' || x === null) return false;
+  const f = x as KcNamesFile;
+  return typeof f.version === 'string' && typeof f.lang === 'string' && typeof f.names === 'object' && f.names !== null && Object.values(f.names).every((n) => typeof n?.name === 'string');
 }

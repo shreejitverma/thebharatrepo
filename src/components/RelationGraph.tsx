@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { KIND_LABELS, type Kind } from '@/lib/content/labels';
+import type { Kind } from '@/lib/content/labels';
+import { plural } from '@/i18n/format';
+import type { PageI18n } from '@/i18n/server';
 import { countByDirection, type RelationDirection, type RelationGroup } from '@/lib/content/relations';
 
 /** What the graph shows for the entity at the far end of an edge. */
@@ -9,13 +11,9 @@ export interface RelationNode {
   kind: Kind;
   /** Formatted primary dating. */
   when: string;
+  /** Language of `name` when it differs from the page's (an untranslated record). */
+  lang?: string;
 }
-
-const DIRECTION_TEXT: Record<RelationDirection, string> = {
-  out: 'stated on this record',
-  in: 'stated on the other record',
-  both: 'stated on both records',
-};
 
 /** Arrow from this entity to the other (out), from the other to this (in), or both ways. */
 function DirectionMark({ direction }: { direction: RelationDirection }) {
@@ -45,10 +43,6 @@ function WhenAndDirection({ when, direction }: { when: string; direction: Relati
   );
 }
 
-function plural(n: number, one: string, many: string): string {
-  return `${n} ${n === 1 ? one : many}`;
-}
-
 /**
  * The relation graph around one entity, drawn as a tree: the entity is the root, each branch is a
  * relation phrase, and each leaf links to the entity at the other end. It is plain HTML lists, so it
@@ -56,21 +50,23 @@ function plural(n: number, one: string, many: string): string {
  * client JavaScript. Every edge shows where it was declared, so incoming relations are never mistaken
  * for claims made on this record.
  */
-export default function RelationGraph({ name, groups, node }: { name: string; groups: RelationGroup[]; node: (id: string) => RelationNode | undefined }) {
+export default function RelationGraph({ name, groups, node, i18n, lang }: { name: string; groups: RelationGroup[]; node: (id: string) => RelationNode | undefined; i18n: PageI18n; /** Language of `name` when it differs from the page's. */ lang?: string }) {
+  const t = i18n.t.components.relations;
+  const kinds = i18n.t.labels.kind;
   const n = countByDirection(groups);
   const total = n.out + n.in + n.both;
   return (
     <section className="relgraph" aria-labelledby="connections">
-      <h2 id="connections">Connections</h2>
+      <h2 id="connections">{t.title}</h2>
       {total === 0 ? (
-        <p className="relgraph__none">0 connections: no relation between this entry and another is recorded yet.</p>
+        <p className="relgraph__none">{t.none}</p>
       ) : (
         <>
           <p className="relgraph__summary">
-            {plural(total, 'connection', 'connections')} to other entries: {n.out} stated on this record, {n.in} stated on other records, {n.both} stated on both.
+            {plural(i18n.locale, total, t.summary, { out: n.out, in: n.in, both: n.both })}
           </p>
           <div className="relgraph__tree">
-            <p className="relgraph__root">{name}</p>
+            <p className="relgraph__root" lang={lang}>{name}</p>
             <ul className="relgraph__branches">
               {groups.map((g) => (
                 <li key={g.label} className="relgraph__branch">
@@ -81,13 +77,13 @@ export default function RelationGraph({ name, groups, node }: { name: string; gr
                       if (!other) return null;
                       return (
                         <li key={e.other}>
-                          <Link href={other.href} data-direction={e.direction} title={e.note ?? `${KIND_LABELS[other.kind]}, ${DIRECTION_TEXT[e.direction]}`} style={{ color: `var(--k-${other.kind})` }}>
+                          <Link href={other.href} data-direction={e.direction} title={e.note ?? `${kinds[other.kind]}, ${t.direction[e.direction]}`} style={{ color: `var(--k-${other.kind})` }}>
                             <span className="chip__dot" aria-hidden="true" />
                             <span className="relgraph__text">
-                              <span className="relgraph__name">{other.name}</span>
+                              <span className="relgraph__name" lang={other.lang}>{other.name}</span>
                               <WhenAndDirection when={other.when} direction={e.direction} />
                               <span className="visually-hidden">
-                                ({KIND_LABELS[other.kind]}, {DIRECTION_TEXT[e.direction]})
+                                ({kinds[other.kind]}, {t.direction[e.direction]})
                               </span>
                             </span>
                           </Link>
@@ -99,10 +95,10 @@ export default function RelationGraph({ name, groups, node }: { name: string; gr
               ))}
             </ul>
           </div>
-          <ul className="relgraph__legend" aria-label="How to read the arrows">
+          <ul className="relgraph__legend" aria-label={t.legend}>
             {(['out', 'in', 'both'] as const).map((d) => (
               <li key={d}>
-                <DirectionMark direction={d} /> {DIRECTION_TEXT[d]}
+                <DirectionMark direction={d} /> {t.direction[d]}
               </li>
             ))}
           </ul>

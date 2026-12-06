@@ -1,0 +1,20 @@
+{
+  "present": "the present",
+  "circa": "c. {date}",
+  "billionYearsAgo": "{n} billion years ago",
+  "millionYearsAgo": "{n} million years ago",
+  "ma": "{n} Ma",
+  "ka": "{n} ka",
+  "millennium": "{ordinal} millennium {era}",
+  "century": "{ordinal} century {era}",
+  "year": "{year} {era}",
+  "era": { "CE": "CE", "BCE": "BCE" },
+  "ordinal": { "one": "{count}st", "two": "{count}nd", "few": "{count}rd", "other": "{count}th" },
+  "range": "{from} to {to}",
+  "rangeSameEra": "{from} to {to} {era}",
+  "yearsAgo": "{n} years ago",
+  "vs": "VS {n}",
+  "shaka": "Shaka {n}",
+  "kali": "Kali {n}",
+  "traditionMark": "{date} (tradition)"
+}

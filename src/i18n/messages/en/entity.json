@@ -1,0 +1,32 @@
+{
+  "breadcrumb": "Breadcrumb",
+  "region": "Region: {region}",
+  "place": "Place: {name} ({lat}, {lon}).",
+  "compass": { "N": "N", "S": "S", "E": "E", "W": "W" },
+  "showOnMap": "Show on the map",
+  "beyondMap": "This place lies beyond the Kaalchakra map, which covers {extent}.",
+  "when": "When, and how we know",
+  "debate": "Where scholars disagree",
+  "claims": "Key claims",
+  "extent": "Extent on the map",
+  "approximateExtent": "Approximate extent",
+  "routes": "Routes on the map",
+  "route": "{label}, {kind}",
+  "debates": "Debates",
+  "positions": {
+    "one": "{count} position",
+    "other": "{count} positions"
+  },
+  "positionsDraft": {
+    "one": "{count} position, unpublished draft",
+    "other": "{count} positions, unpublished draft"
+  },
+  "learningPaths": "Learning paths",
+  "level": "{level} level",
+  "articles": "Articles",
+  "sources": "Sources",
+  "sourcesNote": {
+    "one": "{count} work is cited on this page. Each is listed above beside the dating or claim it supports.",
+    "other": "{count} works are cited on this page. Each is listed above beside the dating or claim it supports."
+  }
+}

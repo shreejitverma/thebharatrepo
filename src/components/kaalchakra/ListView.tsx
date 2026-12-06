@@ -91,7 +91,8 @@ const Row = memo(function Row({ item, lens, cal, selected, onSelect }: { item: K
       <button type="button" onClick={() => onSelect(item.id)} aria-current={selected}>
         <span className="kc-list__date">{d ? formatDating(d, cal) : ''}</span>
         <span>
-          {item.name}
+          {/* A translated name says which language it is in; the list around it is in the interface's language. */}
+          {item.lang ? <span lang={item.lang}>{item.name}</span> : item.name}
           <br />
           <span className="kc-list__kind">{KIND_LABELS[item.kind]}</span>
         </span>

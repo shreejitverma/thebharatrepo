@@ -2,14 +2,16 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import GradeBadge from '@/components/GradeBadge';
-import { GRADES, GRADE_LABELS, type Grade } from '@/lib/content/labels';
+import { fmt, plural } from '@/i18n/format';
+import { useLocale } from '@/i18n/LocaleContext';
+import { localePath } from '@/i18n/locales';
+import type { Messages } from '@/i18n/messages';
+import { GRADES, type Grade } from '@/lib/content/labels';
 import {
   FACETS,
-  FACET_LABELS,
   FACET_OPTIONS,
-  RECORD_KIND_LABELS,
   activeFilterCount,
   emptySelection,
   parseSearchParams,
@@ -20,6 +22,7 @@ import {
   type SearchState,
 } from '@/lib/search/facets';
 import { EXACT_FILTER, aliasValue, exactHash, exactKey } from '@/lib/search/normalise';
+import { rich } from '@/i18n/rich';
 import {
   excerptWithEllipses,
   facetCounts,
@@ -48,6 +51,18 @@ const TYPING_DEBOUNCE_MS = 180;
 // pagefind.js. Errors surface through the loadPagefind() call in the component, which retries.
 if (typeof window !== 'undefined') loadPagefind().catch(() => undefined);
 
+/** The search interface's strings in the page language. */
+export type SearchTerms = Messages['search']['ui'];
+
+/** The labels the filters and results show, in the page language: part of the `labels` namespace. */
+export type SearchLabels = Pick<Messages['labels'], 'kind' | 'category' | 'grade' | 'gradeTitle' | 'lens'>;
+
+/** A failure to show: the browser's own message when it gave one, else the fallback message named here. */
+interface SearchError {
+  fallback: keyof SearchTerms['errors'];
+  message: string;
+}
+
 type Outcome =
   | { status: 'idle'; counts: FilterCounts }
   | { status: 'done'; for: string; q: string; nFilters: number; results: PagefindResult[]; items: PagefindResultData[]; complete: boolean; counts: FilterCounts };
@@ -60,13 +75,19 @@ function isActive(s: SearchState): boolean {
   return s.q !== '' || activeFilterCount(s.filters) > 0;
 }
 
-export default function Search() {
+/**
+ * `t` and `labels` are the page language's strings, passed by the server page: a client component never imports the
+ * message catalogue. Result URLs need no language prefix: Pagefind loads the index of the page's <html lang>, whose
+ * records already carry the URLs of that language.
+ */
+export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLabels }) {
+  const locale = useLocale();
   const paramString = useSearchParams().toString();
   const [state, setState] = useState<SearchState>(() => parseSearchParams(new URLSearchParams(paramString)));
   const [draft, setDraft] = useState(state.q);
   const [syncedParams, setSyncedParams] = useState(paramString);
   const [handle, setHandle] = useState<PagefindHandle | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<SearchError | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -94,14 +115,14 @@ export default function Search() {
 
   // Typing commits the query after a short pause; submitting commits at once.
   useEffect(() => {
-    const t = setTimeout(() => setState((s) => (s.q === draft.trim() ? s : { ...s, q: draft.trim() })), TYPING_DEBOUNCE_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setState((s) => (s.q === draft.trim() ? s : { ...s, q: draft.trim() })), TYPING_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
   }, [draft]);
 
   useEffect(() => {
     loadPagefind()
       .then(setHandle)
-      .catch((e: Error) => setError(e.message || 'the search index could not be loaded'));
+      .catch((e: Error) => setError({ fallback: 'load', message: e.message }));
   }, []);
 
   useEffect(() => {
@@ -174,7 +195,7 @@ export default function Search() {
       const rest = await Promise.all(results.slice(FIRST_BATCH, PAGE_SIZE).map((r) => r.data()));
       if (!cancelled) setOutcome((o) => (o && o.status === 'done' && o.for === key ? { ...o, items: [...o.items, ...rest], complete: true } : o));
     })().catch((e: Error) => {
-      if (!cancelled) setError(e.message || 'the search failed');
+      if (!cancelled) setError({ fallback: 'search', message: e.message });
     });
     return () => {
       cancelled = true;
@@ -204,7 +225,7 @@ export default function Search() {
       setError(null);
       focusResult.current = from;
     } catch (e) {
-      setError((e as Error).message || 'loading more results failed');
+      setError({ fallback: 'more', message: (e as Error).message });
     } finally {
       setLoadingMore(false);
     }
@@ -214,8 +235,8 @@ export default function Search() {
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target as HTMLElement | null;
-      if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName))) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
       e.preventDefault();
       inputRef.current?.focus();
       inputRef.current?.select();
@@ -276,23 +297,29 @@ export default function Search() {
   const indexed = Object.values(outcome?.status === 'idle' ? (outcome.counts.kind ?? {}) : {}).reduce((a, b) => a + b, 0);
 
   let status: string;
-  if (error) status = `Search is unavailable: ${error}.`;
-  else if (!handle) status = 'Loading the search index...';
-  else if (!isActive(state)) status = indexed ? `${indexed} records indexed. Type a word or a name, or choose a filter to browse.` : 'Type a word or a name, or choose a filter to browse.';
-  else if (!current) status = 'Searching...';
-  else {
-    const what = total === 1 ? 'result' : 'results';
-    status = current.q ? `${total} ${what} for “${current.q}”` : `${total} ${what} match these filters`;
-    if (current.q && current.nFilters) status += ` with ${current.nFilters} ${current.nFilters === 1 ? 'filter' : 'filters'}`;
-    status += '.';
-  }
+  if (error) status = fmt(t.status.unavailable, { error: error.message || t.errors[error.fallback] });
+  else if (!handle) status = t.status.loadingIndex;
+  else if (!isActive(state)) status = indexed ? plural(locale, indexed, t.status.indexed) : t.status.idle;
+  else if (!current) status = t.status.searching;
+  else if (!current.q) status = plural(locale, total, t.status.resultsFiltered);
+  else if (current.nFilters) status = plural(locale, total, t.status.resultsForFiltered, { q: current.q, filters: plural(locale, current.nFilters, t.status.filterCount) });
+  else status = plural(locale, total, t.status.resultsFor, { q: current.q });
+
+  // Option labels in the page language, by facet; grades render as badges (GradeOption).
+  const kindLabels: Record<string, string> = { ...labels.kind, ...t.kind };
+  const optionLabels: Record<Exclude<Facet, 'grade'>, Record<string, string>> = { kind: kindLabels, category: labels.category, lens: labels.lens };
+  const link = (path: string, text: string) => (
+    <Link href={localePath(locale, path)} prefetch={false}>
+      {text}
+    </Link>
+  );
 
   return (
     <div className="search">
       <form
         role="search"
-        aria-label="Archive"
-        action="/search"
+        aria-label={t.form.label}
+        action={localePath(locale, '/search')}
         method="get"
         className="search-form"
         onSubmit={(e) => {
@@ -301,7 +328,7 @@ export default function Search() {
         }}
       >
         <label htmlFor="search-q" className="search-form__label">
-          Search entities, articles and sources
+          {t.form.inputLabel}
         </label>
         <div className="search-form__row">
           <input
@@ -317,21 +344,21 @@ export default function Search() {
             spellCheck={false}
             enterKeyHint="search"
             aria-describedby="search-hint"
-            placeholder="Ashoka, Rigveda, Harappa..."
+            placeholder={t.form.placeholder}
           />
           <button type="submit" className="btn btn--primary">
-            Search
+            {t.form.submit}
           </button>
         </div>
         <p id="search-hint" className="search-hint">
-          Press <kbd>/</kbd> to focus the search box, and <kbd>&darr;</kbd> <kbd>&uarr;</kbd> to move through results.
+          {rich(t.form.hint, { slash: <kbd>/</kbd>, down: <kbd>&darr;</kbd>, up: <kbd>&uarr;</kbd> })}
         </p>
       </form>
 
       <div className="search-layout">
         <div className="search-filters-wrap">
           <button type="button" className="btn search-filters-toggle" aria-expanded={filtersOpen} aria-controls="search-filters" onClick={() => setFiltersOpen((o) => !o)}>
-            Filters{nFilters ? ` (${nFilters} active)` : ''}
+            {nFilters ? fmt(t.filters.toggleActive, { count: nFilters }) : t.filters.toggle}
           </button>
           <div id="search-filters" className={`search-filters${filtersOpen ? ' is-open' : ''}`}>
             {FACETS.map((facet) => {
@@ -339,7 +366,7 @@ export default function Search() {
               if (!options.length) return null;
               return (
                 <fieldset key={facet} className="search-facet">
-                  <legend>{FACET_LABELS[facet]}</legend>
+                  <legend>{t.facet[facet]}</legend>
                   {options.map((o) => {
                     const id = `f-${facet}-${o.value}`;
                     const n = counts[facet]?.[o.value] ?? 0;
@@ -354,7 +381,7 @@ export default function Search() {
                           onChange={(e) => toggle(facet, o.value, e.target.checked)}
                         />
                         <label htmlFor={id}>
-                          {facet === 'grade' ? <GradeOption grade={o.value as Grade} /> : o.label}
+                          {facet === 'grade' ? <GradeOption grade={o.value as Grade} t={t} labels={labels} /> : (optionLabels[facet][o.value] ?? o.label)}
                           <span className="search-facet__count"> ({n})</span>
                         </label>
                       </div>
@@ -366,11 +393,11 @@ export default function Search() {
             <div className="search-filters__actions">
               {nFilters ? (
                 <button type="button" className="btn search-filters__clear" onClick={clearFilters}>
-                  Clear filters
+                  {t.filters.clear}
                 </button>
               ) : null}
               <button type="button" className="btn btn--primary search-filters__done" onClick={showResults}>
-                {!isActive(state) ? 'Close filters' : current && current.for === serialise(state) ? `Show ${total} ${total === 1 ? 'result' : 'results'}` : 'Show results'}
+                {!isActive(state) ? t.filters.close : current && current.for === serialise(state) ? plural(locale, total, t.filters.show) : t.filters.showResults}
               </button>
             </div>
           </div>
@@ -382,30 +409,33 @@ export default function Search() {
           </p>
           {error ? (
             <p className="muted">
-              Browse the <Link href="/archive" prefetch={false}>archive</Link>, the <Link href="/sources" prefetch={false}>bibliography</Link> or the <Link href="/kaalchakra?view=list" prefetch={false}>Kaalchakra list</Link> instead.
+              {rich(t.unavailableHelp, { archive: link('/archive', t.archiveLink), bibliography: link('/sources', t.bibliographyLink), kaalchakra: link('/kaalchakra?view=list', t.kaalchakraListLink) })}
             </p>
           ) : null}
           {current && total === 0 ? (
             <p className="muted search-empty-help">
-              Try a shorter or more general term{nFilters ? ', or ' : ''}
-              {nFilters ? (
-                <button type="button" className="link-button" onClick={clearFilters}>
-                  clear the filters
-                </button>
-              ) : null}
-              . You can also browse the <Link href="/archive" prefetch={false}>archive</Link> or the <Link href="/kaalchakra?view=list" prefetch={false}>Kaalchakra</Link>.
+              {nFilters
+                ? rich(t.emptyHelpFiltered, {
+                    clear: (
+                      <button type="button" className="link-button" onClick={clearFilters}>
+                        {t.clearLink}
+                      </button>
+                    ),
+                  })
+                : t.emptyHelp}{' '}
+              {rich(t.browseAlso, { archive: link('/archive', t.archiveLink), kaalchakra: link('/kaalchakra?view=list', t.kaalchakraLink) })}
             </p>
           ) : null}
           {current && total > 0 ? (
             <>
-              <ol className="search-results" ref={listRef} onKeyDown={onListKeyDown} aria-label="Search results">
+              <ol className="search-results" ref={listRef} onKeyDown={onListKeyDown} aria-label={t.results}>
                 {current.items.map((d) => (
-                  <ResultItem key={d.url} data={d} />
+                  <ResultItem key={d.url} data={d} kindLabels={kindLabels} labels={labels} />
                 ))}
               </ol>
               {current.complete && current.items.length < total ? (
                 <button type="button" className="btn search-more" onClick={loadMore} disabled={loadingMore}>
-                  {loadingMore ? 'Loading...' : `Show ${Math.min(PAGE_SIZE, total - current.items.length)} more of ${total - current.items.length} remaining`}
+                  {loadingMore ? t.loadingMore : fmt(t.showMore, { n: Math.min(PAGE_SIZE, total - current.items.length), remaining: total - current.items.length })}
                 </button>
               ) : null}
             </>
@@ -416,26 +446,26 @@ export default function Search() {
   );
 }
 
-function GradeOption({ grade }: { grade: Grade }) {
+function GradeOption({ grade, t, labels }: { grade: Grade; t: SearchTerms; labels: SearchLabels }) {
   return (
     <span className={`grade grade--${grade}`}>
       <span className="grade__letter" aria-hidden="true">
         {grade}
       </span>
       <span className="grade__label">
-        <span className="visually-hidden">Grade {grade}: </span>
-        {GRADE_LABELS[grade]}
+        <span className="visually-hidden">{fmt(t.gradeOption, { grade })}</span>
+        {labels.grade[grade]}
       </span>
     </span>
   );
 }
 
-function ResultItem({ data }: { data: PagefindResultData }) {
+function ResultItem({ data, kindLabels, labels }: { data: PagefindResultData; kindLabels: Record<string, string>; labels: SearchLabels }) {
   const kind = data.meta.kind ?? '';
   const grades = (data.meta.grades ?? '').split(' ').filter((g): g is Grade => (GRADES as readonly string[]).includes(g));
   return (
     <li className="search-result">
-      <p className="search-result__kind">{RECORD_KIND_LABELS[kind] ?? kind}</p>
+      <p className="search-result__kind">{kindLabels[kind] ?? kind}</p>
       <h2 className="search-result__title">
         {/* Not prefetched: twenty result links would each download their page's payload on every search. */}
         <Link href={data.url} prefetch={false} data-result>
@@ -449,7 +479,7 @@ function ResultItem({ data }: { data: PagefindResultData }) {
         <p className="search-result__meta">
           {data.meta.when ? <span>{data.meta.when}</span> : null}
           {[...new Set(grades)].sort().map((g) => (
-            <GradeBadge key={g} grade={g} showLabel={false} />
+            <GradeBadge key={g} grade={g} showLabel={false} t={labels} />
           ))}
         </p>
       ) : null}

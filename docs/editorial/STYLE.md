@@ -419,3 +419,16 @@ Rules:
   Others in use: `awa` (Awadhi), `pi` (Pali), `as` (Assamese in the Bengali-Assamese script), and for Perso-Arabic script `ur` (Urdu), `sd` (Sindhi) and `ks` (Kashmiri), where the default would be `fa` or `ar`.
 - `names.iast` is tagged as the romanisation of the same language (`sa-Latn`, `ta-Latn`): IAST for Sanskrit, ISO 15919 conventions for Dravidian names (`Tirukkuṟaḷ`).
 - `content:validate` prints a warning with the number of entities missing `names.iast` or `names.native`; it is not an error, but new entities should carry both where they exist.
+
+## 15. Translations
+
+A translation is a separate file under `content/i18n/<locale>/`, one per record and language; the formats and commands are in [`docs/i18n.md`](../i18n.md).
+This standard applies to a translation exactly as to the original.
+
+- A translation carries text only: it never states a grade, a source, a year range or a relation, and the validator rejects one that tries.
+- Translate faithfully: keep every hedge ("about", "earliest known", "tradition holds"), every number and every named proponent, and add nothing.
+- Tradition stays tradition and scholarship stays scholarship in every language.
+- An article translation keeps every citation with its locator and every internal link; the validator rejects an added, dropped or changed one.
+- Each translation records `basis`, the digest of the English text it was made from; when the English text changes the translation is stale, and it is updated before `basis` is.
+- A translation has its own `review` record, `draft` until a reviewer who reads the language signs it off (section 10); a reviewed English record does not vouch for its translations.
+- Debates are not translated until the owner approves a process for it (section 12).

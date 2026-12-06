@@ -34,6 +34,10 @@ import {
 } from './mapState';
 import { formatDating, kindColor, primaryDating } from './shared';
 import { niceStep } from './ticks';
+import { fmt, plural } from '@/i18n/format';
+import { DEFAULT_LOCALE } from '@/i18n/locales';
+// The Map view's own sentences, in English: the interactive Kaalchakra is not translated yet (docs/i18n.md).
+import m from '@/i18n/messages/en/map.json';
 
 /** Markers closer than this, in pixels, are drawn as one numbered cluster. */
 const CLUSTER_RADIUS = 26;
@@ -324,7 +328,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
             item,
             kind: r.kind,
             label: r.label,
-            name: `${item.name}: ${r.label}, approximate ${ROUTE_KIND_LABELS[r.kind]}`,
+            name: fmt(m.routeName, { entry: item.name, route: r.label, kind: ROUTE_KIND_LABELS[r.kind] }),
             d: pieces.map((piece) => `M${piece.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`).join(''),
             mid,
           },
@@ -697,7 +701,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
       </p>
       {layout.selectedBeyond ? (
         <p className="kc-map-beyond" data-testid="map-beyond">
-          {layout.selectedBeyond.name} is placed at {layout.selectedBeyond.place!.name}, beyond the edge of this map, which covers {basemapExtentText()}. It is not drawn on the map and stays in the list below.
+          {fmt(m.beyond, { name: layout.selectedBeyond.name, place: layout.selectedBeyond.place!.name, extent: basemapExtentText(m.basemap) })}
         </p>
       ) : null}
       <div className="kc-map-controls">
@@ -729,7 +733,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
             until it has focus. */}
         {tabStops > 1 ? (
           <button type="button" className="skip-link kc-map-skip" onClick={() => listSummaryRef.current?.focus()}>
-            Skip past the {tabStops} markers on the map
+            {fmt(m.skip, { count: tabStops })}
           </button>
         ) : null}
         <svg
@@ -889,7 +893,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                   <button type="button" className="chip" aria-pressed={id === selectedId} onClick={() => onSelect(id)} style={{ color: kindColor(it.kind) }}>
                     <span className="chip__dot" aria-hidden="true" />
                     <span className="kc-map-open__name">
-                      {it.name}
+                      {it.lang ? <span lang={it.lang}>{it.name}</span> : it.name}
                       {d ? `, ${formatDating(d, cal)}` : ''}
                     </span>
                   </button>
@@ -914,10 +918,10 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                   <button type="button" onClick={() => onSelect(it.id)} aria-current={it.id === selectedId}>
                     <span className="kc-list__date">{d ? formatDating(d, cal) : ''}</span>
                     <span>
-                      {it.name}
+                      {it.lang ? <span lang={it.lang}>{it.name}</span> : it.name}
                       <br />
                       <span className="kc-list__kind">
-                        {it.place!.name} ({KIND_LABELS[it.kind]})
+                        {it.lang ? <span lang={it.lang}>{it.place!.name}</span> : it.place!.name} ({KIND_LABELS[it.kind]})
                       </span>
                     </span>
                     {d ? <GradeBadge grade={d.grade} showLabel={false} /> : <span />}
@@ -932,13 +936,13 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
         <p>
           {shownInView} of {items.length} {items.length === 1 ? 'entry is' : 'entries are'} inside this view
           {layout.outside ? `; ${layout.outside} ${layout.outside === 1 ? 'lies outside it and is' : 'lie outside it and are'} in the list` : ''}
-          {layout.beyond ? `; ${layout.beyond} ${layout.beyond === 1 ? 'is placed beyond the edge of the map and is' : 'are placed beyond the edge of the map and are'} only in the list` : ''}.{' '}
+          {layout.beyond ? `; ${plural(DEFAULT_LOCALE, layout.beyond, m.beyondInList)}` : ''}.{' '}
           {unplaced} matching {unplaced === 1 ? 'entry has' : 'entries have'} no recorded place and {unplaced === 1 ? 'is' : 'are'} not on the map.
         </p>
         <p>
           Filled markers are placed by scholarly dating and gold rings by traditional reckoning. A moment shows entries whose dating overlaps the window, not everything that stood at that time.
           {extents.length ? ' Dashed outlines are approximate extents; each carries its own grade and sources on the entry page.' : ''}
-          {extents.length > 1 ? ' Select an entry to shade its extent.' : ''}
+          {extents.length > 1 ? ` ${m.shadeHint}` : ''}
         </p>
         {routes.length ? (
           <p className="kc-map-legend" data-testid="map-route-legend">
@@ -947,10 +951,10 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                 <svg className="kc-map-legend__swatch" width="28" height="10" viewBox="0 0 28 10" aria-hidden="true">
                   <path className="kc-map-route__line" data-route={kind} d="M2 5H26" />
                 </svg>
-                {kind === 'trade' ? 'Solid lines are trade routes.' : 'Dotted lines are pilgrimage routes.'}
+                {m.routeKey[kind]}
               </span>
             ))}{' '}
-            Each route is drawn through its recorded stops as an approximation and carries its own grade and sources on the entry page.
+            {m.routeKey.note}
           </p>
         ) : null}
         <p>

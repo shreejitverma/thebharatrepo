@@ -1,15 +1,12 @@
+import enLabels from '../../i18n/messages/en/labels.json';
 import type { KcCoreItem } from './kaalchakra';
 import { GRADES, isTraditional, type DatingMethod, type Grade } from './labels';
-import { formatRange, rangeAnchor, type YearRange } from '../time';
+import { EN_TIME_FORMAT, formatRange, rangeAnchor, type TimeFormat, type YearRange } from '../time';
 
 export const LENSES = ['both', 'scholarship', 'tradition'] as const;
 export type Lens = (typeof LENSES)[number];
 
-export const LENS_LABELS: Record<Lens, string> = {
-  both: 'Both lenses',
-  scholarship: 'Scholarship',
-  tradition: 'Tradition',
-};
+export const LENS_LABELS: Record<Lens, string> = enLabels.lens;
 
 /** Primary anchor in a lens: scholarship wins in "both" when it exists. Client-safe (no zod). */
 export function primaryAnchor(item: Pick<KcCoreItem, 'anchor'>, lens: Lens): number | null {
@@ -46,17 +43,17 @@ export function primaryDating<D extends { method: DatingMethod; grade: Grade }>(
 }
 
 /** Marks a one-line date label as a traditional reckoning so it never reads as dated history. */
-export function withTraditionMark(label: string, traditional: boolean): string {
-  return traditional ? `${label} (tradition)` : label;
+export function withTraditionMark(label: string, traditional: boolean, tf: TimeFormat = EN_TIME_FORMAT): string {
+  return traditional ? tf.terms.traditionMark.replace('{date}', label) : label;
 }
 
 /** One-line date label for a dating, marked when it is a traditional reckoning. */
-export function datingSummary(range: YearRange, method: DatingMethod): string {
-  return withTraditionMark(formatRange(range), isTraditional(method));
+export function datingSummary(range: YearRange, method: DatingMethod, tf: TimeFormat = EN_TIME_FORMAT): string {
+  return withTraditionMark(formatRange(range, tf), isTraditional(method), tf);
 }
 
 /** Summary label for an entity or article: its primary dating, marked when it is a traditional reckoning. */
-export function summarizeDatings(datings: readonly { method: DatingMethod; grade: Grade; range: YearRange }[]): string {
+export function summarizeDatings(datings: readonly { method: DatingMethod; grade: Grade; range: YearRange }[], tf: TimeFormat = EN_TIME_FORMAT): string {
   const d = primaryDating(datings);
-  return datingSummary(d.range, d.method);
+  return datingSummary(d.range, d.method, tf);
 }

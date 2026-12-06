@@ -202,7 +202,7 @@ describe('loader: debates and learning paths', () => {
       expect(debatePlacement(g, g.debates[0])).toMatchObject({ range: { earliest: -299, latest: -249 }, lens: 'scholarship' });
 
       // The static params Next.js builds from: drafts produce no page.
-      const page = await import('../../app/debates/[slug]/page');
+      const page = await import('../../app/[lang]/debates/[slug]/page');
       expect(page.generateStaticParams()).toEqual([{ slug: 'approved-one' }]);
     });
   });
@@ -215,7 +215,7 @@ describe('loader: debates and learning paths', () => {
       const g = loadContentUncached();
       expect(visibleDebates(g.debates).map((d) => d.slug)).toEqual(['approved-one', 'draft-one']);
       expect(debateSearchHrefs(g)).toEqual(['/debates/approved-one']);
-      const page = await import('../../app/debates/[slug]/page');
+      const page = await import('../../app/[lang]/debates/[slug]/page');
       expect(page.generateStaticParams()).toEqual([{ slug: 'approved-one' }, { slug: 'draft-one' }]);
     });
   });
@@ -237,7 +237,7 @@ describe('loader: debates and learning paths', () => {
     expect(buddha).toContain('debate.date-of-the-buddha');
     expect(buddha).not.toContain(fixture!.id);
     expect(debateSearchHrefs(g)).not.toContain('/debates/e2e-unpublished-fixture');
-    const page = await import('../../app/debates/[slug]/page');
+    const page = await import('../../app/[lang]/debates/[slug]/page');
     expect(page.generateStaticParams()).not.toContainEqual({ slug: 'e2e-unpublished-fixture' });
     // The draft file is also kept out of every traced server bundle, from whichever content root it comes.
     const config = (await import('../../../next.config')).default;

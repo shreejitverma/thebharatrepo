@@ -1,0 +1,92 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import WheelSvg from '@/components/kaalchakra/WheelSvg';
+import GradeBadge from '@/components/GradeBadge';
+import { getGraph, getIndex } from '@/lib/content/site';
+import { CATEGORIES } from '@/lib/content/schema';
+import { GRADES, KINDS, isTraditional } from '@/lib/content/labels';
+import { orderedItems, toPlacedItem } from '@/components/kaalchakra/shared';
+import { fmt, plural } from '@/i18n/format';
+import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
+
+type Params = Promise<{ lang: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale } = await metadataI18n(params);
+  return { alternates: alternates(locale, '/') };
+}
+
+export default async function Home({ params }: { params: Params }) {
+  const { locale, t, href } = await pageI18n(params);
+  const h = t.home;
+  const g = getGraph(locale);
+  const items = getIndex(locale);
+  const datings = [...g.entities.values()].flatMap((e) => e.datings);
+  const scholarly = datings.filter((d) => !isTraditional(d.method));
+  const ab = scholarly.length ? Math.round((100 * scholarly.filter((d) => d.grade === 'A' || d.grade === 'B').length) / scholarly.length) : 0;
+
+  return (
+    <div className="main-content">
+      <section className="home-hero">
+        <div>
+          <p className="eyebrow">{h.eyebrow}</p>
+          <h1>{h.title}</h1>
+          <p className="lede">{h.lede}</p>
+          <div className="home-hero__actions">
+            <Link href={href('/kaalchakra')} prefetch={false} className="btn btn--primary">
+              {h.enter}
+            </Link>
+            <Link href={href('/methodology')} className="btn">
+              {h.howWeKnow}
+            </Link>
+          </div>
+          <div className="stat-row">
+            <div className="stat">
+              <span className="stat__n">{items.length}</span>
+              <span className="stat__l">{h.statEntries}</span>
+            </div>
+            <div className="stat">
+              <span className="stat__n">{g.sources.size}</span>
+              <span className="stat__l">{h.statSources}</span>
+            </div>
+            <div className="stat">
+              <span className="stat__n">{ab}%</span>
+              <span className="stat__l">{h.statGraded}</span>
+            </div>
+          </div>
+        </div>
+        <Link href={href('/kaalchakra')} prefetch={false} className="home-hero__wheel" aria-hidden="true" tabIndex={-1}>
+          <WheelSvg items={orderedItems(items, 'both').map(toPlacedItem)} kinds={KINDS} lens="both" selectedId={null} />
+        </Link>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">{h.gradesTitle}</h2>
+        <div className="grade-strip">
+          {GRADES.map((gr) => (
+            <div key={gr}>
+              <GradeBadge grade={gr} t={t.labels} />
+              <p>{h.gradeExample[gr]}</p>
+            </div>
+          ))}
+        </div>
+        <p className="muted" style={{ fontSize: '0.9rem' }}>
+          {fmt(h.traditionNote, { label: t.labels.grade.D })}
+        </p>
+      </section>
+
+      <section aria-labelledby="read">
+        <h2 id="read">{h.read}</h2>
+        <div className="category-grid">
+          {CATEGORIES.map((c) => (
+            <Link key={c} href={href(`/${c}`)} className="card">
+              <h3>{t.labels.category[c]}</h3>
+              <p>{t.common.categoryDescription[c]}</p>
+              <p className="card__meta">{plural(locale, g.articles.filter((a) => a.category === c).length, h.articles)}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

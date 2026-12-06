@@ -3,6 +3,16 @@
 import { useId, useSyncExternalStore } from 'react';
 import { READING_LEVELS, READING_LEVEL_AUDIENCE, READING_LEVEL_LABELS, type ReadingLevel } from '@/lib/content/labels';
 import { LEVEL_ATTRIBUTE, LEVEL_PARAM, LEVEL_STORAGE_KEY, parseLevel, shownLevel } from '@/lib/reading-level';
+import enShared from '@/i18n/messages/en/shared.json';
+
+/** The strings the switcher shows: `shared.readingLevel` plus the level names and audiences from `labels`. */
+export interface ReadingLevelTerms {
+  t: typeof enShared.readingLevel;
+  labels: Record<ReadingLevel, string>;
+  audience: Record<ReadingLevel, string>;
+}
+
+const EN_TERMS: ReadingLevelTerms = { t: enShared.readingLevel, labels: READING_LEVEL_LABELS, audience: READING_LEVEL_AUDIENCE };
 
 const EVENT = 'tbr:reading-level';
 
@@ -54,22 +64,26 @@ export function useReadingLevel(): ReadingLevel {
 /**
  * Reading level control. `available` lists the levels this page actually has text for, so the status
  * line can say honestly when a simpler summary is missing and a fuller one is shown instead.
+ * `terms` is the page language's strings; without it the switcher is English (the Kaalchakra panel).
  */
-export default function ReadingLevelSwitcher({ available = READING_LEVELS, className }: { available?: readonly ReadingLevel[]; className?: string }) {
+export default function ReadingLevelSwitcher({ available = READING_LEVELS, className, terms = EN_TERMS }: { available?: readonly ReadingLevel[]; className?: string; terms?: ReadingLevelTerms }) {
+  const { t, labels, audience } = terms;
+  const fill = (template: string, vars: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_all, name: string) => vars[name] ?? '');
   const level = useReadingLevel();
   const statusId = useId();
   const shown = shownLevel(level, available);
+  const vars = { level: labels[level].toLowerCase(), audience: audience[level].toLowerCase(), shown: labels[shown].toLowerCase() };
   const status =
     shown === level
-      ? `Showing ${level === 'adult' ? 'the full text' : `the ${READING_LEVEL_LABELS[level].toLowerCase()} version (${READING_LEVEL_AUDIENCE[level].toLowerCase()})`}.`
-      : `No ${READING_LEVEL_LABELS[level].toLowerCase()} version here yet; showing the ${shown === 'adult' ? 'full text' : `${READING_LEVEL_LABELS[shown].toLowerCase()} version`}.`;
+      ? fill(level === 'adult' ? t.showingFull : t.showingLevel, vars)
+      : fill(shown === 'adult' ? t.missingShowingFull : t.missingShowingLevel, vars);
   return (
     // A control, not content: kept out of the search index, where its labels would open every excerpt.
     <div className={`reading-level ${className ?? ''}`} data-pagefind-ignore>
-      <div className="segmented" role="group" aria-label="Reading level" aria-describedby={statusId}>
+      <div className="segmented" role="group" aria-label={t.label} aria-describedby={statusId}>
         {READING_LEVELS.map((l) => (
-          <button key={l} type="button" aria-pressed={level === l} onClick={() => setReadingLevel(l)} title={READING_LEVEL_AUDIENCE[l]}>
-            {READING_LEVEL_LABELS[l]}
+          <button key={l} type="button" aria-pressed={level === l} onClick={() => setReadingLevel(l)} title={audience[l]}>
+            {labels[l]}
           </button>
         ))}
       </div>
