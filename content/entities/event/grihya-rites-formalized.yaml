@@ -1,0 +1,41 @@
+id: event.grihya-rites-formalized
+type: event
+kind: dharma
+names:
+  en: "Vedic schools codify domestic rites in separate manuals"
+  iast: "Gṛhya-sūtra-kalpa"
+  native: "गृह्य-सूत्र-कल्प"
+summary: "Grihya Sutras collect household rites: marriage, birth, first feeding, student initiation and ancestral offerings. Hermann Oldenberg translated the main manuals. They turn scattered domestic custom into school-by-school sequences beside the great Shrauta sacrifices."
+summaries:
+  kids: "Vedic families had ceremonies at home for marriage, babies and bringing a boy to his teacher. Separate rule books set those household rites down school by school."
+  teen: "The Grihya Sutras, translated by Oldenberg, prescribe domestic sacraments rather than the Soma rites of the Shrauta manuals. Each Vedic school tended to keep its own household code."
+region: "Vedic schools of the late first millennium BCE"
+datings:
+  - method: textual-internal
+    range: { earliest: "600 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Codification of the Grihya Sutras"
+    sources:
+      - src.oldenberg-1886-grihya-sutras-part-1
+      - src.oldenberg-1892-grihya-sutras-part-2
+      - src.gonda-1980-vedic-ritual
+    note: "Oldenberg's two volumes translate the domestic manuals of several schools. The range is the late Vedic and early classical centuries in which those sutras were compiled."
+claims:
+  - text: "The Grihya Sutras prescribe the household sacraments, including marriage, birth rites, initiation and ancestral offerings."
+    grade: A
+    sources:
+      - src.oldenberg-1886-grihya-sutras-part-1
+      - src.oldenberg-1892-grihya-sutras-part-2
+  - text: "Gonda distinguishes these domestic rules (performed on the single household fire) from the solemn Shrauta sacrifices while showing that both belong to one Vedic ritual system."
+    grade: B
+    sources:
+      - src.gonda-1980-vedic-ritual
+  - text: "Timothy Lubin argues that the Vedic ritual codes, the Grihya Sutras among them, already deferred to local and family custom where the Vedic rules were silent, an emergent legal principle that dharma literature later developed."
+    grade: B
+    sources:
+      - src.lubin-2016-custom-vedic-ritual-codes
+relations:
+  - { kind: related-to, target: tradition.shrauta-ritual }
+  - { kind: related-to, target: event.vedic-schools-diverge }
+tags: ["grihya", "domestic-ritual", "samskara"]
+review: { status: draft, author: "grok-4.7" }

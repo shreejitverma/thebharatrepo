@@ -1,0 +1,40 @@
+id: event.naikund-megalithic-iron-furnace
+type: event
+kind: science
+names:
+  en: "Megalithic smiths operate an iron furnace at Naikund"
+  iast: "Naikuṇḍa-loha-dhmāna"
+  native: "नैकुण्ड-लोह-ध्मान"
+summary: "At Naikund, about 42 km northeast of Nagpur in Vidarbha, S. B. Deo and A. P. Jamkhedkar's 1978-80 excavations uncovered an iron-smelting furnace with its tuyere at a Megalithic settlement. It is among the clearest structural evidence for early iron smelting in India. The Vidarbha Megalithic iron sites are dated broadly to the early and middle first millennium BCE."
+summaries:
+  kids: "At Naikund in Maharashtra, ancient smiths built a clay furnace and blew air into it through a clay pipe to turn iron ore into metal. Engineers' calculations suggest the fire reached about 1,150 to 1,250 degrees Celsius."
+  teen: "Excavated by S. B. Deo and A. P. Jamkhedkar, Naikund's furnace, found complete with its tuyere, is direct evidence of Megalithic iron smelting. A 2023 thermochemical study by Deshpande and colleagues estimates reaction-zone temperatures of about 1,150 to 1,250 degrees Celsius."
+region: "Naikund, Nagpur district, Vidarbha, Maharashtra"
+location:
+  name: "Naikund, Nagpur district"
+  lat: 21.36
+  lon: 79.19
+datings:
+  - method: archaeological-radiocarbon
+    range: { earliest: "900 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Vidarbha Megalithic iron horizon"
+    sources:
+      - src.tripathi-2008-history-iron-technology-india
+      - src.chakrabarti-1992-early-use-iron-india
+      - src.deshpande-2023-naikund-iron-making
+    note: "Radiocarbon dates from the Vidarbha Megalithic iron sites, Naikund among them, fall broadly in the early to middle first millennium BCE; Deshpande and colleagues (2023) describe Naikund as dating as far back as 900 BC. The range is that regional horizon rather than a site-specific radiocarbon series."
+claims:
+  - text: "Excavations at Naikund, 42 km northeast of Nagpur, yielded an iron-smelting furnace complete with tuyere, through which air from bellows was supplied."
+    grade: A
+    sources:
+      - src.deshpande-2023-naikund-iron-making
+      - src.tripathi-2008-history-iron-technology-india
+  - text: "A thermochemical model of the Naikund furnace estimates a maximum of about 1,150 to 1,250 degrees Celsius in the reaction zone, below the melting point of iron, so the product was a semi-solid bloom of iron and slag that was then hammered."
+    grade: B
+    sources:
+      - src.deshpande-2023-naikund-iron-making
+relations:
+  - { kind: related-to, target: concept.iron-metallurgy-in-india }
+tags: ["naikund", "megalithic", "iron", "furnace"]
+review: { status: draft, author: "grok-4.7" }

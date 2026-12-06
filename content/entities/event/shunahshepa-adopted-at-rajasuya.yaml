@@ -1,0 +1,37 @@
+id: event.shunahshepa-adopted-at-rajasuya
+type: event
+kind: dharma
+names:
+  en: "Vishvamitra adopts Shunahshepa at a royal consecration"
+  iast: "Śunaḥśepa-parigraha"
+  native: "शुनःशेप-परिग्रह"
+summary: "The Aitareya Brahmana inserts the story of Shunahshepa into the rajasuya. Sold for a vowed sacrifice, he is freed when he recites verses to the gods, and Vishvamitra adopts him. The episode is traditional narrative inside the consecration liturgy."
+summaries:
+  kids: "A Vedic story told during a king's consecration says a boy named Shunahshepa was bound for sacrifice. He prayed, was released, and was adopted by the sage Vishvamitra."
+  teen: "Aitareya Brahmana 7.13 to 7.18 tells Shunahshepa's story as part of the royal consecration. The prose joins a tale of a vowed human offering to the hymns a king must hear at the rajasuya."
+region: "The rajasuya narrative of the Aitareya Brahmana"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Harishchandra in the solar lineage before Rama"
+    sources:
+      - src.taylor-2021-visnu-purana
+      - src.wilson-1840-vishnu-purana
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: "The story is set at the court of Harishchandra, whom the Vishnu Purana places in the Ikshvaku line between Vaivasvata Manu and Rama. As for Bhagiratha, the start of this Manu's age and the end of the current Treta Yuga give broad outer bounds; tradition assigns no separate year."
+claims:
+  - text: "Aitareya Brahmana 7.13-18 tells how Shunahshepa was bound as a victim, freed after praising the gods, and adopted by Vishvamitra, and it places that telling inside the rajasuya."
+    grade: A
+    sources:
+      - { id: src.keith-1920-rigveda-brahmanas, locator: "Aitareya Brahmana 7.13-18" }
+  - text: "Keith dates the books of the Aitareya Brahmana that contain the story among the later additions to a text whose older part he placed between about 800 BCE and 600 BCE; this dates the telling, not the episode."
+    grade: C
+    sources:
+      - src.keith-1920-rigveda-brahmanas
+relations:
+  - { kind: related-to, target: text.aitareya-brahmana }
+  - { kind: related-to, target: event.rajasuya-royal-liturgy }
+  - { kind: related-to, target: text.rigveda }
+tags: ["shunahshepa", "rajasuya", "vishvamitra"]
+review: { status: draft, author: "grok-4.7" }

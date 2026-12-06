@@ -1,0 +1,35 @@
+id: event.danastuti-royal-patronage-institutionalized
+type: event
+kind: art
+names:
+  en: "Rigvedic seers formalise gift-praise for northwestern patrons"
+  iast: "Dānastuti"
+  native: "दानस्तुति"
+summary: "Danastuti verses praise patrons for gifts of cattle, horses, chariots and gold. They sit inside Rigvedic hymns, often near the end, and record the bond between a poet's family and a chieftain. They are social history inside praise poetry."
+summaries:
+  kids: "Some Rigveda verses stop the myth and thank a chief for cows, horses or gold. Poets used this praise to show who supported them."
+  teen: "A danastuti is a passage of gift-praise. Jamison and Brereton's translation keeps these verses in place at the ends of hymns, where they name patrons and list cattle, chariots and gold. They are evidence of how poets were paid."
+region: "Northwestern Rigvedic patron communities"
+datings:
+  - method: textual-internal
+    range: { earliest: "1500 BCE", latest: "1000 BCE", precision: century, circa: true }
+    grade: C
+    label: "Middle to late Rigvedic gift-praise horizon"
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.witzel-1997-early-sanskritization-kuru
+    note: "While danastuti verses appear in the family books (such as Rigveda 5.27, 6.27, and 7.18), they are most heavily concentrated in Mandala 8 (the Kanva collection) as well as Mandalas 1 and 10, spanning the middle and late Rigvedic periods."
+claims:
+  - text: "Danastuti passages, concentrated especially in Mandala 8 alongside examples in Mandalas 1, 5, 6, 7, and 10, praise named patrons for gifts of cattle, horses, chariots, gold, and - in northwestern hymns such as Rigveda 8.46 - camels."
+    grade: A
+    sources:
+      - src.jamison-brereton-2014-rigveda
+  - text: "Witzel uses these patron lists, with the battle hymns, as evidence for the political society of the Rigvedic clans."
+    grade: B
+    sources:
+      - src.witzel-1997-early-sanskritization-kuru
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.dasarajna }
+tags: ["danastuti", "patronage", "rigveda"]
+review: { status: draft, author: "grok-4.7" }

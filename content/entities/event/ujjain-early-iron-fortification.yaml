@@ -1,0 +1,39 @@
+id: event.ujjain-early-iron-fortification
+type: event
+kind: event
+names:
+  en: "Settlers raise a mud rampart at early Ujjain"
+  iast: "Ujjayinī-prākāra"
+  native: "उज्जयिनी-प्राकार"
+summary: "N. R. Banerjee's excavations at Ujjain found iron tools from the start of Period I and a massive mud rampart. He dated that period about 750 to 500 BCE. Iron objects belong to the same early town. They are not evidence that the wall was reinforced with structural iron."
+summaries:
+  kids: "The early town at Ujjain had a huge wall of packed earth and tools made of iron. The excavator dated this first period to roughly 750 to 500 BCE. The iron was tools, not iron bars inside the wall."
+  teen: "Banerjee's Iron Age in India reports Period I at Ujjain with a mud rampart and iron spearheads, arrowheads and knives from the beginning of the deposit. A Painted Grey Ware sherd in the rampart is part of his argument for the date. The fortification is earthen."
+region: "Ujjain, Malwa"
+location:
+  name: "Ujjain (Garh Kalika mound)"
+  lat: 23.176
+  lon: 75.788
+datings:
+  - method: archaeological-stratigraphic
+    range: { earliest: "750 BCE", latest: "500 BCE", precision: century, circa: true }
+    grade: C
+    label: "Banerjee's Period I at Ujjain"
+    sources:
+      - src.banerjee-1965-iron-age-in-india
+      - src.allchin-1995-archaeology-early-historic-south-asia
+    note: "Banerjee dates Period I, with its mud rampart and iron implements, to about 750-500 BCE. He allows twenty-five to fifty years between the first settlement and the raising of the defences. The date rests on the excavator's comparative reasoning rather than on a radiocarbon series."
+claims:
+  - text: "Banerjee reports iron spearheads, arrowheads and knives from the earliest period at Ujjain, together with a massive mud rampart."
+    grade: A
+    sources:
+      - src.banerjee-1965-iron-age-in-india
+  - text: "The rampart is built of earth, strengthened with wooden beams. An iron spade blade and crowbar-like iron objects found in its body led Banerjee to argue that the builders used iron tools; they do not show iron used as reinforcement inside the wall."
+    grade: B
+    sources:
+      - src.banerjee-1965-iron-age-in-india
+relations:
+  - { kind: related-to, target: polity.avanti }
+  - { kind: related-to, target: concept.iron-metallurgy-in-india }
+tags: ["ujjain", "rampart", "iron"]
+review: { status: draft, author: "grok-4.7" }

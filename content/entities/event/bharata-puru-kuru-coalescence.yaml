@@ -1,0 +1,44 @@
+id: event.bharata-puru-kuru-coalescence
+type: event
+kind: event
+names:
+  en: "Bharata and Puru lineages coalesce into the Kuru confederacy"
+  iast: "Bharata-Pūru-Kuru-saṃghaṭana"
+  native: "भरत-पूरु-कुरु-संघटन"
+summary: "After the Bharata campaigns remembered in the Rigveda, the Bharata and Puru lines are reconstructed as joining in a Kuru confederacy based on Kurukshetra. The union reshaped kingship around a shared sacrificial order."
+summaries:
+  kids: "Old hymns remember the Bharata and Puru peoples joining into one Kuru realm. Their kings and priests built a shared way of ruling through large public sacrifices."
+  teen: "Scholars read the post-Rigvedic Bharata and Puru alliance as the making of the Kuru state in the Kurukshetra region. Kingship there was tied to a common cycle of solemn sacrifices."
+region: "Kurukshetra and the upper Ganga-Yamuna doab"
+location:
+  name: "Kurukshetra"
+  lat: 29.97
+  lon: 76.88
+datings:
+  - method: textual-internal
+    range: { earliest: "1200 BCE", latest: "900 BCE", best: "1000 BCE", precision: century, circa: true }
+    grade: C
+    label: "Post-Rigvedic Kuru formation"
+    sources:
+      - src.witzel-1997-early-sanskritization-kuru
+      - src.singh-2008-ancient-early-medieval-india
+      - src.thapar-2002-early-india
+    note: "Michael Witzel reads the union of Bharata and Puru lines, after the campaigns in the family books, as the formation of the Kuru state. Upinder Singh and Romila Thapar place that polity in the late second and early first millennium BCE."
+claims:
+  - text: "The Kuru state is reconstructed as a post-Rigvedic union of Bharata and Puru lineages, with its ritual centre in the Kurukshetra region."
+    grade: B
+    sources:
+      - src.witzel-1997-early-sanskritization-kuru
+      - src.singh-2008-ancient-early-medieval-india
+  - text: "The new kingship was closely tied to an expanded solemn sacrifice, including royal rites such as the rajasuya and the horse sacrifice."
+    grade: B
+    sources:
+      - src.witzel-1997-early-sanskritization-kuru
+      - src.proferes-2007-vedic-ideals-sovereignty
+relations:
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.dasarajna }
+  - { kind: related-to, target: tradition.shrauta-ritual }
+tags: ["kuru", "bharata", "puru", "kurukshetra"]
+review: { status: draft, author: "grok-4.7" }

@@ -1,0 +1,37 @@
+id: event.kavasha-ailusha-readmitted
+type: event
+kind: dharma
+names:
+  en: "Sages readmit Kavasha Ailusha to the Sarasvati sattra"
+  iast: "Kavaṣa Ailūṣa-praveśa"
+  native: "कवष ऐलूष-प्रवेश"
+summary: "The Aitareya Brahmana tells that priests drove Kavasha Ailusha from a sattra on the Sarasvati as the son of a slave woman. Thirst and a hymn to the river are said to have brought him back into the sacrifice. The story is traditional Brahmana narrative."
+summaries:
+  kids: "A Vedic story says priests pushed Kavasha away from a sacrifice because of his mother's status. He sang a hymn to the waters, the Sarasvati flowed all around him, and the priests took him back."
+  teen: "Aitareya Brahmana 2.19 remembers Kavasha Ailusha being expelled from a Sarasvati sattra and then restored after a hymn. The prose uses the story to talk about who may stand in a solemn rite."
+region: "Sarasvati, in the Brahmana story"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Traditional Dvapara horizon before Vyasa's division of the Veda"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: "Tradition identifies Kavasha Ailusha as the Rigvedic seer of the Aponaptriya hymn (Rigveda 10.30) and of hymns praising Kuru Shravana (10.33), placing the episode before Vyasa's division of the Veda in the twenty-eighth Dvapara Yuga ending at 3102 BCE."
+claims:
+  - text: "Aitareya Brahmana 2.19 relates that the seers performing a sattra on the Sarasvati drove out Kavasha Ailusha as a slave woman's son, and readmitted him after he revealed the Aponaptriya hymn (Rigveda 10.30) and the Sarasvati flowed around him."
+    grade: A
+    sources:
+      - { id: src.keith-1920-rigveda-brahmanas, locator: "Aitareya Brahmana 2.19" }
+      - { id: src.jamison-brereton-2014-rigveda, locator: "10.30" }
+  - text: "Keith placed the composition of the Aitareya and Kaushitaki Brahmanas between about 800 BCE and 600 BCE, with the last books of the Aitareya added later; this dates the prose text rather than a historical biography of Kavasha."
+    grade: C
+    sources:
+      - src.keith-1920-rigveda-brahmanas
+relations:
+  - { kind: related-to, target: text.aitareya-brahmana }
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: concept.ghaggar-hakra-sarasvati-debate }
+tags: ["kavasha", "sarasvati", "aitareya"]
+review: { status: draft, author: "grok-4.7" }

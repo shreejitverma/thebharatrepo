@@ -1,0 +1,36 @@
+id: event.chandas-metrics-codified-for-recitation
+type: event
+kind: science
+names:
+  en: "Vedic teachers codify syllable-counting meters"
+  iast: "Chandaḥ-śāstra"
+  native: "छन्दः-शास्त्र"
+summary: "Vedic reciters classified hymns by syllable count and cadence, especially the gayatri, trishtubh and jagati lines. E. Vernon Arnold traced how those meters developed inside the Rigveda. Fixed meter was one more check, beside phonetics, against drift in oral transmission."
+summaries:
+  kids: "Vedic teachers counted the syllables in each line of a hymn. Named meters helped them hear when a verse had been remembered wrong."
+  teen: "Arnold's Vedic Metre sorts Rigvedic lines by syllable count and by how the cadence tightens in later hymns. The classifications became a formal subject, chandas, taught with the other sciences of recitation."
+region: "Vedic recitation schools"
+datings:
+  - method: linguistic
+    range: { earliest: "600 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "School classification of Vedic meters"
+    sources:
+      - src.arnold-1905-vedic-metre
+      - src.gonda-1975-vedic-literature
+    note: "Arnold described the historical development of the meters inside the hymns. The range here is the later school codification that named and protected those patterns, not the older composition of the hymns themselves."
+claims:
+  - text: "The principal Vedic meters count syllables per line: gayatri in three lines of eight (24), anushtubh in four lines of eight (32), trishtubh in four lines of eleven (44), and jagati in four lines of twelve (48)."
+    grade: A
+    sources:
+      - src.arnold-1905-vedic-metre
+  - text: "Gonda includes metrics (chandas) among the six Vedanga auxiliary disciplines that safeguarded Vedic recitation."
+    grade: B
+    sources:
+      - src.gonda-1975-vedic-literature
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: text.chhandahsutra, note: "Pingala's prosody treatise represents the formal Vedanga sutra of the chandas discipline." }
+  - { kind: related-to, target: event.pratishakhya-rules-codified }
+tags: ["chandas", "meter", "recitation"]
+review: { status: draft, author: "grok-4.7" }

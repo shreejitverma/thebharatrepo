@@ -1,0 +1,37 @@
+id: event.naciketas-altar-prescribed
+type: event
+kind: dharma
+names:
+  en: "The Taittiriya tradition sets down the Naciketa fire rite"
+  iast: "Nāciketa-citi"
+  native: "नाचिकेत-चिति"
+summary: "Taittiriya Brahmana 3.11 prescribes a specialized brick fire-altar rite called the Naciketa and introduces the prose story of young Naciketas visiting the house of Death (Yama). The Katha Upanishad later reworks that narrative into a verse philosophical dialogue on the self and immortality."
+summaries:
+  kids: "Priests of the Black Yajurveda described a special fire altar named after Naciketas and told an early story of his visit to Death. The Katha Upanishad later turned that story into a famous teaching on the soul."
+  teen: "Taittiriya Brahmana 3.11 sets down the Naciketa fire-altar rite alongside a brief prose account of Vajashravasa sending Naciketas to Yama. The Katha Upanishad later expands the story into an inquiry into what survives death."
+region: "Taittiriya Black Yajurvedic schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "900 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Taittiriya Brahmana prescription of the Naciketa fire"
+    sources:
+      - src.keith-1914-veda-black-yajus-school
+      - src.gonda-1975-vedic-literature
+    note: "The Naciketa fire-altar prescription in Taittiriya Brahmana 3.11 belongs to the Black Yajurveda Brahmana layer (roughly ninth to seventh centuries BCE), earlier than the metrical Katha Upanishad."
+claims:
+  - text: "Taittiriya Brahmana 3.11 (especially 3.11.7-8) prescribes the Naciketa fire-altar construction and narrates the prose precursor in which Yama grants Naciketas knowledge of the imperishable Naciketa fire."
+    grade: B
+    sources:
+      - src.gonda-1975-vedic-literature
+      - src.keith-1914-veda-black-yajus-school
+  - text: "The Katha Upanishad reworks the Taittiriya Brahmana's Naciketas story into a philosophical dialogue in which Naciketas asks Yama what lies beyond death."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Katha Upanishad" }
+relations:
+  - { kind: related-to, target: text.krishna-yajurveda }
+  - { kind: related-to, target: text.katha-upanishad }
+  - { kind: related-to, target: tradition.agnicayana }
+tags: ["naciketas", "taittiriya", "fire-altar"]
+review: { status: draft, author: "grok-4.7" }

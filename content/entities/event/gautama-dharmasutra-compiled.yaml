@@ -1,0 +1,43 @@
+id: event.gautama-dharmasutra-compiled
+type: event
+kind: event
+names:
+  en: "Samavedic jurists compile the Gautama Dharmasutra"
+  iast: "Gautama-dharmasūtra"
+  native: "गौतम-धर्मसूत्र"
+summary: "The Gautama Dharmasutra is a prose code of duties, judicial rules and penances tied to a Samavedic school. Older scholars often called it the earliest Dharmasutra and placed it in the middle of the first millennium BCE. Patrick Olivelle's 1999 introduction lowers that ceiling, using a reference to yavanas."
+summaries:
+  kids: "Gautama's law book lists duties, punishments and ways to make up for wrongs. Scholars disagree about how old it is. Some place it centuries earlier than others."
+  teen: "Buhler and Kane treated Gautama as a very old Dharmasutra. Olivelle argues that its mention of yavanas keeps it from being earlier than the middle of the third century BCE, inside a group of sutras he dates from the early third to the mid second century."
+region: "Samavedic legal schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "250 BCE", latest: "150 BCE", precision: century, circa: true }
+    grade: C
+    label: "Olivelle's post-Ashokan chronology from the yavana reference"
+    sources:
+      - src.olivelle-1999-dharmasutras
+    note: "Patrick Olivelle argues from the mention of yavanas (Greeks) among the mixed classes and comparisons with Ashoka's edicts and Patanjali's Mahabhashya that Gautama dates between roughly the mid-third and mid-second centuries BCE; the chronology remains debated."
+  - method: textual-internal
+    range: { earliest: "600 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Older Indological chronology (Buhler and Kane)"
+    sources:
+      - src.kane-1930-history-of-dharmasastra-vol-1
+      - src.buhler-1879-sacred-laws-aryas-part-1
+    note: "P. V. Kane and Georg Buhler placed Gautama between roughly 600 and 300 BCE on sutra prose style, treating it as the oldest surviving Dharmasutra."
+claims:
+  - text: "The Gautama Dharmasutra sets out varna duties, judicial procedure, inheritance, and penances entirely in prose aphorisms and is affiliated with the Samaveda."
+    grade: A
+    sources:
+      - src.buhler-1879-sacred-laws-aryas-part-1
+      - src.olivelle-1999-dharmasutras
+  - text: "Olivelle challenges the older view of Buhler, Kane, and Lingat that Gautama precedes Apastamba, arguing that Gautama's placement of yavanas in its taxonomy of mixed classes reflects a post-Ashokan horizon; Lingat treated the yavana mention as an isolated datum that does not fix the date."
+    grade: C
+    sources:
+      - src.olivelle-1999-dharmasutras
+      - src.lingat-1973-classical-law-of-india
+relations:
+  - { kind: related-to, target: text.samaveda }
+tags: ["gautama", "dharmasutra", "law"]
+review: { status: draft, author: "grok-4.7" }

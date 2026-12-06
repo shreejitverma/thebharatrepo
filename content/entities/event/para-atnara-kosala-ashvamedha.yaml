@@ -1,0 +1,37 @@
+id: event.para-atnara-kosala-ashvamedha
+type: event
+kind: event
+names:
+  en: "Para Atnara of Kosala performs the horse sacrifice"
+  iast: "Para Āṭnāra-aśvamedha"
+  native: "पर आट्णार-अश्वमेध"
+summary: "The Shatapatha Brahmana names Para Atnara, a king of Kosala, among rulers who had the horse sacrifice performed. The notice places a Kuru-style royal rite in an eastern kingdom. It is a ritual memory of kingship, not an inscription."
+summaries:
+  kids: "A Vedic prose book says a king of Kosala named Para Atnara had the horse sacrifice performed. That ceremony was a way for a king to show his rank."
+  teen: "Shatapatha Brahmana 13.5.4 lists horse sacrifices, including one for Para Atnara of Kosala. The passage shows eastern kings using a royal liturgy that the Yajurvedic schools had spelled out in the Kuru-Panchala world."
+region: "Kosala"
+datings:
+  - method: textual-internal
+    range: { earliest: "900 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Brahmana memory of an eastern horse sacrifice"
+    sources:
+      - src.eggeling-1900-satapatha-brahmana-part-5
+      - src.raychaudhuri-1923-political-history-ancient-india
+      - src.gonda-1975-vedic-literature
+    note: "The Shatapatha lists Para Atnara's horse sacrifice beside other royal rites. The range follows the late Vedic prose horizon of that book, as a placement of the remembered rite."
+claims:
+  - text: "Shatapatha Brahmana 13.5.4.4 says that Para Atnara, the Kausalya king, once sacrificed with this form of the horse sacrifice, and quotes a gatha calling him Atnara's son Para Hairanyanabha, who had a horse bound for sacrifice."
+    grade: A
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "13.5.4.4" }
+  - text: "Hemchandra Raychaudhuri treats such Brahmana names as evidence for early Kosala kingship, while the passage itself is a sacrificial list rather than a chronicle."
+    grade: C
+    sources:
+      - src.raychaudhuri-1923-political-history-ancient-india
+relations:
+  - { kind: related-to, target: polity.kosala }
+  - { kind: related-to, target: text.shatapatha-brahmana }
+  - { kind: related-to, target: event.ashvamedha-royal-liturgy }
+tags: ["kosala", "ashvamedha", "para-atnara"]
+review: { status: draft, author: "grok-4.7" }

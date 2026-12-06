@@ -1,0 +1,38 @@
+id: event.rigvedic-recensions-differentiate
+type: event
+kind: dharma
+names:
+  en: "Shakala and Bashkala transmissions of the Rigveda diverge"
+  iast: "Śākala-Bāṣkala-śākhābheda"
+  native: "शाकल-बाष्कल-शाखाभेद"
+summary: "The Rigveda survived in more than one school. The Shakala recension became the received collection of 1,028 hymns, while Bashkala preserved a different count and extra supplementary verses. The split shows oral transmission branching inside the first millennium BCE."
+summaries:
+  kids: "Priests who memorised the Rigveda did not all keep exactly the same extra verses. Two schools, Shakala and Bashkala, passed the hymns on in slightly different ways."
+  teen: "The Shakala school transmits the familiar Rigveda of 1,028 hymns, counting the Valakhilya poems. Bashkala is remembered as another Rigvedic recension, with its own handling of extra verses called khilas."
+region: "Northern India, Rigvedic schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "800 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Branching of Rigvedic oral schools"
+    sources:
+      - src.oldenberg-1888-hymnen-des-rigveda
+      - src.scheftelowitz-1906-apokryphen-des-rgveda
+      - src.gonda-1975-vedic-literature
+    note: "Hermann Oldenberg and Isidor Scheftelowitz compared the received Shakala text with Bashkala notices and the khila supplements. The range covers the centuries in which those school differences were fixed in transmission."
+claims:
+  - text: "The received Shakala Rigveda contains 1,028 hymns in ten books, including the Valakhilya hymns inside book 8."
+    grade: A
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.gonda-1975-vedic-literature
+  - text: "Bashkala is a second Rigvedic recension. Supplementary khila hymns lie outside the Shakala core and were edited as a separate body by Scheftelowitz."
+    grade: B
+    sources:
+      - src.scheftelowitz-1906-apokryphen-des-rgveda
+      - src.oldenberg-1888-hymnen-des-rigveda
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.padapatha-compiled }
+tags: ["shakala", "bashkala", "rigveda", "shakha"]
+review: { status: draft, author: "grok-4.7" }
