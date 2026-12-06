@@ -8,6 +8,7 @@ summaries:
   kids: "William Jones translated a Sanskrit work about duties and rules into English. His book also drew on an earlier scholar's explanations."
   teen: "Jones's translation presented the Manusmriti through the commentary of Kulluka. Its English title described the text as a system of religious and civil duties."
 region: "Calcutta"
+location: { name: "Kolkata (Calcutta, place of publication)", lat: 22.5675, lon: 88.3700 }
 datings:
   - method: documentary
     range: { earliest: "1794", latest: "1794", precision: year, circa: false }

@@ -8,6 +8,7 @@ summaries:
   kids: "William Jones translated Kalidasa's play about Shakuntala so people could read it in English."
   teen: "Jones published his English rendering of Kalidasa's drama in Calcutta. Its title page acknowledges that the play uses both Sanskrit and Prakrit."
 region: "Calcutta"
+location: { name: "Kolkata (Calcutta, place of publication)", lat: 22.5675, lon: 88.3700 }
 datings:
   - method: documentary
     range: { earliest: "1789", latest: "1789", precision: year, circa: false }
