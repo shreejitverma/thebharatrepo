@@ -73,6 +73,13 @@ const noNative = ents.filter((e) => !e.names.native).length;
 if (noIast || noNative) {
   console.log(`content:validate warning: ${noIast} of ${ents.length} entities have no names.iast, ${noNative} have no names.native (counts only; not an error)`);
 }
+// Translations (content/i18n/<locale>/): how much of each kind every language has, and how many are stale.
+for (const [locale, set] of g.translations) {
+  const all = [...set.entities.values(), ...set.sources.values(), ...set.learningPaths.values(), ...set.articles.values()];
+  console.log(
+    `content:validate translations (${locale}): ${set.entities.size} entities, ${set.articles.size} articles, ${set.learningPaths.size} learning paths, ${set.sources.size} source notes; ${all.filter((t) => t.stale).length} stale (npm run i18n:status for coverage)`,
+  );
+}
 const unpublished = g.debates.filter((d) => !d.published).length;
 console.log(`content:validate debates: ${g.debates.length} (${g.debates.length - unpublished} published, ${unpublished} awaiting owner approval); learning paths: ${g.learningPaths.length}`);
 

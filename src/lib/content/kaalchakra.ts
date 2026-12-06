@@ -87,7 +87,8 @@ function anchorFor(datings: KcDating[]): number | null {
   return best ? rangeAnchor(best) : null;
 }
 
-export function toKcItem(e: Entity): KcItem {
+/** `href` turns the entity's site path into the URL of the language the item is built for; the default is English. */
+export function toKcItem(e: Entity, href: (path: string) => string = (path) => path): KcItem {
   const datings: KcDating[] = e.datings.map((d) => ({
     method: d.method,
     grade: d.grade,
@@ -121,7 +122,7 @@ export function toKcItem(e: Entity): KcItem {
     place: e.location ? { name: e.location.name, lat: e.location.lat, lon: e.location.lon } : undefined,
     // Grade D is reserved for traditional reckoning, so it decides the lens of an extent as it does for datings.
     extents: e.extents?.map((x) => ({ label: x.label, from: x.from, to: x.to, polygon: x.polygon, grade: x.grade, lens: x.grade === 'D' ? 'tradition' : 'scholarship', note: x.note })),
-    href: entityHref(e.id),
+    href: href(entityHref(e.id)),
     datings,
     anchor,
   };
@@ -133,9 +134,9 @@ export function nameLangs(e: Pick<Entity, 'names'>, anchorYear: number | null): 
   return { native: native ?? 'und', iast: romanisedLang(native) };
 }
 
-export function buildKaalchakraIndex(g: ContentGraph): KcItem[] {
+export function buildKaalchakraIndex(g: Pick<ContentGraph, 'entities'>, href?: (path: string) => string): KcItem[] {
   return [...g.entities.values()]
-    .map(toKcItem)
+    .map((e) => toKcItem(e, href))
     .sort((a, b) => (primaryAnchor(a, 'both') ?? 0) - (primaryAnchor(b, 'both') ?? 0));
 }
 

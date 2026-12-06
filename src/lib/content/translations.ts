@@ -1,0 +1,443 @@
+/**
+ * Translations of content: schemas, integrity checks and the localized view of the content graph.
+ *
+ * English is the source of truth. A translation is a separate file per record and language:
+ *
+ *   content/i18n/<locale>/entities/<type>/<slug>.yaml    translates content/entities/<type>/<slug>.yaml
+ *   content/i18n/<locale>/sources/<slug>.yaml            translates a source's note
+ *   content/i18n/<locale>/learning/<slug>.yaml           translates a learning path and its quiz
+ *   content/i18n/<locale>/articles/<category>/<slug>.md  translates _content/<category>/<slug>.md
+ *
+ * A translation carries text only. Datings, grades, sources, relations and every other fact stay in the
+ * English record and are never repeated, so a translation cannot change what the archive claims.
+ *
+ * Each translation records `basis`: a digest of the English text it was made from. When the English text
+ * changes, the digest no longer matches and the translation is stale: the validator warns, the page says
+ * so, and nothing fails, so an English correction is never blocked by a translation. A stale translation
+ * whose shape no longer fits the English record (a claim was added or removed) is not applied at all: the
+ * page falls back to English, marked as such. A translation whose basis matches must fit exactly.
+ *
+ * Pure functions: reading the files is in load.ts.
+ */
+
+import { createHash } from 'node:crypto';
+import { z } from 'zod';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../i18n/locales';
+import { internalLinks } from './links';
+import type { Article, ArticleMetadata, ContentGraph, ContentProblem, LearningPathDoc } from './load';
+import { ENTITY_ID, LEARNING_ID, ReviewSchema, SOURCE_ID, type Entity, type LearningPath, type Source } from './schema';
+
+/* ---------- The translatable text of a record ---------- */
+
+/** Nested strings: the shape shared by an English record's translatable text and its translation. */
+export type TextTree = string | TextTree[] | { [key: string]: TextTree | undefined };
+
+/** Drops undefined values and empty objects, so "absent in English" has one representation. */
+function compact<T extends { [key: string]: TextTree | undefined }>(tree: T): T {
+  return Object.fromEntries(Object.entries(tree).filter(([, v]) => v !== undefined && !(typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0))) as T;
+}
+
+/** The text of an entity a translation replaces. Everything else (datings, grades, sources, relations) is language-neutral. */
+export function entityText(e: Entity) {
+  return compact({
+    name: e.names.en,
+    summary: e.summary,
+    summaries: e.summaries ? compact({ kids: e.summaries.kids, teen: e.summaries.teen }) : undefined,
+    region: e.region,
+    place: e.location?.name,
+    debate: e.debate,
+    claims: e.claims.length ? e.claims.map((c) => c.text) : undefined,
+    datings: e.datings.some((d) => d.label || d.note) ? e.datings.map((d) => compact({ label: d.label, note: d.note })) : undefined,
+    extents: e.extents?.some((x) => x.label || x.note) ? e.extents.map((x) => compact({ label: x.label, note: x.note })) : undefined,
+    imageAlt: e.image?.alt,
+  });
+}
+
+export function sourceText(s: Source) {
+  return compact({ note: s.note });
+}
+
+export function learningPathText(p: LearningPath) {
+  return compact({
+    title: p.title,
+    audience: p.audience,
+    summary: p.summary,
+    goals: p.goals,
+    steps: p.steps.map((s) => compact({ title: s.title, note: s.note })),
+    quiz: p.quiz.length ? p.quiz.map((q) => ({ question: q.question, choices: q.choices.map((c) => ({ text: c.text, explanation: c.explanation })) })) : undefined,
+  });
+}
+
+export function articleText(a: Pick<Article, 'title' | 'summary' | 'body'>) {
+  return { title: a.title, summary: a.summary, body: a.body };
+}
+
+/** Digest of the English text a translation is made from: the first 16 hex digits of the SHA-256 of its canonical JSON. */
+export function basisOf(text: TextTree): string {
+  return createHash('sha256').update(JSON.stringify(text)).digest('hex').slice(0, 16);
+}
+
+/* ---------- Schemas ---------- */
+
+const Basis = z.string().regex(/^[a-f0-9]{16}$/, 'basis is the 16-digit digest printed by npm run i18n:scaffold');
+const text = (min = 1) => z.string().min(min);
+/** Translated text may run longer than its English source; the page layouts hold half as much again. */
+const HEADROOM = 1.5;
+const labelNote = z.strictObject({ label: text().optional(), note: text().optional() });
+
+export const EntityTranslationSchema = z.strictObject({
+  id: z.string().regex(ENTITY_ID),
+  basis: Basis,
+  /** The entity's name in this language. The English name stays searchable as an alternate name. */
+  name: text(),
+  summary: text(20).max(600 * HEADROOM),
+  summaries: z.strictObject({ kids: text(20).max(400 * HEADROOM).optional(), teen: text(20).max(500 * HEADROOM).optional() }).optional(),
+  region: text().optional(),
+  /** The name of the entity's location (`location.name`). */
+  place: text().optional(),
+  debate: text().optional(),
+  /** One text per English claim, in the same order. Grades and sources stay with the English claim. */
+  claims: z.array(text(10)).optional(),
+  /** One entry per English dating, in the same order, with the label and note that dating has. */
+  datings: z.array(labelNote).optional(),
+  extents: z.array(labelNote).optional(),
+  imageAlt: text(5).optional(),
+  review: ReviewSchema,
+});
+export type EntityTranslation = z.infer<typeof EntityTranslationSchema>;
+
+export const SourceTranslationSchema = z.strictObject({
+  id: z.string().regex(SOURCE_ID),
+  basis: Basis,
+  /** Bibliographic fields (title, authors, publisher) are never translated; only the editorial note is. */
+  note: text(),
+  review: ReviewSchema,
+});
+export type SourceTranslation = z.infer<typeof SourceTranslationSchema>;
+
+export const LearningPathTranslationSchema = z.strictObject({
+  id: z.string().regex(LEARNING_ID),
+  basis: Basis,
+  title: text(3),
+  audience: text(3),
+  summary: text(20).max(600 * HEADROOM),
+  goals: z.array(text(10)),
+  steps: z.array(z.strictObject({ title: text(3).optional(), note: text(20).max(600 * HEADROOM) })),
+  quiz: z.array(z.strictObject({ question: text(10), choices: z.array(z.strictObject({ text: text(), explanation: text(10) })) })).optional(),
+  review: ReviewSchema,
+});
+export type LearningPathTranslation = z.infer<typeof LearningPathTranslationSchema>;
+
+export const ArticleTranslationFrontmatterSchema = z.strictObject({
+  basis: Basis,
+  title: text(3),
+  summary: text(20).max(400 * HEADROOM),
+  review: ReviewSchema,
+});
+export type ArticleTranslationFrontmatter = z.infer<typeof ArticleTranslationFrontmatterSchema>;
+
+export interface ArticleTranslation extends ArticleTranslationFrontmatter {
+  /** "<category>/<slug>" of the English article. */
+  ref: string;
+  body: string;
+  /** Citations and site-internal links of the translated body, which must match the English body's. */
+  inlineCitations: { id: string; locator?: string }[];
+  links: string[];
+}
+
+export const TRANSLATION_KINDS = ['entities', 'sources', 'learning', 'articles'] as const;
+export type TranslationKind = (typeof TRANSLATION_KINDS)[number];
+
+/** One parsed translation file, before it is checked against the record it translates. */
+export type TranslationRecord = { locale: Locale; file: string } & (
+  | { kind: 'entities'; data: EntityTranslation }
+  | { kind: 'sources'; data: SourceTranslation }
+  | { kind: 'learning'; data: LearningPathTranslation }
+  | { kind: 'articles'; data: ArticleTranslation }
+);
+
+/** A translation that passed its checks. `stale`: the English text changed after it was made. */
+export interface Checked<T> {
+  file: string;
+  data: T;
+  stale: boolean;
+}
+
+/** The usable translations of one language, by the id of the record they translate (articles by "<category>/<slug>"). */
+export interface TranslationSet {
+  entities: Map<string, Checked<EntityTranslation>>;
+  sources: Map<string, Checked<SourceTranslation>>;
+  learningPaths: Map<string, Checked<LearningPathTranslation>>;
+  articles: Map<string, Checked<ArticleTranslation>>;
+}
+
+export type Translations = Map<Locale, TranslationSet>;
+
+function emptySet(): TranslationSet {
+  return { entities: new Map(), sources: new Map(), learningPaths: new Map(), articles: new Map() };
+}
+
+/* ---------- Checks ---------- */
+
+/**
+ * Where a translation's shape differs from the English text: a missing or extra field, or a list of another
+ * length. Lists are matched by position, so the third translated claim is the third English claim.
+ */
+export function shapeProblems(english: TextTree | undefined, translated: TextTree | undefined, path = ''): string[] {
+  const at = path || '(root)';
+  if (english === undefined) return translated === undefined ? [] : [`${at}: the English record has no such text to translate`];
+  if (translated === undefined) return [`${at}: missing; the English record has this text`];
+  if (typeof english === 'string') return typeof translated === 'string' ? [] : [`${at}: expected text`];
+  if (Array.isArray(english)) {
+    if (!Array.isArray(translated)) return [`${at}: expected a list of ${english.length}`];
+    if (translated.length !== english.length) return [`${at}: has ${translated.length} entries, the English record has ${english.length}; lists are matched by position`];
+    return english.flatMap((item, i) => shapeProblems(item, translated[i], `${path}[${i}]`));
+  }
+  if (typeof translated !== 'object' || Array.isArray(translated)) return [`${at}: expected fields ${Object.keys(english).join(', ')}`];
+  const keys = new Set([...Object.keys(english), ...Object.keys(translated)]);
+  return [...keys].flatMap((k) => shapeProblems(english[k], translated[k], path ? `${path}.${k}` : k));
+}
+
+/** Translated strings that are still the English text, which is what an unfinished scaffold looks like. */
+export function untranslated(english: TextTree | undefined, translated: TextTree | undefined, path = ''): string[] {
+  if (english === undefined || translated === undefined) return [];
+  if (typeof english === 'string') return typeof translated === 'string' && english.length >= 20 && english.trim() === translated.trim() ? [path] : [];
+  if (Array.isArray(english)) return Array.isArray(translated) ? english.flatMap((item, i) => untranslated(item, translated[i], `${path}[${i}]`)) : [];
+  if (typeof translated !== 'object' || Array.isArray(translated)) return [];
+  return Object.keys(english).flatMap((k) => untranslated(english[k], translated[k], path ? `${path}.${k}` : k));
+}
+
+function citationKeys(citations: readonly { id: string; locator?: string }[]): string[] {
+  return citations.map((c) => `${c.id}${c.locator ? `, ${c.locator.replace(/\s+/g, ' ').trim()}` : ''}`).sort();
+}
+
+/** How two sorted lists differ, as "missing x" and "extra y" phrases. */
+function listDiff(expected: string[], actual: string[], noun: string): string[] {
+  const count = (list: string[]) => list.reduce((m, x) => m.set(x, (m.get(x) ?? 0) + 1), new Map<string, number>());
+  const want = count(expected);
+  const got = count(actual);
+  const out: string[] = [];
+  for (const [k, n] of want) if ((got.get(k) ?? 0) < n) out.push(`${noun} [${k}] of the English article is missing${n > 1 ? ` (${got.get(k) ?? 0} of ${n})` : ''}`);
+  for (const [k, n] of got) if ((want.get(k) ?? 0) < n) out.push(`${noun} [${k}] is not in the English article${(want.get(k) ?? 0) > 0 ? ` that many times (${n} against ${want.get(k)})` : ''}`);
+  return out;
+}
+
+type Graph = Pick<ContentGraph<ArticleMetadata>, 'entities' | 'sources' | 'articles' | 'learningPaths'>;
+
+/** The fields of a translation file that are text, without its bookkeeping (id, basis, review). */
+function textOf(data: object): TextTree {
+  const bookkeeping = new Set(['id', 'basis', 'review']);
+  return compact(Object.fromEntries(Object.entries(data as Record<string, TextTree>).filter(([key]) => !bookkeeping.has(key))));
+}
+
+/**
+ * Checks every translation against the record it translates and returns the usable ones.
+ * Errors: an unknown target, a duplicate, text left in English, or a shape that does not fit a current basis.
+ * Warnings: a stale basis (still used when its shape fits, otherwise set aside).
+ */
+export function assembleTranslations(records: readonly TranslationRecord[], g: Graph, errors: ContentProblem[], warnings: ContentProblem[]): Translations {
+  const out: Translations = new Map();
+  const articleByRef = new Map(g.articles.map((a) => [`${a.category}/${a.slug}`, a]));
+  const pathById = new Map(g.learningPaths.map((p) => [p.id, p]));
+
+  for (const r of records) {
+    const set = out.get(r.locale) ?? emptySet();
+    out.set(r.locale, set);
+    const problem = (message: string) => errors.push({ file: r.file, message });
+    const lang = LOCALES[r.locale].name;
+
+    /** Shared by every kind: basis and shape decide between current, stale-but-usable and set aside. */
+    const admit = (english: TextTree, translated: TextTree, basis: string, extra: string[] = []): { ok: boolean; stale: boolean } => {
+      const stale = basis !== basisOf(english);
+      const misfit = [...shapeProblems(english, translated), ...extra];
+      if (!stale) {
+        for (const m of misfit) problem(m);
+        for (const p of untranslated(english, translated)) problem(`${p}: still the English text; translate it into ${lang}`);
+        return { ok: misfit.length === 0, stale };
+      }
+      if (misfit.length) {
+        warnings.push({ file: r.file, message: `stale translation not used: the English text changed (basis ${basis}, now ${basisOf(english)}) and no longer fits (${misfit[0]}); the page shows English until it is updated` });
+        return { ok: false, stale };
+      }
+      warnings.push({ file: r.file, message: `stale translation: the English text changed after it was made (basis ${basis}, now ${basisOf(english)}); update it and set basis to the new digest` });
+      return { ok: true, stale };
+    };
+
+    if (r.kind === 'entities') {
+      const e = g.entities.get(r.data.id);
+      if (!e) problem(`translates unknown entity ${r.data.id}`);
+      else if (set.entities.has(e.id)) problem(`duplicate translation of ${e.id} (also ${set.entities.get(e.id)!.file})`);
+      else {
+        const { ok, stale } = admit(entityText(e), textOf(r.data), r.data.basis);
+        if (ok) set.entities.set(e.id, { file: r.file, data: r.data, stale });
+      }
+    } else if (r.kind === 'sources') {
+      const s = g.sources.get(r.data.id);
+      if (!s) problem(`translates unknown source ${r.data.id}`);
+      else if (!s.note) problem(`${s.id} has no note; a source's bibliographic fields are not translated`);
+      else if (set.sources.has(s.id)) problem(`duplicate translation of ${s.id} (also ${set.sources.get(s.id)!.file})`);
+      else {
+        const { ok, stale } = admit(sourceText(s), textOf(r.data), r.data.basis);
+        if (ok) set.sources.set(s.id, { file: r.file, data: r.data, stale });
+      }
+    } else if (r.kind === 'learning') {
+      const p = pathById.get(r.data.id);
+      if (!p) problem(`translates unknown learning path ${r.data.id}`);
+      else if (set.learningPaths.has(p.id)) problem(`duplicate translation of ${p.id} (also ${set.learningPaths.get(p.id)!.file})`);
+      else {
+        const { ok, stale } = admit(learningPathText(p), textOf(r.data), r.data.basis);
+        if (ok) set.learningPaths.set(p.id, { file: r.file, data: r.data, stale });
+      }
+    } else {
+      const a = articleByRef.get(r.data.ref);
+      if (!a) problem(`translates unknown article ${r.data.ref}`);
+      else if (set.articles.has(r.data.ref)) problem(`duplicate translation of ${r.data.ref} (also ${set.articles.get(r.data.ref)!.file})`);
+      else {
+        const body = (a as { body?: unknown }).body;
+        // An archive re-import carries article metadata without bodies; there the basis cannot be recomputed.
+        if (typeof body !== 'string') {
+          set.articles.set(r.data.ref, { file: r.file, data: r.data, stale: false });
+          continue;
+        }
+        // A translation keeps every citation, with its locator, and every internal link: it may not add or drop evidence.
+        const evidence = [
+          ...listDiff(citationKeys(a.inlineCitations), citationKeys(r.data.inlineCitations), 'citation'),
+          ...listDiff(internalLinks(body).sort(), [...r.data.links].sort(), 'link'),
+        ];
+        const english = articleText({ title: a.title, summary: a.summary, body });
+        const { ok, stale } = admit(english, articleText(r.data), r.data.basis, evidence);
+        if (ok) set.articles.set(r.data.ref, { file: r.file, data: r.data, stale });
+      }
+    }
+  }
+  return out;
+}
+
+/* ---------- The localized view ---------- */
+
+/** How a record's text stands in the language a page is rendered in. */
+export type TranslationState =
+  /** The page language is English, the source. */
+  | 'source'
+  | 'translated'
+  /** Translated, but the English text has changed since. */
+  | 'stale'
+  /** No usable translation: the English text is shown and marked. */
+  | 'fallback';
+
+/**
+ * The content graph as one language reads it: the same records, with text replaced wherever a usable
+ * translation exists. `names.en` holds the display name in this language (the field keeps its name so every
+ * consumer of the graph works unchanged); the English name moves to `names.alternates`, so it stays searchable.
+ */
+export interface LocalizedGraph<T extends ArticleMetadata = Article> extends ContentGraph<T> {
+  locale: Locale;
+  /** State of an entity (by id), source (id), learning path (id) or article ("<category>/<slug>"). */
+  state(key: string): TranslationState;
+  /** BCP 47 tag of the language a record's text is actually in: the page language, or English for a fallback. */
+  lang(key: string): string;
+  /** The review record of the translation shown for a record, when one is shown. */
+  translationReview(key: string): z.infer<typeof ReviewSchema> | undefined;
+}
+
+const unique = (list: (string | undefined)[]) => [...new Set(list.filter((x): x is string => Boolean(x)))];
+
+export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity {
+  return {
+    ...e,
+    names: { ...e.names, en: t.name, alternates: unique([...(e.names.alternates ?? []), t.name === e.names.en ? undefined : e.names.en]) },
+    summary: t.summary,
+    summaries: e.summaries ? { ...e.summaries, ...t.summaries } : undefined,
+    region: t.region ?? e.region,
+    location: e.location ? { ...e.location, name: t.place ?? e.location.name } : undefined,
+    debate: t.debate ?? e.debate,
+    claims: e.claims.map((c, i) => ({ ...c, text: t.claims?.[i] ?? c.text })),
+    datings: e.datings.map((d, i) => ({ ...d, label: t.datings?.[i]?.label ?? d.label, note: t.datings?.[i]?.note ?? d.note })),
+    extents: e.extents?.map((x, i) => ({ ...x, label: t.extents?.[i]?.label ?? x.label, note: t.extents?.[i]?.note ?? x.note })),
+    image: e.image ? { ...e.image, alt: t.imageAlt ?? e.image.alt } : undefined,
+  };
+}
+
+export function applyLearningPathTranslation<P extends LearningPath>(p: P, t: LearningPathTranslation): P {
+  return {
+    ...p,
+    title: t.title,
+    audience: t.audience,
+    summary: t.summary,
+    goals: t.goals,
+    steps: p.steps.map((s, i) => ({ ...s, title: t.steps[i]?.title ?? s.title, note: t.steps[i]?.note ?? s.note })),
+    quiz: p.quiz.map((q, i) => ({
+      ...q,
+      question: t.quiz?.[i]?.question ?? q.question,
+      choices: q.choices.map((c, j) => ({ ...c, text: t.quiz?.[i]?.choices[j]?.text ?? c.text, explanation: t.quiz?.[i]?.choices[j]?.explanation ?? c.explanation })),
+    })),
+  };
+}
+
+/** The graph in one language. English returns the graph itself, every record in state "source". */
+export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, locale: Locale): LocalizedGraph<T> {
+  const tag = LOCALES[locale].htmlLang;
+  if (locale === DEFAULT_LOCALE) {
+    return { ...g, locale, state: () => 'source', lang: () => tag, translationReview: () => undefined };
+  }
+  const set = g.translations.get(locale) ?? emptySet();
+  const used = new Map<string, Checked<{ review: z.infer<typeof ReviewSchema> }>>();
+
+  const entities = new Map<string, Entity>();
+  for (const [id, e] of g.entities) {
+    const t = set.entities.get(id);
+    if (t) used.set(id, t);
+    entities.set(id, t ? applyEntityTranslation(e, t.data) : e);
+  }
+  // A source without a note has no text to translate: its bibliographic fields read the same in every language.
+  const neutral = new Set<string>();
+  const sources = new Map<string, Source>();
+  for (const [id, s] of g.sources) {
+    const t = set.sources.get(id);
+    if (t) used.set(id, t);
+    else if (!s.note) neutral.add(id);
+    sources.set(id, t ? { ...s, note: t.data.note } : s);
+  }
+  const localized = new Map<T, T>();
+  const articles = g.articles.map((a) => {
+    const ref = `${a.category}/${a.slug}`;
+    const t = set.articles.get(ref);
+    if (t) used.set(ref, t);
+    const next = t ? { ...a, title: t.data.title, summary: t.data.summary, ...('body' in a ? { body: t.data.body } : {}), inlineCitations: t.data.inlineCitations } : a;
+    localized.set(a, next);
+    return next;
+  });
+  const articlesByEntity = new Map([...g.articlesByEntity].map(([id, list]) => [id, list.map((a) => localized.get(a) ?? a)]));
+  const learningPaths = g.learningPaths.map((p): LearningPathDoc => {
+    const t = set.learningPaths.get(p.id);
+    if (t) used.set(p.id, t);
+    return t ? applyLearningPathTranslation(p, t.data) : p;
+  });
+
+  return {
+    ...g,
+    entities,
+    sources,
+    articles,
+    articlesByEntity,
+    learningPaths,
+    locale,
+    state: (key) => {
+      const t = used.get(key);
+      return t ? (t.stale ? 'stale' : 'translated') : neutral.has(key) ? 'translated' : 'fallback';
+    },
+    lang: (key) => (used.has(key) || neutral.has(key) ? tag : LOCALES[DEFAULT_LOCALE].htmlLang),
+    translationReview: (key) => used.get(key)?.data.review,
+  };
+}
+
+/** The `lang` attribute a record's text needs on a page of this graph's language: undefined when it is in the page's own language. */
+export function langAttr(g: Pick<LocalizedGraph, 'lang' | 'locale'>, key: string): string | undefined {
+  const tag = g.lang(key);
+  return tag === LOCALES[g.locale].htmlLang ? undefined : tag;
+}
+
+/** An article reference as translation files and LocalizedGraph keys write it. */
+export function articleRef(a: { category: string; slug: string }): string {
+  return `${a.category}/${a.slug}`;
+}

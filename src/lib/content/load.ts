@@ -8,6 +8,7 @@
  *   content/debates/<slug>.yaml           debate pages, id = debate.<slug> (validated even when unpublished)
  *   content/learning/<slug>.yaml          learning paths with quizzes, id = learn.<slug>
  *   _content/<category>/<slug>.md         articles (frontmatter + Markdown with [@src.id, locator] citations)
+ *   content/i18n/<locale>/...             translations of the above, one file per record (see translations.ts)
  *
  * loadContent() never throws on bad content: it returns every problem in `errors` so a single run
  * reports everything. Callers decide whether errors are fatal (the build and CI treat them as fatal).
@@ -17,10 +18,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import YAML from 'yaml';
+import { internalLinks } from './links';
 import { checkRelations, type RelationStats } from './relations';
 import { unfinishedFields } from './scaffold-markers';
 import { sameTitle, volumesMatch } from './similarity';
 import type { z } from 'zod';
+import { DEFAULT_LOCALE, isLocale, type Locale } from '../../i18n/locales';
+import {
+  ArticleTranslationFrontmatterSchema,
+  EntityTranslationSchema,
+  LearningPathTranslationSchema,
+  SourceTranslationSchema,
+  TRANSLATION_KINDS,
+  assembleTranslations,
+  type TranslationRecord,
+  type Translations,
+} from './translations';
 import {
   ArticleFrontmatterSchema,
   CATEGORIES,
@@ -82,6 +95,8 @@ export interface ContentRecords<T extends ArticleMetadata = Article> {
   /** Every debate file, published or not; each carries its own file path. */
   debates: DebateDoc[];
   learningPaths: LearningPathDoc[];
+  /** Every parsed translation file (content/i18n/<locale>/...), not yet checked against its record. */
+  translations?: TranslationRecord[];
 }
 
 export interface ContentGraph<T extends ArticleMetadata = Article> {
@@ -100,6 +115,8 @@ export interface ContentGraph<T extends ArticleMetadata = Article> {
   aliases: Map<string, string>;
   /** former source id (alias) -> the live source that replaced it */
   sourceAliases: Map<string, string>;
+  /** The usable translations of each language; pages read them through localizeGraph (translations.ts). */
+  translations: Translations;
   errors: ContentProblem[];
   /** Advisory findings that do not fail the build, such as inconsistent relation pairs. */
   warnings: ContentProblem[];
@@ -155,11 +172,7 @@ export function findMalformedCitations(body: string): string[] {
   return out;
 }
 
-/** Site-internal Markdown link targets in a body (`[text](/path)`), without query or fragment, outside code. */
-export function internalLinks(body: string): string[] {
-  const visible = body.replace(/```[\s\S]*?```|`[^`\n]*`/g, '');
-  return [...visible.matchAll(/\]\((\/[^)\s?#]*)[^)]*\)/g)].map((m) => m[1].replace(/\/+$/, '') || '/');
-}
+export { internalLinks };
 
 /** Citations inside HTML comments or code are invisible to readers and must not count. */
 export function findHiddenCitations(body: string): string[] {
@@ -478,6 +491,7 @@ export function readContentRecords(
 
   records.debates = loadDebates(roots, errors, strays);
   records.learningPaths = loadLearningPaths(roots, errors, strays);
+  records.translations = loadTranslations(roots, errors, strays);
 
   for (const p of strays) errors.push({ file: rel(p), message: 'unexpected file: entities and sources must be .yaml, articles must be .md' });
   return { records, errors };
@@ -649,8 +663,9 @@ export function assembleContent<T extends ArticleMetadata>(
 
   const relations = checkRelations(entities.values());
   const warnings = relations.warnings.map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message }));
+  const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths }, errors, warnings);
 
-  return { entities, sources, articles, corrections, debates, learningPaths, articlesByEntity, inbound, aliases, sourceAliases, errors, warnings, relationStats: relations.stats };
+  return { entities, sources, articles, corrections, debates, learningPaths, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
 }
 
 /* ---------- Debates and learning paths ---------- */
@@ -695,6 +710,94 @@ function loadDebates(roots: string[], errors: ContentProblem[], strays: string[]
 
 function loadLearningPaths(roots: string[], errors: ContentProblem[], strays: string[]): LearningPathDoc[] {
   return loadTyped(roots, 'learning', 'learn', (raw) => LearningPathSchema.safeParse(raw), errors, strays);
+}
+
+/* ---------- Translations (<root>/i18n/<locale>/...) ---------- */
+
+/**
+ * Reads every translation file of every content root and validates its own schema; whether it fits the record
+ * it translates is checked in assembleContent. A file's path names its target, so a translation cannot sit
+ * under one record's name and replace another's text.
+ */
+function loadTranslations(roots: string[], errors: ContentProblem[], strays: string[]): TranslationRecord[] {
+  const out: TranslationRecord[] = [];
+  const zod = (file: string, err: z.ZodError) => {
+    for (const m of formatZod(err)) errors.push({ file, message: m });
+  };
+  for (const dir of roots.map((r) => path.join(r, 'i18n')).filter((d) => fs.existsSync(d))) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.')) continue;
+      const localeDir = path.join(dir, entry.name);
+      if (!entry.isDirectory() || !isLocale(entry.name) || entry.name === DEFAULT_LOCALE) {
+        errors.push({ file: rel(localeDir), message: `not a translation directory: content/i18n/ holds one directory per language in src/i18n/locales.ts other than ${DEFAULT_LOCALE}` });
+        continue;
+      }
+      const locale: Locale = entry.name;
+      for (const kind of fs.readdirSync(localeDir, { withFileTypes: true })) {
+        if (kind.name.startsWith('.')) continue;
+        if (!kind.isDirectory() || !(TRANSLATION_KINDS as readonly string[]).includes(kind.name)) {
+          errors.push({ file: rel(path.join(localeDir, kind.name)), message: `unexpected entry; a language directory holds ${TRANSLATION_KINDS.join(', ')}` });
+        }
+      }
+
+      for (const file of walk(path.join(localeDir, 'entities'), '.yaml', strays)) {
+        const raw = readYaml(file, errors);
+        if (raw === undefined) continue;
+        const parsed = EntityTranslationSchema.safeParse(raw);
+        if (!parsed.success) zod(rel(file), parsed.error);
+        else if (parsed.data.id !== `${path.basename(path.dirname(file))}.${path.basename(file, '.yaml')}` || path.dirname(path.dirname(file)) !== path.join(localeDir, 'entities')) {
+          errors.push({ file: rel(file), message: `id ${parsed.data.id} must match path (i18n/${locale}/entities/<type>/<slug>.yaml)` });
+        } else out.push({ locale, kind: 'entities', file: rel(file), data: parsed.data });
+      }
+
+      for (const [sub, prefix, schema, kind] of [
+        ['sources', 'src', SourceTranslationSchema, 'sources'],
+        ['learning', 'learn', LearningPathTranslationSchema, 'learning'],
+      ] as const) {
+        for (const file of walk(path.join(localeDir, sub), '.yaml', strays)) {
+          const raw = readYaml(file, errors);
+          if (raw === undefined) continue;
+          const parsed = schema.safeParse(raw);
+          if (!parsed.success) zod(rel(file), parsed.error);
+          else if (parsed.data.id !== `${prefix}.${path.basename(file, '.yaml')}` || path.dirname(file) !== path.join(localeDir, sub)) {
+            errors.push({ file: rel(file), message: `id ${parsed.data.id} must match filename (i18n/${locale}/${sub}/<slug>.yaml)` });
+          } else out.push({ locale, kind, file: rel(file), data: parsed.data } as TranslationRecord);
+        }
+      }
+
+      for (const file of walk(path.join(localeDir, 'articles'), '.md', strays)) {
+        const relFile = rel(file);
+        const category = path.basename(path.dirname(file));
+        if (path.dirname(path.dirname(file)) !== path.join(localeDir, 'articles') || !(CATEGORIES as readonly string[]).includes(category)) {
+          errors.push({ file: relFile, message: `article translations sit at i18n/${locale}/articles/<category>/<slug>.md` });
+          continue;
+        }
+        let article: ReturnType<typeof matter>;
+        try {
+          article = matter(fs.readFileSync(file, 'utf8'));
+        } catch (error) {
+          errors.push({ file: relFile, message: `cannot read Markdown frontmatter: ${(error as Error).message}` });
+          continue;
+        }
+        const parsed = ArticleTranslationFrontmatterSchema.safeParse(article.data);
+        if (!parsed.success) {
+          zod(relFile, parsed.error);
+          continue;
+        }
+        const { content } = article;
+        for (const h of findHiddenCitations(content)) errors.push({ file: relFile, message: `citation inside a comment or code is invisible to readers: ${h}` });
+        const visible = content.replace(/<!--[\s\S]*?-->|```[\s\S]*?```|`[^`\n]*`/g, '');
+        for (const m of findMalformedCitations(visible)) errors.push({ file: relFile, message: `malformed citation "${m}"; use [@src.id] or [@src.id, locator]` });
+        out.push({
+          locale,
+          kind: 'articles',
+          file: relFile,
+          data: { ...parsed.data, ref: `${category}/${path.basename(file, '.md')}`, body: content, inlineCitations: extractCitations(visible), links: internalLinks(content) },
+        });
+      }
+    }
+  }
+  return out;
 }
 
 export function loadContentUncached(): ContentGraph {
