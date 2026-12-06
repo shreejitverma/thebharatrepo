@@ -251,7 +251,7 @@ test.describe('translated and untranslated content', () => {
     await expect(routes.locator('.claims > li').first()).toContainText('उत्तरापथ, व्यापार मार्ग');
     await expect(routes.locator('.claims > li').first()).toContainText('पड़ावों के बीच सड़क का ठीक-ठीक रास्ता ज्ञात नहीं है');
     await expect(routes.locator('[lang="en"]')).toHaveCount(0);
-    await expect(page.locator('section[aria-labelledby="extent"] .claims > li').first()).toContainText('अशोक के समय (260 से 232 ईसा पूर्व)');
+    await expect(page.locator('section[aria-labelledby="extent"] .claims > li').first()).toContainText('अशोक के समय (260 ईसा पूर्व से 232 ईसा पूर्व)');
     // Paths, grades and sources are the English record's: as many routes, each with its grade and citations.
     const count = async () => ({ routes: await routes.locator('.claims > li').count(), grades: await routes.locator('.grade').count(), sources: await routes.locator('.dating__sources li').count() });
     const hindi = await count();
