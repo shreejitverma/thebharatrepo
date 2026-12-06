@@ -8,6 +8,7 @@ summaries:
   kids: "Mamallapuram's monuments joined the World Heritage List in 1984. The group includes temples, shrines and giant scenes carved into rock."
   teen: "UNESCO inscribed the Pallava-period group at Mamallapuram in 1984. The property contains several forms of architecture and sculpture, from monolithic rathas to the structural Shore Temple."
 region: "Mamallapuram, Tamil Nadu"
+location: { name: "Mahabalipuram group of monuments (inscribed site)", lat: 12.6167, lon: 80.1917 }
 datings:
   - method: documentary
     range: { earliest: "1984", latest: "1984", precision: year, circa: false }

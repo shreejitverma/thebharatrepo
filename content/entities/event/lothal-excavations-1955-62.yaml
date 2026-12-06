@@ -8,6 +8,7 @@ summaries:
   kids: "Archaeologists began digging at Lothal in 1955. They found traces of buildings, workshops and graves left by people of the Harappan civilisation."
   teen: "The 1955 to 1962 ASI campaigns at Lothal recorded layers of settlement, buildings and a cemetery. Rao published the finds in the Survey's excavation report."
 region: "Lothal, Gujarat"
+location: { name: "Lothal, Gujarat", lat: 22.5214, lon: 72.2494 }
 datings:
   - method: documentary
     range: { earliest: "1955", latest: "1962", precision: year, circa: false }
