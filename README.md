@@ -89,7 +89,7 @@ The loader rejects raw negative years in datings; write BCE years as `"N BCE"` s
 | Job | What fails it |
 |---|---|
 | verify | ESLint, `tsc --noEmit`, Vitest, `content:validate`, the offline source verification gate |
-| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable) and visual snapshots of the Wheel and River (Chromium projects) |
+| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable) and visual snapshots of the Wheel, River and Map (Chromium projects) |
 | lighthouse | The production build, then Lighthouse CI on a throttled mid-tier Android profile, with the budgets below as hard gates |
 
 Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class phone, simulated slow 4G, 4x CPU):
@@ -108,6 +108,17 @@ the brief's 100 KB JavaScript budget for article pages is below the roughly 128 
 `/search` also carries Pagefind's runtime and the search interface, 153 KB in all, so it is held to 160 KB;
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 4.0 s LCP ratchet (measured 3.6 to 3.8 s) until search results are rendered on the server.
 Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate and the open data page.
+
+Kaalchakra as measured on 2026-12-05 (`npm run build` at 1,688 entities, then `npx lhci autorun` on the two Kaalchakra URLs, median of three runs on the profile above, on a heavily loaded laptop):
+
+| Page | JavaScript, compressed | Total transfer | LCP | TBT | CLS | Performance / accessibility |
+|---|---|---|---|---|---|---|
+| `/kaalchakra` (wheel) | 168.5 KB of 250 | 912.6 KB of 1,200 | 0.77 s | 25 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra?view=map` | 206.0 KB of 250 | 950.2 KB of 1,200 | 0.79 s | 13 ms | 0 | 1.00 / 1.00 |
+
+The Map view adds one chunk, 37.6 KB compressed, holding the map code and its basemap.
+Most of the total transfer is the items file `public/data/kaalchakra.json`, 609.5 KB compressed, which grows with the archive; it is the first budget the next content wave will press on.
+Byte counts are deterministic for a given build; the timings vary with the machine, so CI's runs are the reference.
 
 The visual snapshots in `e2e/visual.spec.ts-snapshots/` and `e2e/map-visual.spec.ts-snapshots/` use fixed fixtures (`e2e/fixtures/`), so they change only when rendering changes.
 They are kept for the two Chromium projects and are per platform; after an intended visual change, refresh both:
@@ -191,8 +202,11 @@ Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,e
 ## Map view
 
 - Shows every entity that has a `location`, clustered when markers would overlap, with an accessible list of the same entries below the map.
-- Every marker, numbered cluster and extent is a button: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
-- On a touch screen one finger always scrolls the page, so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
+- Every marker, numbered cluster and extent is a button with an accessible name and a focus ring: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
+- The first Tab stop on the map is a "Skip past the N markers on the map" button, shown only while focused, that moves focus to the list below; at the full archive the map has 40 to 60 stops.
+- Escape on a focused marker hides its tooltip and clears the selection; in an open cluster list it closes the list and returns focus to the cluster.
+- On a touch screen one finger always scrolls the page (`touch-action: pan-y`), so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
+  The e2e suite drives a real one-finger scroll on Pixel 7 (Chromium, through the DevTools protocol) and checks the same contract with dispatched touch and pointer events on Pixel 7 and iPhone 14 (WebKit).
 - The map code and its basemap load only when the Map view opens (`next/dynamic`); the items load from `public/data/kaalchakra.json`, not from the page.
 - A moment shows entries whose dating overlaps the window; it does not claim that everything else had ceased to exist.
 - The basemap is physical geography only (land, lakes, rivers) and draws no modern political boundary.

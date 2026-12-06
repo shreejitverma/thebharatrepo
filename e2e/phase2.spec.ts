@@ -378,6 +378,119 @@ test.describe('Map view', () => {
     await expect(list).toHaveCount(0);
   });
 
+  test('Tab offers a way past the markers and never traps focus, and Escape dismisses a marker tooltip', async ({ page, isMobile, browserName }) => {
+    test.skip(isMobile, 'keyboard access is covered on desktop');
+    test.skip(browserName === 'webkit', 'WebKit does not Tab to buttons by default, so the skip button is not in its Tab order');
+    await page.goto('/kaalchakra?view=map');
+    const svg = page.locator('.kc-map-svg');
+    await expect(svg.locator('.kc-mark').first()).toBeVisible();
+    const stops = await svg.locator('[tabindex="0"]').count();
+    expect(stops).toBeGreaterThan(1);
+    const summary = page.locator('.kc-map-list summary');
+    const inSvg = () => page.evaluate(() => !!document.activeElement?.closest('.kc-map-svg'));
+
+    // The first stop after the controls is the skip button: hidden until focused, then drawn over the map, naming the count.
+    const skip = page.locator('.kc-map-skip');
+    await expect(skip).not.toBeInViewport();
+    await page.getByRole('button', { name: 'Zoom out' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await expect(skip).toHaveText(`Skip past the ${stops} markers on the map`);
+    const frame = (await page.locator('.kc-map-frame').boundingBox())!;
+    const box = (await skip.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(frame.x);
+    expect(box.y).toBeGreaterThanOrEqual(frame.y);
+    // Enter jumps to the list that holds the same entries; Shift and Tab goes back into the map.
+    await page.keyboard.press('Enter');
+    await expect(summary).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    expect(await inSvg()).toBe(true);
+    // Tab from the last marker leaves the map for the list, so the markers are no trap either way.
+    await page.keyboard.press('Tab');
+    await expect(summary).toBeFocused();
+
+    // A focused marker shows its tooltip; Escape hides it and leaves focus where it was.
+    const marker = svg.locator('.kc-mark').first();
+    const key = await marker.getAttribute('data-key');
+    await marker.focus();
+    await expect(page.locator('.kc-tooltip')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.kc-tooltip')).toHaveCount(0);
+    expect(await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.key)).toBe(key);
+  });
+
+  test('on a touch screen one finger is left to the page and two fingers move the map, in Chromium and WebKit', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'touch input is a phone concern');
+    // The CDP test below drives a real scroll on Chromium only; this one checks the same contract through events both
+    // engines accept, so the iPhone project (WebKit) is covered too.
+    await page.goto('/kaalchakra?view=map');
+    const svg = page.locator('.kc-map-svg');
+    await expect(svg.locator('.kc-mark').first()).toBeVisible();
+    await svg.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+
+    // The map, and everything around it, leaves vertical panning to the browser.
+    const actions = await svg.evaluate((el) => {
+      const out: string[] = [];
+      for (let n: Element | null = el; n; n = n.parentElement) out.push(getComputedStyle(n).touchAction);
+      return out;
+    });
+    expect(actions[0]).toBe('pan-y');
+    for (const a of actions.slice(1)) expect(['auto', 'manipulation'].includes(a) || a.includes('pan-y'), `an ancestor's touch-action is ${a}`).toBe(true);
+
+    // One finger is never cancelled, so the browser scrolls the page; two fingers are, so the page neither scrolls nor zooms.
+    const cancelled = await svg.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      // WebKit has no Touch constructor and wants TouchLists; Chromium has no document.createTouch.
+      const doc = document as Document & { createTouch?: (...a: unknown[]) => Touch; createTouchList?: (...t: Touch[]) => TouchList };
+      const touch = (id: number, dx: number) =>
+        doc.createTouch ? doc.createTouch(window, el, id, b.left + 100 + dx, b.top + 100 + window.scrollY, 0, 0) : new Touch({ identifier: id, target: el, clientX: b.left + 100 + dx, clientY: b.top + 100 });
+      const list = (ts: Touch[]) => (doc.createTouchList ? doc.createTouchList(...ts) : ts) as unknown as Touch[];
+      const fire = (type: string, ts: Touch[]) => {
+        const ev = new TouchEvent(type, { touches: list(ts), targetTouches: list(ts), changedTouches: list(ts), bubbles: true, cancelable: true });
+        el.dispatchEvent(ev);
+        return ev.defaultPrevented;
+      };
+      const one = [fire('touchstart', [touch(1, 0)]), fire('touchmove', [touch(1, 0)])];
+      fire('touchend', []);
+      const two = [fire('touchstart', [touch(1, 0), touch(2, 60)]), fire('touchmove', [touch(1, 0), touch(2, 80)])];
+      fire('touchend', []);
+      return { one, two };
+    });
+    expect(cancelled).toEqual({ one: [false, false], two: [true, true] });
+
+    /** Touch pointers dragged together across the map, as the browser reports them. */
+    const drag = (fingers: number, dx: number, dy: number) =>
+      svg.evaluate(
+        (el, { fingers, dx, dy }) => {
+          const b = el.getBoundingClientRect();
+          const at = (i: number, step: number, buttons: number): PointerEventInit => ({
+            bubbles: true,
+            cancelable: true,
+            composed: true,
+            pointerId: 70 + i,
+            pointerType: 'touch',
+            isPrimary: i === 0,
+            clientX: b.left + b.width / 2 - 40 + 80 * i + (dx * step) / 10,
+            clientY: b.top + b.height / 2 + (dy * step) / 10,
+            buttons,
+          });
+          for (let i = 0; i < fingers; i++) el.dispatchEvent(new PointerEvent('pointerdown', at(i, 0, 1)));
+          for (let s = 1; s <= 10; s++) for (let i = 0; i < fingers; i++) el.dispatchEvent(new PointerEvent('pointermove', at(i, s, 1)));
+          for (let i = 0; i < fingers; i++) el.dispatchEvent(new PointerEvent('pointerup', at(i, 10, 0)));
+        },
+        { fingers, dx, dy },
+      );
+
+    // One finger moving up does not move the map, and the hint says how to.
+    await drag(1, 0, -120);
+    await expect(page.locator('.kc-map-gesture')).toHaveAttribute('data-show', 'true');
+    await page.waitForTimeout(400);
+    expect(page.url()).not.toMatch(/region=/);
+    // Two fingers do.
+    await drag(2, 60, 60);
+    await expect(page).toHaveURL(/region=/);
+  });
+
   test('on a touch screen one finger scrolls the page and two fingers move the map', async ({ page, isMobile, context, browserName }) => {
     test.skip(!isMobile || browserName !== 'chromium', 'touch input is driven through the Chromium DevTools protocol');
     await page.goto('/kaalchakra?view=map');
