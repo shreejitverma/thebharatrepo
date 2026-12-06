@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Accounts of Ramanuja's departure from the Chola country link the spread of Sri Vaishnavism to Melkote and the Hoysalas. Historians compare the accounts because they differ in their details and were transmitted long after his lifetime.
 region: "Melkote, Karnataka"
+location: { name: "Melukote, Karnataka (traditional account)", lat: 12.6500, lon: 76.6700 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1100", latest: "1137", precision: century, circa: true }
