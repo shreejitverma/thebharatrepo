@@ -17,7 +17,7 @@ import { debateHref, debatesForEntity } from '@/lib/content/debates';
 import { learnHref, pathsForEntity } from '@/lib/content/learning';
 import { rankDatings, summarizeDatings } from '@/lib/content/lens';
 import { relationGroups } from '@/lib/content/relations';
-import { KIND_LABELS, READING_LEVEL_LABELS, isTraditional, citationId, reviewStatusText, type ReadingLevel } from '@/lib/content/schema';
+import { KIND_LABELS, READING_LEVEL_LABELS, ROUTE_KIND_LABELS, isTraditional, citationId, reviewStatusText, type ReadingLevel } from '@/lib/content/schema';
 import { verifiedImage } from '@/lib/content/verification';
 import { formatYear } from '@/lib/time';
 import { yearToUnit } from '@/lib/time/scale';
@@ -71,7 +71,7 @@ export default async function EntityPage({ params }: { params: Promise<{ type: s
   };
   // Every source cited anywhere on this page, once each, in order of first use.
   const cited = new Map<string, NonNullable<ReturnType<typeof g.sources.get>>>();
-  for (const block of [...ordered, ...e.claims, ...(e.extents ?? [])]) {
+  for (const block of [...ordered, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? [])]) {
     for (const ref of block.sources) {
       const source = g.sources.get(citationId(ref));
       if (source) cited.set(source.id, source);
@@ -188,6 +188,29 @@ export default async function EntityPage({ params }: { params: Promise<{ type: s
                 <GradeBadge grade={x.grade} />
                 <ul className="dating__sources">
                   {x.sources.map((s, j) => (
+                    <li key={j}>{src(s)}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {e.routes?.length ? (
+        <section aria-labelledby="routes">
+          <h2 id="routes">Routes on the map</h2>
+          <ul className="claims">
+            {e.routes.map((r, i) => (
+              <li key={i}>
+                <p>
+                  {r.label}, {ROUTE_KIND_LABELS[r.kind]}
+                  {r.from !== undefined && r.to !== undefined ? ` (${formatYear(r.from)} to ${formatYear(r.to)})` : ''}
+                  {r.note ? `. ${r.note}` : ''}
+                </p>
+                <GradeBadge grade={r.grade} />
+                <ul className="dating__sources">
+                  {r.sources.map((s, j) => (
                     <li key={j}>{src(s)}</li>
                   ))}
                 </ul>

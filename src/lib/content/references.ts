@@ -7,7 +7,7 @@
 
 import { GRADES, isTraditional, type DatingMethod, type Grade } from './labels';
 import { rankDatings } from './lens';
-import { citationId, type CitationRef, type Claim, type Correction, type Dating, type Entity } from './schema';
+import { citationId, type CitationRef, type Claim, type Correction, type Dating, type Entity, type Extent, type Route } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 import { publishedDebates } from './debates';
 
@@ -84,7 +84,11 @@ export function backlinkLabel(i: number): string {
 
 // ---------- Reverse index: what cites each source ----------
 
-export type EntityContext = { kind: 'dating'; index: number; dating: Dating; locator?: string } | { kind: 'claim'; index: number; claim: Claim; locator?: string };
+export type EntityContext =
+  | { kind: 'dating'; index: number; dating: Dating; locator?: string }
+  | { kind: 'claim'; index: number; claim: Claim; locator?: string }
+  | { kind: 'extent'; index: number; extent: Extent; locator?: string }
+  | { kind: 'route'; index: number; route: Route; locator?: string };
 
 export interface EntityCitation {
   entity: Entity;
@@ -193,6 +197,8 @@ export function buildCitationIndex(g: {
     const push = (id: string, ctx: EntityContext) => (perSource.get(id) ?? perSource.set(id, []).get(id)!).push(ctx);
     e.datings.forEach((d, i) => d.sources.forEach((s) => push(citationId(s), { kind: 'dating', index: i, dating: d, locator: toCitationUse(s).locator })));
     e.claims.forEach((c, i) => c.sources.forEach((s) => push(citationId(s), { kind: 'claim', index: i, claim: c, locator: toCitationUse(s).locator })));
+    e.extents?.forEach((x, i) => x.sources.forEach((s) => push(citationId(s), { kind: 'extent', index: i, extent: x, locator: toCitationUse(s).locator })));
+    e.routes?.forEach((r, i) => r.sources.forEach((s) => push(citationId(s), { kind: 'route', index: i, route: r, locator: toCitationUse(s).locator })));
     for (const [id, contexts] of perSource) slot(id).entities.push({ entity: e, contexts });
   }
 

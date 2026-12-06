@@ -2,9 +2,15 @@ id: event.broken
 type: event
 kind: event
 names: { en: Broken }
-summary: A fixture with an unknown source, an unknown relation target, a self relation and an unsourced extent.
+summary: A fixture with an unknown source, an unknown relation target, a self relation, and an extent and a route citing an unknown source.
 extents:
   - polygon: [[70, 20], [80, 20], [80, 30]]
+    grade: C
+    sources: [src.nobody-1999-nothing]
+routes:
+  - label: Nowhere road
+    kind: trade
+    path: [[70, 20], [80, 30]]
     grade: C
     sources: [src.nobody-1999-nothing]
 datings:

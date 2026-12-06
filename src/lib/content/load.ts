@@ -576,6 +576,7 @@ export function assembleContent<T extends ArticleMetadata>(
     e.datings.forEach((d, i) => d.sources.forEach((s) => checkSource(file, `datings[${i}]`, citationId(s))));
     e.claims.forEach((c, i) => c.sources.forEach((s) => checkSource(file, `claims[${i}]`, citationId(s))));
     e.extents?.forEach((x, i) => x.sources.forEach((s) => checkSource(file, `extents[${i}]`, citationId(s))));
+    e.routes?.forEach((r, i) => r.sources.forEach((s) => checkSource(file, `routes[${i}]`, citationId(s))));
     for (const r of e.relations) {
       if (!entities.has(r.target)) errors.push({ file, message: `relation ${r.kind} -> unknown entity ${unknownEntity(r.target)}` });
       else {
