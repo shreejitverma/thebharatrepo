@@ -10,7 +10,7 @@
 import type { ContentGraph, DebateDoc } from './load';
 import { isTraditional, type DatingMethod } from './schema';
 import { withTraditionMark } from './lens';
-import type { YearRange } from '../time';
+import type { TimeFormat, YearRange } from '../time';
 import { formatRange } from '../time';
 
 export function debatesPreview(): boolean {
@@ -85,8 +85,8 @@ export function spanOf(placements: readonly (Placement | null)[]): Placement | n
 }
 
 /** One-line label for a placement, marked when it is a traditional reckoning (as datingSummary does). */
-export function placementLabel(p: Placement): string {
-  return withTraditionMark(formatRange(p.range), p.lens === 'tradition');
+export function placementLabel(p: Placement, tf?: TimeFormat): string {
+  return withTraditionMark(formatRange(p.range, tf), p.lens === 'tradition', tf);
 }
 
 /**

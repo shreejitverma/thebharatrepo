@@ -7,7 +7,32 @@
  * - All calendar arithmetic in the codebase goes through this module.
  */
 
+import enTime from '../../i18n/messages/en/time.json';
+
 export const PRESENT_YEAR = 2026;
+
+/**
+ * The words a date is written with, one set per language (the `time` namespace of the message catalogue).
+ * {placeholders} are filled by this module; `ordinal` holds one form per CLDR ordinal category.
+ */
+export type TimeTerms = Omit<typeof enTime, 'ordinal'> & { ordinal: { other: string } & Partial<Record<'zero' | 'one' | 'two' | 'few' | 'many', string>> };
+
+/** How dates are written in one language. Every formatter here defaults to English. */
+export interface TimeFormat {
+  /** BCP 47 tag, for the ordinal plural rules ("5th", "5वीं"). */
+  locale: string;
+  terms: TimeTerms;
+}
+
+export const EN_TIME_FORMAT: TimeFormat = { locale: 'en', terms: enTime };
+
+function fill(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_all, name: string) => String(vars[name]));
+}
+
+function approx(date: string, circa: boolean, tf: TimeFormat): string {
+  return circa ? fill(tf.terms.circa, { date }) : date;
+}
 
 export type Precision =
   | 'day'
@@ -62,49 +87,41 @@ function shows(ago: number, unit: number, digits: number): boolean {
  * A deep-time precision never prints a value that rounds to zero: a recent endpoint of a deep range
  * falls through to the next unit, down to BCE/CE, and the present itself reads "the present".
  */
-export function formatYear(astro: number, precision: Precision = 'year', circa = false, extraDigits = 0): string {
+export function formatYear(astro: number, precision: Precision = 'year', circa = false, extraDigits = 0, tf: TimeFormat = EN_TIME_FORMAT): string {
   const ago = yearsAgo(astro);
-  const c = circa ? 'c. ' : '';
+  const t = tf.terms;
+  const c = (date: string) => approx(date, circa, tf);
   const deepPrecision = precision === 'cosmological' || precision === 'Ma' || precision === 'ka';
-  if (deepPrecision && ago <= 0) return 'the present';
+  if (deepPrecision && ago <= 0) return t.present;
   if ((precision === 'cosmological' && ago >= MA) || ago >= 100 * MA) {
-    if (ago >= GA) return `${c}${trimNumber(ago / GA, 3 + extraDigits)} billion years ago`;
-    return `${c}${trimNumber(ago / MA, 1 + extraDigits)} million years ago`;
+    if (ago >= GA) return c(fill(t.billionYearsAgo, { n: trimNumber(ago / GA, 3 + extraDigits) }));
+    return c(fill(t.millionYearsAgo, { n: trimNumber(ago / MA, 1 + extraDigits) }));
   }
-  if ((precision === 'Ma' || ago >= MA) && shows(ago, MA, 2 + extraDigits)) return `${c}${trimNumber(ago / MA, 2 + extraDigits)} Ma`;
-  if ((precision === 'ka' || ago >= 10 * KA + PRESENT_YEAR) && shows(ago, KA, 1 + extraDigits)) return `${c}${trimNumber(ago / KA, 1 + extraDigits)} ka`;
+  if ((precision === 'Ma' || ago >= MA) && shows(ago, MA, 2 + extraDigits)) return c(fill(t.ma, { n: trimNumber(ago / MA, 2 + extraDigits) }));
+  if ((precision === 'ka' || ago >= 10 * KA + PRESENT_YEAR) && shows(ago, KA, 1 + extraDigits)) return c(fill(t.ka, { n: trimNumber(ago / KA, 1 + extraDigits) }));
 
   const { year, era } = fromAstronomical(Math.round(astro));
   switch (precision) {
-    case 'millennium': {
-      const m = Math.ceil(year / 1000);
-      return `${c}${ordinal(m)} millennium ${era}`;
-    }
-    case 'century': {
-      const cent = Math.ceil(year / 100);
-      return `${c}${ordinal(cent)} century ${era}`;
-    }
+    case 'millennium':
+      return c(fill(t.millennium, { ordinal: ordinal(Math.ceil(year / 1000), tf), era: t.era[era] }));
+    case 'century':
+      return c(fill(t.century, { ordinal: ordinal(Math.ceil(year / 100), tf), era: t.era[era] }));
     case 'decade':
     case 'year':
     case 'day':
     default:
-      return `${c}${year.toLocaleString('en-US', { useGrouping: year >= 10000 })} ${era}`;
+      return c(fill(t.year, { year: year.toLocaleString('en-US', { useGrouping: year >= 10000 }), era: t.era[era] }));
   }
 }
 
-export function ordinal(n: number): string {
-  const mod100 = n % 100;
-  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
-  switch (n % 10) {
-    case 1:
-      return `${n}st`;
-    case 2:
-      return `${n}nd`;
-    case 3:
-      return `${n}rd`;
-    default:
-      return `${n}th`;
-  }
+const ordinalRules = new Map<string, Intl.PluralRules>();
+
+/** "5th" in English, "5वीं" in Hindi: the language's ordinal form for n, chosen by its CLDR ordinal rules. */
+export function ordinal(n: number, tf: TimeFormat = EN_TIME_FORMAT): string {
+  let rules = ordinalRules.get(tf.locale);
+  if (!rules) ordinalRules.set(tf.locale, (rules = new Intl.PluralRules(tf.locale, { type: 'ordinal' })));
+  const forms: Partial<Record<Intl.LDMLPluralRule, string>> = tf.terms.ordinal;
+  return fill(forms[rules.select(n)] ?? tf.terms.ordinal.other, { count: n });
 }
 
 export interface YearRange {
@@ -116,29 +133,27 @@ export interface YearRange {
 }
 
 /** Format a range. A zero-width range is formatted as a point. */
-export function formatRange(r: YearRange): string {
-  if (r.earliest === r.latest) return formatYear(r.earliest, r.precision, r.circa);
+export function formatRange(r: YearRange, tf: TimeFormat = EN_TIME_FORMAT): string {
+  if (r.earliest === r.latest) return formatYear(r.earliest, r.precision, r.circa, 0, tf);
+  const t = tf.terms;
   const a = fromAstronomical(Math.round(r.earliest));
   const b = fromAstronomical(Math.round(r.latest));
   const deep = yearsAgo(r.earliest) >= 10 * KA + PRESENT_YEAR || r.precision === 'ka' || r.precision === 'Ma';
-  const c = r.circa ? 'c. ' : '';
   if (deep) {
-    let from = formatYear(r.earliest, r.precision);
-    let to = formatYear(r.latest, r.precision);
+    let from = formatYear(r.earliest, r.precision, false, 0, tf);
+    let to = formatYear(r.latest, r.precision, false, 0, tf);
     for (let extra = 1; from === to && extra <= 9; extra++) {
-      from = formatYear(r.earliest, r.precision, false, extra);
-      to = formatYear(r.latest, r.precision, false, extra);
+      from = formatYear(r.earliest, r.precision, false, extra, tf);
+      to = formatYear(r.latest, r.precision, false, extra, tf);
     }
-    return `${c}${from} to ${to}`;
+    return approx(fill(t.range, { from, to }), r.circa, tf);
   }
   // Ordinal centuries read well only for a single century or millennium; wider ranges use round years.
   if ((r.precision === 'century' || r.precision === 'millennium') && formatYear(r.earliest, r.precision) === formatYear(r.latest, r.precision)) {
-    return formatYear(r.earliest, r.precision, r.circa);
+    return formatYear(r.earliest, r.precision, r.circa, 0, tf);
   }
-  if (a.era === b.era) {
-    return `${c}${a.year} to ${b.year} ${a.era}`;
-  }
-  return `${c}${a.year} ${a.era} to ${b.year} ${b.era}`;
+  if (a.era === b.era) return approx(fill(t.rangeSameEra, { from: a.year, to: b.year, era: t.era[a.era] }), r.circa, tf);
+  return approx(fill(t.range, { from: fill(t.year, { year: a.year, era: t.era[a.era] }), to: fill(t.year, { year: b.year, era: t.era[b.era] }) }), r.circa, tf);
 }
 
 /** Midpoint used for placement when no explicit best estimate is given. */
@@ -187,28 +202,23 @@ export const YUGA_YEARS = {
 
 export type CalendarSystem = 'ce' | 'vs' | 'shaka' | 'kali' | 'ago';
 
-export function formatInCalendar(astro: number, system: CalendarSystem, precision: Precision = 'year', circa = false): string {
-  const c = circa ? 'c. ' : '';
+export function formatInCalendar(astro: number, system: CalendarSystem, precision: Precision = 'year', circa = false, tf: TimeFormat = EN_TIME_FORMAT): string {
+  const t = tf.terms;
+  const inEra = (template: string, n: number | null) => (n === null ? formatYear(astro, precision, circa, 0, tf) : approx(fill(template, { n: n.toLocaleString('en-US') }), circa, tf));
   switch (system) {
     case 'ce':
-      return formatYear(astro, precision, circa);
+      return formatYear(astro, precision, circa, 0, tf);
     case 'ago': {
       const ago = Math.round(yearsAgo(astro));
-      if (ago >= MA) return formatYear(astro, 'Ma', circa);
-      if (ago >= 10 * KA) return formatYear(astro, 'ka', circa);
-      return `${c}${ago.toLocaleString('en-US')} years ago`;
+      if (ago >= MA) return formatYear(astro, 'Ma', circa, 0, tf);
+      if (ago >= 10 * KA) return formatYear(astro, 'ka', circa, 0, tf);
+      return approx(fill(t.yearsAgo, { n: ago.toLocaleString('en-US') }), circa, tf);
     }
-    case 'vs': {
-      const v = vikramSamvat(Math.round(astro));
-      return v === null ? formatYear(astro, precision, circa) : `${c}VS ${v.toLocaleString('en-US')}`;
-    }
-    case 'shaka': {
-      const s = shakaSamvat(Math.round(astro));
-      return s === null ? formatYear(astro, precision, circa) : `${c}Shaka ${s.toLocaleString('en-US')}`;
-    }
-    case 'kali': {
-      const k = kaliYuga(Math.round(astro));
-      return k === null ? formatYear(astro, precision, circa) : `${c}Kali ${k.toLocaleString('en-US')}`;
-    }
+    case 'vs':
+      return inEra(t.vs, vikramSamvat(Math.round(astro)));
+    case 'shaka':
+      return inEra(t.shaka, shakaSamvat(Math.round(astro)));
+    case 'kali':
+      return inEra(t.kali, kaliYuga(Math.round(astro)));
   }
 }

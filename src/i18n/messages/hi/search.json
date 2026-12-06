@@ -1,0 +1,94 @@
+{
+  "metaTitle": "खोज",
+  "metaDescription": "The Bharat Repo की हर प्रविष्टि, लेख और स्रोत में खोजें, और परिणामों को प्रकार, विषय, साक्ष्य श्रेणी और दृष्टि के अनुसार छाँटें।",
+  "eyebrow": "खोज",
+  "title": "अभिलेखागार में खोजें",
+  "loading": "खोज लोड हो रही है...",
+  "noscript": {
+    "needsJs": "खोज के लिए JavaScript आवश्यक है",
+    "intro": "{needsJs}, क्योंकि खोज-सूचकांक आपके ब्राउज़र में चलता है। इसके बिना भी सब कुछ यहाँ से मिल सकता है:",
+    "archive": "{link}: हर प्रविष्टि, प्रकार के अनुसार समूहबद्ध और समय के क्रम में।",
+    "archiveLink": "अभिलेखागार",
+    "bibliography": "{link}: हर स्रोत, इस विवरण के साथ कि उसे कहाँ-कहाँ उद्धृत किया गया है।",
+    "bibliographyLink": "ग्रंथसूची",
+    "categories": "विषय के अनुसार लेख: {list}।",
+    "external": "DuckDuckGo से इस साइट में खोजें",
+    "externalSubmit": "बाहरी खोज"
+  },
+  "ui": {
+    "form": {
+      "label": "अभिलेखागार",
+      "inputLabel": "प्रविष्टियों, लेखों और स्रोतों में खोजें",
+      "placeholder": "अशोक, ऋग्वेद, हड़प्पा...",
+      "submit": "खोजें",
+      "hint": "खोज-बॉक्स पर जाने के लिए {slash} दबाएँ, और परिणामों में ऊपर-नीचे जाने के लिए {down} {up}।"
+    },
+    "filters": {
+      "toggle": "फ़िल्टर",
+      "toggleActive": "फ़िल्टर ({count} सक्रिय)",
+      "clear": "फ़िल्टर हटाएँ",
+      "close": "फ़िल्टर बंद करें",
+      "show": {
+        "one": "{count} परिणाम दिखाएँ",
+        "other": "{count} परिणाम दिखाएँ"
+      },
+      "showResults": "परिणाम दिखाएँ"
+    },
+    "facet": {
+      "kind": "प्रकार",
+      "category": "लेख का विषय",
+      "grade": "साक्ष्य श्रेणी",
+      "lens": "दृष्टि"
+    },
+    "kind": {
+      "article": "लेख",
+      "source": "स्रोत",
+      "learning-path": "सीखने के पथ",
+      "debate": "विमर्श"
+    },
+    "gradeOption": "श्रेणी {grade}: ",
+    "status": {
+      "unavailable": "खोज उपलब्ध नहीं है: {error}।",
+      "loadingIndex": "खोज-सूचकांक लोड हो रहा है...",
+      "indexed": {
+        "one": "खोज-सूचकांक में {count} प्रविष्टि है। कोई शब्द या नाम लिखें, या ब्राउज़ करने के लिए कोई फ़िल्टर चुनें।",
+        "other": "खोज-सूचकांक में {count} प्रविष्टियाँ हैं। कोई शब्द या नाम लिखें, या ब्राउज़ करने के लिए कोई फ़िल्टर चुनें।"
+      },
+      "idle": "कोई शब्द या नाम लिखें, या ब्राउज़ करने के लिए कोई फ़िल्टर चुनें।",
+      "searching": "खोज जारी है...",
+      "resultsFor": {
+        "one": "“{q}” के लिए {count} परिणाम।",
+        "other": "“{q}” के लिए {count} परिणाम।"
+      },
+      "resultsForFiltered": {
+        "one": "{filters} के साथ “{q}” के लिए {count} परिणाम।",
+        "other": "{filters} के साथ “{q}” के लिए {count} परिणाम।"
+      },
+      "filterCount": {
+        "one": "{count} फ़िल्टर",
+        "other": "{count} फ़िल्टर"
+      },
+      "resultsFiltered": {
+        "one": "इन फ़िल्टरों से {count} परिणाम मेल खाता है।",
+        "other": "इन फ़िल्टरों से {count} परिणाम मेल खाते हैं।"
+      }
+    },
+    "errors": {
+      "load": "खोज-सूचकांक लोड नहीं हो सका",
+      "search": "खोज विफल रही",
+      "more": "और परिणाम लोड नहीं हो सके"
+    },
+    "unavailableHelp": "इसके बजाय {archive}, {bibliography} या {kaalchakra} देखें।",
+    "archiveLink": "अभिलेखागार",
+    "bibliographyLink": "ग्रंथसूची",
+    "kaalchakraListLink": "कालचक्र की सूची",
+    "kaalchakraLink": "कालचक्र",
+    "emptyHelp": "कोई छोटा या अधिक सामान्य शब्द आज़माएँ।",
+    "emptyHelpFiltered": "कोई छोटा या अधिक सामान्य शब्द आज़माएँ, या {clear}।",
+    "clearLink": "फ़िल्टर हटा दें",
+    "browseAlso": "आप {archive} या {kaalchakra} भी देख सकते हैं।",
+    "results": "खोज परिणाम",
+    "loadingMore": "लोड हो रहा है...",
+    "showMore": "शेष {remaining} में से {n} और दिखाएँ"
+  }
+}

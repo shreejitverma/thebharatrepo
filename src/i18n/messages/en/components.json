@@ -1,0 +1,83 @@
+{
+  "evidence": {
+    "title": "Evidence at a glance",
+    "datedBy": "Dated by",
+    "lead": {
+      "one": "{count} graded dating or claim across the {records} this article covers:",
+      "other": "{count} graded datings and claims across the {records} this article covers:"
+    },
+    "records": {
+      "one": "{count} archive record",
+      "other": "{count} archive records"
+    },
+    "none": "No archive records are linked to this article yet, so only its own dating is graded here. Each reference below links to the source and everything else that cites it.",
+    "datingsLinkOne": "Its dating and sources",
+    "datingsLinkTwo": "Both datings and their sources",
+    "datingsLinkMany": "All {count} datings and their sources",
+    "references": {
+      "one": "{count} reference",
+      "other": "{count} references"
+    },
+    "howGradesWork": "How evidence grades work"
+  },
+  "strip": {
+    "label": "Place in the Kaalchakra",
+    "open": "Open in the Kaalchakra",
+    "before": "Before",
+    "during": "During",
+    "after": "After",
+    "noneBefore": "No entries before this.",
+    "noneDuring": "No entries overlap this range.",
+    "noneAfter": "No entries after this.",
+    "noneBeforeTradition": "No entries before this in traditional reckoning.",
+    "noneDuringTradition": "No entries overlap this range in traditional reckoning.",
+    "noneAfterTradition": "No entries after this in traditional reckoning.",
+    "traditionNote": "Placed by traditional reckoning; the neighbours shown are other traditional datings."
+  },
+  "relations": {
+    "title": "Connections",
+    "none": "0 connections: no relation between this entry and another is recorded yet.",
+    "summary": {
+      "one": "{count} connection to other entries: {out} stated on this record, {in} stated on other records, {both} stated on both.",
+      "other": "{count} connections to other entries: {out} stated on this record, {in} stated on other records, {both} stated on both."
+    },
+    "direction": {
+      "out": "stated on this record",
+      "in": "stated on the other record",
+      "both": "stated on both records"
+    },
+    "legend": "How to read the arrows"
+  },
+  "citation": {
+    "sourceRecord": "Source record",
+    "sourceRecordFor": "Source record: {title}"
+  },
+  "references": {
+    "title": "References",
+    "note": "Numbered in order of first citation. Each title links to its verified identifier; the source record lists everything else in the archive that cites it.",
+    "back": "Back to use {use} of citation {n} in the text",
+    "citedAt": "Cited at: {locators}.",
+    "alsoDating": "Also cited for the article’s dating.",
+    "dating": "Cited for the article’s dating."
+  },
+  "share": {
+    "title": "Share this article",
+    "facebook": "Share on Facebook",
+    "x": "Share on X",
+    "linkedin": "Share on LinkedIn",
+    "whatsapp": "Share on WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied"
+  },
+  "readingLevel": {
+    "label": "Reading level",
+    "showingFull": "Showing the full text.",
+    "showingLevel": "Showing the {level} version ({audience}).",
+    "missingShowingFull": "No {level} version here yet; showing the full text.",
+    "missingShowingLevel": "No {level} version here yet; showing the {shown} version."
+  },
+  "table": {
+    "scrollable": "Scrollable table",
+    "reference": "Reference {n}"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "grade": {
+    "A": "प्रत्यक्ष प्रमाणित",
+    "B": "विद्वानों की प्रबल सहमति",
+    "C": "तर्कसंगत अनुमान, विवादित",
+    "D": "पारंपरिक गणना",
+    "E": "अटकल या हाशिये का मत"
+  },
+  "gradeTitle": "श्रेणी {grade}: {label}",
+  "method": {
+    "archaeological-radiocarbon": "रेडियोकार्बन काल-निर्धारण",
+    "archaeological-stratigraphic": "स्तर-विन्यास",
+    "luminescence": "संदीप्ति काल-निर्धारण",
+    "epigraphic": "अभिलेख",
+    "numismatic": "सिक्के",
+    "foreign-synchronism": "विदेशी समकालिकता",
+    "textual-internal": "ग्रंथ का आंतरिक साक्ष्य",
+    "linguistic": "भाषावैज्ञानिक काल-निर्धारण",
+    "astronomical-reference": "खगोलीय संदर्भ",
+    "art-historical": "कला-इतिहास की शैली",
+    "genetic": "आनुवंशिक साक्ष्य",
+    "geological": "भूवैज्ञानिक काल-निर्धारण",
+    "documentary": "समकालीन दस्तावेज़",
+    "scholarly-consensus": "विद्वानों की सहमति",
+    "traditional-puranic": "पौराणिक गणना",
+    "traditional-siddhantic": "सिद्धांत ग्रंथों की गणना",
+    "traditional-sampradaya": "संप्रदाय की परंपरा"
+  },
+  "kind": {
+    "cosmology": "सृष्टि-विज्ञान",
+    "prehistory": "प्रागितिहास",
+    "civilisation": "सभ्यताएँ",
+    "polity": "राजवंश और राज्य",
+    "text": "ग्रंथ",
+    "person": "व्यक्ति",
+    "science": "विज्ञान और गणित",
+    "art": "कला और स्थापत्य",
+    "dharma": "धर्म परंपराएँ",
+    "site": "स्थल",
+    "event": "घटनाएँ"
+  },
+  "category": {
+    "history": "इतिहास",
+    "philosophy": "दर्शन",
+    "science": "विज्ञान",
+    "literature": "साहित्य",
+    "art-and-culture": "कला और संस्कृति",
+    "music": "संगीत",
+    "language": "भाषा"
+  },
+  "categoryDescription": {
+    "history": "उपमहाद्वीप के राज्य, जन-समुदाय और निर्णायक मोड़, पहले पाषाण औज़ारों से गणतंत्र तक।",
+    "philosophy": "वेद, उपनिषद, दर्शन और चिंतन की जीवित परंपराएँ।",
+    "science": "गणित, खगोल, चिकित्सा और धातुकर्म, हर दावे के साक्ष्य के साथ।",
+    "literature": "इतिहास, काव्य, संगम कविता और हर भारतीय भाषा का साहित्य।",
+    "art-and-culture": "स्थापत्य, मूर्तिकला, चित्रकला, नृत्य, वस्त्र और भोजन।",
+    "music": "वैदिक गान से हिंदुस्तानी और कर्नाटक शास्त्रीय परंपराओं तक।",
+    "language": "संस्कृत और भारत की भाषाएँ: लिपियाँ, पाणिनि से चला आ रहा व्याकरण, और शब्द किस तरह सभ्यता को सँजोते हैं।"
+  },
+  "relation": {
+    "part-of": "जिसका भाग है",
+    "authored": "रचनाएँ",
+    "authored-by": "रचयिता",
+    "ruled": "शासित राज्य",
+    "ruled-by": "शासक",
+    "patronised": "संरक्षण दिया",
+    "patronised-by": "संरक्षक",
+    "succeeded": "पूर्ववर्ती",
+    "preceded": "उत्तरवर्ती",
+    "commented-on": "जिस पर टीका की",
+    "located-at": "स्थान",
+    "excavated-at": "उत्खनन स्थल",
+    "issued-by": "जारीकर्ता",
+    "founded": "स्थापना की",
+    "founded-by": "संस्थापक",
+    "taught": "शिष्य",
+    "student-of": "गुरु",
+    "influenced": "प्रभावित किया",
+    "contemporary-of": "समकालीन",
+    "related-to": "संबंधित"
+  },
+  "relationInbound": {
+    "part-of": "इसके भाग",
+    "authored": "रचयिता",
+    "authored-by": "रचनाएँ",
+    "ruled": "शासक",
+    "ruled-by": "शासित राज्य",
+    "patronised": "संरक्षक",
+    "patronised-by": "संरक्षण दिया",
+    "succeeded": "उत्तरवर्ती",
+    "preceded": "पूर्ववर्ती",
+    "commented-on": "इस पर टीकाएँ",
+    "located-at": "यहाँ स्थित",
+    "excavated-at": "यहाँ प्राप्त",
+    "issued-by": "जारी किए",
+    "founded": "संस्थापक",
+    "founded-by": "स्थापना की",
+    "taught": "गुरु",
+    "student-of": "शिष्य",
+    "influenced": "प्रभाव के स्रोत",
+    "contemporary-of": "समकालीन",
+    "related-to": "संबंधित"
+  },
+  "readingLevel": {
+    "adult": "पूर्ण",
+    "teen": "किशोर",
+    "kids": "बच्चे"
+  },
+  "readingLevelAudience": {
+    "adult": "वयस्क और शोधकर्ता",
+    "teen": "आयु 13 से 17",
+    "kids": "आयु 8 से 12"
+  },
+  "lens": {
+    "both": "दोनों दृष्टियाँ",
+    "scholarship": "शोध",
+    "tradition": "परंपरा"
+  },
+  "review": {
+    "published": "{reviewer} की समीक्षा के बाद {date} को प्रकाशित",
+    "reviewed": "{reviewer} द्वारा {date} को समीक्षित",
+    "machine-checked": "उद्धरण मशीन से जाँचे गए, संपादक की समीक्षा शेष",
+    "draft": "मसौदा, पहचान-संख्याएँ मशीन से सत्यापित, संपादक की समीक्षा शेष"
+  },
+  "sourceType": {
+    "primary-text": "मूल ग्रंथ",
+    "translation": "अनुवाद",
+    "inscription": "अभिलेख",
+    "excavation-report": "उत्खनन रिपोर्ट",
+    "coin-catalogue": "सिक्का सूची",
+    "manuscript": "पांडुलिपि",
+    "foreign-account": "विदेशी वृत्तांत",
+    "journal-article": "शोध-पत्र",
+    "book": "पुस्तक",
+    "book-chapter": "पुस्तक का अध्याय",
+    "reference-work": "संदर्भ ग्रंथ",
+    "museum-record": "संग्रहालय अभिलेख",
+    "dataset": "डेटासेट",
+    "government-record": "सरकारी अभिलेख",
+    "web": "वेब"
+  }
+}

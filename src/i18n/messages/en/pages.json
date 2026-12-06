@@ -1,0 +1,164 @@
+{
+  "corrections": {
+    "title": "Corrections log",
+    "description": "Every substantive correction made to The Bharat Repo, with reasons and sources.",
+    "eyebrow": "Corrections",
+    "heading": "Corrections log",
+    "lede": "When we get something wrong, we fix it in public.",
+    "count": {
+      "one": "{count} correction recorded.",
+      "other": "{count} corrections recorded."
+    },
+    "none": "0 corrections recorded.",
+    "sectionLabel": "Correction of {date} to {target}",
+    "before": "Before:",
+    "after": "After:",
+    "why": "Why:",
+    "sources": "Sources:",
+    "noSources": "No source cited for this correction."
+  },
+  "data": {
+    "title": "Open data",
+    "description": "Download every entity, dating, source and correction in The Bharat Repo as JSON and CSV, with a schema and SHA-256 checksums, under CC BY-SA 4.0.",
+    "eyebrow": "Open data",
+    "heading": "Download the archive",
+    "lede": "Everything the site is built from, as JSON and CSV under {license}.",
+    "ledeChecked": "The files are regenerated from the validated content on every build and checked by re-importing them through the same validators.",
+    "countsLabel": "What the export contains",
+    "counts": {
+      "entities": "entities",
+      "datings": "datings",
+      "sources": "sources",
+      "articles": "articles",
+      "corrections": "corrections",
+      "learningPaths": "learning paths",
+      "debates": "debates"
+    },
+    "asOf": "Content as of its last change on {date}.",
+    "schemaVersion": "Schema version {version}.",
+    "size": {
+      "bytes": "{n} bytes",
+      "kb": "{n} KB",
+      "mb": "{n} MB"
+    },
+    "download": "Download {file}",
+    "files": {
+      "archive": {
+        "label": "Full archive",
+        "description": "Every entity with its datings, claims and relations, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates and the translations of these records."
+      },
+      "entities": {
+        "label": "Entities",
+        "description": "One row per entity: identifier, type, kind, English name, primary date, summary, region and review status."
+      },
+      "datings": {
+        "label": "Datings",
+        "description": "One row per dating, with its method, evidence grade, year range, notes and cited source identifiers."
+      },
+      "schema": {
+        "label": "Archive schema",
+        "description": "The structure of archive.json, generated from the validators the archive itself is checked with."
+      }
+    },
+    "manifest": {
+      "label": "Manifest",
+      "description": "The schema version, licence, record counts, content date and the SHA-256 checksum of every other file."
+    },
+    "reading": {
+      "heading": "Reading the data",
+      "years": "Years use astronomical numbering, so 1 BCE is year 0 and 2 BCE is year -1. Deep-time dates, written in the archive as ka or Ma, are stored as calendar years the same way.",
+      "grades": "Every dating carries its method and its {grade}. Traditional reckonings have a traditional method and grade D; they record what a tradition holds and are not dated history.",
+      "gradeLink": "evidence grade",
+      "primary": "An entity can have several datings. In datings.csv, {primary} marks the one that stands for the entity across the site: scholarship before tradition, then the strongest grade. The {primaryDate} column in entities.csv is that dating as the site writes it.",
+      "review": "The review status of each entry is exported with it. A {draft} has machine-verified identifiers and is awaiting human editorial review.",
+      "checksum": "To check a download, compare the output of {command} with its entry in manifest.json."
+    },
+    "license": {
+      "heading": "Licence and attribution",
+      "text": "The data is licensed under {license}. When you reuse it, credit The Bharat Repo, link to the licence, say what you changed, and share your version under the same licence. Images are referenced by their Wikimedia Commons file name and keep their own licences.",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "mistake": "Found a mistake? {request}, or see the {log}.",
+      "request": "Request a correction",
+      "log": "corrections log"
+    }
+  },
+  "methodology": {
+    "title": "Methodology",
+    "description": "How The Bharat Repo grades evidence, separates scholarship from tradition, places entries in time, and verifies every source.",
+    "eyebrow": "Methodology",
+    "heading": "How we know what we say",
+    "lede": "The authority of this archive rests on one rule: never overstate. Every claim carries its evidence and its grade, and where credible positions disagree, all of them are shown.",
+    "grades": {
+      "heading": "Evidence grades",
+      "intro": "Each dating and each key claim receives one of five grades. The shape of the badge carries meaning as well as its colour: squares for scholarship, a circle for tradition, an outline for speculation.",
+      "text": {
+        "A": "A dated inscription, a coin legend, a contemporary foreign record, a calibrated radiocarbon series from a stratified excavation, or contemporary documents for modern events.",
+        "B": "Several independent lines of evidence converge and the position is mainstream in peer-reviewed scholarship.",
+        "C": "A reasoned estimate from internal textual, linguistic or stylistic evidence, with live scholarly disagreement.",
+        "D": "Puranic, Siddhantic, Itihasa or sampradaya chronology. Shown faithfully in the Tradition lens, never presented as dated history.",
+        "E": "A single-author reconstruction without wide acceptance, such as many astronomical datings of epic events. Shown, clearly labelled, so readers can judge it."
+      }
+    },
+    "lenses": {
+      "heading": "Two lenses",
+      "text": "The {scholarship} shows datings from archaeology, epigraphy, numismatics, linguistics, genetics and documentary evidence. The {tradition} shows the chronology of the Puranas, the Siddhantas and the sampradayas, including the cosmology of kalpas and yugas. The default view shows both, side by side, so a reader sees exactly where they meet and where they part. Tradition is never quietly corrected out of existence, and it is never presented as dated history.",
+      "scholarship": "Scholarship lens",
+      "tradition": "Tradition lens"
+    },
+    "methods": {
+      "heading": "Dating methods",
+      "traditionNote": "(Tradition lens, always grade D)"
+    },
+    "scale": {
+      "heading": "The scale of the wheel",
+      "text": "The archive spans about two billion years of traditional cosmology and three million years of human prehistory, but most entries fall in the last five thousand years. No single scale can show both honestly, so the Kaalchakra divides time into eras. Each era has a fixed share of the wheel and its own scale, and every change of scale is drawn as a dashed line.",
+      "era": "Era",
+      "starts": "Starts",
+      "share": "Share of wheel",
+      "scale": "Scale",
+      "startOfKalpa": "Start of the kalpa (tradition)",
+      "logarithmic": "Logarithmic",
+      "linear": "Linear"
+    },
+    "eras": {
+      "cosmic": "Cosmic and geological time",
+      "palaeolithic": "Palaeolithic",
+      "neolithic": "Mesolithic to Chalcolithic",
+      "harappan-vedic": "Harappan and Vedic",
+      "classical": "Mahajanapadas to Guptas",
+      "medieval": "Early medieval and medieval",
+      "early-modern": "Early modern and colonial",
+      "republic": "Republic of India"
+    },
+    "eraStarts": {
+      "palaeolithic": "3 Ma",
+      "neolithic": "10,000 BCE",
+      "harappan-vedic": "3300 BCE",
+      "classical": "500 BCE",
+      "medieval": "600 CE",
+      "early-modern": "1500",
+      "republic": "1947"
+    },
+    "calendars": {
+      "heading": "Calendars",
+      "text": "All years are stored in astronomical numbering, where 1 BCE is year 0, and shown in CE and BCE by default. The Kaalchakra can also show years ago, Vikram Samvat (epoch 57 BCE), Shaka Samvat (epoch 78 CE) and the Kali Yuga era, whose epoch of 18 February 3102 BCE comes from Siddhantic reckoning and is stated by Aryabhata in 499 CE. Indian era years begin in spring in most regional calendars, so a Gregorian year spans two era years; we show the era year that begins in it.",
+      "yugas": "Traditional cosmology counts a Kali Yuga of {kali} years, a mahayuga of {mahayuga} years and a kalpa of {kalpa} years."
+    },
+    "sources": {
+      "heading": "Sources and verification",
+      "primary": "Primary sources come first: the text with its verse, the inscription with its corpus number, the excavation report, the coin, the genome. Encyclopaedias such as Wikipedia are finding aids, never citations. Before anything is published, an automated check resolves every DOI against Crossref and every ISBN against Open Library and Google Books, and confirms that the resolved title matches the work cited. Wikidata identifiers and Wikimedia Commons images are checked the same way. A source that cannot be verified is not used.",
+      "review": "Machine verification proves a source exists and is the work named. It does not prove that the source says what we claim, which is why every page also shows its editorial review status. Entries and articles are currently drafted by AI models and marked draft until a subject editor reviews them; a notice on every page says so, and each entry and article page shows its own status."
+    },
+    "corrections": {
+      "heading": "Corrections",
+      "text": "Every page has a link to report an error. Substantive changes are recorded in the public {log}, and the full history of every page is public in the {repo}.",
+      "log": "corrections log",
+      "repo": "source repository"
+    },
+    "glance": {
+      "text": "Grade meanings at a glance: {list}.",
+      "item": "{grade}, {label}",
+      "separator": "; "
+    }
+  }
+}
