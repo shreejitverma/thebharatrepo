@@ -10,6 +10,9 @@ import type { KcItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import type { CalendarSystem } from '@/lib/time';
 import PanelIntro from './PanelIntro';
+import { useLocale } from '@/i18n/LocaleContext';
+import { localePath } from '@/i18n/locales';
+import enCommon from '@/i18n/messages/en/common.json';
 import { formatDatingRange, summaryFor, visibleDatings, type Level, type View } from './shared';
 
 export interface PanelProps {
@@ -32,8 +35,9 @@ export interface PanelProps {
 
 export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
   const [copied, setCopied] = useState(false);
+  const methodology = localePath(useLocale(), '/methodology');
 
-  if (!item) return <PanelIntro view={view} total={total} />;
+  if (!item) return <PanelIntro view={view} total={total} methodologyHref={methodology} />;
 
   const ds = visibleDatings(item, lens);
   const hidden = item.datings.length - ds.length;
@@ -98,7 +102,7 @@ export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext,
           {copied ? 'Link copied' : 'Copy link'}
         </button>
       </p>
-      <DraftNotice className="review-note" />
+      <DraftNotice className="review-note" t={enCommon.draftNotice} href={methodology} />
       <div className="kc-panel__nav">
         <button type="button" className="btn" onClick={onPrev} disabled={!onPrev}>
           Earlier

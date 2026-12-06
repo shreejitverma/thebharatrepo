@@ -15,6 +15,8 @@ import Toolbar, { WheelScaleNote } from './Toolbar';
 import type { MapViewProps } from './MapView';
 import { setReadingLevel, useReadingLevel } from '@/components/ReadingLevel';
 import { loadItems } from './data';
+import { useLocale } from '@/i18n/LocaleContext';
+import { splitLocale } from '@/i18n/locales';
 import { entriesAt, panRegion, resolveRegion, revealPlace, zoomRegion, type MapRegion, type TimeZoom } from './mapState';
 import { SEGMENTS, formatDating, orderedItems, primaryAnchor, primaryDating, segmentUnitBounds, yearToUnit } from './shared';
 import { hrefFor, parseState, serialise, type State } from './urlState';
@@ -63,7 +65,7 @@ interface Mount {
  */
 export default function Kaalchakra({ aliases = NO_ALIASES }: { aliases?: Readonly<Record<string, string>> }) {
   const search = useSearchParams().toString();
-  const result = use(loadItems());
+  const result = use(loadItems(useLocale()));
   // A link into the Map view waits for the map's code as well, so the server wheel gives way to the map itself. Showing
   // "Loading the map." first put the panel on screen just under it, then the map pushed it down: a layout shift.
   if (new URLSearchParams(search).get('view') === 'map') use(loadMapView());
@@ -145,7 +147,7 @@ function KaalchakraInner({ items, byId, external, epoch, onWrite }: { items: KcI
     const navigation = isNavigation(committed.current, s);
     const write = () => {
       pendingWrite.current = null;
-      if (!window.location.pathname.startsWith('/kaalchakra')) return;
+      if (!splitLocale(window.location.pathname).path.startsWith('/kaalchakra')) return;
       if (query === new URLSearchParams(window.location.search).toString()) {
         committed.current = s;
         return;

@@ -6,7 +6,7 @@ import type { View } from './shared';
  * The panel before any entry is selected: how to read the current view, the legend and the grades. The server-rendered
  * wheel (KaalchakraFallback) shows it too, so the panel keeps its size when the interactive Kaalchakra replaces it.
  */
-export default function PanelIntro({ view, total, children }: { view: View; total: number; children?: React.ReactNode }) {
+export default function PanelIntro({ view, total, methodologyHref = '/methodology', children }: { view: View; total: number; /** The methodology page in the language of the page. */ methodologyHref?: string; children?: React.ReactNode }) {
   return (
     <aside className="kc-panel" aria-label="How to read the Kaalchakra">
       {view === 'map' ? (
@@ -73,7 +73,7 @@ export default function PanelIntro({ view, total, children }: { view: View; tota
         <GradeBadge grade="E" />
       </div>
       <p style={{ marginTop: 14 }}>
-        <Link href="/methodology">Read the full methodology</Link>
+        <Link href={methodologyHref}>Read the full methodology</Link>
       </p>
       <p className="muted" style={{ fontSize: '0.85rem' }}>
         {total} entries currently shown.

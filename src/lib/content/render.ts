@@ -21,6 +21,15 @@ export interface RenderedArticle {
   references: RenderedReference[];
 }
 
+export interface RenderOptions {
+  /** Turns a site path into its URL in the page's language; the default keeps it (English). */
+  href?: (path: string) => string;
+  /** The `components.table` messages in the page's language; English by default. */
+  terms?: { scrollable: string; reference: string };
+}
+
+const EN_TERMS = { scrollable: 'Scrollable table', reference: 'Reference {n}' };
+
 function escapeAttr(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
@@ -30,7 +39,9 @@ function escapeAttr(s: string): string {
  * references after the in-text ones. Throws on a citation of an unknown source: the loader rejects
  * those, so reaching one here means the build is rendering unvalidated content.
  */
-export async function renderArticle(markdown: string, sources: Map<string, Source>, datingCitations: CitationUse[] = []): Promise<RenderedArticle> {
+export async function renderArticle(markdown: string, sources: Map<string, Source>, datingCitations: CitationUse[] = [], options: RenderOptions = {}): Promise<RenderedArticle> {
+  const href = options.href ?? ((path: string) => path);
+  const terms = options.terms ?? EN_TERMS;
   const refs = buildReferences(extractCitations(markdown), datingCitations);
   const unknown = refs.filter((r) => !sources.has(r.id)).map((r) => r.id);
   if (unknown.length) throw new Error(`renderArticle: unknown or malformed source citations: ${unknown.join(', ')}`);
@@ -44,8 +55,10 @@ export async function renderArticle(markdown: string, sources: Map<string, Sourc
   });
   const file = await remark().use(remarkGfm).use(html, { sanitize: true }).process(protectedMd);
   let out = String(file)
-    .replace(/<table>/g, '<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+    .replace(/<table>/g, `<div class="table-scroll" tabindex="0" role="region" aria-label="${escapeAttr(terms.scrollable)}"><table>`)
+    .replace(/<\/table>/g, '</table></div>')
+    // Site-internal links ("/archive/person/ashoka") go to the page in the article's language.
+    .replace(/<a href="(\/[^"]*)"/g, (_all, path: string) => `<a href="${escapeAttr(href(path.replace(/&#x26;|&amp;/g, '&')))}"`);
   let useCount = 0;
   out = out.replace(/CITEGROUP(\d+)X/g, (_all, idx: string) => {
     const cites = parseCitationGroup(groups[Number(idx)]);
@@ -54,7 +67,7 @@ export async function renderArticle(markdown: string, sources: Map<string, Sourc
       const s = sources.get(c.id)!;
       const title = `${formatSource(s)}${c.locator ? `, ${c.locator}` : ''}`;
       useCount++;
-      return `<a href="#ref-${n}" id="cite-${useCount}" title="${escapeAttr(title)}" aria-label="Reference ${n}">${n}</a>`;
+      return `<a href="#ref-${n}" id="cite-${useCount}" title="${escapeAttr(title)}" aria-label="${escapeAttr(terms.reference.replace('{n}', String(n)))}">${n}</a>`;
     });
     return `<sup class="cite">[${sups.join(', ')}]</sup>`;
   });

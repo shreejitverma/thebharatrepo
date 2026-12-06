@@ -1,0 +1,58 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { CATEGORIES } from '@/lib/content/schema';
+import { getGraph } from '@/lib/content/site';
+import { primaryDating, summarizeDatings } from '@/lib/content/lens';
+import { articleRef, langAttr } from '@/lib/content/translations';
+import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
+
+type Params = Promise<{ lang: string; category: string }>;
+
+type Cat = (typeof CATEGORIES)[number];
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CATEGORIES.map((category) => ({ category }));
+}
+
+function isCategory(category: string): category is Cat {
+  return (CATEGORIES as readonly string[]).includes(category);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { category } = await params;
+  const { locale, t } = await metadataI18n(params);
+  return isCategory(category) ? { title: t.labels.category[category], description: t.labels.categoryDescription[category], alternates: alternates(locale, `/${category}`) } : {};
+}
+
+export default async function CategoryPage({ params }: { params: Params }) {
+  const { category } = await params;
+  const { locale, t, tf, href } = await pageI18n(params);
+  if (!isCategory(category)) notFound();
+  const g = getGraph(locale);
+  const articles = g.articles
+    .filter((a) => a.category === category)
+    .sort((a, b) => primaryDating(a.datings).range.earliest - primaryDating(b.datings).range.earliest);
+  return (
+    <div className="main-content">
+      <p className="eyebrow">{t.article.eyebrow}</p>
+      <h1>{t.labels.category[category]}</h1>
+      <p className="lede" style={{ marginTop: 0 }}>{t.labels.categoryDescription[category]}</p>
+      {articles.length === 0 ? (
+        <p className="empty">{t.article.empty}</p>
+      ) : (
+        <div className="category-grid" style={{ marginTop: 24 }}>
+          {articles.map((a) => (
+            <Link key={a.slug} href={href(`/${category}/${a.slug}`)} className="card">
+              <h2 lang={langAttr(g, articleRef(a))}>{a.title}</h2>
+              <p lang={langAttr(g, articleRef(a))}>{a.summary}</p>
+              <p className="card__meta">{summarizeDatings(a.datings, tf)}</p>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
