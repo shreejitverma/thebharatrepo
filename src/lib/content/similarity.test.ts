@@ -27,6 +27,9 @@ describe('sameTitle', () => {
     expect(sameTitle('The Art of Ancient India: Buddhist, Hindu, Jain', 'Classical Art and Ancient India')).toBe(false);
     expect(sameTitle('Classical Art and Ancient India', 'The Art of Ancient India: Buddhist, Hindu, Jain')).toBe(false);
   });
+  it('accepts a registry record that gives only the cited subtitle', () => {
+    expect(sameTitle('Confronting Colonialism: Resistance and Modernization under Haidar Ali and Tipu Sultan', 'Resistance and Modernization Under Haidar Ali and Tipu Sultan')).toBe(true);
+  });
   it('accepts a record whose subtitle only names a retail packaging or an edition', () => {
     expect(sameTitle('The Rigveda: The Earliest Religious Poetry of India', 'The Rigveda: 3-Volume Set')).toBe(true);
     expect(sameTitle('The Mahabharata: A Modern Rendering', 'The Mahabharata: Box Set')).toBe(true);

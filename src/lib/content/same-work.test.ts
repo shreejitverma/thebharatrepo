@@ -17,6 +17,14 @@ describe('sameWork', () => {
     expect(sameWork(a, b)).toBe(false);
   });
 
+  it('separates two works by one author whose titles share only one subtitle', () => {
+    const a = src({ title: 'The Lost Age of Reason: Philosophy in Early Modern India 1450-1700', authors: ['Jonardon Ganeri'], doi: '10.1093/acprof:osobl/9780199218745.001.0001' });
+    const b = src({ type: 'reference-work', title: 'Analytic Philosophy in Early Modern India', authors: ['Jonardon Ganeri'], url: 'https://plato.stanford.edu/entries/early-modern-india/' });
+    expect(sameWork(a, b)).toBe(false);
+    expect(sameWork(b, a)).toBe(false);
+    expect(sameWork(a, src({ title: 'The Lost Age of Reason', authors: ['Jonardon Ganeri'], doi: '10.1093/acprof:osobl/9780199218745.001.0001' }))).toBe(true);
+  });
+
   it('separates an authored book from an institutional page with a similar title', () => {
     const a = src({ title: 'Kutiyattam: Sanskrit Theater of India', authors: ['Farley Richmond'], doi: '10.3998/mpub.6558' });
     const b = src({ type: 'web', title: 'Kutiyattam, Sanskrit theatre', publisher: 'UNESCO', url: 'https://ich.unesco.org/en/RL/kutiyattam-sanskrit-theatre-00010' });
