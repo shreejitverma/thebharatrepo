@@ -23,10 +23,10 @@ beforeAll(async () => {
   env = { OAUTH_SIGNING_KEY: JSON.stringify(await generatePrivateJwk()) };
 });
 
-function call(path: string, init: RequestInit & { query?: Record<string, string> } = {}, e: OAuthEnv = env) {
+async function call(path: string, init: RequestInit & { query?: Record<string, string> } = {}, e: OAuthEnv = env): Promise<Response> {
   const url = new URL(`${ORIGIN}${path}`);
   for (const [k, v] of Object.entries(init.query ?? {})) url.searchParams.set(k, v);
-  return endpoints[path](new Request(url, init), NO_ASSETS, e as Record<string, unknown>);
+  return (await endpoints[path](new Request(url, init), NO_ASSETS, e as Record<string, unknown>))!;
 }
 
 const form = (fields: Record<string, string>) => ({ method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fields).toString() });
@@ -235,7 +235,8 @@ describe('rate limits', () => {
 
   it('guards an endpoint: 401 for a bad token, 429 over the limit, the endpoint otherwise', async () => {
     const inner = async () => new Response('ok');
-    const strict = guarded(inner, () => {}, true);
+    const guard = guarded(inner, () => {}, true);
+    const strict = async (...args: Parameters<typeof guard>) => (await guard(...args))!;
     const over = { ...env, AGENT_RATE_LIMIT: { limit: async () => ({ success: false }) } } as Record<string, unknown>;
     expect((await strict(new Request(`${ORIGIN}${MCP_PATH}`, { method: 'POST', headers: { Authorization: 'Bearer nope' } }), NO_ASSETS, env as Record<string, unknown>)).status).toBe(401);
     expect((await strict(new Request(`${ORIGIN}${MCP_PATH}`, { method: 'POST' }), NO_ASSETS, over)).status).toBe(429);

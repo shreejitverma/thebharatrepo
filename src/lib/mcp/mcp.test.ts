@@ -287,29 +287,29 @@ describe('agent endpoints in the Worker', () => {
     const directory = JSON.stringify({ keys: [publicJwk] });
     const endpoints = createAgentEndpoints({ verifiedIdentifiers: {} });
     const req = () => new Request(`${SITE}${DIRECTORY_PATH}`);
-    const plain = await endpoints[DIRECTORY_PATH](req(), fakeAssets({ [DIRECTORY_PATH]: directory }), {});
+    const plain = (await endpoints[DIRECTORY_PATH](req(), fakeAssets({ [DIRECTORY_PATH]: directory }), {}))!;
     expect(plain.headers.get('signature')).toBeNull();
     expect(await plain.text()).toBe(directory);
-    const signed = await endpoints[DIRECTORY_PATH](req(), fakeAssets({ [DIRECTORY_PATH]: directory }), { WEB_BOT_AUTH_PRIVATE_KEY: JSON.stringify(privateJwk) });
+    const signed = (await endpoints[DIRECTORY_PATH](req(), fakeAssets({ [DIRECTORY_PATH]: directory }), { WEB_BOT_AUTH_PRIVATE_KEY: JSON.stringify(privateJwk) }))!;
     expect(signed.status).toBe(200);
     expect(signed.headers.get('content-type')).toBe(DIRECTORY_MEDIA_TYPE);
     expect(signed.headers.get('signature-input')).toContain('tag="http-message-signatures-directory"');
     expect(await signed.text()).toBe(directory);
-    const none = await endpoints[DIRECTORY_PATH](req(), fakeAssets({}), { WEB_BOT_AUTH_PRIVATE_KEY: JSON.stringify(privateJwk) });
-    expect(none.status).toBe(404);
+    // No published file: declined, so the Worker serves its 404 page there as for any unknown path.
+    expect(await endpoints[DIRECTORY_PATH](req(), fakeAssets({}), { WEB_BOT_AUTH_PRIVATE_KEY: JSON.stringify(privateJwk) })).toBeNull();
   });
 
   it('retries a failed load on the next request, and reports it', async () => {
     const errors: string[] = [];
     const endpoints = createAgentEndpoints({ verifiedIdentifiers: {} }, (_e, where) => errors.push(where));
     const missing = fakeAssets({});
-    const res = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`), missing, {});
+    const res = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`), missing, {}))!;
     expect(res.status).toBe(503);
     expect(res.headers.get('retry-after')).toBe('60');
     expect(errors).toEqual(['search']);
-    const ok = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets({ [ARCHIVE_PATH]: archiveText }), {});
+    const ok = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets({ [ARCHIVE_PATH]: archiveText }), {}))!;
     expect(ok.status).toBe(200);
-    const post405 = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`, { method: 'POST' }), missing, {});
+    const post405 = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`, { method: 'POST' }), missing, {}))!;
     expect(post405.status).toBe(405);
   });
 });

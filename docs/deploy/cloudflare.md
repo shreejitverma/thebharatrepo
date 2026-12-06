@@ -132,7 +132,7 @@ An export does not change while it is served, so nothing is lost.
 ## Differences from Vercel
 
 `scripts/compare-hosts.ts` asks `next start` and the Cloudflare build for the same URLs and compares status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, and the body.
-Run on 2026-12-06 over 1,019 URLs (every site page in both languages, every alias redirect of both kinds in both languages, samples of every content kind as page, `.md` and negotiated, trailing slashes, `/en/...`, unknown addresses, open data, the search index, fonts, build assets, and `HEAD` requests), it found no difference outside this list:
+Run on 2026-12-06 over 1,088 URLs (every site page in both languages, the agent discovery files and Worker endpoints, every alias redirect of both kinds in both languages, samples of every content kind as page, `.md` and negotiated, trailing slashes, `/en/...`, unknown addresses, open data, the search index, fonts, build assets, and `HEAD` requests), it found no difference outside this list:
 
 | Difference | Reason | Visible to |
 |---|---|---|
@@ -141,6 +141,7 @@ Run on 2026-12-06 over 1,019 URLs (every site page in both languages, every alia
 | Charset parameter, `text/javascript` for `application/javascript`, `image/vnd.microsoft.icon` for `image/x-icon` | Each host's own MIME table. Same media types; JSON goes out as `application/json` without `charset=utf-8`. | No one in practice. |
 | No `Content-Type` on a redirect | Cloudflare sends no body; Next.js sends the target as text. | No one. |
 | No `Link` to a Markdown rendition on a redirect or a 404 | Next.js adds it by path pattern, even where no rendition exists. | Agents get fewer dead links. |
+| A discovery file the build did not write (the bot key directory, while no key is published) is an HTML 404 | Next.js applies the path's header rule to its 404 page, labelling the HTML with the file's media type. Both send status 404. | No one. |
 | A missing rendition asked for as Markdown is an HTML 404 | Next.js sends the 404 page's HTML labelled `text/markdown` with the Markdown headers. Both send status 404. | Agents, who now get an honest type. |
 | A request with an `RSC` header gets the page | A file host cannot read it; the router asks for `<page>.txt` instead. | No one: the export's own router never sends it. |
 | The agent endpoints (`/mcp`, `/a2a`, `/.well-known/search`, the OAuth paths) answer; `next start` and Vercel answer 404 | They are Worker code ([Agent endpoints](#agent-endpoints)); the static discovery files that list them are identical on both. | Agents, from the cutover. |

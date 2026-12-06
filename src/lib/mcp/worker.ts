@@ -105,10 +105,11 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
   const a2a: Endpoint = (request, assets) => createA2AServer({ context: toolContext(archive, request, assets), onError: (error, method) => onError(error, `a2a ${method}`) })(request);
   /**
    * The bot's key directory: the published file, signed with WEB_BOT_AUTH_PRIVATE_KEY for the host asked for. Without
-   * the secret, or without a published file, the file (or its absence) as it is.
+   * the secret the file as it is; without a published file, declined, so the path gets the 404 page like any other.
    */
   const botKeys: Endpoint = async (request, assets, env) => {
     const file = await assets.fetch(request);
+    if (file.status === 404) return null;
     const secret = env.WEB_BOT_AUTH_PRIVATE_KEY;
     if (file.status !== 200 || typeof secret !== 'string' || !secret || request.method !== 'GET') return file;
     try {

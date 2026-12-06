@@ -112,6 +112,12 @@ const DOCUMENTED: Documented[] = [
     matches: (field, a, b) => ['link', 'contentSignal', 'contentType', 'body'].includes(field) && a.status === 404 && b.status === 404 && mediaType(a.contentType) === 'text/markdown' && mediaType(b.contentType) === 'text/html',
   },
   {
+    id: 'type-header-on-404',
+    reason:
+      'A discovery file that the build did not write (the bot key directory, while no key is published) is the 404 page with status 404 on both. Next.js still applies the header rule of that path, so the HTML goes out labelled with the file\'s media type. Cloudflare sends it as the HTML it is.',
+    matches: (field, a, b) => ['contentType', 'body'].includes(field) && a.status === 404 && b.status === 404 && mediaType(a.contentType) !== 'text/html' && mediaType(b.contentType) === 'text/html',
+  },
+  {
     id: 'icon-type',
     reason: 'favicon.ico is image/x-icon from `next start` and image/vnd.microsoft.icon, its registered name, from Cloudflare and from Vercel today.',
     matches: (field, a, b) => field === 'contentType' && mediaType(a.contentType) === 'image/x-icon' && mediaType(b.contentType) === 'image/vnd.microsoft.icon',

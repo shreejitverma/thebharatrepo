@@ -76,8 +76,11 @@ export interface Assets {
 /** The Worker's bindings and secrets (wrangler.jsonc, `wrangler secret put`), as endpoints read them. */
 export type WorkerEnv = Readonly<Record<string, unknown>>;
 
-/** A path the Worker answers in code, whatever the method (src/lib/mcp/worker.ts, src/lib/oauth/provider.ts). */
-export type Endpoint = (request: Request, assets: Assets, env: WorkerEnv) => Promise<Response>;
+/**
+ * A path the Worker answers in code, whatever the method (src/lib/mcp/worker.ts, src/lib/oauth/provider.ts). An
+ * endpoint that answers null declines the request, which is then routed like any other path (its file, or the 404 page).
+ */
+export type Endpoint = (request: Request, assets: Assets, env: WorkerEnv) => Promise<Response | null>;
 
 const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
 const PERMANENT_REDIRECT = 308;
@@ -132,7 +135,10 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     const site = siteHeaders(url);
 
     // The agent endpoints: APIs, not pages, so never indexed; their own CORS and caching headers stand beside the site's.
-    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) return withHeaders(await endpoints[pathname](request, assets, env), { ...site, 'X-Robots-Tag': 'noindex' });
+    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) {
+      const answer = await endpoints[pathname](request, assets, env);
+      if (answer) return withHeaders(answer, { ...site, 'X-Robots-Tag': 'noindex' });
+    }
 
     if (kaalchakra.has(pathname)) {
       const id = url.searchParams.get('id');
