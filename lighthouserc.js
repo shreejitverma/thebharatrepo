@@ -33,8 +33,11 @@
  * 0.9 s or 1.8 to 4.1 s at random. 13.7.0 treats timestamps within 10 us as one frame.
  *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
+ * The same budgets on the Cloudflare build (docs/deploy/cloudflare.md): after `npm run build:cloudflare`,
+ * `E2E_TARGET=cloudflare npm run test:lighthouse` serves it through the Worker in workerd instead of `next start`.
  */
 const PORT = Number(process.env.LHCI_PORT ?? 3118);
+const CLOUDFLARE = process.env.E2E_TARGET === 'cloudflare';
 const base = `http://localhost:${PORT}`;
 const KB = 1024;
 
@@ -75,8 +78,10 @@ module.exports = {
     collect: {
       url: Object.values(pages),
       numberOfRuns: 3,
-      startServerCommand: `npx next start -p ${PORT}`,
+      startServerCommand: CLOUDFLARE ? `npx tsx scripts/cloudflare-serve.ts --port ${PORT}` : `npx next start -p ${PORT}`,
+      // Both print a line with "Ready" once they answer. The Cloudflare server first reads the routing files of every asset.
       startServerReadyPattern: 'Ready',
+      startServerReadyTimeout: CLOUDFLARE ? 180000 : 10000,
       settings: {
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
         formFactor: 'mobile',

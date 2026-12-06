@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
+import { CLOUDFLARE, rscPayload } from './target';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -383,9 +384,12 @@ test.describe('Kaalchakra server placeholder', () => {
     // A soft navigation to /kaalchakra downloads this payload before the router commits the URL. It holds the
     // placeholder (about 37 KB), which does not grow with the archive; when the placeholder drew every mark it was
     // 944 KB. The items load on the client from KC_ITEMS_URL.
-    const res = await request.get('/kaalchakra', { headers: { RSC: '1' } });
-    expect(res.headers()['content-type']).toContain('text/x-component');
+    const res = await rscPayload(request, '/kaalchakra');
+    expect(res.status()).toBe(200);
+    // A static export serves the payload as a plain text file; the router accepts either type.
+    expect(res.headers()['content-type']).toContain(CLOUDFLARE ? 'text/plain' : 'text/x-component');
     const body = await res.body();
+    expect(body.toString('utf8')).toContain('kc-skeleton');
     expect(body.toString('utf8')).not.toContain('kc-mark');
     expect(body.length).toBeLessThan(64 * 1024);
   });
