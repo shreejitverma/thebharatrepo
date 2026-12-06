@@ -9,6 +9,8 @@ export interface ToolbarHandlers {
   lens: (l: Lens) => void;
   cal: (c: CalendarSystem) => void;
   q: (q: string) => void;
+  /** The text filter took focus: its search text is about to be needed. */
+  focusFilter: () => void;
   toggleFilters: () => void;
   kind: (k: Kind) => void;
 }
@@ -87,7 +89,7 @@ export default function Toolbar({ view, lens, cal, q, kinds, filtersOpen, active
             className="input"
             type="search"
             placeholder="Filter, e.g. Ashoka"
-            {...(on ? { value: q, onChange: (e: React.ChangeEvent<HTMLInputElement>) => on.q(e.target.value) } : { defaultValue: q, readOnly: true })}
+            {...(on ? { value: q, onChange: (e: React.ChangeEvent<HTMLInputElement>) => on.q(e.target.value), onFocus: on.focusFilter } : { defaultValue: q, readOnly: true })}
           />
         </div>
       </div>

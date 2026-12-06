@@ -19,7 +19,7 @@
  */
 
 import { KINDS, type Kind } from '@/lib/content/labels';
-import type { KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import { LENSES, type Lens } from '@/lib/content/lens';
 import { yearToUnit } from '@/lib/time/scale';
 import type { CalendarSystem } from '@/lib/time';
@@ -77,7 +77,7 @@ function prefersReducedMotion(): boolean {
 }
 
 /** What parseState reads of an item: its place frames a deep-linked selection, its anchors resolve a `t=` link. */
-export type StateItem = Pick<KcItem, 'place'> & Partial<Pick<KcItem, 'anchor'>>;
+export type StateItem = Pick<KcCoreItem, 'place'> & Partial<Pick<KcCoreItem, 'anchor'>>;
 
 /** Entry nearest a year (astronomical numbering) in a lens, for a `t=` link that names a moment rather than an entry. */
 function nearestTo(items: ReadonlyMap<string, StateItem>, year: number, lens: Lens): string | null {

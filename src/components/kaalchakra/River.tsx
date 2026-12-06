@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { KIND_LABELS, type Kind } from '@/lib/content/labels';
-import type { KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import { panWindow, zoomWindow, type UnitWindow } from '@/lib/time/scale';
 import { BOUNDARY_LABELS, SEGMENTS, SHORT_SEGMENT_LABELS, kindColor, visibleDatings, yearToUnit } from './shared';
@@ -24,7 +24,7 @@ const BLEED = 10;
 const DRAG_PX = 4;
 
 export interface RiverProps {
-  items: KcItem[];
+  items: KcCoreItem[];
   kinds: readonly Kind[];
   lens: Lens;
   selectedId: string | null;
@@ -84,7 +84,7 @@ export default function River({ items, kinds, lens, selectedId, win, onWindow, o
 
   const lanes = useMemo(() => {
     const px = (u: number) => ((u - win.start) / (win.end - win.start)) * width;
-    const byKind = new Map<Kind, { item: KcItem; key: string; x0: number; x1: number; trad: boolean }[]>();
+    const byKind = new Map<Kind, { item: KcCoreItem; key: string; x0: number; x1: number; trad: boolean }[]>();
     for (const item of items) {
       visibleDatings(item, lens).forEach((d, k) => {
         const x0 = px(yearToUnit(d.earliest));

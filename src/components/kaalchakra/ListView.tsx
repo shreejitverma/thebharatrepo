@@ -2,7 +2,7 @@
 
 import { memo, startTransition, useEffect, useState } from 'react';
 import { KIND_LABELS } from '@/lib/content/labels';
-import type { KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import type { CalendarSystem } from '@/lib/time';
 import { segmentOf } from '@/lib/time/scale';
@@ -31,7 +31,7 @@ export default function ListView({
   selectedId,
   onSelect,
 }: {
-  items: KcItem[];
+  items: KcCoreItem[];
   lens: Lens;
   cal: CalendarSystem;
   selectedId: string | null;
@@ -52,7 +52,7 @@ export default function ListView({
   }, [complete, limit]);
 
   if (items.length === 0) return <p className="empty">0 entries match these filters.</p>;
-  const groups: { label: string; items: KcItem[] }[] = [];
+  const groups: { label: string; items: KcCoreItem[] }[] = [];
   for (const it of items) {
     const seg = segmentOf(primaryAnchor(it, lens)!);
     const last = groups[groups.length - 1];
@@ -84,7 +84,7 @@ export default function ListView({
 }
 
 /** Memoised, so adding rows or changing the selection re-renders only the rows that changed. */
-const Row = memo(function Row({ item, lens, cal, selected, onSelect }: { item: KcItem; lens: Lens; cal: CalendarSystem; selected: boolean; onSelect: (id: string) => void }) {
+const Row = memo(function Row({ item, lens, cal, selected, onSelect }: { item: KcCoreItem; lens: Lens; cal: CalendarSystem; selected: boolean; onSelect: (id: string) => void }) {
   const d = primaryDating(item, lens);
   return (
     <li>

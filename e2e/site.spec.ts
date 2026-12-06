@@ -276,7 +276,9 @@ test.describe('navigation', () => {
       ['Corrections log', '/corrections'],
     ] as const) {
       await footer.getByRole('link', { name }).click();
-      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      // Poll the URL: a failed toHaveURL retry snapshots the accessibility tree of the page being left, and the
+      // bibliography lists every source, so the snapshot blocks the navigation being waited for.
+      await expect.poll(() => page.url()).toMatch(new RegExp(`${path}$`));
       await expect(page.locator('h1')).toBeVisible();
     }
   });
@@ -659,12 +661,13 @@ test.describe('Kaalchakra', () => {
     test('Back and Forward restore earlier states', async ({ page }) => {
       await openKaalchakra(page, '?view=list&lens=tradition');
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
-      await expect(page).toHaveURL(/\/archive$/);
+      // Poll the URL, as when leaving the full List view for an entity page (see "a record in the Kaalchakra links to its entity page").
+      await expect.poll(() => page.url()).toMatch(/\/archive$/);
       await page.goBack();
       await expect(page.locator('.kc-list')).toBeVisible();
       await expect(lensButton(page, 'Tradition')).toHaveAttribute('aria-pressed', 'true');
       await page.goForward();
-      await expect(page).toHaveURL(/\/archive$/);
+      await expect.poll(() => page.url()).toMatch(/\/archive$/);
     });
 
     test('malformed parameters fall back to the defaults without errors', async ({ page }) => {
@@ -745,6 +748,57 @@ test.describe('Kaalchakra', () => {
         expect(new URL(page.url()).searchParams.get('view')).toBe('wheel');
       });
     });
+  });
+});
+
+test.describe('Kaalchakra data files', () => {
+  const ASHOKA = 'artifact.ashoka-major-rock-edict-xiii';
+
+  test('the first paint loads only the core; an entry and the filter load their text when used', async ({ page }) => {
+    const data: string[] = [];
+    page.on('request', (r) => {
+      const { pathname } = new URL(r.url());
+      if (pathname.startsWith('/data/')) data.push(pathname);
+    });
+    await openKaalchakra(page, '?view=list');
+    await listComplete(page);
+    // The preload hint and the fetch may each show as a request for the core.
+    expect([...new Set(data)]).toEqual(['/data/kaalchakra.json']);
+
+    await page.locator('.kc-list button').first().click();
+    await expect(page.locator('.kc-panel h2')).not.toHaveText('One wheel, two lenses');
+    await expect(page.locator('.kc-panel__summary')).not.toHaveText('Loading the summary.');
+    expect(data.some((p) => p.startsWith('/data/kaalchakra/'))).toBe(true);
+    expect(data).not.toContain('/data/kaalchakra-search.json');
+
+    await showFilters(page);
+    await page.getByLabel('Filter entries').focus();
+    await expect.poll(() => data.includes('/data/kaalchakra-search.json')).toBe(true);
+  });
+
+  test('a link to an entry paints its panel complete, with no loading state', async ({ page, request }) => {
+    const text = await (await request.get(`/data/kaalchakra/${ASHOKA}.json`)).json();
+    await openKaalchakra(page, `?view=list&id=${ASHOKA}`);
+    // Read at once, without waiting: the panel arrives in the same commit as the live toolbar.
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text.summary);
+    expect(await page.locator('.kc-panel .name-iast').evaluate((el) => el.textContent)).toBe(text.iast);
+  });
+
+  test('a filter link matches summaries, not only names, from its first paint', async ({ page, request }) => {
+    const core = await (await request.get('/data/kaalchakra.json')).json();
+    const search = await (await request.get('/data/kaalchakra-search.json')).json();
+    expect(search.version).toBe(core.version);
+    const items = core.items as { id: string; name: string; datings: unknown[] }[];
+    const hay = (i: { id: string; name: string }) => `${i.name} ${search.text[i.id]}`.toLowerCase();
+    // A word that appears in some summaries but in no entry's name, so only the search text can match it.
+    const names = items.map((i) => i.name.toLowerCase()).join(' ');
+    const counts = new Map<string, number>();
+    for (const i of items) for (const w of new Set(String(search.text[i.id]).toLowerCase().match(/[a-z]{8,}/g))) counts.set(w, (counts.get(w) ?? 0) + 1);
+    const word = [...counts].find(([w, n]) => n >= 3 && n <= 12 && !names.includes(w))![0];
+    const expected = items.filter((i) => i.datings.length > 0 && hay(i).includes(word)).length;
+
+    await openKaalchakra(page, `?view=list&q=${word}`);
+    expect(await listCount(page)).toBe(expected);
   });
 });
 
