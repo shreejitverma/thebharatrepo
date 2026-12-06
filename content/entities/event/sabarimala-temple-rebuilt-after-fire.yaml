@@ -8,6 +8,7 @@ summaries:
   kids: "A fire badly damaged the Ayyappa shrine. The shrine was rebuilt so worship could resume."
   teen: "Kerala Tourism records rebuilding after the 1950 fire and identifies the mid-twentieth century as a period of growth in the pilgrimage."
 region: "Sabarimala, Kerala"
+location: { name: "Sabarimala temple, Kerala", lat: 9.4375, lon: 77.0805 }
 datings:
   - method: documentary
     range: { earliest: "1950", latest: "1951", precision: year, circa: true }

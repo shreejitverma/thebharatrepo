@@ -8,6 +8,7 @@ summaries:
   kids: "A new book series began in Oxford with English translations of the Upanishads. It gave readers a way to study religious writings from Asia."
   teen: "Sacred Books of the East began with Müller's Upanishads. Later volumes in the same series included translations from other Asian religious traditions as well as Vedic ritual texts."
 region: "Oxford"
+location: { name: "Oxford (place of publication)", lat: 51.7519, lon: -1.2578 }
 datings:
   - method: documentary
     range: { earliest: "1879", latest: "1879", precision: year, circa: false }
