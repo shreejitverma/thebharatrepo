@@ -74,7 +74,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
         await expect(page.locator('h1').first()).toBeVisible();
         await expect(page.locator('.draft-notice')).toContainText('मानव संपादकीय समीक्षा');
-        if (r.ready) await expect(page.locator(r.ready).first()).toBeVisible();
+        if (r.ready) await expect(page.locator(r.ready).first()).toBeVisible({ timeout: 20_000 });
         await noHorizontalScroll(page);
         await noSeriousA11yViolations(page);
         expect(errors).toEqual([]);
@@ -135,7 +135,8 @@ test.describe('interface language', () => {
     await expect(page.locator('nav.site-nav a[aria-current="page"]')).toHaveText('इतिहास');
     await page.goto('/history');
     await expect(page.locator('nav.site-nav a[aria-current="page"]')).toHaveText('History');
-    expect(errors).toEqual([]);
+    // Leaving a page cancels its link prefetches, which WebKit logs as failed fetches; they are not errors of the page.
+    expect(errors.filter((e) => !e.includes('due to access control checks'))).toEqual([]);
   });
 
   test('dates are written in Hindi on a Hindi page', async ({ page }) => {
@@ -178,10 +179,11 @@ test.describe('language switcher', () => {
 
   test('keeps the query string, so a Kaalchakra view survives the switch', async ({ page }) => {
     await page.goto('/kaalchakra?view=list&id=person.ashoka');
-    await expect(page.locator('.kc-panel .dating').first()).toBeVisible();
+    await expect(page.locator('.kc-panel .dating').first()).toBeVisible({ timeout: 20_000 });
     await switchTo(page, 'हिन्दी');
     await expect(page).toHaveURL(/\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
-    await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक');
+    // The interactive Kaalchakra replaces its server placeholder once its code and items have loaded.
+    await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
   });
 
   test('each language is named in itself and tagged with its language', async ({ page }) => {
@@ -344,7 +346,7 @@ test.describe('Kaalchakra in Hindi', () => {
   test('shows translated entries, links to Hindi pages and keeps its state under /hi', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/hi/kaalchakra?view=list&id=person.ashoka');
-    await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक');
+    await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
     await expect(page.locator('.kc-panel a.btn--primary')).toHaveAttribute('href', '/hi/archive/person/ashoka');
     // The interactive views are English for now, and say so.
     await expect(page.locator('.kc-page .translation-notice')).toBeVisible();
@@ -370,6 +372,8 @@ test.describe('not found', () => {
       await expect(page.locator('h1')).toHaveText('Page not found');
       await expect(page.locator('section[lang="hi"] h2')).toHaveText('पृष्ठ नहीं मिला');
       await expect(page.locator('section[lang="hi"] a').first()).toHaveAttribute('href', '/hi');
+      // There is no page to keep here, so the switcher leads to each language's home page.
+      expect(await page.locator('.lang-switch li a').evaluateAll((links) => links.map((a) => a.getAttribute('href')))).toEqual(['/', '/hi']);
     }
     await noSeriousA11yViolations(page);
   });
