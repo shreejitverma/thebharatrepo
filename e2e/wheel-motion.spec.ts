@@ -336,31 +336,37 @@ test.describe('wheel motion', () => {
     });
 
     test('the Kaalchakra link adds one history entry, so Back and Forward each take one press', async ({ page }) => {
+      const ashoka = new RegExp(`/kaalchakra\\?view=list&id=${ASHOKA.replace('.', '\\.')}$`);
       await page.goto(`/kaalchakra?view=list&id=${ASHOKA}`);
       await expect(page.locator('.kc-panel h2')).toHaveText('Ashoka');
       const entries = await page.evaluate(() => window.history.length);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Kaalchakra' }).click();
-      // The link opens /kaalchakra; its canonical form for this reader names the List view, in place. That form is
-      // written after the router's own entry, once the main thread is free. The RSC payload is small (about 37 KB) and
-      // arrives in milliseconds, but after React commits the List view of the whole corpus (some 15,000 nodes) Firefox
-      // stays busy for 1.3 to 1.8 s, and several times that on a loaded machine, so this wait allows for it.
-      await expect(page).toHaveURL(/\/kaalchakra\?view=list$/, { timeout: 15_000 });
+      // The link opens /kaalchakra; its canonical form for this reader names the List view, in place, written after
+      // the router's own entry. The URL is read with expect.poll rather than toHaveURL: on every failed check
+      // toHaveURL takes an accessibility snapshot of the whole page in the page's own thread, and with the whole
+      // corpus listed that held Firefox for about a second a time, delaying the very write it was waiting for.
+      await expectUrl(page, /\/kaalchakra\?view=list$/);
       await page.waitForTimeout(400);
       expect(await page.evaluate(() => window.history.length)).toBe(entries + 1);
 
       await page.goBack();
-      await expect(page).toHaveURL(new RegExp(`/kaalchakra\\?view=list&id=${ASHOKA.replace('.', '\\.')}$`));
+      await expectUrl(page, ashoka);
       await expect(page.locator('.kc-panel h2')).toHaveText('Ashoka');
       await page.waitForTimeout(400);
       await page.goForward();
-      await expect(page).toHaveURL(/\/kaalchakra\?view=list$/);
+      await expectUrl(page, /\/kaalchakra\?view=list$/);
       await page.waitForTimeout(400);
       expect(await page.evaluate(() => window.history.length)).toBe(entries + 1);
       await page.goBack();
-      await expect(page).toHaveURL(new RegExp(`id=${ASHOKA.replace('.', '\\.')}$`));
+      await expectUrl(page, ashoka);
     });
   });
 });
+
+/** Waits for the page's URL to match, without toHaveURL's whole-page accessibility snapshot on each miss. */
+async function expectUrl(page: Page, pattern: RegExp) {
+  await expect.poll(() => page.url()).toMatch(pattern);
+}
 
 /** Scrolls the wheel to the middle of the viewport, clear of the sticky header. */
 async function centreWheel(page: Page) {

@@ -117,6 +117,7 @@ Kaalchakra as measured on 2026-12-05 (`npm run build` at 1,688 entities, then `n
 | `/kaalchakra?view=map` | 206.0 KB of 250 | 950.2 KB of 1,200 | 0.79 s | 13 ms | 0 | 1.00 / 1.00 |
 
 The Map view adds one chunk, 37.6 KB compressed, holding the map code and its basemap.
+The List view renders its first 60 rows at once and the rest in tasks of 200, marked `aria-busy` until complete, so opening it no longer holds the main thread for the whole archive (in Chromium the longest task fell from about 105 ms to about 30 ms); every row then stays in the document for find in page, Tab order, screen readers and print.
 Most of the total transfer is the items file `public/data/kaalchakra.json`, 609.5 KB compressed, which grows with the archive; it is the first budget the next content wave will press on.
 Byte counts are deterministic for a given build; the timings vary with the machine, so CI's runs are the reference.
 
