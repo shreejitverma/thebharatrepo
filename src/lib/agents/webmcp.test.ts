@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { entryPath, registerWebMcpTools, webMcpTools, type ModelContext, type PageEnv, type WebMcpTool } from './webmcp';
+
+const ORIGIN = 'https://www.thebharatrepo.com';
+
+function page(over: Partial<PageEnv> = {}): PageEnv & { assigned: string[] } {
+  const assigned: string[] = [];
+  return {
+    assigned,
+    location: { href: `${ORIGIN}/archive/person/ashoka`, origin: ORIGIN, assign: (url: string) => void assigned.push(url) },
+    lang: 'en',
+    title: 'Ashoka | The Bharat Repo',
+    link: (rel, type) => (rel === 'canonical' ? `${ORIGIN}/archive/person/ashoka` : rel === 'alternate' && type === 'text/markdown' ? '/archive/person/ashoka.md' : null),
+    search: async (query, limit) => Array.from({ length: limit }, (_, i) => ({ title: `${query} ${i}`, url: `${ORIGIN}/x/${i}`, excerpt: '' })),
+    today: () => '2026-12-06',
+    ...over,
+  };
+}
+
+const run = (tools: WebMcpTool[], name: string, input: Record<string, unknown> = {}) => tools.find((t) => t.name === name)!.execute(input) as Promise<{ structuredContent?: Record<string, unknown>; isError?: boolean }>;
+
+describe('WebMCP tools', () => {
+  it('are three read-only tools with schemas', () => {
+    const tools = webMcpTools(page());
+    expect(tools.map((t) => t.name)).toEqual(['search_archive', 'open_entry', 'get_page_citation']);
+    for (const t of tools) {
+      expect(t.annotations.readOnlyHint).toBe(true);
+      expect(t.inputSchema.type).toBe('object');
+      expect(t.description.length).toBeGreaterThan(30);
+    }
+  });
+
+  it('maps ids and addresses on this site to page paths, and nothing else', () => {
+    expect(entryPath('person.ashoka', ORIGIN)).toBe('/archive/person/ashoka');
+    expect(entryPath('src.thapar-2002-early-india', ORIGIN)).toBe('/sources/thapar-2002-early-india');
+    expect(entryPath('learn.harappan-evidence-adult', ORIGIN)).toBe('/learn/harappan-evidence-adult');
+    expect(entryPath('debate.date-of-the-rigveda', ORIGIN)).toBe('/debates/date-of-the-rigveda');
+    expect(entryPath('history/maurya-empire', ORIGIN)).toBe('/history/maurya-empire');
+    expect(entryPath('https://thebharatrepo.com/archive/person/ashoka.md', ORIGIN)).toBe('/archive/person/ashoka');
+    expect(entryPath('/kaalchakra?id=person.ashoka', ORIGIN)).toBe('/kaalchakra?id=person.ashoka');
+    expect(entryPath('https://evil.example/archive/person/ashoka', ORIGIN)).toBeNull();
+    expect(entryPath('javascript:alert(1)', ORIGIN)).toBeNull();
+  });
+
+  it('searches, opens an entry in the page language, and cites the page', async () => {
+    const p = page();
+    const tools = webMcpTools(p);
+    const found = await run(tools, 'search_archive', { query: 'ashoka', limit: 2 });
+    expect((found.structuredContent!.results as unknown[]).length).toBe(2);
+    expect((await run(tools, 'search_archive', { query: ' ' })).isError).toBe(true);
+
+    expect((await run(tools, 'open_entry', { id: 'person.ashoka' })).structuredContent).toEqual({ url: `${ORIGIN}/archive/person/ashoka` });
+    const hi = page({ lang: 'hi' });
+    await run(webMcpTools(hi), 'open_entry', { id: 'person.ashoka' });
+    expect(hi.assigned).toEqual([`${ORIGIN}/hi/archive/person/ashoka`]);
+    expect((await run(tools, 'open_entry', { id: 'https://evil.example/' })).isError).toBe(true);
+    expect(p.assigned).toEqual([`${ORIGIN}/archive/person/ashoka`]);
+
+    const cite = (await run(tools, 'get_page_citation')).structuredContent!;
+    expect(cite).toMatchObject({ title: 'Ashoka', url: `${ORIGIN}/archive/person/ashoka`, markdownUrl: `${ORIGIN}/archive/person/ashoka.md`, license: 'CC BY-SA 4.0' });
+    expect(cite.citation).toBe(`"Ashoka." The Bharat Repo. ${ORIGIN}/archive/person/ashoka. Licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Accessed 2026-12-06.`);
+  });
+
+  it('registers each tool with the abort signal, and goes on past a tool the browser refuses', async () => {
+    const registered: { name: string; signal?: AbortSignal }[] = [];
+    const context: ModelContext = {
+      async registerTool(tool, options) {
+        if (tool.name === 'open_entry') throw new DOMException('duplicate', 'InvalidStateError');
+        registered.push({ name: tool.name, signal: options?.signal });
+      },
+    };
+    const controller = new AbortController();
+    const names = await registerWebMcpTools(context, page(), controller.signal);
+    expect(names).toEqual(['search_archive', 'get_page_citation']);
+    expect(registered.every((r) => r.signal === controller.signal)).toBe(true);
+  });
+});
