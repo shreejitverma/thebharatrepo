@@ -17,6 +17,7 @@ summaries:
     Alauddin Khalji strengthened the Delhi Sultanate through military campaigns and administrative
     measures. Mongol incursions were a recurring challenge during his reign.
 region: Delhi Sultanate
+location: { name: "Delhi (principal seat)", lat: 28.6667, lon: 77.2167 }
 datings:
   - method: documentary
     range: { earliest: "1296 CE", latest: "1316 CE", precision: year, circa: false }
