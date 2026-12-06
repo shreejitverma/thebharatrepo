@@ -6,9 +6,37 @@
 
 import routes from '../build/cloudflare/routes.json';
 import { createHandler, type Assets, type WorkerRoutes } from '../src/lib/hosting/worker';
+import { AGENT_INDEX_PATH } from '../src/lib/agents/agent-search';
 
 // A cast, so that type checking does not depend on a generated file being present and current; the build writes it.
-const handle = createHandler(routes as unknown as WorkerRoutes);
+const workerRoutes = routes as unknown as WorkerRoutes;
+
+/**
+ * The MCP endpoint (src/lib/agents/mcp.ts), imported on the first request to /mcp so that its code, and the MCP SDK,
+ * are evaluated only in isolates that serve it. It reads the published files through the assets binding, which is
+ * the same object for the life of the isolate.
+ */
+let mcp: Promise<(request: Request) => Promise<Response>> | null = null;
+function mcpEndpoint(assets: Assets) {
+  mcp ??= import('../src/lib/agents/mcp').then(({ createMcpEndpoint }) => {
+    const get = (path: string) => assets.fetch(new Request(new URL(path, workerRoutes.siteUrl)));
+    return createMcpEndpoint({
+      site: workerRoutes.siteUrl,
+      async loadIndex() {
+        const response = await get(AGENT_INDEX_PATH);
+        if (!response.ok) throw new Error(`${AGENT_INDEX_PATH} answered ${response.status}`);
+        return response.json();
+      },
+      async readText(path) {
+        const response = await get(path);
+        return response.ok ? response.text() : null;
+      },
+    });
+  });
+  return mcp;
+}
+
+const handle = createHandler(workerRoutes, { mcp: async (request, assets) => (await mcpEndpoint(assets))(request) });
 
 const worker = {
   async fetch(request: Request, env: { ASSETS: Assets }): Promise<Response> {

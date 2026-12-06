@@ -142,6 +142,12 @@ describe('_headers', () => {
         '  Vary: Accept',
         '/auth.md',
         '  Content-Type: text/markdown; charset=utf-8',
+        '/.well-known/mcp/server-card.json',
+        '  Content-Type: application/mcp-server-card+json; charset=utf-8',
+        '/.well-known/agent-skills/index.json',
+        '  Content-Type: application/json; charset=utf-8',
+        '/.well-known/agent-skills/research-the-bharat-repo/SKILL.md',
+        '  Content-Type: text/markdown; charset=utf-8',
         '/.well-known/api-catalog',
         '  Content-Type: application/linkset+json; charset=utf-8',
         '',
@@ -200,7 +206,7 @@ describe('agent discovery (src/lib/agents/discovery.ts)', () => {
     }
     expect(covered).toBe(rules.length);
     expect(Object.keys(negotiated)).toEqual(['/']);
-    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/api-catalog']);
+    expect(files.map(([path]) => path)).toEqual(['/index.md', '/auth.md', '/.well-known/mcp/server-card.json', '/.well-known/agent-skills/index.json', '/.well-known/agent-skills/research-the-bharat-repo/SKILL.md', '/.well-known/api-catalog']);
     // The home page's HTML names all four discovery files in one Link header.
     const link = routes.negotiated['/'].pageHeaders.Link;
     for (const target of ['</index.md>; rel="alternate"; type="text/markdown"', '</.well-known/api-catalog>; rel="api-catalog"', '</llms.txt>; rel="describedby"; type="text/markdown"', '</auth.md>; rel="help"; type="text/markdown"']) {

@@ -89,6 +89,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '- Requesting a page URL with an `Accept: text/markdown` header returns the same Markdown.',
     '- Each page names its Markdown version in `<link rel="alternate" type="text/markdown">` and in a `Link` response header.',
     `- A Markdown page lists its datings and claims with grades, numbered citations, relations as links, and the cited works with their verified identifiers, then the review status, licence and how to cite. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
+    `- An MCP server (Model Context Protocol, streamable HTTP, no authentication) is at ${site}/mcp: \`search_archive\` finds pages, \`read_page\` returns one as Markdown, \`browse_archive\` lists every page of a type. Server card: ${site}/.well-known/mcp/server-card.json. A skill describing how to research and cite the archive: ${site}/.well-known/agent-skills/research-the-bharat-repo/SKILL.md.`,
     `- There is no llms-full.txt: the Markdown of every page together is ${mb(markdownBytes)}, too large to read in one request. For the whole archive use archive.json (${size(dataSizes['archive.json'])}) under Open data below; for one record, its Markdown page.`,
     '',
     ...(languages.length

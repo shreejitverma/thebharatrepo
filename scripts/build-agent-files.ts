@@ -6,6 +6,9 @@
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
  *   public/index.md, public/auth.md and public/.well-known/api-catalog
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
+ *   public/.well-known/mcp/server-card.json, public/.well-known/agent-skills/
+ *                                     the MCP server card and the Agent Skills index with its skill (src/lib/agents/discovery.ts)
+ *   public/agents/index.json          the search index of the MCP server (src/lib/agents/agent-index.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
  *
@@ -25,7 +28,8 @@ import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
-import { apiCatalog, authMd, homeMarkdown } from '../src/lib/agents/discovery';
+import { AGENT_SKILLS_INDEX_PATH, MCP_SERVER_CARD_PATH, RESEARCH_SKILL_PATH, agentSkillsIndex, apiCatalog, authMd, homeMarkdown, mcpServerCard, researchSkill } from '../src/lib/agents/discovery';
+import { AGENT_INDEX_PATH, buildAgentIndex } from '../src/lib/agents/agent-index';
 import { contentFileDates } from './content-commit-date';
 
 async function main() {
@@ -55,12 +59,20 @@ async function main() {
   const markdownBytes = [...markdown.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
+  const agentIndex = buildAgentIndex(g);
+  const indexed = new Set(agentIndex.records.map((r) => markdownPath(r.path)));
+  const unindexed = expected.filter((p) => !indexed.has(p));
+  if (unindexed.length) throw new Error(`the MCP search index misses ${unindexed.length} Markdown page(s), such as ${unindexed[0]}`);
   const files = new Map<string, string>([
     ['robots.txt', robotsTxt()],
     ['llms.txt', llms],
     ['index.md', homeMarkdown(llms)],
     ['auth.md', authMd()],
     ['.well-known/api-catalog', `${JSON.stringify(apiCatalog(), null, 2)}\n`],
+    [MCP_SERVER_CARD_PATH.slice(1), `${JSON.stringify(mcpServerCard(), null, 2)}\n`],
+    [AGENT_SKILLS_INDEX_PATH.slice(1), `${JSON.stringify(agentSkillsIndex(), null, 2)}\n`],
+    [RESEARCH_SKILL_PATH.slice(1), researchSkill()],
+    [AGENT_INDEX_PATH.slice(1), JSON.stringify(agentIndex)],
     ...Object.entries(sitemaps),
     ...[...markdown].map(([url, text]) => [url.slice(1), text] as [string, string]),
   ]);
@@ -86,7 +98,7 @@ async function main() {
   const dated = pages.filter((p) => pageLastModified(p, dates, archiveDate)).length;
   console.log(
     `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date), ` +
-      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB) in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), MCP index of ${agentIndex.records.length} pages, in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   if (note) console.log(`warning: ${note} Pages whose files did not change within that history have no last-modified date in the sitemap.`);
 }
