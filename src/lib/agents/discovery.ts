@@ -7,8 +7,8 @@
  *   public/.well-known/api-catalog    an RFC 9727 API catalog (application/linkset+json) naming the site's machine
  *                                     interfaces: the open data export, the Markdown renditions, the MCP server and
  *                                     Search for Agents
- *   public/auth.md                    how agents authenticate (https://workos.com/auth-md): they do not need to; every
- *                                     interface is public and read-only
+ *   public/auth.md                    how agents register and authenticate (https://github.com/workos/auth.md): they
+ *                                     need not; registration is optional and only raises the rate limit
  *   public/mcp/server-card and public/.well-known/mcp/server-card.json
  *                                     the MCP Server Card (SEP-2127), one document at both addresses
  *   public/.well-known/ai-catalog.json and public/.well-known/ard.json
@@ -28,8 +28,10 @@ import YAML from 'yaml';
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import {
-  AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_TITLE, MCP_SERVER_VERSION, RESEARCH_SKILL, SEARCH_PATH,
-  SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath, catalogId,
+  AGENT_CLAIM_PATH, AGENT_IDENTITY_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, JWKS_PATH, MCP_PATH, MCP_PROTECTED_RESOURCE_PATH,
+  MCP_SERVER_NAME, MCP_SERVER_TITLE, MCP_SERVER_VERSION, OAUTH_AUTHORIZE_PATH, OAUTH_METADATA_PATH, OAUTH_REGISTER_PATH, OAUTH_TOKEN_PATH,
+  PROTECTED_RESOURCE_PATH, READ_SCOPE, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath,
+  catalogId,
 } from './endpoints';
 import { contentSignalValue } from './robots';
 
@@ -280,16 +282,61 @@ For a specific claim, also cite the works the record cites for it, and give its 
 
 ## Etiquette
 
-- No authentication, API key or registration is needed. Send a User-Agent that names your agent.
+- No authentication, API key or registration is needed (registering only raises the rate limit: ${site}/auth.md). Send a User-Agent that names your agent.
 - Prefer the MCP server, the search endpoint or the open data to fetching many HTML pages.
 - Report errors at ${REPO_URL}/issues.
 `;
 }
 
+/**
+ * auth.md (https://github.com/workos/auth.md): how an agent registers and authenticates. Self-contained, as the
+ * format asks when a reader may not fetch the OAuth metadata: who it is for, the registration endpoint, the one
+ * method (anonymous), and what the credential is for. The endpoints are the Worker's (src/lib/oauth/provider.ts).
+ */
 export function authMd(site = SITE_URL): string {
   return `# ${SITE_NAME} auth.md
 
-No authentication is needed. ${SITE_NAME} has no accounts, API keys, OAuth flows or paid tiers, and nothing on the site is behind a login.
+For AI agents and other automated clients. **No authentication is needed**: every interface of ${SITE_NAME} answers anonymous requests, and nothing is behind a login. There are no user accounts, API keys or paid tiers.
+
+Registering is optional. A registered agent gets an access token that identifies it, which raises its rate limit (120 to 1,200 requests a minute on the MCP server and the search endpoint) and lets its requests be attributed. A token unlocks no content and no action: the only scope is \`${READ_SCOPE}\`, and anonymous callers have the same access.
+
+## Discovery
+
+- OAuth Protected Resource Metadata (RFC 9728): ${site}${PROTECTED_RESOURCE_PATH} (the site) and ${site}${MCP_PROTECTED_RESOURCE_PATH} (the MCP server).
+- OAuth Authorization Server Metadata (RFC 8414): ${site}${OAUTH_METADATA_PATH}. Its \`agent_auth\` block names this file, the registration endpoint and the supported method.
+- Public signing keys: ${site}${JWKS_PATH}
+
+## Register
+
+One method is supported: **anonymous**. There is no user identity to assert and nothing for a person to approve.
+
+\`\`\`http
+POST ${site}${AGENT_IDENTITY_PATH}
+Content-Type: application/json
+
+{ "type": "anonymous" }
+\`\`\`
+
+The response holds \`registration_id\`, an \`identity_assertion\` (a JWT signed by this site, valid 30 days), \`assertion_expires\`, and \`pre_claim_scopes\` and \`post_claim_scopes\`, both \`["${READ_SCOPE}"]\`. \`service_auth\` and \`identity_assertion\` registrations are refused (\`service_auth_not_enabled\`, \`issuer_not_enabled\`). There is no claim ceremony: with no accounts there is nothing to claim into, and ${site}${AGENT_CLAIM_PATH} says so.
+
+## Get an access token
+
+Exchange the identity assertion with the JWT-bearer grant (RFC 7523):
+
+\`\`\`http
+POST ${site}${OAUTH_TOKEN_PATH}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion=<identity_assertion>&resource=${site}${MCP_PATH}
+\`\`\`
+
+The access token lasts one hour; exchange the same assertion again for a new one until the assertion expires, then register again.
+
+MCP clients can instead use the standard OAuth 2.1 flow the MCP authorization specification describes: dynamic client registration at ${site}${OAUTH_REGISTER_PATH} (RFC 7591, public clients, \`token_endpoint_auth_method: none\`), then the authorization code grant with PKCE (S256) at ${site}${OAUTH_AUTHORIZE_PATH}, which approves at once, and ${site}${OAUTH_TOKEN_PATH}, which also takes \`refresh_token\`.
+
+## Use the token
+
+Send \`Authorization: Bearer <access_token>\` to the MCP server (${site}${MCP_PATH}). A missing token is fine; an invalid or expired one is refused with 401 and a \`WWW-Authenticate\` header naming the resource metadata, so fetch a new one, or drop the header.
 
 ## What is public
 
@@ -302,7 +349,7 @@ No authentication is needed. ${SITE_NAME} has no accounts, API keys, OAuth flows
 - The open data export (the whole archive as JSON and CSV): ${site}/data/manifest.json
 - The machine-readable lists of these interfaces: ${site}${API_CATALOG_PATH} (RFC 9727) and ${site}${AI_CATALOG_PATH} (AI Catalog)
 
-All of it is read-only. The MCP server and the search endpoint are answered by the site's Cloudflare Worker; where they answer 404, the Markdown pages and the open data hold the same records.
+The MCP server, the search endpoint and the OAuth endpoints are answered by the site's Cloudflare Worker; where they answer 404, the Markdown pages and the open data hold the same records.
 
 ## Permitted uses
 
@@ -313,6 +360,7 @@ Content Signals (https://contentsignals.org): \`${contentSignalValue()}\`. Searc
 - Prefer the MCP server, the Markdown renditions and the open data export to parsing the HTML pages: they hold the same text, with every citation.
 - For bulk use, download ${site}/data/archive.json once instead of crawling every page.
 - Send a User-Agent that names your agent and links to a page about it.
+- On 429, wait for the \`Retry-After\` seconds.
 
 ## Contact
 

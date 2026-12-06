@@ -1,15 +1,22 @@
 /**
- * The agent endpoints the Cloudflare Worker answers itself (src/lib/agents/endpoints.ts): the MCP server at /mcp
- * and Search for Agents at /.well-known/search. Both read the archive from the static assets: the open data export
- * (/data/archive.json) once per Worker isolate, and each page's Markdown rendition when a tool returns it.
+ * The agent endpoints the Cloudflare Worker answers itself (src/lib/agents/endpoints.ts): the MCP server at /mcp,
+ * Search for Agents at /.well-known/search, and the OAuth provider (src/lib/oauth/provider.ts). The MCP server and
+ * the search read the archive from the static assets: the open data export (/data/archive.json) once per Worker
+ * isolate, and each page's Markdown rendition when a tool returns it.
  *
- * Cost, measured (docs/deploy/cloudflare.md, "The MCP server"): the first request in an isolate reads and indexes
- * the 9 MB export; every later request is answered from memory.
+ * Every endpoint is rate limited (src/lib/agents/rate-limit.ts): by client address, or by registered agent for a
+ * request with a valid access token. A token that is present but invalid is refused with 401 on the MCP server, so
+ * a client knows to fetch a new one; an anonymous request is always served.
+ *
+ * Cost (docs/deploy/cloudflare.md, "The MCP server"): the first request in an isolate reads and indexes the 9 MB
+ * export; every later request is answered from memory.
  */
 
-import { MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
+import { AGENT_IDENTITY_PATH, MCP_PATH, OAUTH_REGISTER_PATH, SEARCH_PATH } from '../agents/endpoints';
+import { rateLimitKey, tooManyRequests, withinLimit } from '../agents/rate-limit';
 import { SITE_URL } from '../content/site-url';
-import type { Assets, Endpoint } from '../hosting/worker';
+import type { Assets, Endpoint, WorkerEnv } from '../hosting/worker';
+import { authenticate, createOAuthEndpoints } from '../oauth/provider';
 import { Archive, type ArchiveExport, type VerifiedIdentifiers } from './archive';
 import { searchResponse } from './search';
 import { createMcpServer } from './server';
@@ -22,49 +29,82 @@ export interface AgentData {
 
 export const ARCHIVE_PATH = '/data/archive.json';
 
+type OnError = (error: unknown, where: string) => void;
+
 function assetRequest(request: Request, path: string): Request {
   return new Request(new URL(path, request.url), { method: 'GET' });
 }
 
-export function createAgentEndpoints(data: AgentData, onError: (error: unknown, where: string) => void = () => {}): Record<string, Endpoint> {
-  let loading: Promise<Archive> | null = null;
+/**
+ * Wraps an endpoint in authentication and rate limiting. CORS preflights pass straight through. With `strict`, an
+ * invalid bearer token is refused (401); otherwise it is treated as anonymous.
+ */
+export function guarded(endpoint: Endpoint, onError: OnError, strict: boolean, resourcePath = MCP_PATH): Endpoint {
+  return async (request, assets, env) => {
+    if (request.method === 'OPTIONS') return endpoint(request, assets, env);
+    const caller = await authenticate(request, env, resourcePath);
+    if (caller.kind === 'invalid' && strict) return caller.response;
+    const key = rateLimitKey(request, caller.kind === 'agent' ? caller.id : null);
+    if (!(await withinLimit(env, key, (e) => onError(e, 'rate limit')))) return tooManyRequests(key, new URL(request.url).origin);
+    return endpoint(request, assets, env);
+  };
+}
 
-  /** The archive, read and indexed on first use in this isolate. A failed load is not cached, so the next request tries again. */
-  function archive(request: Request, assets: Assets): Promise<Archive> {
+export interface ArchiveLoader {
+  (request: Request, assets: Assets): Promise<Archive>;
+}
+
+/** The archive, read and indexed on first use in this isolate. A failed load is not kept, so the next request tries again. */
+export function archiveLoader(data: AgentData): ArchiveLoader {
+  let loading: Promise<Archive> | null = null;
+  return (request, assets) => {
     loading ??= (async () => {
       const response = await assets.fetch(assetRequest(request, ARCHIVE_PATH));
       if (response.status !== 200) throw new Error(`${ARCHIVE_PATH} answered ${response.status}`);
       return new Archive((await response.json()) as ArchiveExport, data.verifiedIdentifiers, SITE_URL);
     })();
-    loading.catch(() => {
-      loading = null;
+    const current = loading;
+    current.catch(() => {
+      if (loading === current) loading = null;
     });
-    return loading;
-  }
-
-  function context(request: Request, assets: Assets): () => Promise<ToolContext> {
-    return async () => ({
-      archive: await archive(request, assets),
-      async markdown(path: string) {
-        const response = await assets.fetch(assetRequest(request, path));
-        if (response.status === 404) return null;
-        if (response.status !== 200) throw new Error(`${path} answered ${response.status}`);
-        return response.text();
-      },
-      today: () => new Date().toISOString().slice(0, 10),
-    });
-  }
-
-  return {
-    [MCP_PATH]: (request, assets) => createMcpServer({ context: context(request, assets), onError: (error, method) => onError(error, `mcp ${method}`) })(request),
-    [SEARCH_PATH]: async (request, assets) => {
-      if (request.method !== 'GET' && request.method !== 'HEAD') return searchResponse.methodNotAllowed();
-      try {
-        return await searchResponse(new URL(request.url), await archive(request, assets), request.method === 'HEAD');
-      } catch (error) {
-        onError(error, 'search');
-        return searchResponse.unavailable();
-      }
-    },
+    return current;
   };
 }
+
+/** What the tools read: the archive, and the Markdown renditions from the assets. */
+export function toolContext(archive: ArchiveLoader, request: Request, assets: Assets): () => Promise<ToolContext> {
+  return async () => ({
+    archive: await archive(request, assets),
+    async markdown(path: string) {
+      const response = await assets.fetch(assetRequest(request, path));
+      if (response.status === 404) return null;
+      if (response.status !== 200) throw new Error(`${path} answered ${response.status}`);
+      return response.text();
+    },
+    today: () => new Date().toISOString().slice(0, 10),
+  });
+}
+
+export function createAgentEndpoints(data: AgentData, onError: OnError = () => {}, archive: ArchiveLoader = archiveLoader(data)): Record<string, Endpoint> {
+  const mcp: Endpoint = (request, assets) => createMcpServer({ context: toolContext(archive, request, assets), onError: (error, method) => onError(error, `mcp ${method}`) })(request);
+  const search: Endpoint = async (request, assets) => {
+    if (request.method !== 'GET' && request.method !== 'HEAD') return searchResponse.methodNotAllowed();
+    try {
+      return searchResponse(new URL(request.url), await archive(request, assets), request.method === 'HEAD');
+    } catch (error) {
+      onError(error, 'search');
+      return searchResponse.unavailable();
+    }
+  };
+  const oauth = createOAuthEndpoints(onError);
+  return {
+    ...oauth,
+    // Registration endpoints are rate limited by address, so a loop cannot mint identities without end.
+    [OAUTH_REGISTER_PATH]: guarded(oauth[OAUTH_REGISTER_PATH], onError, false),
+    [AGENT_IDENTITY_PATH]: guarded(oauth[AGENT_IDENTITY_PATH], onError, false),
+    [MCP_PATH]: guarded(mcp, onError, true),
+    [SEARCH_PATH]: guarded(search, onError, false),
+  };
+}
+
+export type { WorkerEnv };

@@ -17,12 +17,12 @@ function logError(error: unknown, where: string): void {
 const handle = createHandler(routes as unknown as WorkerRoutes, createAgentEndpoints(agentData as unknown as AgentData, logError));
 
 const worker = {
-  async fetch(request: Request, env: { ASSETS: Assets }): Promise<Response> {
+  async fetch(request: Request, env: { ASSETS: Assets } & Record<string, unknown>): Promise<Response> {
     // The original request is passed on untouched if the handler throws: a page without its extra headers is
     // better than an error page, and the log line makes the failure visible (observability in wrangler.jsonc).
     const untouched = request.clone();
     try {
-      return await handle(request, env.ASSETS);
+      return await handle(request, env.ASSETS, env);
     } catch (error) {
       logError(error, `${request.method} ${new URL(request.url).pathname}`);
       return env.ASSETS.fetch(untouched);

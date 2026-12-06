@@ -12,8 +12,10 @@
  *
  * Worker endpoints (answered only by the Cloudflare Worker; on Vercel they are 404 until the cutover in
  * docs/deploy/cloudflare.md):
- *   MCP_PATH      the remote MCP server (Streamable HTTP)
- *   SEARCH_PATH   Search for Agents: GET ?q= returns Markdown results
+ *   MCP_PATH          the remote MCP server (Streamable HTTP)
+ *   SEARCH_PATH       Search for Agents: GET ?q= returns Markdown results
+ *   A2A_PATH          the A2A agent (JSON-RPC)
+ *   OAUTH_ENDPOINTS   the OAuth provider and auth.md agent registration, with their metadata
  */
 
 export const MCP_PATH = '/mcp';
@@ -24,8 +26,41 @@ export const ARD_PATH = '/.well-known/ard.json';
 export const AGENT_SKILLS_INDEX_PATH = '/.well-known/agent-skills/index.json';
 export const SEARCH_PATH = '/.well-known/search';
 
+/**
+ * The OAuth 2.1 provider (src/lib/oauth/provider.ts): optional bearer tokens for the MCP server, which identify the
+ * calling agent for rate limits and attribution and unlock nothing; and auth.md's anonymous agent registration.
+ */
+export const OAUTH_METADATA_PATH = '/.well-known/oauth-authorization-server';
+export const PROTECTED_RESOURCE_PATH = '/.well-known/oauth-protected-resource';
+/** RFC 9728 metadata of the MCP endpoint itself: the well-known path plus the resource's path. */
+export const MCP_PROTECTED_RESOURCE_PATH = `${PROTECTED_RESOURCE_PATH}${MCP_PATH}`;
+export const JWKS_PATH = '/.well-known/jwks.json';
+export const OAUTH_AUTHORIZE_PATH = '/oauth/authorize';
+export const OAUTH_TOKEN_PATH = '/oauth/token';
+export const OAUTH_REGISTER_PATH = '/oauth/register';
+export const AGENT_IDENTITY_PATH = '/agent/identity';
+export const AGENT_CLAIM_PATH = '/agent/identity/claim';
+/** The one scope: read the archive. Every interface is readable without a token too. */
+export const READ_SCOPE = 'archive:read';
+
+/** The A2A agent (src/lib/a2a/): its card and JSON-RPC endpoint. */
+export const AGENT_CARD_PATH = '/.well-known/agent-card.json';
+export const A2A_PATH = '/a2a';
+
+export const OAUTH_ENDPOINTS: readonly string[] = [
+  OAUTH_METADATA_PATH,
+  PROTECTED_RESOURCE_PATH,
+  MCP_PROTECTED_RESOURCE_PATH,
+  JWKS_PATH,
+  OAUTH_AUTHORIZE_PATH,
+  OAUTH_TOKEN_PATH,
+  OAUTH_REGISTER_PATH,
+  AGENT_IDENTITY_PATH,
+  AGENT_CLAIM_PATH,
+];
+
 /** The Worker's own endpoints: requests to them run the Worker before the asset layer (run_worker_first). */
-export const WORKER_ENDPOINTS: readonly string[] = [MCP_PATH, SEARCH_PATH];
+export const WORKER_ENDPOINTS: readonly string[] = [MCP_PATH, SEARCH_PATH, A2A_PATH, ...OAUTH_ENDPOINTS];
 
 export function agentSkillPath(name: string): string {
   return `/.well-known/agent-skills/${name}/SKILL.md`;

@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { TOOL_NAMES } from '../mcp/tools';
-import { AGENT_SKILLS_SCHEMA, MCP_DESCRIPTION, RESEARCH_SKILL_DESCRIPTION, agentSkillsIndex, aiCatalog, apiCatalog, homeMarkdown, researchSkill, serverCard } from './discovery';
+import { AGENT_SKILLS_SCHEMA, MCP_DESCRIPTION, RESEARCH_SKILL_DESCRIPTION, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from './discovery';
 import { MCP_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath } from './endpoints';
 
 const SITE = 'https://www.thebharatrepo.com';
@@ -96,5 +96,23 @@ describe('API catalog and home Markdown', () => {
     const text = homeMarkdown('# x\n');
     const front = YAML.parse(/^---\n([\s\S]*?)\n---\n/.exec(text)![1]) as { agent: Record<string, string> };
     expect(front.agent).toMatchObject({ endpoint: `${SITE}/.well-known/search?q={query}`, method: 'GET' });
+  });
+});
+
+describe('auth.md', () => {
+  it('names the file in its heading and documents registration, the method and the credential', () => {
+    const text = authMd();
+    expect(text.split('\n')[0]).toMatch(/^# .*auth\.md$/);
+    for (const part of [
+      `POST ${SITE}/agent/identity`,
+      '{ "type": "anonymous" }',
+      'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      'Authorization: Bearer',
+      '/.well-known/oauth-authorization-server',
+      '/.well-known/oauth-protected-resource',
+    ]) {
+      expect(text, part).toContain(part);
+    }
+    expect(text).toContain('No authentication is needed');
   });
 });

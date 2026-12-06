@@ -71,8 +71,11 @@ export interface Assets {
   fetch(request: Request): Promise<Response>;
 }
 
-/** A path the Worker answers in code, whatever the method (src/lib/mcp/worker.ts). */
-export type Endpoint = (request: Request, assets: Assets) => Promise<Response>;
+/** The Worker's bindings and secrets (wrangler.jsonc, `wrangler secret put`), as endpoints read them. */
+export type WorkerEnv = Readonly<Record<string, unknown>>;
+
+/** A path the Worker answers in code, whatever the method (src/lib/mcp/worker.ts, src/lib/oauth/provider.ts). */
+export type Endpoint = (request: Request, assets: Assets, env: WorkerEnv) => Promise<Response>;
 
 const MARKDOWN_TYPE = 'text/markdown; charset=utf-8';
 const PERMANENT_REDIRECT = 308;
@@ -121,12 +124,12 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     });
   }
 
-  return async function handle(request: Request, assets: Assets): Promise<Response> {
+  return async function handle(request: Request, assets: Assets, env: WorkerEnv = {}): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
     const site = siteHeaders(url);
 
-    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) return withHeaders(await endpoints[pathname](request, assets), site);
+    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) return withHeaders(await endpoints[pathname](request, assets, env), site);
 
     if (kaalchakra.has(pathname)) {
       const id = url.searchParams.get('id');

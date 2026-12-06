@@ -426,13 +426,13 @@ describe('agent endpoints in the Worker', () => {
     const errors: string[] = [];
     const endpoints = createAgentEndpoints({ verifiedIdentifiers: {} }, (_e, where) => errors.push(where));
     const missing = fakeAssets({});
-    const res = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`), missing);
+    const res = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`), missing, {});
     expect(res.status).toBe(503);
     expect(res.headers.get('retry-after')).toBe('60');
     expect(errors).toEqual(['search']);
-    const ok = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets({ [ARCHIVE_PATH]: archiveText }));
+    const ok = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets({ [ARCHIVE_PATH]: archiveText }), {});
     expect(ok.status).toBe(200);
-    const post405 = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`, { method: 'POST' }), missing);
+    const post405 = await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`, { method: 'POST' }), missing, {});
     expect(post405.status).toBe(405);
   });
 });
