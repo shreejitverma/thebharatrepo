@@ -145,6 +145,8 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
   /** The marker, cluster or cluster-list entry that has focus, and the entries it stands for. */
   const lastFocus = useRef<{ el: Element; ids: readonly string[] } | null>(null);
   const openListRef = useRef<HTMLUListElement>(null);
+  /** The summary of the list below the map: where "skip the markers" sends focus. */
+  const listSummaryRef = useRef<HTMLElement>(null);
   /** The "use two fingers" hint, shown briefly when one finger drags across the map on a touch screen. */
   const [gestureHint, setGestureHint] = useState(false);
   /**
@@ -500,6 +502,7 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
   const regionValue: RegionId | 'custom' = isPreset(region) ? region.preset : 'custom';
   const openIds = open ? open.ids : null;
   const shownInView = items.length - layout.outside;
+  const tabStops = layout.nodes.length + extents.length;
 
   // When the focused marker, cluster or cluster-list entry unmounts (it joined or left a cluster, left the view, or
   // the list closed), focus moves to the node that now holds its entries, or to the map's keyboard owner.
@@ -536,7 +539,11 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         data-id={p.item.id}
         data-key={p.item.id}
         onClick={() => click(p.item.id)}
-        onKeyDown={(e) => activateKey(e, () => onSelect(p.item.id))}
+        onKeyDown={(e) => {
+          // Escape dismisses the focus tooltip without moving focus (WCAG 1.4.13), then clears the selection as usual.
+          if (e.key === 'Escape') onHover(null, 0, 0);
+          activateKey(e, () => onSelect(p.item.id));
+        }}
         onFocus={(e) => {
           noteFocus(e.currentTarget, [p.item.id]);
           focusTip(e, p.item.id);
@@ -655,6 +662,13 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         </span>
       </div>
       <div className="kc-map-frame">
+        {/* Every marker, cluster and extent is a tab stop, 40 to 60 of them at the full archive, so the first stop
+            offers a way past them to the list below, which holds the same entries. Hidden until it has focus. */}
+        {tabStops > 1 ? (
+          <button type="button" className="skip-link kc-map-skip" onClick={() => listSummaryRef.current?.focus()}>
+            Skip past the {tabStops} markers on the map
+          </button>
+        ) : null}
         <svg
           ref={svgRef}
           className="kc-map-svg"
@@ -789,7 +803,7 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         </div>
       ) : null}
       <details className="kc-map-list" onToggle={(e) => setListOpen(e.currentTarget.open)}>
-        <summary>
+        <summary ref={listSummaryRef}>
           List of the {items.length} {items.length === 1 ? 'entry' : 'entries'} on this map
         </summary>
         {!listOpen ? null : items.length === 0 ? (
