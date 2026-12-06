@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   formatInCalendar,
   formatRange,
@@ -12,6 +12,9 @@ import {
   YUGA_YEARS,
 } from './index';
 import { AXIS_END, AXIS_START, SEGMENTS, panWindow, segmentOf, unitToYear, yearToUnit, zoomWindow } from './scale';
+
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 describe('astronomical year numbering', () => {
   it('has no year zero in historical numbering', () => {
