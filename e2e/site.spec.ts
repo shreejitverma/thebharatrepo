@@ -276,7 +276,9 @@ test.describe('navigation', () => {
       ['Corrections log', '/corrections'],
     ] as const) {
       await footer.getByRole('link', { name }).click();
-      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      // Poll the URL: a failed toHaveURL retry snapshots the accessibility tree of the page being left, and the
+      // bibliography lists every source, so the snapshot blocks the navigation being waited for.
+      await expect.poll(() => page.url()).toMatch(new RegExp(`${path}$`));
       await expect(page.locator('h1')).toBeVisible();
     }
   });
@@ -659,12 +661,13 @@ test.describe('Kaalchakra', () => {
     test('Back and Forward restore earlier states', async ({ page }) => {
       await openKaalchakra(page, '?view=list&lens=tradition');
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
-      await expect(page).toHaveURL(/\/archive$/);
+      // Poll the URL, as when leaving the full List view for an entity page (see "a record in the Kaalchakra links to its entity page").
+      await expect.poll(() => page.url()).toMatch(/\/archive$/);
       await page.goBack();
       await expect(page.locator('.kc-list')).toBeVisible();
       await expect(lensButton(page, 'Tradition')).toHaveAttribute('aria-pressed', 'true');
       await page.goForward();
-      await expect(page).toHaveURL(/\/archive$/);
+      await expect.poll(() => page.url()).toMatch(/\/archive$/);
     });
 
     test('malformed parameters fall back to the defaults without errors', async ({ page }) => {
