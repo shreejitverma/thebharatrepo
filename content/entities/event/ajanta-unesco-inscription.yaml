@@ -8,6 +8,7 @@ summaries:
   kids: "The Ajanta Caves joined the World Heritage List in 1983. The caves hold old Buddhist paintings and sculptures."
   teen: "The 1983 inscription recognised the rock-cut Buddhist complex at Ajanta and the artistic importance of its murals and sculptures."
 region: "Ajanta, Maharashtra"
+location: { name: "Ajanta Caves (inscribed site)", lat: 20.5534, lon: 75.7005 }
 datings:
   - method: documentary
     range: { earliest: "1983", latest: "1983", precision: year, circa: false }

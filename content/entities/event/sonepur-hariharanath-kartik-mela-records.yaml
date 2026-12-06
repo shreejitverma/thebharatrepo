@@ -8,6 +8,7 @@ summaries:
   kids: "Sevak Ram painted boats, people and tents at a fair in Bihar. The writing on the back says people came to bathe where two rivers meet."
   teen: "A dated watercolour preserves a view of the Harihar Kshetra fair. Its inscription connects the crowds and river crossing with worship at the Gandak-Ganga confluence on the Kartik full moon."
 region: "Sonepur, Bihar"
+location: { name: "Sonpur, Bihar", lat: 25.7000, lon: 85.1800 }
 datings:
   - method: documentary
     range: { earliest: "1809", latest: "1809", precision: year, circa: false }

@@ -8,6 +8,7 @@ summaries:
   kids: "Odisha gave a centre for Odissi dance more control over its own work in 1986. Its team collected and recorded dances and music."
   teen: "The Odissi Research Centre began work in 1984 and became autonomous two years later. Dancer Kumkum Mohanty recalls working with teachers to document and classify elements of the repertoire."
 region: "Bhubaneswar, Odisha"
+location: { name: "Bhubaneswar, Odisha", lat: 20.2950, lon: 85.8250 }
 datings:
   - method: documentary
     range: { earliest: "1986", latest: "1986", precision: day, circa: false }

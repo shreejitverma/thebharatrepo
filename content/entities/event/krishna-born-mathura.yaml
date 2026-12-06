@@ -16,6 +16,7 @@ summaries:
     The Harivamsha gives an early extended version of the birth. The exchange of infants connects
     Krishna's birth in Mathura with his upbringing among the cowherds.
 region: "Mathura in epic geography"
+location: { name: "Mathura (traditional site)", lat: 27.4924, lon: 77.6737 }
 datings:
   - method: traditional-puranic
     range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }

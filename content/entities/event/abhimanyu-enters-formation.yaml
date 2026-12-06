@@ -17,6 +17,7 @@ summaries:
     The Drona Parvan places Abhimanyu's death after he enters a formation that his allies cannot
     follow him into. The episode raises questions about what fighters owe to an isolated opponent.
 region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
 datings:
   - method: traditional-puranic
     range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }

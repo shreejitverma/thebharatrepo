@@ -8,6 +8,7 @@ summaries:
   kids: "In 1989 Sanchi's Buddhist monuments joined the World Heritage List. The site includes stupas, temples and the remains of monasteries."
   teen: "Sanchi was inscribed in 1989 as a group of Buddhist monuments. The property includes the Great Stupa and other structures that document a long history of Buddhist religious architecture."
 region: "Sanchi, Madhya Pradesh"
+location: { name: "Sanchi (inscribed site)", lat: 23.4794, lon: 77.7397 }
 datings:
   - method: documentary
     range: { earliest: "1989", latest: "1989", precision: year, circa: false }

@@ -16,6 +16,7 @@ summaries:
     Aibak's independent rule after the death of Muhammad of Ghur and is conventionally used as its
     starting point.
 region: Delhi and northern India
+location: { name: "Delhi (seat of the sultanate)", lat: 28.6667, lon: 77.2167 }
 datings:
   - method: documentary
     range: { earliest: "1206 CE", latest: "1206 CE", precision: year, circa: false }

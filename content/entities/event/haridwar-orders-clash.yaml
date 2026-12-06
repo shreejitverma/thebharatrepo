@@ -8,6 +8,7 @@ summaries:
   kids: "Two groups of religious renouncers fought at Haridwar over who could bathe first. We have different accounts of how many people died."
   teen: "The clash shows how the order of bathing processions could matter to ascetic groups. Later reports disagree on its human toll."
 region: "Haridwar, Uttarakhand"
+location: { name: "Haridwar, Uttarakhand", lat: 29.9667, lon: 78.1667 }
 datings:
   - method: documentary
     range: { earliest: "1760", latest: "1760", precision: year, circa: false }

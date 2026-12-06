@@ -8,6 +8,7 @@ summaries:
   kids: "The Taj Mahal in Agra joined the World Heritage List in 1983. Its white marble tomb stands in a garden."
   teen: "The 1983 inscription recognises the Taj Mahal as a work of exceptional artistic merit. The property is a planned Mughal ensemble of a mausoleum, garden and associated buildings."
 region: "Agra, Uttar Pradesh"
+location: { name: "Taj Mahal, Agra (inscribed site)", lat: 27.1750, lon: 78.0419 }
 datings:
   - method: documentary
     range: { earliest: "1983", latest: "1983", precision: year, circa: false }

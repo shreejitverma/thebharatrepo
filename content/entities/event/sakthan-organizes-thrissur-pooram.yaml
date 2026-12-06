@@ -8,6 +8,7 @@ summaries:
   kids: "The ruler known as Sakthan Thampuran brought several temples together for a festival in Thrissur. Their processions meet near the Vadakkumnathan temple."
   teen: "Kerala’s district census history dates Sakthan Thampuran’s festival to the end of the eighteenth century. It assembled temple processions around a shared ceremonial centre in Thrissur."
 region: "Thrissur, Kerala"
+location: { name: "Vadakkunnathan temple, Thrissur", lat: 10.5245, lon: 76.2145 }
 datings:
   - method: documentary
     range: { earliest: "1790", latest: "1805", best: "1798", precision: decade, circa: true }

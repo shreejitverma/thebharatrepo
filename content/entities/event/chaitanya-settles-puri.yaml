@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Chaitanya's biographers distinguish his initial arrival at Puri from the extended residence that followed his travels. The stories of his Puri years connect Gaudiya devotion with Jagannath's festival calendar.
 region: "Puri, Odisha"
+location: { name: "Puri, Odisha", lat: 19.8000, lon: 85.8167 }
 datings:
   - method: textual-internal
     range: { earliest: "1515", latest: "1518", precision: year, circa: true }

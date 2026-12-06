@@ -8,6 +8,7 @@ summaries:
   kids: "On the day Bengal was divided, Rabindranath Tagore asked people to tie threads around one another’s wrists as a sign of unity."
   teen: "The 1905 anti-partition ceremony turned rakhi tying into a public symbol of solidarity. The Bengalee published appeals asking people to exchange rakhis regardless of class, caste or creed."
 region: "Calcutta, now Kolkata"
+location: { name: "Kolkata (Calcutta)", lat: 22.5675, lon: 88.3700 }
 datings:
   - method: documentary
     range: { earliest: "1905", latest: "1905", precision: day, circa: false }

@@ -8,6 +8,7 @@ summaries:
   kids: "The Elephanta Caves joined the World Heritage List in 1987. On the island near Mumbai, artists carved large images of Shiva into the rock."
   teen: "The World Heritage listing recognises the rock-cut complex at Elephanta and the high reliefs of its main cave, including its monumental representation of Shiva."
 region: "Elephanta Island, Maharashtra"
+location: { name: "Elephanta Caves (inscribed site)", lat: 18.9633, lon: 72.9314 }
 datings:
   - method: documentary
     range: { earliest: "1987", latest: "1987", precision: year, circa: false }

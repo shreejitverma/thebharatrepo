@@ -13,6 +13,7 @@ summaries:
   teen: Kallanai worked with two river branches to manage seasonal flows in the Kaveri delta.
     Historians debate whether accounts of an early Chola king raising the riverbanks also date the stone weir.
 region: Kaveri delta, Tamil Nadu
+location: { name: "Kallanai, Kaveri delta, Tamil Nadu", lat: 10.8310, lon: 78.8189 }
 datings:
   - method: textual-internal
     range: { earliest: "200 BCE", latest: "101 BCE", precision: century, circa: true }

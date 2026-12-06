@@ -8,6 +8,7 @@ summaries:
   kids: "Hampi joined the World Heritage List in 1986. Its ruins include temples and other buildings from the capital of Vijayanagara."
   teen: "The 1986 inscription covers a group of monuments associated with Vijayanagara's capital. UNESCO includes religious and royal buildings among the remains that document the former city."
 region: "Hampi, Karnataka"
+location: { name: "Hampi (inscribed site)", lat: 15.3345, lon: 76.4622 }
 datings:
   - method: documentary
     range: { earliest: "1986", latest: "1986", precision: year, circa: false }

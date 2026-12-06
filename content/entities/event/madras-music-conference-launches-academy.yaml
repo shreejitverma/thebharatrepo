@@ -8,6 +8,7 @@ summaries:
   kids: "Musicians and listeners met in Madras in 1927 and discussed starting a music academy. It opened the following year and helped build the city’s yearly music festival."
   teen: "The Academy grew out of a conference held alongside the 1927 Indian National Congress session. Its opening in 1928 created an institution for Carnatic music performance, teaching and debate."
 region: "Madras, now Chennai"
+location: { name: "Chennai (Madras)", lat: 13.0825, lon: 80.2750 }
 datings:
   - method: documentary
     range: { earliest: "1928", latest: "1928", precision: day, circa: false }

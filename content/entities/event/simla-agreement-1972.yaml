@@ -8,6 +8,7 @@ summaries:
   kids: "After the 1971 war, India and Pakistan signed an agreement in Shimla. They agreed to settle disagreements peacefully and to respect the Line of Control."
   teen: "Indira Gandhi and Zulfikar Ali Bhutto signed the agreement at Simla, now Shimla. The text allows bilateral negotiations or other mutually agreed peaceful means and commits both sides to respect the Line of Control while preserving their stated positions."
 region: "Shimla, Himachal Pradesh"
+location: { name: "Shimla, Himachal Pradesh", lat: 31.1033, lon: 77.1722 }
 datings:
   - method: documentary
     range: { earliest: "1972", latest: "1972", precision: day, circa: false }

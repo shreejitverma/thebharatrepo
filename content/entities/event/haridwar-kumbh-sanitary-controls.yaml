@@ -8,6 +8,7 @@ summaries:
   kids: "At a crowded fair in Haridwar, officials made rules about cleanliness and where visitors could gather."
   teen: "A contemporary medical editorial describes a programme of sanitary supervision at the 1891 Kumbh, including changes to the layout of parts of the fair."
 region: "Haridwar, Uttarakhand"
+location: { name: "Haridwar, Uttarakhand", lat: 29.9667, lon: 78.1667 }
 datings:
   - method: documentary
     range: { earliest: "1891", latest: "1891", precision: year, circa: false }

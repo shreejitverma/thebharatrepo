@@ -8,6 +8,7 @@ summaries:
   kids: "Kanak Rele started a college where students could study Indian dance. One of the forms taught there is Mohiniyattam from Kerala."
   teen: "Rele’s Nalanda college brought practical training and academic study into the same programme. Its affiliation with the University of Mumbai provided a formal qualification in classical dance."
 region: "Mumbai, Maharashtra"
+location: { name: "Mumbai", lat: 19.0758, lon: 72.8775 }
 datings:
   - method: documentary
     range: { earliest: "1973", latest: "1973", precision: year, circa: false }

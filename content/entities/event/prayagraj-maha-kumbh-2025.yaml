@@ -8,6 +8,7 @@ summaries:
   kids: "People came to Prayagraj to bathe at the meeting of the rivers. The fair had temporary facilities and a centre where visitors could explore sacred stories using digital displays."
   teen: "The 2025 Maha Kumbh paired temporary facilities for mass pilgrimage with digital services, including virtual exhibits about pilgrimage."
 region: "Prayagraj, Uttar Pradesh"
+location: { name: "Prayagraj (Sangam)", lat: 25.4500, lon: 81.8500 }
 datings:
   - method: documentary
     range: { earliest: "2025", latest: "2025", precision: year, circa: false }

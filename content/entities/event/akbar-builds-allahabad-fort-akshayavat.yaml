@@ -8,6 +8,7 @@ summaries:
   kids: "Akbar built a fort where two rivers meet. Inside its walls stood a banyan tree that pilgrims held sacred."
   teen: "Fortification put a sacred site inside a military precinct. Kama Maclean traces disputes over access to the Akshayavat shrine under later Company rule."
 region: "Allahabad (now Prayagraj), Uttar Pradesh"
+location: { name: "Allahabad Fort, Prayagraj", lat: 25.4300, lon: 81.8767 }
 datings:
   - method: documentary
     range: { earliest: "1583", latest: "1583", precision: year, circa: false }

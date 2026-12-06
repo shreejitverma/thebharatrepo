@@ -8,6 +8,7 @@ summaries:
   kids: "Water and debris rushed through Kedarnath and damaged much of the town. The stone shrine stayed standing, and later work included rebuilding nearby crossings."
   teen: "Researchers documented the June 2013 flood and debris flows at Kedarnath. Reconstruction included work on the riverbank and a protective wall near the shrine."
 region: "Kedarnath, Uttarakhand"
+location: { name: "Kedarnath temple, Uttarakhand", lat: 30.7333, lon: 79.0667 }
 datings:
   - method: documentary
     range: { earliest: "2013", latest: "2013", precision: year, circa: false }

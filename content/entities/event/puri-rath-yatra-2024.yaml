@@ -18,6 +18,7 @@ summaries:
     Akashvani reported that the chariots set out for the Gundicha temple on 7 July,
     with the journey scheduled to continue the following day.
 region: Puri, Odisha
+location: { name: "Puri, Odisha", lat: 19.8000, lon: 85.8167 }
 datings:
   - method: documentary
     range: { earliest: "2024", latest: "2024", precision: day, circa: false }

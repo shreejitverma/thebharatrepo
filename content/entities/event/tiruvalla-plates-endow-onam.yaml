@@ -8,6 +8,7 @@ summaries:
   kids: "Chennan Kesavan gave land to help pay for Onam at the Tiruvalla temple. The gift was recorded on a copper plate."
   teen: "A Tiruvalla copper plate links land revenue with the costs of Avani Onam. The Census monograph places the endowment in the third century of the Malayalam Era."
 region: "Tiruvalla, Kerala"
+location: { name: "Tiruvalla, Kerala", lat: 9.3850, lon: 76.5750 }
 datings:
   - method: epigraphic
     range: { earliest: "1025", latest: "1125", precision: century, circa: true }

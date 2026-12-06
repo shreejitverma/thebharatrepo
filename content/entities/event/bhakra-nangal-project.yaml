@@ -8,6 +8,7 @@ summaries:
   kids: "India built the Bhakra Dam and other works on the Satluj River to send water to farms and make electricity."
   teen: "Bhakra and Nangal formed parts of a multipurpose river project on the Satluj. Canal works supplied irrigation, while the project used river water to generate electricity. The Bhakra Dam feeds the downstream Nangal Dam and the Nangal Hydel Channel."
 region: "Satluj River, Himachal Pradesh and Punjab"
+location: { name: "Bhakra Dam, Himachal Pradesh", lat: 31.4108, lon: 76.4333 }
 datings:
   - method: documentary
     range: { earliest: "1962", latest: "1963", precision: year, circa: false }

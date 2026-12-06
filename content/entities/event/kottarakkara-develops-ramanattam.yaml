@@ -8,6 +8,7 @@ summaries:
   kids: "A Kerala theatre tradition tells of a ruler who turned Rama’s story into a series of plays. Those plays helped shape Kathakali."
   teen: "Performers attribute Ramanattam to a ruler at Kottarakkara. Its cycle of Rama plays is a source for the early Kathakali repertoire, whose development involved several courts."
 region: "Kottarakkara, Kerala"
+location: { name: "Kottarakkara, Kerala (traditional account)", lat: 8.9833, lon: 76.7667 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1601", latest: "1700", precision: century, circa: true }

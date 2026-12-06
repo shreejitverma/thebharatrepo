@@ -8,6 +8,7 @@ summaries:
   kids: "A stone pillar at Srisailam records gifts to both Shiva and the goddess Bhramaramba."
   teen: "The pillar inscription, issued during Achyuta's reign, documents patronage of both deities at Srisailam. It specifies different ritual gifts for each."
 region: "Srisailam, Andhra Pradesh"
+location: { name: "Srisailam, Andhra Pradesh", lat: 16.0740, lon: 78.8680 }
 datings:
   - method: epigraphic
     range: { earliest: "1531", latest: "1531", precision: day, circa: false }

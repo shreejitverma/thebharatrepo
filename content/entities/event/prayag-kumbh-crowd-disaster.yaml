@@ -8,6 +8,7 @@ summaries:
   kids: "During a busy bathing day at the Kumbh, many people died when crowds pressed together near the river. The state ordered an inquiry into what happened."
   teen: "A crush at the first Allahabad Kumbh after Indian independence prompted an official inquiry. Historian Kama Maclean documents disputes over its allocation of responsibility."
 region: "Allahabad (now Prayagraj), Uttar Pradesh"
+location: { name: "Prayagraj (Sangam)", lat: 25.4500, lon: 81.8500 }
 datings:
   - method: documentary
     range: { earliest: "1954", latest: "1954", precision: day, circa: false }

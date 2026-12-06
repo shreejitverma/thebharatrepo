@@ -8,6 +8,7 @@ summaries:
   kids: "Workers set up a city of tents and temporary bridges for pilgrims at Prayag. Researchers studied how the city worked and how it was taken down."
   teen: "The festival offered an example of temporary urban infrastructure. Researchers documented the arrangement of services during the fair and the recovery of materials afterward."
 region: "Allahabad (now Prayagraj), Uttar Pradesh"
+location: { name: "Prayagraj (Sangam)", lat: 25.4500, lon: 81.8500 }
 datings:
   - method: documentary
     range: { earliest: "2013", latest: "2013", precision: year, circa: false }
