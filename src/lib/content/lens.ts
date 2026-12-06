@@ -1,6 +1,6 @@
-import type { KcItem } from './kaalchakra';
+import type { KcCoreItem } from './kaalchakra';
 import { GRADES, isTraditional, type DatingMethod, type Grade } from './labels';
-import { formatRange, type YearRange } from '../time';
+import { formatRange, rangeAnchor, type YearRange } from '../time';
 
 export const LENSES = ['both', 'scholarship', 'tradition'] as const;
 export type Lens = (typeof LENSES)[number];
@@ -12,10 +12,24 @@ export const LENS_LABELS: Record<Lens, string> = {
 };
 
 /** Primary anchor in a lens: scholarship wins in "both" when it exists. Client-safe (no zod). */
-export function primaryAnchor(item: KcItem, lens: Lens): number | null {
+export function primaryAnchor(item: Pick<KcCoreItem, 'anchor'>, lens: Lens): number | null {
   if (lens === 'scholarship') return item.anchor.scholarship;
   if (lens === 'tradition') return item.anchor.tradition;
   return item.anchor.scholarship ?? item.anchor.tradition;
+}
+
+/** The dating that places an entry in one lens: the archive's rankDatings order (best grade first, ties in the author's order). */
+export function placingDating<D extends { grade: Grade; lens: Exclude<Lens, 'both'> }>(datings: readonly D[]): D | undefined {
+  return rankDatings(datings, (d) => d.lens === 'tradition')[0];
+}
+
+/** Placement anchor per lens (astronomical year), null where the entry has no dating in that lens. */
+export function lensAnchors(datings: readonly (YearRange & { grade: Grade; lens: Exclude<Lens, 'both'> })[]): KcCoreItem['anchor'] {
+  const anchorIn = (lens: Exclude<Lens, 'both'>) => {
+    const best = placingDating(datings.filter((d) => d.lens === lens));
+    return best ? rangeAnchor(best) : null;
+  };
+  return { scholarship: anchorIn('scholarship'), tradition: anchorIn('tradition') };
 }
 
 /**
