@@ -18,6 +18,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 
 - Next.js 16 App Router, React 19, static generation for every page.
 - Content as YAML and Markdown in git, validated by Zod schemas at build time.
+- English at the unprefixed URLs and Hindi under `/hi`, both fully static, from one route tree (`src/app/[lang]/`), a typed message catalogue (`src/i18n/messages/`) and per-record translation files (`content/i18n/`); the design, how to add a language and how to translate are in [`docs/i18n.md`](docs/i18n.md).
 - Kaalchakra views (Wheel, River, Map, List) are hand-written SVG with no charting or mapping dependency.
 - The Map view draws an offline basemap derived from public-domain Natural Earth data (`src/data/basemap/`): no tiles, no API keys, no third-party requests.
 - The wheel's motion is a hand-rolled `requestAnimationFrame` loop (`src/components/kaalchakra/spin.ts`) with no animation library: every selection spins to the fixed indicator at the top, the rotating layer is turned with a CSS transform so frames cost no repaint, and reduced motion jumps instead.
@@ -35,20 +36,23 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 | `content/debates/<slug>.yaml` | One debate page; id `debate.<slug>`; built only when `published: true` (owner approval required) |
 | `content/learning/<slug>.yaml` | One learning path with its quiz; id `learn.<slug>` |
 | `_content/<category>/<slug>.md` | Articles, with inline citations `[@src.id, locator]` |
+| `content/i18n/<locale>/...` | Translations, one file per record and language: text only, never facts (`docs/i18n.md`) |
 
 ## Commands
 
 ```sh
 npm ci
 npm run dev                     # local site at http://localhost:3000 (predev writes the open data and Kaalchakra data)
-npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, URL state, wheel motion, palette contrast)
+npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, URL state, wheel motion, palette contrast, message catalogue, translations)
 npm run typecheck
 npm run lint
 npm run content:new -- <type> <slug>
 npm run content:new-source -- <slug>
 npm run content:check -- <file...> [--write-cache]
-npm run content:review-queue    # draft entities, articles, debates and learning paths awaiting human review, and every unpublished debate
-npm run content:validate        # schemas and cross-references; exit 1 on any problem
+npm run content:review-queue    # draft entities, articles, debates, learning paths and translations awaiting human review, and every unpublished debate
+npm run content:validate        # schemas, cross-references and translations; exit 1 on any problem (a stale translation is a warning)
+npm run i18n:status             # translation coverage per language, stale translations, what awaits review
+npm run i18n:scaffold -- <locale> <id...>  # write translation files with the English text to replace and its digest
 npm run content:report          # coverage: entities, grades, kinds, sources
 npm run content:verify-sources  # resolve every DOI, ISBN, OCLC, QID and Commons file, and each URL that is a source's only identifier; exit 1 on any mismatch
 npm run data:export             # generate JSON, CSV, JSON Schema and manifest
@@ -65,6 +69,7 @@ npm run dev:debates-preview     # local preview that renders unpublished debate 
 The e2e suite expects `npm run build:e2e` first and fails at once against a build without the fixture draft; Lighthouse expects `npm run build`.
 Set `E2E_PORT` or `LHCI_PORT` to avoid a port another server holds.
 After editing content during `npm run dev`, run `npm run content:build` to refresh the open data and the Kaalchakra data in `public/data/`.
+The unit tests fail if any language lacks a message, uses another placeholder than English or leaves a sentence untranslated (`src/i18n/messages.test.ts`).
 The Map view has visual snapshots (`e2e/map-visual.spec.ts`) drawn from a fixed fixture (`e2e/fixtures/kaalchakra-map.json`), so they change only when rendering changes.
 They are refreshed together with the Wheel and River snapshots; see [Quality gates](#quality-gates).
 
@@ -89,7 +94,7 @@ The loader rejects raw negative years in datings; write BCE years as `"N BCE"` s
 | Job | What fails it |
 |---|---|
 | verify | ESLint, `tsc --noEmit`, Vitest, `content:validate`, the offline source verification gate |
-| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable) and visual snapshots of the Wheel and River (Chromium projects) |
+| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable), visual snapshots of the Wheel and River (Chromium projects), and the languages (`e2e/i18n.spec.ts`): every route type in Hindi with the same axe and overflow checks, unchanged English URLs, the language switcher, translated and fallback content with its `lang` tags, `hreflang` and canonical URLs, search in each language and the Kaalchakra under `/hi` |
 | lighthouse | The production build, then Lighthouse CI on a throttled mid-tier Android profile, with the budgets below as hard gates |
 
 Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class phone, simulated slow 4G, 4x CPU):
@@ -127,6 +132,7 @@ Tests that run axe match labelled landmarks by their attributes, not by a named 
 
 Search is [Pagefind](https://pagefind.app), built inside `npm run build` itself, after content validation, the offline verification gate, the open data export and its round trip, and `next build`; none of these is a lifecycle script, so a package manager that ignores lifecycle scripts cannot skip them.
 `scripts/build-search.ts` reads the prerendered HTML that `next build` writes, indexes every entity, article, source and learning path page, and every published debate, under its real route, and writes `public/pagefind/`.
+It does so once per language: Pagefind keeps one index per `<html lang>` and the browser loads only the index of the page it is on, so `/search` returns English pages and `/hi/search` returns `/hi/...` pages, including those still shown in the English fallback; the build fails unless each language's index holds every page.
 A plain build writes each page to `.next/server/app/<route>.html`; with a deployment adapter, as on Vercel (`NEXT_ADAPTER_PATH`), Next 16.4 writes it to `.next/server/route-cache/APP_PAGE/<hash>/$/<route>.html` instead, and the script reads both layouts.
 The build fails if any expected page is missing or unindexed.
 On Vercel this is served because the Next.js builder collects `public/` only after the build command exits, and `vercel.json` pins that build command to `npm run build` so a dashboard override cannot drop the index; `vercel build` locally puts all of `public/pagefind/` in `.vercel/output/static/pagefind/`.
@@ -163,6 +169,12 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
 - Native-script names carry `lang` tags derived from their script (`src/lib/content/script.ts`); `content:validate` prints a warning with the count of entities missing `names.iast` or `names.native`.
 
 The content formats are specified in `docs/editorial/STYLE.md`, sections 12 to 14.
+
+## Languages
+
+English is served at the unprefixed URLs and Hindi under `/hi`; both are prerendered from the same routes, and a further language is one entry in `src/i18n/locales.ts`, one directory of messages and one directory of translations.
+A page in Hindi whose content has no translation yet shows the English original, says so, tags it `lang="en"`, and points its canonical URL at the English page.
+[`docs/i18n.md`](docs/i18n.md) has the design and its trade-offs, the steps to add a language, and the translation file formats.
 
 ## Time model
 
@@ -207,11 +219,12 @@ Every entity page draws its relations as a tree, merging both declarations of on
 
 ## Open data
 
-`npm run data:export` writes the download bundle to `public/data/`, and the `/data` page (`src/app/data/page.tsx`) lists it with sizes and checksums.
+`npm run data:export` writes the download bundle to `public/data/`, and the `/data` page (`src/app/[lang]/data/page.tsx`) lists it with sizes and checksums.
 `npm run build` regenerates it and then runs `npm run data:verify-export`, so no build ships a bundle that fails the round trip.
 `npm run dev` regenerates it first as well.
 
-- `archive.json` includes schema version 1, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths and published debates.
+- `archive.json` includes schema version 2, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
+  Version 2 added `translations`; every field of version 1 is unchanged.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
@@ -229,6 +242,7 @@ When the checkout cannot answer, because it has no `.git` or is a shallow clone 
 The bundle is generated and gitignored, along with the rest of `public/data/`, and must be kept out of pull requests.
 Other build steps may write their own files there (for example `kaalchakra.json`); the export replaces only its own files and removes only the retired `index.html`.
 `public/data/kaalchakra.json` is the compact index the Kaalchakra fetches (written by `scripts/build-content.ts`); it is kept out of the page HTML so the page stays small as the archive grows.
+Each other language has its own file beside it (`kaalchakra.hi.json`), with translated names and summaries where they exist and links to that language's pages.
 
 ## Licence
 
