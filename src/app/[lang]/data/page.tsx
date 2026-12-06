@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, formatCount, readManifest, type DataFile } from '@/lib/content/open-data';
 import { REPO_URL } from '@/lib/content/site-url';
@@ -18,7 +20,13 @@ type Terms = Messages['pages']['data'];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.pages.data.title, description: t.pages.data.description, alternates: alternates(locale, '/data') };
+  const alt = alternates(locale, '/data');
+  return {
+    title: t.pages.data.title,
+    description: t.pages.data.description,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.pages.data.title, description: t.pages.data.description, image: sitePageOg(locale, 'data'), canonical: alt.canonical as string }),
+  };
 }
 
 /**

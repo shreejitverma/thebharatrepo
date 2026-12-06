@@ -79,5 +79,10 @@
     "dataset": "dataset",
     "government-record": "government record",
     "web": "web"
+  },
+  "og": {
+    "alt": "{label}: {title}. {site}",
+    "article": "Article, {category}",
+    "learning": "Learning path, {level}"
   }
 }

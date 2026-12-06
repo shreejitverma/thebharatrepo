@@ -36,6 +36,7 @@ import { SITE_NAME, SITE_URL } from '../content/site-url';
 import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from '../../i18n/locales';
 import { getMessages, timeFormat } from '../../i18n/messages';
 import { articleHref } from './pages';
+import { OG_HEIGHT, OG_WIDTH, type OgImage } from '../seo/og';
 
 export type JsonLd = { [key: string]: unknown };
 
@@ -312,7 +313,11 @@ export function entityJsonLd(g: Graph, e: Entity): JsonLd {
 
 /* ---------- Articles ---------- */
 
-export function articleJsonLd(g: Graph, a: Article): JsonLd {
+/**
+ * An article. `image` is its Open Graph image (src/lib/seo/og.ts), 1200 x 630: Google recommends an image for an
+ * Article, and the archive's articles have no picture of their own.
+ */
+export function articleJsonLd(g: Graph, a: Article, image?: OgImage): JsonLd {
   const page = pageUrl(g.locale, articleHref(a));
   const refs = buildReferences(a.inlineCitations, a.datings.flatMap((d) => d.sources.map(toCitationUse)));
   return compact({
@@ -321,6 +326,7 @@ export function articleJsonLd(g: Graph, a: Article): JsonLd {
     '@id': `${page}#article`,
     headline: a.title,
     description: a.summary,
+    image: image ? { '@type': 'ImageObject', url: `${SITE_URL}${image.path}`, width: OG_WIDTH, height: OG_HEIGHT, caption: image.alt } : undefined,
     url: page,
     mainEntityOfPage: { '@type': 'WebPage', '@id': page, isPartOf: { '@id': websiteId(g.locale) }, breadcrumb: { '@id': breadcrumbId(page) } },
     datePublished: a.date,

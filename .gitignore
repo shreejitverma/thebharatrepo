@@ -72,6 +72,9 @@ next-env.d.ts
 /public/music/
 /public/language/
 /public/.agent-files-*/
+# Open Graph images, written by scripts/build-og-images.ts, which owns public/og/ whole
+/public/og/
+/public/.og-*/
 # staging directories of content:check --write-cache, left behind only if it is killed
 /content/.verification-*/
 /test-results/

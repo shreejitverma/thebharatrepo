@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
 import { GRADES, DATING_METHODS, isTraditional } from '@/lib/content/labels';
@@ -13,7 +15,13 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.pages.methodology.title, description: t.pages.methodology.description, alternates: alternates(locale, '/methodology') };
+  const alt = alternates(locale, '/methodology');
+  return {
+    title: t.pages.methodology.title,
+    description: t.pages.methodology.description,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.pages.methodology.title, description: t.pages.methodology.description, image: sitePageOg(locale, 'methodology'), canonical: alt.canonical as string }),
+  };
 }
 
 /** An era's name in the page language; an era of the time scale without one fails the build. */

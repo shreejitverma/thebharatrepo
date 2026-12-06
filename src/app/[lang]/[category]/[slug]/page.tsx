@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { articleOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SocialShare from '@/components/SocialShare';
@@ -37,16 +39,24 @@ function find(locale: Locale, category: string, slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category, slug } = await params;
-  const { locale } = await metadataI18n(params);
+  const { locale, t } = await metadataI18n(params);
   const a = find(locale, category, slug);
   if (!a) return {};
   // An article shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(articleRef(a));
+  const alt = alternates(locale, articleHref(a), translated);
   return {
     title: a.title,
     description: a.summary,
-    openGraph: { title: a.title, description: a.summary, type: 'article' },
-    alternates: { ...alternates(locale, articleHref(a), translated), ...markdownAlternate(locale, articleHref(a)) },
+    alternates: { ...alt, ...markdownAlternate(locale, articleHref(a)) },
+    ...socialMetadata({
+      locale,
+      title: a.title,
+      description: a.summary,
+      image: articleOg(getGraph, locale, a),
+      canonical: alt.canonical as string,
+      article: { publishedTime: a.date, modifiedTime: a.updated ?? a.date, section: t.labels.category[a.category], tags: a.tags },
+    }),
   };
 }
 
@@ -79,7 +89,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
         <Link href={href(`/${a.category}`)}>{t.labels.category[a.category]}</Link>
       </nav>
       <TranslationNotice state={g.state(ref)} path={`/${a.category}/${a.slug}`} i18n={i18n} />
-      <JsonLd data={articleJsonLd(g, a)} />
+      <JsonLd data={articleJsonLd(g, a, articleOg(getGraph, locale, a))} />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.labels.category[a.category], path: `/${a.category}` }, { name: a.title, path: articleHref(a) }])} />
       <article className="article-layout" data-pagefind-body>
         <SearchIndexMeta

@@ -59,6 +59,7 @@ npm run content:verify-sources  # resolve every DOI, ISBN, OCLC, QID and Commons
 npm run data:export             # generate JSON, CSV, JSON Schema and manifest
 npm run data:verify-export      # check checksums, re-import through the validators, and compare byte for byte
 npm run agents:build            # robots.txt, sitemap.xml, llms.txt and the Markdown page renditions (needs data:export first)
+npm run og:build                # the Open Graph and Twitter card images in public/og/ (run by content:build)
 npm run build                   # validate, offline verification gate, open data export and its round trip, then next build and the Pagefind index
 npm run build:e2e               # the same build plus the e2e fixtures (e2e/fixtures/content): a debate draft the suite proves never reaches the site, and a never-translated entity
 npm run search:build            # rebuild only the Pagefind index from an existing .next build
@@ -362,6 +363,23 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
 Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 2.6 MB (114 KB gzipped) for 6,455 URLs, 4,337 English and 2,118 Hindi (633 KB for the 4,337 English URLs alone; each page in two languages carries three `xhtml:link` alternates per version), `llms.txt` 46 KB and `robots.txt` 1.5 KB, together 18.1 MB more in `public/`.
 The step itself took 6 to 22 s on a heavily loaded laptop.
 The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
+
+### Social cards
+
+Every page names a 1200 x 630 PNG in `og:image` and `twitter:image` with its alt text, `twitter:card` `summary_large_image`, and a full Open Graph block (`og:url`, `og:site_name`, `og:locale`, and for an article `og:type` article with its dates, section and tags) from `socialMetadata` in `src/lib/seo/metadata.ts`.
+A page that sets `openGraph` replaces the root layout's whole block, because Next.js merges metadata shallowly, so the helper writes every field.
+
+`scripts/build-og-images.ts` (`npm run og:build`, run by `content:build`) renders the images offline into `public/og/`, which it owns whole and which is gitignored; the plan is `ogImages` in `src/lib/seo/og.ts`, and each page names its image through the same builders, so a page cannot name an image the build does not render (`src/lib/seo/og.test.ts`).
+
+- Images of their own: the home page, every index page and article category, every article and learning path (and its translation into each language), and every published debate, at `/og/<language>/<page path>.png`.
+  Every entity of one kind shares one image per language (`/og/en/archive/person.png`), and every source the bibliography's: 2,116 entities would otherwise need 4,232 images at two languages, about 6% of Cloudflare's 100,000-file limit for a picture that would only repeat the page title.
+  A Hindi page shown in the English fallback names the English image.
+- Text is shaped with HarfBuzz (`harfbuzzjs`) in the site's own fonts (the WOFF2 subsets in `public/fonts/v1`, decoded with `wawoff2`) and drawn as outlines, then rasterised by `resvg`; resvg's own text layout and satori both draw Devanagari conjuncts and vowel signs wrongly, which is why neither lays out text here.
+- The PNGs are written with an 8-bit palette of the 256 most used colours (`src/lib/seo/png.ts`; every other colour moves at most 12 levels, else the image is written as lossless RGB), which cut the mean from 61 KB to 24 KB.
+  The build fails on an image over 80 KB.
+- Measured on 2026-12-06 at 2,116 entities: 241 images, 5.8 MB, mean 24.4 KB, largest 36.4 KB, in 16 s on a heavily loaded laptop.
+- Articles also name their image in their `Article` JSON-LD (`image`), which Google recommends.
+  The images are not loaded by any page, so they add only the meta tags to page weight.
 
 ## Deployment
 

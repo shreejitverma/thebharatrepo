@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { entityKindOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { preconnect } from 'react-dom';
@@ -55,11 +57,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!e) return {};
   // An entry shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(e.id);
+  const alt = alternates(locale, entityHref(e.id), translated);
   return {
     title: e.names.en,
     description: e.summary,
-    openGraph: { title: e.names.en, description: e.summary },
-    alternates: { ...alternates(locale, entityHref(e.id), translated), ...markdownAlternate(locale, entityHref(e.id)) },
+    alternates: { ...alt, ...markdownAlternate(locale, entityHref(e.id)) },
+    ...socialMetadata({ locale, title: e.names.en, description: e.summary, image: entityKindOg(locale, e.kind), canonical: alt.canonical as string }),
   };
 }
 

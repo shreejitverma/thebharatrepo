@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import { Suspense } from 'react';
 import { preload } from 'react-dom';
 import Kaalchakra from '@/components/kaalchakra/Kaalchakra';
@@ -13,7 +15,13 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.kaalchakra.metaTitle, description: t.kaalchakra.metaDescription, alternates: alternates(locale, '/kaalchakra') };
+  const alt = alternates(locale, '/kaalchakra');
+  return {
+    title: t.kaalchakra.metaTitle,
+    description: t.kaalchakra.metaDescription,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.kaalchakra.metaTitle, description: t.kaalchakra.metaDescription, image: sitePageOg(locale, 'kaalchakra'), canonical: alt.canonical as string }),
+  };
 }
 
 export default async function KaalchakraPage({ params }: { params: Params }) {

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { preloadModule } from 'react-dom';
@@ -16,7 +18,13 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.search.metaTitle, description: t.search.metaDescription, alternates: alternates(locale, '/search') };
+  const alt = alternates(locale, '/search');
+  return {
+    title: t.search.metaTitle,
+    description: t.search.metaDescription,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.search.metaTitle, description: t.search.metaDescription, image: sitePageOg(locale, 'search'), canonical: alt.canonical as string }),
+  };
 }
 
 /**

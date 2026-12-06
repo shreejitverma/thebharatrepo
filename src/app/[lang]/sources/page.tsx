@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import SourceCitation from '@/components/SourceCitation';
 import { sourceHref } from '@/lib/content/kaalchakra';
@@ -11,7 +13,13 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.sources.index.title, description: t.sources.index.description, alternates: alternates(locale, '/sources') };
+  const alt = alternates(locale, '/sources');
+  return {
+    title: t.sources.index.title,
+    description: t.sources.index.description,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.sources.index.title, description: t.sources.index.description, image: sitePageOg(locale, 'sources'), canonical: alt.canonical as string }),
+  };
 }
 
 export default async function SourcesPage({ params }: { params: Params }) {

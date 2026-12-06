@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { categoryOg } from '@/lib/seo/og';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
@@ -26,7 +28,11 @@ function isCategory(category: string): category is Cat {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category } = await params;
   const { locale, t } = await metadataI18n(params);
-  return isCategory(category) ? { title: t.labels.category[category], description: t.common.categoryDescription[category], alternates: alternates(locale, `/${category}`) } : {};
+  if (!isCategory(category)) return {};
+  const title = t.labels.category[category];
+  const description = t.common.categoryDescription[category];
+  const alt = alternates(locale, `/${category}`);
+  return { title, description, alternates: alt, ...socialMetadata({ locale, title, description, image: categoryOg(locale, category), canonical: alt.canonical as string }) };
 }
 
 export default async function CategoryPage({ params }: { params: Params }) {

@@ -245,6 +245,10 @@ describe('JSON-LD', () => {
       expect(data[role], role).toEqual({ '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'The Bharat Repo', url: `${SITE}/` });
     }
     expect(data.mainEntityOfPage).toMatchObject({ breadcrumb: { '@id': `${SITE}/history/fixture#breadcrumb` } });
+    // The image is the article's Open Graph image, as an absolute URL with its size.
+    expect(data.image).toBeUndefined();
+    const withImage = articleJsonLd(g, g.articles[0], { path: '/og/en/history/fixture.png', alt: 'Article, History: Fixture article. The Bharat Repo' });
+    expect(withImage.image).toEqual({ '@type': 'ImageObject', url: `${SITE}/og/en/history/fixture.png`, width: 1200, height: 630, caption: 'Article, History: Fixture article. The Bharat Repo' });
     // Entity pages carry the publisher by name too: the Organization node itself is only on the home page.
     expect(graphNode(entityJsonLd(g, g.entities.get('event.thing')!), 'WebPage')).toMatchObject({
       publisher: { name: 'The Bharat Repo', url: `${SITE}/` },

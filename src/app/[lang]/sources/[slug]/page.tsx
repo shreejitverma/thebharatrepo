@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import GradeBadge from '@/components/GradeBadge';
@@ -41,13 +43,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const { locale, t } = await metadataI18n(params);
   const s = find(locale, slug);
-  return s
-    ? {
-        title: s.title,
-        description: fmt(t.sources.record.description, { citation: formatSource(s) }),
-        alternates: { ...alternates(locale, sourceHref(s.id)), ...markdownAlternate(locale, sourceHref(s.id)) },
-      }
-    : {};
+  if (!s) return {};
+  const description = fmt(t.sources.record.description, { citation: formatSource(s) });
+  const alt = alternates(locale, sourceHref(s.id));
+  return {
+    title: s.title,
+    description,
+    alternates: { ...alt, ...markdownAlternate(locale, sourceHref(s.id)) },
+    ...socialMetadata({ locale, title: s.title, description, image: sitePageOg(locale, 'sources'), canonical: alt.canonical as string }),
+  };
 }
 
 function capitalize(text: string): string {
