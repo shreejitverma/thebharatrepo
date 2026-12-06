@@ -8,6 +8,7 @@ summaries:
   kids: "In 1956 India set up AIIMS in New Delhi to train people in medicine and improve the way doctors were taught."
   teen: "The 1956 Act established AIIMS as an institution of national importance. The institute was to develop teaching models for undergraduate and postgraduate medical education."
 region: "New Delhi, India"
+location: { name: "AIIMS, New Delhi", lat: 28.5650, lon: 77.2100 }
 datings:
   - method: documentary
     range: { earliest: "1956", latest: "1956", precision: year, circa: false }

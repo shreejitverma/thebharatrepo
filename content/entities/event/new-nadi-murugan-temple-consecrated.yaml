@@ -1,0 +1,28 @@
+id: event.new-nadi-murugan-temple-consecrated
+type: event
+kind: dharma
+names:
+  en: "Worshippers open the rebuilt Sri Siva Subramaniya Temple in Nadi"
+summary: "The new Sri Siva Subramaniya Swami Temple opened in Nadi in 1994. The complex renewed a centre of Murugan worship while retaining ritual links to its earlier site."
+summaries:
+  kids: "People in Nadi opened a new temple for Murugan. They brought a sacred image of Ganesha from the old temple site."
+  teen: "The 1994 opening gave the Nadi community a new temple complex at the southern edge of town. Moving an earlier Ganesha image to the complex helped maintain continuity with the original shrine."
+region: "Nadi, Fiji"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1994", latest: "1994", precision: year, circa: false }
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+    label: "Opening of the new temple complex"
+claims:
+  - text: "Paul Younger dates the new complex's opening to 1994 and draws on the ceremony's souvenir programme."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+  - text: "The image of Vinayakar, or Ganesha, was moved from the old site to the front of the new temple."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+relations:
+  - { kind: succeeded, target: event.nadi-subramaniya-shrine-established }
+  - { kind: related-to, target: event.fiji-south-indian-association-founded }
+tags: ["hindu diaspora","fiji","murugan","temple"]
+review: { status: draft, author: codex-gpt-6 }

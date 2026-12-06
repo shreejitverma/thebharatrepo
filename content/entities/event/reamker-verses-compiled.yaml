@@ -1,0 +1,55 @@
+id: event.reamker-verses-compiled
+type: event
+kind: art
+names:
+  en: Khmer poets compile the classical Reamker epic
+  iast: Rāmakerti
+summary: >-
+  Between the sixteenth and eighteenth centuries CE, Cambodian poets compiled the classical
+  Khmer verse epic Reamker (Ramakerti), reshaping the Ramayana narrative for Cambodian court
+  recitation and shadow and dance drama. Linguistic layers distinguish an earlier sixteenth- to
+  seventeenth-century core (Ramakerti I) from an eighteenth-century continuation (Ramakerti II).
+summaries:
+  kids: >-
+    Over several centuries in Cambodia, poets wrote the Reamker, a Khmer verse retelling of Rama's
+    story performed in royal dance and shadow-puppet theater.
+  teen: >-
+    Compiled in two main poetic layers between the sixteenth and eighteenth centuries CE, the
+    Reamker transformed Rama's epic within Theravada Cambodian ethics and classical performance.
+region: Cambodia (post-Angkor courts)
+location: { name: "Oudong / Lovek, Cambodia", lat: 11.82, lon: 104.74 }
+datings:
+  - method: linguistic
+    range: { earliest: "1501 CE", latest: "1800 CE", precision: century, circa: true }
+    grade: C
+    label: Middle Khmer verse layers (Ramakerti I and II)
+    sources:
+      - src.jacob-1986-reamker
+      - src.dhar-2024-multivalence-of-an-epic
+    note: Philological studies date the older Ramakerti I fragments to the sixteenth-seventeenth centuries and the later Ramakerti II sequel to the eighteenth century CE.
+claims:
+  - text: >-
+      Philologists, among them Judith Jacob and Saveros Pou, distinguish two Middle Khmer layers in
+      the surviving Reamker (Ramakerti I and II), placed between the sixteenth and eighteenth
+      centuries CE.
+    grade: B
+    sources:
+      - src.jacob-1986-reamker
+      - src.dhar-2024-multivalence-of-an-epic
+  - text: >-
+      The Reamker presents Preah Ream (Rama) in a Theravada Buddhist frame, and its story supplies
+      the repertoire of Cambodian masked dance-drama (lkhon khol) and large shadow theatre (sbek thom).
+    grade: B
+    sources:
+      - src.jacob-1986-reamker
+      - src.dhar-2024-multivalence-of-an-epic
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+wikidata: null
+image:
+  commons: "File:Silver pagoda, Phnom Penh Fresques du Ramayana (2).jpg"
+  alt: Wall mural depicting episodes of the Reamker at the Silver Pagoda in Phnom Penh
+  credit: Pierre André
+  license: CC BY-SA 4.0
+tags: [cambodia, reamker, ramayana, khmer-literature, performing-arts]
+review: { status: draft, author: "gemini-4-hydrogen" }

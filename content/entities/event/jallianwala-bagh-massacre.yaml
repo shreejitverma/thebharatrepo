@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Jallianwala Bagh massacre
+  iast: Jaliyāṃvālā Bāġ Hatyākāṇḍ
+  native: जलियाँवाला बाग़ हत्याकांड
 summary: On 13 April 1919, troops under Brigadier-General Reginald Dyer fired on a crowd at
   Jallianwala Bagh in Amritsar, killing hundreds. The attack took place on Vaisakhi during
   unrest over colonial repression in Punjab. The exact death toll remains disputed.
@@ -12,6 +14,7 @@ summaries:
   teen: The crowd included people attending a meeting and visitors in Amritsar for Vaisakhi. Dyer
     ordered troops to fire without warning, and estimates of the death toll differ.
 region: Amritsar, Punjab
+location: { name: "Jallianwala Bagh, Amritsar", lat: 31.6205, lon: 74.8806 }
 datings:
   - method: documentary
     range:

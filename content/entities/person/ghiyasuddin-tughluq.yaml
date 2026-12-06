@@ -3,6 +3,8 @@ type: person
 kind: person
 names:
   en: Ghiyasuddin Tughluq
+  iast: Ghiyāth al-Dīn Tughluq
+  native: غیاث الدین تغلق
 summary: Ghiyasuddin Tughluq, previously known as Ghazi Malik, took Delhi in 1320 and founded the
   Tughluq line. He established the fortified complex of Tughlaqabad.
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: The founder's short reign left a major architectural record at Tughlaqabad. His son Muhammad
     succeeded him and extended the sultanate's control.
 region: Delhi and northern India
+location: { name: "Tughlaqabad, Delhi (principal seat)", lat: 28.5146, lon: 77.2600 }
 datings:
   - method: documentary
     range:

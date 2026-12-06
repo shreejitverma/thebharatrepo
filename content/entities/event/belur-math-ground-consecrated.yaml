@@ -1,0 +1,29 @@
+id: event.belur-math-ground-consecrated
+type: event
+kind: dharma
+names:
+  en: "Vivekananda carries Ramakrishna's relics to the Belur Math site"
+summary: "In December 1898, Vivekananda consecrated the new monastery grounds at Belur. His disciples' biography describes him carrying an urn with Ramakrishna's relics from the order's temporary quarters."
+summaries:
+  kids: "Vivekananda's disciples tell how he carried an urn with some of Ramakrishna's remains to the new monastery grounds at Belur."
+  teen: "Vivekananda consecrated the new monastery grounds in December 1898. The monks moved from their temporary quarters to the permanent site in January 1899."
+region: "Belur, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1898", latest: "1898", precision: year, circa: false }
+    grade: B
+    sources: [src.eastern-and-western-disciples-life-of-swami-vivekananda, src.beckerlegge-2000-ramakrishna-mission]
+    note: "The date marks the consecration of the new grounds in December 1898."
+claims:
+  - text: "The biography compiled by Vivekananda's disciples describes the procession from Nilambar Mukherjee's garden house to the new monastery grounds."
+    grade: B
+    sources: [src.eastern-and-western-disciples-life-of-swami-vivekananda]
+  - text: "The monks moved to the consecrated site in January 1899, making it their permanent headquarters."
+    grade: B
+    sources: [src.eastern-and-western-disciples-life-of-swami-vivekananda, src.beckerlegge-2000-ramakrishna-mission]
+relations:
+  - { kind: related-to, target: person.ramakrishna }
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: event.dakshineswar-kali-consecrated }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

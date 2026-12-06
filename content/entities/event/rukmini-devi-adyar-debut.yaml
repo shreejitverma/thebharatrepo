@@ -8,6 +8,7 @@ summaries:
   kids: "Rukmini Devi danced before a public audience at Adyar in 1935. She later opened a school that taught the dance to new students."
   teen: "The 1935 Adyar recital brought Rukmini Devi and the dance then widely known as sadir before a Theosophical Society audience. It preceded her work in institutional Bharatanatyam education."
 region: "Adyar, Madras, now Chennai"
+location: { name: "Theosophical Society, Adyar, Chennai", lat: 13.0102, lon: 80.2703 }
 datings:
   - method: documentary
     range: { earliest: "1935", latest: "1935", precision: year, circa: false }

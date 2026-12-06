@@ -1,0 +1,68 @@
+id: event.jagadisha-writes-shabda-shaktiprakashika
+type: event
+kind: science
+names:
+  en: Jagadisha Tarkalankara composes the Shabdashaktiprakashika on verbal cognition
+  iast: Jagadīśa-Tarkālaṅkāra-kṛtā Śabdaśaktiprakāśikā
+  native: জগদীশ তর্কালঙ্কারের শব্দশক্তিপ্রকাশিকা রচনা
+  nativeLang: bn
+summary: >-
+  In late sixteenth- to early seventeenth-century Navadvipa, the Navya Nyaya logician Jagadisha
+  Tarkalankara wrote the Shabdashaktiprakashika, an exhaustive treatise on linguistic meaning,
+  syntax, and verbal cognition (shabdabodha). The work brought Navya Nyaya's technical vocabulary
+  to bear systematically on Sanskrit philosophy of language.
+summaries:
+  kids: >-
+    Jagadisha Tarkalankara of Navadvipa wrote a famous book studying how words, grammar, and
+    sentences combine to give listeners clear meaning.
+  teen: >-
+    Jagadisha Tarkalankara's Shabdashaktiprakashika applied Navya Nyaya analytical precision to
+    Sanskrit semantics, analyzing how grammatical endings and word relations generate knowledge.
+region: Navadvipa, West Bengal
+location:
+  name: Navadvipa
+  lat: 23.409
+  lon: 88.366
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1580
+      latest: 1660
+      precision: decade
+      circa: true
+    grade: B
+    label: Active period in Navadvipa
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.ganeri-2023-early-modern-india
+    note: >-
+      Scholars place Jagadisha Tarkalankara in the generation between Raghunatha Shiromani and
+      Gadadhara Bhattacharya, roughly between 1580 and 1660 CE.
+claims:
+  - text: >-
+      The Shabdashaktiprakashika examines the semantic powers of words, compounds, and case endings
+      in generating verbal comprehension (shabdabodha).
+    grade: B
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.matilal-2015-mind-language-world
+  - text: >-
+      Jagadisha also authored the primer Tarkamrita and influential commentaries (Jagadishi) on
+      Raghunatha Shiromani's Didhiti.
+    grade: B
+    sources:
+      - src.ganeri-2023-early-modern-india
+      - src.ganeri-2017-oxford-handbook-indian-philosophy
+relations:
+  - kind: part-of
+    target: tradition.navya-nyaya
+  - kind: related-to
+    target: person.raghunatha-shiromani
+tags:
+  - navya-nyaya
+  - philosophy-of-language
+  - semantics
+  - navadvipa
+review:
+  status: draft
+  author: gemini-4-hydrogen

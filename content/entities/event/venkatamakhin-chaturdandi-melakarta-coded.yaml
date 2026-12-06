@@ -8,6 +8,7 @@ summaries:
   kids: "Venkatamakhin worked out seventy-two possible groups of notes. Later musicians used his ideas to organise the melodies they learned and sang."
   teen: "Venkatamakhin’s seventeenth-century treatise worked out seventy-two melas, or parent scales. Later theorists developed and named systems based on that organising principle."
 region: "Thanjavur, Tamil Nadu"
+location: { name: "Thanjavur (Nayaka court)", lat: 10.7870, lon: 79.1378 }
 datings:
   - method: textual-internal
     range: { earliest: "1633", latest: "1673", precision: century, circa: true }

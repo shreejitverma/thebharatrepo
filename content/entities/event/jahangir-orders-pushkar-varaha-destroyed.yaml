@@ -8,6 +8,7 @@ summaries:
   kids: "Emperor Jahangir wrote that he ordered a sacred image of Varaha at Pushkar to be broken and thrown into the lake."
   teen: "The Tuzuk-i-Jahangiri records the ruler's own account of the order. It describes the image as a boar-headed form of Vishnu housed in a temple built by Rana Shankar."
 region: "Pushkar, Rajasthan"
+location: { name: "Pushkar, Rajasthan", lat: 26.4903, lon: 74.5542 }
 datings:
   - method: documentary
     range: { earliest: "1613", latest: "1613", precision: year, circa: false }

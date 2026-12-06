@@ -1,0 +1,27 @@
+id: event.guyana-dharmic-sabha-founded
+type: event
+kind: dharma
+names:
+  en: "Reepu Daman Persaud and colleagues establish the Guyana Hindu Dharmic Sabha"
+summary: "Pandit Reepu Daman Persaud led the founding of the Guyana Hindu Dharmic Sabha on 8 January 1974. The Sabha became an organizing body for Hindu worship, education and public cultural events."
+summaries:
+  kids: "A group led by Reepu Daman Persaud started a Hindu organization in Guyana. It helped communities organize worship and cultural events."
+  teen: "The Dharmic Sabha gave Hindu congregations in Guyana a national organization. Paul Younger situates it within the institutional history of Guyanese Hinduism."
+region: "Guyana"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1974", latest: "1974", precision: day, circa: false }
+    grade: B
+    sources: [src.dpi-guyana-2024-hindu-leadership, src.younger-2009-new-homelands]
+    label: "Founding on 8 January 1974"
+claims:
+  - text: "Guyana's Department of Public Information records the founding date and identifies Reepu Daman Persaud as the founder."
+    grade: B
+    sources: [src.dpi-guyana-2024-hindu-leadership]
+  - text: "Paul Younger places the Dharmic Sabha in the development of more than one representative Hindu organization in Guyana."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+relations:
+  - { kind: related-to, target: event.whitby-and-hesperus-reach-guiana }
+tags: ["hindu diaspora","guyana","religious institutions"]
+review: { status: draft, author: codex-gpt-6 }

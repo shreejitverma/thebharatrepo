@@ -8,6 +8,7 @@ summaries:
   kids: "Pilgrims came to Ujjain to bathe in the Shipra River during a month-long festival. Water from another river was brought in to support the bathing."
   teen: "The 2016 Simhastha brought pilgrims to the Shipra River and required water-management preparations near the bathing sites."
 region: "Ujjain, Madhya Pradesh"
+location: { name: "Ujjain, Madhya Pradesh", lat: 23.1828, lon: 75.7772 }
 datings:
   - method: documentary
     range: { earliest: "2016", latest: "2016", precision: year, circa: false }

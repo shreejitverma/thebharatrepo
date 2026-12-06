@@ -4,6 +4,7 @@ kind: "person"
 names:
   en: "Lalitaditya Muktapida"
   iast: "Lalitāditya Muktāpīḍa"
+  native: ललितादित्य मुक्तापीड
 summary: "Lalitaditya was an eighth-century ruler of the Karkota dynasty. Tang records securely
   place him on the throne in 733, while the dates and reach of his reign as described by Kalhana
   remain debated."
@@ -14,6 +15,7 @@ summaries:
     written four centuries later, credits him with the Martand temple and extensive conquests, whose
     scale is difficult to corroborate."
 region: "Kashmir Valley"
+location: { name: "Parihasapura (principal seat)", lat: 34.1333, lon: 74.6333 }
 datings:
   - method: "textual-internal"
     range:

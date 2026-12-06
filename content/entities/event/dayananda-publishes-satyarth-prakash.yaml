@@ -1,0 +1,32 @@
+id: event.dayananda-publishes-satyarth-prakash
+type: event
+kind: dharma
+names:
+  en: "Dayananda publishes the first edition of Satyarth Prakash"
+  native: "सत्यार्थ प्रकाश"
+  nativeLang: hi
+  iast: "Satyārtha Prakāś"
+summary: "Dayananda Saraswati's Satyarth Prakash appeared in Hindi in 1875. The book set out a program of reform grounded in Vedic authority and challenged practices he regarded as inconsistent with the Vedas."
+summaries:
+  kids: "Dayananda wrote a book explaining why he thought the Vedas should guide worship and everyday life."
+  teen: "The first edition made Dayananda's reform arguments available in Hindi. A revised edition later changed parts of his exposition, including his treatment of Vedanta."
+region: "Banaras, North-Western Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1875", latest: "1875", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.jones-1989-socio-religious-reform-movements, locator: "Punjab and the North-West" }, src.jordens-1972-dayananda-saraswati-and-vedanta]
+    note: "The date refers to the first edition."
+claims:
+  - text: "The first edition presented Dayananda's interpretation of the Vedas and gave his reform program a written form."
+    grade: B
+    sources: [src.jones-1989-socio-religious-reform-movements, src.jordens-1972-dayananda-saraswati-and-vedanta]
+  - text: "Jordens identifies differences in Dayananda's treatment of Vedanta between the first edition and the subsequent revision."
+    grade: B
+    sources: [src.jordens-1972-dayananda-saraswati-and-vedanta]
+relations:
+  - { kind: related-to, target: person.dayananda-saraswati }
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: text.rigveda }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

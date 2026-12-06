@@ -4,6 +4,7 @@ kind: person
 names:
   en: Kokalla I
   iast: Kokalla
+  native: कोकल्ल
 summary: Kokalla I was an early ruler of the Tripuri Kalachuris, remembered in the family's
   inscriptions. His dates are reconstructed from the genealogy and relationships with other ruling
   houses.
@@ -13,6 +14,7 @@ summaries:
   teen: Later Kalachuri inscriptions establish Kokalla's place in the line. Their claims about his
     victories and alliances also served to praise the dynasty.
 region: Central India
+location: { name: "Tripuri (Tewar, principal seat)", lat: 23.1430, lon: 79.8465 }
 datings:
   - method: epigraphic
     range:

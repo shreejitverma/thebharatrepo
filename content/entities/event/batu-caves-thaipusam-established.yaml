@@ -1,0 +1,25 @@
+id: event.batu-caves-thaipusam-established
+type: event
+kind: dharma
+names:
+  en: "Tamil Hindus establish Thaipusam celebrations at Batu Caves"
+summary: "Carl Vadivella Belle dates the earliest formal Thaipusam celebration at Batu Caves to 1892. The festival turned a limestone cave shrine near Kuala Lumpur into a destination for Tamil Hindu pilgrimage to Murugan."
+summaries:
+  kids: "Tamil Hindu worshippers began celebrating Thaipusam at Batu Caves. They came to the cave shrine to honour Murugan."
+  teen: "Thaipusam at Batu Caves took shape as Tamil migrants established religious institutions in colonial Malaya. The journey to the shrine and the carrying of offerings became central to the festival there."
+region: "Batu Caves, Selangor, Malaysia"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1892", latest: "1892", precision: year, circa: false }
+    grade: B
+    sources: [src.belle-2017-thaipusam-in-malaysia]
+    label: "Earliest formal celebration identified by Carl Vadivella Belle"
+claims:
+  - text: "Belle dates the first official celebration at Batu Caves to 1892 and describes K. Thambusamy Pillai's role in establishing the shrine."
+    grade: B
+    sources: [src.belle-2017-thaipusam-in-malaysia]
+  - text: "Belle documents the role of kavadi offerings in the pilgrimage to Murugan at Batu Caves."
+    grade: B
+    sources: [src.belle-2017-thaipusam-in-malaysia]
+tags: ["hindu diaspora","murugan","thaipusam","malaysia"]
+review: { status: draft, author: codex-gpt-6 }

@@ -8,6 +8,7 @@ summaries:
   kids: "A cultural centre named for Sankaradeva opened in Guwahati in 1998. It gives people a place to share music, dance and other arts from Assam."
   teen: "The Guwahati complex opened a decade after its foundation stone was laid. Assam’s planning documents describe its purpose as preserving and promoting the state’s cultural heritage."
 region: "Guwahati, Assam"
+location: { name: "Srimanta Sankaradeva Kalakshetra, Guwahati", lat: 26.1306, lon: 91.8224 }
 datings:
   - method: documentary
     range: { earliest: "1998", latest: "1998", precision: day, circa: false }

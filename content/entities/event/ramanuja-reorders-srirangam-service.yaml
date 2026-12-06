@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Srirangam's temple chronicle gives Ramanuja a central role in assigning ritual and administrative duties. Its account shows how later temple communities understood his authority.
 region: "Srirangam, Tamil Nadu"
+location: { name: "Ranganathaswamy temple, Srirangam (traditional account)", lat: 10.8621, lon: 78.6901 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1100", latest: "1200", precision: century, circa: true }

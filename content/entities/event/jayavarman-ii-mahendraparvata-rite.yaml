@@ -1,0 +1,56 @@
+id: event.jayavarman-ii-mahendraparvata-rite
+type: event
+kind: dharma
+names:
+  en: Jayavarman II inaugurates a royal rite at Mahendraparvata
+summary: >-
+  The Sdok Kak Thom inscription of 1052 CE recounts that King Jayavarman II held a consecration
+  ceremony on Mount Mahendraparvata (Phnom Kulen), led by the Brahmana Hiranyadama, so that Kambuja
+  would no longer depend on Java. By convention the rite is dated 802 CE, the year later Angkorian
+  tradition gives for Jayavarman II's accession, but the inscription itself does not date it.
+summaries:
+  kids: >-
+    Khmer stone records written much later tell how King Jayavarman II held a mountaintop ceremony,
+    usually dated to 802 CE, to make Cambodia an independent kingdom.
+  teen: >-
+    Recorded two and a half centuries later on the Sdok Kak Thom stele, Jayavarman II's ceremony on
+    Phnom Kulen, conventionally dated 802 CE, became Angkor's founding memory of sovereignty and
+    priestly ritual.
+region: Phnom Kulen (Mahendraparvata), Siem Reap, Cambodia
+location: { name: "Phnom Kulen (Mahendraparvata)", lat: 13.571, lon: 104.111 }
+datings:
+  - method: epigraphic
+    range: { earliest: "802 CE", latest: "802 CE", precision: year, circa: true }
+    grade: C
+    label: Conventional date (Saka 724) of Jayavarman II's accession
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.mabbett-1995-the-khmers
+    note: No inscription of Jayavarman II himself survives. The year Saka 724 (802 CE) comes from later Angkorian records of his accession; the Sdok Kak Thom stele narrates the Kulen rite without dating it, and some historians place the rite in a different year.
+claims:
+  - text: >-
+      The 1052 CE bilingual Sdok Kak Thom inscription (K.235) states that Hiranyadama performed
+      Tantric rituals on Mahendraparvata so Kambuja would no longer be subject to Java and
+      established the kamraten jagat ta raja cult.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.sanderson-2009-saiva-age
+  - text: >-
+      Historians debate whether the Old Khmer title kamraten jagat ta raja denoted a deified
+      god-king or a protective Shaiva cult linked to royal sovereignty.
+    grade: C
+    sources:
+      - src.mabbett-1995-the-khmers
+      - src.higham-2001-civilization-of-angkor
+debate: >-
+  Earlier historians following George Coedes interpreted devaraja as a royal god-king cult modeled
+  on a state linga. Subsequent studies by Claude Jacques, Hermann Kulke, and Alexis Sanderson
+  interpret the Old Khmer phrase kamraten jagat ta raja as a mobile protective deity of the
+  kingdom rather than a deification of the monarch himself.
+relations:
+  - { kind: related-to, target: site.angkor-wat }
+wikidata: null
+tags: [angkor, jayavarman-ii, mahendraparvata, devaraja, sdok-kak-thom]
+review: { status: draft, author: "gemini-4-hydrogen" }

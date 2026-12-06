@@ -4,6 +4,7 @@ kind: "site"
 names:
   en: "Valabhi centre of learning"
   iast: "Valabhī"
+  native: वलभी
 summary: "Valabhi was a Maitraka capital and an important centre of Buddhist learning. The Chinese
   pilgrim Yijing mentions it alongside Nalanda, and Maitraka copper plates document royal gifts to
   monasteries in the region."
@@ -14,6 +15,7 @@ summaries:
     institutions at Valabhi. The expression university is often used for its scholarly role, while
     the records describe monasteries and their patronage."
 region: "Vallabhipur, Saurashtra, Gujarat"
+location: { name: "Vallabhipur, Saurashtra, Gujarat", lat: 21.8878, lon: 71.8795 }
 datings:
   - method: "epigraphic"
     range:

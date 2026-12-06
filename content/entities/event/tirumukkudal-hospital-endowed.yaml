@@ -1,0 +1,72 @@
+id: event.tirumukkudal-hospital-endowed
+type: event
+kind: science
+names:
+  en: Chola inscription funds a hospital and Vedic school at Tirumukkudal
+  iast: Tirumukkūḍal-āturśālā-vidyāsthāna-śāsanam
+  native: திருமுக்கூடல் மருத்துவசாலை மற்றும் பாடசாலை கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  An extensive Tamil inscription of the sixth regnal year of Virarajendra Chola on the Venkatesa
+  Perumal temple at Tirumukkudal records a temple endowment supporting a Vedic school, a hostel
+  feeding sixty students, and a fifteen-bed hospital. The record itemizes payments to a physician,
+  a surgeon, herb-gatherers, nurses and a barber, and lists twenty medicines kept in stock.
+summaries:
+  kids: >-
+    A Chola stone inscription at Tirumukkudal describes a temple that ran both a school and a
+    15-bed hospital with doctors, nurses, and stored medicines.
+  teen: >-
+    Inscribed in the sixth year of Virarajendra Chola (late 1060s), the Tirumukkudal record details
+    temple budgets for Vedic and grammar teachers alongside a 15-bed hospital staffed by a
+    physician, a surgeon, herb-gatherers and nurses.
+region: Tirumukkudal, Kanchipuram District, Tamil Nadu
+location:
+  name: Tirumukkudal
+  lat: 12.762
+  lon: 79.869
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1068
+      latest: 1069
+      precision: year
+      circa: true
+    grade: A
+    label: Sixth regnal year of Virarajendra Chola
+    sources:
+      - { id: src.sastri-1932-epigraphia-indica-vol-21, locator: "pp. 220-250" }
+      - src.sastri-1955-the-colas
+    note: >-
+      The historical introduction narrates Virarajendra's reign up to his sixth year, the date of
+      the record, which falls in 1068 to 1069 CE on the usual accession date of 1063.
+claims:
+  - text: >-
+      The temple budget funded a fifteen-bed hospital named after Virasolan, staffed by a physician,
+      a surgeon, two persons who fetched herbs and prepared medicines, two nurses and a barber,
+      with a named list of twenty medicines.
+    grade: A
+    sources:
+      - { id: src.sastri-1932-epigraphia-indica-vol-21, locator: "pp. 220-250" }
+      - src.wujastyk-2003-roots-of-ayurveda
+  - text: >-
+      Alongside medical care, the endowment paid teachers of the Rigveda and the Yajurveda and a
+      Bhatta who expounded Vyakarana and the Rupavatara, and fed sixty students in a hostel.
+    grade: A
+    sources:
+      - { id: src.sastri-1932-epigraphia-indica-vol-21, locator: "pp. 220-250" }
+      - src.scharfe-2002-education-in-ancient-india
+relations:
+  - kind: patronised-by
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: text.charaka-samhita
+  - kind: related-to
+    target: text.sushruta-samhita
+tags:
+  - chola
+  - hospital
+  - ayurveda
+  - epigraphy
+review:
+  status: draft
+  author: gemini-4-hydrogen

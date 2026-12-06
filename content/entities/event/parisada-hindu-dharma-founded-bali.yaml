@@ -1,0 +1,25 @@
+id: event.parisada-hindu-dharma-founded-bali
+type: event
+kind: dharma
+names:
+  en: "Balinese reformers found the Parisada Dharma Hindu Bali"
+summary: "Balinese religious and political leaders founded the Parisada Dharma Hindu Bali on 23 February 1959. It helped coordinate reforms to Balinese Hindu worship during efforts to obtain recognition by Indonesia's Ministry of Religion."
+summaries:
+  kids: "Hindu leaders in Bali formed a council to work together on religious matters. They wanted Indonesia's government to recognize their religion."
+  teen: "The new council helped give Balinese Hindu leaders a common institutional voice and promote shared prayers and practices. Government recognition and the council's later change of name followed the 1959 founding."
+region: "Bali, Indonesia"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1959", latest: "1959", precision: day, circa: false }
+    grade: B
+    sources: [src.hynson-2021-balinese-call-to-prayer]
+    label: "Formation on 23 February 1959"
+claims:
+  - text: "Hynson dates the establishment of the Parisada Dharma Hindu Bali to 23 February 1959."
+    grade: B
+    sources: [src.hynson-2021-balinese-call-to-prayer]
+  - text: "The council later took the name Parisada Hindu Dharma as the official designation of the religion shifted from Agama Hindu Bali to Agama Hindu."
+    grade: B
+    sources: [src.hynson-2021-balinese-call-to-prayer]
+tags: ["hindu diaspora","indonesia","balinese hinduism"]
+review: { status: draft, author: codex-gpt-6 }

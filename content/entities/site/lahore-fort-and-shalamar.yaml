@@ -3,6 +3,9 @@ type: "site"
 kind: "art"
 names:
   en: "Lahore Fort and Shalamar Gardens"
+  iast: Shāhī Qilʿa Lāhaur aur Shālāmār Bāgh
+  native: شاہی قلعہ لاہور اور شالامار باغ
+  nativeLang: ur
 summary: "The Lahore World Heritage property combines two Mughal royal complexes. The fort preserves
   buildings from successive reigns, and the Shalamar Gardens use terraced waterworks, pools and
   pavilions."
@@ -12,6 +15,7 @@ summaries:
   teen: "Architectural phases at the fort range from Akbar through Shah Jahan, who also commissioned
     the separate Shalamar Gardens. The two sites were grouped into one World Heritage inscription."
 region: "Lahore, Punjab, Pakistan"
+location: { name: "Lahore, Punjab, Pakistan", lat: 31.5903, lon: 74.3097 }
 datings:
   - method: "art-historical"
     range:

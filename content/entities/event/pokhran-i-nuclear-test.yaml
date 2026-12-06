@@ -8,6 +8,7 @@ summaries:
   kids: "India tested a nuclear device underground in Rajasthan in 1974. It was India's first nuclear test."
   teen: "The 1974 Pokhran test, code-named Smiling Buddha, was India's first nuclear detonation. Officials called it a peaceful nuclear explosion, a description recorded in contemporary diplomatic correspondence."
 region: "Pokhran, Rajasthan"
+location: { name: "Pokhran test range, Rajasthan", lat: 27.0950, lon: 71.7530 }
 datings:
   - method: documentary
     range: { earliest: "1974", latest: "1974", precision: day, circa: false }

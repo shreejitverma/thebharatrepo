@@ -1,0 +1,36 @@
+id: event.delhi-akshardham-inaugurated
+type: event
+kind: dharma
+names:
+  en: "BAPS dedicates the Swaminarayan Akshardham complex in New Delhi"
+  native: "दिल्ली में स्वामीनारायण अक्षरधाम का लोकार्पण"
+summary: >-
+  The Swaminarayan organization BAPS dedicated its Akshardham temple and cultural complex in New Delhi. President A. P. J. Abdul Kalam and Prime Minister Manmohan Singh attended the ceremony.
+summaries:
+  kids: >-
+    A new Swaminarayan temple and cultural center opened in Delhi. India's president joined the dedication ceremony.
+  teen: >-
+    The New Delhi complex combined a temple with exhibits on Indian culture. The dedication brought together BAPS members, monastic leaders and public officials.
+region: "New Delhi"
+datings:
+  - method: documentary
+    range: { earliest: "2005", latest: "2005", precision: day, circa: false }
+    grade: A
+    label: "6 November 2005 dedication"
+    sources: ["src.president-secretariat-2005-akshardham-dedication-photo"]
+claims:
+  - text: >-
+      The President's Secretariat photographed President A. P. J. Abdul Kalam and Prime Minister Manmohan Singh at the dedication on 6 November 2005.
+    grade: A
+    sources: ["src.president-secretariat-2005-akshardham-dedication-photo"]
+relations:
+  - { kind: related-to, target: event.yagnapurushdasji-swaminarayan-ruling }
+  - { kind: related-to, target: event.swaminarayan-establishes-two-seats }
+  - { kind: related-to, target: event.shastriji-founds-bochasan-temple }
+image:
+  commons: "File:The President Dr. A.P.J. Abdul Kalam and the Prime Minister Dr. Manmohan Singh at the inauguration of the Akshardham temple, in New Delhi on November 6, 2005.jpg"
+  alt: "President Abdul Kalam and Prime Minister Manmohan Singh at the Akshardham inauguration"
+  credit: "President's Secretariat"
+  license: "GODL-India"
+tags: ["swaminarayan","new-delhi","temple-opening"]
+review: { status: draft, author: codex-gpt-6 }

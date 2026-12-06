@@ -1,0 +1,34 @@
+id: event.phules-open-bhide-wada-school
+type: event
+kind: science
+names:
+  en: "Savitribai and Jyotirao Phule open a girls' school in Pune"
+  native: "भिडे वाड्यात मुलींच्या शाळेची स्थापना"
+  nativeLang: mr
+  iast: "Bhiḍe Vāḍyāt Mulīñcyā Śāḷecī Sthāpanā"
+summary: "Savitribai and Jyotirao Phule began teaching girls in Pune in 1848. Later accounts identify their early school with Bhide Wada. Contemporary records document a separate school at Chiplunkar Wada in 1851."
+summaries:
+  kids: "Savitribai and Jyotirao Phule helped girls get an education in Pune. Savitribai taught in the schools they set up."
+  teen: "An 1851 report describes the Phules' earlier effort, begun in 1848. The detailed records of their later schools include the one opened at Chiplunkar Wada in 1851."
+region: "Pune, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1848", latest: "1848", precision: year, circa: false }
+    grade: C
+    sources: [src.inflibnet-jyotiba-savitribai-phule, src.ohanlon-1985-caste-conflict-ideology]
+    note: "The year refers to the early Pune venture. Later accounts identify it with Bhide Wada."
+claims:
+  - text: "Savitribai Phule helped establish girls’ schools in Pune and worked as a teacher."
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology, src.inflibnet-jyotiba-savitribai-phule]
+  - text: "The 1848 school is associated in later accounts with Bhide Wada. The school opened at Chiplunkar Wada in 1851 was a later venture."
+    grade: C
+    sources: [src.inflibnet-jyotiba-savitribai-phule, src.ohanlon-1985-caste-conflict-ideology]
+  - text: "The venture formed part of the Phules' wider efforts to extend schooling beyond established gender and caste barriers."
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology, src.inflibnet-jyotiba-savitribai-phule]
+relations:
+  - { kind: related-to, target: person.savitribai-phule }
+  - { kind: related-to, target: person.jyotirao-phule }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

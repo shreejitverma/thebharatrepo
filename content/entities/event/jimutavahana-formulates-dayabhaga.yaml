@@ -1,0 +1,67 @@
+id: event.jimutavahana-formulates-dayabhaga
+type: event
+kind: event
+names:
+  en: Jimutavahana formulates the Dayabhaga inheritance treatise
+  iast: Jīmūtavāhana-kṛta-Dāyabhāga-racanā
+  native: जीमूतवाहनकृत-दायभाग-रचना
+  nativeLang: sa-Deva
+summary: >-
+  The Bengal jurist Jimutavahana composed the Dayabhaga, a Sanskrit treatise on inheritance and
+  partition within his Dharmaratna digest. Rejecting birthright ownership, it grounds succession in
+  the owner's death and spiritual benefit (pinda) offerings, defining traditional family property law
+  in Bengal and Assam.
+summaries:
+  kids: >-
+    A Bengal legal thinker named Jimutavahana wrote the Dayabhaga, a book explaining that children
+    inherit family property only after the owner passes away rather than at birth.
+  teen: >-
+    Jimutavahana's Dayabhaga articulated Bengal's distinct inheritance system, tying property transfer
+    to the predecessor's death rather than birthright coparcenary.
+region: Bengal
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1090
+      latest: 1200
+      precision: century
+      circa: true
+    grade: C
+    label: Scholarly estimate based on cited authors and Bengal digest context
+    sources:
+      - src.rocher-2002-jimutavahana-dayabhaga
+      - src.olivelle-davis-2018-hindu-law
+      - src.majumdar-1943-history-of-bengal-vol1
+    note: >-
+      Because the Dayabhaga carries no explicit date, scholars bracket Jimutavahana between the
+      late eleventh and twelfth centuries CE from his references to earlier authorities and his
+      citation by later Bengal writers.
+claims:
+  - text: >-
+      Unlike the Mitakshara, the Dayabhaga holds that sons acquire ownership over ancestral property
+      only upon the death or relinquishment of the father, granting the father full power of
+      alienation during life.
+    grade: B
+    sources:
+      - src.rocher-2002-jimutavahana-dayabhaga
+      - src.lingat-1973-classical-law-of-india
+  - text: >-
+      H. T. Colebrooke's 1810 English translation of the Dayabhaga became a principal reference for
+      colonial courts deciding Hindu inheritance cases in Bengal.
+    grade: B
+    sources:
+      - src.rocher-2002-jimutavahana-dayabhaga
+      - src.olivelle-davis-2018-hindu-law
+relations:
+  - kind: related-to
+    target: event.vijnaneshvara-completes-mitakshara
+  - kind: related-to
+    target: text.yajnavalkya-smriti
+tags:
+  - dharmashastra
+  - dayabhaga
+  - bengal
+  - hindu-law
+review:
+  status: draft
+  author: gemini-4-hydrogen

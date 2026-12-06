@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: First Battle of Panipat
+  iast: Pānīpat kā Pratham Yuddh
+  native: पानीपत का प्रथम युद्ध
 summary: Babur defeated Ibrahim Lodi at Panipat in 1526, ending Lodi rule in
   Delhi and establishing the political basis for Mughal rule in northern India.
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: The battle joined Babur’s Central Asian forces and Lodi’s Delhi Sultanate
     army. Its outcome created the foundation for Mughal rule, though the empire
     took time to consolidate.
+location: { name: "Panipat, Haryana", lat: 29.4017, lon: 76.9728 }
 datings:
   - method: documentary
     range:

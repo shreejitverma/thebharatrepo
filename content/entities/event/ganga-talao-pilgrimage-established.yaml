@@ -1,0 +1,25 @@
+id: event.ganga-talao-pilgrimage-established
+type: event
+kind: dharma
+names:
+  en: "Mauritian Hindus begin a Shivaratri pilgrimage to Grand Bassin"
+summary: "Mauritian Hindus began a Shivaratri pilgrimage to the crater lake of Grand Bassin around the end of the nineteenth century. Local accounts reported by Mathieu Claveyrolas credit the Terre Rouge priest Giri Gossagne with leading the first pilgrimage in 1898."
+summaries:
+  kids: "People in Mauritius began walking to a lake for a festival honouring Shiva. The lake became an important place to pray."
+  teen: "The pilgrimage made a Mauritian crater lake a focus of Hindu worship. The history of the journey is associated with a priest of the Terre Rouge temple and local accounts of the lake's connection to the Ganga."
+region: "Grand Bassin (Ganga Talao), Mauritius"
+datings:
+  - method: documentary
+    range: { earliest: "1895", latest: "1900", precision: year, circa: true }
+    grade: C
+    sources: [src.claveyrolas-2018-indian-ganges-mauritian-lake]
+    label: "Late nineteenth-century origin reported by Mathieu Claveyrolas"
+    note: "Community accounts collected by Claveyrolas date the initiative to 1898."
+claims:
+  - text: "Claveyrolas reports that Mauritian accounts credit Giri Gossagne, a priest at Terre Rouge, with the pilgrimage's initiation in 1898."
+    grade: C
+    sources: [src.claveyrolas-2018-indian-ganges-mauritian-lake]
+relations:
+  - { kind: related-to, target: event.terre-rouge-kovil-established }
+tags: ["hindu diaspora","mauritius","pilgrimage","shivaratri"]
+review: { status: draft, author: codex-gpt-6 }

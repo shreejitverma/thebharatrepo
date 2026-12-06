@@ -1,0 +1,27 @@
+id: event.mata-amritanandamayi-math-registered
+type: event
+kind: dharma
+names:
+  en: "The Mata Amritanandamayi Math is established"
+  native: "माता अमृतानन्दमयी मठ की स्थापना"
+summary: >-
+  The Mata Amritanandamayi Math and Mission Trust was established in Kerala around the devotional following of Mata Amritanandamayi, known as Amma. The institution became a base for religious and charitable work.
+summaries:
+  kids: >-
+    Followers of a teacher known as Amma formed an organization in Kerala. It supported devotional gatherings and charitable work.
+  teen: >-
+    The trust formalized a community around a woman guru. Maya Warrier's study follows the relationship between devotional practice and the organization built around her.
+region: "Kollam district, Kerala"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1981", latest: "1981", precision: year, circa: false }
+    grade: B
+    label: "1981 establishment"
+    sources: ["src.warrier-2005-hindu-selves"]
+claims:
+  - text: >-
+      Maya Warrier dates the establishment of the Math and Mission Trust to 1981.
+    grade: B
+    sources: ["src.warrier-2005-hindu-selves"]
+tags: ["guru-movements","kerala","devotion"]
+review: { status: draft, author: codex-gpt-6 }

@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Battle of Haldighati
+  iast: Haldīghāṭī kā Yuddh
+  native: हल्दीघाटी का युद्ध
 summary: A Mughal army led by Man Singh of Amber defeated Maharana Pratap of Mewar at Haldighati
   in 1576. Pratap escaped and continued to resist Mughal rule.
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: Man Singh's army won the field for Akbar, but it failed to capture Pratap. The outcome of
     the battle and the longer struggle for control of Mewar were different questions.
 region: Haldighati, Mewar, present-day Rajasthan
+location: { name: "Haldighati, Rajasthan", lat: 24.8922, lon: 73.6978 }
 datings:
   - method: scholarly-consensus
     range:

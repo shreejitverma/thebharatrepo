@@ -1,0 +1,55 @@
+id: event.lobu-tua-merchant-grant
+type: event
+kind: event
+names:
+  en: The Five Hundred Tamil guild sets up an ordinance at Lobu Tua
+  iast: Lōpu Tuā Tiśaiyāyirattu Aiññūṟṟuvar kalveṭṭu
+  native: லோபு துவா திசையாயிரத்து ஐந்நூற்றுவர் கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  In 1088 CE, members of the South Indian merchant guild known as the Five Hundred of the Thousand
+  Directions (Ayyavole) erected a Tamil inscription at Lobu Tua near Barus in North Sumatra. The
+  stele lays down dues in gold to be paid by ships, their masters and crews at Barus, a port known
+  for its camphor.
+summaries:
+  kids: >-
+    In 1088 CE, Tamil merchants at a port in Sumatra carved rules on a stone about fees, paid in
+    gold, that ships and their crews owed when they traded there.
+  teen: >-
+    Dated to Saka 1010 (1088 CE), the Lobu Tua Tamil inscription documents a self-governing South
+    Indian merchant guild regulating maritime commerce at Barus in North Sumatra.
+region: Lobu Tua, Barus, North Sumatra, Indonesia
+location: { name: "Lobu Tua, Barus", lat: 2.01, lon: 98.40 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1088 CE", latest: "1089 CE", best: "1088 CE", precision: year, circa: true }
+    grade: A
+    label: Saka 1010 in the Lobu Tua Tamil inscription
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.kulke-2009-nagapattinam-to-suvarnadwipa
+      - src.subbarayalu-2012-south-india-under-cholas
+    note: The inscription dates itself to Saka 1010, corresponding to 1088 CE.
+claims:
+  - text: >-
+      The 1088 CE Lobu Tua inscription records that the Tisaiyayirattu-Ainnurruvar (Five Hundred of
+      the Thousand Directions) met at Varocu (Barus) and fixed dues in gold, reckoned by the price of
+      kasturi, to be paid by each ship, its master and its crew.
+    grade: A
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.subbarayalu-2012-south-india-under-cholas
+  - text: >-
+      Excavations at Lobu Tua revealed a port settlement of the ninth to early twelfth centuries with imported
+      Chinese, Middle Eastern and South Asian goods, in which South Indian merchants were one of
+      several trading communities.
+    grade: B
+    sources:
+      - src.kulke-2009-nagapattinam-to-suvarnadwipa
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.takua-pa-tamil-tank-endowment }
+  - { kind: related-to, target: event.chola-invasion-of-srivijaya }
+wikidata: null
+tags: [sumatra, barus, ayyavole, tamil-guilds, maritime-trade]
+review: { status: draft, author: "gemini-4-hydrogen" }

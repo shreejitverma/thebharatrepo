@@ -1,0 +1,65 @@
+id: event.kamalakara-completes-siddhantatattvaviveka
+type: event
+kind: science
+names:
+  en: Kamalakara completes the Siddhantatattvaviveka in Varanasi
+  iast: Kamalākara-kṛta-Siddhāntatattvaviveka-racanā
+  native: कमलाकरकृत-सिद्धान्ततत्त्वविवेक-रचना
+  nativeLang: sa-Deva
+summary: >-
+  In 1658 CE (Shaka 1580) in Varanasi, astronomer Kamalakara Bhatta completed the
+  Siddhantatattvaviveka, a comprehensive siddhanta defending Surya Siddhanta planetary models while
+  incorporating spherical trigonometry and star parameters drawn from Islamicate Ptolemaic zij
+  traditions, including Ulugh Beg's tables.
+summaries:
+  kids: >-
+    In 1658 CE in Varanasi, astronomer Kamalakara wrote a verse book combining classic Indian sky
+    calculations with trigonometric methods from Persian and Arabic astronomy.
+  teen: >-
+    Kamalakara's Siddhantatattvaviveka (1658 CE) exemplifies seventeenth-century Varanasi astronomy,
+    integrating Ulugh Beg's trigonometry and Ptolemaic models into a Sanskrit siddhantic defense.
+region: Varanasi, Uttar Pradesh
+location:
+  name: Varanasi
+  lat: 25.318
+  lon: 83.005
+datings:
+  - method: astronomical-reference
+    range:
+      earliest: 1658
+      latest: 1658
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka 1580 completion date stated by Kamalakara
+    sources:
+      - src.pingree-1981-jyotihsastra
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Kamalakara states in his work that he composed the Siddhantatattvaviveka in Varanasi in
+      Shaka 1580 (1658 CE).
+claims:
+  - text: >-
+      The Siddhantatattvaviveka incorporates spherical trigonometry, trigonometric approximations for
+      sine of one degree, and parameters from Ulugh Beg's Zij into Sanskrit verse while upholding
+      traditional Surya Siddhanta parameters.
+    grade: B
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.minkowski-2002-astronomers-and-their-reasons
+  - text: >-
+      Kamalakara engaged in active polemical debate with contemporary Varanasi jyotishis such as
+      Munishvara over the reconciliation of classical siddhantas with Islamicate astronomy.
+    grade: B
+    sources:
+      - src.minkowski-2004-competing-cosmologies
+      - src.dvivedi-siddhanta-tattva-viveka
+relations: []
+tags:
+  - astronomy
+  - varanasi
+  - spherical-trigonometry
+  - early-modern
+review:
+  status: draft
+  author: gemini-4-hydrogen

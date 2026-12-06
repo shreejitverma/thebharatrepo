@@ -232,6 +232,27 @@ function qualifiedMainTitle(a: string, b: string): boolean {
   return small.every((w) => big.includes(w)) && !small.includes(big[0]);
 }
 
+/**
+ * Only one title has a subtitle, and the other shares none of that title's main-title words, so any overlap
+ * lies in the subtitle alone: "Analytic Philosophy in Early Modern India" is not "The Lost Age of Reason:
+ * Philosophy in Early Modern India 1450-1700". For comparing two source records only: a registry may return
+ * just a work's subtitle ("Resistance and Modernization Under Haidar Ali and Tipu Sultan" for "Confronting
+ * Colonialism: ...") or put the author first, so sameTitle cannot apply it.
+ */
+export function subtitleOnlyOverlap(a: string, b: string): boolean {
+  const parts = (t: string) => {
+    const all = normalizeTitle(t);
+    const main = normalizeTitle(mainTitle(t));
+    return { all, main, subtitled: all.length > main.length };
+  };
+  const A = parts(a);
+  const B = parts(b);
+  if (A.subtitled === B.subtitled) return false;
+  const [titled, plain] = A.subtitled ? [A, B] : [B, A];
+  const named = titled.main.filter((w) => numeral(w) === null);
+  return named.length > 0 && !named.some((w) => plain.all.some((x) => sameWord(w, x)));
+}
+
 const PACKAGING_WORDS = new Set(['set', 'vols', 'box', 'boxed', 'paperback', 'hardcover', 'hardback', 'edition', 'revised', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth']);
 const VOLUME_WORDS = new Set(['volume', 'vol', 'part', 'book']);
 

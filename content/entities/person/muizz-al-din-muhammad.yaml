@@ -3,6 +3,8 @@ type: person
 kind: person
 names:
   en: Muizz al-Din Muhammad of Ghur
+  iast: Muʿizz al-Dīn Muḥammad Ghūrī
+  native: معز الدین محمد غوری
 summary: Muizz al-Din Muhammad ruled the eastern Ghurid domains from Ghazni and led campaigns into
   northern India. His death in 1206 initiated a succession crisis from which autonomous regional
   states emerged.
@@ -12,6 +14,7 @@ summaries:
   teen: Muizz al-Din governed the eastern part of an empire shared with his brother Ghiyath al-Din.
     After 1206 the commanders' hold over individual provinces became the basis of successor states.
 region: Afghanistan and northern South Asia
+location: { name: "Ghazni (principal seat)", lat: 33.5492, lon: 68.4233 }
 datings:
   - method: documentary
     range:

@@ -1,0 +1,29 @@
+id: event.rss-established-nagpur
+type: event
+kind: event
+names:
+  en: "K. B. Hedgewar founds the RSS at Nagpur"
+  native: "राष्ट्रीय स्वयंसेवक संघ की स्थापना"
+  nativeLang: hi
+  iast: "Rāṣṭrīya Svayamsevak Saṅgh kī Sthāpanā"
+summary: "Keshav Baliram Hedgewar founded the Rashtriya Swayamsevak Sangh in Nagpur in 1925. Its local volunteer groups developed routines of physical training and collective discipline to advance Hindu nationalist aims."
+summaries:
+  kids: "Hedgewar started a volunteer organization in Nagpur. Members trained together in local groups."
+  teen: "The RSS organized volunteers through local branches, or shakhas. That structure helped turn a new organization into a lasting force in Hindu nationalist politics."
+region: "Nagpur, Central Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1925", latest: "1925", precision: year, circa: false }
+    grade: B
+    sources: [src.beckerlegge-2023-man-making-nation-building, src.zavos-2000-emergence-of-hindu-nationalism]
+    note: "Historical studies date Hedgewar's founding initiative in Nagpur to 1925."
+claims:
+  - text: "The RSS grew out of Hedgewar's project of organizing and training Hindu volunteers."
+    grade: B
+    sources: [src.beckerlegge-2023-man-making-nation-building, src.zavos-2000-emergence-of-hindu-nationalism]
+  - text: "The local shakha became central to the RSS's approach to recruitment and collective training."
+    grade: B
+    sources: [src.beckerlegge-2023-man-making-nation-building]
+relations: []
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

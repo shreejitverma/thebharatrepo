@@ -1,0 +1,29 @@
+id: event.kurukshetra-launches-international-gita-festival
+type: event
+kind: art
+names:
+  en: "Kurukshetra holds the expanded International Gita Mahotsav"
+  native: "कुरुक्षेत्र में अंतरराष्ट्रीय गीता महोत्सव"
+summary: >-
+  Haryana expanded Kurukshetra's Gita Jayanti celebrations under the name International Gita Mahotsav. The festival brought public recitation and cultural programming into an international format.
+summaries:
+  kids: >-
+    Kurukshetra expanded its festival celebrating the Bhagavad Gita. People could take part in public readings and attend cultural events.
+  teen: >-
+    The 2016 festival extended an existing commemoration, Gita Jayanti, into a state-backed program with international participation.
+region: "Kurukshetra, Haryana"
+datings:
+  - method: documentary
+    range: { earliest: "2016", latest: "2016", precision: year, circa: false }
+    grade: A
+    label: "2016 International Gita Mahotsav"
+    sources: ["src.kurukshetra-2016-international-gita-mahotsav-history"]
+claims:
+  - text: >-
+      The organizer dates the decision to give Gita Jayanti an international festival format to 2016.
+    grade: A
+    sources: ["src.kurukshetra-2016-international-gita-mahotsav-history"]
+relations:
+  - { kind: related-to, target: text.bhagavad-gita }
+tags: ["kurukshetra","festival","bhagavad-gita"]
+review: { status: draft, author: codex-gpt-6 }

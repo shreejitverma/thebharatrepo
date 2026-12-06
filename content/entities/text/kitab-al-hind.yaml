@@ -18,6 +18,7 @@ summaries:
     Al-Biruni tried to describe Indian thought from Indian books rather than rumour. He translated
     passages, compared them with Greek ideas, and explained Indian eras and calendars in detail.
 region: Composed at Ghazni
+location: { name: "Ghazni, Afghanistan (place of composition)", lat: 33.5492, lon: 68.4233 }
 datings:
   - method: textual-internal
     range: { earliest: "1030 CE", latest: "1031 CE", precision: year, circa: true }

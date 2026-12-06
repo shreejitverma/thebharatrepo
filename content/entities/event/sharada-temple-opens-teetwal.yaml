@@ -1,0 +1,27 @@
+id: event.sharada-temple-opens-teetwal
+type: event
+kind: dharma
+names:
+  en: "A Sharada shrine opens at Teetwal"
+  native: "टीटवाल में शारदा मंदिर का उद्घाटन"
+summary: >-
+  A new temple dedicated to Sharada opened at Teetwal in Kupwara district. The ceremony recalled the historic pilgrimage to Sharada Peeth across the Line of Control.
+summaries:
+  kids: >-
+    A new shrine to the goddess Sharada opened at Teetwal, near an old route used by pilgrims.
+  teen: >-
+    The new temple in Kupwara district draws on the memory of pilgrimage to Sharada Peeth. The Home Minister inaugurated it by video link.
+region: "Teetwal, Kupwara district, Jammu and Kashmir"
+datings:
+  - method: documentary
+    range: { earliest: "2023", latest: "2023", precision: day, circa: false }
+    grade: A
+    label: "22 March 2023 dedication"
+    sources: ["src.pib-2023-sharda-temple-inauguration"]
+claims:
+  - text: >-
+      The Home Ministry records that Amit Shah inaugurated the Maa Sharda Devi temple by video conference on 22 March 2023.
+    grade: A
+    sources: ["src.pib-2023-sharda-temple-inauguration"]
+tags: ["kashmir","pilgrimage","sharada"]
+review: { status: draft, author: codex-gpt-6 }

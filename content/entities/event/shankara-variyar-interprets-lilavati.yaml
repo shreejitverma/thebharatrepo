@@ -1,0 +1,68 @@
+id: event.shankara-variyar-interprets-lilavati
+type: event
+kind: science
+names:
+  en: Shankara Variyar writes the Kriyakramakari exposition of the Lilavati
+  iast: Śaṅkara-Vāriyar-kṛtā Kriyākramakarī
+  native: ശങ്കരവാരിയരുടെ ക്രിയാക്രമകരി
+  nativeLang: ml
+summary: >-
+  In sixteenth-century Kerala, mathematician Shankara Variyar, a student of Nilakantha Somayaji and
+  Jyeshthadeva, wrote the first part of the Kriyakramakari commentary on Bhaskara II's Lilavati before it
+  was completed by Mahishamangalam Narayana. The commentary preserves proofs and trigonometric
+  infinite series attributed to Madhava of Sangamagrama.
+summaries:
+  kids: >-
+    Kerala scholar Shankara Variyar explained Bhaskara II's famous math book Lilavati and wrote
+    down infinite series rules traced back to Madhava.
+  teen: >-
+    Shankara Variyar's sixteenth-century Kriyakramakari commentary turns Bhaskara II's arithmetic
+    manual Lilavati into a venue for Kerala demonstrations and Madhava's circle series.
+region: Ottapalam / Trkkutaveli, Kerala
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1525
+      latest: 1560
+      precision: decade
+      circa: true
+    grade: B
+    label: Second quarter of the sixteenth century in the Kerala school
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.sarma-2008-ganita-yukti-bhasa
+      - src.raja-1980-kerala-sanskrit-literature
+    note: >-
+      Shankara Variyar's own part is generally placed around 1540 CE, between his dated
+      astronomical works of 1529 and about 1554 CE, and is consistent with his links to his teacher
+      Nilakantha Somayaji.
+claims:
+  - text: >-
+      Shankara Variyar's portion of the Kriyakramakari runs to verse 199 of the Lilavati, and
+      Mahishamangalam Narayana completed the remainder.
+    grade: B
+    sources:
+      - src.raja-1980-kerala-sanskrit-literature
+      - src.plofker-2009-mathematics-in-india
+  - text: >-
+      The commentary preserves verses and rationales for Madhava's infinite series for pi and
+      correction terms for faster convergence.
+    grade: A
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.divakaran-2018-mathematics-of-india
+relations:
+  - kind: commented-on
+    target: text.lilavati
+  - kind: part-of
+    target: tradition.kerala-school-of-mathematics
+  - kind: related-to
+    target: person.madhava-of-sangamagrama
+tags:
+  - kerala-school
+  - lilavati
+  - infinite-series
+  - mathematics
+review:
+  status: draft
+  author: gemini-4-hydrogen

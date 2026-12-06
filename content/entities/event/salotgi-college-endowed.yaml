@@ -1,0 +1,69 @@
+id: event.salotgi-college-endowed
+type: event
+kind: science
+names:
+  en: Salotgi pillar records endowments for the school hall founded by Narayana
+  iast: Sāloṭgi-vidyālaya-dānaśāsanam
+  native: सालोटगि-विद्यालय-दानशासनम्
+  nativeLang: sa-Deva
+summary: >-
+  A Sanskrit pillar inscription dated Shaka 867 (945 CE), in the reign of the Rashtrakuta king
+  Krishna III, records that his chief minister Narayana (titled Gajankusha) had founded a school
+  hall (shala) at Pavittage, modern Salotgi, for scholars from many lands. Chakrayudha, chief of
+  the village, then endowed it with land, dwellings and fees; later Kannada records on the same
+  pillar note its rebuilding and further gifts.
+summaries:
+  kids: >-
+    In 945 CE a stone pillar at Salotgi in Karnataka recorded gifts of land and houses for a school
+    hall where students from many regions lived and studied.
+  teen: >-
+    The Salotgi pillar (945 CE) records a school hall founded by the Rashtrakuta minister Narayana
+    and the village chief Chakrayudha's gift of 500 nivartanas of land, 27 dwellings and land for
+    the teacher.
+region: Salotgi, Vijayapura District, Karnataka
+location:
+  name: Salotgi
+  lat: 17.204
+  lon: 75.951
+datings:
+  - method: epigraphic
+    range:
+      earliest: 945
+      latest: 945
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka 867 date stated in the pillar inscription
+    sources:
+      - { id: src.hultzsch-1897-epigraphia-indica-vol-4, locator: "No. 6, Salotgi pillar inscriptions" }
+      - src.sastri-1976-history-of-south-india
+    note: >-
+      Inscription A is dated Shaka 867 in the reign of Akalavarsha Krishna III; Kielhorn equated
+      the solar eclipse it names with 9 September 945 CE.
+claims:
+  - text: >-
+      Narayana, surnamed Gajankusha, chief minister of Krishna III, had the school hall built at
+      Pavittage and placed three principal deities in it; scholars born in various lands studied
+      there.
+    grade: A
+    sources:
+      - { id: src.hultzsch-1897-epigraphia-indica-vol-4, locator: "No. 6, Salotgi pillar inscriptions" }
+  - text: >-
+      Chakrayudha, chief of Pavittage, gave the community of scholars 500 nivartanas of tax-free
+      land, 27 dwellings, land for a flower garden and for lamps, fees due at weddings and other
+      rites, and 50 nivartanas with a house for the teacher.
+    grade: A
+    sources:
+      - { id: src.hultzsch-1897-epigraphia-indica-vol-4, locator: "No. 6, Salotgi pillar inscriptions" }
+      - src.scharfe-2002-education-in-ancient-india
+relations:
+  - kind: patronised-by
+    target: polity.rashtrakuta-dynasty
+tags:
+  - rashtrakuta
+  - epigraphy
+  - salotgi
+  - sanskrit-college
+review:
+  status: draft
+  author: gemini-4-hydrogen

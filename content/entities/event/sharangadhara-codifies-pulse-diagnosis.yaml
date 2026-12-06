@@ -1,0 +1,66 @@
+id: event.sharangadhara-codifies-pulse-diagnosis
+type: event
+kind: science
+names:
+  en: Sharangadhara codifies pulse examination and pharmaceutical formulas in his Samhita
+  iast: Śārṅgadhara-saṃhitā-racanā
+  native: शार्ङ्गधरसंहिता-रचना
+  nativeLang: sa-Deva
+summary: >-
+  In the thirteenth or fourteenth century, Sharangadhara (son of Damodara) composed the
+  Sharangadhara Samhita, an influential manual of Ayurvedic pharmacy and diagnostics. It is among
+  the earliest known Sanskrit medical works to describe pulse examination (nadi-pariksha), and it
+  sets out standard measures and pharmaceutical forms, including metallic preparations.
+summaries:
+  kids: >-
+    Physician Sharangadhara wrote a practical medical handbook that taught doctors how to check
+    a patient's radial pulse and prepare standardized herbal and mineral remedies.
+  teen: >-
+    The Sharangadhara Samhita (13th to 14th century) is among the earliest Ayurvedic works to teach
+    pulse examination, and it standardized weights, measures and the preparation of remedies,
+    including metal-based ones.
+region: Northern India (place uncertain)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1250
+      latest: 1400
+      precision: century
+      circa: true
+    grade: B
+    label: Thirteenth- to fourteenth-century consensus dating
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2013-perfect-medicine
+    note: >-
+      G. Jan Meulenbeld and Dagmar Wujastyk place the Sharangadhara Samhita in the late
+      thirteenth or fourteenth century CE based on its cited sources and early commentaries.
+claims:
+  - text: >-
+      The Purvakhanda of the Sharangadhara Samhita gives one of the earliest systematic Sanskrit
+      medical accounts of radial pulse examination (nadi-pariksha) for diagnosing dosha imbalance.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.sharangadhara-1945-samhita
+  - text: >-
+      The work opens with a chapter on weights and measures, and its middle section (Madhyamakhanda)
+      organizes pharmaceutical forms from juices and decoctions to purified metallic and mercurial
+      preparations (shodhana and marana).
+    grade: A
+    sources:
+      - src.wujastyk-2013-perfect-medicine
+      - src.sharangadhara-1945-samhita
+relations:
+  - kind: related-to
+    target: text.charaka-samhita
+  - kind: related-to
+    target: text.ashtanga-hridaya
+tags:
+  - ayurveda
+  - pulse-diagnosis
+  - rasashastra
+  - pharmacology
+review:
+  status: draft
+  author: gemini-4-hydrogen

@@ -11,6 +11,7 @@ summaries:
   teen: >-
     The Mantralayam Brindavana anchors the commemoration of Raghavendra, a Madhva monastic head. The date comes from lineage chronology, and the annual observance recalls the episode.
 region: "Mantralayam, Andhra Pradesh"
+location: { name: "Mantralayam, Andhra Pradesh (traditional account)", lat: 15.9417, lon: 77.4281 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1600", latest: "1700", precision: century, circa: true }

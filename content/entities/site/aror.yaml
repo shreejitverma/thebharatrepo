@@ -3,6 +3,9 @@ type: "site"
 kind: "site"
 names:
   en: "Aror"
+  iast: Aroṛ
+  native: اروڙ
+  nativeLang: sd
 summary: "Aror, also called Alor, is near modern Rohri. Medieval accounts describe it as a political
   centre in Sindh before and during the Umayyad conquest. Its proposed identification with Roruka of
   Buddhist literature is debated."
@@ -13,6 +16,7 @@ summaries:
     is one clue for an older identification, which depends on interpreting ancient geographical and
     literary references."
 region: "Upper Sindh, Pakistan"
+location: { name: "Aror (Alor), near Rohri, Sindh", lat: 27.6500, lon: 68.9833 }
 datings:
   - method: "textual-internal"
     range:

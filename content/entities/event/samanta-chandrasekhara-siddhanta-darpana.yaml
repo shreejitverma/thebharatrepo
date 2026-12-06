@@ -1,0 +1,70 @@
+id: event.samanta-chandrasekhara-siddhanta-darpana
+type: event
+kind: science
+names:
+  en: Samanta Chandrasekhara completes the Siddhanta Darpana
+  iast: Sāmanta-Candraśekhara-kṛta-Siddhānta-Darpaṇa-racanā
+  native: ସାମନ୍ତ ଚନ୍ଦ୍ରଶେଖରଙ୍କ ସିଦ୍ଧାନ୍ତ ଦର୍ପଣ ରଚନା
+  nativeLang: or
+summary: >-
+  Working in Khandapada, Odisha without telescopes or modern tables, astronomer Samanta
+  Chandrasekhara Simha completed the Sanskrit verse treatise Siddhanta Darpana in 1869 CE. Based
+  on decades of naked-eye measurements using self-built bamboo instruments, his lunar equations
+  corrected classical siddhantic discrepancies and appeared in print in 1899.
+summaries:
+  kids: >-
+    Using homemade bamboo sighting tools without a telescope, Odisha astronomer Pathani Samanta
+    measured the moon and planets for years and finished his Sanskrit book in 1869.
+  teen: >-
+    Completed in 1869 from naked-eye observations made with traditional wooden and bamboo
+    instruments, Samanta Chandrasekhara's Siddhanta Darpana refined traditional Indian lunar and
+    planetary calculations before its 1899 publication.
+region: Khandapada, Odisha
+location:
+  name: Khandapada
+  lat: 20.264
+  lon: 85.174
+datings:
+  - method: documentary
+    range:
+      earliest: 1869
+      latest: 1869
+      precision: year
+      circa: false
+    grade: A
+    label: Completion of the Siddhanta Darpana recorded by the author
+    sources:
+      - src.ray-1899-siddhanta-darpana
+      - src.hockey-2007-samanta-chandrasekhara-bea
+    note: >-
+      Samanta Chandrasekhara completed the composition of the Siddhanta Darpana in 1869 CE; the
+      text was printed in Calcutta in 1899 with an English introduction by Joges Chandra Ray.
+claims:
+  - text: >-
+      Samanta Chandrasekhara independently observed lunar anomalies analogous to evection, variation,
+      and annual equation using self-crafted bamboo and wooden instruments such as the mana-yantra.
+    grade: B
+    sources:
+      - src.ray-1899-siddhanta-darpana
+      - src.hockey-2007-samanta-chandrasekhara-bea
+  - text: >-
+      Joges Chandra Ray edited and published the Sanskrit text in 1899, bringing the Odisha
+      astronomer's observational accuracy to wider scientific attention.
+    grade: A
+    sources:
+      - src.ray-1899-siddhanta-darpana
+      - src.sarma-2008-astronomy-in-india
+relations: []
+image:
+  commons: "File:Pathani samant.jpg"
+  alt: Historical portrait photograph of astronomer Samanta Chandrasekhara Simha (Pathani Samanta)
+  credit: Subhransupanda
+  license: CC BY-SA 3.0
+tags:
+  - astronomy
+  - odisha
+  - naked-eye-observation
+  - siddhanta
+review:
+  status: draft
+  author: gemini-4-hydrogen

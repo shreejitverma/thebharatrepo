@@ -1,0 +1,55 @@
+id: event.dinoyo-agastya-installed
+type: event
+kind: dharma
+names:
+  en: Gajayana installs a stone Agastya image at Dinoyo
+  iast: Gajayanasya Agastyapratiṣṭhā
+  native: गजयनस्य अगस्त्यप्रतिष्ठा
+summary: >-
+  In 760 CE, King Gajayana of Kanjuruhan in East Java replaced an earlier wooden image of the
+  sage Agastya with a black stone sculpture and endowed a sanctuary for its worship. The Dinoyo
+  Sanskrit inscription is the earliest known dated Sanskrit stone record from East Java.
+summaries:
+  kids: >-
+    In 760 CE in East Java, King Gajayana replaced an old wooden statue of the sage Agastya with a
+    carved black stone statue and built a shrine for it.
+  teen: >-
+    The 760 CE Dinoyo inscription shows how East Javanese rulers revered the sage Agastya as a
+    protector of kingship and Sanskrit learning.
+region: Dinoyo, Malang, East Java, Indonesia
+location: { name: "Dinoyo, Malang", lat: -7.94, lon: 112.61 }
+datings:
+  - method: epigraphic
+    range: { earliest: "760 CE", latest: "760 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 682 in the Dinoyo inscription
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.kinney-2003-worshiping-siva-and-buddha
+    note: The inscription specifies Saka year 682, corresponding to 760 CE.
+claims:
+  - text: >-
+      The Dinoyo Sanskrit inscription records that King Gajayana replaced a wooden Agastya image
+      revered by his ancestors with a black stone image and granted land and dwellings in 760 CE,
+      making it the earliest known dated Sanskrit stone record from East Java.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.kinney-2003-worshiping-siva-and-buddha
+  - text: >-
+      The cult of Agastya documented at Dinoyo links East Javanese Shaivism to wider South and
+      Southeast Asian traditions of the sage.
+    grade: B
+    sources:
+      - src.sanderson-2009-saiva-age
+      - src.miksic-2017-ancient-southeast-asia
+relations:
+  - { kind: related-to, target: event.canggal-linga-established }
+wikidata: null
+image:
+  commons: "File:Prasasti Dinoyo Kanjuruhan.jpg"
+  alt: Stone slab of the 760 CE Dinoyo Sanskrit inscription in the National Museum of Indonesia
+  credit: Sastrawan
+  license: CC BY-SA 4.0
+tags: [java, dinoyo, agastya, shaivism, kanjuruhan]
+review: { status: draft, author: "gemini-4-hydrogen" }

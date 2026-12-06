@@ -4,6 +4,7 @@ kind: person
 names:
   en: Kubja Vishnuvardhana
   iast: Kubja Viṣṇuvardhana
+  native: कुब्ज विष्णुवर्धन
 summary: Kubja Vishnuvardhana, brother of Pulakeshin II, established the Eastern Chalukya line.
   Inscriptions date his own grants in regnal years, and scholars differ on how to align those years
   with the CE calendar.
@@ -13,6 +14,7 @@ summaries:
   teen: Some of Vishnuvardhana's charters use regnal years and refer to eclipses. Fleet's calculation
     and the more familiar dating give different starting years.
 region: Coastal Andhra
+location: { name: "Vengi (Pedavegi, principal seat)", lat: 16.8095, lon: 81.1068 }
 datings:
   - method: epigraphic
     range:

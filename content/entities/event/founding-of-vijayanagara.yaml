@@ -17,6 +17,7 @@ summaries:
     Vijayanagara took shape under the Sangama dynasty in the fourteenth century. The often-used date
     1336 is a useful convention, not a date established by a single foundation document.
 region: Tungabhadra basin, Karnataka
+location: { name: "Hampi (Vijayanagara)", lat: 15.3345, lon: 76.4622 }
 datings:
   - method: scholarly-consensus
     range: { earliest: "1336 CE", latest: "1346 CE", precision: decade, circa: true }

@@ -8,6 +8,7 @@ summaries:
   kids: "Colebrooke published an essay explaining how the Vedas are organized and what kinds of writing they contain."
   teen: "In 1805 Colebrooke published an account of the Vedic corpus that described the divisions of the Vedas and discussed manuscripts available to scholars."
 region: "Calcutta"
+location: { name: "Kolkata (Calcutta, place of publication)", lat: 22.5675, lon: 88.3700 }
 datings:
   - method: documentary
     range: { earliest: "1805", latest: "1805", precision: year, circa: false }

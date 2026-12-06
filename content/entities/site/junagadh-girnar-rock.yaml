@@ -3,6 +3,8 @@ type: "site"
 kind: "site"
 names:
   en: "Junagadh and the Girnar inscription rock"
+  iast: Girnār Śilālekh, Jūnāgaḍh
+  native: ગિરનાર શિલાલેખ, જૂનાગઢ
 summary: "A boulder at the foot of Girnar carries inscriptions from three periods of rule. Ashoka's
   edicts share the rock with records of Rudradaman and Skandagupta that describe repairs to the
   Sudarshana reservoir."
@@ -13,6 +15,7 @@ summaries:
     changes in royal writing. The later inscriptions also record successive repairs to the same
     reservoir."
 region: "Junagadh, Gujarat"
+location: { name: "Girnar foothills, Junagadh, Gujarat", lat: 21.5258, lon: 70.4831 }
 datings:
   - method: "epigraphic"
     range:

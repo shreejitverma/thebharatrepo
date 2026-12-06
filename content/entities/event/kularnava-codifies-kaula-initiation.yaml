@@ -1,0 +1,48 @@
+id: event.kularnava-codifies-kaula-initiation
+type: event
+kind: dharma
+names:
+  en: The Kularnava Tantra sets down a Kaula program of initiation
+  iast: Kulārṇava Tantra
+  native: कुलार्णव तन्त्र
+  nativeLang: sa-Deva
+  alternates:
+    - Kularnava Tantra
+summary: >-
+  Composed between the late first and early second millennium CE, the seventeen-chapter Kularnava
+  Tantra systematizes Kaula Shakta-Shaiva theology and ritual practice. It ranks the Kaula path
+  above other Vedic, Vaishnava, and Shaiva observances while codifying guru qualification,
+  testing of disciples, initiation, circle worship, and strict secrecy.
+summaries:
+  kids: >-
+    Teachers of the Kaula Goddess tradition wrote the Kularnava Tantra to explain how students
+    are tested, guided, and welcomed into secret group worship.
+  teen: >-
+    The seventeen-chapter Kularnava Tantra is a major Sanskrit guide to Kaula tantric practice.
+    It places special weight on the authority of the guru, careful initiation rituals, and
+    communal circle worship performed with strict secrecy.
+region: North and eastern India
+datings:
+  - method: textual-internal
+    range: { earliest: "950", latest: "1350", precision: century, circa: true }
+    grade: C
+    label: Composition and compilation of the Kularnava Tantra
+    sources: [src.carlstedt-1974-studies-kularnava-tantra, src.sauthoff-2022-kaula, src.white-2003-kiss-of-the-yogini]
+    note: Textual historians treat the seventeen-chapter compendium as a composite work integrating earlier Kaula traditions, roughly situated between the late tenth and fourteenth centuries CE.
+claims:
+  - text: >-
+      Gunnar Carlstedt's textual study shows how the published Kularnava Tantra draws upon and
+      reworks passages shared with older Kaula scriptures, structuring a cohesive hierarchy of
+      paths culminating in Kulacara.
+    grade: B
+    sources: [src.carlstedt-1974-studies-kularnava-tantra, src.sanderson-2009-saiva-age]
+  - text: >-
+      The text treats the qualified guru as indispensable to liberation and details multi-stage
+      initiation rites, ritual purification, and esoteric circle worship restricted to initiates.
+    grade: B
+    sources: [src.sauthoff-2022-kaula, src.white-2003-kiss-of-the-yogini, src.carlstedt-1974-studies-kularnava-tantra]
+relations:
+  - { kind: related-to, target: event.matsyendra-kaulajnana-compilation }
+  - { kind: related-to, target: event.abhinavagupta-receives-shambhunatha-kaula }
+tags: [kaula, tantra, shakta, initiation, kulacara]
+review: { status: draft, author: "gemini-4-hydrogen" }

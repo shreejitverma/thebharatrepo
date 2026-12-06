@@ -14,6 +14,7 @@ summaries:
   teen: >-
     The Caitanya Caritamrita places the Panihati feast before Raghunatha Dasa joins Chaitanya at Puri. The narrative connects a shared meal with Nityananda's guidance and the practice of devotion.
 region: "Panihati, West Bengal"
+location: { name: "Panihati, West Bengal (traditional account)", lat: 22.6900, lon: 88.3700 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1500", latest: "1550", precision: century, circa: true }

@@ -8,6 +8,7 @@ summaries:
   kids: "The Khajuraho temples joined the World Heritage List in 1986. Some of the temples are Hindu and others are Jain."
   teen: "UNESCO inscribed the Chandella-era temples at Khajuraho as a group in 1986. The property is recognised for the close relationship between temple architecture and carved sculpture."
 region: "Khajuraho, Madhya Pradesh"
+location: { name: "Khajuraho Group of Monuments (inscribed site)", lat: 24.8500, lon: 79.9333 }
 datings:
   - method: documentary
     range: { earliest: "1986", latest: "1986", precision: year, circa: false }

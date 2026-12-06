@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Second Battle of Panipat
+  iast: Pānīpat kā Dvitīya Yuddh
+  native: पानीपत का द्वितीय युद्ध
 summary: In 1556, forces serving the young Mughal emperor Akbar defeated Hemu at Panipat. The
   victory reversed Hemu's recent capture of Delhi and secured the Mughal recovery of the city.
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: After Humayun's death, Hemu seized Delhi and challenged the position of the teenage Akbar.
     The Mughal victory under Bairam Khan restored their hold on Delhi.
 region: Panipat, present-day Haryana
+location: { name: "Panipat, Haryana", lat: 29.3900, lon: 76.9700 }
 datings:
   - method: scholarly-consensus
     range:

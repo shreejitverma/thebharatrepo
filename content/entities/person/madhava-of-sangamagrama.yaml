@@ -18,6 +18,7 @@ summaries:
     Madhava is regarded as a central figure in Kerala mathematics. Because much of his writing is lost,
     his series are known chiefly from later authors who attribute them to him.
 region: Kerala, southwestern India
+location: { name: "Sangamagrama (Irinjalakuda, principal seat)", lat: 10.3300, lon: 76.2300 }
 datings:
   - method: scholarly-consensus
     range: { earliest: "1340 CE", latest: "1425 CE", precision: decade, circa: true }

@@ -1,0 +1,29 @@
+id: event.hindu-adoptions-maintenance-act-passed
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Hindu Adoptions and Maintenance Act"
+  native: "हिन्दू दत्तक तथा भरण-पोषण अधिनियम का अधिनियमन"
+summary: >-
+  The Act codified adoption and duties of financial support under Hindu personal law. It specified who could adopt, who could be adopted and the legal consequences of adoption.
+summaries:
+  kids: >-
+    The law explained how families could adopt a child and when family members could ask for financial support.
+  teen: >-
+    The Act covers two areas of family law. Its adoption provisions set eligibility and legal effects, while the maintenance provisions address support for specified relatives and dependants.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "1956", latest: "1956", precision: day, circa: false }
+    grade: A
+    label: "21 December 1956 enactment"
+    sources: ["src.india-1956-hindu-adoptions-maintenance-act"]
+claims:
+  - text: >-
+      The Act provides that, from the date of a valid adoption, the adopted child is treated as the child of the adoptive parent or parents, subject to specified exceptions.
+    grade: A
+    sources: [{ id: "src.india-1956-hindu-adoptions-maintenance-act", locator: "Section 12" }]
+relations:
+  - { kind: related-to, target: event.constituent-assembly-debates-hindu-code }
+tags: ["personal-law","adoption"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,27 @@
+id: event.divali-nagar-opens-trinidad
+type: event
+kind: art
+names:
+  en: "Trinidad's National Council for Indian Culture holds its first Divali Nagar"
+summary: "The National Council for Indian Culture held the first Divali Nagar at Chaguanas in 1986. The public event brought Hindu festival observance and Indo-Trinidadian performance and exhibitions into a shared civic space."
+summaries:
+  kids: "People in Trinidad started a big public celebration for Divali. Visitors could go to see performances and learn about the festival."
+  teen: "Divali Nagar developed as a public celebration organised by the National Council for Indian Culture. Its original setting at the Mid Centre Mall car park made the event accessible beyond any single congregation."
+region: "Chaguanas, Trinidad"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1986", latest: "1986", precision: year, circa: false }
+    grade: B
+    sources: [src.national-trust-2020-divali-nagar]
+    label: "First public festival in 1986"
+claims:
+  - text: "The National Trust traces Divali Nagar to 1986, credits the idea to Hansley Hanoomansingh, and records the Mid Centre Mall car park in Chaguanas as its venue until 1989."
+    grade: B
+    sources: [src.national-trust-2020-divali-nagar]
+  - text: "Trinidad and Tobago had already recognized Divali as a public holiday in 1966."
+    grade: B
+    sources: [src.national-trust-2020-divali-nagar]
+relations:
+  - { kind: related-to, target: event.nyc-schools-recognize-diwali }
+tags: ["hindu diaspora","divali","trinidad","festival"]
+review: { status: draft, author: codex-gpt-6 }

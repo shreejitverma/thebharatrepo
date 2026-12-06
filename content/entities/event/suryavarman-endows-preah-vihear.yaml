@@ -1,0 +1,57 @@
+id: event.suryavarman-endows-preah-vihear
+type: event
+kind: dharma
+names:
+  en: Suryavarman I endows the Shiva sanctuary at Preah Vihear
+  iast: Śrī Śikhareśvara-dāna
+  native: श्रीशिखरेश्वरदान
+summary: >-
+  During the first half of the eleventh century CE, under King Suryavarman I, the mountain
+  sanctuary of Sri Shikhareshvara (Preah Vihear) on the Dangrek escarpment was enlarged and
+  endowed. Doorway inscriptions record gifts of servants and land to the cliffside Shiva and tie
+  the shrine to the Angkorian court.
+summaries:
+  kids: >-
+    High on a steep cliff in northern Cambodia in the early 1000s CE, King Suryavarman I supported
+    and expanded the mountaintop Shiva temple of Preah Vihear.
+  teen: >-
+    Eleventh-century inscriptions on the gateways of Preah Vihear record gifts of servants and land
+    to the cliffside shrine of Sri Shikhareshvara in the time of King Suryavarman I.
+region: Dangrek Mountains, Preah Vihear, Cambodia
+location: { name: "Preah Vihear Temple", lat: 14.391, lon: 104.680 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1002 CE", latest: "1050 CE", precision: decade, circa: true }
+    grade: B
+    label: Reign of Suryavarman I (1002 to 1050 CE)
+    sources:
+      - src.unesco-2008-preah-vihear
+      - src.higham-2001-civilization-of-angkor
+      - src.sanderson-2009-saiva-age
+    note: Suryavarman I reigned from about 1002 to 1050 CE; inscriptions of his time on the Preah Vihear gopuras record gifts to the god, and one doorjamb text of the K.380 group is dated Saka 971 (1049 CE).
+claims:
+  - text: >-
+      Khmer inscriptions on the gopura doorjambs at Preah Vihear (the K.380 group) record gifts of
+      servants and land to Sri Shikhareshvara in the first half of the eleventh century, during
+      Suryavarman I's reign.
+    grade: A
+    sources:
+      - src.higham-2001-civilization-of-angkor
+      - src.sanderson-2009-saiva-age
+  - text: >-
+      Architectural campaigns under Suryavarman I and later Suryavarman II arranged five gopura
+      gateways along an 800-meter mountain axis leading to the cliff-edge sanctuary.
+    grade: B
+    sources:
+      - src.unesco-2008-preah-vihear
+      - src.freeman-1999-ancient-angkor
+relations:
+  - { kind: related-to, target: event.yajnavaraha-establishes-banteay-srei }
+wikidata: null
+image:
+  commons: "File:03 Prasat Preah Vihear-nX-06474.jpg"
+  alt: Stone sanctuary pavilions of Preah Vihear on the Dangrek escarpment, Cambodia
+  credit: PsamatheM
+  license: CC BY-SA 4.0
+tags: [angkor, preah-vihear, suryavarman-i, shaivism, dangrek]
+review: { status: draft, author: "gemini-4-hydrogen" }

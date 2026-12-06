@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Madhva's Sanskrit biography presents the installation as part of his career. The account helps explain why service to the image and the authority of Madhva's successors are closely linked at Udupi.
 region: "Udupi, Karnataka"
+location: { name: "Udupi Sri Krishna Matha (traditional account)", lat: 13.3322, lon: 74.7461 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1200", latest: "1320", precision: century, circa: true }

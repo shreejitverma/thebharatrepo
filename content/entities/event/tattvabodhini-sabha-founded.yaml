@@ -1,0 +1,31 @@
+id: event.tattvabodhini-sabha-founded
+type: event
+kind: dharma
+names:
+  en: "Debendranath Tagore establishes the Tattvabodhini Sabha"
+  native: "তত্ত্ববোধিনী সভা"
+  nativeLang: bn
+  iast: "Tattvabodhinī Sabhā"
+summary: "In 1839 Debendranath Tagore and his associates formed the group that became known as the Tattvabodhini Sabha. Its early Bengali discourses explored Vedantic worship, and the group later helped renew the Brahmo movement."
+summaries:
+  kids: "Debendranath Tagore started a group where people spoke in Bengali about religious ideas and how to live."
+  teen: "The association made Vedantic reflection part of Calcutta's public discussion. Discourses from its opening year survive in a collection published in 1841."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1839", latest: "1839", precision: year, circa: false }
+    grade: B
+    sources: [src.hatcher-2008-bourgeois-hinduism]
+    note: "Hatcher dates the association's formation to 1839 and discusses discourses delivered in 1839 and 1840."
+claims:
+  - text: "The Sabha's early Bengali discourses developed an approach to Vedanta that made space for religious life within household and professional responsibilities."
+    grade: B
+    sources: [src.hatcher-2008-bourgeois-hinduism]
+  - text: "A collection of discourses delivered in the group’s first year appeared in print in 1841."
+    grade: B
+    sources: [src.hatcher-2008-bourgeois-hinduism]
+relations:
+  - { kind: related-to, target: tradition.brahmo-sabha }
+  - { kind: related-to, target: text.upanishads }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

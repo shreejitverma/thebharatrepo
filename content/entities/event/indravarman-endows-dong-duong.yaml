@@ -1,0 +1,57 @@
+id: event.indravarman-endows-dong-duong
+type: event
+kind: dharma
+names:
+  en: Indravarman II endows the Buddhist monastery at Dong Duong
+  iast: Lakṣmīndralokeśvara-vihāra-pratiṣṭhā
+  native: लक्ष्मीन्द्रलोकेश्वरविहारप्रतिष्ठा
+summary: >-
+  In 875 CE, King Indravarman II of Champa established the monumental Mahayana Buddhist monastery
+  and temple of Lakshmindra Lokeshvara Svabhayada at Dong Duong (Indrapura) in central Vietnam.
+  Its Sanskrit foundation stele documents major Buddhist royal patronage alongside continuing Cham
+  Shaiva worship.
+summaries:
+  kids: >-
+    In 875 CE in central Vietnam, King Indravarman II built a huge Buddhist monastery complex at
+    Dong Duong dedicated to Lokeshvara while still honoring Shiva temples.
+  teen: >-
+    The 875 CE Dong Duong stele records King Indravarman II's foundation of a major Mahayana
+    monastic center in Indrapura, demonstrating both Buddhist and Shaiva patronage at the Cham
+    court.
+region: Dong Duong, Quang Nam, Vietnam
+location: { name: "Dong Duong, Quang Nam", lat: 15.614, lon: 108.352 }
+datings:
+  - method: epigraphic
+    range: { earliest: "875 CE", latest: "875 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 797 in the Dong Duong stele C.66
+    sources:
+      - src.lockhart-2011-cham-of-vietnam
+      - src.schweyer-2011-ancient-vietnam
+      - src.coedes-1968-indianized-states
+    note: The Sanskrit foundation inscription specifies Saka year 797, corresponding to 875 CE.
+claims:
+  - text: >-
+      Stele C.66 of 875 CE records that Indravarman II founded the monastery Lakshmindra Lokeshvara
+      Svabhayada at Indrapura (Dong Duong) with lands, attendants, and ritual goods.
+    grade: A
+    sources:
+      - src.lockhart-2011-cham-of-vietnam
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Indravarman II's Buddhist foundation did not end royal support for Shaiva sanctuaries, and
+      Shaiva worship continued as Champa's dynastic cult.
+    grade: B
+    sources:
+      - src.sanderson-2009-saiva-age
+      - src.schweyer-2011-ancient-vietnam
+relations:
+  - { kind: related-to, target: event.bhadravarman-founds-my-son-shrine }
+wikidata: null
+image:
+  commons: "File:Buddha, Tượng Phật Đồng Dương (BTLS. 4419), the Museum of Vietnamese History02.jpg"
+  alt: Bronze Buddha sculpture from the Dong Duong monastery in Quang Nam, Vietnam
+  credit: HappyMidnight
+  license: CC BY-SA 4.0
+tags: [champa, dong-duong, indravarman-ii, mahayana, lokeshvara]
+review: { status: draft, author: "gemini-4-hydrogen" }

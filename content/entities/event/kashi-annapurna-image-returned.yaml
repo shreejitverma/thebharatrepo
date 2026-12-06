@@ -1,0 +1,29 @@
+id: event.kashi-annapurna-image-returned
+type: event
+kind: dharma
+names:
+  en: "A repatriated Annapurna image is installed in Varanasi"
+  native: "काशी में अन्नपूर्णा प्रतिमा की पुनर्स्थापना"
+summary: >-
+  A stone image of Annapurna was returned from Canada and installed in Varanasi. It was installed at the Kashi Vishwanath temple precinct alongside other sacred images.
+summaries:
+  kids: >-
+    A sacred image of Annapurna came back from Canada and was placed in a temple precinct in Varanasi.
+  teen: >-
+    The repatriation involved a transfer from Canada to India's archaeological authorities and then to the temple precinct. Its installation returned the image to active worship.
+region: "Varanasi, Uttar Pradesh"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "2021", latest: "2021", precision: year, circa: false }
+    grade: B
+    label: "2021 installation"
+    sources: ["src.lazzaretti-2025-afterlives-of-repatriation"]
+claims:
+  - text: >-
+      Vera Lazzaretti traces the image from a Canadian collection back to Varanasi and documents its installation at the Kashi Vishwanath temple precinct.
+    grade: B
+    sources: ["src.lazzaretti-2025-afterlives-of-repatriation"]
+relations:
+  - { kind: related-to, target: event.ahilyabai-builds-vishvanath }
+tags: ["varanasi","repatriation","worship"]
+review: { status: draft, author: codex-gpt-6 }

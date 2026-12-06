@@ -1,0 +1,27 @@
+id: event.cow-protection-protest-at-parliament
+type: event
+kind: event
+names:
+  en: "Cow-protection protesters gather near Parliament"
+  native: "संसद के पास गोहत्या पर प्रतिबंध की मांग का प्रदर्शन"
+summary: >-
+  An alliance of religious organizations and political groups demonstrated near Parliament for a nationwide ban on cow slaughter. Violence broke out and the police opened fire.
+summaries:
+  kids: >-
+    Protesters gathered near Parliament to ask for a nationwide ban on killing cows. The protest turned violent.
+  teen: >-
+    A coalition sought national legislation on cattle slaughter. The confrontation near Parliament brought together debates over religious commitments, state policy and the limits of central action.
+region: "New Delhi"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1966", latest: "1966", precision: day, circa: false }
+    grade: B
+    label: "7 November 1966 protest"
+    sources: ["src.copland-2014-history-in-flux"]
+claims:
+  - text: >-
+      Ian Copland situates the 7 November demonstration in a wider campaign linking religious groups and political parties with the demand for a national ban.
+    grade: B
+    sources: ["src.copland-2014-history-in-flux"]
+tags: ["cow-protection","protest"]
+review: { status: draft, author: codex-gpt-6 }

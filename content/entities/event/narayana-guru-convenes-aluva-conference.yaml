@@ -1,0 +1,28 @@
+id: event.narayana-guru-convenes-aluva-conference
+type: event
+kind: dharma
+names:
+  en: "Narayana Guru convenes an interreligious conference at Aluva"
+  native: "ആലുവ സർവമത സമ്മേളനം"
+  nativeLang: ml
+  iast: "Āluva Sarvamata Sammēḷanaṃ"
+summary: "In 1924 Narayana Guru convened an interreligious conference at the Advaita Ashram in Aluva. The gathering encouraged participants to learn about other traditions through discussion."
+summaries:
+  kids: "Narayana Guru invited people from different religions to meet and learn about one another's beliefs."
+  teen: "At Aluva, participants approached religious difference as a subject of mutual inquiry. The meeting put Narayana Guru's concern with human unity into practice."
+region: "Aluva, Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1924", latest: "1924", precision: year, circa: false }
+    grade: B
+    sources: [src.kerala-tourism-aluva-all-religion-conference, src.cybil-2022-narayana-guru-political-society]
+    note: "The Kerala Department of Tourism dates the Aluva All-Religion Conference to 1924."
+claims:
+  - text: "The conference brought together representatives of Hinduism, Buddhism, Christianity and Islam for an exchange of ideas."
+    grade: B
+    sources: [src.kerala-tourism-aluva-all-religion-conference]
+relations:
+  - { kind: related-to, target: person.narayana-guru }
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

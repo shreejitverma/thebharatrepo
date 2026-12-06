@@ -1,0 +1,46 @@
+id: event.sarvashiva-endowment-at-thanjavur
+type: event
+kind: dharma
+names:
+  en: Rajendra Chola I endows Sarvashiva Pandita and his pupils at Thanjavur
+  iast: Rājendracōḻaṉ Tañcaiyil Carvaciva Paṇṭitarukku nivantam aḷittal
+  native: இராஜேந்திரசோழன் தஞ்சையில் சர்வசுவ பண்டிதருக்கு நிவந்தம் அளித்தல்
+  nativeLang: ta
+summary: >-
+  In his nineteenth regnal year (about 1031 CE), the Chola emperor Rajendra I issued an order
+  inscribed on the Brihadisvara temple at Thanjavur granting an annual paddy allowance to the temple
+  preceptor Sarvashiva Pandita. The record provides for his pupils and grand-pupils arriving from
+  northern regions of India, illustrating transregional Shaiva networks under Chola rule.
+summaries:
+  kids: >-
+    The Chola king Rajendra I carved an order on the Thanjavur temple wall giving rice every year to
+    support the chief teacher Sarvashiva and his students from northern India.
+  teen: >-
+    Dated to Rajendra I's nineteenth regnal year (c. 1031 CE), this Thanjavur inscription endows the
+    Shaiva preceptor Sarvashiva Pandita and his pupils from Aryadesa, Madhyadesa, and Gaudadesa.
+region: Thanjavur, Tamil Nadu
+location: { name: "Thanjavur, Tamil Nadu", lat: 10.78, lon: 79.13 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1031", latest: "1031", precision: year, circa: true }
+    grade: A
+    label: Nineteenth regnal year of Rajendra Chola I
+    sources: [src.hultzsch-1890-south-indian-inscriptions, src.sastri-1955-the-colas]
+    note: Inscription No. 20 on the south wall of the Thanjavur shrine is dated to Rajendra I's 19th regnal year (c. 1031 CE, counting his regnal years from 1012 CE, when he became co-regent).
+claims:
+  - text: >-
+      South-Indian Inscriptions Vol. II No. 20 records an annual endowment of 2,000 kalam of paddy
+      for Sarvashiva Pandita and his disciples from Aryadesa, Madhyadesa, and Gaudadesa.
+    grade: A
+    sources: [src.hultzsch-1890-south-indian-inscriptions, src.sastri-1955-the-colas]
+  - text: >-
+      Alexis Sanderson cites the Thanjavur endowment as key evidence for royal Chola patronage of
+      northern-derived Shaiva Siddhanta royal preceptors.
+    grade: B
+    sources: [src.sanderson-2009-saiva-age]
+relations:
+  - { kind: issued-by, target: person.rajendra-chola-i }
+  - { kind: located-at, target: site.brihadisvara-temple-thanjavur }
+  - { kind: related-to, target: polity.chola-dynasty }
+tags: [chola, thanjavur, shaiva-siddhanta, epigraphy, rajaguru]
+review: { status: draft, author: "gemini-4-hydrogen" }

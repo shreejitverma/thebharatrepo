@@ -16,6 +16,7 @@ summaries:
     The Ayodhyakanda turns the expected coronation into an exile. Rama accepts the cost of keeping
     his father's word, while Sita and Lakshmana insist on sharing his journey.
 region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }

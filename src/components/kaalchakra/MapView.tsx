@@ -16,11 +16,13 @@ import {
   REGIONS,
   TIME_ZOOMS,
   TIME_ZOOM_LABELS,
+  basemapExtentText,
   clampTime,
   clampToMap,
   extentsAt,
   isPreset,
   maxSpanFor,
+  onBasemap,
   panRegion,
   routesAt,
   stepTime,
@@ -230,7 +232,15 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
   const layout = useMemo(() => {
     const placed: Placed[] = [];
     let outside = 0;
+    // Entries placed beyond the basemap are never drawn: no pan or zoom can bring them into view.
+    let beyond = 0;
+    let selectedBeyond: KcItem | undefined;
     for (const item of items) {
+      if (!onBasemap(item.place!)) {
+        beyond++;
+        if (item.id === selectedId) selectedBeyond = item;
+        continue;
+      }
       const p = project(view, size, item.place!.lon, item.place!.lat);
       if (p.x < 0 || p.x > size.width || p.y < 0 || p.y > size.height) {
         outside++;
@@ -280,7 +290,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
         break;
       }
     }
-    return { byId, selected, nodes, labels, boxes, outside };
+    return { byId, selected, selectedBeyond, nodes, labels, boxes, outside, beyond };
   }, [items, lens, selectedId, view, size]);
 
   const extents = useMemo(
@@ -548,7 +558,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
   const sliderValue = Math.round(yearToUnit(t ?? unitToYear(1)) * SLIDER_MAX);
   const regionValue: RegionId | 'custom' = isPreset(region) ? region.preset : 'custom';
   const openIds = open ? open.ids : null;
-  const shownInView = items.length - layout.outside;
+  const shownInView = items.length - layout.outside - layout.beyond;
   const tabStops = layout.nodes.length + extents.length + routes.length;
 
   // When the focused marker, cluster or cluster-list entry unmounts (it joined or left a cluster, left the view, or
@@ -685,6 +695,11 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
         <strong>{moment ?? 'All time'}</strong>
         <span>{status}</span>
       </p>
+      {layout.selectedBeyond ? (
+        <p className="kc-map-beyond" data-testid="map-beyond">
+          {layout.selectedBeyond.name} is placed at {layout.selectedBeyond.place!.name}, beyond the edge of this map, which covers {basemapExtentText()}. It is not drawn on the map and stays in the list below.
+        </p>
+      ) : null}
       <div className="kc-map-controls">
         <label className="kc-map-field">
           <span>Region</span>
@@ -709,8 +724,9 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
         </span>
       </div>
       <div className="kc-map-frame">
-        {/* Every marker, cluster and extent is a tab stop, 40 to 60 of them at the full archive, so the first stop
-            offers a way past them to the list below, which holds the same entries. Hidden until it has focus. */}
+        {/* Every marker, cluster, extent and route is a tab stop, about 45 on a phone and 75 on a desktop at the full
+            archive, so the first stop offers a way past them to the list below, which holds the same entries. Hidden
+            until it has focus. */}
         {tabStops > 1 ? (
           <button type="button" className="skip-link kc-map-skip" onClick={() => listSummaryRef.current?.focus()}>
             Skip past the {tabStops} markers on the map
@@ -915,7 +931,8 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
       <div className="kc-scale-note">
         <p>
           {shownInView} of {items.length} {items.length === 1 ? 'entry is' : 'entries are'} inside this view
-          {layout.outside ? `; ${layout.outside} ${layout.outside === 1 ? 'lies outside it and is' : 'lie outside it and are'} in the list` : ''}.{' '}
+          {layout.outside ? `; ${layout.outside} ${layout.outside === 1 ? 'lies outside it and is' : 'lie outside it and are'} in the list` : ''}
+          {layout.beyond ? `; ${layout.beyond} ${layout.beyond === 1 ? 'is placed beyond the edge of the map and is' : 'are placed beyond the edge of the map and are'} only in the list` : ''}.{' '}
           {unplaced} matching {unplaced === 1 ? 'entry has' : 'entries have'} no recorded place and {unplaced === 1 ? 'is' : 'are'} not on the map.
         </p>
         <p>

@@ -1,0 +1,49 @@
+id: event.varahi-chaurasi-sanctuary-built
+type: event
+kind: dharma
+names:
+  en: Patrons build the Varahi temple at Chaurasi
+  iast: Caurāsī-vārāhī-mandira-nirmāṇam
+  native: चौरासीवाराहीमन्दिरनिर्माणम्
+summary: >-
+  In the early tenth century CE, patrons in the Prachi valley of coastal Odisha built the stone
+  temple at Chaurasi dedicated to the boar-headed Mother goddess Varahi. Featuring a rectangular
+  sanctum with a barrel-vaulted khakhara tower and esoteric exterior reliefs, the monument marks a
+  distinctive phase of Odishan Shakta temple architecture.
+summaries:
+  kids: >-
+    Builders in coastal Odisha constructed a stone temple at Chaurasi for Varahi, a fierce Mother
+    goddess shown with the head of a boar.
+  teen: >-
+    Built around the early tenth century CE in Odisha's Prachi valley, the Varahi temple at Chaurasi
+    pairs a rare khakhara-roofed Shakta shrine with sculptural panels linked to Tantric ritual.
+region: Chaurasi (Puri district), Odisha
+location: { name: "Chaurasi, Puri district, Odisha", lat: 20.06, lon: 86.10 }
+datings:
+  - method: art-historical
+    range: { earliest: "900", latest: "950", precision: decade, circa: true }
+    grade: C
+    label: Architectural and sculptural chronology of coastal Odisha
+    sources: [src.donaldson-1985-hindu-temple-art-orissa, src.dehejia-1979-early-stone-temples-orissa]
+    note: Thomas Donaldson and Vidya Dehejia assign the temple on stylistic and architectural grounds to the first half of the tenth century CE.
+claims:
+  - text: >-
+      The Chaurasi shrine enshrines a seated image of Varahi and follows the khakhara architectural
+      order reserved primarily for Shakta and Matrika temples in Odisha.
+    grade: B
+    sources: [src.donaldson-1985-hindu-temple-art-orissa, src.dehejia-1979-early-stone-temples-orissa]
+  - text: >-
+      Donaldson documents exterior erotic and ritual scenes on the temple walls as evidence of
+      Tantric cultic patronage in early tenth-century Odisha.
+    grade: B
+    sources: [src.donaldson-1985-hindu-temple-art-orissa]
+relations:
+  - { kind: related-to, target: polity.somavamshi-dynasty }
+  - { kind: related-to, target: event.hirapur-yoginis-installed }
+image:
+  commons: "File:Varahi Devi Temple , Chaurasi .jpg"
+  alt: Khakhara-roofed Varahi temple at Chaurasi in the Prachi valley, Odisha
+  credit: Bikashrd
+  license: CC BY-SA 4.0
+tags: [varahi, chaurasi, odisha, shakta, temple-architecture]
+review: { status: draft, author: "gemini-4-hydrogen" }

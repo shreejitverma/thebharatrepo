@@ -1,0 +1,52 @@
+id: event.plaosan-monastery-raised
+type: event
+kind: dharma
+names:
+  en: Rakai Pikatan and Sri Kahulunan sponsor the Candi Plaosan monastery
+summary: >-
+  In the mid-ninth century CE, Central Javanese royal patrons, among them Rakai Pikatan and a royal
+  lady titled Sri Kahulunan, built the twin Buddhist sanctuary complex of Candi Plaosan near
+  Prambanan. Short inscriptions on its shrines record donations by many members of the court.
+summaries:
+  kids: >-
+    About 1,150 years ago near Prambanan, rulers and nobles in Central Java built twin Buddhist
+    temples surrounded by dozens of smaller shrines with donor names carved on them.
+  teen: >-
+    Short donor inscriptions at Candi Plaosan Lor name Rakai Pikatan and Sri Kahulunan among the
+    patrons of a major Mahayana monastery built alongside Shaiva monuments in Central Java.
+region: Bugisan, Prambanan, Central Java, Indonesia
+location: { name: "Candi Plaosan", lat: -7.741, lon: 110.504 }
+datings:
+  - method: epigraphic
+    range: { earliest: "830 CE", latest: "860 CE", precision: decade, circa: true }
+    grade: B
+    label: Donor inscriptions naming Rakai Pikatan and Sri Kahulunan
+    sources:
+      - src.jordaan-1996-in-praise-of-prambanan
+      - src.degroot-2009-candi-space-landscape
+    note: Undated short inscriptions match the mid-ninth-century reign of Rakai Pikatan; de Casparis identified Sri Kahulunan with the Shailendra princess Pramodawardhani, an identification other scholars dispute.
+claims:
+  - text: >-
+      Short inscriptions on the subsidiary shrines at Plaosan Lor record gifts by Sri Maharaja Rakai
+      Pikatan, Sri Kahulunan, and court officials.
+    grade: A
+    sources:
+      - src.jordaan-1996-in-praise-of-prambanan
+      - src.degroot-2009-candi-space-landscape
+  - text: >-
+      The twin main temples and concentric rows of stupas and shrines attest shared Buddhist
+      patronage across Shailendra and Mataram court circles.
+    grade: B
+    sources:
+      - src.miksic-2017-ancient-southeast-asia
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.kalasan-sanctuary-endowed }
+wikidata: null
+image:
+  commons: "File:Plaosan temple.jpg"
+  alt: Twin Buddhist main sanctuaries and surrounding shrines at Candi Plaosan, Central Java
+  credit: Victoria Lara Labaila
+  license: CC BY-SA 4.0
+tags: [java, plaosan, mahayana, shailendra, mataram]
+review: { status: draft, author: "gemini-4-hydrogen" }

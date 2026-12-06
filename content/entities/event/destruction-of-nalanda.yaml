@@ -16,6 +16,7 @@ summaries:
     Khalji. The account does not name Nalanda, so historians distinguish this evidence from later claims
     about the site's destruction and library.
 region: Bihar, eastern India
+location: { name: "Nalanda Mahavihara, Bihar", lat: 25.1368, lon: 85.4438 }
 datings:
   - method: textual-internal
     range: { earliest: "1193 CE", latest: "1200 CE", precision: year, circa: true }

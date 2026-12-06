@@ -21,6 +21,7 @@ import { KIND_LABELS, READING_LEVEL_LABELS, ROUTE_KIND_LABELS, isTraditional, ci
 import { verifiedImage } from '@/lib/content/verification';
 import { formatYear } from '@/lib/time';
 import { yearToUnit } from '@/lib/time/scale';
+import { basemapExtentText, onBasemap } from '@/components/kaalchakra/mapState';
 
 export const dynamicParams = false;
 
@@ -123,7 +124,11 @@ export default async function EntityPage({ params }: { params: Promise<{ type: s
           {e.location ? (
             <p className="muted">
               Place: {e.location.name} ({coordinate(e.location.lat, 'N', 'S')}, {coordinate(e.location.lon, 'E', 'W')}).{' '}
-              <Link href={`${focus}&view=map`} prefetch={false}>Show on the map</Link>
+              {onBasemap(e.location) ? (
+                <Link href={`${focus}&view=map`} prefetch={false}>Show on the map</Link>
+              ) : (
+                <span data-testid="place-beyond-map">This place lies beyond the Kaalchakra map, which covers {basemapExtentText()}.</span>
+              )}
             </p>
           ) : null}
         </div>

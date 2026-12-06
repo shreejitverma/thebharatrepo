@@ -1,0 +1,48 @@
+id: event.airlangga-raises-pucangan-record
+type: event
+kind: dharma
+names:
+  en: Airlangga sets up the bilingual Pucangan inscription
+summary: >-
+  In 1041 CE, King Airlangga set up the bilingual Sanskrit and Old Javanese Pucangan inscription,
+  now in the Indian Museum, Kolkata (hence the name Calcutta Stone). It records the founding of a
+  hermitage at Pucangan, usually placed on Mount Penanggungan in East Java, and recounts
+  Airlangga's exile and recovery of the kingdom.
+summaries:
+  kids: >-
+    In 1041 CE, King Airlangga placed a tall inscribed stone in East Java to support a mountain
+    hermitage and tell the story of how he rebuilt his kingdom.
+  teen: >-
+    Written in Sanskrit verse and Old Javanese prose, Airlangga's 1041 CE Pucangan inscription
+    connects religious merit and forest retreat to his restoration of East Javanese sovereignty.
+region: Mount Penanggungan, East Java, Indonesia
+location: { name: "Mount Penanggungan, East Java", lat: -7.61, lon: 112.62 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1041 CE", latest: "1041 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 963 in the Pucangan (Calcutta) stone
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.kinney-2003-worshiping-siva-and-buddha
+    note: The inscription is dated Saka 963, corresponding to 1041 CE; the location of the Pucangan hermitage has been debated since Stutterheim (1937), though it is usually placed on Mount Penanggungan.
+claims:
+  - text: >-
+      The Pucangan inscription of 1041 CE records Airlangga's foundation of a hermitage at Pucangan
+      and narrates the catastrophe (pralaya) of 1016 CE and his subsequent campaigns.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.hall-2011-early-southeast-asia
+  - text: >-
+      Written in both Sanskrit and Old Javanese, the stele traces Airlangga's descent through
+      Balinese and East Javanese royal lines.
+    grade: B
+    sources:
+      - src.pollock-2006-language-of-the-gods
+      - src.miksic-2017-ancient-southeast-asia
+relations:
+  - { kind: related-to, target: event.mpu-kanwa-writes-arjunawiwaha }
+wikidata: null
+tags: [java, airlangga, pucangan, epigraphy, hermitage]
+review: { status: draft, author: "gemini-4-hydrogen" }

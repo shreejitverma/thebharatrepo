@@ -8,6 +8,7 @@ summaries:
   kids: "A temple record says that a Travancore ruler gave money to help pay for work at the shrine of Bhagavati at Kanyakumari."
   teen: "The Kanyakumari plate itemises temple expenditure and names a contribution from Balarama Varman. It gives direct evidence of Travancore patronage at the coastal shrine."
 region: "Kanyakumari, Tamil Nadu"
+location: { name: "Kanyakumari, Tamil Nadu", lat: 8.0911, lon: 77.5417 }
 datings:
   - method: epigraphic
     range: { earliest: "1760", latest: "1761", precision: year, circa: true }

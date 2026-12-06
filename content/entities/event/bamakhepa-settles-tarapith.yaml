@@ -1,0 +1,52 @@
+id: event.bamakhepa-settles-tarapith
+type: event
+kind: dharma
+names:
+  en: Bamakhepa takes up residence at Tarapith
+  iast: Bāmākhēpāra Tārāpīṭha-vāsaḥ
+  native: বামাখ্যাপার তারাপীঠ বাস
+  nativeLang: bn
+  alternates:
+    - Bamakhepa at Tarapith cremation grounds
+summary: >-
+  The Tantric sadhaka Bamacharan Chattopadhyay (1837 to 1911), popularly known as Bamakhepa
+  ("the mad saint of Tara"), came to Tarapith in Birbhum as a young man and lived at its temple
+  and cremation ground until his death. His ecstatic, rule-breaking devotion to Tara as Mother drew
+  wide pilgrimage followings and made Tarapith one of Bengal's foremost Shakta shrines.
+summaries:
+  kids: >-
+    The famous saint Bamakhepa spent decades living in the Tarapith temple grounds in the late
+    1800s, inspiring visitors from all over Bengal with his simple love for Goddess Tara.
+  teen: >-
+    In the nineteenth century, the ecstatic mystic Bamakhepa settled at Tarapith's
+    cremation grounds in Birbhum, blending Tantric asceticism with childlike bhakti toward Tara
+    and widening the shrine's popularity.
+region: Tarapith, Birbhum district, West Bengal
+location: { name: "Tarapith, Birbhum, West Bengal", lat: 24.1130, lon: 87.7995 }
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1855", latest: "1911", precision: decade, circa: true }
+    grade: C
+    label: Residence at Tarapith from early adulthood until his death in 1911
+    sources: [src.mcdaniel-1989-madness-of-the-saints, src.kinsley-1997-tantric-visions, src.mcdaniel-2004-offering-flowers]
+    note: >-
+      Biographies of Bamakhepa (1837 to 1911 CE), from which modern studies draw, have him come to
+      Tarapith in his youth and train there under the Tantric teachers Kailashpati Baba and
+      Mokshadananda; no contemporary record fixes the year he settled.
+claims:
+  - text: >-
+      June McDaniel examines Bamakhepa (1837-1911) as a classic exemplar of Bengali devotional
+      ecstasy (khepa), who ignored formal ritual impurity rules while practicing cremation-ground
+      sadhana beside the Dwaraka River at Tarapith.
+    grade: B
+    sources: [src.mcdaniel-1989-madness-of-the-saints, src.mcdaniel-2004-offering-flowers]
+  - text: >-
+      David Kinsley observes that legends of Bamakhepa's intimate relationship with the Goddess
+      transformed Tarapith from a local Birbhum Tantric site into a major pan-Bengali Shakta
+      pilgrimage center.
+    grade: B
+    sources: [src.kinsley-1997-tantric-visions]
+relations:
+  - { kind: related-to, target: event.ramprasad-sings-shyama-songs }
+tags: [bamakhepa, tarapith, tara, birbhum, bengal, tantra, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

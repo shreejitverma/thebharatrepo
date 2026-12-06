@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Entwistle reconstructs Haridas's residence at Nidhivan from the traditions of his followers. The community's sung poetry reflects devotion shaped by the perspective of Radha's companions, or sakhis.
 region: "Nidhivan, Vrindavan, Uttar Pradesh"
+location: { name: "Nidhivan, Vrindavan", lat: 27.5833, lon: 77.6976 }
 datings:
   - method: textual-internal
     range: { earliest: "1510", latest: "1600", precision: century, circa: true }

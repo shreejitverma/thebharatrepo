@@ -8,6 +8,7 @@ summaries:
   kids: "Uday Shankar opened a school in the hills near Almora. Students learned different kinds of dance and music and used them to make new work."
   teen: "Scholars give two founding years for Shankar’s Almora centre. Its teachers brought several Indian performance traditions into a school where students also developed new group work."
 region: "Simtola, Almora, present-day Uttarakhand"
+location: { name: "Almora, Uttarakhand", lat: 29.6200, lon: 79.6700 }
 datings:
   - method: documentary
     range: { earliest: "1939", latest: "1939", precision: year, circa: false }

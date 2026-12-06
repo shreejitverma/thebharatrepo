@@ -19,7 +19,7 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { checkRelations, type RelationStats } from './relations';
 import { unfinishedFields } from './scaffold-markers';
-import { sameTitle, volumesMatch } from './similarity';
+import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
 import type { z } from 'zod';
 import {
   ArticleFrontmatterSchema,
@@ -309,6 +309,9 @@ export function sameWork(a: Source, b: Source): boolean {
   // lookup, neither record has dropped a volume number, so the rule is strict in both directions. The titles must
   // also match both ways, since sameTitle lets a cited volume match a registry record that omits its number.
   if (!volumesMatch(a.title, b.title)) return false;
+  // Two records the archive wrote both carry their work's main title, so words shared only with a subtitle
+  // never make them one work.
+  if (subtitleOnlyOverlap(a.title, b.title)) return false;
   return sameTitle(a.title, b.title) && sameTitle(b.title, a.title);
 }
 

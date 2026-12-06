@@ -8,6 +8,7 @@ summaries:
   kids: "An Indian-built rocket carried the Rohini satellite into orbit in July 1980. It was India's first successful satellite launch using its own rocket."
   teen: "The SLV-3 E2 flight placed Rohini RS-1 in Earth orbit on 18 July 1980. The earlier SLV-3 E1 attempt had failed to put its payload in orbit."
 region: "Sriharikota, Andhra Pradesh"
+location: { name: "Satish Dhawan Space Centre, Sriharikota", lat: 13.7172, lon: 80.2222 }
 datings:
   - method: documentary
     range: { earliest: "1980", latest: "1980", precision: day, circa: false }

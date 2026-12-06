@@ -1,0 +1,25 @@
+id: event.truro-reaches-natal
+type: event
+kind: event
+names:
+  en: "The Truro brings indentured Indian workers to Natal"
+summary: "The Truro arrived at Port Natal from Madras on 16 November 1860 at the start of the colony's Indian indenture scheme. Migrants and their descendants later built Hindu institutions in Natal."
+summaries:
+  kids: "The Truro brought workers from India to Durban. Later, Indian families in Natal set up Hindu temples and other places to gather."
+  teen: "The Gandhi-Luthuli Documentation Centre traces recruitment to the ports of Madras and Calcutta. The Truro opened a series of indenture voyages that continued into 1911."
+region: "Port Natal (Durban), South Africa"
+datings:
+  - method: documentary
+    range: { earliest: "1860", latest: "1860", precision: day, circa: false }
+    grade: A
+    sources: [src.ukzn-ships-list]
+    label: "Arrival on 16 November 1860"
+claims:
+  - text: "The University of KwaZulu-Natal's ship register places the Truro first in its list of Indian indenture voyages to Natal."
+    grade: A
+    sources: [src.ukzn-ships-list]
+  - text: "Younger traces differing Tamil and north Indian religious traditions in South Africa to migration under indenture."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+tags: ["hindu diaspora","indenture","south africa"]
+review: { status: draft, author: codex-gpt-6 }

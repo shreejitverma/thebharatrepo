@@ -1,0 +1,27 @@
+id: event.bhaktivedanta-manor-public-worship-approved
+type: event
+kind: event
+names:
+  en: "British authorities authorize public worship at Bhaktivedanta Manor"
+summary: "A British planning decision in 1996 permitted public worship at Bhaktivedanta Manor in Hertfordshire. It resolved a dispute over access to the temple and the impact of festival traffic on Letchmore Heath."
+summaries:
+  kids: "People who worshipped at Bhaktivedanta Manor wanted to keep visiting the temple. A planning decision let them continue to worship there."
+  teen: "Worshippers campaigned to keep access to Bhaktivedanta Manor while the authorities considered the impact of visitor traffic. The decision accommodated public worship alongside arrangements to divert traffic from the village."
+region: "Letchmore Heath, Hertfordshire, United Kingdom"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1996", latest: "1996", precision: year, circa: false }
+    grade: B
+    sources: [src.nye-1998-iskcon-bhaktivedanta-manor]
+    label: "Planning decision allowing public worship"
+claims:
+  - text: "Malory Nye identifies the 1996 planning decision as the outcome of a dispute over the Manor's use for public worship."
+    grade: B
+    sources: [src.nye-1998-iskcon-bhaktivedanta-manor]
+  - text: "A proposed access road allowed visitors to reach the property without passing through the village."
+    grade: B
+    sources: [src.nye-1998-iskcon-bhaktivedanta-manor]
+relations:
+  - { kind: related-to, target: event.harrison-donates-bhaktivedanta-manor }
+tags: ["hindu diaspora","united kingdom","iskcon","planning law"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,31 @@
+id: event.rukhmabai-conjugal-rights-case
+type: event
+kind: event
+names:
+  en: "Rukhmabai contests a suit to compel her to live with her husband"
+summary: "Rukhmabai Raut resisted Dadaji Bhikaji's suit in the Bombay High Court to compel her to live with him after a marriage contracted in childhood. The proceedings and ensuing settlement prompted public debate about consent and the legal authority of husbands."
+summaries:
+  kids: "Rukhmabai was married as a child. When her husband went to court to make her live with him, she stood up for her right to decide."
+  teen: "The litigation tested whether a colonial court could order cohabitation after a childhood marriage. The case became part of a wider public debate about consent and marriage law."
+region: "Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1884", latest: "1888", precision: year, circa: false }
+    grade: B
+    label: "Suit and settlement"
+    sources: [src.chandra-1998-enslaved-daughters, src.sharma-2020-rukhmabais-fight, src.kosambi-1995-rakhmabai-case, src.sharma-2021-rewriting-rukhmabai-judgment]
+    note: "The range runs from the suit filed in 1884 to the last appellate proceedings and settlement in 1888."
+claims:
+  - text: "In September 1885 Justice Pinhey dismissed Bhikaji's suit for restitution of conjugal rights."
+    grade: B
+    sources: [src.chandra-1998-enslaved-daughters, src.sharma-2020-rukhmabais-fight, src.kosambi-1995-rakhmabai-case]
+  - text: "The Bombay High Court reversed the dismissal on appeal in 1886. On rehearing, Justice Farran ordered cohabitation in 1887. An appeal and a private settlement followed."
+    grade: B
+    sources: [src.chandra-1998-enslaved-daughters, src.sharma-2020-rukhmabais-fight, src.kosambi-1995-rakhmabai-case, src.sharma-2021-rewriting-rukhmabai-judgment]
+  - text: "The controversy gave public visibility to the question of consent in childhood marriages before the Age of Consent Act of 1891."
+    grade: B
+    sources: [src.sharma-2020-rukhmabais-fight, src.kosambi-1995-rakhmabai-case]
+relations:
+  - { kind: related-to, target: event.brahmo-rupture-cooch-behar-marriage, note: "Both controversies prompted debate about childhood marriage." }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

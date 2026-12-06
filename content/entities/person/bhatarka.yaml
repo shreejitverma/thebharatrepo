@@ -4,6 +4,7 @@ kind: person
 names:
   en: Bhatarka
   iast: Bhaṭārka
+  native: भटार्क
 summary: Bhatarka was the military commander named at the head of the Maitraka genealogy. The later
   grants preserve his title and distinguish it from the royal titles used by his successors.
 summaries:
@@ -12,6 +13,7 @@ summaries:
   teen: Maitraka charters use the title senapati for Bhatarka. The sequence of titles in these records
     helps trace how his family became royal.
 region: Saurashtra
+location: { name: "Valabhi (Vallabhipur, principal seat)", lat: 21.8878, lon: 71.8795 }
 datings:
   - method: epigraphic
     range:

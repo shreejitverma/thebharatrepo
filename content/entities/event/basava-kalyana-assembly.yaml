@@ -3,6 +3,8 @@ type: event
 kind: dharma
 names:
   en: "Basava gathers devotees at Kalyana in Lingayat tradition"
+  iast: Anubhava Maṇṭapa
+  native: ಅನುಭವ ಮಂಟಪ
 summary: >-
   Lingayat tradition remembers Basava and other Shiva devotees gathering for discussions at Kalyana. The assembly, known as Anubhava Mantapa, represents a setting where people from different occupations could share their religious experiences.
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: >-
     Stories about Basava's circle picture a community of Shiva devotees debating spiritual experience. Later Kannada works used dialogue to bring together sayings linked to members of that circle.
 region: "Kalyana, now Basavakalyan, Karnataka"
+location: { name: "Basavakalyan (Kalyana, traditional site)", lat: 17.8700, lon: 76.9500 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1100", latest: "1200", precision: century, circa: true }

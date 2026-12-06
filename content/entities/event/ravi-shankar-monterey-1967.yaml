@@ -8,6 +8,7 @@ summaries:
   kids: "Ravi Shankar played the sitar at a music festival in California in 1967. Alla Rakha played the tabla, and a tanpura supplied a steady background sound."
   teen: "At the 1967 Monterey festival, Shankar presented a Hindustani classical performance to an international pop festival audience. A photograph and the released recording document the performance and its instrumental ensemble."
 region: "Monterey, California, United States"
+location: { name: "Monterey, California", lat: 36.6002, lon: -121.8947 }
 datings:
   - method: documentary
     range: { earliest: "1967", latest: "1967", precision: year, circa: false }

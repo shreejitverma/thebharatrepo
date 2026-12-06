@@ -1,0 +1,28 @@
+id: event.suriname-arya-dewaker-temple-opens
+type: event
+kind: dharma
+names:
+  en: "Arya Dewaker opens its main temple in Paramaribo"
+summary: "Arya Dewaker opened its main temple in Paramaribo on 11 February 2001. Its octagonal worship hall puts a fire altar at the centre, with a surrounding veranda adapted to the tropical climate."
+summaries:
+  kids: "A Hindu group opened an eight-sided temple in Paramaribo. People gather around a fire altar inside the main hall."
+  teen: "The Arya Dewaker mandir served as a national centre for Arya Samaj worship and education. Its design combined the requirements of Vedic fire ritual with architectural forms suited to Suriname."
+region: "Paramaribo, Suriname"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "2001", latest: "2001", precision: day, circa: false }
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+    label: "Official opening on 11 February 2001"
+claims:
+  - text: "Freek Bakker dates the official opening to 11 February 2001 and notes that an international congress accompanied it."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+  - text: "Bakker describes the fire altar at the centre of the octagonal worship hall and the covered veranda around it."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+relations:
+  - { kind: related-to, target: event.suriname-arya-dewaker-founded }
+  - { kind: related-to, target: tradition.arya-samaj }
+tags: ["hindu diaspora","suriname","temple","arya samaj"]
+review: { status: draft, author: codex-gpt-6 }

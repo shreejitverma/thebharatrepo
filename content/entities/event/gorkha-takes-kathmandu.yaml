@@ -3,6 +3,7 @@ type: event
 kind: event
 names:
   en: Prithvi Narayan Shah takes Kathmandu
+  iast: Pṛthvīnārāyaṇa Śāhale Kāṭhamāḍauṃ kabjā gare
   native: पृथ्वीनारायण शाहले काठमाडौं कब्जा गरे
   nativeLang: ne
 summary: Prithvi Narayan Shah of Gorkha entered Kathmandu in September 1768. The capture transferred the
@@ -13,6 +14,7 @@ summaries:
   teen: The capture came during a wider campaign for the Kathmandu Valley. Control of Kathmandu gave the
     Shah ruler a former Malla palace and a major ceremonial centre.
 region: Kathmandu, Nepal
+location: { name: "Kathmandu, Nepal", lat: 27.7100, lon: 85.3200 }
 datings:
   - method: documentary
     range:

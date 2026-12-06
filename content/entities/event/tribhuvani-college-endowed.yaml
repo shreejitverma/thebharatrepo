@@ -1,0 +1,69 @@
+id: event.tribhuvani-college-endowed
+type: event
+kind: science
+names:
+  en: Chola charter endows a temple college at Tribhuvani
+  iast: Tribhuvani-vidyāsthāna-dānaśāsanam
+  native: திருபுவனி வேதக் கல்லூரி மானியக் கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  An inscription dated to the 30th regnal year of Rajadhiraja I (1048 CE) at the Varadaraja
+  Perumal temple in Tribhuvani records a major endowment supporting 260 students and 12 teachers.
+  The curriculum combined Vedic recitation with grammar, Vedanta, Mimamsa, and epic exposition of
+  the Mahabharata and Ramayana.
+summaries:
+  kids: >-
+    In 1048 CE, a Chola temple inscription at Tribhuvani funded 12 teachers and 260 students to
+    study the Vedas, grammar, philosophy, and the epics.
+  teen: >-
+    Dated to 1048 CE under Rajadhiraja I, the Tribhuvani inscription specifies daily grain rations
+    and salaries for 260 students and 12 teachers studying Vedas, Vedanta, and narrative epics.
+region: Tribhuvani, Puducherry
+location:
+  name: Tribhuvani
+  lat: 11.923
+  lon: 79.644
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1048
+      latest: 1048
+      precision: year
+      circa: false
+    grade: A
+    label: Thirtieth regnal year of Rajadhiraja I
+    sources:
+      - src.sastri-1955-the-colas
+      - src.balasubrahmanyam-1975-middle-chola-temples
+    note: >-
+      Dated in the 30th regnal year of Chola king Rajadhiraja I, corresponding to 1048 CE.
+claims:
+  - text: >-
+      The Tribhuvani inscription records provision for 260 students and 12 teachers at
+      Tribhuvanamadevi-chaturvedimangalam, supported by dedicated land revenues.
+    grade: A
+    sources:
+      - src.sastri-1955-the-colas
+      - src.scharfe-2002-education-in-ancient-india
+  - text: >-
+      Instruction included the Rigveda, Yajurveda, Samaveda, Satyashadha and Vaikhanasa sutras,
+      Vedanta, Rupavatara grammar, and public recitation of the Mahabharata and Ramayana.
+    grade: A
+    sources:
+      - src.sastri-1955-the-colas
+      - src.subbarayalu-2012-south-india-under-cholas
+relations:
+  - kind: patronised-by
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: text.mahabharata
+  - kind: related-to
+    target: text.valmiki-ramayana
+tags:
+  - chola
+  - epigraphy
+  - temple-college
+  - sanskrit-education
+review:
+  status: draft
+  author: gemini-4-hydrogen

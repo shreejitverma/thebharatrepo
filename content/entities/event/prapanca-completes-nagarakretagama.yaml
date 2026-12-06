@@ -1,0 +1,53 @@
+id: event.prapanca-completes-nagarakretagama
+type: event
+kind: art
+names:
+  en: Prapanca completes the Desawarnana (Nagarakretagama) of Majapahit
+  iast: Deśawarṇana
+summary: >-
+  In 1365 CE, the Buddhist court official and poet Mpu Prapanca completed the Old Javanese poem
+  Desawarnana, widely known as the Nagarakretagama. Dedicated to King Hayam Wuruk (Rajasanagara),
+  the work surveys Majapahit's court, royal tours, and Shaiva, Buddhist, and Rishi domains.
+summaries:
+  kids: >-
+    In 1365 CE, a court poet named Prapanca finished a long Javanese poem describing the Majapahit
+    kingdom, its festivals, and its Hindu and Buddhist temples.
+  teen: >-
+    Completed in 1365 CE, Prapanca's Nagarakretagama provides a firsthand fourteenth-century map
+    of Majapahit's political geography and its parallel Shaiva and Buddhist religious estates.
+region: Trowulan, East Java, Indonesia
+location: { name: "Trowulan (Majapahit)", lat: -7.559, lon: 112.382 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1365 CE", latest: "1365 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 1287 colophon in the Desawarnana
+    sources:
+      - src.robson-1995-desawarnana
+      - src.zoetmulder-1974-kalangwan
+    note: The text states that it was completed in Ashvina of Saka 1287, corresponding to September-October 1365 CE.
+claims:
+  - text: >-
+      Mpu Prapanca completed the Desawarnana in Saka 1287 (1365 CE) during the reign of Hayam
+      Wuruk (Rajasanagara) at Majapahit.
+    grade: A
+    sources:
+      - src.robson-1995-desawarnana
+      - src.zoetmulder-1974-kalangwan
+  - text: >-
+      The poem catalogues Majapahit's court ceremonies, royal memorial sanctuaries, and the parallel
+      superintendence of Shaiva and Buddhist religious foundations.
+    grade: A
+    sources:
+      - src.robson-1995-desawarnana
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.panataran-chronicle-phase }
+wikidata: null
+image:
+  commons: "File:Nagarakertagama.jpg"
+  alt: Palm-leaf lontar manuscript of the Old Javanese Nagarakretagama
+  credit: Unknown author
+  license: Public domain
+tags: [majapahit, nagarakretagama, java, kakawin, shaiva-buddhist]
+review: { status: draft, author: "gemini-4-hydrogen" }

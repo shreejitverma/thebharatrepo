@@ -1,0 +1,29 @@
+id: event.vallalar-opens-vadalur-satya-gnana-sabhai
+type: event
+kind: dharma
+names:
+  en: "Vallalar opens the Satya Gnana Sabhai at Vadalur"
+  native: "வடலூர் சத்திய ஞான சபை திறப்பு"
+  nativeLang: ta
+  iast: "Vaṭalūr Cattiya Ñāṉa Capai Tiṟappu"
+summary: "In 1872, a worship hall called the Satya Gnana Sabhai opened at Vadalur under the direction of Ramalinga Swamigal, known as Vallalar. Worship centred on a lamp that represented divine grace. The community also ran a free kitchen."
+summaries:
+  kids: "Vallalar opened a hall where a flame stood for divine grace. His community also ran a place where people in need could eat."
+  teen: "The Vadalur hall gave Ramalinga's teaching about divine grace a public ritual setting. Worship centred on light, and his community placed compassion for the hungry at the heart of its work."
+region: "Vadalur, Madras Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1872", latest: "1872", precision: year, circa: false }
+    grade: B
+    sources: [src.weiss-2019-emergence-of-modern-hinduism, src.raman-2022-transformation-tamil-religion]
+    note: "Weiss and Raman place the establishment of the worship hall in 1872."
+claims:
+  - text: "The lamp represented the divine as the Great Light of Grace, or Arutperunjoti."
+    grade: B
+    sources: [src.weiss-2019-emergence-of-modern-hinduism, src.raman-2022-transformation-tamil-religion]
+  - text: "The hall and the Vadalur almshouse were central institutions of Ramalinga's movement."
+    grade: B
+    sources: [src.weiss-2019-emergence-of-modern-hinduism, src.raman-2022-transformation-tamil-religion]
+relations: []
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

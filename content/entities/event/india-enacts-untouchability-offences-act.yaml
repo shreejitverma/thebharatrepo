@@ -1,0 +1,33 @@
+id: event.india-enacts-untouchability-offences-act
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Untouchability (Offences) Act"
+  native: "अस्पृश्यता (अपराध) अधिनियम का अधिनियमन"
+summary: >-
+  Parliament provided penalties for enforcing caste-based disabilities prohibited by the Constitution's abolition of untouchability. The Act covered restrictions on access to public places of worship.
+summaries:
+  kids: >-
+    The law made it punishable to keep someone from certain public places, such as places of worship, on grounds of untouchability.
+  teen: >-
+    Article 17 abolished untouchability. The 1955 Act created criminal penalties for enforcing disabilities arising from it, including some barriers to worship.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "1955", latest: "1955", precision: day, circa: false }
+    grade: A
+    label: "8 May 1955 enactment"
+    sources: ["src.india-1955-protection-civil-rights-act"]
+claims:
+  - text: >-
+      The Act makes it an offence, on grounds of untouchability, to prevent entry into a public place of worship open to others of the same religion or a section of it.
+    grade: A
+    sources: [{ id: "src.india-1955-protection-civil-rights-act", locator: "Section 3" }]
+  - text: >-
+      A 1976 amendment renamed it the Protection of Civil Rights Act.
+    grade: A
+    sources: [{ id: "src.india-1955-protection-civil-rights-act", locator: "Section 1 and accompanying amendment note" }]
+relations:
+  - { kind: related-to, target: event.constitution-adopted-and-commenced }
+tags: ["caste","civil-rights","temple-entry"]
+review: { status: draft, author: codex-gpt-6 }

@@ -8,6 +8,7 @@ summaries:
   kids: "Birju Maharaj turned stories of Krishna into a long dance play called Krishnayan. He used the steps and gestures of Kathak to tell the story."
   teen: "Krishnayan belongs to Birju Maharaj’s full-length dance dramas of the 1970s. The production put Kathak’s movement and expressive storytelling to work in an ensemble format."
 region: "New Delhi"
+location: { name: "New Delhi", lat: 28.6139, lon: 77.2089 }
 datings:
   - method: documentary
     range: { earliest: "1970", latest: "1980", precision: decade, circa: true }

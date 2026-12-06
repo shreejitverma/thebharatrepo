@@ -3,6 +3,8 @@ type: "event"
 kind: "event"
 names:
   en: "Battle of Khanwa"
+  iast: Khānvā kā Yuddh
+  native: खानवा का युद्ध
 summary: "Babur defeated a coalition headed by Rana Sanga at Khanwa in 1527. The victory helped
   secure Mughal power in northern India after Panipat."
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: "The battle brought Babur's army against a coalition led by Mewar that included Hasan Khan of
     Mewat. Babur's account provides direct testimony shaped by his role in the conflict."
 region: "Khanwa, Rajasthan"
+location: { name: "Khanwa, Rajasthan", lat: 27.0353, lon: 77.5431 }
 datings:
   - method: "documentary"
     range:

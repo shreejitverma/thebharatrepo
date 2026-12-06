@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { primaryDating, summarizeDatings } from './lens';
 import type { YearRange } from '../time';
+
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 const year = (astro: number): YearRange => ({ earliest: astro, latest: astro, precision: 'year', circa: false });
 const kaliEpoch = { method: 'traditional-siddhantic' as const, grade: 'D' as const, range: year(-3101) };
@@ -57,6 +60,5 @@ describe('primary dating for one-line summaries', () => {
     expect(item.anchor.tradition).toBe(rangeAnchor(chosen.range));
     const kc = kcPrimary(item, 'both')!;
     expect(formatDating(kc, 'ce')).toBe(summarizeDatings(krishna.datings));
-    // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.
-  }, 30_000);
+  });
 });

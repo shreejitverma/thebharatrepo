@@ -1,0 +1,29 @@
+id: event.batu-caves-murugan-statue-unveiled
+type: event
+kind: dharma
+names:
+  en: "The monumental Murugan statue is unveiled at Batu Caves"
+summary: "A 42.7-metre statue of Murugan was unveiled at Batu Caves in January 2006. It stands at the approach to the limestone cave shrine visited by Thaipusam pilgrims."
+summaries:
+  kids: "A tall statue of Murugan was put up by the steps to Batu Caves. People visiting the shrine can see it before they climb to the cave."
+  teen: "The 2006 installation added a monumental image of Murugan at the entrance to a pilgrimage site that had hosted Thaipusam for over a century."
+region: "Batu Caves, Selangor, Malaysia"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "2006", latest: "2006", precision: year, circa: false }
+    grade: B
+    sources: [src.zulkifli-2018-batu-caves-tourism]
+    label: "Unveiling in January 2006"
+claims:
+  - text: "Zulkifli and Yalumalai report the unveiling in January 2006 and give the height as 42.7 metres."
+    grade: B
+    sources: [src.zulkifli-2018-batu-caves-tourism]
+relations:
+  - { kind: related-to, target: event.batu-caves-thaipusam-established }
+image:
+  commons: "File:Murugan statue by the entrance to Batu caves, near Kuala Lumpur (5089927479).jpg"
+  alt: "Gold-coloured Murugan statue at the entrance to Batu Caves, photographed in 2010"
+  credit: "John Mason"
+  license: "CC BY 2.0"
+tags: ["hindu diaspora","murugan","thaipusam","malaysia"]
+review: { status: draft, author: codex-gpt-6 }

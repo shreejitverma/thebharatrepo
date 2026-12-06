@@ -1,0 +1,30 @@
+id: event.adi-saiva-sivachariyargal-ruling
+type: event
+kind: event
+names:
+  en: "The Supreme Court rules on Tamil Nadu's temple priest appointment order"
+summary: >-
+  The Supreme Court disposed of petitions challenging Tamil Nadu's 2006 order on appointing temple priests. It held that appointment disputes require consideration of the applicable Agamas and their conformity with the Constitution.
+summaries:
+  kids: >-
+    The Court said that disputes about appointing a priest depend on the temple's ritual rules and whether those rules fit the Constitution.
+  teen: >-
+    The judges required a case-by-case inquiry into the temple's Agamas, or ritual texts, and the constitutional validity of their requirements.
+region: "Tamil Nadu"
+datings:
+  - method: documentary
+    range: { earliest: "2015", latest: "2015", precision: day, circa: false }
+    grade: A
+    label: "16 December 2015 judgment"
+    sources: ["src.supreme-court-2015-adi-saiva"]
+claims:
+  - text: >-
+      The Court directed that priestly appointments take account of the relevant Agamas, once identified, within constitutional limits.
+    grade: A
+    sources: [{ id: "src.supreme-court-2015-adi-saiva", locator: "Paragraphs 43 and 44" }]
+relations:
+  - { kind: related-to, target: event.seshammal-temple-appointments-ruling }
+  - { kind: related-to, target: event.adithayan-priest-appointment-judgment }
+  - { kind: related-to, target: event.madras-hrce-act-recast }
+tags: ["priesthood","temple-administration","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

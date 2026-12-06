@@ -4,6 +4,9 @@ import { articleGradeSummary, buildCitationIndex, buildReferences, citedByCount,
 import { CorrectionSchema, EntitySchema, SourceSchema } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
+
 const src = (id: string) => SourceSchema.parse({ id, type: 'book', title: `Title of ${id}`, authors: ['A Author'], isbn: '9780520242258' });
 
 describe('buildReferences', () => {

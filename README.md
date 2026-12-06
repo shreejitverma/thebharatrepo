@@ -202,8 +202,11 @@ Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,e
 ## Map view
 
 - Shows every entity that has a `location`, clustered when markers would overlap, with an accessible list of the same entries below the map.
+- A deep link to an entry (`?view=map&id=`) with no `region` opens on the default region when it holds the place, else on the wide region, else (a place in the far west or east of the basemap, such as western Europe or China) on a view centred on the place and kept clear of the basemap's edge; that view is left out of the URL like a named one.
+- A place beyond the basemap (`onBasemap` in `mapState.ts`: outside `MAP_LIMITS`, or within half a degree of its cut edge), such as London or Chicago, is never drawn, not even at the edge.
+  Its entry stays in the list and in the counts, where it is counted apart from entries a pan would bring into view; selecting it keeps the region and says, under the status line, that the place lies beyond the map; and its entity page says so instead of offering "Show on the map".
 - Every marker, numbered cluster, extent and route is a button with an accessible name and a focus ring: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
-- The first Tab stop on the map is a "Skip past the N markers on the map" button, shown only while focused, that moves focus to the list below; at the full archive the map has 40 to 60 stops.
+- The first Tab stop on the map is a "Skip past the N markers on the map" button, shown only while focused, that moves focus to the list below; at the full archive (2,010 entities) the opening view has about 45 stops on a phone and 75 on a desktop.
 - Escape on a focused marker hides its tooltip and clears the selection; in an open cluster list it closes the list and returns focus to the cluster.
 - On a touch screen one finger always scrolls the page (`touch-action: pan-y`), so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
   The e2e suite drives a real one-finger scroll on Pixel 7 (Chromium, through the DevTools protocol) and checks the same contract with dispatched touch and pointer events on Pixel 7 and iPhone 14 (WebKit).

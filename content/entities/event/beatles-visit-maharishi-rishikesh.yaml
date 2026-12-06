@@ -1,0 +1,27 @@
+id: event.beatles-visit-maharishi-rishikesh
+type: event
+kind: dharma
+names:
+  en: "The Beatles attend Maharishi Mahesh Yogi's course in Rishikesh"
+summary: "The Beatles travelled to Rishikesh in 1968 to study meditation at Maharishi Mahesh Yogi's academy. Their participation drew international attention to his teaching, and the group wrote material for its White Album during the stay."
+summaries:
+  kids: "All four Beatles went to Rishikesh to learn meditation. They also worked on songs there that later appeared on one of their albums."
+  teen: "The Beatles took a course in Transcendental Meditation in Rishikesh during the period when the practice was reaching audiences abroad. The group's recording history credits the visit with much of the initial songwriting for the White Album."
+region: "Rishikesh, Uttarakhand, India"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1968", latest: "1968", precision: year, circa: false }
+    grade: B
+    sources: [src.beatles-2018-white-album-recording, src.sawyer-2023-transcendental-meditation-movement]
+    label: "Meditation course in Rishikesh"
+claims:
+  - text: "The Beatles' recording history places the band in Rishikesh between February and April 1968 and identifies the academy as the setting of their meditation course."
+    grade: B
+    sources: [src.beatles-2018-white-album-recording]
+  - text: "Sawyer and Humes examine the relationship between the movement's growth and the youth culture of the 1960s."
+    grade: B
+    sources: [src.sawyer-2023-transcendental-meditation-movement]
+relations:
+  - { kind: related-to, target: event.maharishi-organizes-spiritual-regeneration }
+tags: ["hindu diaspora","meditation","india"]
+review: { status: draft, author: codex-gpt-6 }

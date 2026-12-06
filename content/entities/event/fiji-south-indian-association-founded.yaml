@@ -1,0 +1,28 @@
+id: event.fiji-south-indian-association-founded
+type: event
+kind: dharma
+names:
+  en: "South Indian community leaders found the TISI Sangam in Fiji"
+summary: "South Indian community leaders established the Then India Sanmarga Ikya Sangam in 1926. The association promoted educational and religious institutions among migrants and their descendants in Fiji."
+summaries:
+  kids: "South Indian families in Fiji formed a group to help set up schools and places of worship. They called it the Sangam."
+  teen: "Leaders gathered at the Nadi temple in 1926 to organize the TISI Sangam. The association supported education and cultural life among Fiji's south Indian communities."
+region: "Nadi, Fiji"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1926", latest: "1926", precision: year, circa: false }
+    grade: B
+    sources: [src.prasad-2007-hindu-and-muslim-organizations, src.younger-2009-new-homelands]
+    label: "Establishment of the Sangam in Nadi"
+claims:
+  - text: "Younger places the founding meeting at the Nadi temple and credits its organization to the south Indian leader Kuppuswami, remembered in Fiji as Sadhu Kuppuswami."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+  - text: "Jonathon Prasad dates the Sangam to 1926 and describes its work to promote south Indian languages and traditions."
+    grade: B
+    sources: [src.prasad-2007-hindu-and-muslim-organizations]
+relations:
+  - { kind: related-to, target: event.nadi-subramaniya-shrine-established }
+  - { kind: related-to, target: event.leonidas-arrives-fiji }
+tags: ["hindu diaspora","fiji","education"]
+review: { status: draft, author: codex-gpt-6 }

@@ -3,6 +3,8 @@ type: "site"
 kind: "dharma"
 names:
   en: "Hemis Monastery"
+  iast: He-mis Dgon-pa
+  native: ཧེ་མིས་དགོན་པ
 summary: "Hemis became a royal Drukpa Kagyu monastery under Sengge Namgyal in the seventeenth
   century. The teacher Taktsang Repa oversaw its development from a hermitage into a major
   institution."
@@ -12,6 +14,7 @@ summaries:
   teen: "Hemis illustrates the ties between the Namgyal court and the Drukpa Kagyu lineage. Petech
     distinguishes the early hermitage from the main temple and its later consecration."
 region: "Hemis, Ladakh"
+location: { name: "Hemis, Ladakh", lat: 33.9125, lon: 77.7028 }
 datings:
   - method: "scholarly-consensus"
     range:

@@ -8,6 +8,7 @@ summaries:
   kids: "The East India Company made rules for collecting a tax from people visiting the Jagannath temple at Puri."
   teen: "The 1806 regulation placed a levy on travel to the Jagannath temple within the Company's revenue system. The India Office Records preserve a printed copy."
 region: "Puri, then Bengal Presidency"
+location: { name: "Jagannath temple, Puri", lat: 19.8047, lon: 85.8183 }
 datings:
   - method: documentary
     range: { earliest: "1806", latest: "1806", precision: day, circa: false }

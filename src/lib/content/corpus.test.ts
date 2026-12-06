@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadContentUncached, sameWork } from './load';
 import { cachedTitleMatches, normalizeTitle, urlMatchKind } from './similarity';
 import { primaryDating } from './lens';
+
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 /**
  * Regression guards over the real bibliography. The committed verification cache (content/verification.json)

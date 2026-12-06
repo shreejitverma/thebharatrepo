@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Sringeri's succession chronology places Vidyaranya's accession in 1380. Historians read an earlier grant from Kudupu as evidence that he was already in charge in 1375.
 region: "Sringeri, Karnataka"
+location: { name: "Sringeri Sharada Peetham, Karnataka", lat: 13.4165, lon: 75.2519 }
 datings:
   - method: epigraphic
     range: { earliest: "1356", latest: "1375", precision: decade, circa: true }

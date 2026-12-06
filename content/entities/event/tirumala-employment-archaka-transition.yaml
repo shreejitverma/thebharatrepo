@@ -1,0 +1,28 @@
+id: event.tirumala-employment-archaka-transition
+type: event
+kind: event
+names:
+  en: "Andhra Pradesh abolishes hereditary rights in temple offices"
+summary: >-
+  Andhra Pradesh enacted a new endowments law that abolished hereditary entitlements to specified religious offices, including priestly appointments. Its framework also covered Tirumala Tirupati Devasthanams.
+summaries:
+  kids: >-
+    A new state law ended the right to inherit certain temple jobs, including jobs held by priests.
+  teen: >-
+    The State changed the legal basis for succeeding to temple service. The law covered priestly and other offices and provided separately for the administration of Tirumala Tirupati Devasthanams.
+region: "Andhra Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1987", latest: "1987", precision: year, circa: false }
+    grade: A
+    label: "Andhra Pradesh Act 30 of 1987"
+    sources: ["src.andhra-pradesh-1987-hindu-endowments-act"]
+claims:
+  - text: >-
+      Section 34 abolished existing hereditary rights in the offices it named and invalidated customary succession to those offices.
+    grade: A
+    sources: [{ id: "src.andhra-pradesh-1987-hindu-endowments-act", locator: "Section 34" }]
+relations:
+  - { kind: related-to, target: event.seshammal-temple-appointments-ruling }
+tags: ["temple-administration","tirumala","endowments"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,29 @@
+id: event.dayananda-debates-in-banaras
+type: event
+kind: dharma
+names:
+  en: "Dayananda debates Banaras pandits over image worship"
+  native: "काशी शास्त्रार्थ"
+  nativeLang: hi
+  iast: "Kāśī Śāstrārtha"
+summary: "Dayananda Saraswati disputed with Banaras pandits in 1869 over whether the Vedas authorized the worship of images. The public debate set his understanding of Vedic authority against the arguments of scholars who defended established practice."
+summaries:
+  kids: "Dayananda and scholars in Banaras debated whether the Vedas allowed worship using sacred images."
+  teen: "The debate turned on scriptural authority. Dayananda's position made the interpretation of the Vedas central to his public case for reform."
+region: "Banaras, North-Western Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1869", latest: "1869", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.jones-1989-socio-religious-reform-movements, locator: "Punjab and the North-West" }]
+    note: "Jones places the public disputation at Banaras in 1869."
+claims:
+  - text: "Dayananda challenged defenders of image worship to justify the practice from the Vedas."
+    grade: B
+    sources: [src.jones-1989-socio-religious-reform-movements]
+relations:
+  - { kind: related-to, target: person.dayananda-saraswati }
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: event.dayananda-publishes-satyarth-prakash }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

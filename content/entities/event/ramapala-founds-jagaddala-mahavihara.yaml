@@ -1,0 +1,74 @@
+id: event.ramapala-founds-jagaddala-mahavihara
+type: event
+kind: site
+names:
+  en: Pala ruler Ramapala establishes Jagaddala Mahavihara in Varendra
+  iast: Rāmapāla-kṛtā Jagaddala-mahāvihāra-sthāpanā
+  native: रामपालकृता जगद्दलमहाविहारस्थापना
+  nativeLang: sa-Deva
+summary: >-
+  After recovering Varendra in northern Bengal, the late Pala monarch Ramapala founded the Jagaddala
+  Mahavihara near his new capital of Ramavati. The monastery became a major center of Vajrayana
+  scholarship, Buddhist logic under Mokshakaragupta, and Sanskrit-to-Tibetan translation.
+summaries:
+  kids: >-
+    King Ramapala built a Buddhist monastery college called Jagaddala in Bengal. Scholars studied
+    logic there and helped translate Sanskrit books into Tibetan.
+  teen: >-
+    Late Pala ruler Ramapala founded Jagaddala Mahavihara in Varendra around the late eleventh or
+    early twelfth century. Teachers there, including the logician Mokshakaragupta, kept Buddhist
+    scholarship active into the final century of Pala rule.
+region: Varendra (Naogaon District, Bangladesh)
+location:
+  name: Jagaddala, Dhamoirhat
+  lat: 25.134
+  lon: 88.898
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1077
+      latest: 1120
+      precision: decade
+      circa: true
+    grade: B
+    label: Reign of Ramapala in late Pala chronology
+    sources:
+      - src.majumdar-1943-history-of-bengal-vol1
+      - src.dutt-1988-buddhist-monks-monasteries
+    note: >-
+      Foundation is placed within Ramapala's reign (dated approximately 1077 to 1120 CE in standard
+      Pala chronologies) following his reconquest of Varendra.
+claims:
+  - text: >-
+      Sandhyakaranandin's Ramacaritam praises Jagaddala in Varendra as a major monastic foundation
+      near Ramapala's capital city of Ramavati.
+    grade: A
+    sources:
+      - src.majumdar-1939-ramacaritam
+      - src.majumdar-1943-history-of-bengal-vol1
+  - text: >-
+      Scholars active at Jagaddala included Mokshakaragupta, author of the Buddhist logic manual
+      Tarkabhasha, along with translators connected to Tibetan lineages.
+    grade: B
+    sources:
+      - src.dutt-1988-buddhist-monks-monasteries
+      - src.davidson-2002-indian-esoteric-buddhism
+  - text: >-
+      Late Pala monastic foundations such as Jagaddala continued organized residential instruction in
+      Buddhism and Sanskrit learning into the twelfth century.
+    grade: B
+    sources:
+      - src.scharfe-2002-education-in-ancient-india
+relations:
+  - kind: patronised-by
+    target: polity.pala-empire
+  - kind: related-to
+    target: tradition.pala-manuscript-painting
+tags:
+  - pala-empire
+  - mahavihara
+  - varendra
+  - buddhist-learning
+review:
+  status: draft
+  author: gemini-4-hydrogen

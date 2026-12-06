@@ -1,0 +1,57 @@
+id: event.parakramabahu-grants-munneswaram
+type: event
+kind: dharma
+names:
+  en: Parakramabahu VI renews royal grants at Munneswaram
+  iast: Muṉṉēśvaram
+  native: முன்னேஸ்வரம்
+  nativeLang: ta
+summary: >-
+  In his 38th regnal year (c. 1450 to 1453 CE), King Parakramabahu VI of Kotte summoned the
+  priests of Munneswaram and issued a Tamil-Grantha inscription confirming village lands and
+  privileges for the Shaiva shrine. The charter attests Sinhala Buddhist royal support for a
+  plural Hindu sanctuary on Sri Lanka's west coast.
+summaries:
+  kids: >-
+    Around 1450 CE, King Parakramabahu VI of Kotte carved an inscription confirming villages and
+    priestly rights for the Munneswaram Shiva temple in western Sri Lanka.
+  teen: >-
+    Dated to Parakramabahu VI's 38th regnal year, the Munneswaram Tamil inscription records a
+    Sinhalese Buddhist king renewing land grants and privileges for a Shaiva temple serving Tamil
+    and Sinhala devotees.
+region: Munneswaram, Chilaw, North Western Province, Sri Lanka
+location: { name: "Munneswaram, Chilaw", lat: 7.579, lon: 79.814 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1450 CE", latest: "1453 CE", precision: decade, circa: true }
+    grade: A
+    label: 38th regnal year of Parakramabahu VI of Kotte
+    sources:
+      - src.bastin-2002-domain-of-constant-excess
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+    note: The Munneswaram Tamil-Grantha inscription is dated in the 38th year of Parakramabahu VI (r. 1412-1467 CE), falling in 1450-1453 CE depending on the starting year of his era.
+claims:
+  - text: >-
+      Parakramabahu VI's Munneswaram inscription in Tamil and Grantha script confirms hereditary
+      priesthood rights and tax-free land allotments across surrounding villages for temple
+      maintenance.
+    grade: A
+    sources:
+      - src.bastin-2002-domain-of-constant-excess
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+  - text: >-
+      Historical and anthropological studies show Munneswaram continued as a multi-ethnic
+      sanctuary patronized by Sinhala kings and worshipped by both Hindu and Buddhist communities.
+    grade: B
+    sources:
+      - src.bastin-2002-domain-of-constant-excess
+relations:
+  - { kind: related-to, target: event.koneswaram-receives-chola-gifts }
+wikidata: null
+image:
+  commons: "File:Munneswaram Sivan temple inner sanctorum.jpg"
+  alt: Inner sanctuary entrance of the Munneswaram Shiva temple in western Sri Lanka
+  credit: Gane Kumaraswamy
+  license: CC BY 2.0
+tags: [sri-lanka, munneswaram, parakramabahu-vi, shaivism, royal-grant]
+review: { status: draft, author: "gemini-4-hydrogen" }

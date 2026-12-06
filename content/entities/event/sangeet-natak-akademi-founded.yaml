@@ -8,6 +8,7 @@ summaries:
   kids: "India opened a national academy for music, dance and theatre in 1953. President Rajendra Prasad led the opening at Parliament House."
   teen: "The inauguration gave India’s national performing arts academy a public opening. Education Minister Maulana Abul Kalam Azad described the role of the new academy at the ceremony in Parliament House."
 region: "New Delhi"
+location: { name: "New Delhi (Parliament House)", lat: 28.6139, lon: 77.2089 }
 datings:
   - method: documentary
     range: { earliest: "1953", latest: "1953", precision: day, circa: false }

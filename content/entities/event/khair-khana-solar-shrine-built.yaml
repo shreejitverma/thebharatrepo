@@ -1,0 +1,69 @@
+id: event.khair-khana-solar-shrine-built
+type: event
+kind: dharma
+names:
+  en: A Brahmanical solar sanctuary is erected at Khair Khana near Kabul
+summary: >-
+  In the sixth to eighth centuries CE, builders erected a brick sanctuary at the Khair Khana pass
+  north of Kabul housing white marble sculptures of Surya (the solar deity) and attendants. The
+  site provides key archaeological evidence of Brahmanical worship in pre-Islamic Afghanistan,
+  though its exact century and royal patrons remain debated.
+summaries:
+  kids: >-
+    At a mountain pass near Kabul in Afghanistan, archaeologists uncovered an ancient temple
+    containing white marble statues of the sun god Surya riding a chariot.
+  teen: >-
+    Excavated in 1934 at Khair Khana near Kabul, a brick shrine with white marble Surya sculptures
+    attests Brahmanical temple worship in the Kabul region, dated between the sixth and eighth
+    centuries CE.
+region: Khair Khana Pass, near Kabul, Afghanistan
+location: { name: "Khair Khana, Kabul", lat: 34.59, lon: 69.12 }
+datings:
+  - method: art-historical
+    range: { earliest: "501 CE", latest: "650 CE", precision: century, circa: true }
+    grade: C
+    label: Earlier attribution following the excavators
+    sources:
+      - src.kuwayama-1975-khair-khaneh
+      - src.alram-2010-coins-art-chronology-2
+    note: Following the 1934 excavation, published in 1936, the sanctuary and its marble Surya were placed before the seventh century CE.
+  - method: art-historical
+    range: { earliest: "650 CE", latest: "800 CE", precision: century, circa: true }
+    grade: C
+    label: Turki Shahi and Tang-period revision (Kuwayama)
+    sources:
+      - src.kuwayama-1975-khair-khaneh
+      - src.alram-2010-coins-art-chronology-2
+      - src.inaba-2017-across-hindukush
+    note: Shoshin Kuwayama, drawing on Chinese sources for the Kabul region, assigned the marble Surya and the later sanctuary phase to the late seventh and eighth centuries CE, under the Turki Shahis.
+claims:
+  - text: >-
+      Excavations by Joseph Hackin and Jean Carl at Khair Khana uncovered stepped brick sanctuary
+      foundations and a white marble sculpture of Surya flanked by Danda and Pingala with charioteer
+      Aruna.
+    grade: A
+    sources:
+      - src.kuwayama-1975-khair-khaneh
+      - src.alram-2010-coins-art-chronology-2
+  - text: >-
+      Scholars debate whether the marble Surya belongs to the sixth-century Hephthalite horizon or
+      to seventh-to-eighth-century Turki Shahi patronage in Kapisa-Kabul.
+    grade: C
+    sources:
+      - src.kuwayama-1975-khair-khaneh
+      - src.inaba-2017-across-hindukush
+debate: >-
+  The excavators, Joseph Hackin and Jean Carl, and early studies placed the Khair Khana sanctuary
+  before the seventh century CE. Using Chinese sources on the Kabul region, Shoshin Kuwayama
+  assigned the marble Surya and the later of two superimposed shrines to the late seventh and
+  eighth centuries CE under the Turki Shahis. Later studies continue to refine the chronology of
+  the region's art.
+relations: []
+wikidata: null
+image:
+  commons: "File:Surya of Khair Kaneh, Kabul, 7-8thcentury, Kabul Museum.jpg"
+  alt: White marble Surya sculpture excavated at Khair Khana near Kabul, Kabul Museum
+  credit: Joseph Hackin and Jean Carl
+  license: Public domain
+tags: [afghanistan, kabul, khair-khana, surya, shahi]
+review: { status: draft, author: "gemini-4-hydrogen" }

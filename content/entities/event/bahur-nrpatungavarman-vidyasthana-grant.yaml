@@ -1,0 +1,68 @@
+id: event.bahur-nrpatungavarman-vidyasthana-grant
+type: event
+kind: science
+names:
+  en: Pallava grant of three villages to the vidyasthana at Bahur under Nrpatungavarman
+  iast: Bāhūr-vidyāsthāna-dānaśāsanam
+  native: बाहूरविद्यास्थानदानशासनम्
+  nativeLang: sa-Deva
+summary: >-
+  In the eighth regnal year of the Pallava king Nrpatungavarman, bilingual Sanskrit and Tamil
+  copper plates recorded the grant of three villages as a revenue for learning (vidya-bhoga) to the
+  residents of the seat of learning (vidyasthana) at Vagur, modern Bahur near Puducherry. The grant
+  was made at the request of the local chief Martanda, with the minister Uttamashila as executor.
+summaries:
+  kids: >-
+    A Pallava king's copper plates record that three villages were given to support a Sanskrit
+    school at Bahur, near Puducherry, so that teachers and students could be maintained.
+  teen: >-
+    The Bahur copper plates of Nrpatungavarman record three villages granted, at a local chief's
+    request, as an endowment for the college at Bahur. E. Hultzsch called it perhaps the earliest
+    recorded educational endowment of its kind.
+region: Bahur, Puducherry
+location:
+  name: Bahur
+  lat: 11.805
+  lon: 79.741
+datings:
+  - method: epigraphic
+    range:
+      earliest: 855
+      latest: 885
+      precision: decade
+      circa: true
+    grade: B
+    label: Eighth regnal year of Pallava Nrpatungavarman
+    sources:
+      - { id: src.sastri-1926-epigraphia-indica-vol-18, locator: "No. 2, pp. 5-15" }
+      - src.minakshi-1938-administration-social-life-pallavas
+    note: >-
+      The plates are dated only in the eighth regnal year of Nrpatungavarman; the absolute year
+      depends on the debated chronology of the late Pallava accessions in the mid-ninth century.
+claims:
+  - text: >-
+      The Tamil portion records that, at the request of Vesali-peraraiyan (named Martanda in the
+      Sanskrit verses), three villages were granted to the residents of the vidyasthana at Vagur as
+      a vidya-bhoga, with the minister Uttamashila as executor.
+    grade: A
+    sources:
+      - { id: src.sastri-1926-epigraphia-indica-vol-18, locator: "No. 2, pp. 5-15" }
+  - text: >-
+      The Sanskrit eulogy likens the college to a river of learning filled with scholars; Hultzsch
+      reads the compound as scholars "from the four directions" (chaturdisha), and the plates do
+      not list a curriculum.
+    grade: A
+    sources:
+      - { id: src.sastri-1926-epigraphia-indica-vol-18, locator: "No. 2, pp. 5-15" }
+      - src.scharfe-2002-education-in-ancient-india
+relations:
+  - kind: patronised-by
+    target: polity.pallava-dynasty
+tags:
+  - pallava
+  - copper-plates
+  - vidyasthana
+  - sanskrit-education
+review:
+  status: draft
+  author: gemini-4-hydrogen

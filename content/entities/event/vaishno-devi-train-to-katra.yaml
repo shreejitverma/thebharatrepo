@@ -8,6 +8,7 @@ summaries:
   kids: "A new railway line reached Katra, where many pilgrims start their journey up to Vaishno Devi."
   teen: "The 2014 opening connected Katra to Udhampur by rail. Katra became a railhead for pilgrims headed to the shrine."
 region: "Katra, Jammu and Kashmir"
+location: { name: "Katra, Jammu and Kashmir", lat: 32.9911, lon: 74.9306 }
 datings:
   - method: documentary
     range: { earliest: "2014", latest: "2014", precision: year, circa: false }

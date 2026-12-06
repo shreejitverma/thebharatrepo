@@ -16,6 +16,7 @@ summaries:
     The Harivamsha places the move to the coast in the aftermath of attacks on Mathura. The
     Bhagavata Purana develops the foundation story in its own account of a stronghold in the sea.
 region: "Dvaraka on the western coast in epic geography"
+location: { name: "Dwarka (traditional site)", lat: 22.2403, lon: 68.9686 }
 datings:
   - method: traditional-puranic
     range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }

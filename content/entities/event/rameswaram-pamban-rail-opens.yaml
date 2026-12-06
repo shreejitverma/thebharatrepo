@@ -8,6 +8,7 @@ summaries:
   kids: "A railway bridge opened across the sea in 1914. Trains could carry passengers toward Rameswaram, and a section of the bridge could open for boats."
   teen: "The 1914 bridge connected the island's pilgrimage routes to the mainland railway. The original bridge used a rolling lift span to allow navigation."
 region: "Pamban Strait, Tamil Nadu"
+location: { name: "Pamban Bridge, Tamil Nadu", lat: 9.2825, lon: 79.1999 }
 datings:
   - method: documentary
     range: { earliest: "1914", latest: "1914", precision: year, circa: false }

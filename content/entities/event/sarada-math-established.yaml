@@ -1,0 +1,30 @@
+id: event.sarada-math-established
+type: event
+kind: dharma
+names:
+  en: "Sri Sarada Math is established at Dakshineswar"
+  native: "दक्षिणेश्वर में श्री सारदा मठ की स्थापना"
+summary: >-
+  Sri Sarada Math was established as a women's monastic order in the Ramakrishna tradition. Its name honors Sarada Devi, whose spiritual authority helped inspire the institution.
+summaries:
+  kids: >-
+    Women in the Ramakrishna tradition gained a place and community for monastic life. The order was named for Sarada Devi.
+  teen: >-
+    The founding gave women a formal monastic institution in the Ramakrishna tradition. It commemorated Sarada Devi, who had taught and initiated disciples.
+region: "Dakshineswar, West Bengal"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1954", latest: "1954", precision: year, circa: false }
+    grade: B
+    label: "1954 establishment"
+    sources: [src.long-2023-goddess-guru-and-sanghajanani]
+claims:
+  - text: >-
+      Jeffery D. Long dates the formal establishment of the women's monastic order to 1954 and links it to Sarada Devi's legacy.
+    grade: B
+    sources: [src.long-2023-goddess-guru-and-sanghajanani]
+relations:
+  - { kind: related-to, target: person.ramakrishna }
+  - { kind: related-to, target: person.swami-vivekananda }
+tags: ["monasticism","ramakrishna-tradition","women"]
+review: { status: draft, author: codex-gpt-6 }

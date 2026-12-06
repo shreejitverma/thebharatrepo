@@ -3,6 +3,9 @@ type: "site"
 kind: "art"
 names:
   en: "Jain caves at Ellora"
+  iast: Verūḷ Jain Leṇī
+  native: वेरूळ जैन लेणी
+  nativeLang: mr
 summary: "The Jain monuments at Ellora include rock-cut shrines and halls with images of Jinas,
   attendant figures and devotional scenes. Their sculpture and layout link them to other phases of
   activity at the site."
@@ -12,6 +15,7 @@ summaries:
   teen: "The northern Jain group includes Indra Sabha and Jagannatha Sabha. Lisa Owen analyses
     architecture, images and inscriptions together to reconstruct devotional practices."
 region: "Ellora, Maharashtra"
+location: { name: "Ellora, Maharashtra", lat: 20.0264, lon: 75.1792 }
 datings:
   - method: "art-historical"
     range:

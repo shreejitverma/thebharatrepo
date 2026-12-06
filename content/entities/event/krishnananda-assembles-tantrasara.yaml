@@ -1,0 +1,50 @@
+id: event.krishnananda-assembles-tantrasara
+type: event
+kind: dharma
+names:
+  en: Krishnananda Agamavagisha compiles the Bengali Tantrasara
+  iast: Bṛhat Tantrasāra
+  native: বৃহৎ তন্ত্রসার
+  nativeLang: bn
+  alternates:
+    - Brihat Tantrasara
+    - Tantrasara of Krishnananda Agamavagisha
+summary: >-
+  Compiled in Bengal between the late sixteenth and seventeenth centuries CE, Krishnananda
+  Agamavagisha's Tantrasara (often called the Brihat Tantrasara) is an authoritative Bengali
+  Sanskrit digest of Shakta, Shaiva, and Vaishnava tantric liturgy. Drawing on dozens of older
+  scriptures, it standardized Dakshina Kali iconography and domestic and temple puja across Bengal.
+summaries:
+  kids: >-
+    The Bengali scholar Krishnananda Agamavagisha gathered tantric teachings from many older
+    books into the Tantrasara, shaping how Kali and other deities were worshipped in Bengal.
+  teen: >-
+    Krishnananda Agamavagisha's Tantrasara (c. late 16th to 17th century CE) synthesized earlier
+    tantric scriptures into a practical handbook that helped standardize Dakshina Kali worship
+    and ritual manuals in Bengal.
+region: Navadvipa (Nadia region), West Bengal
+location: { name: "Nabadwip (Navadvipa), West Bengal", lat: 23.4088, lon: 88.3657 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1550", latest: "1700", precision: century, circa: true }
+    grade: C
+    label: Compilation of Krishnananda Agamavagisha's Tantrasara in Bengal
+    sources: [src.mcdaniel-2004-offering-flowers, src.mcdermott-2011-revelry-rivalry-and-longing, src.urban-2003-tantra]
+    note: Scholars date Krishnananda of Navadvipa broadly to the late sixteenth or seventeenth century CE; his digest cites numerous medieval tantras and deeply shaped eighteenth-century Bengali Shakta traditions.
+claims:
+  - text: >-
+      Drawing on over a hundred earlier tantric and Puranic sources, the Tantrasara codifies
+      initiation, mantra practice, yantras, and worship of Dakshina Kali, Tara, and the
+      Mahavidyas in an order accessible to Brahmanical householders and priests.
+    grade: B
+    sources: [src.mcdaniel-2004-offering-flowers, src.mcdermott-2011-revelry-rivalry-and-longing]
+  - text: >-
+      Historians of Bengal's Shakta traditions credit Krishnananda's iconographic prescriptions
+      for Dakshina Kali with helping establish her standard clay-image form in domestic and
+      public Kali Puja.
+    grade: B
+    sources: [src.mcdermott-2011-revelry-rivalry-and-longing, src.urban-2003-tantra]
+relations:
+  - { kind: related-to, target: event.purnananda-composes-satcakranirupana }
+tags: [tantrasara, krishnananda, bengal, dakshina-kali, shakta, tantra]
+review: { status: draft, author: "gemini-4-hydrogen" }

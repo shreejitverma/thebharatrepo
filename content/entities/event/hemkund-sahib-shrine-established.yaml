@@ -8,6 +8,7 @@ summaries:
   kids: "Sikh pilgrims built a gurdwara by a mountain lake after connecting the landscape with a description in a Sikh text."
   teen: "In the 1930s Sant Sohan Singh searched for the place where, according to the Bachitar Natak, Guru Gobind Singh had meditated before birth. Myrvold dates the building of the gurdwara to 1936."
 region: "Hemkund, Uttarakhand"
+location: { name: "Hemkund, Chamoli, Uttarakhand", lat: 30.6993, lon: 79.6153 }
 datings:
   - method: documentary
     range: { earliest: "1936", latest: "1936", precision: year, circa: false }

@@ -1,0 +1,28 @@
+id: event.vedanta-society-hollywood-established
+type: event
+kind: dharma
+names:
+  en: "Prabhavananda establishes the Vedanta Society of Southern California"
+summary: "Swami Prabhavananda established the Vedanta Society of Southern California in Hollywood. Gerald Heard places Prabhavananda’s move to Hollywood and the start of organizing in 1929. A Los Angeles Times archival caption dates the founding to 1930."
+summaries:
+  kids: "A monk named Prabhavananda began a Vedanta group in Hollywood. People could gather there to learn about Hindu philosophy."
+  teen: "The society brought Vedanta study and worship to Hollywood. Prabhavananda began organizing in Hollywood by the turn of 1930. The society later built a temple there."
+region: "Hollywood, Los Angeles, California, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1930", latest: "1930", precision: year, circa: false }
+    grade: B
+    sources: [src.los-angeles-times-2019-vedanta-archive]
+    label: "Establishment of the Hollywood society"
+claims:
+  - text: "Gerald Heard recalls that Prabhavananda moved from Portland to Los Angeles in 1929 and began developing a Vedanta centre in Hollywood."
+    grade: B
+    sources: [src.heard-notes-human-potential-movement]
+  - text: "A caption republished from the Los Angeles Times photographic archive gives 1930 as the founding year."
+    grade: B
+    sources: [src.los-angeles-times-2019-vedanta-archive]
+relations:
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: event.san-francisco-vedanta-temple-opened }
+tags: ["hindu diaspora","vedanta","united states"]
+review: { status: draft, author: codex-gpt-6 }

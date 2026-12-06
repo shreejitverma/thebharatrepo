@@ -3,6 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DatingSchema, EntitySchema, SourceSchema, type Entity } from './schema';
 import { extractCitations, parseCitationGroup } from './load';
 
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
+
 const FIX = path.join(__dirname, '__fixtures__', 'ok');
 
 const baseDating = { range: { earliest: -100, latest: -50, precision: 'year', circa: true }, sources: ['src.x-2000-y'] };

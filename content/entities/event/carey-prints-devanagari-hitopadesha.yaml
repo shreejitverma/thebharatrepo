@@ -8,6 +8,7 @@ summaries:
   kids: "Printers in Serampore used small pieces of type to print the Hitopadesha, a Sanskrit book of stories."
   teen: "The Serampore Hitopadesha shows how printers adapted movable type for Sanskrit in Devanagari. Scharf and Hyman also document earlier experiments in printing the script."
 region: "Serampore"
+location: { name: "Serampore, West Bengal", lat: 22.7500, lon: 88.3400 }
 datings:
   - method: scholarly-consensus
     range: { earliest: "1804", latest: "1804", precision: year, circa: false }

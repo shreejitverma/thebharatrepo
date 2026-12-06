@@ -1,0 +1,59 @@
+id: event.sambandhapperumal-quanzhou-shiva-temple
+type: event
+kind: dharma
+names:
+  en: Sambandhapperumal consecrates a Shiva image at Quanzhou
+  iast: Campantapperumāḷ Civālaya kalveṭṭu
+  native: சம்பந்தப்பெருமாள் சிவாலய கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  In 1281 CE, the Tamil Shaiva leader Sambandhapperumal installed an image of Shiva at Quanzhou
+  (Zaytun) in southeastern China under the order of Chekachai Khan, usually identified with Kublai
+  Khan. A stone carrying the Tamil record and a short Chinese text commemorates it, and hundreds of
+  surviving Hindu stone carvings attest a Tamil Shaiva and Vaishnava presence in the port.
+summaries:
+  kids: >-
+    In 1281 CE in the Chinese port city of Quanzhou, a Tamil religious leader named
+    Sambandhapperumal set up a Shiva image with the ruler's permission and recorded it on stone.
+  teen: >-
+    Dated 1281 CE, the Tamil inscription of Quanzhou, found on a stone that also bears a short
+    Chinese text, shows that a South Indian community maintained a Shiva temple in China under
+    Yuan rule.
+region: Quanzhou, Fujian, China
+location: { name: "Quanzhou, Fujian", lat: 24.91, lon: 118.59 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1281 CE", latest: "1281 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 1203 in the Quanzhou Tamil-Chinese stele
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.schottenhammer-2001-emporium-of-the-world
+      - src.sen-2016-buddhism-diplomacy-trade
+    note: The Tamil text dates the installation to the month of Chittirai in Saka 1203 (April-May 1281 CE).
+claims:
+  - text: >-
+      The 1281 CE Tamil inscription of Quanzhou records that Sambandhapperumal installed an image of
+      Shiva under the order (firman) of Chekachai Khan for the welfare of that ruler; Chekachai Khan
+      is usually identified with Kublai (Sechen) Khan.
+    grade: A
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.schottenhammer-2001-emporium-of-the-world
+  - text: >-
+      More than three hundred South Indian-style architectural and sculptural fragments, including
+      Shaiva and Vaishnava reliefs, survive from Quanzhou's medieval Hindu temples.
+    grade: B
+    sources:
+      - src.schottenhammer-2001-emporium-of-the-world
+      - src.kulke-2009-nagapattinam-to-suvarnadwipa
+relations:
+  - { kind: related-to, target: event.lobu-tua-merchant-grant }
+wikidata: null
+image:
+  commons: "File:Carving of Shiva wife from a Hindu Temple at Quanzhou.jpg"
+  alt: Granite Hindu deity relief recovered from Quanzhou, Fujian, China
+  credit: BabelStone
+  license: Public domain
+tags: [quanzhou, china, tamil-guilds, shaivism, maritime-trade]
+review: { status: draft, author: "gemini-4-hydrogen" }

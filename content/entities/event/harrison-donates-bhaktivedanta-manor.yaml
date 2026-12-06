@@ -1,0 +1,27 @@
+id: event.harrison-donates-bhaktivedanta-manor
+type: event
+kind: dharma
+names:
+  en: "George Harrison gives a country house to ISKCON for Bhaktivedanta Manor"
+summary: "George Harrison gave a country house near Letchmore Heath to the International Society for Krishna Consciousness in 1973. Renamed Bhaktivedanta Manor, it became a centre for worship and training."
+summaries:
+  kids: "George Harrison of the Beatles gave a house to a Hare Krishna community. It became a place where people could worship and learn."
+  teen: "The 1973 gift gave ISKCON a base outside London. The Manor grew into an important point of contact between the Hare Krishna movement and Britain's wider Hindu population."
+region: "Letchmore Heath, Hertfordshire, United Kingdom"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1973", latest: "1973", precision: year, circa: false }
+    grade: B
+    sources: [src.nye-1998-iskcon-bhaktivedanta-manor]
+    label: "Donation accepted in 1973"
+claims:
+  - text: "Malory Nye records that ISKCON founder A. C. Bhaktivedanta Swami Prabhupada accepted the property from George Harrison in 1973."
+    grade: B
+    sources: [src.nye-1998-iskcon-bhaktivedanta-manor]
+  - text: "The property had previously accommodated a residential college for nurses."
+    grade: B
+    sources: [src.nye-1998-iskcon-bhaktivedanta-manor]
+relations:
+  - { kind: related-to, target: event.beatles-visit-maharishi-rishikesh }
+tags: ["hindu diaspora","united kingdom","iskcon","temple"]
+review: { status: draft, author: codex-gpt-6 }

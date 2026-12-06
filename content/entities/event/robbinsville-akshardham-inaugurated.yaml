@@ -1,0 +1,24 @@
+id: event.robbinsville-akshardham-inaugurated
+type: event
+kind: dharma
+names:
+  en: "BAPS dedicates the Akshardham complex in Robbinsville"
+summary: "BAPS dedicated its Swaminarayan Akshardham complex in Robbinsville on 8 October 2023. Mahant Swami Maharaj led the dedication program."
+summaries:
+  kids: "People gathered in Robbinsville to celebrate the opening of a new Hindu temple complex. The celebration included music and dance."
+  teen: "The Robbinsville dedication inaugurated a major Swaminarayan temple complex in the United States. BAPS presented the event as a celebration of Hindu religious practice and Indian cultural heritage."
+region: "Robbinsville, New Jersey, United States"
+datings:
+  - method: documentary
+    range: { earliest: "2023", latest: "2023", precision: day, circa: false }
+    grade: A
+    sources: [src.baps-2023-akshardham-dedication]
+    label: "Dedication on 8 October 2023"
+claims:
+  - text: "BAPS records that Mahant Swami Maharaj led the grand dedication program on 8 October 2023."
+    grade: A
+    sources: [src.baps-2023-akshardham-dedication]
+relations:
+  - { kind: related-to, target: event.neasden-mandir-inaugurated }
+tags: ["hindu diaspora","temple","swaminarayan","united states"]
+review: { status: draft, author: codex-gpt-6 }

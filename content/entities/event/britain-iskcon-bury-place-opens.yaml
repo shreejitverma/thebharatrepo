@@ -1,0 +1,24 @@
+id: event.britain-iskcon-bury-place-opens
+type: event
+kind: dharma
+names:
+  en: "ISKCON installs Radha and Krishna images at its Bury Place temple"
+summary: "The International Society for Krishna Consciousness installed marble images of Radha and Krishna at its Bury Place temple in 1969. The shrine gave Hare Krishna devotees a permanent place for public worship in central London."
+summaries:
+  kids: "Hare Krishna worshippers opened a shrine in London with marble images of Radha and Krishna. People could gather there for worship."
+  teen: "The images of Radha and Krishna at Bury Place served as the focus of temple worship in the early London Hare Krishna community. Kenneth Valpey records the names Prabhupada gave them in 1969."
+region: "Bloomsbury, London, United Kingdom"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1969", latest: "1969", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.bryant-2004-hare-krishna-movement, locator: "Krishna in Mleccha Desh" }]
+    label: "Installation and naming of the London images"
+claims:
+  - text: "In his study of ISKCON image worship, Kenneth Valpey records that Prabhupada named the London marble images Sri Sri Radha-London-ishvara in 1969."
+    grade: B
+    sources: [{ id: src.bryant-2004-hare-krishna-movement, locator: "Krishna in Mleccha Desh" }]
+relations:
+  - { kind: related-to, target: event.harrison-donates-bhaktivedanta-manor }
+tags: ["hindu diaspora","iskcon","temple","united kingdom"]
+review: { status: draft, author: codex-gpt-6 }

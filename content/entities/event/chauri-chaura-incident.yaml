@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Chauri Chaura incident
+  iast: Caurī Caurā Kāṇḍ
+  native: चौरी चौरा काण्ड
 summary: In February 1922, a confrontation between police and protesters at Chauri Chaura ended
   with a crowd burning the police station and killing officers inside. The attack prompted
   Gandhi to seek the suspension of mass civil disobedience. Sources differ on the exact day.
@@ -13,6 +15,7 @@ summaries:
     criminal trials and a national debate over Gandhi's decision to suspend mass civil
     disobedience.
 region: Chauri Chaura, Gorakhpur district, present-day Uttar Pradesh
+location: { name: "Chauri Chaura, Gorakhpur district, Uttar Pradesh", lat: 26.6333, lon: 83.5833 }
 datings:
   - method: scholarly-consensus
     range:

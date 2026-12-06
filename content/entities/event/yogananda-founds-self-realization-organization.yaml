@@ -1,0 +1,28 @@
+id: event.yogananda-founds-self-realization-organization
+type: event
+kind: dharma
+names:
+  en: "Yogananda begins his American teaching work in Boston"
+summary: "Paramahansa Yogananda arrived in the United States in 1920 as a speaker at a religious congress in Boston. The trip began his American teaching work, which later acquired an institutional base in Los Angeles."
+summaries:
+  kids: "Yogananda traveled from India to Boston to speak at a gathering about religion. He went on to teach yoga and meditation in the United States."
+  teen: "Yogananda's 1920 appearance at a religious congress began his American work. Anya Foxen dates the founding of his Los Angeles organization under the name Yogoda Satsanga to 1925."
+region: "Boston, Massachusetts, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1920", latest: "1920", precision: year, circa: false }
+    grade: B
+    sources: [src.foxen-2022-paramahansa-yogananda, src.neumann-2019-finding-god-through-yoga]
+    label: "Arrival and religious congress in Boston"
+claims:
+  - text: "Yogananda came to Boston in 1920 to speak at the International Conference of Religious Liberals."
+    grade: B
+    sources: [src.foxen-2022-paramahansa-yogananda]
+  - text: "Foxen dates the Los Angeles organization that became the Self-Realization Fellowship to 1925."
+    grade: B
+    sources: [src.foxen-2022-paramahansa-yogananda]
+  - text: "Kriya Yoga remained central to his teaching in North America."
+    grade: B
+    sources: [src.foxen-2022-paramahansa-yogananda, src.neumann-2019-finding-god-through-yoga]
+tags: ["hindu diaspora","kriya yoga","united states"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,26 @@
+id: event.gandhi-begins-anti-untouchability-tour
+type: event
+kind: event
+names:
+  en: "Gandhi begins his national anti-untouchability tour"
+summary: "On 7 November 1933, Gandhi began a nationwide tour from the Wardha area to campaign against untouchability. He spoke against caste exclusion and raised money for the Harijan Sevak Sangh."
+summaries:
+  kids: "Gandhi began travelling around India to speak against rules that kept some people out of temples and other places."
+  teen: "The tour used meetings and collections to support Gandhi's campaign against caste exclusion. It grew out of the organized anti-untouchability work that followed the Poona Pact."
+region: "Wardha, Central Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1933", latest: "1933", precision: day, circa: false }
+    grade: B
+    sources: [src.rajghat-life-events-of-gandhi, src.chandra-1989-indias-struggle-for-independence]
+    note: "The Rajghat chronology and Bipan Chandra and colleagues date the departure from Wardha to 7 November 1933."
+claims:
+  - text: "Gandhi used the tour to call for an end to untouchability and to raise funds for the Harijan Sevak Sangh."
+    grade: B
+    sources: [src.rajghat-life-events-of-gandhi, src.chandra-1989-indias-struggle-for-independence]
+relations:
+  - { kind: related-to, target: person.mahatma-gandhi }
+  - { kind: related-to, target: event.harijan-sevak-sangh-founded }
+  - { kind: related-to, target: event.poona-pact }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -19,6 +19,7 @@ summaries:
     A separate inscription at Kuttalam records a gift on a festival occasion, so the two records
     establish different details about royal pilgrimage.
 region: Kumbakonam, Tamil Nadu
+location: { name: "Mahamaham tank, Kumbakonam", lat: 10.9600, lon: 79.3800 }
 datings:
   - method: epigraphic
     range: { earliest: "1523", latest: "1524", precision: year, circa: true }

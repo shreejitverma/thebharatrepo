@@ -1,0 +1,28 @@
+id: event.nivedita-opens-girls-school
+type: event
+kind: science
+names:
+  en: "Sister Nivedita opens her girls' school in Calcutta"
+  native: "নিবেদিতার বালিকা বিদ্যালয় প্রতিষ্ঠা"
+  nativeLang: bn
+  iast: "Nibeditār Bālikā Bidyālaẏ Pratiṣṭhā"
+summary: "Sister Nivedita, born Margaret Noble, opened a girls' school in Calcutta in 1898. Sarada Devi encouraged the project and attended its opening, connecting the school to the religious community around Ramakrishna."
+summaries:
+  kids: "Sister Nivedita opened a school for girls. Sarada Devi supported her work and came to the opening."
+  teen: "Nivedita's school grew out of her work in Calcutta and her ties to Ramakrishna's followers. Sarada Devi's support linked the school to a wider effort to expand women's education."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1898", latest: "1898", precision: year, circa: false }
+    grade: B
+    sources: [src.long-2023-goddess-guru-and-sanghajanani]
+    note: "Long places the opening in 1898."
+claims:
+  - text: "Sarada Devi helped inspire Nivedita's project and was present at the opening of the Nivedita Girls' School."
+    grade: B
+    sources: [src.long-2023-goddess-guru-and-sanghajanani]
+relations:
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: event.ramakrishna-mission-founded }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,51 @@
+id: event.akhara-parishad-coordinates-orders
+type: event
+kind: dharma
+names:
+  en: Ascetic orders organize an Akhil Bharatiya Akhara Parishad
+  iast: Akhila Bhāratīya Akhāṛā Pariṣad
+  native: अखिल भारतीय अखाड़ा परिषद
+  nativeLang: hi
+  alternates:
+    - Formation of the Akhil Bharatiya Akhara Parishad
+summary: >-
+  The Akhil Bharatiya Akhara Parishad, a joint council of the recognized Shaiva, Vaishnava and Udasi
+  akharas, is usually dated to 1954, after the fatal crowd crush at that year's Kumbh Mela in
+  Allahabad. The council represents the orders in dealings with mela administrations and in
+  disputes over bathing order and recognition.
+summaries:
+  kids: >-
+    In the middle of the twentieth century, India's main orders of ascetics formed a shared council,
+    the Akhara Parishad, to plan their part in the Kumbh Mela and settle disagreements.
+  teen: >-
+    Usually dated to 1954, after a deadly crush at the Allahabad Kumbh Mela, the Akhil Bharatiya
+    Akhara Parishad gave the recognized akharas a joint council for bathing-order disputes and for
+    dealing with festival officials.
+region: Prayagraj (Allahabad) and pan-Indian Kumbh Mela sites
+location: { name: "Prayagraj (Allahabad), Uttar Pradesh", lat: 25.4358, lon: 81.8463 }
+datings:
+  - method: documentary
+    range: { earliest: "1954", latest: "1956", best: "1954", precision: year, circa: true }
+    grade: C
+    label: Formation of the council in the aftermath of the 1954 Kumbh Mela
+    sources: [src.hausner-2007-wandering-with-sadhus, src.maclean-2008-pilgrimage-and-power]
+    note: >-
+      The founding year of 1954 is widely given but rests on later accounts; no founding document is
+      cited in the scholarly works consulted.
+claims:
+  - text: >-
+      The 1954 Kumbh Mela at Allahabad, the first after independence, ended in a fatal crowd crush
+      on its main bathing day, which led to official inquiries into mela management.
+    grade: B
+    sources: [src.maclean-2008-pilgrimage-and-power]
+  - text: >-
+      The Akhara Parishad came to represent the recognized Dashanami Shaiva, Vaishnava Bairagi, and
+      Udasi and Nirmala akharas in bathing schedules and in public disputes over akhara recognition.
+    grade: C
+    sources: [src.hausner-2007-wandering-with-sadhus, src.lochtefeld-2004-construction-kumbha-mela]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+  - { kind: related-to, target: event.allahabad-fair-adopts-kumbh-name }
+  - { kind: related-to, target: event.juna-akhara-enters-records }
+tags: [akhara-parishad, kumbh-mela, prayagraj, akhara, asceticism, modern-india]
+review: { status: draft, author: "gemini-4-hydrogen" }

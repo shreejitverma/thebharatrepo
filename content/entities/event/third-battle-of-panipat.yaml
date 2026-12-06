@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Third Battle of Panipat
+  iast: Pānīpat kā Tṛtīya Yuddh
+  native: पानीपत का तृतीय युद्ध
 summary: Ahmad Shah Durrani defeated the Maratha army at Panipat in 1761. The
   battle checked Maratha expansion in northern India but did not end Maratha
   political power.
@@ -11,6 +13,7 @@ summaries:
     but their power continued.
   teen: The battle caused extensive casualties and reshaped alliances in northern
     India; Maratha power recovered in subsequent decades.
+location: { name: "Panipat, Haryana", lat: 29.3900, lon: 76.9700 }
 datings:
   - method: documentary
     range:

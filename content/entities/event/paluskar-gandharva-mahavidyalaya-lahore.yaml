@@ -8,6 +8,7 @@ summaries:
   kids: "Vishnu Digambar Paluskar opened a music school in Lahore in 1901. Students could learn Hindustani music in classes."
   teen: "Paluskar’s school was part of a movement to make Hindustani music teachable in public institutions. Written materials and structured instruction supported that work."
 region: "Lahore, British India, now Pakistan"
+location: { name: "Lahore", lat: 31.5497, lon: 74.3436 }
 datings:
   - method: documentary
     range: { earliest: "1901", latest: "1901", precision: year, circa: false }

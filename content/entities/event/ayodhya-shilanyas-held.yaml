@@ -1,0 +1,35 @@
+id: event.ayodhya-shilanyas-held
+type: event
+kind: dharma
+names:
+  en: "Campaign organizers hold a foundation-stone ceremony at Ayodhya"
+  native: "अयोध्या शिलान्यास"
+summary: >-
+  Organizers of the Ayodhya temple campaign held a shilanyas, or foundation-stone ceremony, at a specified spot near the disputed mosque. The rite made the campaign's construction proposal public.
+summaries:
+  kids: >-
+    Organizers laid a ceremonial stone for a proposed Rama temple near the disputed site in Ayodhya.
+  teen: >-
+    Campaign leaders announced the foundation rites at the Prayag Kumbh earlier in 1989. The ceremony put the proposal for a temple into a public ritual form.
+region: "Ayodhya, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1989", latest: "1989", precision: day, circa: false }
+    grade: A
+    label: "9 November 1989 foundation rites"
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter IV, paragraphs 27.2 and 27.29" }]
+claims:
+  - text: >-
+      The commission recorded that Kameshwar Chaupal, a Dalit participant, laid the first ceremonial stone on 9 November 1989.
+    grade: A
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter IV, paragraph 27.29" }]
+  - text: >-
+      The announced plans included a model of the proposed temple, which was presented at the Prayag gathering.
+    grade: A
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter IV, paragraph 27.2" }]
+relations:
+  - { kind: related-to, target: event.delhi-dharma-sansad-convenes }
+  - { kind: related-to, target: event.district-judge-orders-ayodhya-unlocked }
+  - { kind: related-to, target: person.rama }
+tags: ["ayodhya","temple-ritual"]
+review: { status: draft, author: codex-gpt-6 }

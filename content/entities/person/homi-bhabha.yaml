@@ -3,6 +3,8 @@ type: person
 kind: science
 names:
   en: Homi Jehangir Bhabha
+  iast: Homī Jahāṅgīr Bhābhā
+  native: હોમી જહાંગીર ભાભા
 summary: Homi Jehangir Bhabha was a theoretical physicist who studied particle scattering and cosmic-ray
   showers. He founded the Tata Institute of Fundamental Research and became the first chair of India’s Atomic
   Energy Commission.
@@ -12,6 +14,7 @@ summaries:
   teen: Bhabha and Walter Heitler modeled particle cascades in matter. Bhabha later helped establish
     institutions for fundamental research and atomic energy in India.
 region: Cambridge, Bengaluru and Mumbai
+location: { name: "Mumbai (birthplace and principal seat)", lat: 19.0758, lon: 72.8775 }
 datings:
   - method: documentary
     range:

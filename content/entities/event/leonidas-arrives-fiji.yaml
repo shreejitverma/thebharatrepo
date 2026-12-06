@@ -1,0 +1,29 @@
+id: event.leonidas-arrives-fiji
+type: event
+kind: event
+names:
+  en: "The Leonidas reaches Fiji with indentured Indian migrants"
+summary: "The Leonidas reached the waters off Levuka in May 1879 with the first group of indentured Indian migrants to Fiji. The voyage began the migration through which Hindu communities became established in the islands."
+summaries:
+  kids: "A ship called the Leonidas brought workers from India to Fiji. Records of the voyage still tell us some of their names and where they came from."
+  teen: "Brij V. Lal distinguishes the ship's arrival off Levuka on 14 May from its entry into the harbour the following day. The surviving emigration passes let historians trace individual migrants as well as whole voyages."
+region: "Levuka, Ovalau, Fiji"
+datings:
+  - method: documentary
+    range: { earliest: "1879", latest: "1879", precision: day, circa: false }
+    grade: A
+    sources: [src.lal-2012-chalo-jahaji, src.nla-indian-emigration-passes-fiji]
+    label: "Arrival off Levuka, 14 May 1879"
+    note: "The ship reached the port approaches on 14 May. The National Library of Australia indexes the voyage under 15 May, the following day."
+claims:
+  - text: "Colonial correspondence used by Brij V. Lal places the Leonidas off Levuka on 14 May. The vessel entered the harbour the next day."
+    grade: A
+    sources: [src.lal-2012-chalo-jahaji]
+  - text: "The National Library of Australia links the voyage to emigration passes numbered 1 to 463."
+    grade: A
+    sources: [src.nla-indian-emigration-passes-fiji]
+  - text: "Lal traces the adaptation of Hindu religious practice under indenture in Fiji."
+    grade: B
+    sources: [src.lal-2012-chalo-jahaji]
+tags: ["hindu diaspora","indenture","fiji"]
+review: { status: draft, author: codex-gpt-6 }

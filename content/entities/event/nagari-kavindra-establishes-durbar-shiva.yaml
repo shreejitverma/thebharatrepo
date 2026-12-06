@@ -1,0 +1,58 @@
+id: event.nagari-kavindra-establishes-durbar-shiva
+type: event
+kind: dharma
+names:
+  en: Yaksheshvara Shiva temple is built in Bhaktapur Durbar Square
+  iast: Yakṣeśvara-mandira
+  native: यक्षेश्वरमन्दिर
+  nativeLang: sa-Deva
+summary: >-
+  In the late fifteenth century CE during or around the reign of King Yaksha Malla (1428-1482 CE),
+  patrons erected the two-tiered Yaksheshvara Mahadev temple in Bhaktapur Durbar Square. Modeled
+  on Deopatan's Pashupatinath shrine, the temple placed royal Shaiva worship directly within the
+  Malla palace square.
+summaries:
+  kids: >-
+    In the 1400s CE, builders in Bhaktapur, Nepal, raised the two-roofed Yaksheshvara Shiva temple
+    right inside the royal palace square, modeled after Pashupatinath.
+  teen: >-
+    Built in Bhaktapur's royal square during the era of King Yaksha Malla, the Yaksheshvara temple
+    brought a copy of the Pashupatinath shrine to the heart of Malla civic space.
+region: Bhaktapur Durbar Square, Kathmandu Valley, Nepal
+location: { name: "Bhaktapur Durbar Square", lat: 27.672, lon: 85.428 }
+datings:
+  - method: documentary
+    range: { earliest: "1450 CE", latest: "1485 CE", precision: decade, circa: true }
+    grade: B
+    label: Late Yaksha Malla period at Bhaktapur
+    sources:
+      - src.slusser-1982-nepal-mandala
+      - src.gutschow-2011-architecture-of-the-newars
+      - src.unesco-1979-kathmandu-valley
+    note: Architectural and chronicle traditions assign the Yaksheshvara temple to the closing decades of Yaksha Malla's reign or immediately after his death in 1482 CE.
+claims:
+  - text: >-
+      The Yaksheshvara temple in Bhaktapur Durbar Square is a Newar tiered-roof temple of Shiva that
+      tradition holds was modelled on the Pashupatinath temple of Deopatan.
+    grade: B
+    sources:
+      - src.gutschow-2011-architecture-of-the-newars
+      - src.slusser-1982-nepal-mandala
+  - text: >-
+      Chroniclers and architectural historians connect the shrine to Yaksha Malla, the last ruler
+      of a unified Kathmandu Valley before its 1482 CE partition among Bhaktapur, Kathmandu, and
+      Patan.
+    grade: B
+    sources:
+      - src.slusser-1982-nepal-mandala
+      - src.unesco-1979-kathmandu-valley
+relations:
+  - { kind: related-to, target: event.bhupatindra-builds-nyatapola }
+wikidata: null
+image:
+  commons: "File:Bhaktapur-Yaksheshvara-010-rechts-gje.jpg"
+  alt: Two-tiered Newar brick-and-wood pagoda of the Yaksheshvara Shiva temple in Bhaktapur Durbar Square
+  credit: Gerd Eichmann
+  license: CC BY-SA 4.0
+tags: [nepal, bhaktapur, malla, yaksheshvara, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

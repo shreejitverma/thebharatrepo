@@ -1,0 +1,40 @@
+id: event.ayodhya-bhoomi-pujan-held
+type: event
+kind: dharma
+names:
+  en: "A groundbreaking ritual is held for the new Ram temple"
+  native: "अयोध्या राम मंदिर का भूमि पूजन"
+summary: >-
+  Prime Minister Narendra Modi performed the bhoomi pujan and laid the foundation stone of the new Ram temple at Ayodhya. The ceremony followed the Supreme Court's decision in the title dispute.
+summaries:
+  kids: >-
+    A ceremony and the laying of a foundation stone marked the start of the new Rama temple project in Ayodhya.
+  teen: >-
+    The ceremony marked the new temple project after the 2019 title ruling directed that a trust receive the site and that a separate plot be allotted for a mosque.
+region: "Ayodhya, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2020", latest: "2020", precision: day, circa: false }
+    grade: A
+    label: "5 August 2020 ceremony"
+    sources: ["src.pib-2022-ayodhya-temple-foundation"]
+claims:
+  - text: >-
+      The Prime Minister performed the ground-blessing ritual and laid the foundation stone on 5 August 2020.
+    grade: A
+    sources: ["src.pib-2022-ayodhya-temple-foundation"]
+  - text: >-
+      The Supreme Court had directed the Union government to establish a scheme for a trust and to provide the Sunni Central Waqf Board with five acres at an alternative site.
+    grade: A
+    sources: [{ id: "src.ayodhya-judgment-2019", locator: "Part Q, paragraph 805" }]
+relations:
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: event.ayodhya-supreme-court-judgment }
+  - { kind: related-to, target: event.ram-mandir-consecration-2024 }
+image:
+  commons: "File:The Prime Minister Narendra Modi performing Bhoomi Pujan at Ram Janmabhoomi Mandir in Ayodhya, Uttar Pradesh on August 05, 2020.jpg"
+  alt: "Narendra Modi and other participants seated at the Ayodhya ground-blessing ceremony"
+  credit: "Prime Minister's Office"
+  license: "GODL-India"
+tags: ["ayodhya","temple-ritual"]
+review: { status: draft, author: codex-gpt-6 }

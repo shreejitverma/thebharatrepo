@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Lucknow Pact
+  iast: Lakhnaū Samjhautā
+  native: लखनऊ समझौता
 summary: The Indian National Congress and the All-India Muslim League agreed on a common scheme
   of constitutional reforms at Lucknow in 1916. Congress accepted separate Muslim electorates as
   part of the agreement.
@@ -13,6 +15,7 @@ summaries:
     retained separate Muslim electorates and agreed on shares of legislative seats in different
     provinces.
 region: Lucknow, United Provinces
+location: { name: "Lucknow", lat: 26.8470, lon: 80.9470 }
 datings:
   - method: scholarly-consensus
     range:

@@ -1,0 +1,59 @@
+id: event.polonnaruwa-siva-devale-established
+type: event
+kind: dharma
+names:
+  en: Chola builders establish Siva Devale No. 2 at Polonnaruwa
+  iast: Vāṉavaṉmādēvīśvaram
+  native: வானவன்மாதேவீஸ்வரம்
+  nativeLang: ta
+summary: >-
+  During the Chola occupation of northern Sri Lanka between 993 and 1070 CE, patrons erected the
+  all-stone Dravida-style Shiva temple known as Siva Devale No. 2 at Polonnaruwa (Jananathamangalam).
+  Tamil wall inscriptions identify the shrine as Vanavanmadevi-ishvaram, after a queen of Rajaraja I
+  and mother of Rajendra I, and record endowments for its worship.
+summaries:
+  kids: >-
+    About a thousand years ago, Chola builders constructed the granite Shiva temple called Siva
+    Devale No. 2 at Polonnaruwa, among the oldest known surviving stone buildings in that ancient
+    Sri Lankan city.
+  teen: >-
+    Built entirely of stone in Chola architectural style during eleventh-century Chola rule in
+    Sri Lanka, Siva Devale No. 2 at Polonnaruwa preserves Tamil donor inscriptions naming it after
+    Rajaraja I's queen.
+region: Polonnaruwa, North Central Province, Sri Lanka
+location: { name: "Siva Devale No. 2, Polonnaruwa", lat: 7.949, lon: 81.002 }
+datings:
+  - method: epigraphic
+    range: { earliest: "993 CE", latest: "1070 CE", precision: century, circa: true }
+    grade: B
+    label: Chola period at Polonnaruwa (Jananathamangalam)
+    sources:
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+      - src.unesco-1982-polonnaruwa
+      - src.sastri-1955-the-colas
+    note: Built during Chola rule (993-1070 CE), probably under Rajaraja I or Rajendra I; its wall inscriptions record endowments made under Chola rule, including a gift for a perpetual lamp.
+claims:
+  - text: >-
+      Tamil inscriptions carved on Siva Devale No. 2 name the sanctuary Vanavanmadevi-ishvaram,
+      after a queen of Rajaraja I, and record endowments for lamps and services during Chola rule.
+    grade: A
+    sources:
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+      - src.sastri-1955-the-colas
+  - text: >-
+      Built wholly of dressed granite in South Indian Chola style, Siva Devale No. 2 is one of the
+      oldest known standing monuments preserved in the medieval capital of Polonnaruwa.
+    grade: B
+    sources:
+      - src.unesco-1982-polonnaruwa
+      - src.spencer-1976-politics-of-plunder-cholas-ceylon
+relations:
+  - { kind: related-to, target: person.rajendra-chola-i }
+wikidata: null
+image:
+  commons: "File:Polonnaruwa 0305.jpg"
+  alt: Granite Chola-style vimana of Siva Devale No. 2 at Polonnaruwa, Sri Lanka
+  credit: Michael Gunther
+  license: CC BY-SA 4.0
+tags: [sri-lanka, polonnaruwa, siva-devale, chola, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

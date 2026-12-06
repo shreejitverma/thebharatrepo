@@ -1,0 +1,30 @@
+id: event.central-hindu-college-founded
+type: event
+kind: science
+names:
+  en: "Annie Besant and collaborators establish the Central Hindu College"
+  native: "सेंट्रल हिंदू कॉलेज की स्थापना"
+  nativeLang: hi
+  iast: "Seṇṭral Hindū Kŏlej kī Sthāpanā"
+summary: "Annie Besant and collaborators established the institution known as the Central Hindu College at Banaras in 1898. It combined modern education with Hindu religious and moral instruction and later helped form Banaras Hindu University."
+summaries:
+  kids: "Annie Besant helped start a school where students learned modern subjects and studied Hindu ideas. The school later helped form a university."
+  teen: "The Banaras college was an experiment in bringing science and technical education together with Hindu moral instruction. It supplied a base for the later university."
+region: "Banaras, North-Western Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1898", latest: "1898", precision: year, circa: false }
+    grade: B
+    sources: [src.gupta-2026-science-in-the-midst-of-theosophy, src.renold-2005-hindu-education]
+    note: "Gupta dates the beginnings of the Central Hindu College to 1898."
+claims:
+  - text: "Besant's educational program combined the teaching of modern science with moral education informed by Hindu traditions."
+    grade: B
+    sources: [src.gupta-2026-science-in-the-midst-of-theosophy]
+  - text: "The institution later helped form Banaras Hindu University."
+    grade: B
+    sources: [src.gupta-2026-science-in-the-midst-of-theosophy, src.renold-2005-hindu-education]
+relations:
+  - { kind: related-to, target: event.theosophical-society-adyar }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

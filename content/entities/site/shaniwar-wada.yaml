@@ -3,7 +3,9 @@ type: "site"
 kind: "art"
 names:
   en: "Shaniwar Wada"
+  iast: Śanivār Vāḍā
   native: "शनिवार वाडा"
+  nativeLang: mr
 summary: "Shaniwar Wada was the fortified residence and seat of the Peshwas in Pune, built under
   Baji Rao I in the eighteenth century. A fire in 1828 destroyed much of the palace superstructure."
 summaries:
@@ -12,6 +14,7 @@ summaries:
   teen: "Shaniwar Wada belonged to the growth of Pune as a centre of Maratha power. The surviving
     enclosure and foundations record only part of the former palace complex."
 region: "Pune, Maharashtra"
+location: { name: "Pune, Maharashtra", lat: 18.5192, lon: 73.8553 }
 datings:
   - method: "scholarly-consensus"
     range:
