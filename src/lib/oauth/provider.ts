@@ -416,7 +416,8 @@ export async function authenticate(request: Request, env: Readonly<Record<string
   const loading = keysFrom(env as OAuthEnv);
   if (!loading) return { kind: 'anonymous' };
   const origin = new URL(request.url).origin;
-  const metadata = `${origin}${PROTECTED_RESOURCE_PATH}${resourcePath}`;
+  // The MCP endpoint has metadata of its own; any other resource is described by the site's.
+  const metadata = resourcePath === MCP_PATH ? `${origin}${MCP_PROTECTED_RESOURCE_PATH}` : `${origin}${PROTECTED_RESOURCE_PATH}`;
   const unauthorized = (description: string) => ({
     kind: 'invalid' as const,
     response: oauthError(401, 'invalid_token', description, { 'WWW-Authenticate': `Bearer error="invalid_token", error_description="${description}", resource_metadata="${metadata}"` }),
@@ -426,7 +427,8 @@ export async function authenticate(request: Request, env: Readonly<Record<string
   const keys = await loading;
   const p = await verify(m[1], keys.verifying, TYP.access, now());
   if (!p || p.iss !== origin) return unauthorized('the access token is invalid or expired');
-  const audiences = [`${origin}${resourcePath}`, `${origin}/`];
+  // A token for the MCP endpoint or the site serves every agent interface: they share one limit and one scope.
+  const audiences = [`${origin}${resourcePath}`, `${origin}${MCP_PATH}`, `${origin}/`];
   if (!audiences.includes(p.aud as string)) return unauthorized('the access token is for another resource');
   return { kind: 'agent', id: p.client_id as string, name: typeof p.name === 'string' ? p.name : 'agent' };
 }

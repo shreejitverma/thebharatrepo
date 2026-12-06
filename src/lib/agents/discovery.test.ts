@@ -40,7 +40,7 @@ describe('AI Catalog (Agentic Resource Discovery)', () => {
     expect(catalog.entries.length).toBeGreaterThan(1);
     const ids = new Set<string>();
     for (const e of catalog.entries) {
-      expect(e.identifier).toMatch(/^urn:air:thebharatrepo\.com:[a-z-]+:[a-z0-9.-]+$/);
+      expect(e.identifier).toMatch(/^urn:air:thebharatrepo\.com:[a-z0-9-]+:[a-z0-9.-]+$/);
       expect(ids.has(e.identifier)).toBe(false);
       ids.add(e.identifier);
       expect(e.displayName).toBeTruthy();

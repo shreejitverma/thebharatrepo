@@ -1,6 +1,7 @@
 /**
  * The agent endpoints the Cloudflare Worker answers itself (src/lib/agents/endpoints.ts): the MCP server at /mcp,
- * Search for Agents at /.well-known/search, and the OAuth provider (src/lib/oauth/provider.ts). The MCP server and
+ * the A2A agent at /a2a (src/lib/a2a/server.ts), Search for Agents at /.well-known/search, and the OAuth provider
+ * (src/lib/oauth/provider.ts). The MCP server and
  * the search read the archive from the static assets: the open data export (/data/archive.json) once per Worker
  * isolate, and each page's Markdown rendition when a tool returns it.
  *
@@ -12,7 +13,8 @@
  * export; every later request is answered from memory.
  */
 
-import { AGENT_IDENTITY_PATH, MCP_PATH, OAUTH_REGISTER_PATH, SEARCH_PATH } from '../agents/endpoints';
+import { createA2AServer } from '../a2a/server';
+import { A2A_PATH, AGENT_IDENTITY_PATH, MCP_PATH, OAUTH_REGISTER_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { rateLimitKey, tooManyRequests, withinLimit } from '../agents/rate-limit';
 import { SITE_URL } from '../content/site-url';
 import type { Assets, Endpoint, WorkerEnv } from '../hosting/worker';
@@ -96,6 +98,7 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
       return searchResponse.unavailable();
     }
   };
+  const a2a: Endpoint = (request, assets) => createA2AServer({ context: toolContext(archive, request, assets), onError: (error, method) => onError(error, `a2a ${method}`) })(request);
   const oauth = createOAuthEndpoints(onError);
   return {
     ...oauth,
@@ -103,6 +106,7 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
     [OAUTH_REGISTER_PATH]: guarded(oauth[OAUTH_REGISTER_PATH], onError, false),
     [AGENT_IDENTITY_PATH]: guarded(oauth[AGENT_IDENTITY_PATH], onError, false),
     [MCP_PATH]: guarded(mcp, onError, true),
+    [A2A_PATH]: guarded(a2a, onError, true, A2A_PATH),
     [SEARCH_PATH]: guarded(search, onError, false),
   };
 }

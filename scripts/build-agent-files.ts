@@ -26,8 +26,8 @@ import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
-import { RESEARCH_SKILL_DESCRIPTION, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from '../src/lib/agents/discovery';
-import { AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath } from '../src/lib/agents/endpoints';
+import { RESEARCH_SKILL_DESCRIPTION, agentCard, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from '../src/lib/agents/discovery';
+import { AGENT_CARD_PATH, AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath } from '../src/lib/agents/endpoints';
 import { TOOL_NAMES } from '../src/lib/mcp/tools';
 import { contentFileDates } from './content-commit-date';
 
@@ -72,6 +72,7 @@ async function main() {
     [SERVER_CARD_WELL_KNOWN_PATH.slice(1), card],
     [AI_CATALOG_PATH.slice(1), catalog],
     [ARD_PATH.slice(1), catalog],
+    [AGENT_CARD_PATH.slice(1), json(agentCard())],
     [agentSkillPath(RESEARCH_SKILL).slice(1), skill],
     [AGENT_SKILLS_INDEX_PATH.slice(1), json(agentSkillsIndex([{ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, text: skill }]))],
     ...Object.entries(sitemaps),

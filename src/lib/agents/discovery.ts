@@ -13,6 +13,7 @@
  *                                     the MCP Server Card (SEP-2127), one document at both addresses
  *   public/.well-known/ai-catalog.json and public/.well-known/ard.json
  *                                     the AI Catalog (Agentic Resource Discovery): every interface with example queries
+ *   public/.well-known/agent-card.json the A2A Agent Card
  *   public/.well-known/agent-skills/index.json and .../<name>/SKILL.md
  *                                     the Agent Skills Discovery index (v0.2.0) and its one skill, how to research and
  *                                     cite the archive
@@ -28,11 +29,12 @@ import YAML from 'yaml';
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import {
-  AGENT_CLAIM_PATH, AGENT_IDENTITY_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, JWKS_PATH, MCP_PATH, MCP_PROTECTED_RESOURCE_PATH,
+  A2A_PATH, AGENT_CARD_PATH, AGENT_CLAIM_PATH, AGENT_IDENTITY_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, JWKS_PATH, MCP_PATH, MCP_PROTECTED_RESOURCE_PATH,
   MCP_SERVER_NAME, MCP_SERVER_TITLE, MCP_SERVER_VERSION, OAUTH_AUTHORIZE_PATH, OAUTH_METADATA_PATH, OAUTH_REGISTER_PATH, OAUTH_TOKEN_PATH,
   PROTECTED_RESOURCE_PATH, READ_SCOPE, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath,
   catalogId,
 } from './endpoints';
+import { A2A_SKILLS } from '../a2a/server';
 import { contentSignalValue } from './robots';
 
 export const HOME_MARKDOWN_PATH = '/index.md';
@@ -89,6 +91,13 @@ export function apiCatalog(site = SITE_URL) {
         // The remote MCP server (Streamable HTTP), described by its Server Card.
         anchor: `${site}${MCP_PATH}`,
         'service-desc': [{ href: `${site}${SERVER_CARD_PATH}`, type: SERVER_CARD_TYPE }],
+        'service-doc': [skill, llms],
+        license,
+      },
+      {
+        // The A2A agent (JSON-RPC), described by its Agent Card.
+        anchor: `${site}${A2A_PATH}`,
+        'service-desc': [{ href: `${site}${AGENT_CARD_PATH}`, type: 'application/json' }],
         'service-doc': [skill, llms],
         license,
       },
@@ -160,6 +169,17 @@ export function aiCatalog(site = SITE_URL, tools: readonly string[] = []) {
         ],
       },
       {
+        identifier: catalogId('a2a', 'archive'),
+        displayName: `${SITE_NAME} A2A agent`,
+        type: 'application/json',
+        url: `${site}${AGENT_CARD_PATH}`,
+        description: 'An A2A agent (JSON-RPC, versions 1.0 and 0.3) that searches the archive, returns entries with their citations, and cites them. Deterministic, read-only.',
+        version: MCP_SERVER_VERSION,
+        capabilities: A2A_SKILLS.map((sk) => sk.id),
+        tags: ['a2a', 'history', 'india', 'citations'],
+        representativeQueries: ['find the archive entry on Ashoka and its sources', 'cite The Bharat Repo page on the Maurya Empire', 'which entities date between 300 and 250 BCE'],
+      },
+      {
         identifier: catalogId('skill', RESEARCH_SKILL),
         displayName: `Research and cite ${SITE_NAME}`,
         type: 'text/markdown',
@@ -196,6 +216,35 @@ export function aiCatalog(site = SITE_URL, tools: readonly string[] = []) {
         representativeQueries: ['overview of The Bharat Repo for language models', 'list of articles on Indian history as Markdown'],
       },
     ],
+  };
+}
+
+/**
+ * The A2A Agent Card (https://a2a-protocol.org, section 4.4), at /.well-known/agent-card.json. The 1.0 fields
+ * (supportedInterfaces with a protocol binding and version per interface), and the 0.3 fields (url, preferredTransport,
+ * protocolVersion) for clients of that version; the agent answers both (src/lib/a2a/server.ts). No security scheme:
+ * nothing needs a token; one raises the rate limit (auth.md).
+ */
+export function agentCard(site = SITE_URL) {
+  const url = `${site}${A2A_PATH}`;
+  return {
+    name: `${SITE_NAME} archive agent`,
+    description: `${MCP_DESCRIPTION} Deterministic and read-only: it searches, returns records with their datings, evidence grades and cited sources, and cites them.`,
+    supportedInterfaces: [
+      { url, protocolBinding: 'JSONRPC', protocolVersion: '1.0' },
+      { url, protocolBinding: 'JSONRPC', protocolVersion: '0.3' },
+    ],
+    provider: { organization: SITE_NAME, url: `${site}/` },
+    version: MCP_SERVER_VERSION,
+    documentationUrl: `${site}${agentSkillPath(RESEARCH_SKILL)}`,
+    capabilities: { streaming: false, pushNotifications: false, extendedAgentCard: false },
+    defaultInputModes: ['text/plain', 'application/json'],
+    defaultOutputModes: ['text/plain', 'application/json'],
+    skills: A2A_SKILLS.map((sk) => ({ id: sk.id, name: sk.name, description: sk.description, tags: [...sk.tags], examples: [...sk.examples], inputModes: ['text/plain', 'application/json'], outputModes: ['text/plain', 'application/json'] })),
+    // A2A 0.3.
+    protocolVersion: '0.3.0',
+    url,
+    preferredTransport: 'JSONRPC',
   };
 }
 
@@ -298,7 +347,7 @@ export function authMd(site = SITE_URL): string {
 
 For AI agents and other automated clients. **No authentication is needed**: every interface of ${SITE_NAME} answers anonymous requests, and nothing is behind a login. There are no user accounts, API keys or paid tiers.
 
-Registering is optional. A registered agent gets an access token that identifies it, which raises its rate limit (120 to 1,200 requests a minute on the MCP server and the search endpoint) and lets its requests be attributed. A token unlocks no content and no action: the only scope is \`${READ_SCOPE}\`, and anonymous callers have the same access.
+Registering is optional. A registered agent gets an access token that identifies it, which raises its rate limit (120 to 1,200 requests a minute on the MCP server, the A2A agent and the search endpoint) and lets its requests be attributed. A token unlocks no content and no action: the only scope is \`${READ_SCOPE}\`, and anonymous callers have the same access.
 
 ## Discovery
 
@@ -336,12 +385,13 @@ MCP clients can instead use the standard OAuth 2.1 flow the MCP authorization sp
 
 ## Use the token
 
-Send \`Authorization: Bearer <access_token>\` to the MCP server (${site}${MCP_PATH}). A missing token is fine; an invalid or expired one is refused with 401 and a \`WWW-Authenticate\` header naming the resource metadata, so fetch a new one, or drop the header.
+Send \`Authorization: Bearer <access_token>\` to the MCP server (${site}${MCP_PATH}) or the A2A agent (${site}${A2A_PATH}). A missing token is fine; an invalid or expired one is refused with 401 and a \`WWW-Authenticate\` header naming the resource metadata, so fetch a new one, or drop the header.
 
 ## What is public
 
 - Every page, in HTML and as Markdown: the page URL plus \`.md\`, or the page URL requested with \`Accept: text/markdown\`. The home page is ${site}${HOME_MARKDOWN_PATH}.
 - The MCP server: ${site}${MCP_PATH} (Streamable HTTP; read-only tools to search, read and cite the archive). Server Card: ${site}${SERVER_CARD_PATH}.
+- The A2A agent: ${site}${A2A_PATH}, described by ${site}${AGENT_CARD_PATH}.
 - Search for Agents: ${site}${SEARCH_PATH}?q={query}, with results in Markdown.
 - The reading guide for AI agents: ${site}/llms.txt
 - An agent skill for researching and citing the archive: ${site}${agentSkillPath(RESEARCH_SKILL)} (index: ${site}${AGENT_SKILLS_INDEX_PATH})
@@ -349,7 +399,7 @@ Send \`Authorization: Bearer <access_token>\` to the MCP server (${site}${MCP_PA
 - The open data export (the whole archive as JSON and CSV): ${site}/data/manifest.json
 - The machine-readable lists of these interfaces: ${site}${API_CATALOG_PATH} (RFC 9727) and ${site}${AI_CATALOG_PATH} (AI Catalog)
 
-The MCP server, the search endpoint and the OAuth endpoints are answered by the site's Cloudflare Worker; where they answer 404, the Markdown pages and the open data hold the same records.
+The MCP server, the A2A agent, the search endpoint and the OAuth endpoints are answered by the site's Cloudflare Worker; where they answer 404, the Markdown pages and the open data hold the same records.
 
 ## Permitted uses
 

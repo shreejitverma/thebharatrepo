@@ -18,7 +18,7 @@ import { contentSignalValue } from './robots';
 import { SITE_URL } from '../content/site-url';
 import { API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH } from './discovery';
 import {
-  AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_TYPE, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath,
+  AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_TYPE, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath,
 } from './endpoints';
 
 const SLUG = '[a-z0-9-]+';
@@ -92,6 +92,7 @@ export function discoveryHeaders() {
     jsonFile(AI_CATALOG_PATH),
     jsonFile(ARD_PATH),
     jsonFile(AGENT_SKILLS_INDEX_PATH),
+    jsonFile(AGENT_CARD_PATH),
     { source: agentSkillPath(RESEARCH_SKILL), headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, cors] },
   ];
 }
