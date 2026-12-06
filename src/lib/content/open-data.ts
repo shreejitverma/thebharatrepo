@@ -6,14 +6,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
 
 /**
  * Version 2 added `translations` to archive.json (text of entities, sources, learning paths and article
  * metadata in other languages). Every field of version 1 is unchanged.
  */
 export const DATA_SCHEMA_VERSION = 2;
-export const DATA_LICENSE = 'CC BY-SA 4.0';
-export const DATA_LICENSE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';
+export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */
 export function formatCount(n: number): string {

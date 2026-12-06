@@ -11,6 +11,8 @@ import type { ContentGraph } from './load';
 import { lensAnchors, placingDating, primaryAnchor, type Lens } from './lens';
 import { nativeLang, romanisedLang } from './script';
 import { entityHref } from './hrefs';
+
+export { formatSource } from './citation';
 export { primaryAnchor };
 export { entityHref, sourceHref } from './hrefs';
 
@@ -197,17 +199,6 @@ export function neighbours(items: KcItem[], range: { earliest: number; latest: n
 
 export function unitOf(year: number): number {
   return yearToUnit(year);
-}
-
-/** Human-readable citation, plain text. */
-export function formatSource(s: Source): string {
-  const people = s.authors.length ? s.authors : s.editors.map((e) => `${e} (ed.)`);
-  const who = people.length > 3 ? `${people[0]} et al.` : people.join(', ');
-  const parts = [who || s.corpus || s.publisher, s.year ? `(${s.year})` : undefined, s.title];
-  const venue = [s.journal, s.volume, s.pages].filter(Boolean).join(', ');
-  if (venue) parts.push(venue);
-  if (s.publisher && who) parts.push(s.publisher);
-  return parts.filter(Boolean).join('. ').replace(/\.\./g, '.');
 }
 
 /** Links the identifier the verification gate checked: DOI, then ISBN, then OCLC; a URL only when it is the sole identifier. */
