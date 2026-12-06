@@ -7,6 +7,8 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import TranslationNotice from '@/components/TranslationNotice';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { getGraph, getIndex, issueUrl } from '@/lib/content/site';
 import { debateHref, debatePlacement, placementLabel, visibleDebates } from '@/lib/content/debates';
 import { markdownAlternate } from '@/lib/agents/pages';
@@ -97,6 +99,7 @@ export default async function DebatePage({ params }: { params: Params }) {
     // Only a published debate is marked for the search index; the indexer also lists published debates only.
     <div className="main-content" data-pagefind-body={d.published ? true : undefined}>
       {d.published ? <SearchIndexMeta title={d.title} names={d.alternates} kind="debate" when={place ? placementLabel(place, tf) : undefined} filters={{ kind: ['debate'] }} /> : null}
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.debates, path: '/debates' }, { name: d.title, path: debateHref(d) }])} />
       <nav className="breadcrumbs" aria-label={m.breadcrumb} data-pagefind-ignore>
         <Link href={href('/debates')}>{t.common.nav.debates}</Link>
       </nav>

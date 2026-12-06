@@ -13,7 +13,7 @@ import RelationGraph from '@/components/RelationGraph';
 import SourceCitation from '@/components/SourceCitation';
 import JsonLd from '@/components/JsonLd';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
-import { entityJsonLd } from '@/lib/agents/jsonld';
+import { breadcrumbJsonLd, entityJsonLd } from '@/lib/agents/jsonld';
 import { markdownAlternate } from '@/lib/agents/pages';
 import { entityHref, primaryAnchor, toKcItem } from '@/lib/content/kaalchakra';
 import { debateHref, debatesForEntity } from '@/lib/content/debates';
@@ -128,6 +128,7 @@ export default async function EntityPage({ params }: { params: Params }) {
         }}
       />
       <JsonLd data={entityJsonLd(g, e)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.archive, path: '/archive' }, { name: t.labels.kind[e.kind], path: `/archive#${e.kind}` }, { name: e.names.en, path: entityHref(e.id) }])} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/archive')} prefetch={false}>{t.common.nav.archive}</Link> / <Link href={href(`/archive#${e.kind}`)} prefetch={false}>{t.labels.kind[e.kind]}</Link>
       </nav>

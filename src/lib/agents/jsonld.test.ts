@@ -8,9 +8,11 @@ import {
   ORGANIZATION_ID,
   WEBSITE_ID,
   articleJsonLd,
+  breadcrumbJsonLd,
   compact,
   datasetJsonLd,
   entityJsonLd,
+  entitySameAs,
   entitySchemaType,
   jsonLdHtml,
   learningJsonLd,
@@ -220,6 +222,67 @@ describe('JSON-LD', () => {
     const english = entityJsonLd(fallback, fallback.entities.get('person.someone')!);
     expect(graphNode(english, 'WebPage')).toMatchObject({ '@id': `${SITE}/hi/archive/person/someone`, inLanguage: 'en', name: 'Someone' });
     expect(articleJsonLd(fallback, fallback.articles[0]).inLanguage).toBe('en');
+  });
+
+  it('links every archive record to its Wikidata item, on its own page and wherever another page names it', () => {
+    const someone = { ...g.entities.get('person.someone')!, wikidata: 'Q8589' };
+    const withQid = { ...g, entities: new Map([...g.entities, [someone.id, someone]]) };
+    const wikidata = 'https://www.wikidata.org/wiki/Q8589';
+    expect(entitySameAs(someone)).toEqual([wikidata]);
+    expect(entitySameAs(g.entities.get('event.thing')!)).toEqual([]);
+    expect(graphNode(entityJsonLd(withQid, someone), 'Person').sameAs).toEqual([wikidata]);
+    // An article names its subjects with their identity, so a reader of the article can join it to the knowledge graph.
+    expect(articleJsonLd(withQid, g.articles[0]).about).toEqual([{ '@type': 'Person', name: 'Someone', url: `${SITE}/archive/person/someone`, sameAs: [wikidata] }]);
+    // No identity, no sameAs: nothing is guessed, and no Wikipedia URL is made up from the QID.
+    expect(graphNode(entityJsonLd(g, g.entities.get('event.thing')!), 'Event').sameAs).toBeUndefined();
+    expect(JSON.stringify(entityJsonLd(withQid, someone))).not.toContain('wikipedia.org');
+  });
+
+  it('gives an article what Google recommends: headline, dates, and an author and publisher with a name and url', () => {
+    const data = articleJsonLd(g, g.articles[0]);
+    for (const key of ['headline', 'datePublished', 'dateModified']) expect(data[key], key).toBeTruthy();
+    for (const role of ['author', 'publisher']) {
+      expect(data[role], role).toEqual({ '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'The Bharat Repo', url: `${SITE}/` });
+    }
+    expect(data.mainEntityOfPage).toMatchObject({ breadcrumb: { '@id': `${SITE}/history/fixture#breadcrumb` } });
+    // Entity pages carry the publisher by name too: the Organization node itself is only on the home page.
+    expect(graphNode(entityJsonLd(g, g.entities.get('event.thing')!), 'WebPage')).toMatchObject({
+      publisher: { name: 'The Bharat Repo', url: `${SITE}/` },
+      breadcrumb: { '@id': `${SITE}/archive/event/thing#breadcrumb` },
+    });
+  });
+
+  it('writes a breadcrumb trail from the home page to the page, with localized names and URLs', () => {
+    const crumbs = [
+      { name: 'Archive', path: '/archive' },
+      { name: 'People', path: '/archive#person' },
+      { name: 'Someone', path: '/archive/person/someone' },
+    ];
+    const en = breadcrumbJsonLd('en', crumbs);
+    expectNoEmptyValues(en);
+    expect(en).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': `${SITE}/archive/person/someone#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'The Bharat Repo', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Archive', item: `${SITE}/archive` },
+        { '@type': 'ListItem', position: 3, name: 'People', item: `${SITE}/archive#person` },
+        { '@type': 'ListItem', position: 4, name: 'Someone', item: `${SITE}/archive/person/someone` },
+      ],
+    });
+    const hi = breadcrumbJsonLd('hi', [{ name: 'अभिलेखागार', path: '/archive' }, { name: 'कोई व्यक्ति', path: '/archive/person/someone' }]);
+    expect(hi['@id']).toBe(`${SITE}/hi/archive/person/someone#breadcrumb`);
+    expect((hi.itemListElement as JsonLd[]).map((i) => i.item)).toEqual([`${SITE}/hi`, `${SITE}/hi/archive`, `${SITE}/hi/archive/person/someone`]);
+    expect((hi.itemListElement as JsonLd[])[2].name).toBe('कोई व्यक्ति');
+    expect(() => breadcrumbJsonLd('en', [])).toThrow();
+  });
+
+  it('names the Organization behind the open data and the learning paths, not only its @id', () => {
+    const manifest = { schemaVersion: 2, contentCommitDate: null, contentCommitDateNote: 'unknown', counts: {}, files: {} } as unknown as Manifest;
+    const data = datasetJsonLd(manifest);
+    expect(data.creator).toMatchObject({ '@type': 'Organization', name: 'The Bharat Repo' });
+    expect(learningJsonLd(g, g.learningPaths[0]).provider).toMatchObject({ '@type': 'Organization', name: 'The Bharat Repo', url: `${SITE}/` });
   });
 
   it('serialises safely inside a script element and drops empty values', () => {

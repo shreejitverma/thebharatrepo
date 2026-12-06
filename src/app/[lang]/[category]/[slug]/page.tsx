@@ -8,7 +8,7 @@ import ArticleReferences from '@/components/ArticleReferences';
 import EvidenceSummary from '@/components/EvidenceSummary';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import JsonLd from '@/components/JsonLd';
-import { articleJsonLd } from '@/lib/agents/jsonld';
+import { articleJsonLd, breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { articleHref, markdownAlternate } from '@/lib/agents/pages';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
 import { renderArticle } from '@/lib/content/render';
@@ -80,6 +80,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
       </nav>
       <TranslationNotice state={g.state(ref)} path={`/${a.category}/${a.slug}`} i18n={i18n} />
       <JsonLd data={articleJsonLd(g, a)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.labels.category[a.category], path: `/${a.category}` }, { name: a.title, path: articleHref(a) }])} />
       <article className="article-layout" data-pagefind-body>
         <SearchIndexMeta
           title={a.title}

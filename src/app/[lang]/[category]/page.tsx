@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { CATEGORIES } from '@/lib/content/schema';
 import { getGraph } from '@/lib/content/site';
 import { primaryDating, summarizeDatings } from '@/lib/content/lens';
@@ -37,6 +39,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
     .sort((a, b) => primaryDating(a.datings).range.earliest - primaryDating(b.datings).range.earliest);
   return (
     <div className="main-content">
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.labels.category[category], path: `/${category}` }])} />
       <p className="eyebrow">{t.article.eyebrow}</p>
       <h1>{t.labels.category[category]}</h1>
       <p className="lede" style={{ marginTop: 0 }}>{t.common.categoryDescription[category]}</p>

@@ -5,7 +5,7 @@ import GradeBadge from '@/components/GradeBadge';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import JsonLd from '@/components/JsonLd';
-import { sourcePageJsonLd } from '@/lib/agents/jsonld';
+import { breadcrumbJsonLd, sourcePageJsonLd } from '@/lib/agents/jsonld';
 import { markdownAlternate } from '@/lib/agents/pages';
 import { getCitationIndex, getGraph } from '@/lib/content/site';
 import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
@@ -154,6 +154,7 @@ export default async function SourcePage({ params }: { params: Params }) {
   return (
     <div className="main-content" data-pagefind-body>
       <JsonLd data={sourcePageJsonLd(locale, s)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: x.bibliography, path: '/sources' }, { name: s.title, path: sourceHref(s.id) }])} />
       <SearchIndexMeta title={s.title} kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>

@@ -60,6 +60,13 @@ export const WEBSITE_ID = websiteId(DEFAULT_LOCALE);
 
 const organizationRef = { '@id': ORGANIZATION_ID };
 
+/**
+ * The Organization as a reference that also names it: Google reads an `author`, `creator` or `provider` by its own
+ * `name` and `url`, and does not resolve an `@id` to a node that is not on the same page (the full node is only on the
+ * home page).
+ */
+const organizationByName = { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` };
+
 const organization: JsonLd = {
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
@@ -209,6 +216,19 @@ function citations(g: Pick<Graph, 'sources'>, refs: Iterable<CitationRef>): Json
 
 /* ---------- Archive records ---------- */
 
+/**
+ * The record's identity elsewhere, for `sameAs`: its Wikidata item (verified by the build gate). A Wikipedia article
+ * would be added here only if the content recorded one; it records none, so none is guessed from the QID.
+ */
+export function entitySameAs(e: Pick<Entity, 'wikidata'>): string[] {
+  return e.wikidata ? [`https://www.wikidata.org/wiki/${e.wikidata}`] : [];
+}
+
+/** A short reference to another archive record (an article's subject, a text's author): its type, name, page and identity. */
+function entityRef(g: Graph, e: Entity): JsonLd {
+  return { '@type': entitySchemaType(e), name: e.names.en, url: pageUrl(g.locale, entityHref(e.id)), sameAs: entitySameAs(e) };
+}
+
 /** The schema.org type of an archive record (see the module comment). */
 export function entitySchemaType(e: Pick<Entity, 'type' | 'location' | 'extents'>): string {
   switch (e.type) {
@@ -248,7 +268,7 @@ export function entityJsonLd(g: Graph, e: Entity): JsonLd {
         .filter((r) => r.kind === 'authored-by')
         .map((r) => g.entities.get(r.target))
         .filter((a) => a !== undefined)
-        .map((a) => ({ '@type': entitySchemaType(a), name: a.names.en, url: pageUrl(g.locale, entityHref(a.id)) }))
+        .map((a) => entityRef(g, a))
     : [];
   const record = compact({
     '@type': type,
@@ -257,7 +277,7 @@ export function entityJsonLd(g: Graph, e: Entity): JsonLd {
     alternateName: [e.names.iast, e.names.native, ...(e.names.alternates ?? [])].filter((n, i, all) => n && all.indexOf(n) === i),
     description: e.summary,
     url: page,
-    sameAs: e.wikidata ? [`https://www.wikidata.org/wiki/${e.wikidata}`] : undefined,
+    sameAs: entitySameAs(e),
     image: img?.thumb,
     // Places carry their coordinates; an event or a person is located at a place.
     geo: type === 'LandmarksOrHistoricalBuildings' || type === 'AdministrativeArea' ? (e.location ? geo(e.location) : undefined) : undefined,
@@ -278,10 +298,11 @@ export function entityJsonLd(g: Graph, e: Entity): JsonLd {
         description: e.summary,
         inLanguage: g.lang(e.id),
         isPartOf: { '@id': websiteId(g.locale) },
-        publisher: organizationRef,
+        publisher: organizationByName,
         license: DATA_LICENSE_URL,
         temporalCoverage: summarizeDatings(e.datings, timeFormat(g.locale)),
         mainEntity: { '@id': `${page}#record` },
+        breadcrumb: { '@id': breadcrumbId(page) },
         citation: citations(g, refs),
       },
       record,
@@ -301,11 +322,13 @@ export function articleJsonLd(g: Graph, a: Article): JsonLd {
     headline: a.title,
     description: a.summary,
     url: page,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': page, isPartOf: { '@id': websiteId(g.locale) } },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': page, isPartOf: { '@id': websiteId(g.locale) }, breadcrumb: { '@id': breadcrumbId(page) } },
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
-    author: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
-    publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME },
+    // Google's Article guidelines recommend an author with a name and a url; the archive's articles are written and
+    // reviewed as the archive's, so the author is the Organization.
+    author: organizationByName,
+    publisher: organizationByName,
     inLanguage: g.lang(articleRef(a)),
     isAccessibleForFree: true,
     license: DATA_LICENSE_URL,
@@ -315,7 +338,7 @@ export function articleJsonLd(g: Graph, a: Article): JsonLd {
     about: a.entities
       .map((id) => g.entities.get(id))
       .filter((e) => e !== undefined)
-      .map((e) => ({ '@type': entitySchemaType(e), name: e.names.en, url: pageUrl(g.locale, entityHref(e.id)) })),
+      .map((e) => entityRef(g, e)),
     citation: citations(g, refs.map((r) => r.id)),
   });
 }
@@ -334,7 +357,7 @@ export function learningJsonLd(g: Graph & Pick<LocalizedGraph, 'articles'>, p: L
     name: p.title,
     description: p.summary,
     url: page,
-    provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+    provider: organizationByName,
     inLanguage: g.lang(p.id),
     isAccessibleForFree: true,
     license: DATA_LICENSE_URL,
@@ -361,6 +384,34 @@ export function learningJsonLd(g: Graph & Pick<LocalizedGraph, 'articles'>, p: L
           }),
         }
       : undefined,
+  });
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+/** One step of a breadcrumb trail: its name in the page's language and its language-free site path. */
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+function breadcrumbId(page: string): string {
+  return `${page}#breadcrumb`;
+}
+
+/**
+ * The breadcrumb trail of a page as a BreadcrumbList (Google's breadcrumb rich result): the home page, then each
+ * crumb, ending with the page itself; positions count from 1 and every item is an absolute URL in the page's language.
+ * The trail is the visible one, with the home page in front and the page at the end.
+ */
+export function breadcrumbJsonLd(locale: Locale, crumbs: readonly Crumb[]): JsonLd {
+  if (!crumbs.length) throw new Error('a breadcrumb trail needs the page itself');
+  const trail: Crumb[] = [{ name: getMessages(locale).common.site.name, path: '/' }, ...crumbs];
+  return compact({
+    '@context': CONTEXT,
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId(pageUrl(locale, crumbs[crumbs.length - 1].path)),
+    itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: pageUrl(locale, c.path) })),
   });
 }
 
@@ -401,8 +452,8 @@ export function datasetJsonLd(
     url: pageUrl(locale, '/data'),
     license: DATA_LICENSE_URL,
     isAccessibleForFree: true,
-    creator: organizationRef,
-    publisher: organizationRef,
+    creator: organizationByName,
+    publisher: organizationByName,
     inLanguage: languages.map((l) => LOCALES[l].htmlLang),
     version: String(manifest.schemaVersion),
     dateModified: manifest.contentCommitDate ?? undefined,
