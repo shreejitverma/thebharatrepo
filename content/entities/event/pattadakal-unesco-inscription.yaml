@@ -8,6 +8,7 @@ summaries:
   kids: "Pattadakal joined the World Heritage List in 1987. The group includes Hindu temples and a Jain shrine."
   teen: "The 1987 inscription recognises Pattadakal's Chalukya monuments and their combination of architectural forms from northern and southern India. The listed group includes the Virupaksha temple."
 region: "Pattadakal, Karnataka"
+location: { name: "Pattadakal (inscribed site)", lat: 15.9513, lon: 75.8146 }
 datings:
   - method: documentary
     range: { earliest: "1987", latest: "1987", precision: year, circa: false }

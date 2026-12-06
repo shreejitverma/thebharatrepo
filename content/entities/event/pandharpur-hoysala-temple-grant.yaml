@@ -8,6 +8,7 @@ summaries:
   kids: "A stone inscription at Pandharpur says a Hoysala king gave a gift to Vitthal."
   teen: "The inscription of Vira Someshvara is dated to 1237. It provides a record of Hoysala patronage at the Vitthal temple."
 region: "Pandharpur, Maharashtra"
+location: { name: "Vitthal temple, Pandharpur", lat: 17.6700, lon: 75.3300 }
 datings:
   - method: epigraphic
     range: { earliest: "1237", latest: "1237", precision: year, circa: false }

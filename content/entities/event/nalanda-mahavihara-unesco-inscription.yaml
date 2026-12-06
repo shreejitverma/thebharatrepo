@@ -14,6 +14,7 @@ summaries:
     In 2016 the World Heritage Committee recognised Nalanda Mahavihara for its planned architecture and its role in Buddhist learning.
     The decision asked India to prepare a conservation plan and improve how visitors experience the site.
 region: Nalanda, Bihar
+location: { name: "Nalanda Mahavihara (inscribed site)", lat: 25.1368, lon: 85.4438 }
 datings:
   - method: documentary
     range: { earliest: "2016", latest: "2016", precision: year, circa: false }

@@ -11,6 +11,7 @@ summaries:
   teen: >-
     The Marathi Gurucharitra connects an ascetic teacher with a pilgrimage center used by householders. Antonio Rigopoulos studies this account as part of the growth of Dattatreya devotion.
 region: "Ganagapur, Karnataka"
+location: { name: "Ganagapur, Kalaburagi district, Karnataka (traditional account)", lat: 17.1818, lon: 76.5343 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1400", latest: "1500", precision: century, circa: true }

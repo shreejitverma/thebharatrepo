@@ -8,6 +8,7 @@ summaries:
   kids: "The National School of Drama started a festival in 1999 where audiences could see plays from across India."
   teen: "The first Bharat Rang Mahotsav gave theatre groups a shared stage. It began as a national festival and later added international productions."
 region: "New Delhi"
+location: { name: "New Delhi", lat: 28.6139, lon: 77.2089 }
 datings:
   - method: documentary
     range: { earliest: "1999", latest: "1999", precision: year, circa: false }
