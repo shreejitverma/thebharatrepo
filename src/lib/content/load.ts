@@ -25,6 +25,7 @@ import { watchContent, type ContentWatch } from './watch';
 import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
 import type { z } from 'zod';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '../../i18n/locales';
+import { deploymentHost } from '../hosting/target';
 import {
   ArticleTranslationFrontmatterSchema,
   EntityTranslationSchema,
@@ -145,11 +146,13 @@ export function contentRoots(env: Readonly<Record<string, string | undefined>> =
  */
 export const E2E_FIXTURE_ROOT = path.join(ROOT, 'e2e', 'fixtures', 'content');
 
-/** Throws if a Vercel build would load the e2e fixture content, which would publish its test records. */
+/** Throws if a deployment build, for Vercel or Cloudflare, would load the e2e fixture content, which would publish its test records. */
 export function assertFixturesNotDeployed(env: Readonly<Record<string, string | undefined>> = process.env): void {
-  if (!env.VERCEL && !env.VERCEL_ENV) return;
+  const host = deploymentHost(env);
+  if (!host) return;
   if (contentRoots(env).some((root) => path.resolve(root) === E2E_FIXTURE_ROOT)) {
-    throw new Error('CONTENT_ROOTS names e2e/fixtures/content, whose test records must never be deployed: unset CONTENT_ROOTS for a Vercel build (`npm run build`), and use `npm run build:e2e` only for the end-to-end tests.');
+    const build = host === 'Vercel' ? 'npm run build' : 'npm run build:cloudflare';
+    throw new Error(`CONTENT_ROOTS names e2e/fixtures/content, whose test records must never be deployed: unset CONTENT_ROOTS for a ${host} build (\`${build}\`), and use \`npm run build:e2e\` or \`npm run build:cloudflare:e2e\` only for the end-to-end tests.`);
   }
 }
 

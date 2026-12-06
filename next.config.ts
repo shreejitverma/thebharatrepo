@@ -6,9 +6,8 @@ import { assertFixturesNotDeployed, contentRoots, loadContentUncached } from "./
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
 import { discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from "./src/i18n/locales";
-
-/** Pagefind names its index, filter and fragment chunks by content hash, and fonts sit in versioned directories, so a URL never changes meaning. */
-const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+import { IMMUTABLE, IMMUTABLE_DIRECTORIES } from "./src/lib/hosting/cloudflare";
+import { cloudflareBuild } from "./src/lib/hosting/target";
 
 /**
  * Unpublished debate drafts (owner rule, see src/lib/content/debates.ts). Every page is prerendered, but the
@@ -32,11 +31,24 @@ function unpublishedDebateFiles(): string[] {
 assertPreviewNotDeployed();
 assertFixturesNotDeployed();
 
-const nextConfig: NextConfig = {
+/** Shared by both hosts. */
+const base: NextConfig = {
   reactCompiler: true,
   // The root layout is under app/[lang], so no layout sits above an unmatched address: src/app/global-not-found.tsx
   // is the site's 404 page, served as one static document.
   experimental: { globalNotFound: true },
+};
+
+/**
+ * Cloudflare Workers static assets (docs/deploy/cloudflare.md): a static export in out/, which
+ * scripts/build-cloudflare.ts then lays out for Cloudflare. An export has no server, so the redirects, rewrites and
+ * headers below do not exist in it; that script and the Worker (src/lib/hosting/) replace each one from the same sources.
+ */
+const cloudflareConfig: NextConfig = { ...base, output: "export" };
+
+/** Vercel, and `next start` locally: every page prerendered, routed by the rules below. */
+const serverConfig: NextConfig = {
+  ...base,
   async redirects() {
     const g = loadContentUncached();
     // Old URLs of merged entities and renamed sources, generated from each surviving record's `aliases`, in every language.
@@ -74,14 +86,14 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    // Font files live in a versioned directory (public/fonts/v1) and are never edited in place.
     return [
-      ...["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable })),
+      ...IMMUTABLE_DIRECTORIES.map((dir) => ({ source: `${dir}/:file*`, headers: [{ key: "Cache-Control", value: IMMUTABLE }] })),
       ...markdownHeaders(),
       ...discoveryHeaders(),
     ];
   },
-  outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**"] },
+  // out/ and build/ are the Cloudflare export of an earlier build in the same checkout (never present on Vercel).
+  outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**", "out/**", "build/**"] },
 };
 
-export default nextConfig;
+export default cloudflareBuild() ? cloudflareConfig : serverConfig;

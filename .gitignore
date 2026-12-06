@@ -20,6 +20,11 @@
 # production
 /build
 
+# cloudflare: wrangler's local state and local secrets. The static export is /out/ and the Worker's generated
+# routes are in /build/cloudflare/ (scripts/build-cloudflare.ts)
+/.wrangler/
+.dev.vars*
+
 # misc
 .DS_Store
 *.pem

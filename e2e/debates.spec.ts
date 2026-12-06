@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { rscFile } from './target';
 import { expectUrl } from './url';
 
 const FIXTURE_ID = 'debate.e2e-unpublished-fixture';
@@ -77,7 +78,7 @@ test.describe('the unpublished fixture draft never reaches the public build', ()
   test('its page is not built', async ({ page, request }) => {
     const res = await page.goto(FIXTURE);
     expect(res?.status()).toBe(404);
-    expect((await request.get(`${FIXTURE}.rsc`)).status()).toBe(404);
+    expect((await request.get(rscFile(FIXTURE))).status()).toBe(404);
   });
 
   test('no page links it: not the index, not its related entity, which links the published debate', async ({ page }) => {

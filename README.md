@@ -17,6 +17,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 ## Stack
 
 - Next.js 16 App Router, React 19, static generation for every page.
+- Hosted on Vercel today; the same site also builds as a static export for Cloudflare Workers static assets, with a small Worker for redirects, Markdown negotiation and the 404 page ([Deployment](#deployment), [`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md)).
 - Content as YAML and Markdown in git, validated by Zod schemas at build time.
 - English at the unprefixed URLs and Hindi under `/hi`, both fully static, from one route tree (`src/app/[lang]/`), a typed message catalogue (`src/i18n/messages/`) and per-record translation files (`content/i18n/`); the design, how to add a language and how to translate are in [`docs/i18n.md`](docs/i18n.md).
 - Kaalchakra views (Wheel, River, Map, List) are hand-written SVG with no charting or mapping dependency.
@@ -65,10 +66,16 @@ npm run test:e2e                # Playwright, axe and visual snapshots against a
 npx vitest run src/lib/design/palette.test.ts  # contrast of every documented colour pair in light and dark; fails below AA
 npm run test:lighthouse         # Lighthouse CI budgets against a production build (lighthouserc.js)
 npm run dev:debates-preview     # local preview that renders unpublished debate drafts, for owner review
+npm run build:cloudflare        # the same gates as build, then a static export laid out in out/ for Cloudflare Workers (docs/deploy/cloudflare.md)
+npm run build:cloudflare:e2e    # that export with the e2e fixtures, for the tests; it cannot be deployed
+npm run preview:cloudflare      # serve out/ through the Worker locally, as wrangler dev does, on http://localhost:8787
+npm run deploy:cloudflare -- check  # the deploy checks and a Wrangler dry run; `production` and `preview <alias>` upload (CI does)
 ```
 
 The e2e suite expects `npm run build:e2e` first and fails at once against a build without the fixture draft; Lighthouse expects `npm run build`.
 Set `E2E_PORT` or `LHCI_PORT` to avoid a port another server holds.
+`E2E_TARGET=cloudflare` runs the same suite (`npm run test:e2e`) and the same budgets (`npm run test:lighthouse`) against the Cloudflare build (after `npm run build:cloudflare:e2e` or `npm run build:cloudflare`) instead of `next start`.
+Both builds write `.next`, so when both hosts are tested in one checkout, build the Cloudflare one first: it is complete in `out/`.
 After editing content during `npm run dev`, run `npm run content:build` to refresh the open data and the Kaalchakra data in `public/data/`.
 The unit tests fail if any language lacks a message, uses another placeholder than English or leaves a sentence untranslated (`src/i18n/messages.test.ts`).
 The Map view has visual snapshots (`e2e/map-visual.spec.ts`) drawn from a fixed fixture (`e2e/fixtures/kaalchakra-map.json`), so they change only when rendering changes.
@@ -97,6 +104,10 @@ The loader rejects raw negative years in datings; write BCE years as `"N BCE"` s
 | verify | ESLint, `tsc --noEmit`, Vitest, `content:validate`, the offline source verification gate |
 | e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable), visual snapshots of the Wheel, River and Map (Chromium projects), and the languages (`e2e/i18n.spec.ts`): every route type in Hindi with the same axe and overflow checks, unchanged English URLs, the language switcher, translated and fallback content with its `lang` tags, `hreflang` and canonical URLs, search in each language and the Kaalchakra under `/hi` |
 | lighthouse | The production build, then Lighthouse CI on a throttled mid-tier Android profile, with the budgets below as hard gates |
+| cloudflare | The static export behind the Worker, served locally in workerd: any difference from `next start` over about 1,000 URLs that `scripts/compare-hosts.ts` does not list as known (status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, body), and the Chromium Playwright project run against it |
+
+On `main`, after all of these pass, `deploy-cloudflare` builds with `npm run build:cloudflare` and deploys the Worker; `preview-cloudflare` uploads a preview version for a pull request when the repository variable `CLOUDFLARE_PREVIEWS` is `true`.
+Both skip with a notice until the repository has the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets ([Deployment](#deployment)).
 
 Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class phone, simulated slow 4G, 4x CPU):
 
@@ -158,7 +169,8 @@ It does so once per language: Pagefind keeps one index per `<html lang>` and the
 A plain build writes each page to `.next/server/app/<route>.html`; with a deployment adapter, as on Vercel (`NEXT_ADAPTER_PATH`), Next 16.4 writes it to `.next/server/route-cache/APP_PAGE/<hash>/$/<route>.html` instead, and the script reads both layouts.
 The build fails if any expected page is missing or unindexed.
 On Vercel this is served because the Next.js builder collects `public/` only after the build command exits, and `vercel.json` pins that build command to `npm run build` so a dashboard override cannot drop the index; `vercel build` locally puts all of `public/pagefind/` in `.vercel/output/static/pagefind/`.
-Content-hashed chunks (`/pagefind/{index,filter,fragment}/`) are served as immutable (`next.config.ts`); `pagefind.js` and `pagefind-entry.json` keep the default revalidation.
+On Cloudflare, `scripts/build-cloudflare.ts` copies `public/pagefind/` into `out/` after the index is built, because the export copies `public/` before it.
+Content-hashed chunks (`/pagefind/{index,filter,fragment}/`) are served as immutable (`next.config.ts`, and `_headers` on Cloudflare, from one list in `src/lib/hosting/cloudflare.ts`); `pagefind.js` and `pagefind-entry.json` keep the default revalidation.
 Pages declare what is indexed with `data-pagefind-body` and `data-pagefind-ignore`, and their filters (kind, article category, evidence grade, lens) through `src/components/SearchIndexMeta.tsx`.
 `/search` keeps its `?q=` contract and adds repeatable `kind`, `category`, `grade` and `lens` parameters (`src/lib/search/facets.ts`).
 Ranking lowers Pagefind's page-length penalty to 0.25 (`src/lib/search/pagefind.ts`), and a record whose title or alternate name is exactly the query goes first, so a name query finds its record before the shorter pages that mention the name in their own titles.
@@ -180,13 +192,14 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
 
 - Debate pages (`/debates`) are validated whether or not they are published, but a debate is rendered, linked from entity pages, indexed for search or listed only when `published: true`, which the schema accepts only with an `approval { by, date }` record.
   `npm run dev:debates-preview`, or a local `DEBATES_PREVIEW=1 npm run build && npm start`, renders drafts with an "Unpublished draft" banner and `noindex`.
-  `next.config.ts` refuses `DEBATES_PREVIEW=1` in a deployment build (on Vercel, where `VERCEL` or `VERCEL_ENV` is set, or a production build in CI), so drafts cannot be deployed.
+  `next.config.ts` refuses `DEBATES_PREVIEW=1` in a deployment build (on Vercel, where `VERCEL` or `VERCEL_ENV` is set, for Cloudflare, where `npm run build:cloudflare` sets `DEPLOY_TARGET=cloudflare`, or a production build in CI), so drafts cannot be deployed.
   `next.config.ts` also keeps every debate file not marked `published: true`, in every content root, out of the traced server bundles, and `scripts/build-search.ts` fails a public build that has prerendered any unpublished debate.
   Until a debate is published the `/debates` index is `noindex` and absent from the main navigation and the footer; published debates are listed there, linked from their related entities, indexed for search under the Debates kind filter, and exported.
 - No real draft is needed to keep that rule tested: `e2e/fixtures/content/debates/e2e-unpublished-fixture.yaml` is a fixture draft, outside `content/`, loaded only through `CONTENT_ROOTS=content:e2e/fixtures/content` (`npm run build:e2e` and the Playwright preview server).
   `e2e/debates.spec.ts` checks, from `.next/debates-build.json`, that the build under test loaded it, then that it has no page, link, search entry or export record; `e2e/debates.preview.spec.ts` checks that the preview renders it as a marked draft.
 - The same fixture root holds `e2e/fixtures/content/entities/event/e2e-untranslated-fixture.yaml`, a published entity that no language translates, the English-fallback subject of `e2e/i18n.spec.ts` once every real entity is translated (docs/i18n.md, Tests and a growing translation).
-  It is published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel build; `src/lib/content/phase3.test.ts` checks all three.
+  It is published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
+  On Cloudflare a second guard stands behind that one: `scripts/cloudflare-deploy.ts` uploads only a build stamped as made for deployment, and never the e2e export ([Deployment](#deployment)).
 - Learning paths (`/learn`) have ordered steps, a quiz scored in the browser, per-viewer progress in `localStorage`, and a printable pack at `/learn/<slug>/print` with the answer key on its own page.
   Choices show in the order written; `content:validate` rejects a quiz of three or more questions whose correct answers all share one position.
 - The reading level (Full, Teen, Kids) is chosen with the switcher on entity pages and in the Kaalchakra panel; it is read from `?level=` first, then `localStorage`, and applied before paint by an inline script in the root layout (`src/lib/reading-level.ts`).
@@ -328,6 +341,7 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
   The order matters: `beforeFiles` runs before the filesystem and before the language rewrites (`afterFiles`, which serve an unprefixed URL from `/en/...`), so `/archive/person/ashoka` asked for as Markdown becomes the `.md` file and is served as one, never rendered.
   The patterns match unprefixed English paths only, so `/hi/...` pages always get HTML, and `/en/...` redirects (308) to the unprefixed URL before any rewrite.
   Cloudflare's Markdown for Agents converts only HTML, so it leaves these responses alone.
+  On Cloudflare Workers, where a static export has no rewrites, the Worker does the same from the same patterns (`src/lib/hosting/worker.ts`): it runs for English content page paths only, serves the `.md` file for a request that names `text/markdown`, and sets the headers below.
 - Each content page names its Markdown in `<link rel="alternate" type="text/markdown">` and in a `Link` response header; each Markdown response carries `Link: <page>; rel="canonical"`, `Content-Signal` and `Vary: Accept`.
   Next.js replaces any `Vary` added to the HTML pages with its own, and Cloudflare ignores `Vary`: a Cloudflare cache rule that caches HTML pages (by default Cloudflare does not) must bypass the cache when the `Accept` header contains `text/markdown`, or a browser could be served the Markdown stored under the page URL.
 - Pages carry schema.org JSON-LD (`src/lib/agents/jsonld.ts`): the home page a `WebSite` with a `SearchAction` to `/search?q=`, an entity page a `WebPage` whose `mainEntity` is a `Person`, `Event`, `LandmarksOrHistoricalBuildings`, `CreativeWork`, `AdministrativeArea` or `Organization`, articles an `Article` with its citations, sources a `Book`, `Chapter` or `ScholarlyArticle` with only verified ISBN, DOI and OCLC identifiers, learning paths a `Course` with its `Quiz`, and `/data` a `Dataset` with one `DataDownload` per file.
@@ -345,6 +359,19 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
 Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 2.6 MB (114 KB gzipped) for 6,455 URLs, 4,337 English and 2,118 Hindi (633 KB for the 4,337 English URLs alone; each page in two languages carries three `xhtml:link` alternates per version), `llms.txt` 46 KB and `robots.txt` 1.5 KB, together 18.1 MB more in `public/`.
 The step itself took 6 to 22 s on a heavily loaded laptop.
 The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
+
+## Deployment
+
+Production is on Vercel, which builds `main` with `npm run build` (`vercel.json`) through its Git integration.
+
+The site also deploys to Cloudflare Workers static assets, which is where hosting is moving; the domain's DNS is already on Cloudflare.
+[`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md) is the design and the runbook: what a static export drops and what replaces each piece, which requests run the Worker, the measured differences from Vercel, the file count against Cloudflare's limits, one-time setup, cutover, rollback and decommissioning Vercel.
+In short:
+
+- `npm run build:cloudflare` runs every gate of `npm run build`, then `next build` as a static export (`output: 'export'`, switched on by `DEPLOY_TARGET=cloudflare` in `next.config.ts`), the search index, and `scripts/build-cloudflare.ts`, which moves the English pages to the unprefixed URLs and writes `_redirects`, `_headers` and the Worker's routes.
+- `wrangler.jsonc` serves `out/` as static assets. The Worker (`cloudflare/worker.ts`, logic and tests in `src/lib/hosting/`) runs only for the home page (Markdown negotiation and the agent discovery `Link` header), the Kaalchakra deep links of merged entities, English content pages (Markdown negotiation and its headers, old URLs), and paths that match no file (the 404 page).
+- CI deploys `main` to the Worker after every other job passes, once the repository has the secrets `CLOUDFLARE_API_TOKEN` (a token with the single permission Account, Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job skips.
+- Deploying does not move traffic: the Worker answers on its `workers.dev` address until the public hostnames are attached to it in the Cloudflare dashboard, which is the cutover, and detaching them is the rollback. Vercel keeps deploying until it is decommissioned.
 
 ## Licence
 

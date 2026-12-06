@@ -275,9 +275,19 @@ describe('loader: debates and learning paths', () => {
     expect(() => assertFixturesNotDeployed({ VERCEL: '1' })).not.toThrow();
     expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', VERCEL: '1' })).toThrow(/must never be deployed/);
     expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content/', VERCEL_ENV: 'preview' })).toThrow(/must never be deployed/);
+    // The same for Cloudflare (src/lib/hosting/target.ts): the export for the end-to-end tests is allowed, a deployment build is not.
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', BUILD_TARGET: 'cloudflare', CI: 'true', NODE_ENV: 'production' })).not.toThrow();
+    expect(() => assertFixturesNotDeployed({ DEPLOY_TARGET: 'cloudflare' })).not.toThrow();
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', DEPLOY_TARGET: 'cloudflare' })).toThrow(/must never be deployed: unset CONTENT_ROOTS for a Cloudflare build \(`npm run build:cloudflare`\)/);
+    expect(() => assertFixturesNotDeployed({ CONTENT_ROOTS: 'content:e2e/fixtures/content', WORKERS_CI: '1' })).toThrow(/must never be deployed/);
     // Next.js evaluates next.config.ts on every build, so loading it is what stops such a build.
     vi.stubEnv('CONTENT_ROOTS', 'content:e2e/fixtures/content');
     vi.stubEnv('VERCEL', '1');
+    vi.resetModules();
+    await expect(import('../../../next.config')).rejects.toThrow(/must never be deployed/);
+    vi.unstubAllEnvs();
+    vi.stubEnv('CONTENT_ROOTS', 'content:e2e/fixtures/content');
+    vi.stubEnv('DEPLOY_TARGET', 'cloudflare');
     vi.resetModules();
     await expect(import('../../../next.config')).rejects.toThrow(/must never be deployed/);
   });
@@ -305,6 +315,10 @@ describe('loader: debates and learning paths', () => {
     expect(() => assertPreviewNotDeployed({ DEBATES_PREVIEW: '1', VERCEL: '1', NODE_ENV: 'development' })).toThrow(/must never be deployed/);
     expect(() => assertPreviewNotDeployed({ DEBATES_PREVIEW: '1', VERCEL_ENV: 'preview', NODE_ENV: 'production' })).toThrow(/must never be deployed/);
     expect(() => assertPreviewNotDeployed({ DEBATES_PREVIEW: '1', CI: 'true', NODE_ENV: 'production' })).toThrow(/must never be deployed/);
+    // A Cloudflare deployment build is refused like a Vercel one; a local export is a local build.
+    expect(() => assertPreviewNotDeployed({ DEBATES_PREVIEW: '1', DEPLOY_TARGET: 'cloudflare', NODE_ENV: 'production' })).toThrow(/must never be deployed/);
+    expect(() => assertPreviewNotDeployed({ DEBATES_PREVIEW: '1', WORKERS_CI: '1' })).toThrow(/must never be deployed/);
+    expect(() => assertPreviewNotDeployed({ DEBATES_PREVIEW: '1', BUILD_TARGET: 'cloudflare', NODE_ENV: 'production' })).not.toThrow();
     // Next.js evaluates next.config.ts on every build, so loading it is what stops a deployed preview build.
     vi.stubEnv('DEBATES_PREVIEW', '1');
     vi.stubEnv('VERCEL', '1');

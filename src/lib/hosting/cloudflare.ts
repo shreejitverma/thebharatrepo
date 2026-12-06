@@ -1,0 +1,247 @@
+/**
+ * The Cloudflare deployment's routing, generated from the same sources next.config.ts routes Vercel from, so the
+ * two hosts cannot drift: the `_redirects` and `_headers` files of the static assets, the data the Worker reads
+ * (./worker.ts), and the paths the Worker must see before the asset layer (`run_worker_first` in wrangler.jsonc).
+ *
+ * Build-time only. scripts/build-cloudflare.ts writes the files; docs/deploy/cloudflare.md explains the design.
+ *
+ * Limits (https://developers.cloudflare.com/workers/platform/limits/#static-assets, read 2026-12-06), enforced
+ * here so a build fails rather than deploy a file Cloudflare would silently truncate:
+ *   _redirects   2,000 static and 100 dynamic rules, 1,000 characters each
+ *   _headers     100 rules, 2,000 characters a line
+ *   run_worker_first   100 entries
+ *   files        100,000 per Worker version on Workers Paid (20,000 on Free), 25 MiB each
+ */
+
+import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from '../../i18n/locales';
+import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite } from '../agents/negotiation';
+import { contentSignalValue } from '../agents/robots';
+import { CATEGORIES } from '../content/labels';
+import { entityHref, sourceHref } from '../content/hrefs';
+import { SITE_URL } from '../content/site-url';
+import type { NegotiatedPage, WorkerRoutes } from './worker';
+
+export const LIMITS = {
+  staticRedirects: 2000,
+  dynamicRedirects: 100,
+  redirectCharacters: 1000,
+  headerRules: 100,
+  headerLineCharacters: 2000,
+  workerFirstEntries: 100,
+  files: 100_000,
+  fileBytes: 25 * 1024 * 1024,
+} as const;
+
+/** Sent with every response. Vercel adds both to everything it serves, so the open data stays readable cross-origin. */
+export const SITE_HEADERS: Readonly<Record<string, string>> = {
+  'Strict-Transport-Security': 'max-age=63072000',
+  'Access-Control-Allow-Origin': '*',
+};
+
+/**
+ * The Worker's own addresses, <name>.<account>.workers.dev and each preview version's <alias>-<name>.<account>.workers.dev,
+ * serve a copy of the site. Search engines are told not to index it.
+ */
+export const WORKERS_DEV_SUFFIX = '.workers.dev';
+const WORKERS_DEV_HOSTS = `https://:worker.:account${WORKERS_DEV_SUFFIX}/*`;
+
+export const IMMUTABLE = 'public, max-age=31536000, immutable';
+
+/**
+ * Directories whose files never change under one URL: Pagefind names its index, filter and fragment chunks by
+ * content hash, and fonts sit in a versioned directory (public/fonts/v1) and are never edited in place. A segment
+ * starting with ":" stands for any one directory name. next.config.ts builds its header rules from this list too.
+ */
+export const IMMUTABLE_DIRECTORIES: readonly string[] = ['/pagefind/fragment', '/pagefind/index', '/pagefind/filter', '/fonts/:version'];
+
+/** Next.js serves its own hashed build output as immutable without being told; a static host has to be told. */
+const NEXT_STATIC = '/_next/static';
+
+/** The 404 page as the export writes it (out/404.html). The Worker serves it, with status 404, for every address that matches no file. */
+export const NOT_FOUND_PAGE = '/404';
+
+/**
+ * Pagefind's index files have extensions no host knows, and Cloudflare sends a file of unknown type with no
+ * Content-Type at all. They are binary; say so, as Vercel does.
+ */
+export const BINARY_FILES: readonly string[] = ['/pagefind/*.pf_meta', '/pagefind/*.pagefind', '/pagefind/fragment/*.pf_fragment', '/pagefind/index/*.pf_index', '/pagefind/filter/*.pf_filter'];
+
+export interface Aliases {
+  /** Entity id of a merged entity to the id of the survivor (ContentGraph.aliases). */
+  entities: ReadonlyMap<string, string>;
+  /** Former source id to its current id (ContentGraph.sourceAliases). */
+  sources: ReadonlyMap<string, string>;
+}
+
+function sorted(map: ReadonlyMap<string, string>): [string, string][] {
+  return [...map].sort(([a], [b]) => a.localeCompare(b));
+}
+
+/** Old page path to new page path, in the default language, for merged entities and renamed sources. */
+export function aliasPagePaths({ entities, sources }: Aliases): [string, string][] {
+  return [
+    ...sorted(entities).map(([from, to]) => [entityHref(from), entityHref(to)] as [string, string]),
+    ...sorted(sources).map(([from, to]) => [sourceHref(from), sourceHref(to)] as [string, string]),
+  ];
+}
+
+/**
+ * One regular expression source for MARKDOWN_PAGE_PATTERNS, which are written for path-to-regexp:
+ * "/sources/:slug([a-z0-9-]+)" becomes "/sources/[a-z0-9-]+". Every parameter there carries its own pattern.
+ */
+export function markdownPagesPattern(patterns: readonly string[] = MARKDOWN_PAGE_PATTERNS): string {
+  return patterns
+    .map((p) => {
+      const source = p.replace(/:[A-Za-z]\w*\(([^()]*)\)/g, '($1)');
+      if (/[:*?]/.test(source)) throw new Error(`Markdown page pattern ${p} has a parameter without a pattern of its own, which cannot be turned into a regular expression`);
+      return source;
+    })
+    .join('|');
+}
+
+/**
+ * The agent discovery rules of next.config.ts (discoveryHeaders and homeMarkdownRewrite in
+ * src/lib/agents/negotiation.ts), split by who applies each on Cloudflare:
+ *
+ * - a rule that depends on the Accept header belongs to a page negotiated at one exact path, which the Worker serves:
+ *   its Markdown file comes from the rewrite, the `has` rule gives the Markdown's headers and the `missing` rule the
+ *   HTML page's;
+ * - a rule with no condition is a file the asset layer serves, so it becomes a `_headers` rule. A header that every
+ *   file already gets (SITE_HEADERS) is left out, because `_headers` would join the two values into one.
+ *
+ * It throws on a rule of any other shape, so a rule added to next.config.ts cannot be silently missing here.
+ */
+export function discoveryRouting(): { negotiated: Record<string, NegotiatedPage>; files: [string, Record<string, string>][] } {
+  const rewrites = [homeMarkdownRewrite()];
+  const negotiated: Record<string, { markdown: string; markdownHeaders: Record<string, string>; pageHeaders: Record<string, string> }> = {};
+  const files: [string, Record<string, string>][] = [];
+  const record = (headers: readonly { key: string; value: string }[]) => Object.fromEntries(headers.map((h) => [h.key, h.value]));
+  for (const rule of discoveryHeaders()) {
+    if (/[:*(]/.test(rule.source)) throw new Error(`discovery header rule ${rule.source} is a pattern; the Cloudflare routing only takes exact paths`);
+    const has = 'has' in rule ? rule.has : undefined;
+    const missing = 'missing' in rule ? rule.missing : undefined;
+    const condition = has ?? missing;
+    if (!condition) {
+      files.push([rule.source, Object.fromEntries(Object.entries(record(rule.headers)).filter(([name, value]) => SITE_HEADERS[name] !== value))]);
+      continue;
+    }
+    const rewrite = rewrites.find((r) => r.source === rule.source);
+    if ((has && missing) || condition.length !== 1 || condition[0] !== ACCEPTS_MARKDOWN || !rewrite) {
+      throw new Error(`discovery header rule for ${rule.source} has a condition the Cloudflare Worker does not implement`);
+    }
+    const page = (negotiated[rule.source] ??= { markdown: rewrite.destination, markdownHeaders: {}, pageHeaders: {} });
+    Object.assign(has ? page.markdownHeaders : page.pageHeaders, record(rule.headers));
+  }
+  for (const rewrite of rewrites) {
+    if (rewrite.has.length !== 1 || rewrite.has[0] !== ACCEPTS_MARKDOWN) throw new Error(`the rewrite of ${rewrite.source} has a condition the Cloudflare Worker does not implement`);
+    negotiated[rewrite.source] ??= { markdown: rewrite.destination, markdownHeaders: {}, pageHeaders: {} };
+  }
+  return { negotiated, files };
+}
+
+export function workerRoutes(aliases: Aliases): WorkerRoutes {
+  return {
+    markdownPages: markdownPagesPattern(),
+    negotiated: discoveryRouting().negotiated,
+    kaalchakraPaths: LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')),
+    kaalchakraAliases: Object.fromEntries(sorted(aliases.entities)),
+    pathRedirects: Object.fromEntries(aliasPagePaths(aliases)),
+    notFoundPage: NOT_FOUND_PAGE,
+    siteUrl: SITE_URL,
+    contentSignal: contentSignalValue(),
+    headers: SITE_HEADERS,
+    noindexHostSuffix: WORKERS_DEV_SUFFIX,
+  };
+}
+
+/**
+ * The paths the Worker runs for before the asset layer, for `assets.run_worker_first` in wrangler.jsonc. A static
+ * file cannot be generated from here (Wrangler reads its configuration as it is), so src/lib/hosting/cloudflare.test.ts
+ * fails when the two differ.
+ *
+ * - The home page, which is served as Markdown to a request that asks for it (discoveryRouting).
+ * - The Kaalchakra page in every language, for the deep links of merged entities.
+ * - Every first path segment of an English page with a Markdown rendition, for content negotiation and the old
+ *   pages of merged records. "/*" matches any depth below it.
+ * - The 404 page's own address, which the asset layer would serve with status 200.
+ * - Not the React Server Component payloads beside each page (".txt", fetched on every in-site navigation and
+ *   prefetch): they need nothing from the Worker, and they are most of the requests on these paths.
+ */
+export function workerFirstPatterns(): string[] {
+  const first = [...new Set(MARKDOWN_PAGE_PATTERNS.map((p) => p.split('/')[1]))].flatMap((segment) => {
+    if (!segment.startsWith(':')) return [segment];
+    if (segment.startsWith(':category(')) return [...CATEGORIES];
+    throw new Error(`Markdown page pattern starts with the parameter ${segment}, which cannot be listed as paths`);
+  });
+  const patterns = [...Object.keys(discoveryRouting().negotiated), ...LOCALE_CODES.map((locale) => localePath(locale, '/kaalchakra')), ...first.map((segment) => `/${segment}/*`), NOT_FOUND_PAGE, '!/*.txt'];
+  if (patterns.length > LIMITS.workerFirstEntries) throw new Error(`run_worker_first would have ${patterns.length} entries; Cloudflare allows ${LIMITS.workerFirstEntries}`);
+  return patterns;
+}
+
+const PERMANENT = 308;
+
+/**
+ * The `_redirects` file: the redirects next.config.ts gives Vercel, less the ones that depend on the query string
+ * (the Worker's). Static rules first, as Cloudflare requires. Cloudflare keeps the request's query string.
+ *
+ * Left out on purpose: thebharatrepo.com to www.thebharatrepo.com is a redirect between hosts, which this file
+ * cannot express; it is a Cloudflare zone rule (docs/deploy/cloudflare.md).
+ */
+export function redirectsFile(aliases: Aliases): string {
+  const pages = aliasPagePaths(aliases);
+  const statics = [
+    ...LOCALE_CODES.flatMap((locale) => pages.map(([from, to]) => [localePath(locale, from), localePath(locale, to)])),
+    // The default language has one public URL per page, the unprefixed one; its internal /en form redirects there.
+    [`/${DEFAULT_LOCALE}`, '/'],
+  ];
+  const dynamics = [
+    // A trailing slash redirects to the path without it, whether or not the path exists, as Next.js does. Left to
+    // itself the asset layer answers 307, and only for a page that exists.
+    ['/*/', '/:splat'],
+    [`/${DEFAULT_LOCALE}/*`, '/:splat'],
+  ];
+  if (statics.length > LIMITS.staticRedirects || dynamics.length > LIMITS.dynamicRedirects) {
+    throw new Error(
+      `_redirects would hold ${statics.length} static and ${dynamics.length} dynamic rules; Cloudflare allows ${LIMITS.staticRedirects} and ${LIMITS.dynamicRedirects}. ` +
+        'Move the alias redirects into the Worker (pathRedirects in src/lib/hosting/worker.ts already holds the English ones) or into Bulk Redirects.',
+    );
+  }
+  const lines = [...statics, ...dynamics].map(([from, to]) => `${from} ${to} ${PERMANENT}`);
+  const long = lines.find((l) => l.length > LIMITS.redirectCharacters);
+  if (long) throw new Error(`_redirects rule is longer than ${LIMITS.redirectCharacters} characters: ${long.slice(0, 120)}...`);
+  const seen = new Set<string>();
+  for (const [from] of [...statics, ...dynamics]) {
+    if (/[\s#]/.test(from) || seen.has(from)) throw new Error(`_redirects source ${JSON.stringify(from)} is repeated or cannot be written in the file`);
+    seen.add(from);
+  }
+  return [
+    '# Generated by scripts/build-cloudflare.ts from src/lib/hosting/cloudflare.ts. Do not edit.',
+    `# ${statics.length} static rules (limit ${LIMITS.staticRedirects}), ${dynamics.length} dynamic (limit ${LIMITS.dynamicRedirects}).`,
+    ...lines,
+    '',
+  ].join('\n');
+}
+
+/**
+ * The `_headers` file, for the responses the asset layer serves on its own. The Worker sets the headers of the
+ * responses it handles (the Markdown renditions, the English content pages and the home page), where these rules do
+ * not apply. The agent discovery files (the home page's Markdown, auth.md, the API catalog) are plain files, so
+ * their headers are here.
+ */
+export function headersFile(): string {
+  const rules: [string, Record<string, string>][] = [
+    ['/*', SITE_HEADERS],
+    [WORKERS_DEV_HOSTS, { 'X-Robots-Tag': 'noindex' }],
+    ...[NEXT_STATIC, ...IMMUTABLE_DIRECTORIES].map((dir) => [`${dir}/*`, { 'Cache-Control': IMMUTABLE }] as [string, Record<string, string>]),
+    ...BINARY_FILES.map((files) => [files, { 'Content-Type': 'application/octet-stream' }] as [string, Record<string, string>]),
+    ...discoveryRouting().files,
+  ];
+  if (rules.length > LIMITS.headerRules) throw new Error(`_headers would hold ${rules.length} rules; Cloudflare allows ${LIMITS.headerRules}`);
+  const lines = ['# Generated by scripts/build-cloudflare.ts from src/lib/hosting/cloudflare.ts. Do not edit.'];
+  for (const [path, headers] of rules) {
+    lines.push(path, ...Object.entries(headers).map(([name, value]) => `  ${name}: ${value}`));
+  }
+  const long = lines.find((l) => l.length > LIMITS.headerLineCharacters);
+  if (long) throw new Error(`_headers line is longer than ${LIMITS.headerLineCharacters} characters: ${long.slice(0, 120)}...`);
+  return `${lines.join('\n')}\n`;
+}
