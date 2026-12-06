@@ -16,6 +16,7 @@
 import { CATEGORIES } from '../content/labels';
 import { contentSignalValue } from './robots';
 import { SITE_URL } from '../content/site-url';
+import { API_CATALOG_PATH, AUTH_MD_PATH, HOME_MARKDOWN_PATH } from './discovery';
 
 const SLUG = '[a-z0-9-]+';
 
@@ -39,6 +40,47 @@ function plain(pattern: string): string {
 /** beforeFiles rewrites: a content page asked for as Markdown is served its .md file. */
 export function markdownRewrites() {
   return MARKDOWN_PAGE_PATTERNS.map((source) => ({ source, destination: `${plain(source)}.md`, has: [ACCEPTS_MARKDOWN] }));
+}
+
+/**
+ * The home page asked for as Markdown is served public/index.md (src/lib/agents/discovery.ts). A beforeFiles rewrite,
+ * so it runs before the afterFiles rewrite of / to the default language.
+ */
+export function homeMarkdownRewrite() {
+  return { source: '/', destination: HOME_MARKDOWN_PATH, has: [ACCEPTS_MARKDOWN] };
+}
+
+/**
+ * Headers for the agent discovery files. The home page's HTML advertises its Markdown, the API catalog and llms.txt
+ * in one Link header (Cloudflare's Agent Readiness scan and agents read it there); its Markdown points back at the
+ * page; the extensionless API catalog gets its media type (RFC 9727) and open CORS so browser-based agents can read it.
+ */
+export function discoveryHeaders() {
+  const markdown = [
+    { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+    { key: 'Link', value: `<${SITE_URL}/>; rel="canonical"` },
+    { key: 'Content-Signal', value: contentSignalValue() },
+    { key: 'Vary', value: 'Accept' },
+  ];
+  const discovery = [
+    `<${HOME_MARKDOWN_PATH}>; rel="alternate"; type="text/markdown"`,
+    `<${API_CATALOG_PATH}>; rel="api-catalog"`,
+    '</llms.txt>; rel="describedby"; type="text/markdown"',
+    `<${AUTH_MD_PATH}>; rel="help"; type="text/markdown"`,
+  ].join(', ');
+  return [
+    { source: '/', missing: [ACCEPTS_MARKDOWN], headers: [{ key: 'Link', value: discovery }] },
+    { source: '/', has: [ACCEPTS_MARKDOWN], headers: markdown },
+    { source: HOME_MARKDOWN_PATH, headers: markdown },
+    { source: AUTH_MD_PATH, headers: [{ key: 'Content-Type', value: 'text/markdown; charset=utf-8' }, { key: 'Access-Control-Allow-Origin', value: '*' }] },
+    {
+      source: API_CATALOG_PATH,
+      headers: [
+        { key: 'Content-Type', value: 'application/linkset+json; charset=utf-8' },
+        { key: 'Access-Control-Allow-Origin', value: '*' },
+      ],
+    },
+  ];
 }
 
 export function markdownHeaders() {

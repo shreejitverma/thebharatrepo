@@ -10,7 +10,8 @@ import { buildSitemaps, LOCALES, type SitemapEntry } from './sitemap';
 import { LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, type PublicPage } from './pages';
 import { llmsTxt } from './llms';
-import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, markdownHeaders, markdownRewrites } from './negotiation';
+import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from './negotiation';
+import { apiCatalog, authMd, homeMarkdown } from './discovery';
 import { fixtureGraph, i18nFixtureGraph } from './__fixtures__/graph';
 
 // The completeness test loads the whole corpus, which takes seconds on a loaded machine.
@@ -342,5 +343,47 @@ describe('Markdown content negotiation', () => {
     ]);
     const negotiated = headers.find((h) => h.source === '/sources/:slug([a-z0-9-]+)' && h.has)!;
     expect(negotiated.headers).toEqual(md.headers);
+  });
+});
+
+describe('Agent discovery files', () => {
+  it('serves the home page as Markdown when asked, and advertises it, the API catalog and llms.txt otherwise', () => {
+    expect(homeMarkdownRewrite()).toEqual({ source: '/', destination: '/index.md', has: [ACCEPTS_MARKDOWN] });
+    const headers = discoveryHeaders();
+    const html = headers.find((h) => h.source === '/' && 'missing' in h)!;
+    const link = html.headers.find((h) => h.key === 'Link')!.value;
+    expect(link).toContain('</index.md>; rel="alternate"; type="text/markdown"');
+    expect(link).toContain('</.well-known/api-catalog>; rel="api-catalog"');
+    expect(link).toContain('</llms.txt>; rel="describedby"');
+    const negotiated = headers.find((h) => h.source === '/' && 'has' in h)!;
+    const md = headers.find((h) => h.source === '/index.md')!;
+    expect(negotiated.headers).toEqual(md.headers);
+    expect(md.headers).toContainEqual({ key: 'Content-Type', value: 'text/markdown; charset=utf-8' });
+    expect(md.headers).toContainEqual({ key: 'Link', value: `<${SITE}/>; rel="canonical"` });
+    const catalog = headers.find((h) => h.source === '/.well-known/api-catalog')!;
+    expect(catalog.headers).toContainEqual({ key: 'Content-Type', value: 'application/linkset+json; charset=utf-8' });
+  });
+
+  it('writes an RFC 9727 linkset whose every link stays on the site or names the licence', () => {
+    const { linkset } = apiCatalog();
+    expect(linkset.length).toBeGreaterThanOrEqual(2);
+    for (const entry of linkset) {
+      expect(entry.anchor.startsWith(SITE)).toBe(true);
+      for (const link of [...entry['service-desc'], ...entry['service-doc']]) expect(link.href.startsWith(SITE), link.href).toBe(true);
+    }
+  });
+
+  it('puts frontmatter with the canonical URL above the llms.txt guide on the home Markdown', () => {
+    const text = homeMarkdown('# The Bharat Repo\n\n> Summary.\n');
+    expect(text.startsWith('---\ntitle: The Bharat Repo\n')).toBe(true);
+    expect(text).toContain(`url: ${SITE}/`);
+    expect(text.endsWith('# The Bharat Repo\n\n> Summary.\n')).toBe(true);
+  });
+
+  it('tells agents no authentication is needed and states the content signals', () => {
+    const text = authMd();
+    expect(text).toContain('No authentication is needed');
+    expect(text).toContain('search=yes, ai-input=yes, ai-train=yes');
+    expect(text).toContain(`${SITE}/.well-known/api-catalog`);
   });
 });

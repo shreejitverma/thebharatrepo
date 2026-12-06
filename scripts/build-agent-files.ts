@@ -4,6 +4,8 @@
  *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
  *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
+ *   public/index.md, public/auth.md and public/.well-known/api-catalog
+ *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
  *
@@ -23,6 +25,7 @@ import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
+import { apiCatalog, authMd, homeMarkdown } from '../src/lib/agents/discovery';
 import { contentFileDates } from './content-commit-date';
 
 async function main() {
@@ -51,9 +54,13 @@ async function main() {
   if (missing.length || extra.length) throw new Error(`Markdown pages and public pages disagree: missing ${missing.join(', ') || 'none'}; unexpected ${extra.join(', ') || 'none'}`);
   const markdownBytes = [...markdown.values()].reduce((n, text) => n + Buffer.byteLength(text), 0);
 
+  const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
   const files = new Map<string, string>([
     ['robots.txt', robotsTxt()],
-    ['llms.txt', llmsTxt({ graph: g, manifest, dataSizes, markdownBytes })],
+    ['llms.txt', llms],
+    ['index.md', homeMarkdown(llms)],
+    ['auth.md', authMd()],
+    ['.well-known/api-catalog', `${JSON.stringify(apiCatalog(), null, 2)}\n`],
     ...Object.entries(sitemaps),
     ...[...markdown].map(([url, text]) => [url.slice(1), text] as [string, string]),
   ]);
