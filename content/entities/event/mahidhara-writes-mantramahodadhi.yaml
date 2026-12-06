@@ -1,0 +1,50 @@
+id: event.mahidhara-writes-mantramahodadhi
+type: event
+kind: dharma
+names:
+  en: Mahidhara compiles the Mantramahodadhi at Banaras
+  iast: Mantramahodadhi
+  native: मन्त्रमहोदधि
+  nativeLang: sa-Deva
+  alternates:
+    - Mantramahodadhi compilation by Mahidhara
+summary: >-
+  Completed at Varanasi (Banaras) in 1588 to 1589 CE by the scholar Mahidhara, originally of
+  Ahichchhatra, the Mantramahodadhi is a twenty-five-chapter Sanskrit compendium of mantra
+  ritual and deity visualization. Combining material from earlier pan-Indian tantras into an
+  accessible handbook, it became a standard reference for North Indian worship.
+summaries:
+  kids: >-
+    Working in the sacred city of Varanasi in 1589 CE, the scholar Mahidhara wrote the
+    Mantramahodadhi, a huge guide explaining prayers, diagrams, and visualizations for many deities.
+  teen: >-
+    Finished in Varanasi in 1588-1589 CE, Mahidhara's twenty-five-chapter Mantramahodadhi
+    collects rules for mantras, yantras, initiation, and deity iconography from across earlier
+    Shaiva, Shakta, and Vaishnava tantras.
+region: Varanasi (Banaras), Uttar Pradesh
+location: { name: "Varanasi, Uttar Pradesh", lat: 25.3176, lon: 83.0103 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1588", latest: "1589", best: "1589", precision: year, circa: false }
+    grade: B
+    label: Authorial colophon date (Vikrama Samvat 1645 / Shaka 1510)
+    sources: [src.buhnemann-2000-iconography-tantric-deities, src.buhnemann-2000-six-rites-magic]
+    note: In his concluding verses and auto-commentary (Nauka), Mahidhara records completing the work at Kashi in Vikrama Samvat 1645 / Shaka 1510 (1588-1589 CE).
+claims:
+  - text: >-
+      Across twenty-five tarangas ("waves"), the Mantramahodadhi presents dhyana visualization
+      verses, mantra-extraction rules, yantras, fire offerings, and the six magical rites,
+      establishing standardized iconographies for major Tantric pantheons.
+    grade: B
+    sources: [src.buhnemann-2000-iconography-tantric-deities, src.buhnemann-2000-six-rites-magic]
+  - text: >-
+      Scholars observe that Mahidhara-also known for his Vedic commentary Vedadipa-worked at
+      early modern Banaras alongside migrant pandit communities to harmonize Smarta-Puranic and
+      Tantric liturgy.
+    grade: B
+    sources: [src.buhnemann-2000-iconography-tantric-deities, src.gupta-1979-tantric-transmission]
+relations:
+  - { kind: related-to, target: event.krishnananda-assembles-tantrasara }
+  - { kind: related-to, target: event.purnananda-composes-satcakranirupana }
+tags: [mantramahodadhi, mahidhara, varanasi, mantra, tantra, iconography]
+review: { status: draft, author: "gemini-4-hydrogen" }

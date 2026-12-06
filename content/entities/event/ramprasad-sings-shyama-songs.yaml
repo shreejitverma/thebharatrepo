@@ -1,0 +1,50 @@
+id: event.ramprasad-sings-shyama-songs
+type: event
+kind: art
+names:
+  en: Ramprasad Sen composes songs addressed to Kali
+  iast: Rāmaprasāda Sēnera Śyāmāsaṅgīta
+  native: রামপ্রসাদ সেনের শ্যামাসংগীত
+  nativeLang: bn
+  alternates:
+    - Shyama sangit of Ramprasad Sen
+summary: >-
+  Active in mid-eighteenth-century Bengal under Nadia patronage, the poet-composer Ramprasad Sen
+  (c. 1720 to 1781 CE) crafted Bengali songs to Kali known as Shyama sangit (or Ramprasadi).
+  Blending domestic intimacy, playful protest, and Tantric theology, his lyrics carried Shakta
+  devotion across rural, courtly, and urban Bengali musical culture.
+summaries:
+  kids: >-
+    In the 1700s, Bengali poet Ramprasad Sen wrote heartfelt everyday songs talking to Goddess
+    Kali as an affectionate mother, creating the beloved Shyama sangit style.
+  teen: >-
+    In mid-eighteenth-century Bengal, Ramprasad Sen composed Shyama sangit lyrics that recast
+    esoteric Kali devotion into intimate Bengali folk melodies and domestic metaphors.
+region: Halisahar and Nadia, West Bengal
+location: { name: "Halisahar, North 24 Parganas, West Bengal", lat: 22.9444, lon: 88.4214 }
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1740", latest: "1780", precision: decade, circa: true }
+    grade: B
+    label: Creative period of Ramprasad Sen in mid-eighteenth-century Bengal
+    sources: [src.mcdermott-2001-singing-to-the-goddess, src.mcdermott-2001-mother-of-my-heart, src.mclean-1986-ramprasad-sen-biography, src.sen-1992-history-of-bengali-literature]
+    note: Biographical research by Isvaracandra Gupta and modern literary historians places Ramprasad Sen's poetic output around the mid-eighteenth century under Halisahar and Nadia patronage, though Malcolm McLean cautions that surviving manuscripts and anecdotes reflect later transmission.
+claims:
+  - text: >-
+      Rachel Fell McDermott and Sukumar Sen show how Ramprasad's Bengali padavali combined
+      Baul-inspired and classical ragas with intimate maternal imagery, reframing fierce Tantric
+      Kali as an accessible Mother.
+    grade: B
+    sources: [src.mcdermott-2001-mother-of-my-heart, src.mcdermott-2001-singing-to-the-goddess, src.sen-1992-history-of-bengali-literature]
+  - text: >-
+      Malcolm McLean traces how nineteenth-century anthologies beginning with Isvaracandra Gupta's
+      biography consolidated Ramprasad's reputation and codified a corpus whose individual song
+      authenticity varies across oral and print editions.
+    grade: B
+    sources: [src.mclean-1986-ramprasad-sen-biography, src.mcdermott-2001-mother-of-my-heart]
+relations:
+  - { kind: related-to, target: event.krishnananda-assembles-tantrasara }
+  - { kind: related-to, target: event.ramakrishna-tantric-instruction-bhairavi }
+  - { kind: related-to, target: polity.bengal-nawabs }
+tags: [ramprasad-sen, shyama-sangit, kali, bengal, devotional-music, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

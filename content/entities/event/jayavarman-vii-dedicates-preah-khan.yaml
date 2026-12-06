@@ -1,0 +1,58 @@
+id: event.jayavarman-vii-dedicates-preah-khan
+type: event
+kind: dharma
+names:
+  en: Jayavarman VII dedicates the Preah Khan (Nagara Jayashri) complex
+  iast: Nagara Jayaśrī-pratiṣṭhā
+  native: नगरजयश्रीप्रतिष्ठा
+summary: >-
+  In 1191 CE (Saka 1113), King Jayavarman VII consecrated the monastic city of Nagara Jayashri,
+  now called Preah Khan, at Angkor in memory of his father Dharanindravarman II represented as
+  Lokeshvara. Its Sanskrit stele records the
+  divinities, villages and provisions of a complex that housed Buddhist, Shaiva and Vaishnava shrines.
+summaries:
+  kids: >-
+    In 1191 CE at Angkor, King Jayavarman VII opened Preah Khan in honor of his father, building
+    a walled temple-city holding Buddhist, Shiva, and Vishnu shrines together.
+  teen: >-
+    Dated 1191 CE, the Preah Khan Sanskrit stele lists the gods, villages and supplies of the
+    temple and shows how Jayavarman VII joined Buddhist royal devotion with Brahmanical cults.
+region: Angkor, Siem Reap, Cambodia
+location: { name: "Preah Khan, Angkor", lat: 13.462, lon: 103.872 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1191 CE", latest: "1191 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 1113 in the Preah Khan Sanskrit stele K.908
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.clark-2007-bayon-new-perspectives
+    note: The foundation stele K.908 specifies Saka year 1113, corresponding to 1191 CE.
+claims:
+  - text: >-
+      Stele K.908 dated 1191 CE records Jayavarman VII dedicating Preah Khan (Nagara Jayashri)
+      with a central Lokeshvara image honoring his father Dharanindravarman II, supported by
+      more than 5,000 villages.
+    grade: A
+    sources:
+      - src.higham-2001-civilization-of-angkor
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Preah Khan has western and northern sectors devoted to Vishnu and Shiva around its central
+      Mahayana sanctum, and its stele mentions the Jayabuddhamahanatha images sent to provincial
+      towns.
+    grade: B
+    sources:
+      - src.freeman-1999-ancient-angkor
+      - src.sanderson-2009-saiva-age
+relations:
+  - { kind: related-to, target: event.jayavarman-vii-dedicates-ta-prohm }
+wikidata: null
+image:
+  commons: "File:Entrance to the Preah Khan temple, Angkor, Cambodia.jpg"
+  alt: Guardian causeway and stone entrance gate of Preah Khan at Angkor, Cambodia
+  credit: Satdeep Gill
+  license: CC BY-SA 4.0
+tags: [angkor, preah-khan, jayavarman-vii, mahayana, lokeshvara]
+review: { status: draft, author: "gemini-4-hydrogen" }

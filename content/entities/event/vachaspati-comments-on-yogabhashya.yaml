@@ -1,0 +1,85 @@
+id: event.vachaspati-comments-on-yogabhashya
+type: event
+kind: dharma
+names:
+  en: Vachaspati Mishra composes the Tattvavaisharadi commentary on the Yogabhashya
+  iast: Vācaspati-Miśra-kṛtā Tattvavaiśāradī
+  native: वाचस्पतिमिश्रकृता तत्त्ववैशारदी
+  nativeLang: sa-Deva
+summary: >-
+  The Mithila polymath Vachaspati Mishra wrote the Tattvavaisharadi, a thorough philosophical
+  subcommentary on the Yogabhashya (traditionally ascribed to Vyasa) of the Patanjala Yoga
+  tradition. Because Vachaspati's own year 898 in another work is read either in the Vikrama era
+  (841 CE) or the Shaka era (976 CE), his century remains debated.
+summaries:
+  kids: >-
+    Scholar Vachaspati Mishra wrote a famous explanation of the Yogabhashya, turning Yoga
+    philosophy into a full textbook. Historians debate whether he lived in the 800s or 900s CE.
+  teen: >-
+    Vachaspati Mishra's Tattvavaisharadi unpacked the prose Yogabhashya and embedded Patanjala Yoga
+    into scholastic debate; scholars date him to either the ninth or tenth century CE depending on
+    the calendar era of year 898.
+region: Mithila, Bihar
+datings:
+  - method: textual-internal
+    range:
+      earliest: 800
+      latest: 900
+      precision: century
+      circa: true
+    grade: C
+    label: Earlier horizon under the Vikrama-era reading
+    sources:
+      - src.carpenter-2014-indian-buddhist-philosophy
+      - src.woods-1914-yoga-system-patanjali
+    note: >-
+      Reading the date 898 in Vachaspati's Nyayasuchinibandha as Vikrama Samvat gives 841 CE,
+      placing his commentarial career in the ninth century CE.
+  - method: textual-internal
+    range:
+      earliest: 900
+      latest: 1000
+      precision: century
+      circa: true
+    grade: C
+    label: Later horizon under the Shaka-era reading
+    sources:
+      - src.maas-2013-concise-historiography-yoga
+      - src.stanford-language-india-chronology
+    note: >-
+      Reading the year 898 in the Shaka era gives 976 CE, placing Vachaspati's Yoga and Vedanta
+      commentaries in the tenth century CE, which many modern philologists prefer.
+claims:
+  - text: >-
+      The Tattvavaisharadi expounds the Patanjalayogasastra (Yoga Sutras with the Yogabhashya) and
+      treats the sutras as Patanjali's and the bhashya as the work of Vyasa.
+    grade: B
+    sources:
+      - src.maas-2013-concise-historiography-yoga
+      - src.bryant-2009-yoga-sutras-patanjali
+  - text: >-
+      Later commentaries on classical Yoga, including Vijnanabhikshu's Yogavarttika, regularly
+      cite and debate Vachaspati Mishra's interpretations.
+    grade: B
+    sources:
+      - src.bryant-2009-yoga-sutras-patanjali
+      - src.woods-1914-yoga-system-patanjali
+relations:
+  - kind: related-to
+    target: person.vachaspati-mishra
+  - kind: commented-on
+    target: text.yoga-sutras
+  - kind: related-to
+    target: event.vachaspati-writes-bhamati
+debate: >-
+  Scholars disagree on whether the year 898 recorded in Vachaspati Mishra's Nyayasuchinibandha
+  follows the Vikrama era (841 CE, placing his activity in the ninth century) or the Shaka era
+  (976 CE, placing him in the late tenth century).
+tags:
+  - yoga
+  - commentary
+  - mithila
+  - contested-date
+review:
+  status: draft
+  author: gemini-4-hydrogen

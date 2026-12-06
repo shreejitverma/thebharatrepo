@@ -1,0 +1,61 @@
+id: event.dalhana-interprets-sushruta
+type: event
+kind: science
+names:
+  en: Dalhana writes the Nibandhasangraha commentary on the Sushruta Samhita
+  iast: Ḍalhaṇa-kṛta-Nibandhasaṅgraha-ṭīkā
+  native: डल्हणकृत-निबन्धसङ्ग्रह-टीका
+  nativeLang: sa-Deva
+summary: >-
+  In twelfth-century northern India, the physician Dalhana composed the Nibandhasangraha, the
+  principal surviving complete commentary on the Sushruta Samhita. Comparing multiple manuscripts
+  and quoting earlier commentators such as Jejjata and Gayadasa, he stabilized the text and
+  surgical-medical vocabulary of the Sushruta tradition.
+summaries:
+  kids: >-
+    Twelfth-century doctor Dalhana compared old manuscripts and wrote the main surviving guide to
+    the Sushruta Samhita, helping preserve its medical and surgical terms.
+  teen: >-
+    Dalhana's twelfth-century Nibandhasangraha preserves variant readings and lost commentaries on
+    the Sushruta Samhita, serving as the standard textual key to classical Ayurvedic surgery.
+region: Northern India (Bhadanaka country, near Mathura)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1100
+      latest: 1200
+      precision: century
+      circa: true
+    grade: B
+    label: Twelfth-century placement in Meulenbeld's medical chronology
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2003-roots-of-ayurveda
+    note: >-
+      Dalhana cites eleventh-century authors including Chakrapani Datta and is cited by thirteenth-
+      and fourteenth-century writers, placing his Nibandhasangraha in the twelfth century CE.
+claims:
+  - text: >-
+      Dalhana names his family home at Ankola near Mathura in the Bhadanaka country and a royal
+      patron Sahapala, and preserves readings from earlier commentators whose works are otherwise
+      lost.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+  - text: >-
+      The Nibandhasangraha became the authoritative complete commentary accompanying printed and
+      manuscript editions of the Sushruta Samhita.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2008-body-of-knowledge-ayurvedic
+relations:
+  - kind: commented-on
+    target: text.sushruta-samhita
+tags:
+  - ayurveda
+  - sushruta-samhita
+  - medical-commentary
+review:
+  status: draft
+  author: gemini-4-hydrogen

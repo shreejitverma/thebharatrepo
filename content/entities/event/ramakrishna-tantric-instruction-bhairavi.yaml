@@ -1,0 +1,50 @@
+id: event.ramakrishna-tantric-instruction-bhairavi
+type: event
+kind: dharma
+names:
+  en: Bhairavi Brahmani instructs Ramakrishna in Tantric disciplines in early biographies
+  iast: Bhairavī Brāhmaṇī Tāntrika-śikṣā
+  native: ভৈরবী ব্রাহ্মণীর তান্ত্রিক শিক্ষা
+  nativeLang: bn
+  alternates:
+    - Bhairavi Brahmani's Tantric training of Ramakrishna
+summary: >-
+  In early Ramakrishna biographies, the travelling Shakta ascetic Yogeshvari (known as Bhairavi
+  Brahmani) arrived at Dakshineswar around 1861 and guided Ramakrishna through systematic
+  Tantric sadhanas during the early 1860s. Biographers portray the episode as integrating
+  classical Shakta-Tantric practice with Ramakrishna's ecstatic devotion to Kali.
+summaries:
+  kids: >-
+    Early stories of Ramakrishna tell how a learned woman ascetic named Bhairavi Brahmani arrived
+    in the early 1860s and guided him through traditional Shakta practices.
+  teen: >-
+    Biographies of Sri Ramakrishna record that in the early 1860s an accomplished woman ascetic,
+    Bhairavi Brahmani, instructed him in systematic Tantric disciplines at Dakshineswar,
+    anchoring Tantric praxis within nineteenth-century Bengal's Kali revival.
+region: Dakshineswar, North 24 Parganas, West Bengal
+location: { name: "Dakshineswar, West Bengal", lat: 22.6550, lon: 88.3575 }
+datings:
+  - method: documentary
+    range: { earliest: "1861", latest: "1864", precision: year, circa: true }
+    grade: B
+    label: Biographic dating of Bhairavi Brahmani's instruction at Dakshineswar
+    sources: [src.jagadananda-1952-sri-ramakrishna-great-master, src.beckerlegge-2000-ramakrishna-mission, src.mcdaniel-1989-madness-of-the-saints]
+    note: Early twentieth-century Bengali biographical accounts led by Swami Saradananda's Sri Ramakrishna Lilaprasanga assign Bhairavi Brahmani's instruction to c. 1861 to 1863/1864 at Dakshineswar, drawing on eyewitness reminiscences recorded decades later.
+claims:
+  - text: >-
+      Swami Saradananda's Sri Ramakrishna Lilaprasanga (translated as Sri Ramakrishna: The Great
+      Master) describes Bhairavi Brahmani as a learned Shakta adept who authenticated
+      Ramakrishna's ecstatic states using Gaudiya and Tantric texts before guiding him through
+      sixty-four Tantric disciplines.
+    grade: B
+    sources: [src.jagadananda-1952-sri-ramakrishna-great-master, src.mcdaniel-1989-madness-of-the-saints]
+  - text: >-
+      Modern historians including Gwilym Beckerlegge, Amiya P. Sen, and contributors to
+      Encountering Kali examine how later Vivekananda-era and middle-class Bengali receptions
+      debated and reframed Ramakrishna's Shakta-Tantric training under a female guru.
+    grade: B
+    sources: [src.beckerlegge-2000-ramakrishna-mission, src.sen-2006-ramakrishna-kathamrita, src.mcdermott-kripal-2003-encountering-kali]
+relations:
+  - { kind: related-to, target: person.ramakrishna }
+tags: [bhairavi-brahmani, ramakrishna, tantra, kali, dakshineswar, bengal]
+review: { status: draft, author: "gemini-4-hydrogen" }

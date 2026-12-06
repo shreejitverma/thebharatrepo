@@ -1,0 +1,63 @@
+id: event.tirumular-verses-ordered
+type: event
+kind: dharma
+names:
+  en: The Tirumantiram takes shape within the Tamil Shaiva canon
+  iast: Tirumūlar Tirumantiram tokuppu
+  native: திருமூலர் திருமந்திரம் தொகுப்பு
+  nativeLang: ta
+summary: >-
+  The Tirumantiram, a collection of roughly three thousand Tamil verses attributed to Tirumular,
+  unites Agamic liturgy, yoga, mantra, and devotion as the tenth book of the Tamil Shaiva canon.
+  Its date is strongly debated: earlier Tamil historians placed it in the seventh to eighth centuries
+  CE, whereas recent Sanskrit-Tamil textual scholarship dates its extant form to the eleventh or
+  twelfth century CE.
+summaries:
+  kids: >-
+    The Tirumantiram is a famous Tamil collection of three thousand verses about Shiva, yoga, and
+    temple worship. Scholars disagree about which century it was put together in.
+  teen: >-
+    Included as the tenth book of the Tamil Tirumurai, the Tirumantiram blends Shaiva Agamic
+    philosophy with yogic practice. Historians debate whether it belongs to the late first
+    millennium or the eleventh to twelfth centuries CE.
+region: Tamil Nadu
+location: { name: "Thiruvavaduthurai, Tamil Nadu", lat: 11.03, lon: 79.53 }
+datings:
+  - method: textual-internal
+    range: { earliest: "700", latest: "900", precision: century, circa: true }
+    grade: C
+    label: Earlier Tamil literary historiography (S. Vaiyapuripillai and Kamil Zvelebil)
+    sources: [src.zvelebil-1973-smile-of-murugan, src.zvelebil-1975-tamil-literature]
+    note: Zvelebil summarizes arguments placing Tirumular after the early Tevaram poets, around the seventh to ninth centuries CE.
+  - method: textual-internal
+    range: { earliest: "1000", latest: "1200", precision: century, circa: true }
+    grade: C
+    label: Recent Agamic and philological reassessment
+    sources: [src.sanderson-2009-saiva-age, src.wittich-2022-immortality-tirumantiram]
+    note: Agamic comparisons cited in recent Indological scholarship place the extant compilation in the eleventh to twelfth centuries CE due to later Shaiva Siddhanta terminology.
+claims:
+  - text: >-
+      Arranged in nine tantirams of Tamil quatrains, the Tirumantiram became the tenth book of the
+      twelve-volume Tamil Shaiva Tirumurai canon.
+    grade: B
+    sources: [src.zvelebil-1973-smile-of-murugan, src.zvelebil-1975-tamil-literature]
+  - text: >-
+      The poem integrates Shaiva Siddhanta Agamic ritual concepts with subtle-body yogic and
+      longevity practices associated with Tamil Siddhas.
+    grade: B
+    sources: [src.wittich-2022-immortality-tirumantiram]
+  - text: >-
+      Tamil Shaiva hagiography, from Sekkizhar's Periya Puranam onward, has the yogi Tirumular
+      compose the work at the rate of one verse a year over three thousand years.
+    grade: D
+    sources: [src.zvelebil-1975-tamil-literature]
+debate: >-
+  Earlier Tamil literary historians such as S. Vaiyapuripillai and Kamil Zvelebil situated the
+  Tirumantiram between roughly the seventh and ninth centuries CE. More recent philological work on
+  its Sanskrit Agamic vocabulary dates the surviving compilation to the eleventh or twelfth century
+  CE, while traditional accounts ascribe a lifespan of three thousand years to Tirumular without
+  fixing it in a calendar.
+relations:
+  - { kind: related-to, target: tradition.nayanars }
+tags: [tirumantiram, tamil, shaiva-siddhanta, siddha, yoga]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,59 @@
+id: event.wat-phu-upper-sanctuary-built
+type: event
+kind: dharma
+names:
+  en: Khmer builders raise the principal sanctuary at Wat Phu
+  iast: Liṅgaparvata Bhadreśvara-mandira
+  native: लिङ्गपर्वतभद्रेश्वरमन्दिर
+  nativeLang: sa-Deva
+summary: >-
+  In the eleventh and twelfth centuries CE, Angkorian architects monumentalized the sacred mountain
+  site of Wat Phu (Lingaparvata) in southern Laos, building stepped sandstone terraces and an
+  upper Shiva sanctuary fed by a natural mountain spring. The site had hosted Shaiva worship
+  since at least the fifth to sixth centuries CE.
+summaries:
+  kids: >-
+    On a sacred hillside in southern Laos in the 1000s and 1100s CE, Khmer builders constructed
+    grand sandstone stairways and a Shiva temple fed by a natural spring.
+  teen: >-
+    Monumentalized during the eleventh and twelfth centuries CE in Baphuon and Angkor Wat styles,
+    Wat Phu transformed an older Shaiva landscape at Lingaparvata into an Angkorian mountain
+    complex.
+region: Champasak, southern Laos
+location: { name: "Wat Phu, Champasak", lat: 14.848, lon: 105.818 }
+datings:
+  - method: art-historical
+    range: { earliest: "1001 CE", latest: "1200 CE", precision: century, circa: true }
+    grade: B
+    label: Baphuon and Angkor Wat architectural phases at Wat Phu
+    sources:
+      - src.unesco-2001-vat-phou
+      - src.freeman-1999-ancient-angkor
+      - src.esteve-2010-yasodharasrama
+    note: Standing sandstone galleries and the upper sanctuary date on architectural and epigraphic evidence to the eleventh and twelfth centuries CE.
+claims:
+  - text: >-
+      Archaeological and epigraphic evidence shows Shaiva worship at Lingaparvata (Wat Phu) from
+      the fifth to sixth centuries CE before Angkorian builders erected the surviving eleventh- to
+      twelfth-century upper sanctuary and pavilions.
+    grade: B
+    sources:
+      - src.unesco-2001-vat-phou
+      - src.esteve-2010-yasodharasrama
+  - text: >-
+      Water from a spring at the foot of the cliff behind the upper sanctuary was channelled to the
+      linga chamber, and the complex is laid out on an axis running down to the Mekong plain.
+    grade: B
+    sources:
+      - src.unesco-2001-vat-phou
+      - src.freeman-1999-ancient-angkor
+relations:
+  - { kind: related-to, target: event.suryavarman-endows-preah-vihear }
+wikidata: null
+image:
+  commons: "File:Trimūrti relief at Vat Phu Temple (Champasak).jpg"
+  alt: Stone Trimurti relief at the Vat Phu sanctuary in Champasak, southern Laos
+  credit: Pierre André
+  license: CC BY 4.0
+tags: [wat-phu, laos, angkor, shaivism, lingaparvata]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,71 @@
+id: event.benares-sanskrit-college-founded
+type: event
+kind: site
+names:
+  en: East India Company establishes the Benares Sanskrit College
+  iast: Kāśī-Rājakīya-Saṃskṛta-Pāṭhaśālā-sthāpanā
+  native: बनारस संस्कृत कॉलेज की स्थापना
+  nativeLang: hi
+summary: >-
+  In October 1791, British Resident Jonathan Duncan established the Benares Sanskrit College
+  (Government Sanskrit College) in Varanasi with the approval of Governor-General Lord Cornwallis.
+  Staffed by Hindu pandits with Company stipends, it trained specialists in Vedas, Nyaya,
+  Dharmashastra, and Jyotisha while aligning traditional learning with colonial administration.
+summaries:
+  kids: >-
+    In 1791, British officials and local scholars opened a public Sanskrit college in Varanasi to
+    teach law, philosophy, and classical texts.
+  teen: >-
+    Founded in 1791 by Resident Jonathan Duncan under Lord Cornwallis, the Benares Sanskrit
+    College brought hereditary pandit teaching into a salaried institutional curriculum in Varanasi.
+region: Varanasi, Uttar Pradesh
+location:
+  name: Varanasi
+  lat: 25.324
+  lon: 82.999
+datings:
+  - method: documentary
+    range:
+      earliest: 1791
+      latest: 1791
+      precision: year
+      circa: false
+    grade: A
+    label: Founding under Jonathan Duncan in October 1791
+    sources:
+      - src.dodson-2007-orientalism-empire-national-culture
+      - src.kopf-1969-british-orientalism-bengal-renaissance
+    note: >-
+      Official East India Company correspondence records Jonathan Duncan's proposal and opening of
+      the college in Benares in October 1791 (later Sampurnanand Sanskrit University).
+claims:
+  - text: >-
+      Jonathan Duncan proposed the college to preserve Hindu law and classical learning and train
+      pandits for Company courts while cultivating goodwill in Varanasi.
+    grade: B
+    sources:
+      - src.dodson-2007-orientalism-empire-national-culture
+      - src.kopf-1969-british-orientalism-bengal-renaissance
+  - text: >-
+      Reorganized in the 1840s and 1850s under principals such as James R. Ballantyne, the
+      institution later became Sampurnanand Sanskrit University in the twentieth century.
+    grade: B
+    sources:
+      - src.dodson-2007-orientalism-empire-national-culture
+      - src.chatterji-1958-sanskrit-commission-report
+relations:
+  - kind: patronised-by
+    target: polity.east-india-company-rule
+image:
+  commons: "File:Sampurnanand Sanskrit Vishwavidyalaya.jpg"
+  alt: Gothic-style nineteenth-century main hall of Sampurnanand Sanskrit Vishwavidyalaya in Varanasi, successor to Benares Sanskrit College
+  credit: DIVYANSH KANCHAN
+  license: CC BY-SA 4.0
+tags:
+  - varanasi
+  - sanskrit-college
+  - orientalism
+  - colonial-education
+review:
+  status: draft
+  author: gemini-4-hydrogen

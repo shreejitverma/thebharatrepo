@@ -1,0 +1,51 @@
+id: event.kaundinya-marries-soma-in-tradition
+type: event
+kind: dharma
+names:
+  en: Kaundinya marries Soma in Funan foundation traditions
+  iast: Kauṇḍinya-Somā-vivāha
+  native: कौण्डिन्यसोमाविवाह
+summary: >-
+  In Funan, Cham and Khmer dynastic tradition, a Brahmin named Kaundinya came from abroad and
+  married a local ruler, in the Sanskrit versions Soma, daughter of a Naga king, founding a royal
+  line. Chinese histories tell a related story of a foreigner, Hun Tian, who married the queen Liu Ye
+  of Funan. The tradition is presented here as tradition; it carries no historical date.
+summaries:
+  kids: >-
+    Old stories from Cambodia and Vietnam tell how a traveler named Kaundinya married a local
+    princess named Soma to begin a famous royal family.
+  teen: >-
+    Told in Chinese histories that draw on third-century envoys' reports and in Sanskrit inscriptions
+    from the seventh century, the Kaundinya and Soma story explained royal descent in Funan, Champa
+    and Cambodia through a union of a newcomer and a local ruler.
+region: Mekong Delta and coastal Champa (Funan traditions)
+location: { name: "Mekong Delta (Funan)", lat: 10.25, lon: 105.15 }
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1 CE", latest: "300 CE", precision: century, circa: true }
+    grade: D
+    label: Funan and Kambuja dynastic origin tradition
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+    note: The tradition gives no date; it sets the union in an ancestral era before the Funan rulers named in third-century Chinese reports, so this range only marks that placement.
+claims:
+  - text: >-
+      Chinese diplomatic reports preserved in the Liangshu tell of a foreigner Hun Tian arriving by
+      ship, subduing Queen Liu Ye with a bow, and marrying her to rule Funan.
+    grade: B
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+  - text: >-
+      Prakashadharma's My Son inscription C.96 (657 or 658 CE) tells of the Brahmin Kaundinya planting
+      a javelin received from Ashvatthama and marrying Soma, daughter of a Naga king, and later Khmer
+      inscriptions also trace royal descent to Kaundinya and Soma.
+    grade: B
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.miksic-2017-ancient-southeast-asia
+relations: []
+wikidata: null
+tags: [funan, kaundinya, soma, tradition, origin-story]
+review: { status: draft, author: "gemini-4-hydrogen" }

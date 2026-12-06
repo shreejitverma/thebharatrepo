@@ -1,0 +1,53 @@
+id: event.anupgiri-serves-shuja-ud-daula
+type: event
+kind: event
+names:
+  en: Anupgiri Gosain leads forces in Shuja-ud-Daula's Bundelkhand campaign
+  iast: Anūpagiri Gosāīṃ Bundēlakhaṇḍa abhiyāna
+  native: अनूपगिरि गोसाईं बुन्देलखण्ड अभियान
+  nativeLang: hi
+  alternates:
+    - Himmat Bahadur in Shuja-ud-Daula's 1762 Bundelkhand campaign
+    - Anupgiri Gosain military command in Awadh
+summary: >-
+  In 1762 the Dashanami Naga commander Anupgiri Gosain, who received the title Himmat Bahadur from
+  Shuja-ud-Daula, led armed ascetic contingents in the Nawab of Awadh's campaign into Bundelkhand.
+  Anupgiri was both the head of a Giri lineage of Naga ascetics and a military entrepreneur whose
+  forces served Awadh and later other powers in northern India.
+summaries:
+  kids: >-
+    In 1762, a warrior-monk commander named Anupgiri Gosain led trained ascetic soldiers into
+    Bundelkhand on behalf of the ruler of Awadh, Shuja-ud-Daula.
+  teen: >-
+    Historians reconstruct from Persian and Maratha records that in 1762 the Dashanami Naga
+    commander Anupgiri Gosain (later known as Himmat Bahadur) led ascetic troops in Awadh ruler
+    Shuja-ud-Daula's campaign into Bundelkhand.
+region: Bundelkhand and Awadh, northern India
+datings:
+  - method: documentary
+    range: { earliest: "1762", latest: "1762", precision: year, circa: false }
+    grade: B
+    label: Historians' reconstruction of the 1762 Bundelkhand campaign
+    sources: [src.sarkar-2018-dasnami-naga-sannyasis, src.pinch-1998-himmat-bahadur]
+    note: >-
+      Jadunath Sarkar's history of the Dasnami Naga sannyasis, compiled from Persian and Marathi
+      sources, treats Anupgiri's Bundelkhand and Awadh service before his Jat service of 1764 to 1766.
+claims:
+  - text: >-
+      Jadunath Sarkar and William R. Pinch document how Anupgiri, known by his title Himmat Bahadur,
+      and his brother Umraogiri commanded armed Gosain Nagas in the service of Shuja-ud-Daula,
+      including his campaign in Bundelkhand.
+    grade: B
+    sources: [src.pinch-1998-himmat-bahadur, src.sarkar-2018-dasnami-naga-sannyasis]
+  - text: >-
+      Historians note that Anupgiri's career shows the political prominence of organized Shaiva
+      warrior ascetics in the eighteenth-century North Indian military labor market, between Awadh,
+      the Mughals, the Marathas and the East India Company.
+    grade: B
+    sources: [src.pinch-1998-himmat-bahadur, src.bayly-1988-making-of-british-empire, src.lorenzen-1978-warrior-ascetics]
+relations:
+  - { kind: related-to, target: polity.awadh-state }
+  - { kind: related-to, target: event.sannyasi-fakir-uprisings }
+  - { kind: related-to, target: event.dashanami-shankaracharya-lineage-recorded }
+tags: [anupgiri, himmat-bahadur, awadh, bundelkhand, naga-sadhus, warrior-ascetics]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,69 @@
+id: event.bhavamishra-describes-phirangaroga
+type: event
+kind: science
+names:
+  en: Bhavamishra documents phirangaroga and mercury protocols in the Bhavaprakasha
+  iast: Bhāvamiśra-kṛta-Bhāvaprakāśe Phiraṅgaroga-varṇanam
+  native: भावमिश्रकृत-भावप्रकाशे फिरङ्गरोग-वर्णनम्
+  nativeLang: sa-Deva
+summary: >-
+  In sixteenth-century Varanasi, physician Bhavamishra compiled the Bhavaprakasha, one of the last
+  major classical Sanskrit medical encyclopedias. It gives one of the earliest known detailed
+  Ayurvedic descriptions of phirangaroga (syphilis, associated with European maritime contact) and
+  prescribes imported chopachini (Smilax china) alongside mercurial therapies.
+summaries:
+  kids: >-
+    In the 1500s, Varanasi doctor Bhavamishra wrote a medical book that described a newly arrived
+    disease called phirangaroga and recorded new herbal and mercury treatments for it.
+  teen: >-
+    Bhavamishra's sixteenth-century Bhavaprakasha shows Ayurveda adapting to early modern global
+    trade by diagnosing phirangaroga (syphilis) and prescribing imported China root (chopachini)
+    and mercury.
+region: Varanasi, Uttar Pradesh
+location:
+  name: Varanasi
+  lat: 25.318
+  lon: 83.005
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1550
+      latest: 1590
+      precision: decade
+      circa: true
+    grade: B
+    label: Mid-to-late sixteenth-century Varanasi composition
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2015-mercury-antisyphilitic
+    note: >-
+      References to sixteenth-century global drugs and diseases place Bhavamishra's compilation
+      in the mid-to-late sixteenth century CE (c. 1550-1590 CE).
+claims:
+  - text: >-
+      The Bhavaprakasha records phirangaroga as a contagious disease acquired from or associated with
+      foreigners (phirangis) and distinguishes external, internal, and combined forms of it.
+    grade: A
+    sources:
+      - src.wujastyk-2015-mercury-antisyphilitic
+      - src.meulenbeld-1999-history-indian-medical-literature
+  - text: >-
+      For treating phirangaroga, Bhavamishra introduced chopachini (China root, Smilax china) and
+      internal and external mercury preparations (rasakarpura) into Ayurvedic therapeutics.
+    grade: A
+    sources:
+      - src.wujastyk-2015-mercury-antisyphilitic
+      - src.wujastyk-2013-perfect-medicine
+relations:
+  - kind: related-to
+    target: text.charaka-samhita
+  - kind: related-to
+    target: event.sharangadhara-codifies-pulse-diagnosis
+tags:
+  - ayurveda
+  - varanasi
+  - early-modern
+  - pharmacology
+review:
+  status: draft
+  author: gemini-4-hydrogen

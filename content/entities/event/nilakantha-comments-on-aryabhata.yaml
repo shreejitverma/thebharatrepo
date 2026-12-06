@@ -1,0 +1,72 @@
+id: event.nilakantha-comments-on-aryabhata
+type: event
+kind: science
+names:
+  en: Nilakantha Somayaji writes his commentary on the Aryabhatiya
+  iast: Nīlakaṇṭha-Somayāji-kṛtam Āryabhaṭīyabhāṣyam
+  native: നീലകണ്ഠസോമയാജിയുടെ ആര്യഭടീയഭാഷ്യം
+  nativeLang: ml
+summary: >-
+  In the first half of the sixteenth century, Kerala astronomer Nilakantha Somayaji authored
+  an extensive Sanskrit commentary (Aryabhatiyabhashya) on the mathematical, calendrical, and
+  spherical chapters of Aryabhata's Aryabhatiya. The work integrates his revised planetary model
+  from the Tantrasangraha alongside algebraic and geometric demonstrations.
+summaries:
+  kids: >-
+    Kerala astronomer Nilakantha Somayaji wrote a detailed guide to Aryabhata's classic book,
+    combining older Sanskrit rules with newer Kerala math and planet models.
+  teen: >-
+    Written in the first half of the sixteenth century, Nilakantha Somayaji's Aryabhatiyabhashya paired
+    close exegesis of Aryabhata's concise verses with Kerala geometric proofs and his revised
+    planetary theory.
+region: Trikkantiyur, Kerala
+location:
+  name: Trikkantiyur (Tirur)
+  lat: 10.913
+  lon: 75.925
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1500
+      latest: 1545
+      precision: decade
+      circa: true
+    grade: B
+    label: Composition following Tantrasangraha (1501 CE)
+    sources:
+      - src.ramasubramanian-2011-tantrasangraha
+      - src.plofker-2009-mathematics-in-india
+      - src.raja-1980-kerala-sanskrit-literature
+    note: >-
+      Nilakantha refers to his Tantrasangraha (completed c. 1500-1501 CE) inside the
+      Aryabhatiyabhashya, placing the commentary between 1501 and his death in about 1545 CE.
+claims:
+  - text: >-
+      Nilakantha's Aryabhatiyabhashya expounds the Ganitapada, Kalakriyapada, and Golapada of the
+      Aryabhatiya while omitting the terse Gitikapada.
+    grade: A
+    sources:
+      - src.sastri-1931-aryabhatiya-bhashya-nilakantha
+      - src.plofker-2009-mathematics-in-india
+  - text: >-
+      In the Golapada commentary, Nilakantha articulates the geometric planetary model in which
+      Mercury, Venus, Mars, Jupiter, and Saturn revolve around a mean sun orbiting the Earth.
+    grade: A
+    sources:
+      - src.ramasubramanian-2011-tantrasangraha
+      - src.divakaran-2018-mathematics-of-india
+relations:
+  - kind: related-to
+    target: person.nilakantha-somayaji
+  - kind: commented-on
+    target: text.aryabhatiya
+  - kind: part-of
+    target: tradition.kerala-school-of-mathematics
+tags:
+  - kerala-school
+  - aryabhatiya
+  - astronomy
+  - commentary
+review:
+  status: draft
+  author: gemini-4-hydrogen

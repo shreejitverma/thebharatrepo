@@ -1,0 +1,51 @@
+id: event.vidyanandana-restores-cham-linga
+type: event
+kind: dharma
+names:
+  en: Suryavarman (Vidyanandana) restores the Shiva linga at My Son
+summary: >-
+  In the early 1190s CE, the Cham ruler Suryavarmadeva (Prince Vidyanandana), first installed as a
+  Khmer client king in 1190, reunited Champa, broke with Angkor and restored worship at the My Son
+  sanctuary after destructive wars.
+  My Son inscriptions link the reinstallation of the Srisanabhadreshvara linga to Cham political
+  recovery.
+summaries:
+  kids: >-
+    After fierce wars between Cambodia and Champa in the late 1100s CE, the Cham king Suryavarman
+    restored the sacred Shiva linga at My Son.
+  teen: >-
+    Once educated at the Angkorian court, Prince Vidyanandana returned to Champa in the 1190s CE,
+    defeated Khmer-backed rivals, and renewed the My Son sanctuary's Shiva worship.
+region: My Son and Vijaya, central Vietnam
+location: { name: "My Son Sanctuary", lat: 15.764, lon: 108.124 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1192 CE", latest: "1195 CE", precision: decade, circa: true }
+    grade: B
+    label: My Son pillar inscriptions under Suryavarmadeva
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+      - src.clark-2007-bayon-new-perspectives
+    note: My Son inscriptions record Vidyanandana's victory over Vijaya in 1192 CE and his subsequent gifts and restoration at Srisanabhadreshvara.
+claims:
+  - text: >-
+      Inscriptions at My Son recount how Prince Vidyanandana, raised at the court of Jayavarman VII,
+      became king as Suryavarmadeva, took Vijaya in 1192 CE and restored offerings to
+      Srisanabhadreshvara.
+    grade: A
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Khmer campaigns against Suryavarmadeva resumed under Jayavarman VII, and Angkor ruled Champa
+      from about 1203 until 1220 CE.
+    grade: B
+    sources:
+      - src.clark-2007-bayon-new-perspectives
+      - src.lockhart-2011-cham-of-vietnam
+relations:
+  - { kind: related-to, target: event.sambhuvarman-restores-my-son }
+wikidata: null
+tags: [champa, my-son, vidyanandana, angkor-champa-wars, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

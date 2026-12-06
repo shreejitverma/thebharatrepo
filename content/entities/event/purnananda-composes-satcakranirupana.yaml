@@ -1,0 +1,51 @@
+id: event.purnananda-composes-satcakranirupana
+type: event
+kind: dharma
+names:
+  en: Purnananda describes six centers in the subtle body
+  iast: Ṣaṭcakranirūpaṇa
+  native: षट्चक्रनिरूपण
+  nativeLang: sa-Deva
+  alternates:
+    - Satcakranirupana
+    - Sritattvacintamani chapter six
+summary: >-
+  Composed by the Bengali Tantric teacher Purnananda as the sixth chapter of his Sanskrit
+  Sritattvacintamani, with a transmitted colophon date corresponding to 1577 CE, the
+  Satcakranirupana presents a systematic fifty-five-verse account of six subtle bodily centers
+  (chakras), three channels, and awakened kundalini shakti. Later translated by Arthur Avalon,
+  it shaped modern understandings of chakra yoga in India and abroad.
+summaries:
+  kids: >-
+    In 1577 CE, the Bengali teacher Purnananda wrote verses describing six energy centers along
+    the spine, later famous around the world as the chakra system.
+  teen: >-
+    Purnananda's sixteenth-century Satcakranirupana maps six subtle-body centers from Muladhara
+    to Ajna plus Sahasrara, detailing their colors, petals, deities, and sounds within a
+    Bengali Shakta-Tantric framework.
+region: Bengal (Mymensingh / eastern Bengal)
+datings:
+  - method: textual-internal
+    range: { earliest: "1577", latest: "1577", precision: year, circa: false }
+    grade: C
+    label: Transmitted Shaka 1499 (1577 CE) colophon for the Sritattvacintamani
+    sources: [src.avalon-1924-serpent-power, src.gupta-1979-tantric-sadhana-yoga, src.taylor-2012-woodroffe-tantra-bengal]
+    note: Manuscript colophons assign Purnananda's Sritattvacintamani to Shaka year 1499 (1577 CE); historians generally accept the late sixteenth-century Bengali milieu while noting that independent biographical documentation is sparse.
+claims:
+  - text: >-
+      Forming chapter six of the encyclopedic Sritattvacintamani, the Satcakranirupana details
+      the Muladhara, Svadhishthana, Manipura, Anahata, Vishuddha, and Ajna centers alongside the
+      Sahasrara and the ascent of Kundalini through Sushumna.
+    grade: B
+    sources: [src.avalon-1924-serpent-power, src.gupta-1979-tantric-sadhana-yoga]
+  - text: >-
+      Translated with Kalicharana's Sanskrit commentary in Arthur Avalon's The Serpent Power
+      (1919), Purnananda's six-chakra model became the dominant template for modern global
+      presentations of the chakra system.
+    grade: B
+    sources: [src.taylor-2012-woodroffe-tantra-bengal, src.urban-2003-tantra, src.singleton-2010-yoga-body]
+relations:
+  - { kind: related-to, target: event.arthur-avalon-publishes-serpent-power }
+  - { kind: related-to, target: tradition.yoga-unesco-inscription }
+tags: [chakras, kundalini, purnananda, bengal, tantra, yoga]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,67 @@
+id: event.svatmarama-assembles-hathapradipika
+type: event
+kind: dharma
+names:
+  en: Svatmarama compiles the Hathapradipika manual of yoga
+  iast: Svātmārāma-kṛtā Haṭhapradīpikā
+  native: स्वात्मारामकृता हठप्रदीपिका
+  nativeLang: sa-Deva
+summary: >-
+  Around the fifteenth century CE, Svatmarama compiled the Hathapradipika (Hatha Yoga Pradipika),
+  a four-chapter Sanskrit anthology synthesizing verses from earlier Shaiva, Nath, and Buddhist
+  hathayoga treatises into an ordered system of posture, breath control, mudras, and dissolution
+  (nada-anusandhana). It became the best-known premodern manual of hathayoga.
+summaries:
+  kids: >-
+    Around the 1400s, Svatmarama collected older yoga teachings into the Hathapradipika, a handbook
+    organizing postures, breathing practices, and meditation.
+  teen: >-
+    Compiled in the fifteenth century, Svatmarama's Hathapradipika brought together earlier
+    hathayoga verses from multiple lineages into a structured manual linking physical techniques
+    with meditative absorption (raja yoga).
+region: South Asia
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1400
+      latest: 1500
+      precision: century
+      circa: true
+    grade: B
+    label: Mid-fifteenth-century textual compilation
+    sources:
+      - src.mallinson-singleton-2017-roots-of-yoga
+      - src.mallinson-2008-khecarividya
+    note: >-
+      Because Svatmarama borrows from fourteenth-century works such as the Khecarividya and
+      Yogabija and is cited in sixteenth-century treatises, scholars date the compilation to c.
+      1450 CE (fifteenth century).
+claims:
+  - text: >-
+      The Hathapradipika is largely compiled from verses of some twenty earlier works, such as the
+      Dattatreyayogashastra, Vasishthasamhita, Vivekamartanda and Khecarividya, arranged into
+      chapters on asana, pranayama, mudra and samadhi.
+    grade: B
+    sources:
+      - src.mallinson-singleton-2017-roots-of-yoga
+      - src.mallinson-2008-khecarividya
+  - text: >-
+      The Hathapradipika became the most influential premodern hathayoga text and a major source for
+      modern postural yoga.
+    grade: B
+    sources:
+      - src.singleton-2010-yoga-body
+      - src.mallinson-singleton-2017-roots-of-yoga
+relations:
+  - kind: related-to
+    target: text.yoga-sutras
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - hatha-yoga
+  - yoga
+  - anthology
+  - manuscripts
+review:
+  status: draft
+  author: gemini-4-hydrogen

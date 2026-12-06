@@ -1,0 +1,65 @@
+id: event.chakrapani-comments-on-charaka
+type: event
+kind: science
+names:
+  en: Chakrapani Datta writes the Ayurvedadipika commentary on the Charaka Samhita
+  iast: Cakrapāṇidatta-kṛtā Āyurvedadīpikā
+  native: चक्रपाणिदत्तकृता आयुर्वेददीपिका
+  nativeLang: sa-Deva
+summary: >-
+  In eleventh-century Bengal, physician and scholar Chakrapani Datta composed the Ayurvedadipika,
+  the foremost surviving Sanskrit commentary on the Charaka Samhita, along with the Bhanumati on
+  Sushruta and the compendium Chakradatta. Drawing on earlier lost commentaries, he standardized
+  interpretations of Carakan physiology and pharmacology.
+summaries:
+  kids: >-
+    Eleventh-century Bengal physician Chakrapani Datta wrote a clear medical commentary explaining
+    the difficult passages of the ancient Charaka Samhita.
+  teen: >-
+    Chakrapani Datta's eleventh-century Ayurvedadipika became the standard guide to the Charaka
+    Samhita, preserving quotations from earlier medical commentators and shaping later Ayurvedic
+    training.
+region: Bengal (Gauda)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1040
+      latest: 1090
+      precision: decade
+      circa: true
+    grade: B
+    label: Synchronism with Pala king Nayapala
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2003-roots-of-ayurveda
+    note: >-
+      In his Cikitsasamgraha, Chakrapani states that his father Narayana served the Gauda ruler
+      Nayapala, placing his commentarial work around the mid-to-late eleventh century CE.
+claims:
+  - text: >-
+      The Ayurvedadipika is the earliest complete surviving commentary on the Charaka Samhita and
+      preserves fragments of older lost glosses such as those of Bhattaraharicandra and Jejjata.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2003-roots-of-ayurveda
+  - text: >-
+      Chakrapani also authored the Cikitsasamgraha (Chakradatta) and the Dravyagunasamgraha, linking
+      textual exegesis with clinical therapeutics and dietetics.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2012-well-mannered-medicine
+relations:
+  - kind: commented-on
+    target: text.charaka-samhita
+  - kind: related-to
+    target: polity.pala-empire
+tags:
+  - ayurveda
+  - charaka-samhita
+  - bengal
+  - medical-commentary
+review:
+  status: draft
+  author: gemini-4-hydrogen

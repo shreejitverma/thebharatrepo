@@ -1,0 +1,57 @@
+id: event.jayavarman-vii-dedicates-ta-prohm
+type: event
+kind: dharma
+names:
+  en: Jayavarman VII dedicates the Ta Prohm (Rajavihara) monastery
+  iast: Rājavihāra-pratiṣṭhā
+  native: राजविहारप्रतिष्ठा
+summary: >-
+  In 1186 CE (Saka 1108), King Jayavarman VII consecrated the Buddhist monastic complex of
+  Rajavihara, today known as Ta Prohm, at Angkor to honor his mother through an image of
+  Prajnaparamita. Its Sanskrit stele records an immense state endowment of 3,140 villages and
+  nearly 80,000 attendants.
+summaries:
+  kids: >-
+    In 1186 CE at Angkor, King Jayavarman VII dedicated the huge monastery temple of Ta Prohm in
+    honor of his mother, supported by more than three thousand villages.
+  teen: >-
+    Ta Prohm's 1186 CE Sanskrit foundation stele gives an extraordinary economic picture of an
+    Angkorian Mahayana temple dedicated to Prajnaparamita in memory of Jayavarman VII's mother.
+region: Angkor, Siem Reap, Cambodia
+location: { name: "Ta Prohm, Angkor", lat: 13.435, lon: 103.889 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1186 CE", latest: "1186 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 1108 in the Ta Prohm Sanskrit stele K.273
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.freeman-1999-ancient-angkor
+    note: The foundation stele K.273 explicitly dates the consecration to Saka 1108 (1186 CE).
+claims:
+  - text: >-
+      Stele K.273 of 1186 CE records Jayavarman VII dedicating Ta Prohm (Rajavihara) around a
+      statue of Prajnaparamita in the likeness of his mother Jayarajachudamani, with many further
+      images installed in the complex.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+  - text: >-
+      The inscription enumerates 3,140 villages and 79,365 people assigned to support the monastery,
+      and lists supplies of rice and other goods, including provisions for the king's hospitals.
+    grade: A
+    sources:
+      - src.higham-2001-civilization-of-angkor
+      - src.mabbett-1995-the-khmers
+relations:
+  - { kind: related-to, target: site.angkor-wat }
+wikidata: null
+image:
+  commons: "File:Ta Phrom, Angkor, Camboya, 2013-08-16, DD 41.JPG"
+  alt: Sandstone temple doorway overgrown by tree roots at Ta Prohm, Angkor
+  credit: Diego Delso
+  license: CC BY-SA 3.0
+tags: [angkor, ta-prohm, jayavarman-vii, mahayana, prajnaparamita]
+review: { status: draft, author: "gemini-4-hydrogen" }

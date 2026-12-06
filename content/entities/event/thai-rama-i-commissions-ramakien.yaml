@@ -1,0 +1,55 @@
+id: event.thai-rama-i-commissions-ramakien
+type: event
+kind: art
+names:
+  en: King Rama I oversees compilation of the royal Thai Ramakien
+summary: >-
+  From about 1797 CE, King Rama I of the Chakri dynasty oversaw the compilation of the
+  surviving complete Thai verse version of the Ramakien in Bangkok after earlier Ayutthaya royal
+  manuscripts were lost in 1767 CE. The recension became Thailand's standard Ramayana text, later
+  adapted for masked khon dance-drama and used for temple murals.
+summaries:
+  kids: >-
+    Starting in 1797 CE in Bangkok, King Rama I gathered poets to write down the complete Thai
+    version of Rama's story, the Ramakien, after older royal books were lost in war.
+  teen: >-
+    Compiled under King Rama I from about 1797 CE, the Chakri royal Ramakien preserved and
+    reshaped Ayutthaya's Rama traditions into Thailand's canonical epic for performance and art.
+region: Bangkok (Rattanakosin), Thailand
+location: { name: "Grand Palace, Bangkok", lat: 13.750, lon: 100.491 }
+datings:
+  - method: documentary
+    range: { earliest: "1797 CE", latest: "1807 CE", best: "1797 CE", precision: decade, circa: true }
+    grade: B
+    label: Rama I's recension, conventionally 1797 CE
+    sources:
+      - src.wyatt-2003-thailand-short-history
+      - src.richman-1991-many-ramayanas
+      - src.baker-2017-history-of-ayutthaya
+    note: Rama I's version is usually dated to 1797 CE, and some accounts give a compilation period running to 1807 CE; it replaced manuscripts lost at the fall of Ayutthaya in 1767 CE.
+claims:
+  - text: >-
+      Rama I directed court poets and contributed verses himself to produce the surviving complete
+      Ramakien, usually dated 1797 CE, after the 1767 CE destruction of Ayutthaya.
+    grade: B
+    sources:
+      - src.wyatt-2003-thailand-short-history
+      - src.baker-2017-history-of-ayutthaya
+  - text: >-
+      Frank Reynolds compares the Ramakien with Hindu and Buddhist Rama traditions and shows that it
+      drew on Rama stories transmitted in mainland Southeast Asia, not on Valmiki alone.
+    grade: B
+    sources:
+      - src.richman-1991-many-ramayanas
+      - src.dhar-2024-multivalence-of-an-epic
+relations:
+  - { kind: related-to, target: event.ayutthaya-court-uses-brahman-rites }
+  - { kind: related-to, target: text.valmiki-ramayana }
+wikidata: null
+image:
+  commons: "File:20160727 - Wat Phra Kaew - Bangkok - 5318.jpg"
+  alt: Monkey warrior statues from the Thai Ramakien at Wat Phra Kaew in Bangkok
+  credit: Jakub Hałun
+  license: CC BY-SA 4.0
+tags: [thailand, ramakien, rama-i, ramayana, bangkok]
+review: { status: draft, author: "gemini-4-hydrogen" }

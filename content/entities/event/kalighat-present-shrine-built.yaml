@@ -1,0 +1,56 @@
+id: event.kalighat-present-shrine-built
+type: event
+kind: dharma
+names:
+  en: The present Kali temple at Kalighat is completed
+  iast: Kālīghāṭa Kālī-mandira-nirmāṇam
+  native: কালীঘাট কালীমন্দির নির্মাণ সম্পন্ন
+  nativeLang: bn
+  alternates:
+    - Completion of the 1809 Kalighat Kali temple
+summary: >-
+  Completed around 1809 CE under the patronage of the Sabarna Roy Choudhury zamindar family of
+  Barisha, the present atchala brick Kali temple at Kalighat in southern Kolkata replaced earlier
+  modest shrines along the Adi Ganga channel. It became a premier Shakta pilgrimage center in
+  colonial Calcutta and nurtured the famous Kalighat bazaar painting tradition.
+summaries:
+  kids: >-
+    Finished around 1809 CE, the grand brick Kalighat Kali temple in Kolkata became a famous
+    pilgrimage place and inspired generations of local folk painters.
+  teen: >-
+    Completed around 1809 CE by local Barisha patrons along the old Ganga branch in south Kolkata,
+    the current Kalighat Kali temple transformed a pilgrimage hamlet into an anchor of urban
+    Shakta worship and art.
+region: Kalighat, Kolkata, West Bengal
+location: { name: "Kalighat Kali Temple, Kolkata, West Bengal", lat: 22.5204, lon: 88.3420 }
+image:
+  commons: "File:Kalighat Kali Temple.jpg"
+  alt: Present brick atchala Kali temple complex at Kalighat, Kolkata
+  credit: Bernard Gagnon
+  license: CC BY-SA 3.0
+datings:
+  - method: documentary
+    range: { earliest: "1809", latest: "1809", precision: year, circa: true }
+    grade: B
+    label: Traditional and institutional completion date of the Barisha Sabarna shrine
+    sources: [src.moodie-2018-making-modern-temple, src.mcdermott-2011-revelry-rivalry-and-longing, src.jain-1999-kalighat-painting]
+    note: Local Haldar priestly and Sabarna Roy Choudhury patronage records date the completion of the present masonry atchala structure at Kalighat to 1809 CE after roughly a decade of building.
+claims:
+  - text: >-
+      Deonnie Moodie traces how Kalighat evolved from an older riverside goddess shrine along
+      the Adi Ganga into a major urban temple complex in southern Calcutta following the 1809
+      rebuilding sponsored by the Sabarna Roy Choudhury family.
+    grade: B
+    sources: [src.moodie-2018-making-modern-temple, src.mcdermott-2011-revelry-rivalry-and-longing]
+  - text: >-
+      Pilgrim traffic at the completed temple sustained the nearby Kalighat patachitra painting
+      workshops documented by Jyotindra Jain and international museum collections.
+    grade: B
+    sources: [src.jain-1999-kalighat-painting, src.moodie-2018-making-modern-temple]
+relations:
+  - { kind: related-to, target: tradition.kalighat-painting }
+  - { kind: related-to, target: event.kalighat-paintings-enter-museum-collection }
+  - { kind: related-to, target: event.pithanirnaya-sets-out-sites }
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: [kalighat, kolkata, kali, shakti-pitha, temple-architecture, bengal]
+review: { status: draft, author: "gemini-4-hydrogen" }

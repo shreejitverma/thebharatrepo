@@ -1,0 +1,55 @@
+id: event.bhadravarman-founds-my-son-shrine
+type: event
+kind: dharma
+names:
+  en: Bhadravarman endows the Bhadreshvara Shiva shrine at My Son
+  iast: Bhadreśvara-pratiṣṭhā
+  native: भद्रेश्वरप्रतिष्ठा
+summary: >-
+  In the late fourth or early fifth century CE, King Bhadravarman founded and endowed a temple
+  dedicated to Shiva under the royal name Bhadreshvara in the My Son valley of central Vietnam.
+  His Sanskrit steles inaugurate a dynastic Shaiva sanctuary that lasted for nearly a millennium.
+summaries:
+  kids: >-
+    About 1,600 years ago in central Vietnam, King Bhadravarman built a temple for Shiva in the
+    green valley of My Son, starting a sacred center used for centuries.
+  teen: >-
+    Bhadravarman's Sanskrit inscriptions at My Son document one of the earliest royal Shiva linga
+    endowments in mainland Southeast Asia, uniting the king's name with the deity Bhadreshvara.
+region: My Son Valley, Quang Nam, Vietnam
+location: { name: "My Son Sanctuary", lat: 15.764, lon: 108.124 }
+datings:
+  - method: epigraphic
+    range: { earliest: "375 CE", latest: "450 CE", best: "400 CE", precision: century, circa: true }
+    grade: B
+    label: Palaeography of My Son C.72 and Chinese synchronisms
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.schweyer-2011-ancient-vietnam
+      - src.coedes-1968-indianized-states
+    note: The inscriptions lack an era year; script style and identification with Fan Huda place Bhadravarman around 400 CE.
+claims:
+  - text: >-
+      My Son stele C.72 records that Dharmamaharaja Bhadravarman granted land bounded by natural
+      features to Bhadreshvara (Shiva) and invoked eternal protection for the sanctuary.
+    grade: A
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Bhadreshvara remained the tutelary Shaiva shrine of successive Cham rulers, giving its name
+      to a long tradition of royal linga foundations.
+    grade: B
+    sources:
+      - src.sanderson-2009-saiva-age
+      - src.unesco-1999-my-son
+relations:
+  - { kind: related-to, target: event.prakasadharma-endows-cham-shrines }
+wikidata: null
+image:
+  commons: "File:My Son Sanctuary Vietnam 06.jpg"
+  alt: Brick Shaiva sanctuary towers in the My Son valley, Quang Nam, Vietnam
+  credit: Philip Nalangan
+  license: CC BY 4.0
+tags: [champa, my-son, bhadravarman, shaivism, bhadreshvara]
+review: { status: draft, author: "gemini-4-hydrogen" }

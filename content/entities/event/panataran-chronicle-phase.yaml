@@ -1,0 +1,54 @@
+id: event.panataran-chronicle-phase
+type: event
+kind: dharma
+names:
+  en: Majapahit patrons dedicate dated works at Candi Panataran
+summary: >-
+  During the fourteenth century CE, Majapahit monarchs and patrons expanded the state Shaiva
+  sanctuary of Candi Panataran (Palah) near Blitar in East Java. Dated carvings from 1320 to
+  1375 CE, on its gateway guardians, the Dated Temple and the Pendopo Terrace, anchor this phase,
+  which included the main temple's Ramayana and Krishnayana reliefs.
+summaries:
+  kids: >-
+    In the 1300s CE, Majapahit rulers built and carved the great temple complex of Candi
+    Panataran in East Java, decorating its stone terraces with stories of Rama and Krishna.
+  teen: >-
+    Inscribed Saka dates across the fourteenth century CE trace Majapahit's major building phase at
+    Candi Panataran, pairing Shaiva state worship with Ramayana and Krishnayana narrative reliefs.
+region: Blitar, East Java, Indonesia
+location: { name: "Candi Panataran, Blitar", lat: -8.016, lon: 112.209 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1320 CE", latest: "1375 CE", precision: decade, circa: true }
+    grade: A
+    label: Dated Majapahit inscriptions across the complex
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.kieven-2013-following-cap-figure
+      - src.robson-1995-desawarnana
+    note: Carved Saka years on the gateway dwarapalas (Saka 1242, 1320 CE), the Dated Temple (Saka 1291, 1369 CE) and the Pendopo Terrace (1375 CE) anchor the fourteenth-century Majapahit campaign; the sanctuary of Palah itself goes back to the Kadiri period.
+claims:
+  - text: >-
+      Dated carvings on structures at Candi Panataran document Majapahit construction from 1320 to
+      1375 CE, and the Nagarakretagama records Hayam Wuruk's visits to the sanctuary of Palah.
+    grade: A
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.robson-1995-desawarnana
+  - text: >-
+      The main temple platform carries East Javanese relief panels depicting episodes from the
+      Ramayana on its lower tier and the Krishnayana on its upper tier.
+    grade: B
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.kieven-2013-following-cap-figure
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+wikidata: null
+image:
+  commons: "File:Candi Panataran 34200113.jpg"
+  alt: Terraced stone sanctuary of Candi Panataran in Blitar, East Java
+  credit: ESCapade
+  license: CC BY-SA 3.0
+tags: [java, majapahit, panataran, shaivism, temple-reliefs]
+review: { status: draft, author: "gemini-4-hydrogen" }

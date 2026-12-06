@@ -1,0 +1,49 @@
+id: event.bharatayuddha-completed-java
+type: event
+kind: art
+names:
+  en: Mpu Sedah and Mpu Panuluh compose the Old Javanese Bharatayuddha
+  iast: Bhāratayuddha
+summary: >-
+  In 1157 CE, the poet Mpu Sedah began the Old Javanese kakawin Bharatayuddha at the court of King
+  Jayabhaya of Kadiri in East Java, and his fellow poet Mpu Panuluh completed it. The epic adaptation reframes the
+  Mahabharata war through East Javanese kingship and devotional aesthetics.
+summaries:
+  kids: >-
+    In 1157 CE in East Java, the poet Mpu Sedah began retelling the great Mahabharata war in Old
+    Javanese verse for King Jayabhaya, and the poet Mpu Panuluh finished it.
+  teen: >-
+    Begun in 1157 CE according to a chronogram in the poem, the Old Javanese Bharatayuddha adapted
+    the Mahabharata battle books for the Kadiri court and praised King Jayabhaya as its royal
+    patron.
+region: Kadiri (Kediri), East Java, Indonesia
+location: { name: "Kediri, East Java", lat: -7.82, lon: 112.01 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1157 CE", latest: "1157 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 1079 chronogram for the start of the work
+    sources:
+      - src.supomo-1993-bharatayuddha
+      - src.zoetmulder-1974-kalangwan
+    note: The poem gives the chronogram sanga-kuda-suddha-candrama for Saka 1079 (1157 CE), the year Mpu Sedah began the work; Mpu Panuluh completed it afterwards.
+claims:
+  - text: >-
+      The poem states that Mpu Sedah began the Bharatayuddha in Saka 1079 (1157 CE) under Jayabhaya
+      of Kadiri and that Mpu Panuluh completed it.
+    grade: A
+    sources:
+      - src.supomo-1993-bharatayuddha
+      - src.zoetmulder-1974-kalangwan
+  - text: >-
+      Supomo shows that the poets condensed the battle books of the Sanskrit Mahabharata while
+      embedding East Javanese landscapes and royal panegyric.
+    grade: B
+    sources:
+      - src.supomo-1993-bharatayuddha
+      - src.pollock-2006-language-of-the-gods
+relations:
+  - { kind: related-to, target: text.mahabharata }
+wikidata: null
+tags: [java, kadiri, bharatayuddha, kakawin, mahabharata]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,51 @@
+id: event.hirapur-yoginis-installed
+type: event
+kind: dharma
+names:
+  en: Patrons establish the circular Chausath Yogini sanctuary at Hirapur
+  iast: Hīrāpura-catuḥṣaṣṭiyoginī-mandira-nirmāṇam
+  native: हीरापुरचतुःषष्टियोगिनीमन्दिरनिर्माणम्
+summary: >-
+  Around the late ninth to tenth century CE, patrons in coastal Odisha built the small, hypaethral
+  (roofless) circular stone sanctuary at Hirapur housing sixty-four carved yogini images in its inner
+  wall niches. Attributed stylistically to the Bhaumakara or early Somavamshi horizon, the shrine
+  attests to collective yogini worship in early medieval Odisha.
+summaries:
+  kids: >-
+    Builders in Odisha made a round, open-air stone temple at Hirapur with niches all around the
+    inside wall holding carvings of sixty-four yogini goddesses.
+  teen: >-
+    Dating to about the ninth or tenth century CE near Bhubaneswar, the open-sky circular Chausath
+    Yogini temple at Hirapur preserves finely carved chlorite images of sixty-four goddesses around a
+    central pavilion.
+region: Hirapur (near Bhubaneswar), Odisha
+location: { name: "Hirapur, Odisha", lat: 20.21, lon: 85.89 }
+datings:
+  - method: art-historical
+    range: { earliest: "875", latest: "975", precision: century, circa: true }
+    grade: C
+    label: Stylistic dating of architecture and chlorite sculpture
+    sources: [src.dehejia-1986-yogini-cult-and-temples, src.donaldson-1985-hindu-temple-art-orissa]
+    note: Vidya Dehejia and Thomas Donaldson date the monument stylistically to the late ninth or tenth century CE during the late Bhaumakara to early Somavamshi transition.
+claims:
+  - text: >-
+      The circular enclosure measures only about 25 feet (under 8 meters) across and houses sixty
+      yoginis in the niches of its inner wall and four more on the central pavilion, with further
+      figures on its outer wall.
+    grade: B
+    sources: [src.dehejia-1986-yogini-cult-and-temples, src.keul-2013-yogini-south-asia]
+  - text: >-
+      Thomas Donaldson associates the temple's iconography and sculptural style with early tenth-century
+      Tantric goddess traditions in coastal Odisha.
+    grade: B
+    sources: [src.donaldson-1985-hindu-temple-art-orissa]
+relations:
+  - { kind: related-to, target: polity.bhaumakara-dynasty }
+  - { kind: related-to, target: polity.somavamshi-dynasty }
+image:
+  commons: "File:Chausath Yogini temple (Hirapur).jpg"
+  alt: Circular open-air sandstone enclosure of the Chausath Yogini temple at Hirapur, Odisha
+  credit: Krishnan Iyer
+  license: CC BY-SA 3.0
+tags: [yogini, hirapur, odisha, shakta, temple-architecture]
+review: { status: draft, author: "gemini-4-hydrogen" }

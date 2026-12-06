@@ -1,0 +1,67 @@
+id: event.bihar-school-of-yoga-established
+type: event
+kind: site
+names:
+  en: Satyananda Saraswati establishes the Bihar School of Yoga at Munger
+  iast: Satyānanda-Sarasvatī-kṛtā Bihāra-Yoga-Vidyālaya-sthāpanā
+  native: सत्यानन्द सरस्वती द्वारा बिहार योग विद्यालय की स्थापना
+  nativeLang: hi
+summary: >-
+  In 1963 at Munger, Bihar, Swami Satyananda Saraswati, a disciple of Swami Sivananda, founded
+  the Bihar School of Yoga. The school, later based at the Ganga Darshan ashram in Munger,
+  systematized what became known as Satyananda Yoga, combining asana, pranayama, kriya yoga, yoga
+  nidra and tantric meditation in residential training and publishing.
+summaries:
+  kids: >-
+    In 1963, Swami Satyananda opened the Bihar School of Yoga in Munger to teach breathing,
+    postures, relaxation, and meditation.
+  teen: >-
+    Established at Munger in 1963 by Swami Satyananda Saraswati, the Bihar School of Yoga became an
+    influential residential training centre and publisher of yoga manuals.
+region: Munger, Bihar
+location:
+  name: Munger
+  lat: 25.375
+  lon: 86.473
+datings:
+  - method: documentary
+    range:
+      earliest: 1963
+      latest: 1964
+      precision: year
+      circa: true
+    grade: B
+    label: Founding at Munger (1963; some accounts give 1964)
+    sources:
+      - src.bartos-2021-modern-transnational-yoga
+      - src.newcombe-obrien-kop-2020-routledge-yoga
+    note: >-
+      Most accounts, including the school's own golden jubilee in 2013, place the founding in 1963;
+      some secondary accounts give 1964.
+claims:
+  - text: >-
+      Trained under Swami Sivananda in Rishikesh, Satyananda launched the Bihar School of Yoga in
+      Munger in the early 1960s and built it into a centre of residential training and publishing.
+    grade: B
+    sources:
+      - src.bartos-2021-modern-transnational-yoga
+      - src.newcombe-obrien-kop-2020-routledge-yoga
+  - text: >-
+      The school's curriculum combines hathayoga, raja yoga, mantra, and tantric techniques such as
+      pawanmuktasana series and guided deep relaxation (yoga nidra).
+    grade: B
+    sources:
+      - src.bartos-2021-modern-transnational-yoga
+relations:
+  - kind: related-to
+    target: event.sivananda-founds-divine-life-society
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - yoga
+  - bihar
+  - satyananda
+  - modern-yoga
+review:
+  status: draft
+  author: gemini-4-hydrogen

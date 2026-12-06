@@ -1,0 +1,71 @@
+id: event.brahmagupta-completes-khandakhadyaka
+type: event
+kind: science
+names:
+  en: Brahmagupta completes the Khandakhadyaka astronomical manual
+  iast: Brahmagupta-kṛta-Khaṇḍakhādyaka-racanā
+  native: ब्रह्मगुप्तकृत-खण्डखाद्यक-रचना
+  nativeLang: sa-Deva
+summary: >-
+  In 665 CE (Shaka 587), the astronomer Brahmagupta completed the Khandakhadyaka, a practical
+  astronomical handbook (karana) simplifying calculations from Aryabhata's midnight epoch while
+  incorporating second-order interpolation for sines. An Arabic adaptation, the Zij al-Arkand,
+  was made in Sind in the eighth century, and al-Biruni later studied and translated the work.
+summaries:
+  kids: >-
+    In 665 CE, astronomer Brahmagupta wrote a handy guidebook called the Khandakhadyaka to help
+    people calculate eclipses and planetary positions faster.
+  teen: >-
+    Completed in 665 CE, Brahmagupta's Khandakhadyaka turned Aryabhata's midnight astronomy into
+    a practical manual with quadratic sine interpolation, later influencing Arabic astronomy.
+region: Bhillamala (Bhinmal), Rajasthan
+location:
+  name: Bhinmal
+  lat: 25.004
+  lon: 72.266
+datings:
+  - method: astronomical-reference
+    range:
+      earliest: 665
+      latest: 665
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka 587 epoch stated in the text
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.pingree-1981-jyotihsastra
+      - src.sengupta-1934-khandakhadyaka
+    note: >-
+      The Khandakhadyaka explicitly uses the epoch of 23 March 665 CE (Shaka 587) for its
+      astronomical computations.
+claims:
+  - text: >-
+      The Khandakhadyaka adapts the ardharatrika (midnight) system associated with Aryabhata into a
+      concise manual and adds second-difference (quadratic) interpolation in its second part.
+    grade: A
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.divakaran-2018-mathematics-of-india
+  - text: >-
+      The Khandakhadyaka underlies the Arabic Zij al-Arkand composed in Sind in the eighth century,
+      and al-Biruni later studied it and rendered it into Arabic.
+    grade: B
+    sources:
+      - src.pingree-1981-jyotihsastra
+      - src.hockey-2007-brahmagupta-bea
+relations:
+  - kind: related-to
+    target: person.brahmagupta
+  - kind: related-to
+    target: text.aryabhatiya
+  - kind: related-to
+    target: text.brahmasphutasiddhanta
+tags:
+  - astronomy
+  - karana
+  - interpolation
+  - brahmagupta
+review:
+  status: draft
+  author: gemini-4-hydrogen

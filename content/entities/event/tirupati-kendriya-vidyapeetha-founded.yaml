@@ -1,0 +1,69 @@
+id: event.tirupati-kendriya-vidyapeetha-founded
+type: event
+kind: site
+names:
+  en: Kendriya Sanskrit Vidyapeetha established at Tirupati
+  iast: Tirupati-Kendrīya-Saṃskṛta-Vidyāpīṭha-sthāpanā
+  native: तिरुपति केन्द्रीय संस्कृत विद्यापीठ की स्थापना
+  nativeLang: hi
+summary: >-
+  In 1961, acting on the recommendations of the 1956-1957 Sanskrit Commission, the Government of
+  India constituted the Kendriya Sanskrit Vidyapeetha at Tirupati, Andhra Pradesh, with its
+  foundation stone laid by Vice-President S. Radhakrishnan in January 1962. Integrating traditional
+  shastric study with modern pedagogy and editing, it became National Sanskrit University in 2020.
+summaries:
+  kids: >-
+    In 1961, India opened the Kendriya Sanskrit Vidyapeetha in Tirupati to combine traditional
+    Sanskrit teaching with modern teacher training and manuscript research.
+  teen: >-
+    Established in 1961 in Tirupati following the Sanskrit Commission's report, the Kendriya
+    Sanskrit Vidyapeetha paired classical shastra study with critical text editing and pedagogy,
+    later becoming a central university.
+region: Tirupati, Andhra Pradesh
+location:
+  name: Tirupati
+  lat: 13.631
+  lon: 79.406
+datings:
+  - method: documentary
+    range:
+      earliest: 1961
+      latest: 1961
+      precision: year
+      circa: false
+    grade: A
+    label: Constitution of the Vidyapeetha society in 1961
+    sources:
+      - src.nsktu-tirupati-profile
+      - src.gazette-2020-central-sanskrit-universities-act
+    note: >-
+      Both the Central Sanskrit Universities Act, 2020 (Section 2(g)(iii)) and institutional
+      records record the establishment in 1961 (with foundation stone laid 4 January 1962).
+claims:
+  - text: >-
+      Created on the recommendation of the 1956-1957 Sanskrit Commission on land leased by
+      Tirumala Tirupati Devasthanams, the institute started publishing critical Vedic and shastric
+      editions in the 1960s.
+    grade: A
+    sources:
+      - src.nsktu-tirupati-profile
+      - src.sharma-1967-jaiminiya-brahmanas-tirupati
+      - src.chatterji-1958-sanskrit-commission-report
+  - text: >-
+      Placed under Rashtriya Sanskrit Sansthan in 1971, it became a deemed university in 1987 and a
+      central university under the 2020 Act.
+    grade: A
+    sources:
+      - src.nsktu-tirupati-profile
+      - src.gazette-2020-central-sanskrit-universities-act
+relations:
+  - kind: related-to
+    target: event.sanskrit-commission-appointed
+tags:
+  - tirupati
+  - sanskrit-education
+  - republic-of-india
+  - research-institute
+review:
+  status: draft
+  author: gemini-4-hydrogen

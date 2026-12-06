@@ -1,0 +1,64 @@
+id: event.bhaskara-composes-karanakutuhala
+type: event
+kind: science
+names:
+  en: Bhaskara II composes the Karanakutuhala calculation manual
+  iast: Bhāskarācārya-kṛta-Karaṇakutūhala-racanā
+  native: भास्कराचार्यकृत-करणकुतूहल-रचना
+  nativeLang: sa-Deva
+summary: >-
+  In 1183 CE (Shaka 1105), astronomer and mathematician Bhaskara II composed the Karanakutuhala
+  (also called Brahmatulya or Grahagamakutuhala), a concise practical manual for computing planetary
+  positions, eclipses, and almanac data. Written thirty-three years after the Siddhanta Shiromani,
+  it distilled full siddhantic astronomy into rapid handbook rules.
+summaries:
+  kids: >-
+    In 1183 CE, mathematician Bhaskara II wrote the Karanakutuhala, a short handbook of rules that
+    made it much quicker to calculate planet positions and eclipses.
+  teen: >-
+    Completed in 1183 CE, Bhaskara II's Karanakutuhala translated the complex theory of his
+    earlier Siddhanta Shiromani into practical computational procedures for calendar makers.
+region: Vijjadavida / Deccan
+datings:
+  - method: astronomical-reference
+    range:
+      earliest: 1183
+      latest: 1183
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka 1105 epoch stated in the Karanakutuhala
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.pingree-1981-jyotihsastra
+    note: >-
+      The treatise explicitly takes the vernal epoch of Shaka 1105 (24 February 1183 CE) for its
+      practical calculations.
+claims:
+  - text: >-
+      Divided into ten chapters, the Karanakutuhala simplifies planetary longitudes, lunar and solar
+      eclipses, heliacal risings, and conjunctions for rapid almanac use.
+    grade: A
+    sources:
+      - src.pingree-1981-jyotihsastra
+      - src.plofker-2009-mathematics-in-india
+  - text: >-
+      The manual became one of the most widely copied and commented-on Sanskrit astronomical
+      handbooks across medieval and early modern India.
+    grade: B
+    sources:
+      - src.pingree-1981-jyotihsastra
+      - src.sarma-2008-astronomy-in-india
+relations:
+  - kind: related-to
+    target: person.bhaskara-ii
+  - kind: related-to
+    target: text.siddhantashiromani
+tags:
+  - astronomy
+  - karana
+  - bhaskara-ii
+  - computation
+review:
+  status: draft
+  author: gemini-4-hydrogen

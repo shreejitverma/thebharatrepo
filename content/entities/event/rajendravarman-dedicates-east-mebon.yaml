@@ -1,0 +1,53 @@
+id: event.rajendravarman-dedicates-east-mebon
+type: event
+kind: dharma
+names:
+  en: Rajendravarman dedicates the East Mebon sanctuary
+summary: >-
+  In Saka 874 (952 or 953 CE), King Rajendravarman II consecrated the East Mebon temple on an
+  artificial island in the East Baray reservoir at Angkor. Its long Sanskrit stele records the
+  dedication of a Shiva linga alongside images honouring the king's parents and other deities.
+summaries:
+  kids: >-
+    Around 953 CE, King Rajendravarman built a brick-and-stone island temple in the middle of a giant
+    Angkor reservoir to honor Shiva and his parents.
+  teen: >-
+    Rising from an island in the East Baray, the East Mebon was consecrated in 952 or 953 CE with a major
+    Sanskrit inscription linking hydraulic engineering, Shiva worship, and royal ancestors.
+region: East Baray, Angkor, Siem Reap, Cambodia
+location: { name: "East Mebon, Angkor", lat: 13.447, lon: 103.921 }
+datings:
+  - method: epigraphic
+    range: { earliest: "952 CE", latest: "953 CE", precision: year, circa: true }
+    grade: A
+    label: Saka 874 in the East Mebon Sanskrit stele K.528
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.freeman-1999-ancient-angkor
+    note: The long Sanskrit foundation stele K.528 records Saka year 874, which falls in 952 or early 953 CE; many accounts give 953 CE.
+claims:
+  - text: >-
+      Stele K.528 dated Saka 874 records Rajendravarman's installation of the linga
+      Rajendreshvara and images of Shiva and Parvati representing his father and mother.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+  - text: >-
+      Located on an island platform inside the East Baray, East Mebon also had towers for Vishnu and
+      Brahma, and monolithic stone elephants stand at the corners of its terraces.
+    grade: B
+    sources:
+      - src.freeman-1999-ancient-angkor
+      - src.mabbett-1995-the-khmers
+relations:
+  - { kind: related-to, target: event.ashram-foundations-yasovarman }
+wikidata: null
+image:
+  commons: "File:East Mebon Angkor 0641.jpg"
+  alt: Carved sandstone lintel depicting Indra on Airavata at East Mebon, Angkor
+  credit: Michael Gunther
+  license: CC BY-SA 4.0
+tags: [angkor, east-mebon, rajendravarman, shaivism, baray]
+review: { status: draft, author: "gemini-4-hydrogen" }

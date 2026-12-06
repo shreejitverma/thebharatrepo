@@ -1,0 +1,55 @@
+id: event.candi-jago-royal-commemoration
+type: event
+kind: dharma
+names:
+  en: Candi Jago becomes the memorial sanctuary of Vishnuvardhana
+summary: >-
+  After the death of the Singhasari king Vishnuvardhana in 1268 CE, Candi Jago (Jajaghu) near
+  Malang in East Java became his Buddhist memorial sanctuary. The terraced monument that stands
+  today, with its Amoghapasha cult imagery and narrative reliefs, is widely attributed to a
+  fourteenth-century Majapahit rebuilding.
+summaries:
+  kids: >-
+    After King Vishnuvardhana died in 1268 CE, Candi Jago in East Java honoured his memory. Its
+    stepped walls, rebuilt in the 1300s, are covered in carved stories from Java and India.
+  teen: >-
+    Founded as the memorial of the Singhasari ruler Vishnuvardhana and rebuilt in the fourteenth
+    century CE, Candi Jago combines an Amoghapasha Buddhist cult with narrative reliefs in East
+    Javanese style.
+region: Tumpang, Malang, East Java, Indonesia
+location: { name: "Candi Jago, Malang", lat: -8.006, lon: 112.764 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1268 CE", latest: "1350 CE", precision: decade, circa: true }
+    grade: B
+    label: From Vishnuvardhana's death (1268 CE) to the fourteenth-century rebuilding
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.reichle-2007-violence-and-serenity
+      - src.robson-1995-desawarnana
+    note: The Nagarakretagama records Jajaghu as Vishnuvardhana's memorial shrine after his death in 1268 CE; the standing structure and its reliefs are generally attributed to a Majapahit-period rebuilding in the fourteenth century.
+claims:
+  - text: >-
+      The Nagarakretagama identifies Jajaghu (Candi Jago) as a Buddhist memorial sanctuary of the
+      Singhasari ruler Vishnuvardhana (d. 1268 CE).
+    grade: B
+    sources:
+      - src.robson-1995-desawarnana
+      - src.kinney-2003-worshiping-siva-and-buddha
+  - text: >-
+      The temple's tiered terraces depict stories including Tantri fables, Kunjarakarna,
+      Parthayajna, and Arjunawiwaha in flat wayang-like relief carving.
+    grade: B
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.reichle-2007-violence-and-serenity
+relations:
+  - { kind: related-to, target: event.mpu-kanwa-writes-arjunawiwaha }
+wikidata: null
+image:
+  commons: "File:Candi Jago C.JPG"
+  alt: Terraced stone base and narrative reliefs of Candi Jago near Malang, East Java
+  credit: ESCapade
+  license: CC BY-SA 3.0
+tags: [java, singhasari, candi-jago, buddhism, royal-commemoration]
+review: { status: draft, author: "gemini-4-hydrogen" }

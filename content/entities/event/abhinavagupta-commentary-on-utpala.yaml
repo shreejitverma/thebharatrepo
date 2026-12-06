@@ -1,0 +1,45 @@
+id: event.abhinavagupta-commentary-on-utpala
+type: event
+kind: dharma
+names:
+  en: Abhinavagupta composes commentaries on Utpaladeva's Pratyabhijna
+  iast: Abhinavaguptasya Īśvarapratyabhijñāvimarśinī-racanā
+  native: अभिनवगुप्तस्य ईश्वरप्रत्यभिज्ञाविमर्शिनीरचना
+summary: >-
+  Abhinavagupta wrote two major philosophical commentaries on Utpaladeva's Recognition treatise at
+  the turn of the eleventh century CE: the shorter Vimarshini on the verses and the extensive
+  Vivritivimarshini on Utpaladeva's lost Vivriti. His exegesis brought Kashmiri Recognition philosophy
+  into sustained dialogue with broader Indian epistemology.
+summaries:
+  kids: >-
+    Abhinavagupta wrote two major guidebooks explaining Utpaladeva's verses on recognizing Shiva,
+    helping later readers understand their philosophical arguments.
+  teen: >-
+    Abhinavagupta's Vimarshini and Vivritivimarshini interpreted Utpaladeva's Recognition philosophy
+    in detail, answering Buddhist and Brahmanical critics around 1000 to 1015 CE.
+region: Kashmir Valley
+location: { name: Srinagar, lat: 34.08, lon: 74.80 }
+datings:
+  - method: textual-internal
+    range: { earliest: "990", latest: "1015", precision: decade, circa: true }
+    grade: B
+    label: Chronology of Abhinavagupta's dated works
+    sources: [src.sanderson-2009-saiva-age, src.ratie-2006-memoire-et-le-soi]
+    note: The colophons of Abhinavagupta's Kramastotra (990 CE) and Vivritivimarshini (c. 1015 CE) anchor his Pratyabhijna commentaries around 990 to 1015 CE.
+claims:
+  - text: >-
+      Abhinavagupta completed both the concise Isvarapratyabhijnavimarsini and the longer
+      Isvarapratyabhijnavivritivimarsini, the latter finished around 1015 CE.
+    grade: B
+    sources: [src.sanderson-2009-saiva-age, src.ratie-2017-utpaladeva-vivrti]
+  - text: >-
+      The Vimarshini elaborates Utpaladeva's critique of Buddhist theories of memory, selfhood, and
+      momentariness while grounding awareness in Mahesvara.
+    grade: B
+    sources: [src.ratie-2006-memoire-et-le-soi, src.torella-2002-recognition-of-the-lord]
+relations:
+  - { kind: authored-by, target: person.abhinavagupta }
+  - { kind: related-to, target: person.utpaladeva, note: The two commentaries explain Utpaladeva's Ishvarapratyabhijnakarika and his Vivriti on it. }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+tags: [kashmir-shaivism, pratyabhijna, philosophy, commentary]
+review: { status: draft, author: "gemini-4-hydrogen" }

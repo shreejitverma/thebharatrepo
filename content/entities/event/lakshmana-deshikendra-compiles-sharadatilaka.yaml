@@ -1,0 +1,50 @@
+id: event.lakshmana-deshikendra-compiles-sharadatilaka
+type: event
+kind: dharma
+names:
+  en: Lakshmana Deshikendra compiles the Sharadatilaka Tantra compendium
+  iast: Śāradātilaka Tantra
+  native: शारदातिलक तन्त्र
+  nativeLang: sa-Deva
+  alternates:
+    - Sharadatilaka Tantra
+summary: >-
+  Compiled around the eleventh or twelfth century CE by Lakshmana Deshikendra, the twenty-five-chapter
+  Sharadatilaka Tantra became one of the most widely cited Sanskrit compendia of mantra theology,
+  initiation, and yantra practice across India. Synthesizing Shaiva, Shakta, and Vaishnava
+  elements, it shaped later ritual handbooks from Varanasi to Bengal and Kerala.
+summaries:
+  kids: >-
+    Lakshmana Deshikendra gathered chants, sacred diagrams, and initiation rules into a famous
+    twenty-five-chapter book called the Sharadatilaka Tantra.
+  teen: >-
+    Compiled around the eleventh or twelfth century CE, Lakshmana Deshikendra's Sharadatilaka
+    Tantra drew together Shaiva and Shakta ritual, cosmology, mantras, and six magical rites
+    into a pan-Indian reference manual.
+region: North India or Kashmir (widely transmitted across South Asia)
+datings:
+  - method: textual-internal
+    range: { earliest: "1000", latest: "1200", precision: century, circa: true }
+    grade: C
+    label: Compilation of the Sharadatilaka Tantra
+    sources: [src.avalon-1933-sarada-tilaka-tantram, src.gupta-1979-tantric-transmission, src.buhnemann-2000-six-rites-magic]
+    note: Scholars generally place Lakshmana Deshikendra in the eleventh or twelfth century CE from his lineage statements and the work's later reception, including Raghavabhatta's commentary, completed in 1494 CE.
+claims:
+  - text: >-
+      Across twenty-five patalas, the Sharadatilaka moves from cosmogony and subtle speech (vak)
+      to diksha (initiation), mandala construction, mantra extraction, deity meditation, and the
+      six ritual acts (satkarmani).
+    grade: B
+    sources: [src.avalon-1933-sarada-tilaka-tantram, src.buhnemann-2000-six-rites-magic]
+  - text: >-
+      Historians of Hindu Tantrism highlight the compendium, together with Raghavabhatta's later
+      commentary, as a primary bridge connecting early medieval Shaiva-Shakta tantras with early
+      modern ritual digests across India.
+    grade: B
+    sources: [src.gupta-1979-tantric-transmission, src.gupta-1979-tantric-sadhana-yoga]
+relations:
+  - { kind: related-to, target: event.mahidhara-writes-mantramahodadhi }
+  - { kind: related-to, target: event.krishnananda-assembles-tantrasara }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+tags: [sharadatilaka, tantra, mantra, yantra, shakta, shaiva]
+review: { status: draft, author: "gemini-4-hydrogen" }

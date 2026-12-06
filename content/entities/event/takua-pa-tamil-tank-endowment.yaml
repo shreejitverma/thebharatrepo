@@ -1,0 +1,54 @@
+id: event.takua-pa-tamil-tank-endowment
+type: event
+kind: event
+names:
+  en: Tamil patrons place a tank at Takua Pa under Manigramam protection
+  iast: Takuapā Avanināraṇam Taḻikkulam
+  native: தகுவாபா அவனிநாரணம் கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  In the ninth century CE, a Tamil inscription at Takua Pa on the Thai peninsula recorded the
+  excavation of a water tank named Avaninaranam and entrusted its protection to the Manigramam
+  merchant guild and allied settlers. The record attests organized South Indian mercantile
+  communities across the Kra Isthmus.
+summaries:
+  kids: >-
+    More than a thousand years ago in southern Thailand, a Tamil stone inscription recorded the
+    building of a water tank protected by an overseas Tamil merchant guild.
+  teen: >-
+    Palaeographically dated to the ninth century CE, the Takua Pa Tamil inscription shows South
+    Indian traders of the Manigramam guild maintaining a settlement and endowed tank on the Malay
+    Peninsula.
+region: Takua Pa, Phang Nga, southern Thailand
+location: { name: "Takua Pa, Phang Nga", lat: 8.85, lon: 98.35 }
+datings:
+  - method: epigraphic
+    range: { earliest: "825 CE", latest: "875 CE", best: "850 CE", precision: century, circa: true }
+    grade: B
+    label: Palaeography and Nandivarman III title Avaninarayana
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.subbarayalu-2012-south-india-under-cholas
+      - src.karashima-2014-concise-history-south-india
+    note: The script and the tank's name Avaninaranam (a title of Pallava king Nandivarman III, r. c. 846-869 CE) place the inscription in the mid-ninth century CE.
+claims:
+  - text: >-
+      The Takua Pa Tamil stone inscription records the construction of the tank Avaninaranam by a
+      patron from Nangur and places it under the protection of the Manigramam guild, Senamukham,
+      and local residents.
+    grade: A
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.subbarayalu-2012-south-india-under-cholas
+  - text: >-
+      Nearby sculptures at Khao Phra Narai are often linked to the same South Indian coastal
+      presence, though scholars debate whether they belong to the same exact date.
+    grade: C
+    sources:
+      - src.christie-1998-tamil-inscriptions-sea
+      - src.miksic-2017-ancient-southeast-asia
+relations:
+  - { kind: related-to, target: polity.pallava-dynasty }
+wikidata: null
+tags: [takuapa, thailand, manigramam, tamil-guilds, pallava]
+review: { status: draft, author: "gemini-4-hydrogen" }

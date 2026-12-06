@@ -1,0 +1,44 @@
+id: event.ksemaraja-comments-shiva-sutras
+type: event
+kind: dharma
+names:
+  en: Kshemaraja writes the Shiva Sutra Vimarshini
+  iast: Kṣemarājasya Śivasūtravimarśinī-racanā
+  native: क्षेमराजस्य शिवसूत्रविमर्शिनीरचना
+summary: >-
+  Kshemaraja, a direct pupil of Abhinavagupta, composed the Shiva Sutra Vimarshini in Kashmir in the
+  first half of the eleventh century CE. His commentary reads Vasugupta's aphorisms through the
+  non-dual Trika and Pratyabhijna framework systematized by his teacher.
+summaries:
+  kids: >-
+    A scholar named Kshemaraja wrote an explanation of Vasugupta's Shiva Sutras so students could see
+    how each short saying fit together.
+  teen: >-
+    Writing in early eleventh-century Kashmir, Abhinavagupta's student Kshemaraja interpreted the
+    Shiva Sutras in his Vimarshini, unifying Spanda, Trika, and Recognition teachings.
+region: Kashmir Valley
+location: { name: Srinagar, lat: 34.08, lon: 74.80 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1000", latest: "1050", precision: century, circa: true }
+    grade: B
+    label: Generation following Abhinavagupta
+    sources: [src.sanderson-2009-saiva-age, src.dyczkowski-1992-aphorisms-of-siva]
+    note: Kshemaraja studied under Abhinavagupta (active c. 975 to 1025 CE), placing his commentarial works in the first half of the eleventh century CE.
+claims:
+  - text: >-
+      Kshemaraja's Vimarshini became the most widely read commentary on the Shiva Sutras, interpreting
+      them in line with Abhinavagupta's non-dual Trika and Pratyabhijna synthesis.
+    grade: B
+    sources: [src.dyczkowski-1992-aphorisms-of-siva, src.chatterji-1911-shiva-sutra-vimarshini]
+  - text: >-
+      In 1911, Kshemaraja's Shiva Sutra Vimarshini opened the Kashmir Series of Texts and Studies as
+      the series' first published volume.
+    grade: A
+    sources: [src.chatterji-1911-shiva-sutra-vimarshini]
+relations:
+  - { kind: related-to, target: person.vasugupta, note: The Vimarshini comments on the Shiva Sutras that tradition traces to Vasugupta. }
+  - { kind: related-to, target: person.abhinavagupta, note: Kshemaraja was Abhinavagupta's pupil. }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+tags: [kashmir-shaivism, shiva-sutras, commentary, kashmir]
+review: { status: draft, author: "gemini-4-hydrogen" }

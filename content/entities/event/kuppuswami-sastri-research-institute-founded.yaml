@@ -1,0 +1,66 @@
+id: event.kuppuswami-sastri-research-institute-founded
+type: event
+kind: site
+names:
+  en: Scholars inaugurate the Kuppuswami Sastri Research Institute in Madras
+  iast: Kuppusvāmi-Śāstrī-Śodha-Saṃsthāna-sthāpanā
+  native: குப்புசாமி சாஸ்திரி ஆராய்ச்சி நிறுவனம் நிறுவப்பட்டது
+  nativeLang: ta
+summary: >-
+  In 1944 to 1945 (registered on 24 February 1945), the pupils and admirers of S. Kuppuswami
+  Sastri established the Kuppuswami Sastri Research Institute in Mylapore, Chennai, beside the
+  Madras Sanskrit College. It continued his Journal of Oriental Research and text series and
+  became a centre for Sanskrit editions and Indological publishing.
+summaries:
+  kids: >-
+    In the mid-1940s, scholars in Chennai founded the Kuppuswami Sastri Research Institute next to
+    Madras Sanskrit College to publish Sanskrit studies in their teacher's memory.
+  teen: >-
+    Founded in Mylapore, Chennai in 1944 to 1945 in honor of Sanskritist S. Kuppuswami Sastri, the
+    research institute became a key center for critical editions and Indological publishing.
+region: Mylapore, Chennai, Tamil Nadu
+location:
+  name: Mylapore, Chennai
+  lat: 13.040
+  lon: 80.265
+datings:
+  - method: documentary
+    range:
+      earliest: 1944
+      latest: 1945
+      precision: year
+      circa: false
+    grade: A
+    label: Founding in 1944 to 1945 and registration on 24 February 1945
+    sources:
+      - src.ksri-official-history
+      - src.chatterji-1958-sanskrit-commission-report
+    note: >-
+      The institute states that it was established in 1945 and registered as S. No. 32/1944-45 on
+      24 February 1945; some accounts give 1944 for its founding.
+claims:
+  - text: >-
+      Established in memory of Mahamahopadhyaya S. Kuppuswami Sastri, the institute continued the
+      Journal of Oriental Research (started in 1927) and his series of texts and studies.
+    grade: A
+    sources:
+      - src.ksri-official-history
+      - src.chatterji-1958-sanskrit-commission-report
+  - text: >-
+      In 1957 the Sanskrit Commission described the institute as a privately organized learned
+      society on the model of the Bhandarkar Oriental Research Institute that had received no
+      government aid.
+    grade: A
+    sources:
+      - src.chatterji-1958-sanskrit-commission-report
+relations:
+  - kind: related-to
+    target: event.madras-sanskrit-college-founded
+tags:
+  - chennai
+  - indology
+  - manuscripts
+  - sanskrit-research
+review:
+  status: draft
+  author: gemini-4-hydrogen

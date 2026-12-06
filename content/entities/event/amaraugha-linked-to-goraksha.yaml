@@ -1,0 +1,57 @@
+id: event.amaraugha-linked-to-goraksha
+type: event
+kind: dharma
+names:
+  en: The shorter Amaraughaprabodha recension integrates hatha and raja yoga
+  iast: Amaraughaprabodha
+  native: अमरौघप्रबोध
+  nativeLang: sa-Deva
+  alternates:
+    - Shorter Amaraughaprabodha recension
+summary: >-
+  Attributed to Gorakshanatha, the shorter recension of the Sanskrit Amaraughaprabodha is among the
+  earliest known works to combine hatha yoga with raja yoga, within a fourfold scheme alongside
+  mantra and laya yoga. Its yoga teachings are closely related to those of the eleventh-century
+  Vajrayana Buddhist Amritasiddhi, which it reframes in Shaiva terms.
+summaries:
+  kids: >-
+    An early yoga text under Gorakhnath's name uses ideas also found in a Buddhist yoga book and
+    teaches them as Shaiva yoga called hatha and raja yoga.
+  teen: >-
+    The shorter recension of the Amaraughaprabodha is one of the earliest Sanskrit texts to join
+    hatha yoga to raja yoga. Its practices closely match the Buddhist Amritasiddhi, recast in a
+    Shaiva system attributed to Gorakshanatha.
+region: South India (probably coastal Karnataka)
+datings:
+  - method: textual-internal
+    range: { earliest: "1100", latest: "1300", precision: century, circa: true }
+    grade: C
+    label: Composition of the shorter Amaraughaprabodha recension
+    sources: [src.birch-2019-amaraughaprabodha, src.mallinson-2020-amritasiddhi, src.mallinson-hathayoga-beh]
+    note: >-
+      The text is later than the eleventh-century Amritasiddhi, whose yoga it shares, and earlier
+      than the fifteenth-century Hathapradipika, which reuses its verses.
+claims:
+  - text: >-
+      Jason Birch's manuscript study argues that a shorter recension of the Amaraughaprabodha is
+      more cohesive and closer to the work's original design than the longer recension published
+      earlier.
+    grade: B
+    sources: [src.birch-2019-amaraughaprabodha]
+  - text: >-
+      Birch and James Mallinson show that the Amaraughaprabodha shares much of its yoga teaching with
+      the Amritasiddhi, a Vajrayana Buddhist work, which it places within a Shaiva framework under
+      Gorakshanatha's authority.
+    grade: B
+    sources: [src.birch-2019-amaraughaprabodha, src.mallinson-2020-amritasiddhi, src.mallinson-hathayoga-beh]
+  - text: >-
+      Mallinson argues that the Konkan, and the Kadri monastery in Mangalore in particular, is the
+      likely place where the Amaraughaprabodha was composed.
+    grade: C
+    sources: [src.mallinson-2019-kalavancana-konkan]
+relations:
+  - { kind: related-to, target: event.gorakhnath-lineage-claims }
+  - { kind: related-to, target: event.kadri-kundavarma-lokeshvara-consecration }
+  - { kind: related-to, target: tradition.yoga-unesco-inscription }
+tags: [hathayoga, gorakshanatha, nath, amritasiddhi, yoga]
+review: { status: draft, author: "gemini-4-hydrogen" }
