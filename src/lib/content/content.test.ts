@@ -229,7 +229,8 @@ describe('aliases of merged entities', () => {
       'src.asi-1906-annual-report-1904-05': 'src.asi-1908-annual-report-1904-05',
       'src.steinkellner-1999-tabo-renovation': 'src.petech-luczanits-1999-tabo-inscriptions',
     });
-  });
+    // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.
+  }, 30_000);
   it('covers every entity removed from the corpus since the last production deploy', async () => {
     const { loadContentUncached } = await import('./load');
     const { aliases } = loadContentUncached();
@@ -240,7 +241,8 @@ describe('aliases of merged entities', () => {
       'tradition.kumbh-mela-unesco-inscription': 'tradition.kumbha-mela',
       'tradition.vedic-chanting-unesco-inscription': 'tradition.vedic-chanting',
     });
-  });
+    // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.
+  }, 30_000);
 });
 
 describe('duplicate relations', () => {

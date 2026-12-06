@@ -340,9 +340,10 @@ test.describe('wheel motion', () => {
       await expect(page.locator('.kc-panel h2')).toHaveText('Ashoka');
       const entries = await page.evaluate(() => window.history.length);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Kaalchakra' }).click();
-      // The link opens /kaalchakra; its canonical form for this reader names the List view, in place. The soft
-      // navigation first downloads the page's RSC payload, which carries the prerendered wheel (about 0.6 MB), and in
-      // Firefox on a loaded machine that alone took over 5 s, so this wait allows for it.
+      // The link opens /kaalchakra; its canonical form for this reader names the List view, in place. That form is
+      // written after the router's own entry, once the main thread is free. The RSC payload is small (about 37 KB) and
+      // arrives in milliseconds, but after React commits the List view of the whole corpus (some 15,000 nodes) Firefox
+      // stays busy for 1.3 to 1.8 s, and several times that on a loaded machine, so this wait allows for it.
       await expect(page).toHaveURL(/\/kaalchakra\?view=list$/, { timeout: 15_000 });
       await page.waitForTimeout(400);
       expect(await page.evaluate(() => window.history.length)).toBe(entries + 1);
