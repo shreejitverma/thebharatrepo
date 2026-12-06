@@ -92,8 +92,8 @@
   --measure: 70ch;
   --gutter: 16px;
 
-  /* Devanagari falls through Noto Serif (which has no such glyphs) to Noto Serif Devanagari, so Hindi reading text is set in a serif too. */
-  --font-read: var(--font-serif), var(--font-deva), Georgia, serif;
+  /* Latin pages name no Devanagari face here; a Devanagari page adds one (html[data-script='Deva'] below). */
+  --font-read: var(--font-serif), Georgia, serif;
   --font-ui: var(--font-sans), 'Noto Sans', system-ui, sans-serif;
   --font-display: var(--font-tiro), var(--font-serif), Georgia, serif;
 }
@@ -296,6 +296,18 @@ html:not([data-script='Latn']) body {
 
 html:not([data-script='Latn']) :is(h1, h2, h3, h4) {
   line-height: 1.4;
+}
+
+/*
+ * On a Devanagari page, reading text falls through Noto Serif (which has no such glyphs) to Noto Serif Devanagari,
+ * so Hindi reading text is set in a serif too. Only there: every face in --font-read is a font the page may fetch.
+ * On an English page, untagged Devanagari in reading text (a name quoted in a search excerpt) fetched the Devanagari
+ * file (50 KB) on the way to the first result's paint, which put /search?q=Harappa over its LCP budget; there it is
+ * set in a system face, as it was before Hindi. Devanagari tagged with its language is set by --font-deva-stack
+ * (learning.css) on every page.
+ */
+html[data-script='Deva'] {
+  --font-read: var(--font-serif), var(--font-deva), Georgia, serif;
 }
 
 a {
@@ -513,6 +525,16 @@ a:hover {
 
 .lang-switch li a:hover {
   background: var(--bg-sunk);
+}
+
+/*
+ * A language named in a script the page has no web font for (हिन्दी on an English page) is set in a system face.
+ * Its [lang] stack (learning.css) would fetch that script's reading font, 50 KB of Noto Serif Devanagari, for one
+ * word, and not only when the menu opens: Chrome lays out the closed menu too (its page-content extraction), and on
+ * /search?q=Harappa that fetch landed before the first result painted.
+ */
+.lang-switch a.lang-switch__system-face {
+  font-family: system-ui, sans-serif;
 }
 
 .lang-switch li a[aria-current='true'] {

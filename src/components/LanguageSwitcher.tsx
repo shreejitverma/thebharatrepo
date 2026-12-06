@@ -9,6 +9,8 @@ export interface SwitcherLanguage {
   /** The language's own name. */
   name: string;
   htmlLang: string;
+  /** Its name is in a script the page has no web font for (pageHasFontsFor), so it is set in a system face. */
+  systemFace: boolean;
 }
 
 /**
@@ -78,6 +80,7 @@ export default function LanguageSwitcher({
               <li key={l.code}>
                 <a
                   href={href}
+                  className={l.systemFace ? 'lang-switch__system-face' : undefined}
                   lang={l.htmlLang}
                   hrefLang={l.htmlLang}
                   aria-current={l.code === locale ? 'true' : undefined}

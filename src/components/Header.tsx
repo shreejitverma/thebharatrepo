@@ -5,7 +5,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { getGraph } from '@/lib/content/site';
 import { visibleDebates } from '@/lib/content/debates';
 import { CATEGORIES } from '@/lib/content/labels';
-import { LOCALES, LOCALE_CODES, localePath, type Locale } from '@/i18n/locales';
+import { LOCALES, LOCALE_CODES, localePath, pageHasFontsFor, type Locale } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
 
 export function BrandMark({ className }: { className?: string }) {
@@ -50,7 +50,7 @@ export default function Header({ locale, switchTo }: { locale: Locale; /** Where
         </Link>
         <NavLinks locale={locale} links={links} label={t.common.nav.label} />
         <SearchBar action={localePath(locale, '/search')} t={t.common.searchBar} />
-        <LanguageSwitcher locale={locale} label={t.common.language.label} to={switchTo} languages={LOCALE_CODES.map((code) => ({ code, name: LOCALES[code].name, htmlLang: LOCALES[code].htmlLang }))} />
+        <LanguageSwitcher locale={locale} label={t.common.language.label} to={switchTo} languages={LOCALE_CODES.map((code) => ({ code, name: LOCALES[code].name, htmlLang: LOCALES[code].htmlLang, systemFace: !pageHasFontsFor(locale, LOCALES[code].script) }))} />
       </div>
     </header>
   );
