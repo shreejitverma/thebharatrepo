@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 import { assertPreviewNotDeployed } from "./src/lib/content/debates";
 import { contentRoots, loadContentUncached } from "./src/lib/content/load";
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
+import { markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 
 /** Pagefind names its index, filter and fragment chunks by content hash, and fonts sit in versioned directories, so a URL never changes meaning. */
 const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
@@ -38,7 +39,15 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     // Font files live in a versioned directory (public/fonts/v1) and are never edited in place.
-    return ["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable }));
+    return [
+      ...["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable })),
+      ...markdownHeaders(),
+    ];
+  },
+  // A content page requested with `Accept: text/markdown` gets its Markdown rendition (src/lib/agents/negotiation.ts):
+  // routing only, so Vercel serves it as a static file with no function.
+  async rewrites() {
+    return { beforeFiles: markdownRewrites(), afterFiles: [], fallback: [] };
   },
   outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**"] },
 };
