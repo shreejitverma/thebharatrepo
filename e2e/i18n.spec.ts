@@ -166,6 +166,20 @@ test.describe('interface language', () => {
     }
     expect(fonts.filter((f) => !f.startsWith('/fonts/v1/'))).toEqual([]);
   });
+
+  test('an English page fetches no Devanagari font for Devanagari in its reading text', async ({ page }) => {
+    // Search excerpts quote names in their own script, untagged. On an English page they are set in a system face:
+    // fetching Noto Serif Devanagari (50 KB) for them held back the first result's paint (src/app/globals.css).
+    const fonts: string[] = [];
+    page.on('response', (r) => r.url().includes('/fonts/') && fonts.push(new URL(r.url()).pathname));
+    await page.goto('/search?q=Harappa');
+    const excerpts = page.locator('.search-result__excerpt');
+    await expect(excerpts.first()).toBeVisible({ timeout: 20_000 });
+    // The results quote Devanagari, so the page does have the text that used to fetch the font.
+    expect((await excerpts.allTextContents()).join(' ')).toMatch(/[ऀ-ॿ]/);
+    await page.evaluate(() => document.fonts.ready);
+    expect(fonts.filter((f) => /-devanagari\.woff2$/.test(f))).toEqual([]);
+  });
 });
 
 test.describe('language switcher', () => {
@@ -217,6 +231,21 @@ test.describe('language switcher', () => {
       const switcher = await page.locator('.lang-switch summary').boundingBox();
       expect(last!.x + last!.width, path).toBeLessThan(switcher!.x);
     }
+  });
+
+  test('names Hindi on an English page without fetching a Devanagari font', async ({ page }) => {
+    const fonts: string[] = [];
+    page.on('response', (r) => r.url().includes('/fonts/') && fonts.push(new URL(r.url()).pathname));
+    // The home page has no Devanagari of its own, so any Devanagari font it fetches is the switcher's.
+    await page.goto('/');
+    await page.locator('.lang-switch summary').click();
+    const hindi = page.locator('.lang-switch li a[lang="hi"]');
+    await expect(hindi).toBeVisible();
+    await expect(hindi).toHaveText('हिन्दी');
+    await page.evaluate(() => document.fonts.ready);
+    // A system face: the page's own stacks would fetch the Devanagari reading font for this one word.
+    expect(await hindi.evaluate((a) => getComputedStyle(a).fontFamily)).not.toContain('Devanagari');
+    expect(fonts.filter((f) => /-devanagari\.woff2$/.test(f))).toEqual([]);
   });
 
   test('opens and closes with the keyboard', async ({ page }) => {
