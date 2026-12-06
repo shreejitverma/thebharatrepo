@@ -65,8 +65,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme });
     for (const r of HINDI_ROUTES.filter((route) => colorScheme === 'light' || route.dark)) {
       test(r.name, async ({ page }) => {
-        // A full-page axe scan scales with DOM size; the index pages list the whole corpus.
-        test.slow();
+        // A full-page axe scan scales with DOM size: the index pages list the whole corpus, and in Hindi most of their
+        // entries carry a lang attribute for axe to check as well. Firefox needs the most time, more so while recording a trace.
+        test.setTimeout(180_000);
         const errors = collectErrors(page);
         const res = await page.goto(r.path);
         expect(res?.status()).toBe(200);
@@ -334,7 +335,8 @@ test.describe('search in each language', () => {
   });
 
   test('the header search box searches in the current language', async ({ page }) => {
-    await page.goto('/hi/archive');
+    // From a light page: this is about which language the box searches in, not about a heavy page's hydration.
+    await page.goto('/hi/methodology');
     await page.locator('#site-search').fill('Maurya');
     await page.locator('#site-search').press('Enter');
     await expect(page).toHaveURL(/\/hi\/search\?q=Maurya$/);
