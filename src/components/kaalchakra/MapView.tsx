@@ -373,6 +373,8 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
     const box = extentLabelBox(x);
     return box.x1 - box.x0 < x.span && box.x0 > 4 && box.x1 < width - 4 && box.y0 > 4 && box.y1 < height - 4 && !layout.boxes.some((b) => overlaps(b, box));
   };
+  /** A lone extent, or the selected entry's, is tinted; when several are drawn the rest are outlines (see the render). */
+  const tinted = (x: { item: KcItem }) => extents.length === 1 || x.item.id === selectedId;
   /** A route is named just above its midpoint, where the name stays on the canvas and covers no marker, cluster or other name. */
   const routeLabels = new Map<string, { x: number; y: number }>();
   const routeTaken: Box[] = [...layout.boxes, ...extents.filter(extentLabelShown).map(extentLabelBox)];
@@ -766,6 +768,8 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
               </text>
             ))}
           </g>
+          {/* Stacked tints of many extents, as at All time, turn the land into one blot and make every click inside
+              it open a polity, so a tint is kept for a lone extent or the selected entry's; the rest are outlines. */}
           {extents.map((x) => (
             <g
               key={x.key}
@@ -774,6 +778,8 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
               tabIndex={0}
               aria-label={`${x.label}, approximate extent`}
               data-id={x.item.id}
+              data-key={x.key}
+              data-tinted={tinted(x)}
               onClick={() => click(x.item.id)}
               onKeyDown={(e) => activateKey(e, () => onSelect(x.item.id))}
               onPointerEnter={(e) => onHover(x.item.id, e.clientX, e.clientY)}
@@ -781,6 +787,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
               style={{ color: kindColor(x.item.kind) }}
             >
               <path d={x.d} />
+              {tinted(x) ? null : <path className="kc-map-extent__hit" d={x.d} />}
               {extentLabelShown(x) ? (
                 <text x={x.cx} y={x.cy} textAnchor="middle" aria-hidden="true">
                   {x.label}
@@ -798,6 +805,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                 tabIndex={0}
                 aria-label={r.name}
                 data-id={r.item.id}
+                data-key={r.key}
                 data-route={r.kind}
                 onClick={() => click(r.item.id)}
                 onKeyDown={(e) => activateKey(e, () => onSelect(r.item.id))}
@@ -913,6 +921,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
         <p>
           Filled markers are placed by scholarly dating and gold rings by traditional reckoning. A moment shows entries whose dating overlaps the window, not everything that stood at that time.
           {extents.length ? ' Dashed outlines are approximate extents; each carries its own grade and sources on the entry page.' : ''}
+          {extents.length > 1 ? ' Select an entry to shade its extent.' : ''}
         </p>
         {routes.length ? (
           <p className="kc-map-legend" data-testid="map-route-legend">

@@ -133,7 +133,7 @@ The Map view is drawn in the same materials as the page: the land is the lime-wh
 | `--map-cluster-ink` | `#fffaf3` | `#1f1a15` | Lime white (alias of `--bg-elev`) | The count on a cluster |
 
 `--map-grid`, the graticule, is `--ink` at 13 percent, so it follows the theme without a value of its own.
-Markers take the kind colours, extents take their entity's kind colour at low opacity with a dashed outline, and routes take their entity's kind colour as a line on a `--map-land` casing, solid for a trade route and dotted for a pilgrimage route, so the pattern, not the colour, tells the two apart; a focused route turns `--focus` and solid.
+Markers take the kind colours, extents take their entity's kind colour as a dashed outline, tinted at low opacity only when one extent is drawn or its entry is selected (stacked tints would blot out the land), and routes take their entity's kind colour as a line on a `--map-land` casing, solid for a trade route and dotted for a pilgrimage route, so the pattern, not the colour, tells the two apart; a focused route turns `--focus` and solid.
 The relation graph on entity pages uses the kind, lens and ink tokens only.
 
 ### Share buttons

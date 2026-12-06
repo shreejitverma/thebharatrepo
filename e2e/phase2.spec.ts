@@ -10,6 +10,7 @@ interface ArchiveEntity {
   location?: { name: string; lat: number; lon: number };
   relations: { kind: string; target: string }[];
   datings: { range: { earliest: number; latest: number } }[];
+  extents?: { label?: string; grade: string }[];
   routes?: { label: string; kind: 'trade' | 'pilgrimage'; from?: number; to?: number; grade: string }[];
 }
 
@@ -302,15 +303,25 @@ test.describe('Map view', () => {
     await page.goto('/kaalchakra?view=map');
     const marks = page.locator('.kc-map-svg .kc-mark');
     await expect(marks.first()).toBeVisible();
-    const focused = () => page.evaluate(() => ({ key: (document.activeElement as HTMLElement | null)?.dataset.key ?? null, visible: document.activeElement?.matches(':focus-visible') ?? false }));
+    const focused = () =>
+      page.evaluate(() => ({
+        key: (document.activeElement as HTMLElement | null)?.dataset.key ?? null,
+        visible: document.activeElement?.matches(':focus-visible') ?? false,
+        mark: document.activeElement?.classList.contains('kc-mark') ?? false,
+      }));
 
-    // Tab reaches the markers from the controls above the map.
+    // Tab reaches the markers from the controls above the map, past the skip button and any extents and routes, each
+    // of them a keyed button with a visible focus.
     await page.getByRole('button', { name: 'Zoom out' }).focus();
     await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
-    const first = await focused();
-    expect(first.key).not.toBeNull();
-    expect(first.visible).toBe(true);
+    let first = { key: null as string | null, visible: false, mark: false };
+    for (let i = 0; i < 60 && !first.mark; i++) {
+      await page.keyboard.press('Tab');
+      first = await focused();
+      expect(first.key, 'every stop on the map is a keyed button').not.toBeNull();
+      expect(first.visible).toBe(true);
+    }
+    expect(first.mark).toBe(true);
     await expect(page.locator('.kc-map-svg [role="button"]:focus .kc-map-focus')).toHaveCSS('opacity', '1');
 
     // Enter opens a marker; focus stays on it, and the arrow keys carry focus along with the selection.
@@ -784,6 +795,28 @@ test.describe('Map view', () => {
     await expect(section.locator('h2')).toHaveText('Routes on the map');
     await expect(section.locator('.claims > li')).toHaveCount(e.routes!.length);
     await expect(section.locator('.dating__sources li').first()).toBeVisible();
+  });
+
+  test('many extents are outlines that leave the land free, and the selected entry is tinted', async ({ page, request }) => {
+    const withExtent = (await entities(request)).filter((e) => e.extents?.length);
+    expect(withExtent.length, 'the archive carries several extents').toBeGreaterThan(1);
+    await page.goto('/kaalchakra?view=map&lens=scholarship');
+    const extents = page.locator('.kc-map-svg .kc-map-extent');
+    await expect(extents.first()).toBeVisible();
+    expect(await extents.count()).toBeGreaterThan(1);
+    await expect(page.locator('.kc-map-svg .kc-map-extent[data-tinted="true"]')).toHaveCount(0);
+    await expect(page.locator('.kc-scale-note')).toContainText('Select an entry to shade its extent.');
+    // The land inside an untinted outline does not take the pointer.
+    const fill = await extents.first().locator('path').first().evaluate((el) => getComputedStyle(el).fill);
+    expect(fill).toBe('none');
+
+    const e = withExtent[0];
+    await page.goto(`/kaalchakra?view=map&lens=scholarship&id=${e.id}`);
+    await expect(page.locator('.kc-panel h2')).toHaveText(e.names.en);
+    const own = page.locator(`.kc-map-svg .kc-map-extent[data-id="${e.id}"]`);
+    await expect(own.first()).toBeVisible();
+    await expect(page.locator(`.kc-map-svg .kc-map-extent[data-id="${e.id}"][data-tinted="true"]`)).toHaveCount(await own.count());
+    await expect(page.locator(`.kc-map-svg .kc-map-extent[data-tinted="true"]:not([data-id="${e.id}"])`)).toHaveCount(0);
   });
 
   test('switching views keeps the shared filters', async ({ page }) => {

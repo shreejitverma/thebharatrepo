@@ -2065,6 +2065,19 @@ a:hover {
   stroke-linejoin: round;
 }
 
+/* An untinted extent is its outline alone, and only the outline (widened by a transparent hit line) takes the
+   pointer, so the land inside stays free. */
+.kc-map-extent[data-tinted='false'] path {
+  fill: none;
+  pointer-events: visibleStroke;
+}
+
+.kc-map-extent .kc-map-extent__hit {
+  stroke: transparent;
+  stroke-width: 12;
+  stroke-dasharray: none;
+}
+
 .kc-map-extent text {
   fill: var(--ink);
   font-size: 12px;
