@@ -22,7 +22,6 @@ import type { Assets, Endpoint, WorkerEnv } from '../hosting/worker';
 import { authenticate, createOAuthEndpoints } from '../oauth/provider';
 import { Archive, type ArchiveExport, type VerifiedIdentifiers } from './archive';
 import { searchResponse } from './search';
-import { createMcpServer } from './server';
 import type { ToolContext } from './tools';
 
 /** Data generated at build time for the Worker (scripts/build-cloudflare.ts writes build/cloudflare/mcp.json). */
@@ -88,8 +87,12 @@ export function toolContext(archive: ArchiveLoader, request: Request, assets: As
   });
 }
 
-export function createAgentEndpoints(data: AgentData, onError: OnError = () => {}, archive: ArchiveLoader = archiveLoader(data)): Record<string, Endpoint> {
-  const mcp: Endpoint = (request, assets) => createMcpServer({ context: toolContext(archive, request, assets), onError: (error, method) => onError(error, `mcp ${method}`) })(request);
+/**
+ * Every agent endpoint, guarded. `mcp` is the MCP server (src/lib/agents/mcp.ts), which cloudflare/worker.ts loads on
+ * the first request to /mcp so that the MCP SDK is evaluated only in isolates that serve it; without it /mcp is not an
+ * endpoint.
+ */
+export function createAgentEndpoints(data: AgentData, onError: OnError = () => {}, archive: ArchiveLoader = archiveLoader(data), mcp?: Endpoint): Record<string, Endpoint> {
   const search: Endpoint = async (request, assets) => {
     if (request.method !== 'GET' && request.method !== 'HEAD') return searchResponse.methodNotAllowed();
     try {
@@ -121,7 +124,7 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
     // Registration endpoints are rate limited by address, so a loop cannot mint identities without end.
     [OAUTH_REGISTER_PATH]: guarded(oauth[OAUTH_REGISTER_PATH], onError, false),
     [AGENT_IDENTITY_PATH]: guarded(oauth[AGENT_IDENTITY_PATH], onError, false),
-    [MCP_PATH]: guarded(mcp, onError, true),
+    ...(mcp ? { [MCP_PATH]: guarded(mcp, onError, true) } : {}),
     [A2A_PATH]: guarded(a2a, onError, true, A2A_PATH),
     [SEARCH_PATH]: guarded(search, onError, false),
     [BOT_KEY_DIRECTORY_PATH]: botKeys,

@@ -7,7 +7,7 @@
 import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { TOOL_NAMES } from '../mcp/tools';
+import { MCP_TOOL_NAMES as TOOL_NAMES } from './mcp-constants';
 import { AGENT_SKILLS_SCHEMA, MCP_DESCRIPTION, RESEARCH_SKILL_DESCRIPTION, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from './discovery';
 import { MCP_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath } from './endpoints';
 

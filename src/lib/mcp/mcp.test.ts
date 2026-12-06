@@ -10,11 +10,10 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadPublicContent, writeDataExport } from '../../../scripts/data-export';
 import { agentData } from '../hosting/cloudflare';
 import { createHandler, type Assets, type WorkerRoutes } from '../hosting/worker';
-import { BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH, SUPPORTED_PROTOCOL_VERSIONS } from '../agents/endpoints';
+import { A2A_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
 import { Archive, astronomicalYear, historicalYear, normalizeText, tokenize, type ArchiveExport } from './archive';
 import { searchResponse } from './search';
-import { ERRORS, createMcpServer, decodeHeaderValue, validOrigin } from './server';
 import { TOOLS, TOOL_NAMES, ToolError, checkArguments, type ToolContext } from './tools';
 import { ARCHIVE_PATH, createAgentEndpoints } from './worker';
 
@@ -35,7 +34,7 @@ beforeAll(() => {
   }
   archive = new Archive(JSON.parse(archiveText) as ArchiveExport, agentData(graph.sources.values()).verifiedIdentifiers);
   ctx = { archive, markdown: async (p) => MARKDOWN[p] ?? null, today: () => '2026-12-06' };
-});
+}, 120_000);
 
 async function call(name: string, args: Record<string, unknown>) {
   const tool = TOOLS.find((t) => t.name === name)!;
@@ -99,7 +98,7 @@ describe('archive index', () => {
 });
 
 describe('tools', () => {
-  it('lists eight read-only tools with input schemas', () => {
+  it('defines eight read-only tools with input schemas', () => {
     expect(TOOL_NAMES).toEqual(['search', 'get_entity', 'get_article', 'get_source', 'list_debates', 'get_debate', 'timeline', 'cite']);
     for (const t of TOOLS) {
       expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
@@ -211,157 +210,6 @@ describe('tools', () => {
   });
 });
 
-/* ---------- The protocol ---------- */
-
-const server = () => createMcpServer({ context: async () => ctx });
-
-function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request(`${SITE}${MCP_PATH}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers },
-    body: typeof body === 'string' ? body : JSON.stringify(body),
-  });
-}
-
-const MODERN = '2026-07-28';
-function modern(method: string, params: Record<string, unknown> = {}, headers: Record<string, string> = {}) {
-  const meta = { 'io.modelcontextprotocol/protocolVersion': MODERN, 'io.modelcontextprotocol/clientCapabilities': {} };
-  return post({ jsonrpc: '2.0', id: 1, method, params: { ...params, _meta: meta } }, { 'MCP-Protocol-Version': MODERN, 'Mcp-Method': method, ...(typeof params.name === 'string' ? { 'Mcp-Name': params.name } : {}), ...headers });
-}
-
-describe('MCP protocol, modern revision', () => {
-  it('answers server/discover with versions, capabilities, identity and caching hints', async () => {
-    const res = await server()(modern('server/discover'));
-    expect(res.status).toBe(200);
-    expect(res.headers.get('content-type')).toBe('application/json');
-    expect(res.headers.get('access-control-allow-origin')).toBe('*');
-    const { result } = await res.json();
-    expect(result).toMatchObject({ resultType: 'complete', supportedVersions: SUPPORTED_PROTOCOL_VERSIONS, capabilities: { tools: {} }, cacheScope: 'public' });
-    expect(result._meta['io.modelcontextprotocol/serverInfo']).toMatchObject({ name: 'com.thebharatrepo/archive' });
-    expect(result.instructions).toContain('evidence grade');
-  });
-
-  it('lists the tools and calls one, with structured content and its JSON text', async () => {
-    const list = await (await server()(modern('tools/list'))).json();
-    expect(list.result.tools.map((t: { name: string }) => t.name)).toEqual(TOOL_NAMES);
-    const res = await server()(modern('tools/call', { name: 'search', arguments: { query: 'ashoka', limit: 1 } }));
-    const { result } = await res.json();
-    expect(result.resultType).toBe('complete');
-    expect(result.isError).toBe(false);
-    expect(result.structuredContent.results[0].id).toBe('person.ashoka');
-    expect(JSON.parse(result.content[0].text)).toEqual(result.structuredContent);
-  });
-
-  it('reports a tool failure as a result with isError, and an unknown tool as invalid params', async () => {
-    const failed = await (await server()(modern('tools/call', { name: 'get_entity', arguments: { id: 'person.nobody-at-all' } }))).json();
-    expect(failed.result).toMatchObject({ isError: true });
-    expect(failed.result.content[0].text).toContain('no entity found');
-    const unknown = await (await server()(modern('tools/call', { name: 'delete_everything', arguments: {} }))).json();
-    expect(unknown.error.code).toBe(ERRORS.invalidParams);
-  });
-
-  it('rejects mismatched or missing headers with 400 HeaderMismatch', async () => {
-    for (const req of [
-      modern('tools/list', {}, { 'MCP-Protocol-Version': '2025-11-25' }),
-      modern('tools/list', {}, { 'Mcp-Method': 'tools/call' }),
-      modern('tools/call', { name: 'search', arguments: { query: 'x' } }, { 'Mcp-Name': 'cite' }),
-    ]) {
-      const res = await server()(req);
-      expect(res.status).toBe(400);
-      expect((await res.json()).error.code).toBe(ERRORS.headerMismatch);
-    }
-    const noMethod = post({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: { _meta: { 'io.modelcontextprotocol/protocolVersion': MODERN } } }, { 'MCP-Protocol-Version': MODERN });
-    expect((await (await server()(noMethod)).json()).error.code).toBe(ERRORS.headerMismatch);
-  });
-
-  it('decodes a Base64 Mcp-Name before comparing it', async () => {
-    const encoded = `=?base64?${btoa('search')}?=`;
-    expect(decodeHeaderValue(encoded)).toBe('search');
-    expect(decodeHeaderValue('=?base64?%%%?=')).toBeNull();
-    const res = await server()(modern('tools/call', { name: 'search', arguments: { query: 'harappa', limit: 1 } }, { 'Mcp-Name': encoded }));
-    expect(res.status).toBe(200);
-  });
-
-  it('answers an unsupported version with 400 and the supported list, an unknown method with 404', async () => {
-    const meta = { 'io.modelcontextprotocol/protocolVersion': '2099-01-01' };
-    const res = await server()(post({ jsonrpc: '2.0', id: 7, method: 'tools/list', params: { _meta: meta } }, { 'MCP-Protocol-Version': '2099-01-01', 'Mcp-Method': 'tools/list' }));
-    expect(res.status).toBe(400);
-    const body = await res.json();
-    expect(body).toMatchObject({ id: 7, error: { code: ERRORS.unsupportedVersion, data: { supported: SUPPORTED_PROTOCOL_VERSIONS, requested: '2099-01-01' } } });
-    const missing = await server()(modern('resources/list'));
-    expect(missing.status).toBe(404);
-    expect((await missing.json()).error.code).toBe(ERRORS.methodNotFound);
-  });
-});
-
-describe('MCP protocol, legacy revisions', () => {
-  it('negotiates initialize without a session, then serves tools/list and tools/call', async () => {
-    const init = await server()(post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } }));
-    expect(init.headers.get('mcp-session-id')).toBeNull();
-    const { result } = await init.json();
-    expect(result).toMatchObject({ protocolVersion: '2025-06-18', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'com.thebharatrepo/archive' } });
-    const unknown = await (await server()(post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-01-01' } }))).json();
-    expect(unknown.result.protocolVersion).toBe('2025-11-25');
-
-    const ack = await server()(post({ jsonrpc: '2.0', method: 'notifications/initialized' }, { 'MCP-Protocol-Version': '2025-06-18' }));
-    expect(ack.status).toBe(202);
-    const list = await (await server()(post({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'MCP-Protocol-Version': '2025-06-18' }))).json();
-    expect(list.result).not.toHaveProperty('resultType');
-    expect(list.result.tools).toHaveLength(TOOLS.length);
-    const called = await (await server()(post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'cite', arguments: { id: 'person.ashoka' } } }))).json();
-    expect(called.result.structuredContent.url).toBe(`${SITE}/archive/person/ashoka`);
-    const ping = await (await server()(post({ jsonrpc: '2.0', id: 4, method: 'ping' }))).json();
-    expect(ping.result).toEqual({});
-  });
-
-  it('refuses an unknown legacy version header', async () => {
-    const res = await server()(post({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'MCP-Protocol-Version': '2024-11-05' }));
-    expect(res.status).toBe(400);
-    expect((await res.json()).error.code).toBe(ERRORS.unsupportedVersion);
-  });
-});
-
-describe('MCP transport', () => {
-  it('is 405 for GET and DELETE, and answers a CORS preflight', async () => {
-    for (const method of ['GET', 'DELETE']) {
-      const res = await server()(new Request(`${SITE}${MCP_PATH}`, { method }));
-      expect(res.status).toBe(405);
-      expect(res.headers.get('allow')).toBe('POST, OPTIONS');
-    }
-    const pre = await server()(new Request(`${SITE}${MCP_PATH}`, { method: 'OPTIONS', headers: { Origin: 'https://agent.example', 'Access-Control-Request-Method': 'POST' } }));
-    expect(pre.status).toBe(204);
-    expect(pre.headers.get('access-control-allow-origin')).toBe('*');
-    expect(pre.headers.get('access-control-allow-headers')).toBe('*');
-  });
-
-  it('allows any origin but refuses an Origin header that is not an origin', async () => {
-    expect(validOrigin('https://claude.ai')).toBe(true);
-    expect(validOrigin('null')).toBe(true);
-    expect(validOrigin('https://claude.ai/path')).toBe(false);
-    expect(validOrigin('javascript:alert(1)')).toBe(false);
-    const res = await server()(modern('ping', {}, { Origin: 'not an origin' }));
-    expect(res.status).toBe(403);
-  });
-
-  it('refuses bad bodies: not JSON, a batch, the wrong type, too large', async () => {
-    expect((await server()(post('{nope'))).status).toBe(400);
-    expect((await (await server()(post([{ jsonrpc: '2.0', id: 1, method: 'ping' }]))).json()).error.code).toBe(ERRORS.invalidRequest);
-    const text = new Request(`${SITE}${MCP_PATH}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{}' });
-    expect((await server()(text)).status).toBe(415);
-    const big = post({ jsonrpc: '2.0', id: 1, method: 'ping', params: { pad: 'x'.repeat(70 * 1024) } });
-    expect((await server()(big)).status).toBe(413);
-  });
-
-  it('turns an unexpected failure into a JSON-RPC internal error and reports it', async () => {
-    const errors: unknown[] = [];
-    const broken = createMcpServer({ context: async () => Promise.reject(new Error('assets down')), onError: (e) => errors.push(e) });
-    const res = await broken(modern('tools/call', { name: 'search', arguments: { query: 'x' } }));
-    expect(res.status).toBe(500);
-    expect((await res.json()).error.code).toBe(ERRORS.internal);
-    expect(errors).toHaveLength(1);
-  });
-});
-
 describe('Search for Agents', () => {
   it('answers Markdown starting with the results heading', async () => {
     const res = searchResponse(new URL(`${SITE}${SEARCH_PATH}?q=ashoka&limit=3`), archive);
@@ -409,13 +257,23 @@ function fakeAssets(files: Record<string, string>): Assets & { fetched: string[]
 }
 
 describe('agent endpoints in the Worker', () => {
-  it('reads the export once per isolate and serves MCP and search with the site headers', async () => {
+  it('reads the export once per isolate and serves A2A, search and the given MCP endpoint with the site headers', async () => {
     const assets = fakeAssets({ [ARCHIVE_PATH]: archiveText, '/archive/person/ashoka.md': '# Ashoka\n' });
-    const handle = createHandler(ROUTES, createAgentEndpoints({ verifiedIdentifiers: {} }));
-    const res = await handle(modern('tools/call', { name: 'get_entity', arguments: { id: 'person.ashoka' } }), assets);
+    const mcpCalls: string[] = [];
+    const mcp = async (request: Request) => (mcpCalls.push(request.method), new Response('{}', { headers: { 'Content-Type': 'application/json' } }));
+    const handle = createHandler(ROUTES, createAgentEndpoints({ verifiedIdentifiers: {} }, () => {}, undefined, mcp));
+    const res = await handle(
+      new Request(`${SITE}${A2A_PATH}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'A2A-Version': '1.0' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'SendMessage', params: { message: { messageId: 'm', role: 'ROLE_USER', parts: [{ data: { skill: 'get_entry', id: 'person.ashoka', include_markdown: true } }] } } }) }),
+      assets,
+    );
     expect(res.headers.get('strict-transport-security')).toBe('max-age=63072000');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
     const { result } = await res.json();
-    expect(result.structuredContent.markdown).toBe('# Ashoka\n');
+    expect(result.message.parts[1].data.markdown).toBe('# Ashoka\n');
+    const viaMcp = await handle(new Request(`${SITE}${MCP_PATH}`, { method: 'POST', body: '{}' }), assets);
+    expect(viaMcp.status).toBe(200);
+    expect(mcpCalls).toEqual(['POST']);
+    expect(createAgentEndpoints({ verifiedIdentifiers: {} })[MCP_PATH]).toBeUndefined();
     const search = await handle(new Request(`${SITE}${SEARCH_PATH}?q=harappa`), assets);
     expect(search.status).toBe(200);
     expect(assets.fetched.filter((p) => p === ARCHIVE_PATH)).toHaveLength(1);

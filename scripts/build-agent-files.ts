@@ -10,6 +10,7 @@
  *   public/index.md, public/auth.md, public/.well-known/ (api-catalog, ai-catalog.json, ard.json, mcp/server-card.json,
  *   agent-card.json, agent-skills/) and public/mcp/server-card
  *                                     the home page as Markdown and the discovery files for agents (src/lib/agents/discovery.ts)
+ *   public/agents/index.json          the search index of the MCP server (src/lib/agents/agent-index.ts)
  *   public/<page path>.md             the Markdown rendition of every entity, article, source, learning path and
  *                                     published debate, at its page URL plus .md (src/lib/agents/markdown.ts)
  *
@@ -31,7 +32,8 @@ import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
 import { RESEARCH_SKILL_DESCRIPTION, agentCard, agentSkillsIndex, aiCatalog, apiCatalog, authMd, homeMarkdown, researchSkill, serverCard } from '../src/lib/agents/discovery';
 import { AGENT_CARD_PATH, AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RESEARCH_SKILL, SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH, agentSkillPath } from '../src/lib/agents/endpoints';
-import { TOOL_NAMES } from '../src/lib/mcp/tools';
+import { MCP_TOOL_NAMES } from '../src/lib/agents/mcp-constants';
+import { AGENT_INDEX_PATH, buildAgentIndex } from '../src/lib/agents/agent-index';
 import { contentFileDates } from './content-commit-date';
 import { publishedDirectory } from '../src/lib/webbotauth/keys';
 import { DIRECTORY_PATH } from '../src/lib/webbotauth/signatures';
@@ -64,11 +66,15 @@ async function main() {
 
   const llms = llmsTxt({ graph: g, manifest, dataSizes, markdownBytes });
   const json = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
-  const skill = researchSkill(undefined, TOOL_NAMES);
+  const skill = researchSkill(undefined, MCP_TOOL_NAMES);
   const card = json(serverCard());
-  const catalog = json(aiCatalog(undefined, TOOL_NAMES));
+  const catalog = json(aiCatalog(undefined, MCP_TOOL_NAMES));
   // The Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), only while a published key is valid.
   const botKeys = await publishedDirectory();
+  const agentIndex = buildAgentIndex(g);
+  const indexed = new Set(agentIndex.records.map((r) => markdownPath(r.path)));
+  const unindexed = expected.filter((p) => !indexed.has(p));
+  if (unindexed.length) throw new Error(`the MCP search index misses ${unindexed.length} Markdown page(s), such as ${unindexed[0]}`);
   const files = new Map<string, string>([
     ...(botKeys ? [[DIRECTORY_PATH.slice(1), botKeys] as [string, string]] : []),
     ['robots.txt', robotsTxt()],
@@ -83,6 +89,7 @@ async function main() {
     [AGENT_CARD_PATH.slice(1), json(agentCard())],
     [agentSkillPath(RESEARCH_SKILL).slice(1), skill],
     [AGENT_SKILLS_INDEX_PATH.slice(1), json(agentSkillsIndex([{ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, text: skill }]))],
+    [AGENT_INDEX_PATH.slice(1), JSON.stringify(agentIndex)],
     ...Object.entries(sitemaps),
     ...[...markdown].map(([url, text]) => [url.slice(1), text] as [string, string]),
   ]);
@@ -108,7 +115,7 @@ async function main() {
   const dated = pages.filter((p) => pageLastModified(p, dates, archiveDate)).length;
   console.log(
     `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date), ` +
-      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB) in ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), MCP index of ${agentIndex.records.length} pages, in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   if (note) console.log(`warning: ${note} Pages whose files did not change within that history have no last-modified date in the sitemap.`);
 }

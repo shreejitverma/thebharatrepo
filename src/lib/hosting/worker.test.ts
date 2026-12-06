@@ -260,3 +260,26 @@ describe('the 404 page', () => {
     await expect(handle(new Request(`${ORIGIN}/no-such-page`), empty)).rejects.toThrow(/404 page \/404 answered 404/);
   });
 });
+
+describe('the MCP endpoint', () => {
+  it('hands /mcp to the MCP handler with the assets, marks it noindex and keeps HSTS', async () => {
+    const seen: string[] = [];
+    const files = fakeAssets();
+    const withMcp = createHandler(routes, {
+      '/mcp': async (request, assets) => {
+        seen.push(`${request.method} ${new URL(request.url).pathname} ${assets === files}`);
+        return new Response('{}', { headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } });
+      },
+    });
+    const response = await withMcp(new Request(`${ORIGIN}/mcp`, { method: 'POST', body: '{}' }), files);
+    expect(seen).toEqual(['POST /mcp true']);
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
+    expect(response.headers.get('Strict-Transport-Security')).toBe(HSTS);
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+  });
+
+  it('is the 404 page when no MCP handler is given', async () => {
+    const response = await handle(new Request(`${ORIGIN}/mcp`), fakeAssets());
+    expect(response.status).toBe(404);
+  });
+});

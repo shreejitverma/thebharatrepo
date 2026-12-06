@@ -23,8 +23,10 @@
  *    matches nothing, in any language. The asset layer could serve it by itself (`not_found_handling`), but it
  *    would then give it the `_headers` of the path asked for: a missing script under /_next/static, as a browser
  *    asks for after a deployment replaced it, would be a 404 that the browser may keep for a year.
- * 7. The agent endpoints that no file can be (src/lib/agents/endpoints.ts): the MCP server at /mcp and Search for
- *    Agents at /.well-known/search, passed in as `endpoints` (src/lib/mcp/worker.ts) and given the site's headers.
+ * 7. The agent endpoints that no file can be (src/lib/agents/endpoints.ts): the MCP server at /mcp (src/lib/agents/mcp.ts,
+ *    loaded only when /mcp is asked for, so the rest of the site never pays for it), the A2A agent, Search for Agents,
+ *    the OAuth provider and the signed bot key directory, passed in as `endpoints` (src/lib/mcp/worker.ts) and given
+ *    the site's headers and noindex.
  *
  * No node or Next.js imports: this file is bundled into the Worker. Everything it knows about the content comes in
  * as WorkerRoutes, generated at build time (scripts/build-cloudflare.ts).
@@ -129,7 +131,8 @@ export function createHandler(routes: WorkerRoutes, endpoints: Readonly<Record<s
     const { pathname } = url;
     const site = siteHeaders(url);
 
-    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) return withHeaders(await endpoints[pathname](request, assets, env), site);
+    // The agent endpoints: APIs, not pages, so never indexed; their own CORS and caching headers stand beside the site's.
+    if (Object.prototype.hasOwnProperty.call(endpoints, pathname)) return withHeaders(await endpoints[pathname](request, assets, env), { ...site, 'X-Robots-Tag': 'noindex' });
 
     if (kaalchakra.has(pathname)) {
       const id = url.searchParams.get('id');

@@ -18,7 +18,9 @@
  *   OAUTH_ENDPOINTS   the OAuth provider and auth.md agent registration, with their metadata
  */
 
-export const MCP_PATH = '/mcp';
+import { MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp-constants';
+
+export { MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_VERSION };
 export const SERVER_CARD_PATH = `${MCP_PATH}/server-card`;
 export const SERVER_CARD_WELL_KNOWN_PATH = '/.well-known/mcp/server-card.json';
 export const AI_CATALOG_PATH = '/.well-known/ai-catalog.json';
@@ -73,23 +75,20 @@ export function agentSkillPath(name: string): string {
 }
 
 /** The one published skill: how to research and cite the archive. */
-export const RESEARCH_SKILL = 'research-the-archive';
+export const RESEARCH_SKILL = 'research-the-bharat-repo';
 
 /** Media types. The Server Card's is SEP-2127's; the others are JSON so that every reader accepts them. */
 export const SERVER_CARD_TYPE = 'application/mcp-server-card+json';
 
-/** The MCP server's identity: reverse-DNS name (SEP-2127), version of the tool interface (semver). */
-export const MCP_SERVER_NAME = 'com.thebharatrepo/archive';
-export const MCP_SERVER_TITLE = 'The Bharat Repo archive';
-export const MCP_SERVER_VERSION = '1.0.0';
+/** The MCP server's identity (src/lib/agents/mcp.ts): reverse-DNS name (SEP-2127) and tool interface version, in mcp-constants.ts. */
+export const MCP_SERVER_TITLE = 'The Bharat Repo';
 
 /**
- * Protocol revisions the server answers. 2026-07-28 is modern (per-request metadata, no initialize); the others
- * are legacy revisions served after an `initialize` handshake, statelessly (no session id).
+ * Protocol revisions the MCP server answers: those of the MCP SDK it is built on (@modelcontextprotocol/server,
+ * SUPPORTED_PROTOCOL_VERSIONS; src/lib/agents/mcp.test.ts checks the two agree). Written out here so that the
+ * discovery files and the eager Worker bundle do not load the SDK.
  */
-export const MODERN_PROTOCOL_VERSIONS: readonly string[] = ['2026-07-28'];
-export const LEGACY_PROTOCOL_VERSIONS: readonly string[] = ['2025-11-25', '2025-06-18', '2025-03-26'];
-export const SUPPORTED_PROTOCOL_VERSIONS: readonly string[] = [...MODERN_PROTOCOL_VERSIONS, ...LEGACY_PROTOCOL_VERSIONS];
+export const SUPPORTED_PROTOCOL_VERSIONS: readonly string[] = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05', '2024-10-07'];
 
 /** Identifiers in the AI Catalog: urn:air:<publisher>:<namespace>:<name>. */
 export const CATALOG_PUBLISHER = 'thebharatrepo.com';

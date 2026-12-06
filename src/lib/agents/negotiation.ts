@@ -86,9 +86,8 @@ export function discoveryHeaders() {
       source: API_CATALOG_PATH,
       headers: [{ key: 'Content-Type', value: 'application/linkset+json; charset=utf-8' }, cors],
     },
-    // The MCP Server Card: its own media type at the address SEP-2127 recommends, plain JSON at the well-known one.
-    { source: SERVER_CARD_PATH, headers: [{ key: 'Content-Type', value: `${SERVER_CARD_TYPE}; charset=utf-8` }, cors] },
-    jsonFile(SERVER_CARD_WELL_KNOWN_PATH),
+    // The MCP Server Card, with its SEP-2127 media type, at the address SEP-2127 recommends and at the well-known one.
+    ...[SERVER_CARD_PATH, SERVER_CARD_WELL_KNOWN_PATH].map((source) => ({ source, headers: [{ key: 'Content-Type', value: `${SERVER_CARD_TYPE}; charset=utf-8` }, cors] })),
     // The AI Catalog: application/json and open CORS, as Agentic Resource Discovery readers expect.
     jsonFile(AI_CATALOG_PATH),
     jsonFile(ARD_PATH),

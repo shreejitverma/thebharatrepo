@@ -20,7 +20,7 @@ import { getMessages } from '../../i18n/messages';
 import { articleHref, markdownPath } from './pages';
 import { escapeMarkdown } from './markdown';
 import { A2A_PATH, AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, MCP_PATH, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, agentSkillPath } from './endpoints';
-import { TOOL_NAMES } from '../mcp/tools';
+import { MCP_TOOL_NAMES } from './mcp-constants';
 
 export interface LlmsInput {
   graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
@@ -95,7 +95,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '',
     '### Interfaces for agents',
     '',
-    `- MCP server: ${site}${MCP_PATH} (Streamable HTTP, read-only tools: ${TOOL_NAMES.join(', ')}). Server Card: ${site}${SERVER_CARD_PATH}.`,
+    `- MCP server: ${site}${MCP_PATH} (Streamable HTTP, read-only tools: ${MCP_TOOL_NAMES.join(', ')}). Server Card: ${site}${SERVER_CARD_PATH}.`,
     `- A2A agent: ${site}${A2A_PATH}, described by ${site}${AGENT_CARD_PATH}; deterministic search, entries with citations, and citing.`,
     `- Search for Agents: ${site}${SEARCH_PATH}?q={query} returns Markdown results.`,
     `- Agent skill for researching and citing the archive: ${site}${agentSkillPath(RESEARCH_SKILL)} (index: ${site}${AGENT_SKILLS_INDEX_PATH}).`,

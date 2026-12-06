@@ -13,7 +13,7 @@ test.describe('discovery files', () => {
   test('the MCP Server Card, at both addresses, with the fields the scan reads', async ({ request }) => {
     for (const [path, type] of [
       ['/mcp/server-card', 'application/mcp-server-card+json'],
-      ['/.well-known/mcp/server-card.json', 'application/json'],
+      ['/.well-known/mcp/server-card.json', 'application/mcp-server-card+json'],
     ]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
@@ -59,26 +59,30 @@ test.describe('discovery files', () => {
 test.describe('Worker endpoints', () => {
   test.skip(!CLOUDFLARE, 'answered by the Cloudflare Worker only');
 
+  /** A JSON-RPC answer, sent as JSON or as one server-sent event, as the MCP SDK may frame it. */
+  async function rpcBody(res: { text(): Promise<string> }) {
+    const text = await res.text();
+    return JSON.parse(text.startsWith('{') ? text : text.split('\n').find((l) => l.startsWith('data: '))!.slice(6));
+  }
+
   const mcp = (body: unknown, headers: Record<string, string> = {}) => ({
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers },
     data: body,
   });
 
-  test('the MCP server: legacy handshake, tools, a call, and the modern revision', async ({ request }) => {
+  test('the MCP server: handshake, tools, a record call and a page read', async ({ request }) => {
     const init = await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'e2e', version: '1' } } }));
     expect(init.status()).toBe(200);
     expect(init.headers()['access-control-allow-origin']).toBe('*');
-    expect((await init.json()).result.serverInfo.name).toBe('com.thebharatrepo/archive');
-    const list = await (await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'MCP-Protocol-Version': '2025-06-18' }))).json();
+    expect((await rpcBody(init)).result.serverInfo.name).toBe('com.thebharatrepo/archive');
+    const list = await rpcBody(await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { 'MCP-Protocol-Version': '2025-06-18' })));
     expect(list.result.tools.map((t: { name: string }) => t.name)).toContain('get_entity');
-    const call = await (await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_entity', arguments: { id: 'person.ashoka' } } }, { 'MCP-Protocol-Version': '2025-06-18' }))).json();
+    const call = await rpcBody(await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_entity', arguments: { id: 'person.ashoka' } } }, { 'MCP-Protocol-Version': '2025-06-18' })));
     expect(call.result.structuredContent.canonicalUrl).toBe('https://www.thebharatrepo.com/archive/person/ashoka');
     expect(call.result.structuredContent.markdown).toContain('Ashoka');
 
-    const meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} };
-    const discover = await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 4, method: 'server/discover', params: { _meta: meta } }, { 'MCP-Protocol-Version': '2026-07-28', 'Mcp-Method': 'server/discover' }));
-    expect((await discover.json()).result.supportedVersions).toContain('2026-07-28');
-    expect((await request.get('/mcp')).status()).toBe(405);
+    const read = await rpcBody(await request.post('/mcp', mcp({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'read_page', arguments: { path: '/archive/person/ashoka' } } }, { 'MCP-Protocol-Version': '2025-06-18' })));
+    expect(read.result.content[0].text).toContain('Ashoka');
   });
 
   test('the A2A agent answers a message with records and citations', async ({ request }) => {

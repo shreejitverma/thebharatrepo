@@ -31,15 +31,20 @@ import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import {
   A2A_PATH, AGENT_CARD_PATH, AGENT_CLAIM_PATH, AGENT_IDENTITY_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, JWKS_PATH, MCP_PATH, MCP_PROTECTED_RESOURCE_PATH,
   MCP_SERVER_NAME, MCP_SERVER_TITLE, MCP_SERVER_VERSION, OAUTH_AUTHORIZE_PATH, OAUTH_METADATA_PATH, OAUTH_REGISTER_PATH, OAUTH_TOKEN_PATH,
-  PROTECTED_RESOURCE_PATH, READ_SCOPE, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, SERVER_CARD_TYPE, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath,
+  PROTECTED_RESOURCE_PATH, READ_SCOPE, RESEARCH_SKILL, SEARCH_PATH, SERVER_CARD_PATH, SERVER_CARD_TYPE, SERVER_CARD_WELL_KNOWN_PATH, SUPPORTED_PROTOCOL_VERSIONS, agentSkillPath,
   catalogId,
 } from './endpoints';
 import { A2A_SKILLS } from '../a2a/server';
+import { MCP_TOOL_NAMES } from './mcp-constants';
 import { contentSignalValue } from './robots';
 
 export const HOME_MARKDOWN_PATH = '/index.md';
 export const API_CATALOG_PATH = '/.well-known/api-catalog';
 export const AUTH_MD_PATH = '/auth.md';
+/** Names main's first MCP change exported from here, kept for anything that imports them. */
+export const MCP_SERVER_CARD_PATH = SERVER_CARD_WELL_KNOWN_PATH;
+export const RESEARCH_SKILL_PATH = agentSkillPath(RESEARCH_SKILL);
+export { AGENT_SKILLS_INDEX_PATH, RESEARCH_SKILL };
 
 const SITE_DESCRIPTION = 'The evidence-based archive of the history, knowledge and living traditions of Bharat (India) and Sanatana Dharma.';
 
@@ -81,6 +86,13 @@ export function apiCatalog(site = SITE_URL) {
         license,
       },
       {
+        // The read-only MCP server: search the archive and read any page as Markdown.
+        anchor: `${site}${MCP_PATH}`,
+        'service-desc': [{ href: `${site}${MCP_SERVER_CARD_PATH}`, type: 'application/json' }],
+        'service-doc': [{ href: `${site}${RESEARCH_SKILL_PATH}`, type: 'text/markdown' }, llms],
+        license,
+      },
+      {
         // Every content page as Markdown at its URL plus .md, or at its URL with Accept: text/markdown.
         anchor: `${site}/`,
         'service-desc': [{ href: `${site}/sitemap.xml`, type: 'application/xml' }],
@@ -119,7 +131,7 @@ export const MCP_DESCRIPTION = 'Search, read and cite the evidence-graded archiv
  * schema.ts): identity, the remote endpoint and the protocol versions it answers. That schema allows other members, so
  * the card also carries the fields of the earlier draft (SEP-1649: serverInfo, transport, capabilities, authentication),
  * which older readers and Cloudflare's Agent Readiness scan read. Both describe the same server and agree with what
- * `server/discover` and `initialize` return (src/lib/mcp/server.ts).
+ * `initialize` returns (src/lib/agents/mcp.ts).
  */
 export function serverCard(site = SITE_URL) {
   if (MCP_DESCRIPTION.length > 100) throw new Error('the Server Card description must be at most 100 characters (SEP-2127)');
@@ -132,6 +144,7 @@ export function serverCard(site = SITE_URL) {
     description: MCP_DESCRIPTION,
     websiteUrl: `${site}/`,
     repository: { url: REPO_URL, source: 'github' },
+    icons: [{ src: `${site}/icon.svg`, mimeType: 'image/svg+xml' }],
     remotes: [{ type: 'streamable-http', url: endpoint, supportedProtocolVersions: SUPPORTED_PROTOCOL_VERSIONS }],
     serverInfo: { name: MCP_SERVER_NAME, title: MCP_SERVER_TITLE, version: MCP_SERVER_VERSION },
     transport: { type: 'streamable-http', endpoint },
@@ -146,7 +159,7 @@ export function serverCard(site = SITE_URL) {
  * /.well-known/ard.json. Each entry has a urn:air identifier, a media type, exactly one of `url` or `data`, and a few
  * example queries a registry can match a request against.
  */
-export function aiCatalog(site = SITE_URL, tools: readonly string[] = []) {
+export function aiCatalog(site = SITE_URL, tools: readonly string[] = MCP_TOOL_NAMES) {
   return {
     specVersion: '1.0',
     host: { displayName: SITE_NAME, identifier: `did:web:${new URL(site).hostname}` },
@@ -269,7 +282,7 @@ export const RESEARCH_SKILL_DESCRIPTION =
   'Research the history, knowledge and traditions of India in The Bharat Repo and cite it correctly: find records, read their evidence grades (A to E) and the scholarship and tradition lenses, follow their sources, and attribute under CC BY-SA 4.0. Use when answering questions about Indian history, Sanatana Dharma, or Indian texts, sites, people or dates.';
 
 /** The skill file (https://agentskills.io/specification): YAML frontmatter with name and description, then instructions. */
-export function researchSkill(site = SITE_URL, tools: readonly string[] = []): string {
+export function researchSkill(site = SITE_URL, tools: readonly string[] = MCP_TOOL_NAMES): string {
   const front = YAML.stringify({ name: RESEARCH_SKILL, description: RESEARCH_SKILL_DESCRIPTION, license: DATA_LICENSE }, { lineWidth: 0 }).trimEnd();
   const toolList = tools.map((t) => `\`${t}\``).join(', ');
   return `---
@@ -315,11 +328,17 @@ Pages write CE and BCE. The MCP tools take and return historical years: negative
 
 ## How to research a question
 
-1. Search (the \`search\` tool or the search endpoint) with a name in English, IAST or Hindi.
-2. Read the record (\`get_entity\`, \`get_article\`, \`get_source\`, \`get_debate\`, or its \`.md\` page): its datings with grades and lenses, its claims with citations, and its relations.
+1. Start with \`get_overview\` if the archive is new to you. Search (\`search_archive\`, or the search endpoint) with a name in English, IAST or Hindi; \`browse_archive\` lists every page of one type.
+2. Read the record: \`read_page\` gives any page as Markdown; \`get_entity\`, \`get_article\`, \`get_source\` and \`get_debate\` give it as structured data, with its datings, grades and lenses, its claims with citations, and its relations. \`timeline\` lists entities in a span of years.
 3. For a contested question, read the debate (\`list_debates\`, \`get_debate\`): each position at its strongest, with its evidence, proponents and objections.
 4. Follow the cited works (\`get_source\`): only verified identifiers (DOI, ISBN, OCLC) carry links.
 5. Records marked draft have not yet been reviewed by a subject editor; say so when it matters.
+
+## How to answer
+
+1. Prefer graded claims (A and B) for statements of fact; say when the best evidence is C, D or E.
+2. When scholarship and tradition disagree on a date, give both and say which is which.
+3. Do not turn a traditional reckoning into a calendar date.
 
 ## How to cite
 

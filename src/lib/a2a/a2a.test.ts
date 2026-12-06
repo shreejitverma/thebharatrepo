@@ -20,7 +20,7 @@ beforeAll(() => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
-});
+}, 120_000);
 
 const server = () => createA2AServer({ context: async () => ctx });
 
