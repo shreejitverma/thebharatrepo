@@ -1,0 +1,50 @@
+id: event.kakawin-ramayana-composed
+type: event
+kind: art
+names:
+  en: A Javanese poet composes the Old Javanese Kakawin Ramayana
+  iast: Rāmāyaṇa Kakawin
+summary: >-
+  Between the mid-ninth and early tenth centuries CE, a Central Javanese poet composed the
+  Old Javanese Kakawin Ramayana, the earliest known surviving work of Old Javanese court poetry.
+  Drawing on Sanskrit prosody and Bhatti's Ravanavadha, it adapted Rama's story into a local
+  literary idiom.
+summaries:
+  kids: >-
+    About 1,100 years ago in Java, a poet retold the story of Rama in Old Javanese verse, creating
+    the oldest known surviving classic poem in that language.
+  teen: >-
+    The Old Javanese Kakawin Ramayana reshaped Sanskrit poetic metres and narrative models into
+    Javanese court verse and is the earliest surviving work of the kakawin literary tradition.
+region: Central Java, Indonesia
+datings:
+  - method: linguistic
+    range: { earliest: "850 CE", latest: "930 CE", precision: century, circa: true }
+    grade: C
+    label: Late Central Javanese literary dating
+    sources:
+      - src.zoetmulder-1974-kalangwan
+      - src.acri-2011-from-lanka-eastwards
+      - src.pollock-2006-language-of-the-gods
+    note: The poem is undated internally; scholars place its language and court references between the mid-ninth and early tenth centuries CE.
+claims:
+  - text: >-
+      Comparative philological studies show that the Kakawin Ramayana followed Bhatti's Sanskrit
+      Ravanavadha closely for its main narrative while adapting Javanese court imagery and metrics,
+      and stands as the earliest known surviving Old Javanese kakawin.
+    grade: B
+    sources:
+      - src.zoetmulder-1974-kalangwan
+      - src.acri-2011-from-lanka-eastwards
+  - text: >-
+      Scholars debate whether the poem was composed in the reign of Rakai Pikatan or during the
+      early tenth-century reign of Balitung.
+    grade: C
+    sources:
+      - src.acri-2011-from-lanka-eastwards
+      - src.pollock-2006-language-of-the-gods
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+wikidata: null
+tags: [java, kakawin, ramayana, literature, sanskrit-cosmopolis]
+review: { status: draft, author: "gemini-4-hydrogen" }

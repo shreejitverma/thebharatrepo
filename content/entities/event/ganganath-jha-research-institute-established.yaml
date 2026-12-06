@@ -1,0 +1,66 @@
+id: event.ganganath-jha-research-institute-established
+type: event
+kind: site
+names:
+  en: Ganganatha Jha Research Institute established at Allahabad
+  iast: Gaṅgānātha-Jhā-Śodha-Saṃsthāna-sthāpanā
+  native: गङ्गानाथ झा शोध संस्थान की स्थापना
+  nativeLang: hi
+summary: >-
+  On 17 November 1943, at a meeting presided over by Tej Bahadur Sapru, scholars and public
+  leaders inaugurated the Ganganatha Jha Research Institute in Allahabad (Prayagraj) in memory of Sanskrit
+  philosopher Ganganatha Jha. Launching its research journal the same month, the institute built a
+  manuscript library and in 1971 became a constituent of the Rashtriya Sanskrit Sansthan.
+summaries:
+  kids: >-
+    In November 1943, scholars in Allahabad opened a research center and manuscript library named
+    after Sanskrit philosopher Ganganatha Jha.
+  teen: >-
+    Established in Allahabad in November 1943, the Ganganatha Jha Research Institute collected
+    Sanskrit manuscripts and published Indological and philosophical studies in its journal.
+region: Prayagraj (Allahabad), Uttar Pradesh
+location:
+  name: Prayagraj
+  lat: 25.451
+  lon: 81.841
+datings:
+  - method: documentary
+    range:
+      earliest: 1943
+      latest: 1943
+      precision: day
+      circa: false
+    grade: A
+    label: Inauguration and first issue of the Institute journal in November 1943
+    sources:
+      - src.jgjri-1943-vol1-pt1
+      - src.chatterji-1958-sanskrit-commission-report
+    note: >-
+      Volume 1, Part 1 of the Journal of the Ganganatha Jha Research Institute (November 1943)
+      prints the proceedings of the inauguration held on 17 November 1943.
+claims:
+  - text: >-
+      Founded in memory of Mimamsa and Nyaya translator Ganganatha Jha, the institute began
+      publishing the Journal of the Ganganatha Jha Research Institute in November 1943.
+    grade: A
+    sources:
+      - src.jgjri-1943-vol1-pt1
+  - text: >-
+      The institute's Sanskrit manuscript collection was described in published catalogues, and on
+      1 April 1971 the Rashtriya Sanskrit Sansthan took it over as its constituent Ganganatha Jha
+      Kendriya Sanskrit Vidyapeetha.
+    grade: B
+    sources:
+      - src.bender-1971-catalogue-ganganatha-jha
+      - src.csu-ganganath-jha-campus
+relations:
+  - kind: related-to
+    target: event.rashtriya-sanskrit-sansthan-established
+tags:
+  - allahabad
+  - manuscripts
+  - indology
+  - sanskrit-research
+review:
+  status: draft
+  author: gemini-4-hydrogen

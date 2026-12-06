@@ -1,0 +1,53 @@
+id: event.pashupati-bhumigupta-linga-dedication
+type: event
+kind: dharma
+names:
+  en: Licchavi donors dedicate Shiva lingas in the Pashupati precinct
+  iast: Paśupatikṣetre Licchavi-śivaliṅgapratiṣṭhā
+  native: पशुपतिक्षेत्रे लिच्छविशिवलिङ्गप्रतिष्ठा
+summary: >-
+  From the late fifth to the mid-sixth century CE, Licchavi-period donors set up inscribed Shiva
+  lingas in the Pashupati area (Deopatan) of the Kathmandu Valley. They include the merchant leader
+  Ratnasangha's Ratneshvara linga of 478 CE and the Anuparameshvara linga that Abhiri Gomini
+  installed in 540 CE, with the consent of her son Bhaumagupta, for the benefit of her late husband.
+summaries:
+  kids: >-
+    About 1,500 years ago in Nepal, a merchant leader and a noblewoman set up stone Shiva lingas
+    near the Pashupati shrine and carved records of their gifts on the stones.
+  teen: >-
+    Dated Sanskrit pedestal inscriptions of 478 and 540 CE at Pashupati record a merchant leader and
+    a noble family endowing Shiva lingas with land, showing organised Shaiva worship in the
+    Kathmandu Valley.
+region: Deopatan (Pashupatikshetra), Kathmandu, Nepal
+location: { name: "Pashupatinath, Deopatan", lat: 27.710, lon: 85.349 }
+datings:
+  - method: epigraphic
+    range: { earliest: "477 CE", latest: "540 CE", precision: decade, circa: true }
+    grade: A
+    label: Dated linga pedestals from Ratnasangha (Samvat 399) to Abhiri Gomini (Samvat 462)
+    sources:
+      - src.mirnig-2013-lord-pasupati
+      - src.slusser-1982-nepal-mandala
+      - src.michaels-2008-siva-in-trouble
+    note: The pedestals are dated in the era used by the early Licchavi inscriptions (identified with the Saka era), Samvat 399 (477 or 478 CE) and Samvat 462 (540 CE).
+claims:
+  - text: >-
+      The merchant leader Ratnasangha consecrated a Shiva linga named Ratneshvara after himself in
+      the Pashupati area in Samvat 399 (about 478 CE) and endowed it with land.
+    grade: A
+    sources:
+      - src.mirnig-2013-lord-pasupati
+      - src.slusser-1982-nepal-mandala
+  - text: >-
+      In Samvat 462 (540 CE), Abhiri Gomini installed the Anuparameshvara linga, with her son
+      Bhaumagupta's consent, for the benefit of her late husband, and gave land for its daily worship.
+    grade: A
+    sources:
+      - src.mirnig-2013-lord-pasupati
+      - src.michaels-2008-siva-in-trouble
+relations:
+  - { kind: related-to, target: event.pashupatinath-unesco-listing }
+  - { kind: related-to, target: event.manadeva-records-changu-narayan }
+wikidata: null
+tags: [nepal, pashupati, licchavi, bhaumagupta, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

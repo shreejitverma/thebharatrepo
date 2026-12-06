@@ -1,0 +1,53 @@
+id: event.besakih-charters-confirm-shrine
+type: event
+kind: dharma
+names:
+  en: Gelgel rulers make Pura Besakih a state sanctuary of Bali
+summary: >-
+  By the fifteenth century CE, Pura Besakih on the slopes of Mount Agung had become a state temple
+  of the Gelgel rulers of Bali. Its later temple records and shrines dedicated to Gelgel kings help
+  historians trace the continuity of Balinese Hindu institutions after the decline of Majapahit,
+  although the written records are layered and much of the dating is approximate.
+summaries:
+  kids: >-
+    By the 1400s CE, the kings of Gelgel in Bali looked after Pura Besakih, a great temple on the
+    slopes of the volcano Mount Agung, which is still Bali's most important temple today.
+  teen: >-
+    In the fifteenth and sixteenth centuries CE, the Gelgel court made Pura Besakih its state
+    sanctuary. Records kept at the temple were copied and added to over time, so historians date
+    this phase only approximately.
+region: Besakih, Karangasem, Bali, Indonesia
+location: { name: "Pura Besakih, Mount Agung", lat: -8.374, lon: 115.451 }
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1400 CE", latest: "1600 CE", precision: century, circa: true }
+    grade: C
+    label: Gelgel period patronage of Besakih
+    sources:
+      - src.stuart-fox-2002-pura-besakih
+      - src.kempers-1991-monumental-bali
+    note: Stuart-Fox's history of the temple places its role as a state sanctuary in the Gelgel period; the temple's own written records survive in later, layered copies.
+claims:
+  - text: >-
+      By the fifteenth century CE, Pura Besakih had become a state temple associated with the
+      Gelgel dynasty, the paramount court of Bali.
+    grade: B
+    sources:
+      - src.stuart-fox-2002-pura-besakih
+  - text: >-
+      Shrines at Besakih honour deified Gelgel rulers, and the temple's relations with Balinese courts
+      continued into the colonial and modern periods.
+    grade: B
+    sources:
+      - src.stuart-fox-2002-pura-besakih
+      - src.kempers-1991-monumental-bali
+relations:
+  - { kind: related-to, target: event.prapanca-completes-nagarakretagama }
+wikidata: null
+image:
+  commons: "File:Besakih Bali Indonesia Pura-Besakih-02.jpg"
+  alt: Tiered meru shrines and courtyards of Pura Besakih on Mount Agung, Bali
+  credit: CEphoto, Uwe Aranas
+  license: CC BY-SA 3.0
+tags: [bali, besakih, hinduism, gelgel]
+review: { status: draft, author: "gemini-4-hydrogen" }

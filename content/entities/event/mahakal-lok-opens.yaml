@@ -1,0 +1,29 @@
+id: event.mahakal-lok-opens
+type: event
+kind: dharma
+names:
+  en: "The Mahakal Lok precinct opens in Ujjain"
+  native: "उज्जैन में महाकाल लोक का उद्घाटन"
+summary: >-
+  The first phase of the Mahakal Lok project opened at Ujjain's Mahakaleshwar temple. It expanded the pilgrimage precinct around the shrine.
+summaries:
+  kids: >-
+    A new approach opened near the Mahakaleshwar temple to give pilgrims more space when visiting the shrine.
+  teen: >-
+    The opening marked the first phase of a project to improve access and expand facilities around the Mahakaleshwar Jyotirlinga.
+region: "Ujjain, Madhya Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2022", latest: "2022", precision: day, circa: false }
+    grade: A
+    label: "11 October 2022 dedication"
+    sources: ["src.pib-2026-kashi-and-mahakal-corridors"]
+claims:
+  - text: >-
+      The Government of India's account dates the dedication of the first phase to 11 October 2022.
+    grade: A
+    sources: ["src.pib-2026-kashi-and-mahakal-corridors"]
+relations:
+  - { kind: related-to, target: event.ranoji-scindia-rebuilds-mahakal }
+tags: ["ujjain","pilgrimage","temple-precinct"]
+review: { status: draft, author: codex-gpt-6 }

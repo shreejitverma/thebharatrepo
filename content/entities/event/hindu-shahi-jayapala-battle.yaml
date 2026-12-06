@@ -1,0 +1,50 @@
+id: event.hindu-shahi-jayapala-battle
+type: event
+kind: event
+names:
+  en: Jayapala faces Mahmud of Ghazni near Peshawar
+summary: >-
+  On 27 November 1001 CE, the Hindu Shahi ruler Jayapala fought Sultan Mahmud of Ghazni outside
+  Peshawar. Mahmud's victory and capture of Jayapala marked a decisive turning point that loosened
+  Hindu Shahi hold over Gandhara and opened Punjab to Ghaznavid raids.
+summaries:
+  kids: >-
+    In November 1001 CE near Peshawar, the Hindu Shahi king Jayapala fought Sultan Mahmud of
+    Ghazni in a major battle that weakened his frontier kingdom.
+  teen: >-
+    Fought in 1001 CE near Peshawar, Mahmud of Ghazni's defeat of King Jayapala dealt a major blow
+    to the Hindu Shahi dynasty that ruled Gandhara and northwestern Punjab.
+region: Peshawar, Gandhara (Khyber Pakhtunkhwa, Pakistan)
+location: { name: "Peshawar, Gandhara", lat: 34.01, lon: 71.58 }
+datings:
+  - method: documentary
+    range: { earliest: "1001 CE", latest: "1001 CE", precision: day, circa: false }
+    grade: A
+    label: 8 Muharram 392 AH (27 November 1001 CE) in Ghaznavid chronicles
+    sources:
+      - src.bosworth-2002-ghaznavids
+      - src.wink-2002-al-hind-volume-2
+      - src.rehman-1976-last-two-dynasties-sahis
+    note: Al-Utbi's contemporary history and later Ghaznavid sources date the engagement near Peshawar to 8 Muharram 392 AH, 27 November 1001 CE.
+claims:
+  - text: >-
+      Al-Utbi's contemporary history and Gardizi's mid-eleventh-century account record that Mahmud
+      defeated and captured Jayapala near Peshawar in November 1001 CE and released him for a large
+      ransom that included war elephants.
+    grade: A
+    sources:
+      - src.bosworth-2002-ghaznavids
+      - src.wink-2002-al-hind-volume-2
+  - text: >-
+      After his release, Jayapala abdicated in favour of his son Anandapala and ended his life by
+      self-immolation.
+    grade: B
+    sources:
+      - src.rehman-1976-last-two-dynasties-sahis
+      - src.inaba-2017-across-hindukush
+relations:
+  - { kind: related-to, target: polity.hindu-shahi-dynasty }
+  - { kind: related-to, target: polity.ghaznavid-empire }
+wikidata: null
+tags: [hindu-shahi, ghaznavid, peshawar, jayapala, gandhara]
+review: { status: draft, author: "gemini-4-hydrogen" }

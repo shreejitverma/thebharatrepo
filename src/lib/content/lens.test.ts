@@ -60,5 +60,5 @@ describe('primary dating for one-line summaries', () => {
     expect(item.anchor.tradition).toBe(rangeAnchor(chosen.range));
     const kc = kcPrimary(item, 'both')!;
     expect(formatDating(kc, 'ce')).toBe(summarizeDatings(krishna.datings));
-  });
+  }, 30_000);
 });

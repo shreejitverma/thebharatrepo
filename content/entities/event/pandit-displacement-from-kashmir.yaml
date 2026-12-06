@@ -1,0 +1,33 @@
+id: event.pandit-displacement-from-kashmir
+type: event
+kind: event
+names:
+  en: "Kashmiri Pandits flee the Kashmir Valley"
+  native: "कश्मीर घाटी से कश्मीरी पंडितों का विस्थापन"
+summary: >-
+  Large numbers of Kashmiri Pandits left the Kashmir Valley in the early years of the insurgency amid targeted attacks, threats and fear. Many settled in Jammu or Delhi. Accounts differ over the role of the authorities and the total displaced.
+summaries:
+  kids: >-
+    Many Kashmiri Pandit families left their homes when violence and threats made them fear for their safety. Many moved to Jammu or Delhi.
+  teen: >-
+    Most departures took place around 1990 as armed conflict escalated. Displacement separated families from homes, neighbourhoods and places of worship, and estimates of the number who left vary.
+region: "Kashmir Valley, Jammu and Delhi"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1989", latest: "1993", precision: year, circa: true }
+    grade: B
+    label: "Mass displacement around 1990"
+    sources: ["src.datta-2017-on-uncertain-ground", "src.evans-2002-departure-from-history"]
+claims:
+  - text: >-
+      Alexander Evans places the principal wave of departure in the first months of 1990 and records targeted killings beginning in 1989.
+    grade: B
+    sources: ["src.evans-2002-departure-from-history"]
+  - text: >-
+      Ankur Datta documents the exodus as a displacement with competing explanations, including disagreement over how to interpret the authorities' role.
+    grade: B
+    sources: ["src.datta-2017-on-uncertain-ground"]
+debate: >-
+  Datta records accounts in which militant threats and killings drove Pandits' departure, alongside claims that the administration encouraged people to leave. Families' experiences and the timing of individual departures varied.
+tags: ["kashmir","displacement","kashmiri-pandits"]
+review: { status: draft, author: codex-gpt-6 }

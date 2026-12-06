@@ -1,0 +1,33 @@
+id: event.auroville-universal-township-inaugurated
+type: event
+kind: site
+names:
+  en: "Mirra Alfassa inaugurates Auroville"
+  native: "ऑरोविल का उद्घाटन"
+summary: >-
+  The experimental township of Auroville was inaugurated near Puducherry. Mirra Alfassa read the charter in a broadcast from the Sri Aurobindo Ashram, and young representatives of 124 countries took part in the ceremony.
+summaries:
+  kids: >-
+    People from many countries helped open Auroville by bringing soil from their homelands. Mirra Alfassa read a charter that set out the new town's aims.
+  teen: >-
+    The ceremony translated an ideal of human unity into a plan for a township. Alfassa, Sri Aurobindo's collaborator, read the charter remotely as participants deposited soil at the site.
+region: "Near Puducherry, Tamil Nadu"
+datings:
+  - method: documentary
+    range: { earliest: "1968", latest: "1968", precision: day, circa: false }
+    grade: A
+    label: "28 February 1968 inauguration"
+    sources: ["src.jazeel-2023-auroville-cityness"]
+claims:
+  - text: >-
+      Tariq Jazeel records the date and the participation of representatives of 124 countries at the inauguration.
+    grade: A
+    sources: ["src.jazeel-2023-auroville-cityness"]
+  - text: >-
+      Jazeel reads the soil ceremony as a visible expression of the township's ideal of international unity.
+    grade: B
+    sources: ["src.jazeel-2023-auroville-cityness"]
+relations:
+  - { kind: related-to, target: person.sri-aurobindo }
+tags: ["auroville","spiritual-community"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,30 @@
+id: event.madras-passes-temple-entry-authorization
+type: event
+kind: event
+names:
+  en: "Madras enacts wider legal access to Hindu temples"
+  native: "கோயில் நுழைவு அதிகாரச் சட்டம்"
+  nativeLang: ta
+  iast: "Kōyil Nuḻaivu Atikārac Caṭṭam"
+summary: "The Madras Temple Entry Authorization Act of 1947 granted Hindus from previously excluded classes access to temples open to the general Hindu public. An amendment widened its scope in 1949."
+summaries:
+  kids: "Madras passed a law allowing Hindus kept out by caste rules to enter and worship at temples already open to the wider Hindu public."
+  teen: "The 1947 act gave excluded Hindu worshippers a general right of entry at temples open to the wider Hindu public. A 1949 amendment extended the law to temples open to particular sections of Hindus."
+region: "Madras Province"
+datings:
+  - method: documentary
+    range: { earliest: "1947", latest: "1947", precision: day, circa: false }
+    grade: A
+    sources: [src.madras-1947-temple-entry-authorization-act]
+    note: "The act received the Governor-General's assent on 11 May 1947."
+claims:
+  - text: "The original act entitled previously excluded classes to enter and worship at temples open to the general Hindu public."
+    grade: A
+    sources: [{ id: src.madras-1947-temple-entry-authorization-act, locator: "Sections 2 and 3, including the amendment notes" }]
+  - text: "The act was first published in the Fort St. George Gazette on 13 May 1947. An amendment broadened access in 1949, and the 1969 adaptation substituted Tamil Nadu for Madras in the title."
+    grade: A
+    sources: [src.madras-1947-temple-entry-authorization-act]
+relations:
+  - { kind: related-to, target: event.travancore-opens-state-temples }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,30 @@
+id: event.constituent-assembly-debates-hindu-code
+type: event
+kind: event
+names:
+  en: "Legislators debate the draft Hindu Code Bill"
+  native: "हिन्दू कोड बिल पर बहस"
+summary: >-
+  Legislators debated codifying Hindu personal law, including rules about marriage and inheritance. Law Minister B. R. Ambedkar defended the draft and its proposed changes to family law.
+summaries:
+  kids: >-
+    Lawmakers discussed changing rules about marriage and who could inherit property. They disagreed over how much the rules should change.
+  teen: >-
+    The debates began in the Constituent Assembly acting as a legislature and continued in the Provisional Parliament. Members disputed both the substance of the reforms and which communities the proposed code should cover.
+region: "New Delhi"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1948", latest: "1951", precision: year, circa: false }
+    grade: B
+    label: "Debates in the Constituent Assembly (Legislative) and Provisional Parliament"
+    sources: ["src.som-1994-nehru-and-the-hindu-code"]
+claims:
+  - text: >-
+      Reba Som traces the effort to codify Hindu personal law and the resistance the draft faced as Nehru and Ambedkar sought to advance it.
+    grade: B
+    sources: ["src.som-1994-nehru-and-the-hindu-code"]
+relations:
+  - { kind: related-to, target: person.b-r-ambedkar }
+  - { kind: related-to, target: person.jawaharlal-nehru }
+tags: ["personal-law","parliament"]
+review: { status: draft, author: codex-gpt-6 }

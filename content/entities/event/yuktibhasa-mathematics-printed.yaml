@@ -1,0 +1,72 @@
+id: event.yuktibhasa-mathematics-printed
+type: event
+kind: science
+names:
+  en: Mathematical portion of Jyeshthadeva's Yuktibhasa appears in print
+  iast: Yuktibhāṣāyāḥ gaṇitabhāgasya mudraṇam
+  native: യുക്തിഭാഷയുടെ ഗണിതഭാഗം അച്ചടി
+  nativeLang: ml
+summary: >-
+  In 1948, Rama Varma (Maru) Thampuran and A. R. Akhileswara Aiyar published the first printed
+  edition of Part I (the mathematics section) of Jyeshthadeva's Malayalam treatise Yuktibhasha at
+  Trichur. Making the Kerala school's geometric proofs and infinite-series derivations widely
+  accessible beyond palm-leaf manuscripts spurred modern historical research on Madhava's school.
+summaries:
+  kids: >-
+    In 1948, scholars in Kerala printed the math chapters of the Yuktibhasa for the first time,
+    helping historians worldwide read its proofs about circles and series.
+  teen: >-
+    The 1948 Trichur print edition of the mathematical section of Jyeshthadeva's Yuktibhasha
+    brought Kerala infinite-series proofs from private manuscript libraries into international
+    history of mathematics.
+region: Thrissur (Trichur), Kerala
+location:
+  name: Thrissur
+  lat: 10.527
+  lon: 76.214
+datings:
+  - method: documentary
+    range:
+      earliest: 1948
+      latest: 1948
+      precision: year
+      circa: false
+    grade: A
+    label: Trichur edition of Part I (General Mathematics), Mangalodayam Press
+    sources:
+      - src.sarma-2008-ganita-yukti-bhasa
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Edited with explanatory Malayalam notes by Rama Varma Thampuran and A. R. Akhileswara Aiyar
+      and published by Mangalodayam Ltd., Trichur, in 1948.
+claims:
+  - text: >-
+      The 1948 edition presented chapters 1 through 7 of the Yuktibhasha covering arithmetic,
+      fractions, geometry, circle rectification, and trigonometric infinite series with proofs.
+    grade: A
+    sources:
+      - src.sarma-2008-ganita-yukti-bhasa
+      - src.divakaran-2018-mathematics-of-india
+  - text: >-
+      The astronomy chapters (8 to 15) were not part of the 1948 edition; the 2008 edition by K. V.
+      Sarma, K. Ramasubramanian, M. D. Srinivas and M. S. Sriram presents the whole Malayalam text
+      with an English translation and notes.
+    grade: B
+    sources:
+      - src.sarma-2008-ganita-yukti-bhasa
+      - src.plofker-2009-mathematics-in-india
+relations:
+  - kind: related-to
+    target: text.yuktibhasha
+  - kind: related-to
+    target: person.jyeshthadeva
+  - kind: part-of
+    target: tradition.kerala-school-of-mathematics
+tags:
+  - kerala-school
+  - yuktibhasha
+  - print-history
+  - mathematics
+review:
+  status: draft
+  author: gemini-4-hydrogen

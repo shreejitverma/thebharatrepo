@@ -1,0 +1,35 @@
+id: event.chinmaya-mission-founded
+type: event
+kind: dharma
+names:
+  en: "Supporters organize the Chinmaya Mission"
+  native: "चिन्मय मिशन की स्थापना"
+summary: >-
+  Supporters of Chinmayananda organized the Chinmaya Mission to make systematic Vedanta study available beyond his lecture visits. Local study groups became a regular part of its work.
+summaries:
+  kids: >-
+    People who attended Chinmayananda's talks formed a group so that they could keep studying together.
+  teen: >-
+    The mission gave Vedanta lectures a lasting organizational base. Small study groups complemented public teaching on the Upanishads and Bhagavad Gita.
+region: "Madras, present-day Chennai"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1953", latest: "1953", precision: year, circa: false }
+    grade: B
+    label: "1953 foundation"
+    sources: ["src.muenster-global-hinduism-chinmaya-mission"]
+claims:
+  - text: >-
+      The University of Münster's research project dates the mission's founding to 1953 and describes its teaching of Vedanta in English.
+    grade: B
+    sources: ["src.muenster-global-hinduism-chinmaya-mission"]
+  - text: >-
+      Reid B. Locklin describes lay-led scriptural study groups as a central form of mission activity.
+    grade: B
+    sources: ["src.locklin-2015-migration-and-spiritual-conquest"]
+relations:
+  - { kind: related-to, target: event.chinmaya-first-jnana-yajna }
+  - { kind: related-to, target: text.upanishads }
+  - { kind: related-to, target: text.bhagavad-gita }
+tags: ["vedanta","religious-education"]
+review: { status: draft, author: codex-gpt-6 }

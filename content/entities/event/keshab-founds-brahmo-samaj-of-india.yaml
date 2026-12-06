@@ -1,0 +1,25 @@
+id: event.keshab-founds-brahmo-samaj-of-india
+type: event
+kind: dharma
+names:
+  en: "Keshab Chandra Sen establishes the Brahmo Samaj of India"
+summary: "Keshab Chandra Sen and his supporters formed the Brahmo Samaj of India in 1866 after separating from the group led by Debendranath Tagore. The new body gave Sen's program of religious and social reform its own organization."
+summaries:
+  kids: "Members of a worship group disagreed about reform. Keshab Chandra Sen and his supporters formed a new group."
+  teen: "The 1866 split gave Sen and his followers a separate institution through which to organize reform and spread their teachings."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1866", latest: "1866", precision: year, circa: false }
+    grade: B
+    sources: [src.damen-1983-crisis-and-religious-renewal, src.tagore-1914-autobiography]
+    note: "Tagore places the organizing meeting in November 1866."
+claims:
+  - text: "The split produced the Brahmo Samaj of India under Sen and left the older congregation under Debendranath Tagore."
+    grade: B
+    sources: [src.damen-1983-crisis-and-religious-renewal, src.jones-1989-socio-religious-reform-movements]
+relations:
+  - { kind: related-to, target: tradition.brahmo-sabha }
+  - { kind: related-to, target: event.brahmo-rupture-cooch-behar-marriage }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,53 @@
+id: event.gunung-kawi-memorials-cut
+type: event
+kind: dharma
+names:
+  en: Balinese patrons cut the rock-cut memorial shrines at Gunung Kawi
+summary: >-
+  In the eleventh century CE, Balinese patrons carved ten monumental rock-cut candi facades and
+  nearby meditation chambers into the cliffs of the Pakerisan gorge at Gunung Kawi. Palaeography of
+  its short doorway inscriptions links the complex to the late Warmadewa period.
+summaries:
+  kids: >-
+    About a thousand years ago in Bali, stonecarvers cut tall temple fronts directly into cliff walls
+    along a river gorge at Gunung Kawi, along with quiet rooms for meditation.
+  teen: >-
+    Carved into volcanic tuff cliffs along the Pakerisan River in the eleventh century CE, the ten
+    rock-cut facades and cloister caves at Gunung Kawi preserve an early Balinese royal memorial
+    and ascetic complex.
+region: Tampaksiring, Gianyar, Bali, Indonesia
+location: { name: "Gunung Kawi, Tampaksiring", lat: -8.423, lon: 115.312 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1001 CE", latest: "1100 CE", precision: century, circa: true }
+    grade: B
+    label: Palaeographic dating of cliff-face Kadiri-style inscriptions
+    sources:
+      - src.kempers-1991-monumental-bali
+      - src.unesco-2012-bali-subak
+    note: Short Old Balinese inscriptions above the shrine doorways date palaeographically to the eleventh century CE and are often linked to Anak Wungsu's reign.
+claims:
+  - text: >-
+      Ten monumental candi reliefs carved into the river cliffs at Gunung Kawi are accompanied by
+      short eleventh-century inscriptions and rock-cut monastic cells.
+    grade: B
+    sources:
+      - src.kempers-1991-monumental-bali
+      - src.unesco-2012-bali-subak
+  - text: >-
+      Scholars and local tradition associate the cliff memorials with the Warmadewa ruler Anak
+      Wungsu and members of his court, though the exact identities of each shrine remain debated.
+    grade: C
+    sources:
+      - src.kempers-1991-monumental-bali
+      - src.miksic-2017-ancient-southeast-asia
+relations:
+  - { kind: related-to, target: event.tirta-empul-spring-sponsored }
+wikidata: null
+image:
+  commons: "File:Gunung Kawi Bali 20120928d.jpg"
+  alt: Rock-cut candi facades carved into volcanic cliff niches at Gunung Kawi, Bali
+  credit: Tigerente
+  license: CC BY-SA 4.0
+tags: [bali, gunung-kawi, warmadewa, rock-cut-architecture]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,46 @@
+id: event.mahendravarman-satirizes-kapalikas
+type: event
+kind: art
+names:
+  en: Mahendravarman I composes the Mattavilasa Prahasana
+  iast: Mahendravarmaṇaḥ Mattavilāsaprahasana-racanā
+  native: महेन्द्रवर्मणः मत्तविलासप्रहसनरचना
+summary: >-
+  The Pallava ruler Mahendravarman I wrote the one-act Sanskrit farce Mattavilasa Prahasana in the
+  early seventh century CE. Set in Kanchipuram, the satire portrays a wandering Kapalika ascetic and
+  his companion disputing over a lost begging skull with a Buddhist monk and a Pashupata, offering a
+  rare contemporary glimpse of south Indian ascetic life.
+summaries:
+  kids: >-
+    King Mahendravarman I wrote a funny short play set in Kanchipuram about wandering religious
+    figures arguing over a lost bowl, giving historians clues about old ascetic groups.
+  teen: >-
+    Through comedy set in Kanchipuram's streets, Mahendravarman I's seventh-century farce
+    Mattavilasa Prahasana provides early literary evidence for Kapalika and Pashupata ascetics in
+    south India.
+region: Kanchipuram, Tamil Nadu
+location: { name: "Kanchipuram, Tamil Nadu", lat: 12.83, lon: 79.70 }
+datings:
+  - method: textual-internal
+    range: { earliest: "600", latest: "630", precision: decade, circa: true }
+    grade: B
+    label: Reign of Pallava king Mahendravarman I
+    sources: [src.lorenzen-2000-parody-kapalikas-mattavilasa, src.minakshi-1938-administration-social-life-pallavas]
+    note: Attributed to the Pallava monarch Mahendravarman I, whose reign spans roughly 600 to 630 CE.
+claims:
+  - text: >-
+      The play is set in Kanchipuram and depicts a Kapalika named Satyasoma, his companion
+      Devasoma, a Buddhist monk, and a Pashupata ascetic named Babhrukalpa.
+    grade: A
+    sources: [src.unni-1974-mattavilasa-prahasana, src.lorenzen-2000-parody-kapalikas-mattavilasa]
+  - text: >-
+      David Lorenzen uses the farce alongside epigraphic records as an early witness to Kapalika
+      skull-bearing observances in the Pallava realm.
+    grade: B
+    sources: [src.lorenzen-1972-kapalikas-and-kalamukhas, src.lorenzen-2000-parody-kapalikas-mattavilasa]
+relations:
+  - { kind: located-at, target: site.kanchipuram }
+  - { kind: related-to, target: polity.pallava-dynasty }
+  - { kind: related-to, target: event.mahendravarman-excavates-mandagapattu }
+tags: [pallava, kapalika, kanchipuram, sanskrit-drama, ascetics]
+review: { status: draft, author: "gemini-4-hydrogen" }

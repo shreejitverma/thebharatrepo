@@ -1,0 +1,66 @@
+id: event.karnataka-nagavi-school-endowed
+type: event
+kind: science
+names:
+  en: Chalukya-era charter endows a ghatikasthana college and library at Nagavi
+  iast: Nāgāvī-ghaṭikāsthāna-śāsanam
+  native: ನಾಗಾವಿ ಘಟಿಕಾಸ್ಥಾನ ದಾನಶಾಸನ
+  nativeLang: kn
+summary: >-
+  A Kannada and Sanskrit stone inscription dated Shaka 980 (1058 CE) from the reign of Western
+  Chalukya king Trailokyamalla Someshvara I records land obtained from the king by the general and minister Madhusudana (Madhuvarasa)
+  for a ghatikasthana college at Nagai (Nagavi). The foundation provided for 200 Vedic students,
+  52 students of the Shastras, six teachers, and six librarians (sarasvati-bhandarikas).
+summaries:
+  kids: >-
+    A 1058 CE stone inscription at Nagai in Karnataka records land gifts for a college of 252
+    students, six teachers, and six librarians.
+  teen: >-
+    Dated 1058 CE under Western Chalukya rule, the Nagavi inscription details an endowment for a
+    ghatikasthana supporting 252 students in Vedas and philosophy alongside six librarians.
+region: Nagai (Nagavi), Kalaburagi District, Karnataka
+location:
+  name: Nagai
+  lat: 17.131
+  lon: 77.015
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1058
+      latest: 1058
+      precision: year
+      circa: false
+    grade: A
+    label: Shaka 980 date in the Nagai inscription
+    sources:
+      - src.krishnamacharlu-1928-inscriptions-of-nagai
+      - src.yazdani-1960-early-history-deccan-part1
+    note: >-
+      The inscription is dated Shaka 980, Vilambi, at the Uttarayana-samkramana under
+      Trailokyamalla Someshvara I; Krishnamacharlu equates the date with 24 December 1058 CE.
+claims:
+  - text: >-
+      The endowment maintained 200 students of the Vedas, 52 students of the Shastras, three Vedic
+      teachers, three teachers of Bhatta Mimamsa, Nyaya and Prabhakara Mimamsa, and six librarians.
+    grade: A
+    sources:
+      - src.krishnamacharlu-1928-inscriptions-of-nagai
+      - src.scharfe-2002-education-in-ancient-india
+  - text: >-
+      The Nagai ghatikasthana combined Brahmanical higher learning in philosophy and ritual with a
+      formal manuscript library (sarasvati-bhandagara).
+    grade: B
+    sources:
+      - src.scharfe-2002-education-in-ancient-india
+      - src.yazdani-1960-early-history-deccan-part1
+relations:
+  - kind: patronised-by
+    target: polity.chalukya-dynasty-of-kalyani
+tags:
+  - chalukya
+  - ghatika
+  - library
+  - epigraphy
+review:
+  status: draft
+  author: gemini-4-hydrogen

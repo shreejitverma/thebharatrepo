@@ -1,0 +1,47 @@
+id: event.anandamayi-ma-dhaka-siddheshwari-ashram
+type: event
+kind: dharma
+names:
+  en: Anandamayi Ma revives the Siddheshwari Kali site in Dhaka following her ecstatic self-initiation
+  iast: Ānandamayī Mā Dhākā Siddhēśvarī Kālī-pīṭha
+  native: আনন্দময়ী মা ঢাকা সিদ্ধেশ্বরী কালী আশ্রম
+  nativeLang: bn
+  alternates:
+    - Anandamayi Ma at Siddheshwari Kali temple, Dhaka
+summary: >-
+  Between 1922 and 1926, Nirmala Sundari Devi (1896 to 1982), known as Anandamayi Ma, underwent
+  spontaneous yogic sadhana and self-initiation in Bajitpur (1922) before moving to Dhaka (1924)
+  and reviving worship at the neglected Siddheshwari Kali shrine (1925 to 1926). The ashram
+  became the launchpad for her cross-regional spiritual following.
+summaries:
+  kids: >-
+    From 1922 to 1926 in eastern Bengal (now Bangladesh), the mystic Anandamayi Ma discovered her inner path through
+    self-initiation and helped restore an old Kali temple at Siddheshwari in Dhaka.
+  teen: >-
+    Between her spontaneous 1922 self-initiation in Bajitpur and 1926 in Dhaka, Anandamayi Ma
+    revived the Siddheshwari Kali site and drew a circle of devotees that launched a major
+    twentieth-century Bengali Shakta-devotional movement.
+region: Bajitpur and Dhaka, Bangladesh
+location: { name: "Siddheshwari Kali Temple, Dhaka, Bangladesh", lat: 23.7433, lon: 90.4111 }
+datings:
+  - method: documentary
+    range: { earliest: "1922", latest: "1926", precision: year, circa: false }
+    grade: B
+    label: Bajitpur self-initiation (1922) to Siddheshwari Kali ashram establishment (1926)
+    sources: [src.hallstrom-2008-mother-of-bliss, src.mcdaniel-1989-madness-of-the-saints, src.mcdaniel-2004-offering-flowers]
+    note: Biographical and scholarly reconstructions date her spontaneous self-diksha in Bajitpur to August 1922, her arrival in Dhaka's Shahbag gardens with husband Bholanath in 1924, and the restoration and kirtan gatherings at Siddheshwari by 1926.
+claims:
+  - text: >-
+      Lisa Lassell Hallstrom and June McDaniel document how Anandamayi Ma acted without a living
+      human guru during her 1922 Bajitpur self-initiation, displaying involuntary kriyas and
+      mantra recitation before moving to Dhaka in 1924.
+    grade: B
+    sources: [src.hallstrom-2008-mother-of-bliss, src.mcdaniel-1989-madness-of-the-saints]
+  - text: >-
+      In Dhaka between 1924 and 1926, she uncovered and helped restore the ruined Siddheshwari
+      Kali shrine, where devotee Jyotish Chandra Roy ("Bhaiji") gave her the title Anandamayi Ma
+      and helped build a dedicated sanctuary and ashram.
+    grade: B
+    sources: [src.hallstrom-2008-mother-of-bliss, src.mcdaniel-2004-offering-flowers]
+tags: [anandamayi-ma, dhaka, siddheshwari, bangladesh, shakta, women-mystics]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,26 @@
+id: event.terre-rouge-kovil-established
+type: event
+kind: dharma
+names:
+  en: "Tamil patrons establish the Sinatambou Kovil at Terre Rouge"
+summary: "The Sinnatambou brothers bought land at Terre Rouge in 1845 for a Tamil Hindu temple. Craftsmen from India helped build it, and ceremonies took place there around 1850."
+summaries:
+  kids: "Two brothers bought land for a Tamil Hindu temple in Mauritius. Craftsmen from India helped build it, and worshippers gathered there around 1850."
+  teen: "A land purchase and accounts of ceremonies let historians trace the founding of the Terre Rouge kovil. Tamil sponsors and craftsmen helped establish communal worship in nineteenth-century Mauritius."
+region: "Terre Rouge, Mauritius"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1845", latest: "1850", precision: year, circa: true }
+    grade: B
+    sources: [src.bates-2023-interrogating-orientalism]
+    label: "Land purchase to first known ceremonies"
+    note: "The Sinnatambou brothers bought the land in 1845 and ceremonies were held around 1850."
+claims:
+  - text: "Bates and Carter identify Arounassalon and Vingtassa Sinnatambou as the purchasers of the temple site on 30 October 1845."
+    grade: B
+    sources: [src.bates-2023-interrogating-orientalism]
+  - text: "The brothers enlisted craftsmen from India to build the temple, where ceremonies were held around 1850."
+    grade: B
+    sources: [src.bates-2023-interrogating-orientalism]
+tags: ["hindu diaspora","temple","mauritius"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,56 @@
+id: event.mahanirvana-tantra-bengal-circulation
+type: event
+kind: dharma
+names:
+  en: The Mahanirvana Tantra circulates in Bengal through Hariharananda Bharati's commentary
+  iast: Mahānirvāṇa Tantra
+  native: মহানির্বাণ তন্ত্র
+  nativeLang: bn
+  alternates:
+    - Circulation of the Mahanirvana Tantra in Bengal
+summary: >-
+  Between the late eighteenth and early nineteenth centuries CE, the Mahanirvana Tantra entered
+  learned circulation in Bengal, later paired with Hariharananda Bharati's commentary. Merging
+  Shakta liturgy with Advaita Vedanta and social-legal injunctions, it influenced Rammohun Roy's
+  circle and became the anchor text of Sir John Woodroffe's colonial-era Tantric publications.
+summaries:
+  kids: >-
+    Around 1800 in Bengal, a Sanskrit book called the Mahanirvana Tantra began to be read and
+    quoted by Indian reformers, and later by English translators.
+  teen: >-
+    Circulating in Bengal around the late 18th to early 19th century CE, the Mahanirvana Tantra
+    and Hariharananda Bharati's commentary blended goddess worship with nondual Vedanta and
+    social reform ideals, though scholars debate whether the text was newly composed then or older.
+region: Kolkata (Calcutta) and Bengal
+location: { name: "Kolkata, West Bengal", lat: 22.5726, lon: 88.3639 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1775", latest: "1830", precision: decade, circa: true }
+    grade: C
+    label: Bengali manuscript and commentary circulation of the Mahanirvana Tantra
+    sources: [src.urban-1995-mahanirvana-tantra, src.strube-2022-global-tantra, src.taylor-2012-woodroffe-tantra-bengal]
+    note: Hugh Urban and Julian Strube, following J. Duncan M. Derrett, examine linguistic, legal, and Vedantic markers locating the extant text's circulation and likely composition or major redaction to late eighteenth- or early nineteenth-century Bengal around Hariharananda Bharati.
+debate: >-
+  Indologists and legal historians including J. Duncan Derrett and Hugh B. Urban argue that the
+  extant Mahanirvana Tantra was composed or substantially recast in late eighteenth-century Bengal,
+  possibly in Hariharananda Bharati's circle, to articulate a Vedantized, Brahman-centered reform
+  Tantra; Arthur Avalon (1913) and traditional exponents maintained an older scriptural origin
+  subsequently popularized by Hariharananda.
+claims:
+  - text: >-
+      Hugh Urban analyzes how Hariharananda Bharati's commentary and Rammohun Roy's citations
+      presented the Mahanirvana Tantra as a rationalized, philosophical scripture compatible
+      with Upanishadic monotheism and social legislation.
+    grade: B
+    sources: [src.urban-1995-mahanirvana-tantra, src.strube-2022-global-tantra]
+  - text: >-
+      Translated in 1913 by Arthur Avalon (John Woodroffe) as Tantra of the Great Liberation, the
+      Mahanirvana Tantra shaped modern global impressions of sanitized, philosophical Tantra.
+    grade: B
+    sources: [src.avalon-1913-mahanirvana-tantra, src.taylor-2012-woodroffe-tantra-bengal]
+relations:
+  - { kind: related-to, target: person.raja-ram-mohan-roy }
+  - { kind: related-to, target: event.arthur-avalon-publishes-serpent-power }
+  - { kind: related-to, target: event.krishnananda-assembles-tantrasara }
+tags: [mahanirvana-tantra, hariharananda-bharati, rammohun-roy, bengal, tantra, vedanta]
+review: { status: draft, author: "gemini-4-hydrogen" }

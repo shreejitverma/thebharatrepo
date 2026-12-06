@@ -1,0 +1,31 @@
+id: event.hindu-mahasabha-organizes-nationally
+type: event
+kind: event
+names:
+  en: "The Hindu Mahasabha organizes on an all-India basis"
+  native: "अखिल भारतीय हिन्दू महासभा"
+  nativeLang: hi
+  iast: "Akhil Bhāratīya Hindū Mahāsabhā"
+summary: "At the Haridwar Kumbh Mela in 1915, organizers brought regional Hindu associations together in an all-India Hindu Sabha. It later adopted the name Hindu Mahasabha."
+summaries:
+  kids: "Representatives from several Hindu associations formed a larger organization to speak on public issues."
+  teen: "The Haridwar meeting brought regional Hindu sabhas into an all-India organization. Its relationship with the Indian National Congress and its political program evolved afterward."
+region: "Haridwar, United Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1915", latest: "1915", precision: year, circa: false }
+    grade: B
+    sources: [src.gordon-1975-hindu-mahasabha-and-congress, src.bapu-2012-hindu-mahasabha-in-colonial-north-india]
+    note: "Gordon and Bapu place the all-India founding in 1915."
+claims:
+  - text: "The 1915 gathering drew on earlier regional organizing, including the Punjab Hindu Sabha."
+    grade: B
+    sources: [src.bapu-2012-hindu-mahasabha-in-colonial-north-india, src.gordon-1975-hindu-mahasabha-and-congress]
+  - text: "The organization subsequently developed a distinct political program while sharing some personnel and activity with the Congress."
+    grade: B
+    sources: [src.gordon-1975-hindu-mahasabha-and-congress]
+relations:
+  - { kind: related-to, target: event.indian-national-congress }
+  - { kind: related-to, target: event.rss-established-nagpur }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

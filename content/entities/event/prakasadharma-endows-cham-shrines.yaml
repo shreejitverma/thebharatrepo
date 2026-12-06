@@ -1,0 +1,60 @@
+id: event.prakasadharma-endows-cham-shrines
+type: event
+kind: dharma
+names:
+  en: Prakashadharma sets up the dated My Son stele of the Cham Shiva shrines
+  iast: Prakāśadharma-praśasti
+  native: प्रकाशधर्मप्रशस्ति
+summary: >-
+  In Saka 579 (657 or 658 CE), King Prakashadharma (Vikrantavarman I) of Champa set up the
+  Sanskrit stele C.96 at My Son, the earliest precisely dated inscription of Champa. It sets out
+  his royal genealogy, names the Shiva shrines of Ishaneshvara, Bhadreshvara and Prabhaseshvara, and
+  preserves the earliest known epigraphic version of the Kaundinya and Soma origin legend.
+summaries:
+  kids: >-
+    About 1,360 years ago in central Vietnam, King Prakashadharma set up a stone at the Shiva temples
+    of My Son telling the story of his family, including a legend of a sage who married a serpent
+    princess.
+  teen: >-
+    Prakashadharma's My Son stele of 657 or 658 CE is the first precisely dated Cham inscription. It
+    records the king's ancestry, the shrines of the My Son sanctuary, and the legend of Kaundinya
+    and the Naga princess Soma.
+region: My Son Valley, Quang Nam, Vietnam
+location: { name: "My Son Sanctuary", lat: 15.764, lon: 108.124 }
+datings:
+  - method: epigraphic
+    range: { earliest: "657 CE", latest: "658 CE", precision: year, circa: true }
+    grade: A
+    label: Saka 579 in My Son inscription C.96
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+      - src.schweyer-2011-ancient-vietnam
+    note: Stele C.96 bears the Saka year 579, which falls in 657 or 658 CE; it is usually cited as 658 CE.
+claims:
+  - text: >-
+      Stele C.96 of Saka 579 records the genealogy of Prakashadharma and names the divine triad of
+      Ishaneshvara, Bhadreshvara and Prabhaseshvara at My Son.
+    grade: A
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+  - text: >-
+      The stele tells how the Brahmin Kaundinya planted a javelin received from Ashvatthama and
+      married Soma, daughter of a Naga king, founding a royal line.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.miksic-2017-ancient-southeast-asia
+  - text: >-
+      Prakashadharma also dedicated a sanctuary to the poet Valmiki at Tra Kieu (C.173), attesting
+      reverence for the Ramayana tradition in seventh-century Champa.
+    grade: B
+    sources:
+      - src.schweyer-2011-ancient-vietnam
+      - src.sanderson-2009-saiva-age
+relations:
+  - { kind: related-to, target: event.kaundinya-marries-soma-in-tradition }
+wikidata: null
+tags: [champa, my-son, prakasadharma, shaivism, kaundinya]
+review: { status: draft, author: "gemini-4-hydrogen" }

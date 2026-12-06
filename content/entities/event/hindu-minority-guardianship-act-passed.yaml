@@ -1,0 +1,33 @@
+id: event.hindu-minority-guardianship-act-passed
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Hindu Minority and Guardianship Act"
+  native: "हिन्दू अप्राप्तवयता और संरक्षकता अधिनियम का अधिनियमन"
+summary: >-
+  The Act codified aspects of guardianship of children under Hindu personal law. It supplemented the Guardians and Wards Act of 1890.
+summaries:
+  kids: >-
+    Parliament made rules about who can look after a child and make decisions about the child's property.
+  teen: >-
+    The Act identifies natural guardians, limits their powers over a minor's property and directs courts to give the child's welfare priority.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "1956", latest: "1956", precision: day, circa: false }
+    grade: A
+    label: "25 August 1956 enactment"
+    sources: ["src.india-1956-hindu-minority-guardianship-act"]
+claims:
+  - text: >-
+      A natural guardian generally needs the court's permission to sell or otherwise transfer a minor's immovable property.
+    grade: A
+    sources: [{ id: "src.india-1956-hindu-minority-guardianship-act", locator: "Section 8" }]
+  - text: >-
+      In appointing or declaring a guardian, the court must treat the minor's welfare as paramount.
+    grade: A
+    sources: [{ id: "src.india-1956-hindu-minority-guardianship-act", locator: "Section 13" }]
+relations:
+  - { kind: related-to, target: event.constituent-assembly-debates-hindu-code }
+tags: ["personal-law","guardianship"]
+review: { status: draft, author: codex-gpt-6 }

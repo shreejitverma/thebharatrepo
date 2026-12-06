@@ -1,0 +1,50 @@
+id: event.national-institute-of-siddha-opens
+type: event
+kind: science
+names:
+  en: The National Institute of Siddha begins operating in Chennai
+  iast: Tēciya Citta Maruttuva Niṟuvaṉam toṭakkam
+  native: தேசிய சித்த மருத்துவ நிறுவனம் தொடக்கம், சென்னை
+  nativeLang: ta
+  alternates:
+    - Inauguration of the National Institute of Siddha, Chennai
+summary: >-
+  On September 3, 2005, the National Institute of Siddha at Tambaram Sanatorium in Chennai was
+  formally inaugurated as a joint undertaking of the Government of India and the Government of
+  Tamil Nadu. Operating under the central Ministry responsible for AYUSH, it gave Tamil Siddha
+  medicine a national apex center for postgraduate education, research, and clinical care.
+summaries:
+  kids: >-
+    Opened in Chennai on September 3, 2005, the National Institute of Siddha provides hospital
+    care, research labs, and advanced degrees in traditional Tamil Siddha medicine.
+  teen: >-
+    Inaugurated on September 3, 2005 in Chennai as a central-state partnership under the Ministry
+    of AYUSH, the National Institute of Siddha established a national apex institution for
+    postgraduate training, clinical hospital services, and research in Siddha medicine.
+region: Tambaram Sanatorium, Chennai, Tamil Nadu
+location: { name: "National Institute of Siddha, Tambaram, Chennai", lat: 12.9369, lon: 80.1301 }
+datings:
+  - method: documentary
+    range: { earliest: "2005", latest: "2005", precision: year, circa: false }
+    grade: A
+    label: Official inauguration of the National Institute of Siddha (September 3, 2005)
+    sources: [src.nis-2005-national-institute-of-siddha, src.weiss-2009-recipes-for-immortality]
+    note: Official institute records document outpatient services beginning prior to its formal dedication by the Prime Minister of India on September 3, 2005.
+claims:
+  - text: >-
+      National Institute of Siddha records confirm its joint central-Tamil Nadu establishment
+      under the central AYUSH ministry and formal inauguration on September 3, 2005 at Tambaram
+      Sanatorium in Chennai.
+    grade: A
+    sources: [src.nis-2005-national-institute-of-siddha]
+  - text: >-
+      Richard S. Weiss situates the Tambaram institute within the post-independence institutional
+      consolidation of Tamil Siddha medicine, providing specialized postgraduate (MD Siddha)
+      departments, doctoral research, and clinical practice.
+    grade: B
+    sources: [src.weiss-2009-recipes-for-immortality]
+relations:
+  - { kind: related-to, target: event.siddha-medicine-institutional-training-begins }
+  - { kind: related-to, target: event.tirumular-verses-ordered }
+tags: [national-institute-of-siddha, siddha-medicine, chennai, tamil-nadu, ayush]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,27 @@
+id: event.brahmo-rupture-cooch-behar-marriage
+type: event
+kind: dharma
+names:
+  en: "The Cooch Behar marriage prompts a Brahmo split"
+summary: "In 1878, the marriage ceremony of Suniti Devi, daughter of Keshab Chandra Sen, and Nripendra Narayan, the ruler of Cooch Behar, deepened a dispute within Sen's Brahmo Samaj of India. Dissenters formed the Sadharan Brahmo Samaj later that year."
+summaries:
+  kids: "When a reform leader's young daughter married a ruler, some members of his group objected. The disagreement helped lead them to form a new group."
+  teen: "Dissenters saw the ceremony between two minors as inconsistent with Sen's reform commitments. Defenders treated it as a betrothal. The controversy sharpened earlier disputes over authority in the movement."
+region: "Cooch Behar and Calcutta"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1878", latest: "1878", precision: year, circa: false }
+    grade: B
+    sources: [src.damen-1983-crisis-and-religious-renewal, src.jones-1989-socio-religious-reform-movements]
+    note: "The marriage and the resulting organizational split took place in 1878."
+claims:
+  - text: "Critics objected to the ages of both partners and to the ceremony. Defenders argued that the 1878 ceremony was a betrothal."
+    grade: B
+    sources: [src.damen-1983-crisis-and-religious-renewal, src.majumdar-2009-marriage-and-modernity]
+  - text: "Dissenters formed the Sadharan Brahmo Samaj in 1878."
+    grade: B
+    sources: [src.damen-1983-crisis-and-religious-renewal, src.jones-1989-socio-religious-reform-movements]
+relations:
+  - { kind: related-to, target: tradition.brahmo-sabha }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,63 @@
+id: event.vardhamana-comments-on-gangesha
+type: event
+kind: science
+names:
+  en: Vardhamana Upadhyaya writes commentaries on Gangesha's Tattvacintamani
+  iast: Vardhamānopādhyāya-kṛta-Tattvacintāmaṇi-prakāśaḥ
+  native: वर्धमानोपाध्यायकृत-तत्त्वचिन्तामणि-प्रकाशः
+  nativeLang: sa-Deva
+summary: >-
+  Working in Mithila in the mid-to-late fourteenth century, Vardhamana Upadhyaya wrote foundational
+  commentaries on the Tattvacintamani of his father Gangesha Upadhyaya and on earlier Nyaya and
+  Vaisheshika classics. His works carried Navya Nyaya technical analysis into an organized
+  commentarial tradition in northern Bihar.
+summaries:
+  kids: >-
+    Vardhamana, the son of the logician Gangesha, wrote clear guides explaining his father's new
+    methods of logical reasoning in Mithila.
+  teen: >-
+    In fourteenth-century Mithila, Vardhamana Upadhyaya commented on Gangesha's Tattvacintamani
+    and classical Nyaya-Vaisheshika treatises, consolidating Navya Nyaya as a scholastic lineage.
+region: Mithila, Bihar
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1320
+      latest: 1380
+      precision: decade
+      circa: true
+    grade: B
+    label: Generation following Gangesha Upadhyaya in Mithila
+    sources:
+      - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha
+      - src.ganeri-2023-early-modern-india
+    note: >-
+      Scholars place Vardhamana's active period in the generation immediately after his father
+      Gangesha in fourteenth-century Mithila.
+claims:
+  - text: >-
+      Vardhamana authored the Tattvacintamaniprakasha along with commentaries on Udayana's
+      Nyayakusumanjali, Kiranavali, and Nyayalilavati.
+    grade: B
+    sources:
+      - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha
+  - text: >-
+      His commentarial corpus anchored the early Mithila phase of Navya Nyaya before the school's
+      major expansion in Bengal.
+    grade: B
+    sources:
+      - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha
+      - src.ganeri-2023-early-modern-india
+relations:
+  - kind: related-to
+    target: person.gangesha
+  - kind: part-of
+    target: tradition.navya-nyaya
+tags:
+  - navya-nyaya
+  - mithila
+  - logic
+  - philosophy
+review:
+  status: draft
+  author: gemini-4-hydrogen

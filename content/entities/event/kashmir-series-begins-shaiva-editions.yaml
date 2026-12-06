@@ -1,0 +1,45 @@
+id: event.kashmir-series-begins-shaiva-editions
+type: event
+kind: science
+names:
+  en: The Kashmir Series of Texts and Studies begins publishing Shaiva editions
+  iast: Kāśmīrasaṃskṛtagranthāvali-prakāśanārambhaḥ
+  native: काश्मीरसंस्कृतग्रन्थावलिप्रकाशनारम्भः
+  nativeLang: sa-Deva
+summary: >-
+  In 1911, the Research Department of Jammu and Kashmir State under Jagadish Chandra Chatterji began
+  publishing the Kashmir Series of Texts and Studies in Srinagar. Opening with Kshemaraja's Shiva Sutra
+  Vimarshini and later including Abhinavagupta's Tantraloka, the series made rare Kashmiri Shaiva
+  manuscripts accessible in print.
+summaries:
+  kids: >-
+    Starting in 1911, scholars in Srinagar began printing rare old manuscripts of Kashmir Shaivism in
+    a book series so people everywhere could read them.
+  teen: >-
+    Launched in 1911 by Jammu and Kashmir's Research Department under J. C. Chatterji, the Kashmir
+    Series of Texts and Studies edited and printed foundational Trika and Pratyabhijna manuscripts.
+region: Srinagar, Jammu and Kashmir
+location: { name: Srinagar, lat: 34.08, lon: 74.80 }
+datings:
+  - method: documentary
+    range: { earliest: "1911", latest: "1911", precision: year, circa: false }
+    grade: A
+    label: Imprint of Volume 1 in Srinagar
+    sources: [src.chatterji-1911-shiva-sutra-vimarshini]
+    note: Volume 1, The Shiva Sutra Vimarshini edited by J. C. Chatterji, was issued in 1911 by the Archaeological and Research Department, Srinagar.
+claims:
+  - text: >-
+      Volume 1 of the series printed Vasugupta's Shiva Sutras together with Kshemaraja's Vimarshini
+      commentary under the editorship of J. C. Chatterji in 1911.
+    grade: A
+    sources: [src.chatterji-1911-shiva-sutra-vimarshini]
+  - text: >-
+      Later volumes edited by Mukund Ram Shastri and Madhusudan Kaul Shastri published Abhinavagupta's
+      Tantraloka with Jayaratha's commentary starting in 1918.
+    grade: A
+    sources: [src.abhinavagupta-1918-tantraloka]
+relations:
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+  - { kind: related-to, target: text.tantraloka }
+tags: [kashmir-shaivism, print-history, sanskrit, manuscripts]
+review: { status: draft, author: "gemini-4-hydrogen" }

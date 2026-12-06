@@ -1,0 +1,59 @@
+id: event.kamakshi-management-assigned-to-matha
+type: event
+kind: event
+names:
+  en: The Company transfers Kamakshi temple management to the Kumbakonam Shankaracharya
+  iast: Kāmākṣī-mandira-nyāsa-hastāntaram
+  native: காமாட்சி அம்மன் கோயில் நிர்வாக மாற்றம்
+  nativeLang: ta
+  alternates:
+    - 1842 Kamakshi temple trusteeship transfer
+summary: >-
+  In 1842, the British East India Company transferred administrative management and trusteeship
+  of the Kamakshi Amman Temple in Kanchipuram to the Shankaracharya of the matha then based at
+  Kumbakonam (the Kanchi Kamakoti Peetham), while committees took over other Kanchipuram temples.
+  The temple's hereditary priests protested the arrangement.
+summaries:
+  kids: >-
+    In 1842, British officials handed over care and management of the Kamakshi temple in
+    Kanchipuram to the Shankaracharya monastery then based in Kumbakonam.
+  teen: >-
+    As the East India Company withdrew from direct administration of Hindu temples in Madras
+    Presidency, the Kumbakonam Shankaracharya matha became trustee of Kanchipuram's Kamakshi Amman
+    Temple in 1842, over the protests of its hereditary priests.
+region: Kanchipuram, Tamil Nadu
+location: { name: "Kamakshi Amman Temple, Kanchipuram, Tamil Nadu", lat: 12.8407, lon: 79.7032 }
+image:
+  commons: "File:Kamakshi Amman Temple complex and main building at Kanchipuram 18.jpg"
+  alt: Kamakshi Amman Temple complex at Kanchipuram, Tamil Nadu
+  credit: Pinakpani
+  license: CC BY 4.0
+datings:
+  - method: documentary
+    range: { earliest: "1842", latest: "1842", precision: year, circa: false }
+    grade: C
+    label: Colonial administrative transfer of Kamakshi temple trusteeship
+    sources: [src.cenkner-1983-tradition-of-teachers, src.stein-2025-constructing-kanchi]
+    note: >-
+      Accounts of the matha's management of the temple date it from 1842, during the Company's
+      withdrawal from direct temple control; the administrative order itself has not been located in
+      the works consulted, and the circumstances are told differently by the matha and its critics.
+claims:
+  - text: >-
+      During the Company's withdrawal from direct oversight of temples that it had managed under
+      Madras Regulation VII of 1817, the Kumbakonam Shankaracharya became trustee of Kanchipuram's
+      Kamakshi Amman Temple in 1842, a role contested by the hereditary temple priests.
+    grade: C
+    sources: [src.cenkner-1983-tradition-of-teachers, src.appadurai-1981-worship-conflict]
+  - text: >-
+      Arjun Appadurai and historical studies of Madras Presidency temples analyze how British
+      disengagement policies from the 1840s onward reshaped authority over Sri Vidya and Vaishnava
+      shrines by vesting formal trusteeship in monastic or lay committees.
+    grade: B
+    sources: [src.appadurai-1981-worship-conflict, src.stein-2025-constructing-kanchi]
+relations:
+  - { kind: located-at, target: site.kanchipuram }
+  - { kind: related-to, target: polity.east-india-company-rule }
+  - { kind: related-to, target: event.shankara-kanchi-claim }
+tags: [kamakshi, kanchipuram, kumbakonam, sri-vidya, east-india-company, matha]
+review: { status: draft, author: "gemini-4-hydrogen" }

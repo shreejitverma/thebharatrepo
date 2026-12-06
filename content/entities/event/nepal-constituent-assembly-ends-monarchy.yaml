@@ -1,0 +1,25 @@
+id: event.nepal-constituent-assembly-ends-monarchy
+type: event
+kind: event
+names:
+  en: "Nepal's Constituent Assembly abolishes the monarchy"
+summary: "Nepal's Constituent Assembly voted on 28 May 2008 to abolish the monarchy and establish a federal democratic republic. The vote ended the monarchy after Nepal's earlier declaration of secularism."
+summaries:
+  kids: "Nepal's elected assembly voted to end rule by a king. The assembly chose a republic, where the head of state does not inherit the job."
+  teen: "At its first sitting, the Assembly ended the monarchy by a vote of 560 to 4 among members present. The decision was part of a transition that followed the 2006 movement and adoption of an interim constitution."
+region: "Kathmandu, Nepal"
+datings:
+  - method: documentary
+    range: { earliest: "2008", latest: "2008", precision: day, circa: false }
+    grade: A
+    sources: [src.un-2008-nepal-peace-process]
+    label: "Constituent Assembly vote on 28 May 2008"
+claims:
+  - text: "The UN Secretary-General's contemporary report records the 560 to 4 vote and the creation of the offices of president and vice-president."
+    grade: A
+    sources: [src.un-2008-nepal-peace-process]
+  - text: "David Gellner and Chiara Letizia trace the declaration of secularism to the political transition that followed the civil war."
+    grade: B
+    sources: [src.gellner-2019-hinduism-secular-nepal]
+tags: ["hindu diaspora","nepal","constitutional history"]
+review: { status: draft, author: codex-gpt-6 }

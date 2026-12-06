@@ -1,0 +1,49 @@
+id: event.siddha-medicine-institutional-training-begins
+type: event
+kind: science
+names:
+  en: The Government School of Indian Medicine begins teaching Siddha in Madras
+  iast: Cittavaittiya kalvi toṭakkam, Ceṉṉai
+  native: சென்னை அரசு இந்திய மருத்துவப் பள்ளியில் சித்த மருத்துவக் கல்வி தொடக்கம்
+  nativeLang: ta
+  alternates:
+    - Government School of Indian Medicine opens Siddha section in Madras
+summary: >-
+  In 1924 to 1925, acting on the recommendations of the Madras Presidency's Usman Committee on
+  indigenous medicine, the provincial government established the Government School of Indian
+  Medicine in Madras (Chennai). Teaching Siddha alongside Ayurveda and Unani, it brought Tamil
+  siddhar medicine into public state credentialing.
+summaries:
+  kids: >-
+    In 1924-1925, Madras opened the Government School of Indian Medicine so students could
+    formally study traditional Siddha healing in classrooms and clinics.
+  teen: >-
+    Opened in Madras in late 1924 with classes starting in early 1925, the Government School of
+    Indian Medicine brought Tamil Siddha medicine alongside Ayurveda and Unani into public
+    degree training and hospital practice.
+region: Chennai (Madras), Tamil Nadu
+location: { name: "Chennai, Tamil Nadu", lat: 13.0827, lon: 80.2707 }
+datings:
+  - method: documentary
+    range: { earliest: "1924", latest: "1925", best: "1925", precision: year, circa: false }
+    grade: B
+    label: Madras Presidency establishment (November 1924) and teaching start (January 1925)
+    sources: [src.weiss-2009-recipes-for-immortality, src.kanagarathinam-2023-rise-of-siddha-medicine]
+    note: The school was founded in November 1924 and opened for teaching in January 1925, following the Usman Committee's report of 1923; G. Srinivasamurti was its first principal.
+claims:
+  - text: >-
+      Richard S. Weiss, D. V. Kanagarathinam and John Bosco Lourdusamy document how Tamil Siddha
+      practitioners lobbied the Usman Committee (formed in 1921, reporting in 1923) to recognize
+      Siddha as a medical system distinct from Ayurveda and Unani and worthy of state schooling.
+    grade: B
+    sources: [src.weiss-2009-recipes-for-immortality, src.kanagarathinam-2023-rise-of-siddha-medicine]
+  - text: >-
+      Bringing palm-leaf hereditary formulations attributed to Agastya, Tirumular, and Tamil
+      siddhars into standardized textbooks and clinical hospital training, the school laid the
+      institutional basis for state-licensed Siddha physicians.
+    grade: B
+    sources: [src.weiss-2009-recipes-for-immortality, src.wittich-2022-immortality-tirumantiram]
+relations:
+  - { kind: related-to, target: event.tirumular-verses-ordered }
+tags: [siddha-medicine, madras, chennai, tamil-nadu, siddhars, medical-history]
+review: { status: draft, author: "gemini-4-hydrogen" }

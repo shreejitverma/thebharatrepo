@@ -1,0 +1,77 @@
+id: event.ennayiram-college-endowed
+type: event
+kind: science
+names:
+  en: Chola endowment establishes a Vedic college and hostel at Ennayiram
+  iast: Eṇṇāyiram-vaidika-vidyāsthāna-dānaśāsanam
+  native: எண்ணாயிரம் வேதக் கல்லூரி மானியக் கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  An inscription on the Alagiya Narasimha Perumal temple at Ennayiram (then the Rajaraja
+  Vinnagar at Rajaraja-chaturvedimangalam) from the reign of Rajendra Chola I records an endowment
+  to support a residential Vedic college. It specifies allowances for some 340 students and 14
+  teachers across Veda, grammar, Mimamsa and Vedanta.
+summaries:
+  kids: >-
+    A Chola stone inscription at Ennayiram records a gift of farmland to feed and house hundreds of
+    students and teachers at a temple college.
+  teen: >-
+    Dating to Rajendra Chola I's reign, the Ennayiram temple inscription specifies student quotas,
+    teacher salaries, and a curriculum spanning the four Vedas, grammar, Mimamsa, and Vedanta.
+region: Ennayiram, Villupuram District, Tamil Nadu
+location:
+  name: Ennayiram
+  lat: 12.067
+  lon: 79.486
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1012
+      latest: 1044
+      precision: decade
+      circa: true
+    grade: B
+    label: Reign of Rajendra Chola I
+    sources:
+      - src.sastri-1955-the-colas
+      - src.scharfe-2002-education-in-ancient-india
+    note: >-
+      The record belongs to the reign of Rajendra Chola I (1012 to 1044 CE); popular accounts
+      often give about 1023 to 1025 CE, but this review could not confirm the regnal year.
+claims:
+  - text: >-
+      The Ennayiram record provides for a Vedic college and the feeding of its students and
+      teachers at the Vishnu temple then called Rajaraja Vinnagar.
+    grade: A
+    sources:
+      - src.sastri-1955-the-colas
+      - src.subbarayalu-2012-south-india-under-cholas
+  - text: >-
+      Provisions covered 270 junior students learning the Vedas and the Rupavatara grammar, 70
+      senior students studying Vyakarana, Prabhakara Mimamsa and Vedanta, and 14 teachers;
+      K. V. Subrahmanya Aiyar and S. R. Balasubrahmanyam give a total of 370 students.
+    grade: A
+    sources:
+      - src.scharfe-2002-education-in-ancient-india
+      - src.sastri-1955-the-colas
+      - { id: src.sastri-1932-epigraphia-indica-vol-21, locator: "No. 38, p. 223" }
+relations:
+  - kind: related-to
+    target: person.rajendra-chola-i
+  - kind: patronised-by
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: text.mimamsa-sutras
+image:
+  commons: "File:Ennayiram inscriptions.JPG"
+  alt: Stone inscriptions carved on the wall of the Alagiya Narasimha Perumal temple at Ennayiram
+  credit: Raamanp
+  license: CC BY-SA 3.0
+tags:
+  - chola
+  - epigraphy
+  - temple-college
+  - vedic-education
+review:
+  status: draft
+  author: gemini-4-hydrogen

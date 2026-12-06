@@ -1,0 +1,27 @@
+id: event.waterloo-temple-in-sea-rededicated
+type: event
+kind: dharma
+names:
+  en: "Trinidad completes the restoration of the Waterloo Temple in the Sea"
+summary: "A restoration committee rebuilt the Temple in the Sea off Waterloo in 1995. The project restored the offshore place of Hindu worship begun by Sewdass Sadhu."
+summaries:
+  kids: "People helped rebuild a temple that Sewdass Sadhu had started in the sea. A walkway links the temple to the shore."
+  teen: "The restoration renewed the offshore shrine at Waterloo begun by Sewdass Sadhu. It brought together a local committee, public assistance and contributions from abroad."
+region: "Waterloo, Trinidad"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1995", latest: "1995", precision: year, circa: false }
+    grade: B
+    sources: [src.farmer-temple-in-the-sea]
+    label: "Rebuilding completed in 1995"
+claims:
+  - text: "The National Trust credits the 1995 rebuilding to a committee chaired by Randal Rampersad, with help from the Unemployment Relief Programme and overseas contributors."
+    grade: B
+    sources: [src.farmer-temple-in-the-sea]
+  - text: "The temple stands on a constructed island in the Gulf of Paria and is reached by a causeway."
+    grade: B
+    sources: [src.farmer-temple-in-the-sea]
+relations:
+  - { kind: related-to, target: event.sewdass-builds-waterloo-shrine }
+tags: ["hindu diaspora","temple","trinidad"]
+review: { status: draft, author: codex-gpt-6 }

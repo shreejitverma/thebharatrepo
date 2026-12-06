@@ -1,0 +1,52 @@
+id: event.tirta-empul-spring-sponsored
+type: event
+kind: dharma
+names:
+  en: A Balinese royal charter sponsors the sacred spring at Tirta Empul
+summary: >-
+  In 962 CE (Saka 884), the Manukaya inscription of the Balinese ruler Sri Candrabhaya Singha
+  Warmadewa recorded royal care and regulation for the sacred spring at Air Mpul (Tirta Empul)
+  in Tampaksiring. The stone record anchors early state protection of Balinese water sanctuaries.
+summaries:
+  kids: >-
+    In 962 CE, a Balinese king had a stone inscription carved near Tampaksiring protecting the
+    sacred spring waters at Tirta Empul.
+  teen: >-
+    Dated to 962 CE, the Manukaya stone charter documents early Warmadewa royal patronage of the
+    Tirta Empul spring, linking ritual purification to Bali's water-temple system.
+region: Manukaya, Tampaksiring, Bali, Indonesia
+location: { name: "Tirta Empul, Tampaksiring", lat: -8.415, lon: 115.315 }
+datings:
+  - method: epigraphic
+    range: { earliest: "962 CE", latest: "962 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 884 in the Manukaya inscription
+    sources:
+      - src.unesco-2012-bali-subak
+      - src.kempers-1991-monumental-bali
+    note: The Old Balinese Manukaya inscription bears Saka year 884 (962 CE) and names King Candrabhaya Singha Warmadewa.
+claims:
+  - text: >-
+      The Manukaya stone inscription of Saka 884 (962 CE) records royal decrees concerning the
+      sacred bathing pools and spring of Air Mpul (Tirta Empul) under the Warmadewa dynasty.
+    grade: A
+    sources:
+      - src.unesco-2012-bali-subak
+      - src.kempers-1991-monumental-bali
+  - text: >-
+      Tirta Empul remains an active Balinese Hindu purification sanctuary integrated into the
+      Pakerisan watershed temple network.
+    grade: B
+    sources:
+      - src.unesco-2012-bali-subak
+      - src.stuart-fox-2002-pura-besakih
+relations:
+  - { kind: related-to, target: event.besakih-charters-confirm-shrine }
+wikidata: null
+image:
+  commons: "File:Tirta Empul Temple.jpg"
+  alt: Sacred spring purification pools at Pura Tirta Empul, Tampaksiring, Bali
+  credit: Julia Kado
+  license: CC BY-SA 4.0
+tags: [bali, tirta-empul, warmadewa, water-temple, epigraphy]
+review: { status: draft, author: "gemini-4-hydrogen" }

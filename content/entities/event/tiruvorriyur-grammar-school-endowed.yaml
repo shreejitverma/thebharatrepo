@@ -1,0 +1,72 @@
+id: event.tiruvorriyur-grammar-school-endowed
+type: event
+kind: science
+names:
+  en: Endowment supports the Sanskrit grammar hall at Tiruvorriyur
+  iast: Tiruvorriyūr-vyākaraṇadāna-maṇḍapa-śāsanam
+  native: திருவொற்றியூர் வியாகரணதான மண்டபக் கல்வெட்டு
+  nativeLang: ta
+summary: >-
+  Later Chola inscriptions at the Adhipurisvara temple in Tiruvorriyur record a hall for expounding
+  Sanskrit grammar, the Vyakaranadana-vyakhyana-mandapa, built around the thirty-fifth regnal year
+  of Kulottunga III by one Durgaiyandi Nayakan. The temple's Shiva was called Vyakaranadana
+  Perumal, "the lord who gave grammar", after the tradition that Shiva gave Panini the opening
+  aphorisms of his grammar.
+summaries:
+  kids: >-
+    At a temple in Tiruvorriyur near Chennai, Chola inscriptions record a special hall built for
+    teaching Sanskrit grammar, linked to the story that Shiva gave grammar to the sage Panini.
+  teen: >-
+    Early thirteenth-century Chola inscriptions at Tiruvorriyur record a hall for expounding
+    grammar (vyakarana-dana-vyakhyana-mandapa), reflecting local devotion to Shiva as the giver of
+    Panini's grammar.
+region: Tiruvorriyur, Chennai, Tamil Nadu
+location:
+  name: Tiruvorriyur
+  lat: 13.160
+  lon: 80.302
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1205
+      latest: 1220
+      precision: decade
+      circa: true
+    grade: B
+    label: About the thirty-fifth regnal year of Kulottunga III
+    sources:
+      - src.balasubrahmanyam-1975-middle-chola-temples
+      - src.scharfe-2002-education-in-ancient-india
+    note: >-
+      S. R. Balasubrahmanyam reports that the hall was built around the thirty-fifth year of
+      Kulottunga III (accession 1178 CE), that is, about 1213 CE.
+claims:
+  - text: >-
+      Inscriptions at Tiruvorriyur name the Vyakaranadana-vyakhyana-mandapa and record that it was
+      built by Durgaiyandi Nayakan in the reign of Kulottunga III.
+    grade: B
+    sources:
+      - src.balasubrahmanyam-1975-middle-chola-temples
+      - src.scharfe-2002-education-in-ancient-india
+  - text: >-
+      The deity at Tiruvorriyur was called Vyakaranadana Perumal, after the tradition that Shiva
+      produced the first fourteen aphorisms of Paninian grammar from his drum and gave them to
+      Panini; K. V. Subrahmanya Aiyar cites the hall as a place where Panini's grammar was
+      expounded.
+    grade: B
+    sources:
+      - src.balasubrahmanyam-1975-middle-chola-temples
+      - { id: src.sastri-1932-epigraphia-indica-vol-21, locator: "No. 38, p. 223" }
+relations:
+  - kind: patronised-by
+    target: polity.chola-dynasty
+  - kind: related-to
+    target: text.ashtadhyayi
+tags:
+  - chola
+  - vyakarana
+  - sanskrit-grammar
+  - temple-school
+review:
+  status: draft
+  author: gemini-4-hydrogen

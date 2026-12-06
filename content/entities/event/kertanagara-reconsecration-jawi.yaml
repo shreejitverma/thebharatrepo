@@ -1,0 +1,54 @@
+id: event.kertanagara-reconsecration-jawi
+type: event
+kind: dharma
+names:
+  en: Candi Jawi commemorates Kertanagara in Shaiva-Buddhist worship
+summary: >-
+  Candi Jawi in East Java, founded by the Singhasari ruler Kertanagara (d. 1292 CE), was maintained
+  after his death as a sanctuary associated with him. The Nagarakretagama describes it as a Shaiva
+  shrine crowned by a Buddhist Akshobhya image, struck by lightning in 1331 CE and then restored.
+summaries:
+  kids: >-
+    King Kertanagara of East Java founded Candi Jawi, a temple that brought Shiva and Buddha worship
+    together, and it was cared for in his memory after he died in 1292 CE.
+  teen: >-
+    Founded by Kertanagara and restored after lightning struck it in 1331 CE, Candi Jawi kept his
+    memory through a Shaiva sanctuary topped with Buddhist imagery, as the poet Prapanca describes.
+region: Prigen, Pasuruan, East Java, Indonesia
+location: { name: "Candi Jawi, Pasuruan", lat: -7.662, lon: 112.669 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1292 CE", latest: "1332 CE", precision: decade, circa: true }
+    grade: B
+    label: From Kertanagara's death to the restoration after the 1331 CE lightning strike
+    sources:
+      - src.robson-1995-desawarnana
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.reichle-2007-violence-and-serenity
+    note: The Nagarakretagama attributes Candi Jawi's foundation to Kertanagara (d. 1292 CE) and dates a lightning strike to Saka 1253 (1331 CE), after which the temple was restored.
+claims:
+  - text: >-
+      Prapanca's Nagarakretagama describes Candi Jawi as a sanctuary founded by Kertanagara,
+      combining a Shaiva sanctum with a Buddhist Akshobhya image above, and reports that the
+      Akshobhya image was lost when lightning struck the temple in 1331 CE.
+    grade: B
+    sources:
+      - src.robson-1995-desawarnana
+      - src.reichle-2007-violence-and-serenity
+  - text: >-
+      Standing stone reliefs and architectural ornament at Candi Jawi illustrate Majapahit-era
+      continuations of Singhasari royal commemoration.
+    grade: B
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.kieven-2013-following-cap-figure
+relations:
+  - { kind: related-to, target: event.candi-jago-royal-commemoration }
+wikidata: null
+image:
+  commons: "File:Candi Jawi A.JPG"
+  alt: Tall Shaiva-Buddhist tower sanctuary of Candi Jawi in Pasuruan, East Java
+  credit: ESCapade
+  license: CC BY-SA 3.0
+tags: [java, singhasari, candi-jawi, kertanagara, shiva-buddha]
+review: { status: draft, author: "gemini-4-hydrogen" }

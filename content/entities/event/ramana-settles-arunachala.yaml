@@ -1,0 +1,30 @@
+id: event.ramana-settles-arunachala
+type: event
+kind: dharma
+names:
+  en: "Ramana Maharshi arrives at Tiruvannamalai"
+  native: "திருவண்ணாமலைக்கு ரமண மகரிஷி வருகை"
+  nativeLang: ta
+  iast: "Tiruvaṇṇāmalaikku Ramaṇa Makariṣi Varukai"
+summary: "In 1896 the young Venkataraman, later known as Ramana Maharshi, left Madurai and settled at Tiruvannamalai, near the sacred hill of Arunachala. People later gathered there to hear his teachings on self-inquiry."
+summaries:
+  kids: "As a teenager, Ramana moved to the town below the sacred hill Arunachala. In later years people came to learn from him."
+  teen: "Arrival at Tiruvannamalai began Ramana's long association with Arunachala. His teaching community formed gradually around him at sites near the hill."
+region: "Tiruvannamalai, Madras Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1896", latest: "1896", precision: year, circa: false }
+    grade: B
+    sources: [src.narasimha-1976-self-realization, src.fort-1998-jivanmukti-in-transformation]
+    note: "Biographical accounts place his arrival at Tiruvannamalai in 1896."
+claims:
+  - text: "Venkataraman left Madurai as a teenager and stayed in and around the Arunachalesvara temple after reaching Tiruvannamalai."
+    grade: B
+    sources: [src.narasimha-1976-self-realization]
+  - text: "Ramana's teaching became associated with modern Advaita and with inquiry into the nature of the self."
+    grade: B
+    sources: [src.fort-1998-jivanmukti-in-transformation]
+relations:
+  - { kind: related-to, target: person.ramana-maharshi }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

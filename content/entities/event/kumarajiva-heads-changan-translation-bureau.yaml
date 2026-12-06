@@ -1,0 +1,70 @@
+id: event.kumarajiva-heads-changan-translation-bureau
+type: event
+kind: dharma
+names:
+  en: Kumarajiva directs the imperial Sanskrit translation bureau at Chang'an
+  iast: Kumārajīva
+  native: 鳩摩羅什
+  nativeLang: zh
+summary: >-
+  Brought to the Later Qin capital of Chang'an in 401 CE under Emperor Yao Xing, the Kucha-born,
+  Kashmir-trained scholar Kumarajiva directed a large state-sponsored translation assembly until his
+  death around 413 CE. His Chinese versions of the Lotus Sutra and Madhyamaka treatises reshaped East
+  Asian Buddhist philosophy and translation style.
+summaries:
+  kids: >-
+    Trained in Kashmir and Central Asia, the scholar Kumarajiva led a large translation team in
+    China from 401 to 413 CE, turning major Sanskrit Buddhist books into clear Chinese.
+  teen: >-
+    In Chang'an between 401 and 413 CE, Kumarajiva supervised hundreds of scholars in a state
+    translation bureau, producing influential Chinese editions of Mahayana sutras and Madhyamaka
+    treatises.
+region: Chang'an (Xi'an), China
+location:
+  name: Xi'an (Chang'an)
+  lat: 34.266
+  lon: 108.954
+datings:
+  - method: documentary
+    range:
+      earliest: 401
+      latest: 413
+      precision: year
+      circa: true
+    grade: B
+    label: Tenure at Chang'an under Later Qin patronage
+    sources:
+      - src.zurcher-2007-buddhist-conquest-of-china
+      - src.williams-2009-mahayana-buddhism
+    note: >-
+      Chinese dynastic and monastic chronicles record Kumarajiva's arrival in Chang'an in late 401
+      or early 402 CE and his translation work until his death, given as 413 CE (some sources say 409).
+claims:
+  - text: >-
+      Supported by Later Qin ruler Yao Xing, Kumarajiva led a collaborative bureau including Chinese
+      disciples such as Sengzhao and Sengrui, replacing earlier Daoist-inflected terminology with a
+      clearer Buddhist idiom.
+    grade: B
+    sources:
+      - src.zurcher-2007-buddhist-conquest-of-china
+      - src.kieschnick-2003-impact-buddhism-chinese-material
+  - text: >-
+      The bureau translated key Madhyamaka texts such as Nagarjuna's Mulamadhyamakakarika alongside
+      the Lotus Sutra (Saddharmapundarika) and Diamond Sutra.
+    grade: A
+    sources:
+      - src.williams-2009-mahayana-buddhism
+      - src.zurcher-2007-buddhist-conquest-of-china
+relations:
+  - kind: related-to
+    target: text.lotus-sutra
+  - kind: related-to
+    target: text.mulamadhyamakakarika
+tags:
+  - buddhism
+  - translation
+  - madhyamaka
+  - china
+review:
+  status: draft
+  author: gemini-4-hydrogen

@@ -1,0 +1,30 @@
+id: event.harichand-thakur-starts-matua-orakandi
+type: event
+kind: dharma
+names:
+  en: "Harichand Thakur gathers the Matua community at Orakandi"
+  native: "ওড়াকান্দিতে মতুয়া সম্প্রদায়ের সূচনা"
+  nativeLang: bn
+  iast: "Oṛākāndite Matuẏā Sampradāẏer Sūcanā"
+summary: "In nineteenth-century eastern Bengal, followers gathered around Harichand Thakur at Orakandi. The Matua community that emerged from his teaching became a religious and social institution for many Namasudras."
+summaries:
+  kids: "People gathered at Orakandi around the teachings of Harichand Thakur. The worship community they formed became known as the Matuas."
+  teen: "The Matua movement brought people together through devotional practice and a challenge to caste exclusion. A later religious biography helped give that community a shared account of its beginnings."
+region: "Orakandi, Faridpur District, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1850", latest: "1878", precision: decade, circa: true }
+    grade: C
+    label: "Formation around Harichand Thakur"
+    sources: [src.mukherjee-2018-matua-hagiography, src.bandyopadhyay-1997-caste-protest-identity]
+    note: "The movement took shape around Harichand in nineteenth-century eastern Bengal. Scholarship supports a gradual emergence and gives no secure foundation year."
+claims:
+  - text: "Harichand Thakur was the founding teacher of the nineteenth-century Matua sampradaya. Orakandi became a centre of Matua religious life."
+    grade: B
+    sources: [src.mukherjee-2018-matua-hagiography]
+  - text: "Tarak Chandra Sarkar's hagiography of Harichand was published in 1916. Sipra Mukherjee examines its role in shaping collective Matua identity."
+    grade: B
+    sources: [src.mukherjee-2018-matua-hagiography]
+relations: []
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

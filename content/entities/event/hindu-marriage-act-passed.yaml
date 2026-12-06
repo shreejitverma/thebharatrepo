@@ -1,0 +1,33 @@
+id: event.hindu-marriage-act-passed
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Hindu Marriage Act"
+  native: "हिन्दू विवाह अधिनियम का अधिनियमन"
+summary: >-
+  The Act codified conditions for marriage and provided for judicial separation and divorce for the communities within its scope.
+summaries:
+  kids: >-
+    Parliament set legal rules for who could marry under the Act and when a court could end a marriage.
+  teen: >-
+    The Act set statutory conditions for marriage and allowed a marriage to be solemnized according to the customary rites of either party.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "1955", latest: "1955", precision: day, circa: false }
+    grade: A
+    label: "18 May 1955 enactment"
+    sources: ["src.india-1955-hindu-marriage-act"]
+claims:
+  - text: >-
+      Section 5 requires that neither party already have a living spouse at the time of the marriage.
+    grade: A
+    sources: [{ id: "src.india-1955-hindu-marriage-act", locator: "Section 5" }]
+  - text: >-
+      Section 2 includes Buddhists, Jains and Sikhs within the statute's scope and provides an exception for members of Scheduled Tribes unless the central government directs otherwise.
+    grade: A
+    sources: [{ id: "src.india-1955-hindu-marriage-act", locator: "Section 2" }]
+relations:
+  - { kind: related-to, target: event.constituent-assembly-debates-hindu-code }
+tags: ["personal-law","marriage"]
+review: { status: draft, author: codex-gpt-6 }

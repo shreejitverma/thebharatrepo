@@ -1,0 +1,72 @@
+id: event.deccan-college-sanskrit-dictionary-started
+type: event
+kind: science
+names:
+  en: S. M. Katre launches the Historical Principles Encyclopaedic Sanskrit Dictionary at Pune
+  iast: Deccan-College-Aitihāsika-Saṃskṛta-Mahākośa-prakalpaḥ
+  native: डेक्कन कॉलेज ऐतिहासिक संस्कृत महाकोश प्रकल्प की शुरुआत
+  nativeLang: hi
+summary: >-
+  In 1948 at Deccan College, Pune, linguist Sumitra Mangesh Katre initiated An Encyclopaedic
+  Dictionary of Sanskrit on Historical Principles. Designed to trace every Sanskrit word through
+  chronologically ordered citations from a corpus of about 1,470 Sanskrit works ending around
+  1850 CE, its first fascicles appeared under general editor A. M. Ghatage from 1976 onward.
+summaries:
+  kids: >-
+    In 1948 in Pune, scholar S. M. Katre started a giant historical Sanskrit dictionary project
+    collecting real sentences from thousands of ancient texts and stone inscriptions.
+  teen: >-
+    Launched by S. M. Katre at Deccan College in 1948, the Historical Principles Sanskrit
+    Dictionary draws citations from about 1,470 Sanskrit works, from the Rigveda to texts of about
+    1850 CE, to map how word meanings evolved over time.
+region: Pune, Maharashtra
+location:
+  name: Deccan College, Pune
+  lat: 18.554
+  lon: 73.886
+datings:
+  - method: documentary
+    range:
+      earliest: 1948
+      latest: 1948
+      precision: year
+      circa: false
+    grade: A
+    label: Project inauguration at Deccan College in 1948
+    sources:
+      - src.koshashri-deccan-college-sanskrit-dictionary
+      - src.chatterji-1958-sanskrit-commission-report
+    note: >-
+      Deccan College states that the project was conceived and planned by S. M. Katre in 1948; the
+      1957 Sanskrit Commission report describes it as a major project of the institute.
+claims:
+  - text: >-
+      Planned by S. M. Katre in 1948, the dictionary is based on a primary corpus of 1,469 Sanskrit
+      treatises extending to the Hasyarnava of about 1850 CE.
+    grade: A
+    sources:
+      - src.koshashri-deccan-college-sanskrit-dictionary
+      - src.chatterji-1958-sanskrit-commission-report
+  - text: >-
+      Fascicle publication began in 1976 under A. M. Ghatage and continued under subsequent general
+      editors including S. D. Joshi, establishing a standard historical lexicon of Sanskrit.
+    grade: A
+    sources:
+      - src.hinuber-1999-encyclopaedic-dictionary-sanskrit
+      - src.koshashri-deccan-college-sanskrit-dictionary
+relations:
+  - kind: related-to
+    target: concept.vedic-sanskrit
+image:
+  commons: "File:Building of Deccan College Pune.jpg"
+  alt: Historic stone Gothic Revival main building of Deccan College Post-Graduate and Research Institute in Pune
+  credit: Mrigsii
+  license: CC BY-SA 4.0
+tags:
+  - lexicography
+  - pune
+  - sanskrit
+  - philology
+review:
+  status: draft
+  author: gemini-4-hydrogen

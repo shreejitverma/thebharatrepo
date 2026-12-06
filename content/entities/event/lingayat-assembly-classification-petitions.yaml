@@ -1,0 +1,57 @@
+id: event.lingayat-assembly-classification-petitions
+type: event
+kind: event
+names:
+  en: Lingayat associations press for recognition under colonial classification
+  iast: Liṅgāyata-Vīraśaiva gaṇanā āvēdanāni
+  native: ಲಿಂಗಾಯತ-ವೀರಶೈವ ಜನಗಣತಿ ಮನವಿಗಳು
+  nativeLang: kn
+  alternates:
+    - Early twentieth-century Lingayat census petitions
+summary: >-
+  From the 1901 Bombay and Mysore censuses through the early twentieth century, Lingayat and
+  Virashaiva associations (including the All-India Veerashaiva Mahasabha founded in 1904)
+  submitted competing petitions over census enumeration. Debate centered on whether to classify
+  the community as an autonomous Virashaiva-Lingayat identity or within Hindu varna categories.
+summaries:
+  kids: >-
+    Starting in the early 1900s, Lingayat and Virashaiva assemblies sent petitions to British
+    census officials asking to be recorded clearly according to their own beliefs and identity.
+  teen: >-
+    Early twentieth-century census petitions by Lingayat and Virashaiva assemblies in Karnataka
+    and Bombay Presidency disputed colonial caste tables, raising lasting debates over separate
+    religious recognition versus standing within Hindu social classifications.
+region: North Karnataka (Dharwad, Belagavi) and Mysore State
+location: { name: "Dharwad, Karnataka", lat: 15.4589, lon: 75.0078 }
+datings:
+  - method: documentary
+    range: { earliest: "1901", latest: "1931", precision: decade, circa: true }
+    grade: A
+    label: Colonial Census of India enumerations and community petitions (1901 to 1931)
+    sources: [src.enthoven-1901-census-bombay-report, src.boratti-2022-lingayat-assertions, src.mccormack-1963-lingayats-as-a-sect]
+    note: The 1901 Bombay Presidency Census Report by R. E. Enthoven, subsequent Mysore and Bombay census schedules, and early twentieth-century Mahasabha resolutions record formal petitions over Lingayat-Virashaiva naming and social classification.
+debate: >-
+  Petitions during the 1901 to 1931 censuses reflected divergent community positions: Virashaiva
+  and reformist spokesmen sought either separate census listing outside standard Shudra
+  classifications or equal Brahmanical/Dvi-ja status within Hindu lists, while later advocates
+  emphasized Basava's distinctive Sharana teachings as an independent religious tradition. Both
+  strands relied on colonial census categories that reshaped modern Karnataka identity politics.
+claims:
+  - text: >-
+      R. E. Enthoven's 1901 Bombay Census Report records deliberations with local committees over
+      how Lingayats should be grouped in presidency caste tables, reflecting objections to
+      lower-varna placements.
+    grade: A
+    sources: [src.enthoven-1901-census-bombay-report, src.boratti-2022-lingayat-assertions]
+  - text: >-
+      Vijayakumar Boratti and William McCormack analyze how petitions from Lingayat and
+      Virashaiva assemblies mobilized print, monastic leaders, and colonial census administration
+      to assert collective status as Virashaiva-Lingayats across Dharwad, Bombay, and Mysore.
+    grade: B
+    sources: [src.boratti-2022-lingayat-assertions, src.mccormack-1963-lingayats-as-a-sect]
+relations:
+  - { kind: related-to, target: event.basava-kalyana-assembly }
+  - { kind: related-to, target: person.basava }
+  - { kind: related-to, target: person.akka-mahadevi }
+tags: [lingayat, virashaiva, census, karnataka, bombay-presidency, identity]
+review: { status: draft, author: "gemini-4-hydrogen" }

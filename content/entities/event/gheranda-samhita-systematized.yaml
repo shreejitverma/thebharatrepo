@@ -1,0 +1,67 @@
+id: event.gheranda-samhita-systematized
+type: event
+kind: dharma
+names:
+  en: Compilation of the seven-part Gheranda Samhita of yoga
+  iast: Gheraṇḍa-saṃhitā-saṅkalanam
+  native: घेरण्डसंहिता-सङ्कलनम्
+  nativeLang: sa-Deva
+summary: >-
+  In the late seventeenth or eighteenth century, likely in Bengal or eastern India, the Gheranda
+  Samhita codified a distinctive sevenfold discipline of yoga (ghatastha yoga) presented as a
+  dialogue between sage Gheranda and Chanda Kapali. Expanding earlier four-part schemes, it treats
+  thirty-two asanas alongside purification rites (shatkarma), mudras, breathwork, and meditation.
+summaries:
+  kids: >-
+    The Gheranda Samhita is an early modern yoga book written as a teacher-student dialogue
+    organizing cleansing, postures, breathing, and meditation into seven steps.
+  teen: >-
+    Compiled around the late seventeenth or eighteenth century, the Gheranda Samhita expands
+    hathayoga into a sevenfold program (shatkarma, asana, mudra, pratyahara, pranayama, dhyana,
+    samadhi) with Vaishnava-inflected framing.
+region: Eastern India (Bengal / Bihar)
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1650
+      latest: 1800
+      precision: century
+      circa: true
+    grade: B
+    label: Late seventeenth- to eighteenth-century manuscript and linguistic horizon
+    sources:
+      - src.mallinson-2004-gheranda-samhita
+      - src.mallinson-singleton-2017-roots-of-yoga
+    note: >-
+      James Mallinson places the Gheranda Samhita in the late seventeenth or early eighteenth
+      century on the basis of its borrowings from the Hathapradipika and later Bengali-script
+      manuscript distribution.
+claims:
+  - text: >-
+      The treatise teaches a sevenfold "yoga of the bodily vessel" (ghatastha yoga) opening with
+      six purificatory practices (shatkarma) and detailing thirty-two asanas and twenty-five mudras.
+    grade: A
+    sources:
+      - src.mallinson-2004-gheranda-samhita
+      - src.mallinson-singleton-2017-roots-of-yoga
+  - text: >-
+      Alongside the Hathapradipika and Shiva Samhita, the Gheranda Samhita formed the three-text
+      classical hathayoga canon translated and studied in nineteenth- and twentieth-century yoga
+      revivals.
+    grade: B
+    sources:
+      - src.singleton-2010-yoga-body
+      - src.mallinson-2004-gheranda-samhita
+relations:
+  - kind: related-to
+    target: event.svatmarama-assembles-hathapradipika
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - hatha-yoga
+  - yoga
+  - gheranda-samhita
+  - eastern-india
+review:
+  status: draft
+  author: gemini-4-hydrogen

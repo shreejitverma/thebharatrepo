@@ -1,0 +1,46 @@
+id: event.madhumati-matha-grants
+type: event
+kind: dharma
+names:
+  en: Patrons endow a Mattamayura Shaiva monastery at Madhumati
+  iast: Madhumatī-śaiva-maṭha-dānam
+  native: मधुमतीशैवमठदानम्
+summary: >-
+  Ninth- and tenth-century inscriptions from central India record grants establishing and supporting
+  a major Shaiva Siddhanta monastery at Madhumati, which V. V. Mirashi identified with Mahua near
+  Terahi and Kadwaha in Madhya Pradesh. Known through teachers styled Madhumateya, the seat was a
+  younger branch of the Mattamayura monastic network.
+summaries:
+  kids: >-
+    Donors in medieval central India gave land and support to build a Shaiva monastery at Madhumati,
+    where teachers trained new students.
+  teen: >-
+    Central Indian inscriptions commemorate teachers of Madhumati who received royal and local
+    endowments in the ninth and tenth centuries, anchoring one of the key centers of the Mattamayura
+    Shaiva order.
+region: Gopaksetra region (Shivpuri-Guna), Madhya Pradesh
+location: { name: "Kadwaha and Mahua region, Madhya Pradesh", lat: 24.96, lon: 77.95 }
+datings:
+  - method: epigraphic
+    range: { earliest: "850", latest: "1000", precision: century, circa: true }
+    grade: B
+    label: Epigraphic and architectural span of Madhumati-linked records
+    sources: [src.mirashi-1955-kalachuri-chedi-inscriptions, src.willis-1997-inscriptions-of-gopaksetra, src.sears-2009-fortified-mathas]
+    note: Inscriptions from the Kalachuri realm and the Gopakshetra region document the Madhumateya teachers across the ninth and tenth centuries CE; the identification of Madhumati with Mahua follows Mirashi.
+claims:
+  - text: >-
+      Epigraphs such as the Bilhari inscription of the Kalachuris and the Gurgi inscription refer
+      to Shaiva ascetics styled Madhumateya and to Madhumati as an abode of Siddhanta teachers of
+      the Mattamayura clan.
+    grade: A
+    sources: [src.mirashi-1955-kalachuri-chedi-inscriptions, src.willis-1997-inscriptions-of-gopaksetra]
+  - text: >-
+      Tamara Sears and Alexis Sanderson document how the Madhumati-Kadwaha monastic network combined
+      ascetic authority with permanent stone temples and fortified residential mathas.
+    grade: B
+    sources: [src.sears-2009-fortified-mathas, src.sanderson-2009-saiva-age]
+relations:
+  - { kind: related-to, target: event.ranod-mattamayura-endowment }
+  - { kind: related-to, target: polity.kalachuri-dynasty-tripuri }
+tags: [mattamayura, madhumati, matha, shaiva-siddhanta, epigraphy]
+review: { status: draft, author: "gemini-4-hydrogen" }

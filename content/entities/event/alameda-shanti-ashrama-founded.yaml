@@ -1,0 +1,28 @@
+id: event.alameda-shanti-ashrama-founded
+type: event
+kind: dharma
+names:
+  en: "Turiyananda and Vedanta students establish Shanti Ashrama"
+summary: "Swami Turiyananda and a group of Vedanta students established Shanti Ashrama in California's San Antonio Valley in 1900. The rural retreat became a setting for meditation and instruction."
+summaries:
+  kids: "A monk named Turiyananda and a group of students started a retreat in the California hills. They went there to meditate and study."
+  teen: "Shanti Ashrama gave Vedanta students a place to live and practise together for periods of study. Turiyananda led the retreat in the San Antonio Valley, in Santa Clara County."
+region: "San Antonio Valley, Santa Clara County, California, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1900", latest: "1900", precision: year, circa: false }
+    grade: B
+    sources: [src.vedanta-archive-northern-california]
+    label: "Beginning of the retreat in 1900"
+claims:
+  - text: "The Vedanta Archives place Turiyananda and his students at the San Antonio Valley property in 1900."
+    grade: B
+    sources: [src.vedanta-archive-northern-california]
+  - text: "Turiyananda used the retreat for teaching, chanting and meditation during his stay in California."
+    grade: B
+    sources: [src.vedanta-archive-northern-california]
+relations:
+  - { kind: related-to, target: person.ramakrishna }
+  - { kind: related-to, target: event.san-francisco-vedanta-temple-opened }
+tags: ["hindu diaspora","vedanta","united states"]
+review: { status: draft, author: codex-gpt-6 }

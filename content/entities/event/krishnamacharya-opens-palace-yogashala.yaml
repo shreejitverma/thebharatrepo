@@ -1,0 +1,69 @@
+id: event.krishnamacharya-opens-palace-yogashala
+type: event
+kind: dharma
+names:
+  en: T. Krishnamacharya begins teaching at the Mysore palace yogashala
+  iast: Tirumalai-Kṛṣṇamācārya-Maisūr-yogaśālā-prārambhaḥ
+  native: ತಿರುಮಲೈ ಕೃಷ್ಣಮಾಚಾರ್ಯರ ಮೈಸೂರು ಅರಮನೆ ಯೋಗಶಾಲೆ ಆರಂಭ
+  nativeLang: kn
+summary: >-
+  In 1933, under the patronage of Maharaja Krishnaraja Wadiyar IV, the scholar and yoga teacher
+  Tirumalai Krishnamacharya began running a yogashala in the Jaganmohan Palace at Mysore. Operating
+  until about 1950, it was where B. K. S. Iyengar, K. Pattabhi Jois and Indra Devi studied with him,
+  and it shaped several later lineages of modern postural yoga.
+summaries:
+  kids: >-
+    In 1933, the Maharaja of Mysore invited teacher T. Krishnamacharya to open a yoga school in
+    the palace, where he trained students who later taught yoga worldwide.
+  teen: >-
+    Appointed by Mysore Maharaja Krishnaraja Wadiyar IV in 1933, T. Krishnamacharya built a
+    systematic, athletic postural yoga curriculum at the palace yogashala that launched several
+    major global yoga styles.
+region: Mysuru (Mysore), Karnataka
+location:
+  name: Mysuru
+  lat: 12.305
+  lon: 76.655
+datings:
+  - method: documentary
+    range:
+      earliest: 1933
+      latest: 1933
+      precision: year
+      circa: false
+    grade: A
+    label: Opening of the Jaganmohan Palace yogashala in 1933
+    sources:
+      - src.sjoman-1999-yoga-tradition-mysore-palace
+      - src.singleton-2010-yoga-body
+    note: >-
+      Sjoman, working from Mysore palace records, and Singleton date the opening of the palace
+      yogashala to 1933; it closed around 1950 after the end of princely rule.
+claims:
+  - text: >-
+      Patronized by Krishnaraja Wadiyar IV, the Mysore palace yogashala systematized dynamic asana
+      sequences (vinyasa) alongside pranayama, philosophy, and therapeutic adjustments.
+    grade: B
+    sources:
+      - src.sjoman-1999-yoga-tradition-mysore-palace
+      - src.singleton-2010-yoga-body
+  - text: >-
+      Students of Krishnamacharya's Mysore period included B. K. S. Iyengar, K. Pattabhi Jois and
+      Indra Devi; his son T. K. V. Desikachar (born 1938) studied with him later, in Madras.
+    grade: B
+    sources:
+      - src.de-michelis-2005-history-of-modern-yoga
+      - src.bartos-2021-modern-transnational-yoga
+relations:
+  - kind: patronised-by
+    target: polity.kingdom-of-mysore
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - yoga
+  - mysore
+  - krishnamacharya
+  - modern-yoga
+review:
+  status: draft
+  author: gemini-4-hydrogen

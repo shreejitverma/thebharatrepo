@@ -1,0 +1,32 @@
+id: event.guruvayur-satyagraha-launch
+type: event
+kind: dharma
+names:
+  en: "Protesters begin the Guruvayur Satyagraha"
+  native: "ഗുരുവായൂർ സത്യാഗ്രഹം"
+  nativeLang: ml
+  iast: "Guruvāyūr Satyāgrahaṃ"
+summary: "Protesters led by K. Kelappan began a campaign at the Krishna temple at Guruvayur in November 1931. They demanded that Hindus excluded by caste be allowed to enter and worship."
+summaries:
+  kids: "People held a peaceful protest near the Krishna temple so that families barred by caste rules could worship there."
+  teen: "The campaign moved the question of access inside the temple into public debate in Malabar. Protest and negotiations continued into 1932."
+region: "Guruvayur, Malabar District, Madras Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1931", latest: "1931", precision: day, circa: false }
+    grade: B
+    sources: [src.menon-1994-caste-nationalism-and-communism, src.menon-2007-survey-of-kerala-history]
+    note: "The campaign began on 1 November 1931."
+claims:
+  - text: "Kerala Congress organizers supported the temple-entry campaign, and K. Kelappan became a leading figure in it."
+    grade: B
+    sources: [src.menon-1994-caste-nationalism-and-communism, src.menon-2007-survey-of-kerala-history]
+  - text: "The Zamorin, who was the temple trustee, opposed the demand. Kelappan fasted in 1932, and the temple still excluded worshippers by caste when the campaign ended."
+    grade: B
+    sources: [src.menon-1994-caste-nationalism-and-communism]
+relations:
+  - { kind: related-to, target: person.mahatma-gandhi }
+  - { kind: related-to, target: event.vaikom-satyagraha-launch }
+  - { kind: related-to, target: event.madras-passes-temple-entry-authorization }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

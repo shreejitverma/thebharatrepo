@@ -1,0 +1,70 @@
+id: event.central-sanskrit-universities-act-passed
+type: event
+kind: event
+names:
+  en: Parliament passes the Central Sanskrit Universities Act, 2020
+  iast: Kendrīya-Saṃskṛta-Viśvavidyālaya-Adhiniyamaḥ 2020
+  native: केन्द्रीय संस्कृत विश्वविद्यालय अधिनियम, २०२०
+  nativeLang: hi
+summary: >-
+  In March 2020, the Parliament of India enacted the Central Sanskrit Universities Act, 2020 (Act
+  No. 5 of 2020, assented on 25 March 2020), converting three deemed-to-be Sanskrit universities into
+  statutory Central Universities: Rashtriya Sanskrit Sansthan, Shri Lal Bahadur Shastri Rashtriya
+  Sanskrit Vidyapeetha in New Delhi, and Rashtriya Sanskrit Vidyapeetha in Tirupati.
+summaries:
+  kids: >-
+    In 2020, India's Parliament passed a law turning three major Sanskrit institutes in New Delhi
+    and Tirupati into full Central Universities.
+  teen: >-
+    Enacted in March 2020, the Central Sanskrit Universities Act upgraded three deemed-to-be
+    Sanskrit institutions in New Delhi and Tirupati into statutory Central Universities to expand
+    Sanskrit teaching and interdisciplinary research.
+region: New Delhi and Tirupati (pan-Indian campuses)
+location:
+  name: New Delhi
+  lat: 28.617
+  lon: 77.208
+datings:
+  - method: documentary
+    range:
+      earliest: 2020
+      latest: 2020
+      precision: day
+      circa: false
+    grade: A
+    label: Presidential assent and Gazette notification on 25 March 2020
+    sources:
+      - src.gazette-2020-central-sanskrit-universities-act
+      - src.prs-2019-central-sanskrit-universities-bill
+    note: >-
+      Introduced in Lok Sabha on 11 December 2019, passed by Lok Sabha on 12 December 2019 and
+      Rajya Sabha on 16 March 2020, and assented on 25 March 2020 as Act No. 5 of 2020.
+claims:
+  - text: >-
+      The Act converted Rashtriya Sanskrit Sansthan (now Central Sanskrit University), Shri Lal
+      Bahadur Shastri Rashtriya Sanskrit Vidyapeetha, and Rashtriya Sanskrit Vidyapeetha Tirupati
+      (now National Sanskrit University) into Central Universities.
+    grade: A
+    sources:
+      - { id: src.gazette-2020-central-sanskrit-universities-act, locator: "Section 2(g), Section 3" }
+      - src.prs-2019-central-sanskrit-universities-bill
+  - text: >-
+      The statute authorizes the universities to integrate traditional shastric instruction with
+      humanities, social sciences, and interdisciplinary Sanskrit studies across constituent
+      campuses.
+    grade: A
+    sources:
+      - src.gazette-2020-central-sanskrit-universities-act
+      - src.prs-2019-central-sanskrit-universities-bill
+relations:
+  - kind: related-to
+    target: event.rashtriya-sanskrit-sansthan-established
+wikidata: Q92159269
+tags:
+  - legislation
+  - sanskrit-universities
+  - republic-of-india
+  - education-policy
+review:
+  status: draft
+  author: gemini-4-hydrogen

@@ -1,0 +1,28 @@
+id: event.san-francisco-vedanta-temple-opened
+type: event
+kind: dharma
+names:
+  en: "The Vedanta Society dedicates its Old Temple in San Francisco"
+summary: "The Vedanta Society dedicated its temple on Webster Street in San Francisco in January 1906. The building provided a permanent setting for teaching and worship and drew architectural forms from several traditions."
+summaries:
+  kids: "The San Francisco Vedanta Society opened a temple where people could study and meditate. Parts of the building look like places of worship from different traditions."
+  teen: "The dedication gave San Francisco's Vedanta Society a purpose-built home. Arijit Sen interprets its mix of architectural forms as part of the society's presentation of Hindu teaching in the United States."
+region: "San Francisco, California, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1906", latest: "1906", precision: day, circa: false }
+    grade: B
+    sources: [src.sen-2011-architecture-and-world-making, src.vedanta-archive-northern-california]
+    label: "Dedication on 7 January 1906"
+claims:
+  - text: "The Vedanta Archives date the dedication to 7 January 1906, during the leadership of Swami Trigunatita."
+    grade: B
+    sources: [src.vedanta-archive-northern-california]
+  - text: "Arijit Sen analyzes the architectural choices that made the temple a distinctive religious space in San Francisco."
+    grade: B
+    sources: [src.sen-2011-architecture-and-world-making]
+relations:
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: event.vivekananda-establishes-new-york-vedanta }
+tags: ["hindu diaspora","vedanta","temple","united states"]
+review: { status: draft, author: codex-gpt-6 }

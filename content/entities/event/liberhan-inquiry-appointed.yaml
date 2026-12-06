@@ -1,0 +1,31 @@
+id: event.liberhan-inquiry-appointed
+type: event
+kind: event
+names:
+  en: "The Union government appoints the Liberhan Commission"
+  native: "लिब्रहान आयोग की नियुक्ति"
+summary: >-
+  The Union government appointed Justice Manmohan Singh Liberhan to inquire into the circumstances of the Babri Masjid demolition. Its terms included the sequence of events and the adequacy of security arrangements.
+summaries:
+  kids: >-
+    The government appointed a judge to find out what led to the destruction of the mosque and how authorities handled security.
+  teen: >-
+    The inquiry examined events leading to the demolition, the role of organizations and officials, and deficiencies in security. The commission submitted its report in June 2009, and it was laid before Parliament in November 2009.
+region: "New Delhi and Ayodhya, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1992", latest: "1992", precision: day, circa: false }
+    grade: A
+    label: "16 December 1992 appointment"
+    sources: ["src.liberhan-2009-ayodhya-commission-report"]
+    note: >-
+      The report records that the commission was constituted under the Commissions of Inquiry Act, 1952, after the demolition of 6 December 1992. The report chapters checked in review do not restate the 16 December 1992 date of the Home Ministry notification, which is the date given in later parliamentary replies.
+claims:
+  - text: >-
+      The commission's terms of reference included the roles of the Uttar Pradesh government, officials and organizations in the events at Ayodhya.
+    grade: A
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter I, paragraph 2.1" }]
+relations:
+  - { kind: related-to, target: event.babri-masjid-demolished }
+tags: ["ayodhya","commission-of-inquiry"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,27 @@
+id: event.ambedkar-publishes-annihilation-of-caste
+type: event
+kind: dharma
+names:
+  en: "Ambedkar publishes Annihilation of Caste"
+summary: "B. R. Ambedkar published Annihilation of Caste in Bombay in 1936. Written as an address for caste reformers in Lahore, it argued that dismantling caste required challenging the religious authority and social practices that sustained it."
+summaries:
+  kids: "Ambedkar published a speech as a book after the meeting where he was to speak was called off. He argued that ideas and customs that supported caste discrimination needed to change."
+  teen: "Ambedkar published the address himself after the organizers cancelled the conference over its contents. He argued that caste drew its power from religious authority as well as social practice."
+region: "Bombay Presidency"
+datings:
+  - method: documentary
+    range: { earliest: "1936", latest: "1936", precision: year, circa: false }
+    grade: A
+    sources: [src.ambedkar-1936-annihilation-of-caste, src.jaffrelot-2005-ambedkar-and-untouchability]
+    note: "The date marks the Bombay publication of the first edition."
+claims:
+  - text: "Ambedkar prepared the address for the Jat-Pat Todak Mandal, whose organizers cancelled the conference after he declined to remove passages they objected to."
+    grade: A
+    sources: [src.ambedkar-1936-annihilation-of-caste]
+  - text: "The address argues that caste cannot be abolished while people treat its religious sanctions as binding."
+    grade: A
+    sources: [src.ambedkar-1936-annihilation-of-caste]
+relations:
+  - { kind: related-to, target: person.b-r-ambedkar }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

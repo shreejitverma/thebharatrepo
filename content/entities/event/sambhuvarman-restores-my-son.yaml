@@ -1,0 +1,51 @@
+id: event.sambhuvarman-restores-my-son
+type: event
+kind: dharma
+names:
+  en: Sambhuvarman restores the Shiva shrine at My Son as Sambhubhadreshvara
+  iast: Śambhubhadreśvara-pratiṣṭhā
+  native: शम्भुभद्रेश्वरप्रतिष्ठा
+summary: >-
+  In the late sixth or early seventh century CE, the Cham ruler Sambhuvarman rebuilt the My Son
+  temple after a fire destroyed Bhadravarman's earlier shrine and reconsecrated the linga as
+  Sambhubhadreshvara. His Sanskrit stele C.73 preserves both the restoration and local political
+  continuity.
+summaries:
+  kids: >-
+    After a fire destroyed the earlier temple at My Son, King Sambhuvarman rebuilt Shiva's shrine
+    around 600 CE and gave it a combined royal name.
+  teen: >-
+    My Son inscription C.73 records how King Sambhuvarman reconstructed the burned sanctuary of
+    Bhadreshvara and renewed its tax-exempt lands under the name Sambhubhadreshvara.
+region: My Son Valley, Quang Nam, Vietnam
+location: { name: "My Son Sanctuary", lat: 15.764, lon: 108.124 }
+datings:
+  - method: epigraphic
+    range: { earliest: "577 CE", latest: "629 CE", precision: decade, circa: true }
+    grade: B
+    label: Reign of Sambhuvarman (Fan Fanzhi) in Champa
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+      - src.schweyer-2011-ancient-vietnam
+    note: Sambhuvarman's dates come from Chinese Sui and Tang annals alongside My Son inscription C.73.
+claims:
+  - text: >-
+      My Son stele C.73 states that the earlier temple erected by Bhadravarman was consumed by fire
+      and that Sambhuvarman rebuilt the shrine and installed Sambhubhadreshvara.
+    grade: A
+    sources:
+      - src.hardy-2009-champa-my-son
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Chinese dynastic histories record conflicts between Sambhuvarman and Sui forces in 605 CE
+      alongside continuing diplomatic missions to Tang China.
+    grade: B
+    sources:
+      - src.schweyer-2011-ancient-vietnam
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.bhadravarman-founds-my-son-shrine }
+wikidata: null
+tags: [champa, my-son, sambhuvarman, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

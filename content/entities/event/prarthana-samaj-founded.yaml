@@ -1,0 +1,27 @@
+id: event.prarthana-samaj-founded
+type: event
+kind: dharma
+names:
+  en: "Reformers establish the Prarthana Samaj in Bombay"
+  native: "प्रार्थना समाज"
+  nativeLang: mr
+  iast: "Prārthanā Samāj"
+summary: "Atmaram Pandurang and fellow reformers established the Prarthana Samaj as a prayer congregation in Bombay in 1867. The association brought public prayer to one God together with a program of social reform."
+summaries:
+  kids: "A group in Bombay began meeting for prayer. Its members also worked to widen educational opportunities and change social customs."
+  teen: "Reformers in Bombay drew on Brahmo ideas and western Indian devotional traditions. The association became a base for work on education and social reform."
+region: "Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1867", latest: "1867", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.jones-1989-socio-religious-reform-movements, locator: "The central belt and Maharashtra" }]
+    note: "The date marks the start of the organized prayer congregation in 1867."
+claims:
+  - text: "Atmaram Pandurang helped organize the society, whose program included monotheistic prayer and whose members took up causes such as women's education and widow remarriage."
+    grade: B
+    sources: [{ id: src.jones-1989-socio-religious-reform-movements, locator: "The central belt and Maharashtra" }]
+relations:
+  - { kind: related-to, target: tradition.brahmo-sabha }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

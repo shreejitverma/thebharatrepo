@@ -1,0 +1,70 @@
+id: event.gadadhara-compiles-nyaya-commentaries
+type: event
+kind: science
+names:
+  en: Gadadhara Bhattacharya writes advanced Navya Nyaya analyses at Navadvipa
+  iast: Gadādhara-Bhaṭṭācārya-nyāya-nibandha-racanā
+  native: গদাধর ভট্টাচার্যের ন্যায়টীকা রচনা
+  nativeLang: bn
+summary: >-
+  In seventeenth-century Navadvipa, Gadadhara Bhattacharya wrote extensive subcommentaries on
+  Raghunatha Shiromani's Didhiti (the Gadadhari) alongside specialized monographs such as the
+  Shaktivada and Vyutpattivada. His works became standard texts of advanced Navya Nyaya study in
+  Bengal and Varanasi.
+summaries:
+  kids: >-
+    Gadadhara Bhattacharya wrote deeply detailed books on logic and meaning in seventeenth-century
+    Bengal that became standard reading in advanced Sanskrit schools.
+  teen: >-
+    Gadadhara Bhattacharya's seventeenth-century commentaries and independent treatises in Navadvipa
+    refined Navya Nyaya technical precision in inference, negation, and semantics.
+region: Navadvipa, West Bengal
+location:
+  name: Navadvipa
+  lat: 23.409
+  lon: 88.366
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1630
+      latest: 1690
+      precision: decade
+      circa: true
+    grade: B
+    label: Seventeenth-century floruit in Navadvipa
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.ganeri-2023-early-modern-india
+    note: >-
+      Historical consensus places Gadadhara Bhattacharya's major teaching and writing career in
+      mid-to-late seventeenth-century Navadvipa.
+claims:
+  - text: >-
+      Gadadhara's Gadadhari commentary on the Didhiti and monographs including Shaktivada and
+      Vyutpattivada defined advanced Navya Nyaya instruction in early modern Sanskrit academies.
+    grade: B
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.ganeri-2017-oxford-handbook-indian-philosophy
+  - text: >-
+      His analytical idiom influenced philosophical, grammatical, and legal discourse in both
+      Bengal tols and Varanasi scholarly networks.
+    grade: B
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.ganeri-2023-early-modern-india
+relations:
+  - kind: part-of
+    target: tradition.navya-nyaya
+  - kind: related-to
+    target: person.raghunatha-shiromani
+  - kind: related-to
+    target: event.jagadisha-writes-shabda-shaktiprakashika
+tags:
+  - navya-nyaya
+  - navadvipa
+  - logic
+  - sanskrit-philosophy
+review:
+  status: draft
+  author: gemini-4-hydrogen

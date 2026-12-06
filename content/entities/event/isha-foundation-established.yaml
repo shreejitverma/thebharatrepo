@@ -1,0 +1,31 @@
+id: event.isha-foundation-established
+type: event
+kind: dharma
+names:
+  en: "Jaggi Vasudev establishes the Isha Foundation"
+  native: "ईशा फाउंडेशन की स्थापना"
+summary: >-
+  Jaggi Vasudev, also known as Sadhguru, established the Isha Foundation in 1992. The organization developed yoga programs and a center near Coimbatore.
+summaries:
+  kids: >-
+    A teacher named Jaggi Vasudev started the Isha Foundation. Its programs brought yoga to people in India and elsewhere.
+  teen: >-
+    The foundation organized yoga instruction through courses and trained teachers. Its center near Coimbatore became a base for teaching programs.
+region: "Tamil Nadu"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1992", latest: "1992", precision: year, circa: false }
+    grade: B
+    label: "1992 founding"
+    sources: ["src.emory-2013-isha-foundation-sheth-lecture"]
+claims:
+  - text: >-
+      Emory University dates Vasudev's establishment of the foundation to 1992.
+    grade: B
+    sources: ["src.emory-2013-isha-foundation-sheth-lecture"]
+  - text: >-
+      Joanne Punzo Waghorne documents instructors trained near Coimbatore teaching the foundation's Inner Engineering program in Singapore.
+    grade: B
+    sources: ["src.waghorne-2013-engineering-an-artful-practice"]
+tags: ["yoga","guru-movements","coimbatore"]
+review: { status: draft, author: codex-gpt-6 }

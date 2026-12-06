@@ -1,0 +1,55 @@
+id: event.satyavarman-restores-po-nagar
+type: event
+kind: dharma
+names:
+  en: Satyavarman restores the Po Nagar sanctuary at Nha Trang
+summary: >-
+  In 784 CE, King Satyavarman of southern Champa rebuilt the coastal temple of Po Nagar (Yan Pu
+  Nagara) at Nha Trang and consecrated a new mukhalinga. His Sanskrit inscription C.38 recounts how
+  seaborne raiders burned the earlier sanctuary and carried off its image in 774 CE.
+summaries:
+  kids: >-
+    After sea raiders burned a coastal temple in 774 CE, King Satyavarman drove them off, rebuilt
+    the Po Nagar sanctuary and installed a new sacred Shiva emblem in 784 CE.
+  teen: >-
+    The 784 CE Po Nagar inscription records how King Satyavarman restored a devastated coastal Shiva
+    sanctuary ten years after seaborne raiders plundered it, tying temple renewal to royal
+    legitimacy.
+region: Nha Trang, Khanh Hoa, Vietnam
+location: { name: "Po Nagar, Nha Trang", lat: 12.265, lon: 109.195 }
+datings:
+  - method: epigraphic
+    range: { earliest: "784 CE", latest: "784 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 706 in the Po Nagar inscription C.38
+    sources:
+      - src.schweyer-2011-ancient-vietnam
+      - src.coedes-1968-indianized-states
+      - src.lockhart-2011-cham-of-vietnam
+    note: The Sanskrit stele dates the 774 CE attack to Saka 696 and Satyavarman's reconsecration to Saka 706 (784 CE).
+claims:
+  - text: >-
+      Stele C.38 at Po Nagar records that dark, fierce sea raiders from across the ocean burned the
+      temple and seized its mukhalinga in 774 CE, after which Satyavarman pursued and defeated them
+      at sea and re-established the deity in 784 CE.
+    grade: A
+    sources:
+      - src.schweyer-2011-ancient-vietnam
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Historians identify the sea raiders with insular Southeast Asian (Javanese or Srivijayan)
+      expeditions operating along the South China Sea coast.
+    grade: C
+    sources:
+      - src.lockhart-2011-cham-of-vietnam
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.prakasadharma-endows-cham-shrines }
+wikidata: null
+image:
+  commons: "File:Templo Po Nagar 13.jpg"
+  alt: Brick temple towers of the Po Nagar coastal sanctuary at Nha Trang, Vietnam
+  credit: RG72
+  license: CC BY-SA 4.0
+tags: [champa, po-nagar, satyavarman, shaivism, nha-trang]
+review: { status: draft, author: "gemini-4-hydrogen" }

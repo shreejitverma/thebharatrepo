@@ -1,0 +1,51 @@
+id: event.goraksha-shataka-yogic-sequence
+type: event
+kind: dharma
+names:
+  en: A Goraksha Shataka recension sets down a system of yogic practice
+  iast: Gorakṣaśataka
+  native: गोरक्षशतक
+  nativeLang: sa-Deva
+  alternates:
+    - Original Goraksasataka
+    - Gorakhshataka
+summary: >-
+  Attributed to Gorakshanatha and tentatively placed in the fourteenth or early fifteenth century
+  CE, the original Goraksha Shataka of about a hundred verses teaches a yoga of breath control:
+  posture, measured diet, stimulation of Sarasvati, breath retentions and the three bandhas, which
+  raise kundalini. It is distinct from the two-hundred-verse text printed under the same title.
+summaries:
+  kids: >-
+    A hundred-verse Sanskrit book linked to Gorakhnath teaches posture, breathing and
+    concentration methods to awaken an inner energy called kundalini.
+  teen: >-
+    Scholars distinguish the original 100-verse Goraksha Shataka (c. 14th century CE) from a
+    longer text printed under the same name. It teaches breath control and kundalini practice in
+    the name of Gorakshanatha, and about a third of its verses reappear in the Hathapradipika.
+region: North India
+datings:
+  - method: textual-internal
+    range: { earliest: "1300", latest: "1450", precision: century, circa: true }
+    grade: C
+    label: Compilation of the early Goraksha Shataka recension
+    sources: [src.mallinson-2012-original-goraksasataka, src.mallinson-hathayoga-beh, src.briggs-1938-gorakhnath-kanphata-yogis]
+    note: The original Goraksasataka of about a hundred verses predates the fifteenth-century Hathapradipika, which borrows about a third of its verses.
+claims:
+  - text: >-
+      James Mallinson's manuscript research shows that the original Goraksasataka consists of
+      roughly one hundred verses on breath control and kundalini, separate from the
+      two-hundred-verse text published under the same title.
+    grade: B
+    sources: [src.mallinson-2012-original-goraksasataka, src.mallinson-hathayoga-beh]
+  - text: >-
+      Briggs and later scholars of the Nath tradition document how Sanskrit manuals ascribed
+      to Gorakhnath canonized breath retention, subtle-body visualization, and yogic discipline
+      among Kanphata or Darshani yogi orders.
+    grade: B
+    sources: [src.briggs-1938-gorakhnath-kanphata-yogis, src.bouillier-2018-monastic-wanderers]
+relations:
+  - { kind: related-to, target: event.gorakhnath-lineage-claims }
+  - { kind: related-to, target: event.amaraugha-linked-to-goraksha }
+  - { kind: related-to, target: tradition.yoga-unesco-inscription }
+tags: [gorakshanatha, nath, hathayoga, sadangayoga, yoga]
+review: { status: draft, author: "gemini-4-hydrogen" }

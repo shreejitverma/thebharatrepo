@@ -1,0 +1,54 @@
+id: event.dieng-shrines-built
+type: event
+kind: dharma
+names:
+  en: Javanese patrons raise early Shaiva shrines on the Dieng Plateau
+  iast: Dīhyāṅ Śivālaya-nirmāṇa
+  native: दीह्याङ् शिवालयनिर्माण
+summary: >-
+  Between the late seventh and mid-ninth centuries CE, Javanese rulers and local patrons raised a
+  group of compact stone Shiva temples in the volcanic highlands of the Dieng Plateau. These shrines
+  represent among Java's earliest known surviving monumental stone temple architecture.
+summaries:
+  kids: >-
+    High in the misty mountains of Central Java, builders carved stone temples for Shiva over a
+    thousand years ago that are among the oldest known standing temples on the island.
+  teen: >-
+    Built between about 680 and 850 CE on a sacred volcanic plateau, the Dieng shrines mark among
+    the earliest known surviving phases of stone temple architecture and Shaiva patronage in Java.
+region: Dieng Plateau, Central Java, Indonesia
+location: { name: "Dieng Plateau", lat: -7.205, lon: 109.907 }
+datings:
+  - method: art-historical
+    range: { earliest: "680 CE", latest: "850 CE", precision: century, circa: true }
+    grade: B
+    label: Architectural sequence and ninth-century Dieng epigraphy
+    sources:
+      - src.degroot-2009-candi-space-landscape
+      - src.miksic-2017-ancient-southeast-asia
+    note: Architectural style dates the earliest shrines to the late seventh or eighth century, while dated stone inscriptions at Dieng begin in 809 CE.
+claims:
+  - text: >-
+      The Dieng Plateau preserves among Java's earliest known surviving stone temple groups,
+      including Candi Arjuna, Candi Puntadewa, Candi Sembadra, and Candi Bima, dedicated to Shiva.
+    grade: B
+    sources:
+      - src.degroot-2009-candi-space-landscape
+      - src.miksic-2017-ancient-southeast-asia
+  - text: >-
+      Dated inscriptions from the Dieng Plateau begin with one of 809 CE, showing continued religious
+      activity at the shrines in the early ninth century.
+    grade: B
+    sources:
+      - src.degroot-2009-candi-space-landscape
+      - src.miksic-2017-ancient-southeast-asia
+relations:
+  - { kind: related-to, target: event.canggal-linga-established }
+wikidata: null
+image:
+  commons: "File:Dieng Plateau banner Arjuna temple dusk.jpg"
+  alt: Stone Shiva temples of the Candi Arjuna group on the Dieng Plateau, Central Java
+  credit: Emmanuel Campos
+  license: CC BY-SA 4.0
+tags: [java, dieng, shaivism, temple-architecture]
+review: { status: draft, author: "gemini-4-hydrogen" }

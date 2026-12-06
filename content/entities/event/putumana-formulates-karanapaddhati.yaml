@@ -1,0 +1,86 @@
+id: event.putumana-formulates-karanapaddhati
+type: event
+kind: science
+names:
+  en: Putumana Somayaji composes the Karanapaddhati treatise
+  iast: Putumana-Somayāji-kṛtā Karaṇapaddhatiḥ
+  native: പുതുമന സോമയാജിയുടെ കരണപദ്ധതി
+  nativeLang: ml
+summary: >-
+  Kerala mathematician Putumana Somayaji condensed Kerala astronomical procedures and infinite
+  series into the ten-chapter Sanskrit manual Karanapaddhati. Its final verse carries a
+  katapayadi chronogram yielding 1732 or 1733 CE, though earlier scholars placed the author as
+  early as the fifteenth century.
+summaries:
+  kids: >-
+    Putumana Somayaji wrote a verse handbook in Kerala called the Karanapaddhati that gathered
+    infinite-series math and astronomy rules into compact steps.
+  teen: >-
+    Putumana Somayaji's Karanapaddhati sets out infinite-series rules and planetary procedures in
+    ten chapters; scholars generally date it to 1732-1733 CE from its chronogram, though earlier
+    dates have been discussed.
+region: Sivapuram (Thrissur), Kerala
+location:
+  name: Thrissur
+  lat: 10.527
+  lon: 76.214
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1732
+      latest: 1733
+      precision: year
+      circa: true
+    grade: C
+    primaryReason: Competing dating from the work's own concluding katapayadi chronogram
+    sources:
+      - src.pai-2018-karanapaddhati-putumana-somayaji
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      A katapayadi chronogram in the closing verse gives the Kali day count 1,765,653, which falls
+      in 1732 to 1733 CE; K. V. Sarma and Pai et al. accept it as the date of completion.
+  - method: scholarly-consensus
+    range:
+      earliest: 1375
+      latest: 1475
+      precision: century
+      circa: true
+    grade: C
+    label: Earlier placement by Raja Raja Varma
+    sources:
+      - src.raja-1980-kerala-sanskrit-literature
+      - src.pai-2018-karanapaddhati-putumana-somayaji
+    note: >-
+      Before the chronogram reading gained acceptance, Raja Raja Varma placed the author between
+      about 1375 and 1475 CE, and some have argued from internal evidence that the work may be as
+      early as Nilakantha's Tantrasangraha.
+claims:
+  - text: >-
+      Chapter 6 of the Karanapaddhati states series expansions for pi, sine, cosine, and arc-tangent
+      in compact Sanskrit verse.
+    grade: A
+    sources:
+      - src.pai-2018-karanapaddhati-putumana-somayaji
+      - src.plofker-2009-mathematics-in-india
+  - text: >-
+      C. M. Whish drew European scholarly attention to the Karanapaddhati in 1834 alongside the
+      Tantrasangraha, Yuktibhasha, and Sadratnamala.
+    grade: A
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.pai-2018-karanapaddhati-putumana-somayaji
+relations:
+  - kind: part-of
+    target: tradition.kerala-school-of-mathematics
+debate: >-
+  Most modern historians follow the closing Kali-day chronogram placing the Karanapaddhati in 1732
+  to 1733 CE, whereas Raja Raja Varma placed its author in the late fourteenth or fifteenth century,
+  and C. M. Whish read the same verse as pointing to an earlier date.
+tags:
+  - kerala-school
+  - astronomy
+  - infinite-series
+  - contested-date
+review:
+  status: draft
+  author: gemini-4-hydrogen

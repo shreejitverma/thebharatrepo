@@ -1,0 +1,74 @@
+id: event.vidyamandira-begins-teaching
+type: event
+kind: site
+names:
+  en: Ramakrishna Mission Vidyamandira opens at Belur
+  iast: Rāmakṛṣṇa-Miśan-Vidyāmandira-prārambhaḥ
+  native: রামকৃষ্ণ মিশন বিদ্যামন্দিরের সূচনা
+  nativeLang: bn
+summary: >-
+  On 4 July 1941, the Ramakrishna Mission inaugurated Ramakrishna Mission Vidyamandira adjacent to
+  Belur Math near Kolkata as a fully residential college modeled on Swami Vivekananda's ideal of a
+  modern gurukula. Combining monastic residential discipline with modern arts, sciences, and
+  Sanskrit studies, it was later placed under Ramakrishna Mission Saradapitha, a branch centre
+  set up to oversee the Mission's educational work at Belur.
+summaries:
+  kids: >-
+    On July 4, 1941, the Ramakrishna Mission opened Vidyamandira at Belur as a residential
+    college inspired by Swami Vivekananda's vision of combining ancient and modern learning.
+  teen: >-
+    Opened on 4 July 1941 at Belur Math, Ramakrishna Mission Vidyamandira paired a residential
+    gurukula community with modern university education in humanities, Sanskrit, and sciences.
+region: Belur, Howrah, West Bengal
+location:
+  name: Belur Math, Howrah
+  lat: 22.633
+  lon: 88.353
+datings:
+  - method: documentary
+    range:
+      earliest: 1941
+      latest: 1941
+      precision: day
+      circa: false
+    grade: A
+    label: Opening of the college on 4 July 1941
+    sources:
+      - src.saradapitha-vidyamandira-official
+      - src.gambhirananda-1957-ramakrishna-math-mission
+    note: >-
+      Official Ramakrishna Mission Saradapitha records and Swami Gambhirananda's institutional
+      history document the inauguration on 4 July 1941.
+claims:
+  - text: >-
+      Vidyamandira opened in 1941 as an Intermediate Arts residential college; the Mission later
+      set up the Saradapitha branch centre to oversee it and related institutions at Belur.
+    grade: A
+    sources:
+      - src.saradapitha-vidyamandira-official
+      - src.gambhirananda-1957-ramakrishna-math-mission
+  - text: >-
+      Presented as realizing Swami Vivekananda's ideal of a gurukula combined with modern learning,
+      the college integrated residential character formation, service ideals, and modern curricula.
+    grade: B
+    sources:
+      - src.beckerlegge-2000-ramakrishna-mission
+      - src.saradapitha-vidyamandira-official
+relations:
+  - kind: related-to
+    target: person.swami-vivekananda
+  - kind: related-to
+    target: person.ramakrishna
+image:
+  commons: "File:Ramakrishna Mission Vidyamandira 3.jpg"
+  alt: Brick academic building on the Ramakrishna Mission Vidyamandira residential campus at Belur Math
+  credit: Billjones94
+  license: CC BY-SA 4.0
+tags:
+  - ramakrishna-mission
+  - belur
+  - higher-education
+  - gurukula
+review:
+  status: draft
+  author: gemini-4-hydrogen

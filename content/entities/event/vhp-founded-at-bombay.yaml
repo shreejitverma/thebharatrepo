@@ -1,0 +1,29 @@
+id: event.vhp-founded-at-bombay
+type: event
+kind: dharma
+names:
+  en: "The Vishwa Hindu Parishad is founded in Bombay"
+  native: "बम्बई में विश्व हिन्दू परिषद की स्थापना"
+summary: >-
+  The Vishwa Hindu Parishad was founded in Bombay as an organization bringing together Hindu religious leaders and activists. It became an institutional link between Hindu monastic networks and the Rashtriya Swayamsevak Sangh.
+summaries:
+  kids: >-
+    Hindu religious leaders and organizers formed a new group in Bombay to work together across communities.
+  teen: >-
+    The founding gave Hindu leaders and activists a shared organization. Gino Battaglia situates the effort within the RSS's engagement with Hindu monastic networks.
+region: "Bombay, Maharashtra"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1964", latest: "1964", precision: year, circa: false }
+    grade: B
+    label: "1964 founding"
+    sources: ["src.battaglia-2017-neo-hindu-fundamentalism"]
+claims:
+  - text: >-
+      Gino Battaglia dates the founding in Bombay to 1964 and links the organization to RSS efforts to involve Hindu ascetics in public campaigns.
+    grade: B
+    sources: ["src.battaglia-2017-neo-hindu-fundamentalism"]
+relations:
+  - { kind: related-to, target: event.chinmaya-mission-founded }
+tags: ["hindu-organizations","bombay"]
+review: { status: draft, author: codex-gpt-6 }

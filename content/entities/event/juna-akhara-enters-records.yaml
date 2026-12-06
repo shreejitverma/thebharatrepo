@@ -1,0 +1,57 @@
+id: event.juna-akhara-enters-records
+type: event
+kind: dharma
+names:
+  en: The Juna Akhara seeks its own place in the Kumbh bathing processions
+  iast: Jūnā Akhāṛā snāna-krama
+  native: जूना अखाड़ा स्नान क्रम
+  nativeLang: hi
+  alternates:
+    - Juna Akhara procession status at the Kumbh Mela
+summary: >-
+  The Juna (Old) Akhara of Dashanami Naga ascetics, also called the Bhairava Akhara, long marched
+  in Kumbh Mela bathing processions as a subsidiary of the Niranjani Akhara. From 1903 it sought a
+  separate place in the procession order, which it obtained in 1962, and it has since become the
+  largest of the Shaiva akharas.
+summaries:
+  kids: >-
+    At the Kumbh Mela, groups of Naga sadhus walk to the river in a set order. The Juna Akhara used to
+    walk with another group and asked for its own place, which it finally received in 1962.
+  teen: >-
+    The Juna Akhara of Dashanami Naga ascetics marched under the Niranjani Akhara in Kumbh bathing
+    processions until it won a separate position in 1962, after claims pressed since 1903.
+region: Haridwar and Prayagraj (Allahabad), North India
+location: { name: "Haridwar, Uttarakhand", lat: 29.9457, lon: 78.1642 }
+datings:
+  - method: documentary
+    range: { earliest: "1903", latest: "1962", precision: decade, circa: true }
+    grade: B
+    label: Juna claims to a separate procession place, 1903 to 1962
+    sources: [src.lochtefeld-2002-illustrated-encyclopedia-hinduism]
+    note: >-
+      Lochtefeld reports that the Juna Akhara sought a separate position in the bathing processions
+      from 1903 and received it in 1962; at Haridwar the Niranjani Akhara still leads on most of the
+      major bathing days.
+claims:
+  - text: >-
+      Until the mid-twentieth century the Juna Akhara marched with the Niranjani Akhara in Kumbh
+      bathing processions and was treated as its subsidiary.
+    grade: B
+    sources: [src.lochtefeld-2002-illustrated-encyclopedia-hinduism]
+  - text: >-
+      Under the 1962 arrangement at Haridwar the Juna Akhara leads on the Shivaratri bath, while the
+      Niranjani Akhara goes first on the other two major bathing days.
+    grade: B
+    sources: [src.lochtefeld-2002-illustrated-encyclopedia-hinduism]
+  - text: >-
+      Matthew Clark and Sondra Hausner describe how colonial regulation curbed armed clashes and
+      turned disputes between akharas at major fairs into negotiations over camp space, processional
+      routes, and bathing times.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis, src.hausner-2007-wandering-with-sadhus]
+relations:
+  - { kind: related-to, target: tradition.kumbha-mela }
+  - { kind: related-to, target: event.haridwar-orders-clash }
+  - { kind: related-to, target: event.dashanami-shankaracharya-lineage-recorded }
+tags: [juna-akhara, naga-sadhus, kumbh-mela, haridwar, prayagraj, dashanami]
+review: { status: draft, author: "gemini-4-hydrogen" }

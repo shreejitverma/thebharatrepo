@@ -1,0 +1,29 @@
+id: event.vivekananda-establishes-new-york-vedanta
+type: event
+kind: dharma
+names:
+  en: "Vivekananda organizes the Vedanta Society of New York"
+summary: "Swami Vivekananda founded the Vedanta Society in New York in 1894 after speaking at the World's Parliament of Religions in Chicago. The society gave Vedanta teaching an institutional home in the United States."
+summaries:
+  kids: "After speaking at a large gathering in Chicago, Vivekananda started a group in New York where people could learn about Vedanta, a Hindu philosophy."
+  teen: "Vivekananda organized the New York society while lecturing across the United States. The group gave people a way to continue studying Vedanta after his public talks."
+region: "New York City, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1894", latest: "1894", precision: year, circa: false }
+    grade: B
+    sources: [src.neumann-2021-christ-as-yogi, src.mcgetchin-2013-vivekananda]
+    label: "Founding during Vivekananda's American lecture tour"
+claims:
+  - text: "David Neumann dates the founding to 1894, during Vivekananda's lecture tour following the Chicago Parliament."
+    grade: B
+    sources: [src.neumann-2021-christ-as-yogi]
+  - text: "The New York society was one of the Vedanta institutions Vivekananda established during his international work."
+    grade: B
+    sources: [src.mcgetchin-2013-vivekananda]
+relations:
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: person.ramakrishna }
+  - { kind: related-to, target: event.vivekananda-parliament-1893 }
+tags: ["hindu diaspora","vedanta","united states"]
+review: { status: draft, author: codex-gpt-6 }

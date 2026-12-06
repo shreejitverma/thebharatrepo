@@ -1,0 +1,30 @@
+id: event.ram-mohan-convenes-atmiya-sabha
+type: event
+kind: dharma
+names:
+  en: "Ram Mohan Roy convenes the Atmiya Sabha"
+  native: "আত্মীয় সভা"
+  nativeLang: bn
+  iast: "Ātmīẏa Sabhā"
+summary: "Around 1815, Ram Mohan Roy gathered associates in Calcutta for religious discussion. The group became a forum for examining worship and inherited practices through a monotheistic reading of Hindu texts."
+summaries:
+  kids: "Ram Mohan Roy brought people together to talk about how they understood God and how they should worship."
+  teen: "The Atmiya Sabha gave Roy and his associates a setting to discuss religious ideas drawn from the Upanishads before he established the Brahmo Sabha."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1814", latest: "1816", best: "1815", precision: decade, circa: true }
+    grade: C
+    label: "Approximate formation of the circle"
+    sources: [src.collet-1914-life-and-letters-of-raja-rammohun-roy, src.scott-2024-heterodoxies-of-the-body]
+    note: "Scott dates the group to 1815. The range allows for the informal beginnings of the circle."
+claims:
+  - text: "Roy's circle discussed Hindu scripture and monotheistic worship before the Brahmo Sabha began meeting in 1828."
+    grade: B
+    sources: [src.collet-1914-life-and-letters-of-raja-rammohun-roy, src.hatcher-2008-bourgeois-hinduism]
+relations:
+  - { kind: related-to, target: person.raja-ram-mohan-roy }
+  - { kind: related-to, target: tradition.brahmo-sabha }
+  - { kind: related-to, target: text.upanishads }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

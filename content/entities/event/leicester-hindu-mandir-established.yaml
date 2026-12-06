@@ -1,0 +1,22 @@
+id: event.leicester-hindu-mandir-established
+type: event
+kind: dharma
+names:
+  en: "A Hindu congregation opens a temple in Leicester"
+summary: "A Hindu congregation opened a temple in Leicester in 1969. The foundation was part of the growth of community institutions among the city's postwar migrants."
+summaries:
+  kids: "Hindu families in Leicester opened a temple in 1969. The temple gave them a place to gather and worship."
+  teen: "Leicester's Hindu temple was one of several religious institutions established by the city's migrant communities after the Second World War."
+region: "Leicester, United Kingdom"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1969", latest: "1969", precision: year, circa: false }
+    grade: B
+    sources: [src.leicester-special-collections-migration]
+    label: "Opening of a Hindu temple in 1969"
+claims:
+  - text: "The University of Leicester's migration exhibit dates the opening of the city's earliest Hindu temple to 1969."
+    grade: B
+    sources: [src.leicester-special-collections-migration]
+tags: ["hindu diaspora","united kingdom","temple"]
+review: { status: draft, author: codex-gpt-6 }

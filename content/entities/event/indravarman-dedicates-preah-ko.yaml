@@ -1,0 +1,55 @@
+id: event.indravarman-dedicates-preah-ko
+type: event
+kind: dharma
+names:
+  en: Indravarman I dedicates Preah Ko at Hariharalaya
+summary: >-
+  In 879 to 880 CE (Saka 801), King Indravarman I dedicated the six brick-and-stucco towers of
+  Preah Ko at Hariharalaya (Roluos) to royal ancestors depicted as Shiva and Devi. Its Sanskrit
+  steles inaugurate Angkorian ancestral temple commemoration.
+summaries:
+  kids: >-
+    In 879 CE near Angkor, King Indravarman I built the brick shrines of Preah Ko to honor his
+    father, his mother's parents, the earlier king Jayavarman II and their queens, as Shiva and the
+    Goddess.
+  teen: >-
+    Preah Ko's foundation inscriptions of Saka 801 show an Angkorian monarch honoring his forebears
+    through temple towers dedicated to forms of Shiva and the Goddess.
+region: Roluos (Hariharalaya), Siem Reap, Cambodia
+location: { name: "Preah Ko, Roluos", lat: 13.344, lon: 103.973 }
+datings:
+  - method: epigraphic
+    range: { earliest: "879 CE", latest: "880 CE", best: "879 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 801 in the Preah Ko foundation steles
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.freeman-1999-ancient-angkor
+    note: The Preah Ko steles specify Saka 801, month of Magha (conventionally cited as 879 CE, falling in January 880 CE).
+claims:
+  - text: >-
+      Preah Ko's Sanskrit inscriptions record Indravarman I dedicating three front towers to Shiva
+      representing his father, maternal grandfather, and Jayavarman II, and three rear towers to
+      their consorts.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.freeman-1999-ancient-angkor
+  - text: >-
+      Preah Ko, "sacred bull", takes its name from the sandstone Nandi bulls facing its towers, and
+      its brick towers keep fine carved plaster ornament of the Roluos style.
+    grade: B
+    sources:
+      - src.higham-2001-civilization-of-angkor
+      - src.mabbett-1995-the-khmers
+relations:
+  - { kind: related-to, target: event.jayavarman-ii-mahendraparvata-rite }
+wikidata: null
+image:
+  commons: "File:Angkor-Preah Ko-02-2007-gje.jpg"
+  alt: Brick-and-stucco sanctuary towers of Preah Ko at Roluos, Cambodia
+  credit: Gerd Eichmann
+  license: CC BY-SA 4.0
+tags: [angkor, preah-ko, indravarman-i, shaivism, roluos]
+review: { status: draft, author: "gemini-4-hydrogen" }

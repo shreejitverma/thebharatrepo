@@ -1,0 +1,48 @@
+id: event.lakshman-joo-begins-text-publication
+type: event
+kind: dharma
+names:
+  en: Swami Lakshman Joo teaches the Vijnana Bhairava to modern translators
+  iast: Svāmī Lakṣmaṇajū-kṛta Vijñānabhairava-adhyāpanam
+  native: स्वामी लक्ष्मणजू कृत विज्ञानभैरव अध्यापनम्
+  nativeLang: sa-Deva
+summary: >-
+  From his ashram in Srinagar, Swami Lakshman Joo (1907 to 1991) taught the Vijnana Bhairava and
+  other Kashmiri Shaiva works to Indian and foreign students. Lilian Silburn's French translation
+  (1961) and Jaideva Singh's English translation (1979) drew on his teaching, and his own recorded
+  commentary was published after his death, carrying the text into wide international circulation.
+summaries:
+  kids: >-
+    Swami Lakshman Joo was a teacher in Kashmir who explained an old book of meditations, the
+    Vijnana Bhairava, to students who then translated it so people around the world could read it.
+  teen: >-
+    From his Srinagar ashram, Swami Lakshman Joo explained the Vijnana Bhairava to scholars such as
+    Lilian Silburn and Jaideva Singh, whose translations of 1961 and 1979 spread the text worldwide.
+region: Srinagar, Jammu and Kashmir
+location: { name: Srinagar, lat: 34.08, lon: 74.80 }
+datings:
+  - method: documentary
+    range: { earliest: "1955", latest: "1991", best: "1975", precision: decade, circa: true }
+    grade: B
+    label: Swami Lakshman Joo's teaching of the Vijnana Bhairava
+    sources: [src.osto-2020-swami-lakshman-joo, src.brill-lakshman-joo]
+    note: >-
+      Spans the teaching behind Silburn's 1961 translation, his 1975 recorded commentary on the text
+      and his teaching until his death in 1991.
+claims:
+  - text: >-
+      Lilian Silburn's French translation of the Vijnana Bhairava (1961) and Jaideva Singh's English
+      translation (1979) were made with Swami Lakshman Joo's oral explanations of the text, which
+      had first been edited in the Kashmir Series of Texts and Studies in 1918.
+    grade: B
+    sources: [src.osto-2020-swami-lakshman-joo, src.brill-lakshman-joo, src.shastri-1918-vijnana-bhairava]
+  - text: >-
+      Recordings of his 1975 Srinagar commentary on the Vijnana Bhairava were later transcribed and
+      published in English by his followers.
+    grade: B
+    sources: [src.osto-2020-swami-lakshman-joo]
+relations:
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+  - { kind: related-to, target: event.kashmir-series-begins-shaiva-editions }
+tags: [kashmir-shaivism, vijnana-bhairava, modern-transmission, srinagar]
+review: { status: draft, author: "gemini-4-hydrogen" }

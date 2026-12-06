@@ -1,0 +1,31 @@
+id: event.fatel-razack-arrives-trinidad
+type: event
+kind: event
+names:
+  en: "The Fatel Razack brings indentured Indian workers to Trinidad"
+summary: "The Fatel Razack brought Trinidad's first group of indentured Indian workers to Port of Spain on 30 May 1845. Later arrivals and settlement established the communities in which Hindu worship took root on the island."
+summaries:
+  kids: "The Fatel Razack carried people from India to Trinidad to work. Many Indian families later made Trinidad their home and kept Hindu customs alive there."
+  teen: "The 1845 voyage opened the Indian indenture system in Trinidad, which brought 147,592 recorded labourers from India by 1917. The National Archives' general registers record each labourer's ship, arrival date and assigned estate."
+region: "Port of Spain, Trinidad"
+datings:
+  - method: documentary
+    range: { earliest: "1845", latest: "1845", precision: day, circa: false }
+    grade: A
+    sources: [src.national-archives-trinidad-shared-memory, src.national-archives-trinidad-2026-indian-arrival-day]
+    label: "Arrival on 30 May 1845"
+claims:
+  - text: "The National Archives of Trinidad and Tobago identifies the Futtle Rozark (the Fatel Razack) as the ship of the first Indian arrivals at Port of Spain in 1845, recorded in its General Register A."
+    grade: B
+    sources: [src.national-archives-trinidad-2026-indian-arrival-day]
+  - text: "The National Archives records 147,592 Indian labourers arriving in Trinidad between 1845 and 1917 to work on the sugar plantations."
+    grade: B
+    sources: [src.national-archives-trinidad-2026-indian-arrival-day]
+  - text: "The National Archives dates the arrival of the first boatload of indentured Indians to 30 May 1845."
+    grade: B
+    sources: [src.national-archives-trinidad-shared-memory]
+  - text: "Hindu communities in Trinidad developed temples and forms of public worship in the generations that followed indentured migration."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+tags: ["hindu diaspora","indenture","trinidad"]
+review: { status: draft, author: codex-gpt-6 }

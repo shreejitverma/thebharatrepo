@@ -1,0 +1,57 @@
+id: event.krishnachandra-promotes-jagaddhatri-puja
+type: event
+kind: dharma
+names:
+  en: Nadia ruler Krishnachandra Ray popularizes public Jagaddhatri worship at Krishnanagar
+  iast: Kṛṣṇacandra Rāya Jagaddhātrī Pūjā
+  native: কৃষ্ণচন্দ্র রায়ের জগদ্ধাত্রী পূজা প্রচলন
+  nativeLang: bn
+  alternates:
+    - Krishnanagar Jagaddhatri Puja patronage
+summary: >-
+  In eighteenth-century Nadia, Raja Krishnachandra Ray (r. 1728 to 1782 CE) patronized public
+  autumnal worship of Jagaddhatri at Krishnanagar, bringing a once-esoteric Shakta deity into
+  major civic celebration. Nadia court accounts and later Bengali chroniclers place this
+  popularization around 1762 CE, influencing neighboring Chandernagore and Bengal festivals.
+summaries:
+  kids: >-
+    Eighteenth-century Raja Krishnachandra Ray helped turn Jagaddhatri Puja into a grand public
+    autumn festival in Krishnanagar, West Bengal.
+  teen: >-
+    In mid-eighteenth-century Bengal, Nadia zamindar Krishnachandra Ray elevated Jagaddhatri
+    from esoteric Tantric ritual into prominent public worship at Krishnanagar, remembered in
+    court traditions around 1762 CE.
+region: Krishnanagar, Nadia district, West Bengal
+location: { name: "Krishnanagar, Nadia, West Bengal", lat: 23.4010, lon: 88.4900 }
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1750", latest: "1780", precision: decade, circa: true }
+    grade: C
+    label: Mid-to-late eighteenth-century Nadia patronage of Jagaddhatri Puja
+    sources: [src.mcdermott-2011-revelry-rivalry-and-longing, src.chatterjee-2013-goddess-encounters]
+    note: Cultural historians confirm Maharaja Krishnachandra Ray's influential mid-eighteenth-century patronage of Shakta festivals (Kali, Durga, and Jagaddhatri Pujas) in Nadia while treating exact single-year anecdotes as later court memory.
+  - method: traditional-sampradaya
+    range: { earliest: "1762", latest: "1762", precision: year, circa: false }
+    grade: D
+    label: Nadia court tradition placing the first Krishnanagar Jagaddhatri Puja in 1762
+    sources: [src.mcdermott-2011-revelry-rivalry-and-longing]
+    note: Local Nadia chronicles link Krishnachandra's initiation of the autumn Jagaddhatri celebration at Krishnanagar to a vision received during imprisonment under Mir Qasim around 1762 CE.
+debate: >-
+  Histories of Nadia agree that Maharaja Krishnachandra Ray played a decisive role in making
+  Jagaddhatri Puja and Kali Puja grand public zamindari spectacles, though scholars treat the
+  specific 1762 imprisonment-dream narrative as a retrospective court tradition rather than a
+  dated contemporary charter.
+claims:
+  - text: >-
+      Rachel Fell McDermott and Kumkum Chatterjee document how eighteenth-century zamindars,
+      led by Krishnachandra Ray of Nadia, actively expanded public clay-image goddess festivals
+      as expressions of cultural prestige and Shakta patronage.
+    grade: B
+    sources: [src.mcdermott-2011-revelry-rivalry-and-longing, src.chatterjee-2013-goddess-encounters]
+relations:
+  - { kind: related-to, target: event.ramprasad-sings-shyama-songs }
+  - { kind: related-to, target: tradition.durga-puja-kolkata-unesco }
+  - { kind: related-to, target: event.guptipara-barowari-puja-established }
+  - { kind: related-to, target: polity.bengal-nawabs }
+tags: [krishnachandra-ray, jagaddhatri-puja, krishnanagar, nadia, bengal, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

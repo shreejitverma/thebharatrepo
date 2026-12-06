@@ -1,0 +1,32 @@
+id: event.madurai-meenakshi-temple-entry
+type: event
+kind: dharma
+names:
+  en: "Vaidyanatha Iyer leads previously excluded worshippers into the Meenakshi temple"
+  native: "மதுரை மீனாட்சி கோயில் நுழைவு"
+  nativeLang: ta
+  iast: "Maturai Mīṉāṭci Kōyil Nuḻaivu"
+summary: "On 8 July 1939, members of communities excluded by caste worshipped at Madurai's Meenakshi temple, accompanied by local anti-untouchability organizers including Vaidyanatha Iyer. A lawsuit followed, and the Federal Court upheld the resulting provincial temple-entry law in 1946."
+summaries:
+  kids: "A group went inside the Meenakshi temple to worship. Temple customs had kept some of them out because of caste."
+  teen: "The Madurai action tested caste barriers in practice. Subsequent litigation concerned a provincial law that authorized temple entry under specified conditions and offered legal protection for earlier entries."
+region: "Madurai, Madras Province"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1939", latest: "1939", precision: day, circa: false }
+    grade: B
+    sources: [{ id: src.venkataraman-1946-temple-entry-legislation, locator: "Appendix X" }, src.fuller-1984-servants-of-the-goddess]
+    note: "The 1939 Madras indemnity ordinance identifies 8 July as the first date covered. The Federal Court’s account confirms it as the day of the entry and worship."
+claims:
+  - text: "Vaidyanatha Iyer and local anti-untouchability organizers led members of previously excluded communities into the Meenakshi temple."
+    grade: B
+    sources: [src.fuller-1984-servants-of-the-goddess, src.presler-1988-religion-under-bureaucracy]
+  - text: "Opponents challenged Madras’s legislative authority to enact the Madras Temple Entry Authorization and Indemnity Act of 1939. The Madras High Court upheld the law in 1944, and the Federal Court affirmed in 1946."
+    grade: B
+    sources: [{ id: src.venkataraman-1946-temple-entry-legislation, locator: "Supplement II" }, src.fuller-1984-servants-of-the-goddess, src.galanter-1993-law-and-society-in-modern-india, src.smith-1963-india-as-a-secular-state, src.basu-2025-temple-entry-indemnity-bill]
+relations:
+  - { kind: located-at, target: site.meenakshi-temple-madurai }
+  - { kind: related-to, target: event.harijan-sevak-sangh-founded }
+  - { kind: related-to, target: event.madras-passes-temple-entry-authorization }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

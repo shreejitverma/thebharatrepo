@@ -1,0 +1,30 @@
+id: event.bodh-gaya-temple-act-passed
+type: event
+kind: event
+names:
+  en: "Bihar enacts the Bodh Gaya Temple Act"
+  native: "बोधगया मंदिर अधिनियम का अधिनियमन"
+summary: >-
+  Bihar legislated for a committee to manage the Mahabodhi temple and its property. The statutory arrangement provided for both Buddhist and Hindu members.
+summaries:
+  kids: >-
+    Bihar made a law giving a committee the job of looking after the temple at Bodh Gaya. Buddhists and Hindus both had places on it.
+  teen: >-
+    The law gave a management committee responsibility for the temple and its property. The eight nominated members were divided equally between Buddhists and Hindus.
+region: "Bodh Gaya, Bihar"
+datings:
+  - method: documentary
+    range: { earliest: "1949", latest: "1949", precision: day, circa: false }
+    grade: A
+    label: "6 July 1949 enactment"
+    sources: ["src.bihar-1949-bodh-gaya-temple-act"]
+claims:
+  - text: >-
+      Section 3 provides for a chairman and eight nominated members, four Buddhists and four Hindus, including the Bodh Gaya math's mahant among the Hindu members.
+    grade: A
+    sources: [{ id: "src.bihar-1949-bodh-gaya-temple-act", locator: "Section 3" }]
+relations:
+  - { kind: located-at, target: site.mahabodhi-temple }
+  - { kind: related-to, target: person.gautama-buddha }
+tags: ["buddhism","religious-administration"]
+review: { status: draft, author: codex-gpt-6 }

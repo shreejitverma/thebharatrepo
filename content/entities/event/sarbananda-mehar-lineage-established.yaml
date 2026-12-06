@@ -1,0 +1,50 @@
+id: event.sarbananda-mehar-lineage-established
+type: event
+kind: dharma
+names:
+  en: A Shakta lineage at Mehar traces its foundation to Sarbananda
+  iast: Mēhāra Sarvānanda-paramparā
+  native: মেহের সর্বানন্দ পরম্পরা
+  nativeLang: bn
+  alternates:
+    - Mehar Sarvanandanatha Shakta lineage
+summary: >-
+  Shakta tradition in eastern Bengal traces its Mehar (Chandpur, Bangladesh) pilgrimage seat and
+  Dashamahavidya worship to the adept Sarbananda Thakur (Sarvanandanatha), recalled in lineage
+  chronicles as mastering all ten Mahavidyas in an early modern setting and compiling the
+  Sarvollasa Tantra.
+summaries:
+  kids: >-
+    Traditional stories from Bengal remember the saint Sarbananda of Mehar realizing all ten
+    Mahavidya goddess forms and beginning a long-lasting Tantric lineage.
+  teen: >-
+    Eastern Bengali Shakta tradition centers Mehar on Sarbananda (Sarvanandanatha), held in
+    hagiographies to have attained perfection in the ten Mahavidyas and compiled the Sarvollasa
+    Tantra.
+region: Mehar (Chandpur district, Bangladesh)
+location: { name: "Mehar Kalibari, Chandpur, Bangladesh", lat: 23.2350, lon: 90.9030 }
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1450", latest: "1550", precision: century, circa: true }
+    grade: D
+    label: Bengali Shakta sampradaya placement of Sarbananda Thakur at Mehar
+    sources: [src.sivanatha-sarvananda-tarangini, src.mcdaniel-2004-offering-flowers, src.woodroffe-1918-shakti-and-shakta]
+    note: Bengali Tantric tradition and family geneologies typically situate Sarbananda (Sarvanandanatha) in the fifteenth or early sixteenth century CE; exact contemporary dated records are not extant.
+claims:
+  - text: >-
+      The hagiographical Sarvananda Tarangini, traditionally ascribed to Sarbananda's son
+      Sivanatha, narrates how Sarbananda realized all ten Mahavidyas ("Sarvavidya") on a
+      new-moon night at Mehar through grace following earlier humble service.
+    grade: D
+    sources: [src.sivanatha-sarvananda-tarangini, src.mcdaniel-2004-offering-flowers]
+  - text: >-
+      John Woodroffe (1918) and later historians cite Sarvanandanatha's Sanskrit anthology
+      Sarvollasa Tantra as an influential eastern Indian compilation linking Shakta Agamas
+      with Vedic authority and Mahavidya practice.
+    grade: B
+    sources: [src.woodroffe-1918-shakti-and-shakta, src.kinsley-1997-tantric-visions]
+relations:
+  - { kind: related-to, target: event.purnananda-composes-satcakranirupana }
+  - { kind: related-to, target: event.krishnananda-assembles-tantrasara }
+tags: [sarbananda, mehar, mahavidya, sarvollasa, bengal, bangladesh, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

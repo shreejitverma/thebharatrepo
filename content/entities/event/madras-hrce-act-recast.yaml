@@ -1,0 +1,28 @@
+id: event.madras-hrce-act-recast
+type: event
+kind: event
+names:
+  en: "Madras enacts a new Hindu endowments law"
+summary: >-
+  Madras State enacted a new law for the administration of Hindu religious and charitable institutions and endowments. It gave the commissioner supervisory authority within the statutory framework.
+summaries:
+  kids: >-
+    Madras State passed a law that set out how public temples and their property would be supervised.
+  teen: >-
+    The 1959 Act reorganized oversight of public Hindu endowments. It specified the commissioner's supervisory role and procedures affecting trustees and institutions.
+region: "Madras State (now Tamil Nadu)"
+datings:
+  - method: documentary
+    range: { earliest: "1959", latest: "1959", precision: year, circa: false }
+    grade: A
+    label: "Madras Act XXII of 1959"
+    sources: ["src.madras-1959-hindu-endowments-act"]
+claims:
+  - text: >-
+      The Act assigns general superintendence and control over covered institutions to the commissioner, subject to its provisions.
+    grade: A
+    sources: [{ id: "src.madras-1959-hindu-endowments-act", locator: "Section 23" }]
+relations:
+  - { kind: related-to, target: event.shirur-mutt-essential-practices-judgment }
+tags: ["temple-administration","endowments"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,67 @@
+id: event.sanskrit-commission-appointed
+type: event
+kind: event
+names:
+  en: Government of India appoints the first national Sanskrit Commission
+  iast: Prathama-Saṃskṛta-Āyoga-niyuktiḥ
+  native: प्रथम संस्कृत आयोग की नियुक्ति
+  nativeLang: hi
+summary: >-
+  On 1 October 1956, the Government of India appointed an eight-member Sanskrit Commission chaired
+  by linguist Suniti Kumar Chatterji, with R. N. Dandekar as member-secretary, to consider the
+  state of Sanskrit education in all its aspects. Its report, ready in late 1957 and printed in
+  1958, recommended central bodies for Sanskrit that informed later institutions.
+summaries:
+  kids: >-
+    In 1956, the Indian government formed a national committee led by Suniti Kumar Chatterji to
+    study Sanskrit schools across India and plan how to support them.
+  teen: >-
+    Appointed on 1 October 1956 under linguist Suniti Kumar Chatterji, India's first Sanskrit
+    Commission toured schools and universities nationwide and issued proposals that shaped central
+    Sanskrit institutions.
+region: Pan-Indian (secretariat at Poona)
+location:
+  name: New Delhi
+  lat: 28.614
+  lon: 77.209
+datings:
+  - method: documentary
+    range:
+      earliest: 1956
+      latest: 1956
+      precision: day
+      circa: false
+    grade: A
+    label: Government Resolution of 1 October 1956
+    sources:
+      - src.chatterji-1958-sanskrit-commission-report
+      - src.ramaswamy-1999-sanskrit-for-the-nation
+    note: >-
+      Constituted by Government Resolution No. F. 34-1/56-A-1 dated 1 October 1956; the
+      Commission's first meeting was held in New Delhi on 7 and 8 October 1956.
+claims:
+  - text: >-
+      The Commission comprised Suniti Kumar Chatterji, J. H. Dave, S. K. De, T. R. V. Murti, V.
+      Raghavan, V. S. Ramachandra Sastry, Vishva Bandhu Shastri, and member-secretary R. N. Dandekar.
+    grade: A
+    sources:
+      - { id: src.chatterji-1958-sanskrit-commission-report, locator: "Chapter I, pp. 1-2" }
+  - text: >-
+      Completed by the end of October 1957 after nationwide tours, the unanimous report proposed a
+      Central Sanskrit Board and a Central Institute of Indology, alongside support for pathashala
+      teaching and university research.
+    grade: A
+    sources:
+      - src.chatterji-1958-sanskrit-commission-report
+      - src.ramaswamy-1999-sanskrit-for-the-nation
+relations:
+  - kind: related-to
+    target: event.sanskrit-proposed-in-assembly-language-debate
+tags:
+  - sanskrit-commission
+  - education-policy
+  - republic-of-india
+  - sanskrit
+review:
+  status: draft
+  author: gemini-4-hydrogen

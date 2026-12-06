@@ -1,0 +1,52 @@
+id: event.balitung-mantyasih-charter
+type: event
+kind: event
+names:
+  en: Dyah Balitung issues the Mantyasih charter
+summary: >-
+  In 907 CE, King Sri Maharaja Rakai Watukura Dyah Balitung issued the Mantyasih copperplate
+  charter in Central Java. By invoking a numbered list of preceding rulers beginning with Sanjaya,
+  the charter constructs a unified Mataram royal lineage across shifting cult affiliations.
+summaries:
+  kids: >-
+    In 907 CE, King Balitung issued a copperplate charter in Java that listed all the kings who
+    ruled before him, helping historians trace Java's early kingdoms.
+  teen: >-
+    The 907 CE Mantyasih copperplate charter granted tax-free status to Mantyasih and listed eight
+    earlier kings starting with Sanjaya, providing a key anchor for Javanese dynastic history.
+region: Magelang, Central Java, Indonesia
+location: { name: "Magelang, Central Java", lat: -7.48, lon: 110.22 }
+datings:
+  - method: epigraphic
+    range: { earliest: "907 CE", latest: "907 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 829 in the Mantyasih copperplate
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.christie-1995-state-formation-sea
+    note: The charter bears Saka year 829, corresponding to 907 CE.
+claims:
+  - text: >-
+      The Mantyasih charter of Saka 829 (907 CE) establishes a freehold (sima) and invokes a sequence
+      of past kings beginning with Rakai Mataram Sang Ratu Sanjaya.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.christie-1995-state-formation-sea
+  - text: >-
+      Historians note that the list combines rulers associated with both Shaiva and Buddhist
+      monuments into a single court genealogy.
+    grade: B
+    sources:
+      - src.jordaan-1996-in-praise-of-prambanan
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.canggal-linga-established }
+wikidata: null
+image:
+  commons: "File:Prasasti Mantyasih.jpg"
+  alt: Inscribed copperplates of Dyah Balitung's 907 CE Mantyasih charter from Central Java
+  credit: Albertus Wisnu Cahya Jati.
+  license: CC BY-SA 4.0
+tags: [java, mataram, balitung, sima-charter, epigraphy]
+review: { status: draft, author: "gemini-4-hydrogen" }

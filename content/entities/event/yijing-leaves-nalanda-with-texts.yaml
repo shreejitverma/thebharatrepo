@@ -1,0 +1,67 @@
+id: event.yijing-leaves-nalanda-with-texts
+type: event
+kind: dharma
+names:
+  en: Chinese pilgrim Yijing leaves Nalanda with Sanskrit texts
+  native: 義淨
+  nativeLang: zh
+summary: >-
+  After roughly a decade studying monastic discipline and Buddhist philosophy at Nalanda, the Tang
+  Chinese monk Yijing departed around 685 CE carrying several hundred Sanskrit manuscripts. Moving
+  through Srivijaya before returning to Luoyang in 695 CE, he produced major translations and an
+  eyewitness account of Indian monastic learning.
+summaries:
+  kids: >-
+    The Chinese monk Yijing studied at Nalanda for about ten years and left around 685 CE with
+    hundreds of Sanskrit books to translate back home.
+  teen: >-
+    Yijing studied at Nalanda for a decade before departing around 685 CE with Sanskrit manuscripts,
+    later recording Indian monastic life and translating Buddhist works in China.
+region: Nalanda, Bihar to Srivijaya and Luoyang
+location:
+  name: Nalanda
+  lat: 25.136
+  lon: 85.444
+datings:
+  - method: documentary
+    range:
+      earliest: 685
+      latest: 685
+      precision: year
+      circa: true
+    grade: B
+    label: Departure from Nalanda in Yijing's travel chronology
+    sources:
+      - src.takakusu-1896-buddhist-religion
+      - src.sen-2016-buddhism-diplomacy-trade
+    note: >-
+      Yijing arrived in India in 673 CE, resided about ten years at Nalanda (c. 675 to 685 CE),
+      spent several years in Srivijaya organizing manuscripts, and returned to Luoyang in 695 CE.
+claims:
+  - text: >-
+      Yijing departed India by sea via Tamralipta carrying Sanskrit texts of Vinaya, sutra, and
+      treatise literature totaling nearly 400 works.
+    grade: A
+    sources:
+      - src.takakusu-1896-buddhist-religion
+      - src.dutt-1988-buddhist-monks-monasteries
+  - text: >-
+      His account written in Srivijaya documents Nalanda's curriculum, daily timekeeping with a water
+      clock, and monastic administration in the late seventh century.
+    grade: A
+    sources:
+      - src.takakusu-1896-buddhist-religion
+      - src.scharfe-2002-education-in-ancient-india
+relations:
+  - kind: located-at
+    target: site.nalanda-mahavihara
+  - kind: related-to
+    target: site.tamralipta
+tags:
+  - nalanda
+  - chinese-pilgrims
+  - buddhism
+  - translation
+review:
+  status: draft
+  author: gemini-4-hydrogen

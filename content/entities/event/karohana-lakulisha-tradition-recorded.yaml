@@ -1,0 +1,59 @@
+id: event.karohana-lakulisha-tradition-recorded
+type: event
+kind: dharma
+names:
+  en: Pashupata tradition places Lakulisha's manifestation at Karohana
+  iast: Kārohaṇe Lakulīśāvatāra-paramparā
+  native: कारोहणे लकुलीशावतारपरम्परा
+summary: >-
+  Pashupata and Puranic traditions identify Karohana or Kayavarohana (modern Karvan in Gujarat) as
+  the place where Shiva manifested as Lakulisha, the teacher of the Pashupata order, and taught four
+  disciples. The Vayu and Linga Puranas set this incarnation in the age when Krishna lived as
+  Vasudeva. Scholars infer a historical teacher in about the second century CE.
+summaries:
+  kids: >-
+    Followers of the Pashupata tradition remember Karohana in Gujarat as the town where their teacher
+    Lakulisha appeared and taught four students.
+  teen: >-
+    Pashupata narratives and Puranic verses center their sacred geography on Karohana in Gujarat.
+    Scholars trace written accounts of the tradition from the early Skandapurana and a Mathura
+    inscription of 380 CE through medieval records.
+region: Karvan (Karohana), Vadodara district, Gujarat
+location: { name: "Karvan (Karohana), Gujarat", lat: 22.09, lon: 73.24 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3100 BCE", precision: century, circa: true }
+    grade: D
+    label: Puranic setting in the age of Krishna Vasudeva
+    sources: [src.lorenzen-1972-kapalikas-and-kalamukhas]
+    note: >-
+      The Vayu and Linga Puranas have Shiva foretell his incarnation as Lakulin at Kayarohana in the
+      twenty-eighth cycle, when Krishna is incarnate as Vasudeva, which Puranic reckoning places at the
+      close of the Dvapara age, conventionally before the Kali epoch of 3102 BCE.
+claims:
+  - text: >-
+      The early Skandapurana (sixth to seventh centuries CE) narrates Shiva's incarnation at
+      Karohana in Lata and names his four disciples Kushika, Gargya, Mitra, and Kaurushya.
+    grade: B
+    sources: [src.bakker-2014-world-of-the-skandapurana, src.adriaensen-1998-skandapurana, src.bisschop-2011-shaivism-obo]
+  - text: >-
+      The Mathura pillar inscription of Chandragupta II (380 CE) records the Maheshvara teacher
+      Uditacharya as tenth in descent from Bhagavat Kushika.
+    grade: A
+    sources: [src.bhandarkar-1981-inscriptions-early-gupta-kings, src.lorenzen-1972-kapalikas-and-kalamukhas]
+  - text: >-
+      Identifying this Kushika with Lakulisha's disciple, D. R. Bhandarkar placed Lakulisha in the
+      first half of the second century CE; Lorenzen notes that most scholars accept the date while
+      the identification remains uncertain.
+    grade: C
+    sources: [src.lorenzen-1972-kapalikas-and-kalamukhas]
+  - text: >-
+      Later inscriptions such as the late thirteenth-century Cintra Prashasti from Somnath celebrate
+      Karohana in Lata as the place where Shiva dwelt as Lakulisha.
+    grade: A
+    sources: [src.burgess-1892-epigraphia-indica-vol-1, src.lorenzen-1972-kapalikas-and-kalamukhas]
+relations:
+  - { kind: related-to, target: text.skanda-purana }
+  - { kind: related-to, target: text.puranas, note: The Vayu and Linga Puranas foretell Shiva's incarnation as Lakulin at Kayarohana. }
+tags: [pashupata, lakulisha, shaivism, gujarat, puranas]
+review: { status: draft, author: "gemini-4-hydrogen" }

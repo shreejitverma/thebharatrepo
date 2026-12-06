@@ -1,0 +1,56 @@
+id: event.manadeva-records-changu-narayan
+type: event
+kind: dharma
+names:
+  en: Manadeva I establishes the Changu Narayan commemorative pillar
+  iast: Mānadevasya Cāṅgunārāyaṇa-stambhalekha
+  native: मानदेवस्य चाङ्गुनारायणस्तम्भलेख
+summary: >-
+  In 464 CE, the Licchavi king Manadeva I erected an inscribed Sanskrit stone pillar at the
+  hilltop Vishnu sanctuary of Changu Narayan in the Kathmandu Valley. Long regarded as the earliest
+  dated inscription of Nepal, it remains the anchor of Licchavi chronology.
+summaries:
+  kids: >-
+    In 464 CE on a hilltop near Kathmandu, King Manadeva set up a tall stone pillar carved in
+    Sanskrit praising Vishnu and telling his family's story.
+  teen: >-
+    Dated 464 CE, Manadeva I's Changu Narayan pillar inscription anchors early Nepalese chronology,
+    combining devotion to Vishnu (Doladrisvamin) with a record of the king's lineage and campaigns.
+region: Changu Narayan, Bhaktapur, Kathmandu Valley, Nepal
+location: { name: "Changu Narayan, Bhaktapur", lat: 27.716, lon: 85.428 }
+datings:
+  - method: epigraphic
+    range: { earliest: "464 CE", latest: "464 CE", precision: year, circa: false }
+    grade: A
+    label: Saka Samvat 386 in the Changu Narayan pillar inscription
+    sources:
+      - src.riccardi-1989-manadeva-changu-narayan
+      - src.sircar-1942-select-inscriptions-vol-1
+      - src.slusser-1982-nepal-mandala
+    note: The Sanskrit pillar inscription carries the date Samvat 386, which scholars now refer to the Saka era (464 CE); earlier scholars proposed the Vikrama or Gupta eras.
+claims:
+  - text: >-
+      The 464 CE Sanskrit pillar inscription at Changu Narayan names Manadeva I, his ancestors
+      Vrishadeva, Shankaradeva, and Dharmadeva, and his mother Rajyavati while praising the Vishnu
+      shrine at Doladri.
+    grade: A
+    sources:
+      - src.riccardi-1989-manadeva-changu-narayan
+      - src.slusser-1982-nepal-mandala
+  - text: >-
+      The Changu Narayan pillar was long regarded as the earliest dated inscription of Nepal and
+      remains the earliest dated record of the Licchavi king Manadeva and a cornerstone of Licchavi
+      chronology.
+    grade: B
+    sources:
+      - src.riccardi-1989-manadeva-changu-narayan
+      - src.sircar-1942-select-inscriptions-vol-1
+relations: []
+wikidata: null
+image:
+  commons: "File:Manadevas Pillar (5244432292).jpg"
+  alt: Inscribed sandstone pillar of King Manadeva I at Changu Narayan, Nepal
+  credit: Greg Willis
+  license: CC BY-SA 2.0
+tags: [nepal, licchavi, changu-narayan, manadeva, vaishnavism]
+review: { status: draft, author: "gemini-4-hydrogen" }

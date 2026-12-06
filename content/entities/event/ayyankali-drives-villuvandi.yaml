@@ -1,0 +1,31 @@
+id: event.ayyankali-drives-villuvandi
+type: event
+kind: event
+names:
+  en: "Ayyankali asserts access to public roads in a bullock cart"
+  native: "വില്ലുവണ്ടി സമരം"
+  nativeLang: ml
+  iast: "Villuvaṇṭi Samaraṃ"
+summary: "Accounts of Ayyankali's activism describe him riding in a bullock cart around 1893 on a road barred to Pulayas in Travancore. The ride challenged caste restrictions on travel and public space."
+summaries:
+  kids: "Accounts of Ayyankali's life tell how he rode in a bullock cart on a road where caste rules barred him from travelling."
+  teen: "Ayyankali's ride turned an everyday act into a demand for the right of Pulayas to use roads in Travancore. The date comes from later accounts."
+region: "Southern Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1893", latest: "1893", precision: year, circa: true }
+    grade: C
+    sources: [src.narayan-2021-caste-as-performance, src.nisar-kandasamy-2007-ayyankali, src.harikrishnan-2023-social-spaces-and-the-public-sphere]
+    note: "Later accounts place the bullock-cart protest around 1893."
+claims:
+  - text: "The ride challenged caste rules governing access to roads and the use of a bullock cart."
+    grade: B
+    sources: [src.narayan-2021-caste-as-performance, src.nisar-kandasamy-2007-ayyankali]
+  - text: "Historians place the protest in Ayyankali's wider campaign for access to public space for Pulayas."
+    grade: B
+    sources: [src.narayan-2021-caste-as-performance, src.mohan-2015-modernity-of-slavery, src.harikrishnan-2023-social-spaces-and-the-public-sphere]
+relations:
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+  - { kind: related-to, target: event.ayyankali-founds-sadhu-jana-sangham }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

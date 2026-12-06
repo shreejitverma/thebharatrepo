@@ -1,0 +1,44 @@
+id: event.ramakantha-comments-kirana
+type: event
+kind: dharma
+names:
+  en: Bhatta Ramakantha composes his commentary on the Kirana Tantra
+  iast: Bhaṭṭa Rāmakaṇṭhasya Kiraṇavṛtti-racanā
+  native: भट्टरामकण्ठस्य किरणवृत्तिरचना
+summary: >-
+  In late tenth-century Kashmir, the Shaiva Siddhanta theologian Bhatta Ramakantha composed the
+  Kiranavritti, an influential Sanskrit commentary on the Kirana Tantra. His exposition defended
+  dualist Shaiva Siddhanta ontology, ritual efficacy, and liberation against both non-dualist Shaivas
+  and non-Shaiva schools.
+summaries:
+  kids: >-
+    A Kashmiri scholar named Bhatta Ramakantha wrote a detailed explanation of the Kirana Tantra to
+    defend the teachings of Shaiva Siddhanta.
+  teen: >-
+    Working in Kashmir in the late tenth century, Bhatta Ramakantha authored the Kiranavritti on the
+    Kirana Tantra, giving dualist Shaiva Siddhanta one of its sharpest philosophical defenses.
+region: Kashmir Valley
+location: { name: Srinagar, lat: 34.08, lon: 74.80 }
+datings:
+  - method: textual-internal
+    range: { earliest: "950", latest: "1000", precision: decade, circa: true }
+    grade: B
+    label: Dominic Goodall and Alexis Sanderson's chronology
+    sources: [src.goodall-1998-bhatta-ramakantha-kiranatantra, src.sanderson-2009-saiva-age]
+    note: Ramakantha worked in Kashmir during the second half of the tenth century CE, roughly contemporary with or slightly preceding Abhinavagupta.
+claims:
+  - text: >-
+      Dominic Goodall's critical edition and study establish Bhatta Ramakantha's Kiranavritti as a
+      foundational exposition of classical dualist Shaiva Siddhanta in Kashmir.
+    grade: B
+    sources: [src.goodall-1998-bhatta-ramakantha-kiranatantra]
+  - text: >-
+      Ramakantha also commented on the Matangaparamesvara and other Siddhanta Agamas, shaping later
+      south Indian Shaiva Siddhanta exegesis.
+    grade: B
+    sources: [src.bhatt-1982-matangaparamesvaragama, src.davis-1991-ritual-oscillating-universe]
+relations:
+  - { kind: commented-on, target: text.shaiva-agamas }
+  - { kind: related-to, target: event.matangeshvara-siddhanta-systematized }
+tags: [shaiva-siddhanta, kashmir, commentary, theology]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,58 @@
+id: event.sringeri-sharada-stone-shrine-renewed
+type: event
+kind: dharma
+names:
+  en: Sringeri dedicates the rebuilt Sharada temple
+  iast: Śṛṅgēri Śāradāmbā-mandira-kumbhābhiṣēkaḥ
+  native: ಶೃಂಗೇರಿ ಶಾರದಾಂಬಾ ದೇವಾಲಯದ ಪುನರ್ ಪ್ರತಿಷ್ಠಾಪನೆ
+  nativeLang: kn
+  alternates:
+    - Consecration of the rebuilt Sharadamba temple at Sringeri
+    - 1916 Sringeri Sharada Kumbhabhisheka
+summary: >-
+  In May 1916, Sringeri Jagadguru Chandrashekhara Bharati III dedicated the rebuilt granite
+  temple of Goddess Sharadamba at Sringeri, replacing an older timber-and-tile structure.
+  Begun under the thirty-third head Sacchidananda Shivabhinava Narasimha Bharati, the renewal
+  gave Sringeri's Goddess worship its present monumental setting.
+summaries:
+  kids: >-
+    In 1916, the Sringeri monastery consecrated a new carved stone temple for Goddess Sharada
+    to replace the older wooden building.
+  teen: >-
+    Dedicated in May 1916 by Jagadguru Chandrashekhara Bharati III, Sringeri's granite Sharada temple renewed a major center of Advaita learning and Sri
+    Vidya Goddess worship.
+region: Sringeri, Chikkamagaluru district, Karnataka
+location: { name: "Sringeri, Karnataka", lat: 13.4167, lon: 75.2500 }
+image:
+  commons: "File:Sharadamba Temple.jpg"
+  alt: Granite Sharadamba temple complex at Sringeri, Karnataka
+  credit: Naveenbm
+  license: Public domain
+datings:
+  - method: documentary
+    range: { earliest: "1916", latest: "1916", precision: year, circa: false }
+    grade: A
+    label: May 1916 consecration of the stone Sharadamba temple
+    sources: [src.shastry-1998-history-of-sringeri, src.venkataraman-throne-of-transcendental-wisdom]
+    note: Institutional chronicles and archival histories of Sringeri record the Kumbhabhisheka consecration of the new granite Sharadamba shrine in May 1916 under Chandrashekhara Bharati III.
+claims:
+  - text: >-
+      A. K. Shastry and K. R. Venkataraman document that the thirty-third pontiff Sacchidananda
+      Shivabhinava Narasimha Bharati planned and began the granite reconstruction of the Sharadamba
+      temple, whose 1916 consecration was led by his successor Chandrashekhara Bharati III.
+    grade: B
+    sources: [src.shastry-1998-history-of-sringeri, src.venkataraman-throne-of-transcendental-wisdom]
+  - text: >-
+      Scholarly accounts of Sringeri note that Sri Vidya worship of Sharadamba and the Sri
+      Chakra shrine remained central to the matha's Smarta-Advaita institutional identity across
+      its early twentieth-century architectural renewal.
+    grade: B
+    sources: [src.cenkner-1983-tradition-of-teachers, src.venkataraman-throne-of-transcendental-wisdom]
+relations:
+  - { kind: related-to, target: event.shringeri-receives-harihara-grant }
+  - { kind: related-to, target: event.vidyaranya-leads-sringeri }
+  - { kind: related-to, target: event.tipu-funds-sringeri-recovery }
+  - { kind: related-to, target: event.maratha-raiders-enter-sringeri }
+  - { kind: related-to, target: event.shankara-four-seats-tradition }
+tags: [sringeri, sharadamba, sri-vidya, advaita, karnataka, temple-consecration]
+review: { status: draft, author: "gemini-4-hydrogen" }

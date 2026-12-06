@@ -1,0 +1,66 @@
+id: event.sivananda-founds-divine-life-society
+type: event
+kind: dharma
+names:
+  en: Swami Sivananda establishes the Divine Life Society at Rishikesh
+  iast: Svāmī-Śivānanda-kṛtā Divya-Jīvana-Saṅgha-sthāpanā
+  native: स्वामी शिवानंद द्वारा दिव्य जीवन संघ की स्थापना
+  nativeLang: hi
+summary: >-
+  In 1936 at Rishikesh (Muni Ki Reti), physician-turned-renunciate Swami Sivananda Saraswati
+  founded the Divine Life Society (Divya Jivana Sangha) and the Sivananda Ashram. Through prolific
+  English publishing, correspondence networks, and disciples including Vishnudevananda,
+  Chidananda, and Satyananda, the society globalized integral Vedanta and yoga instruction.
+summaries:
+  kids: >-
+    In 1936 at Rishikesh on the Ganga, Swami Sivananda started the Divine Life Society, using
+    books, letters, and an ashram to teach yoga and Vedanta to people everywhere.
+  teen: >-
+    Swami Sivananda's Divine Life Society, founded in Rishikesh in 1936, combined monastic ashram
+    life, medical service, and mass English print publishing to spread yoga internationally.
+region: Rishikesh (Muni Ki Reti), Uttarakhand
+location:
+  name: Rishikesh
+  lat: 30.119
+  lon: 78.308
+datings:
+  - method: documentary
+    range:
+      earliest: 1936
+      latest: 1936
+      precision: year
+      circa: false
+    grade: A
+    label: Founding of the Divine Life Society trust in 1936
+    sources:
+      - src.strauss-2005-positioning-yoga
+      - src.bartos-2021-modern-transnational-yoga
+    note: >-
+      Swami Sivananda established the Divine Life Society trust in 1936 in Rishikesh, followed by
+      the Sivananda Publication League and Yoga-Vedanta Forest Academy.
+claims:
+  - text: >-
+      Operating from Ananda Kutir at Muni Ki Reti, Sivananda paired monastic training with hundreds
+      of accessible English pamphlets and books sent around the world by post.
+    grade: B
+    sources:
+      - src.strauss-2005-positioning-yoga
+      - src.singleton-2010-yoga-body
+  - text: >-
+      Key twentieth-century teachers trained at Sivananda's ashram include Swami Vishnudevananda,
+      Swami Satchidananda, and Swami Satyananda Saraswati.
+    grade: B
+    sources:
+      - src.de-michelis-2005-history-of-modern-yoga
+      - src.bartos-2021-modern-transnational-yoga
+relations:
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - yoga
+  - sivananda
+  - rishikesh
+  - vedanta
+review:
+  status: draft
+  author: gemini-4-hydrogen

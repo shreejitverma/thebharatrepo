@@ -1,0 +1,29 @@
+id: event.sikh-gurdwaras-delhi-management-act
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Delhi Sikh Gurdwaras Act"
+  native: "दिल्ली सिख गुरुद्वारा अधिनियम का अधिनियमन"
+summary: >-
+  The Act provided for a statutory committee to manage Delhi's Sikh gurdwaras and their property. It prescribed how the committee would be constituted.
+summaries:
+  kids: >-
+    Parliament set up rules for choosing a committee to look after Sikh places of worship in Delhi.
+  teen: >-
+    The Act established a committee for gurdwaras in Delhi and prescribed a structure that included elected and co-opted members.
+region: "Delhi"
+datings:
+  - method: documentary
+    range: { earliest: "1971", latest: "1971", precision: day, circa: false }
+    grade: A
+    label: "30 December 1971 enactment"
+    sources: ["src.india-1971-delhi-sikh-gurdwaras-act"]
+claims:
+  - text: >-
+      The Act provides for a Delhi Sikh Gurdwara Management Committee and sets out its composition and functions.
+    grade: A
+    sources: ["src.india-1971-delhi-sikh-gurdwaras-act"]
+relations:
+  - { kind: related-to, target: tradition.sikh-gurus }
+tags: ["sikhism","religious-administration"]
+review: { status: draft, author: codex-gpt-6 }

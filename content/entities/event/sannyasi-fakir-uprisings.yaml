@@ -1,0 +1,51 @@
+id: event.sannyasi-fakir-uprisings
+type: event
+kind: event
+names:
+  en: Sannyasi and fakir bands repeatedly confront Company authorities in Bengal
+  iast: Saṃnyāsī-Phakīra vidrōhaḥ
+  native: সন্ন্যাসী ও ফকির বিদ্রোহ
+  nativeLang: bn
+  alternates:
+    - Sannyasi and Fakir Rebellion in Bengal
+summary: >-
+  Between the early 1760s and 1800, armed bands of Dashanami Sannyasis and Madari Sufi Fakirs
+  clashed repeatedly with British East India Company detachments across Bengal and Bihar. Rooted
+  in revenue extraction, famine conditions, and Colonial restrictions on itinerant pilgrimage and
+  customary patronage, the conflicts ended free military movement across the Company frontier.
+summaries:
+  kids: >-
+    From the 1760s to 1800, groups of travelling Hindu sannyasis and Muslim fakirs fought against
+    British East India Company soldiers in Bengal when new colonial taxes and rules blocked their routes.
+  teen: >-
+    Across the late eighteenth century, armed Shaiva sannyasi and Madari fakir bands resisted East
+    India Company policing and revenue collection in Bengal, as colonial rule disrupted traditional
+    pilgrimage circuits and monastery patronage.
+region: Northern Bengal and Bihar
+location: { name: "Rangpur and northern Bengal borderlands", lat: 25.7439, lon: 89.2752 }
+datings:
+  - method: documentary
+    range: { earliest: "1763", latest: "1800", precision: decade, circa: true }
+    grade: A
+    label: East India Company military and revenue correspondence (1763 to 1800)
+    sources: [src.ghosh-1930-sannyasi-fakir-raiders, src.lorenzen-1978-warrior-ascetics, src.pinch-1997-peasants-and-monks]
+    note: Official Bengal Presidency consultations and military dispatches record recurring skirmishes between Company forces and armed mendicant contingents from 1763 through the end of the eighteenth century.
+claims:
+  - text: >-
+      Official East India Company archives compiled by Jamini Mohan Ghosh document major clashes
+      in 1763 at Dhaka and Rajshahi, heavy fighting in the famine aftermath of the early 1770s,
+      and Warren Hastings's sweeping orders banning armed mendicants from Bengal.
+    grade: A
+    sources: [src.ghosh-1930-sannyasi-fakir-raiders]
+  - text: >-
+      David Lorenzen, C. A. Bayly, and William Pinch emphasize that the conflicts pitted displaced
+      mercenary and trading ascetics-both Dashanami Nagas and Madari Fakirs-alongside distressed
+      cultivators against a colonial state monopolizing armed force and land revenue.
+    grade: B
+    sources: [src.lorenzen-1978-warrior-ascetics, src.bayly-1988-making-of-british-empire, src.pinch-1997-peasants-and-monks]
+relations:
+  - { kind: related-to, target: polity.east-india-company-rule }
+  - { kind: related-to, target: polity.bengal-nawabs }
+  - { kind: related-to, target: event.dashanami-shankaracharya-lineage-recorded }
+tags: [sannyasi-rebellion, bengal, east-india-company, dashanami, naga-sadhus]
+review: { status: draft, author: "gemini-4-hydrogen" }

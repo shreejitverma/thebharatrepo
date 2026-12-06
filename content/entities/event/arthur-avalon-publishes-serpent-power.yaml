@@ -1,0 +1,49 @@
+id: event.arthur-avalon-publishes-serpent-power
+type: event
+kind: dharma
+names:
+  en: Arthur Avalon publishes The Serpent Power
+  iast: The Serpent Power (Ṣaṭcakranirūpaṇa-anuvādaḥ)
+  native: द सर्पेंट पावर (षट्चक्रनिरूपण)
+  nativeLang: hi
+  alternates:
+    - Publication of The Serpent Power by John Woodroffe
+summary: >-
+  In 1919, the Calcutta High Court judge Sir John Woodroffe, writing under the shared pseudonym
+  Arthur Avalon with Bengali collaborators including Atal Bihari Ghose, published The Serpent
+  Power. Combining an analytical introduction on laya yoga with translations of the
+  Satcakranirupana and Padukapancaka, it brought kundalini and chakra theory into global circulation.
+summaries:
+  kids: >-
+    In 1919, Judge John Woodroffe and Bengali scholars published The Serpent Power under the pen
+    name Arthur Avalon, introducing English readers to books about chakras and kundalini.
+  teen: >-
+    Published in 1919 under the pseudonym Arthur Avalon (John Woodroffe working with Bengali
+    collaborators), The Serpent Power translated key Sanskrit chakra texts and reshaped how
+    tantric subtle-body ideas were understood worldwide.
+region: Kolkata (Calcutta), West Bengal / Madras
+location: { name: "Kolkata, West Bengal", lat: 22.5726, lon: 88.3639 }
+datings:
+  - method: documentary
+    range: { earliest: "1919", latest: "1919", precision: year, circa: false }
+    grade: A
+    label: First edition of The Serpent Power published in 1919
+    sources: [src.taylor-2012-woodroffe-tantra-bengal, src.avalon-1924-serpent-power, src.urban-2003-tantra]
+    note: The first edition of The Serpent Power appeared in 1919 (Luzac & Co., London, followed by revised Ganesh & Co. Madras editions in 1924 and later).
+claims:
+  - text: >-
+      Kathleen Taylor demonstrates that "Arthur Avalon" represented a sustained collaboration
+      between Sir John Woodroffe and Bengali Tantric scholars, especially Atal Bihari Ghose,
+      who guided manuscript selection and exegesis.
+    grade: B
+    sources: [src.taylor-2012-woodroffe-tantra-bengal, src.urban-2003-tantra]
+  - text: >-
+      Mark Singleton and Hugh Urban observe that The Serpent Power standardized Purnananda's
+      six-chakra model as a universal "kundalini yoga" system for twentieth-century Indian
+      reformers and international esoteric movements alike.
+    grade: B
+    sources: [src.singleton-2010-yoga-body, src.urban-2003-tantra]
+relations:
+  - { kind: related-to, target: tradition.yoga-unesco-inscription }
+tags: [arthur-avalon, john-woodroffe, kundalini, chakras, kolkata, tantra]
+review: { status: draft, author: "gemini-4-hydrogen" }

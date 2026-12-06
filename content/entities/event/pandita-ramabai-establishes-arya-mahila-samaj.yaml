@@ -1,0 +1,28 @@
+id: event.pandita-ramabai-establishes-arya-mahila-samaj
+type: event
+kind: event
+names:
+  en: "Pandita Ramabai establishes the Arya Mahila Samaj"
+  native: "आर्य महिला समाजाची स्थापना"
+  nativeLang: mr
+  iast: "Ārya Mahilā Samājācī Sthāpanā"
+summary: "Pandita Ramabai organized the Arya Mahila Samaj in Pune in 1882. The women's association promoted education and provided a setting for discussing social reform, including marriage and widowhood."
+summaries:
+  kids: "Ramabai started a group to help girls and women get an education and speak up about difficulties they faced."
+  teen: "The association gave women a public forum for reform. Ramabai connected education with changing the conditions created by early marriage and widowhood."
+region: "Pune, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1882", latest: "1882", precision: year, circa: false }
+    grade: B
+    sources: [src.bagchi-2020-gendered-social-capital, src.kosambi-2004-tracing-the-voice]
+    note: "The date refers to the organization of the Pune association."
+claims:
+  - text: "Ramabai organized the Arya Mahila Samaj in Pune and made women's education part of its reform work."
+    grade: B
+    sources: [src.bagchi-2020-gendered-social-capital, src.kosambi-2004-tracing-the-voice]
+relations:
+  - { kind: related-to, target: person.pandita-ramabai }
+  - { kind: related-to, target: event.ramabai-writes-high-caste-hindu-woman }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

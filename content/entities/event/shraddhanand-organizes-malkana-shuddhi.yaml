@@ -1,0 +1,32 @@
+id: event.shraddhanand-organizes-malkana-shuddhi
+type: event
+kind: dharma
+names:
+  en: "Shraddhanand organizes the Malkana shuddhi campaign"
+  native: "मलकाना शुद्धि अभियान"
+  nativeLang: hi
+  iast: "Malakānā Śuddhi Abhiyān"
+summary: "In 1923, Swami Shraddhanand became president of the Bharatiya Hindu Shuddhi Sabha in Agra and led its campaign among Malkana Rajputs. Organizers described the rites as readmission to Hinduism. Muslim organizations responded with campaigns of their own."
+summaries:
+  kids: "Shraddhanand led a campaign that urged Malkana Rajput families to adopt Hindu religious practices. Muslim organizations also appealed to the community."
+  teen: "The Agra initiative turned a purification rite into a public campaign over religious affiliation. The label of readmission reflected the organizers' account of Malkana identity."
+region: "Agra and neighbouring districts, United Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1923", latest: "1923", precision: year, circa: false }
+    grade: B
+    sources: [src.gordon-1975-hindu-mahasabha-and-congress, src.bapu-2012-hindu-mahasabha-in-colonial-north-india]
+    note: "Gordon and Bapu date the foundation of the shuddhi organization at Agra to February 1923."
+claims:
+  - text: "The Bharatiya Hindu Shuddhi Sabha, chaired by Shraddhanand, gave the Malkana campaign an institutional base in Agra."
+    grade: B
+    sources: [src.gordon-1975-hindu-mahasabha-and-congress, src.bapu-2012-hindu-mahasabha-in-colonial-north-india]
+  - text: "Arya organizers portrayed the rites as readmission. Muslim organizations responded with their own mobilization over religious affiliation."
+    grade: B
+    sources: [src.bapu-2012-hindu-mahasabha-in-colonial-north-india]
+relations:
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: event.hindu-mahasabha-organizes-nationally, note: "The Mahasabha later endorsed the shuddhi campaign." }
+  - { kind: related-to, target: event.gurukul-kangri-founded, note: "Swami Shraddhanand, earlier known as Munshi Ram, founded Gurukul Kangri and later organized the Malkana shuddhi campaign." }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

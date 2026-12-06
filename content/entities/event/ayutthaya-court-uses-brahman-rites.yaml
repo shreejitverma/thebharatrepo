@@ -1,0 +1,50 @@
+id: event.ayutthaya-court-uses-brahman-rites
+type: event
+kind: dharma
+names:
+  en: Ayutthaya codifies Brahmanical rites in its royal palace laws
+summary: >-
+  In the second half of the fifteenth century CE, the kingdom of Ayutthaya codified court ceremonies in the
+  Palace Law (Kot Monthianban), assigning royal Brahmins (phram) to conduct coronations, royal
+  tonsure, and state calendrical rites for Buddhist kings. Although the surviving manuscript comes
+  from Bangkok's 1805 CE Three Seals Code, historians trace its core protocols to fifteenth-century
+  Ayutthaya.
+summaries:
+  kids: >-
+    In the kingdom of Ayutthaya in Thailand, Buddhist kings kept court Brahmins to perform ancient
+    ceremonies, processions, and royal blessings written down in palace law.
+  teen: >-
+    Ayutthaya's Palace Law documents how Theravada monarchs employed court Brahmins alongside
+    Buddhist monks to perform state consecrations and annual royal rituals.
+region: Ayutthaya, central Thailand
+location: { name: "Ayutthaya, Thailand", lat: 14.353, lon: 100.568 }
+datings:
+  - method: documentary
+    range: { earliest: "1450 CE", latest: "1500 CE", precision: decade, circa: true }
+    grade: C
+    label: Fifteenth-century Palace Law attribution (Kot Monthianban)
+    sources:
+      - src.baker-2016-palace-law-ayutthaya
+      - src.baker-2017-history-of-ayutthaya
+      - src.wyatt-2003-thailand-short-history
+    note: The preface's year 720 has been read as 1358 CE if taken literally in the Chula era, as 1458 CE (Prince Damrong) or as 1468 CE (Wyatt); Baker and Pasuk place the text in the late fifteenth century, in or near King Trailok's reign. The surviving recension is preserved in the 1805 CE Three Seals Code.
+claims:
+  - text: >-
+      The Palace Law (Kot Monthianban) describes annual calendrical ceremonies, consecration oaths,
+      and the roles of royal Brahmins (phram) officiating alongside Buddhist monks at Ayutthaya.
+    grade: A
+    sources:
+      - src.baker-2016-palace-law-ayutthaya
+      - src.baker-2017-history-of-ayutthaya
+  - text: >-
+      Chris Baker and Pasuk Phongpaichit note that while core chapters reflect fifteenth-century
+      Ayutthaya court practice, the extant text received additions through the eighteenth and early
+      nineteenth centuries.
+    grade: B
+    sources:
+      - src.baker-2016-palace-law-ayutthaya
+      - src.baker-2017-history-of-ayutthaya
+relations: []
+wikidata: null
+tags: [ayutthaya, thailand, court-brahmins, palace-law, kingship]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,61 @@
+id: event.prakai-pikatan-shivagrha-dedication
+type: event
+kind: dharma
+names:
+  en: The Shivagrha sanctuary at Prambanan is consecrated
+  iast: Śivagṛha-pratiṣṭhā
+  native: शिवगृहप्रतिष्ठा
+summary: >-
+  In 856 CE, an Old Javanese inscription known as the Shivagrha (Wantil) record celebrated the
+  dedication of a great temple complex for Shiva, widely identified by scholars with Candi
+  Prambanan. Issued after Rakai Pikatan's abdication in favor of Rakai Kayuwangi, it links
+  Shaiva monumental architecture to Central Javanese royal authority.
+summaries:
+  kids: >-
+    In 856 CE, a stone poem recorded the opening of a grand temple to Shiva in Central Java,
+    usually identified with the towering shrines of Prambanan.
+  teen: >-
+    The 856 CE Shivagrha inscription describes the consecration of a towering Shaiva temple complex
+    and a river diversion, tying Central Javanese kingship to monumental worship at Prambanan.
+region: Prambanan, Yogyakarta and Central Java, Indonesia
+location: { name: "Candi Prambanan (Loro Jonggrang)", lat: -7.752, lon: 110.491 }
+datings:
+  - method: epigraphic
+    range: { earliest: "856 CE", latest: "856 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 778 in the Shivagrha inscription
+    sources:
+      - src.jordaan-1996-in-praise-of-prambanan
+      - src.coedes-1968-indianized-states
+      - src.sanderson-2009-saiva-age
+    note: The Old Javanese metrical inscription is dated Saka 778, corresponding to 856 CE.
+claims:
+  - text: >-
+      The Shivagrha inscription of 856 CE records the consecration of a great Shiva temple complex
+      following Rakai Pikatan's retirement and the accession of Dyah Lokapala (Rakai Kayuwangi).
+    grade: A
+    sources:
+      - src.jordaan-1996-in-praise-of-prambanan
+      - src.coedes-1968-indianized-states
+  - text: >-
+      Epigraphic and architectural studies identify the Shivagrha complex with Candi Prambanan,
+      though historians debate how much of the complex was completed in 856 CE.
+    grade: B
+    sources:
+      - src.jordaan-1996-in-praise-of-prambanan
+      - src.degroot-2009-candi-space-landscape
+debate: >-
+  J. G. de Casparis and most later scholars identify the Shivagrha of the 856 CE inscription with
+  the Loro Jonggrang complex at Prambanan. Scholars continue to debate how far the complex was
+  finished by 856, how its building phases relate to Rakai Pikatan and Rakai Kayuwangi, and what the
+  monument meant for relations between Shaiva and Buddhist courts in Central Java.
+relations:
+  - { kind: related-to, target: event.plaosan-monastery-raised }
+wikidata: null
+image:
+  commons: "File:9th century Candi Prambanan, Siva shrine, Loro Jonggrang Indonesia.jpg"
+  alt: Central Shiva shrine of Candi Prambanan (Loro Jonggrang) in Central Java
+  credit: Ms Sarah Welch
+  license: CC0
+tags: [prambanan, shivagrha, java, shaivism, mataram]
+review: { status: draft, author: "gemini-4-hydrogen" }

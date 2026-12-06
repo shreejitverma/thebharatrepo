@@ -1,0 +1,51 @@
+id: event.matsyendra-kaulajnana-compilation
+type: event
+kind: dharma
+names:
+  en: The Kaulajnananirnaya takes shape under Matsyendra's name
+  iast: Kaulajñānanirṇaya
+  native: कौलज्ञाननिर्णय
+  nativeLang: sa-Deva
+  alternates:
+    - Kaulajnananirnaya
+    - Yogini-Kaula teachings of Matsyendranatha
+summary: >-
+  Compiled in eastern India before the mid-eleventh century and preserved in a Nepalese palm-leaf
+  manuscript, the Kaulajnananirnaya attributes its Yoga and Yogini-Kaula revelations to
+  Matsyendranatha. It bridges early esoteric Goddess and Bhairava cults with contemplative
+  physiology claimed by later Nath lineages.
+summaries:
+  kids: >-
+    An old palm-leaf text kept in Nepal gathers Yogini-Kaula teachings connected with the master
+    Matsyendranatha in eastern India.
+  teen: >-
+    Written in eastern India and surviving in an eleventh-century Nepalese palm-leaf manuscript,
+    the Kaulajnananirnaya links early Kaula Goddess rituals to bodily yoga and the revered
+    figure Matsyendranatha.
+region: Eastern India (Kamarupa and Bengal; preserved in Nepal)
+datings:
+  - method: textual-internal
+    range: { earliest: "900", latest: "1100", precision: century, circa: true }
+    grade: C
+    label: Compilation of the Kaulajnananirnaya prior to its Nepalese palm-leaf copy
+    sources: [src.bagchi-1934-kaulajnana-nirnaya, src.white-2003-kiss-of-the-yogini, src.sanderson-2009-saiva-age]
+    note: The unique palm-leaf manuscript edited by P. C. Bagchi from Nepal is dated paleographically to the mid-eleventh century CE, setting an upper chronological bound for the compilation.
+claims:
+  - text: >-
+      Prabodh Chandra Bagchi edited the text from an early Nepalese palm-leaf manuscript written
+      in eastern script of roughly the mid-eleventh century CE, locating the treatise within early
+      medieval eastern Indian Kaula literature.
+    grade: B
+    sources: [src.bagchi-1934-kaulajnana-nirnaya, src.sanderson-2009-saiva-age]
+  - text: >-
+      Colophons and chapters identify the lineage with Matsyendranatha (Macchanda) and Kamarupa,
+      combining yogini worship with subtle-body techniques that later Nath yogis inherited as
+      part of their foundational canon.
+    grade: B
+    sources: [src.white-2003-kiss-of-the-yogini, src.bouillier-2018-monastic-wanderers, src.white-1996-alchemical-body]
+relations:
+  - { kind: related-to, target: event.gorakhnath-lineage-claims }
+  - { kind: related-to, target: polity.kamarupa-kingdom }
+  - { kind: related-to, target: tradition.kashmir-shaivism }
+tags: [matsyendranatha, kaula, nath, nepal, eastern-india, tantra]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -1,0 +1,70 @@
+id: event.aghora-sivacharya-sets-out-shaiva-rites
+type: event
+kind: dharma
+names:
+  en: Aghorashiva compiles the Kriyakramadyotika manual of Shaiva ritual
+  iast: Aghoraśivācārya-kṛtā Kriyākramadyotikā
+  native: अघोरशिवाचार्यकृता क्रियाक्रमद्योतिका
+  nativeLang: sa-Deva
+summary: >-
+  In twelfth-century Chidambaram, the Shaiva Siddhanta preceptor Aghorashiva compiled the
+  Kriyakramadyotika, a comprehensive ritual handbook (paddhati) governing initiation (diksha),
+  daily worship, and temple festivals. Drawing on earlier Siddhanta Agamas, it became the standard
+  liturgical manual across South Indian Shaiva temples.
+summaries:
+  kids: >-
+    A twelfth-century teacher in Tamil Nadu named Aghorashiva wrote a detailed handbook explaining
+    how priests perform temple worship and festivals for Shiva.
+  teen: >-
+    Aghorashiva's Kriyakramadyotika, dated by its closing verses to about 1158 CE, systematized
+    Shaiva Siddhanta initiation, temple liturgy, and festival procedures into an enduring southern
+    ritual manual.
+region: Chidambaram, Tamil Nadu
+location:
+  name: Chidambaram
+  lat: 11.399
+  lon: 79.693
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1150
+      latest: 1165
+      best: 1158
+      precision: year
+      circa: true
+    grade: B
+    label: Shaka 1080 date in the closing verses of the Kriyakramadyotika
+    sources:
+      - src.sanderson-2009-saiva-age
+      - src.davis-2009-priests-guide-great-festival
+    note: >-
+      The closing verses of the Kriyakramadyotika give its date of composition as Shaka 1080
+      (1157 to 1158 CE).
+claims:
+  - text: >-
+      The Kriyakramadyotika provides step-by-step instructions for Shaiva daily worship, purificatory
+      rites, initiation, consecration, and temple festivals (mahotsava).
+    grade: A
+    sources:
+      - src.davis-2009-priests-guide-great-festival
+      - src.davis-1991-ritual-oscillating-universe
+  - text: >-
+      Aghorashiva's paddhati became the authoritative liturgical standard for dualist Shaiva Siddhanta
+      temple priests across Tamil-speaking South India.
+    grade: B
+    sources:
+      - src.sanderson-2009-saiva-age
+      - src.davis-1991-ritual-oscillating-universe
+relations:
+  - kind: related-to
+    target: text.shaiva-agamas
+  - kind: located-at
+    target: site.chidambaram-nataraja-temple
+tags:
+  - shaiva-siddhanta
+  - ritual
+  - chidambaram
+  - agamas
+review:
+  status: draft
+  author: gemini-4-hydrogen

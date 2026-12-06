@@ -1,0 +1,93 @@
+id: event.sringeri-vidyashankara-shrine-completed
+type: event
+kind: dharma
+names:
+  en: Vidyashankara temple built at Sringeri
+  iast: Śṛṅgēri-vidyāśaṅkara-devālaya-nirmāṇam
+  native: ಶೃಂಗೇರಿ ವಿದ್ಯಾಶಂಕರ ದೇವಾಲಯ ನಿರ್ಮಾಣ
+  nativeLang: kn
+summary: >-
+  The stone Vidyashankara temple at Sringeri commemorates the preceptor Vidyatirtha (Vidyashankara)
+  and became the ritual heart of the Sringeri Advaita matha. Sampradaya records place its founding in
+  the mid-fourteenth century under early Vijayanagara patronage, whereas architectural historians
+  date the surviving monumental structure largely to the sixteenth century.
+summaries:
+  kids: >-
+    The carved stone Vidyashankara temple at Sringeri honors a famous Advaita teacher. Local history
+    dates it to the 1300s, while art historians see 1500s building styles in the stone hall.
+  teen: >-
+    Dedicated to the teacher Vidyashankara at the Sringeri monastery, the temple is dated to the
+    mid-fourteenth century in matha tradition, while George Michell places the surviving building
+    in the sixteenth century based on Vijayanagara architectural style.
+region: Sringeri, Chikkamagaluru District, Karnataka
+location:
+  name: Sringeri
+  lat: 13.419
+  lon: 75.252
+datings:
+  - method: art-historical
+    range:
+      earliest: 1500
+      latest: 1600
+      precision: century
+      circa: true
+    grade: C
+    label: George Michell's architectural dating of the surviving structure
+    sources:
+      - src.michell-1995-architecture-art-southern-india
+    note: >-
+      Based on its Tamil-influenced Vijayanagara mandapa elements and composite pillars alongside
+      Hoysala-revival plan, Michell places the surviving temple in the sixteenth century.
+  - method: traditional-sampradaya
+    range:
+      earliest: 1338
+      latest: 1358
+      precision: decade
+      circa: true
+    grade: D
+    label: Sringeri matha tradition under Vidyaranya and Bukka I
+    sources:
+      - src.shastry-1998-history-of-sringeri
+      - src.kulke-1993-kings-and-cults
+    note: >-
+      Sringeri institutional chronicles associate the shrine's construction over Vidyatirtha's
+      samadhi with the 1338 to 1358 CE period under early Sangama patronage.
+claims:
+  - text: >-
+      The temple combines an apsidal, star-like Dravida-Hoysala exterior plan with twelve zodiac
+      pillars inside its pillared hall.
+    grade: B
+    sources:
+      - src.michell-1995-architecture-art-southern-india
+  - text: >-
+      Early Sangama rulers made documented village grants at Sringeri in 1346 CE to Bharatirtha and
+      his community, though contemporary inscriptions do not date the completion of the standing
+      Vidyashankara temple.
+    grade: B
+    sources:
+      - src.kulke-1993-kings-and-cults
+      - src.clark-2006-dasanami-samnyasis
+relations:
+  - kind: related-to
+    target: polity.vijayanagara-empire
+  - kind: related-to
+    target: person.bukka-i
+  - kind: related-to
+    target: event.vidyaranya-leads-sringeri
+image:
+  commons: "File:Sringeri Vidyashankara temple.jpg"
+  alt: Stone exterior of the Vidyashankara temple at Sringeri showing its stepped plan and carved basement
+  credit: R.k manu
+  license: CC BY-SA 4.0
+debate: >-
+  Sringeri matha records place the Vidyashankara shrine in the mid-fourteenth century during the
+  early Sangama period, whereas architectural historian George Michell argues that the surviving
+  monument's Tuluva-period pillar forms and mandapa proportions reflect sixteenth-century building.
+tags:
+  - sringeri
+  - vijayanagara
+  - temple-architecture
+  - advaita
+review:
+  status: draft
+  author: gemini-4-hydrogen

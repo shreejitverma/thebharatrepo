@@ -1,0 +1,30 @@
+id: event.iskcon-founded-new-york
+type: event
+kind: dharma
+names:
+  en: "A. C. Bhaktivedanta Swami incorporates ISKCON in New York"
+  native: "न्यूयॉर्क में इस्कॉन की स्थापना"
+summary: >-
+  A. C. Bhaktivedanta Swami Prabhupada incorporated the International Society for Krishna Consciousness in New York City. The organization gave a Gaudiya Vaishnava movement a base from which to expand internationally.
+summaries:
+  kids: >-
+    A teacher named Bhaktivedanta Swami started a Krishna worship organization in New York. It later opened centers in other countries.
+  teen: >-
+    ISKCON gave a modern institutional form to a devotional movement rooted in the Bengali Gaudiya Vaishnava tradition associated with Chaitanya.
+region: "New York City, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1966", latest: "1966", precision: year, circa: false }
+    grade: B
+    label: "1966 incorporation"
+    sources: ["src.burt-2023-hare-krishna-twenty-first-century"]
+claims:
+  - text: >-
+      Angela R. Burt dates the society's registration in New York City to 1966 and traces its devotional lineage to the Gaudiya Vaishnava tradition.
+    grade: B
+    sources: ["src.burt-2023-hare-krishna-twenty-first-century"]
+relations:
+  - { kind: related-to, target: person.chaitanya-mahaprabhu }
+  - { kind: related-to, target: person.krishna }
+tags: ["iskcon","gaudiya-vaishnavism","diaspora"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,28 @@
+id: event.gurukul-kangri-founded
+type: event
+kind: science
+names:
+  en: "Munshi Ram opens the Gurukul at Kangri"
+  native: "गुरुकुल कांगड़ी"
+  nativeLang: hi
+  iast: "Gurukul Kāṅgaṛī"
+summary: "Munshi Ram, later known as Swami Shraddhanand, and the Arya Samaj's Punjab association established a residential school at Kangri near Haridwar. It grew out of an earlier gurukul at Gujranwala and emphasized Vedic study and communal life."
+summaries:
+  kids: "Munshi Ram helped open a school at Kangri where pupils lived together and studied the Vedas, Sanskrit and other subjects."
+  teen: "Gurukul Kangri embodied a different Arya Samaj model from the Lahore school. Its founders emphasized residential discipline and Vedic learning."
+region: "Kangri near Haridwar, United Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1902", latest: "1902", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.nevill-1908-bijnor-gazetteer, locator: "p. 93" }, src.jones-1989-socio-religious-reform-movements]
+    note: "The date refers to the Kangri opening. The Bijnor district gazetteer dates the transfer from Gujranwala to 1902."
+claims:
+  - text: "The school developed out of debates within the Arya Samaj over the relative place of English and Vedic learning in education."
+    grade: B
+    sources: [src.jones-1989-socio-religious-reform-movements]
+relations:
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: event.lahore-dav-school-opens }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }
