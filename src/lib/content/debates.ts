@@ -12,21 +12,23 @@ import { isTraditional, type DatingMethod } from './schema';
 import { withTraditionMark } from './lens';
 import type { TimeFormat, YearRange } from '../time';
 import { formatRange } from '../time';
+import { deploymentHost } from '../hosting/target';
 
 export function debatesPreview(): boolean {
   return process.env.DEBATES_PREVIEW === '1';
 }
 
 /**
- * A preview renders unpublished drafts, so it must never be built for a deployment: a Vercel build, or a
- * production build in CI. A local preview build (`DEBATES_PREVIEW=1 npm run build && npm start`) and the dev
- * server CI's preview tests run are allowed. Throws if a deployment build would include drafts.
+ * A preview renders unpublished drafts, so it must never be built for a deployment: a Vercel or Cloudflare build
+ * (deploymentHost in src/lib/hosting/target.ts), or a production build in CI. A local preview build
+ * (`DEBATES_PREVIEW=1 npm run build && npm start`) and the dev server CI's preview tests run are allowed. Throws if
+ * a deployment build would include drafts.
  */
 export function assertPreviewNotDeployed(env: Readonly<Record<string, string | undefined>> = process.env): void {
   if (env.DEBATES_PREVIEW !== '1') return;
   const ci = !!env.CI && env.CI !== 'false';
-  if (env.VERCEL || env.VERCEL_ENV || (ci && env.NODE_ENV === 'production')) {
-    throw new Error('DEBATES_PREVIEW=1 renders unpublished debate drafts and must never be deployed: unset it for a Vercel or CI build, and review drafts locally with `npm run dev:debates-preview` or a local build.');
+  if (deploymentHost(env) || (ci && env.NODE_ENV === 'production')) {
+    throw new Error('DEBATES_PREVIEW=1 renders unpublished debate drafts and must never be deployed: unset it for a Vercel, Cloudflare or CI build, and review drafts locally with `npm run dev:debates-preview` or a local build.');
   }
 }
 
