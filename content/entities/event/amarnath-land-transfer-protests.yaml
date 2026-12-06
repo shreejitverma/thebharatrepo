@@ -1,0 +1,35 @@
+id: event.amarnath-land-transfer-protests
+type: event
+kind: event
+names:
+  en: "An Amarnath land transfer sparks protests in Kashmir and Jammu"
+  native: "अमरनाथ भूमि हस्तांतरण पर विरोध प्रदर्शन"
+summary: >-
+  A state decision to transfer forest land to the Amarnath Shrine Board for pilgrimage facilities set off protests in the Kashmir Valley. Its reversal prompted protests in Jammu.
+summaries:
+  kids: >-
+    A plan to give land to the board that manages the Amarnath pilgrimage led to protests. When the plan was reversed, protesters gathered in Jammu.
+  teen: >-
+    The land decision at Baltal drew opposition in the Valley. In Jammu, protesters opposed its revocation and demanded arrangements allowing the board to provide facilities for pilgrims.
+region: "Jammu and Kashmir"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "2008", latest: "2008", precision: year, circa: false }
+    grade: B
+    label: "2008 protests over the Baltal land transfer"
+    sources: ["src.tremblay-2009-kashmir-secessionist-movement"]
+claims:
+  - text: >-
+      Reeta Chowdhari Tremblay traces the protests to the May 2008 decision to transfer forest land at Baltal to the shrine board.
+    grade: B
+    sources: ["src.tremblay-2009-kashmir-secessionist-movement"]
+  - text: >-
+      The state rescinded the transfer amid opposition in the Valley, and the decision triggered mobilization in Jammu.
+    grade: B
+    sources: ["src.tremblay-2009-kashmir-secessionist-movement"]
+relations:
+  - { kind: related-to, target: event.amarnath-shrine-board-act }
+debate: >-
+  The shrine board's supporters pressed for facilities for pilgrims. Opponents of the transfer in the Valley raised concerns about land control and the political implications of the decision.
+tags: ["amarnath","land","pilgrimage"]
+review: { status: draft, author: codex-gpt-6 }

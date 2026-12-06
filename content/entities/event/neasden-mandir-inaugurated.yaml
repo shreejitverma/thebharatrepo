@@ -1,0 +1,32 @@
+id: event.neasden-mandir-inaugurated
+type: event
+kind: dharma
+names:
+  en: "BAPS opens the Neasden mandir in London"
+summary: "BAPS opened its Shri Swaminarayan Mandir in Neasden in August 1995. The carved stone temple gave the congregation a prominent permanent place of worship in London."
+summaries:
+  kids: "A Hindu community opened a temple made with carved stone in Neasden. Visitors know it as the Neasden Temple."
+  teen: "The Neasden mandir brought traditional carved stone construction to a London Hindu place of worship. BAPS, the Swaminarayan organization that built it, uses the complex for worship and public engagement."
+region: "Neasden, London, United Kingdom"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1995", latest: "1995", precision: year, circa: false }
+    grade: B
+    sources: [src.royal-household-2025-neasden-anniversary]
+    label: "Opening in August 1995"
+claims:
+  - text: "The Royal Household's anniversary account dates the opening of the Shri Swaminarayan Mandir to August 1995."
+    grade: B
+    sources: [src.royal-household-2025-neasden-anniversary]
+  - text: "The anniversary account identifies the building as a traditional Hindu stone temple."
+    grade: B
+    sources: [src.royal-household-2025-neasden-anniversary]
+relations:
+  - { kind: related-to, target: event.shastriji-founds-bochasan-temple }
+image:
+  commons: "File:Neasden Temple - Shree Swaminarayan Hindu Mandir 4888042310.jpg"
+  alt: "Carved stone exterior of the Shri Swaminarayan Mandir in Neasden"
+  credit: "CGP Grey"
+  license: "CC BY 2.0"
+tags: ["hindu diaspora","temple","swaminarayan","united kingdom"]
+review: { status: draft, author: codex-gpt-6 }

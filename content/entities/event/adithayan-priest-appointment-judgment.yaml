@@ -1,0 +1,28 @@
+id: event.adithayan-priest-appointment-judgment
+type: event
+kind: event
+names:
+  en: "The Supreme Court upholds a trained non-Brahmin priest's appointment"
+summary: >-
+  The Supreme Court upheld the appointment of a trained non-Brahmin priest at the Kongorpilly Neerikode Shiva temple in Kerala. It rejected the caste-based challenge to his appointment.
+summaries:
+  kids: >-
+    A trained priest's appointment was challenged because he was born outside a Brahmin community. The Supreme Court allowed him to keep the post.
+  teen: >-
+    The Court examined whether a temple custom or ritual rule required a priest of Brahmin birth. It found no such established requirement at the temple and rejected exclusion based solely on caste.
+region: "Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "2002", latest: "2002", precision: day, circa: false }
+    grade: A
+    label: "3 October 2002 judgment"
+    sources: ["src.supreme-court-2002-adithayan"]
+claims:
+  - text: >-
+      The Court dismissed the challenge to the Travancore Devaswom Board's appointment and stressed training and competence to perform the temple's rites.
+    grade: A
+    sources: ["src.supreme-court-2002-adithayan"]
+relations:
+  - { kind: related-to, target: event.seshammal-temple-appointments-ruling }
+tags: ["priesthood","caste","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

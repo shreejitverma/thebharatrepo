@@ -1,0 +1,29 @@
+id: event.hindu-succession-act-passed
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Hindu Succession Act"
+  native: "हिन्दू उत्तराधिकार अधिनियम का अधिनियमन"
+summary: >-
+  The Act codified inheritance when a person dies without a will and expanded Hindu women's ownership rights over property they held.
+summaries:
+  kids: >-
+    The law set out who could inherit when someone died without a will. It also gave many women fuller ownership of property they already held.
+  teen: >-
+    The Act set inheritance rules and generally turned limited holdings of property by Hindu women into full ownership. A later amendment changed daughters' rights in joint family property.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "1956", latest: "1956", precision: day, circa: false }
+    grade: A
+    label: "17 June 1956 enactment"
+    sources: ["src.india-1956-hindu-succession-act"]
+claims:
+  - text: >-
+      Section 14 generally treats property possessed by a Hindu woman as her own outright, subject to the exception for certain instruments creating a restricted estate.
+    grade: A
+    sources: [{ id: "src.india-1956-hindu-succession-act", locator: "Section 14" }]
+relations:
+  - { kind: related-to, target: event.constituent-assembly-debates-hindu-code }
+tags: ["personal-law","inheritance"]
+review: { status: draft, author: codex-gpt-6 }

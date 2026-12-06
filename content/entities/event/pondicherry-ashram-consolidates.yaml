@@ -1,0 +1,24 @@
+id: event.pondicherry-ashram-consolidates
+type: event
+kind: dharma
+names:
+  en: "Aurobindo withdraws and the Pondicherry ashram takes shape"
+summary: "In November 1926, Aurobindo withdrew from regular contact with his followers in Pondicherry. Mirra Alfassa, known as the Mother, took responsibility for organizing the community that developed into the Sri Aurobindo Ashram."
+summaries:
+  kids: "Aurobindo stepped back from daily meetings. Mirra Alfassa, whom followers called the Mother, organized the community where they practised yoga."
+  teen: "The new arrangement gave the Mother responsibility for daily organization. It helped turn an informal circle around Aurobindo into an ashram for the practice of Integral Yoga."
+region: "Pondicherry, French India"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1926", latest: "1926", precision: year, circa: false }
+    grade: B
+    sources: [src.heehs-2008-lives-of-sri-aurobindo]
+    note: "The dating marks Aurobindo's withdrawal and reorganization of the community in November 1926."
+claims:
+  - text: "After Aurobindo withdrew in 1926, the Mother supervised the community's daily affairs while the residents continued their spiritual practice."
+    grade: B
+    sources: [src.heehs-2008-lives-of-sri-aurobindo]
+relations:
+  - { kind: related-to, target: person.sri-aurobindo }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

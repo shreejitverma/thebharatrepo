@@ -1,0 +1,27 @@
+id: event.travancore-opens-state-temples
+type: event
+kind: event
+names:
+  en: "Travancore issues the Temple Entry Proclamation"
+  native: "ക്ഷേത്രപ്രവേശന വിളംബരം"
+  nativeLang: ml
+  iast: "Kṣētrapravēśana Viḷambaraṃ"
+summary: "On 12 November 1936, Maharaja Chithira Thirunal Balarama Varma issued a proclamation ending caste barriers to Hindu worship in temples controlled by the ruler and government of Travancore."
+summaries:
+  kids: "Travancore's ruler changed the rules so people kept out of government-controlled Hindu temples because of caste could enter and worship."
+  teen: "The proclamation changed eligibility to worship at temples controlled by the Travancore government. It followed years of agitation over caste restrictions in public and religious life."
+region: "Travancore"
+datings:
+  - method: documentary
+    range: { earliest: "1936", latest: "1936", precision: day, circa: false }
+    grade: A
+    sources: [src.venkataraman-1946-temple-entry-legislation, src.jeffrey-1981-temple-entry-movement, src.menon-2007-survey-of-kerala-history]
+    note: "The proclamation was issued on 12 November 1936."
+claims:
+  - text: "The proclamation removed caste bars to Hindu worship at temples under the ruler or state government and allowed rules to preserve ritual observances."
+    grade: A
+    sources: [src.venkataraman-1946-temple-entry-legislation, src.jeffrey-1981-temple-entry-movement, src.menon-2007-survey-of-kerala-history]
+relations:
+  - { kind: issued-by, target: polity.kingdom-of-travancore }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

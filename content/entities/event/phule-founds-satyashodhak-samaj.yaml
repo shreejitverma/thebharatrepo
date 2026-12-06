@@ -1,0 +1,31 @@
+id: event.phule-founds-satyashodhak-samaj
+type: event
+kind: dharma
+names:
+  en: "Jyotirao Phule and his associates establish the Satyashodhak Samaj"
+  native: "सत्यशोधक समाजाची स्थापना"
+  nativeLang: mr
+  iast: "Satyaśodhak Samājācī Sthāpanā"
+summary: "Jyotirao Phule and his associates founded the Satyashodhak Samaj in Pune in 1873. The society challenged Brahmin control of ritual and supported ceremonies that families could conduct without Brahmin priests."
+summaries:
+  kids: "Phule and his friends formed a group that taught families how to hold ceremonies without depending on a priest from a particular caste."
+  teen: "The Truth-Seeking Society turned Phule's criticism of caste privilege into collective practice. Organizing marriages through the society offered one way to challenge hereditary ritual authority."
+region: "Pune, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1873", latest: "1873", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.ohanlon-1985-caste-conflict-ideology, locator: "The Satyashodhak Samaj in the 1870s" }]
+    note: "O'Hanlon identifies 1873 as the year the society was established."
+claims:
+  - text: "Founding members included Phule's friends, caste fellows and business associates."
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology]
+  - text: "The society challenged Brahmin ritual prerogatives through alternative forms of marriage ceremony."
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology]
+relations:
+  - { kind: related-to, target: person.jyotirao-phule }
+  - { kind: related-to, target: event.phule-publishes-gulamgiri }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

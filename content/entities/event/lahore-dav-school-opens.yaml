@@ -1,0 +1,25 @@
+id: event.lahore-dav-school-opens
+type: event
+kind: science
+names:
+  en: "The Dayanand Anglo-Vedic school opens at Lahore"
+summary: "Arya Samaj supporters opened the Dayanand Anglo-Vedic school in Lahore in 1886. It was an experiment in combining English-medium education with instruction informed by the movement's religious ideals."
+summaries:
+  kids: "Reformers opened a school in Lahore where pupils could learn English and study ideas important to the Arya Samaj."
+  teen: "The 1886 school preceded the college classes. The institution helped define one approach to education within the Arya Samaj."
+region: "Lahore, Punjab, British India"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1886", latest: "1886", precision: year, circa: false }
+    grade: B
+    sources: [{ id: src.jones-1989-socio-religious-reform-movements, locator: "Punjab and the North-West" }]
+    note: "Dates the school opening, before university affiliation and the expansion of college instruction."
+claims:
+  - text: "Hans Raj served as the school’s first headmaster. Its curriculum sought to combine modern instruction with the ideals of the Arya Samaj."
+    grade: B
+    sources: [src.jones-1989-socio-religious-reform-movements]
+relations:
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: person.dayananda-saraswati }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,27 @@
+id: event.paramaribo-sanatanis-open-mandir
+type: event
+kind: dharma
+names:
+  en: "Sanatani Hindus open the Sri Vishnu Mandir in Paramaribo"
+summary: "Sanatani Hindus opened the Sri Vishnu Mandir on Koningstraat in 1949. The temple gave the community a congregational centre in Paramaribo."
+summaries:
+  kids: "Hindu worshippers opened a temple on Koningstraat, a street in Paramaribo. People could gather there to pray together."
+  teen: "Freek Bakker identifies the Sri Vishnu Mandir on Koningstraat as a principal Sanatani temple. He places it among early Surinamese temples built for congregational worship."
+region: "Paramaribo, Suriname"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1949", latest: "1949", precision: year, circa: false }
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+    label: "Opening of the Koningstraat mandir"
+claims:
+  - text: "Bakker dates the opening of the Koningstraat temple to 1949."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+  - text: "Bakker describes how the three towers of this Sanatani temple type represent Brahma, Vishnu and Shiva."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+relations:
+  - { kind: related-to, target: event.lalla-rookh-arrives-suriname }
+tags: ["hindu diaspora","temple","suriname"]
+review: { status: draft, author: codex-gpt-6 }

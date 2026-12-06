@@ -1,0 +1,25 @@
+id: event.whitby-and-hesperus-reach-guiana
+type: event
+kind: event
+names:
+  en: "The Whitby and Hesperus bring indentured Indians to British Guiana"
+summary: "The Whitby and Hesperus brought the first groups of indentured Indian labourers to British Guiana in 1838. The migration that followed gave rise to Guyanese Hindu congregations."
+summaries:
+  kids: "Two ships brought workers from India to what is now Guyana. Later, families in their communities built Hindu temples."
+  teen: "The voyages began Britain's recruitment of Indian contract labour for British Guiana. Hindu migrants and their descendants established forms of worship that took shape in villages around the sugar estates."
+region: "British Guiana (Guyana)"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1838", latest: "1838", precision: day, circa: false }
+    grade: B
+    sources: [src.national-trust-guyana-indian-arrival-monument, src.younger-2009-new-homelands]
+    label: "First indenture voyages to British Guiana, arrival dated 5 May 1838"
+claims:
+  - text: "Guyana's National Trust dates the arrival of the first Indian indentured labourers on the Whitby and Hesperus to 5 May 1838."
+    grade: B
+    sources: [src.national-trust-guyana-indian-arrival-monument]
+  - text: "Younger describes how Indian settlers built small mandirs in settlements beside the plantations."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+tags: ["hindu diaspora","indenture","guyana"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,25 @@
+id: event.triolet-shiva-temple-established
+type: event
+kind: dharma
+names:
+  en: "Worshippers found the Maheswarnath Shiva temple at Triolet"
+summary: "The Maheswarnath Mandir was founded at Triolet in 1888, according to the Mauritius Tourism Promotion Authority. The temple became a major centre of Hindu worship in the north of the island."
+summaries:
+  kids: "People in Triolet built a temple dedicated to Shiva. The temple's carved decorations include flowers and figures."
+  teen: "The Triolet foundation was part of the growth of Hindu temple worship in colonial Mauritius. The Maheswarnath temple is dedicated to Shiva."
+region: "Triolet, Mauritius"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1888", latest: "1888", precision: year, circa: false }
+    grade: B
+    sources: [src.mauritius-tourism-maheswarnath-mandir]
+    label: "Foundation dated to 1888"
+claims:
+  - text: "The Mauritius Tourism Promotion Authority attributes the foundation to Pandit Sanjbunlall Ramsoondur and dates it to 1888."
+    grade: B
+    sources: [src.mauritius-tourism-maheswarnath-mandir]
+  - text: "Paul Younger discusses the Triolet temple in his study of Hindu religious institutions in Mauritius."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+tags: ["hindu diaspora","mauritius","shiva","temple"]
+review: { status: draft, author: codex-gpt-6 }

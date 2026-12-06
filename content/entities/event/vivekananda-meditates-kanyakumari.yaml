@@ -1,0 +1,29 @@
+id: event.vivekananda-meditates-kanyakumari
+type: event
+kind: dharma
+names:
+  en: "Vivekananda meditates at Kanyakumari in biographical tradition"
+summary: "The Ramakrishna Order's biographical tradition places Vivekananda in meditation on an offshore rock at Kanyakumari in late 1892. Later accounts associated the episode with a plan to serve and educate impoverished people."
+summaries:
+  kids: "A story told by Vivekananda's followers says he meditated on a rock in the sea at Kanyakumari. The rock later became a place where people remembered him."
+  teen: "An 1894 letter recalls a plan made at India's southern tip. The Order's later biography describes the swim and a meditation on a particular rock."
+region: "Kanyakumari, Travancore"
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1892", latest: "1892", precision: year, circa: true }
+    grade: D
+    label: "Ramakrishna Order biographical tradition"
+    sources: [src.beckerlegge-2021-vivekananda-rock-memorial]
+    note: "The biographical tradition places the episode in late 1892."
+claims:
+  - text: "Beckerlegge traces a printed account of the rock episode to the Order biography The Life of Swami Vivekananda by His Eastern and Western Disciples, with the relevant volume appearing in 1913."
+    grade: B
+    sources: [src.beckerlegge-2021-vivekananda-rock-memorial]
+  - text: "Vivekananda's 1894 letter recalls forming a plan at the southern tip of India. Beckerlegge documents changes in the account of the site and the meditation across editions of the biography."
+    grade: B
+    sources: [src.beckerlegge-2021-vivekananda-rock-memorial]
+relations:
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

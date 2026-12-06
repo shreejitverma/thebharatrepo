@@ -1,0 +1,33 @@
+id: event.places-of-worship-law-passed
+type: event
+kind: event
+names:
+  en: "Parliament enacts the Places of Worship Act"
+  native: "उपासना स्थल (विशेष उपबंध) अधिनियम का अधिनियमन"
+summary: >-
+  The Act prohibited conversion of places of worship and generally preserved their religious character as it stood on 15 August 1947. It expressly exempted the Ayodhya dispute.
+summaries:
+  kids: >-
+    The law generally required places of worship to keep the religious character they had when India became independent. It made an exception for the disputed site in Ayodhya.
+  teen: >-
+    The Act set Independence Day as the general benchmark for the religious character of places of worship and provided exceptions, including for proceedings concerning the disputed Ayodhya site.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "1991", latest: "1991", precision: day, circa: false }
+    grade: A
+    label: "18 September 1991 enactment"
+    sources: ["src.india-1991-places-of-worship-act"]
+claims:
+  - text: >-
+      Sections 3 and 4 prohibit conversion of places of worship and provide for the continuation of their religious character as of 15 August 1947, subject to the Act's exceptions.
+    grade: A
+    sources: [{ id: "src.india-1991-places-of-worship-act", locator: "Sections 3 and 4" }]
+  - text: >-
+      Section 5 expressly exempts the disputed Ayodhya site and proceedings relating to it.
+    grade: A
+    sources: [{ id: "src.india-1991-places-of-worship-act", locator: "Section 5" }]
+relations:
+  - { kind: related-to, target: event.ayodhya-supreme-court-judgment }
+tags: ["worship","law"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,31 @@
+id: event.art-of-living-foundation-launched
+type: event
+kind: dharma
+names:
+  en: "Sri Sri Ravi Shankar establishes the Art of Living Foundation"
+  native: "आर्ट ऑफ लिविंग की स्थापना"
+summary: >-
+  Sri Sri Ravi Shankar founded the Art of Living in Bangalore. It developed into a transnational organization teaching breathing practices and meditation alongside service activities.
+summaries:
+  kids: >-
+    Sri Sri Ravi Shankar started a group that offered classes in breathing exercises and meditation. It later spread to many countries.
+  teen: >-
+    The Art of Living made guided breathing and meditation available through courses. Stephen Jacobs studies its expansion and the role of community service in the movement.
+region: "Bangalore, Karnataka"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1981", latest: "1981", precision: year, circa: false }
+    grade: B
+    label: "1981 founding"
+    sources: ["src.jacobs-2017-art-of-living-foundation"]
+claims:
+  - text: >-
+      Stephen Jacobs dates the founding in Bangalore to 1981 and describes its growth into a transnational movement.
+    grade: B
+    sources: ["src.jacobs-2017-art-of-living-foundation"]
+  - text: >-
+      Joanne Punzo Waghorne documents the teaching of Sudarshan Kriya through courses led by instructors trained in India.
+    grade: B
+    sources: ["src.waghorne-2013-engineering-an-artful-practice"]
+tags: ["guru-movements","meditation","breathwork"]
+review: { status: draft, author: codex-gpt-6 }

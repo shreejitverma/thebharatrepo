@@ -1,0 +1,25 @@
+id: event.san-francisco-first-iskcon-ratha-yatra
+type: event
+kind: dharma
+names:
+  en: "ISKCON holds a Jagannath Rath Yatra in San Francisco"
+summary: "The International Society for Krishna Consciousness held a public Rath Yatra in San Francisco in 1967. Organizers adapted Jagannath's chariot procession to the city using a truck for the festival images."
+summaries:
+  kids: "Hare Krishna worshippers held a festival procession for Jagannath in San Francisco. They used a truck to carry the sacred images."
+  teen: "The 1967 Rath Yatra brought a chariot festival associated with Jagannath at Puri into a San Francisco street procession. Photographs document a truck adapted for the procession."
+region: "San Francisco, California, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1967", latest: "1967", precision: year, circa: false }
+    grade: B
+    sources: [src.gtu-san-francisco-prabhupada-pilgrimage]
+    label: "Inaugural San Francisco procession"
+claims:
+  - text: "The Graduate Theological Union's pilgrimage project identifies the 1967 event as the inaugural San Francisco Rath Yatra and reproduces photographs of the procession."
+    grade: B
+    sources: [src.gtu-san-francisco-prabhupada-pilgrimage]
+relations:
+  - { kind: related-to, target: tradition.jagannath-cult }
+  - { kind: related-to, target: site.jagannath-temple-puri }
+tags: ["hindu diaspora","jagannath","iskcon","united states"]
+review: { status: draft, author: codex-gpt-6 }

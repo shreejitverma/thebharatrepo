@@ -1,0 +1,28 @@
+id: event.vineeta-sharma-coparcenary-ruling
+type: event
+kind: event
+names:
+  en: "The Supreme Court clarifies daughters' coparcenary rights"
+summary: >-
+  The Supreme Court resolved conflicting readings of the 2005 Hindu succession amendment. A daughter can claim coparcenary rights by birth even if her father died before the amendment came into force.
+summaries:
+  kids: >-
+    The Court explained that daughters could have the same rights as sons in certain shared family property even if their father died before the law changed.
+  teen: >-
+    The judgment clarified who could claim rights under amended section 6 of the Hindu Succession Act. The rights are by birth and may be claimed from the date the amendment took effect, subject to the statutory protections for earlier transactions.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "2020", latest: "2020", precision: day, circa: false }
+    grade: A
+    label: "11 August 2020 judgment"
+    sources: ["src.supreme-court-2020-vineeta-sharma"]
+claims:
+  - text: >-
+      The Court held that the father did not have to be alive on 9 September 2005 for a daughter to claim rights under the substituted section 6.
+    grade: A
+    sources: [{ id: "src.supreme-court-2020-vineeta-sharma", locator: "Paragraph 129 (Supreme Court Reports text)" }]
+relations:
+  - { kind: related-to, target: event.hindu-succession-coparcenary-amended }
+tags: ["personal-law","inheritance","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

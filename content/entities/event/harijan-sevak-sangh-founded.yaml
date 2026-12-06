@@ -1,0 +1,31 @@
+id: event.harijan-sevak-sangh-founded
+type: event
+kind: event
+names:
+  en: "Reformers establish the organization later called the Harijan Sevak Sangh"
+summary: "On 30 September 1932, a public meeting in Bombay formed the All-India Anti-Untouchability League, later called the Harijan Sevak Sangh. The association gave the campaign against untouchability a national structure."
+summaries:
+  kids: "People formed a group to organize work against caste discrimination in different parts of India."
+  teen: "The new association gave Gandhi's anti-untouchability campaign a continuing organization. Its work followed the political negotiations that produced the Poona Pact."
+region: "Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1932", latest: "1932", precision: day, circa: false }
+    grade: B
+    sources: [src.lee-2021-gandhi-and-harijan-sevak-sangh, src.chandra-1989-indias-struggle-for-independence]
+    note: "The Bombay meeting that formed the League took place on 30 September 1932."
+claims:
+  - text: "The body began as a national anti-untouchability association and became known as the Harijan Sevak Sangh."
+    grade: B
+    sources: [src.lee-2021-gandhi-and-harijan-sevak-sangh, src.chandra-1989-indias-struggle-for-independence]
+  - text: "The association worked within Gandhi's program of changing caste Hindu attitudes and organizing practical efforts against untouchability."
+    grade: B
+    sources: [src.lee-2021-gandhi-and-harijan-sevak-sangh]
+  - text: "Ambedkar urged the League to pursue civic rights and recruit workers from the communities it served. He later criticized its leadership and approach."
+    grade: B
+    sources: [src.lee-2021-gandhi-and-harijan-sevak-sangh]
+relations:
+  - { kind: related-to, target: person.mahatma-gandhi }
+  - { kind: related-to, target: event.poona-pact }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

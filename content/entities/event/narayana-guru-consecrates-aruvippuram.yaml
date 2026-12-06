@@ -1,0 +1,39 @@
+id: event.narayana-guru-consecrates-aruvippuram
+type: event
+kind: dharma
+names:
+  en: "Narayana Guru installs a Shiva linga at Aruvippuram"
+  native: "അരുവിപ്പുറം പ്രതിഷ്ഠ"
+  nativeLang: ml
+  iast: "Aruvippuṟaṃ Pratiṣṭha"
+summary: "Narayana Guru, a teacher from the Ezhava community, consecrated a Shiva linga at Aruvippuram in 1887 or 1888. The ceremony challenged established caste restrictions on who could install a deity."
+summaries:
+  kids: "Narayana Guru placed a sacred stone for Shiva in a shrine. By leading the ceremony himself, he challenged rules about who could do it."
+  teen: "At Aruvippuram, Guru claimed the practical authority to found a place of worship. The shrine became an organizational base for reform among Ezhavas."
+region: "Aruvippuram, Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1888", latest: "1888", precision: year, circa: false }
+    grade: C
+    label: "1888 chronology"
+    sources: [src.abraham-2023-sanskritisation-narayana-guru, src.jeffrey-1974-founding-sndp-yogam]
+    note: "Several accounts place the consecration in 1888."
+  - method: scholarly-consensus
+    range: { earliest: "1887", latest: "1887", precision: year, circa: false }
+    grade: C
+    label: "P. Sanal Mohan’s chronology"
+    sources: [{ id: src.rawat-satyanarayana-2016-dalit-studies, locator: "P. Sanal Mohan, ch. 3" }]
+    note: "Mohan dates the consecration to 1887."
+claims:
+  - text: "Narayana Guru's consecration of the Shiva linga challenged inherited caste restrictions on ritual authority."
+    grade: B
+    sources: [src.pati-2020-sree-narayana-guru, src.cybil-2022-narayana-guru-political-society]
+  - text: "The association based at Aruvippuram preceded the SNDP Yogam."
+    grade: B
+    sources: [src.jeffrey-1974-founding-sndp-yogam]
+relations:
+  - { kind: related-to, target: person.narayana-guru }
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+  - { kind: related-to, target: event.sndp-yogam-incorporated }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

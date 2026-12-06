@@ -1,0 +1,32 @@
+id: event.vaikom-satyagraha-launch
+type: event
+kind: dharma
+names:
+  en: "Protesters begin the Vaikom Satyagraha"
+  native: "വൈക്കം സത്യാഗ്രഹം"
+  nativeLang: ml
+  iast: "Vaikkaṃ Satyāgrahaṃ"
+summary: "On 30 March 1924, protesters challenged caste restrictions on roads around the Shiva temple at Vaikom. Their nonviolent campaign continued into 1925."
+summaries:
+  kids: "People in Vaikom began a peaceful protest against caste rules that barred some people from walking on the roads around the temple."
+  teen: "Vaikom's organizers tested restrictions on public movement by approaching barred temple roads. The resulting campaign drew local activists and wider support."
+region: "Vaikom, Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1924", latest: "1924", precision: day, circa: false }
+    grade: B
+    sources: [src.king-2015-gandhian-nonviolent-struggle, src.jeffrey-1981-temple-entry-movement]
+    note: "The opening action took place on 30 March 1924."
+claims:
+  - text: "The initial demand concerned access to roads around the temple that people from certain castes were barred from using."
+    grade: B
+    sources: [src.king-2015-gandhian-nonviolent-struggle]
+  - text: "The 1925 settlement gave access on three sides of the temple. Routes leading to the eastern gate remained restricted."
+    grade: B
+    sources: [src.king-2015-gandhian-nonviolent-struggle, src.jeffrey-1981-temple-entry-movement]
+relations:
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+  - { kind: related-to, target: person.mahatma-gandhi }
+  - { kind: related-to, target: event.travancore-opens-state-temples }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

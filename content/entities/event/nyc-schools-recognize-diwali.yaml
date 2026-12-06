@@ -1,0 +1,25 @@
+id: event.nyc-schools-recognize-diwali
+type: event
+kind: event
+names:
+  en: "New York State makes Diwali a public school holiday in New York City"
+summary: "New York State enacted a law on 14 November 2023 making Diwali a holiday for New York City public schools. The measure amended New York's education law."
+summaries:
+  kids: "New York made Diwali a school holiday in New York City. This gave public school students the day off to celebrate the festival."
+  teen: "The state legislature amended the education law so that New York City public schools would close on Diwali. The law put recognition of the festival into the city's school calendar."
+region: "New York State, United States"
+datings:
+  - method: documentary
+    range: { earliest: "2023", latest: "2023", precision: day, circa: false }
+    grade: A
+    sources: [src.ny-senate-2023-diwali-school-holiday]
+    label: "Enactment on 14 November 2023"
+claims:
+  - text: "The New York State Senate's legislative history records the bill's enactment on 14 November 2023 as chapter 629."
+    grade: A
+    sources: [src.ny-senate-2023-diwali-school-holiday]
+  - text: "The law applies to public schools in New York City."
+    grade: A
+    sources: [src.ny-senate-2023-diwali-school-holiday]
+tags: ["hindu diaspora","united states","diwali","education"]
+review: { status: draft, author: codex-gpt-6 }

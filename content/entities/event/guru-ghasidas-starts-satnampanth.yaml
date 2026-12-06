@@ -1,0 +1,29 @@
+id: event.guru-ghasidas-starts-satnampanth
+type: event
+kind: dharma
+names:
+  en: "Guru Ghasidas launches the Satnampanth movement in Chhattisgarh"
+  native: "सतनाम पंथ की स्थापना"
+  nativeLang: hi
+  iast: "Satnām Panth kī Sthāpanā"
+summary: "In the early nineteenth century, Ghasidas drew followers to the Satnampanth in Chhattisgarh. The movement centred devotion on Satnam, the True Name, and challenged caste distinctions and image worship."
+summaries:
+  kids: "Ghasidas taught people to worship through Satnam, meaning the True Name. His followers questioned rules that treated people differently because of caste."
+  teen: "Satnampanth gained followers among agrarian communities facing caste exclusion in Chhattisgarh. Its teachings gave followers a religious basis for challenging inherited inequalities."
+region: "Chhattisgarh, central India"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1815", latest: "1825", best: "1820", precision: decade, circa: true }
+    grade: C
+    sources: [src.dube-1998-untouchable-pasts]
+    note: "Dube situates the beginnings of Ghasidas's movement around 1820. The founding developed through teaching and recruitment."
+claims:
+  - text: "Ghasidas's movement drew adherents principally from Chamar communities in Chhattisgarh and emphasized devotion to Satnam."
+    grade: B
+    sources: [src.dube-1998-untouchable-pasts]
+  - text: "Satnami teachings and practices questioned caste hierarchy and rejected image worship."
+    grade: B
+    sources: [src.dube-1998-untouchable-pasts]
+relations: []
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,31 @@
+id: event.tilak-promotes-public-ganeshotsav
+type: event
+kind: art
+names:
+  en: "Tilak promotes public Ganesh festivities in Maharashtra"
+  native: "सार्वजनिक गणेशोत्सवाचा प्रसार"
+  nativeLang: mr
+  iast: "Sārvajanik Gaṇeśotsavācā Prasār"
+summary: "In the early 1890s, Bal Gangadhar Tilak promoted public Ganesh celebrations in Maharashtra. Local organizers, including Bhau Rangari and his associates in Pune, helped shape the public festival that Tilak championed."
+summaries:
+  kids: "Tilak encouraged people to celebrate Ganesh together in public. Neighbourhood groups helped organize the celebrations."
+  teen: "Public Ganesh festivities gave local organizers a setting for worship and civic mobilization. Tilak's publicity helped them spread, and historians have traced the contributions of other organizers in Pune."
+region: "Pune, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1893", latest: "1894", precision: decade, circa: true }
+    grade: C
+    label: "Early public promotion"
+    sources: [src.kaur-2004-legend-of-tilak, src.wolpert-1989-tilak-and-gokhale]
+    note: "Tilak's public support gathered force in 1893 and 1894 alongside initiatives by local groups."
+claims:
+  - text: "Tilak promoted public Ganesh celebrations, and Bhau Rangari and other Pune organizers played a role in their early development."
+    grade: B
+    sources: [src.kaur-2004-legend-of-tilak]
+  - text: "Tilak promoted public Ganesh celebrations as occasions for collective worship and political mobilization."
+    grade: B
+    sources: [src.kaur-2004-legend-of-tilak, src.wolpert-1989-tilak-and-gokhale]
+relations:
+  - { kind: related-to, target: person.bal-gangadhar-tilak }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

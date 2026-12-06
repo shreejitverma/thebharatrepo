@@ -1,0 +1,38 @@
+id: event.bharat-dharma-mahamandal-organized
+type: event
+kind: dharma
+names:
+  en: "Sanatanist associations organize the Bharat Dharma Mahamandal"
+  native: "भारत धर्म महामंडल"
+  nativeLang: hi
+  iast: "Bhārat Dharma Mahāmaṇḍal"
+summary: "In the late 1880s, Din Dayalu Sharma helped bring Sanatanist organizations together at Haridwar. Accounts differ over the founding year of the Bharat Dharma Mahamandal, an umbrella body for associations defending and interpreting Hindu religious practice."
+summaries:
+  kids: "Groups that wanted to preserve Hindu religious practices began working together. Historians give different dates for when their joint organization began."
+  teen: "The Mahamandal linked religious associations that defended inherited Hindu practices and debated how to articulate Sanatana Dharma in a public organizational setting."
+region: "Haridwar, North-Western Provinces"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1887", latest: "1887", precision: year, circa: true }
+    grade: C
+    label: "John Zavos's dating of the Haridwar initiative"
+    sources: [src.zavos-2000-emergence-of-hindu-nationalism]
+    note: "Zavos places the early Haridwar meeting in 1887."
+  - method: scholarly-consensus
+    range: { earliest: "1889", latest: "1889", precision: day, circa: false }
+    grade: C
+    label: "Malavika Kasturi's founding date"
+    sources: [src.kasturi-2015-sadhus-sampradaya-and-hindu-nationalism]
+    note: "Kasturi gives 4 May 1889 as the date of establishment at Haridwar."
+claims:
+  - text: "Din Dayalu Sharma helped organize an umbrella body drawing on Sanatan Dharma Sabhas and religious leaders."
+    grade: B
+    sources: [src.zavos-2000-emergence-of-hindu-nationalism, src.kasturi-2015-sadhus-sampradaya-and-hindu-nationalism]
+  - text: "The organization circulated questions for scholars on doctrine and practice, including matters disputed with the Arya Samaj."
+    grade: B
+    sources: [src.kasturi-2015-sadhus-sampradaya-and-hindu-nationalism]
+relations:
+  - { kind: related-to, target: tradition.arya-samaj }
+debate: "John Zavos dates the Haridwar initiative to 1887. Malavika Kasturi dates the establishment of the Mahamandal at Haridwar to 4 May 1889."
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

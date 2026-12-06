@@ -1,0 +1,31 @@
+id: event.bankim-includes-vande-mataram-in-anandamath
+type: event
+kind: art
+names:
+  en: "Bankim publishes Anandamath with Vande Mataram"
+  native: "আনন্দমঠে বন্দে মাতরম্"
+  nativeLang: bn
+  iast: "Ānandamaṭhe Bande Mātaram"
+summary: "The 1882 book edition of Bankim Chandra Chattopadhyay's Bengali novel Anandamath included Vande Mataram, a hymn to the motherland. Its imagery associated the land with a mother and with Hindu goddesses."
+summaries:
+  kids: "Bankim published a novel containing a song that pictured the homeland as a mother. The song later became widely known."
+  teen: "The hymn circulated through a story of ascetic rebels. Its goddess imagery gave the motherland a religious form that later readers interpreted in different ways."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1882", latest: "1882", precision: year, circa: false }
+    grade: B
+    sources: [src.lipner-2008-icon-and-mother]
+    note: "The date marks publication of the book edition containing the hymn."
+claims:
+  - text: "Vande Mataram appeared within Anandamath, a Bengali novel serialized before the 1882 book edition."
+    grade: B
+    sources: [src.lipner-2008-icon-and-mother]
+  - text: "The hymn became a political rallying cry and its invocation of the motherland became the subject of religious and political controversy."
+    grade: B
+    sources: [src.lipner-2008-icon-and-mother]
+relations:
+  - { kind: related-to, target: event.swadeshi-movement, note: "The song became a rallying cry in the Swadeshi movement." }
+  - { kind: related-to, target: event.bengal-famine-of-1770, note: "Bankim set the novel against the famine." }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

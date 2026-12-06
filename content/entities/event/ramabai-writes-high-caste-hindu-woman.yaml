@@ -1,0 +1,27 @@
+id: event.ramabai-writes-high-caste-hindu-woman
+type: event
+kind: event
+names:
+  en: "Pandita Ramabai publishes The High-Caste Hindu Woman"
+summary: "Pandita Ramabai published The High-Caste Hindu Woman in Philadelphia in 1887. Writing in English, she described the effects of child marriage and restrictive widowhood and appealed for women's education."
+summaries:
+  kids: "Ramabai wrote a book explaining difficulties faced by girls married young and by widows. Publishing in English helped her reach readers abroad."
+  teen: "The Philadelphia publication brought Ramabai's arguments on marriage, widowhood and education to an international audience. The book linked her analysis to practical proposals for women's schooling."
+region: "Philadelphia, United States"
+datings:
+  - method: documentary
+    range: { earliest: "1887", latest: "1887", precision: year, circa: false }
+    grade: A
+    sources: [src.ramabai-1887-high-caste-hindu-woman]
+    note: "The Philadelphia edition is dated 1887."
+claims:
+  - text: "The book examines child marriage and the treatment of widows among high-caste Hindus and proposes educational work."
+    grade: A
+    sources: [src.ramabai-1887-high-caste-hindu-woman]
+  - text: "Ramabai used English-language publication to bring her case for reform to readers outside India."
+    grade: B
+    sources: [src.kosambi-2004-tracing-the-voice]
+relations:
+  - { kind: related-to, target: person.pandita-ramabai }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

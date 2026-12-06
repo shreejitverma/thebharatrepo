@@ -1,0 +1,29 @@
+id: event.shirur-mutt-essential-practices-judgment
+type: event
+kind: event
+names:
+  en: "The Supreme Court defines religious autonomy in the Shirur Mutt case"
+summary: >-
+  The Supreme Court reviewed Madras State's 1951 endowments law in a case concerning Shirur Mutt. It distinguished a religious denomination's authority over matters of religion from the state's power to regulate property administration by law.
+summaries:
+  kids: >-
+    The Court said a religious community could manage its own religious practices. The government could make laws about how its property was managed.
+  teen: >-
+    The seven-judge bench distinguished religious matters protected by Article 26 from property administration. It held that what counts as an essential practice is to be assessed with reference to the religion's own doctrines.
+region: "Udupi, present-day Karnataka"
+datings:
+  - method: documentary
+    range: { earliest: "1954", latest: "1954", precision: day, circa: false }
+    grade: A
+    label: "16 March 1954 judgment"
+    sources: ["src.supreme-court-1954-shirur-mutt"]
+claims:
+  - text: >-
+      The Court recognized the matha as a religious denomination or a section of one for the purposes of Article 26 and upheld the invalidation of several provisions of the Madras statute.
+    grade: A
+    sources: ["src.supreme-court-1954-shirur-mutt"]
+relations:
+  - { kind: related-to, target: event.constitution-adopted-and-commenced }
+  - { kind: related-to, target: person.madhvacharya }
+tags: ["constitutional-law","religious-autonomy","endowments"]
+review: { status: draft, author: codex-gpt-6 }

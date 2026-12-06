@@ -1,0 +1,24 @@
+id: event.ganga-water-brought-to-grand-bassin
+type: event
+kind: dharma
+names:
+  en: "A priest pours Ganga water into Grand Bassin"
+summary: "In 1972 a priest from India poured Ganga water into the Mauritian lake of Grand Bassin. The ceremony made the pilgrim site's connection to the Indian river explicit and was associated with the name Ganga Talao."
+summaries:
+  kids: "A priest brought water from the Ganga River in India and poured it into a lake in Mauritius. It was a way to link two places that Hindus hold sacred."
+  teen: "The transfer of water from Haridwar gave an existing Mauritian pilgrimage site a ritual link to the Ganga. Mathieu Claveyrolas traces how the names Ganga Talao and Grand Bassin continued to be used for the lake."
+region: "Grand Bassin (Ganga Talao), Mauritius"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1972", latest: "1972", precision: year, circa: false }
+    grade: B
+    sources: [src.claveyrolas-2018-indian-ganges-mauritian-lake]
+    label: "Ritual transfer of water from Haridwar"
+claims:
+  - text: "Claveyrolas dates to 1972 the official ceremony at which water brought from Haridwar was poured into the lake, with the involvement of the Mauritian and Indian governments."
+    grade: B
+    sources: [src.claveyrolas-2018-indian-ganges-mauritian-lake]
+relations:
+  - { kind: related-to, target: event.ganga-talao-pilgrimage-established }
+tags: ["hindu diaspora","mauritius","pilgrimage","ganga"]
+review: { status: draft, author: codex-gpt-6 }

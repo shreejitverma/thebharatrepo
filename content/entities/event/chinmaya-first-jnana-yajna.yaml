@@ -1,0 +1,30 @@
+id: event.chinmaya-first-jnana-yajna
+type: event
+kind: dharma
+names:
+  en: "Chinmayananda begins his public Vedanta lectures in Pune"
+  native: "पुणे में चिन्मयानन्द का प्रथम ज्ञान यज्ञ"
+summary: >-
+  Swami Chinmayananda began giving public lectures on Vedanta in Pune. The talks developed into a recurring format for teaching the Upanishads and the Bhagavad Gita to lay audiences.
+summaries:
+  kids: >-
+    Chinmayananda began giving public talks about Hindu philosophical texts in Pune. People could study the texts together and ask questions.
+  teen: >-
+    Chinmayananda opened his public teaching program in Pune in 1951. The lecture series helped establish the jnana yajna as a format for teaching Vedanta outside monastic settings.
+region: "Pune, present-day Maharashtra"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1951", latest: "1951", precision: year, circa: false }
+    grade: B
+    label: "Start of the Pune lecture series in 1951"
+    sources: ["src.locklin-2015-migration-and-spiritual-conquest"]
+claims:
+  - text: >-
+      Reid B. Locklin dates the first Pune lectures to 1951 and describes the jnana yajna as a recurring format for teaching the Upanishads and Bhagavad Gita.
+    grade: B
+    sources: ["src.locklin-2015-migration-and-spiritual-conquest"]
+relations:
+  - { kind: related-to, target: text.upanishads }
+  - { kind: related-to, target: text.bhagavad-gita }
+tags: ["vedanta","religious-education","pune"]
+review: { status: draft, author: codex-gpt-6 }

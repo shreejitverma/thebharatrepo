@@ -1,0 +1,31 @@
+id: event.kashi-dham-corridor-opens
+type: event
+kind: dharma
+names:
+  en: "The Kashi Vishwanath Dham corridor opens"
+  native: "काशी विश्वनाथ धाम का उद्घाटन"
+summary: >-
+  The first phase of Kashi Vishwanath Dham opened with a new connection between the temple precinct and the Ganga riverfront. The project provided new facilities for pilgrims.
+summaries:
+  kids: >-
+    A new path opened between the Kashi Vishwanath temple and the Ganga. Pilgrims could use new facilities along the way.
+  teen: >-
+    The first phase changed how pilgrims reach the temple from the riverfront and created new facilities within an expanded precinct.
+region: "Varanasi, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2021", latest: "2021", precision: day, circa: false }
+    grade: A
+    label: "13 December 2021 inauguration"
+    sources: ["src.pib-2026-kashi-and-mahakal-corridors"]
+claims:
+  - text: >-
+      The government recorded the corridor's inauguration on 13 December 2021 and described the new direct link to the Ganga.
+    grade: A
+    sources: ["src.pib-2026-kashi-and-mahakal-corridors"]
+relations:
+  - { kind: related-to, target: event.ahilyabai-builds-vishvanath }
+  - { kind: related-to, target: event.aurangzeb-demolishes-vishvanath }
+  - { kind: related-to, target: event.kashi-annapurna-image-returned }
+tags: ["varanasi","pilgrimage","temple-precinct"]
+review: { status: draft, author: codex-gpt-6 }

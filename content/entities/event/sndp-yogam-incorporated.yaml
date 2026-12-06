@@ -1,0 +1,32 @@
+id: event.sndp-yogam-incorporated
+type: event
+kind: dharma
+names:
+  en: "Reformers organize the SNDP Yogam"
+  native: "ശ്രീനാരായണ ധർമ്മ പരിപാലന യോഗം"
+  nativeLang: ml
+  iast: "Śrīnārāyaṇa Dharma Paripālana Yōgaṃ"
+summary: "Narayana Guru, the physician Padmanabhan Palpu and other reformers organized the Sri Narayana Dharma Paripalana Yogam in 1903. The association worked on education and social advancement, particularly among Ezhavas."
+summaries:
+  kids: "Reformers set up a group to help people who faced caste barriers gain access to schools and other opportunities."
+  teen: "The SNDP Yogam grew from earlier organizing linked to the Aruvippuram shrine. It gave Ezhava reformers a durable association for religious and educational work."
+region: "Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1903", latest: "1903", precision: year, circa: false }
+    grade: B
+    sources: [src.jeffrey-1974-founding-sndp-yogam, src.pati-2020-sree-narayana-guru, src.cybil-2022-narayana-guru-political-society]
+    note: "Jeffrey places the formation of the new association in 1903."
+claims:
+  - text: "Narayana Guru, Padmanabhan Palpu and the poet Kumaran Asan helped establish the association."
+    grade: B
+    sources: [src.jeffrey-1974-founding-sndp-yogam, src.pati-2020-sree-narayana-guru]
+  - text: "Education and social advancement were central to the Yogam's reform work."
+    grade: B
+    sources: [src.jeffrey-1974-founding-sndp-yogam, src.cybil-2022-narayana-guru-political-society]
+relations:
+  - { kind: related-to, target: person.narayana-guru }
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+  - { kind: related-to, target: event.ezhava-memorial-submitted }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

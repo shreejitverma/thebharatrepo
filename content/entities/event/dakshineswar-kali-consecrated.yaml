@@ -1,0 +1,31 @@
+id: event.dakshineswar-kali-consecrated
+type: event
+kind: dharma
+names:
+  en: "Rani Rashmoni consecrates the Kali temple at Dakshineswar"
+  native: "দক্ষিণেশ্বর কালী মন্দির প্রতিষ্ঠা"
+  nativeLang: bn
+  iast: "Dakṣiṇeśbar Kālī Mandir Pratiṣṭhā"
+summary: "Rani Rashmoni founded the Kali temple at Dakshineswar, where the image of Kali was installed on 31 May 1855. The temple later became a centre of Ramakrishna's worship and teaching."
+summaries:
+  kids: "Rani Rashmoni opened a new temple for the goddess Kali. Ramakrishna later worshipped and taught there."
+  teen: "The consecration installed the image of Kali in a temple estate endowed by Rashmoni. The estate later became closely associated with Ramakrishna."
+region: "Dakshineswar, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1855", latest: "1855", precision: day, circa: false }
+    grade: B
+    sources: [src.advaita-ashrama-1943-life-of-sri-ramakrishna, src.sen-2010-ramakrishna-paramahamsa]
+    note: "Biographical and historical accounts date the installation of the Kali image to 31 May 1855, on Snana Yatra."
+claims:
+  - text: "The Kali image was installed at the complex founded by Rashmoni on the eastern bank of the Hooghly. Ramkumar, Ramakrishna’s elder brother, officiated."
+    grade: B
+    sources: [src.advaita-ashrama-1943-life-of-sri-ramakrishna, src.sen-2010-ramakrishna-paramahamsa]
+  - text: "Ramakrishna's association with the temple made Dakshineswar important to the history of the movement that formed around him."
+    grade: B
+    sources: [src.sen-2010-ramakrishna-paramahamsa, src.beckerlegge-2000-ramakrishna-mission]
+relations:
+  - { kind: related-to, target: person.ramakrishna }
+  - { kind: related-to, target: polity.east-india-company-rule }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

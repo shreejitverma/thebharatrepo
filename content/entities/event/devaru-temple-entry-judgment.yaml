@@ -1,0 +1,33 @@
+id: event.devaru-temple-entry-judgment
+type: event
+kind: event
+names:
+  en: "The Supreme Court upholds public temple entry in Venkataramana Devaru"
+summary: >-
+  The Supreme Court held that temple-entry law could apply to a denominational temple open to the Hindu public. It allowed limited denominational control over special ceremonies while upholding general access.
+summaries:
+  kids: >-
+    The Court ruled that a public Hindu temple had to admit Hindus generally. The group that ran it could still keep some special ceremonies for its own members.
+  teen: >-
+    The Court reconciled Article 26(b), which protects denominational religious affairs, with Article 25(2)(b), which allows public Hindu institutions to be opened to all classes and sections of Hindus.
+region: "Mulki, present-day Karnataka"
+datings:
+  - method: documentary
+    range: { earliest: "1957", latest: "1957", precision: day, circa: false }
+    grade: A
+    label: "8 November 1957 judgment"
+    sources: ["src.supreme-court-1957-venkataramana-devaru"]
+claims:
+  - text: >-
+      The Court held that the town's temple was a public temple of the Gowda Saraswat Brahmin denomination and that the Madras Temple Entry Authorisation Act applied to it.
+    grade: A
+    sources: ["src.supreme-court-1957-venkataramana-devaru"]
+  - text: >-
+      The decision was delivered in November 1957 and appeared in the 1958 Supreme Court Reports as 1958 SCR 895.
+    grade: A
+    sources: ["src.supreme-court-1957-venkataramana-devaru"]
+relations:
+  - { kind: related-to, target: event.constitution-adopted-and-commenced }
+  - { kind: related-to, target: event.shirur-mutt-essential-practices-judgment }
+tags: ["temple-entry","constitutional-law","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,28 @@
+id: event.ambedkar-declares-yeola-intention
+type: event
+kind: dharma
+names:
+  en: "Ambedkar announces at Yeola his intention to leave Hinduism"
+  native: "येवला धर्मांतर घोषणा"
+  nativeLang: mr
+  iast: "Yevalā Dharmāntar Ghoṣaṇā"
+summary: "At a conference in Yeola in October 1935, B. R. Ambedkar announced that he intended to leave Hinduism. His declaration made the question of religious affiliation central to his campaign for Dalit equality."
+summaries:
+  kids: "Ambedkar told a meeting at Yeola he intended to leave Hinduism. He wanted people facing caste discrimination to be able to choose their own religious future."
+  teen: "At Yeola, Ambedkar publicly made religious exit a strategy for caste emancipation. The declaration preceded his eventual decision to embrace Buddhism."
+region: "Yeola, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1935", latest: "1935", precision: year, circa: false }
+    grade: B
+    sources: [src.jaffrelot-2005-ambedkar-and-untouchability]
+    note: "The declaration took place at the October 1935 conference at Yeola."
+claims:
+  - text: "Ambedkar announced that he would leave Hinduism and urged his listeners to consider religious conversion in their search for dignity and equality."
+    grade: B
+    sources: [src.jaffrelot-2005-ambedkar-and-untouchability]
+relations:
+  - { kind: related-to, target: person.b-r-ambedkar }
+  - { kind: related-to, target: event.ambedkar-publishes-annihilation-of-caste }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

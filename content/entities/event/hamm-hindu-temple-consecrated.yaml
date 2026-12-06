@@ -1,0 +1,25 @@
+id: event.hamm-hindu-temple-consecrated
+type: event
+kind: dharma
+names:
+  en: "Tamil Hindus dedicate the Sri Kamadchi Ampal Temple in Hamm"
+summary: "Tamil Hindu worshippers dedicated the Sri Kamadchi Ampal Temple in Hamm-Uentrop in July 2002. The new building served a congregation that had grown with the arrival of refugees from Sri Lanka."
+summaries:
+  kids: "Tamil Hindu families opened a new temple in Hamm, Germany. Its main shrine honours the goddess Kamadchi."
+  teen: "The Tamil community in Hamm grew around the Sri Lankan priest Arumugam Paskaran. The city made land available for a larger temple, where worshippers installed images of Kamadchi and other deities in 2002."
+region: "Hamm-Uentrop, Germany"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "2002", latest: "2002", precision: year, circa: false }
+    grade: B
+    sources: [src.stadt-hamm-hindu-tempel, src.lwl-2024-sri-kamadchi-ampal]
+    label: "Dedication in July 2002"
+claims:
+  - text: "The Landschaftsverband Westfalen-Lippe dates the new temple's dedication to July 2002 and documents the role of Arumugam Paskaran."
+    grade: B
+    sources: [src.lwl-2024-sri-kamadchi-ampal]
+  - text: "The city records the ritual installation of Kamadchi, the nine planetary deities and other images in the new temple in summer 2002."
+    grade: B
+    sources: [src.stadt-hamm-hindu-tempel]
+tags: ["hindu diaspora","germany","tamil hinduism","temple"]
+review: { status: draft, author: codex-gpt-6 }

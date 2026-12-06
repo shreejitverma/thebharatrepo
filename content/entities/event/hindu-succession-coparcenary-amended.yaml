@@ -1,0 +1,29 @@
+id: event.hindu-succession-coparcenary-amended
+type: event
+kind: event
+names:
+  en: "Parliament expands daughters' rights in Hindu joint family property"
+  native: "हिन्दू उत्तराधिकार अधिनियम में संशोधन"
+summary: >-
+  Parliament amended the Hindu Succession Act to give daughters the same rights and liabilities as sons in the joint family property governed by Mitakshara law.
+summaries:
+  kids: >-
+    The amendment gave daughters the same legal share rights as sons in a kind of property held jointly by a family.
+  teen: >-
+    In families governed by Mitakshara law, daughters became coparceners by birth on the same terms as sons. The amendment protected qualifying transactions made before its specified cutoff.
+region: "India"
+datings:
+  - method: documentary
+    range: { earliest: "2005", latest: "2005", precision: day, circa: false }
+    grade: A
+    label: "5 September 2005 presidential assent"
+    sources: ["src.india-2005-hindu-succession-amendment"]
+claims:
+  - text: >-
+      The substituted section 6 grants a daughter of a coparcener coparcenary rights by birth and makes her subject to the same liabilities as a son.
+    grade: A
+    sources: [{ id: "src.india-2005-hindu-succession-amendment", locator: "Section 3" }]
+relations:
+  - { kind: related-to, target: event.hindu-succession-act-passed }
+tags: ["personal-law","inheritance"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,28 @@
+id: event.suriname-arya-dewaker-founded
+type: event
+kind: dharma
+names:
+  en: "Arya Samaj supporters establish Arya Dewaker in Suriname"
+summary: "Supporters of the Arya Samaj established the Arya Dewaker association on 29 September 1929. It gave the Hindu reform movement in Suriname a base for worship and education."
+summaries:
+  kids: "Hindu reformers in Suriname started Arya Dewaker. The group helped organize worship and opened places for children to learn."
+  teen: "The founding followed a visit by the Arya Samaj preacher Mehta Jaimini. The association became a Surinamese institution and took part in providing educational facilities for Hindu families."
+region: "Suriname"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1929", latest: "1929", precision: day, circa: false }
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+    label: "Founding on 29 September 1929"
+claims:
+  - text: "Freek Bakker attributes the initiative for the 1929 founding to the visiting Arya Samaj pandit Mehta Jaimini."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+  - text: "Bakker records Arya Dewaker's early involvement in a boarding institution for children studying in Paramaribo."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+relations:
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: event.lalla-rookh-arrives-suriname }
+tags: ["hindu diaspora","suriname","arya samaj"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,26 @@
+id: event.nadi-subramaniya-shrine-established
+type: event
+kind: dharma
+names:
+  en: "Ramaswamy Pillai begins Murugan worship at a shrine in Nadi"
+summary: "Paul Younger dates the start of Murugan worship at Ramaswamy Pillai's thatched shrine in Nadi to 1914. Pillai and other south Indian residents developed the site into a more permanent temple."
+summaries:
+  kids: "Ramaswamy Pillai set up a small thatched shrine to Murugan in Nadi. People later helped him build a brick temple."
+  teen: "The earliest worship at Nadi's Subramaniya shrine grew out of Ramaswamy Pillai's initiative. The later brick temple became a gathering place for south Indian Hindus in Fiji."
+region: "Nadi, Fiji"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1914", latest: "1914", precision: year, circa: false }
+    grade: C
+    sources: [src.younger-2009-new-homelands]
+    label: "Worship begins in the thatched shrine"
+    note: "Paul Younger gives 1914. Community accounts give other early dates, and no contemporary record of the founding has been published."
+claims:
+  - text: "Younger dates the beginning of worship in the thatched shrine to 1914 and identifies Ramaswamy Pillai as its founder."
+    grade: C
+    sources: [src.younger-2009-new-homelands]
+  - text: "He describes the assistance of M. N. Naidu and other south Indian residents in establishing the permanent structure."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+tags: ["hindu diaspora","fiji","murugan","temple"]
+review: { status: draft, author: codex-gpt-6 }

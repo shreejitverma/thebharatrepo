@@ -1,0 +1,41 @@
+id: event.babri-masjid-demolished
+type: event
+kind: event
+names:
+  en: "A crowd demolishes the Babri Masjid"
+  native: "बाबरी मस्जिद का विध्वंस"
+summary: >-
+  A crowd assembled in Ayodhya for the temple campaign destroyed the Babri Masjid on 6 December 1992. Communal violence followed in several parts of India, and the title litigation continued.
+summaries:
+  kids: >-
+    A crowd tore down the mosque in Ayodhya. Violence followed in several places, and courts continued hearing the dispute over the land.
+  teen: >-
+    The Supreme Court called the demolition unlawful in the civil title judgment. A public inquiry and a separate criminal trial addressed different questions about responsibility.
+region: "Ayodhya, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "1992", latest: "1992", precision: day, circa: false }
+    grade: A
+    label: "6 December 1992 demolition"
+    sources: [{ id: "src.ayodhya-judgment-2019", locator: "Part P, paragraph 788" }, { id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter XIV" }]
+claims:
+  - text: >-
+      The Supreme Court held that the destruction of the mosque violated a status quo order and an assurance given to the Court.
+    grade: A
+    sources: [{ id: "src.ayodhya-judgment-2019", locator: "Part P, paragraph 788" }]
+  - text: >-
+      The Liberhan Commission concluded that the events of the demolition were planned.
+    grade: A
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter XIV" }]
+  - text: >-
+      In 2020 a special criminal court acquitted the defendants tried on charges arising from the demolition.
+    grade: A
+    sources: ["src.allahabad-high-court-2022-haji-mahboob"]
+relations:
+  - { kind: related-to, target: event.advani-launches-ram-rath-yatra }
+  - { kind: related-to, target: event.idols-placed-in-babri-masjid }
+  - { kind: related-to, target: event.ayodhya-supreme-court-judgment }
+debate: >-
+  The Liberhan Commission concluded that the demolition was organized in advance. The criminal trial ended in acquittals. The 2019 title judgment addressed the parties' civil claims and described the demolition as unlawful.
+tags: ["ayodhya","communal-violence","litigation"]
+review: { status: draft, author: codex-gpt-6 }
