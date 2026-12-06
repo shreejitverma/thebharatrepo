@@ -8,6 +8,7 @@ summaries:
   kids: "Annamalai Chettiar and other supporters started a group to make Tamil songs a bigger part of concerts in Madras."
   teen: "The Tamil Isai Sangam gave institutional form to a movement for Tamil-language music. Its organisers pressed for greater representation of Tamil compositions in a concert culture drawing on several languages."
 region: "Madras, now Chennai"
+location: { name: "Chennai (Madras)", lat: 13.0825, lon: 80.2750 }
 datings:
   - method: documentary
     range: { earliest: "1943", latest: "1943", precision: year, circa: false }

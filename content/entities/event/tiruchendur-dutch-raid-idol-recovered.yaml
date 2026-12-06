@@ -8,6 +8,7 @@ summaries:
   kids: "Temple images were taken during a Dutch raid at Tiruchendur. An official helped get them back, and a stone inscription records a ceremony for the recovered image."
   teen: "Dutch records document negotiations for the return of the images. The Tiruchendur inscription records the image's ritual installation, while a local tradition tells of its recovery from the sea."
 region: "Tiruchendur, Tamil Nadu"
+location: { name: "Subramaniya Swamy temple, Tiruchendur", lat: 8.4958, lon: 78.1292 }
 datings:
   - method: epigraphic
     range: { earliest: "1653", latest: "1653", precision: year, circa: false }

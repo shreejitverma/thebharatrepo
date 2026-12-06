@@ -8,6 +8,7 @@ summaries:
   kids: "A stone at Thrikkakara tells how people arranged food for temple worship during Onam. The temple is associated with Vamana, a form of Vishnu."
   teen: "A Thrikkakara inscription from the Chera period ties donations and food offerings to the days leading up to Onam. It shows how a temple organised a festival through gifts and obligations."
 region: "Thrikkakara, Kerala"
+location: { name: "Thrikkakara temple, Kerala", lat: 10.0356, lon: 76.3300 }
 datings:
   - method: epigraphic
     range: { earliest: "975", latest: "1025", precision: century, circa: true }
