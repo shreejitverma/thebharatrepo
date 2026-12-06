@@ -19,18 +19,20 @@ const SITE = 'https://www.thebharatrepo.com';
 describe('robots.txt', () => {
   const robots = robotsTxt();
 
-  it('allows every crawler, blocks no one and points at the sitemap', () => {
+  it('allows every crawler, leaves training to Cloudflare and points at the sitemap', () => {
     expect(robots).toContain('\nUser-agent: *\n');
     expect(robots).toContain('\nAllow: /\n');
     expect(robots).not.toMatch(/^Disallow:/m);
-    // Exactly one group: no crawler is singled out (bulk training crawlers are charged by Cloudflare, not blocked here).
+    // Exactly one group: no crawler is singled out here. Cloudflare blocks or charges training crawlers at its edge.
     expect(robots.match(/^User-agent:/gm)).toHaveLength(1);
+    expect(robots).toContain('\n# AI training access is governed by Cloudflare, not by this file');
+    expect(robots).toContain('\n# prepends its managed bot rules above this file.\n');
     expect(robots).toMatch(/\nSitemap: https:\/\/www\.thebharatrepo\.com\/sitemap\.xml\n$/);
   });
 
   it('states the Content Signals inside the group they apply to, with the standard policy text', () => {
     const group = robots.slice(robots.indexOf('User-agent: *')).split('\n\n')[0].split('\n');
-    expect(group).toEqual(['User-agent: *', 'Content-Signal: search=yes, ai-input=yes, ai-train=yes', 'Allow: /']);
+    expect(group).toEqual(['User-agent: *', 'Content-Signal: search=yes, ai-input=yes, ai-train=no', 'Allow: /']);
     expect(robots.startsWith('# As a condition of accessing this website, you agree to\n# abide by the following content signals:\n')).toBe(true);
     for (const line of [
       '# search: building a search index and providing search',
@@ -269,7 +271,7 @@ describe('Markdown content negotiation', () => {
     expect(md.headers).toEqual([
       { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
       { key: 'Link', value: `<${SITE}/sources/:slug>; rel="canonical"` },
-      { key: 'Content-Signal', value: 'search=yes, ai-input=yes, ai-train=yes' },
+      { key: 'Content-Signal', value: 'search=yes, ai-input=yes, ai-train=no' },
       { key: 'Vary', value: 'Accept' },
     ]);
     const negotiated = headers.find((h) => h.source === '/sources/:slug([a-z0-9-]+)' && h.has)!;

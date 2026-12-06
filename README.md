@@ -274,13 +274,13 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 
 ## For agents and crawlers
 
-Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read the whole site.
-Bulk AI training crawlers are charged through Cloudflare Pay per crawl, which is configured in Cloudflare, not in this repository.
+Search engines and AI assistants fetching a page for a person may read the whole site.
+AI training is governed by Cloudflare, not by this repository: training crawlers are blocked until Cloudflare Pay per crawl admits the site, and are then charged through it.
 `scripts/build-agent-files.ts` (`npm run agents:build`, run by `content:build`) writes these as static files into `public/`, so no function serves them; the builders are pure functions in `src/lib/agents/`.
 
 | URL | What |
 |---|---|
-| `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. |
+| `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=no` and the Content Signals Policy text, a comment that training access is governed by Cloudflare, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
 | `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack. `lastmod` is the last first-parent commit that changed the page's content files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`. `LOCALES` in `src/lib/agents/sitemap.ts` lists the languages; adding `{ hreflang: 'hi', prefix: '/hi' }` gives every URL its `xhtml:link` alternates and `x-default`. |
 | `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
 | `<page>.md` | A Markdown rendition of every entity, article, source, learning path and published debate, such as `/archive/person/ashoka.md`: YAML frontmatter, summary, datings with grades and lenses, claims with numbered citations, relations as links to other `.md` pages, the cited works with their verified identifiers, then review status, canonical URL, licence and how to cite. |
@@ -292,7 +292,7 @@ Bulk AI training crawlers are charged through Cloudflare Pay per crawl, which is
   Next.js replaces any `Vary` added to the HTML pages with its own, and Cloudflare ignores `Vary`: a Cloudflare cache rule that caches HTML pages (by default Cloudflare does not) must bypass the cache when the `Accept` header contains `text/markdown`, or a browser could be served the Markdown stored under the page URL.
 - Pages carry schema.org JSON-LD (`src/lib/agents/jsonld.ts`): the home page a `WebSite` with a `SearchAction` to `/search?q=`, an entity page a `WebPage` whose `mainEntity` is a `Person`, `Event`, `LandmarksOrHistoricalBuildings`, `CreativeWork`, `AdministrativeArea` or `Organization`, articles an `Article` with its citations, sources a `Book`, `Chapter` or `ScholarlyArticle` with only verified ISBN, DOI and OCLC identifiers, learning paths a `Course` with its `Quiz`, and `/data` a `Dataset` with one `DataDownload` per file.
 - The generated files sit in public/ entries the script owns whole (`AGENT_FILE_ROOTS` in `src/lib/agents/pages.ts`, listed in `.gitignore`): `robots.txt`, `llms.txt`, `sitemap.xml`, `sitemaps/`, `archive/`, `sources/`, `learn/`, `debates/` and one directory per article category. Keep other files out of them.
-- Leave Cloudflare's managed robots.txt off: it would prepend a second Content Signals block to this one.
+- The same Content Signals (`ai-train=no`) go out as a `Content-Signal` header on every Markdown response; both come from `CONTENT_SIGNALS` in `src/lib/agents/robots.ts`, so one edit changes both.
 
 Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 633 KB for 4,337 URLs, `llms.txt` 45 KB and `robots.txt` 1.5 KB, together 16.2 MB more in `public/` (20.9 MB to 37.1 MB).
 The step itself took 6 to 22 s on a heavily loaded laptop.
