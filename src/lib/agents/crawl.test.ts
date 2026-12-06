@@ -382,6 +382,8 @@ describe('Agent discovery files', () => {
 
   it('tells agents no authentication is needed and states the content signals', () => {
     const text = authMd();
+    // Cloudflare's Agent Readiness scan expects the heading to name the file.
+    expect(text.startsWith('# The Bharat Repo auth.md\n')).toBe(true);
     expect(text).toContain('No authentication is needed');
     expect(text).toContain('search=yes, ai-input=yes, ai-train=yes');
     expect(text).toContain(`${SITE}/.well-known/api-catalog`);
