@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 import { assertPreviewNotDeployed } from "./src/lib/content/debates";
 import { assertFixturesNotDeployed, contentRoots, loadContentUncached } from "./src/lib/content/load";
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
-import { markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
+import { discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from "./src/i18n/locales";
 
 /** Pagefind names its index, filter and fragment chunks by content hash, and fonts sit in versioned directories, so a URL never changes meaning. */
@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     const codes = LOCALE_CODES.join("|");
     return {
-      beforeFiles: markdownRewrites(),
+      beforeFiles: [...markdownRewrites(), homeMarkdownRewrite()],
       afterFiles: [
         { source: "/", destination: `/${DEFAULT_LOCALE}` },
         // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
@@ -78,6 +78,7 @@ const nextConfig: NextConfig = {
     return [
       ...["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable })),
       ...markdownHeaders(),
+      ...discoveryHeaders(),
     ];
   },
   outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**"] },
