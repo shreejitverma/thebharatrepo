@@ -41,7 +41,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 ```sh
 npm ci
 npm run dev                     # local site at http://localhost:3000 (predev writes the open data and Kaalchakra data)
-npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, URL state, wheel motion, palette contrast)
+npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, route clipping, URL state, wheel motion, palette contrast)
 npm run typecheck
 npm run lint
 npm run content:new -- <type> <slug>
@@ -202,7 +202,7 @@ Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,e
 ## Map view
 
 - Shows every entity that has a `location`, clustered when markers would overlap, with an accessible list of the same entries below the map.
-- Every marker, numbered cluster and extent is a button with an accessible name and a focus ring: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
+- Every marker, numbered cluster, extent and route is a button with an accessible name and a focus ring: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
 - The first Tab stop on the map is a "Skip past the N markers on the map" button, shown only while focused, that moves focus to the list below; at the full archive the map has 40 to 60 stops.
 - Escape on a focused marker hides its tooltip and clears the selection; in an open cluster list it closes the list and returns focus to the cluster.
 - On a touch screen one finger always scrolls the page (`touch-action: pan-y`), so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
@@ -211,7 +211,9 @@ Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,e
 - A moment shows entries whose dating overlaps the window; it does not claim that everything else had ceased to exist.
 - The basemap is physical geography only (land, lakes, rivers) and draws no modern political boundary.
 - A polity extent is drawn only where an entity carries sourced `extents` data (see `docs/editorial/STYLE.md`); none is inferred.
-- Projection, viewport and clustering are pure functions in `src/lib/geo/`; scrubber and region state are in `src/components/kaalchakra/mapState.ts`.
+- A trade or pilgrimage route is drawn only where an entity carries sourced `routes` data, as a line in the entity's kind colour on a land-coloured casing (solid for trade, dotted for pilgrimage), with a key below the map; the time scrubber and the lens filter routes as they do extents, and a route is a tab stop only while part of it is in view (clipping in `src/lib/geo/polyline.ts`).
+- Extents and routes are exported with their grades and sources in `archive.json` and described in `schema.json`.
+- Projection, viewport, clustering and route clipping are pure functions in `src/lib/geo/`; scrubber and region state are in `src/components/kaalchakra/mapState.ts`.
 - `src/data/basemap/README.md` records the source, licence and rebuild steps of the basemap.
 
 ## Relations

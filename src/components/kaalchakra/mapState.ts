@@ -3,7 +3,7 @@
  * viewport (`region` in the URL). No DOM and no React, so all of it is unit tested.
  */
 
-import type { KcExtent, KcItem, KcPlace } from '@/lib/content/kaalchakra';
+import type { KcExtent, KcItem, KcPlace, KcRoute } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, SEGMENT_STARTS, segmentOf, unitToYear, yearToUnit } from '@/lib/time/scale';
@@ -84,17 +84,34 @@ export function entriesAt<T extends Dated>(items: readonly T[], lens: Lens, t: n
   return items.filter((i) => datedWithin(i, lens, win));
 }
 
+/** An extent or a route: it applies for the entity's datings, or for its own years, in one lens. */
+interface Overlay {
+  from?: number;
+  to?: number;
+  lens: Exclude<Lens, 'both'>;
+}
+
 /**
- * Extents of an item to draw for a moment. An extent with its own years is tested against the window;
- * one without is drawn whenever the item itself is shown. Extents follow the lens like datings do.
+ * Overlays to draw for a moment. One with its own years is tested against the window; one without is drawn
+ * whenever the item itself is shown. Overlays follow the lens like datings do.
  */
-export function extentsAt(item: Pick<KcItem, 'extents'>, lens: Lens, t: number | null, zoom: TimeZoom): KcExtent[] {
+function overlaysAt<T extends Overlay>(list: readonly T[] | undefined, lens: Lens, t: number | null, zoom: TimeZoom): T[] {
   const win = t === null ? null : timeWindow(t, zoom);
-  return (item.extents ?? []).filter((x) => {
+  return (list ?? []).filter((x) => {
     if (lens !== 'both' && x.lens !== lens) return false;
     if (!win || x.from === undefined || x.to === undefined) return true;
     return x.from <= win.to && x.to >= win.from;
   });
+}
+
+/** Extents of an item to draw for a moment (see overlaysAt). */
+export function extentsAt(item: Pick<KcItem, 'extents'>, lens: Lens, t: number | null, zoom: TimeZoom): KcExtent[] {
+  return overlaysAt(item.extents, lens, t, zoom);
+}
+
+/** Routes of an item to draw for a moment (see overlaysAt). */
+export function routesAt(item: Pick<KcItem, 'routes'>, lens: Lens, t: number | null, zoom: TimeZoom): KcRoute[] {
+  return overlaysAt(item.routes, lens, t, zoom);
 }
 
 /* ---------- Space ---------- */

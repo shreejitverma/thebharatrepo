@@ -199,7 +199,7 @@ function KaalchakraInner({ items, byId, external, epoch, onWrite }: { items: KcI
   const onMapSize = useCallback((next: Size) => setMapSize((prev) => (prev.width === next.width && prev.height === next.height ? prev : next)), []);
   const atMoment = useMemo(() => entriesAt(visible, s.lens, s.t, s.zoom), [visible, s.lens, s.t, s.zoom]);
   const mapItems = useMemo(() => atMoment.filter((i) => i.place), [atMoment]);
-  const extentItems = useMemo(() => atMoment.filter((i) => i.extents?.length), [atMoment]);
+  const overlayItems = useMemo(() => atMoment.filter((i) => i.extents?.length || i.routes?.length), [atMoment]);
   const mapView = useMemo(() => resolveRegion(s.region, mapSize), [s.region, mapSize]);
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
@@ -361,7 +361,7 @@ function KaalchakraInner({ items, byId, external, epoch, onWrite }: { items: KcI
             <Suspense fallback={<p className="empty">Loading the map.</p>}>
               <LoadedMapView
                 items={mapItems}
-                extentItems={extentItems}
+                overlayItems={overlayItems}
                 unplaced={atMoment.length - mapItems.length}
                 lens={s.lens}
                 cal={s.cal}

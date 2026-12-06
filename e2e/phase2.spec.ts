@@ -9,6 +9,8 @@ interface ArchiveEntity {
   names: { en: string };
   location?: { name: string; lat: number; lon: number };
   relations: { kind: string; target: string }[];
+  datings: { range: { earliest: number; latest: number } }[];
+  routes?: { label: string; kind: 'trade' | 'pilgrimage'; from?: number; to?: number; grade: string }[];
 }
 
 let archive: ArchiveEntity[] | undefined;
@@ -740,6 +742,49 @@ test.describe('Map view', () => {
       await noSeriousA11yViolations(page);
     });
   }
+
+  test('routes are drawn from sourced data, keyed, filtered by time and lens, and open from the keyboard', async ({ page, request }) => {
+    const routed = (await entities(request)).filter((e) => e.routes?.some((r) => r.grade !== 'D' && r.from === undefined));
+    expect(routed.length, 'the archive carries at least one route').toBeGreaterThan(0);
+    const e = routed[0];
+    const routes = e.routes!.filter((r) => r.grade !== 'D');
+    const drawn = page.locator(`.kc-map-svg .kc-map-route[data-id="${e.id}"]`);
+    const legend = page.getByTestId('map-route-legend');
+
+    // All time: every scholarship route of the entry is a named button, and the key names each kind of line shown.
+    await page.goto('/kaalchakra?view=map&lens=scholarship&region=wide');
+    await expect(drawn).toHaveCount(routes.length);
+    for (const r of routes) await expect(drawn.and(page.locator(`[aria-label="${e.names.en}: ${r.label}, approximate ${r.kind} route"]`))).toHaveCount(1);
+    await expect(legend).toContainText(routes[0].kind === 'trade' ? 'Solid lines are trade routes.' : 'Dotted lines are pilgrimage routes.');
+    await expect(legend).toContainText('carries its own grade and sources on the entry page');
+
+    // A moment inside the entry's dating keeps its undated routes; a moment long before it draws none, and no key.
+    const d = e.datings[0].range;
+    await page.goto(`/kaalchakra?view=map&lens=scholarship&region=wide&t=${Math.round((d.earliest + d.latest) / 2)}&zoom=century`);
+    await expect(drawn).toHaveCount(routes.filter((r) => r.from === undefined).length);
+    await page.goto('/kaalchakra?view=map&lens=scholarship&region=wide&t=-9000&zoom=century');
+    await expect(page.locator('.kc-map-svg')).toBeVisible();
+    await expect(drawn).toHaveCount(0);
+    await expect(legend).toHaveCount(0);
+
+    // A route is a tab stop in the skip button's count, and Enter on it opens its entry.
+    await page.goto('/kaalchakra?view=map&lens=scholarship&region=wide');
+    const route = drawn.first();
+    await expect(route).toHaveAttribute('role', 'button');
+    await expect(route).toHaveAttribute('tabindex', '0');
+    const stops = await page.locator('.kc-map-svg [tabindex="0"]').count();
+    await expect(page.locator('.kc-map-skip')).toHaveText(`Skip past the ${stops} markers on the map`);
+    await route.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.kc-panel h2')).toHaveText(e.names.en);
+    await expect(page).toHaveURL(new RegExp(`[?&]id=${e.id.replace('.', '\\.')}`));
+    // The entry page lists each route with its grade and sources.
+    await openEntity(page, e.id);
+    const section = page.locator('section[aria-labelledby="routes"]');
+    await expect(section.locator('h2')).toHaveText('Routes on the map');
+    await expect(section.locator('.claims > li')).toHaveCount(e.routes!.length);
+    await expect(section.locator('.dating__sources li').first()).toBeVisible();
+  });
 
   test('switching views keeps the shared filters', async ({ page }) => {
     await page.goto('/kaalchakra?view=map&lens=scholarship&kinds=site&t=-2500&zoom=era');
