@@ -4,6 +4,9 @@ import { DebateSchema, LearningPathSchema, QuizQuestionSchema, EntitySchema } fr
 import { detectScript, nativeLang, romanisedLang } from './script';
 import { LEVEL_ATTRIBUTE, LEVEL_STORAGE_KEY, READING_LEVEL_BOOT_SCRIPT, parseLevel, resolveLevel, shownLevel } from '../reading-level';
 
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
+
 const FIX = (name: string) => path.join(__dirname, '__fixtures__', name);
 
 async function inFixture<T>(name: string, fn: () => Promise<T>): Promise<T> {

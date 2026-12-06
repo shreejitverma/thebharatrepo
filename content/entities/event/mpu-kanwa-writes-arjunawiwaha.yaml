@@ -1,0 +1,48 @@
+id: event.mpu-kanwa-writes-arjunawiwaha
+type: event
+kind: art
+names:
+  en: Mpu Kanwa composes the Arjunawiwaha under Airlangga
+  iast: Arjunawiwāha
+summary: >-
+  In the early eleventh century CE, the East Javanese court poet Mpu Kanwa composed the Old
+  Javanese kakawin Arjunawiwaha during the reign of King Airlangga. Adapted from the Mahabharata episode
+  of Arjuna's penance and his encounter with Shiva as a Kirata hunter, the poem cast Arjuna's asceticism and victory as a model for Javanese
+  kingship.
+summaries:
+  kids: >-
+    About a thousand years ago in East Java, the poet Mpu Kanwa wrote the Arjunawiwaha, a poem
+    about the Mahabharata hero Arjuna's meditation, test, and triumph.
+  teen: >-
+    Composed for King Airlangga in East Java, Mpu Kanwa's Arjunawiwaha turned a Mahabharata story
+    of Shiva's gift to Arjuna into a classic allegory of royal power and self-mastery.
+region: East Java, Indonesia
+datings:
+  - method: textual-internal
+    range: { earliest: "1028 CE", latest: "1035 CE", precision: decade, circa: true }
+    grade: B
+    label: Reign of Airlangga named in the epilogue
+    sources:
+      - src.robson-2008-arjunawiwaha
+      - src.zoetmulder-1974-kalangwan
+    note: The closing verses name King Airlangga preparing for battle, which Robson and Zoetmulder place around 1028 to 1035 CE.
+claims:
+  - text: >-
+      Mpu Kanwa's epilogue dedicates the Arjunawiwaha to King Airlangga, linking the ascetic Arjuna
+      of the Mahabharata's Vanaparvan to the king's restoration of East Java.
+    grade: A
+    sources:
+      - src.robson-2008-arjunawiwaha
+      - src.zoetmulder-1974-kalangwan
+  - text: >-
+      The poem became one of the most influential works in Javanese and Balinese literature, inspiring
+      reliefs on East Javanese temples and wayang drama.
+    grade: B
+    sources:
+      - src.kinney-2003-worshiping-siva-and-buddha
+      - src.robson-2008-arjunawiwaha
+relations:
+  - { kind: related-to, target: text.mahabharata }
+wikidata: null
+tags: [java, kakawin, arjunawiwaha, airlangga, mahabharata]
+review: { status: draft, author: "gemini-4-hydrogen" }

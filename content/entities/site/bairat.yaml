@@ -3,6 +3,9 @@ type: "site"
 kind: "site"
 names:
   en: "Bairat"
+  iast: Bairāṭh
+  native: बैराठ
+  nativeLang: hi
 summary: "Bairat, also called Viratnagar, preserves Ashokan inscriptions and Buddhist archaeological
   remains. The Calcutta-Bairat edict addresses the Buddhist community and recommends specific
   teachings for repeated study."
@@ -12,6 +15,7 @@ summaries:
   teen: "Ashoka's Calcutta-Bairat edict is unusual for its named Buddhist teachings and its address to
     the monastic community. The site's excavated remains include a circular brick sanctuary."
 region: "Jaipur district, Rajasthan"
+location: { name: "Bairat (Viratnagar), Rajasthan", lat: 27.4170, lon: 76.1624 }
 datings:
   - method: "epigraphic"
     range:

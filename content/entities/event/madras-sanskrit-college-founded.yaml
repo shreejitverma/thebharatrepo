@@ -1,0 +1,66 @@
+id: event.madras-sanskrit-college-founded
+type: event
+kind: site
+names:
+  en: V. Krishnaswami Iyer establishes the Madras Sanskrit College at Mylapore
+  iast: Vi. Kṛṣṇasvāmi-Aiyar-kṛtā Madrās-Saṃskṛta-Mahāvidyālaya-sthāpanā
+  native: சென்னை சமஸ்கிருதக் கல்லூரி நிறுவப்பட்டது
+  nativeLang: ta
+summary: >-
+  On 1 February 1906, the jurist V. Krishnaswami Iyer founded the Madras Sanskrit College in
+  Mylapore, Chennai, to sustain traditional instruction in Veda, Smriti, Mimamsa, Vedanta and
+  related shastras. Under its first principal, S. Kuppuswami Sastri, it joined shastric
+  pedagogy with modern critical method.
+summaries:
+  kids: >-
+    In 1906, lawyer V. Krishnaswami Iyer opened the Madras Sanskrit College in Chennai so students
+    could learn traditional Sanskrit scriptures, law and philosophy.
+  teen: >-
+    Founded by V. Krishnaswami Iyer on 1 February 1906 in Mylapore, Madras Sanskrit College
+    preserved full-time shastric training and helped shape twentieth-century South Indian
+    Sanskrit scholarship.
+region: Mylapore, Chennai, Tamil Nadu
+location:
+  name: Mylapore, Chennai
+  lat: 13.040
+  lon: 80.265
+datings:
+  - method: documentary
+    range:
+      earliest: 1906
+      latest: 1906
+      precision: day
+      circa: false
+    grade: A
+    label: Founding of the college on 1 February 1906
+    sources:
+      - src.madras-sanskrit-college-chronology
+      - src.chatterji-1958-sanskrit-commission-report
+    note: >-
+      Institutional chronology records the founding on 1 February 1906 by V. Krishnaswami Iyer
+      in Mylapore, Chennai.
+claims:
+  - text: >-
+      The college's five-year course led to the Visarada certificate in classical disciplines such
+      as Veda, Smriti, Mimamsa and Vedanta, with provision for English and modern methods of
+      criticism.
+    grade: A
+    sources:
+      - src.madras-sanskrit-college-chronology
+      - src.chatterji-1958-sanskrit-commission-report
+  - text: >-
+      S. Kuppuswami Sastri, the college's first principal (1906 to 1910), is commemorated by the
+      research institute founded in his name beside the college in 1944 to 1945.
+    grade: B
+    sources:
+      - src.ksri-official-history
+      - src.sastri-1935-kuppuswami-commemoration
+relations: []
+tags:
+  - chennai
+  - mylapore
+  - sanskrit-college
+  - shastric-learning
+review:
+  status: draft
+  author: gemini-4-hydrogen

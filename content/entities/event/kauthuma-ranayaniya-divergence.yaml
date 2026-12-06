@@ -1,0 +1,37 @@
+id: event.kauthuma-ranayaniya-divergence
+type: event
+kind: dharma
+names:
+  en: "Kauthuma and Ranayaniya Samaveda lineages divide"
+  iast: "Kauthuma-Rāṇāyanīya-bheda"
+  native: "कौथुम-राणायनीय-भेद"
+summary: "The Kauthuma and Ranayaniya schools transmit the non-Jaiminiya Samaveda in closely related recensions, sharing the Panchavimsha Brahmana while differing in recitation details and paired ritual sutras. No source dates the separation directly."
+summaries:
+  kids: "Singers of the Samaveda split into related schools. Kauthuma and Ranayaniya kept almost the same chants, with small differences in sound and melody."
+  teen: "The Panchavimsha Brahmana belongs to the Kauthuma and Ranayaniya transmission. Asko Parpola contrasts that pair with the Jaiminiya school, whose chant book and Brahmana are a separate Samavedic line."
+region: "Samavedic schools across northern, western and southern India"
+datings:
+  - method: linguistic
+    range: { earliest: "800 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Regional split inside non-Jaiminiya Samaveda"
+    sources:
+      - src.parpola-1973-jaiminiya-samaveda
+      - src.caland-1931-pancavimsa-brahmana
+      - src.gonda-1975-vedic-literature
+    note: "Parpola sets the Jaiminiya literature against the Kauthuma-Ranayaniya transmission. The range is the Brahmana and Sutra horizon in which the Samavedic schools took shape; it is an inference from that horizon, not a dated split."
+claims:
+  - text: "The Kauthuma and Ranayaniya recensions are the non-Jaiminiya Samaveda, and the Panchavimsha Brahmana is their Brahmana."
+    grade: A
+    sources:
+      - src.gonda-1975-vedic-literature
+      - src.caland-1931-pancavimsa-brahmana
+  - text: "Parpola describes the Jaiminiya Samaveda as a distinct tradition with its own chant book and prose, not a minor variant of the Kauthuma text."
+    grade: B
+    sources:
+      - src.parpola-1973-jaiminiya-samaveda
+relations:
+  - { kind: related-to, target: text.samaveda }
+  - { kind: related-to, target: event.jaiminiya-chants-organized }
+tags: ["kauthuma", "ranayaniya", "samaveda"]
+review: { status: draft, author: "grok-4.7" }

@@ -1,0 +1,38 @@
+id: "event.chandragupta-succeeds-nandas"
+type: "event"
+kind: "event"
+names:
+  en: "Chandragupta displaces the Nandas in Magadha"
+summary: >-
+  Chandragupta's accession displaced the Nanda dynasty and established Mauryan rule in Magadha. Buddhist,
+  Jain and Brahmanical traditions preserve differing accounts of how he gained power.
+summaries:
+  kids: >-
+    Chandragupta took power in Magadha from the Nandas and began the Maurya dynasty. Later storytellers
+    remembered the change in different ways.
+  teen: >-
+    Chandragupta's rise marks the transition from Nanda to Mauryan rule. The usual late fourth-century BCE
+    date is reconstructed from Indian dynastic accounts and Greek evidence.
+region: "Magadha, Bihar"
+datings:
+  - method: "foreign-synchronism"
+    range: { earliest: "325 BCE", latest: "315 BCE", best: "322 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Late fourth-century Mauryan accession"
+    sources: ["src.singh-2008-ancient-early-medieval-india", "src.thapar-2012-asoka-decline-mauryas"]
+    note: >-
+      The window takes account of Chandragupta's position between Alexander's expedition and the settlement
+      with Seleucus.
+claims:
+  - text: >-
+      Buddhist, Jain and Brahmanical traditions preserve different accounts of the fall of the Nandas and the
+      rise of Chandragupta.
+    grade: "B"
+    sources: ["src.singh-2008-ancient-early-medieval-india", "src.thapar-2012-asoka-decline-mauryas"]
+relations:
+  - { kind: "related-to", target: "person.chandragupta-maurya" }
+  - { kind: "related-to", target: "polity.nanda-dynasty" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+  - { kind: "related-to", target: "polity.magadha" }
+tags: ["maurya", "nanda", "accession"]
+review: { status: "draft", author: "codex-gpt-6" }

@@ -1,0 +1,33 @@
+id: event.anjuman-gyanvapi-survey-order
+type: event
+kind: event
+names:
+  en: "A Varanasi court orders an archaeological survey at Gyanvapi"
+  native: "ज्ञानवापी परिसर के पुरातात्त्विक सर्वेक्षण का आदेश"
+summary: >-
+  The Varanasi District Judge directed the Archaeological Survey of India to examine the Gyanvapi mosque premises, except the area already sealed by court order. The mosque management committee challenged the direction in proceedings arising from a Hindu worship suit.
+summaries:
+  kids: >-
+    A court asked archaeologists to study part of the Gyanvapi mosque site. The mosque's managers challenged the order.
+  teen: >-
+    The plaintiffs sought recognition of Hindu worship rights and asked the court to commission a survey. The mosque committee objected, and the Supreme Court later allowed only non-invasive work.
+region: "Varanasi, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2023", latest: "2023", precision: day, circa: false }
+    grade: A
+    label: "21 July 2023 district court order"
+    sources: ["src.supreme-court-2023-gyanvapi-survey"]
+claims:
+  - text: >-
+      The Supreme Court recorded that the District Judge ordered the survey on 21 July 2023 and excluded the previously sealed area.
+    grade: A
+    sources: ["src.supreme-court-2023-gyanvapi-survey"]
+  - text: >-
+      On 4 August 2023 the Supreme Court allowed the survey to proceed without excavation or other invasive methods.
+    grade: A
+    sources: ["src.supreme-court-2023-gyanvapi-survey"]
+relations:
+  - { kind: related-to, target: event.places-of-worship-law-passed }
+tags: ["archaeology","worship","litigation"]
+review: { status: draft, author: codex-gpt-6 }

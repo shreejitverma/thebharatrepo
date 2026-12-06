@@ -1,0 +1,31 @@
+id: event.ambedkar-leads-kalaram-satyagraha
+type: event
+kind: dharma
+names:
+  en: "Ambedkar and his associates begin the Kalaram Satyagraha"
+  native: "काळाराम मंदिर सत्याग्रह"
+  nativeLang: mr
+  iast: "Kāḷārām Mandir Satyāgraha"
+summary: "In March 1930, B. R. Ambedkar and local organizers launched a campaign for entry to the Kalaram temple in Nashik. They challenged caste exclusion from worship through a sustained public protest."
+summaries:
+  kids: "Ambedkar and others protested so that people kept out of the Kalaram temple by caste rules could enter and worship."
+  teen: "The Kalaram campaign made access to worship a public test of caste equality. It drew on organized Dalit leadership in Nashik."
+region: "Nashik, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1930", latest: "1930", precision: year, circa: false }
+    grade: B
+    sources: [src.jaffrelot-2005-ambedkar-and-untouchability, src.rao-2009-the-caste-question, src.zelliot-2005-from-untouchable-to-dalit]
+    note: "The opening conference was held on 2 March 1930. Accounts date the first actions around the temple to 2 or 3 March."
+claims:
+  - text: "Ambedkar and local leaders organized the agitation over entry to the Kalaram temple."
+    grade: B
+    sources: [src.jaffrelot-2005-ambedkar-and-untouchability, src.rao-2009-the-caste-question, src.zelliot-2005-from-untouchable-to-dalit]
+  - text: "The protest continued beyond the opening demonstration and became part of Ambedkar's wider campaign for Dalit rights."
+    grade: B
+    sources: [src.jaffrelot-2005-ambedkar-and-untouchability]
+relations:
+  - { kind: related-to, target: person.b-r-ambedkar }
+  - { kind: related-to, target: event.ambedkar-declares-yeola-intention }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

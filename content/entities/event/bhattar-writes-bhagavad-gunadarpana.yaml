@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Bhattar's commentary applies Sri Vaishnava interpretation to a hymn transmitted in the Mahabharata. It uses the names to explain qualities that devotees associate with Vishnu.
 region: "Tamil country"
+location: { name: "Ranganathaswamy temple, Srirangam", lat: 10.8621, lon: 78.6901 }
 datings:
   - method: textual-internal
     range: { earliest: "1100", latest: "1200", precision: century, circa: true }

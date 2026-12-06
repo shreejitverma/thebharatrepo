@@ -1,0 +1,26 @@
+id: event.maharishi-organizes-spiritual-regeneration
+type: event
+kind: dharma
+names:
+  en: "Maharishi Mahesh Yogi launches the Spiritual Regeneration Movement"
+summary: "Maharishi Mahesh Yogi organized the Spiritual Regeneration Movement in the late 1950s. It became an early vehicle for teaching the practice later known internationally as Transcendental Meditation."
+summaries:
+  kids: "Maharishi Mahesh Yogi started a group to teach meditation. His teaching later reached people in many countries."
+  teen: "The organization grew out of Maharishi Mahesh Yogi's early teaching in India. His movement later reached audiences abroad through meditation instruction and gained visibility among young people in the 1960s."
+region: "Madras (Chennai), India"
+datings:
+  - method: documentary
+    range: { earliest: "1957", latest: "1958", precision: year, circa: true }
+    grade: C
+    sources: [src.ohlson-2024-mystic-doubt, src.sawyer-2023-transcendental-meditation-movement]
+    label: "Launch of the early meditation movement"
+    note: "The sources place the early organized teaching in the late 1950s."
+claims:
+  - text: "Olof Ohlson dates the founding of Transcendental Meditation to 1957."
+    grade: B
+    sources: [src.ohlson-2024-mystic-doubt]
+  - text: "Sawyer and Humes trace the movement's origins in India and its later appeal among young people in the 1960s."
+    grade: B
+    sources: [src.sawyer-2023-transcendental-meditation-movement]
+tags: ["hindu diaspora","meditation","india"]
+review: { status: draft, author: codex-gpt-6 }

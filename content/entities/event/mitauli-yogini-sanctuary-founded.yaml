@@ -1,0 +1,50 @@
+id: event.mitauli-yogini-sanctuary-founded
+type: event
+kind: dharma
+names:
+  en: Patrons construct the circular Chausath Yogini sanctuary at Mitaoli
+  iast: Mitāolī-catuḥṣaṣṭiyoginī-mandira-nirmāṇam
+  native: मिताओलीचतुःषष्टियोगिनीमन्दिरनिर्माणम्
+summary: >-
+  In the eleventh or twelfth century CE, regional patrons built the hilltop circular Chausath Yogini
+  temple (Ekattarso Mahadeva) at Mitaoli in the Chambal valley of Madhya Pradesh. Featuring sixty-four
+  chambers lining an open colonnaded ring around a central Shiva shrine, it represents a major
+  central Indian survival of the hypaethral yogini temple plan.
+summaries:
+  kids: >-
+    Builders on a hill at Mitaoli made a large round open-air temple with sixty-four small stone
+    rooms around a central shrine to Shiva.
+  teen: >-
+    Constructed on an isolated hill in Morena district around the eleventh or twelfth century CE,
+    Mitaoli's circular Chausath Yogini complex surrounds a central shrine with sixty-four chambers
+    for Shiva lingas or goddesses.
+region: Mitaoli (Morena district), Madhya Pradesh
+location: { name: "Mitaoli, Morena district, Madhya Pradesh", lat: 26.44, lon: 78.23 }
+datings:
+  - method: art-historical
+    range: { earliest: "1050", latest: "1150", precision: century, circa: true }
+    grade: C
+    label: Kachchhapaghata architectural and epigraphic assessment
+    sources: [src.dehejia-1986-yogini-cult-and-temples, src.willis-1997-inscriptions-of-gopaksetra, src.keul-2013-yogini-south-asia]
+    note: Vidya Dehejia places the temple's architecture in the eleventh century under Kachchhapaghata patronage, while noting a later 1323 CE inscription naming Devapala.
+claims:
+  - text: >-
+      The circular hilltop complex comprises sixty-four peripheral chambers opening onto a pillared
+      veranda surrounding a central circular shrine.
+    grade: B
+    sources: [src.dehejia-1986-yogini-cult-and-temples, src.keul-2013-yogini-south-asia]
+  - text: >-
+      A fragmentary inscription dated Vikram Samvat 1380 (1323 CE) refers to King Devapala; scholars
+      interpret it as a later restoration or retrospective record rather than the original building
+      date.
+    grade: B
+    sources: [src.dehejia-1986-yogini-cult-and-temples, src.willis-1997-inscriptions-of-gopaksetra]
+relations:
+  - { kind: related-to, target: event.bhedaghat-yoginis-installed }
+image:
+  commons: "File:0121621 Chausath Yogini and Shiva Temple, Mitaoli Madhya Pradesh.jpg"
+  alt: Circular colonnade and central Shiva shrine of the Chausath Yogini temple at Mitaoli
+  credit: Ms Sarah Welch
+  license: CC0
+tags: [yogini, mitaoli, madhya-pradesh, temple-architecture, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -8,6 +8,7 @@ summaries:
   kids: "The sea eroded the ground where an earlier shrine stood. A new Kapil Muni temple went up farther inland."
   teen: "The 1973 reconstruction moved the shrine inland. Bandyopadhyay documents the relocation in a study of changes to the Sagar Island shoreline."
 region: "Sagar Island, West Bengal"
+location: { name: "Sagar Island (Gangasagar), West Bengal", lat: 21.7269, lon: 88.1096 }
 datings:
   - method: documentary
     range: { earliest: "1973", latest: "1973", precision: year, circa: false }

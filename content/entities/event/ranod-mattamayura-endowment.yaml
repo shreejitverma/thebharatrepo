@@ -1,0 +1,44 @@
+id: event.ranod-mattamayura-endowment
+type: event
+kind: dharma
+names:
+  en: An inscription records Mattamayura monastic endowments at Ranod
+  iast: Raṇapadra-mattamayūra-maṭha-śāsanam
+  native: रणपद्रमत्तमयूरमठशासनम्
+summary: >-
+  An undated Sanskrit stone inscription of about the late tenth century from Ranod (ancient Ranipadra) in Madhya Pradesh
+  documents a lineage of Mattamayura Shaiva Siddhanta teachers and the restoration and endowment of a
+  monastic complex by the teacher Vyomashiva. The record links royal patronage in central India to
+  an institutionalized network of Shaiva monasteries.
+summaries:
+  kids: >-
+    A stone inscription at Ranod in Madhya Pradesh records support for a Shaiva monastery led by
+    teachers of the Mattamayura lineage.
+  teen: >-
+    The Ranod inscription, of about 1000 CE, traces a succession of Mattamayura Shaiva teachers and records
+    Vyomashiva's building and repair of a monastery, tank, and gardens with regional patronage.
+region: Ranod (Shivpuri district), Madhya Pradesh
+location: { name: "Ranod, Madhya Pradesh", lat: 25.07, lon: 77.89 }
+datings:
+  - method: epigraphic
+    range: { earliest: "950", latest: "1050", precision: century, circa: true }
+    grade: C
+    label: Palaeographical and lineage dating of the Ranod inscription
+    sources: [src.burgess-1892-epigraphia-indica-vol-1, src.willis-1997-inscriptions-of-gopaksetra, src.sears-2009-fortified-mathas]
+    note: The inscription is undated; F. Kielhorn, editing it in Epigraphia Indica Vol. 1, assigned it on palaeographic grounds to the end of the tenth or the beginning of the eleventh century CE.
+claims:
+  - text: >-
+      The inscription traces the spiritual lineage from Kadambaguhadhivasin through Purandara to
+      Vyomashiva and records the construction and endowment of a Shaiva matha at Ranipadra.
+    grade: A
+    sources: [src.burgess-1892-epigraphia-indica-vol-1, src.willis-1997-inscriptions-of-gopaksetra]
+  - text: >-
+      Alexis Sanderson and Tamara Sears situate the Ranod monastery within the wider Mattamayura
+      network of Shaiva Siddhanta preceptors serving central Indian rulers.
+    grade: B
+    sources: [src.sanderson-2009-saiva-age, src.sears-2009-fortified-mathas]
+relations:
+  - { kind: related-to, target: polity.gurjara-pratihara-dynasty }
+  - { kind: related-to, target: text.shaiva-agamas }
+tags: [mattamayura, shaiva-siddhanta, matha, epigraphy, madhya-pradesh]
+review: { status: draft, author: "gemini-4-hydrogen" }

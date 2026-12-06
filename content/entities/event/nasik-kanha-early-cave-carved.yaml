@@ -1,0 +1,42 @@
+id: "event.nasik-kanha-early-cave-carved"
+type: "event"
+kind: "dharma"
+names:
+  en: "An officer under Kanha commissions Cave 19 at Nasik"
+summary: >-
+  The short Prakrit inscription in Cave 19 says it was made in the reign of Kanha of the Satavahana
+  family. Senart reads its donor as an officer in charge of shramanas at Nasik.
+summaries:
+  kids: >-
+    Writing inside Cave 19 says an officer had the cave made when a king named Kanha ruled.
+  teen: >-
+    The Cave 19 record gives Kanha's dynastic affiliation and names an official's role in the excavation.
+    It offers evidence for early Satavahana involvement with renunciant institutions in the western Deccan.
+region: "Nasik, Maharashtra"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "200 BCE", latest: "1 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Early Satavahana chronology"
+    sources:
+      - { id: "src.hultzsch-1906-epigraphia-indica-vol-8", locator: "Nasik Cave Inscriptions, record of Kanha in Cave XIX" }
+      - "src.mirashi-1981-history-inscriptions-satavahanas"
+    note: >-
+      The carving falls in Kanha's reign, whose absolute limits differ between reconstructions of early
+      Satavahana rule.
+claims:
+  - text: >-
+      The Prakrit inscription names Kanha and the Satavahana family and records the excavation of the cave.
+    grade: "A"
+    sources:
+      - { id: "src.hultzsch-1906-epigraphia-indica-vol-8", locator: "Nasik Cave Inscriptions, record of Kanha in Cave XIX" }
+  - text: >-
+      Senart interprets the donor's designation as the officer responsible for the shramanas at Nasik.
+    grade: "B"
+    sources:
+      - { id: "src.hultzsch-1906-epigraphia-indica-vol-8", locator: "Nasik Cave Inscriptions, record of Kanha in Cave XIX" }
+relations:
+  - { kind: "related-to", target: "polity.satavahana-dynasty" }
+  - { kind: "related-to", target: "artifact.nasik-cave-inscriptions-gautamiputra-satakarni" }
+tags: ["nasik", "satavahana", "cave"]
+review: { status: "draft", author: "codex-gpt-6" }

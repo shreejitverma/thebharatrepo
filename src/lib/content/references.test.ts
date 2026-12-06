@@ -4,6 +4,9 @@ import { articleGradeSummary, buildCitationIndex, buildReferences, citedByCount,
 import { CorrectionSchema, EntitySchema, SourceSchema } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 
+// Tests here parse the whole corpus (about 1,700 entities and growing), which takes seconds on a loaded machine.
+vi.setConfig({ testTimeout: 30_000 });
+
 const src = (id: string) => SourceSchema.parse({ id, type: 'book', title: `Title of ${id}`, authors: ['A Author'], isbn: '9780520242258' });
 
 describe('buildReferences', () => {
@@ -140,6 +143,23 @@ describe('buildCitationIndex', () => {
 
     expect(index.get('src.c')!.articles[0]).toMatchObject({ inText: 0, dating: true });
     expect(index.get('src.unused')).toBeUndefined();
+  });
+
+  it('lists a source cited only by an extent or a route, so the map atlas has its backlinks', () => {
+    const e = entity({
+      id: 'polity.zeta',
+      type: 'polity',
+      kind: 'polity',
+      names: { en: 'Zeta' },
+      extents: [{ polygon: [[70, 20], [80, 20], [80, 30]], grade: 'C', sources: [{ id: 'src.atlas', locator: 'Plate III.B.4, p. 18' }] }],
+      routes: [{ label: 'Road', kind: 'trade', path: [[70, 20], [80, 30]], grade: 'C', sources: ['src.atlas', 'src.road'] }],
+    });
+    const index = buildCitationIndex({ entities: new Map([[e.id, e]]), articles: [], corrections: [] });
+    expect(index.get('src.atlas')!.entities[0].contexts.map((c) => [c.kind, c.index, c.locator])).toEqual([
+      ['extent', 0, 'Plate III.B.4, p. 18'],
+      ['route', 0, undefined],
+    ]);
+    expect(index.get('src.road')!.entities[0].contexts).toEqual([{ kind: 'route', index: 0, route: e.routes![0], locator: undefined }]);
   });
 });
 

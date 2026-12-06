@@ -1,0 +1,27 @@
+id: event.autobiography-of-a-yogi-published
+type: event
+kind: dharma
+names:
+  en: "Yogananda publishes Autobiography of a Yogi"
+summary: "Paramahansa Yogananda published Autobiography of a Yogi in 1946. The book presented his life, the teachers of his Kriya Yoga lineage and his interpretation of yoga to readers beyond his teaching centres."
+summaries:
+  kids: "Yogananda wrote a book about his life and the people who taught him yoga. Readers could learn about his teachers and ideas through his stories."
+  teen: "Yogananda's 1946 book brought the stories and beliefs of his Kriya Yoga lineage to a wide audience. It shaped how readers encountered the teacher and his account of the relationship between yoga and religion."
+region: "United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1946", latest: "1946", precision: year, circa: false }
+    grade: B
+    sources: [src.neumann-2019-finding-god-through-yoga, src.foxen-2022-paramahansa-yogananda]
+    label: "First publication"
+claims:
+  - text: "David Neumann dates the first publication to 1946 and studies how the book presented Yogananda's spiritual authority."
+    grade: B
+    sources: [src.neumann-2019-finding-god-through-yoga]
+  - text: "Foxen identifies Sri Yukteswar and Lahiri Mahasaya as teachers in the lineage through which Yogananda received Kriya Yoga."
+    grade: B
+    sources: [src.foxen-2022-paramahansa-yogananda]
+relations:
+  - { kind: related-to, target: event.yogananda-founds-self-realization-organization }
+tags: ["hindu diaspora","kriya yoga","publishing"]
+review: { status: draft, author: codex-gpt-6 }

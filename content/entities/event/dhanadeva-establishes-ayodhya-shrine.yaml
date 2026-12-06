@@ -1,0 +1,39 @@
+id: "event.dhanadeva-establishes-ayodhya-shrine"
+type: "event"
+kind: "dharma"
+names:
+  en: "Dhanadeva establishes a memorial for his father at Ayodhya"
+summary: >-
+  The Ayodhya stone inscription records the Kosala ruler Dhanadeva's establishment of a memorial for his
+  father Phalgudeva. The text also recalls Pushyamitra's two royal horse sacrifices.
+summaries:
+  kids: >-
+    A ruler at Ayodhya named Dhanadeva had a memorial made for his father. A stone inscription tells who it
+    was for.
+  teen: >-
+    Dhanadeva's inscription calls the memorial a ketana and identifies its beneficiary as his father
+    Phalgudeva. Its brief account connects family commemoration to the memory of Pushyamitra.
+region: "Ayodhya, Uttar Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "100 BCE", latest: "100 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Palaeography of the dedicatory inscription"
+    sources:
+      - { id: "src.sircar-1942-select-inscriptions-vol-1", locator: "Ayodhya Stone Inscription of Dhanadeva" }
+      - "src.salomon-1998-indian-epigraphy"
+    note: >-
+      The inscription has no explicit era-year. Its lettering places the dedication around the turn of the
+      Common Era.
+claims:
+  - text: >-
+      The inscription identifies the author of the dedication as the ruler of Kosala and names his father
+      Phalgudeva.
+    grade: "A"
+    sources:
+      - { id: "src.sircar-1942-select-inscriptions-vol-1", locator: "Ayodhya Stone Inscription of Dhanadeva" }
+relations:
+  - { kind: "related-to", target: "polity.kosala" }
+  - { kind: "related-to", target: "event.pushyamitra-horse-sacrifices" }
+tags: ["ayodhya", "memorial", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

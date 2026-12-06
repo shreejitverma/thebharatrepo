@@ -8,6 +8,7 @@ summaries:
   kids: "A queen sponsored a mountain temple at Muktinath where both Hindu and Buddhist pilgrims worship."
   teen: "Walters dates the principal Vishnu-Chenrezig shrine to 1814-15. This building is one part of a larger pilgrimage complex with several shrines."
 region: "Mustang, Nepal"
+location: { name: "Muktinath temple, Mustang, Nepal", lat: 28.8167, lon: 83.8708 }
 datings:
   - method: documentary
     range: { earliest: "1814", latest: "1815", precision: year, circa: true }

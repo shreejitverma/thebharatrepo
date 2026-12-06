@@ -4,6 +4,7 @@ kind: person
 names:
   en: Harihara I
   iast: Harihara
+  native: ಹರಿಹರ
 summary: Harihara I was a Sangama ruler and co-founder of Vijayanagara with Bukka. His reign belongs
   to the period in which the court established control around the Tungabhadra and into former
   Hoysala territory.
@@ -13,6 +14,7 @@ summaries:
   teen: Harihara's dates combine a conventional founding year with inscriptional evidence for a court
     taking shape over the 1330s and 1340s.
 region: Tungabhadra valley and southern Deccan
+location: { name: "Hampi (Vijayanagara, principal seat)", lat: 15.3345, lon: 76.4622 }
 datings:
   - method: scholarly-consensus
     range:

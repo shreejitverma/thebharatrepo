@@ -3,6 +3,8 @@ type: person
 kind: person
 names:
   en: Bahlul Lodi
+  iast: Bahlūl Lōdī
+  native: بهلول لودی
 summary: Bahlul Lodi founded the Lodi line of Delhi in 1451. The conflict with the Sharqi rulers of
   Jaunpur occupied much of his reign before he extended his control there.
 summaries:
@@ -10,6 +12,7 @@ summaries:
   teen: Bahlul came to power through an Afghan political network. His reign expanded the Sultanate's
     reach eastward before the succession of Sikandar Lodi.
 region: Delhi, Punjab and north India
+location: { name: "Delhi (principal seat)", lat: 28.6667, lon: 77.2167 }
 datings:
   - method: documentary
     range:

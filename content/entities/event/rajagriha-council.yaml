@@ -1,0 +1,63 @@
+id: "event.rajagriha-council"
+type: "event"
+kind: "dharma"
+names:
+  en: "The sangha recites the teachings at Rajagriha"
+summary: >-
+  Vinaya traditions describe an assembly at Rajagriha soon after the Buddha's death. In the Pali version,
+  Mahakassapa leads the gathering and questions Upali and Ananda on the rules and teachings.
+summaries:
+  kids: >-
+    Buddhist tradition tells how monks met after the Buddha died. Two of his followers answered questions
+    so the community could remember his teachings and rules.
+  teen: >-
+    The Pali Vinaya makes collective recitation the means by which monks at Rajagriha agree on the Buddha's
+    teaching and discipline. The meeting and its details belong to the council tradition.
+region: "Rajgir, Bihar"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "490 BCE", latest: "480 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Corrected long chronology, immediately after the death"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XI" }
+    note: >-
+      The Vinaya places the assembly immediately after the death. The long chronology puts that death
+      around 486 to 483 BCE.
+  - method: "textual-internal"
+    range: { earliest: "420 BCE", latest: "380 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Short chronology, immediately after the death"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XI" }
+    note: >-
+      Cousins favours a death near 400 BCE, within about 420 to 380 BCE. The assembly is placed immediately
+      after that death.
+  - method: "traditional-sampradaya"
+    range: { earliest: "544 BCE", latest: "543 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Theravada council tradition"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XI" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      The Pali tradition places the assembly immediately after the final passing, on the traditional epoch
+      of 544 or 543 BCE.
+claims:
+  - text: >-
+      The account of the five hundred in the Pali Cullavagga describes Upali reciting the discipline and
+      Ananda reciting the teachings.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XI" }
+  - text: >-
+      The same account gives Purana a separate response: he will keep the teachings as he himself heard them.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga XI" }
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+tags: ["buddhism", "council", "vinaya"]
+review: { status: "draft", author: "codex-gpt-6" }

@@ -8,6 +8,7 @@ summaries:
   kids: "A family of Kutiyattam performers helped open a school in 1982. Students could learn how to act in Kerala’s Sanskrit theatre."
   teen: "The Gurukulam built on the Ammannur family’s inherited teaching practice through an institution supported by the Sangeet Natak Akademi. It began operating at Irinjalakuda in October 1982."
 region: "Irinjalakuda, Kerala"
+location: { name: "Irinjalakuda, Kerala", lat: 10.3300, lon: 76.2300 }
 datings:
   - method: documentary
     range: { earliest: "1982", latest: "1982", precision: day, circa: false }

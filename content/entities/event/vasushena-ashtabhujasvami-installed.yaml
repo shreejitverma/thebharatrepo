@@ -1,0 +1,55 @@
+id: "event.vasushena-ashtabhujasvami-installed"
+type: "event"
+kind: "dharma"
+names:
+  en: "Shivaseba installs a wooden image of Ashtabhujasvamin under Vasushena"
+  iast: "Aṣṭabhujasvāminaḥ pratiṣṭhā"
+  native: "अष्टभुजस्वामिनः प्रतिष्ठा"
+summary: >-
+  A Sanskrit slab records Shivaseba installing a wooden image of the eight-armed deity Ashtabhujasvamin
+  at Setagiri under the Abhira ruler Vasushena. Re-edition has changed the reading of the era-year and
+  made the often-cited date of 278 CE uncertain.
+summaries:
+  kids: >-
+    An inscription says an official named Shivaseba set up a wooden image of an eight-armed deity. Experts
+    have read the stone's date in different ways.
+  teen: >-
+    The inscription opens with homage to Narayana and credits Shivaseba with installing the image. Sircar
+    read year 30. Sarma in 1970, Salomon in 2013, and the 2026 edition read year 20.
+region: "Nagarjunakonda valley, Andhra Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "278 CE", latest: "279 CE", precision: "year", circa: true }
+    grade: "C"
+    label: "D. C. Sircar's Abhira-era interpretation"
+    sources:
+      - { id: "src.sircar-1961-epigraphia-indica-vol-34", locator: "Nagarjunikonda Inscription of the Time of Abhira Vasushena, Year 30" }
+    note: >-
+      Sircar read year 30 and tentatively linked it to the Abhira era beginning in 248 to 249 CE.
+    primaryReason: "This is the older calendar conversion for the same installation."
+  - method: "epigraphic"
+    range: { earliest: "250 CE", latest: "325 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Year 20 reading (Sarma, Salomon, Griffiths and Tournier)"
+    sources: ["src.griffiths-2026-nagarjunakonda-eiad-65", "src.sircar-1961-epigraphia-indica-vol-34"]
+    note: >-
+      Sircar read year 30. Sarma in 1970, Salomon in 2013, and the 2026 DHARMA edition read year 20. With
+      no secure identification of the era, the lettering supports a wider range.
+    primaryReason: "This dates the same installation after the renewed reading of the numeral."
+claims:
+  - text: >-
+      The inscription credits Shivaseba with the installation in the reign of Vasushena and describes the
+      image as made of udumbara wood.
+    grade: "A"
+    sources: ["src.griffiths-2026-nagarjunakonda-eiad-65"]
+  - text: >-
+      The record links the installation with work on the hill enclosure and water facilities.
+    grade: "A"
+    sources: ["src.griffiths-2026-nagarjunakonda-eiad-65"]
+relations: []
+debate: >-
+  Sircar's reading of year 30 led to the tentative conversion around 278 CE. Sarma in 1970, Salomon in
+  2013, and Griffiths and Tournier in 2026 read year 20, leaving the absolute year uncertain. The ruler
+  is named as an Abhira, so the record is not an Ikshvaku inscription.
+tags: ["abhira", "nagarjunakonda", "vaishnavism"]
+review: { status: "draft", author: "codex-gpt-6" }

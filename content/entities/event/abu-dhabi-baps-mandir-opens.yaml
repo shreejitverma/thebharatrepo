@@ -1,0 +1,33 @@
+id: event.abu-dhabi-baps-mandir-opens
+type: event
+kind: dharma
+names:
+  en: "The BAPS Hindu Mandir is inaugurated in Abu Dhabi"
+summary: "The BAPS Hindu Mandir in Abu Dhabi was inaugurated on 14 February 2024. India's prime minister addressed the ceremony, marking the opening of a public Hindu place of worship in the emirate."
+summaries:
+  kids: "A new Hindu temple opened in Abu Dhabi. People gathered for the opening, where India's prime minister gave a speech."
+  teen: "The inaugural ceremony for the BAPS temple brought public attention to Hindu worship in the United Arab Emirates. Mahant Swami Maharaj, India's prime minister and the UAE minister of tolerance and coexistence took part in the dedication assembly."
+region: "Abu Dhabi, United Arab Emirates"
+datings:
+  - method: documentary
+    range: { earliest: "2024", latest: "2024", precision: day, circa: false }
+    grade: A
+    sources: [src.baps-2024-abu-dhabi-dedication]
+    label: "Inauguration on 14 February 2024"
+claims:
+  - text: "BAPS records the dedication assembly in Abu Dhabi on 14 February 2024."
+    grade: A
+    sources: [src.baps-2024-abu-dhabi-dedication]
+  - text: "The dedication assembly included Mahant Swami Maharaj, Narendra Modi and Sheikh Nahyan bin Mubarak Al Nahyan."
+    grade: A
+    sources: [src.baps-2024-abu-dhabi-dedication]
+relations:
+  - { kind: related-to, target: event.robbinsville-akshardham-inaugurated }
+  - { kind: related-to, target: event.neasden-mandir-inaugurated }
+image:
+  commons: "File:PM Modi at the inauguration of the BAPS temple in Abu Dhabi, UAE.jpg"
+  alt: "Narendra Modi at the BAPS temple inauguration in Abu Dhabi"
+  credit: "Prime Minister's Office, Government of India"
+  license: "GODL-India"
+tags: ["hindu diaspora","temple","swaminarayan","united arab emirates"]
+review: { status: draft, author: codex-gpt-6 }

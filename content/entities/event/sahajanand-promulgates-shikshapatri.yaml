@@ -11,6 +11,7 @@ summaries:
   teen: >-
     The Shikshapatri sets out expectations for householders, ascetics and community leaders. A copy of the text preserved at the Bodleian Libraries records its early circulation.
 region: "Vadtal, Gujarat"
+location: { name: "Vadtal, Gujarat", lat: 22.5900, lon: 72.8700 }
 datings:
   - method: documentary
     range: { earliest: "1826", latest: "1826", precision: year, circa: false }

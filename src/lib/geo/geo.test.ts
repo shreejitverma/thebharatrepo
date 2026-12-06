@@ -16,6 +16,7 @@ import {
   type MapView,
 } from './projection';
 import { clusterPoints, type ScreenPoint } from './cluster';
+import { clipPolyline, midpointOf, polylineLength, type Point } from './polyline';
 
 const size = { width: 800, height: 600 };
 const view: MapView = { lon: 80, lat: 22, span: 40 };
@@ -278,5 +279,61 @@ describe('basemap', () => {
     expect(segments(basemap.coast).length).toBeGreaterThan(segments(basemap.land).length * 0.9);
     expect(segments(basemap.coast).filter(alongBounds)).toEqual([]);
     expect(segments(basemap.shores).filter(alongBounds)).toEqual([]);
+  });
+});
+
+describe('routes: projection and clipping', () => {
+  const rect = { x0: 0, y0: 0, x1: 100, y1: 100 };
+  const round = (pieces: Point[][]) => pieces.map((piece) => piece.map((p) => [Math.round(p.x * 1e6) / 1e6, Math.round(p.y * 1e6) / 1e6]));
+
+  it('keeps a line that lies wholly inside as one piece, unchanged', () => {
+    const line = [{ x: 10, y: 10 }, { x: 50, y: 60 }, { x: 90, y: 20 }];
+    expect(clipPolyline(line, rect)).toEqual([line]);
+  });
+  it('cuts a line at the edges where it leaves and enters', () => {
+    expect(round(clipPolyline([{ x: -50, y: 50 }, { x: 50, y: 50 }, { x: 150, y: 50 }], rect))).toEqual([[[0, 50], [50, 50], [100, 50]]]);
+    // A diagonal across a corner, entering on the top and leaving on the right.
+    expect(round(clipPolyline([{ x: 40, y: -20 }, { x: 140, y: 80 }], rect))).toEqual([[[60, 0], [100, 40]]]);
+    // One that only touches the corner draws nothing, rather than a dot.
+    expect(clipPolyline([{ x: 50, y: -50 }, { x: 150, y: 50 }], rect)).toEqual([]);
+  });
+  it('splits a line that leaves the view and comes back into two pieces', () => {
+    const line = [{ x: 20, y: 50 }, { x: 200, y: 50 }, { x: 200, y: 80 }, { x: 20, y: 80 }];
+    expect(round(clipPolyline(line, rect))).toEqual([
+      [[20, 50], [100, 50]],
+      [[100, 80], [20, 80]],
+    ]);
+  });
+  it('returns nothing for a line that never enters the view, even one that passes around it', () => {
+    expect(clipPolyline([{ x: -10, y: -10 }, { x: 120, y: -10 }, { x: 120, y: 120 }], rect)).toEqual([]);
+    expect(clipPolyline([{ x: 150, y: 150 }, { x: 300, y: 300 }], rect)).toEqual([]);
+  });
+  it('keeps a line that runs along an edge', () => {
+    expect(round(clipPolyline([{ x: -10, y: 0 }, { x: 110, y: 0 }], rect))).toEqual([[[0, 0], [100, 0]]]);
+  });
+  it('clips a projected route to the canvas: the Uttarapatha leaves a close view of the Ganga plain on its west', () => {
+    // Taxila, Mathura, Prayaga, Pataliputra.
+    const path: [number, number][] = [[72.83, 33.75], [77.67, 27.49], [81.85, 25.43], [85.14, 25.61]];
+    const ganga: MapView = { lon: 83, lat: 26, span: 8 };
+    const pts = path.map(([lon, lat]) => project(ganga, size, lon, lat));
+    const pieces = clipPolyline(pts, { x0: 0, y0: 0, x1: size.width, y1: size.height });
+    expect(pieces).toHaveLength(1);
+    const [piece] = pieces;
+    // Taxila and Mathura are off the canvas to the west, so the piece starts on the left edge and ends at Pataliputra.
+    expect(piece[0].x).toBeCloseTo(0, 6);
+    expect(piece.at(-1)).toEqual(pts.at(-1));
+    expect(piece).toContainEqual(pts[2]);
+    // The default view shows it whole.
+    const whole = clipPolyline(path.map(([lon, lat]) => project(view, size, lon, lat)), { x0: 0, y0: 0, x1: size.width, y1: size.height });
+    expect(whole).toHaveLength(1);
+    expect(whole[0]).toHaveLength(path.length);
+  });
+  it('measures length and finds the point halfway along', () => {
+    const line = [{ x: 0, y: 0 }, { x: 30, y: 0 }, { x: 30, y: 40 }];
+    expect(polylineLength(line)).toBe(70);
+    expect(midpointOf(line)).toEqual({ x: 30, y: 5 });
+    expect(midpointOf([{ x: 0, y: 0 }, { x: 10, y: 10 }])).toEqual({ x: 5, y: 5 });
+    expect(midpointOf([{ x: 5, y: 5 }, { x: 5, y: 5 }])).toBeNull();
+    expect(midpointOf([])).toBeNull();
   });
 });

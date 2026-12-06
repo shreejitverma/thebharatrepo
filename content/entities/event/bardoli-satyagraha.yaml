@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Bardoli Satyagraha
+  iast: Bārḍolī Satyāgrah
+  native: બારડોલી સત્યાગ્રહ
 summary: Cultivators in Bardoli refused to pay an increased land revenue assessment in 1928
   under the leadership of Vallabhbhai Patel. The campaign secured an inquiry and a reduction in
   the increase.
@@ -13,6 +15,7 @@ summaries:
     refusal to pay, backed by village organising, pushed the Bombay government toward an inquiry
     and a revised assessment.
 region: Bardoli taluka, present-day Gujarat
+location: { name: "Bardoli, Gujarat", lat: 21.1200, lon: 73.1200 }
 datings:
   - method: scholarly-consensus
     range:

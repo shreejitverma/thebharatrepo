@@ -1,0 +1,51 @@
+id: event.balligave-kodiya-matha-endowed
+type: event
+kind: dharma
+names:
+  en: Kalamukha teachers receive endowments for the Kodiya Matha at Balligave
+  iast: Balligāve Koḍiyamaṭha-dāna-śāsanāni
+  native: ಬಳ್ಳಿಗಾವೆ ಕೊಡಿಯಮಠದಾನಶಾಸನಗಳು
+  nativeLang: kn
+summary: >-
+  From the late eleventh to the early thirteenth century CE, inscriptions at Balligave (Shimoga
+  district, Karnataka) record repeated land and village grants to Kalamukha Shaiva ascetics leading
+  the Kodiya Matha at the Kedaresvara temple. The charters describe the monastery as a center of
+  scriptural teaching, debate, feeding, and charitable care.
+summaries:
+  kids: >-
+    Stone inscriptions at Balligave in Karnataka record gifts of land to Kalamukha monks at the
+    Kodiya Matha, which served as a temple, school, and hospital.
+  teen: >-
+    Eleventh- and twelfth-century Karnataka inscriptions show royal and local elites endowing the
+    Kodiya Matha at Balligave, where Kalamukha Shaiva masters taught philosophy and maintained public
+    charities.
+region: Balligave (Shikaripura taluk, Shimoga), Karnataka
+location: { name: "Balligave, Karnataka", lat: 14.39, lon: 75.24 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1094", latest: "1215", precision: decade, circa: true }
+    grade: A
+    label: Dated Chalukya, Kalachuri and Hoysala inscriptions at Balligave
+    sources: [src.rice-1902-epigraphia-carnatica-vol7, src.lorenzen-1972-kapalikas-and-kalamukhas]
+    note: >-
+      Lorenzen lists dated records of the Shakti-parishad ascetics at the Kedaresvara temple from 1094
+      onward, including those of 1129, 1156, 1162 and 1193, and a Sanskrit record of 1215 that names
+      the Koti-matha; most are edited in Epigraphia Carnatica Vol. VII (Shikarpur).
+claims:
+  - text: >-
+      The record of 1162 describes the Kodiya Matha of the Kedaresvara temple as a place for the study
+      of the Vedas, grammar, the philosophical systems and the Lakula doctrine, for feeding the poor
+      and mendicants, and for sheltering and treating the sick.
+    grade: A
+    sources: [src.rice-1902-epigraphia-carnatica-vol7, src.lorenzen-1972-kapalikas-and-kalamukhas]
+  - text: >-
+      David Lorenzen shows that the Kodiya Matha belonged to the Shakti-parishad branch of the
+      Kalamukha Shaivas, whose head Vamashakti was styled rajaguru and received grants under the
+      Kalachuris of Kalyani and Hoysala feudatories.
+    grade: B
+    sources: [src.lorenzen-1972-kapalikas-and-kalamukhas]
+relations:
+  - { kind: related-to, target: polity.chalukya-dynasty-of-kalyani }
+  - { kind: related-to, target: polity.hoysala-dynasty }
+tags: [kalamukha, balligave, karnataka, matha, epigraphy]
+review: { status: draft, author: "gemini-4-hydrogen" }

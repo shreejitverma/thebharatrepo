@@ -4,6 +4,7 @@ kind: "site"
 names:
   en: "Patan and the Chaulukya court"
   iast: "Aṇahilapāṭaka"
+  native: अणहिलपाटक
 summary: "Patan, historically Anahilapataka or Anahilavada, was the capital of the Chaulukyas of
   Gujarat. Jain scholars and communities flourished there, and the court patronage of Hemachandra is
   especially well remembered."
@@ -13,6 +14,7 @@ summaries:
   teen: "The city linked royal patronage, Jain scholarship and merchant communities. Its surviving
     stepwell and literary records provide different kinds of evidence for the Chaulukya period."
 region: "Patan, Gujarat"
+location: { name: "Patan, Gujarat", lat: 23.8500, lon: 72.1167 }
 datings:
   - method: "scholarly-consensus"
     range:

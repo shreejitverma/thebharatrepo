@@ -1,0 +1,72 @@
+id: event.vijnaneshvara-completes-mitakshara
+type: event
+kind: event
+names:
+  en: Vijnaneshvara completes the Mitakshara legal commentary
+  iast: Vijñāneśvara-kṛtā Mitākṣarā-racanā
+  native: विज्ञानेश्वरकृता मिताक्षरा-रचना
+  nativeLang: sa-Deva
+summary: >-
+  At Kalyani during the reign of Western Chalukya king Vikramaditya VI, the jurist Vijnaneshvara
+  composed the Mitakshara, an authoritative Sanskrit commentary on the Yajnavalkya Smriti. Its
+  doctrine of birthright coparcenary interest in ancestral property became the prevailing Hindu
+  civil-law standard across most of India outside Bengal and Assam.
+summaries:
+  kids: >-
+    At the Chalukya court, a legal scholar named Vijnaneshvara wrote the Mitakshara, a famous guide
+    to family property and law that shaped inheritance rules across much of India.
+  teen: >-
+    Composing his commentary on the Yajnavalkya Smriti under King Vikramaditya VI, Vijnaneshvara
+    framed the Mitakshara birthright doctrine of family property that later governed most of India.
+region: Kalyani (Basavakalyan), Karnataka
+location:
+  name: Basavakalyan
+  lat: 17.875
+  lon: 76.949
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1076
+      latest: 1126
+      precision: decade
+      circa: true
+    grade: B
+    label: Reign of Western Chalukya ruler Vikramaditya VI
+    sources:
+      - src.lingat-1973-classical-law-of-india
+      - src.olivelle-davis-2018-hindu-law
+      - src.yazdani-1960-early-history-deccan-part1
+    note: >-
+      Closing verses of the Mitakshara praise Kalyana and its reigning king Vikramaditya VI
+      (r. 1076 to 1126 CE), with most scholars placing its composition around the turn of the
+      twelfth century.
+claims:
+  - text: >-
+      In the Mitakshara's concluding colophon verses, Vijnaneshvara praises the city of Kalyana and
+      king Vikramaditya VI, anchoring the work to the Western Chalukya court.
+    grade: A
+    sources:
+      - src.yazdani-1960-early-history-deccan-part1
+      - src.olivelle-2019-treatise-on-dharma
+  - text: >-
+      The Mitakshara defines property right (svatva) as arising by birth in ancestral estates for
+      coparceners, contrasting with Bengal's later Dayabhaga rule.
+    grade: B
+    sources:
+      - src.lingat-1973-classical-law-of-india
+      - src.olivelle-davis-2018-hindu-law
+relations:
+  - kind: commented-on
+    target: text.yajnavalkya-smriti
+  - kind: patronised-by
+    target: person.vikramaditya-vi
+  - kind: related-to
+    target: polity.chalukya-dynasty-of-kalyani
+tags:
+  - dharmashastra
+  - mitakshara
+  - hindu-law
+  - chalukya
+review:
+  status: draft
+  author: gemini-4-hydrogen

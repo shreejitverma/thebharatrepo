@@ -8,6 +8,7 @@ summaries:
   kids: "Schlegel made a book that let people read the Bhagavad Gita in Sanskrit or Latin."
   teen: "The 1823 Bonn edition gave readers both a Sanskrit text in Devanagari and a Latin translation, making the translator's choices open to comparison."
 region: "Bonn"
+location: { name: "Bonn (place of publication)", lat: 50.7353, lon: 7.1022 }
 datings:
   - method: documentary
     range: { earliest: "1823", latest: "1823", precision: year, circa: false }

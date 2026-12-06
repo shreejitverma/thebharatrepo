@@ -8,6 +8,7 @@ summaries:
   kids: "Allauddin Khan brought musicians together in a band in Maihar. They played Indian melodies on instruments that included strings and percussion."
   teen: "The Maihar Band drew on Allauddin Khan’s experience of both Hindustani music and orchestral ensembles. Its instrumentation reflected the musical worlds he had worked in before joining the Maihar court."
 region: "Maihar, Madhya Pradesh"
+location: { name: "Maihar, Madhya Pradesh", lat: 24.2700, lon: 80.7500 }
 datings:
   - method: documentary
     range: { earliest: "1915", latest: "1925", best: "1918", precision: decade, circa: true }

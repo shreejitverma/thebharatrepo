@@ -43,7 +43,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 ```sh
 npm ci
 npm run dev                     # local site at http://localhost:3000 (predev writes the open data and Kaalchakra data)
-npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, URL state, wheel motion, palette contrast, message catalogue, translations)
+npm test                        # unit tests (time engine, scale, schemas, loader, citations, relations, map projection, clustering, route clipping, URL state, wheel motion, palette contrast, message catalogue, translations)
 npm run typecheck
 npm run lint
 npm run content:new -- <type> <slug>
@@ -94,7 +94,7 @@ The loader rejects raw negative years in datings; write BCE years as `"N BCE"` s
 | Job | What fails it |
 |---|---|
 | verify | ESLint, `tsc --noEmit`, Vitest, `content:validate`, the offline source verification gate |
-| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable), visual snapshots of the Wheel and River (Chromium projects), and the languages (`e2e/i18n.spec.ts`): every route type in Hindi with the same axe and overflow checks, unchanged English URLs, the language switcher, translated and fallback content with its `lang` tags, `hreflang` and canonical URLs, search in each language and the Kaalchakra under `/hi` |
+| e2e | One job per Playwright project (desktop Chromium, Firefox and WebKit, Pixel 7, iPhone 14, and the two debates preview projects), each running the production build with the e2e fixture draft (`npm run build:e2e`) and then its project: every route type in light and dark with zero serious or critical axe violations and no horizontal scroll, navigation, Kaalchakra zoom, lenses, kind filters, URL state round trips, the wheel's spin (click, era tap, drag, touch swipe, keyboard, scroll with intent, Back and Forward, one announcement at rest, reduced motion), the List fallback (including reduced motion making List the default), the server-rendered placeholder keeping every block in place when the interactive Kaalchakra replaces it (at 360 and 1280 px), the never-ship-drafts rule (the fixture draft is in the build and unreachable), visual snapshots of the Wheel, River and Map (Chromium projects), and the languages (`e2e/i18n.spec.ts`): every route type in Hindi with the same axe and overflow checks, unchanged English URLs, the language switcher, translated and fallback content with its `lang` tags, `hreflang` and canonical URLs, search in each language and the Kaalchakra under `/hi` |
 | lighthouse | The production build, then Lighthouse CI on a throttled mid-tier Android profile, with the budgets below as hard gates |
 
 Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class phone, simulated slow 4G, 4x CPU):
@@ -114,6 +114,18 @@ the brief's 100 KB JavaScript budget for article pages is below the roughly 128 
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 4.0 s LCP ratchet (measured 3.6 to 3.8 s) until search results are rendered on the server.
 Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate and the open data page.
 The Hindi site is held to the same budgets on its home page, Kaalchakra, a translated entity, a translated article and search.
+
+Kaalchakra as measured on 2026-12-05 (`npm run build` at 1,688 entities, with 12 extents and 4 routes, then `npx lhci autorun` on the two Kaalchakra URLs, median of three runs on the profile above, on a heavily loaded laptop):
+
+| Page | JavaScript, compressed | Total transfer | LCP | TBT | CLS | Performance / accessibility |
+|---|---|---|---|---|---|---|
+| `/kaalchakra` (wheel) | 168.5 KB of 250 | 920.8 KB of 1,200 | 0.86 s | 35 ms | 0 | 1.00 / 1.00 |
+| `/kaalchakra?view=map` | 207.3 KB of 250 | 959.6 KB of 1,200 | 0.78 s | 15 ms | 0 | 1.00 / 1.00 |
+
+The Map view adds one chunk, 38.8 KB compressed, holding the map code and its basemap.
+The List view renders its first 60 rows at once and the rest in tasks of 200, marked `aria-busy` until complete, so opening it no longer holds the main thread for the whole archive (in Chromium the longest task fell from about 105 ms to about 30 ms); every row then stays in the document for find in page, Tab order, screen readers and print.
+Most of the total transfer is the items file `public/data/kaalchakra.json`, 617.4 KB compressed (the extents and routes added about 8 KB), which grows with the archive; it is the first budget the next content wave will press on.
+Byte counts are deterministic for a given build; the timings vary with the machine, so CI's runs are the reference.
 
 The visual snapshots in `e2e/visual.spec.ts-snapshots/` and `e2e/map-visual.spec.ts-snapshots/` use fixed fixtures (`e2e/fixtures/`), so they change only when rendering changes.
 They are kept for the two Chromium projects and are per platform; after an intended visual change, refresh both:
@@ -204,13 +216,22 @@ Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,e
 ## Map view
 
 - Shows every entity that has a `location`, clustered when markers would overlap, with an accessible list of the same entries below the map.
-- Every marker, numbered cluster and extent is a button: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
-- On a touch screen one finger always scrolls the page, so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
+- A deep link to an entry (`?view=map&id=`) with no `region` opens on the default region when it holds the place, else on the wide region, else (a place in the far west or east of the basemap, such as western Europe or China) on a view centred on the place and kept clear of the basemap's edge; that view is left out of the URL like a named one.
+- A place beyond the basemap (`onBasemap` in `mapState.ts`: outside `MAP_LIMITS`, or within half a degree of its cut edge), such as London or Chicago, is never drawn, not even at the edge.
+  Its entry stays in the list and in the counts, where it is counted apart from entries a pan would bring into view; selecting it keeps the region and says, under the status line, that the place lies beyond the map; and its entity page says so instead of offering "Show on the map".
+- Every marker, numbered cluster, extent and route is a button with an accessible name and a focus ring: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
+- The first Tab stop on the map is a "Skip past the N markers on the map" button, shown only while focused, that moves focus to the list below; at the full archive (2,010 entities) the opening view has about 45 stops on a phone and 75 on a desktop.
+- Escape on a focused marker hides its tooltip and clears the selection; in an open cluster list it closes the list and returns focus to the cluster.
+- On a touch screen one finger always scrolls the page (`touch-action: pan-y`), so the map never traps a reader scrolling past it; two fingers move and pinch the map, and a one-finger drag shows a hint saying so.
+  The e2e suite drives a real one-finger scroll on Pixel 7 (Chromium, through the DevTools protocol) and checks the same contract with dispatched touch and pointer events on Pixel 7 and iPhone 14 (WebKit).
 - The map code and its basemap load only when the Map view opens (`next/dynamic`); the items load from `public/data/kaalchakra.json`, not from the page.
 - A moment shows entries whose dating overlaps the window; it does not claim that everything else had ceased to exist.
 - The basemap is physical geography only (land, lakes, rivers) and draws no modern political boundary.
 - A polity extent is drawn only where an entity carries sourced `extents` data (see `docs/editorial/STYLE.md`); none is inferred.
-- Projection, viewport and clustering are pure functions in `src/lib/geo/`; scrubber and region state are in `src/components/kaalchakra/mapState.ts`.
+  When several extents are drawn, as at All time, they are dashed outlines that take the pointer only on the line; a lone extent, or the selected entry's, is tinted.
+- A trade or pilgrimage route is drawn only where an entity carries sourced `routes` data, as a line in the entity's kind colour on a land-coloured casing (solid for trade, dotted for pilgrimage), with a key below the map; the time scrubber and the lens filter routes as they do extents, and a route is a tab stop only while part of it is in view (clipping in `src/lib/geo/polyline.ts`).
+- Extents and routes are exported with their grades and sources in `archive.json` and described in `schema.json`.
+- Projection, viewport, clustering and route clipping are pure functions in `src/lib/geo/`; scrubber and region state are in `src/components/kaalchakra/mapState.ts`.
 - `src/data/basemap/README.md` records the source, licence and rebuild steps of the basemap.
 
 ## Relations

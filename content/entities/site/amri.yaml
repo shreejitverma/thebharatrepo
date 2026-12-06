@@ -3,6 +3,9 @@ type: "site"
 kind: "civilisation"
 names:
   en: "Amri"
+  iast: Āmrī
+  native: آمري
+  nativeLang: sd
 summary: "Amri is a pair of archaeological mounds near the west bank of the Indus. Excavations
   revealed pottery and stone tools from an occupation that preceded the Mature Harappan levels at
   the site."
@@ -12,6 +15,7 @@ summaries:
   teen: "N. G. Majumdar and Jean-Marie Casal distinguished earlier ceramic levels from the later
     Harappan deposits. At Amri, the change is preserved in layers at the same settlement."
 region: "Lower Indus Valley, Sindh"
+location: { name: "Amri, Sindh", lat: 25.9097, lon: 67.9236 }
 datings:
   - method: "archaeological-stratigraphic"
     range:

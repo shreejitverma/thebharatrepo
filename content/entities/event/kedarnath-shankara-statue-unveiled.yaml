@@ -1,0 +1,31 @@
+id: event.kedarnath-shankara-statue-unveiled
+type: event
+kind: dharma
+names:
+  en: "A statue of Adi Shankara is unveiled at Kedarnath"
+  native: "केदारनाथ में आदि शंकराचार्य की प्रतिमा का अनावरण"
+summary: >-
+  Prime Minister Narendra Modi unveiled a statue of Adi Shankara at Kedarnath and inaugurated the rebuilt memorial associated with him. The ceremony was part of the dedication of projects undertaken after the 2013 floods.
+summaries:
+  kids: >-
+    A new statue of the teacher Adi Shankara was unveiled near the Kedarnath temple after rebuilding work in the town.
+  teen: >-
+    The unveiling accompanied the opening of the rebuilt samadhi, a memorial associated with Adi Shankara. The ceremony joined commemoration of the Advaita teacher with post-flood rebuilding at the pilgrimage site.
+region: "Kedarnath, Uttarakhand"
+datings:
+  - method: documentary
+    range: { earliest: "2021", latest: "2021", precision: day, circa: false }
+    grade: A
+    label: "5 November 2021 unveiling"
+    sources: ["src.pib-2025-kedarnath-redevelopment", { id: "src.prasar-bharati-2021-22-annual-report", locator: "2021-22 report, pp. 181 and 199" }]
+claims:
+  - text: >-
+      The Press Information Bureau's account of the redevelopment records the unveiling of a 12-foot statue at the rebuilt Shankaracharya samadhi. Prasar Bharati dates the Prime Minister's Kedarnath visit to 5 November 2021.
+    grade: A
+    sources: ["src.pib-2025-kedarnath-redevelopment", { id: "src.prasar-bharati-2021-22-annual-report", locator: "2021-22 report, pp. 181 and 199" }]
+relations:
+  - { kind: located-at, target: site.kedarnath-temple }
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: event.kedarnath-flood-and-rebuilding }
+tags: ["kedarnath","advaita","pilgrimage"]
+review: { status: draft, author: codex-gpt-6 }

@@ -3,6 +3,8 @@ type: "polity"
 kind: "polity"
 names:
   en: "Kullu hill state"
+  iast: Kullū Rājya
+  native: कुल्लू राज्य
 summary: "The Kullu hill state occupied part of the upper Beas Valley. Its court is associated with
   the Raghunath cult and Kullu Dussehra, and Sikh and British power reshaped the polity in the
   nineteenth century."
@@ -13,6 +15,7 @@ summaries:
     setting. District records describe Sikh occupation in 1839 and the transfer to British
     administration in 1846."
 region: "Beas Valley, Himachal Pradesh"
+location: { name: "Kullu (capital)", lat: 31.9600, lon: 77.1000 }
 datings:
   - method: "textual-internal"
     range:

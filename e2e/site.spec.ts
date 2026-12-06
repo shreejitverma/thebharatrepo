@@ -53,8 +53,18 @@ function lensButton(page: Page, name: 'Both lenses' | 'Scholarship' | 'Tradition
   return page.getByRole('group', { name: 'Lens' }).getByRole('button', { name, exact: true });
 }
 
+/**
+ * Waits for the List view to be complete: it renders the first screenful, then the rest, aria-busy until done.
+ * waitFor rather than expect().toBeVisible(): every failed toBeVisible check takes an accessibility snapshot of the
+ * whole page in the page's own thread, which with the archive listed holds Firefox for a second or more each time
+ * and starves the very rendering it waits for.
+ */
+async function listComplete(page: Page) {
+  await page.locator('.kc-list:not([aria-busy])').waitFor();
+}
+
 async function listCount(page: Page): Promise<number> {
-  await expect(page.locator('.kc-list')).toBeVisible();
+  await listComplete(page);
   return page.locator('.kc-list li').count();
 }
 
@@ -70,7 +80,7 @@ const ROUTES: { name: string; path: string; ready?: string }[] = [
   { name: 'kaalchakra wheel', path: '/kaalchakra', ready: '.kc-wheel' },
   { name: 'kaalchakra wheel spun to a tradition entry', path: '/kaalchakra?id=cosmology.kali-yuga', ready: '.kc-hub__tag:visible' },
   { name: 'kaalchakra river', path: '/kaalchakra?view=river', ready: '.kc-river' },
-  { name: 'kaalchakra list', path: '/kaalchakra?view=list', ready: '.kc-list' },
+  { name: 'kaalchakra list', path: '/kaalchakra?view=list', ready: '.kc-list:not([aria-busy])' },
   { name: 'kaalchakra selection', path: `/kaalchakra?view=list&id=artifact.ashoka-major-rock-edict-xiii`, ready: '.kc-panel .dating' },
   { name: 'entity', path: ENTITY, ready: '.dating' },
   { name: 'article with a table', path: ARTICLE_WITH_TABLE, ready: '.article-content table' },
@@ -98,7 +108,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
         expect(res?.status()).toBe(r.name === 'not found' ? 404 : 200);
         await expect(page.locator('h1').first()).toBeVisible();
         await expect(page.locator('.draft-notice')).toContainText('awaiting human editorial review');
-        if (r.ready) await expect(page.locator(r.ready).first()).toBeVisible();
+        // waitFor, for the reason given at listComplete: on the List view a failed toBeVisible check stalls Firefox.
+        if (r.ready) await page.locator(r.ready).first().waitFor();
         await noHorizontalScroll(page);
         await noSeriousA11yViolations(page);
         // The browser logs the 404 document itself as a failed resource.
@@ -294,7 +305,9 @@ test.describe('navigation', () => {
     await page.locator('.kc-list button').first().click();
     const name = (await page.locator('.kc-panel h2').textContent())!.trim();
     await page.locator('.kc-panel .btn--primary').click();
-    await expect(page).toHaveURL(/\/archive\//);
+    // Poll the URL instead of toHaveURL: each failed toHaveURL retry snapshots the whole page's accessibility tree,
+    // which on the full List view blocks the very navigation being waited for (see e2e/wheel-motion.spec.ts).
+    await expect.poll(() => page.url()).toMatch(/\/archive\//);
     await expect(page.locator('h1')).toHaveText(name);
   });
 });
@@ -364,6 +377,17 @@ test.describe('Kaalchakra server placeholder', () => {
     await expect(page.getByRole('group', { name: 'View' })).toHaveCount(0);
     release();
     await expect(page.getByRole('group', { name: 'View' })).toBeVisible();
+  });
+
+  test('the RSC payload carries the placeholder, not the items, so a soft navigation stays small', async ({ request }) => {
+    // A soft navigation to /kaalchakra downloads this payload before the router commits the URL. It holds the
+    // placeholder (about 37 KB), which does not grow with the archive; when the placeholder drew every mark it was
+    // 944 KB. The items load on the client from KC_ITEMS_URL.
+    const res = await request.get('/kaalchakra', { headers: { RSC: '1' } });
+    expect(res.headers()['content-type']).toContain('text/x-component');
+    const body = await res.body();
+    expect(body.toString('utf8')).not.toContain('kc-mark');
+    expect(body.length).toBeLessThan(64 * 1024);
   });
 });
 
@@ -663,6 +687,17 @@ test.describe('Kaalchakra', () => {
       await openKaalchakra(page);
       await expect(viewButton(page, 'Wheel')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.kc-canvas .kc-wheel')).toBeVisible();
+    });
+
+    test('the list holds every entry once complete, and its box keeps its place and size as the rows arrive', async ({ page }) => {
+      await openKaalchakra(page, '?view=list');
+      const total = Number((await page.locator('.kc-intro').textContent())!.match(/^(\d+) entries/)![1]);
+      const list = page.locator('.kc-canvas > .kc-list');
+      await expect(list).toBeVisible();
+      const first = await list.boundingBox();
+      await listComplete(page);
+      await expect(list.locator('li')).toHaveCount(total);
+      expect(await list.boundingBox()).toEqual(first);
     });
 
     test('the list is keyboard complete', async ({ page, isMobile, browserName }) => {

@@ -1,0 +1,30 @@
+id: event.phule-publishes-gulamgiri
+type: event
+kind: dharma
+names:
+  en: "Jyotirao Phule publishes Gulamgiri"
+  native: "गुलामगिरीचे प्रकाशन"
+  nativeLang: mr
+  iast: "Gulāmagirīce Prakāśan"
+summary: "Jyotirao Phule published Gulamgiri in 1873. In the Marathi work, he reinterpreted Puranic stories and used the language of slavery to explain how he understood caste domination."
+summaries:
+  kids: "Phule wrote a book about caste unfairness. He retold familiar stories to ask how people came to hold power over others."
+  teen: "Phule dedicated Gulamgiri to American opponents of slavery. Its dialogues used stories about divine incarnations to challenge inherited accounts of caste authority."
+region: "Pune, Bombay Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1873", latest: "1873", precision: year, circa: false }
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology, src.inflibnet-jyotiba-savitribai-phule]
+    note: "The date marks publication of the Marathi work."
+claims:
+  - text: "Gulamgiri recasts episodes involving divine incarnations as part of Phule's critique of Brahmin power."
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology]
+  - text: "The dedication makes an explicit connection between Phule's anti-caste project and the abolition of slavery in the United States."
+    grade: B
+    sources: [src.ohanlon-1985-caste-conflict-ideology]
+relations:
+  - { kind: related-to, target: person.jyotirao-phule }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

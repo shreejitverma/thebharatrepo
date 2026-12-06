@@ -1,0 +1,39 @@
+id: event.uddalaka-teaches-shvetaketu
+type: event
+kind: dharma
+names:
+  en: "Uddalaka teaches Shvetaketu"
+  iast: "Uddālaka-Śvetaketu-upadeśa"
+  native: "उद्दालक-श्वेतकेतु-उपदेश"
+summary: "Chandogya Upanishad 6 tells how Uddalaka Aruni instructs his son Shvetaketu, who has returned proud of twelve years of Veda study. The father teaches that the many things of the world rest on one being. The episode is traditional narrative."
+summaries:
+  kids: "A father named Uddalaka finds that his son Shvetaketu has studied for years but still cannot say what everything is made of. He teaches the boy with simple examples, like salt dissolved in water."
+  teen: "In Chandogya Upanishad 6, Shvetaketu comes home after long Vedic study. Uddalaka Aruni uses the fig seed, honey, and salt water to teach that a single being underlies the variety of the world."
+region: "The narrative setting of a Vedic teacher's household"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Traditional Puranic reckoning (Dvapara-Kali transition)"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.olivelle-1998-early-upanisads
+    note: "Uddalaka Aruni questions Yajnavalkya at Janaka's assembly (Brihadaranyaka Upanishad 3.7) and is named as his teacher (6.3.7). The Vishnu Purana makes Yajnavalkya a pupil of Vaishampayana, at the traditional transition from the Dvapara to the Kali Yuga. The calendar year 3102 BCE is the conventional epoch of that transition, not a historical life date."
+claims:
+  - text: "Chandogya Upanishad 6 opens with Shvetaketu returning from twelve years of study, and with Uddalaka Aruni teaching him that by one clod of clay everything made of clay is known."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 6.1" }
+  - text: "The chapter continues through examples of honey, rivers and salt, and repeats the teaching that the self of the world is the self of the listener."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 6.8-6.16" }
+  - text: "Linguistic scholarship places the Chandogya Upanishad around the seventh to sixth centuries BCE (broadly 800 to 400 BCE); this dates the text rather than historical lifetimes for Uddalaka or Shvetaketu."
+    grade: C
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Introduction" }
+relations:
+  - { kind: related-to, target: text.chandogya-upanishad }
+  - { kind: related-to, target: event.svaidayana-uddalaka-northern-debate }
+tags: ["uddalaka", "shvetaketu", "chandogya"]
+review: { status: draft, author: "grok-4.7" }

@@ -1,0 +1,25 @@
+{
+  "basemap": {
+    "extent": "{west} to {east} and {south} to {north}",
+    "equator": "the Equator",
+    "compass": {
+      "N": "N",
+      "S": "S",
+      "E": "E",
+      "W": "W"
+    }
+  },
+  "beyond": "{name} is placed at {place}, beyond the edge of this map, which covers {extent}. It is not drawn on the map and stays in the list below.",
+  "skip": "Skip past the {count} markers on the map",
+  "routeName": "{entry}: {route}, approximate {kind}",
+  "beyondInList": {
+    "one": "{count} is placed beyond the edge of the map and is only in the list",
+    "other": "{count} are placed beyond the edge of the map and are only in the list"
+  },
+  "shadeHint": "Select an entry to shade its extent.",
+  "routeKey": {
+    "trade": "Solid lines are trade routes.",
+    "pilgrimage": "Dotted lines are pilgrimage routes.",
+    "note": "Each route is drawn through its recorded stops as an approximation and carries its own grade and sources on the entry page."
+  }
+}

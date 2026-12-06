@@ -1,0 +1,35 @@
+id: event.adiyogi-image-unveiled
+type: event
+kind: dharma
+names:
+  en: "The Adiyogi image is unveiled near Coimbatore"
+  native: "आदियोगी प्रतिमा का अनावरण"
+summary: >-
+  Prime Minister Narendra Modi unveiled the 112-foot Adiyogi image at an event organized by the Isha Foundation. The monument presents Shiva in his role as the first yogi in the tradition invoked by the organizers.
+summaries:
+  kids: >-
+    A large image of Shiva was unveiled near Coimbatore. It shows Shiva as Adiyogi, a name meaning the first yogi.
+  teen: >-
+    The Isha Foundation used the title Adiyogi to present Shiva as the source of yoga in its teaching tradition.
+region: "Coimbatore district, Tamil Nadu"
+datings:
+  - method: documentary
+    range: { earliest: "2017", latest: "2017", precision: day, circa: false }
+    grade: A
+    label: "24 February 2017 unveiling"
+    sources: ["src.pmo-2017-adiyogi-unveiling-photo"]
+claims:
+  - text: >-
+      The Prime Minister's Office records that the Isha Foundation organized the unveiling of the 112-foot image of Shiva's face on 24 February 2017.
+    grade: A
+    sources: ["src.pmo-2017-adiyogi-unveiling-photo"]
+relations:
+  - { kind: related-to, target: event.isha-foundation-established }
+  - { kind: related-to, target: event.international-day-of-yoga }
+image:
+  commons: "File:The Prime Minister, Shri Narendra Modi unveiling 112 feet statue of face of ‘Adiyogi - The Shiva’ at the programme, organised by the Isha Foundation, in Coimbatore, Tamil Nadu on February 24, 2017.jpg"
+  alt: "Narendra Modi and other participants unveiling the Adiyogi image"
+  credit: "Prime Minister's Office"
+  license: "GODL-India"
+tags: ["shiva","yoga","monuments"]
+review: { status: draft, author: codex-gpt-6 }

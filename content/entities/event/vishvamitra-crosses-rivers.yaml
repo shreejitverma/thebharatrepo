@@ -1,0 +1,37 @@
+id: event.vishvamitra-crosses-rivers
+type: event
+kind: dharma
+names:
+  en: "Vishvamitra addresses the rivers at a Bharata crossing"
+  iast: "Viśvāmitrasya nadī-saṃvāda"
+  native: "विश्वामित्रस्य नदी-संवाद"
+summary: "Rigveda 3.33 is a dialogue in which Vishvamitra asks the rivers Vipash and Shutudri to lower themselves for the Bharatas' crossing. The hymn remembers a movement of the Bharatas. It is traditional hymn narrative, not a surveyed march."
+summaries:
+  kids: "In a Rigveda hymn, the sage Vishvamitra speaks to two rivers and asks them to become easy to cross so the Bharata people can pass with their chariots."
+  teen: "Rigveda 3.33 stages Vishvamitra speaking with the Vipash and Shutudri. The rivers are praised, asked to bow, and promised offerings after the Bharatas have crossed."
+region: "Vipash (Beas) and Shutudri (Sutlej), in the hymn"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "120531102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Vishvamitra's age in Puranic reckoning"
+    sources:
+      - src.taylor-2021-visnu-purana
+      - src.wilson-1840-vishnu-purana
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
+    note: "Tradition gives the episode no year. It identifies the seer of Rigveda 3.33 with the Vishvamitra of the Puranas and the Ramayana, a sage of the current Vaivasvata Manvantara who is active at Harishchandra's court and teaches Rama at the end of the Treta Yuga. The start of this Manu's age and the end of the current Treta give broad outer bounds, as for Bhagiratha."
+claims:
+  - text: "Rigveda 3.33 is a dialogue of Vishvamitra with the Vipash and Shutudri, asking a ford for the Bharata wagons and promising praise once the people have crossed."
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "3.33" }
+  - text: "The hymn belongs to the Vishvamitra family book and names the Bharatas as the group on the move."
+    grade: A
+    sources:
+      - src.jamison-brereton-2014-rigveda
+      - src.gonda-1975-vedic-literature
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: event.dasarajna }
+tags: ["vishvamitra", "bharata", "rivers"]
+review: { status: draft, author: "grok-4.7" }

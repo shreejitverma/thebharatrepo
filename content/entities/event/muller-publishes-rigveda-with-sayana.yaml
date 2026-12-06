@@ -8,6 +8,7 @@ summaries:
   kids: "Müller printed the Rigveda hymns along with Sayana's explanations so readers could study them together."
   teen: "Printing the Rigveda with Sayana's commentary gave scholars access to both the Vedic hymns and a detailed Sanskrit reading of their language and ritual context."
 region: "London"
+location: { name: "London (place of publication)", lat: 51.5072, lon: -0.1275 }
 datings:
   - method: documentary
     range: { earliest: "1849", latest: "1874", precision: year, circa: false }

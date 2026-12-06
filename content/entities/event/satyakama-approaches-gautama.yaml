@@ -1,0 +1,34 @@
+id: event.satyakama-approaches-gautama
+type: event
+kind: dharma
+names:
+  en: "Satyakama approaches Haridrumata Gautama for instruction"
+  iast: "Satyakāma-Haridrumata-upagama"
+  native: "सत्यकाम-हरिद्रुमत-उपगम"
+summary: "Chandogya Upanishad 4 tells how Satyakama Jabala asks to be a student. He cannot name his father. Haridrumata Gautama accepts him because he told the truth. The episode is traditional narrative about the condition for Vedic teaching."
+summaries:
+  kids: "A boy named Satyakama wanted a teacher but did not know his father's family. He said so honestly. The teacher Haridrumata accepted him because he had told the truth."
+  teen: "In Chandogya Upanishad 4.4, Satyakama tells Haridrumata Gautama that his mother Jabala does not know his gotra. The teacher replies that only a Brahmin would have spoken so plainly, and initiates him."
+region: "The narrative setting of a Vedic teacher's house"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Traditional Puranic reckoning (Dvapara-Kali transition)"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.olivelle-1998-early-upanisads
+    note: "In Brihadaranyaka Upanishad 4.1 King Janaka names Satyakama Jabala among the teachers whose views he reports to Yajnavalkya, so tradition sets Satyakama in Yajnavalkya's milieu. The Vishnu Purana makes Yajnavalkya a pupil of Vaishampayana, at the traditional transition from the Dvapara to the Kali Yuga. The calendar year 3102 BCE is the conventional epoch of that transition, not a historical life date."
+claims:
+  - text: "Chandogya Upanishad 4.4 says Satyakama Jabala told Haridrumata Gautama that he did not know his gotra, and that the teacher accepted him for his truthfulness."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 4.4" }
+  - text: "Linguistic scholarship places the Chandogya Upanishad around the seventh to sixth centuries BCE (broadly 800 to 400 BCE); this dates the text rather than a historical lifetime for Satyakama."
+    grade: C
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Introduction" }
+relations:
+  - { kind: related-to, target: text.chandogya-upanishad }
+tags: ["satyakama", "chandogya", "initiation"]
+review: { status: draft, author: "grok-4.7" }

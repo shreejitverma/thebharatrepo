@@ -3,6 +3,7 @@ type: person
 kind: person
 names:
   en: Guru Har Rai
+  iast: Gurū Hari Rāi
   native: ਗੁਰੂ ਹਰਿ ਰਾਇ
 summary: Guru Har Rai, the seventh Sikh Guru, succeeded his grandfather Guru Hargobind. He led the
   community from the Punjab foothills and was succeeded by his younger son Har Krishan.
@@ -11,6 +12,7 @@ summaries:
   teen: Guru Har Rai continued the line of Sikh leadership based at Kiratpur. The choice of his
     younger son Har Krishan as Guru left his elder son Ram Rai outside that line of succession.
 region: Kiratpur, Punjab
+location: { name: "Kiratpur Sahib, Punjab (principal seat)", lat: 31.1821, lon: 76.5635 }
 datings:
   - method: scholarly-consensus
     range:

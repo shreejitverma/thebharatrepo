@@ -1,0 +1,69 @@
+id: event.sanskrit-proposed-in-assembly-language-debate
+type: event
+kind: event
+names:
+  en: Constituent Assembly debates proposals for Sanskrit as India's official language
+  iast: Saṃvidhāna-Sabhāyāṃ Saṃskṛta-rāṣṭrabhāṣā-charchā
+  native: संविधान सभा में संस्कृत राष्ट्रभाषा प्रस्ताव पर चर्चा
+  nativeLang: hi
+summary: >-
+  During the Constituent Assembly's official-language debates of 12 to 14 September 1949, some
+  members urged Sanskrit as the national or official language; on 13 September Lakshmi Kanta
+  Maitra moved amendments to that effect, arguing it stood above regional rivalry. The Assembly instead
+  passed the Munshi-Ayyangar formula designating Hindi in Devanagari script and placing Sanskrit in
+  the Eighth Schedule.
+summaries:
+  kids: >-
+    In September 1949, members of India's Constituent Assembly debated making Sanskrit the country's
+    official language, before choosing Hindi and listing Sanskrit in the Constitution's Eighth
+    Schedule.
+  teen: >-
+    In September 1949, several Constituent Assembly members proposed Sanskrit as a neutral national
+    language; the Assembly ultimately chose Hindi in Devanagari while recognizing Sanskrit among
+    scheduled languages and Hindi's vocabulary source.
+region: New Delhi
+location:
+  name: Parliament House, New Delhi
+  lat: 28.617
+  lon: 77.208
+datings:
+  - method: documentary
+    range:
+      earliest: 1949
+      latest: 1949
+      precision: day
+      circa: false
+    grade: A
+    label: Official language debate of 12 to 14 September 1949
+    sources:
+      - src.constituent-assembly-1949-09-13-debate
+      - src.ramaswamy-1999-sanskrit-for-the-nation
+    note: >-
+      Constituent Assembly Debates Volume IX records the language amendments and speeches across 12
+      to 14 September 1949, culminating in adoption of Part XVII on 14 September 1949.
+claims:
+  - text: >-
+      On 13 September 1949, Lakshmi Kanta Maitra moved amendments to make Sanskrit the national and
+      official language, proposing that English continue for fifteen years while Sanskrit
+      progressively replaced it.
+    grade: A
+    sources:
+      - src.constituent-assembly-1949-09-13-debate
+      - src.ramaswamy-1999-sanskrit-for-the-nation
+  - text: >-
+      Under the compromise adopted on 14 September 1949, Article 343 named Hindi in Devanagari as
+      the official language, Article 351 cited Sanskrit as a primary vocabulary source, and the
+      Eighth Schedule included Sanskrit.
+    grade: A
+    sources:
+      - src.austin-1999-indian-constitution
+      - src.ramaswamy-1999-sanskrit-for-the-nation
+relations: []
+tags:
+  - constitution
+  - constituent-assembly
+  - sanskrit
+  - language-policy
+review:
+  status: draft
+  author: gemini-4-hydrogen

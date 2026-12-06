@@ -1,0 +1,25 @@
+id: event.hindu-american-foundation-organized
+type: event
+kind: event
+names:
+  en: "The Hindu American Foundation is founded"
+summary: "The Hindu American Foundation was established in Philadelphia in 2003. It became a national advocacy organization involved in American debates over the representation of Hinduism."
+summaries:
+  kids: "A group in the United States started the Hindu American Foundation. It works on issues such as how Hinduism is described in schools."
+  teen: "The foundation entered debates over Hindu representation, including how American textbooks teach Indian history and religion. Kavita Khory studies its work alongside other Hindu advocacy organizations."
+region: "Philadelphia, Pennsylvania, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "2003", latest: "2003", precision: year, circa: false }
+    grade: B
+    sources: [src.khory-2026-safe-space-hindutva]
+    label: "Founding in Philadelphia"
+claims:
+  - text: "Kavita Khory dates the foundation's establishment in Philadelphia to 2003."
+    grade: B
+    sources: [src.khory-2026-safe-space-hindutva]
+  - text: "Khory documents the foundation's advocacy in disputes over how American textbooks present Indian history and religions."
+    grade: B
+    sources: [src.khory-2026-safe-space-hindutva]
+tags: ["hindu diaspora","united states","advocacy"]
+review: { status: draft, author: codex-gpt-6 }

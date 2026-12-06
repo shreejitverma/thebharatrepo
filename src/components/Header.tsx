@@ -26,9 +26,12 @@ export default function Header({ locale, switchTo }: { locale: Locale; /** Where
   // As in the footer, the debates index is linked only once it lists something.
   const debates = visibleDebates(getGraph().debates).length > 0;
   /**
-   * `path` is the locale-free route, which NavLinks compares with the current page. Routes whose payload carries
-   * the whole archive (about 170 KB compressed for /kaalchakra) are not prefetched, because every page shows
-   * these links and a phone on 4G would download them on every visit.
+   * `path` is the locale-free route, which NavLinks compares with the current page. Every page shows these links,
+   * so a prefetched one is downloaded on every visit, which a phone on 4G pays for. /kaalchakra is not prefetched:
+   * its RSC payload is small (about 6.5 KB compressed), but prefetching it also fetches its two client chunks
+   * (about 30 KB) and, through the page's preload hint, the language's items file /data/kaalchakra.json (about
+   * 610 KB, growing with the archive). /archive is not prefetched because its payload lists every entry (about
+   * 205 KB compressed). Measured on a production build, 2026-12-05.
    */
   const links: NavLink[] = [
     { path: '/kaalchakra', label: t.common.nav.kaalchakra, primary: true, prefetch: false },

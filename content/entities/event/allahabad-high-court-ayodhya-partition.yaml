@@ -1,0 +1,30 @@
+id: event.allahabad-high-court-ayodhya-partition
+type: event
+kind: event
+names:
+  en: "The Allahabad High Court orders a three-way division of the Ayodhya site"
+  native: "अयोध्या भूमि विवाद पर इलाहाबाद उच्च न्यायालय का निर्णय"
+summary: >-
+  A majority of the Allahabad High Court bench directed that the disputed site be divided among Hindu and Muslim parties and the Nirmohi Akhara. The judges issued separate opinions, and appeals went to the Supreme Court.
+summaries:
+  kids: >-
+    Two of three judges agreed to divide the disputed land into three shares. The dispute went on to India's Supreme Court.
+  teen: >-
+    The partition was a preliminary decree of the High Court majority. The Supreme Court stayed it in 2011 and set it aside when deciding the title appeals in 2019.
+region: "Lucknow and Ayodhya, Uttar Pradesh"
+datings:
+  - method: documentary
+    range: { earliest: "2010", latest: "2010", precision: day, circa: false }
+    grade: A
+    label: "30 September 2010 preliminary decree"
+    sources: [{ id: "src.ayodhya-judgment-2019", locator: "Part A, paragraph 28" }]
+claims:
+  - text: >-
+      Justices S. U. Khan and Sudhir Agarwal each allotted one-third shares to the Hindu and Muslim parties and the Nirmohi Akhara.
+    grade: A
+    sources: [{ id: "src.ayodhya-judgment-2019", locator: "Part A, paragraph 28" }]
+relations:
+  - { kind: related-to, target: event.babri-masjid-demolished }
+  - { kind: related-to, target: event.ayodhya-supreme-court-judgment }
+tags: ["ayodhya","land-title","litigation"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,44 @@
+id: event.ashrama-typology-emerges
+type: event
+kind: dharma
+names:
+  en: "Dharmasutra teachers organise lifeways into ashramas"
+  iast: "Āśrama-vyavasthā"
+  native: "आश्रम-व्यवस्था"
+summary: "Early Dharmasutras debate a system of four adult religious vocations: student, householder, forest hermit and renouncer. Patrick Olivelle argues that this was a choice of permanent ways of life, and that the later idea of four stages in one life is a classical reworking. The date of the debate is contested."
+summaries:
+  kids: "Ancient law teachers argued about four ways a grown person might live: as a student, a householder, a forest hermit or someone who gives up household life. They did not all agree that every person must pass through all four."
+  teen: "Olivelle's history of the ashrama system finds the four modes first set out, and often resisted, in the Dharmasutras. The familiar sequence of life stages is a later reading. Older handbooks had placed the same debate earlier in the first millennium BCE."
+region: "Brahmanical schools of northern and central India"
+datings:
+  - method: textual-internal
+    range: { earliest: "500 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Olivelle's 1993 placement of the original four-vocation scheme"
+    sources:
+      - src.olivelle-1993-asrama-system
+      - src.olivelle-1999-dharmasutras
+    note: "In The Asrama System (1993), Patrick Olivelle dates the creation of the four-vocation typology to the fifth century BCE and its wide legal discussion to the fourth century BCE, while his 1999 Dharmasutra edition places the extant sutra redactions recording that debate in the third to second centuries BCE."
+  - method: textual-internal
+    range: { earliest: "600 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Older Indological chronology (Buhler and Kane)"
+    sources:
+      - src.kane-1930-history-of-dharmasastra-vol-1
+      - src.buhler-1879-sacred-laws-aryas-part-1
+    note: "P. V. Kane and Georg Buhler placed the early Dharmasutras and their debate over modes of religious life earlier, in roughly the sixth to fourth centuries BCE."
+claims:
+  - text: "In the early system Olivelle reconstructs, a young man completing temporary Vedic studentship chose one permanent adult vocation (lifelong student, householder, forest hermit, or renouncer), rather than passing sequentially through four stages of life."
+    grade: B
+    sources:
+      - src.olivelle-1993-asrama-system
+  - text: "The Gautama and Baudhayana Dharmasutras cite the fourfold ashrama division as an opponent's view and reject it, maintaining that the householder (grihastha) is the single authoritative ashrama."
+    grade: A
+    sources:
+      - src.buhler-1879-sacred-laws-aryas-part-1
+      - src.olivelle-1999-dharmasutras
+relations:
+  - { kind: related-to, target: event.gautama-dharmasutra-compiled }
+  - { kind: related-to, target: text.manusmriti, note: "The classical stage scheme is fully at home in the later dharmashastra tradition represented by Manu." }
+tags: ["ashrama", "dharmasutra", "renunciation"]
+review: { status: draft, author: "grok-4.7" }

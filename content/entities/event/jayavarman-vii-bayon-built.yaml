@@ -1,0 +1,55 @@
+id: event.jayavarman-vii-bayon-built
+type: event
+kind: dharma
+names:
+  en: Jayavarman VII establishes the Bayon at the center of Angkor Thom
+summary: >-
+  Between the late twelfth and early thirteenth centuries CE, King Jayavarman VII constructed the
+  Bayon as the central Mahayana Buddhist state temple of his newly fortified capital Angkor Thom.
+  Crowned with monumental stone face-towers and later reconfigured with Shaiva shrines, the temple
+  marks a major shift in Angkorian royal ritual.
+summaries:
+  kids: >-
+    Around 1200 CE in Cambodia, King Jayavarman VII built the Bayon temple at the heart of Angkor
+    Thom, famous for its dozens of giant smiling stone faces.
+  teen: >-
+    Built under Jayavarman VII as the state sanctuary of Angkor Thom, the Bayon elevated Mahayana
+    Buddhism to the center of Khmer kingship while retaining reliefs of Hindu gods and everyday life.
+region: Angkor Thom, Siem Reap, Cambodia
+location: { name: "Bayon, Angkor Thom", lat: 13.441, lon: 103.859 }
+datings:
+  - method: art-historical
+    range: { earliest: "1181 CE", latest: "1220 CE", precision: decade, circa: true }
+    grade: B
+    label: Reign of Jayavarman VII and Bayon architectural phases
+    sources:
+      - src.clark-2007-bayon-new-perspectives
+      - src.higham-2001-civilization-of-angkor
+      - src.mabbett-1995-the-khmers
+    note: Built in multiple architectural campaigns during and immediately after Jayavarman VII's reign (1181-c. 1218 CE).
+claims:
+  - text: >-
+      Archaeological and architectural studies show the Bayon stood at the geometric center of
+      Angkor Thom and enshrined a central Buddha protected by Mucalinda alongside provincial
+      deity shrines.
+    grade: B
+    sources:
+      - src.clark-2007-bayon-new-perspectives
+      - src.higham-2001-civilization-of-angkor
+  - text: >-
+      After Jayavarman VII's reign, the central Buddha image was removed and Shaiva images were
+      installed in parts of the sanctuary before later Theravada alterations.
+    grade: B
+    sources:
+      - src.clark-2007-bayon-new-perspectives
+      - src.freeman-1999-ancient-angkor
+relations:
+  - { kind: related-to, target: event.jayavarman-vii-dedicates-preah-khan }
+wikidata: null
+image:
+  commons: "File:Bayon, Angkor Thom, Camboya, 2013-08-16, DD 09.jpg"
+  alt: Carved stone face towers of the Bayon temple at Angkor Thom, Cambodia
+  credit: Diego Delso
+  license: CC BY-SA 3.0
+tags: [angkor, bayon, angkor-thom, jayavarman-vii, mahayana]
+review: { status: draft, author: "gemini-4-hydrogen" }

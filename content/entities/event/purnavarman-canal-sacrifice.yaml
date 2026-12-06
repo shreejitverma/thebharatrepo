@@ -1,0 +1,55 @@
+id: event.purnavarman-canal-sacrifice
+type: event
+kind: dharma
+names:
+  en: Purnavarman inaugurates the Gomati canal and gifts cattle at Tarumanagara
+  iast: Pūrṇavarmaṇaḥ Gomatī-khananaṃ go-sahasra-dānaṃ ca
+  native: पूर्णवर्मणः गोमतीखननं गोसहस्रदानं च
+summary: >-
+  In the fifth century CE, King Purnavarman of Tarumanagara in West Java had a Sanskrit
+  inscription carved at Tugu recording the excavation of a canal named Gomati and a royal gift of
+  a thousand cows to Brahmanas.
+summaries:
+  kids: >-
+    A king named Purnavarman in West Java dug a long canal to manage river water and gave a
+    thousand cows to priests, recording the event on a big stone.
+  teen: >-
+    The Tugu stone inscription combines public water engineering with Vedic-style royal gift-giving
+    in fifth-century West Java, naming rivers after sacred rivers of northern India.
+region: Tugu, North Jakarta, West Java, Indonesia
+location: { name: "Tugu, North Jakarta", lat: -6.12, lon: 106.92 }
+datings:
+  - method: epigraphic
+    range: { earliest: "401 CE", latest: "550 CE", best: "450 CE", precision: century, circa: true }
+    grade: B
+    label: Palaeographic dating of Tarumanagara inscriptions
+    sources:
+      - src.noorduyn-1972-purnavarman-river-works
+      - src.sircar-1942-select-inscriptions-vol-1
+      - src.coedes-1968-indianized-states
+    note: The Tugu inscription is dated only by regnal year 22; on script style Kern suggested about 450 CE and Sircar the second half of the fifth century, with the script itself of the fifth or sixth century.
+claims:
+  - text: >-
+      The Tugu inscription records the excavation of the Gomati channel over 21 days in Purnavarman's
+      22nd regnal year and a gift of 1,000 cows to Brahmanas.
+    grade: A
+    sources:
+      - src.sircar-1942-select-inscriptions-vol-1
+      - src.noorduyn-1972-purnavarman-river-works
+  - text: >-
+      Geomorphological analysis identifies the works as flood-control and drainage channels cut across
+      the coastal plain northeast of modern Jakarta.
+    grade: B
+    sources:
+      - src.noorduyn-1972-purnavarman-river-works
+      - src.hall-2011-early-southeast-asia
+relations:
+  - { kind: related-to, target: event.mulavarman-sacrifices-at-kutai }
+wikidata: null
+image:
+  commons: "File:Prasasti tugu.jpg"
+  alt: Inscribed boulder of Purnavarman's Tugu Sanskrit inscription from West Java
+  credit: Bkusmono at Indonesian Wikipedia
+  license: Public domain
+tags: [tarumanagara, java, tugu, hydraulic-engineering, sanskrit-epigraphy]
+review: { status: draft, author: "gemini-4-hydrogen" }

@@ -3,6 +3,7 @@ type: person
 kind: science
 names:
   en: Prasanta Chandra Mahalanobis
+  iast: Praśāntacandra Mahalānabiś
   native: প্রশান্তচন্দ্র মহলানবিশ
 summary: Prasanta Chandra Mahalanobis developed a generalized statistical distance and founded the Indian
   Statistical Institute. He also helped develop large-scale sample surveys for measuring agricultural and
@@ -13,6 +14,7 @@ summaries:
   teen: Mahalanobis combined mathematical statistics with fieldwork. His research included a distance that
     accounts for correlations between measurements and methods for large sample surveys.
 region: Kolkata
+location: { name: "Kolkata (birthplace and principal seat)", lat: 22.5675, lon: 88.3700 }
 datings:
   - method: documentary
     range:

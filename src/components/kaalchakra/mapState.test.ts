@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import basemap from '@/data/basemap/south-asia.json';
+import { getMessages } from '@/i18n/messages';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, yearToUnit } from '@/lib/time/scale';
 import { containsPoint, project, viewBounds } from '@/lib/geo/projection';
@@ -9,11 +10,15 @@ import {
   MAX_SPAN,
   MIN_SPAN,
   REGIONS,
+  basemapExtentText,
   clampTime,
+  comfortableSpan,
   maxSpanFor,
   datedWithin,
   entriesAt,
   extentsAt,
+  onBasemap,
+  routesAt,
   panRegion,
   parseRegion,
   regionBounds,
@@ -125,6 +130,38 @@ describe('extents at a moment', () => {
   });
   it('returns nothing for an item without extents', () => {
     expect(extentsAt({}, 'both', null, 'century')).toEqual([]);
+  });
+});
+
+describe('routes at a moment', () => {
+  const line: [number, number][] = [
+    [72.8, 33.7],
+    [85.1, 25.6],
+  ];
+  const polity = {
+    routes: [
+      { label: 'mauryan road', kind: 'trade' as const, from: -321, to: -185, path: line, grade: 'C' as const, lens: 'scholarship' as const },
+      { label: 'mughal road', kind: 'trade' as const, from: 1540, to: 1707, path: line, grade: 'B' as const, lens: 'scholarship' as const },
+      { label: 'undated', kind: 'trade' as const, path: line, grade: 'C' as const, lens: 'scholarship' as const },
+      { label: 'yatra', kind: 'pilgrimage' as const, path: line, grade: 'D' as const, lens: 'tradition' as const },
+    ],
+  };
+  it('draws every route of the lens for all time', () => {
+    expect(routesAt(polity, 'both', null, 'century').map((r) => r.label)).toEqual(['mauryan road', 'mughal road', 'undated', 'yatra']);
+    expect(routesAt(polity, 'scholarship', null, 'century').map((r) => r.label)).toEqual(['mauryan road', 'mughal road', 'undated']);
+    expect(routesAt(polity, 'tradition', null, 'century').map((r) => r.label)).toEqual(['yatra']);
+  });
+  it('filters dated routes by the window, as extents are, and keeps undated ones', () => {
+    expect(routesAt(polity, 'scholarship', -250, 'century').map((r) => r.label)).toEqual(['mauryan road', 'undated']);
+    expect(routesAt(polity, 'both', 1600, 'decade').map((r) => r.label)).toEqual(['mughal road', 'undated', 'yatra']);
+    // The window's edge counts: a route that ends the year the window opens is still shown.
+    const win = timeWindow(-100, 'century');
+    expect(routesAt({ routes: [{ ...polity.routes[0], to: win.from }] }, 'both', -100, 'century')).toHaveLength(1);
+    expect(routesAt({ routes: [{ ...polity.routes[0], to: win.from - 1 }] }, 'both', -100, 'century')).toHaveLength(0);
+  });
+  it('returns nothing for an item without routes', () => {
+    expect(routesAt({}, 'both', null, 'century')).toEqual([]);
+    expect(routesAt({ routes: [] }, 'both', 0, 'era')).toEqual([]);
   });
 });
 
@@ -242,9 +279,71 @@ describe('revealing a place', () => {
     expect(revealPlace(view, size, edge)).toEqual({ lon: 60.5, lat: 22, span: 40 });
   });
   it('opens a deep link on the wide region only when the default would hide the place', () => {
-    expect(regionFor(delhi)).toBe(DEFAULT_REGION);
-    expect(regionFor(hattusa)).toBe('wide');
-    expect(regionFor(undefined)).toBe(DEFAULT_REGION);
+    expect(regionFor(delhi)).toEqual({ preset: DEFAULT_REGION });
+    expect(regionFor(hattusa)).toEqual({ preset: 'wide' });
+    expect(regionFor(undefined)).toEqual({ preset: DEFAULT_REGION });
     expect(containsPoint(regionBounds('wide'), hattusa.lon, hattusa.lat)).toBe(true);
+  });
+});
+
+describe('places at the edge of and beyond the basemap', () => {
+  // Inside the basemap but outside the wide region: far west, far east, and the far southeast.
+  const amsterdam = { name: 'Amsterdam', lat: 52.36, lon: 4.89 };
+  const guangzhou = { name: 'Guangzhou', lat: 23.13, lon: 113.26 };
+  const kyoto = { name: 'Kyoto', lat: 35.01, lon: 135.77 };
+  const bali = { name: 'Bali', lat: -8.34, lon: 115.09 };
+  // Beyond it, and in the strip just inside its cut edge.
+  const london = { name: 'London', lat: 51.51, lon: -0.13 };
+  const chicago = { name: 'Chicago', lat: 41.88, lon: -87.63 };
+  const cambridge = { name: 'Cambridge', lat: 52.21, lon: 0.12 };
+  const sizes = [size, { width: 1280, height: 580 }, { width: 341, height: 358 }, { width: 280, height: 294 }];
+  /** The place's distance from the nearest canvas edge, as a share of the canvas on that axis. */
+  const clearance = (r: Parameters<typeof resolveRegion>[0], s: { width: number; height: number }, place: { lon: number; lat: number }) => {
+    const p = project(resolveRegion(r, s), s, place.lon, place.lat);
+    return Math.min(p.x / s.width, 1 - p.x / s.width, p.y / s.height, 1 - p.y / s.height);
+  };
+
+  it('are on the basemap only when they lie inside its edges with room for a marker', () => {
+    for (const p of [amsterdam, guangzhou, kyoto, bali, { name: 'Delhi', lat: 28.6, lon: 77.2 }]) expect(onBasemap(p), p.name).toBe(true);
+    for (const p of [london, chicago, cambridge]) expect(onBasemap(p), p.name).toBe(false);
+    expect(onBasemap({ name: 'Tokyo', lat: 35.68, lon: 139.69 })).toBe(false);
+    expect(onBasemap({ name: 'Arkhangelsk', lat: 64.54, lon: 40.52 })).toBe(false);
+    expect(onBasemap({ name: 'Perth', lat: -31.95, lon: 115.86 })).toBe(false);
+    // Everything the basemap's own bounds hold, less the inset, is on it.
+    expect(onBasemap({ name: 'NW', lat: basemap.bounds.north - 0.5, lon: basemap.bounds.west + 0.5 })).toBe(true);
+    expect(onBasemap({ name: 'SE', lat: basemap.bounds.south + 0.5, lon: basemap.bounds.east - 0.5 })).toBe(true);
+  });
+
+  it('describe the extent in words', () => {
+    expect(basemapExtentText(getMessages('en').map.basemap)).toBe('0° to 140°E and 20°S to 62°N');
+    expect(basemapExtentText(getMessages('hi').map.basemap)).toBe('0° से 140°पू और 20°द से 62°उ');
+  });
+
+  it('open a deep link on a view that shows a place east or west of the wide region, clear of the edge, on any canvas', () => {
+    for (const place of [amsterdam, guangzhou, kyoto, bali]) {
+      const r = regionFor(place);
+      expect(r, place.name).toEqual({ lon: place.lon, lat: place.lat, span: Math.min(84, comfortableSpan(place)) });
+      for (const s of sizes) expect(clearance(r, s, place), `${place.name} on ${s.width}x${s.height}`).toBeGreaterThanOrEqual(1 / 17);
+    }
+    // Far from the edge, the zoom is the wide region's; near it, closer.
+    expect(regionFor(guangzhou)).toMatchObject({ span: 84 });
+    expect(comfortableSpan(amsterdam)).toBeCloseTo(4.89 * 16, 6);
+    expect(comfortableSpan({ name: 'Edge', lat: 30, lon: 0.5 })).toBeCloseTo(8, 6);
+  });
+
+  it('open a deep link on the default region when the place lies beyond the basemap', () => {
+    for (const place of [london, chicago, cambridge]) expect(regionFor(place), place.name).toEqual({ preset: DEFAULT_REGION });
+  });
+
+  it('are revealed by moving the map only when the map can show them', () => {
+    const r = { preset: DEFAULT_REGION } as const;
+    for (const place of [london, chicago, cambridge]) expect(revealPlace(r, size, place)).toBe(r);
+    // From the wide view, a place near the basemap's edge is brought in clear of it, zooming closer when it must.
+    for (const s of sizes) {
+      for (const place of [amsterdam, kyoto]) {
+        const next = revealPlace({ preset: 'wide' }, s, place);
+        expect(clearance(next, s, place), `${place.name} on ${s.width}x${s.height}`).toBeGreaterThanOrEqual(1 / 17);
+      }
+    }
   });
 });

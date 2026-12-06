@@ -22,9 +22,11 @@ import { langAttr } from '@/lib/content/translations';
 import { verifiedImage } from '@/lib/content/verification';
 import { formatYear } from '@/lib/time';
 import { yearToUnit } from '@/lib/time/scale';
+import { basemapExtentText, onBasemap } from '@/components/kaalchakra/mapState';
 import TranslationNotice from '@/components/TranslationNotice';
 import { fmt, plural } from '@/i18n/format';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
+import { rich } from '@/i18n/rich';
 import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string; type: string; slug: string }>;
@@ -89,7 +91,7 @@ export default async function EntityPage({ params }: { params: Params }) {
   };
   // Every source cited anywhere on this page, once each, in order of first use.
   const cited = new Map<string, NonNullable<ReturnType<typeof g.sources.get>>>();
-  for (const block of [...ordered, ...e.claims, ...(e.extents ?? [])]) {
+  for (const block of [...ordered, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? [])]) {
     for (const ref of block.sources) {
       const source = g.sources.get(citationId(ref));
       if (source) cited.set(source.id, source);
@@ -143,7 +145,11 @@ export default async function EntityPage({ params }: { params: Params }) {
           {e.location ? (
             <p className="muted">
               {fmt(x.place, { name: e.location.name, lat: coordinate(e.location.lat, x.compass.N, x.compass.S), lon: coordinate(e.location.lon, x.compass.E, x.compass.W) })}{' '}
-              <Link href={href(`${focus}&view=map`)} prefetch={false}>{x.showOnMap}</Link>
+              {onBasemap(e.location) ? (
+                <Link href={href(`${focus}&view=map`)} prefetch={false}>{x.showOnMap}</Link>
+              ) : (
+                <span data-testid="place-beyond-map">{fmt(x.beyondMap, { extent: basemapExtentText(t.map.basemap) })}</span>
+              )}
             </p>
           ) : null}
         </div>
@@ -208,6 +214,29 @@ export default async function EntityPage({ params }: { params: Params }) {
                 <GradeBadge grade={ext.grade} t={t.labels} />
                 <ul className="dating__sources">
                   {ext.sources.map((s, j) => (
+                    <li key={j}>{src(s)}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {e.routes?.length ? (
+        <section aria-labelledby="routes">
+          <h2 id="routes">{x.routes}</h2>
+          <ul className="claims">
+            {e.routes.map((r, i) => (
+              <li key={i}>
+                <p>
+                  {rich(x.route, { label: <span lang={lang}>{r.label}</span>, kind: t.labels.routeKind[r.kind] })}
+                  {r.from !== undefined && r.to !== undefined ? ` (${fmt(tf.terms.range, { from: formatYear(r.from, 'year', false, 0, tf), to: formatYear(r.to, 'year', false, 0, tf) })})` : ''}
+                  {r.note ? <span lang={lang}>. {r.note}</span> : ''}
+                </p>
+                <GradeBadge grade={r.grade} t={t.labels} />
+                <ul className="dating__sources">
+                  {r.sources.map((s, j) => (
                     <li key={j}>{src(s)}</li>
                   ))}
                 </ul>

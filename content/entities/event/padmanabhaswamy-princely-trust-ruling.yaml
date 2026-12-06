@@ -1,0 +1,28 @@
+id: event.padmanabhaswamy-princely-trust-ruling
+type: event
+kind: event
+names:
+  en: "The Supreme Court recognizes the Travancore family's stewardship of Padmanabhaswamy temple"
+summary: >-
+  The Supreme Court held that the death of the last ruler of Travancore did not extinguish the family's right of shebaitship, or stewardship, over the temple. It approved committees for temple administration and advice.
+summaries:
+  kids: >-
+    The Court ruled that the former royal family's duty and right to care for the temple continued after the last ruler died.
+  teen: >-
+    The Court distinguished hereditary stewardship of the deity and its property from political sovereignty. It approved a committee structure for exercising temple administration.
+region: "Thiruvananthapuram, Kerala"
+datings:
+  - method: documentary
+    range: { earliest: "2020", latest: "2020", precision: day, circa: false }
+    grade: A
+    label: "13 July 2020 judgment"
+    sources: ["src.sci-2020-padmanabhaswamy-judgment"]
+claims:
+  - text: >-
+      The Court set aside the Kerala High Court's directions and recognized the continuation of shebaitship under the family's law and custom.
+    grade: A
+    sources: ["src.sci-2020-padmanabhaswamy-judgment"]
+relations:
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+tags: ["travancore","temple-administration","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

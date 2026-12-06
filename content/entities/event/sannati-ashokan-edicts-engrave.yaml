@@ -1,0 +1,38 @@
+id: "event.sannati-ashokan-edicts-engrave"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mauryan masons engrave Ashoka's edicts at Sannati"
+summary: >-
+  An inscribed slab recovered at Sannati preserves parts of Major Rock Edicts XII and XIV and the
+  Separate Edicts. It records the local dissemination of Ashoka's dhamma policy in the southern Deccan.
+summaries:
+  kids: >-
+    A stone found at Sannati carries parts of Ashoka's messages. The writing shows that his orders reached
+    what is now northern Karnataka.
+  teen: >-
+    The Sannati fragments combine two major edicts with material from the Separate Edicts. Their reuse at a
+    later temple is part of the slab's subsequent history.
+region: "Sannati, Karnataka"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "260 BCE", latest: "232 BCE", precision: "decade", circa: true }
+    grade: "B"
+    label: "Mauryan edict programme in the Deccan"
+    sources: ["src.smith-2003-context-content-composition", "src.thapar-2012-asoka-decline-mauryas"]
+    note: >-
+      The text and Brahmi script identify the carving as part of Ashoka's third-century BCE programme.
+claims:
+  - text: >-
+      The Sannati slab preserves passages identified as Major Rock Edicts XII and XIV and the Separate Edicts.
+    grade: "B"
+    sources: ["src.smith-2003-context-content-composition"]
+  - text: "The inscribed slab was recovered in reuse at the Chandralamba temple."
+    grade: "B"
+    sources: ["src.smith-2003-context-content-composition"]
+relations:
+  - { kind: "issued-by", target: "person.ashoka" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+  - { kind: "related-to", target: "event.ashoka-protects-brahmanas-shramanas" }
+tags: ["ashoka", "sannati", "rock-edicts"]
+review: { status: "draft", author: "codex-gpt-6" }

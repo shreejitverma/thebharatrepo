@@ -4,6 +4,7 @@ kind: person
 names:
   en: Rudradeva Kakatiya
   iast: Rudradeva
+  native: रुद्रदेव
 summary: Rudradeva was a Kakatiya king whose reign marked the emergence of the dynasty as an
   independent power. His inscription at Hanamkonda helps date this transition.
 summaries:
@@ -12,6 +13,7 @@ summaries:
   teen: The Hanamkonda record provides an anchor for the Kakatiyas' move from subordinate chiefs to
     sovereign rulers in the twelfth century.
 region: Telangana
+location: { name: "Hanamkonda (principal seat)", lat: 18.0073, lon: 79.5515 }
 datings:
   - method: scholarly-consensus
     range:

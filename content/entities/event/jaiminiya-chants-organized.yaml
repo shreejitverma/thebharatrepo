@@ -1,0 +1,37 @@
+id: event.jaiminiya-chants-organized
+type: event
+kind: dharma
+names:
+  en: "Jaiminiya teachers arrange their inherited Soma chants"
+  iast: "Jaiminīya-sāman-vyūha"
+  native: "जैमिनीय-सामन्-व्यूह"
+summary: "The Jaiminiya school arranged a Samaveda of its own, with a chant repertory, a Brahmana, and a Shrauta Sutra distinct from the Kauthuma-Ranayaniya line. H. W. Bodewitz translated the Jaiminiya Brahmana's extensive treatment of the Jyotishtoma Soma sacrifice."
+summaries:
+  kids: "One group of Samaveda priests, the Jaiminiyas, kept their own book of chants for the Soma sacrifice. It is related to the other Samaveda schools but preserves distinct melodies and prose."
+  teen: "Asko Parpola surveyed the Jaiminiya literature preserved in Kerala and Tamil Nadu, and H. W. Bodewitz translated Jaiminiya Brahmana 1.66-364 on the Jyotishtoma. Together they document a Samavedic ritual tradition independent of the Kauthuma Panchavimsha."
+region: "Jaiminiya Samavedic schools (later preserved in Kerala and Tamil Nadu)"
+datings:
+  - method: textual-internal
+    range: { earliest: "900 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Arrangement of the Jaiminiya Soma repertory"
+    sources:
+      - src.parpola-1973-jaiminiya-samaveda
+      - src.bodewitz-1990-jyotistoma-ritual
+      - src.gonda-1975-vedic-literature
+    note: "Parpola reviewed the Jaiminiya corpus and Bodewitz translated the Brahmana's Jyotishtoma section. The range covers the early first-millennium BCE formation of that school repertory."
+claims:
+  - text: "The Jaiminiya Samaveda possesses its own Samhita, Gana chant books, Brahmana, Upanishad Brahmana, and Shrautasutra, transmitted apart from the Kauthuma and Ranayaniya schools."
+    grade: A
+    sources:
+      - src.parpola-1973-jaiminiya-samaveda
+      - src.gonda-1975-vedic-literature
+  - text: "Bodewitz's translation of Jaiminiya Brahmana 1.66-364 sets out that school's liturgical and theological account of the Jyotishtoma Soma rite."
+    grade: A
+    sources:
+      - src.bodewitz-1990-jyotistoma-ritual
+relations:
+  - { kind: related-to, target: text.samaveda }
+  - { kind: related-to, target: tradition.soma-ritual }
+tags: ["jaiminiya", "samaveda", "soma"]
+review: { status: draft, author: "grok-4.7" }

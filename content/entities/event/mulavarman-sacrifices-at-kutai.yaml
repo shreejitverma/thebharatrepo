@@ -1,0 +1,57 @@
+id: event.mulavarman-sacrifices-at-kutai
+type: event
+kind: dharma
+names:
+  en: Mulavarman erects sacrificial yupa pillars at Kutai
+  iast: Mūlavarmaṇo yūpa-pratiṣṭhā
+  native: मूलवर्मणो यूपप्रतिष्ठा
+summary: >-
+  In East Kalimantan around 400 CE, King Mulavarman erected stone yupa sacrificial posts inscribed
+  in Sanskrit verse to commemorate Vedic rituals and royal gifts to Brahmanas. The Kutai pillars
+  are among the earliest known Sanskrit inscriptions in maritime Southeast Asia.
+summaries:
+  kids: >-
+    About 1,600 years ago on the island of Borneo, King Mulavarman set up tall inscribed stones
+    recording gifts of cattle, gold, and land after sacred rituals.
+  teen: >-
+    Carved in Sanskrit verse and Southern Brahmi script, the Kutai yupa pillars show Vedic-style
+    royal sacrifice and Brahmana patronage established in East Borneo around 400 CE.
+region: Muara Kaman, Kutai, East Kalimantan, Indonesia
+location: { name: "Muara Kaman, Kutai", lat: -0.15, lon: 116.72 }
+datings:
+  - method: epigraphic
+    range: { earliest: "375 CE", latest: "450 CE", best: "400 CE", precision: century, circa: true }
+    grade: B
+    label: Palaeographic dating of the Kutai yupa script
+    sources:
+      - src.vogel-1918-yupa-inscriptions-mulavarman
+      - src.sircar-1942-select-inscriptions-vol-1
+      - src.coedes-1968-indianized-states
+      - src.christie-1995-state-formation-sea
+    note: Undated in an era; Kern proposed about 400 CE and later epigraphists, including Sircar, date the Southern Brahmi script to the late fourth or early fifth century CE.
+claims:
+  - text: >-
+      Seven stone yupa inscriptions from Muara Kaman record that Mulavarman, son of Ashvavarman
+      and grandson of Kundungga, performed a Bahusuvarnaka sacrifice and made gifts to Brahmanas
+      at Vaprakeshvara.
+    grade: A
+    sources:
+      - src.vogel-1918-yupa-inscriptions-mulavarman
+      - src.christie-1995-state-formation-sea
+  - text: >-
+      The pillars adapt Vedic sacrificial post terminology and South Indian script forms to a
+      local Southeast Asian court setting.
+    grade: B
+    sources:
+      - src.pollock-2006-language-of-the-gods
+      - src.manguin-2011-early-interactions-south-southeast-asia
+relations:
+  - { kind: related-to, target: tradition.shrauta-ritual }
+wikidata: null
+image:
+  commons: "File:Museum Nasional 11022026 Sekumpulan Prasasti Yupa Kutai.jpg"
+  alt: Inscribed stone yupa sacrificial posts of King Mulavarman from Kutai in the National Museum of Indonesia
+  credit: Affandy Murad
+  license: CC BY-SA 4.0
+tags: [kutai, borneo, yupa, sanskrit-epigraphy, vedic-sacrifice]
+review: { status: draft, author: "gemini-4-hydrogen" }

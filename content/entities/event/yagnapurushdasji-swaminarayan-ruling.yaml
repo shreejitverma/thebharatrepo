@@ -1,0 +1,29 @@
+id: event.yagnapurushdasji-swaminarayan-ruling
+type: event
+kind: event
+names:
+  en: "The Supreme Court upholds temple-entry legislation for Swaminarayan shrines"
+summary: >-
+  The Supreme Court rejected a claim that Swaminarayan shrines fell outside the Bombay temple-entry law because their followers constituted a separate religion. The judgment discussed the diversity of schools and practices within Hinduism.
+summaries:
+  kids: >-
+    The Court ruled that the law opening public Hindu temples also applied to the Swaminarayan temples in the case.
+  teen: >-
+    The plaintiffs argued that the Swaminarayan community was distinct from Hinduism and that its shrines were outside the law. The judges treated the community as a Hindu denomination for purposes of the statute.
+region: "Gujarat"
+datings:
+  - method: documentary
+    range: { earliest: "1966", latest: "1966", precision: day, circa: false }
+    grade: A
+    label: "14 January 1966 judgment"
+    sources: ["src.supreme-court-1966-yagnapurushadji"]
+claims:
+  - text: >-
+      The Court upheld the application of the Bombay Hindu Places of Public Worship (Entry Authorisation) Act to the temples in dispute.
+    grade: A
+    sources: ["src.supreme-court-1966-yagnapurushadji"]
+relations:
+  - { kind: related-to, target: event.devaru-temple-entry-judgment }
+  - { kind: related-to, target: event.swaminarayan-establishes-two-seats }
+tags: ["swaminarayan","temple-entry","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

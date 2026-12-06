@@ -1,0 +1,54 @@
+id: "event.kharavela-commissions-ascetic-shelters"
+type: "event"
+kind: "dharma"
+names:
+  en: "Kharavela sponsors shelters for Jain ascetics on Kumari Hill"
+summary: >-
+  The Hathigumpha inscription credits Kharavela with works for ascetics on Kumari Hill in his thirteenth
+  regnal year. Scholars disagree on the calendar placement of that year and on details in the weathered
+  passage.
+summaries:
+  kids: >-
+    An inscription tells how King Kharavela supported ascetics who stayed on a hill in present-day Odisha.
+  teen: >-
+    The last dated section of the Hathigumpha inscription links Kharavela's patronage to Jain ascetics at
+    Udayagiri. Its regnal year is legible in published editions, while the calendar date of his reign is
+    disputed.
+region: "Udayagiri near Bhubaneswar, Odisha"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "100 BCE", latest: "1 BCE", precision: "century", circa: true }
+    grade: "B"
+    label: "First-century BCE palaeographic placement"
+    sources:
+      - "src.salomon-1998-indian-epigraphy"
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "The Hathigumpha Inscription of Kharavela" }
+    note: >-
+      Comparison with developed post-Mauryan Brahmi places the reign and the thirteenth-year patronage in the
+      first century BCE.
+  - method: "epigraphic"
+    range: { earliest: "200 BCE", latest: "151 BCE", precision: "century", circa: true }
+    grade: "C"
+    label: "Jayaswal and Banerji's earlier placement"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "The Hathigumpha Inscription of Kharavela" }
+      - { id: "src.stewart-2025-classical-art-and-ancient-india", locator: "Upinder Singh, Yavanas in Early Indian Inscriptions" }
+    note: >-
+      The earlier estimate follows their proposed identification of a damaged royal name with the Indo-Greek
+      Demetrius.
+claims:
+  - text: >-
+      The thirteenth-year passage describes works for ascetics on Kumari Hill, identified with Udayagiri.
+    grade: "B"
+    sources:
+      - { id: "src.sastri-1930-epigraphia-indica-vol-20", locator: "The Hathigumpha Inscription of Kharavela" }
+      - "src.dundas-2002-the-jains"
+relations:
+  - { kind: "related-to", target: "person.kharavela" }
+  - { kind: "located-at", target: "site.udayagiri-khandagiri-caves" }
+  - { kind: "related-to", target: "artifact.hathigumpha-inscription" }
+debate: >-
+  Palaeographic comparison favours the first century BCE. An earlier reconstruction by Jayaswal and
+  Banerji depends on a disputed reading and identification of a royal name.
+tags: ["jainism", "kalinga", "ascetic-patronage"]
+review: { status: "draft", author: "codex-gpt-6" }

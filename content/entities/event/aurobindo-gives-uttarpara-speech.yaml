@@ -1,0 +1,31 @@
+id: event.aurobindo-gives-uttarpara-speech
+type: event
+kind: dharma
+names:
+  en: "Aurobindo speaks at Uttarpara after his acquittal"
+  native: "উত্তরপাড়া অভিভাষণ"
+  nativeLang: bn
+  iast: "Uttarapāṛā Abhibhāṣaṇ"
+summary: "Aurobindo Ghose spoke at Uttarpara on 30 May 1909, after his acquittal in the Alipore bomb case. He described religious experiences he said he had in prison and linked his understanding of Sanatana Dharma to Indian nationalism."
+summaries:
+  kids: "After leaving prison, Aurobindo gave a speech about his religious beliefs and what they meant for India's future."
+  teen: "At Uttarpara, Aurobindo used his account of prison to explain a religious understanding of national life. His speech treated Sanatana Dharma as central to India's purpose."
+region: "Uttarpara, Bengal"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1909", latest: "1909", precision: day, circa: false }
+    grade: B
+    sources: [src.heehs-2008-lives-of-sri-aurobindo]
+    note: "Heehs dates the address at Uttarpara to 30 May 1909."
+claims:
+  - text: "Aurobindo gave the address after being acquitted in the Alipore case."
+    grade: B
+    sources: [src.heehs-2008-lives-of-sri-aurobindo]
+  - text: "Aurobindo connected his reported prison experiences and his account of Sanatana Dharma to his understanding of Indian nationalism."
+    grade: B
+    sources: [src.heehs-2008-lives-of-sri-aurobindo]
+relations:
+  - { kind: related-to, target: person.sri-aurobindo }
+  - { kind: related-to, target: event.pondicherry-ashram-consolidates }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

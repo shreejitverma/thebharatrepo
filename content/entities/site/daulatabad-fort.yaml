@@ -3,6 +3,9 @@ type: "site"
 kind: "art"
 names:
   en: "Daulatabad Fort"
+  iast: Daulatābād Killā
+  native: दौलताबाद किल्ला
+  nativeLang: mr
 summary: "Devagiri, later called Daulatabad, was a Yadava capital and a fortified centre used by the
   Delhi Sultanate and later Deccan states. Its walls and scarped hill preserve defences built across
   several periods."
@@ -12,6 +15,7 @@ summaries:
   teen: "The stronghold served different regimes and preserves several building phases. Muhammad bin
     Tughluq used the renamed Daulatabad as a centre of government for the Deccan."
 region: "Daulatabad, Maharashtra"
+location: { name: "Daulatabad (Devagiri), Maharashtra", lat: 19.9445, lon: 75.2172 }
 datings:
   - method: "art-historical"
     range:

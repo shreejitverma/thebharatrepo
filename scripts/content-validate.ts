@@ -24,7 +24,7 @@ if (report) {
   const scholarly = datings.filter((d) => !isTraditional(d.method));
   const ab = scholarly.filter((d) => d.grade === 'A' || d.grade === 'B').length;
   const cited = new Set<string>();
-  for (const e of ents) for (const d of [...e.datings, ...e.claims]) for (const s of d.sources) cited.add(citationId(s));
+  for (const e of ents) for (const d of [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? [])]) for (const s of d.sources) cited.add(citationId(s));
   for (const a of g.articles) {
     for (const c of a.inlineCitations) cited.add(c.id);
     for (const d of a.datings) for (const s of d.sources) cited.add(citationId(s));
@@ -44,7 +44,7 @@ if (report) {
   console.log(`  entities with kids summary: ${ents.filter((e) => e.summaries?.kids).length}`);
   if (unused.length) console.log(`  unused sources: ${unused.join(', ')}`);
   const located = ents.filter((e) => e.location).length;
-  console.log(`  entities with a place: ${located}, with an extent: ${ents.filter((e) => e.extents?.length).length}`);
+  console.log(`  entities with a place: ${located}, with an extent: ${ents.filter((e) => e.extents?.length).length}, with a route: ${ents.filter((e) => e.routes?.length).length}`);
   console.log(`  entities with relations (either direction): ${ents.filter((e) => e.relations.length || g.inbound.get(e.id)?.length).length}`);
   const byRelation = Object.entries(g.relationStats.byKind)
     .sort((a, b) => b[1] - a[1])

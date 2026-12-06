@@ -3,6 +3,8 @@ type: person
 kind: person
 names:
   en: Alauddin Hasan Bahman Shah
+  iast: ʿAlāʾ al-Dīn Ḥasan Bahman Shāh
+  native: علاء الدین حسن بهمن شاه
 summary: Alauddin Hasan Bahman Shah founded the Bahmani Sultanate in the Deccan. He established a
   court at Gulbarga following the revolt against Muhammad bin Tughluq's government.
 summaries:
@@ -11,6 +13,7 @@ summaries:
   teen: Hasan's accession grew from a revolt of military elites against Delhi's government. Gulbarga
     served as the dynasty's first capital.
 region: Deccan
+location: { name: "Gulbarga (principal seat)", lat: 17.3333, lon: 76.8333 }
 datings:
   - method: documentary
     range:

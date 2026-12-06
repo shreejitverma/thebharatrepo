@@ -1,0 +1,38 @@
+id: event.yajnavalkya-vajasaneyi-split
+type: event
+kind: dharma
+names:
+  en: "Yajnavalkya leaves Vaishampayana and transmits the Vajasaneyi corpus"
+  iast: "Yājñavalkya-Vājasaneyi-pravacana"
+  native: "याज्ञवल्क्य-वाजसनेयि-प्रवचन"
+summary: "Puranic tradition says Yajnavalkya vomited the Yajurveda he had learned from Vaishampayana, then received a fresh collection from the Sun. That story explains the split between the Black Yajurveda and the White, or Vajasaneyi, schools. It is traditional lineage narrative."
+summaries:
+  kids: "A traditional story says the teacher Yajnavalkya gave back the prayers he had learned and received a new, clear collection from the Sun. That is how the White Yajurveda is said to have begun."
+  teen: "The Vishnu Purana traces the White Yajurveda to Yajnavalkya's break with Vaishampayana. The Black Yajurveda keeps mantra and explanation mixed, while the Vajasaneyi Samhita sets the spoken formulas in their own collection."
+region: "Yajurvedic schools of northern India, in the traditional account"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Traditional Puranic reckoning (Dvapara-Kali transition)"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.olivelle-1998-early-upanisads
+    note: "The Vishnu Purana places Yajnavalkya with Vaishampayana at the traditional transition from the Dvapara to the Kali Yuga. Episodes of that teacher and his milieu are carried in the same frame. The calendar year 3102 BCE is the conventional epoch of that transition, not a historical life date."
+claims:
+  - text: "The Vishnu Purana, in Wilson's translation, tells that Yajnavalkya parted from Vaishampayana and received the Yajurveda of the Vajasaneyins from the Sun."
+    grade: A
+    sources:
+      - src.wilson-1840-vishnu-purana
+  - text: "The surviving White Yajurveda is the Vajasaneyi Samhita, transmitted in the Madhyandina and Kanva recensions, with the Shatapatha Brahmana as its main prose companion."
+    grade: A
+    sources:
+      - src.gonda-1975-vedic-literature
+      - src.eggeling-1882-satapatha-brahmana-part-1
+relations:
+  - { kind: related-to, target: person.yajnavalkya }
+  - { kind: related-to, target: text.shukla-yajurveda }
+  - { kind: related-to, target: text.krishna-yajurveda }
+  - { kind: related-to, target: event.madhyandina-kanva-divergence }
+tags: ["yajnavalkya", "vajasaneyi", "yajurveda"]
+review: { status: draft, author: "grok-4.7" }

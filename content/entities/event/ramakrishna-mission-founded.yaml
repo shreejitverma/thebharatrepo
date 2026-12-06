@@ -1,0 +1,32 @@
+id: event.ramakrishna-mission-founded
+type: event
+kind: dharma
+names:
+  en: "Vivekananda and fellow disciples found the Ramakrishna Mission"
+  native: "রামকৃষ্ণ মিশন প্রতিষ্ঠা"
+  nativeLang: bn
+  iast: "Rāmakṛṣṇa Miśan Pratiṣṭhā"
+summary: "Vivekananda and fellow disciples established the Ramakrishna Mission Association in Calcutta in 1897. It put religious teaching and organized public service on a common footing."
+summaries:
+  kids: "Vivekananda and others started a group that would teach about religion and help people in need."
+  teen: "The new association brought monks and lay supporters together for religious teaching and public service. The monastic community of Ramakrishna's disciples already existed."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1897", latest: "1897", precision: day, circa: false }
+    grade: B
+    sources: [src.beckerlegge-2000-ramakrishna-mission]
+    note: "The inaugural meeting was held on 1 May 1897."
+claims:
+  - text: "The Mission Association was founded in 1897 and took shape alongside the developing Ramakrishna Math."
+    grade: B
+    sources: [src.beckerlegge-2000-ramakrishna-mission]
+  - text: "The movement gave organized service a religious significance and made it a collective undertaking."
+    grade: B
+    sources: [src.beckerlegge-2000-ramakrishna-mission, src.beckerlegge-2021-vivekananda-rock-memorial]
+relations:
+  - { kind: related-to, target: person.swami-vivekananda }
+  - { kind: related-to, target: person.ramakrishna }
+  - { kind: related-to, target: event.belur-math-ground-consecrated }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

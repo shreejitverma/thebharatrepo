@@ -18,6 +18,7 @@ summaries:
     The Jnaneshwari presents the Bhagavad Gita in the Marathi language through verse and commentary.
     Its closing verses are used to date the work to 1290.
 region: Maharashtra, India
+location: { name: "Nevasa, Ahmednagar district (place of completion per colophon)", lat: 19.5333, lon: 74.9333 }
 datings:
   - method: textual-internal
     range: { earliest: "1290 CE", latest: "1290 CE", precision: year, circa: false }

@@ -1,0 +1,42 @@
+id: event.mahidasa-aitareya-recognition
+type: event
+kind: dharma
+names:
+  en: "Mahidasa Aitareya gains priestly standing"
+  iast: "Mahidāsa Aitareya-pratiṣṭhā"
+  native: "महिदास ऐतरेय-प्रतिष्ठा"
+summary: "Chandogya Upanishad 3.16 names Mahidasa Aitareya and gives him a life of one hundred and sixteen years. Later Aitareya tradition connects him with Itara, his mother, and with the school that bears that name. The life story is traditional."
+summaries:
+  kids: "An Upanishad names a teacher called Mahidasa Aitareya and says he lived a very long life. His school's name is traditionally tied to his mother, Itara."
+  teen: "Chandogya Upanishad 3.16.7 identifies Mahidasa Aitareya and numbers his years. Arthur Berriedale Keith, introducing the Aitareya Aranyaka, reports the tradition that Mahidasa was the son of Itara and the authority of that school."
+region: "Aitareya school, in the traditional account"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Traditional Dvapara horizon of Shruti teachers"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: "Tradition gives Mahidasa no year. It counts the Aitareya Brahmana among the Shruti of the Rigveda, which the Puranas say Krishna Dvaipayana Vyasa arranged in the twenty-eighth Dvapara Yuga, reckoned in Siddhantic chronology as 864,000 years ending at the Kali epoch of 3102 BCE; the range is that horizon."
+claims:
+  - text: "Chandogya Upanishad 3.16.7 names Mahidasa Aitareya and credits him with living one hundred and sixteen years through ritual-contemplative knowledge of the life breaths."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 3.16.7" }
+  - text: "Sayana's tradition, reported by Keith, makes Mahidasa, son of Itara, the author of the Aitareya Brahmana and Aranyaka: his father preferred the sons of other wives until Itara's devotion to the goddess Earth secured him honour. Keith calls the story worthless as history."
+    grade: B
+    sources:
+      - src.keith-1909-aitareya-aranyaka
+      - src.keith-1920-rigveda-brahmanas
+  - text: "Modern philology dates the Aitareya Brahmana, Aitareya Aranyaka, and Chandogya Upanishad broadly between 800 and 500 BCE; these date the texts rather than a biography of Mahidasa."
+    grade: C
+    sources:
+      - src.keith-1909-aitareya-aranyaka
+      - src.olivelle-1998-early-upanisads
+relations:
+  - { kind: related-to, target: text.chandogya-upanishad }
+  - { kind: related-to, target: text.aitareya-upanishad }
+  - { kind: related-to, target: text.aitareya-brahmana }
+tags: ["mahidasa", "aitareya"]
+review: { status: draft, author: "grok-4.7" }

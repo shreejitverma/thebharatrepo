@@ -1,0 +1,41 @@
+id: event.durban-second-river-temple-opens
+type: event
+kind: dharma
+names:
+  en: "Worshippers establish a replacement Umbilo temple in Durban"
+summary: "A replacement Umbilo temple was established on higher ground at Cato Manor. Published heritage accounts date construction to 1940, 1946 or 1947."
+summaries:
+  kids: "Worshippers had a new temple built above the Umbilo River. Sacred images from the old temple were moved to the new one."
+  teen: "The current Umbilo temple stands above the river and carries on aspects of the older shrine's worship. Published heritage accounts give different dates for construction of the replacement."
+region: "Cato Manor, Durban, South Africa"
+datings:
+  - method: documentary
+    range: { earliest: "1940", latest: "1940", precision: year, circa: false }
+    grade: C
+    sources: [src.artefacts-kristappa-reddy]
+    label: "Artefacts architecture reference chronology"
+  - method: documentary
+    range: { earliest: "1946", latest: "1946", precision: year, circa: false }
+    grade: C
+    sources: [src.south-african-history-online-2017-river-temples]
+    label: "South African History Online chronology"
+  - method: documentary
+    range: { earliest: "1947", latest: "1947", precision: year, circa: false }
+    grade: C
+    sources: [src.saia-umbilo-temple]
+    label: "South African Institute of Architects chronology"
+claims:
+  - text: "The Artefacts architectural reference dates rebuilding at Cato Manor to 1940."
+    grade: C
+    sources: [src.artefacts-kristappa-reddy]
+  - text: "South African History Online dates construction at Cato Manor to 1946 and says images from the earlier shrine were transferred there."
+    grade: C
+    sources: [src.south-african-history-online-2017-river-temples]
+  - text: "The KwaZulu-Natal branch of the South African Institute of Architects dates the replacement to 1947 and attributes the earlier shrine's loss to flooding."
+    grade: C
+    sources: [src.saia-umbilo-temple]
+relations:
+  - { kind: succeeded, target: event.umbilo-river-shrine-built }
+debate: "The Artefacts architectural reference gives 1940, South African History Online gives 1946 and the South African Institute of Architects gives 1947. The accounts agree on the relocation to Cato Manor."
+tags: ["hindu diaspora","south africa","temple"]
+review: { status: draft, author: codex-gpt-6 }

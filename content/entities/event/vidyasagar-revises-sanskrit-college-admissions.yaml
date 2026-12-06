@@ -1,0 +1,70 @@
+id: event.vidyasagar-revises-sanskrit-college-admissions
+type: event
+kind: event
+names:
+  en: Ishwar Chandra Vidyasagar opens Calcutta Sanskrit College admissions beyond Brahmin and Vaidya castes
+  iast: Īśvaracandra-Vidyāsāgara-kṛta-Saṃskṛta-kalej-praveśa-saṃskāraḥ
+  native: ঈশ্বরচন্দ্র বিদ্যাসাগরের সংস্কৃত কলেজের প্রবেশাধিকার সংস্কার
+  nativeLang: bn
+summary: >-
+  Appointed principal of the Government Sanskrit College in Calcutta in January 1851, educator and
+  reformer Ishwar Chandra Vidyasagar revised its admission rules between 1851 and 1854 to admit
+  Kayastha students and subsequently other upper-status non-Brahmin Hindu castes. While broadening
+  institutional Sanskrit study, he simultaneously retained boundaries against lower-status
+  commercial castes.
+summaries:
+  kids: >-
+    In the 1850s, Principal Ishwar Chandra Vidyasagar changed the rules at Calcutta's Sanskrit
+    College so non-Brahmin students, starting with Kayasthas, could enroll and study Sanskrit.
+  teen: >-
+    Between 1851 and 1854, Ishwar Chandra Vidyasagar opened Calcutta Sanskrit College to Kayasthas
+    and selected non-Brahmin Hindu castes, reshaping social access to formal Sanskrit learning
+    while navigating orthodox opposition.
+region: Calcutta (Kolkata), West Bengal
+location:
+  name: College Street, Kolkata
+  lat: 22.575
+  lon: 88.363
+datings:
+  - method: documentary
+    range:
+      earliest: 1851
+      latest: 1854
+      precision: year
+      circa: false
+    grade: A
+    label: Principalship reforms of 1851 and 1854 in college records
+    sources:
+      - src.hatcher-2014-vidyasagar
+      - src.rocher-1998-idioms-of-improvement-review
+    note: >-
+      Official correspondence of Vidyasagar with the Council of Education records the admission of
+      Kayastha boys in 1851 and the further expansion of non-Brahmin admissions in 1854.
+claims:
+  - text: >-
+      After becoming Principal in January 1851, Vidyasagar secured permission to admit Kayastha
+      students alongside Brahmins and Vaidyas, and in 1854 proposed opening classes to other
+      respectable Hindu castes.
+    grade: B
+    sources:
+      - src.hatcher-2014-vidyasagar
+      - src.rocher-1998-idioms-of-improvement-review
+  - text: >-
+      At the same time, Vidyasagar declined requests to admit Subarnabanik students, balancing
+      reformist access against conservative resistance from Sanskrit pandits.
+    grade: B
+    sources:
+      - src.hatcher-2014-vidyasagar
+relations:
+  - kind: related-to
+    target: person.ishwar-chandra-vidyasagar
+  - kind: related-to
+    target: event.calcutta-sanskrit-college-founded
+tags:
+  - vidyasagar
+  - sanskrit-college
+  - social-reform
+  - calcutta
+review:
+  status: draft
+  author: gemini-4-hydrogen

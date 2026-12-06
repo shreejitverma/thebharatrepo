@@ -1,0 +1,36 @@
+id: event.umbilo-river-shrine-built
+type: event
+kind: dharma
+names:
+  en: "Hindu worshippers build the original Umbilo River temple"
+summary: "Hindu worshippers built a temple by the Umbilo River during the era of indenture. South African History Online dates the original shrine to 1875, while historical geographer Dianne Scott gives 1889."
+summaries:
+  kids: "Hindu worshippers built a temple beside the Umbilo River. When a later temple took its place, some of the sacred images were moved there."
+  teen: "The original temple stood by the Umbilo River near Bayhead. It was built during the era of Indian indenture and is remembered through images kept at the later Umbilo temple."
+region: "Umbilo River, Natal (Durban, South Africa)"
+datings:
+  - method: documentary
+    range: { earliest: "1875", latest: "1875", precision: year, circa: false }
+    grade: C
+    sources: [src.south-african-history-online-2017-river-temples]
+    label: "South African History Online chronology"
+  - method: documentary
+    range: { earliest: "1889", latest: "1889", precision: year, circa: false }
+    grade: C
+    sources: [{ id: src.scott-1994-communal-space-construction, locator: "p. 181" }]
+    label: "Dianne Scott’s chronology"
+claims:
+  - text: "South African History Online places the original River Temple near Bayhead and dates its construction to 1875."
+    grade: C
+    sources: [src.south-african-history-online-2017-river-temples]
+  - text: "Dianne Scott dates the first Umbilo or Rossburgh temple to 1889 and describes several rebuildings after floods."
+    grade: C
+    sources: [{ id: src.scott-1994-communal-space-construction, locator: "p. 181" }]
+  - text: "The same heritage account records the transfer of images from the original temple to the temple at Cato Manor."
+    grade: B
+    sources: [src.south-african-history-online-2017-river-temples]
+relations:
+  - { kind: related-to, target: event.truro-reaches-natal }
+debate: "Both accounts describe an early temple on the Umbilo River and its loss to flooding. Dianne Scott dates the first building to 1889, and South African History Online dates it to 1875."
+tags: ["hindu diaspora","temple","south africa"]
+review: { status: draft, author: codex-gpt-6 }

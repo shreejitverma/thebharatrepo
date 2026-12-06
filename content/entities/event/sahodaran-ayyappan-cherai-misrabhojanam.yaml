@@ -1,0 +1,27 @@
+id: event.sahodaran-ayyappan-cherai-misrabhojanam
+type: event
+kind: event
+names:
+  en: "Sahodaran Ayyappan hosts an inter-caste meal at Cherai"
+  native: "ചെറായിയിലെ മിശ്രഭോജനം"
+  nativeLang: ml
+  iast: "Ceṟāyiyile Miśrabhōjanaṃ"
+summary: "In 1917 Sahodaran Ayyappan organized a communal meal at Cherai that brought Ezhava and Pulaya participants together. Eating together challenged caste rules that kept the communities apart."
+summaries:
+  kids: "Ayyappan invited people from different castes to share a meal. At the time, rules about caste often stopped people from eating together."
+  teen: "The Misra Bhojanam made shared dining a public act against caste segregation. It showed how a familiar social practice could be used to challenge inherited restrictions."
+region: "Cherai, Cochin State"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1917", latest: "1917", precision: year, circa: false }
+    grade: B
+    sources: [src.harikrishnan-2023-social-spaces-and-the-public-sphere]
+    note: "Harikrishnan places the Cherai inter-dining episode in 1917."
+claims:
+  - text: "Ayyappan organized the meal with participants from communities separated by caste rules, including Ezhavas and Pulayas."
+    grade: B
+    sources: [src.harikrishnan-2023-social-spaces-and-the-public-sphere]
+relations:
+  - { kind: related-to, target: person.narayana-guru }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

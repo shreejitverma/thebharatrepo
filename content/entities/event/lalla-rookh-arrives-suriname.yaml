@@ -1,0 +1,25 @@
+id: event.lalla-rookh-arrives-suriname
+type: event
+kind: event
+names:
+  en: "The Lalla Rookh brings indentured Indian workers to Suriname"
+summary: "The Lalla Rookh reached Suriname on 5 June 1873 with indentured migrants from India. The voyage opened the recorded migration under which Suriname's Hindustani communities took shape."
+summaries:
+  kids: "The Lalla Rookh carried workers from India to Suriname. The ship's records help families learn about people who made the journey."
+  teen: "The Dutch National Archives indexes the Lalla Rookh as the opening voyage in its Suriname registers for indentured workers from India. Later Hindu institutions in Paramaribo grew out of this migrant society."
+region: "Suriname"
+datings:
+  - method: documentary
+    range: { earliest: "1873", latest: "1873", precision: day, circa: false }
+    grade: A
+    sources: [src.nationaal-archief-hindostaanse-contractarbeiders]
+    label: "Arrival on 5 June 1873"
+claims:
+  - text: "The Dutch National Archives lists the Lalla Rookh under 5 June 1873 and gives the migration register numbers B/1 through B/410."
+    grade: A
+    sources: [src.nationaal-archief-hindostaanse-contractarbeiders]
+  - text: "Freek Bakker documents how Surinamese Hindus later formed distinct Sanatani and Arya Samaj institutions."
+    grade: B
+    sources: [src.bakker-2013-arya-dewaker-mandir]
+tags: ["hindu diaspora","indenture","suriname"]
+review: { status: draft, author: codex-gpt-6 }

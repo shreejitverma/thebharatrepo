@@ -1,0 +1,25 @@
+id: event.flushing-ganesha-temple-consecrated
+type: event
+kind: dharma
+names:
+  en: "The Hindu Temple Society consecrates its Ganesha temple in Flushing"
+summary: "The Hindu Temple Society of North America consecrated its Ganesha temple in Flushing on 4 July 1977. Hindu families in Queens gained a purpose-built place for communal worship and religious ceremonies."
+summaries:
+  kids: "Hindu families in New York helped open a temple dedicated to Ganesha. They could gather there for prayers and important ceremonies."
+  teen: "The Hindu Temple Society of North America organized in 1970 and spent several years developing the Queens temple. Its 1977 consecration was part of a wider effort by Hindu associations to build permanent places of worship in the United States."
+region: "Flushing, Queens, New York, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1977", latest: "1977", precision: day, circa: false }
+    grade: B
+    sources: [src.eck-1998-darsan, src.kurien-2007-multicultural-table]
+    label: "Consecration on 4 July 1977"
+claims:
+  - text: "Diana Eck dates the Mahakumbhabhishekam consecration to 4 July 1977."
+    grade: B
+    sources: [src.eck-1998-darsan]
+  - text: "Prema Kurien describes how the New York group sought assistance from the temple at Tirupati in India."
+    grade: B
+    sources: [src.kurien-2007-multicultural-table]
+tags: ["hindu diaspora","temple","united states"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,43 @@
+id: event.brahmayamala-old-manuscript-copied
+type: event
+kind: dharma
+names:
+  en: A dated palm-leaf manuscript of the Brahmayamala is copied in Nepal
+  iast: Brahmayāmalasya Nepāla-saṃvat 172 tāḍapatra-likhanam
+  native: ब्रह्मयामलस्य नेपालसंवत् १७२ ताडपत्रलिखनम्
+summary: >-
+  In Nepal Samvat 172 (1052 CE), a scribe in the Kathmandu Valley completed a palm-leaf copy of
+  the Brahmayamala, also called the Picumata. Now in the National Archives, Kathmandu, the dated
+  codex is the oldest surviving witness to this early Shaiva tantra of Bhairava and yogini worship,
+  and the later paper manuscripts derive from it.
+summaries:
+  kids: >-
+    In 1052 CE, a scribe in Nepal finished copying a huge book on palm leaves called the Brahmayamala,
+    preserving one of the oldest known Tantric texts.
+  teen: >-
+    The 1052 CE palm-leaf manuscript from Nepal anchors the history of the Brahmayamala, a massive
+    early Shaiva tantra centered on Bhairava and yoginis. Other surviving copies derive from it.
+region: Kathmandu Valley, Nepal
+datings:
+  - method: documentary
+    range: { earliest: "1052", latest: "1052", precision: year, circa: false }
+    grade: A
+    label: Colophon dated Nepal Samvat 172 (1052 CE)
+    sources: [src.hatley-2018-brahmayamalatantra]
+    note: The manuscript's colophon is dated in the Nepal era, year 172, corresponding to 1052 CE.
+claims:
+  - text: >-
+      The 1052 CE codex, preserved in the National Archives, Kathmandu (NAK 3-370), is the oldest
+      manuscript of the Brahmayamala, and the other known manuscripts are paper copies descended
+      from it.
+    grade: A
+    sources: [src.hatley-2018-brahmayamalatantra]
+  - text: >-
+      Scholars date the composition of the Brahmayamala well before its 1052 CE copy, probably to
+      the seventh or eighth century CE among the early Bhairava and Vidyapitha tantras.
+    grade: B
+    sources: [src.hatley-2018-brahmayamalatantra, src.sanderson-2009-saiva-age]
+relations:
+  - { kind: related-to, target: text.shaiva-agamas }
+tags: [tantra, bhairava, yogini, manuscript, nepal]
+review: { status: draft, author: "gemini-4-hydrogen" }

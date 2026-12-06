@@ -3,6 +3,9 @@ type: event
 kind: event
 names:
   en: Treaty of Purandar (1665)
+  iast: Purandarcā Tah
+  native: पुरंदरचा तह
+  nativeLang: mr
 summary: Shivaji negotiated with the Mughal commander Mirza Raja Jai Singh during the siege of
   Purandar. The 1665 agreement ceded forts to the Mughals and allowed Shivaji to retain others.
 summaries:
@@ -11,6 +14,7 @@ summaries:
   teen: Jai Singh negotiated from a position of military strength. The terms reduced Shivaji's
     control of forts and brought his son Sambhaji into Mughal service.
 region: Purandar, present-day Maharashtra
+location: { name: "Purandar Fort, Maharashtra", lat: 18.2833, lon: 73.9833 }
 datings:
   - method: scholarly-consensus
     range:

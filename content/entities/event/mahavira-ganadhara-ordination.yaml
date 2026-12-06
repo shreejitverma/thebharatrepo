@@ -1,0 +1,40 @@
+id: "event.mahavira-ganadhara-ordination"
+type: "event"
+kind: "dharma"
+names:
+  en: "The eleven ganadharas become Mahavira's chief disciples"
+summary: >-
+  Jain tradition identifies eleven chief disciples, headed by Indrabhuti Gautama, who received and
+  transmitted Mahavira's teaching. The lists trace the early organisation of the Jain community through
+  their groups of followers.
+summaries:
+  kids: >-
+    Jain tradition names eleven leading students of Mahavira. They helped remember his teachings and guide
+    groups of followers.
+  teen: >-
+    The Kalpa Sutra lists eleven ganadharas, or leaders of disciples, and distinguishes their groups. The
+    list places Indrabhuti Gautama first.
+region: "Eastern Gangetic plain"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "557 BCE", latest: "527 BCE", precision: "decade", circa: true }
+    grade: "D"
+    label: "Shvetambara interval from kevala to liberation"
+    sources:
+      - { id: "src.jacobi-1884-jaina-sutras-part-1", locator: "Kalpa Sutra, List of the Sthaviras" }
+      - "src.dundas-2002-the-jains"
+    note: >-
+      The disciples enter the narrative between kevala, reckoned near 557 BCE, and the liberation
+      reckoned in 527 BCE.
+claims:
+  - text: >-
+      The Kalpa Sutra records eleven ganadharas in nine groups, with Indrabhuti at the head of the list.
+    grade: "B"
+    sources:
+      - { id: "src.jacobi-1884-jaina-sutras-part-1", locator: "Kalpa Sutra, List of the Sthaviras" }
+relations:
+  - { kind: "related-to", target: "person.mahavira" }
+  - { kind: "related-to", target: "text.kalpa-sutra" }
+  - { kind: "related-to", target: "event.mahavira-attains-kevala" }
+tags: ["jainism", "oral-transmission", "ganadhara"]
+review: { status: "draft", author: "codex-gpt-6" }

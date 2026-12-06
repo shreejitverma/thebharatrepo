@@ -1,0 +1,58 @@
+id: event.koneswaram-receives-chola-gifts
+type: event
+kind: dharma
+names:
+  en: Chola-period patrons endow the Koneswaram shrine at Trincomalee
+  iast: Tirukkōṇamalai Kōṇēśvaram
+  native: திருக்கோணமலை கோணேஸ்வரம்
+  nativeLang: ta
+summary: >-
+  During the Chola period in eleventh-century Sri Lanka, Tamil inscriptions at Trincomalee and
+  nearby Nilaveli record royal and local grants to the coastal Shaiva sanctuary of Koneswaram
+  (Tirukkonamalai) and its associated shrines. The endowments link eastern Sri Lankan Shiva worship
+  to South Indian maritime patronage.
+summaries:
+  kids: >-
+    About a thousand years ago in Sri Lanka, Tamil inscriptions near Trincomalee recorded gifts of
+    land to the clifftop Shiva shrine of Koneswaram.
+  teen: >-
+    Chola-period Tamil inscriptions from Trincomalee and Nilaveli document gifts of land to the
+    Koneswaram temple, reflecting South Indian patronage along Sri Lanka's east coast.
+region: Trincomalee, Eastern Province, Sri Lanka
+location: { name: "Koneswaram, Trincomalee", lat: 8.582, lon: 81.245 }
+datings:
+  - method: epigraphic
+    range: { earliest: "993 CE", latest: "1070 CE", precision: century, circa: true }
+    grade: B
+    label: Chola period in Sri Lanka (late tenth to eleventh centuries CE)
+    sources:
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+      - src.indrapala-2005-evolution-ethnic-identity
+      - src.spencer-1976-politics-of-plunder-cholas-ceylon
+    note: The Tamil epigraphs from Trincomalee and Nilaveli are assigned on script and content to the period of Chola rule in northern Sri Lanka (993-1070 CE).
+claims:
+  - text: >-
+      Chola-era Tamil inscriptions from Nilaveli and Trincomalee record land grants and donations
+      to Tirukkonamalai (Koneswaram / Matsyakeshvara) and related shrines under Chola governors
+      and princes.
+    grade: A
+    sources:
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+      - src.indrapala-2005-evolution-ethnic-identity
+  - text: >-
+      Earlier Tamil literary references (such as the Tevaram hymns of Sambandar) had already
+      celebrated Tirukkonamalai before Chola-era inscriptions formalized local endowments.
+    grade: B
+    sources:
+      - src.pathmanathan-2006-hindu-temples-sri-lanka
+      - src.spencer-1976-politics-of-plunder-cholas-ceylon
+relations:
+  - { kind: related-to, target: polity.chola-dynasty }
+wikidata: null
+image:
+  commons: "File:Koneswaram temple of Trincomalee 02.jpg"
+  alt: Clifftop Koneswaram Shiva temple overlooking the sea at Trincomalee, Sri Lanka
+  credit: Dr.S.Rajivraja
+  license: CC BY-SA 4.0
+tags: [sri-lanka, koneswaram, trincomalee, chola, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

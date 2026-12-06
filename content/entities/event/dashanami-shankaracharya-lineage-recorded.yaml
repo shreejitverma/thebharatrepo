@@ -1,0 +1,50 @@
+id: event.dashanami-shankaracharya-lineage-recorded
+type: event
+kind: dharma
+names:
+  en: Dashanami ascetics claim affiliation with Shankara in early modern records
+  iast: Daśanāmī-saṃnyāsi-paramparā
+  native: दशनामी संन्यासी परम्परा
+  nativeLang: sa-Deva
+  alternates:
+    - Dashanami ascetic affiliation with Adi Shankara
+summary: >-
+  From roughly the sixteenth to early nineteenth centuries CE, early modern Sanskrit mathamnaya
+  manuals, Hindi-Persian chronicles, and colonial surveys documented the Dashanami ("ten-name")
+  ascetic orders as claiming descent from Adi Shankara and his four directional mathas. The
+  framework linked learned dandi ascetics with itinerant akhara and gosain lineages.
+summaries:
+  kids: >-
+    Early modern books and records describe ten branches of Shaiva monks calling themselves
+    Dashanamis and tracing their orders back to the teacher Adi Shankara.
+  teen: >-
+    Sixteenth- to nineteenth-century texts and colonial surveys record how ten branches of Shaiva
+    renunciants (the Dashanamis) articulated shared organizational ties to Adi Shankara's four
+    seats while encompassing both scholars and martial akhara ascetics.
+region: North India and pan-Indian pilgrimage networks
+datings:
+  - method: textual-internal
+    range: { earliest: "1550", latest: "1800", precision: century, circa: true }
+    grade: C
+    label: Early modern codification of Dashanami lineages in mathamnaya and administrative records
+    sources: [src.clark-2006-dasanami-samnyasis, src.wilson-1846-religious-sects-hindus, src.sarkar-2018-dasnami-naga-sannyasis]
+    note: Matthew Clark dates the consolidation of the Dashanami order and its Mathamnaya texts to the late sixteenth or seventeenth century CE, against the tradition that Shankara founded the order; the claim is reflected later in H. H. Wilson's survey and colonial reports.
+claims:
+  - text: >-
+      Matthew Clark demonstrates that early modern Mathamnaya texts integrated formerly distinct
+      ascetic groups (sedentary dandi teachers, matha-based gosains, and armed naga akharas) into
+      a shared ten-name classification linked to Adi Shankara's four monastic seats.
+    grade: B
+    sources: [src.clark-2006-dasanami-samnyasis, src.sarkar-2018-dasnami-naga-sannyasis]
+  - text: >-
+      H. H. Wilson's survey of Hindu sects (1846 edition) records that Dandi and Dashanami Gosains in
+      northern India derived their ten monastic suffixes (Giri, Puri, Bharati, Sarasvati,
+      Tirtha, Ashrama, Vana, Aranya, Parvata, Sagara) from Shankara's disciples.
+    grade: A
+    sources: [src.wilson-1846-religious-sects-hindus]
+relations:
+  - { kind: related-to, target: person.adi-shankara }
+  - { kind: related-to, target: event.shankara-four-seats-tradition }
+  - { kind: related-to, target: event.haridwar-orders-clash }
+tags: [dashanami, adi-shankara, sannyasi, naga, akhara, asceticism]
+review: { status: draft, author: "gemini-4-hydrogen" }

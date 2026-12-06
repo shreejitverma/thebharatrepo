@@ -3,6 +3,8 @@ type: person
 kind: person
 names:
   en: Jalaluddin Khalji
+  iast: Jalāl al-Dīn Khaljī
+  native: جلال الدین خلجی
 summary: Jalaluddin Khalji established his line at Delhi in 1290. His nephew and son-in-law Alauddin
   displaced him in 1296 and took the throne.
 summaries:
@@ -10,6 +12,7 @@ summaries:
   teen: Jalaluddin's accession changed the ruling household of the Sultanate. Persian chronicles
     describe the transfer of power to Alauddin in 1296.
 region: Delhi and northern India
+location: { name: "Delhi (principal seat)", lat: 28.6667, lon: 77.2167 }
 datings:
   - method: documentary
     range:

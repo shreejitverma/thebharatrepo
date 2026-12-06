@@ -1,0 +1,28 @@
+id: event.south-africa-hindu-maha-sabha-founded
+type: event
+kind: dharma
+names:
+  en: "Hindu representatives organize the South African Hindu Maha Sabha"
+summary: "Delegates at a Hindu conference in Durban in 1912 formed the South African Hindu Maha Sabha. Organizers intended it to coordinate religious work among Hindu communities with differing languages and traditions."
+summaries:
+  kids: "Hindu delegates met in Durban and agreed to start an organization that would help congregations work together."
+  teen: "The conference convened by Swami Shankaranand produced a representative body that sought to coordinate Hindu religious work in South Africa. Goolam Vahed documents both the reformers' aims and differences among the communities they hoped to represent."
+region: "Durban, South Africa"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1912", latest: "1912", precision: year, circa: false }
+    grade: B
+    sources: [src.vahed-2013-institutional-hinduism]
+    label: "Founding conference in Durban"
+claims:
+  - text: "Swami Shankaranand convened the Durban conference that led to the formation of the Maha Sabha in 1912."
+    grade: B
+    sources: [src.vahed-2013-institutional-hinduism]
+  - text: "Vahed describes the organizers' attempts to coordinate religious education and public representation."
+    grade: B
+    sources: [src.vahed-2013-institutional-hinduism]
+relations:
+  - { kind: related-to, target: tradition.arya-samaj }
+  - { kind: related-to, target: event.truro-reaches-natal }
+tags: ["hindu diaspora","south africa","religious institutions"]
+review: { status: draft, author: codex-gpt-6 }

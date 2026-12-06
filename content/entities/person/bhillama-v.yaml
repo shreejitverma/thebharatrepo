@@ -4,6 +4,7 @@ kind: person
 names:
   en: Bhillama V
   iast: Bhillama
+  native: भिल्लम
 summary: Bhillama V consolidated independent Seuna Yadava power at Devagiri. Historians differ over
   the date at which he first took power and how to arrange the reigns preceding his.
 summaries:
@@ -12,6 +13,7 @@ summaries:
   teen: Bhillama's own dated inscriptions begin in the late 1180s. Different readings of material from
     the preceding years place the beginning of his authority differently.
 region: Northern Deccan
+location: { name: "Devagiri (Daulatabad, principal seat)", lat: 19.9445, lon: 75.2172 }
 datings:
   - method: epigraphic
     range:

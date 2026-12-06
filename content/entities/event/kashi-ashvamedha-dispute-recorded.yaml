@@ -1,0 +1,36 @@
+id: event.kashi-ashvamedha-dispute-recorded
+type: event
+kind: event
+names:
+  en: "Brahmana prose records Kashi rulers losing a sacrificial contest"
+  iast: "Kāśi-yajña-vivāda"
+  native: "काशि-यज्ञ-विवाद"
+summary: "Shatapatha Brahmana 13.5.4.19-22 records that Satanika Satrajita seized the sacrificial horse of Dhritarashtra, king of Kashi, and performed the Govinata Ashvamedha, after which the Kashis gave up kindling the sacred fires. Historians read the passage as a ritual memory of western Kuru-Bharata pressure on early Kashi."
+summaries:
+  kids: "A Vedic prose book recalls how a king named Satanika captured the sacrificial horse of the king of Kashi, and says the defeated rulers of Kashi stopped keeping the sacred Vedic fires."
+  teen: "In Shatapatha Brahmana 13.5.4.19-22, Satanika Satrajita seizes the horse of Dhritarashtra of Kashi to perform the horse sacrifice, and the Kashis cease keeping the Shrauta fires. Historians treat the episode as late-Vedic political memory along the middle Ganga."
+region: "Kashi and the middle Ganga plain"
+datings:
+  - method: textual-internal
+    range: { earliest: "900 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Late Vedic Kashi-Bharata political horizon"
+    sources:
+      - src.eggeling-1900-satapatha-brahmana-part-5
+      - src.raychaudhuri-1923-political-history-ancient-india
+    note: "Historians place the early Kashi monarchy and its rivalry with Bharata-Kuru rulers in the later Vedic period (roughly 900 to 600 BCE), prior to Kashi's sixth-century BCE conflict with Kosala; this estimates the political horizon remembered in the gathas rather than the redaction date of the Shatapatha Brahmana."
+claims:
+  - text: "Shatapatha Brahmana 13.5.4.19 relates that Satanika Satrajita performed the Govinata horse sacrifice after taking away the horse of the Kashi king, and that since then the Kashis do not keep up the sacred fires, saying the Soma-drink has been taken from them; the gathas at 13.5.4.21-22 name the horse as Dhritarashtra's, seized in its tenth month of roaming."
+    grade: A
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "13.5.4.19-22" }
+  - text: "Hemchandra Raychaudhuri interprets the passage as evidence of early rivalry between western Bharata rulers and the middle-Gangetic kingdom of Kashi prior to the Mahajanapada era."
+    grade: C
+    sources:
+      - src.raychaudhuri-1923-political-history-ancient-india
+relations:
+  - { kind: related-to, target: polity.kashi }
+  - { kind: related-to, target: text.shatapatha-brahmana }
+  - { kind: related-to, target: event.para-atnara-kosala-ashvamedha }
+tags: ["kashi", "ashvamedha", "bharata"]
+review: { status: draft, author: "grok-4.7" }

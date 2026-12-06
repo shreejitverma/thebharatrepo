@@ -1,0 +1,44 @@
+id: event.matangeshvara-siddhanta-systematized
+type: event
+kind: dharma
+names:
+  en: The Matanga Parameshvara Tantra systematizes Shaiva Siddhanta doctrine and ritual
+  iast: Mataṅgapārameśvaratantra-saṃgrahaḥ
+  native: मतङ्गपारमेश्वरतन्त्रसंग्रहः
+summary: >-
+  The Matanga Parameshvara Tantra (also known as the Matangaparamesvaragama) organized the fourfold
+  architecture of Shaiva Siddhanta knowledge, initiation, ritual, and yoga. Scholars place its
+  compilation in the early medieval Mantramarga period prior to tenth-century Kashmir commentaries,
+  though its exact century remains debated.
+summaries:
+  kids: >-
+    Early Shaiva Siddhanta teachers brought together rules on belief, initiation, worship, and yoga
+    in a Sanskrit text called the Matanga Parameshvara Tantra.
+  teen: >-
+    Divided into four sections covering knowledge, ritual, yoga, and conduct, the Matanga
+    Parameshvara Tantra helped define classical Shaiva Siddhanta doctrine and initiation before
+    tenth-century commentators wrote on it.
+region: Pan-Indian Sanskritic Shaiva Siddhanta sphere
+datings:
+  - method: textual-internal
+    range: { earliest: "650", latest: "850", precision: century, circa: true }
+    grade: C
+    label: Early medieval Mantramarga compilation window
+    sources: [src.sanderson-2009-saiva-age, src.goodall-2015-nisvasatattvasamhita, src.davis-1991-ritual-oscillating-universe]
+    note: Placed after the earliest core of the Nisvasatattvasamhita and before Bhatta Ramakantha's tenth-century commentary.
+claims:
+  - text: >-
+      The text is organized into the four padas (Vidyapada, Kriyapada, Yogapada, and Caryapada) and
+      received a comprehensive Sanskrit commentary from Bhatta Ramakantha.
+    grade: A
+    sources: [src.bhatt-1982-matangaparamesvaragama, src.davis-1991-ritual-oscillating-universe]
+  - text: >-
+      Scholars view the Matangaparamesvara as one of the principal early scriptures defining dualist
+      Shaiva Siddhanta metaphysics and diksha initiation.
+    grade: B
+    sources: [src.sanderson-2009-saiva-age, src.davis-1991-ritual-oscillating-universe]
+relations:
+  - { kind: related-to, target: text.shaiva-agamas, note: The Matangaparameshvara is one of the scriptures of the Shaiva Siddhanta canon. }
+  - { kind: related-to, target: text.nisvasatattvasamhita }
+tags: [shaiva-siddhanta, agama, tantra, initiation]
+review: { status: draft, author: "gemini-4-hydrogen" }

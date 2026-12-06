@@ -4,6 +4,7 @@ kind: person
 names:
   en: Mularaja
   iast: Mūlarāja
+  native: मूलराज
 summary: Mularaja established the Chaulukya line in Gujarat in the tenth century. The dynasty's
   capital at Anahilapataka remained central to its successors.
 summaries:
@@ -11,6 +12,7 @@ summaries:
   teen: Mularaja anchors the early Chaulukya sequence in Gujarat. His chronology is easier to
     establish than the details of later stories about how he took power.
 region: Gujarat
+location: { name: "Patan (Anahilapataka, principal seat)", lat: 23.8500, lon: 72.1167 }
 datings:
   - method: scholarly-consensus
     range:

@@ -1,0 +1,27 @@
+id: event.ezhava-memorial-submitted
+type: event
+kind: event
+names:
+  en: "Ezhava petitioners submit the Ezhava Memorial to Travancore"
+  native: "ഈഴവ മെമ്മോറിയൽ"
+  nativeLang: ml
+  iast: "Īḻava Memmōṟiyal"
+summary: "In 1896, Ezhava petitioners led by Padmanabhan Palpu submitted a memorial to the ruler of Travancore. They asked the state to remove barriers to public employment and education."
+summaries:
+  kids: "Ezhava petitioners asked Travancore's ruler for fair access to government jobs and schools."
+  teen: "The memorial used a collective petition to press demands on the state. Palpu helped organize Ezhavas around disabilities imposed through caste."
+region: "Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1896", latest: "1896", precision: year, circa: false }
+    grade: B
+    sources: [src.jeffrey-1974-founding-sndp-yogam, src.king-2015-gandhian-nonviolent-struggle]
+    note: "Dates the submission of the Ezhava Memorial, distinct from the Malayali Memorial of 1891."
+claims:
+  - text: "The memorial called attention to the exclusion of Ezhavas from government service and barriers to state education."
+    grade: B
+    sources: [src.jeffrey-1974-founding-sndp-yogam, src.king-2015-gandhian-nonviolent-struggle]
+relations:
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

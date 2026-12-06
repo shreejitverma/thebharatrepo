@@ -1,0 +1,46 @@
+id: "event.andhau-memorial-pillars-raised"
+type: "event"
+kind: "dharma"
+names:
+  en: "Families raise stone memorial pillars at Andhau"
+summary: >-
+  Families at Andhau erected inscribed stone memorials dated to Shaka year 52, which corresponds to 130 to 131 CE. The
+  records name Chashtana and Rudradaman, while identifying local people as those who raised the
+  memorials.
+summaries:
+  kids: >-
+    Families in Kutch put up stone pillars to remember people who had died. The pillars name two rulers and
+    give a date.
+  teen: >-
+    The Andhau inscriptions call the pillars yashtis and give a shared date. They document local
+    commemoration and supply a chronological reference for the Western Kshatrapas.
+region: "Andhau, Kutch, Gujarat"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "130 CE", latest: "131 CE", precision: "year", circa: true }
+    grade: "A"
+    label: "Shaka year 52"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "Nos. 46-49, Andhau Yashti Inscriptions: Year 52" }
+    note: >-
+      The inscriptions give year 52, the second day of the dark fortnight of Phalguna. Referred to the
+      Shaka era, as Mirashi does, the date falls in 130 to 131 CE.
+claims:
+  - text: >-
+      The year-52 inscriptions name both Chashtana and Rudradaman in the dating formula.
+    grade: "A"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "Nos. 46-49, Andhau Yashti Inscriptions: Year 52" }
+  - text: >-
+      Madana, son of Sihila, raised three of the memorials for his sister, his brother and his wife, the
+      female novice (shramaneri) Yashodatta.
+    grade: "A"
+    sources:
+      - { id: "src.mirashi-1981-history-inscriptions-satavahanas", locator: "Nos. 46-49, Andhau Yashti Inscriptions: Year 52" }
+relations:
+  - { kind: "related-to", target: "person.chashtana" }
+  - { kind: "related-to", target: "polity.western-satraps" }
+  - { kind: "related-to", target: "concept.shaka-era" }
+  - { kind: "related-to", target: "artifact.junagadh-rock-inscription-rudradaman" }
+tags: ["gujarat", "memorial-pillar", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

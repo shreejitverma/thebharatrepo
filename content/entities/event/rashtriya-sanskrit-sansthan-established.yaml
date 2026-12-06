@@ -1,0 +1,68 @@
+id: event.rashtriya-sanskrit-sansthan-established
+type: event
+kind: event
+names:
+  en: India establishes the Rashtriya Sanskrit Sansthan
+  iast: Rāṣṭrīya-Saṃskṛta-Saṃsthāna-sthāpanā
+  native: राष्ट्रीय संस्कृत संस्थान की स्थापना
+  nativeLang: hi
+summary: >-
+  In 1970, the Government of India established the Rashtriya Sanskrit Sansthan in New Delhi as an
+  autonomous apex organization under the Ministry of Education to coordinate and fund traditional
+  Sanskrit institutions nationwide. Bringing regional Kendriya Sanskrit Vidyapeethas under one
+  umbrella, it became a deemed university in 2002 and Central Sanskrit University in 2020.
+summaries:
+  kids: >-
+    In 1970, India created the Rashtriya Sanskrit Sansthan in New Delhi to support and connect
+    Sanskrit colleges and research campuses across the country.
+  teen: >-
+    Established in 1970 by the Government of India, the Rashtriya Sanskrit Sansthan coordinated
+    traditional Sanskrit vidyapeethas, grants, and publications nationwide before becoming Central
+    Sanskrit University in 2020.
+region: New Delhi (multi-campus across India)
+location:
+  name: New Delhi
+  lat: 28.614
+  lon: 77.209
+datings:
+  - method: documentary
+    range:
+      earliest: 1970
+      latest: 1970
+      precision: year
+      circa: false
+    grade: A
+    label: Statutory and institutional establishment date in 1970
+    sources:
+      - src.gazette-2020-central-sanskrit-universities-act
+      - src.nsktu-tirupati-profile
+    note: >-
+      Section 2(g)(i) of the Central Sanskrit Universities Act, 2020 records the establishment of
+      the Rashtriya Sanskrit Sansthan, New Delhi in 1970.
+claims:
+  - text: >-
+      The Sansthan, an autonomous body under the Ministry of Education, brought existing institutions
+      such as the Kendriya Sanskrit Vidyapeetha at Tirupati and the Ganganatha Jha Research
+      Institute at Allahabad under its aegis in April 1971.
+    grade: A
+    sources:
+      - src.nsktu-tirupati-profile
+      - src.csu-ganganath-jha-campus
+  - text: >-
+      Conferred deemed-university status in 2002, the multi-campus Sansthan operated constituent
+      campuses across India until its 2020 elevation as Central Sanskrit University.
+    grade: A
+    sources:
+      - src.gazette-2020-central-sanskrit-universities-act
+      - src.prs-2019-central-sanskrit-universities-bill
+relations:
+  - kind: related-to
+    target: event.tirupati-kendriya-vidyapeetha-founded
+tags:
+  - sanskrit
+  - education-policy
+  - republic-of-india
+  - new-delhi
+review:
+  status: draft
+  author: gemini-4-hydrogen

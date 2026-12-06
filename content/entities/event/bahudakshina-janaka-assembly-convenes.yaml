@@ -1,0 +1,47 @@
+id: event.bahudakshina-janaka-assembly-convenes
+type: event
+kind: dharma
+names:
+  en: "Janaka convenes Kuru-Panchala priests at the Bahudakshina sacrifice"
+  iast: "Janaka-bahudakṣiṇa"
+  native: "जनक-बहुदक्षिण"
+summary: "The Brihadaranyaka Upanishad opens its great debate with King Janaka of Videha offering a prize at a sacrifice rich in gifts. Brahmins of the Kuru and Panchala countries compete, and Yajnavalkya carries away the cows. The assembly is traditional narrative."
+summaries:
+  kids: "King Janaka of Videha held a sacrifice and promised a rich prize to the most learned priest. Teachers from the western kingdoms came, argued, and Yajnavalkya won the prize."
+  teen: "Brihadaranyaka Upanishad 3.1 sets Janaka's Bahudakshina sacrifice as a public contest. Kuru-Panchala Brahmins debate, and Yajnavalkya claims the thousand cows. The scene places eastern Videha as a patron of western priestly learning."
+region: "Videha"
+location:
+  name: "Mithila (Videha in the narrative)"
+  lat: 26.154
+  lon: 85.892
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Traditional Puranic reckoning (Dvapara-Kali transition)"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.olivelle-1998-early-upanisads
+    note: "The Vishnu Purana places Yajnavalkya with Vaishampayana at the traditional transition from the Dvapara to the Kali Yuga. Episodes of that teacher and his milieu are carried in the same frame. The calendar year 3102 BCE is the conventional epoch of that transition, not a historical life date."
+claims:
+  - text: "Brihadaranyaka Upanishad 3.1 says Janaka of Videha performed a sacrifice with large gifts and that Yajnavalkya claimed the prize cows before the debate began."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Brihadaranyaka Upanishad 3.1" }
+  - text: "The challengers are Brahmins associated with the Kuru-Panchala countries, so the chapter stages an eastern court drawing western priests."
+    grade: B
+    sources:
+      - src.olivelle-1998-early-upanisads
+      - src.cohen-2008-text-authority-older-upanisads
+  - text: "Linguistic scholarship places the Brihadaranyaka Upanishad around the seventh to sixth centuries BCE (broadly 800 to 400 BCE); this dates the text rather than a historical assembly of Janaka."
+    grade: C
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Introduction" }
+relations:
+  - { kind: related-to, target: person.yajnavalkya }
+  - { kind: related-to, target: person.gargi-vachaknavi, note: "Gargi questions Yajnavalkya twice at this assembly (Brihadaranyaka Upanishad 3.6 and 3.8)." }
+  - { kind: related-to, target: text.brihadaranyaka-upanishad }
+  - { kind: related-to, target: polity.videha }
+  - { kind: related-to, target: polity.kuru-kingdom }
+tags: ["janaka", "videha", "bahudakshina"]
+review: { status: draft, author: "grok-4.7" }

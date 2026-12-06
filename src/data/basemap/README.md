@@ -3,6 +3,7 @@
 `south-asia.json` is the offline basemap of the Kaalchakra Map view.
 It covers 0 E to 140 E and 20 S to 62 N: the subcontinent and its neighbours, from Greece and Mesopotamia to Japan, and from northern Australia to southern Siberia.
 The Map view clamps its viewport by its edges to these bounds (`MAP_LIMITS` in `src/components/kaalchakra/mapState.ts`), so no view shows anything past them.
+A place outside these bounds, or within half a degree of them, is beyond the map (`onBasemap`): it is listed but never drawn, and its entity page says that it lies beyond the map.
 
 ## Source and licence
 

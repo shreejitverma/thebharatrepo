@@ -1,0 +1,29 @@
+id: event.brahmo-sabha-trust-deed
+type: event
+kind: dharma
+names:
+  en: "The Brahmo Sabha executes its public worship trust deed"
+summary: "In January 1830, Ram Mohan Roy and fellow deed-makers conveyed premises on Chitpur Road to trustees for public worship. The deed barred images and sectarian disparagement and opened the premises to orderly worshippers without distinction."
+summaries:
+  kids: "Roy and his associates set aside a building where people could gather to pray. They put the rules for using it in a written agreement."
+  teen: "The trust deed set the rules for the congregation's new premises. It allowed people to assemble for worship and barred insults to what others held sacred."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: documentary
+    range: { earliest: "1830", latest: "1830", precision: day, circa: false }
+    grade: A
+    sources: [{ id: src.collet-1914-life-and-letters-of-raja-rammohun-roy, locator: "Appendix IV" }]
+    note: "The indenture is dated 8 January 1830."
+claims:
+  - text: "The deed provided for public worship of one supreme being and forbade images, sacrifices and disparagement of objects venerated by others."
+    grade: A
+    sources: [{ id: src.collet-1914-life-and-letters-of-raja-rammohun-roy, locator: "Appendix IV" }]
+  - text: "Ram Mohan Roy and Dwarkanath Tagore were among the parties who conveyed the premises to the trustees."
+    grade: A
+    sources: [{ id: src.collet-1914-life-and-letters-of-raja-rammohun-roy, locator: "Appendix IV" }]
+relations:
+  - { kind: related-to, target: tradition.brahmo-sabha }
+  - { kind: related-to, target: person.raja-ram-mohan-roy }
+  - { kind: related-to, target: person.dwarkanath-tagore }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

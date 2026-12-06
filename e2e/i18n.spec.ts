@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { onBasemap } from '../src/components/kaalchakra/mapState';
 
 /**
  * Languages: Hindi under /hi beside English at the unprefixed URLs (src/i18n/locales.ts, docs/i18n.md).
@@ -10,6 +11,9 @@ const TRANSLATED_ENTITY = '/archive/person/ashoka';
 const UNTRANSLATED_ENTITY = '/archive/person/chandragupta-maurya';
 const TRANSLATED_ARTICLE = '/science/plastic-surgery';
 const UNTRANSLATED_ARTICLE = '/history/maurya-empire';
+/** A translated entity with an extent and routes, and the source both cite. */
+const ROUTES_ENTITY = '/archive/polity/maurya-empire';
+const ROUTES_SOURCE = '/sources/schwartzberg-1978-historical-atlas-south-asia';
 
 async function noSeriousA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
@@ -238,6 +242,43 @@ test.describe('translated and untranslated content', () => {
     await page.goto(TRANSLATED_ENTITY);
     expect(await count()).toEqual(hindi);
     expect(hindi.datings).toBeGreaterThan(0);
+  });
+
+  test('routes and extents of a translated entity are in Hindi on its page and on the page of the source they cite', async ({ page }) => {
+    await page.goto(`/hi${ROUTES_ENTITY}`);
+    const routes = page.locator('section[aria-labelledby="routes"]');
+    await expect(routes.locator('h2')).toHaveText('मानचित्र पर मार्ग');
+    await expect(routes.locator('.claims > li').first()).toContainText('उत्तरापथ, व्यापार मार्ग');
+    await expect(routes.locator('.claims > li').first()).toContainText('पड़ावों के बीच सड़क का ठीक-ठीक रास्ता ज्ञात नहीं है');
+    await expect(routes.locator('[lang="en"]')).toHaveCount(0);
+    await expect(page.locator('section[aria-labelledby="extent"] .claims > li').first()).toContainText('अशोक के समय (260 से 232 ईसा पूर्व)');
+    // Paths, grades and sources are the English record's: as many routes, each with its grade and citations.
+    const count = async () => ({ routes: await routes.locator('.claims > li').count(), grades: await routes.locator('.grade').count(), sources: await routes.locator('.dating__sources li').count() });
+    const hindi = await count();
+    expect(hindi.routes).toBeGreaterThan(0);
+
+    await page.goto(`/hi${ROUTES_SOURCE}`);
+    const cited = page.locator('.cited-by__what');
+    await expect(cited.filter({ hasText: 'मानचित्र पर मार्ग' }).first()).toBeVisible();
+    await expect(cited.filter({ hasText: 'मानचित्र पर विस्तार' }).first()).toBeVisible();
+    await expect(page.locator('.main-content')).toContainText('उत्तरापथ, व्यापार मार्ग');
+
+    await page.goto(ROUTES_ENTITY);
+    await expect(routes.locator('h2')).toHaveText('Routes on the map');
+    await expect(routes.locator('.claims > li').first()).toContainText('Uttarapatha, trade route');
+    expect(await count()).toEqual(hindi);
+  });
+
+  test('a place beyond the basemap is said to be beyond it in Hindi, with the extent in Hindi', async ({ page, request }) => {
+    const res = await request.get('/data/archive.json');
+    expect(res.ok()).toBe(true);
+    const all = ((await res.json()) as { entities: { id: string; location?: { name: string; lat: number; lon: number } }[] }).entities;
+    const beyond = all.find((e) => e.location && !onBasemap(e.location));
+    test.skip(!beyond, 'no entry lies beyond the basemap');
+    const [type, slug] = beyond!.id.split('.');
+    await page.goto(`/hi/archive/${type}/${slug}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.getByTestId('place-beyond-map')).toHaveText('यह स्थान कालचक्र मानचित्र की सीमा से बाहर है; मानचित्र 0° से 140°पू और 20°द से 62°उ तक का क्षेत्र दिखाता है।');
+    await expect(page.getByRole('link', { name: 'मानचित्र पर देखें', exact: true })).toHaveCount(0);
   });
 
   test('an untranslated entity shows the English original, says so, and tags it as English', async ({ page }) => {

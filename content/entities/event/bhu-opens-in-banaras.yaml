@@ -1,0 +1,30 @@
+id: event.bhu-opens-in-banaras
+type: event
+kind: science
+names:
+  en: "Hardinge lays the foundation stone of Banaras Hindu University"
+  native: "काशी हिन्दू विश्वविद्यालय की स्थापना"
+  nativeLang: hi
+  iast: "Kāśī Hindū Viśvavidyālaya kī Sthāpanā"
+summary: "Viceroy Charles Hardinge laid the foundation stone of Banaras Hindu University on 4 February 1916. Madan Mohan Malaviya, Annie Besant and their collaborators developed a university that joined Hindu learning with modern education."
+summaries:
+  kids: "Viceroy Charles Hardinge laid the foundation stone for a new university in Banaras. Its planners wanted students to study Indian traditions alongside modern subjects."
+  teen: "Hardinge laid the foundation stone in February 1916. The law establishing the university came into force in April, and Besant's Central Hindu College helped provide a base for teaching."
+region: "Banaras, United Provinces"
+datings:
+  - method: documentary
+    range: { earliest: "1916", latest: "1916", precision: day, circa: false }
+    grade: A
+    sources: [{ id: src.sundaram-1936-benares-hindu-university, locator: "ch. VII" }, src.renold-2005-hindu-education]
+    note: "The foundation-stone ceremony took place on 4 February 1916."
+claims:
+  - text: "The Benares Hindu University Act of 1915 provided for a teaching and residential university. It came into force on 1 April 1916."
+    grade: A
+    sources: [{ id: src.sundaram-1936-benares-hindu-university, locator: "ch. VI" }, src.renold-2005-hindu-education]
+  - text: "Malaviya and Besant cooperated in establishing the university. The Central Hindu College helped provide an institutional base."
+    grade: B
+    sources: [src.renold-2005-hindu-education, src.gupta-2026-science-in-the-midst-of-theosophy]
+relations:
+  - { kind: related-to, target: event.central-hindu-college-founded }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,52 @@
+id: event.bhedaghat-yoginis-installed
+type: event
+kind: dharma
+names:
+  en: Kalachuri-era patrons establish the Chausath Yogini sanctuary at Bhedaghat
+  iast: Bheḍāghāṭa-catuḥṣaṣṭiyoginī-mandira-nirmāṇam
+  native: भेडाघाटचतुःषष्टियोगिनीमन्दिरनिर्माणम्
+summary: >-
+  During the tenth and eleventh centuries CE, Kalachuri-era patrons erected the monumental circular
+  yogini sanctuary atop a hill at Bhedaghat near Tripuri overlooking the Narmada River. Its eighty-one
+  peripheral chapels preserve inscribed pedestal labels naming individual yoginis alongside
+  matrika and Shiva-Uma sculptures.
+summaries:
+  kids: >-
+    Rulers near the Narmada River built a large round hilltop shrine at Bhedaghat with dozens of
+    stone chapels for carved yogini goddesses, many with their names carved on the bases.
+  teen: >-
+    Built in the Kalachuri heartland near Jabalpur during the tenth to eleventh centuries CE, the
+    Bhedaghat Chausath Yogini temple features inscribed pedestals identifying eighty-one yogini and
+    matrika figures.
+region: Bhedaghat (Jabalpur district), Madhya Pradesh
+location: { name: "Bhedaghat, Madhya Pradesh", lat: 23.13, lon: 79.80 }
+datings:
+  - method: art-historical
+    range: { earliest: "950", latest: "1050", precision: century, circa: true }
+    grade: C
+    label: Kalachuri sculptural and palaeographical chronology
+    sources: [src.banerji-1931-haihayas-of-tripuri, src.dehejia-1986-yogini-cult-and-temples, src.keul-2013-yogini-south-asia]
+    note: R. D. Banerji and Vidya Dehejia date the circular colonnade and the inscribed yogini pedestals on palaeographic and stylistic grounds to about the tenth century CE; the central Gauri-Shankara shrine is a twelfth-century addition.
+claims:
+  - text: >-
+      R. D. Banerji cataloged eighty-one peripheral compartments around the circular court and read
+      the Sanskrit labels naming the yoginis on their sculpture pedestals, which he assigned on
+      palaeographic grounds to about the tenth century.
+    grade: B
+    sources: [src.banerji-1931-haihayas-of-tripuri, src.dehejia-1986-yogini-cult-and-temples]
+  - text: >-
+      A Bheraghat inscription of the Kalachuri queen Alhanadevi, dated Kalachuri-Chedi year 907
+      (1155 or 1156 CE), records her building of a Shiva temple with a monastery, attesting continued
+      Kalachuri royal patronage at the site.
+    grade: A
+    sources: [src.mirashi-1955-kalachuri-chedi-inscriptions, src.banerji-1931-haihayas-of-tripuri]
+relations:
+  - { kind: related-to, target: polity.kalachuri-dynasty-tripuri }
+  - { kind: related-to, target: event.hirapur-yoginis-installed }
+image:
+  commons: "File:Chausath Yogini temple Bhedaghat.jpg"
+  alt: Circular open-air colonnade and central shrine of the Chausath Yogini temple at Bhedaghat
+  credit: Dinesh Sharma
+  license: CC BY-SA 3.0
+tags: [yogini, bhedaghat, kalachuri, shakta, temple-architecture]
+review: { status: draft, author: "gemini-4-hydrogen" }

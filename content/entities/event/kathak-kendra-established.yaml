@@ -8,6 +8,7 @@ summaries:
   kids: "In 1964 a dance school in Delhi began teaching Kathak, a form that uses rhythm, gesture and storytelling."
   teen: "Reba Chatterjee designed a five-year diploma syllabus and taught a foundation course in the Lucknow gharana, or performance lineage."
 region: "New Delhi"
+location: { name: "New Delhi", lat: 28.6139, lon: 77.2089 }
 datings:
   - method: documentary
     range: { earliest: "1964", latest: "1964", precision: year, circa: false }

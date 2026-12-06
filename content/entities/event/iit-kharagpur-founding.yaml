@@ -8,6 +8,7 @@ summaries:
   kids: "India's first IIT opened at Kharagpur. The institute used buildings that had once been part of a prison camp and trained students in technology."
   teen: "India's first Indian Institute of Technology grew out of postwar proposals for advanced technical education. It began in 1950, and Maulana Abul Kalam Azad formally opened it in 1951 at Hijli."
 region: "Kharagpur, West Bengal"
+location: { name: "IIT Kharagpur (Hijli), West Bengal", lat: 22.3197, lon: 87.3100 }
 datings:
   - method: documentary
     range: { earliest: "1950", latest: "1951", precision: year, circa: false }

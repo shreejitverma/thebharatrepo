@@ -1,0 +1,47 @@
+id: "event.kanishka-council-kashmir"
+type: "event"
+kind: "dharma"
+names:
+  en: "A Buddhist council is attributed to Kanishka in Kashmir"
+summary: >-
+  Later Buddhist accounts associate Kanishka with a council to settle disagreements over Buddhist
+  teaching. Xuanzang locates it in Kashmir and links it to the compilation of commentaries.
+summaries:
+  kids: >-
+    A later Buddhist account says King Kanishka brought scholars together in Kashmir to discuss and explain
+    the Buddha's teachings.
+  teen: >-
+    Xuanzang describes Kanishka convening Buddhist scholars in Kashmir. The assembly brings together
+    Kushana patronage and the history of Sarvastivada scholarship in a later tradition preserved in several
+    versions.
+region: "Kashmir"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "127 CE", latest: "151 CE", precision: "year", circa: true }
+    grade: "D"
+    label: "Reign of the king named in the later council story"
+    sources:
+      - { id: "src.beal-1906-si-yu-ki", locator: "Book III" }
+      - "src.falk-2014-chronology-of-the-kushans"
+    note: >-
+      Xuanzang names Kanishka and gives no year. These years are the archive's dates for that king, from
+      Falk's epoch of 127 CE through 151 CE. They are not a date in the travel account.
+claims:
+  - text: >-
+      Paramartha's life of Vasubandhu and Xuanzang's travel account preserve different versions of the
+      scholastic assembly tradition.
+    grade: "B"
+    sources:
+      - { id: "src.beal-1906-si-yu-ki", locator: "Book III" }
+      - "src.neelis-2011-early-buddhist-transmission"
+  - text: >-
+      Jason Neelis follows John Rosenfield in questioning whether later council narratives describe a
+      historical meeting.
+    grade: "C"
+    sources: ["src.neelis-2011-early-buddhist-transmission"]
+relations:
+  - { kind: "related-to", target: "person.kanishka-i" }
+  - { kind: "related-to", target: "polity.kushan-empire" }
+  - { kind: "related-to", target: "event.xuanzang-travels-in-india" }
+tags: ["buddhism", "kushana", "council"]
+review: { status: "draft", author: "codex-gpt-6" }

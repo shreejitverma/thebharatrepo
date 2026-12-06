@@ -1,0 +1,35 @@
+id: event.vratyastoma-inclusion-coded
+type: event
+kind: dharma
+names:
+  en: "Samavedic ritualists codify the Vratyastoma"
+  iast: "Vrātyastoma"
+  native: "व्रात्यस्तोम"
+summary: "The Panchavimsha Brahmana sets out the Vratyastoma, a set of Soma rites said to bring Vratyas into ordinary Vedic sacrificial standing. The manual is a formal rule for inclusion, whatever the older status of those groups had been."
+summaries:
+  kids: "Some Vedic groups called Vratyas were outside the usual sacrifices. A Samaveda rule book describes ceremonies that were supposed to let them join the regular rites."
+  teen: "Panchavimsha Brahmana 17 prescribes the Vratyastoma. Harry Falk's study of Vratya bands reads them as a distinct sacrificial fellowship, and the Brahmana gives that fellowship a way into orthodox Soma rites."
+region: "Samavedic ritual schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "700 BCE", precision: century, circa: true }
+    grade: C
+    label: "Brahmana codification of the Vratyastoma"
+    sources:
+      - src.caland-1931-pancavimsa-brahmana
+      - src.falk-1986-bruderschaft-und-wurfelspiel
+    note: "Caland translated the Vratya chapters of the Panchavimsha Brahmana. Falk studied the Vratya bands in the history of Vedic sacrifice. The range is the early Brahmana horizon of that prescription."
+claims:
+  - text: "Panchavimsha Brahmana 17 prescribes Soma rites called Vratyastomas for men who have been living as Vratyas."
+    grade: A
+    sources:
+      - { id: src.caland-1931-pancavimsa-brahmana, locator: "17" }
+  - text: "Falk treats the Vratyas as an organised fellowship inside the Vedic sacrificial world, not merely as a later insult."
+    grade: B
+    sources:
+      - src.falk-1986-bruderschaft-und-wurfelspiel
+relations:
+  - { kind: related-to, target: text.samaveda }
+  - { kind: related-to, target: tradition.soma-ritual }
+tags: ["vratya", "vratyastoma", "samaveda"]
+review: { status: draft, author: "grok-4.7" }

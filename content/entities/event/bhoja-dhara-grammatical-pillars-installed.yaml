@@ -1,0 +1,84 @@
+id: event.bhoja-dhara-grammatical-pillars-installed
+type: event
+kind: science
+names:
+  en: Paramara court installs sarpabandha Sanskrit grammar pillars at Dhara
+  iast: Dhārā-sarpabandha-vyākaraṇa-stambha-sthāpanam
+  native: धारा-सर्पबन्ध-व्याकरण-स्तम्भ-स्थापनम्
+  nativeLang: sa-Deva
+summary: >-
+  Two pillars in the Dhar building known as the Bhojshala and the Kamal Maula Mosque carry
+  serpentine (sarpabandha) charts engraved with the Sanskrit alphabet and grammatical endings. The
+  accompanying verse alludes to the "serpent-sword of letters" of the Paramara king Udayaditya, so
+  the charts are placed in the late eleventh or early twelfth century, after the reign of Bhoja
+  with whom popular memory links the site.
+summaries:
+  kids: >-
+    At Dhar in central India, two stone pillars were carved with twisting snake-shaped charts full
+    of Sanskrit letters and grammar endings. A verse on them names King Udayaditya, who ruled after
+    the famous King Bhoja.
+  teen: >-
+    Two surviving pillars at Dhar display Sanskrit letter and verb-ending tables inside coiling
+    serpent diagrams. Popular tradition connects the building with King Bhoja, but the verse on the
+    charts alludes to his later successor Udayaditya.
+region: Dhar (Dhara), Madhya Pradesh
+location:
+  name: Dhar
+  lat: 22.598
+  lon: 75.302
+datings:
+  - method: epigraphic
+    range:
+      earliest: 1070
+      latest: 1133
+      precision: decade
+      circa: true
+    grade: B
+    label: Reigns of Udayaditya and his successor Naravarman
+    sources:
+      - { id: src.asi-1955-epigraphia-indica-vol-31, locator: "p. 29 f." }
+      - src.willis-2012-dhar-bhoja-sarasvati
+    note: >-
+      The verse on the charts alludes to the varna-naga-kripanika of Udayaditya (r. c. 1070 to 1093
+      CE); K. K. Lele attributed their composition to his son Naravarman (r. c. 1094 to 1133 CE).
+claims:
+  - text: >-
+      One chart sets out the Sanskrit alphabet with grammatical suffixes, and the other arranges the
+      verbal terminations of the ten tenses and moods (lakaras) in serpentine coils.
+    grade: A
+    sources:
+      - { id: src.asi-1955-epigraphia-indica-vol-31, locator: "p. 29 f." }
+      - src.salomon-1998-indian-epigraphy
+  - text: >-
+      Michael Willis argues that the identification of the building as Bhoja's Sarasvati temple or
+      school (Bhojshala) is a modern construction, and notes that the grammatical charts refer to
+      Udayaditya rather than to Bhoja.
+    grade: B
+    sources:
+      - src.willis-2012-dhar-bhoja-sarasvati
+relations:
+  - kind: patronised-by
+    target: polity.paramara-dynasty
+  - kind: related-to
+    target: text.ashtadhyayi
+  - kind: related-to
+    target: event.dhar-bhojshala-legal-protection
+image:
+  commons: "File:0102721 Bhojshala and Kamal Maula mosque site, Dhar Madhya Pradesh 049.jpg"
+  alt: Interior colonnade with carved Paramara-era pillars at the Bhojshala and Kamal Maula site in Dhar
+  credit: Ms Sarah Welch
+  license: CC0
+debate: >-
+  Popular tradition and some early twentieth-century writers associate the Dhar building and its
+  grammatical charts with the Paramara king Bhoja (first half of the eleventh century CE), whereas
+  epigraphists note that the verse on the surviving charts alludes to his successor Udayaditya (late
+  eleventh century CE). The building's identity is also the subject of litigation; see the
+  related entity on its legal protection.
+tags:
+  - paramara
+  - epigraphy
+  - sanskrit-grammar
+  - sarpabandha
+review:
+  status: draft
+  author: gemini-4-hydrogen

@@ -1,0 +1,29 @@
+id: event.seshammal-temple-appointments-ruling
+type: event
+kind: event
+names:
+  en: "The Supreme Court upholds the end of hereditary priestly succession in Tamil Nadu"
+summary: >-
+  The Supreme Court upheld Tamil Nadu's abolition of hereditary succession to temple offices. It distinguished the administrative act of appointing an archaka from the ritual duties the priest performs once appointed.
+summaries:
+  kids: >-
+    The judges said a temple priest's job could stop passing down in a family while the temple's religious ceremonies continued under its ritual rules.
+  teen: >-
+    The Court held that the state could change the method of appointment. It also read the amended law as preserving applicable rules governing who could carry out a temple's rituals.
+region: "Tamil Nadu"
+datings:
+  - method: documentary
+    range: { earliest: "1972", latest: "1972", precision: day, circa: false }
+    grade: A
+    label: "14 March 1972 judgment"
+    sources: ["src.supreme-court-1972-seshammal"]
+claims:
+  - text: >-
+      The Court treated the trustee's appointment of an archaka as a secular act and distinguished it from the performance of worship.
+    grade: A
+    sources: ["src.supreme-court-1972-seshammal"]
+relations:
+  - { kind: related-to, target: event.madras-hrce-act-recast }
+  - { kind: related-to, target: event.shirur-mutt-essential-practices-judgment }
+tags: ["temple-administration","priesthood","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

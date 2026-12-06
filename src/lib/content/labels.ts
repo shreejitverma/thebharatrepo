@@ -64,7 +64,6 @@ export type Kind = (typeof KINDS)[number];
 
 export const KIND_LABELS: Record<Kind, string> = en.kind;
 
-
 /** Article categories, one directory each under _content/. */
 export const CATEGORIES = ['history', 'philosophy', 'science', 'literature', 'art-and-culture', 'music', 'language'] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -150,6 +149,12 @@ export const RELATION_LABELS: Record<RelationKind, string> = en.relation;
  * "X part-of this" becomes "this includes X".
  */
 export const RELATION_INBOUND_LABELS: Record<RelationKind, string> = en.relationInbound;
+
+/** What a route on the Map view was used for; the map draws trade routes solid and pilgrimage routes dotted. */
+export const ROUTE_KINDS = ['trade', 'pilgrimage'] as const;
+export type RouteKind = (typeof ROUTE_KINDS)[number];
+
+export const ROUTE_KIND_LABELS: Record<RouteKind, string> = en.routeKind;
 
 /** Reading levels, fullest first. Summaries: adult = `summary`, teen = `summaries.teen`, kids = `summaries.kids`. */
 export const READING_LEVELS = ['adult', 'teen', 'kids'] as const;

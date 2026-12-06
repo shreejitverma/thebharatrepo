@@ -1,0 +1,56 @@
+id: event.yajnavaraha-establishes-banteay-srei
+type: event
+kind: dharma
+names:
+  en: Yajnavaraha dedicates the Shiva temple at Banteay Srei
+  iast: Tribhuvanamaheśvara-pratiṣṭhā
+  native: त्रिभुवनमहेश्वरप्रतिष्ठा
+summary: >-
+  In 967 CE (Saka 889), the learned Brahmana counselor Yajnavaraha and his younger brother
+  Vishnukumara consecrated the pink sandstone temple of Tribhuvanamaheshvara at Ishvarapura,
+  today known as Banteay Srei. Its foundation demonstrates elite religious patronage outside the
+  monarch's direct state pyramid temples.
+summaries:
+  kids: >-
+    In 967 CE near Angkor, two scholarly brothers built the finely carved pink sandstone Shiva
+    temple now called Banteay Srei.
+  teen: >-
+    Unlike Angkor's giant royal pyramids, Banteay Srei was founded in 967 CE by the royal preceptor
+    Yajnavaraha, showcasing learned court patronage and detailed epic relief carving.
+region: Banteay Srei, Siem Reap, Cambodia
+location: { name: "Banteay Srei", lat: 13.599, lon: 103.963 }
+datings:
+  - method: epigraphic
+    range: { earliest: "967 CE", latest: "967 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 889 in the Banteay Srei foundation inscriptions
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.freeman-1999-ancient-angkor
+    note: The Sanskrit and Old Khmer foundation steles date the consecration of Tribhuvanamaheshvara to Saka 889 (April 967 CE).
+claims:
+  - text: >-
+      Foundation steles dated Saka 889 (967 CE) record that Yajnavaraha, royal guru to Jayavarman V
+      and grandson of Harshavarman I, dedicated the central Shiva linga with his brother Vishnukumara.
+    grade: A
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+  - text: >-
+      Its carved pink sandstone pediments depict scenes from the Ramayana, Mahabharata, and Shiva
+      mythology alongside inscriptions naming the scholarly circle at Ishvarapura.
+    grade: B
+    sources:
+      - src.freeman-1999-ancient-angkor
+      - src.sanderson-2009-saiva-age
+relations:
+  - { kind: related-to, target: event.rajendravarman-dedicates-east-mebon }
+wikidata: null
+image:
+  commons: "File:Banteay Srei 36.jpg"
+  alt: Carved pink sandstone Shiva sanctuary tower at Banteay Srei, Cambodia
+  credit: Olaf Tausch
+  license: CC BY 3.0
+tags: [angkor, banteay-srei, yajnavaraha, shaivism, sanskrit-epigraphy]
+review: { status: draft, author: "gemini-4-hydrogen" }

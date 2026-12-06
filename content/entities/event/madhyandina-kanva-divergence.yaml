@@ -1,0 +1,37 @@
+id: event.madhyandina-kanva-divergence
+type: event
+kind: dharma
+names:
+  en: "Madhyandina and Kanva lines transmit separate Vajasaneyi recensions"
+  iast: "Mādhyandina-Kāṇva-bheda"
+  native: "माध्यन्दिन-काण्व-भेद"
+summary: "The White Yajurveda survives in two recensions, Madhyandina and Kanva, which share the forty-chapter outline of the Vajasaneyi Samhita while differing in mantra readings and in the arrangement of the Shatapatha Brahmana (fourteen books in Madhyandina, seventeen in Kanva)."
+summaries:
+  kids: "The White Yajurveda was memorised in two sister schools, Madhyandina and Kanva. Their prayer books match in outline and differ in wording and chapter order."
+  teen: "Julius Eggeling translated the fourteen-book Madhyandina Shatapatha Brahmana, while Willem Caland and Raghu Vira edited the seventeen-book Kanva recension. Their differences preserve regional variation within the White Yajurveda."
+region: "White Yajurvedic schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "800 BCE", latest: "400 BCE", precision: century, circa: true }
+    grade: C
+    label: "Split of the Vajasaneyi recensions"
+    sources:
+      - src.caland-raghuvira-1998-satapatha-brahmana-kanviya
+      - src.eggeling-1882-satapatha-brahmana-part-1
+      - src.gonda-1975-vedic-literature
+    note: "The Kanva and Madhyandina texts of the Vajasaneyi Samhita and Shatapatha Brahmana document two regional transmissions within the White Yajurveda whose divergences settled during the first millennium BCE."
+claims:
+  - text: "The Vajasaneyi Samhita is preserved in the Madhyandina and Kanva recensions, both arranged in forty chapters with variant readings and verse counts."
+    grade: A
+    sources:
+      - src.gonda-1975-vedic-literature
+  - text: "The Kanva Shatapatha Brahmana (17 kandas, 104 adhyayas) is a parallel recension to the Madhyandina Shatapatha Brahmana (14 kandas, 100 adhyayas), not a commentary upon it."
+    grade: A
+    sources:
+      - src.caland-raghuvira-1998-satapatha-brahmana-kanviya
+      - src.eggeling-1882-satapatha-brahmana-part-1
+relations:
+  - { kind: related-to, target: text.shukla-yajurveda }
+  - { kind: related-to, target: text.shatapatha-brahmana }
+tags: ["madhyandina", "kanva", "vajasaneyi"]
+review: { status: draft, author: "grok-4.7" }

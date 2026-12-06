@@ -49,6 +49,7 @@ export function entityText(e: Entity) {
     claims: e.claims.length ? e.claims.map((c) => c.text) : undefined,
     datings: e.datings.some((d) => d.label || d.note) ? e.datings.map((d) => compact({ label: d.label, note: d.note })) : undefined,
     extents: e.extents?.some((x) => x.label || x.note) ? e.extents.map((x) => compact({ label: x.label, note: x.note })) : undefined,
+    routes: e.routes?.length ? e.routes.map((r) => compact({ label: r.label, note: r.note })) : undefined,
     imageAlt: e.image?.alt,
   });
 }
@@ -101,6 +102,8 @@ export const EntityTranslationSchema = z.strictObject({
   /** One entry per English dating, in the same order, with the label and note that dating has. */
   datings: z.array(labelNote).optional(),
   extents: z.array(labelNote).optional(),
+  /** One entry per English route, in the same order: its label, and its note where it has one. The path, kind, grade and sources stay in English. */
+  routes: z.array(labelNote).optional(),
   imageAlt: text(5).optional(),
   review: ReviewSchema,
 });
@@ -354,6 +357,7 @@ export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity 
     claims: e.claims.map((c, i) => ({ ...c, text: t.claims?.[i] ?? c.text })),
     datings: e.datings.map((d, i) => ({ ...d, label: t.datings?.[i]?.label ?? d.label, note: t.datings?.[i]?.note ?? d.note })),
     extents: e.extents?.map((x, i) => ({ ...x, label: t.extents?.[i]?.label ?? x.label, note: t.extents?.[i]?.note ?? x.note })),
+    routes: e.routes?.map((r, i) => ({ ...r, label: t.routes?.[i]?.label ?? r.label, note: t.routes?.[i]?.note ?? r.note })),
     image: e.image ? { ...e.image, alt: t.imageAlt ?? e.image.alt } : undefined,
   };
 }

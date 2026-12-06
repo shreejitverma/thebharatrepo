@@ -8,6 +8,7 @@ summaries:
   kids: "Emperor Akbar brought scholars together to help people at his court read Indian works in Persian. One of their projects was the Mahabharata."
   teen: "Akbar's translation program brought scholars with different languages into the same court. The Persian Mahabharata, known as the Razmnama, was one of the resulting collaborations."
 region: "Fatehpur Sikri"
+location: { name: "Fatehpur Sikri", lat: 27.0911, lon: 77.6611 }
 datings:
   - method: scholarly-consensus
     range: { earliest: "1570", latest: "1580", best: "1575", precision: decade, circa: true }

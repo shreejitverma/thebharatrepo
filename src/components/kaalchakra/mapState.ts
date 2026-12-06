@@ -3,11 +3,12 @@
  * viewport (`region` in the URL). No DOM and no React, so all of it is unit tested.
  */
 
-import type { KcExtent, KcItem, KcPlace } from '@/lib/content/kaalchakra';
+import type { KcExtent, KcItem, KcPlace, KcRoute } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
+import { fmt } from '@/i18n/format';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, SEGMENT_STARTS, segmentOf, unitToYear, yearToUnit } from '@/lib/time/scale';
-import { clampView, containsPoint, fitBounds, maxSpanWithin, panView, viewBounds, zoomView, type Bounds, type MapView, type Size } from '@/lib/geo/projection';
+import { clampView, containsPoint, fitBounds, maxSpanWithin, mercatorY, panView, viewBounds, zoomView, type Bounds, type MapView, type Size } from '@/lib/geo/projection';
 
 /* ---------- Time ---------- */
 
@@ -84,17 +85,34 @@ export function entriesAt<T extends Dated>(items: readonly T[], lens: Lens, t: n
   return items.filter((i) => datedWithin(i, lens, win));
 }
 
+/** An extent or a route: it applies for the entity's datings, or for its own years, in one lens. */
+interface Overlay {
+  from?: number;
+  to?: number;
+  lens: Exclude<Lens, 'both'>;
+}
+
 /**
- * Extents of an item to draw for a moment. An extent with its own years is tested against the window;
- * one without is drawn whenever the item itself is shown. Extents follow the lens like datings do.
+ * Overlays to draw for a moment. One with its own years is tested against the window; one without is drawn
+ * whenever the item itself is shown. Overlays follow the lens like datings do.
  */
-export function extentsAt(item: Pick<KcItem, 'extents'>, lens: Lens, t: number | null, zoom: TimeZoom): KcExtent[] {
+function overlaysAt<T extends Overlay>(list: readonly T[] | undefined, lens: Lens, t: number | null, zoom: TimeZoom): T[] {
   const win = t === null ? null : timeWindow(t, zoom);
-  return (item.extents ?? []).filter((x) => {
+  return (list ?? []).filter((x) => {
     if (lens !== 'both' && x.lens !== lens) return false;
     if (!win || x.from === undefined || x.to === undefined) return true;
     return x.from <= win.to && x.to >= win.from;
   });
+}
+
+/** Extents of an item to draw for a moment (see overlaysAt). */
+export function extentsAt(item: Pick<KcItem, 'extents'>, lens: Lens, t: number | null, zoom: TimeZoom): KcExtent[] {
+  return overlaysAt(item.extents, lens, t, zoom);
+}
+
+/** Routes of an item to draw for a moment (see overlaysAt). */
+export function routesAt(item: Pick<KcItem, 'routes'>, lens: Lens, t: number | null, zoom: TimeZoom): KcRoute[] {
+  return overlaysAt(item.routes, lens, t, zoom);
 }
 
 /* ---------- Space ---------- */
@@ -177,21 +195,83 @@ export function panRegion(r: MapRegion, size: Size, dx: number, dy: number): Map
   return clampToMap(panView(resolveRegion(r, size), size, dx, dy), size);
 }
 
+/**
+ * How far, in degrees, a place must lie inside the basemap's edges to be drawn. The basemap is cut at MAP_LIMITS, so a
+ * place on or just inside the cut would sit on the canvas edge with its marker half clipped and no land past it.
+ */
+const PLACE_INSET = 0.5;
+
+/**
+ * True when the place can be drawn on the map. A place beyond the basemap (in western Europe or the Americas, say) is
+ * never drawn, not even at the edge, where a marker would claim a place the map does not show; its entry stays in the list.
+ */
+export function onBasemap(place: KcPlace): boolean {
+  return (
+    place.lon >= MAP_LIMITS.west + PLACE_INSET &&
+    place.lon <= MAP_LIMITS.east - PLACE_INSET &&
+    place.lat >= MAP_LIMITS.south + PLACE_INSET &&
+    place.lat <= MAP_LIMITS.north - PLACE_INSET
+  );
+}
+
+/** The words basemapExtentText is written in: the `basemap` group of the `map` messages, in the reader's language. */
+export interface BasemapTerms {
+  /** The sentence part, with {west}, {east}, {south} and {north}. */
+  extent: string;
+  equator: string;
+  compass: { N: string; S: string; E: string; W: string };
+}
+
+/** "0° to 140°E and 20°S to 62°N": the basemap's extent in words, for the readers told that a place lies beyond it. */
+export function basemapExtentText(terms: BasemapTerms): string {
+  const lon = (v: number) => (v === 0 ? '0°' : `${Math.abs(v)}°${v < 0 ? terms.compass.W : terms.compass.E}`);
+  const lat = (v: number) => (v === 0 ? terms.equator : `${Math.abs(v)}°${v < 0 ? terms.compass.S : terms.compass.N}`);
+  return fmt(terms.extent, { west: lon(MAP_LIMITS.west), east: lon(MAP_LIMITS.east), south: lat(MAP_LIMITS.south), north: lat(MAP_LIMITS.north) });
+}
+
+/** The least share of the canvas kept between a framed place and the basemap's edge. */
+const EDGE_SHARE = 1 / 16;
+
+/**
+ * The widest span at which a view centred on the place, once clamped to the basemap, still keeps it at least EDGE_SHARE
+ * of the canvas from the edge. Clamping moves a view centred near the edge until the canvas edge meets the basemap's,
+ * so the place ends up as many degrees from the canvas edge as it lies from the basemap's.
+ */
+export function comfortableSpan(place: KcPlace): number {
+  const dx = Math.min(place.lon - MAP_LIMITS.west, MAP_LIMITS.east - place.lon);
+  const y = mercatorY(place.lat);
+  const dy = Math.min(y - mercatorY(MAP_LIMITS.south), mercatorY(MAP_LIMITS.north) - y);
+  return Math.min(MAX_SPAN, Math.max(MIN_SPAN, Math.min(dx, dy) / EDGE_SHARE));
+}
+
 /** Margin, in pixels, inside which a place counts as comfortably visible. */
 const REVEAL_MARGIN = 24;
 
-/** The region unchanged when it already shows the place, else the same zoom centred on the place. */
+/**
+ * The region unchanged when it already shows the place, else the same zoom centred on the place, closer only where the
+ * place lies near the basemap's edge. A place beyond the basemap leaves the region alone: no view can show it.
+ */
 export function revealPlace(r: MapRegion, size: Size, place: KcPlace): MapRegion {
+  if (!onBasemap(place)) return r;
   const view = resolveRegion(r, size);
   const inner = { width: Math.max(1, size.width - 2 * REVEAL_MARGIN), height: Math.max(1, size.height - 2 * REVEAL_MARGIN) };
   // The same centre and scale on a canvas shrunk by the margin: its bounds are the comfortable area.
   const comfortable = viewBounds({ ...view, span: (view.span * inner.width) / size.width }, inner);
   if (containsPoint(comfortable, place.lon, place.lat)) return r;
-  return clampToMap({ lon: place.lon, lat: place.lat, span: view.span }, size);
+  return clampToMap({ lon: place.lon, lat: place.lat, span: Math.min(view.span, comfortableSpan(place)) }, size);
 }
 
-/** The first region to try for a deep link to a place: the default, or the wide one when the place lies outside it. */
-export function regionFor(place: KcPlace | undefined): RegionId {
-  if (!place) return DEFAULT_REGION;
-  return containsPoint(regionBounds(DEFAULT_REGION), place.lon, place.lat) ? DEFAULT_REGION : 'wide';
+/** Degrees of longitude across the wide region: the zoom of a deep link to a place outside it. */
+const WIDE_SPAN = regionBounds('wide').east - regionBounds('wide').west;
+
+/**
+ * The region a deep link to a place opens on: the default when it holds the place, else the wide one, else (a place in
+ * the far west or east of the basemap, such as western Europe or Japan) a view centred on the place at the wide region's
+ * zoom, closer where the place lies near the basemap's edge, so its marker is clear of the edge on any canvas.
+ * A place beyond the basemap cannot be shown, so its link opens on the default region.
+ */
+export function regionFor(place: KcPlace | undefined): MapRegion {
+  if (!place || !onBasemap(place) || containsPoint(regionBounds(DEFAULT_REGION), place.lon, place.lat)) return { preset: DEFAULT_REGION };
+  if (containsPoint(regionBounds('wide'), place.lon, place.lat)) return { preset: 'wide' };
+  return { lon: place.lon, lat: place.lat, span: Math.min(WIDE_SPAN, comfortableSpan(place)) };
 }

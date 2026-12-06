@@ -1,0 +1,28 @@
+id: event.debendranath-takes-brahmo-covenant
+type: event
+kind: dharma
+names:
+  en: "Debendranath Tagore and associates take the Brahmo covenant"
+summary: "In 1843 Debendranath Tagore and his associates undertook a covenant of worship in the Brahmo Samaj. Taking the covenant gave members a common religious commitment."
+summaries:
+  kids: "Debendranath Tagore and others made a shared promise about how they would worship."
+  teen: "The Brahmo covenant introduced a formal practice of initiation. Debendranath recalled taking it before the congregation's teacher, Ramchandra Vidyavagish."
+region: "Calcutta, Bengal Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1843", latest: "1843", precision: year, circa: false }
+    grade: B
+    sources: [src.tagore-1914-autobiography, src.hatcher-2008-bourgeois-hinduism]
+    note: "Tagore's retrospective account places the initiation on 7 Poush, Shaka 1765, in 1843."
+claims:
+  - text: "In his autobiography Tagore says he undertook the covenant in the presence of Ramchandra Vidyavagish, the Samaj's acharya."
+    grade: A
+    sources: [src.tagore-1914-autobiography]
+  - text: "The covenant helped reshape the Brahmo congregation around a defined commitment to worship."
+    grade: B
+    sources: [src.hatcher-2008-bourgeois-hinduism, src.jones-1989-socio-religious-reform-movements]
+relations:
+  - { kind: related-to, target: tradition.brahmo-sabha }
+  - { kind: related-to, target: event.tattvabodhini-sabha-founded }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -3,6 +3,8 @@ type: person
 kind: person
 names:
   en: Yusuf Adil Shah
+  iast: Yūsuf ʿĀdil Shāh
+  native: یوسف عادل شاه
 summary: Yusuf Adil Shah established the Adil Shahi dynasty at Bijapur. His political base developed
   from a Bahmani governorship into control of a regional sultanate.
 summaries:
@@ -10,6 +12,7 @@ summaries:
   teen: Yusuf's rise forms part of the breakup of Bahmani government. Bijapur remained the centre of
     his successors' power.
 region: Western Deccan
+location: { name: "Bijapur (Vijayapura, principal seat)", lat: 16.8244, lon: 75.7154 }
 datings:
   - method: documentary
     range:

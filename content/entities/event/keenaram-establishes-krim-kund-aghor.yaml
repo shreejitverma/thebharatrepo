@@ -1,0 +1,48 @@
+id: event.keenaram-establishes-krim-kund-aghor
+type: event
+kind: dharma
+names:
+  en: Baba Keenaram establishes the Aghor monastic seat at Krim Kund in Varanasi
+  iast: Bābā Kīnārāma Krīṃ Kuṇḍa Aghora Pīṭha
+  native: बाबा कीनाराम क्रीं कुंड अघोर पीठ
+  nativeLang: hi
+  alternates:
+    - Krim Kund Aghor Sthal founding
+    - Kina Rami Aghor lineage foundation
+summary: >-
+  In Aghor sampradaya reckoning, Baba Keenaram (placed in the seventeenth century CE in
+  lineage accounts) established the monastic seat at Krim Kund in Varanasi after years of
+  wandering and initiation. Linking Shaiva-Tantric nondualism with rejection of caste and
+  purity taboos, Krim Kund became the principal headquarters of the Kina Rami Aghori lineage.
+summaries:
+  kids: >-
+    Aghori tradition remembers the saint Baba Keenaram setting up a sacred pond and ashram
+    called Krim Kund in Varanasi, welcoming people regardless of caste or background.
+  teen: >-
+    Traditional Aghor accounts trace the Krim Kund monastery in Varanasi to seventeenth-century
+    reformer Baba Keenaram, whose Kina Rami lineage paired radical Tantric nondualism with social
+    service and rejection of purity barriers.
+region: Varanasi, Uttar Pradesh
+location: { name: "Krim Kund, Varanasi, Uttar Pradesh", lat: 25.2917, lon: 83.0033 }
+datings:
+  - method: traditional-sampradaya
+    range: { earliest: "1600", latest: "1700", precision: century, circa: true }
+    grade: D
+    label: Kina Rami sampradaya chronology for Baba Keenaram's Krim Kund seat
+    sources: [src.barrett-2008-aghor-medicine]
+    note: Sampradaya hagiographies locate Baba Keenaram's birth in the early seventeenth century CE and preserve remarkable longevity accounts spanning into the eighteenth century; independent contemporary inscriptions or Mughal charters are not extant.
+claims:
+  - text: >-
+      Ron Barrett documents that the Kina Rami Aghor community regards Krim Kund in Varanasi
+      as its primary institutional seat, founded by Baba Keenaram after visionary encounters with
+      Hinglaj Devi and Dattatreya.
+    grade: B
+    sources: [src.barrett-2008-aghor-medicine]
+  - text: >-
+      Ron Barrett's ethnography shows how the Kina Rami lineage channeled transgressive
+      Kapalika and Tantric symbolism into medical service, social egalitarianism, and outreach to
+      marginalized communities around Krim Kund.
+    grade: B
+    sources: [src.barrett-2008-aghor-medicine]
+tags: [aghor, aghori, keenaram, krim-kund, varanasi, tantra, asceticism]
+review: { status: draft, author: "gemini-4-hydrogen" }

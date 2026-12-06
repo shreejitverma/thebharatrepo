@@ -1,0 +1,52 @@
+id: event.kalika-purana-locates-kamakhya
+type: event
+kind: dharma
+names:
+  en: The Kalika Purana situates Goddess worship at Kamakhya
+  iast: Kālikā Purāṇa
+  native: कालिका पुराण
+  nativeLang: sa-Deva
+  alternates:
+    - Kalika Purana codification of Kamakhya
+summary: >-
+  Compiled in northeastern India around the tenth to eleventh centuries CE, the Kalika Purana weaves
+  myths of Sati, Naraka, and Kamarupa's sacred topography around Nilachal Hill in Assam. It places
+  the yoni-pitha of Kamakhya at the center of a regional Shakta geography and codifies royal and
+  tantric rituals honoring the Goddess.
+summaries:
+  kids: >-
+    The Kalika Purana, a Sanskrit book written in Assam, describes the hilltop shrine of Kamakhya
+    as a central sacred place of the Goddess.
+  teen: >-
+    Composed in ancient Kamarupa (c. 10th to 11th century CE), the Kalika Purana explains how
+    Kamakhya on Nilachal Hill became a foremost Shakti Pitha, tying local myth, kingship,
+    and tantric Goddess worship together.
+region: Kamarupa (Guwahati, Assam)
+location: { name: "Kamakhya, Nilachal Hill, Guwahati, Assam", lat: 26.1664, lon: 91.7055 }
+datings:
+  - method: textual-internal
+    range: { earliest: "900", latest: "1150", best: "1000", precision: century, circa: true }
+    grade: C
+    label: Composition and redaction of the Kalika Purana in Kamarupa
+    sources: [src.urban-2011-womb-of-tantra, src.sircar-1948-sakta-pithas, src.rosati-2017-yoni-cult-kamakhya, src.barua-1933-early-history-kamarupa]
+    note: Scholars generally situate the extant Kalika Purana in tenth- to eleventh-century Kamarupa under Pala-dynasty or immediately preceding regional rule, drawing on earlier Sati and local Naraka traditions.
+claims:
+  - text: >-
+      D. C. Sircar and subsequent historians note that the Kalika Purana gives early Puranic
+      form to the myth of Sati's dismembered body falling across sacred pithas, highlighting
+      Kamarupa (Kamagiri / Kamakhya) where her yoni fell.
+    grade: B
+    sources: [src.sircar-1948-sakta-pithas, src.rosati-2017-yoni-cult-kamakhya, src.singh-2022-kamakhya]
+  - text: >-
+      Hugh Urban and historical surveys of Assam emphasize that the text sanctifies Nilachal Hill's
+      aniconic stone cleft and connects Goddess worship with regional kingship and royal
+      legitimacy in Kamarupa.
+    grade: B
+    sources: [src.urban-2011-womb-of-tantra, src.barua-1933-early-history-kamarupa, src.kalika-purana-1891]
+relations:
+  - { kind: located-at, target: site.kamakhya-temple }
+  - { kind: related-to, target: polity.kamarupa-kingdom }
+  - { kind: related-to, target: text.puranas }
+  - { kind: related-to, target: event.pithanirnaya-sets-out-sites }
+tags: [kamakhya, shakti-pitha, kamarupa, purana, shakta, assam]
+review: { status: draft, author: "gemini-4-hydrogen" }

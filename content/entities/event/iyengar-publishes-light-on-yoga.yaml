@@ -1,0 +1,70 @@
+id: event.iyengar-publishes-light-on-yoga
+type: event
+kind: dharma
+names:
+  en: B. K. S. Iyengar publishes Light on Yoga
+  iast: Bī. Ke. Es. Ayaṅgār-kṛtā Light on Yoga-prakāśanā
+  native: बी. के. एस. अयंगार की लाइट ऑन योगा का प्रकाशन
+  nativeLang: hi
+summary: >-
+  In 1966, Pune-based teacher B. K. S. Iyengar (a brother-in-law and student of T.
+  Krishnamacharya) published Light on Yoga: Yoga Dipika in London with George Allen and Unwin.
+  Featuring roughly 600 black-and-white photographs illustrating over 200 postures and breathing
+  practices, it became a standard international reference for postural yoga instruction.
+summaries:
+  kids: >-
+    In 1966, yoga teacher B. K. S. Iyengar published Light on Yoga, an illustrated book with
+    hundreds of photos that taught postural yoga to readers around the world.
+  teen: >-
+    Published in 1966, B. K. S. Iyengar's Light on Yoga paired anatomical alignment cues and
+    graded practice plans with nearly 600 photographs, becoming a landmark manual of global yoga.
+region: Pune, Maharashtra and London
+location:
+  name: Pune
+  lat: 18.520
+  lon: 73.856
+datings:
+  - method: documentary
+    range:
+      earliest: 1966
+      latest: 1966
+      precision: year
+      circa: false
+    grade: A
+    label: First London publication of Light on Yoga in 1966
+    sources:
+      - src.iyengar-1976-light-on-yoga
+      - src.de-michelis-2005-history-of-modern-yoga
+    note: >-
+      First published in English in London in 1966 by George Allen and Unwin before wide
+      international reprinting and translation.
+claims:
+  - text: >-
+      Light on Yoga systematically demonstrates more than 200 asanas, bandhas, kriyas, and
+      pranayama techniques through roughly 600 photographs of Iyengar alongside structured weekly
+      practice courses.
+    grade: A
+    sources:
+      - src.iyengar-1976-light-on-yoga
+      - src.de-michelis-2005-history-of-modern-yoga
+  - text: >-
+      Scholars identify Light on Yoga as a watershed in transnational modern postural yoga and a
+      foundation of the alignment-based teaching of the Iyengar method.
+    grade: B
+    sources:
+      - src.de-michelis-2005-history-of-modern-yoga
+      - src.bartos-2021-modern-transnational-yoga
+      - src.singleton-2010-yoga-body
+relations:
+  - kind: related-to
+    target: event.krishnamacharya-opens-palace-yogashala
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - yoga
+  - iyengar
+  - print-history
+  - modern-yoga
+review:
+  status: draft
+  author: gemini-4-hydrogen

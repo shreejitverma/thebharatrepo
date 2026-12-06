@@ -3,7 +3,9 @@ type: site
 kind: science
 names:
   en: Zawar Zinc Distillation Works
+  iast: Zāvar
   native: ज़ावर
+  nativeLang: hi
 summary: Zawar preserves the remains of an important medieval zinc industry. Furnaces and ceramic retorts show
   how workers captured zinc as vapour and condensed it as metal. Mining predates the well-documented
   industrial production, and the start of large-scale distillation is uncertain.
@@ -12,6 +14,7 @@ summaries:
   teen: The site’s mines, furnace remains and spent retorts record different stages of zinc production. Early
     ore mining and the later industry that recovered metallic zinc have distinct archaeological traces.
 region: Aravalli Hills, Rajasthan
+location: { name: "Zawar, Udaipur district, Rajasthan", lat: 24.3491, lon: 73.6942 }
 datings:
   - method: archaeological-stratigraphic
     range:

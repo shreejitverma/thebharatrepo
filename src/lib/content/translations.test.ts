@@ -191,4 +191,28 @@ describe('basis digest', () => {
     // Facts and bookkeeping are not text: regrading a claim or reviewing the record leaves translations current.
     expect(basisOf(entityText({ ...e, claims: [{ ...e.claims[0], grade: 'B' }], tags: ['x'], review: { ...e.review, status: 'machine-checked' }, wikidata: 'Q1' }))).toBe(basis);
   });
+
+  it('counts the label and note of a route as text, as for an extent, and nothing else of the route', async () => {
+    const { records, basisOf, entityText, applyEntityTranslation, shapeProblems, EntityTranslationSchema } = await load('i18n');
+    const e = records.entities[0].data;
+    const route = { label: 'The north road', kind: 'trade' as const, path: [[72, 33], [85, 25]] as [number, number][], grade: 'C' as const, sources: ['src.doe-2001-a-book'], note: 'Drawn through the recorded stops.' };
+    const withRoute = { ...e, routes: [route, { ...route, label: 'The south road', note: undefined }] };
+    expect(entityText(withRoute).routes).toEqual([{ label: 'The north road', note: 'Drawn through the recorded stops.' }, { label: 'The south road' }]);
+    // Adding a route is new text to translate; redrawing, regrading or re-sourcing one is not.
+    const basis = basisOf(entityText(withRoute));
+    expect(basis).not.toBe(basisOf(entityText(e)));
+    expect(basisOf(entityText({ ...withRoute, routes: withRoute.routes.map((r) => ({ ...r, kind: 'pilgrimage' as const, grade: 'B' as const, path: [[70, 30], [80, 20]] as [number, number][] })) }))).toBe(basis);
+
+    const base = { id: e.id, basis, name: 'कोई व्यक्ति', summary: 'परीक्षणों में सामग्री लोडर को परखने के लिए बना एक काल्पनिक व्यक्ति।', review: { status: 'draft' as const } };
+    const translation = EntityTranslationSchema.parse({ ...base, routes: [{ label: 'उत्तर का मार्ग', note: 'दर्ज पड़ावों से होकर खींचा गया।' }, { label: 'दक्षिण का मार्ग' }] });
+    const hi = applyEntityTranslation(withRoute, translation);
+    expect(hi.routes?.map((r) => [r.label, r.note])).toEqual([['उत्तर का मार्ग', 'दर्ज पड़ावों से होकर खींचा गया।'], ['दक्षिण का मार्ग', undefined]]);
+    expect(hi.routes?.[0]).toMatchObject({ kind: 'trade', path: route.path, grade: 'C', sources: route.sources });
+    // A translation fits only with one entry per route, each with the text that route has.
+    expect(shapeProblems(entityText(withRoute).routes, translation.routes, 'routes')).toEqual([]);
+    expect(shapeProblems(entityText(withRoute).routes, [{ label: 'उत्तर का मार्ग' }], 'routes')).toEqual(['routes: has 1 entries, the English record has 2; lists are matched by position']);
+    expect(shapeProblems(entityText(withRoute).routes, undefined, 'routes')).toEqual(['routes: missing; the English record has this text']);
+    // A translation cannot carry a route's facts.
+    expect(EntityTranslationSchema.safeParse({ ...base, routes: [{ label: 'उत्तर का मार्ग', kind: 'trade' }] }).success).toBe(false);
+  });
 });

@@ -1,0 +1,50 @@
+id: event.bhaskararaya-writes-lalita-commentary
+type: event
+kind: dharma
+names:
+  en: Bhaskararaya completes commentary on the Lalita Sahasranama
+  iast: Saubhāgyabhāskara
+  native: सौभाग्यभास्कर
+  nativeLang: sa-Deva
+  alternates:
+    - Saubhagyabhaskara commentary on the Lalita Sahasranama
+    - Bhaskararaya's Lalita Sahasranama Bhashya
+summary: >-
+  In the first half of the eighteenth century CE (dated in colophon tradition to 1728 CE), the
+  polymath Bhaskararaya Makhin completed the Saubhagyabhaskara, an influential Sanskrit
+  commentary on the thousand names of Goddess Lalita Tripurasundari. Combining Mimamsa, grammar,
+  Vedanta, and Sri Vidya esoterica, it anchored Sri Vidya in South Indian learned circles.
+summaries:
+  kids: >-
+    The learned scholar Bhaskararaya wrote a detailed explanation of the thousand names of Goddess
+    Lalita, making Sri Vidya philosophy clear to Sanskrit students across India.
+  teen: >-
+    Completed around 1728 CE by Bhaskararaya Makhin, the Saubhagyabhaskara commentary on the
+    Lalita Sahasranama weaves Vedic exegesis, grammar, and Shakta metaphysics into a classic
+    statement of the Sri Vidya tradition.
+region: Varanasi and Kaveri delta (Banaras to Thanjavur court), India
+datings:
+  - method: textual-internal
+    range: { earliest: "1725", latest: "1745", best: "1728", precision: decade, circa: true }
+    grade: B
+    label: Completion of Bhaskararaya's Saubhagyabhaskara commentary
+    sources: [src.brooks-1992-auspicious-wisdom, src.sastry-1925-lalita-sahasranama-bhaskararaya]
+    note: Colophon dating places the completion of the Saubhagyabhaskara around 1728 CE, within Bhaskararaya's active career between Varanasi and the Thanjavur Maratha court.
+claims:
+  - text: >-
+      Douglas Renfrew Brooks analyzes how Bhaskararaya systematically glosses each of the
+      thousand names of the Lalita Sahasranama (from the Brahmanda Purana) using Mimamsa
+      hermeneutics, Panini's grammar, Advaita Vedanta, and Kaula-Samaya Sri Vidya doctrine.
+    grade: B
+    sources: [src.brooks-1992-auspicious-wisdom, src.sastry-1925-lalita-sahasranama-bhaskararaya]
+  - text: >-
+      Patronized by Maharashtrian and Thanjavur court circles in the Kaveri delta, Bhaskararaya's
+      Sanskrit commentaries helped integrate Tantric Sri Vidya practice with orthodox Smarta
+      scholarship in eighteenth-century South India.
+    grade: B
+    sources: [src.brooks-1992-auspicious-wisdom]
+relations:
+  - { kind: related-to, target: event.kamakshi-management-assigned-to-matha }
+  - { kind: related-to, target: event.lakshmana-deshikendra-compiles-sharadatilaka }
+tags: [bhaskararaya, sri-vidya, lalita-sahasranama, saubhagyabhaskara, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

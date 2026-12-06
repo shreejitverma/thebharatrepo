@@ -1,0 +1,46 @@
+id: "event.mora-vrishni-shrine"
+type: "event"
+kind: "dharma"
+names:
+  en: "Tosha installs images of the Vrishni heroes at Mora"
+summary: >-
+  The Mora well inscription associates a donor named Tosha with the installation of five stone images of
+  Vrishni heroes in a shrine. The inscription provides evidence for group worship in the Mathura region
+  under the Northern Satraps.
+summaries:
+  kids: >-
+    A stone record from Mora remembers a donor named Tosha and five images of heroes placed in a shrine.
+  teen: >-
+    The Mora record names five Vrishni heroes as a group and links Tosha to their installation. Scholars
+    use it to reconstruct worship in early Mathura, while the damaged text leaves the individual names
+    uncertain.
+region: "Mora, Mathura district, Uttar Pradesh"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "25 BCE", latest: "50 CE", precision: "century", circa: true }
+    grade: "C"
+    label: "Northern Satrap horizon"
+    sources:
+      - { id: "src.luders-1961-mathura-inscriptions", locator: "Mora Well Inscription" }
+      - "src.singh-2004-cults-shrines-mathura"
+    note: >-
+      The fragmentary text names the son of the Great Satrap Rajuvula, generally identified with Sodasa.
+claims:
+  - text: >-
+      The inscription refers to stone images of five Vrishni heroes and names Tosha.
+    grade: "A"
+    sources:
+      - { id: "src.luders-1961-mathura-inscriptions", locator: "Mora Well Inscription" }
+  - text: >-
+      The identification of the individual heroes relies on comparisons with literary lists and other images.
+    grade: "C"
+    sources:
+      - { id: "src.luders-1961-mathura-inscriptions", locator: "Mora Well Inscription" }
+      - "src.singh-2004-cults-shrines-mathura"
+relations:
+  - kind: "related-to"
+    target: "person.krishna"
+    note: "Later tradition identifies the Vrishni heroes with Krishna and his kin. The damaged stone does not name Krishna."
+  - { kind: "related-to", target: "tradition.mathura-art" }
+tags: ["mathura", "bhagavata", "inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

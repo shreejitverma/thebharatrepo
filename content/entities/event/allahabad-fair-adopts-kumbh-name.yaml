@@ -8,6 +8,7 @@ summaries:
   kids: "An official writing in 1868 used the name Kumbh for a future fair at Prayag, where pilgrims had long gathered to bathe."
   teen: "The report records the Kumbh designation by 1868. Maclean traces its adoption in Allahabad to a period of religious and political change after 1857."
 region: "Allahabad (now Prayagraj), Uttar Pradesh"
+location: { name: "Prayagraj (Allahabad)", lat: 25.4500, lon: 81.8500 }
 datings:
   - method: documentary
     range: { earliest: "1868", latest: "1868", precision: year, circa: false }

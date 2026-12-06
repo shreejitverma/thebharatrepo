@@ -17,6 +17,7 @@ summaries:
     In January 1924, a dispute over bathing near the Sangam drew volunteers, municipal leaders and colonial officials into conflict.
     Nehru acknowledged the risk from the current and argued that a bathing place prepared by volunteers could be used with precautions.
 region: Prayagraj, Uttar Pradesh
+location: { name: "Prayagraj (Sangam)", lat: 25.4500, lon: 81.8500 }
 datings:
   - method: documentary
     range: { earliest: "1924", latest: "1924", precision: day, circa: false }

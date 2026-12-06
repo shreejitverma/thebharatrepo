@@ -1,0 +1,35 @@
+id: event.apala-atreyi-soma-offering
+type: event
+kind: dharma
+names:
+  en: "Apala Atreyi offers Soma to Indra"
+  iast: "Apālā Ātreyī-soma"
+  native: "अपाला आत्रेयी-सोम"
+summary: "Rigveda 8.91 narrates how Apala Atreyi finds Soma beside a stream, presses it with her teeth in place of pressing stones for Indra, and asks to be healed and restored. The hymn is a traditional poetic narrative depicting an individual woman's Soma offering outside solemn public ritual."
+summaries:
+  kids: "One Rigveda hymn tells of a young woman named Apala who finds a Soma stalk by a stream, presses it for the god Indra, and asks him to heal her skin and bless her father's farm."
+  teen: "In Rigveda 8.91, Apala Atreyi chews a Soma stalk so her jaws sound like pressing stones for Indra and asks him to make three barren places flourish: her father's head, his field, and her own body. Scholars date the hymn text, while the episode itself is traditional narrative."
+region: "The hymn's Atri family setting"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "867102 BCE", latest: "3102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Traditional Dvapara horizon before Vyasa's division of the Veda"
+    sources:
+      - src.burgess-1860-surya-siddhanta
+      - src.wilson-1840-vishnu-purana
+    note: "Puranic tradition does not assign Apala a separate calendar year, but places the compilation of the Rigvedic hymns by Krishna Dvaipayana Vyasa in the twenty-eighth Dvapara Yuga, reckoned in Siddhantic chronology as 864,000 years ending at the Kali epoch of 3102 BCE."
+claims:
+  - text: "In Rigveda 8.91, Apala, of the Atri lineage, chews Soma stalks to press juice for Indra and asks him to restore her father's bald head, his barren field, and her own body, after which Indra draws her thrice through chariot, wagon, and yoke apertures to grant her sun-bright skin."
+    grade: A
+    sources:
+      - { id: src.jamison-brereton-2014-rigveda, locator: "8.91" }
+  - text: "Mainstream philology places the composition of the Rigveda broadly around 1500 to 1000 BCE (with Mandala 8 in the middle-to-late Rigvedic horizon); this dates the hymn, not a historical biography of Apala."
+    grade: C
+    sources:
+      - src.jamison-brereton-2014-rigveda
+relations:
+  - { kind: related-to, target: text.rigveda }
+  - { kind: related-to, target: tradition.soma-ritual }
+tags: ["apala", "soma", "rigveda"]
+review: { status: draft, author: "grok-4.7" }

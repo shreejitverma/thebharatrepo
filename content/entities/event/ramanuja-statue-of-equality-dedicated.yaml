@@ -1,0 +1,29 @@
+id: event.ramanuja-statue-of-equality-dedicated
+type: event
+kind: dharma
+names:
+  en: "The Statue of Equality is dedicated near Hyderabad"
+  native: "रामानुज की स्टैच्यू ऑफ इक्वैलिटी का लोकार्पण"
+summary: >-
+  Prime Minister Narendra Modi dedicated the Statue of Equality, a monument to the Sri Vaishnava teacher Ramanuja. The installation presents the medieval teacher's legacy at a contemporary pilgrimage complex.
+summaries:
+  kids: >-
+    A large statue was unveiled to honor Ramanuja, a teacher remembered in the Sri Vaishnava tradition.
+  teen: >-
+    The dedication framed Ramanuja's memory around equality. That theme gives the modern monument its name and was prominent in the inaugural address.
+region: "Near Hyderabad, Telangana"
+datings:
+  - method: documentary
+    range: { earliest: "2022", latest: "2022", precision: day, circa: false }
+    grade: A
+    label: "5 February 2022 dedication"
+    sources: ["src.pib-2022-statue-of-equality-dedication"]
+claims:
+  - text: >-
+      The Government of India's account records that Prime Minister Narendra Modi dedicated the 216-foot monument on 5 February 2022.
+    grade: A
+    sources: ["src.pib-2022-statue-of-equality-dedication"]
+relations:
+  - { kind: related-to, target: person.ramanuja }
+tags: ["ramanuja","sri-vaishnavism","pilgrimage"]
+review: { status: draft, author: codex-gpt-6 }

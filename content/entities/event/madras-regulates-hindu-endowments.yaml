@@ -1,0 +1,28 @@
+id: event.madras-regulates-hindu-endowments
+type: event
+kind: event
+names:
+  en: "Madras enacts the Hindu Religious Endowments law"
+summary: "Madras Act II of 1927 set a framework for public supervision of Hindu religious endowments. A statutory board could oversee the administration of temples and mathas covered by the law."
+summaries:
+  kids: "Madras made a law about how the property and money of Hindu temples and monasteries were managed."
+  teen: "The legislation gave a public board powers over the administration of institutions supported by Hindu religious endowments. It recast a system that had already been the subject of provincial legislation."
+region: "Madras Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1927", latest: "1927", precision: year, circa: false }
+    grade: B
+    sources: [src.presler-1988-religion-under-bureaucracy, src.smith-1963-india-as-a-secular-state]
+    note: "The statute is cited as Madras Act II of 1927 and bears the short title Madras Hindu Religious Endowments Act, 1926."
+claims:
+  - text: "Madras Act II of 1927 constituted a Hindu Religious Endowments Board with powers to initiate schemes for the administration of institutions within its jurisdiction."
+    grade: B
+    sources: [src.presler-1988-religion-under-bureaucracy, src.smith-1963-india-as-a-secular-state]
+  - text: "The act formed part of a longer shift to statutory oversight of the administration of Hindu endowments in Madras."
+    grade: B
+    sources: [src.presler-1988-religion-under-bureaucracy]
+relations:
+  - { kind: related-to, target: event.madras-enacts-ttd-law }
+  - { kind: related-to, target: event.madras-passes-temple-entry-authorization }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

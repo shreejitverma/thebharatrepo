@@ -1,0 +1,53 @@
+id: event.indravarman-dedicates-bakong
+type: event
+kind: dharma
+names:
+  en: Indravarman I dedicates the Bakong temple mountain
+summary: >-
+  In 881 CE (Saka 803), King Indravarman I dedicated the stepped sandstone pyramid temple of Bakong
+  at Hariharalaya to house the royal linga Indreshvara. Bakong stands among the earliest known
+  surviving monumental sandstone temple-mountains of Angkor.
+summaries:
+  kids: >-
+    In 881 CE in Cambodia, King Indravarman I opened Bakong, a giant five-level sandstone pyramid
+    temple topped with a shrine to Shiva.
+  teen: >-
+    Dedicated in 881 CE, Bakong established the stepped Mount Meru temple-mountain form in stone
+    at Hariharalaya, anchoring royal Shiva worship at the center of the city.
+region: Roluos (Hariharalaya), Siem Reap, Cambodia
+location: { name: "Bakong, Roluos", lat: 13.336, lon: 103.974 }
+datings:
+  - method: epigraphic
+    range: { earliest: "881 CE", latest: "881 CE", precision: year, circa: false }
+    grade: A
+    label: Saka 803 in the Bakong foundation stele
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.higham-2001-civilization-of-angkor
+      - src.freeman-1999-ancient-angkor
+    note: The Bakong stele records Saka year 803 (881 CE) for the dedication of the royal linga Indreshvara.
+claims:
+  - text: >-
+      Indravarman I's 881 CE Bakong inscription commemorates the consecration of the linga
+      Indreshvara atop a five-tiered sandstone pyramid surrounded by moats and brick shrines.
+    grade: A
+    sources:
+      - src.higham-2001-civilization-of-angkor
+      - src.freeman-1999-ancient-angkor
+  - text: >-
+      Scholars view Bakong as the architectural prototype for later Angkorian state temple mountains
+      representing Mount Meru.
+    grade: B
+    sources:
+      - src.mabbett-1995-the-khmers
+      - src.sanderson-2009-saiva-age
+relations:
+  - { kind: related-to, target: event.indravarman-dedicates-preah-ko }
+wikidata: null
+image:
+  commons: "File:Angkor, Roluos Group, Bakong (6198838020).jpg"
+  alt: Stepped sandstone temple pyramid of Bakong in the Roluos group at Angkor
+  credit: Arian Zwegers
+  license: CC BY 2.0
+tags: [angkor, bakong, indravarman-i, temple-mountain, shaivism]
+review: { status: draft, author: "gemini-4-hydrogen" }

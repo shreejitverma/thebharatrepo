@@ -8,6 +8,7 @@ summaries:
   kids: "People died when a crowd pressed together at the Nashik Kumbh. A later government review considered how to plan for large gatherings."
   teen: "The August 2003 disaster was a reference point for a later audit of crowd-management preparedness in Maharashtra."
 region: "Nashik, Maharashtra"
+location: { name: "Nashik, Maharashtra", lat: 20.0000, lon: 73.7833 }
 datings:
   - method: documentary
     range: { earliest: "2003", latest: "2003", precision: year, circa: false }

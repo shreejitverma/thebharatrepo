@@ -201,6 +201,39 @@ describe('open data export', () => {
     }
   });
 
+  it('exports extents and routes with their sources, describes them in the schema, and round-trips them', () => {
+    const graph = fixtureGraph();
+    const thing = graph.entities.get('event.thing')!;
+    thing.extents = [{ label: 'Core', polygon: [[70, 20], [80, 20], [80, 30]], grade: 'C', sources: [{ id: 'src.doe-2001-a-book', locator: 'plate 2' }] }];
+    thing.routes = [
+      { label: 'Uttarapatha', kind: 'trade', from: -299, to: 200, path: [[72.8, 33.7], [77.7, 27.5], [85.1, 25.6]], grade: 'C', sources: ['src.doe-2001-a-book'], note: 'Approximate.' },
+      { label: 'Yatra', kind: 'pilgrimage', path: [[73.9, 18.7], [75.3, 17.7]], grade: 'B', sources: ['src.doe-2001-a-book'] },
+    ];
+    const manifest = writeDataExport(temp, graph, known);
+
+    const exported = JSON.parse(contents('archive.json')).entities.find((e: { id: string }) => e.id === 'event.thing');
+    expect(exported.extents).toEqual(thing.extents);
+    expect(exported.routes).toEqual(thing.routes);
+    const entitySchema = JSON.parse(contents('schema.json')).properties.entities.items;
+    const routeSchema = entitySchema.properties.routes.items;
+    expect(routeSchema.required).toEqual(expect.arrayContaining(['label', 'kind', 'path', 'grade', 'sources']));
+    expect(routeSchema.properties.kind.enum).toEqual(['trade', 'pilgrimage']);
+    expect(routeSchema.properties.path).toMatchObject({ type: 'array', minItems: 2, maxItems: 200 });
+    expect(entitySchema.properties.extents.items.properties.polygon).toMatchObject({ type: 'array', minItems: 3, maxItems: 400 });
+    expect(verifyDataExport(temp, graph, known)).toEqual(manifest);
+
+    // A re-imported route is held to the same rules as authored content.
+    replaceArchive((archive) => {
+      archive.entities.find((e: { id: string }) => e.id === 'event.thing').routes[0].from = undefined;
+    });
+    expect(() => verifyDataExport(temp, graph, known)).toThrow('give both from and to, or neither');
+    writeDataExport(temp, graph, known);
+    replaceArchive((archive) => {
+      archive.entities.find((e: { id: string }) => e.id === 'event.thing').routes[1].sources = ['src.missing'];
+    });
+    expect(() => verifyDataExport(temp, graph, known)).toThrow('routes[1]: unknown source src.missing');
+  });
+
   it('rejects changed bytes and missing files before import', () => {
     const graph = fixtureGraph();
     writeDataExport(temp, graph, known);

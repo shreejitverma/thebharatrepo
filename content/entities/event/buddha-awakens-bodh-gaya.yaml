@@ -1,0 +1,79 @@
+id: "event.buddha-awakens-bodh-gaya"
+type: "event"
+kind: "dharma"
+names:
+  en: "The Buddha attains awakening at Bodh Gaya"
+  iast: "Bodhagayāyāṃ buddhasya bodhiprāptiḥ"
+  native: "बोधगयायां बुद्धस्य बोधिप्राप्तिः"
+summary: >-
+  Buddhist tradition locates the Buddha's awakening under a tree at Uruvela, identified with Bodh Gaya.
+  Early accounts connect his awakening with insight into suffering and its causes.
+summaries:
+  kids: >-
+    Buddhist tradition says the Buddha found a way to understand and end suffering while meditating beneath
+    a tree at Bodh Gaya.
+  teen: >-
+    The Pali Vinaya places the newly awakened Buddha at Uruvela and describes his contemplation of how
+    suffering arises and ceases. The story centres on insight gained through meditation.
+region: "Uruvela (Bodh Gaya), Bihar"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "531 BCE", latest: "528 BCE", precision: "year", circa: true }
+    grade: "C"
+    label: "Corrected long chronology, forty-five years before the death"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+    note: >-
+      The long chronology places the death around 486 to 483 BCE. The canonical life counts the awakening
+      at age thirty-five, forty-five years before that death.
+    primaryReason: "Competing chronology of the same awakening, counted back from the long-chronology death."
+  - method: "textual-internal"
+    range: { earliest: "465 BCE", latest: "425 BCE", best: "445 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Short chronology, forty-five years before the death"
+    sources:
+      - "src.cousins-1996-dating-historical-buddha"
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+    note: >-
+      Cousins favours a death near 400 BCE, within about 420 to 380 BCE. The same forty-five-year interval
+      places the awakening near 445 BCE.
+  - method: "traditional-sampradaya"
+    range: { earliest: "589 BCE", latest: "588 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Theravada biographical chronology"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      Theravada tradition places the awakening at age thirty-five, forty-five years before the traditional
+      Parinirvana epoch of 544 or 543 BCE.
+claims:
+  - text: >-
+      The opening of the Pali Vinaya's Mahavagga situates the newly awakened Buddha at Uruvela.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1881-vinaya-texts-part-one", locator: "Mahavagga I" }
+  - text: >-
+      Ashoka's eighth major rock edict records his visit to a place it calls Sambodhi.
+    grade: "A"
+    sources:
+      - { id: "src.hultzsch-1925-inscriptions-of-asoka", locator: "Major Rock Edict VIII" }
+  - text: "Sambodhi in the edict is generally identified with the site of the Buddha's awakening at Bodh Gaya."
+    grade: "B"
+    sources:
+      - { id: "src.hultzsch-1925-inscriptions-of-asoka", locator: "Major Rock Edict VIII" }
+      - "src.thapar-2012-asoka-decline-mauryas"
+  - text: >-
+      Canto 14 of Ashvaghosha's Buddhacarita narrates the awakening, though the surviving ancient Sanskrit
+      manuscript breaks off after verse 31 and the rest of the canto is preserved in Tibetan and Chinese
+      translations.
+    grade: "B"
+    sources:
+      - { id: "src.olivelle-2008-life-of-the-buddha", locator: "Canto 14" }
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+  - { kind: "located-at", target: "site.mahabodhi-temple" }
+  - { kind: "related-to", target: "text.buddhacarita" }
+tags: ["buddhism", "shramana", "bodh-gaya"]
+review: { status: "draft", author: "codex-gpt-6" }

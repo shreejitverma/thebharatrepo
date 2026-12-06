@@ -1,0 +1,54 @@
+id: event.tarapith-temple-rebuilt-by-jagannath-ray
+type: event
+kind: dharma
+names:
+  en: Jagannath Ray rebuilds the Tarapith shrine
+  iast: Jagannātha Rāya Tārāpīṭha-mandira-nirmāṇam
+  native: জগন্নাথ রায় কর্তৃক তারাপীঠ মন্দির পুনর্নির্মাণ
+  nativeLang: bn
+  alternates:
+    - Reconstruction of Tarapith temple by Jagannath Ray
+summary: >-
+  In the early nineteenth century CE (dated in Bengali temple records to 1818 CE / 1225 BS),
+  local zamindar-merchant patron Jagannath Ray of Mallarpur funded the construction of the brick
+  chala-style temple at Tarapith in Birbhum, West Bengal. Anchored beside an active cremation
+  ground, the rebuilt shrine sustained a major Shakta center dedicated to Goddess Tara.
+summaries:
+  kids: >-
+    In the early 1800s, a local patron named Jagannath Ray rebuilt the red brick temple at
+    Tarapith in Bengal, dedicated to the compassionate goddess Tara.
+  teen: >-
+    Rebuilt in the early nineteenth century (traditionally 1818 CE) through the patronage of
+    Jagannath Ray of Mallarpur, the multi-roofed brick temple at Tarapith linked Tantric
+    cremation-ground practice with public Bengali devotion.
+region: Tarapith, Birbhum district, West Bengal
+location: { name: "Tarapith, Birbhum, West Bengal", lat: 24.1130, lon: 87.7995 }
+image:
+  commons: "File:Tarapith Temple Architecture 12.jpg"
+  alt: Multi-spired terracotta-and-brick Tara temple at Tarapith, Birbhum
+  credit: Tarunsamanta
+  license: CC BY-SA 4.0
+datings:
+  - method: documentary
+    range: { earliest: "1800", latest: "1825", best: "1818", precision: decade, circa: true }
+    grade: C
+    label: Local temple tradition of Jagannath Ray's rebuilding (Bengali year 1225)
+    sources: [src.kinsley-1997-tantric-visions, src.mcdaniel-1989-madness-of-the-saints, src.mcdaniel-2004-offering-flowers]
+    note: Local Birbhum temple records and ethnographic studies identify Jagannath Ray of Mallarpur as rebuilding the standing chala brick sanctuary in the early nineteenth century (traditionally Bengali era 1225 BS, c. 1818 CE).
+claims:
+  - text: >-
+      The present brick temple at Tarapith beside the Dwaraka River cremation ground is an
+      early nineteenth-century rebuilding, which local tradition credits to Jagannath Ray of Mallarpur.
+    grade: C
+    sources: [src.kinsley-1997-tantric-visions, src.mcdaniel-1989-madness-of-the-saints]
+  - text: >-
+      Within the Tarapith sanctuary, Tara is worshipped both in an anthropomorphic metallic mask
+      cover and an underlying unadorned stone form linking Mahavidya iconography with maternal
+      devotion.
+    grade: B
+    sources: [src.kinsley-1997-tantric-visions, src.mcdaniel-2004-offering-flowers]
+relations:
+  - { kind: related-to, target: event.bamakhepa-settles-tarapith }
+  - { kind: related-to, target: event.kalighat-present-shrine-built }
+tags: [tarapith, tara, birbhum, bengal, mahavidya, shakta]
+review: { status: draft, author: "gemini-4-hydrogen" }

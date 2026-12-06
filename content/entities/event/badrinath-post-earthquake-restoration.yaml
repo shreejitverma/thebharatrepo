@@ -8,6 +8,7 @@ summaries:
   kids: "An earthquake damaged the temple at Badrinath. A traveller later wrote about repairs to the building."
   teen: "Roger Bilham cites James Baillie Fraser for early repair work. A separate survey reports further repairs in 1890."
 region: "Badrinath, Uttarakhand"
+location: { name: "Badrinath temple, Uttarakhand", lat: 30.7447, lon: 79.4912 }
 datings:
   - method: documentary
     range: { earliest: "1803", latest: "1819", precision: decade, circa: true }

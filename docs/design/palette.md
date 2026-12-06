@@ -133,7 +133,8 @@ The Map view is drawn in the same materials as the page: the land is the lime-wh
 | `--map-cluster-ink` | `#fffaf3` | `#1f1a15` | Lime white (alias of `--bg-elev`) | The count on a cluster |
 
 `--map-grid`, the graticule, is `--ink` at 13 percent, so it follows the theme without a value of its own.
-Markers take the kind colours, extents take their entity's kind colour at low opacity with a dashed outline, and the relation graph on entity pages uses the kind, lens and ink tokens only.
+Markers take the kind colours, extents take their entity's kind colour as a dashed outline, tinted at low opacity only when one extent is drawn or its entry is selected (stacked tints would blot out the land), and routes take their entity's kind colour as a line on a `--map-land` casing, solid for a trade route and dotted for a pilgrimage route, so the pattern, not the colour, tells the two apart; a focused route turns `--focus` and solid.
+The relation graph on entity pages uses the kind, lens and ink tokens only.
 
 ### Share buttons
 
@@ -206,8 +207,8 @@ A `*` stands for every matching token.
 | `--ink-faint` | `--map-land` | 4.5 | Graticule and scale labels over land |
 | `--ink-faint` | `--map-sea` | 4.5 | Sea names and graticule labels over water |
 | `--map-cluster-ink` | `--map-cluster` | 4.5 | Count on a cluster |
-| `--k-*` | `--map-land` | 3 | Map markers on land |
-| `--k-*` | `--map-sea` | 3 | Map markers on water |
+| `--k-*` | `--map-land` | 3 | Map markers and routes on land, and the casing that keeps a route apart from rivers and extents |
+| `--k-*` | `--map-sea` | 3 | Map markers on water, and routes across lakes and gulfs |
 | `--focus` | `--map-sea` | 3 | Focus ring on the map |
 | `--map-cluster` | `--map-sea` | 3 | Cluster discs on water |
 | `--wheel-core-ring` | `--wheel-core` | 3 | Hub ring |

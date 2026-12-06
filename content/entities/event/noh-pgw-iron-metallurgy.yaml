@@ -1,0 +1,42 @@
+id: event.noh-pgw-iron-metallurgy
+type: event
+kind: science
+names:
+  en: "Iron tools become established in Painted Grey Ware levels at Noh"
+  iast: "Noh-loha-karmānta"
+  native: "नोह-लोह-कर्मान्त"
+summary: "At Noh in Bharatpur district, Painted Grey Ware levels produced finished iron tools, including a spearhead, a socketed arrowhead and an axe. Shapeless iron fragments also occur in the preceding Black and Red Ware deposit. The site anchors early ironworking in eastern Rajasthan. It is not the unique origin of Indian iron."
+summaries:
+  kids: "At Noh in Rajasthan, diggers found iron spearheads, arrowheads and an axe in the grey painted pottery layers. A few shapeless iron bits also turned up in the layer below. The town was one of several places where ironworking took hold."
+  teen: "Dilip Chakrabarti's survey of early Indian iron reports weapons from the Painted Grey Ware phase at Noh and only small fragments from the Black and Red Ware below it. The sequence shows iron becoming a regular craft in eastern Rajasthan during the early first millennium BCE."
+region: "Noh, Bharatpur district, Rajasthan"
+datings:
+  - method: archaeological-stratigraphic
+    range: { earliest: "1100 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Finished iron tools in the Painted Grey Ware phase"
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+      - src.singh-2008-ancient-early-medieval-india
+      - src.allchin-1995-archaeology-early-historic-south-asia
+    note: "Chakrabarti reports a spearhead, a socketed arrowhead and an axe from the Painted Grey Ware level at Noh. No site-specific radiocarbon series is cited here, so the range is the broad Painted Grey Ware horizon of the region."
+claims:
+  - text: "Chakrabarti reports a spearhead, a socketed arrowhead and an axe of iron from the Painted Grey Ware levels at Noh."
+    grade: B
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+  - text: "Shapeless iron fragments are also reported from the underlying Black and Red Ware deposit at Noh; the quantity is small, so this earlier presence is less secure than the Painted Grey Ware tools."
+    grade: C
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+  - text: "Iron at Noh is part of a wider early Iron Age. Chakrabarti does not treat the site as the single origin of Indian iron."
+    grade: B
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+      - src.singh-2008-ancient-early-medieval-india
+relations:
+  - { kind: related-to, target: concept.painted-grey-ware-culture }
+  - { kind: related-to, target: concept.iron-metallurgy-in-india }
+  - { kind: related-to, target: concept.black-and-red-ware-culture }
+tags: ["noh", "iron", "painted-grey-ware"]
+review: { status: draft, author: "grok-4.7" }

@@ -1,0 +1,55 @@
+id: "event.gondophares-takht-i-bahi-record"
+type: "event"
+kind: "event"
+names:
+  en: "A dated record is set up at Takht-i-Bahi under Gondophares"
+summary: >-
+  The damaged Kharoshthi stone record from Takht-i-Bahi names Gondophares and preserves two counts, year
+  26 and year 103. Its absolute date depends on which calendar is identified with the second count.
+summaries:
+  kids: >-
+    A damaged stone records dates from the time of a ruler named Gondophares. Historians use those numbers
+    to work out which modern year the stone belongs to.
+  teen: >-
+    The Takht-i-Bahi inscription links Gondophares' regnal count to an unnamed era. It is a chronological
+    benchmark even though the calendar conversion and the purpose of the record remain uncertain.
+region: "Takht-i-Bahi, Khyber Pakhtunkhwa, Pakistan"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "45 CE", latest: "47 CE", best: "46 CE", precision: "year", circa: true }
+    grade: "C"
+    label: "Vikrama-linked conversion (Konow and Bivar)"
+    sources:
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Takht-i-Bahi inscription" }
+      - "src.bivar-2002-gondophares"
+    note: >-
+      The earlier, conventional estimate treats the unnamed era as beginning in 58 or 57 BCE.
+  - method: "epigraphic"
+    range: { earliest: "54 CE", latest: "57 CE", precision: "year", circa: true }
+    grade: "C"
+    label: "Revised Azes-era epoch (Falk and Bennett), if applied to this record"
+    sources:
+      - "src.falk-2014-chronology-of-the-kushans"
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Takht-i-Bahi inscription" }
+    note: >-
+      Falk and Bennett separate the Azes and Vikrama eras. Applying the revised Azes epoch to year 103 moves
+      the record about a decade later, conditional on the unnamed era being Azes.
+claims:
+  - text: >-
+      The Kharoshthi inscription gives the name of Gondophares and contains the numbers 26 and 103 in its
+      date formula.
+    grade: "A"
+    sources:
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Takht-i-Bahi inscription" }
+  - text: "Konow interprets the damaged dedication as a religious gift, possibly of an enclosure."
+    grade: "C"
+    sources:
+      - { id: "src.konow-1929-kharoshthi-inscriptions-cii-2-1", locator: "Takht-i-Bahi inscription" }
+relations:
+  - { kind: "related-to", target: "person.gondophares" }
+  - { kind: "related-to", target: "polity.indo-parthian-dynasty" }
+debate: >-
+  The conventional conversion puts year 103 around 46 CE. A revised Azes epoch would give a date about a
+  decade later if that era supplies the unnamed count.
+tags: ["gandhara", "kharoshthi", "chronology"]
+review: { status: "draft", author: "codex-gpt-6" }

@@ -3,6 +3,7 @@ type: person
 kind: person
 names:
   en: Guru Amar Das
+  iast: Gurū Amar Dās
   native: ਗੁਰੂ ਅਮਰ ਦਾਸ
 summary: Guru Amar Das was the third Sikh Guru and made Goindwal a center of the community. Hymns he
   composed, including Anand, were transmitted in the Sikh canon.
@@ -11,6 +12,7 @@ summaries:
   teen: The third Guru developed Goindwal as a Sikh center. Scholarship on early Sikh manuscripts
     connects his period with the collection of hymns that preceded the Adi Granth.
 region: Goindwal, Punjab
+location: { name: "Goindwal, Punjab (principal seat)", lat: 31.3667, lon: 75.1500 }
 datings:
   - method: scholarly-consensus
     range:

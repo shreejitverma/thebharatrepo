@@ -1,0 +1,25 @@
+id: event.singapore-mariamman-founded
+type: event
+kind: dharma
+names:
+  en: "Naraina Pillai establishes the Sri Mariamman Temple in Singapore"
+summary: "Naraina Pillai established the Sri Mariamman Temple in Singapore in 1827. The shrine served Hindu migrants in the port settlement, and the brick core of the present building dates to around 1843."
+summaries:
+  kids: "Naraina Pillai helped give Hindus in Singapore a place to pray. The temple they use today grew from that early shrine."
+  teen: "The 1827 foundation gave Hindu migrants in colonial Singapore a place to gather and worship. Later generations rebuilt and enlarged the temple on South Bridge Road."
+region: "Singapore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1827", latest: "1827", precision: year, circa: false }
+    grade: B
+    sources: [src.nhb-sri-mariamman-temple, src.nlb-2016-time-honoured-temple]
+    label: "Foundation of the original shrine"
+claims:
+  - text: "Singapore's National Library Board identifies Naraina Pillai as the founder of the temple."
+    grade: B
+    sources: [src.nlb-2016-time-honoured-temple]
+  - text: "The National Heritage Board dates the foundation to 1827 and the brick core of the existing temple to around 1843."
+    grade: B
+    sources: [src.nhb-sri-mariamman-temple]
+tags: ["hindu diaspora","temple","mariamman","singapore"]
+review: { status: draft, author: codex-gpt-6 }

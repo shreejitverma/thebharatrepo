@@ -1,0 +1,30 @@
+id: event.ugandan-asian-expulsion-uk-temples
+type: event
+kind: event
+names:
+  en: "Ugandan Asians expelled in 1972 begin resettling in Britain"
+summary: "The expulsion of Asians from Uganda in 1972 brought refugees to Britain, including Hindu families. Some settled in Leicester, joining communities that had already established Hindu places of worship in the city."
+summaries:
+  kids: "Many families had to leave Uganda in 1972. Some made new homes in Britain, including Hindu families who settled in Leicester."
+  teen: "Many Ugandan Asians resettled in Britain after Idi Amin's expulsion order. Leicester drew families despite efforts to disperse arrivals, and its Hindu institutions had already begun to develop before 1972."
+region: "Uganda and United Kingdom"
+datings:
+  - method: documentary
+    range: { earliest: "1972", latest: "1972", precision: year, circa: false }
+    grade: A
+    sources: [src.british-parliament-1972-ugandan-asians, src.marett-1993-resettlement-ugandan-asians]
+    label: "Expulsion and initial resettlement"
+claims:
+  - text: "The House of Commons discussed the Uganda Resettlement Board and assistance for Leicester in December 1972."
+    grade: A
+    sources: [src.british-parliament-1972-ugandan-asians]
+  - text: "Valerie Marett traces how Ugandan Asian families settled in Leicester despite attempts to direct them elsewhere."
+    grade: B
+    sources: [src.marett-1993-resettlement-ugandan-asians]
+  - text: "The University of Leicester's migration history dates the city's first Hindu temple to 1969, before the expulsions."
+    grade: B
+    sources: [src.leicester-special-collections-migration]
+relations:
+  - { kind: related-to, target: event.leicester-hindu-mandir-established }
+tags: ["hindu diaspora","united kingdom","uganda","displacement"]
+review: { status: draft, author: codex-gpt-6 }

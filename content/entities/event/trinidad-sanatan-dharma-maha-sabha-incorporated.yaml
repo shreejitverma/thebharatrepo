@@ -1,0 +1,27 @@
+id: event.trinidad-sanatan-dharma-maha-sabha-incorporated
+type: event
+kind: event
+names:
+  en: "Trinidad and Tobago incorporates the Sanatan Dharma Maha Sabha"
+summary: "An ordinance incorporated the Sanatan Dharma Maha Sabha in Trinidad and Tobago in 1952. The federation became an institutional base for Hindu education and worship."
+summaries:
+  kids: "Trinidad and Tobago gave a federation of Hindu groups official legal status in 1952. The federation helped open schools for local children."
+  teen: "The incorporation gave a Hindu umbrella body formal legal standing in colonial Trinidad and Tobago. The Maha Sabha subsequently organized networks of schools and congregations."
+region: "Trinidad and Tobago"
+datings:
+  - method: documentary
+    range: { earliest: "1952", latest: "1952", precision: year, circa: false }
+    grade: A
+    sources: [src.trinidad-digital-law-library-omitted-acts]
+    label: "Incorporation under Ordinance No. 41 of 1952"
+claims:
+  - text: "Trinidad and Tobago's Digital Law Library lists Ordinance No. 41 of 1952 as the Sanatan Dharma Maha Sabha incorporation ordinance."
+    grade: A
+    sources: [src.trinidad-digital-law-library-omitted-acts]
+  - text: "Younger discusses the role of the Maha Sabha in expanding access to schooling for Hindu children in Trinidad."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+relations:
+  - { kind: related-to, target: event.fatel-razack-arrives-trinidad }
+tags: ["hindu diaspora","trinidad","education","colonial law"]
+review: { status: draft, author: codex-gpt-6 }

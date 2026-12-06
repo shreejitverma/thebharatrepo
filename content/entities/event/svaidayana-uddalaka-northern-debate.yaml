@@ -1,0 +1,31 @@
+id: event.svaidayana-uddalaka-northern-debate
+type: event
+kind: dharma
+names:
+  en: "Uddalaka yields to Svaidayana in a northern debate"
+  iast: "Svaidāyana-Uddālaka-vivāda"
+  native: "स्वैदायान-उद्दालक-विवाद"
+summary: "Shatapatha Brahmana 11.4.1 tells that Uddalaka Aruni travelled in the northern country and was out-argued on ritual questions by Svaidayana, a Shaunaka, whom the northern Brahmins put forward as their champion. Uddalaka then came back to him as a pupil. The episode is traditional narrative about open debate."
+summaries:
+  kids: "A Vedic story says the famous teacher Uddalaka travelled in the north and lost an argument to Svaidayana. Uddalaka then agreed to study with the man who had answered better."
+  teen: "Shatapatha Brahmana 11.4.1 sets a ritual debate in the north. Svaidayana, a Shaunaka, answers Uddalaka Aruni's questions, receives his gold coin, and Uddalaka returns with firewood to become his pupil. The prose treats learning as something tested in public argument."
+region: "Udichya, the northern country of the Brahmana"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Traditional Puranic reckoning (Dvapara-Kali transition)"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.olivelle-1998-early-upanisads
+    note: "Uddalaka Aruni questions Yajnavalkya at Janaka's assembly (Brihadaranyaka Upanishad 3.7) and is named as his teacher (6.3.7). The Vishnu Purana makes Yajnavalkya a pupil of Vaishampayana, at the traditional transition from the Dvapara to the Kali Yuga around 3102 BCE; the range is that generation, not a historical year."
+claims:
+  - text: "Shatapatha Brahmana 11.4.1 tells that Uddalaka Aruni, a Kuru-Panchala Brahmin travelling as a chosen priest in the northern country, was answered in disputation by Svaidayana, a Shaunaka, gave him his gold coin, and then came to him with firewood as a pupil."
+    grade: A
+    sources:
+      - { id: src.eggeling-1900-satapatha-brahmana-part-5, locator: "11.4.1" }
+relations:
+  - { kind: related-to, target: text.shatapatha-brahmana }
+  - { kind: related-to, target: polity.kuru-kingdom, note: "Uddalaka is called a Kuru-Panchala Brahmin travelling in the northern country." }
+tags: ["uddalaka", "svaidayana", "debate"]
+review: { status: draft, author: "grok-4.7" }

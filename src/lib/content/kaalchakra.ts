@@ -3,7 +3,7 @@
  * Built on the server at build time and passed to the client component as props.
  */
 
-import { isTraditional, type Entity, type Kind, type Grade, type DatingMethod, type Source } from './schema';
+import { isTraditional, type Entity, type Kind, type Grade, type DatingMethod, type RouteKind, type Source } from './schema';
 import { rangeAnchor, type Precision } from '../time';
 import { yearToUnit } from '../time/scale';
 import type { ContentGraph } from './load';
@@ -44,6 +44,20 @@ export interface KcExtent {
   note?: string;
 }
 
+/** A sourced, approximate route through recorded stops; the citations stay on the entity page. */
+export interface KcRoute {
+  label: string;
+  kind: RouteKind;
+  /** When the route applies; absent means "for as long as the entity is dated". */
+  from?: number;
+  to?: number;
+  /** An open line of [lon, lat] vertices, in order of travel. */
+  path: [number, number][];
+  grade: Grade;
+  lens: Exclude<Lens, 'both'>;
+  note?: string;
+}
+
 export interface KcItem {
   id: string;
   kind: Kind;
@@ -61,6 +75,7 @@ export interface KcItem {
   /** Present only for entities with coordinates; these are the entities the Map view can show. */
   place?: KcPlace;
   extents?: KcExtent[];
+  routes?: KcRoute[];
   href: string;
   datings: KcDating[];
   /** Placement anchor per lens (astronomical year), null when the entity has no dating in that lens. */
@@ -120,8 +135,9 @@ export function toKcItem(e: Entity, href: (path: string) => string = (path) => p
     teen: e.summaries?.teen,
     region: e.region,
     place: e.location ? { name: e.location.name, lat: e.location.lat, lon: e.location.lon } : undefined,
-    // Grade D is reserved for traditional reckoning, so it decides the lens of an extent as it does for datings.
+    // Grade D is reserved for traditional reckoning, so it decides the lens of an extent or route as it does for datings.
     extents: e.extents?.map((x) => ({ label: x.label, from: x.from, to: x.to, polygon: x.polygon, grade: x.grade, lens: x.grade === 'D' ? 'tradition' : 'scholarship', note: x.note })),
+    routes: e.routes?.map((r) => ({ label: r.label, kind: r.kind, from: r.from, to: r.to, path: r.path, grade: r.grade, lens: r.grade === 'D' ? 'tradition' : 'scholarship', note: r.note })),
     href: href(entityHref(e.id)),
     datings,
     anchor,

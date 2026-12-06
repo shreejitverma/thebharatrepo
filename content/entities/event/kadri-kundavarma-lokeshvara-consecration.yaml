@@ -1,0 +1,69 @@
+id: event.kadri-kundavarma-lokeshvara-consecration
+type: event
+kind: dharma
+names:
+  en: Alupa ruler Kundavarma installs a bronze Lokeshvara image at Kadri
+  iast: Kadarika Vihāra Lokeśvara pratiṣṭhā
+  native: ಕದರಿಕಾ ವಿಹಾರ ಲೋಕೇಶ್ವರ ಪ್ರತಿಷ್ಠೆ
+  nativeLang: kn
+  alternates:
+    - Kadri Lokeshvara bronze consecration
+    - Kundavarma inscription at Kadri
+summary: >-
+  The Alupa king Kundavarma installed a bronze image of Lokeshvara (Avalokiteshvara) in the
+  Kadirika Vihara at Kadri in Mangalore, as a Sanskrit verse inscription on its pedestal records.
+  The inscription dates the installation in the Kali era, read as 968 CE in the first edition and as
+  about 1068 CE in later readings. Nath yogis later took over Kadri, where the image is still kept.
+summaries:
+  kids: >-
+    An inscription on a tall bronze statue in Mangalore says that King Kundavarma installed
+    Lokeshvara there. Later, Nath yogis made Kadri one of their important places.
+  teen: >-
+    On the pedestal of a bronze Lokeshvara image at Kadri in Mangalore, a Sanskrit inscription
+    records its installation by the Alupa king Kundavarma. Scholars read its date as 968 or about
+    1068 CE. The Buddhist site was later absorbed into the Nath tradition.
+region: Kadri, Mangaluru, coastal Karnataka
+location: { name: "Kadri, Mangaluru, Karnataka", lat: 12.8856, lon: 74.8551 }
+datings:
+  - method: epigraphic
+    range: { earliest: "1066", latest: "1068", precision: year, circa: true }
+    grade: B
+    label: Reading of the chronogram as Kali year 4168 (Pai 1941, followed by Mallinson 2019)
+    sources: [src.mallinson-2019-kalavancana-konkan]
+    note: >-
+      Reading "punar abdaśate" in verse 7 adds a further hundred years, giving Kali 4168, about
+      1066 to 1068 CE. Govinda Pai proposed this reading in 1941; Mallinson adopts it and the revised
+      digital edition of the inscription prefers it.
+  - method: epigraphic
+    range: { earliest: "966", latest: "968", precision: year, circa: true }
+    grade: C
+    label: First edition's reading of the chronogram as Kali year 4068 (SII 7, No. 191)
+    sources: [src.aiyer-1932-sii-vol7]
+    note: >-
+      K. V. Subrahmanya Aiyer's edition reads "punar abdagate", giving Kali 4068, about 966 to 968 CE.
+      This is the date most often repeated in general accounts.
+debate: >-
+  The inscription states the year in words in the Kali era. K. V. Subrahmanya Aiyer's 1932 edition
+  reads the key word as "gate", which gives Kali 4068 (968 CE). M. Govinda Pai in 1941 and James
+  Mallinson in 2019 read "śate", which adds a hundred years and gives Kali 4168 (about 1068 CE).
+claims:
+  - text: >-
+      The pedestal inscription, published as South Indian Inscriptions Vol. 7 No. 191, names the
+      Alupa king Kundavarma and records his installation of Lokeshvara in the vihara called Kadirika.
+    grade: A
+    sources: [{ id: src.aiyer-1932-sii-vol7, locator: "No. 191" }]
+  - text: >-
+      James Mallinson argues that the Vajrayana community at Kadri passed into the Nath tradition
+      rather than disappearing, and that this setting shaped early hathayoga.
+    grade: B
+    sources: [src.mallinson-2019-kalavancana-konkan]
+  - text: >-
+      Nath traditions centered on the Kadri Matha later identified the Kadri shrines with
+      Matsyendranatha and Manjunatha.
+    grade: B
+    sources: [src.bouillier-2018-monastic-wanderers, src.white-1996-alchemical-body]
+relations:
+  - { kind: related-to, target: event.gorakhnath-lineage-claims }
+  - { kind: related-to, target: event.matsyendra-kaulajnana-compilation }
+tags: [alupa, kadri, mangaluru, lokeshvara, nath, epigraphy, syncretism]
+review: { status: draft, author: "gemini-4-hydrogen" }

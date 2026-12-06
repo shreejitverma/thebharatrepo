@@ -1,0 +1,52 @@
+id: event.ashram-foundations-yasovarman
+type: event
+kind: dharma
+names:
+  en: Yashovarman I establishes a network of Yashodharashramas across Angkor
+  iast: Yaśodharāśrama
+  native: यशोधराश्रम
+summary: >-
+  During his reign from about 889 to 910 CE, King Yashovarman I established a kingdom-wide network
+  of religious hostels and retreats called Yashodharashramas, documented by nearly identical
+  digraphic Sanskrit steles. The foundations served Brahmanical, Vaishnava and Buddhist communities
+  from Angkor to southern Laos.
+summaries:
+  kids: >-
+    Around 900 CE, King Yashovarman I set up a network of rest houses and study centers called
+    ashramas across Cambodia for Shiva followers, Vishnu followers, and Buddhists.
+  teen: >-
+    Yashovarman I's digraphic stone steles show the Angkorian state endowing linked Shaiva,
+    Vaishnava, and Buddhist ashramas across provinces to support travelers, scholars, and ritualists.
+region: Angkor and provincial Cambodia and southern Laos
+location: { name: "Yashodharapura (Angkor)", lat: 13.441, lon: 103.859 }
+datings:
+  - method: epigraphic
+    range: { earliest: "889 CE", latest: "910 CE", precision: decade, circa: true }
+    grade: B
+    label: Reign of Yashovarman I on digraphic ashrama steles
+    sources:
+      - src.esteve-2010-yasodharasrama
+      - src.sanderson-2009-saiva-age
+      - src.higham-2001-civilization-of-angkor
+    note: The ashrama charters name Yashovarman I (r. 889-c. 910 CE) and share standardized rules for monastic retreats.
+claims:
+  - text: >-
+      Digraphic Sanskrit steles, each carrying the same text in Khmer script and in a North Indian
+      script, record Yashovarman I's foundation of ashramas for Brahmanical, Vaishnava and Buddhist
+      (saugata) communities around Yashodharapura and in provinces including the Wat Phu region.
+    grade: A
+    sources:
+      - src.esteve-2010-yasodharasrama
+      - src.sanderson-2009-saiva-age
+  - text: >-
+      The ashrama charters set out rules of conduct within the ashramas and prescribe provisions for
+      ascetics, students and other visitors.
+    grade: B
+    sources:
+      - src.esteve-2010-yasodharasrama
+      - src.pollock-2006-language-of-the-gods
+relations:
+  - { kind: related-to, target: event.indravarman-dedicates-bakong }
+wikidata: null
+tags: [angkor, yashovarman-i, ashrama, shaivism, vaishnavism]
+review: { status: draft, author: "gemini-4-hydrogen" }

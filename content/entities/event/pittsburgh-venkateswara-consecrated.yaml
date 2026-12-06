@@ -1,0 +1,35 @@
+id: event.pittsburgh-venkateswara-consecrated
+type: event
+kind: dharma
+names:
+  en: "The Sri Venkateswara Temple begins formal worship near Pittsburgh"
+summary: "The Sri Venkateswara Temple in Penn Hills established a permanent place for Balaji worship near Pittsburgh. Its Kumbhabhishekam consecration took place on 8 June 1977, while Prema Kurien gives 1976 for the temple's dedication."
+summaries:
+  kids: "Hindu families helped open a temple for Venkateswara near Pittsburgh. Accounts give different dates for the temple's dedication ceremonies."
+  teen: "The Penn Hills temple drew on the worship of Venkateswara at Tirupati. One history gives 1976 for the dedication, and Diana Eck identifies the rite held when the building was completed in June 1977."
+region: "Penn Hills, Pennsylvania, United States"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1977", latest: "1977", precision: day, circa: false }
+    grade: B
+    sources: [src.eck-1998-darsan, src.arda-major-upsurge-in-hindu-temples]
+    label: "Kumbhabhishekam on 8 June 1977"
+    note: "The temple keeps 8 June as the anniversary of its consecration."
+  - method: scholarly-consensus
+    range: { earliest: "1976", latest: "1976", precision: year, circa: false }
+    grade: C
+    sources: [src.kurien-2007-multicultural-table]
+    label: "Prema Kurien's dedication chronology"
+    note: "Ground was broken at the Penn Hills site in 1976, so this year may refer to an earlier stage than the consecration."
+claims:
+  - text: "Kurien reports that the temple was dedicated in 1976 and that its organizers sought assistance from Tirupati."
+    grade: B
+    sources: [src.kurien-2007-multicultural-table]
+  - text: "Diana Eck dates the Kumbhabhishekam to June 1977. The Association of Religion Data Archives specifies 8 June."
+    grade: B
+    sources: [src.eck-1998-darsan, src.arda-major-upsurge-in-hindu-temples]
+relations:
+  - { kind: related-to, target: event.flushing-ganesha-temple-consecrated }
+debate: "The accounts use different terms for the milestones they date. Kurien gives 1976 as the year of dedication. Eck and the Association of Religion Data Archives date the Kumbhabhishekam consecration to June 1977, after construction that began at Penn Hills in 1976. The entries can refer to distinct stages."
+tags: ["hindu diaspora","temple","united states"]
+review: { status: draft, author: codex-gpt-6 }

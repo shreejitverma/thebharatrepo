@@ -8,6 +8,7 @@ summaries:
   kids: "Anquetil-Duperron translated a Persian collection of the Upanishads into Latin and published it in two books."
   teen: "The two volumes show one route by which the Upanishads reached European readers. Anquetil-Duperron worked through the Persian Sirr-i Akbar, which Dara Shikoh had commissioned from Sanskrit."
 region: "Strasbourg"
+location: { name: "Strasbourg (place of publication)", lat: 48.5733, lon: 7.7522 }
 datings:
   - method: documentary
     range: { earliest: "1801", latest: "1802", precision: year, circa: false }

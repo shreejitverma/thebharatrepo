@@ -3,6 +3,7 @@ type: event
 kind: art
 names:
   en: Puri's district gazetteer records the Lingaraja chariot procession
+  iast: Liṅgarājaṅka Rukuṇā Rathayātrāra dalilīkaraṇa
   native: ଲିଙ୍ଗରାଜଙ୍କ ରୁକୁଣା ରଥଯାତ୍ରାର ଦଲିଲୀକରଣ
   nativeLang: or
 summary: >-
@@ -16,6 +17,7 @@ summaries:
     The colonial gazetteer describes the route, the four-wheeled chariot and the festival's
     place in the lunar calendar. The entry documents a procession that was already an annual observance.
 region: Bhubaneswar, Odisha
+location: { name: "Lingaraja temple, Bhubaneswar", lat: 20.2383, lon: 85.8336 }
 datings:
   - method: documentary
     range: { earliest: "1908", latest: "1908", precision: year, circa: false }

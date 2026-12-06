@@ -1,0 +1,37 @@
+id: event.nighantu-glosses-assembled
+type: event
+kind: science
+names:
+  en: "Vedic word lists later glossed by Yaska are assembled"
+  iast: "Nighaṇṭu-saṃgraha"
+  native: "निघण्टु-संग्रह"
+summary: "The Nighantu is a classified list of Vedic words. Yaska's Nirukta comments on it, so the lists were already in use when he wrote. The collection shows that rare hymn vocabulary was gathered for reciters before the commentary."
+summaries:
+  kids: "Before a famous teacher explained difficult Vedic words, someone had already gathered those words into lists. His book, the Nirukta, explains the lists."
+  teen: "The Nighantu groups Vedic synonyms, hard words and divine names. Yaska's Nirukta is a commentary on that collection, which is why the word lists are older than his explanations."
+region: "Vedic schools of northern India"
+datings:
+  - method: linguistic
+    range: { earliest: "800 BCE", latest: "500 BCE", precision: century, circa: true }
+    grade: C
+    label: "Word lists preceding Yaska's commentary"
+    sources:
+      - src.sarup-1920-nighantu-nirukta
+      - src.kahrs-1998-indian-semantic-analysis
+      - src.gonda-1975-vedic-literature
+    note: "Lakshman Sarup edited the Nighantu with Yaska's commentary. Yaska treats the lists as a received text. His own activity is placed broadly around the middle of the first millennium BCE, and the lists sit earlier inside this window."
+claims:
+  - text: "The Nighantu is a thesaurus of Vedic words arranged in sections, and the Nirukta is Yaska's commentary upon it."
+    grade: A
+    sources:
+      - src.sarup-1920-nighantu-nirukta
+  - text: "Eivind Kahrs treats the nirvacana method as an analysis of already collected Vedic words, not as the first gathering of those lists."
+    grade: B
+    sources:
+      - src.kahrs-1998-indian-semantic-analysis
+relations:
+  - { kind: related-to, target: text.nirukta }
+  - { kind: related-to, target: person.yaska }
+  - { kind: related-to, target: text.rigveda }
+tags: ["nighantu", "yaska", "lexicography"]
+review: { status: draft, author: "grok-4.7" }

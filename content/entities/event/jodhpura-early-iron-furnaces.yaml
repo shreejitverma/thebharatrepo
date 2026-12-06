@@ -1,0 +1,41 @@
+id: event.jodhpura-early-iron-furnaces
+type: event
+kind: science
+names:
+  en: "Metallurgists fire iron furnaces at Jodhpura"
+  iast: "Jodhapura-loha-dhmāna"
+  native: "जोधपुर-लोह-ध्मान"
+summary: "At Jodhpura on the Sabi river in northeastern Rajasthan, the Painted Grey Ware level yielded a furnace that the excavators, R. C. Agrawala and Vijay Kumar, described as used for smelting iron ore, with a forging area nearby. Dilip Chakrabarti's survey of early Indian iron reports the find. It lies above earlier Ochre Coloured Pottery and Black-and-Red Ware levels at the mound."
+summaries:
+  kids: "At Jodhpura in Rajasthan, people who used painted grey pottery smelted iron ore in clay furnaces and hammered the hot metal nearby. Older layers at the same mound belonged to copper users."
+  teen: "Excavations at Jodhpura uncovered a crucible-shaped furnace in the Painted Grey Ware level, read by the excavators as used for direct reduction of iron ore, with the bloom reheated in an open furnace and forged on a platform nearby. Older Ochre Coloured Pottery and Black-and-Red Ware levels lie below."
+region: "Jodhpura on the Sabi river, northeastern Rajasthan"
+location:
+  name: "Jodhpura (Sabi river, Rajasthan)"
+  lat: 27.52
+  lon: 76.08
+datings:
+  - method: archaeological-stratigraphic
+    range: { earliest: "1000 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Iron furnaces in the Painted Grey Ware phase"
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+      - src.tripathi-2008-history-iron-technology-india
+    note: "Chakrabarti places the crucible-shaped furnace in the Painted Grey Ware level at Jodhpura, on the report of Agrawala and Kumar. The range is that ceramic phase, not the earlier copper-using period."
+claims:
+  - text: "Chakrabarti reports a crucible-shaped furnace at Jodhpura, described by the excavators as used for direct reduction of ore, with the bloom heated in an open furnace and forged on an adjacent platform."
+    grade: B
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+  - text: "The furnace belongs to the iron-using Painted Grey Ware occupation. It does not date the earlier Ochre Coloured Pottery period at the site."
+    grade: B
+    sources:
+      - src.chakrabarti-1992-early-use-iron-india
+      - src.singh-2008-ancient-early-medieval-india
+relations:
+  - { kind: related-to, target: concept.painted-grey-ware-culture }
+  - { kind: related-to, target: concept.iron-metallurgy-in-india }
+  - { kind: related-to, target: tradition.ochre-coloured-pottery-culture }
+tags: ["jodhpura", "furnace", "iron"]
+review: { status: draft, author: "grok-4.7" }

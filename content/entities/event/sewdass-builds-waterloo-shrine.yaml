@@ -1,0 +1,27 @@
+id: event.sewdass-builds-waterloo-shrine
+type: event
+kind: dharma
+names:
+  en: "Sewdass Sadhu builds a Hindu shrine at Waterloo"
+summary: "Sewdass Sadhu (also spelled Siewdass) built a Hindu shrine on the Waterloo shore in 1947, according to Trinidad and Tobago's National Trust. After it was demolished and he was imprisoned, he began building a replacement offshore."
+summaries:
+  kids: "Sewdass Sadhu made a small temple by the sea. When the temple was taken down, he worked on a new one out in the water."
+  teen: "The National Trust dates Sadhu's original shrine to 1947 and places it on land owned by the sugar company Tate and Lyle. The later offshore temple grew out of Sadhu's response to the demolition."
+region: "Waterloo, Trinidad"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1947", latest: "1947", precision: year, circa: false }
+    grade: B
+    sources: [src.farmer-temple-in-the-sea]
+    label: "National Trust chronology"
+claims:
+  - text: "The National Trust dates the shore temple to 1947 and identifies the builder as the labourer Sewdass Sadhu."
+    grade: B
+    sources: [src.farmer-temple-in-the-sea]
+  - text: "After the shore temple was demolished, Sadhu began a new shrine in the Gulf of Paria."
+    grade: B
+    sources: [src.farmer-temple-in-the-sea]
+relations:
+  - { kind: related-to, target: event.fatel-razack-arrives-trinidad }
+tags: ["hindu diaspora","temple","trinidad"]
+review: { status: draft, author: codex-gpt-6 }

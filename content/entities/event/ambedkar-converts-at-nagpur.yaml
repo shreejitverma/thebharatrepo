@@ -1,0 +1,33 @@
+id: event.ambedkar-converts-at-nagpur
+type: event
+kind: dharma
+names:
+  en: "B. R. Ambedkar and followers embrace Buddhism at Nagpur"
+  native: "नागपुर में आंबेडकर की बौद्ध धर्म दीक्षा"
+summary: >-
+  B. R. and Savita Ambedkar embraced Buddhism at a public ceremony at Nagpur, where many followers also converted. The gathering made Buddhist affiliation a public expression of Ambedkar's campaign against caste inequality.
+summaries:
+  kids: >-
+    B. R. Ambedkar, Savita Ambedkar and many followers became Buddhists at a gathering in Nagpur. For Ambedkar, the decision was tied to his work for equality.
+  teen: >-
+    Ambedkar and many supporters publicly embraced Buddhism. Christophe Jaffrelot places the conversion in Ambedkar's longer effort to organize against caste exclusion.
+region: "Nagpur, present-day Maharashtra"
+datings:
+  - method: documentary
+    range: { earliest: "1956", latest: "1956", precision: day, circa: false }
+    grade: A
+    label: "14 October 1956 conversion ceremony"
+    sources: ["src.ambedkar-1956-why-was-nagpur-chosen"]
+claims:
+  - text: >-
+      In a speech the following day, Ambedkar explained his choice of Nagpur and linked conversion to the Buddhist principle of equality.
+    grade: A
+    sources: ["src.ambedkar-1956-why-was-nagpur-chosen"]
+  - text: >-
+      Christophe Jaffrelot interprets the mass conversion in the context of Ambedkar's movement against caste oppression.
+    grade: B
+    sources: ["src.jaffrelot-2005-ambedkar-and-untouchability"]
+relations:
+  - { kind: related-to, target: person.b-r-ambedkar }
+tags: ["buddhism","conversion","caste"]
+review: { status: draft, author: codex-gpt-6 }

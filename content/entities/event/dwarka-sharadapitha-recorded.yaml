@@ -8,6 +8,7 @@ summaries:
   kids: "A monastic list placed Dwarka in the west and named it as one of the seats of a Hindu teaching tradition."
   teen: "The Mathamnaya texts tie monastic lineages to four directions. Clark dates the tradition of writing these lists much later than the period usually assigned to Shankara."
 region: "Dwarka, Gujarat"
+location: { name: "Dwarka, Gujarat", lat: 22.2403, lon: 68.9686 }
 datings:
   - method: textual-internal
     range: { earliest: "1500", latest: "1700", precision: century, circa: true }

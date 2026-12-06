@@ -14,6 +14,65 @@ summaries:
     From the late fourth century BCE to about 185 BCE the Maurya Empire joined northern, western and much of peninsular India under one government. Ashoka's rock and pillar edicts and Greek accounts are our main sources for it.
 region: Most of the Indian subcontinent and eastern Afghanistan (from Kandahar to Bengal and Karnataka)
 location: { name: "Patna (ancient Pataliputra)", lat: 25.611, lon: 85.144 }
+extents:
+  - label: Under Ashoka
+    from: "260 BCE"
+    to: "232 BCE"
+    polygon:
+      [
+      [72.42, 33.91], [73.16, 33.58], [73.89, 33.12], [74.77, 32.93], [75.68, 33.02], [76.2, 32.5],
+      [76.9, 31.47], [77.76, 30.44], [78.79, 29.55], [81.04, 28.35], [82.24, 27.88], [83.44, 27.56],
+      [84.14, 27.78], [84.85, 27.9], [85.54, 27.81], [87.04, 26.72], [88.24, 26.53], [89.24, 26.12],
+      [91.24, 25.06], [91.8, 24.59], [91.83, 24.13], [91.46, 23.7], [90.58, 23.52], [89.73, 23.49],
+      [89.03, 23.37], [88.48, 22.79], [87.85, 21.75], [87.2, 21.45], [86.67, 20.27], [84.9, 19.27],
+      [84.12, 18.33], [81.15, 16.17], [80.95, 15.75], [80.15, 15.5], [80.32, 13.42], [80.2, 12.6],
+      [78.44, 12.84], [77.56, 12.7], [76.56, 11.92], [76.27, 12.13], [76.09, 12.84], [75.61, 13.55],
+      [74.85, 14.1], [74.21, 14.81], [73.63, 15.86], [72.87, 18.64], [72.83, 20.4], [72.6, 22.3],
+      [72.15, 21.77], [72.1, 21.2], [70.98, 20.72], [70.37, 20.91], [68.97, 22.24], [69.08, 22.47],
+      [70.05, 22.55], [70.3, 22.95], [69.35, 22.83], [68.2, 23.65], [67.6, 23.85], [67.3, 24.4],
+      [66.95, 24.85], [66.65, 25.4], [65.5, 25.35], [64.6, 25.2], [63.5, 25.25], [61.75, 25.05],
+      [59.8, 25.45], [60.21, 26.29], [60.34, 27.04], [60.08, 28.25], [59.95, 29.49], [60.2, 30.48],
+      [60.57, 31.25], [60.95, 32.87], [61.31, 33.02], [61.93, 32.8], [62.69, 32.35], [63.45, 32.14],
+      [65.95, 32.31], [71.53, 33.78],
+      ]
+    grade: C
+    sources:
+      - id: src.schwartzberg-1978-historical-atlas-south-asia
+        locator: "Plate III.B.4, map b, p. 18"
+      - src.thapar-2012-asoka-decline-mauryas
+    note: >-
+      Traced from the plate "Mauryas and contemporaneous powers, c. 325-175 B.C.": the union of the areas it shows as taken by Chandragupta, ceded by Seleucus, added by 273 BCE and conquered in Kalinga about 260 BCE. Frontiers are approximate and simplified; the far northern areas the plate marks as acquired or colonised under Ashoka are left out.
+routes:
+  - label: Uttarapatha
+    kind: trade
+    path:
+      [
+      [69.27, 34.99], [70.45, 34.42], [71.73, 34.17], [72.83, 33.75], [74.53, 32.49], [75.8, 31.7],
+      [76.8, 30.1], [78.01, 29.16], [79.13, 28.37], [79.27, 27.33], [79.92, 27.06], [81.85, 25.43],
+      [83.0, 25.32], [85.14, 25.61], [86.95, 25.25], [87.92, 22.3],
+      ]
+    grade: C
+    sources:
+      - { id: src.schwartzberg-1978-historical-atlas-south-asia, locator: "Plate III.B.5, map a, p. 19" }
+    note: >-
+      Drawn through the stops on the plate's major route labelled Uttarapatha and its continuation down the Ganga:
+      Kapisi, Nagara, Pushkalavati, Takshashila, Sagala, Hastinapura, Ahicchatra, Sankissa, Kanyakubja, Prayaga,
+      Varanasi, Pataliputra, Champa and Tamralipti. The plate maps the routes of the sixth to third centuries BCE;
+      the road's exact course between the stops is not known.
+  - label: Dakshinapatha
+    kind: trade
+    path:
+      [
+      [81.39, 25.34], [78.17, 24.09], [77.81, 23.52], [75.78, 23.18], [75.59, 22.18], [75.1, 21.0],
+      [75.38, 19.48], [77.88, 18.67], [78.6, 17.4], [79.85, 16.9], [81.13, 16.18],
+      ]
+    grade: C
+    sources:
+      - { id: src.schwartzberg-1978-historical-atlas-south-asia, locator: "Plate III.B.5, map a, p. 19" }
+    note: >-
+      Drawn through the stops on the plate's major route labelled Dakkhinapatha: Kosambi, Airikina, Vidisha, Ujjeni,
+      Mahissati, Patitthana and Potana, then east to the Andhra coast at Mosali. The plate maps the routes of the sixth
+      to third centuries BCE; the road's exact course between the stops is not known.
 datings:
   - method: foreign-synchronism
     range: { earliest: "324 BCE", latest: "185 BCE", precision: decade, circa: true }

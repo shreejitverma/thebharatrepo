@@ -21,7 +21,8 @@ import YAML from 'yaml';
 import { internalLinks } from './links';
 import { checkRelations, type RelationStats } from './relations';
 import { unfinishedFields } from './scaffold-markers';
-import { sameTitle, volumesMatch } from './similarity';
+import { watchContent, type ContentWatch } from './watch';
+import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
 import type { z } from 'zod';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '../../i18n/locales';
 import {
@@ -322,6 +323,9 @@ export function sameWork(a: Source, b: Source): boolean {
   // lookup, neither record has dropped a volume number, so the rule is strict in both directions. The titles must
   // also match both ways, since sameTitle lets a cited volume match a registry record that omits its number.
   if (!volumesMatch(a.title, b.title)) return false;
+  // Two records the archive wrote both carry their work's main title, so words shared only with a subtitle
+  // never make them one work.
+  if (subtitleOnlyOverlap(a.title, b.title)) return false;
   return sameTitle(a.title, b.title) && sameTitle(b.title, a.title);
 }
 
@@ -590,6 +594,7 @@ export function assembleContent<T extends ArticleMetadata>(
     e.datings.forEach((d, i) => d.sources.forEach((s) => checkSource(file, `datings[${i}]`, citationId(s))));
     e.claims.forEach((c, i) => c.sources.forEach((s) => checkSource(file, `claims[${i}]`, citationId(s))));
     e.extents?.forEach((x, i) => x.sources.forEach((s) => checkSource(file, `extents[${i}]`, citationId(s))));
+    e.routes?.forEach((r, i) => r.sources.forEach((s) => checkSource(file, `routes[${i}]`, citationId(s))));
     for (const r of e.relations) {
       if (!entities.has(r.target)) errors.push({ file, message: `relation ${r.kind} -> unknown entity ${unknownEntity(r.target)}` });
       else {
@@ -805,25 +810,26 @@ export function loadContentUncached(): ContentGraph {
   return assembleContent(records, errors);
 }
 
-let cache: ContentGraph | undefined;
-let loadedAt = 0;
+let cache: { graph: ContentGraph; watch?: ContentWatch; generation: number } | undefined;
 
 /**
- * How long a loaded graph is reused in development. One request asks for the content many times (the layout, the
- * page, its metadata, and each language's view of it), and reading several thousand files for each of them made
- * every page in `next dev` take that many times longer. Within two seconds it is the same content; an edit shows
- * on the next request after that.
+ * Cached loader for use inside Next.js. A page calls it several times per render (metadata, page, header, footer,
+ * the Kaalchakra index), and a load reads and validates every content file, seconds at 2,000+ entities.
+ * Under `next dev` the cache is rebuilt after any file under a content root or the articles root changes, so
+ * content edits show on the next request; it was once rebuilt on every call, which made each dev request
+ * re-read the corpus eight or nine times and take tens of seconds.
  */
-const DEV_REUSE_MS = 2000;
-
-/** Cached loader for build-time use inside Next.js. In development the content is re-read, at most once every DEV_REUSE_MS. */
 export function loadContent(): ContentGraph {
-  const expired = process.env.NODE_ENV === 'development' && Date.now() - loadedAt > DEV_REUSE_MS;
-  if (!cache || expired) {
-    cache = loadContentUncached();
-    loadedAt = Date.now();
+  if (process.env.NODE_ENV !== 'development') {
+    cache ??= { graph: loadContentUncached(), generation: 0 };
+    return cache.graph;
   }
-  return cache;
+  const watch = watchContent([...contentRoots(), articlesDir()].filter((d): d is string => d !== null));
+  if (!watch.healthy || cache?.watch !== watch || cache.generation !== watch.generation) {
+    // The load is synchronous, so a change made while it runs is counted after it and triggers the next rebuild.
+    cache = { graph: loadContentUncached(), watch, generation: watch.generation };
+  }
+  return cache.graph;
 }
 
 /** Throws with every problem listed when content is invalid. Used by the Next.js build. */

@@ -1,0 +1,74 @@
+id: event.vasudeva-sarvabhauma-navadvipa-tol
+type: event
+kind: science
+names:
+  en: Vasudeva Sarvabhauma establishes Navya Nyaya teaching at Navadvipa
+  iast: Vāsudeva-Sārvabhauma-Navadvīpa-nyāyacatuṣpāṭhī
+  native: বাসুদেব সার্বভৌমের নবদ্বীপ ন্যায়টোল
+  nativeLang: bn
+summary: >-
+  Trained in Mithila, by tradition under Pakshadhara Mishra, the scholar Vasudeva Sarvabhauma returned to Bengal
+  in the late fifteenth century and organized formal Navya Nyaya instruction in Navadvipa's tols
+  before relocating to Puri. His pupils, especially Raghunatha Shiromani, made Navadvipa early
+  modern India's leading center of Sanskrit logic.
+summaries:
+  kids: >-
+    After studying logic in Bihar, Vasudeva Sarvabhauma started a famous Sanskrit school in
+    Navadvipa, Bengal, training students who reshaped Indian philosophy.
+  teen: >-
+    Vasudeva Sarvabhauma brought Mithila's Navya Nyaya curriculum to Navadvipa in the late
+    fifteenth century before moving to the Gajapati court in Puri, launching Bengal's prominence
+    in Sanskrit logic.
+region: Navadvipa, West Bengal and Puri, Odisha
+location:
+  name: Navadvipa
+  lat: 23.409
+  lon: 88.366
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1465
+      latest: 1515
+      precision: decade
+      circa: true
+    grade: B
+    label: Teaching career across Navadvipa and Puri
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha
+    note: >-
+      Synchronisms with his teacher Pakshadhara Mishra, pupil Raghunatha Shiromani, and Gajapati
+      ruler Prataparudra place Vasudeva Sarvabhauma's Navadvipa teaching in the late fifteenth
+      century and his Puri years into the early sixteenth.
+claims:
+  - text: >-
+      Vasudeva Sarvabhauma transmitted Mithila's Navya Nyaya analytical method to Bengal through his
+      commentary on the Tattvacintamani and taught a generation of scholars at Navadvipa.
+    grade: B
+    sources:
+      - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha
+      - src.ganeri-2011-lost-age-of-reason
+  - text: >-
+      He later moved to Puri under Gajapati patronage, where he met Chaitanya; tradition counts
+      Raghunatha Shiromani among his Navadvipa pupils.
+    grade: B
+    sources:
+      - src.ganeri-2011-lost-age-of-reason
+      - src.ganeri-2023-early-modern-india
+relations:
+  - kind: part-of
+    target: tradition.navya-nyaya
+  - kind: related-to
+    target: person.raghunatha-shiromani
+  - kind: related-to
+    target: person.chaitanya-mahaprabhu
+  - kind: related-to
+    target: polity.gajapati-dynasty
+tags:
+  - navya-nyaya
+  - navadvipa
+  - bengal
+  - puri
+review:
+  status: draft
+  author: gemini-4-hydrogen

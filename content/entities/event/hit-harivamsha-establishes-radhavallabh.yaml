@@ -11,6 +11,7 @@ summaries:
   teen: >-
     The Radha Vallabha lineage takes its name from the image associated with Hit Harivamsha. Entwistle distinguishes this early worship from the later construction of a major temple at the site.
 region: "Vrindavan, Uttar Pradesh"
+location: { name: "Vrindavan (Seva Kunj, traditional account)", lat: 27.5728, lon: 77.6933 }
 datings:
   - method: traditional-sampradaya
     range: { earliest: "1525", latest: "1560", precision: century, circa: true }

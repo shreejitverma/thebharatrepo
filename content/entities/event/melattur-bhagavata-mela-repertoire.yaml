@@ -8,6 +8,7 @@ summaries:
   kids: "Venkatarama Sastri wrote plays in Telugu for dancers and actors. One tells how the young devotee Prahlada is protected by Narasimha."
   teen: "Venkatarama Sastri’s Telugu plays gave the Bhagavata Mela of Melattur a repertory for dance, song and drama. Prahlada Charitam became a central work in the village’s temple festival."
 region: "Melattur, Tamil Nadu"
+location: { name: "Melattur, Thanjavur district, Tamil Nadu", lat: 10.8600, lon: 79.2500 }
 datings:
   - method: textual-internal
     range: { earliest: "1750", latest: "1830", precision: century, circa: true }

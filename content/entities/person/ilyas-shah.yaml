@@ -3,6 +3,7 @@ type: person
 kind: person
 names:
   en: Shams al-Din Ilyas Shah
+  iast: Iliẏās Śāh
   native: ইলিয়াস শাহ
 summary: Ilyas Shah established an independent ruling house in Bengal and held court at Pandua. He
   resisted Firuz Shah Tughluq's attempt to recover the region for Delhi.
@@ -12,6 +13,7 @@ summaries:
   teen: Ilyas Shah began the independent Bengal political order described by Richard Eaton. Delhi's
     campaign against him did not restore lasting control over the delta.
 region: Bengal
+location: { name: "Pandua (principal seat)", lat: 25.1300, lon: 88.1600 }
 datings:
   - method: documentary
     range:

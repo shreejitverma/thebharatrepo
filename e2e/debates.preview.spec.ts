@@ -81,10 +81,6 @@ test('a published debate in the preview build carries no draft marking', async (
 });
 
 test('related entity pages link the draft in the preview build, marked as a draft', async ({ page }) => {
-  // The dev server compiles a route on its first request, which at 1,688 entities can outlast the navigation wait
-  // on a CI runner; compile the draft route up front so the click below measures only the link.
-  test.setTimeout(150_000);
-  expect((await page.request.get(DRAFT, { timeout: 75_000 })).ok()).toBe(true);
   await page.goto(BUDDHA);
   await expect(page.getByRole('heading', { name: 'Debates' })).toBeVisible();
   await expect(page.locator(`a[href="${DRAFT}"]`)).toContainText('unpublished draft');

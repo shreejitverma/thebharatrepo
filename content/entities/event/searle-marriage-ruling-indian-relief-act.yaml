@@ -1,0 +1,31 @@
+id: event.searle-marriage-ruling-indian-relief-act
+type: event
+kind: event
+names:
+  en: "South Africa passes the Indian Relief Act after protests over marriage and indenture"
+summary: "South Africa passed the Indian Relief Act in 1914 after negotiations between Mohandas Gandhi and Jan Smuts. Indian women played a prominent role in the preceding protests, which followed a Cape court ruling that exposed the insecure legal standing of Indian religious marriages."
+summaries:
+  kids: "Indian families protested when a court decision put some marriages at risk of losing legal recognition. A new law gave some of those marriages legal protection."
+  teen: "Searle's 1913 decision in a case concerning an Indian Muslim marriage helped spur protest over the status of Indian religious marriages. The 1914 settlement recognized certain marriages and imposed limits that mattered especially for polygynous households."
+region: "Union of South Africa"
+datings:
+  - method: documentary
+    range: { earliest: "1914", latest: "1914", precision: year, circa: false }
+    grade: B
+    sources: [src.vahed-2003-muslim-marriages, src.saho-2019-women-satyagraha]
+    label: "Enactment of the Indian Relief Act"
+claims:
+  - text: "Goolam Vahed links the Searle case and the campaign over religious marriages to the Indian Relief Act negotiated by Gandhi and Smuts."
+    grade: B
+    sources: [src.vahed-2003-muslim-marriages]
+  - text: "Women joined the 1913 civil disobedience campaign after the Searle ruling. Some crossed provincial boundaries and encouraged workers to strike."
+    grade: B
+    sources: [src.saho-2019-women-satyagraha]
+  - text: "The new law's recognition of religious marriages remained subject to restrictions, including limits relevant to polygynous unions."
+    grade: B
+    sources: [src.vahed-2003-muslim-marriages]
+relations:
+  - { kind: related-to, target: person.mahatma-gandhi }
+  - { kind: related-to, target: event.truro-reaches-natal }
+tags: ["hindu diaspora","south africa","marriage law","satyagraha"]
+review: { status: draft, author: codex-gpt-6 }

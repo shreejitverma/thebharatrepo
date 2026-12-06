@@ -1,0 +1,28 @@
+id: event.atlas-arrives-mauritius
+type: event
+kind: event
+names:
+  en: "The Atlas brings indentured Indian workers to Mauritius"
+summary: "The Atlas reached Port Louis with indentured workers from India on 2 November 1834. The voyage marked the start of a British trial of contract labour on Mauritius, where Indian migrants later established Hindu places of worship."
+summaries:
+  kids: "Workers from India reached Mauritius on a ship called the Atlas. Indian families who settled on the island later built places to worship."
+  teen: "The Atlas voyage began a British trial of recruiting workers under contract for the Mauritian sugar economy during the transition away from slavery. Later migration helped create enduring Hindu communities on the island."
+region: "Port Louis, Mauritius"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1834", latest: "1834", precision: day, circa: false }
+    grade: B
+    sources: [src.ghosh-2019-phoolyar, src.unesco-2006-aapravasi-ghat]
+    label: "Arrival at Port Louis, 2 November 1834"
+claims:
+  - text: "Baishali Ghosh identifies the Antoinette sugar estate as a destination for workers who arrived aboard the Atlas."
+    grade: B
+    sources: [src.ghosh-2019-phoolyar]
+  - text: "The permanent immigration depot at Aapravasi Ghat was built in 1849."
+    grade: B
+    sources: [src.unesco-2006-aapravasi-ghat]
+  - text: "Paul Younger traces the development of Mauritian Hindu communities to the larger migration under indenture."
+    grade: B
+    sources: [src.younger-2009-new-homelands]
+tags: ["hindu diaspora","indenture","mauritius"]
+review: { status: draft, author: codex-gpt-6 }

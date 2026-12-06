@@ -3,7 +3,9 @@ type: person
 kind: person
 names:
   en: Bal Gangadhar Tilak
+  iast: Bāḷ Gaṅgādhar Ṭiḷak
   native: बाळ गंगाधर टिळक
+  nativeLang: mr
 summary: Bal Gangadhar Tilak used journalism and public organising to campaign for Indian
   self-government. Colonial courts prosecuted him for sedition, and after imprisonment in
   Mandalay he helped launch the Home Rule movement.
@@ -13,6 +15,7 @@ summaries:
   teen: Tilak used the newspapers Kesari and the Mahratta to build a political audience. After
     serving a sentence in Mandalay, he returned to organise a Home Rule League in 1916.
 region: Bombay Presidency, British India
+location: { name: "Pune (principal seat)", lat: 18.5211, lon: 73.8553 }
 datings:
   - method: scholarly-consensus
     range:

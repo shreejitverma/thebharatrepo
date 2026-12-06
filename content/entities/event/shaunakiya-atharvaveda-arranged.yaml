@@ -1,0 +1,35 @@
+id: event.shaunakiya-atharvaveda-arranged
+type: event
+kind: dharma
+names:
+  en: "Shaunakiya transmitters arrange the Atharvaveda in twenty books"
+  iast: "Śaunakīya-saṃhitā"
+  native: "शौनकीय-संहिता"
+summary: "The Shaunaka recension of the Atharvaveda is arranged in twenty books. It mixes healing charms, royal rites and speculative hymns, and it is the text William Dwight Whitney translated. It is a different arrangement from the Paippalada Samhita."
+summaries:
+  kids: "One Atharvaveda school, the Shaunaka school, arranged its hymns in twenty books. The books include healing poems, royal poems and poems about the world."
+  teen: "Whitney's translation presents the Shaunakiya Samhita in twenty books. Bloomfield's survey explains how that arrangement differs from the Paippalada recension while serving the same Atharvan tradition."
+region: "Shaunaka Atharvavedic schools"
+datings:
+  - method: textual-internal
+    range: { earliest: "1000 BCE", latest: "600 BCE", precision: century, circa: true }
+    grade: C
+    label: "Twenty-book Shaunaka arrangement"
+    sources:
+      - src.whitney-1905-atharva-veda-samhita
+      - src.bloomfield-1899-atharvaveda
+      - src.gonda-1975-vedic-literature
+    note: "Whitney translated the received twenty-book Shaunaka text. The range is the early first-millennium arrangement of that school collection."
+claims:
+  - text: "The Shaunakiya Atharvaveda is divided into twenty books, and Whitney's translation follows that received text."
+    grade: A
+    sources:
+      - src.whitney-1905-atharva-veda-samhita
+  - text: "Bloomfield distinguishes the Shaunaka arrangement from the Paippalada recension."
+    grade: A
+    sources:
+      - src.bloomfield-1899-atharvaveda
+relations:
+  - { kind: related-to, target: text.atharvaveda }
+tags: ["shaunaka", "atharvaveda"]
+review: { status: draft, author: "grok-4.7" }

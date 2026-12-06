@@ -1,0 +1,27 @@
+id: event.ayyankali-founds-sadhu-jana-sangham
+type: event
+kind: event
+names:
+  en: "Ayyankali and his associates establish the Sadhu Jana Paripalana Sangham"
+  native: "സാധുജന പരിപാലന സംഘം"
+  nativeLang: ml
+  iast: "Sādhujana Paripālana Saṅghaṃ"
+summary: "In 1907 Ayyankali and fellow organizers formed the Sadhu Jana Paripalana Sangham. The association pursued access to education and civil rights for communities subjected to caste discrimination."
+summaries:
+  kids: "Ayyankali helped start a group that worked for children kept out of school and for other people facing caste discrimination."
+  teen: "The association gave campaigns for schooling and public rights an organizational base. Its leadership came from communities whose access to those institutions was restricted."
+region: "Travancore"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1907", latest: "1907", precision: year, circa: false }
+    grade: B
+    sources: [src.mohan-2015-modernity-of-slavery, src.narayan-2021-caste-as-performance, src.nisar-kandasamy-2007-ayyankali]
+    note: "Historical studies place the founding in 1907."
+claims:
+  - text: "The association advanced demands for schooling and other public rights for Pulayas and other oppressed groups."
+    grade: B
+    sources: [src.mohan-2015-modernity-of-slavery, src.narayan-2021-caste-as-performance]
+relations:
+  - { kind: related-to, target: polity.kingdom-of-travancore }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,37 @@
+id: "event.pataliputra-jain-council-sthulabhadra"
+type: "event"
+kind: "dharma"
+names:
+  en: "A Jain council gathers at Pataliputra in Sthulabhadra's time"
+summary: >-
+  Shvetambara tradition recounts that monks assembled at Pataliputra after a famine to recover the Angas,
+  the divisions of their scriptural teaching. Sthulabhadra appears in the account of seeking the
+  teachings remembered by Bhadrabahu.
+summaries:
+  kids: >-
+    A Jain story tells of monks gathering after a famine to remember their teachings. Sthulabhadra helps
+    seek teachings that had become hard to recover.
+  teen: >-
+    Shvetambara sources link the Pataliputra assembly with a famine and the work of preserving scripture.
+    The earliest identified account and later retellings give a history of how the community understood its
+    transmission.
+region: "Pataliputra (Patna), Bihar"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "350 BCE", latest: "250 BCE", precision: "century", circa: true }
+    grade: "D"
+    label: "Shvetambara patriarchal tradition"
+    sources: ["src.wiles-2006-dating-jaina-councils", "src.dundas-2002-the-jains"]
+    note: >-
+      The range represents the traditional early Mauryan setting associated with Bhadrabahu and Sthulabhadra.
+claims:
+  - text: >-
+      Royce Wiles identifies the Avassaya-cunni as the earliest identified source for the Pataliputra council
+      and traces Hemachandra's later account to the same version.
+    grade: "B"
+    sources: ["src.wiles-2006-dating-jaina-councils"]
+relations:
+  - { kind: "related-to", target: "text.jain-agamas" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+tags: ["jainism", "shvetambara", "council"]
+review: { status: "draft", author: "codex-gpt-6" }

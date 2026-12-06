@@ -11,9 +11,10 @@ import { debateHref } from '@/lib/content/debates';
 import { learnHref } from '@/lib/content/learning';
 import { articleRef, langAttr } from '@/lib/content/translations';
 import { sourceIdentifiers } from '@/lib/content/verification';
-import { formatRange } from '@/lib/time';
+import { formatRange, formatYear } from '@/lib/time';
 import { fmt, plural } from '@/i18n/format';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
+import { rich } from '@/i18n/rich';
 import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string; slug: string }>;
@@ -78,6 +79,24 @@ function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the en
       <>
         <span className="cited-by__what">{x.dating}</span> {formatRange(d.range, tf)}, {t.labels.method[d.method]}
         {d.label ? <> (<span lang={lang}>{d.label}</span>)</> : ''} <GradeBadge grade={d.grade} showLabel={false} t={t.labels} />
+        {locator}
+      </>
+    );
+  }
+  if (ctx.kind === 'extent' || ctx.kind === 'route') {
+    const o = ctx.kind === 'extent' ? ctx.extent : ctx.route;
+    const name =
+      ctx.kind === 'route' ? (
+        rich(t.entity.route, { label: <span lang={lang}>{ctx.route.label}</span>, kind: t.labels.routeKind[ctx.route.kind] })
+      ) : ctx.extent.label ? (
+        <span lang={lang}>{ctx.extent.label}</span>
+      ) : (
+        t.entity.approximateExtent
+      );
+    return (
+      <>
+        <span className="cited-by__what">{ctx.kind === 'extent' ? x.extent : x.route}</span> {name}
+        {o.from !== undefined && o.to !== undefined ? ` (${fmt(tf.terms.range, { from: formatYear(o.from, 'year', false, 0, tf), to: formatYear(o.to, 'year', false, 0, tf) })})` : ''} <GradeBadge grade={o.grade} showLabel={false} t={t.labels} />
         {locator}
       </>
     );

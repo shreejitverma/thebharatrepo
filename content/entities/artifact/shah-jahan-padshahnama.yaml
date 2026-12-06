@@ -3,7 +3,8 @@ type: artifact
 kind: art
 names:
   en: Windsor Castle Padshahnama of Shah Jahan
-  iast: Pādśāhanāmā (Śāha Jahāna)
+  iast: Pādshāhnāma
+  native: پادشاه‌نامه
 summary: "The imperial illustrated chronicle of the first ten years of Emperor Shah Jahan's reign written by Abd al-Hamid Lahori and housed in the Royal Library at Windsor Castle (RCIN 1005025). Copied in fine Nastaliq by Muhammad Amin of Mashhad in 1656-1657 CE (with paintings executed between c. 1630 and 1657 by court masters such as Bichitr, Payag, Balchand, Abid, and Murar), its 44 miniatures are among the finest examples of formal Shah Jahani painting."
 summaries:
   kids: >-
@@ -15,6 +16,7 @@ summaries:
     Lahori's Persian court history with 44 luminous miniatures by Bichitr, Payag, and Balchand, it codifies
     strict imperial symmetry, jewel-like architecture, and meticulous group portraiture.
 region: Agra and Shahjahanabad (Delhi) imperial workshop (housed in Royal Library, Windsor Castle, RCIN 1005025)
+location: { name: "Royal Library, Windsor Castle (current repository)", lat: 51.4839, lon: -0.6044 }
 datings:
   - method: documentary
     range:

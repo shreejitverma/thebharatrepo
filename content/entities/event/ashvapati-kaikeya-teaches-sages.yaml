@@ -1,0 +1,39 @@
+id: event.ashvapati-kaikeya-teaches-sages
+type: event
+kind: dharma
+names:
+  en: "Ashvapati Kaikeya instructs six householders"
+  iast: "Aśvapati Kaikeya-upadeśa"
+  native: "अश्वपति कैकेय-उपदेश"
+summary: "Chandogya Upanishad 5.11 tells how six learned householders approach Ashvapati, king of Kekaya, and hear him teach about the universal self, Vaishvanara. A northwestern king is the preceptor. The episode is traditional narrative."
+summaries:
+  kids: "In an Upanishad, six scholars go to King Ashvapati of Kekaya because they have heard he understands the self of the whole world. The king becomes their teacher."
+  teen: "In Chandogya Upanishad 5.11-5.18, five wealthy and learned householders, with Uddalaka Aruni, go to Ashvapati Kaikeya as pupils. He corrects their partial answers and teaches Vaishvanara as the self that is the world."
+region: "Kekaya, in the narrative"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "3200 BCE", latest: "3000 BCE", precision: century, circa: true }
+    grade: D
+    label: "Traditional Puranic reckoning (Dvapara-Kali transition)"
+    sources:
+      - src.wilson-1840-vishnu-purana
+      - src.olivelle-1998-early-upanisads
+    note: "Uddalaka Aruni, one of the six Brahmins instructed by Ashvapati Kaikeya in Chandogya Upanishad 5.11, is also named as Yajnavalkya's teacher in Brihadaranyaka Upanishad 6.3.7; Puranic tradition places that circle at the transition from the Dvapara to the Kali Yuga around 3102 BCE."
+claims:
+  - text: "Chandogya Upanishad 5.11 relates that five householders deeply learned in the Veda joined Uddalaka Aruni in approaching King Ashvapati Kaikeya as pupils to learn the universal self (Atman Vaishvanara)."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 5.11" }
+  - text: "In Chandogya Upanishad 5.12-5.24, Ashvapati shows that each scholar meditated on only one limb of Atman Vaishvanara (heaven as head, sun as eye, wind as breath, space as trunk, water as bladder, earth as feet) and reinterprets the Agnihotra as an offering to the vital breaths within oneself."
+    grade: A
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Chandogya Upanishad 5.12-5.24" }
+  - text: "Modern linguistic scholarship places the Chandogya Upanishad around the seventh to sixth centuries BCE (broadly 800 to 400 BCE); this dates the text rather than a historical reign of Ashvapati."
+    grade: C
+    sources:
+      - { id: src.olivelle-1998-early-upanisads, locator: "Introduction" }
+relations:
+  - { kind: related-to, target: text.chandogya-upanishad }
+  - { kind: related-to, target: event.uddalaka-teaches-shvetaketu }
+tags: ["ashvapati", "kekaya", "vaishvanara"]
+review: { status: draft, author: "grok-4.7" }

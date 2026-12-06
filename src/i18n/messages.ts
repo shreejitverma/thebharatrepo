@@ -7,8 +7,9 @@
  *
  * Server components read a namespace with getMessages(locale) and pass only the strings a client component
  * needs as props, so no page ships another language's strings or a namespace it does not use.
- * Two English files are imported by client code as defaults for the interface that is not translated yet (the
- * interactive Kaalchakra): labels.json and shared.json. Keep them small: every byte of them is in the browser bundle.
+ * Three English files are imported by client code as defaults for the interface that is not translated yet (the
+ * interactive Kaalchakra): labels.json and shared.json, and map.json in the Map view's own chunk. Keep them small:
+ * every byte of them is in the browser bundle.
  *
  * To add a language: add it to LOCALES (locales.ts), copy messages/en/ to messages/<code>/, translate the
  * values, and register the directory below. See docs/i18n.md.
@@ -26,6 +27,7 @@ import enEntity from './messages/en/entity.json';
 import enHome from './messages/en/home.json';
 import enKaalchakra from './messages/en/kaalchakra.json';
 import enLabels from './messages/en/labels.json';
+import enMap from './messages/en/map.json';
 import enLearn from './messages/en/learn.json';
 import enPages from './messages/en/pages.json';
 import enSearch from './messages/en/search.json';
@@ -42,6 +44,7 @@ import hiEntity from './messages/hi/entity.json';
 import hiHome from './messages/hi/home.json';
 import hiKaalchakra from './messages/hi/kaalchakra.json';
 import hiLabels from './messages/hi/labels.json';
+import hiMap from './messages/hi/map.json';
 import hiLearn from './messages/hi/learn.json';
 import hiPages from './messages/hi/pages.json';
 import hiSearch from './messages/hi/search.json';
@@ -60,6 +63,7 @@ const en = {
   kaalchakra: enKaalchakra,
   labels: enLabels,
   learn: enLearn,
+  map: enMap,
   pages: enPages,
   search: enSearch,
   shared: enShared,
@@ -81,6 +85,7 @@ const hi: Messages = {
   kaalchakra: hiKaalchakra,
   labels: hiLabels,
   learn: hiLearn,
+  map: hiMap,
   pages: hiPages,
   search: hiSearch,
   shared: hiShared,

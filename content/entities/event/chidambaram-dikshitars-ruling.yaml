@@ -1,0 +1,29 @@
+id: event.chidambaram-dikshitars-ruling
+type: event
+kind: event
+names:
+  en: "The Supreme Court sets aside the takeover order at Chidambaram"
+summary: >-
+  The Supreme Court set aside the appointment of a government executive officer for the Chidambaram Nataraja temple. It ruled that any intervention to remedy mismanagement must be limited to that purpose and duration.
+summaries:
+  kids: >-
+    India's Supreme Court canceled a government order to appoint an officer to manage the Chidambaram temple.
+  teen: >-
+    The Court treated the Podhu Dikshitars' denominational status as settled in earlier litigation. It held that administrative intervention requires a stated basis and cannot displace a denomination indefinitely.
+region: "Chidambaram, Tamil Nadu"
+datings:
+  - method: documentary
+    range: { earliest: "2014", latest: "2014", precision: day, circa: false }
+    grade: A
+    label: "6 January 2014 judgment"
+    sources: ["src.supreme-court-2014-chidambaram"]
+claims:
+  - text: >-
+      The Court noted that the executive officer's appointment order provided neither reasons for the appointment nor a time limit.
+    grade: A
+    sources: [{ id: "src.supreme-court-2014-chidambaram", locator: "Paragraphs 49 and 50" }]
+relations:
+  - { kind: located-at, target: site.chidambaram-nataraja-temple }
+  - { kind: related-to, target: event.madras-hrce-act-recast }
+tags: ["temple-administration","supreme-court"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,31 @@
+id: event.periyar-launches-self-respect-movement
+type: event
+kind: event
+names:
+  en: "Periyar launches the Self-Respect Movement"
+  native: "சுயமரியாதை இயக்கம்"
+  nativeLang: ta
+  iast: "Cuyamariyātai Iyakkam"
+summary: "E. V. Ramasamy, known as Periyar, launched the Self-Respect Movement in the wake of his 1925 break with the Indian National Congress. His Tamil weekly Kudi Arasu, launched earlier that year, became a forum for the movement's ideas."
+summaries:
+  kids: "Periyar started a movement against caste discrimination and for women's freedom. He and his supporters shared their ideas in a Tamil weekly."
+  teen: "The Self-Respect Movement pursued equality, the abolition of caste and women's liberation. Kudi Arasu helped it circulate arguments and proposals for social change."
+region: "Madras Presidency"
+datings:
+  - method: scholarly-consensus
+    range: { earliest: "1925", latest: "1926", precision: decade, circa: true }
+    grade: C
+    sources: [{ id: src.venkatachalapathy-manoharan-2025-cambridge-companion-periyar, locator: "Introduction" }]
+    note: "The editors date Periyar's departure from Congress to late 1925 and place the movement's launch soon afterward."
+claims:
+  - text: "Kudi Arasu was launched at Erode in May 1925, before Periyar's departure from the Congress."
+    grade: B
+    sources: [{ id: src.venkatachalapathy-manoharan-2025-cambridge-companion-periyar, locator: "Introduction" }]
+  - text: "The movement published arguments for caste abolition and women's liberation and promoted self-respect marriages."
+    grade: B
+    sources: [src.venkatachalapathy-manoharan-2025-cambridge-companion-periyar]
+relations:
+  - { kind: related-to, target: event.indian-national-congress }
+  - { kind: related-to, target: event.vaikom-satyagraha-launch }
+tags: [colonial-reform]
+review: { status: draft, author: codex-gpt-6 }

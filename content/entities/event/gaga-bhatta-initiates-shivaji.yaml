@@ -17,6 +17,7 @@ summaries:
     Shivaji received the sacred thread in a separate rite before his coronation.
     Gaga Bhatta accepted his claim to Kshatriya status, part of a wider debate about who could receive Vedic initiation in the Kali age.
 region: Raigad, Maharashtra
+location: { name: "Raigad Fort, Maharashtra", lat: 18.2354, lon: 73.4455 }
 datings:
   - method: scholarly-consensus
     range: { earliest: '1674', latest: '1674', precision: year, circa: false }

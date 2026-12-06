@@ -1,0 +1,28 @@
+id: event.guyana-early-estate-mandirs
+type: event
+kind: dharma
+names:
+  en: "Indian migrants establish early estate mandirs in British Guiana"
+summary: "During the nineteenth century, Hindu migrants built temples in the sugar-estate districts of British Guiana. D. W. D. Comins, the Calcutta Protector of Emigrants sent to the West Indies in 1891, counted 33 temples along the coast, by which time Hindu worship had acquired a network of local sites."
+summaries:
+  kids: "Indian workers in British Guiana built places to worship in the areas where they lived and worked. Some groups pooled money to make simple shrines."
+  teen: "An Indian colonial official touring British Guiana in the early 1890s found temples spread along the coast, some paid for by migrant subscriptions and some supported in part by estate owners. The evidence dates the emergence of a network more securely than individual buildings."
+region: "British Guiana (Guyana)"
+datings:
+  - method: documentary
+    range: { earliest: "1838", latest: "1892", precision: century, circa: true }
+    grade: C
+    sources: [src.bakker-2025-new-temples-new-homelands, src.younger-2009-new-homelands]
+    label: "Foundations between the first indenture arrivals and Comins's tour"
+    note: "Comins's count, made on the tour he began in 1891 and published in his 1893 report, shows that an early network existed by the early 1890s. The individual foundation dates are uncertain."
+claims:
+  - text: "Freek Bakker reports that D. W. D. Comins counted 33 temples scattered along the British Guianese coast during his West Indian mission of the early 1890s."
+    grade: B
+    sources: [src.bakker-2025-new-temples-new-homelands]
+  - text: "Bakker describes migrant subscriptions and estate-owner contributions as two sources of funding for these early buildings."
+    grade: B
+    sources: [src.bakker-2025-new-temples-new-homelands]
+relations:
+  - { kind: related-to, target: event.whitby-and-hesperus-reach-guiana }
+tags: ["hindu diaspora","guyana","indenture","temple"]
+review: { status: draft, author: codex-gpt-6 }

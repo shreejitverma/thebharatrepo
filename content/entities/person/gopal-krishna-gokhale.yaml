@@ -3,7 +3,9 @@ type: person
 kind: person
 names:
   en: Gopal Krishna Gokhale
+  iast: Gopāḷ Kṛṣṇa Gokhale
   native: गोपाळ कृष्ण गोखले
+  nativeLang: mr
 summary: Gopal Krishna Gokhale pursued political reform through legislative work and the Indian
   National Congress. He founded the Servants of India Society in 1905 to train workers for
   public service and influenced Gandhi's early political work.
@@ -14,6 +16,7 @@ summaries:
     reform. He combined that work with organised public service and became a political mentor to
     Gandhi.
 region: Bombay Presidency and British India
+location: { name: "Pune (principal seat)", lat: 18.5211, lon: 73.8553 }
 datings:
   - method: scholarly-consensus
     range:

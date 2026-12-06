@@ -1,0 +1,30 @@
+id: event.delhi-dharma-sansad-convenes
+type: event
+kind: event
+names:
+  en: "The Vishwa Hindu Parishad convenes its first Dharma Sansad"
+  native: "दिल्ली में प्रथम धर्म संसद"
+summary: >-
+  The Vishwa Hindu Parishad convened its first Dharma Sansad in Delhi on 7 and 8 April. The assembly endorsed taking up the Ayodhya temple campaign.
+summaries:
+  kids: >-
+    The Vishwa Hindu Parishad brought religious leaders together in Delhi. The meeting backed a campaign for a Rama temple in Ayodhya.
+  teen: >-
+    The Liberhan Commission records the Dharma Sansad as a forum the Vishwa Hindu Parishad created in 1984 to advance its campaign over the disputed site.
+region: "New Delhi"
+datings:
+  - method: documentary
+    range: { earliest: "1984", latest: "1984", precision: day, circa: false }
+    grade: A
+    label: "7 April 1984 opening"
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter IV, paragraph 24.4" }]
+claims:
+  - text: >-
+      The commission dated the first meeting to 7 and 8 April 1984 and recorded support from prominent participants, including Ashok Singhal.
+    grade: A
+    sources: [{ id: "src.liberhan-2009-ayodhya-commission-report", locator: "Chapter IV, paragraph 24.4" }]
+relations:
+  - { kind: related-to, target: event.vhp-founded-at-bombay }
+  - { kind: related-to, target: person.rama }
+tags: ["ayodhya","religious-mobilization"]
+review: { status: draft, author: codex-gpt-6 }

@@ -1,0 +1,35 @@
+id: event.pratishakhya-rules-codified
+type: event
+kind: science
+names:
+  en: "Recitation schools formulate phonetic rules for each recension"
+  iast: "Prātiśākhya-niyama"
+  native: "प्रातिशाख्य-नियम"
+summary: "Pratishakhyas state, school by school, how continuous recitation is built from the word text: sandhi, accent and permitted sounds. W. D. Whitney edited the Taittiriya Pratishakhya. W. Sidney Allen used these treatises as the core of ancient Indian phonetics."
+summaries:
+  kids: "Each Vedic school wrote rules for how its prayers must sound. The rules say when sounds join together and how the accent should fall, so the chant does not drift."
+  teen: "A Pratishakhya is a phonetic grammar for one recension. Whitney's Taittiriya text and Allen's Phonetics in Ancient India show how oral schools controlled sandhi and accent instead of relying on a silent manuscript."
+region: "Vedic recitation schools"
+datings:
+  - method: linguistic
+    range: { earliest: "600 BCE", latest: "300 BCE", precision: century, circa: true }
+    grade: C
+    label: "Codification of recension phonetics"
+    sources:
+      - src.whitney-1871-taittiriya-pratisakhya
+      - src.allen-1953-phonetics-ancient-india
+    note: "Whitney published the Taittiriya-Pratishakhya with its commentary. Allen surveyed the phonetic doctrine of the several schools. The range is the mid to late first millennium BCE formation of these rules."
+claims:
+  - text: "The Taittiriya-Pratishakhya states rules of sound combination and accent for Taittiriya recitation."
+    grade: A
+    sources:
+      - src.whitney-1871-taittiriya-pratisakhya
+  - text: "Allen treats the Pratishakhyas and related phonetic texts as a systematic description of Vedic speech, not as scattered hints."
+    grade: B
+    sources:
+      - src.allen-1953-phonetics-ancient-india
+relations:
+  - { kind: related-to, target: text.krishna-yajurveda }
+  - { kind: related-to, target: event.vedic-schools-diverge }
+tags: ["pratishakhya", "phonetics", "oral-transmission"]
+review: { status: draft, author: "grok-4.7" }

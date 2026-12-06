@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import basemap from '@/data/basemap/south-asia.json';
 import GradeBadge from '@/components/GradeBadge';
-import { KIND_LABELS } from '@/lib/content/labels';
+import { KIND_LABELS, ROUTE_KINDS, ROUTE_KIND_LABELS } from '@/lib/content/labels';
 import type { KcItem } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import { clusterPoints, type Cluster } from '@/lib/geo/cluster';
+import { clipPolyline, midpointOf, polylineLength } from '@/lib/geo/polyline';
 import { boundsOf, fitBounds, kmPerPixel, mercatorY, project, viewBounds, type MapView as View, type Size } from '@/lib/geo/projection';
 import { formatInCalendar, type CalendarSystem } from '@/lib/time';
 import { segmentOf, unitToYear, yearToUnit } from '@/lib/time/scale';
@@ -15,12 +16,15 @@ import {
   REGIONS,
   TIME_ZOOMS,
   TIME_ZOOM_LABELS,
+  basemapExtentText,
   clampTime,
   clampToMap,
   extentsAt,
   isPreset,
   maxSpanFor,
+  onBasemap,
   panRegion,
+  routesAt,
   stepTime,
   timeWindow,
   zoomRegion,
@@ -30,6 +34,10 @@ import {
 } from './mapState';
 import { formatDating, kindColor, primaryDating } from './shared';
 import { niceStep } from './ticks';
+import { fmt, plural } from '@/i18n/format';
+import { DEFAULT_LOCALE } from '@/i18n/locales';
+// The Map view's own sentences, in English: the interactive Kaalchakra is not translated yet (docs/i18n.md).
+import m from '@/i18n/messages/en/map.json';
 
 /** Markers closer than this, in pixels, are drawn as one numbered cluster. */
 const CLUSTER_RADIUS = 26;
@@ -42,6 +50,9 @@ const SLIDER_MAX = 2000;
 const LABEL_CHAR_PX = 6.3;
 /** Extent names are set larger and bolder than marker names. */
 const EXTENT_CHAR_PX = 7.2;
+const ROUTE_CHAR_PX = 6.6;
+/** Routes are clipped this far outside the canvas, so a line that leaves the view ends past its edge. */
+const ROUTE_CLIP_PX = 8;
 /** Above this many single markers, names are left to the tooltip and the list. */
 const MAX_LABELLED = 70;
 /** How long the two-finger hint stays up after a one-finger drag on a touch screen. */
@@ -63,8 +74,8 @@ export function mapSizeFor(width: number): Size {
 export interface MapViewProps {
   /** Entries with a place that pass the filters and the time window, in time order. */
   items: KcItem[];
-  /** Entries that pass the filters and the time window and carry an extent, placed or not. */
-  extentItems: KcItem[];
+  /** Entries that pass the filters and the time window and carry an extent or a route, placed or not. */
+  overlayItems: KcItem[];
   /** Entries that pass the filters and the time window but have no recorded place. */
   unplaced: number;
   lens: Lens;
@@ -124,7 +135,7 @@ function clusterRadius(n: number): number {
   return Math.min(CLUSTER_RADIUS / 2, 9 + 1.1 * Math.sqrt(n));
 }
 
-export default function MapView({ items, extentItems, unplaced, lens, cal, selectedId, t, zoom, region, view, size, onSize, onTime, onZoom, onRegion, onSelect, onHover }: MapViewProps) {
+export default function MapView({ items, overlayItems, unplaced, lens, cal, selectedId, t, zoom, region, view, size, onSize, onTime, onZoom, onRegion, onSelect, onHover }: MapViewProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   // Handlers read these synchronously so consecutive pointer events never start from a stale view.
@@ -145,6 +156,8 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
   /** The marker, cluster or cluster-list entry that has focus, and the entries it stands for. */
   const lastFocus = useRef<{ el: Element; ids: readonly string[] } | null>(null);
   const openListRef = useRef<HTMLUListElement>(null);
+  /** The summary of the list below the map: where "skip the markers" sends focus. */
+  const listSummaryRef = useRef<HTMLElement>(null);
   /** The "use two fingers" hint, shown briefly when one finger drags across the map on a touch screen. */
   const [gestureHint, setGestureHint] = useState(false);
   /**
@@ -223,7 +236,15 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
   const layout = useMemo(() => {
     const placed: Placed[] = [];
     let outside = 0;
+    // Entries placed beyond the basemap are never drawn: no pan or zoom can bring them into view.
+    let beyond = 0;
+    let selectedBeyond: KcItem | undefined;
     for (const item of items) {
+      if (!onBasemap(item.place!)) {
+        beyond++;
+        if (item.id === selectedId) selectedBeyond = item;
+        continue;
+      }
       const p = project(view, size, item.place!.lon, item.place!.lat);
       if (p.x < 0 || p.x > size.width || p.y < 0 || p.y > size.height) {
         outside++;
@@ -273,12 +294,12 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         break;
       }
     }
-    return { byId, selected, nodes, labels, boxes, outside };
+    return { byId, selected, selectedBeyond, nodes, labels, boxes, outside, beyond };
   }, [items, lens, selectedId, view, size]);
 
   const extents = useMemo(
     () =>
-      extentItems.flatMap((item) =>
+      overlayItems.flatMap((item) =>
         extentsAt(item, lens, t, zoom).map((x, i) => {
           const pts = x.polygon.map(([lon, lat]) => project(view, size, lon, lat));
           const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length;
@@ -288,8 +309,33 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
           return { key: `${item.id}-${i}`, item, d: `M${pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}Z`, cx, cy, label, span: Math.max(...xs) - Math.min(...xs) };
         }),
       ),
-    [extentItems, lens, t, zoom, view, size],
+    [overlayItems, lens, t, zoom, view, size],
   );
+
+  // A route is drawn, and is a tab stop, only where some of it is in view; its name sits halfway along its longest
+  // visible piece.
+  const routes = useMemo(() => {
+    const clip = { x0: -ROUTE_CLIP_PX, y0: -ROUTE_CLIP_PX, x1: size.width + ROUTE_CLIP_PX, y1: size.height + ROUTE_CLIP_PX };
+    return overlayItems.flatMap((item) =>
+      routesAt(item, lens, t, zoom).flatMap((r, i) => {
+        const pieces = clipPolyline(r.path.map(([lon, lat]) => project(view, size, lon, lat)), clip);
+        if (!pieces.length) return [];
+        const longest = pieces.reduce((a, b) => (polylineLength(b) > polylineLength(a) ? b : a));
+        const mid = midpointOf(longest);
+        return [
+          {
+            key: `${item.id}-route-${i}`,
+            item,
+            kind: r.kind,
+            label: r.label,
+            name: fmt(m.routeName, { entry: item.name, route: r.label, kind: ROUTE_KIND_LABELS[r.kind] }),
+            d: pieces.map((piece) => `M${piece.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`).join(''),
+            mid,
+          },
+        ];
+      }),
+    );
+  }, [overlayItems, lens, t, zoom, view, size]);
 
   // When the arrow keys step the selection while a marker has focus, focus follows the selected marker. The
   // marker that had focus may have unmounted in the same commit: the old selection is no longer kept out of the
@@ -332,12 +378,29 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
     { x0: 0, y0: height - 37, x1: barPx + 22, y1: height },
   ];
   const gridLabelFree = (box: Box) => !taken.some((b) => overlaps(b, box));
+  const extentLabelBox = (x: { cx: number; cy: number; label: string }): Box => {
+    const half = (x.label.length * EXTENT_CHAR_PX) / 2;
+    return { x0: x.cx - half, y0: x.cy - 12, x1: x.cx + half, y1: x.cy + 4 };
+  };
   /** An extent is named only where its name fits inside the outline and covers no marker, cluster or other name. */
   const extentLabelShown = (x: { cx: number; cy: number; label: string; span: number }) => {
-    const half = (x.label.length * EXTENT_CHAR_PX) / 2;
-    const box = { x0: x.cx - half, y0: x.cy - 12, x1: x.cx + half, y1: x.cy + 4 };
-    return 2 * half < x.span && box.x0 > 4 && box.x1 < width - 4 && box.y0 > 4 && box.y1 < height - 4 && !layout.boxes.some((b) => overlaps(b, box));
+    const box = extentLabelBox(x);
+    return box.x1 - box.x0 < x.span && box.x0 > 4 && box.x1 < width - 4 && box.y0 > 4 && box.y1 < height - 4 && !layout.boxes.some((b) => overlaps(b, box));
   };
+  /** A lone extent, or the selected entry's, is tinted; when several are drawn the rest are outlines (see the render). */
+  const tinted = (x: { item: KcItem }) => extents.length === 1 || x.item.id === selectedId;
+  /** A route is named just above its midpoint, where the name stays on the canvas and covers no marker, cluster or other name. */
+  const routeLabels = new Map<string, { x: number; y: number }>();
+  const routeTaken: Box[] = [...layout.boxes, ...extents.filter(extentLabelShown).map(extentLabelBox)];
+  for (const r of routes) {
+    if (!r.mid) continue;
+    const half = (r.label.length * ROUTE_CHAR_PX) / 2;
+    const y = r.mid.y - 7;
+    const box = { x0: r.mid.x - half, y0: y - 11, x1: r.mid.x + half, y1: y + 3 };
+    if (box.x0 < 4 || box.x1 > width - 4 || box.y0 < 4 || box.y1 > height - 4 || routeTaken.some((b) => overlaps(b, box))) continue;
+    routeTaken.push(box);
+    routeLabels.set(r.key, { x: r.mid.x, y });
+  }
 
   const commit = (next: View) => {
     regionRef.current = next;
@@ -499,7 +562,8 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
   const sliderValue = Math.round(yearToUnit(t ?? unitToYear(1)) * SLIDER_MAX);
   const regionValue: RegionId | 'custom' = isPreset(region) ? region.preset : 'custom';
   const openIds = open ? open.ids : null;
-  const shownInView = items.length - layout.outside;
+  const shownInView = items.length - layout.outside - layout.beyond;
+  const tabStops = layout.nodes.length + extents.length + routes.length;
 
   // When the focused marker, cluster or cluster-list entry unmounts (it joined or left a cluster, left the view, or
   // the list closed), focus moves to the node that now holds its entries, or to the map's keyboard owner.
@@ -536,7 +600,11 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         data-id={p.item.id}
         data-key={p.item.id}
         onClick={() => click(p.item.id)}
-        onKeyDown={(e) => activateKey(e, () => onSelect(p.item.id))}
+        onKeyDown={(e) => {
+          // Escape dismisses the focus tooltip without moving focus (WCAG 1.4.13), then clears the selection as usual.
+          if (e.key === 'Escape') onHover(null, 0, 0);
+          activateKey(e, () => onSelect(p.item.id));
+        }}
         onFocus={(e) => {
           noteFocus(e.currentTarget, [p.item.id]);
           focusTip(e, p.item.id);
@@ -631,6 +699,11 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         <strong>{moment ?? 'All time'}</strong>
         <span>{status}</span>
       </p>
+      {layout.selectedBeyond ? (
+        <p className="kc-map-beyond" data-testid="map-beyond">
+          {fmt(m.beyond, { name: layout.selectedBeyond.name, place: layout.selectedBeyond.place!.name, extent: basemapExtentText(m.basemap) })}
+        </p>
+      ) : null}
       <div className="kc-map-controls">
         <label className="kc-map-field">
           <span>Region</span>
@@ -655,6 +728,14 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         </span>
       </div>
       <div className="kc-map-frame">
+        {/* Every marker, cluster, extent and route is a tab stop, about 45 on a phone and 75 on a desktop at the full
+            archive, so the first stop offers a way past them to the list below, which holds the same entries. Hidden
+            until it has focus. */}
+        {tabStops > 1 ? (
+          <button type="button" className="skip-link kc-map-skip" onClick={() => listSummaryRef.current?.focus()}>
+            {fmt(m.skip, { count: tabStops })}
+          </button>
+        ) : null}
         <svg
           ref={svgRef}
           className="kc-map-svg"
@@ -707,6 +788,8 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
               </text>
             ))}
           </g>
+          {/* Stacked tints of many extents, as at All time, turn the land into one blot and make every click inside
+              it open a polity, so a tint is kept for a lone extent or the selected entry's; the rest are outlines. */}
           {extents.map((x) => (
             <g
               key={x.key}
@@ -715,6 +798,8 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
               tabIndex={0}
               aria-label={`${x.label}, approximate extent`}
               data-id={x.item.id}
+              data-key={x.key}
+              data-tinted={tinted(x)}
               onClick={() => click(x.item.id)}
               onKeyDown={(e) => activateKey(e, () => onSelect(x.item.id))}
               onPointerEnter={(e) => onHover(x.item.id, e.clientX, e.clientY)}
@@ -722,6 +807,7 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
               style={{ color: kindColor(x.item.kind) }}
             >
               <path d={x.d} />
+              {tinted(x) ? null : <path className="kc-map-extent__hit" d={x.d} />}
               {extentLabelShown(x) ? (
                 <text x={x.cx} y={x.cy} textAnchor="middle" aria-hidden="true">
                   {x.label}
@@ -729,6 +815,35 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
               ) : null}
             </g>
           ))}
+          {routes.map((r) => {
+            const at = routeLabels.get(r.key);
+            return (
+              <g
+                key={r.key}
+                className="kc-map-route"
+                role="button"
+                tabIndex={0}
+                aria-label={r.name}
+                data-id={r.item.id}
+                data-key={r.key}
+                data-route={r.kind}
+                onClick={() => click(r.item.id)}
+                onKeyDown={(e) => activateKey(e, () => onSelect(r.item.id))}
+                onPointerEnter={(e) => onHover(r.item.id, e.clientX, e.clientY)}
+                onPointerLeave={(e) => onHover(null, e.clientX, e.clientY)}
+                style={{ color: kindColor(r.item.kind) }}
+              >
+                <path className="kc-map-route__casing" d={r.d} />
+                <path className="kc-map-route__line" d={r.d} />
+                <path className="kc-map-route__hit" d={r.d} />
+                {at ? (
+                  <text x={at.x} y={at.y} textAnchor="middle" aria-hidden="true">
+                    {r.label}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
           {layout.nodes.map((n) => (n.kind === 'one' ? marker(n.p) : cluster(n.c, n.key)))}
           {/* The selected marker stays in time order for focus, and is drawn again here so nothing covers it. */}
           {layout.selected ? <use href={`#${selectedDomId}`} pointerEvents="none" aria-hidden="true" className="kc-map-selected" /> : null}
@@ -789,7 +904,7 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
         </div>
       ) : null}
       <details className="kc-map-list" onToggle={(e) => setListOpen(e.currentTarget.open)}>
-        <summary>
+        <summary ref={listSummaryRef}>
           List of the {items.length} {items.length === 1 ? 'entry' : 'entries'} on this map
         </summary>
         {!listOpen ? null : items.length === 0 ? (
@@ -820,13 +935,28 @@ export default function MapView({ items, extentItems, unplaced, lens, cal, selec
       <div className="kc-scale-note">
         <p>
           {shownInView} of {items.length} {items.length === 1 ? 'entry is' : 'entries are'} inside this view
-          {layout.outside ? `; ${layout.outside} ${layout.outside === 1 ? 'lies outside it and is' : 'lie outside it and are'} in the list` : ''}.{' '}
+          {layout.outside ? `; ${layout.outside} ${layout.outside === 1 ? 'lies outside it and is' : 'lie outside it and are'} in the list` : ''}
+          {layout.beyond ? `; ${plural(DEFAULT_LOCALE, layout.beyond, m.beyondInList)}` : ''}.{' '}
           {unplaced} matching {unplaced === 1 ? 'entry has' : 'entries have'} no recorded place and {unplaced === 1 ? 'is' : 'are'} not on the map.
         </p>
         <p>
           Filled markers are placed by scholarly dating and gold rings by traditional reckoning. A moment shows entries whose dating overlaps the window, not everything that stood at that time.
           {extents.length ? ' Dashed outlines are approximate extents; each carries its own grade and sources on the entry page.' : ''}
+          {extents.length > 1 ? ` ${m.shadeHint}` : ''}
         </p>
+        {routes.length ? (
+          <p className="kc-map-legend" data-testid="map-route-legend">
+            {ROUTE_KINDS.filter((kind) => routes.some((r) => r.kind === kind)).map((kind) => (
+              <span key={kind} className="kc-map-legend__item">
+                <svg className="kc-map-legend__swatch" width="28" height="10" viewBox="0 0 28 10" aria-hidden="true">
+                  <path className="kc-map-route__line" data-route={kind} d="M2 5H26" />
+                </svg>
+                {m.routeKey[kind]}
+              </span>
+            ))}{' '}
+            {m.routeKey.note}
+          </p>
+        ) : null}
         <p>
           Basemap made with Natural Earth (public domain): land, lakes and rivers only, with no modern political boundaries. The scale bar is measured at the centre of the view; this projection
           (Mercator) stretches distances further north.

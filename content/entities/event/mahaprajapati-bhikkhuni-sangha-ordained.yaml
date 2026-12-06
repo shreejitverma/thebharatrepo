@@ -1,0 +1,49 @@
+id: "event.mahaprajapati-bhikkhuni-sangha-ordained"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mahapajapati Gotami enters the Buddhist order"
+  iast: "Mahāpajāpatigotamiyā pabbajjā"
+  native: "महापजापतिगोतमिया पब्बज्जा"
+  nativeLang: "pi"
+summary: >-
+  Vinaya traditions recount how Mahapajapati Gotami sought ordination and became a nun, establishing an
+  order of nuns in the Buddhist community. The surviving accounts differ in the details of her admission.
+summaries:
+  kids: >-
+    Buddhist traditions tell how Mahapajapati Gotami asked to become a nun. Her story explains how women
+    came to join the monastic community.
+  teen: >-
+    Different versions of the Vinaya tell how the Buddha's foster mother sought ordination and gained
+    admission. Reading the accounts together shows how Buddhist communities remembered the founding of the
+    order of nuns.
+region: "Kapilavatthu and Vaishali in the Pali account"
+datings:
+  - method: "traditional-sampradaya"
+    range: { earliest: "589 BCE", latest: "543 BCE", precision: "decade", circa: true }
+    grade: "D"
+    label: "Theravada teaching career"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga X" }
+      - "src.analayo-2016-foundation-history-nuns"
+      - "src.cousins-1996-dating-historical-buddha"
+    note: >-
+      The Pali account places the request and admission in the teaching career. In the traditional
+      chronology that career runs from the awakening, forty-five years before the Parinirvana epoch of
+      544 or 543 BCE, until that epoch.
+claims:
+  - text: >-
+      In the Pali Cullavagga, Mahapajapati asks to leave household life, and Ananda later intervenes on
+      behalf of the women.
+    grade: "B"
+    sources:
+      - { id: "src.rhys-davids-1885-vinaya-texts-part-three", locator: "Cullavagga X" }
+  - text: >-
+      Anālayo compares versions preserved in Pali, Chinese, Sanskrit and Tibetan sources, tracing differences
+      in how they present the foundation of the nuns' order.
+    grade: "B"
+    sources: ["src.analayo-2016-foundation-history-nuns"]
+relations:
+  - { kind: "related-to", target: "person.gautama-buddha" }
+tags: ["buddhism", "bhikkhuni", "vinaya"]
+review: { status: "draft", author: "codex-gpt-6" }

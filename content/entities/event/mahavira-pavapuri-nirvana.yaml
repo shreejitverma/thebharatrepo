@@ -1,0 +1,58 @@
+id: "event.mahavira-pavapuri-nirvana"
+type: "event"
+kind: "dharma"
+names:
+  en: "Mahavira attains liberation at Pavapuri"
+  iast: "Pāvāyāṃ mahāvīrasya nirvāṇam"
+  native: "पावायां महावीरस्य निर्वाणम्"
+summary: >-
+  Jain tradition places Mahavira's final liberation at Pava, identified by pilgrims with Pavapuri in
+  Bihar. The event is commemorated at Diwali, and its traditional date is used as the starting point of
+  the Vira Nirvana era. The usual Shvetambara reckoning is 527 BCE.
+summaries:
+  kids: >-
+    Jains remember Mahavira's liberation at Diwali. Pavapuri is a place where pilgrims go to honour this
+    event.
+  teen: >-
+    The Kalpa Sutra associates Mahavira's death with Pava and a gathering of rulers who mark the loss of
+    the Jina with lights. Jain calendars use his liberation as an epoch.
+region: "Pavapuri, Bihar"
+datings:
+  - method: "textual-internal"
+    range: { earliest: "500 BCE", latest: "400 BCE", precision: "decade", circa: true }
+    grade: "C"
+    label: "Death while the Buddha was still alive"
+    sources: ["src.dundas-2002-the-jains"]
+    note: >-
+      Pali texts place the death of Nigantha Nataputta at Pava during the Buddha's lifetime, so the death
+      falls in the fifth century BCE on the later chronology of the Buddha. Dundas discusses a possible
+      date as late as about 425 BCE.
+  - method: "traditional-sampradaya"
+    range: { earliest: "528 BCE", latest: "527 BCE", precision: "year", circa: true }
+    grade: "D"
+    label: "Shvetambara Vira Nirvana era"
+    sources:
+      - "src.dundas-2002-the-jains"
+      - { id: "src.jacobi-1884-jaina-sutras-part-1", locator: "Kalpa Sutra, Life of Mahavira" }
+    note: >-
+      The Vira Nirvana era, counted from this liberation and not from the Vikrama era, places the death in
+      527 BCE after a life of seventy-two years. Some reckonings give 528 BCE.
+claims:
+  - text: >-
+      The Kalpa Sutra names Pava and explains a festival of lights through the response of the assembled
+      rulers to Mahavira's death.
+    grade: "B"
+    sources:
+      - { id: "src.jacobi-1884-jaina-sutras-part-1", locator: "Kalpa Sutra, Life of Mahavira" }
+  - text: >-
+      The Pali tradition also places the death of Nigantha Nataputta at Pava, though its relationship to the
+      Jain calendar remains debated.
+    grade: "B"
+    sources:
+      - { id: "src.walshe-1995-long-discourses-buddha", locator: "Digha Nikaya 29" }
+      - "src.dundas-2002-the-jains"
+relations:
+  - { kind: "related-to", target: "person.mahavira" }
+  - { kind: "related-to", target: "text.kalpa-sutra" }
+tags: ["jainism", "diwali", "pilgrimage"]
+review: { status: "draft", author: "codex-gpt-6" }

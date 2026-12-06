@@ -3,6 +3,9 @@ type: "site"
 kind: "site"
 names:
   en: "Sirkap"
+  iast: Sirkap
+  native: سرکپ
+  nativeLang: ur
 summary: "Sirkap is a walled city within the Taxila archaeological landscape. Its visible remains
   include streets arranged on a grid and shrines with architectural motifs from several traditions."
 summaries:
@@ -11,6 +14,7 @@ summaries:
   teen: "The foundation is generally assigned to the Indo-Greek period. Successive occupations shaped
     the remains visible today, including the formal street grid and shrines."
 region: "Taxila, Punjab, Pakistan"
+location: { name: "Sirkap, Taxila", lat: 33.7561, lon: 72.8292 }
 datings:
   - method: "archaeological-stratigraphic"
     range:

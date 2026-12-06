@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Battle of Talikota
+  iast: Tāḷikōṭe Yuddha
+  native: ತಾಳಿಕೋಟೆ ಯುದ್ಧ
 summary: A coalition of Deccan sultanates defeated Vijayanagara forces at
   Talikota in 1565. The battle weakened the imperial capital, although
   Vijayanagara successor states continued afterward.
@@ -11,6 +13,7 @@ summaries:
     empire did not disappear immediately, but its power changed.
   teen: The defeat and sack of the Vijayanagara capital altered Deccan politics,
     while successor rulers continued to govern from other centers.
+location: { name: "Talikota, Karnataka", lat: 16.4733, lon: 76.3118 }
 datings:
   - method: documentary
     range:

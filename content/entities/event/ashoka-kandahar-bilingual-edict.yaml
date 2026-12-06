@@ -1,0 +1,46 @@
+id: "event.ashoka-kandahar-bilingual-edict"
+type: "event"
+kind: "dharma"
+names:
+  en: "Ashoka issues a Greek and Aramaic edict at Kandahar"
+summary: >-
+  The bilingual inscription at Kandahar presents Ashoka's reforms in Greek and Aramaic, including
+  restraint in killing animals. Its Greek version uses eusebeia, a term for piety or reverence, to
+  express a central idea of the king's dhamma.
+summaries:
+  kids: >-
+    Ashoka had a message carved in Greek and Aramaic at Kandahar. It tells how the king and others had cut
+    back on killing animals.
+  teen: >-
+    The Kandahar bilingual shows how Mauryan ethical ideas were communicated to readers of Greek and
+    Aramaic. The two versions use their own vocabulary to present the king's policy.
+region: "Old Kandahar, Afghanistan"
+datings:
+  - method: "epigraphic"
+    range: { earliest: "260 BCE", latest: "255 BCE", best: "258 BCE", precision: "year", circa: true }
+    grade: "B"
+    label: "Tenth year after Ashoka's consecration"
+    sources:
+      - { id: "src.sircar-1961-epigraphia-indica-vol-34", locator: "Graeco-Aramaic Inscription of Asoka near Kandahar" }
+      - "src.thapar-2012-asoka-decline-mauryas"
+    note: >-
+      The Greek text states that ten years of the reign had been completed. Counted from Ashoka's
+      consecration around 268 BCE, this places the edict near 258 BCE.
+claims:
+  - text: >-
+      The rock bears Greek and Aramaic versions that refer to changes in conduct, including reducing the
+      killing of animals.
+    grade: "A"
+    sources:
+      - { id: "src.sircar-1961-epigraphia-indica-vol-34", locator: "Graeco-Aramaic Inscription of Asoka near Kandahar" }
+      - "src.robert-1958-inscription-bilingue-kandahar"
+  - text: >-
+      The Greek text uses eusebeia for the ethical principle expressed by dhamma in Ashoka's Prakrit edicts.
+    grade: "B"
+    sources: ["src.robert-1958-inscription-bilingue-kandahar", "src.thapar-2012-asoka-decline-mauryas"]
+relations:
+  - { kind: "issued-by", target: "person.ashoka" }
+  - { kind: "related-to", target: "polity.maurya-empire" }
+  - { kind: "related-to", target: "event.ashoka-protects-brahmanas-shramanas" }
+tags: ["ashoka", "dhamma", "bilingual-inscription"]
+review: { status: "draft", author: "codex-gpt-6" }

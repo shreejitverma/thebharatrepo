@@ -1,0 +1,63 @@
+id: event.arunadatta-comments-on-vagbhata
+type: event
+kind: science
+names:
+  en: Arunadatta writes the Sarvangasundara commentary on Vagbhata's Ashtanga Hridaya
+  iast: Aruṇadatta-kṛtā Sarvāṅgasundarā
+  native: अरुणदत्तकृता सर्वाङ्गसुन्दरा
+  nativeLang: sa-Deva
+summary: >-
+  Around the late twelfth to early thirteenth century, scholar-physician Arunadatta wrote the
+  Sarvangasundara, a comprehensive commentary on Vagbhata's Ashtanga Hridaya. Combining textual
+  philology, grammar, and medical exegesis, it helped establish the Ashtanga Hridaya as a core
+  teaching manual across Indian medical traditions.
+summaries:
+  kids: >-
+    Arunadatta wrote the Sarvangasundara, a detailed explanation of Vagbhata's medical book that
+    helped students learn the eight branches of Ayurveda.
+  teen: >-
+    Composed around 1200 CE, Arunadatta's Sarvangasundara commentary unpacked Vagbhata's terse
+    verses on the eight branches of Ayurveda and anchored medical instruction for centuries.
+region: Northern India (place uncertain)
+datings:
+  - method: scholarly-consensus
+    range:
+      earliest: 1150
+      latest: 1250
+      precision: century
+      circa: true
+    grade: B
+    label: Late twelfth- to early thirteenth-century placement
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2003-roots-of-ayurveda
+    note: >-
+      Relative chronology from references to earlier commentators and citations by Hemadri (late
+      thirteenth century) places Arunadatta around 1150 to 1250 CE (often c. 1220 CE).
+claims:
+  - text: >-
+      Arunadatta's Sarvangasundara is the principal surviving complete commentary on the Ashtanga
+      Hridaya and is often printed with Hemadri's later, partly preserved Ayurvedarasayana.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2013-perfect-medicine
+  - text: >-
+      The commentary interprets Vagbhata's synthesis of Charaka and Sushruta across all eight
+      clinical branches of classical Ayurveda.
+    grade: B
+    sources:
+      - src.meulenbeld-1999-history-indian-medical-literature
+      - src.wujastyk-2003-roots-of-ayurveda
+relations:
+  - kind: commented-on
+    target: text.ashtanga-hridaya
+  - kind: related-to
+    target: person.vagbhata
+tags:
+  - ayurveda
+  - ashtanga-hridaya
+  - medical-commentary
+review:
+  status: draft
+  author: gemini-4-hydrogen

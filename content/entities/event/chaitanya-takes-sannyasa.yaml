@@ -11,6 +11,7 @@ summaries:
   teen: >-
     Chaitanya's biographers place his renunciation at Katwa and identify Keshava Bharati as his initiator. The date comes from the sequence of early Gaudiya accounts of his life.
 region: "Katwa, West Bengal"
+location: { name: "Katwa, West Bengal", lat: 23.6500, lon: 88.1300 }
 datings:
   - method: textual-internal
     range: { earliest: "1509", latest: "1511", precision: year, circa: true }

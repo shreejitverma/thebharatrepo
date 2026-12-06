@@ -3,6 +3,7 @@ type: person
 kind: person
 names:
   en: Guru Angad
+  iast: Gurū Aṅgad
   native: ਗੁਰੂ ਅੰਗਦ
 summary: Guru Angad succeeded Guru Nanak as the second Sikh Guru. His verse forms part of Sikh
   scripture, and his leadership is associated with the promotion of the Gurmukhi script.
@@ -11,6 +12,7 @@ summaries:
   teen: The second Guru continued Nanak’s teaching and contributed short verses to the corpus later
     gathered into the Adi Granth. He is closely associated with the transmission of Gurmukhi.
 region: Khadur, Punjab
+location: { name: "Khadur Sahib, Punjab (principal seat)", lat: 31.4239, lon: 75.0978 }
 datings:
   - method: scholarly-consensus
     range:

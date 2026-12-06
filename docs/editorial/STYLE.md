@@ -206,6 +206,26 @@ Rules:
   ```
 
   The coordinates above are illustrative, not data.
+- `routes` (optional) gives approximate routes for the Map view: a trade road a polity held, or the way pilgrims walk to a shrine.
+  Each route is a claim like an extent: it carries a `grade` and at least one source, and the map draws nothing where no route is authored.
+  `label` names the route and is how the map announces it; `kind` is `trade` (drawn solid) or `pilgrimage` (drawn dotted).
+  `path` is an open line of `[longitude, latitude]` vertices (2 to 200) through the route's recorded stops in order of travel, with no vertex repeated in place.
+  `from` and `to` are optional years, given together, for a route used only in part of the entity's span; the time scrubber filters routes as it does extents.
+  Grade D marks a route from traditional geography, shown in the Tradition lens.
+
+  ```yaml
+  routes:
+    - label: Uttarapatha
+      kind: trade
+      from: "320 BCE"
+      to: "185 BCE"
+      path: [[72.8, 33.7], [77.7, 27.5], [81.8, 25.4], [85.1, 25.6]]
+      grade: C
+      sources: [src.example-a]
+      note: Drawn through the stops the source names; the road's exact course is not known.
+  ```
+
+  The coordinates above are illustrative, not data.
 - `debate` (optional) is a short neutral paragraph, shown under "Where scholars disagree", summarising the positions for a contested entity.
 - `wikidata` and `image` are optional; include them only when verified.
 - `review.status` is `draft` for new content.

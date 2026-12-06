@@ -1,0 +1,67 @@
+id: event.kaivalyadhama-yoga-institute-founded
+type: event
+kind: site
+names:
+  en: Swami Kuvalayananda establishes Kaivalyadhama Yoga Institute at Lonavala
+  iast: Svāmī-Kuvalayānanda-kṛtā Kaivalyadhāma-sthāpanā
+  native: स्वामी कुवलयानंद द्वारा कैवल्यधाम योग संस्थान की स्थापना
+  nativeLang: hi
+summary: >-
+  In October 1924, Swami Kuvalayananda (Jagannath Ganesh Gune) founded the Kaivalyadhama Health
+  and Yoga Research Center at Lonavala, Maharashtra, and launched the journal Yoga-Mimamsa. The
+  institute pioneered clinical, physiological, and textual investigation of pranayama, shatkarma,
+  and asana practices using modern laboratory instrumentation.
+summaries:
+  kids: >-
+    In 1924, Swami Kuvalayananda opened Kaivalyadhama in Lonavala to study traditional yoga
+    alongside modern medical science and lab measurements.
+  teen: >-
+    Founded by Swami Kuvalayananda in 1924 at Lonavala, Kaivalyadhama joined classical textual
+    scholarship with physiological experiments on breathing, posture, and bodily regulation.
+region: Lonavala, Pune District, Maharashtra
+location:
+  name: Lonavala
+  lat: 18.755
+  lon: 73.409
+datings:
+  - method: documentary
+    range:
+      earliest: 1924
+      latest: 1924
+      precision: year
+      circa: false
+    grade: A
+    label: Founding of Kaivalyadhama and launch of Yoga-Mimamsa in October 1924
+    sources:
+      - src.alter-2004-yoga-in-modern-india
+      - src.singleton-2010-yoga-body
+    note: >-
+      Institutional records and the inaugural issue of Yoga-Mimamsa document Kaivalyadhama's
+      establishment at Lonavala in October 1924.
+claims:
+  - text: >-
+      Swami Kuvalayananda established Kaivalyadhama in 1924 to test physiological effects of yoga
+      techniques such as uddiyana bandha and nauli with laboratory methods including X-ray imaging
+      and pressure measurements.
+    grade: B
+    sources:
+      - src.alter-2004-yoga-in-modern-india
+      - src.singleton-2010-yoga-body
+  - text: >-
+      Kaivalyadhama also developed a philosophical-literary research department preparing critical
+      editions of classical hathayoga treatises and encyclopedic yoga concordances.
+    grade: B
+    sources:
+      - src.alter-2004-yoga-in-modern-india
+      - src.newcombe-obrien-kop-2020-routledge-yoga
+relations:
+  - kind: related-to
+    target: tradition.yoga-unesco-inscription
+tags:
+  - yoga
+  - kaivalyadhama
+  - modern-yoga
+  - maharashtra
+review:
+  status: draft
+  author: gemini-4-hydrogen

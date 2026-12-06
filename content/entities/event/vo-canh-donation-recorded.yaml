@@ -1,0 +1,69 @@
+id: event.vo-canh-donation-recorded
+type: event
+kind: dharma
+names:
+  en: A royal donation is recorded in Sanskrit at Vo Canh
+  iast: Vo Cạnh Śrīmāra-praśasti
+summary: >-
+  At Vo Canh near Nha Trang in southern Vietnam, a fragmentary Sanskrit inscription records gifts
+  made by a member of the family of King Sri Mara. It is often cited as among the earliest known
+  Sanskrit inscriptions of mainland Southeast Asia, but its century and the polity it belongs to
+  remain debated.
+summaries:
+  kids: >-
+    Near the coast of Vietnam, people found one of the oldest known Sanskrit stone inscriptions in
+    Southeast Asia. It records gifts made by a member of a king's family.
+  teen: >-
+    The Vo Canh inscription is among the earliest known Sanskrit records from mainland Southeast
+    Asia. Early scholars dated it to the second or third century CE from its letter shapes, while
+    others argue from its language and metre for the fourth century or later.
+region: Vo Canh, Nha Trang, Khanh Hoa, Vietnam
+location: { name: "Vo Canh, Nha Trang", lat: 12.25, lon: 109.16 }
+datings:
+  - method: epigraphic
+    range: { earliest: "150 CE", latest: "300 CE", precision: century, circa: true }
+    grade: C
+    label: Early palaeographic dating (Bergaigne, Finot, Coedes)
+    sources:
+      - src.coedes-1968-indianized-states
+      - src.sircar-1942-select-inscriptions-vol-1
+    note: Earlier epigraphists placed the script in the second or third century CE, and Coedes linked Sri Mara with the Funan ruler Fan Shiman of the early third century.
+  - method: epigraphic
+    range: { earliest: "301 CE", latest: "500 CE", precision: century, circa: true }
+    grade: C
+    label: Later dating on language and metre (Sircar, Gaspardone)
+    sources:
+      - src.sircar-1942-select-inscriptions-vol-1
+      - src.manguin-2011-early-interactions-south-southeast-asia
+    note: D. C. Sircar argued that its classical Sanskrit and verse metres place it no earlier than the first half of the fourth century CE, a view Emile Gaspardone supported in 1953; some later studies favour the fourth or fifth century.
+claims:
+  - text: >-
+      The Vo Canh inscription is written in Sanskrit prose and verse and records gifts by a member
+      of the family of King Sri Mara.
+    grade: A
+    sources:
+      - src.sircar-1942-select-inscriptions-vol-1
+      - src.coedes-1968-indianized-states
+  - text: >-
+      D. C. Sircar rejected the second- or third-century palaeographic dating, arguing that classical
+      Sanskrit metres were rarely used in Indian inscriptions before the fourth century CE.
+    grade: B
+    sources:
+      - src.sircar-1942-select-inscriptions-vol-1
+  - text: >-
+      Historians still debate whether the inscription belongs to an early Funan dependency, to Linyi,
+      or to an early Cham polity.
+    grade: C
+    sources:
+      - src.schweyer-2011-ancient-vietnam
+      - src.manguin-2011-early-interactions-south-southeast-asia
+debate: >-
+  Bergaigne, Finot and Coedes dated the Vo Canh inscription to the second or third century CE on
+  palaeography, and Coedes identified Sri Mara with the Funan ruler Fan Shiman. D. C. Sircar, followed
+  by Emile Gaspardone, argued from its classical Sanskrit and metres for the fourth century CE or
+  later. Both the date and the polity it belongs to remain open.
+relations:
+  - { kind: related-to, target: event.satyavarman-restores-po-nagar }
+wikidata: null
+tags: [vo-canh, vietnam, sanskrit-epigraphy, sri-mara]
+review: { status: draft, author: "gemini-4-hydrogen" }

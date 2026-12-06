@@ -4,6 +4,7 @@ kind: "site"
 names:
   en: "Pratishthana (Paithan)"
   iast: "Pratiṣṭhāna"
+  native: प्रतिष्ठान
 summary: "Ancient Pratishthana is identified with Paithan on the Godavari. Written sources and
   Satavahana coins attest its early historic importance, while excavations date particular deposits
   through pottery, coins and stratigraphy."
@@ -13,6 +14,7 @@ summaries:
   teen: "Pratishthana appears as Paithana in the Periplus. At Paithan, the excavation report
     distinguishes coins recovered from dated layers from coins found outside controlled contexts."
 region: "Godavari Valley, Maharashtra"
+location: { name: "Paithan, Maharashtra", lat: 19.4800, lon: 75.3800 }
 datings:
   - method: "archaeological-stratigraphic"
     range:

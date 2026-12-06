@@ -3,6 +3,8 @@ type: event
 kind: event
 names:
   en: Declaration of Purna Swaraj
+  iast: Pūrṇa Svarāj
+  native: पूर्ण स्वराज
 summary: In December 1929 at Lahore, the Indian National Congress committed itself to Purna
   Swaraj, or complete independence. It called for a public declaration and observances on 26
   January 1930.
@@ -13,6 +15,7 @@ summaries:
     explicit demand for complete independence. The declaration explained how colonial rule had
     harmed Indians economically and politically.
 region: Lahore and public meetings across British India
+location: { name: "Lahore (Congress session)", lat: 31.5497, lon: 74.3436 }
 datings:
   - method: scholarly-consensus
     range:

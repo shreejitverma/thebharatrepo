@@ -1,0 +1,74 @@
+id: event.parameshvara-records-eclipse-observations
+type: event
+kind: science
+names:
+  en: Parameshvara records a series of eclipse observations in Kerala
+  iast: Parameśvara-kṛta-grahaṇa-parīkṣaṇam
+  native: പരമേശ്വരന്റെ ഗ്രഹണനിരീക്ഷണങ്ങൾ
+  nativeLang: ml
+summary: >-
+  Between 1393 and 1432 CE, the Kerala astronomer Parameshvara of Vatasseri observed solar and
+  lunar eclipses and recorded them in his Siddhantadipika. Comparing observed with computed
+  eclipses underlay his Drigganita (1431 CE), a revision of astronomical parameters meant to bring
+  computation into agreement with observation.
+summaries:
+  kids: >-
+    For about forty years in Kerala, astronomer Parameshvara watched eclipses and wrote down what
+    he saw, so that he could improve the rules used to predict them.
+  teen: >-
+    Parameshvara's recorded eclipse observations from 1393 to 1432 CE exposed errors in inherited
+    parameters and supported his Drigganita reform, a hallmark of the Kerala school's concern with
+    observation.
+region: Alattur (Vatasseri), Kerala
+location:
+  name: Alattur (Tirur), Malappuram
+  lat: 10.892
+  lon: 75.952
+datings:
+  - method: textual-internal
+    range:
+      earliest: 1393
+      latest: 1432
+      precision: year
+      circa: true
+    grade: B
+    label: Eclipse observations recorded in the Siddhantadipika
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.divakaran-2018-mathematics-of-india
+      - src.sarma-2008-astronomy-in-india
+    note: >-
+      The observations recorded in his Siddhantadipika run from 1393 to 1432 CE; a verse quoted by
+      Nilakantha credits him with fifty-five years of observation, which the dated records do not
+      fully match.
+claims:
+  - text: >-
+      In his Siddhantadipika, a commentary on Govindasvamin's commentary on the Mahabhaskariya,
+      Parameshvara documented solar and lunar eclipses he observed between 1393 and 1432 CE.
+    grade: B
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.raja-1980-kerala-sanskrit-literature
+  - text: >-
+      Comparing observed eclipse times with those computed from the older Parahita parameters
+      motivated Parameshvara's Drigganita system, designed to bring computation into agreement with
+      observation.
+    grade: B
+    sources:
+      - src.plofker-2009-mathematics-in-india
+      - src.divakaran-2018-mathematics-of-india
+relations:
+  - kind: related-to
+    target: person.parameshvara
+  - kind: related-to
+    target: text.drigganita
+  - kind: part-of
+    target: tradition.kerala-school-of-mathematics
+tags:
+  - kerala-school
+  - eclipses
+  - observational-astronomy
+  - drigganita
+review:
+  status: draft
+  author: gemini-4-hydrogen

@@ -1,0 +1,76 @@
+id: event.calcutta-sanskrit-college-founded
+type: event
+kind: site
+names:
+  en: Government Sanskrit College opens in Calcutta
+  iast: Kalikātā-Saṃskṛta-Mahāvidyālaya-sthāpanā
+  native: কলকাতা সংস্কৃত কলেজ প্রতিষ্ঠা
+  nativeLang: bn
+summary: >-
+  On 1 January 1824, the Government Sanskrit College opened in Calcutta under the General
+  Committee of Public Instruction with strong guidance from Orientalist Horace Hayman Wilson.
+  Designed to combine Sanskrit grammar, rhetoric, Nyaya, Vedanta, and Hindu law with modern
+  subjects, it became a central institution of nineteenth-century Bengal scholarship.
+summaries:
+  kids: >-
+    On January 1, 1824, the Sanskrit College opened in Calcutta to teach Sanskrit literature,
+    philosophy, and law under salaried professors.
+  teen: >-
+    Opened in Calcutta on 1 January 1824 during the Orientalist phase of Company education policy,
+    the Sanskrit College formalized instruction in classical shastras alongside modern curricula.
+region: Calcutta (Kolkata), West Bengal
+location:
+  name: College Street, Kolkata
+  lat: 22.575
+  lon: 88.363
+datings:
+  - method: documentary
+    range:
+      earliest: 1824
+      latest: 1824
+      precision: day
+      circa: false
+    grade: A
+    label: Opening of the Government Sanskrit College on 1 January 1824
+    sources:
+      - src.kopf-1969-british-orientalism-bengal-renaissance
+      - src.hatcher-2014-vidyasagar
+    note: >-
+      Official minutes of the General Committee of Public Instruction document the opening of the
+      Calcutta Sanskrit College on 1 January 1824.
+claims:
+  - text: >-
+      Although Ram Mohan Roy protested in 1823 against founding a Sanskrit-centered school instead of
+      purely modern sciences, H. H. Wilson and the Committee structured the college around shastric
+      disciplines and modern translations.
+    grade: B
+    sources:
+      - src.kopf-1969-british-orientalism-bengal-renaissance
+      - src.dodson-2007-orientalism-empire-national-culture
+  - text: >-
+      Initially restricted to Brahmin and Vaidya boys, the college trained major nineteenth-century
+      writers and reformers including Ishwar Chandra Vidyasagar.
+    grade: B
+    sources:
+      - src.hatcher-2014-vidyasagar
+      - src.kopf-1969-british-orientalism-bengal-renaissance
+relations:
+  - kind: patronised-by
+    target: polity.east-india-company-rule
+  - kind: related-to
+    target: event.founding-of-hindu-college
+  - kind: related-to
+    target: person.raja-ram-mohan-roy
+image:
+  commons: "File:Front view of the Sanskrit College and University in Kolkata.jpg"
+  alt: Neoclassical colonnaded facade of Sanskrit College and University on College Street, Kolkata
+  credit: Billjones94
+  license: CC BY-SA 4.0
+tags:
+  - calcutta
+  - sanskrit-college
+  - orientalism
+  - bengal
+review:
+  status: draft
+  author: gemini-4-hydrogen
