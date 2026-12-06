@@ -8,6 +8,7 @@ summaries:
   kids: "Gauhar Jaan sang into a recording horn in Calcutta in 1902. People could then hear her singing at home on a gramophone."
   teen: "Gauhar Jaan recorded during the Gramophone Company’s early Indian sessions. The brief sides brought music from professional singers’ repertoires to a record-buying public."
 region: "Calcutta, now Kolkata"
+location: { name: "Kolkata (Calcutta)", lat: 22.5675, lon: 88.3700 }
 datings:
   - method: documentary
     range: { earliest: "1902", latest: "1902", precision: year, circa: false }

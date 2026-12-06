@@ -8,6 +8,7 @@ summaries:
   kids: "Grassmann made a dictionary to help readers look up words in the Rigveda and find where the hymns use them."
   teen: "Grassmann's dictionary gives readers references to individual hymns alongside meanings. Those references help readers compare how a rare word is used in different passages."
 region: "Leipzig"
+location: { name: "Leipzig (place of publication)", lat: 51.3406, lon: 12.3747 }
 datings:
   - method: documentary
     range: { earliest: "1875", latest: "1875", precision: year, circa: false }

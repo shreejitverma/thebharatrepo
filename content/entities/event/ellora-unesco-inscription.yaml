@@ -8,6 +8,7 @@ summaries:
   kids: "In 1983 the Ellora Caves joined the World Heritage List. People carved Buddhist, Hindu and Jain places of worship into the rock there."
   teen: "Ellora's 1983 inscription covers the wider basalt-cliff complex. The property contains monuments of three religious traditions, including the Hindu Kailasa temple."
 region: "Ellora, Maharashtra"
+location: { name: "Ellora Caves (inscribed site)", lat: 20.0264, lon: 75.1792 }
 datings:
   - method: documentary
     range: { earliest: "1983", latest: "1983", precision: year, circa: false }
