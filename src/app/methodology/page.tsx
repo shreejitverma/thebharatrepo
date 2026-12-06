@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
-import { GRADES, GRADE_LABELS, METHOD_LABELS, DATING_METHODS, isTraditional } from '@/lib/content/labels';
+import { GRADES, GRADE_DESCRIPTIONS, GRADE_LABELS, METHOD_LABELS, DATING_METHODS, isTraditional } from '@/lib/content/labels';
 import { SEGMENTS } from '@/lib/time/scale';
 import { BOUNDARY_LABELS } from '@/components/kaalchakra/shared';
 import { YUGA_YEARS } from '@/lib/time';
@@ -9,14 +9,6 @@ import { YUGA_YEARS } from '@/lib/time';
 export const metadata: Metadata = {
   title: 'Methodology',
   description: 'How The Bharat Repo grades evidence, separates scholarship from tradition, places entries in time, and verifies every source.',
-};
-
-const GRADE_TEXT: Record<string, string> = {
-  A: 'A dated inscription, a coin legend, a contemporary foreign record, a calibrated radiocarbon series from a stratified excavation, or contemporary documents for modern events.',
-  B: 'Several independent lines of evidence converge and the position is mainstream in peer-reviewed scholarship.',
-  C: 'A reasoned estimate from internal textual, linguistic or stylistic evidence, with live scholarly disagreement.',
-  D: 'Puranic, Siddhantic, Itihasa or sampradaya chronology. Shown faithfully in the Tradition lens, never presented as dated history.',
-  E: 'A single-author reconstruction without wide acceptance, such as many astronomical datings of epic events. Shown, clearly labelled, so readers can judge it.',
 };
 
 export default function MethodologyPage() {
@@ -35,7 +27,7 @@ export default function MethodologyPage() {
           {GRADES.map((g) => (
             <div key={g}>
               <GradeBadge grade={g} />
-              <p style={{ margin: '4px 0 0' }}>{GRADE_TEXT[g]}</p>
+              <p style={{ margin: '4px 0 0' }}>{GRADE_DESCRIPTIONS[g]}</p>
             </div>
           ))}
         </div>

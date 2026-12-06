@@ -13,6 +13,15 @@ export const GRADE_LABELS: Record<Grade, string> = {
   E: 'Speculative or fringe',
 };
 
+/** What each grade rests on, as the methodology page, the Markdown pages and llms.txt explain it. */
+export const GRADE_DESCRIPTIONS: Record<Grade, string> = {
+  A: 'A dated inscription, a coin legend, a contemporary foreign record, a calibrated radiocarbon series from a stratified excavation, or contemporary documents for modern events.',
+  B: 'Several independent lines of evidence converge and the position is mainstream in peer-reviewed scholarship.',
+  C: 'A reasoned estimate from internal textual, linguistic or stylistic evidence, with live scholarly disagreement.',
+  D: 'Puranic, Siddhantic, Itihasa or sampradaya chronology. Shown faithfully in the Tradition lens, never presented as dated history.',
+  E: 'A single-author reconstruction without wide acceptance, such as many astronomical datings of epic events. Shown, clearly labelled, so readers can judge it.',
+};
+
 export const TRADITIONAL_METHODS = ['traditional-puranic', 'traditional-siddhantic', 'traditional-sampradaya'] as const;
 
 export const DATING_METHODS = [

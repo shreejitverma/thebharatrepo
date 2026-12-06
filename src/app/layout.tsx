@@ -7,7 +7,7 @@ import '../styles/print.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import DraftNotice from '../components/DraftNotice';
-import { SITE_URL } from '@/lib/content/site';
+import { SITE_DESCRIPTION, SITE_URL } from '@/lib/content/site-url';
 import { READING_LEVEL_BOOT_SCRIPT } from '@/lib/reading-level';
 
 /**
@@ -20,8 +20,7 @@ const PRELOADED_FONTS = ['tiro-devanagari-hindi-normal-latin', 'noto-serif-norma
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'The Bharat Repo: the evidence-based archive of Bharat', template: '%s | The Bharat Repo' },
-  description:
-    'The history, knowledge and living traditions of Bharat and Sanatana Dharma, every entry placed in time on the Kaalchakra and backed by graded, verifiable evidence.',
+  description: SITE_DESCRIPTION,
   openGraph: { siteName: 'The Bharat Repo', type: 'website', locale: 'en_IN' },
 };
 
