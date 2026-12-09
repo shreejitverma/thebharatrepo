@@ -139,7 +139,7 @@ Kaalchakra as measured on 2026-12-06 (`npm run build` at 2,116 entities, with 12
 | `/kaalchakra?view=map` | 215.3 KB of 250 | 510.9 KB of 1,200 | 0.91 s | 15 ms | 0 | 1.00 / 1.00 |
 | `/hi/kaalchakra` (wheel) | 175.7 KB of 250 | 641.1 KB of 1,200 | 0.91 s | 10 ms | 0 | 1.00 / 1.00 |
 
-The Hindi page loads the same core and scripts as the English one and adds its names file (683 B); the rest of its larger transfer is the Devanagari font subsets it preloads.
+The Hindi page loads the same core and scripts as the English one and adds its names file and the Devanagari font subsets it preloads; the names file was a few hundred bytes when this row was measured and is now larger (sizes under Kaalchakra data files).
 When each language had its own whole items file, `/hi/kaalchakra` transferred 1,332 KB, over the budget.
 
 The Map view adds one chunk, 39.6 KB compressed, holding the map code and its basemap.
@@ -310,18 +310,18 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
 
 Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
-Sizes for Hindi with 4 of 2,116 entries translated (compressed as above):
+Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compressed as above):
 
 | File | Holds | Loaded | Raw | Compressed |
 |---|---|---|---|---|
-| `<code>/kaalchakra-names.json` | for each translated entry, what the core carries in English: its name and, where they differ, its place name and its extent and route labels | with the core, before the first paint | 683 B | 683 B (served as it is, below the size `next start` compresses) |
-| `<code>/kaalchakra/<id>.json` (one per translated entry) | the entry's text in that language, in the format of the English file | when the panel opens a translated entry | 3.0 to 4.4 KB | 1.0 to 1.3 KB |
-| `<code>/kaalchakra-search.json` | the filter's text for every entry: translated text and the English name for a translated entry, English text for the rest | when the filter is focused or used | 771.6 KB | 290.2 KB |
+| `<code>/kaalchakra-names.json` | for each translated entry, what the core carries in English: its name and, where they differ, its place name and its extent and route labels | with the core, before the first paint | 102.1 KB | 24.0 KB |
+| `<code>/kaalchakra/<id>.json` (one per translated entry) | the entry's text in that language, in the format of the English file | when the panel opens a translated entry | median 2.5 KB (0.8 to 7.2 KB) | median 875 B (302 B to 2.0 KB) |
+| `<code>/kaalchakra-search.json` | the filter's text for every entry: translated text and the English name for a translated entry, English text for the rest | when the filter is focused or used | 1,208.4 KB | 365.7 KB |
 
 - The names file is laid over the core in the browser (`applyNames`), which also points every entry's link at that language's pages, so `/hi/kaalchakra` transfers what `/kaalchakra` does plus the names.
 - An entry the names file does not list has no translation: the panel reads its English entry file, and the text stays English, which is the language the interactive views are tagged with; translated names and text are tagged with their own language.
 - A stale translation that still fits the English record is written like a current one; a translation that is set aside (see `docs/i18n.md`) is left out, so the entry is shown in English.
-- The names file is the only per-language cost before the first paint, and grows with the number of translated entries: about 170 bytes raw for each at the current sample of 4, before compression, which starts to apply as the file grows.
+- The names file is the only per-language cost before the first paint, and grows with the number of translated entries: about 127 bytes raw for each, about 30 bytes compressed, at 824 translated entries.
 - A translation's files carry the version of the core they were built beside, and the English files do not depend on what is translated.
 
 ## For agents and crawlers
