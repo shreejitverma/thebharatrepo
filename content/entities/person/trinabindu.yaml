@@ -1,0 +1,52 @@
+id: person.trinabindu
+type: person
+kind: person
+names:
+  en: Trinabindu
+  iast: Tṛṇabindu
+  native: तृणबिन्दु
+  qualifier: "royal sage, grandfather of Vishravas"
+summary: >-
+  Trinabindu is a royal sage near whose hermitage on the slope of Meru the seer Pulastya practises
+  austerities. When his daughter, who had not heard Pulastya's curse, conceives after wandering into his
+  presence, Trinabindu learns the cause by meditation and gives her to Pulastya as his wife; she becomes the
+  mother of Vishravas.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Pulastya settles to practise austerities at Trinabindu's hermitage on the side of Mount Meru.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.6-7" }
+  - text: >-
+      Learning by meditation of Pulastya's curse, the royal sage Trinabindu takes his daughter to Pulastya
+      and offers her to him, and Pulastya accepts her.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.20-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.2.6" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

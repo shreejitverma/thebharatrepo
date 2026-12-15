@@ -1,0 +1,66 @@
+id: person.pururavas
+type: person
+kind: person
+names:
+  en: Pururavas
+  iast: Purūravas
+  native: पुरूरवस्
+  alternates:
+    - Aila
+  qualifier: son of Ila and Budha
+summary: >-
+  Pururavas is the son born to Ila, while Ila lives as a woman, by Budha, son of Soma, and he succeeds to
+  Pratishthana, the city Ila founded. Elsewhere in the Valmiki Ramayana he is a figure of comparison: Ravana
+  warns Sita she will regret refusing him as Urvashi did spurning Pururavas, and he is among the kings who
+  admitted defeat to Ravana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In the ninth month Ila bears Budha a son, Pururavas, and places him in his father's hands.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.80.23-24" }
+  - text: >-
+      After Ila goes to Brahma's world, Pururavas, son of Ila, rules at Pratishthana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.23" }
+  - text: >-
+      Pururavas is named among the kings who told Ravana they were beaten.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.46.18" }
+bonds:
+  - bond: child-of
+    target: person.ila
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.80.23" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

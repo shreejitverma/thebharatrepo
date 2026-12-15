@@ -1,0 +1,53 @@
+id: person.araja
+type: person
+kind: person
+names:
+  en: Araja
+  iast: Arajā
+  native: अरजा
+  qualifier: daughter of Ushanas
+summary: >-
+  Araja is the eldest daughter of the Bhargava Ushanas, living at her father's hermitage when King Danda sees
+  her and desires her. She tells him to ask her father for her hand, but he violates her; her father curses
+  Danda's kingdom and bids her stay by a lake near the hermitage, where those with her will be spared the rain
+  of dust.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Asked who she is, Araja tells Danda that she is the eldest daughter of the Bhargava, that her father
+      is his teacher, and that he should ask her father for her rather than risk his anger.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.71.6-11" }
+  - text: >-
+      After cursing Danda, Ushanas tells Araja to remain by a lake a yojana wide near the hermitage,
+      promising that the creatures who stay with her will be safe from the rain of dust.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.72.13-15" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.71.8" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5
