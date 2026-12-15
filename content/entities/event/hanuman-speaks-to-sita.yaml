@@ -38,9 +38,9 @@ datings:
       scheme to this episode in the same narrative.
 claims:
   - text: >-
-      Hanuman considers speaking to Sita in Sanskrit, but judges that if he speaks it as a brahmin
-      would she will take him for Ravana and be frightened, and settles on plain human speech that
-      will reassure her.
+      Hanuman weighs how to speak to Sita: if he talks in refined Sanskrit as a brahmin would, she
+      will take him for Ravana and be frightened, so he resolves on meaningful human speech, the
+      only way he can reassure her.
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.28.17-21" }
@@ -60,6 +60,7 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.1-3" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.23-33" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.50-56" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.73-78" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
