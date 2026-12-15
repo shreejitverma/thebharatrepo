@@ -1,0 +1,272 @@
+id: learn.ramayana-seven-books-adult
+title: The Ramayana in seven books
+level: adult
+audience: Adult readers, for self-study or a reading group
+summary: >-
+  Valmiki asks a question, and Narada answers with the story of Rama.
+  Follow the story through the seven books, or kandas, of the Valmiki Ramayana, from Dasharatha's court to the forest, Lanka and the return to Ayodhya.
+  Read the characters' own accounts of what happened and compare them with the narrator's.
+  Then look at the evidence scholars use to date the growth of the poem.
+# The focus dates the composition of the poem.
+focus: { earliest: "750 BCE", latest: 300, precision: century, circa: true }
+goals:
+  - Follow the story of Rama through the seven kandas in the order the poem tells it.
+  - Find a passage in the critical edition from a reference such as 2.104.20-23.
+  - Use the Family panel and family tree to see how Dasharatha's four sons are related.
+  - Trace the journey from Ayodhya to Lanka and back.
+  - Explain why scholars place much of the first and last books later than Books 2 to 6.
+steps:
+  - entity: event.narada-tells-valmiki
+    title: Book 1, Bala, a question for Narada
+    note: >-
+      Valmiki asks whether anyone alive combines courage, gratitude, truthfulness and the other qualities he lists.
+      Narada names Rama of the Ikshvaku line and tells his story in brief.
+      Find the first exchange at 1.1.1-8.
+      The numbers mean book 1, chapter (sarga) 1, verses 1 to 8.
+  - entity: person.dasharatha
+    title: Book 1, four sons of Dasharatha
+    note: >-
+      After his sacrifice, Dasharatha receives a vessel of payasa and divides it among his three queens.
+      At 1.17.6-10, match Rama to Kausalya, Bharata to Kaikeyi, and Lakshmana and Shatrughna to Sumitra.
+      Find the sons in Dasharatha's Family panel and follow the link to the family tree.
+  - entity: event.rama-lifts-shiva-bow
+    title: Book 1, Janaka's promise
+    note: >-
+      King Janaka has promised Sita in marriage to whoever meets the test of Shiva's bow.
+      What happens in the assembly when Rama lifts the bow and draws it?
+      Compare the account of the test with the record's separate claim about when this book took shape.
+  - entity: event.four-brothers-wed
+    title: Book 1, four weddings at Mithila
+    note: >-
+      Rama marries Sita at Mithila on the same day that his brothers marry.
+      Read the account at 1.72.16-23 and match each of the four brothers to his bride.
+      Which two brides are Janaka's daughters?
+  - entity: event.kaikeyi-claims-boons
+    title: Book 2, Ayodhya, the two boons
+    note: >-
+      Kaikeyi asks Dasharatha to use the preparations for Rama's coronation to crown Bharata and to send Rama into the Dandaka forest for fourteen years.
+      Read how Dasharatha pleads with her.
+      Why does Kaikeyi speak of truth when she insists that he keep his promise?
+  - entity: event.rama-crosses-ganga
+    title: Book 2, crossing the Ganga
+    note: >-
+      Guha provides a boat for the crossing.
+      Before they set out, Rama mats his own hair and Lakshmana's with banyan sap as the brothers take up the life of ascetics.
+      In midstream, what does Sita ask the river to do for Rama, and what does she promise in return?
+  - entity: event.rama-gives-padukas
+    title: Book 2, Bharata's request at Chitrakuta
+    note: >-
+      Bharata asks Rama to return and rule Ayodhya.
+      Read Rama's reason for refusing at 2.104.12-19.
+      Then follow the pair of sandals from Rama's feet to the head of the royal elephant at 2.104.20-23.
+      Whose rule will they represent?
+  - entity: site.dandakaranya
+    title: Book 3, Aranya, the Dandaka forest
+    note: >-
+      In the forest named in Kaikeyi's second boon, Rama finds a circle of hermitages.
+      Locate Panchavati and Janasthana in the description of the forest.
+      Notice how the reference changes from Book 3 to Book 7 when Agastya explains the forest's name.
+  - entity: event.shurpanakha-mutilated
+    title: Book 3, Shurpanakha at Panchavati
+    note: >-
+      Shurpanakha asks Rama to marry her.
+      Read how Rama and Lakshmana mock her and how she threatens Sita.
+      When Shurpanakha rushes at Sita, Rama stops her and orders Lakshmana to disfigure her.
+      Lakshmana cuts off her ears and nose, and she flees to Khara.
+      See which figures Kathleen Erndl compares in her study of the episode.
+  - entity: event.golden-deer
+    title: Book 3, the golden deer
+    note: >-
+      Ravana threatens Maricha until he agrees to take the form of a deer.
+      Compare Lakshmana's warning with Sita's request when they see it.
+      Whose voice does Maricha imitate as he dies?
+  - entity: event.sita-sends-lakshmana
+    title: Book 3, the cry for help
+    note: >-
+      Sita hears a cry in Rama's voice and urges Lakshmana to go to him.
+      Why does he hesitate?
+      Notice whom he asks to protect her before he leaves.
+  - entity: event.ravana-abducts-sita
+    title: Book 3, the abduction
+    note: >-
+      After the episode of the golden deer, Ravana approaches Sita disguised as an ascetic and takes her away by force.
+      What search begins with her abduction?
+  - entity: event.rama-sugriva-alliance
+    title: Book 4, Kishkindha, friendship before the fire
+    note: >-
+      Hanuman lights a fire and Rama and Sugriva walk around it to mark their friendship.
+      Sugriva shows Rama the clothing and ornaments Sita dropped.
+      Compare Sugriva's promise to bring Sita back with Rama's promise to kill Vali.
+  - entity: event.rama-shoots-vali
+    title: Book 4, Vali questions Rama
+    note: >-
+      Rama shoots Vali from cover while Vali is fighting Sugriva.
+      Vali asks why Rama struck him when he was fighting someone else and had done Rama no harm.
+      Read how Rama invokes Bharata's authority, Vali's conduct towards Sugriva's wife Ruma and the rules of hunting.
+      How does Vali respond before he dies?
+      Notice where the record cites Rosalind Lefeber's survey of the classical commentators.
+  - entity: event.sampati-meets-vanaras
+    title: Book 4, news of Sita
+    note: >-
+      The vulture Sampati tells the vanaras that Ravana is holding Sita in Lanka.
+      At 4.57.15-23, what does Sampati say he saw, and how far across the sea does he place Lanka?
+  - entity: event.hanuman-leaps-the-ocean
+    title: Book 5, Sundara, the crossing to Lanka
+    note: >-
+      Hanuman leaps from Mount Mahendra towards Lanka.
+      Compare the offer of rest from the mountain Mainaka with the test the gods ask Surasa to set him.
+      How does Hanuman get past her?
+  - entity: event.hanuman-reaches-ashoka-grove
+    title: Book 5, Rama's messenger
+    note: >-
+      In Lanka, Hanuman finds Sita in the Ashoka grove.
+      How does he introduce himself, and what does he give her to show who sent him?
+  - entity: event.rama-setu-built
+    title: Book 6, Yuddha, a crossing for the army
+    note: >-
+      Under Nala's direction the vanaras build a causeway across the sea to Lanka.
+      What materials do they bring, and how does the army's crossing differ from Hanuman's?
+  - entity: event.ravana-falls-in-lanka
+    title: Book 6, Ravana's death
+    note: >-
+      Rama kills Ravana in their final duel and asks Vibhishana to perform the funeral rites.
+      Compare the poem's account with the Vishnu-Dharma passage that Al-Biruni quotes.
+      Which source places Ravana's defeat in the twenty-fourth Treta?
+  - entity: event.sita-enters-fire
+    title: Book 6, Sita enters the fire
+    note: >-
+      Rama publicly questions Sita after her captivity.
+      Sita orders a pyre prepared and enters the fire.
+      Agni brings her out unharmed.
+      Notice who speaks about Sita's conduct in captivity when she returns.
+  - entity: event.rama-returns-in-pushpaka
+    title: Book 6, the journey home
+    note: >-
+      Vibhishana brings the flying chariot Pushpaka.
+      As they fly home, Rama points out Lanka to Sita and shows her places along their route.
+      Compare the start of his account at 6.111.2-3 with the sight of Ayodhya at 6.111.29-31.
+  - entity: event.rama-abhisheka
+    title: Book 6, the coronation
+    note: >-
+      Rama returns from Lanka and is crowned in Ayodhya.
+      Notice how the closing account moves from the ceremony to a description of life in his kingdom.
+  - entity: event.sita-abandoned
+    title: Book 7, Uttara, Sita's abandonment
+    note: >-
+      Bhadra tells Rama that people question his decision to take Sita back.
+      Rama says he knows she is innocent, yet orders Lakshmana to leave her, pregnant, near Valmiki's hermitage.
+      Read Sita's question on the far bank of the Ganga and Valmiki's words as he arranges for the ascetic women to care for her.
+      Find the Goldmans' discussion of later readers' responses.
+  - entity: event.shambuka-slain
+    title: Book 7, the death of Shambuka
+    note: >-
+      Narada attributes a brahmin boy's death to a shudra practising austerities.
+      Shambuka tells Rama he is a shudra and hopes to reach the world of the gods in his body.
+      Rama beheads him, and the boy returns to life.
+      Distinguish Narada's explanation from the events the narrator describes.
+      Compare what happens next in the Uttarakanda with Shambuka's appearance after his death in Bhavabhuti's play.
+  - entity: event.sita-enters-earth
+    title: Book 7, Sita's oath
+    note: >-
+      After hearing his sons sing at the horse sacrifice, Rama asks for an oath from Sita.
+      In the Uttarakanda, Valmiki affirms her innocence before the assembly.
+      Read what Sita asks of the earth goddess and how the goddess receives her.
+  - entity: text.valmiki-ramayana
+    title: How scholars read the seven books
+    note: >-
+      Scholars compare language, verse rhythms and the way the story is told.
+      They identify Books 2 to 6 as the older core and place much of Books 1 and 7 later.
+      Compare their estimates for the poem's growth with the traditional placement of Rama's reign in the Treta Yuga.
+quiz:
+  - id: locator
+    question: What does the reference 2.104.20-23 on the record of Rama's sandals mean?
+    choices:
+      - text: Book 2, page 104, lines 20 to 23
+        explanation: The middle number identifies the sarga, or chapter. Page numbers can change between printings.
+      - text: Book 2, sarga 104, verses 20 to 23
+        correct: true
+        explanation: >-
+          The numbers give the book, sarga and verse range.
+          Here Bharata asks Rama to step on the sandals and Rama hands them back.
+      - text: Book 2, verse 104, chapters 20 to 23
+        explanation: The chapter comes before the verses. The last two numbers give the first and last verses of the passage.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.20-23" }
+  - id: boons
+    question: What does Kaikeyi ask of Dasharatha with her two boons?
+    choices:
+      - text: That Bharata be crowned in Rama's place and Rama spend fourteen years in the Dandaka forest
+        correct: true
+        explanation: Kaikeyi asks the king to use the arrangements for Rama's coronation to crown Bharata and to send Rama away as an ascetic.
+      - text: That she herself rule Ayodhya until Bharata comes of age
+        explanation: Kaikeyi asks Dasharatha to have Bharata crowned with the preparations already made for Rama.
+      - text: That Rama be sent to Lanka to fight Ravana
+        explanation: Kaikeyi specifies the Dandaka forest and the life of an ascetic.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.26-29" }
+  - id: padukas
+    question: Why does Rama refuse to go back to Ayodhya when Bharata comes to Chitrakuta?
+    choices:
+      - text: He fears that Kaikeyi will harm him if he returns.
+        explanation: Rama asks Bharata to bear Kaikeyi no grudge and gives his father's word as his reason.
+      - text: Bharata has forbidden him to return.
+        explanation: Bharata comes to Chitrakuta expressly to plead with Rama to return and rule.
+      - text: He will not break the promise his father made.
+        correct: true
+        explanation: Rama holds to Dasharatha's word. Bharata takes the sandals back to represent Rama's rule.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.12-19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.20-23" }
+  - id: twins
+    question: Which queen does the birth account name as the mother of both Lakshmana and Shatrughna?
+    choices:
+      - text: Kausalya
+        explanation: Kausalya bears Rama.
+      - text: Sumitra
+        correct: true
+        explanation: The two sons share both parents, Sumitra and Dasharatha.
+      - text: Kaikeyi
+        explanation: Kaikeyi bears Bharata.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6-10" }
+  - id: route
+    question: In which scene does Rama point out the places of their journey to Sita?
+    choices:
+      - text: As they cross the Ganga in Guha's boat
+        explanation: In the boat Sita prays to the river for Rama's safety during the exile.
+      - text: As Bharata asks Rama to return from Chitrakuta
+        explanation: Rama explains to Bharata why he must keep his father's promise.
+      - text: As they fly home in the Pushpaka
+        correct: true
+        explanation: Rama shows Sita Lanka from the air and finally points out Ayodhya.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.2-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.29-31" }
+  - id: uttara
+    question: Where do scholars place the Uttarakanda in the growth of the poem?
+    choices:
+      - text: In a later layer along with much of the Balakanda
+        correct: true
+        explanation: Goldman and Brockington identify Books 2 to 6 as the older core on the evidence of language, metre and narrative.
+      - text: Before the books of the exile and the war
+        explanation: The books of the exile and war belong to the older core.
+      - text: In the same early layer as the whole of Books 2 to 6
+        explanation: The record places much of Book 7 later than that group.
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+  - id: dates
+    question: The Valmiki Ramayana's record gives a scholarly range of about 750 BCE to 300 CE. What does that range date?
+    choices:
+      - text: The years of Rama's reign in Ayodhya
+        explanation: The traditional chronology places Rama's reign in the Treta Yuga.
+      - text: The growth of the poem in stages, from an oral core to the framing books
+        correct: true
+        explanation: The range covers different estimates for the early core and the later composition of the framing books.
+      - text: The age of the oldest surviving manuscript of the poem
+        explanation: Scholars infer stages of composition by comparing the language, metre and narrative across books.
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.brockington-1998-sanskrit-epics
+tags: [ramayana, itihasa, valmiki]
+review: { status: draft, author: "claude-opus-5-5" }
