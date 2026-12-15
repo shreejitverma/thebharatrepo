@@ -63,6 +63,7 @@ bonds:
     role: father
     parentage: birth
     telling: valmiki-ce
+    speaker: person.chyavana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.53.16-17" }
   - bond: child-of
@@ -70,11 +71,13 @@ bonds:
     role: mother
     parentage: birth
     telling: valmiki-ce
+    speaker: person.chyavana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.53.16-17" }
   - bond: slain-by
     target: person.shatrughna
     telling: valmiki-ce
+    event: event.shatrughna-slays-lavana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.61.34-37" }
 tags:

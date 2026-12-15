@@ -69,6 +69,15 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.28.4" }
+bonds:
+  - bond: friend-of
+    target: person.vayu
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.51.33" }
+    note: >-
+      Hanuman reasons that the fire on his tail does not burn him because of its friendship with his father.
 tags:
   - ramayana
   - deity

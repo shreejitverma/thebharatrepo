@@ -71,6 +71,16 @@ bonds:
     speaker: person.maya-danava
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+  - bond: kin-of
+    target: person.mayavi
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+    note: >-
+      Maya names Mayavi as his first son by Hema and Dundubhi as the next; Sugriva and Vali instead make
+      Mayavi a son of Dundubhi (4.9.4, 4.10.17).
 tags:
   - ramayana
   - asura

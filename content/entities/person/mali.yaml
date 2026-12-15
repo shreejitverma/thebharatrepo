@@ -58,6 +58,7 @@ bonds:
   - bond: slain-by
     target: person.vishnu
     telling: valmiki-ce
+    event: event.origin-of-rakshasas
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.7.37-39" }
 tags:

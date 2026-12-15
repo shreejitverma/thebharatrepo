@@ -104,6 +104,14 @@ bonds:
     note: >-
       The Uttara Kanda calls Vali's minister Tara "father of Tara"; the Kishkindha and Yuddha Kandas make her
       father Sushena. The text gives both, and neither is preferred here.
+  - bond: spouse-of
+    target: person.sugriva
+    telling: valmiki-ce
+    speaker: person.shuka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.32" }
+    note: >-
+      Shuka tells Ravana that Rama gave Tara and the vanara kingdom to Sugriva after killing Vali.
 tags:
   - ramayana
   - vanara

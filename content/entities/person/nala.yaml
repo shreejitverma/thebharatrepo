@@ -44,6 +44,35 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.13.4" }
+bonds:
+  - bond: child-of
+    target: person.vishvakarman
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.samudra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.8" }
+    note: >-
+      The Ocean proposes Nala, son of Vishvakarman and like his father, to build the bridge.
+  - bond: child-of
+    target: person.vishvakarman
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.nala
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.12" }
+    note: >-
+      Nala says Vishvakarman gave his mother a boon on Mount Mandara and that he is his own begotten son.
+  - bond: child-of
+    target: person.vishvakarman
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.shardula
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.28" }
 tags:
   - ramayana
   - vanara

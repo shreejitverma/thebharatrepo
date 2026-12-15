@@ -201,6 +201,34 @@ bonds:
     speaker: person.rama
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.35.10-11" }
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.mainaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.106" }
+  - bond: child-of
+    target: person.kesari
+    role: father
+    parentage: legal
+    telling: valmiki-ce
+    speaker: person.shuka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.11" }
+    note: >-
+      Shuka calls Hanuman the eldest son of Kesari, known as the son of the wind.
+  - bond: kin-of
+    target: person.mainaka
+    relation: paternal-uncle
+    telling: valmiki-ce
+    speaker: person.mainaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.13" }
+    note: >-
+      Hanuman reports that Mainaka called himself his paternal uncle as the friend of his father Vayu; the
+      text names no shared parent.
 tags:
   - ramayana
   - vanara

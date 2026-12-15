@@ -70,6 +70,16 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.2.4" }
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: valmiki-ce
+    speaker: person.ekajata
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.21.6" }
+    note: >-
+      Ekajata calls him the mind-born son of Brahma, fourth of the six Prajapatis.
 tags:
   - ramayana
   - rishi

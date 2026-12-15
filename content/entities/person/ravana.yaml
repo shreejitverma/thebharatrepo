@@ -136,6 +136,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.ravana-falls-in-lanka
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.97.17" }
   - bond: cursed-by
@@ -143,6 +144,22 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.19.24" }
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.ekajata
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.21.8" }
+  - bond: cursed-by
+    target: person.nandi
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.16.13-15" }
+    note: >-
+      Mocked for his monkey-like face, Nandin declares that vanaras of his form will arise to destroy Ravana's
+      race.
 tags:
   - ramayana
   - rakshasa

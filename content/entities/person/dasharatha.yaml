@@ -85,6 +85,14 @@ bonds:
     speaker: person.lakshmana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.46.16" }
+  - bond: cursed-by
+    target: person.sarayu-blind-ascetic
+    telling: valmiki-ce
+    speaker: person.sarayu-blind-ascetic
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.45-46" }
+    note: >-
+      Within Dasharatha's account to Kausalya: the ascetic curses him to die grieving for a son.
 tags:
   - ramayana
   - ikshvaku

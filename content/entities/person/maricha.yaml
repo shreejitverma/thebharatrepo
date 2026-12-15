@@ -97,6 +97,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.golden-deer
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.42.12-18" }
   - bond: servant-of

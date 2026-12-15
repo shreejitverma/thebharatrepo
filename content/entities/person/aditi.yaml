@@ -43,6 +43,38 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.17.7" }
+bonds:
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.10-11" }
+    note: >-
+      Jatayu names her among the sixty daughters of Daksha, eight of whom Kashyapa took as wives.
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.11" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: valmiki-ce
+    speaker: person.prahasta
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.13" }
+  - bond: kin-of
+    target: person.diti
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.prahasta
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.13" }
+    note: >-
+      Prahasta calls Aditi and Diti sisters, both wives of Kashyapa, to argue that brothers need not share.
 tags:
   - ramayana
   - deity

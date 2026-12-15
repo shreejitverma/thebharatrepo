@@ -67,6 +67,7 @@ bonds:
     target: person.rama
     telling: valmiki-ce
     speaker: person.rama
+    event: event.kabandha-freed
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.18" }
     note: >-

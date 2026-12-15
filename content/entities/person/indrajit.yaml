@@ -91,6 +91,7 @@ bonds:
   - bond: slain-by
     target: person.lakshmana
     telling: valmiki-ce
+    event: event.indrajit-slain
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.78.33" }
 tags:

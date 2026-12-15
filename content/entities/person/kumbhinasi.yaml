@@ -78,6 +78,7 @@ bonds:
   - bond: spouse-of
     target: person.madhu-rakshasa
     telling: valmiki-ce
+    speaker: person.chyavana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.53.16" }
 tags:

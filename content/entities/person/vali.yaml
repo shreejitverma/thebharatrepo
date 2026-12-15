@@ -114,6 +114,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.rama-shoots-vali
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.16.25" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.108" }
@@ -122,12 +123,14 @@ bonds:
     target: person.rama
     telling: valmiki-ce
     speaker: person.narada
+    event: event.rama-shoots-vali
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.55" }
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
     speaker: person.hanuman
+    event: event.rama-shoots-vali
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.14.7" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.48" }
@@ -140,11 +143,22 @@ bonds:
     note: >-
       Blood from Dundubhi's body, which Vali hurled, falls on Matanga's hermitage, and the sage curses whoever
       threw it to die if he enters the place.
-  - bond: ally-of
+  - bond: sworn-friend-of
     target: person.ravana
     telling: valmiki-ce
     sources:
-      - { id: src.shah-1975-uttarakanda, locator: "7.34.43" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.40-43" }
+    note: >-
+      Ravana and Vali kindle a fire and become brothers before it, after Vali has carried Ravana round the
+      four oceans.
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.kabandha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.11" }
 tags:
   - ramayana
   - vanara

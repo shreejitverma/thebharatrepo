@@ -60,6 +60,14 @@ bonds:
     speaker: person.angada
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.13" }
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.shardula
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.25" }
 tags:
   - ramayana
   - vanara

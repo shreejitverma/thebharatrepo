@@ -56,6 +56,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.battle-of-janasthana
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.26.16-18" }
 tags:
