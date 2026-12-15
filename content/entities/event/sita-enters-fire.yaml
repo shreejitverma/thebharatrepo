@@ -54,5 +54,9 @@ relations:
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: event.ravana-falls-in-lanka }
   - { kind: related-to, target: text.ramcharitmanas }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.104-106" }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }

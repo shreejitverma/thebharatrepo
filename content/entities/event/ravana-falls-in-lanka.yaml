@@ -60,5 +60,9 @@ relations:
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: event.rama-setu-built }
   - { kind: related-to, target: event.vibhishana-seeks-refuge }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.97" }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }

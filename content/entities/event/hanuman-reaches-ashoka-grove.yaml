@@ -57,5 +57,9 @@ image:
   alt: "Frank Pape illustration of Hanuman approaching Sita in the Ashoka grove"
   credit: "Frank Pape"
   license: "Public domain in the United States"
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.12-15" }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }

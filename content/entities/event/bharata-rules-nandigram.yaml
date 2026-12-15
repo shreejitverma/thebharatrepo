@@ -54,5 +54,9 @@ relations:
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: polity.kosala }
   - { kind: related-to, target: event.rama-goes-into-exile }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.107" }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }
