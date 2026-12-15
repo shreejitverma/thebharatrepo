@@ -31,7 +31,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
   const styles = new Set(model.edges.map((e) => (e.kind === 'marriage' ? 'marriage' : e.style)));
   const hasVariant = model.edges.some((e) => e.variant);
   // The tellings the badges of variant lines number, in the order of their numbers.
-  const badged = [...new Set(model.edges.flatMap((e) => (e.badge ? [e.badge.n] : [])))].sort((a, b) => a - b);
+  const badged = [...new Set(model.edges.flatMap((e) => e.badge?.ns ?? []))].sort((a, b) => a - b);
   const joins = model.edges.some((e) => e.joinsHouses);
 
   return (
@@ -60,14 +60,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
                   <path className="tree__edge-hit" d={e.d}>
                     <title>{edgeTitle(e, person, i18n, telling)}</title>
                   </path>
-                  {e.badge ? (
-                    <g className="tree__badge" aria-hidden="true">
-                      <circle cx={e.badge.x} cy={e.badge.y} r={8} />
-                      <text x={e.badge.x} y={e.badge.y + 3.5} textAnchor="middle">
-                        {e.badge.n}
-                      </text>
-                    </g>
-                  ) : null}
+                  {e.badge ? <Badge {...e.badge} /> : null}
                 </g>
               );
             })}
@@ -199,6 +192,20 @@ function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: 
 }
 
 /** A node's box: a link to the person's page, or for a name with no page the box alone. */
+/** A variant line's badge: the numbers of its tellings, "2,3", on a pill that widens with them. */
+function Badge({ x, y, ns }: NonNullable<TreeEdge['badge']>) {
+  const label = ns.join(',');
+  const w = Math.max(16, label.length * 6 + 6);
+  return (
+    <g className="tree__badge" aria-hidden="true">
+      <rect x={x - w / 2} y={y - 8} width={w} height={16} rx={8} />
+      <text x={x} y={y + 3.5} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
+}
+
 function NodeBox({ href, children }: { href: string | undefined; children: React.ReactNode }) {
   return href ? (
     <a href={href} tabIndex={-1}>

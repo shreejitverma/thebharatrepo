@@ -9,16 +9,18 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { i18n } from '@/i18n/server';
 import type { Locale } from '@/i18n/locales';
-import { epicGraph } from '@/lib/content/__fixtures__/fixture-epic';
+import { MAIN, VARIANT, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
+import { deriveKinship } from '@/lib/content/kinship';
+import type { ContentGraph } from '@/lib/content/load';
 import { localizeGraph } from '@/lib/content/translations';
 import { hubData } from '@/lib/epics/hub-data';
 import { MAHABHARATA } from '@/lib/epics/hubs';
+import { buildTree, type TreeModel } from '@/lib/epics/tree';
 import TreeView from './TreeView';
 
-function render(locale: Locale = 'en'): string {
-  const graph = epicGraph();
+function render(locale: Locale = 'en', graph: ContentGraph = epicGraph(), model: TreeModel = hubData(graph, MAHABHARATA).combined): string {
   const g = localizeGraph(graph, locale);
-  return renderToStaticMarkup(createElement(TreeView, { model: hubData(graph, MAHABHARATA).combined, g, i18n: i18n(locale), houseName: (h: string) => h, id: 'tree' }));
+  return renderToStaticMarkup(createElement(TreeView, { model, g, i18n: i18n(locale), houseName: (h: string) => h, id: 'tree' }));
 }
 
 const unescape = (s: string) => s.replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
@@ -59,6 +61,23 @@ describe('the tree drawing', () => {
     const svg = /<svg class="tree__svg"[\s\S]*?<\/svg>/.exec(html)![0];
     expect(badges.length).toBe([...svg.matchAll(/<g class="tree__edge [^"]*is-variant/g)].length);
     expect(new Set(badges)).toEqual(new Set(['2']));
+  });
+
+  it('numbers every telling of a line on its badge, and keys each number', () => {
+    // A third telling repeats the variant's mother of Fixture Kesh (fixture-kesh.yaml), so that line is told in two tellings.
+    const THIRD = 'fixture-third';
+    const graph = epicGraph();
+    const kesh = graph.entities.get(f('kesh'))!;
+    const again = kesh.bonds!.filter((b) => b.telling === VARIANT).map((b) => ({ ...b, telling: THIRD }));
+    const entities = new Map([...graph.entities, [kesh.id, { ...kesh, bonds: [...kesh.bonds!, ...again] }]]);
+    const tellingOrder = [MAIN, VARIANT, THIRD];
+    const model = buildTree({ persons: hubData(graph, MAHABHARATA).combined.nodes.map((n) => n.id), kinship: deriveKinship(entities.values(), tellingOrder), tellingOrder });
+    const out = render('en', { ...graph, entities }, model);
+    const badges = [...out.matchAll(/<g class="tree__badge" aria-hidden="true">[\s\S]*?<text[^>]*>([^<]+)<\/text><\/g>/g)].map((m) => m[1]);
+    expect(badges.filter((b) => b.includes(','))).toEqual(['2,3']);
+    expect(new Set(badges)).toEqual(new Set(['2', '2,3']));
+    const key = /<ul class="tree__badges"[\s\S]*?<\/ul>/.exec(out)![0];
+    expect([...key.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]))).toEqual(['2 Fixture epic, a regional variant (test fixture)', `3 ${THIRD}`]);
   });
 
   it('lists each parent with how the bond holds in the accessible list', () => {
