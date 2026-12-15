@@ -125,7 +125,7 @@ export function markdownAlternate(locale: Locale, path: string): { types?: { 'te
   return locale === DEFAULT_LOCALE ? { types: { 'text/markdown': markdownPath(path) } } : {};
 }
 
-type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'corrections' | 'debates' | 'learningPaths' | 'translations' | 'tellings' | 'lineages'>;
+type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'corrections' | 'debates' | 'learningPaths' | 'translations' | 'tellings' | 'lineages' | 'houses'>;
 
 type Translated = Exclude<keyof TranslationSet, 'sources'>;
 

@@ -181,6 +181,18 @@ test.describe('family tree', () => {
     await expect(panel.locator('a[href*="/archive/lineage"]')).toHaveCount(0);
   });
 
+  test('sets apart what a character says and what the telling denies', async ({ page }) => {
+    const group = (title: string) => page.locator('section.family .family__group', { has: page.locator('dt', { hasText: title }) });
+    // Fixture Osha: only the god Fixture Jorun says Fixture Calen is his father in law.
+    await page.goto('/archive/person/fixture-osha');
+    await expect(group('What characters say').locator('.kin', { hasText: 'Fixture Calen' })).toContainText('said by Fixture Jorun');
+    await expect(group('Parents').locator('.kin', { hasText: 'Fixture Calen' })).toHaveCount(0);
+    // Fixture Xan: the rival king denies that the child is his.
+    await page.goto('/archive/person/fixture-xan');
+    await expect(group('Denied, conditional or foretold').locator('.kin', { hasText: 'Fixture Ulan' })).toContainText('denied in the telling');
+    await axeClean(page, 'section.family');
+  });
+
   test('is a list when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/ramayana/tree');

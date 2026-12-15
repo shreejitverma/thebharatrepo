@@ -12,7 +12,7 @@ import type { TellingLabel } from '@/components/epics/Cite';
 import { hubLineages } from './houses';
 import { HUBS, lineageHref } from './hubs';
 
-type Graph = Pick<LocalizedGraph, 'entities' | 'tellings' | 'lineages' | 'lang' | 'locale'>;
+type Graph = Pick<LocalizedGraph, 'entities' | 'tellings' | 'lineages' | 'houses' | 'lang' | 'locale'>;
 
 /** The registry's labels are English: on a page in another language they carry lang="en". */
 export function tellingLabeller(g: Graph): (id: string) => TellingLabel {
@@ -39,7 +39,7 @@ export function personRef(g: Graph, id: string, href: (path: string) => string):
   if (node) {
     const lineage = g.lineages.find((l) => l.id === node.lineage);
     const member = lineage?.members.find((m) => 'node' in m && m.node === node.node);
-    const hub = lineage && HUBS.find((h) => hubLineages({ entities: g.entities, lineages: [lineage] }, h).length);
+    const hub = lineage && HUBS.find((h) => hubLineages({ entities: g.entities, houses: g.houses, lineages: [lineage] }, h).length);
     return {
       id,
       name: member && 'node' in member ? member.name.en : node.node,

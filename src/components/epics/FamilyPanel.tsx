@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
-import type { Family, KinLink, TieLink } from '@/lib/content/kinship';
+import type { AssertedLink, Family, KinLink, QualifiedLink, TieLink } from '@/lib/content/kinship';
 import { familyInTelling } from '@/lib/content/kinship';
 import type { Entity } from '@/lib/content/schema';
 import { getGraph } from '@/lib/content/site';
@@ -16,8 +16,10 @@ import FamilyMini from './FamilyMini';
 import PersonLink from './PersonLink';
 import TellingFilter from './TellingFilter';
 
-type Group = 'parents' | 'spouses' | 'siblings' | 'children' | 'coSpouses' | 'inLaws' | 'kin' | 'ties';
-const GROUPS: readonly Group[] = ['parents', 'spouses', 'siblings', 'children', 'coSpouses', 'inLaws', 'kin', 'ties'];
+type Group = 'parents' | 'spouses' | 'siblings' | 'children' | 'coSpouses' | 'inLaws' | 'siblingsInLaw' | 'cousins' | 'kin' | 'ties' | 'asserted' | 'qualified';
+const GROUPS: readonly Group[] = ['parents', 'spouses', 'siblings', 'children', 'coSpouses', 'inLaws', 'siblingsInLaw', 'cousins', 'kin', 'ties', 'asserted', 'qualified'];
+/** Groups whose term is a phrase read before the other person ("slew X", "child of X"); the rest put a kin term after. */
+const PHRASED: ReadonlySet<Group> = new Set(['ties', 'asserted', 'qualified']);
 
 interface Entry {
   key: string;
@@ -26,13 +28,16 @@ interface Entry {
   telling: string;
   statements: Statement[];
   derived?: string;
+  /** Who says it or what the telling does with it, after the person: for what characters say and what is denied, conditional or foretold. */
+  said?: string;
 }
 
 /**
  * The family of a person, server-rendered from the derived kinship (src/lib/content/kinship.ts): parents, spouses,
  * siblings (full, half and by adoption), children, co-spouses, in-laws, stated kin (kin-of) and the other bonds
- * (ally, devotee, minister, servant, slain by, cursed by). The telling shown first is checked in the filter and the
- * others are a choice away, each entry labelled "As told in <telling>". Every entry opens where it is stated.
+ * (ally, devotee, minister, servant, slain by, cursed by), then, set apart, what characters say of the person and what
+ * the telling denies, leaves under a condition or only foretells. The telling shown first is checked in the filter and
+ * the others are a choice away, each entry labelled "As told in <telling>". Every entry opens where it is stated.
  */
 export default function FamilyPanel({ g, e, family, primary, i18n }: { g: LocalizedGraph; e: Entity; family: Family; primary: string; i18n: PageI18n }) {
   const { t, href } = i18n;
@@ -41,7 +46,9 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   const telling = tellingLabeller(g);
   const person = (id: string) => personRef(g, id, href);
   const order = [primary, ...[...g.tellings.keys()].filter((id) => id !== primary)];
-  const used = new Set([...family.parents, ...family.children, ...family.spouses, ...family.siblings, ...family.coSpouses, ...family.inLaws, ...family.ties].map((l) => l.telling));
+  const used = new Set(
+    [...family.parents, ...family.children, ...family.spouses, ...family.siblings, ...family.coSpouses, ...family.inLaws, ...family.siblingsInLaw, ...family.cousins, ...family.ties, ...family.asserted, ...family.qualified].map((l) => l.telling),
+  );
   const tellings = order.filter((id) => used.has(id));
   const names = (ids: readonly string[] | undefined) => (ids ?? []).map((id) => person(id).name).join(', ');
   const stated = (l: KinLink | TieLink): Statement[] => (l.sources?.length ? [{ telling: l.telling, sources: l.sources, note: l.note, noteLang: l.authored ? langAttr(g, l.authored.on) : undefined }] : []);
@@ -57,17 +64,23 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   family.children.forEach((l, i) => push('children', { key: `c${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: l.parentage === 'birth' ? '' : labels.parentage[l.parentage!] }));
   family.coSpouses.forEach((l, i) => push('coSpouses', { key: `w${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
   family.inLaws.forEach((l, i) => push('inLaws', { key: `l${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
-  family.ties.forEach((l, i) => {
-    const term =
-      l.bond === 'kin-of' && l.relation
-        ? l.direction === 'outbound'
-          ? labels.kinRelation[l.relation]
-          : labels.kinRelationInbound[l.relation]
-        : l.direction === 'outbound'
-          ? labels.bond[l.bond]
-          : labels.bondInbound[l.bond];
-    push(l.bond === 'kin-of' ? 'kin' : 'ties', { key: `t${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term });
-  });
+  family.siblingsInLaw.forEach((l, i) => push('siblingsInLaw', { key: `n${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.cousins.forEach((l, i) => push('cousins', { key: `u${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  const phrase = (l: TieLink) =>
+    l.bond === 'kin-of' && l.relation
+      ? l.direction === 'outbound'
+        ? labels.kinRelation[l.relation]
+        : labels.kinRelationInbound[l.relation]
+      : l.direction === 'outbound'
+        ? labels.bond[l.bond]
+        : labels.bondInbound[l.bond];
+  family.ties.forEach((l, i) => push(l.bond === 'kin-of' ? 'kin' : 'ties', { key: `t${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: phrase(l) }));
+  const setApartTerm = (l: AssertedLink | QualifiedLink) => (l.parentage ? `${phrase(l)} (${labels.parentage[l.parentage]})` : phrase(l));
+  const saidBy = (speaker: string) => fmt(x.saidBy, { name: person(speaker).name });
+  family.asserted.forEach((l, i) => push('asserted', { key: `a${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: setApartTerm(l), said: saidBy(l.speaker) }));
+  family.qualified.forEach((l, i) =>
+    push('qualified', { key: `q${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: setApartTerm(l), said: [labels.bondStatus[l.status], ...(l.speaker ? [saidBy(l.speaker)] : [])].join(', ') }),
+  );
 
   const primaryFamily = familyInTelling(family, primary);
   const hub = hubOf(e);
@@ -100,9 +113,10 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
                     {list.map((entry) => (
                       <li key={entry.key} className="kin" data-t={entry.telling}>
                         {/* A bond reads as a phrase before the other person ("slew X", "devotee of X"); a kin term after ("X, father"). */}
-                        {group === 'ties' ? <span className="kin__term">{entry.term}</span> : null}
+                        {PHRASED.has(group) ? <span className="kin__term">{entry.term}</span> : null}
                         <PersonLink person={entry.person} />
-                        {entry.term && group !== 'ties' ? <span className="kin__term">{entry.term}</span> : null}
+                        {entry.term && !PHRASED.has(group) ? <span className="kin__term">{entry.term}</span> : null}
+                        {entry.said ? <span className="kin__term">{entry.said}</span> : null}
                         {entry.telling !== primary ? (
                           <span className="kin__telling">{rich(t.epic.telling.asToldIn, { telling: <span lang={telling(entry.telling).lang}>{telling(entry.telling).label}</span> })}</span>
                         ) : null}

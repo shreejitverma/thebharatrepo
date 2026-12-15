@@ -6,13 +6,14 @@
 import { describe, expect, it } from 'vitest';
 import { familyGraph, FIRST_TELLING, HOUSE, SECOND_TELLING, p } from '../content/__fixtures__/family';
 import { LUNAR, epicGraph, f } from '../content/__fixtures__/fixture-epic';
-import { kinshipOf } from '../content/kinship';
+import { kinshipOf, nodeRef } from '../content/kinship';
 import type { ContentGraph, LineageDoc } from '../content/load';
 import { localizeGraph } from '../content/translations';
 import { publicPages } from '../agents/pages';
 import { entityJsonLd } from '../agents/jsonld';
 import { corpusTellings, primaryTelling, primaryTellingOf, registryDefault } from './corpus';
 import { hubHouses } from './houses';
+import { personRef } from './view';
 import { hubData, lineageSummary } from './hub-data';
 import { RAMAYANA, treeHref, compareHref, lineageHref } from './hubs';
 import { nameLines } from './text';
@@ -109,6 +110,52 @@ describe('the comparison view of a house', () => {
     expect(lineageSummary(ls)).toMatchObject({ recitations: 1, catalogues: 1, lead: { id: FIRST } });
     const none = withLineages(base, () => [catalogue(base, 'lineage.e2e-fixture-listed-sons')]);
     expect(lineageSummary(hubData(none, RAMAYANA).lineagesByHouse.get(HOUSE)!)).toMatchObject({ recitations: 0, catalogues: 1, lead: { id: 'lineage.e2e-fixture-listed-sons' } });
+  });
+});
+
+describe('a catalogue that names no entity', () => {
+  const listed = 'lineage.e2e-fixture-listed-daughters';
+  /** The fixture family with one more house row and one catalogue of names alone in that house. */
+  const withCatalogue = (house: { id: string; corpus: string }, sharedBonds?: LineageDoc['sharedBonds']): ContentGraph => {
+    const g = familyGraph();
+    const base = g.lineages[0];
+    const catalogue: LineageDoc = {
+      ...base,
+      id: listed,
+      slug: listed.slice('lineage.'.length),
+      kind: 'catalogue',
+      house: house.id,
+      ...(sharedBonds ? { sharedBonds } : {}),
+      members: [
+        { node: 'e2e-fixture-first-daughter', name: { en: 'Fixture First Daughter' } },
+        { node: 'e2e-fixture-second-daughter', name: { en: 'Fixture Second Daughter' } },
+      ],
+    };
+    return { ...g, entities: new Map(g.entities), houses: new Map([...g.houses, [house.id, { ...house, label: 'Test fixture: the listed house' }]]), lineages: [...g.lineages, catalogue] };
+  };
+
+  it("is the hub's when its house is a registry row of the hub's corpus, with a lineage page and no empty tree", () => {
+    const g = withCatalogue({ id: 'house.e2e-fixture-listed', corpus: 'ramayana' });
+    const d = hubData(g, RAMAYANA);
+    expect(d.lineages.map((l) => l.id)).toContain(listed);
+    expect(d.named.map((h) => h.id)).not.toContain('house.e2e-fixture-listed');
+    const paths = publicPages(g).map((x) => x.path);
+    expect(paths).toContain(lineageHref(RAMAYANA, listed));
+    expect(paths).not.toContain(treeHref(RAMAYANA, 'house.e2e-fixture-listed'));
+  });
+
+  it("is the hub's when its shared bonds name a person of the hub's corpus, and its names link to its page", () => {
+    // The house row is of another corpus: only the shared bond ties the catalogue to the Ramayana hub.
+    const g = withCatalogue({ id: 'house.e2e-fixture-listed', corpus: 'fixture-epic' }, [{ bond: 'child-of', target: p('heir'), role: 'father', parentage: 'birth' }]);
+    expect(hubData(g, RAMAYANA).lineages.map((l) => l.id)).toContain(listed);
+    const daughter = nodeRef(listed, 'e2e-fixture-first-daughter');
+    expect(kinshipOf(g).get(p('heir'))!.children.map((l) => l.id)).toContain(daughter);
+    expect(personRef(localizeGraph(g, 'en'), daughter, (x) => x)).toMatchObject({ name: 'Fixture First Daughter', href: '/ramayana/lineages/e2e-fixture-listed-daughters#member-e2e-fixture-first-daughter' });
+  });
+
+  it("is no hub's when neither its house nor any member or shared bond is of the hub's corpus", () => {
+    const g = withCatalogue({ id: 'house.e2e-fixture-listed', corpus: 'fixture-epic' });
+    expect(hubData(g, RAMAYANA).lineages.map((l) => l.id)).not.toContain(listed);
   });
 });
 

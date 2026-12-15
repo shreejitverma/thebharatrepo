@@ -12,7 +12,7 @@
   },
   "family": {
     "title": "Family",
-    "intro": "Kinship as each telling states it, with the place it is stated. Siblings, co-spouses and in-laws are derived from the parent and spouse links.",
+    "intro": "Kinship as each telling states it, with the place it is stated. Siblings, co-spouses and in-laws are derived from the parent and spouse links. What characters say, and what a telling denies, leaves under a condition or only foretells, is listed apart and enters no derived link.",
     "groups": {
       "parents": "Parents",
       "spouses": "Spouses",
@@ -20,9 +20,14 @@
       "children": "Children",
       "coSpouses": "Co-spouses",
       "inLaws": "In-laws",
+      "siblingsInLaw": "Siblings-in-law",
+      "cousins": "Cousins",
       "kin": "Other kin",
-      "ties": "Other bonds"
+      "ties": "Other bonds",
+      "asserted": "What characters say",
+      "qualified": "Denied, conditional or foretold"
     },
+    "saidBy": "said by {name}",
     "parentTerm": "{role}, {parentage}",
     "none": "{telling} records no family for this person. The other tellings above do.",
     "treeLink": "See the family tree",

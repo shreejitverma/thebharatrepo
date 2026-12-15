@@ -12,7 +12,7 @@ import { hubHouses, hubLineages, type House } from './houses';
 import { COMPARE_SEGMENT, slugOf, type Hub } from './hubs';
 import { buildTree, type TreeModel } from './tree';
 
-type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages'>;
+type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses'>;
 
 export interface HubData {
   hub: Hub;
