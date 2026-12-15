@@ -542,11 +542,25 @@
   stroke-width: 1.6;
 }
 
-/* Divine parentage, a boon or an emanation: gold dots. */
+/* Divine parentage, a boon or an emanation: dots in the accent colour. */
 .tree__edge--divine .tree__edge-line {
-  stroke: var(--gold);
-  stroke-width: 2.4;
+  stroke: var(--accent);
+  stroke-width: 2.6;
   stroke-dasharray: 0.1 5;
+}
+
+/* A human begetter beside the father in law: a long dash. */
+.tree__edge--begetter .tree__edge-line {
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-dasharray: 14 6;
+}
+
+/* A birth of a parent's rite: dash and dot in the gold of the sacrificial fire. */
+.tree__edge--ritual .tree__edge-line {
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 10 5 0.1 5;
 }
 
 .tree__edge--marriage .tree__edge-line {
@@ -559,13 +573,41 @@
   stroke-width: 3;
 }
 
-/* A line no bond of the telling shown first states: dashed. */
+/* A line no bond of the telling shown first states: dashed and grey, with a badge numbering its telling. A secondary
+   line keeps its own pattern and turns grey. */
 .tree__edge.is-variant .tree__edge-line {
+  stroke: var(--ink-faint);
   stroke-dasharray: 7 5;
+}
+
+.tree__edge.is-variant.tree__edge--adoptive .tree__edge-under {
+  stroke: var(--ink-faint);
 }
 
 .tree__edge--divine.is-variant .tree__edge-line {
   stroke-dasharray: 0.1 5;
+}
+
+.tree__edge--begetter.is-variant .tree__edge-line {
+  stroke-dasharray: 14 6;
+}
+
+.tree__edge--ritual.is-variant .tree__edge-line {
+  stroke-dasharray: 10 5 0.1 5;
+}
+
+.tree__badge circle,
+.tree__badge rect {
+  fill: var(--bg-elev);
+  stroke: var(--ink-faint);
+  stroke-width: 1.5;
+}
+
+.tree__badge text {
+  fill: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .tree__edge-hit {
@@ -577,7 +619,7 @@
 }
 
 .tree__edge:hover .tree__edge-line {
-  stroke: var(--accent);
+  stroke: var(--focus);
 }
 
 .tree__junction {
@@ -670,7 +712,8 @@
   gap: 8px;
 }
 
-.tree__houses {
+.tree__houses,
+.tree__badges {
   margin-top: 8px !important;
 }
 
@@ -1082,4 +1125,413 @@
   display: inline-block;
   min-height: 24px;
   line-height: 24px;
+}
+
+/* The story, book by book: a book with episodes lists them under its name. */
+.hub__books--story {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.hub__episodes {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 8px 0 0 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+/* ---------- Line of descent (AncestryLadder.tsx) ---------- */
+
+.ladder {
+  margin-top: 18px;
+}
+
+.ladder__title {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.ladder__intro {
+  max-width: var(--measure);
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* One column per recitation: stacked into a row that scrolls when there are several, each wide enough for a name. */
+.ladder__paths {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(100%, 240px), 460px);
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+}
+
+.ladder__paths:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ladder__path {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.ladder__head {
+  margin: 0 0 10px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ladder__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The rungs hang on one vertical rail; each says how it is reached from the one above. */
+/* flow-root keeps the margins of a rung's notes inside it, so the rail runs on without a gap. */
+.ladder__step {
+  position: relative;
+  display: flow-root;
+  padding: 0 0 0 18px;
+}
+
+.ladder__step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  border-left: 2px solid var(--line-strong);
+}
+
+.ladder__step.is-self::before {
+  top: 14px;
+}
+
+/* The root's rail stops at its own mark: it runs down its link line to the middle of the name below it. */
+.ladder__step.is-root::before {
+  display: none;
+}
+
+.ladder__step.is-root .ladder__via {
+  position: relative;
+}
+
+.ladder__step.is-root .ladder__via::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -15px;
+  left: -13px;
+  border-left: 2px solid var(--line-strong);
+}
+
+.ladder__step:only-child::before {
+  display: none;
+}
+
+.ladder__via {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 6px 0 2px;
+  font-size: 0.8rem;
+}
+
+.ladder__via:has(.cite[open]) {
+  display: block;
+}
+
+.ladder__rung {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 30px;
+}
+
+.ladder__rung::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -17px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-elev);
+}
+
+.ladder__step.is-self .ladder__rung::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.ladder__name {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+
+.ladder__tag {
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+}
+
+.ladder__beside {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 4px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.ladder__beside > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.ladder__beside > li:has(.cite[open]) {
+  display: block;
+}
+
+.ladder__end {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+.ladder__set + .ladder__set {
+  margin-top: 12px;
+}
+
+/* The tree's focus view: the focused person's ladders under the drawing. */
+.tree__focus {
+  position: relative;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-sunk);
+}
+
+.tree__focus .ladder__title {
+  margin-right: 36px;
+}
+
+/* ---------- The war, day by day (WarView.tsx) ---------- */
+
+.war-page .hub__note {
+  max-width: var(--measure);
+}
+
+.war {
+  max-width: 980px;
+  margin-top: 28px;
+}
+
+.war > h2 .muted {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.war__jump ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.war__jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.war__days {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.war-day {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  scroll-margin-top: 80px;
+}
+
+.war-day__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+}
+
+.war-day__n {
+  font-family: var(--font-display);
+  color: var(--lens-tradition);
+}
+
+.war-day__event {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.war-day__note {
+  max-width: var(--measure);
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* Sides one under the other on a phone, side by side from a tablet up. */
+.war-day__sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.war-side {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.war-side h4,
+.war-day__fallen h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.war-side dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.war-side dt {
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+
+.war-side dd {
+  margin: 0;
+}
+
+.war-side ul,
+.war-day__fallen ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.war-side li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.war-side li:has(.cite[open]) {
+  flex-basis: 100%;
+}
+
+.war-day__fallen {
+  margin-top: 12px;
+}
+
+.war-day__fallen .muted {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.war__warriors {
+  margin-top: 22px;
+}
+
+.war-fates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.war-fate {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+}
+
+.war-fate[data-fate='fell'] {
+  border-left-color: var(--accent);
+}
+
+.war-fate__name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.war-fate__side {
+  display: block;
+  font-size: 0.82rem;
+}
+
+.war-fate__facts {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.war-fate__end {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
 }

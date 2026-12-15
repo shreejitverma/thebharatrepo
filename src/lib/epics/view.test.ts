@@ -15,6 +15,12 @@ import { houseLabel, personRef } from './view';
 const CATALOGUE = 'lineage.fixture-rival-sons';
 const href = (path: string) => path;
 
+/** The Fixture epic in its own corpus alone, which no hub gathers. */
+function outOfEveryHub(): ContentGraph {
+  const g = epicGraph();
+  return { ...g, entities: new Map([...g.entities].map(([id, e]) => [id, e.corpus ? { ...e, corpus: e.corpus.filter((c) => c !== 'mahabharata') } : e])) };
+}
+
 /** The Fixture epic with Fixture Tovan, the one entity of the catalogue, moved into the Ramayana hub's corpus. */
 function inRamayanaHub(): ContentGraph {
   const g = epicGraph();
@@ -29,11 +35,19 @@ describe('personRef', () => {
   });
 
   it('names a catalogue member by the name the catalogue gives, and links it nowhere when no hub shows the catalogue', () => {
-    // The Fixture epic's corpus has no hub, so its catalogue has no lineage page.
-    const g = localizeGraph(epicGraph(), 'en');
+    // Without the mahabharata corpus the Fixture epic's own corpus has no hub, so its catalogue has no lineage page.
+    const g = localizeGraph(outOfEveryHub(), 'en');
     const ref = personRef(g, nodeRef(CATALOGUE, 'fixture-second-son'), href);
     expect(ref.name).toBe('Fixture Second Son');
     expect(ref.href).toBeUndefined();
+  });
+
+  it("links a catalogue member to its line on the Mahabharata hub, whose corpus the Fixture epic's entities list second", () => {
+    const g = localizeGraph(epicGraph(), 'en');
+    expect(personRef(g, nodeRef(CATALOGUE, 'fixture-second-son'), href)).toMatchObject({
+      name: 'Fixture Second Son',
+      href: '/mahabharata/lineages/fixture-rival-sons#member-fixture-second-son',
+    });
   });
 
   it("links a catalogue member to its line on the lineage's hub page, never to the archive", () => {

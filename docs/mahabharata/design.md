@@ -187,6 +187,47 @@ Each of these keeps a record of the Ramayana desk valid, or follows a rule that 
 - The sitemap lists a house's comparison page only when the house has two or more recitations; a catalogue is no column of it.
 - `content/mahabharata/order-of-battle.yaml`, OG images and `llms.txt` are unchanged in this phase.
 
+## Phase 2 as built
+
+The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one more row and route directory, and what they lacked was added to the shared code, so the Ramayana has it too.
+
+| Part | File |
+|------|------|
+| Hub row (the eighteen parvans, the texts `text.mahabharata`, `text.harivamsha` and `text.bhagavad-gita`, the two debates, `war`) | `src/lib/epics/hubs.ts` |
+| Story by book, listed tellings, whether a hub has anything to show | `src/lib/epics/hub-data.ts` |
+| Days of each war, deaths, the fate of each warrior | `src/lib/epics/war.ts` |
+| War view | `src/components/epics/WarView.tsx`, `warRoute` in `src/components/epics/routes.tsx` |
+| Line of descent | `src/components/epics/AncestryLadder.tsx`, in the family panel and the tree's focus view (`TreeIsland.tsx`) |
+| Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
+| Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
+| Tests | `src/lib/epics/war.test.ts`, `src/lib/epics/layout.test.ts`, `src/components/epics/TreeView.test.ts`, `src/components/epics/FamilyPanel.test.ts`, `e2e/mahabharata.spec.ts` |
+
+Choices made while building:
+
+- The legal line draws as the main line: a father in law (`legal`) and a birth mother share one line from their marriage, and `unstated` draws there too.
+  A begetter (long dash), a deity, a boon or an emanation (dots in the accent colour) and a parent of whose rite the child is born (dash and dot in gold) draw as secondary curves, each ending at its own place on the child's box, so two never meet.
+  The lookup table `PARENTAGE_STYLE` names a style for every parentage; an unknown one draws as a secondary curve.
+- A line of a telling other than the one shown first is dashed and grey, and carries a badge with the number of every telling that tells it ("2,3"); the key lists each number beside its telling.
+  The badge is hidden from assistive technology: each line's accessible name says the telling, and names every parent with how the bond holds ("child of Fixture Hesh, as begetter").
+- The line of descent is `ancestryPaths` for each telling the family is told in; tellings that give the same paths share one set, so a member of a recitation has one.
+  Each recitation is a column from the person down to its root, side by side, and on a narrow screen the columns scroll sideways inside the panel.
+  A begetter or mother that a recitation names beside a member, and the other parents the bonds give where the line runs through a father in law, stand beside the step they belong to.
+- The tree's focus view (`#focus=<id>`) reads the focused person's ladders from their own page when they are focused, instead of carrying a ladder for every person in the tree page, which would grow with every generation of every house.
+- The war view groups the days of a corpus by the event each is `part-of`, orders them by `battle.day`, and reads a day's dead from the narrator's `slain-by` bonds that name it; a bond a character only asserts, or one denied or foretold, is no death.
+  A warrior is everyone the days name as a commander, a slayer or one who falls, and where no day records a death none is assumed.
+  A death or a kill that a telling other than the one shown first tells is labelled with its telling on the day and on the warrior's card, and only a death the first telling tells marks the card as fallen.
+  A side is named by the house `house.<side>` when the registry has it, else by its slug in words.
+- A hub lists the tellings its records cite, the registry rows of its corpus, and the rows with no corpus whose text is one of its texts.
+  The Ramopakhyana, a telling of the Ramayana inside the Mahabharata, now names the `ramayana` corpus, so the Ramayana hub lists it and the Mahabharata hub does not.
+- A hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, day of war or telling) is `noindex`, names no other language and is left out of the sitemap; so is a war view with no day.
+  A deployment build lists the seven registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
+  It has no day of war yet, so `/mahabharata/war` is `noindex` until the first day is entered.
+- A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
+  The hub links its texts and the learning paths that step on its texts or its corpus.
+- The `mahabharata` wheel cluster is registered with the hub; it gathers nothing until the corpus's first entities are entered, so the validator warns, the Kaalchakra draws no mark and the hub links none.
+- The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
+  The fixture orders its events in its own corpus, so the hub's story shows the empty state there; the story is tested with unit tests.
+
 ## Phases
 
 1. Shared schema, validator, loader, export, tests, fixtures, STYLE.md, CONTRIBUTING.md and this document.

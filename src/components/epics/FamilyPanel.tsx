@@ -3,7 +3,7 @@ import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import type { AssertedLink, Family, KinLink, QualifiedLink, TieLink } from '@/lib/content/kinship';
-import { familyInTelling } from '@/lib/content/kinship';
+import { familyInTelling, kinshipOf } from '@/lib/content/kinship';
 import type { Entity } from '@/lib/content/schema';
 import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
@@ -11,6 +11,7 @@ import { langAttr } from '@/lib/content/translations';
 import { hubOf, treeHref } from '@/lib/epics/hubs';
 import { hubData } from '@/lib/epics/hub-data';
 import { personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
+import AncestryLadder, { ladderSets } from './AncestryLadder';
 import Cite, { type Statement } from './Cite';
 import FamilyMini from './FamilyMini';
 import PersonLink from './PersonLink';
@@ -40,8 +41,9 @@ interface Entry {
  * The family of a person, server-rendered from the derived kinship (src/lib/content/kinship.ts): parents, spouses,
  * siblings (full, half and by adoption), children, co-spouses, in-laws, stated kin (kin-of) and the other bonds
  * (ally, devotee, minister, servant, slain by, cursed by), then, set apart, what characters say of the person and what
- * the telling denies, leaves under a condition or only foretells. The telling shown first is checked in the filter and
- * the others are a choice away, each entry labelled "As told in <telling>". Every entry opens where it is stated.
+ * the telling denies, leaves under a condition or only foretells, and the line of descent up to the root of the house
+ * (AncestryLadder). The telling shown first is checked in the filter and the others are a choice away, each entry
+ * labelled "As told in <telling>". Every entry opens where it is stated.
  */
 export default function FamilyPanel({ g, e, family, primary, i18n }: { g: LocalizedGraph; e: Entity; family: Family; primary: string; i18n: PageI18n }) {
   const { t, href } = i18n;
@@ -95,6 +97,8 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   }
   const hasPrimary = tellings.includes(primary);
   const initial = hasPrimary ? primary : (tellings[0] ?? primary);
+  // The line of descent in each telling the family is told in.
+  const ladders = ladderSets(kinshipOf(g), g.lineages, e.id, tellings);
 
   return (
     <section className="family telling-scope" aria-labelledby="family">
@@ -139,6 +143,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
           })}
         </dl>
       </div>
+      <AncestryLadder g={g} sets={ladders} i18n={i18n} />
       {tree ? (
         <p className="family__tree">
           <Link href={tree} prefetch={false}>

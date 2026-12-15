@@ -1,5 +1,15 @@
 # Registry of wheel clusters: a story corpus whose traditionally dated entries the Kaalchakra draws as one mark
 # (docs/editorial/STYLE.md, "Ramayana corpus rules"). Each row: id, label, summary, hub, corpus, kind.
+# A row is added with the hub page it links to. Until its corpus's first entities are entered it gathers nothing:
+# the validator warns, the Kaalchakra draws no mark for it and the hub links none.
+- id: mahabharata
+  label: Mahabharata
+  summary: >-
+    The figures and episodes of the Mahabharata, told only in traditional reckoning. The Kaalchakra draws them as one
+    mark; each keeps its own page.
+  hub: /mahabharata
+  corpus: mahabharata
+  kind: person
 - id: ramayana
   label: Ramayana
   summary: >-

@@ -78,3 +78,54 @@ describe('the family panel', () => {
     expect(span(render(graph, 'calen', 'en'), 'bride price')![1]).toBeUndefined();
   });
 });
+
+describe('the line of descent', () => {
+  /** The ladders of a person: each path's heading and its rungs' names, top to bottom. */
+  function ladders(who: string, locale: Locale = 'en') {
+    const html = render(epicGraph(), who, locale);
+    const section = /<section class="ladder" id="ancestry"[\s\S]*?<\/section><\/div><\/div><\/section>/.exec(html)?.[0] ?? '';
+    const text = (s: string) => s.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return {
+      html,
+      section,
+      paths: [...section.matchAll(/<section class="ladder__path"[^>]*>([\s\S]*?)<\/ol>/g)].map((m) => ({
+        head: text(/<h4[^>]*>([\s\S]*?)<\/h4>/.exec(m[1])![1]),
+        rungs: [...m[1].matchAll(/<a[^>]*class="ladder__name"[^>]*>([^<]*)<|<span[^>]*class="ladder__name"[^>]*>([^<]*)</g)].map((r) => r[1] ?? r[2]),
+      })),
+    };
+  }
+
+  it('climbs each recitation that names the person to its root, side by side', () => {
+    // Fixture Calen is named by both recitations of the Lunar house, which disagree above Fixture Orun.
+    const { paths } = ladders('calen');
+    expect(paths.map((p) => p.head)).toEqual(['Recited in Fixture epic, main telling (test fixture) at 1.3', 'Recited in Fixture epic, main telling (test fixture) at 1.2.1-20']);
+    expect(paths[0].rungs).toEqual(['Fixture Calen', 'Fixture Belan', 'Fixture Orun', 'Fixture Beshan', 'Fixture Dovan', 'Fixture Amun']);
+    expect(paths[1].rungs).toEqual(['Fixture Calen', 'Fixture Belan', 'Fixture Orun', 'Fixture Besh', 'Fixture Amun']);
+  });
+
+  it('shows the father in law first, with the begetter beside him', () => {
+    // The verse recitation names Fixture Hesh beside Fixture Calen for Fixture Garen (fixture-lunar-verse.yaml).
+    const { section, paths } = ladders('garen');
+    expect(paths).toHaveLength(1);
+    expect(paths[0].rungs.slice(0, 2)).toEqual(['Fixture Garen', 'Fixture Calen']);
+    const calen = /<li class="ladder__step">[\s\S]*?Fixture Calen[\s\S]*?<\/li><\/ul>/.exec(section)![0];
+    expect(calen.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).toContain('begotten by Fixture Hesh');
+    expect(section).toContain('root of the recitation');
+  });
+
+  it('follows the parent links of a telling when no recitation names the person, and says where they end', () => {
+    const { section, paths } = ladders('osha');
+    expect(paths[0].head).toBe('From the parent links alone; no recitation reaches this line yet');
+    expect(section).toContain('The parent links end here.');
+    // One set per telling whose links differ, each carrying the telling for the filter.
+    expect([...section.matchAll(/class="ladder__set" data-t="([^"]+)"/g)].map((m) => m[1])).toEqual([MAIN, 'fixture-variant']);
+  });
+
+  it('has none for a person with no parent and no recitation', () => {
+    expect(ladders('hesh').section).toBe('');
+  });
+
+  it('is translated', () => {
+    expect(ladders('calen', 'hi').section).toContain('वंश-रेखा');
+  });
+});

@@ -4,7 +4,7 @@ import type { PageI18n } from '@/i18n/server';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
 import { nameLines } from '@/lib/epics/text';
-import type { TreeEdge, TreeModel } from '@/lib/epics/tree';
+import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
 import { personRef, tellingLabeller } from '@/lib/epics/view';
 import Cite from './Cite';
 import TellingFilter from './TellingFilter';
@@ -30,6 +30,8 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
   const nodeById = new Map(model.nodes.map((n) => [n.id, n]));
   const styles = new Set(model.edges.map((e) => (e.kind === 'marriage' ? 'marriage' : e.style)));
   const hasVariant = model.edges.some((e) => e.variant);
+  // The tellings the badges of variant lines number, in the order of their numbers.
+  const badged = [...new Set(model.edges.flatMap((e) => e.badge?.ns ?? []))].sort((a, b) => a - b);
   const joins = model.edges.some((e) => e.joinsHouses);
 
   return (
@@ -45,7 +47,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
       <TreeIsland
         width={model.width}
         height={model.height}
-        labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys }}
+        labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys, focusTitle: x.focusTitle, focusLoading: x.focusLoading, focusNone: x.focusNone, focusPage: x.focusPage, focusClose: x.focusClose }}
       >
         <svg className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={x.canvas}>
           <g className="tree__edges">
@@ -56,8 +58,9 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
                   {e.style === 'adoptive' && e.kind === 'descent' ? <path className="tree__edge-under" d={e.d} /> : null}
                   <path className="tree__edge-line" d={e.d} />
                   <path className="tree__edge-hit" d={e.d}>
-                    <title>{edgeTitle(e, person, i18n)}</title>
+                    <title>{edgeTitle(e, person, i18n, telling)}</title>
                   </path>
+                  {e.badge ? <Badge {...e.badge} /> : null}
                 </g>
               );
             })}
@@ -105,8 +108,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
           {x.legend.title}
         </h2>
         <ul>
-          {(['birth', 'adoptive', 'divine'] as const)
-            .filter((s) => styles.has(s))
+          {EDGE_STYLES.filter((s) => styles.has(s))
             .map((s) => (
               <li key={s}>
                 <Swatch kind={s} />
@@ -132,6 +134,24 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
             </li>
           ) : null}
         </ul>
+        {badged.length ? (
+          <ul className="tree__badges" aria-label={x.legend.badges}>
+            {badged.map((n) => {
+              const label = telling(model.tellings[n - 1]);
+              return (
+                <li key={n}>
+                  <svg className="tree__swatch tree__badge" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+                    <circle cx="9" cy="9" r="8" />
+                    <text x="9" y="12.5" textAnchor="middle">
+                      {n}
+                    </text>
+                  </svg>
+                  <span lang={label.lang}>{label.label}</span>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
         {model.houses.length > 1 ? (
           <ul className="tree__houses">
             {model.houses.map((h, i) => (
@@ -153,10 +173,36 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
   );
 }
 
-function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: PageI18n): string {
+/** A parent's name with how the bond holds, when it is not simply by birth: "Fixture Hesh, as begetter". */
+function parentName(b: TreeBond, person: (id: string) => { name: string }, i18n: PageI18n): string {
+  const name = person(b.to).name;
+  return b.parentage && b.parentage !== 'birth' ? `${name}, ${i18n.t.labels.parentage[b.parentage]}` : name;
+}
+
+/** The accessible name of a line: who it joins, how and, for a line of another telling, in which telling. */
+function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string {
   const x = i18n.t.epic.tree;
-  if (e.kind === 'marriage') return `${person(e.spouses![0]).name}, ${fmt(x.married, { name: person(e.spouses![1]).name })}`;
-  return `${person(e.child!).name}, ${fmt(x.childOf, { names: e.parents!.map((p) => person(p).name).join(', ') })}`;
+  const told = e.variant ? `; ${fmt(i18n.t.epic.telling.asToldIn, { telling: e.tellings.map((tid) => telling(tid).label).join(', ') })}` : '';
+  if (e.kind === 'marriage') return `${person(e.spouses![0]).name}, ${fmt(x.married, { name: person(e.spouses![1]).name })}${told}`;
+  const parents = e.parents!.map((p) => {
+    const b = e.bonds.find((bond) => bond.to === p);
+    return b ? parentName(b, person, i18n) : person(p).name;
+  });
+  return `${person(e.child!).name}, ${fmt(x.childOf, { names: parents.join('; ') })}${told}`;
+}
+
+/** A variant line's badge: the numbers of its tellings, "2,3", on a pill that widens with them. */
+function Badge({ x, y, ns }: NonNullable<TreeEdge['badge']>) {
+  const label = ns.join(',');
+  const w = Math.max(16, label.length * 6 + 6);
+  return (
+    <g className="tree__badge" aria-hidden="true">
+      <rect x={x - w / 2} y={y - 8} width={w} height={16} rx={8} />
+      <text x={x} y={y + 3.5} textAnchor="middle">
+        {label}
+      </text>
+    </g>
+  );
 }
 
 /** A node's box: a link to the person's page, or for a name with no page the box alone. */
@@ -170,7 +216,7 @@ function NodeBox({ href, children }: { href: string | undefined; children: React
   );
 }
 
-function Swatch({ kind }: { kind: 'birth' | 'adoptive' | 'divine' | 'marriage' | 'joins' | 'variant' }) {
+function Swatch({ kind }: { kind: EdgeStyle | 'marriage' | 'joins' | 'variant' }) {
   const cls = kind === 'variant' ? 'tree__edge tree__edge--birth is-variant' : kind === 'joins' ? 'tree__edge tree__edge--marriage is-joining' : `tree__edge tree__edge--${kind}`;
   return (
     <svg className="tree__swatch" width="36" height="12" viewBox="0 0 36 12" aria-hidden="true" focusable="false">
@@ -213,7 +259,7 @@ function TreeList({
   };
   const descents = model.edges.filter((e) => e.kind === 'descent');
   const marriages = model.edges.filter((e) => e.kind === 'marriage');
-  const rank = (e: TreeEdge) => (e.style === 'divine' ? 2 : 0) + (e.tellings.includes(primary ?? '') ? 0 : 1);
+  const rank = (e: TreeEdge) => (SECONDARY_STYLES.has(e.style) ? 2 : 0) + (e.tellings.includes(primary ?? '') ? 0 : 1);
   const forestParent = new Map<string, string>();
   for (const n of [...model.nodes].sort((a, b) => order(a.id, b.id))) {
     const edges = descents.filter((e) => e.child === n.id).sort((a, b) => rank(a) - rank(b));
@@ -278,8 +324,21 @@ function TreeList({
             <ul className="tree-list__links">
               {asChild.map((e) => (
                 <li key={e.id} data-t={e.tellings.join(' ')}>
-                  <span className="kin__term">{x.parents}:</span> {e.parents!.map((pid) => person(pid).name).join(', ')}
-                  {e.style !== 'birth' ? <span className="kin__term"> ({i18n.t.labels.parentage[e.bonds[0].parentage ?? 'birth']})</span> : null} {variantNote(e)} {cite(e, true)}
+                  <span className="kin__term">{x.parents}:</span>{' '}
+                  {/* One item of the line's flex row, so a comma never wraps away from the name before it. */}
+                  <span>
+                    {e.parents!.map((pid, i) => {
+                      const parentage = e.bonds.find((b) => b.to === pid)?.parentage;
+                      return (
+                        <span key={pid}>
+                          {i ? ', ' : null}
+                          {person(pid).name}
+                          {parentage && parentage !== 'birth' ? <span className="kin__term"> ({i18n.t.labels.parentage[parentage]})</span> : null}
+                        </span>
+                      );
+                    })}
+                  </span>{' '}
+                  {variantNote(e)} {cite(e, true)}
                 </li>
               ))}
               {asSpouse.map((e) => {

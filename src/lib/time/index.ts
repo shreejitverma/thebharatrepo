@@ -69,8 +69,40 @@ const KA = 1_000;
 const MA = 1_000_000;
 const GA = 1_000_000_000;
 
-function trimNumber(n: number, maxFractionDigits: number): string {
-  return n.toLocaleString('en-US', { maximumFractionDigits: maxFractionDigits });
+/**
+ * A number as `n.toLocaleString('en-US', { maximumFractionDigits, useGrouping })` writes it ("1,234.5"), without Intl.
+ * The first Intl call in a page loads ICU's number formatting data, about 5 ms on a fast desktop and several times that
+ * on a throttled phone, and the Kaalchakra wheel's first render was where that call happened (Lighthouse TBT).
+ * Intl rounds the shortest decimal that reads back as the double (1.005, not 1.00499...), half away from zero, so this
+ * rounds the digits of toExponential() the same way rather than using toFixed; the tests compare the two.
+ */
+export function formatNumber(n: number, maxFractionDigits = 0, useGrouping = true): string {
+  if (!Number.isFinite(n) || Math.abs(n) >= 1e21) return n.toLocaleString('en-US', { maximumFractionDigits: maxFractionDigits, useGrouping });
+  const [mantissa, exponent] = Math.abs(n).toExponential().split('e');
+  let digits = mantissa.replace('.', '');
+  // The decimal point falls after `point` digits; pad with zeros so it lies inside the digits.
+  let point = Number(exponent) + 1;
+  if (point < 1) {
+    digits = '0'.repeat(1 - point) + digits;
+    point = 1;
+  }
+  digits = digits.padEnd(point, '0');
+  const keep = point + maxFractionDigits;
+  if (digits.length > keep) {
+    const up = digits[keep] >= '5';
+    digits = digits.slice(0, keep);
+    if (up) {
+      // Add one in the last kept place, carrying leftwards; a carry out of the first digit adds a digit.
+      let i = keep - 1;
+      while (i >= 0 && digits[i] === '9') i--;
+      digits = i < 0 ? `1${'0'.repeat(keep)}` : `${digits.slice(0, i)}${Number(digits[i]) + 1}${'0'.repeat(keep - i - 1)}`;
+      if (i < 0) point += 1;
+    }
+  }
+  const whole = digits.slice(0, point);
+  const fraction = digits.slice(point).replace(/0+$/, '');
+  const grouped = useGrouping ? whole.replace(/\B(?=(\d{3})+$)/g, ',') : whole;
+  return `${n < 0 || Object.is(n, -0) ? '-' : ''}${grouped}${fraction ? `.${fraction}` : ''}`;
 }
 
 /** True when `ago` shown in `unit` with `digits` decimals would not round to zero. */
@@ -94,11 +126,11 @@ export function formatYear(astro: number, precision: Precision = 'year', circa =
   const deepPrecision = precision === 'cosmological' || precision === 'Ma' || precision === 'ka';
   if (deepPrecision && ago <= 0) return t.present;
   if ((precision === 'cosmological' && ago >= MA) || ago >= 100 * MA) {
-    if (ago >= GA) return c(fill(t.billionYearsAgo, { n: trimNumber(ago / GA, 3 + extraDigits) }));
-    return c(fill(t.millionYearsAgo, { n: trimNumber(ago / MA, 1 + extraDigits) }));
+    if (ago >= GA) return c(fill(t.billionYearsAgo, { n: formatNumber(ago / GA, 3 + extraDigits) }));
+    return c(fill(t.millionYearsAgo, { n: formatNumber(ago / MA, 1 + extraDigits) }));
   }
-  if ((precision === 'Ma' || ago >= MA) && shows(ago, MA, 2 + extraDigits)) return c(fill(t.ma, { n: trimNumber(ago / MA, 2 + extraDigits) }));
-  if ((precision === 'ka' || ago >= 10 * KA + PRESENT_YEAR) && shows(ago, KA, 1 + extraDigits)) return c(fill(t.ka, { n: trimNumber(ago / KA, 1 + extraDigits) }));
+  if ((precision === 'Ma' || ago >= MA) && shows(ago, MA, 2 + extraDigits)) return c(fill(t.ma, { n: formatNumber(ago / MA, 2 + extraDigits) }));
+  if ((precision === 'ka' || ago >= 10 * KA + PRESENT_YEAR) && shows(ago, KA, 1 + extraDigits)) return c(fill(t.ka, { n: formatNumber(ago / KA, 1 + extraDigits) }));
 
   const { year, era } = fromAstronomical(Math.round(astro));
   switch (precision) {
@@ -110,7 +142,7 @@ export function formatYear(astro: number, precision: Precision = 'year', circa =
     case 'year':
     case 'day':
     default:
-      return c(fill(t.year, { year: year.toLocaleString('en-US', { useGrouping: year >= 10000 }), era: t.era[era] }));
+      return c(fill(t.year, { year: formatNumber(year, 0, year >= 10000), era: t.era[era] }));
   }
 }
 
@@ -204,7 +236,7 @@ export type CalendarSystem = 'ce' | 'vs' | 'shaka' | 'kali' | 'ago';
 
 export function formatInCalendar(astro: number, system: CalendarSystem, precision: Precision = 'year', circa = false, tf: TimeFormat = EN_TIME_FORMAT): string {
   const t = tf.terms;
-  const inEra = (template: string, n: number | null) => (n === null ? formatYear(astro, precision, circa, 0, tf) : approx(fill(template, { n: n.toLocaleString('en-US') }), circa, tf));
+  const inEra = (template: string, n: number | null) => (n === null ? formatYear(astro, precision, circa, 0, tf) : approx(fill(template, { n: formatNumber(n) }), circa, tf));
   switch (system) {
     case 'ce':
       return formatYear(astro, precision, circa, 0, tf);
@@ -212,7 +244,7 @@ export function formatInCalendar(astro: number, system: CalendarSystem, precisio
       const ago = Math.round(yearsAgo(astro));
       if (ago >= MA) return formatYear(astro, 'Ma', circa, 0, tf);
       if (ago >= 10 * KA) return formatYear(astro, 'ka', circa, 0, tf);
-      return approx(fill(t.yearsAgo, { n: ago.toLocaleString('en-US') }), circa, tf);
+      return approx(fill(t.yearsAgo, { n: formatNumber(ago) }), circa, tf);
     }
     case 'vs':
       return inEra(t.vs, vikramSamvat(Math.round(astro)));
