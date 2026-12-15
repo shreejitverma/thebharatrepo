@@ -71,7 +71,7 @@ claims:
       on the land of India.
     grade: D
     sources:
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Chitrakut" }
 relations:
   - { kind: related-to, target: event.chitrakoot-kamadgiri-patronage, note: "The circuit around the hill that tradition identifies with Chitrakuta." }
   - { kind: related-to, target: person.bharata, note: "Bharata comes here to ask Rama to return." }

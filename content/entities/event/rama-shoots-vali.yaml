@@ -70,7 +70,7 @@ claims:
       commentators offered about Rama's conduct.
     grade: B
     sources:
-      - src.lefeber-1994-ramayana-kiskindhakanda
+      - { id: src.lefeber-1994-ramayana-kiskindhakanda, locator: "Introduction, The Death of Valin, pp. 45-50" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }

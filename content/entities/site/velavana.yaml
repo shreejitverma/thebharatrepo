@@ -71,7 +71,7 @@ claims:
       crossing to Lanka.
     grade: D
     sources:
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Rameshvara" }
 relations:
   - { kind: related-to, target: event.rama-setu-built }
   - { kind: related-to, target: event.vibhishana-seeks-refuge }

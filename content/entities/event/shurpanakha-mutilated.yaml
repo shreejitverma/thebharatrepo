@@ -70,7 +70,7 @@ claims:
       reads her against the figure of Sita.
     grade: B
     sources:
-      - { id: src.richman-1991-many-ramayanas, locator: "Kathleen M. Erndl, The Mutilation of Surpanakha, pp. 67-88" }
+      - { id: src.richman-1991-many-ramayanas, locator: "Kathleen M. Erndl, The Mutilation of Surpanakha, pp. 67-84" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.shurpanakha }

@@ -61,7 +61,7 @@ claims:
       appears in a divine form and thanks Rama for the death that brings him to a heavenly world.
     grade: D
     sources:
-      - { id: src.belvalkar-1915-ramas-later-history, locator: "Act II" }
+      - { id: src.belvalkar-1915-ramas-later-history, locator: "Act II, verses 10-13; translation pp. 31-40" }
     telling: bhavabhuti-uttararamacarita
   - text: >-
       In the introduction to their translation of the critical Uttarakanda, Robert and Sally
@@ -70,7 +70,7 @@ claims:
       them.
     grade: B
     sources:
-      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction" }
+      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction, pp. 14-15, 82-113" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }

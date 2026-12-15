@@ -70,7 +70,8 @@ claims:
       with Rishyamuka and the other places of the Kishkindha episodes.
     grade: D
     sources:
-      - src.fritz-michell-2014-hampi-vijayanagara
+      - { id: src.fritz-michell-2014-hampi-vijayanagara, locator: "pp. 14-15" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Kishkindha" }
 relations:
   - { kind: related-to, target: person.sugriva, note: "Sugriva's refuge from Vali." }
   - { kind: related-to, target: person.matanga, note: "Matanga's curse bars Vali from the mountain." }

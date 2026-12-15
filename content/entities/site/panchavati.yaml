@@ -66,7 +66,7 @@ claims:
       Pilgrimage tradition identifies the epic Panchavati with Panchavati at Nashik on the Godavari.
     grade: D
     sources:
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Panchavati" }
 relations:
   - { kind: part-of, target: site.dandakaranya }
   - { kind: related-to, target: event.ravana-abducts-sita }
