@@ -40,7 +40,9 @@ test.describe('a wheel cluster', () => {
     await expect(mark).toHaveCount(1);
     // None of its members has a mark of its own.
     await expect(page.locator(`.kc-wheel .kc-mark[data-id="${HEIR}"]`)).toHaveCount(0);
-    await expect(page.locator('.kc-wheel__badge')).toHaveText(String(MEMBERS));
+    // The Fixture epic (e2e/fixtures/content, docs/mahabharata/design.md) is a second cluster with its own badge, so pick
+    // this cluster's count among the badges rather than assume it is the only one.
+    await expect(page.locator('.kc-wheel__badge', { hasText: new RegExp(`^${MEMBERS}$`) })).toHaveCount(1);
     await mark.locator('circle').first().dispatchEvent('click');
     await expectMemberPanel(page);
     await expect(mark).toHaveAttribute('data-active', 'true');
@@ -93,8 +95,17 @@ test.describe('a wheel cluster', () => {
 
   test('is one mark in the River', async ({ page }) => {
     await openKaalchakra(page, '?view=river&win=0.2885,0.2900');
-    const mark = page.locator(`.kc-river .kc-mark[data-cluster]`);
-    await expect(mark).toHaveCount(1);
+    // Two fictional families share this window, each one cluster mark: this epic's and the Fixture epic's. River marks
+    // carry no id, so find this cluster's by its tooltip, which names the cluster and counts its entries.
+    const clusters = page.locator(`.kc-river .kc-mark[data-cluster]`);
+    await expect(clusters).toHaveCount(2);
+    let found = -1;
+    for (let i = 0; i < 2; i++) {
+      await clusters.nth(i).locator('rect').last().hover();
+      if (((await page.locator('.kc-tooltip').textContent()) ?? '').includes(NAME)) found = i;
+    }
+    expect(found).toBeGreaterThanOrEqual(0);
+    const mark = clusters.nth(found);
     // Traditional reckonings carry no lane label; the tooltip names the cluster and counts its entries.
     await mark.locator('rect').last().hover();
     await expect(page.locator('.kc-tooltip')).toContainText(`${NAME}${MEMBERS} entries`);

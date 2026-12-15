@@ -29,7 +29,7 @@ test.describe('family panel', () => {
     const parents = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Parents' }) });
     await expect(parents.locator('.kin')).toHaveCount(3);
     await expect(parents.locator('.kin', { hasText: 'the sky deity' })).toContainText('by divine parentage');
-    await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Siblings' }) }).locator('.kin')).toHaveText([/the twin prince\s*full sibling/, /the younger prince\s*half-sibling/]);
+    await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: /^Siblings$/ }) }).locator('.kin')).toHaveText([/the twin prince\s*full sibling/, /the younger prince\s*half-sibling/]);
     // A slaying reads as a phrase before the other person.
     await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Other bonds' }) }).locator('.kin')).toContainText(/slew\s*Test fixture: the rival lord/);
     // Tap a locator: the telling, the place and the source open below it.
@@ -176,7 +176,9 @@ test.describe('family tree', () => {
     const panel = page.locator('section.family');
     const children = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Children' }) });
     await expect(children.locator('.kin', { hasText: 'Fixture Second Son' })).toHaveCount(1);
-    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('a')).toHaveCount(0);
+    // The name is plain text; the entry's only link is its citation's source record, never an archive page.
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('a[href*="/archive/"]')).toHaveCount(0);
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('> span').first()).toHaveText('Fixture Second Son');
     await expect(panel).not.toContainText('lineage.fixture-rival-sons');
     await expect(panel.locator('a[href*="/archive/lineage"]')).toHaveCount(0);
   });
