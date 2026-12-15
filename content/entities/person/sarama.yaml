@@ -1,0 +1,66 @@
+id: person.sarama
+type: person
+kind: person
+names:
+  en: Sarama
+  iast: Saramā
+  native: सरमा
+  qualifier: rakshasi friend of Sita, wife of Vibhishana
+summary: >-
+  Sarama is the rakshasi who befriends Sita in Lanka. When Ravana tries to break Sita with a conjured head of Rama,
+  Sarama comforts her and spies on his council, reporting that his mother and an old counsellor urged him to let
+  her go. The Uttara Kanda names Vibhishana's wife Sarama, daughter of the gandharva king Shailusha; the two are
+  taken as one figure on the strength of the shared name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sarama, a rakshasi who had become Sita's friend while guarding her, comforts her after the illusion and tells
+      her that Ravana's mother and the aged minister Aviddha urged him to return her to Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.25.19-21" }
+  - text: >-
+      In the Uttara Kanda Vibhishana marries Sarama, daughter of the gandharva king Shailusha, born on the shore of
+      Lake Manasa and named from her mother's cry to the rising lake.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.22-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.24.1" }
+bonds:
+  - bond: spouse-of
+    target: person.vibhishana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.22" }
+  - bond: friend-of
+    target: person.sita
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.1" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

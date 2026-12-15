@@ -1,0 +1,75 @@
+id: person.amshuman
+type: person
+kind: person
+names:
+  en: Amshuman
+  iast: Aṃśumat
+  native: अंशुमान्
+  alternates:
+    - Anshuman
+    - Anshumat
+    - Amshumat
+  qualifier: "son of Asamanja, grandson of Sagara"
+summary: >-
+  Amshuman, son of Asamanja and grandson of King Sagara, finds the horse of Sagara's sacrifice and learns from
+  Suparna that only the Ganga can purify the ashes of Sagara's sons. He succeeds Sagara as king and dies in
+  austerity without bringing the river down.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sent to seek the lost horse, Amshuman finds it and learns from Suparna that only the Ganga's water can
+      raise the burnt sons of Sagara to heaven; he brings the horse back and the sacrifice is completed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.40.16-24" }
+  - text: >-
+      After Sagara's death the people choose Amshuman as king; he later hands the kingdom to his son Dilipa
+      and gains heaven by austerity on the Himalaya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.1-4" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.37.22" }
+bonds:
+  - bond: child-of
+    target: person.asamanja
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.22" }
+  - bond: child-of
+    target: person.asamanja
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.21" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

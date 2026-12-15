@@ -1,0 +1,91 @@
+id: person.garuda
+type: person
+kind: person
+names:
+  en: Garuda
+  iast: Garuḍa
+  native: गरुड
+  alternates:
+    - Garutman
+    - Tarkshya
+  shared:
+    - Vainateya
+    - Suparna
+  qualifier: king of birds, son of Vinata
+summary: >-
+  Garuda, the king of birds and son of Vinata, appears in the Valmiki Ramayana mostly in story and simile. On
+  Ravana's road to Maricha the narrator recalls how he broke a great banyan bough and carried off the amrita
+  from Indra's palace, and in the war at Lanka he comes to free Rama and Lakshmana from Indrajit's serpent
+  arrows, calling himself Rama's friend.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The narrator recalls that Garuda broke a bough a hundred yojanas long from a great banyan, carried it away
+      to spare the seers gathered on it, and then broke into Indra's palace and carried off the amrita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.33.28-34" }
+  - text: >-
+      When Indrajit's arrows, which are serpents, bind Rama and Lakshmana, Garuda arrives, the serpents flee, and
+      at his touch the brothers' wounds heal.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.33-41" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.49" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.37.14" }
+bonds:
+  - bond: child-of
+    target: person.vinata
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.36" }
+    note: The narrator names him by the metronymic Vainateya, son of Vinata.
+  - bond: child-of
+    target: person.vinata
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32" }
+  - bond: friend-of
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.garuda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.46" }
+    note: Garuda tells Rama he is his friend, dear as his own breath walking outside him.
+  - bond: servant-of
+    target: person.vishnu
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.7.34-35" }
+tags:
+  - ramayana
+  - bird
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

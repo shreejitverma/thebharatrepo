@@ -1,0 +1,68 @@
+id: person.trishiras-son-of-ravana
+type: person
+kind: person
+names:
+  en: Trishiras (son of Ravana)
+  iast: Triśiras Rāvaṇātmaja
+  native: त्रिशिरस्
+  alternates:
+    - Trimurdha
+  qualifier: three-headed son of Ravana
+summary: >-
+  Trishiras, the three-headed son of Ravana, rallies his grieving father after Kumbhakarna's death and rides
+  out with his brothers Devantaka, Narantaka and Atikaya. When Nila kills his uncle Mahodara he turns on
+  Hanuman, who seizes his sword and cuts off his heads with it. He is not Khara's general of the same name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Trishiras tells the mourning Ravana that brave men do not lament and offers to go out and kill
+      Rama himself.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.1-7" }
+  - text: >-
+      Hanuman takes the falling Trishiras's sword, seizes him by the crown and cuts off his heads with
+      it, as Shakra once beheaded the son of Tvashtr.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.37-42" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.47.19" }
+bonds:
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.21" }
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.42" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

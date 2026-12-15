@@ -1,0 +1,93 @@
+id: person.jambavan
+type: person
+kind: person
+names:
+  en: Jambavan
+  iast: Jāmbavān
+  native: जाम्बवान्
+  alternates:
+    - Jambavat
+    - Jambavant
+    - Jamvant
+  qualifier: elder of the rikshas, son of Brahma
+summary: >-
+  Jambavan, called the son of the Grandsire Brahma and a lord of the rikshas, is the eldest chief of the
+  southern search party in the Valmiki Ramayana. He tells Hanuman the story of his birth and rouses him to
+  leap the ocean, and in the war, though wounded, sends Hanuman to the mountain of healing herbs.
+summaries:
+  kids: >-
+    Jambavan was a wise old bear king. When the monkeys stood at the edge of the sea wondering who could jump
+    across, Jambavan reminded Hanuman how strong he really was. Later he told Hanuman where to find the
+    mountain of healing herbs.
+  teen: >-
+    Jambavan is the memory of the vanara host: he recalls circling Vishnu in his three strides and helping to
+    gather the herbs for the amrita, and he knows the story of Hanuman's birth. The text calls him the son of
+    Brahma, though a spy's report to Ravana names a father Gadgada.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jambavan, too old now for the leap, recalls that in his youth he circled Vishnu as he took his three
+      strides and gathered the herbs from which the amrita was made.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.64.14-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.30-31" }
+  - text: >-
+      Seeing the host in despair at the shore, Jambavan tells Hanuman the story of his birth and urges him to
+      leap the ocean.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.1-34" }
+  - text: >-
+      When Indrajit's arrows have felled the army, the wounded Jambavan asks first whether Hanuman lives, and
+      directs him to the mountain of herbs between the Rishabha and Kailasa peaks.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.14-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.29-34" }
+  - text: >-
+      Reporting the vanara chiefs to Ravana, the rakshasa Sarana makes Jambavan the younger brother of Dhumra,
+      lord of the rikshas, and the spy Shardula calls him a son of Gadgada; elsewhere the text calls him the
+      son of the Grandsire.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.10-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.2" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32" }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.2" }
+    note: >-
+      The narrator calls him the son of the Grandsire (pitamahasuta); at 6.61.14 he is the son of Prajapati.
+tags:
+  - ramayana
+  - riksha
+review:
+  status: draft
+  author: claude-opus-5-5

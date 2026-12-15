@@ -1,0 +1,153 @@
+id: person.vali
+type: person
+kind: person
+names:
+  en: Vali
+  iast: Vālin
+  native: वाली
+  alternates:
+    - Bali
+    - Valin
+    - Vaali
+  qualifier: vanara king of Kishkindha, son of Indra, elder brother of Sugriva
+summary: >-
+  Vali, son of Indra and of the vanara king Riksharajas, rules Kishkindha in the Valmiki Ramayana. After a
+  feud over his long fight with the asura Mayavi he drives out his younger brother Sugriva and takes his wife.
+  Rama, Sugriva's ally, shoots him from cover while the brothers fight; the dying Vali charges Rama with
+  wrongdoing, Rama answers him, and Vali entrusts his son Angada to Rama and Sugriva.
+summaries:
+  kids: >-
+    Vali was a mighty monkey king, the son of the god Indra. He quarrelled with his brother Sugriva and chased
+    him away. Rama, Sugriva's friend, shot Vali with an arrow during their fight. Before he died, Vali asked
+    Rama to look after his son Angada.
+  teen: >-
+    Vali's death is one of the hardest episodes of the epic. Rama shoots him from behind the trees while he
+    wrestles Sugriva, and the dying king argues that this was unjust. The poem gives Rama a long reply, and
+    readers and commentators have weighed the two speeches ever since.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Hidden among the trees, Rama shoots Vali in the chest while Vali is locked in combat with Sugriva.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.14.1" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.16.25-26" }
+  - text: >-
+      The fallen Vali reproaches Rama: he struck a vanara who was fighting someone else and had done him no
+      harm, a forest animal whose skin and flesh no righteous man may use, when Vali could himself have
+      fetched Sita back from Ravana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.17.13-44" }
+  - text: >-
+      Rama replies that the land belongs to the Ikshvakus and Bharata rules it, that Vali has lived with Ruma,
+      his younger brother's wife, a sin the law punishes with death, that he is bound by his promise to Sugriva,
+      and that kings may hunt animals from hiding without fault; Vali then accepts the answer and commends
+      Angada and Tara to Rama's care.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.18.4-39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.18.40-57" }
+  - text: >-
+      Rosalind Lefeber, in the annotated translation of the critical text, treats the killing of Vali as a
+      moral problem the poem itself raises, and records the arguments the classical commentators offered on
+      Rama's conduct.
+    grade: B
+    sources:
+      - src.lefeber-1994-ramayana-kiskindhakanda
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+bonds:
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.16.27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.17.11" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.30" }
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.sugriva
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.37" }
+    note: Sugriva says Vali's golden garland was given him by his father Indra.
+  - bond: child-of
+    target: person.riksharajas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.36.35" }
+  - bond: child-of
+    target: person.riksharajas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.56.5-6" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.16.25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.108" }
+    note: Struck by Rama's arrow at 4.16.25, Vali dies at 4.22.24.
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.narada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.55" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.14.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.48" }
+  - bond: cursed-by
+    target: person.matanga
+    telling: valmiki-ce
+    speaker: person.sugriva
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.41-42" }
+    note: >-
+      Blood from Dundubhi's body, which Vali hurled, falls on Matanga's hermitage, and the sage curses whoever
+      threw it to die if he enters the place.
+  - bond: ally-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.43" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

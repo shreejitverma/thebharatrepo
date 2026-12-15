@@ -1,0 +1,67 @@
+id: person.mainda
+type: person
+kind: person
+names:
+  en: Mainda
+  iast: Mainda
+  native: मैन्द
+  qualifier: vanara chief, son of the Ashvins, elder brother of Dvivida
+summary: >-
+  Mainda, elder brother of Dvivida, is a vanara son of the Ashvins in the Valmiki Ramayana, made unslayable by
+  Brahma. In the war at Lanka he kills the rakshasa Vajramushti with his fist, and the narrator calls Mainda and
+  Dvivida the maternal uncles of Angada.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Mainda kills Vajramushti with a blow of his fist, felling him with his chariot and horses.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.28" }
+  - text: >-
+      When Kumbha fells Dvivida, Mainda rushes at him to avenge his younger brother and is struck down in turn.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.9-12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32" }
+bonds:
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.23" }
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.13" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,87 @@
+id: person.sampati
+type: person
+kind: person
+names:
+  en: Sampati
+  iast: Saṃpāti
+  native: सम्पाति
+  alternates:
+    - Sampaati
+  qualifier: vulture, son of Aruna, elder brother of Jatayu
+summary: >-
+  Sampati, the vulture son of Aruna and elder brother of Jatayu, lives wingless on the Vindhya in the Valmiki
+  Ramayana. Coming upon the vanaras of the southern search as they fast to death, he learns of his brother's
+  death, tells them that Ravana holds Sita in Lanka across the sea, and sees his burnt wings grow back.
+summaries:
+  kids: >-
+    Sampati was Jatayu's older brother. Long ago he spread his wings to shield Jatayu from the burning sun,
+    and his own wings were burnt. Years later he told the monkeys searching for Sita that she was being kept
+    in Lanka, across the ocean.
+  teen: >-
+    Sampati's meeting with Angada's party turns the search. The vanaras first fear he will eat them; then the
+    news of Jatayu's death moves him to help, and he points them across the sea to Lanka. Through the power of
+    the sage Nishakara his wings grow back as he speaks.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sampati tells the vanaras that he and Jatayu once raced to the sun; when Jatayu faltered he covered him
+      with his wings, which burned, and he fell on the Vindhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.4-7" }
+  - text: >-
+      He tells them that Ravana, son of Vishravas, keeps Sita in Lanka, a city built by Vishvakarman on an
+      island a hundred yojanas out in the ocean.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.19-22" }
+  - text: >-
+      As he speaks with the vanaras his wings grow again, by the power of the sage Nishakara.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.62.8-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.33" }
+bonds:
+  - bond: child-of
+    target: person.aruna
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.33" }
+  - bond: child-of
+    target: person.aruna
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.61" }
+    note: Hanuman, telling Sita of the search, calls Sampati the son of Aruna.
+tags:
+  - ramayana
+  - bird
+review:
+  status: draft
+  author: claude-opus-5-5

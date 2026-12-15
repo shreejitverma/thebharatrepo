@@ -1,0 +1,97 @@
+id: person.shurpanakha
+type: person
+kind: person
+names:
+  en: Shurpanakha
+  iast: Śūrpaṇakhā
+  native: शूर्पणखा
+  alternates:
+    - Surpanakha
+    - Soorpanakha
+  qualifier: sister of Ravana
+summary: >-
+  Shurpanakha is the sister of Ravana, born to Kaikasi and the seer Vishrava. In the Panchavati forest she desires
+  Rama and offers herself as his wife; when she rushes at Sita, Lakshmana on Rama's order cuts off her ears and
+  nose. She goes first to Khara and then to Ravana, and her report sets the abduction of Sita in motion.
+summaries:
+  kids: >-
+    Shurpanakha is Ravana's sister. She met Rama in the forest and wanted to marry him. When she attacked Sita,
+    Lakshmana cut off her nose and ears. She ran to her brothers Khara and Ravana for revenge, which led to the
+    great conflict of the Ramayana.
+  teen: >-
+    Shurpanakha's meeting with Rama turns the forest story toward war. The text tells it plainly: her proposal,
+    the brothers' mockery, her attack on Sita and her mutilation by Lakshmana at Rama's word. She then rouses Khara
+    and, after his fall, Ravana. The Uttara Kanda adds that she was a widow, her Kalakeya husband killed by Ravana
+    himself.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      At Panchavati Shurpanakha sees Rama and desires him; she names her brothers Ravana, Kumbhakarna, Vibhishana,
+      Khara and Dushana and asks Rama to take her as his wife in place of Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.16.5-22" }
+  - text: >-
+      When she rushes at Sita, Rama holds her off and tells Lakshmana that there should be no jesting with such
+      beings and that he should disfigure her; Lakshmana draws his sword and cuts off her ears and nose.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.17.17-22" }
+  - text: >-
+      After Khara's army is destroyed she berates Ravana before his ministers and urges him to kill Rama and take
+      Sita as his wife.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.31.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.32.20-23" }
+  - text: >-
+      In the Uttara Kanda Ravana gives her in marriage to the Kalakeya danava Vidyujjihva, later kills him unknowing
+      in battle, and sends her to live under Khara's protection in the Dandaka forest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.1-2" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.19-31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.16.5" }
+bonds:
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.17-27" }
+    note: >-
+      Vishrava tells Kaikasi she will bear him cruel rakshasa children, and she bears four, Shurpanakha the third.
+  - bond: child-of
+    target: person.kaikasi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.27" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

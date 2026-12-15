@@ -89,6 +89,11 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.64.15" }
     note: >-
       Quoted within Shatananda's narration.
+  - bond: purohita-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.5.1" }
   - bond: friend-of
     target: person.vishvamitra
     telling: valmiki-ce

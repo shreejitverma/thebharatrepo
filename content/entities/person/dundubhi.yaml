@@ -1,0 +1,79 @@
+id: person.dundubhi
+type: person
+kind: person
+names:
+  en: Dundubhi
+  iast: Dundubhi
+  native: दुन्दुभि
+  qualifier: buffalo-shaped asura killed by Vali
+summary: >-
+  Dundubhi is an asura in the form of a buffalo in the Valmiki Ramayana. Sugriva tells Rama how, proud of a
+  boon, he challenged the Ocean and then Himavat, who sent him to Vali at Kishkindha, where Vali killed him and
+  hurled the carcass a yojana away. The text gives conflicting accounts of his kin and of where he died.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sugriva says the buffalo Dundubhi, maddened by a boon, challenged the Ocean and then Himavat to fight,
+      and Himavat sent him on to Vali at Kishkindha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.7-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.20-24" }
+  - text: >-
+      In Sugriva's later account of his travels, Vali chases Dundubhi into a cave on Mount Malaya, the episode
+      that Sugriva earlier told of Mayavi, while the Uttara Kanda makes Dundubhi and Mayavi the two sons of the
+      asura Maya by the apsaras Hema.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.45.3-9" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4" }
+bonds:
+  - bond: slain-by
+    target: person.vali
+    telling: valmiki-ce
+    speaker: person.sugriva
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.38-39" }
+  - bond: child-of
+    target: person.maya-danava
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+  - bond: child-of
+    target: person.hema
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

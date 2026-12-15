@@ -1,0 +1,100 @@
+id: person.kusha
+type: person
+kind: person
+names:
+  en: Kusha
+  iast: Kuśa
+  native: कुश
+  qualifier: "son of Rama and Sita, twin of Lava"
+summary: >-
+  Kusha, the elder of the twin sons born to Sita at Valmiki's hermitage, is a son of Rama. Valmiki names him
+  for the kusha grass of the rite that protects the newborn twins and teaches him and his brother Lava to sing
+  the Ramayana; at the end of his reign Rama installs Kusha as king in Kosala.
+summaries:
+  kids: >-
+    Kusha and his twin brother Lava were the sons of Rama and Sita, born in the hermitage of the sage Valmiki.
+    Valmiki taught them to sing the Ramayana, and they sang it before Rama himself.
+  teen: >-
+    Born after Sita's exile, Kusha is named for the kusha grass Valmiki uses to protect the newborn twins. The
+    boys learn the poem from Valmiki and sing it at Rama's horse sacrifice; when Rama leaves the world he
+    makes Kusha king of Kushavati in Kosala.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sita gives birth to two boys at Valmiki's hermitage on the night Shatrughna lodges there.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.1" }
+  - text: >-
+      Valmiki names the first-born Kusha after the consecrated kusha grass used in the rite that protects the
+      twins.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.4-5" }
+  - text: >-
+      Valmiki teaches Kusha and Lava the whole Ramayana, and later sends them to sing it at Rama's sacrifice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.4.4-6" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.84.3-5" }
+  - text: >-
+      Before leaving the world Rama consecrates Kusha in Kosala, at the city of Kushavati by the Vindhya.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.97.17-18" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.98.4" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.58.5" }
+bonds:
+  - bond: child-of
+    target: person.sita
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.1" }
+  - bond: child-of
+    target: person.rama
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.9" }
+  - bond: child-of
+    target: person.rama
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.valmiki
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.87.16" }
+  - bond: pupil-of
+    target: person.valmiki
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.4.4-5" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

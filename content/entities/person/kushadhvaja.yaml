@@ -1,0 +1,69 @@
+id: person.kushadhvaja
+type: person
+kind: person
+names:
+  en: Kushadhvaja
+  iast: Kuśadhvaja
+  native: कुशध्वज
+  qualifier: "younger brother of Janaka, king of Sankashya"
+summary: >-
+  Kushadhvaja, King Janaka's younger brother, rules Sankashya on the river Ikshumati. Janaka installs him
+  there after killing its king Sudhanvan, and his two daughters, Mandavi and Shrutakirti, marry Bharata and
+  Shatrughna.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Janaka sends for his younger brother Kushadhvaja, who dwells at Sankashya by the Ikshumati, to attend
+      the sacrifice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.2-6" }
+  - text: >-
+      After killing Sudhanvan of Sankashya, Janaka consecrates Kushadhvaja as king there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.2" }
+bonds:
+  - bond: child-of
+    target: person.hrasvaroman
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.janaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.13" }
+  - bond: kin-of
+    target: person.janaka
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.8" }
+    note: >-
+      The narrator calls the two kings brothers; Janaka calls Kushadhvaja his younger brother (1.69.2).
+tags:
+  - ramayana
+  - videha
+review:
+  status: draft
+  author: claude-opus-5-5

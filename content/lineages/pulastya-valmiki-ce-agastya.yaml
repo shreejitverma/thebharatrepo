@@ -1,0 +1,51 @@
+# Agastya's account of Ravana's house in the Uttara Kanda (7.2-7.12), told to Rama after his return: Pulastya, son of
+# Prajapati; Vishrava, born to Trinabindu's daughter; Vaishravana (Kubera), born to Bharadvaja's daughter; the four
+# children of Kaikasi; and Meghanada (Indrajit), born to Mandodari. The sargas between (7.4-7.8) tell the older line of
+# Sukesha, recorded as lineage.sukesha-valmiki-ce-agastya. The mothers who have no record are named only.
+id: lineage.pulastya-valmiki-ce-agastya
+house: house.pulastya
+telling: valmiki-ce
+context: >-
+  Agastya, asked by Rama after the war where Ravana and his kin came from, recounts the house of Pulastya, son of
+  Prajapati: the birth of Vishrava, of his son Vaishravana, of Kaikasi's four children Dashagriva, Kumbhakarna,
+  Shurpanakha and Vibhishana, and of Ravana's son Meghanada.
+source: { id: src.shah-1975-uttarakanda, locator: "7.2-12" }
+members:
+  - entity: person.brahma
+  - entity: person.pulastya
+    link: child
+    locator: "7.2.4"
+  - entity: person.vishravas
+    link: child
+    mother: { name: { en: Daughter of Trinabindu } }
+    locator: "7.2.26-28"
+  - entity: person.kubera
+    link: child
+    mother: { name: { en: Daughter of Bharadvaja } }
+    locator: "7.3.3-7"
+  - entity: person.ravana
+    link: child
+    parent: person.vishravas
+    mother: { entity: person.kaikasi }
+    locator: "7.9.21-25"
+  - entity: person.kumbhakarna
+    link: child
+    parent: person.vishravas
+    mother: { entity: person.kaikasi }
+    locator: "7.9.26"
+  - entity: person.shurpanakha
+    link: child
+    parent: person.vishravas
+    mother: { entity: person.kaikasi }
+    locator: "7.9.27"
+  - entity: person.vibhishana
+    link: child
+    parent: person.vishravas
+    mother: { entity: person.kaikasi }
+    locator: "7.9.27"
+  - entity: person.indrajit
+    link: child
+    parent: person.ravana
+    mother: { entity: person.mandodari }
+    locator: "7.12.26-28"
+review: { status: draft, author: claude-opus-5-5 }

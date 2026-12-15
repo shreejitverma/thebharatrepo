@@ -1,0 +1,81 @@
+id: person.nikumbha
+type: person
+kind: person
+names:
+  en: Nikumbha
+  iast: Nikumbha
+  native: निकुम्भ
+  qualifier: younger son of Kumbhakarna
+summary: >-
+  Nikumbha, a son of Kumbhakarna, sits among Ravana's counsellors and boasts in his council before the war.
+  He goes out with his brother Kumbha after Lanka is burnt, carries Hanuman off in his grip and is killed
+  when Hanuman wrenches off his head.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Hanuman breaks Nikumbha's hold, throws him down and tears off his head.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.64.20-24" }
+  - text: >-
+      At 6.33.34 Nila beheads either Nikumbha and a charioteer or only Nikumbha's charioteer, as the
+      verse may be read; Nikumbha is alive at 6.47.21 and 6.62.37 and dies at Hanuman's hands at
+      6.64.23.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.34" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.62.37" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.64.23" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.47.11" }
+bonds:
+  - bond: child-of
+    target: person.kumbhakarna
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.8.12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.62.37" }
+    note: >-
+      Called kaumbhakarṇi, son of Kumbhakarna, as he speaks in Ravana's council (6.8.12), and one of
+      Kumbhakarna's two sons whom Ravana sends out (6.62.37).
+  - bond: minister-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.47.11" }
+    note: >-
+      A Nikumbha sits beside Ravana among his counsellors when Hanuman is brought in; that he is
+      Kumbhakarna's son rests on the name alone.
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.64.24" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

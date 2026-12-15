@@ -1,0 +1,93 @@
+id: person.dasharatha
+type: person
+kind: person
+names:
+  en: Dasharatha
+  iast: Daśaratha
+  native: दशरथ
+  alternates:
+    - Dasaratha
+  qualifier: "king of Ayodhya, father of Rama"
+summary: >-
+  Dasharatha, king of Ayodhya in the line of Ikshvaku, is the father of Rama, Bharata, Lakshmana and
+  Shatrughna in the Valmiki Ramayana. Bound by two boons he once granted his queen Kaikeyi, he consents to
+  Rama's exile and dies of grief soon after.
+summaries:
+  kids: >-
+    Dasharatha was the king of Ayodhya and the father of Rama and his three brothers. He had promised his
+    queen Kaikeyi two wishes, and when she asked for Rama to be sent to the forest, he kept his word and died
+    of sorrow.
+  teen: >-
+    In the Valmiki Ramayana Dasharatha gains four sons through a great sacrifice. His promise of two boons to
+    Kaikeyi forces him to send Rama, his eldest son, into exile, and he dies grieving, as a blind ascetic
+    whose son he had killed by mistake had cursed him to.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      After his horse sacrifice, Dasharatha receives a vessel of payasa from a being who rises from the fire,
+      and shares it among his queens Kausalya, Sumitra and Kaikeyi so that they may bear sons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.21-27" }
+  - text: >-
+      Four sons are born to him: Rama of Kausalya, Bharata of Kaikeyi, and Lakshmana and Shatrughna of
+      Sumitra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6-10" }
+  - text: >-
+      Kaikeyi claims the two boons he had granted her: Bharata is to be consecrated in Rama's place, and Rama
+      is to live in the Dandaka forest as an ascetic for fourteen years.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.26-29" }
+  - text: >-
+      Recalling the curse of the blind ascetic whose son he had shot by mistake, Dasharatha dies at midnight
+      grieving for the exiled Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.45-46" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.56-57" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.5.9" }
+bonds:
+  - bond: child-of
+    target: person.aja
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.28" }
+  - bond: ally-of
+    target: person.valmiki
+    telling: valmiki-ce
+    speaker: person.lakshmana
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.46.16" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

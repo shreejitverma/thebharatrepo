@@ -1,0 +1,110 @@
+id: person.khara
+type: person
+kind: person
+names:
+  en: Khara
+  iast: Khara
+  native: खर
+  qualifier: rakshasa lord of Janasthana
+summary: >-
+  Khara is the rakshasa who holds Janasthana in the Dandaka forest with fourteen thousand warriors. When
+  Shurpanakha comes to him mutilated, he sends rakshasas against Rama and then marches himself, and Rama kills
+  him with an arrow given by Indra. The text calls him Ravana's brother in several speeches, while in the Uttara
+  Kanda Ravana calls him the son of his mother's sister.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Stung by his sister's reproaches, Khara orders his commander Dushana to ready the fourteen thousand
+      rakshasas who follow his will, and after a long fight Rama strikes him in the chest with an arrow that
+      Indra had given, and he falls burning.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.21.7-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.29.24-27" }
+  - text: >-
+      The text does not settle Khara's kinship with Ravana: Ravana and Mandodari call him Ravana's brother,
+      and in the Uttara Kanda Ravana, giving him the Dandaka forest, tells Shurpanakha that Khara is the son of
+      her mother's sister.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.34.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.11" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.28-31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.108.11" }
+bonds:
+  - bond: kin-of
+    target: person.shurpanakha
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.18.1" }
+    note: >-
+      The narrator calls the mutilated Shurpanakha Khara's sister when he questions her.
+  - bond: kin-of
+    target: person.shurpanakha
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.shurpanakha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.16.20" }
+  - bond: kin-of
+    target: person.shurpanakha
+    relation: cousin
+    telling: valmiki-ce
+    speaker: person.ravana
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.30" }
+    note: >-
+      Ravana calls Khara her brother and in the same verse the son of her mother's sister, who is not named.
+  - bond: kin-of
+    target: person.ravana
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.ravana
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.34.2" }
+  - bond: kin-of
+    target: person.ravana
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.92.18" }
+  - bond: kin-of
+    target: person.ravana
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.mandodari
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.11" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.29.24-27" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

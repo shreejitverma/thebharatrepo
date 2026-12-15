@@ -1,0 +1,55 @@
+id: person.dadhimukha
+type: person
+kind: person
+names:
+  en: Dadhimukha
+  iast: Dadhimukha
+  native: दधिमुख
+  alternates:
+    - Dadhivaktra
+  qualifier: guardian of the Madhuvana, maternal uncle of Sugriva
+summary: >-
+  Dadhimukha, maternal uncle of Sugriva, guards the Madhuvana, Sugriva's honey grove, in the Valmiki Ramayana.
+  When the returning search party plunders the grove in celebration, he tries to stop them, is roughly handled,
+  and hurries to Sugriva, who reads the raid as a sign that Sita has been found.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The Madhuvana, Sugriva's guarded grove, is kept by Dadhimukha, maternal uncle of the vanara king.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.59.8-9" }
+  - text: >-
+      After the vanaras plunder the grove, Dadhimukha goes with its keepers to Sugriva to report them, and
+      Sugriva tells Lakshmana that such a raid can only mean the search party has found Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.60.30-34" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.61.3-16" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.59.9" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

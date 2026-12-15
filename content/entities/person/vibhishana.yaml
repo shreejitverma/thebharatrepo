@@ -1,0 +1,121 @@
+id: person.vibhishana
+type: person
+kind: person
+names:
+  en: Vibhishana
+  iast: Vibhīṣaṇa
+  native: विभीषण
+  alternates:
+    - Bibhishana
+    - Vibheeshan
+  qualifier: righteous brother of Ravana, king of Lanka after him
+summary: >-
+  Vibhishana is the youngest son of Kaikasi and the seer Vishrava and the one brother of Ravana devoted to
+  dharma. When Ravana scorns his advice to return Sita, he leaves Lanka, takes refuge with Rama, is consecrated
+  king of the rakshasas and guides the war against his own house. After Ravana's death he performs his brother's
+  funeral rites and is installed in Lanka.
+summaries:
+  kids: >-
+    Vibhishana is Ravana's youngest brother. He always tried to do what was right and told Ravana to give Sita
+    back. Ravana spoke harshly to him, so he left Lanka and joined Rama. After the war Rama made him king of
+    Lanka.
+  teen: >-
+    Vibhishana is the rakshasa who chooses dharma over family. Brahma's boon in the Uttara Kanda is that his mind
+    should never turn to wrong. In the war books he counsels peace, is insulted by Ravana, crosses to Rama with four
+    companions and becomes his ally and guide; the critical text has Ravana rebuke him but not kick him.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In the Uttara Kanda Vibhishana asks Brahma that his mind stay fixed on dharma in every state of life, and
+      Brahma grants that and immortality as well.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.24-30" }
+  - text: >-
+      When Ravana answers his counsel with insults, Vibhishana rises into the air with four rakshasas, tells
+      Ravana that he will not bear the false words, and leaves; the critical text tells of a harsh rebuke, not of a
+      kick.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.10.1-16" }
+  - text: >-
+      Rama has Lakshmana consecrate Vibhishana king of the rakshasas with sea water on the shore, and after the war
+      again in Lanka itself.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.13.7-9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.100.9-13" }
+  - text: >-
+      Vibhishana at first refuses Ravana the funeral rites as an enemy in a brother's form; at Rama's word that
+      enmity ends with death, he performs them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.32-42" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.16.20" }
+bonds:
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.20-27" }
+    note: >-
+      Vishrava foretells that Kaikasi's last son will be righteous and worthy of his line, and she bears him last of
+      the four.
+  - bond: child-of
+    target: person.kaikasi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.27" }
+  - bond: minister-of
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.maricha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.35.21" }
+  - bond: ally-of
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.28.34" }
+  - bond: devotee-of
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.100.9" }
+  - bond: boon-from
+    target: person.brahma
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.29-30" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

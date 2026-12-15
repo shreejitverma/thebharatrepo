@@ -1,0 +1,53 @@
+id: person.shatrughati
+type: person
+kind: person
+names:
+  en: Shatrughati
+  iast: Śatrughātin
+  native: शत्रुघाती
+  qualifier: "son of Shatrughna, king of Vaidisha"
+summary: >-
+  Shatrughati, a son of Shatrughna, is consecrated king of Vaidisha by his father before Shatrughna follows
+  Rama out of the world.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Shatrughna consecrates his two sons and gives Vaidisha to Shatrughati.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.98.9-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.98.9" }
+bonds:
+  - bond: child-of
+    target: person.shatrughna
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.98.9" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

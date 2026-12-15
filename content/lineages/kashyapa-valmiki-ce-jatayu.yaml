@@ -1,7 +1,7 @@
 # Jatayu's account of the descent of beings (3.13.10-33), spoken to Rama on the way to Panchavati. Every tie is
 # Jatayu's statement, so the figures who have pages are name-only members aligned to them (alignKey); a lineage
-# never creates a bond. Node keys that are ledger ids of entities not yet written (vinata, kadru, surasa, surabhi,
-# airavata, garuda, aruna, sampati, jatayu) become entity or aligned members when those records are added.
+# never creates a bond. Node keys that are ledger ids of entities not yet written (kadru, surasa, surabhi, airavata)
+# become aligned members when those records are added, as Vinata, Garuda, Aruna, Sampati and Jatayu have.
 # Kashyapa takes eight of Daksha's daughters and promises them sons like himself (3.13.11-13), so he is named as the
 # begetter of their first children. Classes of beings the passage derives (birds, beasts, humans, trees) are not members.
 id: lineage.kashyapa-valmiki-ce-jatayu
@@ -141,10 +141,11 @@ members:
     link: child
     parent: shuki
     locator: "3.13.20"
-  - node: vinata
+  - node: vinata-recited
     name: { en: Vinata, iast: Vinatā }
     link: child
     parent: nata
+    alignKey: person.vinata
     locator: "3.13.20"
   - node: mrigi
     name: { en: Mrigi, iast: Mṛgī }
@@ -226,27 +227,31 @@ members:
     link: child
     parent: surabhi
     locator: "3.13.27"
-  - node: garuda
+  - node: garuda-recited
     name: { en: Garuda, iast: Garuḍa }
     link: child
-    parent: vinata
+    parent: vinata-recited
+    alignKey: person.garuda
     locator: "3.13.32"
-  - node: aruna
+  - node: aruna-recited
     name: { en: Aruna, iast: Aruṇa }
     link: child
-    parent: vinata
+    parent: vinata-recited
+    alignKey: person.aruna
     locator: "3.13.32"
-  - node: sampati
+  - node: sampati-recited
     name: { en: Sampati, iast: Saṃpāti }
     link: child
-    parent: aruna
+    parent: aruna-recited
+    alignKey: person.sampati
     locator: "3.13.33"
   # Jatayu calls himself the son of Shyeni (śyenīputra) without saying she is Tamra's daughter of 3.13.17, so his
   # mother is named, not joined to that node. The verse gives no mother for his elder brother.
-  - node: jatayu
+  - node: jatayu-recited
     name: { en: Jatayu, iast: Jaṭāyu }
     link: child
-    parent: aruna
+    parent: aruna-recited
     mother: { name: { en: Shyeni, iast: Śyenī } }
+    alignKey: person.jatayu
     locator: "3.13.33"
 review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,71 @@
+id: person.dilipa
+type: person
+kind: person
+names:
+  en: Dilipa
+  iast: Dilīpa
+  native: दिलीप
+  qualifier: "son of Amshuman, father of Bhagiratha"
+summary: >-
+  Dilipa, son of Amshuman, is a king of the Ikshvaku line who grieves for the sixty thousand sons of Sagara
+  but finds no way to bring the Ganga down to purify them. He rules for thirty thousand years and leaves the
+  kingdom to his son Bhagiratha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Hearing of the destruction of Sagara's sons, Dilipa ponders how to bring down the Ganga for them, and
+      his son Bhagiratha is born.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.5-7" }
+  - text: >-
+      Dilipa performs many sacrifices, rules for thirty thousand years, and dies of illness without finding a
+      way, having consecrated Bhagiratha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.8-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.41.2" }
+bonds:
+  - bond: child-of
+    target: person.amshuman
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.2" }
+  - bond: child-of
+    target: person.amshuman
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.21" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

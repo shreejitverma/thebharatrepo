@@ -1,0 +1,61 @@
+id: person.mandhata
+type: person
+kind: person
+names:
+  en: Mandhata
+  iast: Māndhātṛ
+  native: मान्धाता
+  alternates:
+    - Mandhatri
+    - Mandhatr
+  qualifier: "son of Yuvanashva, king of Ayodhya"
+summary: >-
+  Mandhata, son of Yuvanashva, is a king of Ayodhya in the Ikshvaku line. In Chyavana's account in the Uttara
+  Kanda he conquers the earth, sets out to win Indra's realm, and is burnt with his army by the trident of the
+  rakshasa Lavana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Chyavana tells that Mandhata, son of Yuvanashva, brought the whole earth under his rule and then set out
+      to conquer the world of the gods.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.59.5-6" }
+  - text: >-
+      Lavana hurls his trident, which burns Mandhata to ashes with his servants, army and mounts.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.59.20-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.22" }
+bonds:
+  - bond: slain-by
+    target: person.lavana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.59.20-22" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

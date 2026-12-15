@@ -1,0 +1,57 @@
+id: person.suparshva
+type: person
+kind: person
+names:
+  en: Suparshva
+  iast: Supārśva
+  native: सुपार्श्व
+  qualifier: vulture, son of Sampati; not the rakshasa of the same name
+summary: >-
+  Suparshva is the son of the vulture Sampati in the Valmiki Ramayana, who feeds his wingless father. Sampati
+  tells the vanaras how Suparshva, keeping watch at Mount Mahendra, let Ravana pass carrying a weeping woman,
+  and so learned that Sita had been taken.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sampati says his son Suparshva, watching the sea's edge by Mount Mahendra for food, saw a dark being carry
+      off a shining woman and let him go when he asked politely; the seers then told him it was Ravana with
+      Rama's wife.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.58.8-23" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.58.8" }
+bonds:
+  - bond: child-of
+    target: person.sampati
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.sampati
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.58.8" }
+tags:
+  - ramayana
+  - bird
+review:
+  status: draft
+  author: claude-opus-5-5

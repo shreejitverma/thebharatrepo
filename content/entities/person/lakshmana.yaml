@@ -1,0 +1,108 @@
+id: person.lakshmana
+type: person
+kind: person
+names:
+  en: Lakshmana
+  iast: Lakṣmaṇa
+  native: लक्ष्मण
+  alternates:
+    - Laxman
+    - Lakshman
+    - Saumitri
+  qualifier: "son of Dasharatha and Sumitra, Rama's companion"
+summary: >-
+  Lakshmana, son of King Dasharatha and Queen Sumitra, is Rama's devoted younger brother and companion in
+  exile in the Valmiki Ramayana. He follows Rama into the forest, kills Ravana's son Indrajit in the war, and
+  in the Uttara Kanda leaves Sita by the Ganga at Rama's command.
+summaries:
+  kids: >-
+    Lakshmana was Rama's younger brother. He left the comforts of Ayodhya to stay at Rama's side in the forest
+    for fourteen years, and he fought bravely in the war against Ravana.
+  teen: >-
+    Lakshmana is born, with his brother Shatrughna, as a share of Vishnu. He chooses exile with Rama, guards
+    him and Sita in the forest, and kills Indrajit. In the Uttara Kanda he obeys Rama's painful order to leave
+    Sita across the Ganga, and at the end goes to heaven from the bank of the Sarayu.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sumitra gives birth to Lakshmana and Shatrughna, the two endowed with a share of Vishnu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+  - text: >-
+      Lakshmana kills Indrajit, son of Ravana, with an arrow charged with Indra's weapon.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.78.30-33" }
+  - text: >-
+      At Rama's command Lakshmana takes Sita across the Ganga by boat and tells her that she is abandoned.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.46.1-4" }
+  - text: >-
+      Sent away by Rama, Lakshmana goes to the Sarayu, stops his breath, and is carried bodily to heaven by
+      Indra.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.96.14-17" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+bonds:
+  - bond: child-of
+    target: person.sumitra
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+  - bond: child-of
+    target: person.dasharatha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.96.18" }
+  - bond: child-of
+    target: person.dasharatha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.30" }
+  - bond: incarnation-of
+    target: person.vishnu
+    portion: partial
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.96.18" }
+    note: >-
+      Born with Shatrughna, the two endowed with a share of Vishnu; at his death the gods welcome him as a
+      quarter of Vishnu.
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

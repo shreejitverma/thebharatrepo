@@ -1,0 +1,81 @@
+id: person.viradha
+type: person
+kind: person
+names:
+  en: Viradha
+  iast: Virādha
+  native: विराध
+  qualifier: man-eating rakshasa of the Dandaka forest, the cursed gandharva Tumburu
+summary: >-
+  Viradha is the man-eating rakshasa who seizes Sita as Rama, Lakshmana and Sita enter the Dandaka forest. By
+  Brahma's boon no weapon can cut or pierce him, so the brothers break his arms and bury him in a pit. Dying,
+  he tells Rama that he is the gandharva Tumburu, cursed by Vaishravana to a rakshasa's body until Rama should
+  kill him.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Viradha snatches Sita up and declares that she will be his wife; he names himself the son of Jaya and
+      Shatahrada and says Brahma made him proof against every weapon.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.2.10-13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.3.5-6" }
+  - text: >-
+      With his arms broken by Lakshmana and Rama, he explains that he is the gandharva Tumburu, cursed by
+      Vaishravana for his attachment to Rambha, asks to be laid in a pit as is the rakshasas' custom, and goes
+      to heaven as they bury him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.3.15-26" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.2.12" }
+bonds:
+  - bond: boon-from
+    target: person.brahma
+    telling: valmiki-ce
+    speaker: person.viradha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.3.6" }
+    note: >-
+      The boon makes him impossible to cut or pierce with a weapon.
+  - bond: cursed-by
+    target: person.kubera
+    telling: valmiki-ce
+    speaker: person.viradha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.3.18-21" }
+    note: >-
+      Cursed as the gandharva Tumburu, to be released when Rama kills him.
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.3.25-27" }
+    note: >-
+      Lakshmana breaks one arm and Rama the other, and the two bury him; the verse of his death has both brothers
+      as its subject.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

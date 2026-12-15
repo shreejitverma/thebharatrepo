@@ -1,0 +1,67 @@
+id: person.malyavan
+type: person
+kind: person
+names:
+  en: Malyavan
+  iast: Mālyavat
+  native: माल्यवत्
+  alternates:
+    - Malyavat
+  qualifier: eldest son of Sukesha, elder kinsman of Ravana
+summary: >-
+  Malyavan is the eldest of the three sons of Sukesha who first rule Lanka in the Uttara Kanda. He alone turns to
+  face Vishnu in the rout and wounds him before Garuda's wings blow him away. In the Yuddha Kanda an aged
+  Malyavan, a senior kinsman of Ravana's mother, counsels peace and the return of Sita, saying that Rama is Vishnu
+  in human form, and is rebuffed.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      As the rakshasas flee, Malyavan turns back, reproaches Vishnu for striking those who retreat, wounds him with a
+      spear and a fist, and is driven off by the wind of Garuda's wings, after which the rakshasas abandon Lanka for
+      Patala.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.8.1-21" }
+  - text: >-
+      In Ravana's council the wise Malyavan, his mother's elder kinsman, advises peace with Rama and the return of
+      Sita, citing evil omens and declaring that he takes Rama to be Vishnu in a human body.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.26.5-9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.26.29-32" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.26.5" }
+bonds:
+  - bond: child-of
+    target: person.sukesha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.5" }
+    note: His mother is Devavati, daughter of the gandharva Gramani.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

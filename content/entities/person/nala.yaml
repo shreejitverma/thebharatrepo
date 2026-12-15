@@ -1,0 +1,52 @@
+id: person.nala
+type: person
+kind: person
+names:
+  en: Nala
+  iast: Nala
+  native: नल
+  qualifier: vanara chief, builder of the bridge to Lanka
+summary: >-
+  Nala is the vanara chief who builds the bridge across the ocean to Lanka in the Valmiki Ramayana. The Ocean
+  names him a son of the divine craftsman Vishvakarman, and Nala says his father granted his mother a boon, so
+  that he shares his father's skill.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The Ocean tells Rama that Nala, son of Vishvakarman, should build the bridge, and Nala says that
+      Vishvakarman gave his mother a boon on Mount Mandara and that he is his aurasa son.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.8-12" }
+  - text: >-
+      Nala builds a causeway ten yojanas wide and a hundred long across the ocean.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.20-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.13.4" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

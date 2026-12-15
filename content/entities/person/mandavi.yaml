@@ -1,0 +1,74 @@
+id: person.mandavi
+type: person
+kind: person
+names:
+  en: Mandavi
+  iast: Māṇḍavī
+  native: माण्डवी
+  qualifier: "daughter of Kushadhvaja, wife of Bharata"
+summary: >-
+  Mandavi, a daughter of Kushadhvaja, is married to Bharata at Mithila in the same ceremony as Sita, Urmila
+  and her sister Shrutakirti.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      At Vishvamitra's request Janaka agrees that the two daughters of Kushadhvaja shall be the wives of
+      Bharata and Shatrughna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.71.5-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.71.10" }
+  - text: >-
+      Janaka tells Bharata to take Mandavi's hand, and the four brothers marry before the fire.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.22-23" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.72.19" }
+bonds:
+  - bond: child-of
+    target: person.kushadhvaja
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.janaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.71.10" }
+    note: >-
+      Janaka gives Kushadhvaja's two daughters to Bharata and Shatrughna; their names come at the wedding
+      (1.72.19-20).
+  - bond: spouse-of
+    target: person.bharata
+    marriage: given by Janaka at Mithila
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.22-23" }
+    note: >-
+      Janaka names the pair; the narrator tells of the four marriages.
+tags:
+  - ramayana
+  - videha
+review:
+  status: draft
+  author: claude-opus-5-5

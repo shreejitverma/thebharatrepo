@@ -1,0 +1,79 @@
+id: person.mahodara-ravana-brother
+type: person
+kind: person
+names:
+  en: Mahodara (brother of Ravana)
+  iast: Mahodara
+  native: महोदर
+  qualifier: brother of Ravana, killed by Nila
+summary: >-
+  Mahodara, a brother of Ravana, mocks Kumbhakarna in council and proposes a ruse to win Sita by announcing
+  that Rama has been killed. Ravana sends him and Mahaparshva to guard the princes in battle, and Nila kills
+  him with a mountain peak. The Yuddha Kanda also has a minister Mahodara whom Sugriva kills.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Mahodara proposes to Ravana that he and four others go out as if to kill Rama and have it
+      proclaimed that they have, so that Sita will yield.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.52.19-24" }
+  - text: >-
+      Nila hurls a mountain peak on Mahodara's head and kills him with the elephant he rides.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.27-28" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.9.1" }
+bonds:
+  - bond: kin-of
+    target: person.ravana
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.16" }
+    note: >-
+      Ravana sends his two brothers Mahodara and Mahaparshva to protect the princes; Atikaya calls the
+      two his paternal uncles at 6.59.2. Their parents are not named.
+  - bond: kin-of
+    target: person.kumbhakarna
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.56.4" }
+  - bond: kin-of
+    target: person.mahaparshva-ravana-brother
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.2" }
+  - bond: slain-by
+    target: person.nila
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.27-28" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

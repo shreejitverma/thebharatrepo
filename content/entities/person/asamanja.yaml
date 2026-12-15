@@ -1,0 +1,80 @@
+id: person.asamanja
+type: person
+kind: person
+names:
+  en: Asamanja
+  iast: Asamañja
+  native: असमञ्ज
+  alternates:
+    - Asamanjas
+  qualifier: "son of Sagara and Keshini, banished prince"
+summary: >-
+  Asamanja, the son of King Sagara by Keshini, torments the people of Ayodhya by throwing their children into
+  the Sarayu, and his father banishes him. His son Amshuman continues the line.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Asamanja seizes children of the town and throws them into the Sarayu, laughing as they drown, and Sagara
+      banishes him from the city.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.20-21" }
+  - text: >-
+      Dasharatha's minister Siddhartha retells the story to Kaikeyi, who has cited it as a precedent for
+      Rama's banishment, to show that Asamanja's exile was a punishment for real crimes.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.32.12-20" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.37.16" }
+bonds:
+  - bond: child-of
+    target: person.sagara
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.16" }
+  - bond: child-of
+    target: person.keshini
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.16" }
+  - bond: child-of
+    target: person.sagara
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.20" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

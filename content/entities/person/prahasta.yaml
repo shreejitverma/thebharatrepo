@@ -1,0 +1,71 @@
+id: person.prahasta
+type: person
+kind: person
+names:
+  en: Prahasta
+  iast: Prahasta
+  native: प्रहस्त
+  qualifier: commander of Ravana's army
+summary: >-
+  Prahasta is Ravana's chief minister and the commander of his army. In the Uttara Kanda he is a son of
+  Sumali and urges the young Ravana to take Lanka from Kubera. He questions Hanuman in Ravana's court, and
+  in the war he leads a sortie and is killed by Nila with a rock.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Prahasta, son of Sumali, argues that brothers have no claim on the brave and carries Ravana's
+      demand for Lanka to Kubera.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.35" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.11-24" }
+  - text: >-
+      Nila brings a great rock down on Prahasta's head, and the commander falls dead.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.44-48" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.16" }
+bonds:
+  - bond: child-of
+    target: person.sumali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.35" }
+  - bond: minister-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.48.2" }
+  - bond: slain-by
+    target: person.nila
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.48" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -88,6 +88,17 @@ bonds:
     speaker: person.vishvamitra
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.34.13-14" }
+  - bond: child-of
+    target: person.bhagiratha
+    role: father
+    parentage: adoptive
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.43.5-6" }
+    note: >-
+      Brahma tells Bhagiratha that the Ganga will be his eldest daughter and be known as Bhagirathi; the words are
+      quoted in Vishvamitra's narration.
 tags:
   - ramayana
   - deity

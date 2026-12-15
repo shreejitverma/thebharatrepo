@@ -1,0 +1,85 @@
+id: person.lavana
+type: person
+kind: person
+names:
+  en: Lavana
+  iast: Lavaṇa
+  native: लवण
+  qualifier: son of Madhu, slain by Shatrughna
+summary: >-
+  Lavana, son of Madhu and Kumbhinasi, is the rakshasa of the Madhu forest on the Yamuna in the Uttara Kanda.
+  Armed with the trident Shiva gave his father, he preys on creatures and ascetics until the sages of the Yamuna,
+  led by Chyavana, ask Rama for protection, and Shatrughna kills him with a single arrow.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Chyavana tells Rama that Shiva gave Madhu a trident that would pass to one son, that Madhu's wife
+      Kumbhinasi bore the cruel Lavana, and that Madhu left the trident to him on departing for the ocean, so
+      that Lavana torments the three worlds and above all the ascetics.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.13-20" }
+  - text: >-
+      Returning from the hunt, Lavana finds Shatrughna waiting at the gate of his city and fights him;
+      Shatrughna splits his chest with a divine arrow, he falls dead, and the trident returns to Rudra.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.60.2-10" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.61.33-37" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.53.17" }
+bonds:
+  - bond: child-of
+    target: person.madhu-rakshasa
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.54.19" }
+    note: >-
+      Rama calls Lavana the son of Madhu when he charges Shatrughna to kill him.
+  - bond: child-of
+    target: person.madhu-rakshasa
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.16-17" }
+  - bond: child-of
+    target: person.kumbhinasi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.16-17" }
+  - bond: slain-by
+    target: person.shatrughna
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.61.34-37" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

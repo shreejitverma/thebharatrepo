@@ -1,0 +1,65 @@
+id: person.kumbha
+type: person
+kind: person
+names:
+  en: Kumbha (son of Kumbhakarna)
+  iast: Kumbha
+  native: कुम्भ
+  qualifier: elder son of Kumbhakarna
+summary: >-
+  Kumbha, the elder son of Kumbhakarna, is sent out by Ravana with his brother Nikumbha after the vanaras
+  fire Lanka. He fells the vanara champions Dvivida and Mainda with his arrows until Sugriva kills him with
+  a blow of his fist.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana sends out Nikumbha and Kumbha, the two sons of Kumbhakarna, with many rakshasas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.62.37" }
+  - text: >-
+      Sugriva drives his fist into Kumbha's chest, and the rakshasa falls like the planet Mars from the
+      sky.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.49-52" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.47.20" }
+bonds:
+  - bond: child-of
+    target: person.kumbhakarna
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.62.37" }
+  - bond: slain-by
+    target: person.sugriva
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.51" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

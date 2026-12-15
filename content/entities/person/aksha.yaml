@@ -1,0 +1,83 @@
+id: person.aksha
+type: person
+kind: person
+names:
+  en: Aksha
+  iast: Akṣa
+  native: अक्ष
+  alternates:
+    - Akshakumara
+    - Akshaya Kumara
+  qualifier: son of Ravana, killed by Hanuman
+summary: >-
+  Aksha is the young son of Ravana whom his father sends against Hanuman after the generals have fallen in
+  the Ashoka grove. He fights Hanuman from a chariot drawn by eight horses until Hanuman catches him by the
+  feet, whirls him round and dashes him to the ground. Ravana later tells Indrajit that Aksha was his full
+  brother.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      At a sign from Ravana, the prince Aksha rides out in a golden chariot against Hanuman, who has
+      destroyed five generals and their troops.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.45.1-3" }
+  - text: >-
+      Hanuman seizes Aksha by the feet in the air, whirls him and hurls him down, so that the prince
+      dies broken on the ground.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.45.34-36" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.45.1" }
+bonds:
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.45.9" }
+    note: >-
+      The narrator calls Aksha the king's son (pārthivātmaja) in the episode in which Ravana sends him
+      out (5.45.1).
+  - bond: child-of
+    target: person.mandodari
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.106" }
+    note: Hanuman, recounting his mission to the vanaras, names Aksha the son of Mandodari.
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.45.36-39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.57" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

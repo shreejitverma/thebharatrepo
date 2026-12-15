@@ -1,0 +1,98 @@
+id: person.shatrughna
+type: person
+kind: person
+names:
+  en: Shatrughna
+  iast: Śatrughna
+  native: शत्रुघ्न
+  alternates:
+    - Satrughna
+  qualifier: son of Dasharatha and Sumitra
+summary: >-
+  Shatrughna, son of King Dasharatha and Queen Sumitra, is Lakshmana's younger brother and Bharata's close
+  companion. He drags the hunchbacked Manthara through the palace until Bharata restrains him, and in the
+  Uttara Kanda he kills the rakshasa Lavana.
+summaries:
+  kids: >-
+    Shatrughna was the youngest of the four brothers and always stayed close to Bharata. Later he defeated a
+    fierce rakshasa named Lavana.
+  teen: >-
+    Shatrughna is born to Sumitra with Lakshmana and is devoted to Bharata. Furious at Manthara, he would have
+    harmed her had Bharata not stopped him. The Uttara Kanda makes him the slayer of Lavana and the father of
+    two kings, Subahu and Shatrughati.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sumitra gives birth to Lakshmana and Shatrughna; Shatrughna is the younger of the two and dearer to
+      Bharata than his own life.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.19" }
+  - text: >-
+      Shatrughna drags Manthara across the floor and threatens Kaikeyi, and lets Manthara go when Bharata
+      reminds him that Rama would not forgive such a deed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.72.15-23" }
+  - text: >-
+      Shatrughna kills the rakshasa Lavana with a single great arrow.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.61.34-36" }
+  - text: >-
+      Before following Rama, Shatrughna consecrates his two sons, Subahu at Madhura and Shatrughati at
+      Vaidisha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.98.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+bonds:
+  - bond: child-of
+    target: person.sumitra
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+  - bond: child-of
+    target: person.dasharatha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.10" }
+  - bond: incarnation-of
+    target: person.vishnu
+    portion: partial
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+    note: >-
+      Born with Lakshmana, the two endowed with a share of Vishnu.
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

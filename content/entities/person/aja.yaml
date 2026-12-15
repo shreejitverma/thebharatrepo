@@ -1,0 +1,52 @@
+id: person.aja
+type: person
+kind: person
+names:
+  en: Aja
+  iast: Aja
+  native: अज
+  qualifier: "son of Nabhaga, father of Dasharatha"
+summary: >-
+  Aja, the father of King Dasharatha, is the son of Nabhaga in both of Vasishtha's recitations of the Ikshvaku
+  line. The Ayodhya recitation also names his brother Suvrata, and Rama calls Aja his grandfather when he
+  thanks Garuda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vasishtha names Aja and Suvrata as the two sons of Nabhaga, and Dasharatha as the son of Aja.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.28" }
+  - text: >-
+      Freed from Indrajit's arrows, Rama tells Garuda that meeting him gladdens him as his father Dasharatha
+      and his grandfather Aja would.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.43" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.30" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,68 @@
+id: person.sumali
+type: person
+kind: person
+names:
+  en: Sumali
+  iast: Sumāli
+  native: सुमालि
+  alternates:
+    - Sumalin
+  qualifier: son of Sukesha, maternal grandfather of Ravana
+summary: >-
+  Sumali, the second son of Sukesha, is one of the three rakshasa brothers who first hold Lanka in the Uttara
+  Kanda. Driven to the underworld by Vishnu, he returns when his grandsons have won Brahma's boons, sends his
+  daughter Kaikasi to the seer Vishrava, and urges Ravana to take Lanka back from Kubera. He is later killed by
+  Savitra, one of the Vasus, in Ravana's war on heaven.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      With his brothers Malyavan and Mali he wins a boon from Brahma, settles in the city of Lanka that Vishvakarma
+      shows them, and after Vishnu routs them flees with the rakshasas to Patala.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.11-26" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.8.18-21" }
+  - text: >-
+      Learning that Dashagriva and his brothers have won their boons, he rises from Rasatala and urges Ravana to
+      recover Lanka, which Kubera now holds; a house of Sumali is also among those Hanuman passes in Lanka, a
+      figure identified with him by the name alone.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.1-9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.5.20" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.20" }
+bonds:
+  - bond: child-of
+    target: person.sukesha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.5" }
+    note: His mother is Devavati, daughter of the gandharva Gramani.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

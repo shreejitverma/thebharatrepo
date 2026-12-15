@@ -1,0 +1,66 @@
+id: person.trishiras-khara-general
+type: person
+kind: person
+names:
+  en: Trishiras (general of Khara)
+  iast: Triśiras
+  native: त्रिशिरस्
+  qualifier: three-headed commander of Khara's host
+summary: >-
+  Trishiras is a three-headed commander in Khara's host at Janasthana. As Khara turns to face Rama, Trishiras
+  asks to fight him first and vows to kill him, and Rama strikes down his horses and charioteer and then his
+  three heads. He is not Ravana's son of the same name in the Yuddha Kanda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Trishiras, a leader of the host, stops Khara from advancing on Rama and asks to be sent first, swearing
+      that either he will kill Rama or Rama will kill him; Khara lets him go.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.26.1-6" }
+  - text: >-
+      Rama kills his four horses and his charioteer, pierces him in the heart as he leaps from the chariot, and
+      cuts off his three heads.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.26.14-18" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.22.33" }
+bonds:
+  - bond: servant-of
+    target: person.khara
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.26.1" }
+    note: >-
+      The narrator calls him a commander of the host (vahinipati) as he speaks to Khara.
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.26.16-18" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

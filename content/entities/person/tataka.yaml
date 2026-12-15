@@ -1,0 +1,80 @@
+id: person.tataka
+type: person
+kind: person
+names:
+  en: Tataka
+  iast: Tāṭakā
+  native: ताटका
+  alternates:
+    - Tadaka
+    - Thataka
+  qualifier: yakshi turned man-eater by Agastya's curse, mother of Maricha
+summary: >-
+  Tataka is a yakshi given by Brahma to the childless yaksha Suketu with the strength of a thousand elephants.
+  Married to Sunda, she bears Maricha, and after Sunda's death Agastya's curse gives her a hideous man-eating
+  form. She lays waste the lands of Malada and Karusha until Rama, urged by Vishvamitra, kills her.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that Brahma granted Tataka to the yaksha Suketu, that she was married to Sunda,
+      son of Jambha, and bore Maricha, and that when she and her son set upon Agastya after Sunda's death, he
+      cursed Maricha to become a rakshasa and her to lose her form for a man-eater's.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.4-11" }
+  - text: >-
+      Vishvamitra tells Rama not to shrink from killing a woman, citing Indra's slaying of Manthara and Vishnu's
+      of Bhrigu's wife; Rama agrees on his father's instruction, first thinks only to maim her, and then kills
+      her with an arrow to the chest as she charges.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.15-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.2-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.11-14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.23.25" }
+bonds:
+  - bond: spouse-of
+    target: person.sunda
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    marriage: given by her father to Sunda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.7" }
+  - bond: cursed-by
+    target: person.agastya
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.10-11" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.13-14" }
+tags:
+  - ramayana
+  - yakshi
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

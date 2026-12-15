@@ -1,0 +1,152 @@
+id: person.angada
+type: person
+kind: person
+names:
+  en: Angada
+  iast: Aṅgada
+  native: अङ्गद
+  qualifier: vanara prince, son of Vali and Tara
+summary: >-
+  Angada, son of Vali and Tara, is the vanara prince whom Sugriva makes heir apparent at Rama's word in the
+  Valmiki Ramayana. He leads the southern search party, which finds news of Sita through the vulture Sampati,
+  goes to Ravana's court as Rama's envoy, and fights through the war at Lanka.
+summaries:
+  kids: >-
+    Angada was the son of the monkey king Vali. After his father died, his uncle Sugriva made him the crown
+    prince. Angada led the search for Sita to the south and later carried Rama's message bravely into
+    Ravana's own palace.
+  teen: >-
+    Angada's position is delicate: his father was killed by Rama, and his uncle Sugriva now rules. When the
+    southern search fails to find Sita in time, he fears Sugriva's anger and resolves to fast to death, until
+    the vulture Sampati tells the party where Sita is held.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      At Rama's word the newly crowned Sugriva embraces Angada and consecrates him heir apparent.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.35-36" }
+  - text: >-
+      When the month Sugriva allowed for the search has passed, Angada, fearing his uncle's punishment,
+      resolves with the southern party to fast to death on the seashore.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.52.20-27" }
+  - text: >-
+      Sent as Rama's envoy to Ravana, Angada lets four rakshasas seize him, then leaps with them onto the
+      palace, shakes them off and breaks its pinnacle before flying back.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.50" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.72-78" }
+  - text: >-
+      In the battle Angada kills Ravana's son Narantaka with a blow of his fist.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.87-89" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.15.14" }
+bonds:
+  - bond: child-of
+    target: person.vali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.55.25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.16" }
+  - bond: child-of
+    target: person.vali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vali
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.18.46" }
+  - bond: child-of
+    target: person.vali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.56.6" }
+  - bond: child-of
+    target: person.vali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.2.28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.52" }
+  - bond: child-of
+    target: person.tara
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.62" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.36.44" }
+    note: The narrator names him by the metronymic Tareya, son of Tara.
+  - bond: child-of
+    target: person.tara
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vali
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.22.12" }
+  - bond: child-of
+    target: person.tara
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.54.14" }
+    note: In the same verse Angada also calls Ruma, Sugriva's wife, his mother.
+  - bond: kin-of
+    target: person.mainda
+    relation: maternal-uncle
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.9-13" }
+    note: >-
+      Seeing Mainda and Dvivida fall, Angada rushes at Kumbha; the narrator calls the two his maternal uncles
+      (matulau). The text does not say how they are related to Tara.
+  - bond: kin-of
+    target: person.dvivida
+    relation: maternal-uncle
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.9-13" }
+    note: >-
+      Seeing Mainda and Dvivida fall, Angada rushes at Kumbha; the narrator calls the two his maternal uncles
+      (matulau). The text does not say how they are related to Tara.
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

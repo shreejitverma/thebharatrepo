@@ -1,0 +1,82 @@
+id: person.janaka
+type: person
+kind: person
+names:
+  en: Janaka
+  iast: Janaka
+  native: जनक
+  qualifier: "king of Videha at Mithila, father of Sita"
+summary: >-
+  Janaka, king of Videha at Mithila, is Sita's father in the Valmiki Ramayana. He keeps the bow of Shiva
+  entrusted to his ancestor Devarata, offers Sita to whoever can string it, and after Rama breaks it gives
+  Sita and Urmila to Rama and Lakshmana and his brother's daughters to Bharata and Shatrughna.
+summaries:
+  kids: >-
+    Janaka was the wise king of Mithila. He found baby Sita in a field and raised her as his daughter, and he
+    promised her to the hero who could string Shiva's mighty bow.
+  teen: >-
+    Janaka, descendant of Nimi, holds Shiva's great bow in Mithila and sets it as the test for Sita's hand.
+    When Rama breaks it, he recites his family line, arranges four marriages between his house and
+    Dasharatha's, and so joins Videha and Ayodhya.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Janaka tells Vishvamitra that the bow was entrusted to Devarata, sixth from Nimi, and that he found Sita
+      in the furrow of a field he was ploughing.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14-15" }
+  - text: >-
+      Asked for his lineage before the marriage, Janaka recites the line of Videha kings from Nimi to his
+      father Hrasvaroman.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.2-13" }
+  - text: >-
+      Janaka tells how Sudhanvan, king of Sankashya, besieged Mithila demanding the bow and Sita, and how he
+      killed him in battle and installed his brother Kushadhvaja at Sankashya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.16-19" }
+  - text: >-
+      Janaka gives Sita to Rama, Urmila to Lakshmana, Mandavi to Bharata and Shrutakirti to Shatrughna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.17-20" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.12.18" }
+bonds:
+  - bond: child-of
+    target: person.hrasvaroman
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.janaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.12-13" }
+tags:
+  - ramayana
+  - videha
+review:
+  status: draft
+  author: claude-opus-5-5

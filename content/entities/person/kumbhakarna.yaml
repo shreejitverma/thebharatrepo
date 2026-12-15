@@ -1,0 +1,118 @@
+id: person.kumbhakarna
+type: person
+kind: person
+names:
+  en: Kumbhakarna
+  iast: Kumbhakarṇa
+  native: कुम्भकर्ण
+  alternates:
+    - Kumbhakaran
+  qualifier: giant brother of Ravana who sleeps for months
+summary: >-
+  Kumbhakarna is the giant brother of Ravana in the Valmiki Ramayana, born second of Kaikasi's children by the
+  seer Vishrava. A curse, or in the Uttara Kanda a boon turned by Sarasvati, keeps him asleep for months at a
+  time. Woken for the war, he reproaches Ravana for acting without counsel, fights for him all the same and is
+  killed by Rama.
+summaries:
+  kids: >-
+    Kumbhakarna is Ravana's enormous brother. He could sleep for months without waking. When Rama's army came to
+    Lanka, the rakshasas woke him with a great noise. He told Ravana he had done wrong, but he still went out to
+    fight for his brother, and Rama defeated him.
+  teen: >-
+    Kumbhakarna is the epic's study in loyalty without approval. Vibhishana tells Rama that Brahma cursed him to
+    sleep six months and wake for one day, while the Uttara Kanda says the gods had Sarasvati twist his chosen
+    boon into a wish for sleep. Roused for the war, he tells Ravana the deed was ill judged, then goes out and
+    dies fighting.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vibhishana tells Rama that Brahma, alarmed at Kumbhakarna's appetite, cursed him to lie as if dead, and at
+      Ravana's plea fixed the term at six months of sleep and one day awake.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.20-27" }
+  - text: >-
+      In the Uttara Kanda the gods ask Brahma not to give Kumbhakarna a boon; Sarasvati enters his speech, and he
+      asks to sleep for many years.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.31-41" }
+  - text: >-
+      Woken for the war, Kumbhakarna tells Ravana that the course he took was not thought through, before he goes
+      out to fight.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.51.1-5" }
+  - text: >-
+      Rama cuts off his arms and legs with arrows and then his head with the Aindra weapon, and the head falls on
+      Lanka's walls and gates.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.118-125" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.16.19" }
+bonds:
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.25-26" }
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vibhishana
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.9" }
+  - bond: child-of
+    target: person.kaikasi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.26" }
+  - bond: boon-from
+    target: person.brahma
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.38-40" }
+    note: Sarasvati, at Brahma's bidding, speaks through him, and he asks to sleep for many years.
+  - bond: cursed-by
+    target: person.brahma
+    telling: valmiki-ce
+    speaker: person.vibhishana
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.23" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.123" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

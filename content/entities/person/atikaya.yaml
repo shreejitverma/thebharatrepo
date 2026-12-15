@@ -1,0 +1,75 @@
+id: person.atikaya
+type: person
+kind: person
+names:
+  en: Atikaya
+  iast: Atikāya
+  native: अतिकाय
+  qualifier: son of Ravana and Dhanyamalini
+summary: >-
+  Atikaya, a son of Ravana, is one of the princes who go out to battle after Kumbhakarna falls. Vibhishana
+  tells Rama that his mother is Dhanyamalini and that Brahma made him proof against gods and asuras and gave
+  him divine armour, and Lakshmana kills him with the Brahma weapon.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vibhishana describes Atikaya to Rama as Ravana's son by Dhanyamalini, who won weapons and a boon
+      of invulnerability to gods and asuras from Brahma by austerity, together with divine armour and a
+      chariot.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.29-31" }
+  - text: >-
+      Told by Vayu that only the Brahma weapon can pierce Atikaya, Lakshmana looses it, and the arrow
+      takes off Atikaya's crowned head.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.96-104" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.9.3" }
+bonds:
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.9-10" }
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vibhishana
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.34" }
+  - bond: slain-by
+    target: person.lakshmana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.104" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

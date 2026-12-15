@@ -1,0 +1,81 @@
+id: person.dushana
+type: person
+kind: person
+names:
+  en: Dushana
+  iast: Dūṣaṇa
+  native: दूषण
+  qualifier: commander of Khara's host at Janasthana
+summary: >-
+  Dushana is the commander of Khara's fourteen thousand rakshasas at Janasthana. Shurpanakha names him with
+  Khara as her brothers. He attacks Rama with a great iron club, and Rama cuts off both his arms with two arrows
+  and he falls dead on the field.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Khara gives his orders for the march on Rama to Dushana, his senapati, the commander of his fourteen
+      thousand rakshasas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.21.7-8" }
+  - text: >-
+      Dushana rushes at Rama with an iron club studded with spikes; Rama severs both his arms with two arrows,
+      and he falls and is hailed as slain.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.25.6-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.16.20" }
+bonds:
+  - bond: kin-of
+    target: person.shurpanakha
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.shurpanakha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.16.20" }
+  - bond: servant-of
+    target: person.khara
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.21.7" }
+    note: >-
+      He is Khara's senapati, the commander of his host.
+  - bond: servant-of
+    target: person.khara
+    telling: valmiki-ce
+    speaker: person.ravana
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.31" }
+    note: >-
+      Ravana appoints him commander of Khara's army when he sends Khara to guard the Dandaka forest.
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.25.7-10" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

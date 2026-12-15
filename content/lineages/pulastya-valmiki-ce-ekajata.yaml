@@ -1,0 +1,30 @@
+# The rakshasi Ekajata recites Ravana's descent to Sita in the Ashoka grove (5.21.6-8). Every tie is her statement,
+# not the narrator's, so the figures who have pages are name-only members aligned to them (alignKey); a lineage never
+# creates a bond. She makes Pulastya and Vishrava mind-born sons (manasa), where the Uttara Kanda tells of births.
+id: lineage.pulastya-valmiki-ce-ekajata
+house: house.pulastya
+telling: valmiki-ce
+context: >-
+  Ekajata, one of the rakshasis guarding Sita, urges her to accept Ravana by reciting his lineage: Pulastya, fourth of
+  the six Prajapatis and mind-born son of Brahma; Vishrava, Pulastya's mind-born son; and Ravana, son of Vishrava.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "5.21.6-8" }
+members:
+  - node: brahma-recited
+    name: { en: Brahma, iast: Brahmā }
+    alignKey: person.brahma
+  - node: pulastya-recited
+    name: { en: Pulastya, iast: Pulastya }
+    link: child
+    alignKey: person.pulastya
+    locator: "5.21.6"
+  - node: vishravas-recited
+    name: { en: Vishrava, iast: Viśravas }
+    link: child
+    alignKey: person.vishravas
+    locator: "5.21.7"
+  - node: ravana-recited
+    name: { en: Ravana, iast: Rāvaṇa }
+    link: child
+    alignKey: person.ravana
+    locator: "5.21.8"
+review: { status: draft, author: claude-opus-5-5 }

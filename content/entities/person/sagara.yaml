@@ -1,0 +1,72 @@
+id: person.sagara
+type: person
+kind: person
+names:
+  en: Sagara
+  iast: Sagara
+  native: सगर
+  qualifier: "king of Ayodhya, father of Asamanja and the sixty thousand"
+summary: >-
+  Sagara, a king of Ayodhya in the Ikshvaku line, is named for the poison a rival queen gave his mother before
+  his birth. By the sage Bhrigu's boon his wife Keshini bears him one son, Asamanja, and his wife Sumati sixty
+  thousand, who dig through the earth in search of his sacrificial horse and are burnt to ashes by Kapila.
+summaries:
+  kids: >-
+    Sagara was a king of Ayodhya with sixty thousand sons. When his horse was stolen during a great sacrifice,
+    his sons dug deep into the earth to find it, and the sage Kapila burnt them to ashes.
+  teen: >-
+    Sagara's story, told by Vishvamitra, explains why the ocean is called sagara after him and leads to the
+    descent of the Ganga. He banishes his cruel son Asamanja, and his sixty thousand sons perish at Kapila's
+    anger; their freeing takes three more generations.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Bhrigu grants Sagara's two wives a choice: one son to continue the line or sixty thousand sons; Keshini
+      chooses the one and Sumati the many.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.6-14" }
+  - text: >-
+      Sagara banishes his eldest son Asamanja from the city for drowning children of the town in the Sarayu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.20-21" }
+  - text: >-
+      Digging the earth for the stolen horse, Sagara's sixty thousand sons find it near Kapila and are burnt
+      to ashes by him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.39.24-28" }
+  - text: >-
+      Vasishtha tells that a co-wife gave Sagara's pregnant mother poison to kill the child, and that he was
+      born with the poison (gara), hence his name.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.18" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.5.2" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

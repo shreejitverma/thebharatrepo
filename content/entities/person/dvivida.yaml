@@ -1,0 +1,68 @@
+id: person.dvivida
+type: person
+kind: person
+names:
+  en: Dvivida
+  iast: Dvivida
+  native: द्विविद
+  qualifier: vanara chief, son of the Ashvins, brother of Mainda
+summary: >-
+  Dvivida and his elder brother Mainda are the vanara sons of the Ashvins in the Valmiki Ramayana. Angada says
+  Brahma made them unslayable and that they drank the gods' amrita; in the war at Lanka Dvivida kills the
+  rakshasa Ashaniprabha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Angada says that Brahma, to honour the Ashvins, made their two sons Mainda and Dvivida unslayable, and that
+      the two, proud of the boon, drank the amrita of the gods.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.13-15" }
+  - text: >-
+      Pierced by arrows, Dvivida strikes down Ashaniprabha with his chariot and horses using a sala tree.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32" }
+bonds:
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.23" }
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.13" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

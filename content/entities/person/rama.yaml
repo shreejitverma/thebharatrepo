@@ -70,9 +70,6 @@ debate: >-
   before the present, and some modern authors propose dates in the last few millennia BCE from the
   planetary positions given in the epic. Mainstream scholarship notes that no inscription or excavated layer
   directly attests Rama as a historical individual, and confines itself to dating the stages of the text.
-relations:
-  - kind: related-to
-    target: person.vaivasvata-manu
 wikidata: Q160213
 image:
   commons: "File:Rama and Sita, with Lakshmana returning to Ayodhya.jpg"
@@ -83,6 +80,79 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6" }
+bonds:
+  - bond: child-of
+    target: person.dasharatha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.21.1" }
+  - bond: child-of
+    target: person.dasharatha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.28-29" }
+  - bond: child-of
+    target: person.kausalya
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6" }
+  - bond: incarnation-of
+    target: person.vishnu
+    portion: partial
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6" }
+    note: >-
+      Born as half of Vishnu.
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: valmiki-ce
+    speaker: person.parashurama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.75.17" }
+    note: >-
+      Parashurama, defeated, hails Rama as the imperishable slayer of Madhu, lord of the gods.
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25-26" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.100.6-7" }
+  - bond: spouse-of
+    target: person.sita
+    marriage: given by Janaka at Mithila
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.22-23" }
+    note: >-
+      Janaka names the pair; the narrator tells of the four marriages.
+  - bond: pupil-of
+    target: person.vishvamitra
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.21.10-18" }
+    note: >-
+      Vishvamitra gives him the spells Bala and Atibala.
+  - bond: kin-of
+    target: person.aja
+    relation: grandparent
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.43" }
+    note: >-
+      Thanking Garuda, Rama names Dasharatha his father and Aja his grandfather.
 tags:
   - rama
   - ramayana

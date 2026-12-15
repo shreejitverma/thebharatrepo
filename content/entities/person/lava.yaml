@@ -1,0 +1,108 @@
+id: person.lava
+type: person
+kind: person
+names:
+  en: Lava
+  iast: Lava
+  native: लव
+  qualifier: "son of Rama and Sita, twin of Kusha"
+summary: >-
+  Lava, the younger of the twin sons born to Sita at Valmiki's hermitage, is a son of Rama. Valmiki names him
+  for the cut piece of grass used in the rite of protection at his birth, and teaches him and his brother
+  Kusha to sing the Ramayana; Rama later installs Lava as king in the north.
+summaries:
+  kids: >-
+    Lava and his twin brother Kusha were the sons of Rama and Sita, born in the hermitage of the sage Valmiki.
+    The two boys sang the story of Rama so beautifully that Rama himself came to listen.
+  teen: >-
+    Lava is named for the cut end of the grass Valmiki uses in the rite that protects the newborn twins. With
+    Kusha he learns the poem from Valmiki and sings it before Rama, and he is made king of Shravati in the
+    northern country when Rama leaves the world.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sita gives birth to two boys at Valmiki's hermitage on the night Shatrughna lodges there.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.1" }
+  - text: >-
+      Valmiki names the younger twin Lava after the cut piece of grass used in the rite that protects him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.4" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.6-7" }
+  - text: >-
+      Valmiki teaches Kusha and Lava the whole Ramayana, and later sends them to sing it at Rama's sacrifice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.4.4-6" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.84.3-5" }
+  - text: >-
+      Before leaving the world Rama consecrates Lava in the north, at the city of Shravati.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.97.17-18" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.98.5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.58.6" }
+bonds:
+  - bond: child-of
+    target: person.sita
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.1" }
+  - bond: child-of
+    target: person.rama
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.9" }
+  - bond: child-of
+    target: person.rama
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.valmiki
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.87.16" }
+  - bond: kin-of
+    target: person.kusha
+    relation: twin
+    telling: valmiki-ce
+    speaker: person.valmiki
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.7" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.87.16" }
+  - bond: pupil-of
+    target: person.valmiki
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.4.4-5" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

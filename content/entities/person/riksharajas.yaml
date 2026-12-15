@@ -1,0 +1,55 @@
+id: person.riksharajas
+type: person
+kind: person
+names:
+  en: Riksharajas
+  iast: Ṛkṣarajas
+  native: ऋक्षरजस्
+  alternates:
+    - Riksharaja
+  qualifier: vanara king, father of Vali and Sugriva
+summary: >-
+  Riksharajas is the vanara king of Kishkindha who fathers Vali and Sugriva in the Valmiki Ramayana. The Uttara
+  Kanda says he ruled all the vanaras and that on his death Vali took his throne, with Sugriva as heir; the
+  critical text has no story of how his sons were born.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Riksharajas, father of Vali and Sugriva, was king of all the vanaras; when he died after a long reign the
+      ministers set Vali on his father's throne and Sugriva in the place next to him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.36.35-37" }
+  - text: >-
+      Angada tells Sampati that Riksharajas, his grandfather, was a righteous vanara king whose two sons were
+      Sugriva and Vali.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.56.5-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.68.16" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

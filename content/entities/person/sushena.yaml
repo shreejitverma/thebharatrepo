@@ -1,0 +1,53 @@
+id: person.sushena
+type: person
+kind: person
+names:
+  en: Sushena
+  iast: Suṣeṇa
+  native: सुषेण
+  qualifier: vanara chief and healer, father of Tara, father-in-law of Sugriva
+summary: >-
+  Sushena, father of Vali's queen Tara and father-in-law of Sugriva, is a vanara chief and healer in the
+  Valmiki Ramayana. He leads the search of the west, and in the war at Lanka he heals Lakshmana with the herbs
+  Hanuman brings from the mountain.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sugriva sends his father-in-law Sushena, Tara's father, to search the western quarter.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.44.6" }
+  - text: >-
+      Sushena sends Hanuman for the healing herbs and, when Hanuman brings back the mountain peak, crushes a herb
+      and gives it to Lakshmana through the nose.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.89.13-23" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.22.13" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

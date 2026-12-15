@@ -42,6 +42,14 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.12.7" }
+bonds:
+  - bond: spouse-of
+    target: person.vasishtha
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.31.7" }
+    note: Hanuman, first addressing Sita, asks whether she is Arundhati who has angered her husband Vasishtha.
 tags:
   - ramayana
 review:

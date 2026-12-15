@@ -1,0 +1,50 @@
+id: person.kumuda
+type: person
+kind: person
+names:
+  en: Kumuda
+  iast: Kumuda
+  native: कुमुद
+  qualifier: vanara chief of Mount Samkocana
+summary: >-
+  Kumuda is a vanara chief in the Valmiki Ramayana whose house stands on Kishkindha's royal road. Sarana tells
+  Ravana that he rules on Mount Samkocana by the Gomati, and at the siege of Lanka he holds the eastern gate.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sarana tells Ravana that Kumuda rules on Mount Samkocana beside the Gomati river and leads a vast host.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.17.21-22" }
+  - text: >-
+      At the siege of Lanka Kumuda besets the eastern gate with ten koti of vanaras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.32.17" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.32.11" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5
