@@ -24,7 +24,10 @@
  *   The search page itself (/search) meets every other budget.
  *
  * Page types measured: home, Kaalchakra (wheel and Map view), entity, article, search and search results, a source
- * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), and the open data page.
+ * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), the open data page, and
+ * an epic hub and its family tree (/ramayana, /ramayana/tree). A deployment build has no Ramayana bonds yet, so its tree
+ * page is the empty state; the drawn tree is measured on the end-to-end build (`npm run build:cloudflare:e2e`, then
+ * `E2E_TARGET=cloudflare npm run test:lighthouse`), whose fixture family fills it.
  * The Hindi site (/hi, docs/i18n.md) is held to the same budgets on its home page, Kaalchakra, a translated entity,
  * a translated article and search: it preloads other font subsets and renders Devanagari, so it is measured, not assumed.
  *
@@ -55,6 +58,8 @@ const pages = {
   learningPath: `${base}/learn/how-we-date-ashoka`,
   debate: `${base}/debates/date-of-the-mahabharata-war`,
   data: `${base}/data`,
+  hub: `${base}/ramayana`,
+  tree: `${base}/ramayana/tree`,
   hindiHome: `${base}/hi`,
   hindiKaalchakra: `${base}/hi/kaalchakra`,
   hindiEntity: `${base}/hi/archive/person/ashoka`,
