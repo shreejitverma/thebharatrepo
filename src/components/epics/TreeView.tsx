@@ -391,8 +391,12 @@ function TreeList({
                 const other = e.spouses!.find((s) => s !== id)!;
                 return (
                   <li key={e.id} data-t={e.tellings.join(' ')}>
-                    <span className="kin__term">{x.spouses}:</span> {person(other).name}
-                    {holdNote(null, contestOf(e.bonds))} {variantNote(e)}{' '}
+                    <span className="kin__term">{x.spouses}:</span>{' '}
+                    <span>
+                      {person(other).name}
+                      {holdNote(null, contestOf(e.bonds))}
+                    </span>{' '}
+                    {variantNote(e)}{' '}
                     {cite(e, e.spouses![0] === id)}
                   </li>
                 );
