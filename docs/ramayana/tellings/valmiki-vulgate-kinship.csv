@@ -3,13 +3,13 @@ VK0001,V0058,Jambavan,child-of,father,emanation,V0014,Brahma,1.17,Brahma,K0753,d
 VK0002,V0061,Vali,child-of,father,divine,V0059,Indra,1.17,,K0104,same,Indra begets Vali; the vulgate's list of the gods' vanara sons.,1.17.10
 VK0003,V0009,Sugriva,child-of,father,divine,V0060,Surya,1.17,,K0085,same,Tapana (the Sun) begets Sugriva.,1.17.10
 VK0004,V0063,Tara (vanara chief),child-of,father,divine,V0062,Brihaspati,1.17,,,absent-in-ce,"Brihaspati begets Tara, wisest of the vanara chiefs.",1.17.11
-VK0005,V0064,Gandhamadana (vanara),child-of,father,divine,V0065,Kubera,1.17,,,absent-in-ce,The son of Dhanada (Kubera).,1.17.12
+VK0005,V0064,Gandhamadana (vanara),child-of,father,divine,V0065,Kubera,1.17,,K0750,differs,"The son of Dhanada (Kubera). The critical text makes Gandhamadana a son of Vaivasvata (Yama) in Shardula's report (6.21.26, K0750); the vulgate keeps that report too (6.30.26), and the Tilaka there notes the clash with this verse.",1.17.12
 VK0006,V0066,Nala,child-of,father,divine,V0067,Vishvakarman,1.17,,K0721,same,Vishvakarman begets Nala.,1.17.12
 VK0007,V0069,Nila,child-of,father,divine,V0068,Agni,1.17,,K0724,same,Pavaka's son.,1.17.13
 VK0008,V0072,Mainda,child-of,father,divine,V0070,Ashvins,1.17,,K0757,same,The Ashvins beget Mainda and Dvivida.,1.17.14
 VK0009,V0071,Dvivida,child-of,father,divine,V0070,Ashvins,1.17,,K0746,same,The Ashvins beget Mainda and Dvivida.,1.17.14
-VK0010,V0075,Sushena (father of Tara),child-of,father,divine,V0076,Varuna,1.17,,,absent-in-ce,Varuna begets Sushena; identity with Tara's father (row 810) assumed from the name and rank.,1.17.15
-VK0011,V0074,Sharabha (vanara),child-of,father,divine,V0073,Parjanya,1.17,,,absent-in-ce,Parjanya begets Sharabha; Parjanya is not a ledger row.,1.17.15
+VK0010,V0075,Sushena (father of Tara),child-of,father,divine,V0076,Varuna,1.17,,K0745,differs,"Varuna begets Sushena; identity with Tara's father (row 810) assumed from the name and rank. The critical text calls him the son of Dharma (6.33.14, K0745; also 6.21.22, K0744); the Tilaka on the vulgate's 6.30.35 notes the clash.",1.17.15
+VK0011,V0074,Sharabha (vanara),child-of,father,divine,V0073,Parjanya,1.17,,K0761,differs,"Parjanya begets Sharabha; Parjanya is not a ledger row. The critical text makes Sharabha a son of Vaivasvata (Yama) in Shardula's report (6.21.26, K0761).",1.17.15
 VK0012,V0022,Hanuman,child-of,father,divine,V0030,Vayu,1.17,,K0680,same,Maruta's aurasa son.,1.17.16
 VK0013,V0087,Vamana (form of Vishnu),child-of,father,birth,V0086,Kashyapa (Prajapati),1.29,Kashyapa,,absent-in-ce,"Kashyapa asks Vishnu to become the son of Aditi and himself (a request granted in the story, in Vishvamitra's narration); the critical text has only Aditi as mother (K0258).",1.29.16
 VK0014,V0087,Vamana (form of Vishnu),child-of,mother,birth,V0080,Aditi,1.29,Kashyapa,K0258,same,As above.,1.29.16
@@ -33,7 +33,7 @@ VK0031,V0006,Sita,spouse-of,,,V0001,Rama,3.31,Akampana (survivor of Janasthana),
 VK0032,V0196,Maricha,child-of,mother,birth,V0083,Tataka,3.31,,K0224,same,"Ravana comes to Maricha, called Tataka's son (tatakeya).",3.31.36
 VK0033,V0006,Sita,spouse-of,,,V0001,Rama,3.34,Shurpanakha,K0388,same,Shurpanakha calls Sita Rama's lawful wife.,3.34.15
 VK0034,V0196,Maricha,child-of,mother,birth,V0083,Tataka,3.42,,K0224,same,The son of Tataka (tatakasuta) agrees to Ravana's plan.,3.42.9
-VK0035,V0198,Jatayu,friend-of,,,V0016,Dasharatha,3.53,Sita,,same,Sita calls the old vulture king her father-in-law's friend (shvashurasya sakha); the critical text authors the same tie as ally-of (K0604).,3.53.5
+VK0035,V0198,Jatayu,friend-of,,,V0016,Dasharatha,3.53,Sita,K0604,same,Sita calls the old vulture king her father-in-law's friend (shvashurasya sakha); the critical text authors the same tie as ally-of (K0604).,3.53.5
 VK0036,V0009,Sugriva,sibling-of,,,V0061,Vali,3.72,Kabandha,K0086,same,"Kabandha: the vanara lord, banished by his brother for the sake of the kingdom.",3.72.14
 VK0037,V0001,Rama,child-of,father,birth,V0016,Dasharatha,4.4,Lakshmana,K0122,same,Lakshmana to Hanuman: Rama is the eldest son of Dasharatha.,4.4.23
 VK0038,V0009,Sugriva,sibling-of,,,V0061,Vali,4.5,Sugriva,K0086,same,Sugriva: wronged by my brother Vali.,4.5.23
@@ -46,17 +46,17 @@ VK0044,V0022,Hanuman,child-of,mother,birth,V0223,Anjana (mother of Hanuman),4.66
 VK0045,V0056,Ravana,cursed-by,,,V0228,Nandin,5.50,Ravana,K0066,same,Ravana recalls that Nandin cursed him on Kailasa when he moved the mountain.,5.50.3
 VK0046,V0022,Hanuman,child-of,father,divine,V0030,Vayu,5.53,,K0680,same,"The wind, Hanuman's father, blows cool for Sita's sake as the tail burns.",5.53.33
 VK0047,V0022,Hanuman,servant-of,,,V0001,Rama,5.59,Hanuman,K0696,same,Hanuman's proclamation in Lanka: I am the servant of the king of Kosala.,5.59.24
-VK0048,V0009,Sugriva,kin-of,maternal-uncle,,V0214,Dadhimukha,5.62,,,absent-in-ce,Dadhimukha is called the king's maternal uncle (rajamatula) as he checks the vanaras in the Madhuvana.,5.62.29
+VK0048,V0009,Sugriva,kin-of,maternal-uncle,,V0214,Dadhimukha,5.62,,,same,"Dadhimukha is called the king's maternal uncle (rajamatula) as he checks the vanaras in the Madhuvana. The critical text states the same tie (5.59.9, matulah ... sugrivasya), not recorded in kinship.csv.",5.62.29
 VK0049,V0056,Ravana,cursed-by,,,V0014,Brahma,6.13,Ravana,,absent-in-ce,Brahma curses Ravana for forcing Punjikasthala: his head will split if he forces another woman.,6.13.13-14
 VK0050,V0243,Nikumbha,child-of,father,birth,V0227,Kumbhakarna,6.14,Vibhishana,K0844,same,Vibhishana names Kumbhakarna and his son Nikumbha.,6.14.15
 VK0051,V0232,Indrajit,child-of,father,birth,V0056,Ravana,6.15,Vibhishana,K0792,same,Vibhishana to Indrajit: in the name of a son of Ravana you are his enemy.,6.15.10
-VK0052,V0227,Kumbhakarna,sibling-of,,,V0244,Vibhishana,6.19,Vibhishana,,absent-in-ce,"Vibhishana: Kumbhakarna, next after Ravana, is my elder brother.",6.19.10
+VK0052,V0227,Kumbhakarna,sibling-of,,,V0244,Vibhishana,6.19,Vibhishana,,same,"Vibhishana: Kumbhakarna, next after Ravana, is my elder brother. The critical text has both born of Kaikasi (7.9.26-27, K0631, K0653) and calls the three brothers (7.10.1-2); no sibling statement between the two in kinship.csv.",6.19.10
 VK0053,V0009,Sugriva,child-of,father,birth,V0254,Riksharajas,6.20,Ravana,K0090,same,"Ravana's message to Sugriva, carried by Shuka: you are the son of Riksharajas.",6.20.10
 VK0054,V0207,Angada (vanara),child-of,father,birth,V0061,Vali,6.20,,K0729,same,"Angada, Vali's son (valisuta).",6.20.30
 VK0055,V0066,Nala,child-of,father,divine,V0067,Vishvakarman,6.22,,K0721,same,"Nala, son of Vishvakarman, builds the bridge as his father would have.",6.22.71
 VK0056,V0207,Angada (vanara),child-of,father,birth,V0061,Vali,6.26,Sarana,K0729,same,"Sarana: Vali's son, like him, dear to Sugriva.",6.26.18
-VK0057,V0207,Angada (vanara),kin-of,grandparent,,V0059,Indra,6.29,Shardula,,absent-in-ce,Shardula names Angada the son of the son of the thunderbolt-bearer (vajrahastatmajatmaja).,6.29.3
-VK0058,V0009,Sugriva,friend-of,,,V0001,Rama,6.40,Sugriva,,absent-in-ce,Sugriva to Ravana: I am the friend and servant of Rama.,6.40.10
+VK0057,V0207,Angada (vanara),kin-of,grandparent,,V0059,Indra,6.29,,,same,"The narrator, listing the leaders Ravana sees, names Angada the son of the son of the thunderbolt-bearer (vajrahastatmajatmaja). The critical text has the same tie in Shardula's report (6.21.25, napta shakrasya), not recorded in kinship.csv; the vulgate keeps that verse too (6.30.25, scan leaf 800).",6.29.3
+VK0058,V0009,Sugriva,friend-of,,,V0001,Rama,6.40,Sugriva,K0094,same,"Sugriva to Ravana: I am the friend and servant of Rama. The critical text authors the tie as ally-of (K0094, sworn friendship at 4.5.14-16).",6.40.10
 VK0059,V0009,Sugriva,child-of,father,divine,V0060,Surya,6.40,,K0085,same,"Sugriva, the son of the Sun (arkasunu), returns to Rama.",6.40.29
 VK0060,V0234,Vajradamshtra,slain-by,,,V0207,Angada (vanara),6.54,,,absent-in-ce,The son of Vali beheads Vajradamshtra; in the critical text he survives (ledger-stats.md).,6.54.35-36
 VK0061,V0056,Ravana,cursed-by,,,V0269,Anaranya,6.60,Ravana,K0061,same,"Ravana recalls Anaranya of the Ikshvaku line, who foretold that a man of his line would kill him.",6.60.8-9
@@ -72,7 +72,7 @@ VK0070,V0261,Rishabha (vanara),child-of,father,divine,V0076,Varuna,6.70,,,absent
 VK0071,V0276,Yupaksha,kin-of,paternal-uncle,,V0275,Prajangha (rakshasa),6.76,,,absent-in-ce,"Yupaksha weeps for his paternal uncle Prajangha, slain by Angada.",6.76.27
 VK0072,V0239,Shonitaksha,sibling-of,,,V0276,Yupaksha,6.76,,,absent-in-ce,Shonitaksha sees his brother Yupaksha seized by Dvivida.,6.76.29
 VK0073,V0232,Indrajit,child-of,mother,birth,V0289,Mandodari,6.90,,K0797,same,"Indrajit, the son of Mandodari.",6.90.43
-VK0074,V0232,Indrajit,kin-of,paternal-uncle,,V0244,Vibhishana,6.91,,,absent-in-ce,Indrajit hurls a spear at his paternal uncle Vibhishana.,6.91.44
+VK0074,V0232,Indrajit,kin-of,paternal-uncle,,V0244,Vibhishana,6.91,,,same,"Indrajit hurls a spear at his paternal uncle Vibhishana. The critical text uses the same word of Vibhishana (6.74.11 Indrajit speaking, 6.77.22, 6.78.13); not recorded in kinship.csv.",6.91.44
 VK0075,V0009,Sugriva,child-of,father,divine,V0060,Surya,6.98,,K0085,same,The son of the Sun shines after killing Mahodara.,6.98.37
 VK0076,V0001,Rama,incarnation-of,,,V0055,Vishnu,6.114,Mandodari,K0124,same,"Mandodari: Vishnu, taking human form, has slain you.",6.114.16
 VK0077,V0289,Mandodari,child-of,father,birth,V0295,Maya,6.114,Mandodari,K0820,same,"Mandodari: my father the king of the danavas, my husband the lord of the rakshasas, my son the conqueror of Indra.",6.114.39
@@ -94,10 +94,10 @@ VK0092,V0349,Jayanta (son of Indra),kin-of,grandparent,,V0347,Puloman,7.28,,,abs
 VK0093,V0348,Shachi,child-of,father,birth,V0347,Puloman,7.28,,K0352,same,As above.,7.28.20
 VK0094,V0001,Rama,incarnation-of,,,V0055,Vishnu,7.30,Gautama (husband of Ahalya),K0124,same,"Gautama foretells to Ahalya that Rama, Vishnu in human form, will purify her.",7.30.43
 VK0095,V0006,Sita,child-of,father,adoptive,V0002,Janaka (father of Sita),7.38,Janaka,K0387,same,Janaka gives the jewels gathered for him to his daughter.,7.38.7
-VK0096,V0001,Rama,kin-of,maternal-uncle,,V0136,Yudhajit,7.38,,,absent-in-ce,"Rama addresses the Kekaya king, his maternal uncle (Kaikeyi's brother).",7.38.9
+VK0096,V0001,Rama,kin-of,maternal-uncle,,V0136,Yudhajit,7.38,,,same,"Rama addresses the Kekaya king, his maternal uncle (Kaikeyi's brother). The critical text calls the Kekaya king Rama's matula (7.90.4-9, naming Yudhajit at 7.90.9); not recorded in kinship.csv.",7.38.9
 VK0097,V0207,Angada (vanara),kin-of,paternal-uncle called father (pitr),,V0009,Sugriva,7.39,Rama,,same,"Rama to Sugriva: Angada, this good son of yours; as K0737.",7.39.17
-VK0098,V0358,Wife of Bhrigu,spouse-of,,,V0359,Bhrigu,7.51,Durvasas,,absent-in-ce,,7.51.12
-VK0099,V0358,Wife of Bhrigu,slain-by,,,V0055,Vishnu,7.51,Durvasas,,absent-in-ce,Vishnu beheads her with his discus.,7.51.13
+VK0098,V0358,Wife of Bhrigu,spouse-of,,,V0359,Bhrigu,7.51,Durvasas,,same,"The critical text names her bhrgupatni (1.24.18, Vishvamitra speaking); not recorded in kinship.csv.",7.51.12
+VK0099,V0358,Wife of Bhrigu,slain-by,,,V0055,Vishnu,7.51,Durvasas,,same,"Vishnu beheads her with his discus. The critical text has Vishnu kill Bhrigu's wife, the mother of Kavya (1.24.18, Vishvamitra speaking); not recorded in kinship.csv. The curse on Vishnu that follows is not in the critical text.",7.51.13
 VK0100,V0055,Vishnu,cursed-by,,,V0359,Bhrigu,7.51,Durvasas,,absent-in-ce,As Sumantra reports Durvasas: Bhrigu curses Vishnu for slaying his wife.,7.51.14-15
 VK0101,V0001,Rama,incarnation-of,,,V0055,Vishnu,7.51,Durvasas,K0124,same,"That Vishnu, cursed by Bhrigu, is born as Rama.",7.51.19-20
 VK0102,V0365,Vasudeva (Vishnu among the Yadus),incarnation-of,,,V0055,Vishnu,7.53,the two brahmins,,absent-in-ce,Foretold.,7.53.20
@@ -134,4 +134,4 @@ VK0132,V0006,Sita,child-of,mother,birth,V0091,Earth goddess,7.98,Rama,,absent-in
 VK0133,V0001,Rama,incarnation-of,,,V0055,Vishnu,7.98,Brahma,K0124,same,Brahma: remember your Vaishnava birth.,7.98.13
 VK0134,V0058,Jambavan,child-of,father,divine,V0014,Brahma,7.108,Rama,K0753,same,"The aged Jambavan, son of Brahma, is told to remain.",7.108.37
 VK0135,V0009,Sugriva,child-of,father,divine,V0060,Surya,7.110,,K0085,same,Sugriva enters the disk of the Sun.,7.110.22
-VK0136,V0164,Valmiki,child-of,father,birth,,Pracetas,7.111,,,absent-in-ce,The son of Pracetas made this story; the critical text has the patronymic Pracetasa as an epithet.,7.111.10
+VK0136,V0164,Valmiki,child-of,father,birth,,Pracetas,7.111,,K0992,same,"The son of Pracetas made this story. The critical text has Valmiki call himself the tenth son of Pracetas (7.87.17, K0992).",7.111.10
