@@ -1,0 +1,81 @@
+id: event.vishvamitra-sacrifice-defended
+type: event
+kind: dharma
+names:
+  en: "Rama guards Vishvamitra's sacrifice at Siddhashrama"
+  iast: "Yajñarakṣaṇa"
+  native: "यज्ञरक्षण"
+summary: >-
+  In the Valmiki Ramayana, Rama and Lakshmana guard Vishvamitra's sacrifice at Siddhashrama, once the
+  hermitage of Vishnu as Vamana. On the sixth night Maricha and Subahu attack: Rama hurls Maricha far into
+  the ocean without killing him and slays Subahu.
+summaries:
+  kids: >-
+    In the Ramayana, Rama and Lakshmana stay awake for six nights to protect Vishvamitra's fire ritual.
+    When two demons attack, Rama throws one of them, Maricha, far away into the sea and defeats the other.
+  teen: >-
+    This is the task Vishvamitra came to Ayodhya for. Rama spares Maricha, who is only stunned and carried
+    away, and kills Subahu and his followers; the spared Maricha returns in the Aranyakanda.
+region: "Siddhashrama in epic geography"
+location: { name: "Buxar, traditional Siddhashrama (traditional site)", lat: 25.5667, lon: 83.9833 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra tells the princes that Siddhashrama was the hermitage of Vishnu, who was born of Aditi
+      as Vamana and took the three worlds back from Bali, and that he himself now lives there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.2-12" }
+  - text: >-
+      The princes keep guard for six nights; on the sixth, Maricha and Subahu with their followers pour
+      streams of blood over the altar.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.4-11" }
+  - text: >-
+      Rama strikes Maricha with the Manava weapon, which carries him stunned a hundred yojanas into the
+      ocean without killing him, then kills Subahu with the fire weapon and the rest with the wind
+      weapon.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.14-21" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.maricha }
+  - { kind: related-to, target: person.subahu }
+  - { kind: related-to, target: person.vishnu }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.29" }
+sequence: { corpus: ramayana, book: 1, order: 29 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
