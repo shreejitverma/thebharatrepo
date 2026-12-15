@@ -1,0 +1,92 @@
+id: site.rama-setu
+type: site
+kind: site
+names:
+  en: "Nala's Setu"
+  iast: "Nalasetu"
+  native: नलसेतु
+  alternates:
+    - "Setu to Lanka"
+  qualifier: "the causeway to Lanka in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the Setu is the causeway Nala builds across the ocean, ten yojanas wide and a
+  hundred long, over which Rama's army crosses to Lanka. Rama shows it to Sita on the flight home, and
+  tradition identifies it with the chain of shoals between Rameswaram and Mannar.
+summaries:
+  kids: >-
+    The Setu is the bridge that the vanara Nala builds across the sea so that Rama's army can walk to Lanka.
+    On the way home Rama points it out to Sita from his flying chariot.
+  teen: >-
+    Sugriva urges a bridge, the ocean promises to bear it, and Nala, son of Vishvakarman, directs the
+    vanaras in throwing rocks and trees into the sea. Tradition sees the causeway in the shoals of Adam's
+    Bridge; geologists explain the shoals as natural, a question the archive treats in its own debate page.
+region: "Across the southern ocean to Lanka, in epic geography"
+location: { name: "Adam's Bridge between Rameswaram and Mannar (traditional identification)", lat: 9.12, lon: 79.52 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      When they reach the ocean Sugriva urges Rama to have a causeway built so that they can see Ravana's
+      city.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.2.9" }
+  - text: >-
+      Nala builds a great causeway ten yojanas wide and a hundred long in the middle of the sea, amid the
+      roar of falling rocks and mountains, and the army crosses it and camps on the far shore.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.20-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.29-31" }
+  - text: >-
+      From the Pushpaka Rama shows Sita the causeway he had built for her sake, Nala's hard-won Setu; in the
+      Uttarakanda the citizens of Ayodhya praise the bridging of the ocean as a deed no earlier hero could
+      do.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.10" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.42.14" }
+  - text: >-
+      Pilgrim and coastal tradition identifies the chain of shoals between Rameswaram and Mannar with the
+      bridge of the Ramayana.
+    grade: D
+    sources:
+      - { id: src.jayarajan-2026-geomythology-ram-setu, locator: "Abstract" }
+relations:
+  - { kind: related-to, target: event.rama-setu-built }
+  - { kind: related-to, target: person.nala }
+  - { kind: related-to, target: site.velavana }
+  - { kind: related-to, target: site.lanka }
+debate: >-
+  The text gives the causeway's size but no landmarks that fix it on a map. How the shoals of Adam's Bridge
+  formed, and how tradition reads them, is the subject of the archive's published debate "Ram Setu (Adam's
+  Bridge): geology and tradition", which this record does not restate.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.2.9" }
+tags: [ramayana, setu, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

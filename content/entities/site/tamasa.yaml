@@ -1,0 +1,61 @@
+id: site.tamasa
+type: site
+kind: site
+names:
+  en: "Tamasa"
+  iast: "Tamasā"
+  native: तमसा
+  qualifier: "river of the first night of Rama's exile"
+summary: >-
+  In the Valmiki Ramayana, the Tamasa is the river on whose bank Rama spends the first night of his exile,
+  slipping away across it before dawn so that the citizens following him cannot keep up. Valmiki's hermitage
+  stands near it.
+region: "Kosala, near the Ganga, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      As the brahmins of Ayodhya cry out to Rama to turn back, the Tamasa comes into view as if to hold him
+      back, and he camps on its bank for the first night of the exile.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.40.30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.41.1-2" }
+  - text: >-
+      Before dawn Rama mounts the chariot with his companions and crosses the swift, eddying Tamasa, leaving
+      the sleeping citizens behind.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.41.27" }
+relations:
+  - { kind: related-to, target: site.valmiki-ashrama }
+  - { kind: related-to, target: event.rama-goes-into-exile }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.40.30" }
+tags: [ramayana, river]
+review: { status: draft, author: claude-opus-5-5 }

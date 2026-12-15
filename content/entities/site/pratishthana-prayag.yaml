@@ -1,0 +1,62 @@
+id: site.pratishthana-prayag
+type: site
+kind: site
+names:
+  en: "Pratishthana"
+  iast: "Pratiṣṭhāna pura"
+  native: प्रतिष्ठान
+  qualifier: "Ila's city in the Madhyadesha"
+summary: >-
+  In the Uttarakanda of the Valmiki Ramayana, Pratishthana is the city King Ila founds in the Madhyadesha
+  after his horse sacrifice, leaving his old kingdom of Bahli to Shashabindu. It is a different place from
+  Pratishthana on the Godavari in the Deccan.
+region: "Madhyadesha, in epic geography"
+location: { name: "Prayagraj (Pargiter's identification)", lat: 25.44, lon: 81.85 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      When the horse sacrifice is over, the king leaves Bahli and founds the glorious city of Pratishthana
+      in the Madhyadesha; Shashabindu rules in Bahli and Ila, Prajapati's son, in Pratishthana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.20-22" }
+  - text: >-
+      F. E. Pargiter places Pratishthana, the seat of Ila's son Pururavas and the Aila line, at Prayaga
+      (Allahabad), noting that the Puranas disagree on whether it lay north of the Jumna or of the Ganges.
+    grade: C
+    sources:
+      - { id: src.pargiter-1922-ancient-indian-historical-tradition, locator: "p. 85" }
+relations:
+  - { kind: related-to, target: site.paithan-pratishthana, note: "The Deccan city of the same name, a different place." }
+  - { kind: related-to, target: site.bahlika, note: "Ila's former kingdom." }
+  - { kind: related-to, target: site.prayaga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.81.21" }
+tags: [ramayana, city]
+review: { status: draft, author: claude-opus-5-5 }

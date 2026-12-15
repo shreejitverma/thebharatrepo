@@ -1,0 +1,86 @@
+id: site.kailasa
+type: site
+kind: site
+names:
+  en: "Kailasa"
+  iast: "Kailāsa"
+  native: कैलास
+  alternates:
+    - "Mount Kailasa"
+  qualifier: "the northern mountain in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Kailasa is the white northern mountain where Brahma made the Manasa lake and
+  where Kubera keeps his palace after Ravana drives him from Lanka. Sugriva sends the northern search party
+  past it, and its whiteness becomes the poem's standard simile for anything vast and pale.
+summaries:
+  kids: >-
+    Kailasa is a shining white mountain far in the north. In the Ramayana, the god of wealth, Kubera, lives
+    there in a golden palace after Ravana takes Lanka from him.
+  teen: >-
+    Kailasa ties the poem's northern edge to the rakshasa story: Kubera moves there from Lanka, Ravana later
+    fights him there and seizes the flying chariot Pushpaka from its peak, and the vanaras are told to look
+    for Sita around its lotus lake.
+region: "Far north, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that on Mount Kailasa Brahma created a lake by thought, the Manasa, from which
+      the Sarayu flows.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.7-8" }
+  - text: >-
+      In the Uttarakanda Vishravas advises Kubera to leave Lanka to Ravana and make his home on Kailasa,
+      where the Mandakini flows; in the Aranyakanda Ravana boasts to Sita that Kubera fled there in fear of
+      him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.34-35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.46.5" }
+  - text: >-
+      Sugriva tells the northern party that past a fearful wilderness they will reach the white Kailasa,
+      with Kubera's palace made by Vishvakarman and a broad lotus pool, where Kubera lives among the
+      guhyakas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.42.19-22" }
+  - text: >-
+      Ravana's rakshasa counsellors remind him that he once defeated Kubera, the friend of Maheshvara, and
+      carried off the Pushpaka from the summit of Kailasa.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.7.3-5" }
+relations:
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: event.ravana-lifts-kailasa }
+  - { kind: related-to, target: site.manasa, note: "The lake Brahma made on Kailasa." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.23.7" }
+tags: [ramayana, mountain]
+review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,64 @@
+id: site.gokarna
+type: site
+kind: site
+names:
+  en: "Gokarna"
+  iast: "Gokarṇa"
+  native: गोकर्ण
+  qualifier: "place of austerities in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Gokarna is a place of austerities: Bhagiratha practises his long penance for the
+  Ganga there, Hanuman's father Kesari goes to a mountain of that name, and in the Uttarakanda Ravana and
+  his brothers do their penance at the hermitage of Gokarna.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Childless, Bhagiratha performs long austerities at Gokarna with arms raised, surrounded by five fires
+      and eating once a month.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.11-12" }
+  - text: >-
+      Hanuman tells Sita that his father Kesari went from Mount Kauraja to the mountain Gokarna; in the
+      Uttarakanda Ravana and his brothers go to the hermitage of Gokarna to win their desire by austerity.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.73" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.37" }
+relations:
+  - { kind: related-to, target: person.bhagiratha }
+  - { kind: related-to, target: person.kesari }
+  - { kind: related-to, target: event.ravana-boon-from-brahma }
+debate: >-
+  The text uses the name for a place of penance, a mountain and a hermitage, and does not say whether they
+  are one place. The archive records no identification of it on the map.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.41.12" }
+tags: [ramayana, tirtha]
+review: { status: draft, author: claude-opus-5-5 }

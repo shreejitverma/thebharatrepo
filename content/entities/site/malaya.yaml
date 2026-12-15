@@ -1,0 +1,67 @@
+id: site.malaya
+type: site
+kind: site
+names:
+  en: "Malaya"
+  iast: "Malaya"
+  native: मलय
+  qualifier: "the southern range where Agastya sits"
+summary: >-
+  In the Valmiki Ramayana, Malaya is the great southern mountain on whose summit the southern search party
+  is told to find Agastya, and which Rama's army crosses with the Sahya on its march to the sea. A different
+  Malaya near Rishyamuka has its own record.
+region: "The far south, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Sugriva tells the southern party that on the summit of the Malaya, past the Kaveri, they will see
+      Agastya, brilliant as the sun.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.16" }
+  - text: >-
+      On the march to the ocean Rama's army reaches the Sahya and the Malaya, and Rama passes through their
+      woods, rivers and springs.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.4.55-56" }
+  - text: >-
+      H. D. Sankalia, following D. C. Sircar, notes that Malaya, from the Dravidian word for hill, was given
+      to several hills, so the Malaya of the Ramayana need not always be the hill of the far south.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 146-147" }
+relations:
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: site.sahya, note: "The army crosses the two ranges together." }
+  - { kind: related-to, target: site.malaya-rishyamuka, note: "A namesake hill near Rishyamuka." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.85.21" }
+tags: [ramayana, mountain]
+review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,77 @@
+id: site.godavari
+type: site
+kind: site
+names:
+  en: "Godavari"
+  iast: "Godāvarī"
+  native: गोदावरी
+  qualifier: "the river at Panchavati in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the Godavari is the river near Panchavati where Agastya sends the exiles to live.
+  Sita calls on it to tell Rama as Ravana carries her off, and the river, afraid of Ravana, keeps silent
+  when Rama asks. Where the poem's Godavari runs is debated.
+region: "Near Panchavati, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Agastya recommends Panchavati to Rama as a fine place not far away, near the Godavari, where Sita will
+      be happy.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.12.18" }
+  - text: >-
+      Carried off by Ravana, Sita salutes the Godavari, loud with geese and cranes, and begs it to tell
+      Rama; when Rama asks, the river, fearing Ravana, says nothing.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.47.31" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.60.7-9" }
+  - text: >-
+      From the Pushpaka Rama shows Sita the clear Godavari and Agastya's hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.22" }
+  - text: >-
+      H. D. Sankalia, after Hiralal, held that the poem's Godavari was a small stream near Chitrakuta and
+      that the name was later transferred to the river at Nasik as the story spread south.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 145-146" }
+relations:
+  - { kind: related-to, target: site.panchavati }
+  - { kind: related-to, target: site.agastya-ashrama }
+  - { kind: related-to, target: site.janasthana }
+debate: >-
+  Usual tradition takes the poem's Godavari to be the great river of the Deccan, on which Nashik's
+  Panchavati stands; Sankalia and others read it as a stream near Chitrakuta whose name was later moved
+  south. The archive gives the river no map location.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.12.18" }
+tags: [ramayana, river]
+review: { status: draft, author: claude-opus-5-5 }

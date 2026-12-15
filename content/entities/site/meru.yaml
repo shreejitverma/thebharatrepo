@@ -1,0 +1,71 @@
+id: site.meru
+type: site
+kind: site
+names:
+  en: "Meru"
+  iast: "Meru"
+  native: मेरु
+  alternates:
+    - "Mount Meru"
+  qualifier: "the golden mountain of the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Meru is the golden mountain that the Sun blessed, where the gods gather at
+  evening to worship the Sun before it sets behind the Asta mountain, and on whose peak Vishnu set his
+  second stride. The poem uses it constantly as its measure of height and splendour.
+region: "The far west and the heavens, in epic cosmography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Sugriva tells the western party that among the mountains there stands Meru, their king, to which the
+      Sun once granted that all who dwell on it, gods and others, would shine golden by day and night.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.32-34" }
+  - text: >-
+      At the western twilight the Adityas, Vasus, Rudras and Maruts come to Meru to attend the Sun, which
+      then goes unseen to the Asta mountain.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.35-36" }
+  - text: >-
+      In the eastern list Sugriva recalls that Vishnu, in his three strides, set his first step on the
+      eastern mountain and his second on the peak of Meru.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.52" }
+relations:
+  - { kind: related-to, target: cosmology.jambudvipa-and-meru, note: "The Puranic cosmography that sets Meru at the centre of Jambudvipa; the Ramayana's Kishkindhakanda places its Meru in the west." }
+  - { kind: related-to, target: site.asta-mountain, note: "The sunset mountain beyond Meru in Sugriva's western list." }
+debate: >-
+  Sugriva's directions set Meru in the west, next to the sunset mountain, while Puranic cosmography places
+  Meru at the centre of the world; the archive keeps the two in separate records and links them.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.3.19" }
+tags: [ramayana, mountain, cosmography]
+review: { status: draft, author: claude-opus-5-5 }

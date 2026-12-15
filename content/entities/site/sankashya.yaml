@@ -1,0 +1,60 @@
+id: site.sankashya
+type: site
+kind: site
+names:
+  en: "Sankashya"
+  iast: "Sāṃkāśyā"
+  native: साङ्काश्या
+  qualifier: "Kushadhvaja's city in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Sankashya is the city of Kushadhvaja, Janaka's younger brother, on the Ikshumati
+  river. Janaka tells how Sudhanvan, an earlier king of Sankashya, besieged Mithila demanding Shiva's bow
+  and Sita, and was killed.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Janaka says his younger brother Kushadhvaja lives in the lovely city of Sankashya, which drinks from
+      the Ikshumati river, and sends swift riders to fetch him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.2-5" }
+  - text: >-
+      Janaka recounts that King Sudhanvan came from Sankashya, besieged Mithila asking for Shiva's bow and
+      the maiden Sita, and fell when Janaka met him in battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.16-18" }
+relations:
+  - { kind: related-to, target: person.kushadhvaja }
+  - { kind: related-to, target: person.janaka }
+  - { kind: related-to, target: site.mithila }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.3" }
+tags: [ramayana, city]
+review: { status: draft, author: claude-opus-5-5 }
