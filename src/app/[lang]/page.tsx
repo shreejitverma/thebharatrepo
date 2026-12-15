@@ -6,7 +6,7 @@ import WheelSvg from '@/components/kaalchakra/WheelSvg';
 import GradeBadge from '@/components/GradeBadge';
 import JsonLd from '@/components/JsonLd';
 import { websiteJsonLd } from '@/lib/agents/jsonld';
-import { getGraph, getIndex } from '@/lib/content/site';
+import { getDrawnIndex, getGraph, getIndex } from '@/lib/content/site';
 import { CATEGORIES } from '@/lib/content/schema';
 import { GRADES, KINDS, isTraditional } from '@/lib/content/labels';
 import { orderedItems } from '@/components/kaalchakra/shared';
@@ -66,7 +66,7 @@ export default async function Home({ params }: { params: Params }) {
         </div>
         <Link href={href('/kaalchakra')} prefetch={false} className="home-hero__wheel" aria-hidden="true" tabIndex={-1}>
           {/* The marks come from a static file (written by scripts/build-content.ts from the same index), not this page. */}
-          <WheelSvg items={[]} count={orderedItems(items, STATIC_WHEEL_LENS).length} marksHref={`${KC_WHEEL_MARKS_URL}#${WHEEL_MARKS_ID}`} kinds={KINDS} lens={STATIC_WHEEL_LENS} selectedId={null} />
+          <WheelSvg items={[]} count={orderedItems(getDrawnIndex(locale), STATIC_WHEEL_LENS).length} marksHref={`${KC_WHEEL_MARKS_URL}#${WHEEL_MARKS_ID}`} kinds={KINDS} lens={STATIC_WHEEL_LENS} selectedId={null} />
         </Link>
       </section>
 

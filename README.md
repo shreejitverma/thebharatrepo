@@ -36,6 +36,9 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 | `content/corrections.yaml` | Public corrections log |
 | `content/debates/<slug>.yaml` | One debate page; id `debate.<slug>`; built only when `published: true` (owner approval required) |
 | `content/learning/<slug>.yaml` | One learning path with its quiz; id `learn.<slug>` |
+| `content/tellings.yaml` | Registry of the named tellings of a story; bonds, attestations and lineages cite one by id |
+| `content/lineages/<slug>.yaml` | One recitation of a house's line, with name-only nodes; id `lineage.<slug>` |
+| `content/clusters.yaml` | Registry of the Kaalchakra's wheel clusters: a corpus's traditionally dated entries drawn as one mark |
 | `_content/<category>/<slug>.md` | Articles, with inline citations `[@src.id, locator]` |
 | `content/i18n/<locale>/...` | Translations, one file per record and language: text only, never facts (`docs/i18n.md`) |
 
@@ -271,8 +274,9 @@ Every entity page draws its relations as a tree, merging both declarations of on
 `npm run build` regenerates it and then runs `npm run data:verify-export`, so no build ships a bundle that fails the round trip.
 `npm run dev` regenerates it first as well.
 
-- `archive.json` includes schema version 2, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
+- `archive.json` includes schema version 3, tellings, lineages, wheel clusters, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
   Version 2 added `translations`; every field of version 1 is unchanged.
+  Version 3 added the kinship fields (`tellings`, `lineages`, `clusters`, and on records `bonds`, `attested`, `corpus`, a claim's `telling` and a source's `locatorScheme`); every field of version 2 is unchanged.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
@@ -346,7 +350,7 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
 | `/.well-known/api-catalog` | The [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727) API catalog: the open data, the Markdown pages, the MCP server, the A2A agent and Search for Agents. |
 | `/.well-known/ai-catalog.json`, `/.well-known/ard.json` | The AI Catalog ([Agentic Resource Discovery](https://agenticresourcediscovery.org)): every interface with a `urn:air:` identifier, media type, URL and example queries. |
 | `/mcp/server-card`, `/.well-known/mcp/server-card.json` | The MCP Server Card ([SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2127), with the SEP-1649 `serverInfo`, `transport` and `capabilities` fields). |
-| `/.well-known/agent-card.json` | The [A2A](https://a2a-protocol.org) Agent Card: JSON-RPC at `/a2a`, versions 1.0 and 0.3, four skills. |
+| `/.well-known/agent-card.json` | The [A2A](https://a2a-protocol.org) Agent Card: JSON-RPC at `/a2a`, versions 1.0 and 0.3, six skills. |
 | `/.well-known/agent-skills/index.json` | The [Agent Skills Discovery](https://github.com/cloudflare/agent-skills-discovery-rfc) index (v0.2.0) with one skill, `research-the-bharat-repo/SKILL.md`, and the SHA-256 of its bytes. |
 | `/.well-known/http-message-signatures-directory` | The Web Bot Auth key directory of the site's own bot, the source verifier (`npm run content:verify-sources`): a JWK Set of Ed25519 public keys, `application/http-message-signatures-directory+json`, written only while `src/lib/webbotauth/public-keys.json` holds an unexpired key. The bot signs every request with `Signature`, `Signature-Input` and `Signature-Agent` when `WEB_BOT_AUTH_PRIVATE_KEY` is set. Keys, secrets and rotation: [`docs/web-bot-auth.md`](docs/web-bot-auth.md). |
 
@@ -380,8 +384,8 @@ The design, cost, secrets and owner steps are in [`docs/deploy/cloudflare.md`](d
 
 | Path | What |
 |---|---|
-| `/mcp` | A read-only MCP server on the official SDK (`@modelcontextprotocol/server`), stateless Streamable HTTP, loaded only when `/mcp` is asked for (`src/lib/agents/mcp.ts`): `search_archive`, `read_page`, `browse_archive`, `get_overview`, `get_entity`, `get_article`, `get_source`, `list_debates`, `get_debate`, `timeline`, `cite`. The page tools read `/agents/index.json` (`src/lib/agents/agent-index.ts`, one compact record per Markdown page) and the Markdown renditions; the record tools (`src/lib/mcp/tools.ts`) read `/data/archive.json`, once per Worker isolate. |
-| `/a2a` | A deterministic A2A agent, JSON-RPC (`src/lib/a2a/`): search, entries with citations, citing, timelines; no language model. |
+| `/mcp` | A read-only MCP server on the official SDK (`@modelcontextprotocol/server`), stateless Streamable HTTP, loaded only when `/mcp` is asked for (`src/lib/agents/mcp.ts`): `search_archive`, `read_page`, `browse_archive`, `get_overview`, `get_entity`, `get_article`, `get_source`, `list_debates`, `get_debate`, `timeline`, `cite`, `get_family`, `get_lineage`. The page tools read `/agents/index.json` (`src/lib/agents/agent-index.ts`, one compact record per Markdown page) and the Markdown renditions; the record tools (`src/lib/mcp/tools.ts`) read `/data/archive.json`, once per Worker isolate. |
+| `/a2a` | A deterministic A2A agent, JSON-RPC (`src/lib/a2a/`): search, entries with citations, citing, timelines, families and recited lineages; no language model. |
 | `/.well-known/search?q=` | Search for Agents: the best matches as Markdown. |
 | `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource`, `/oauth/*`, `/agent/identity`, `/.well-known/jwks.json` | An OAuth 2.1 provider (`src/lib/oauth/`) with dynamic registration, PKCE and auth.md anonymous registration. Tokens unlock nothing: they identify an agent for a higher rate limit. Answers 503 until the `OAUTH_SIGNING_KEY` secret is set. |
 

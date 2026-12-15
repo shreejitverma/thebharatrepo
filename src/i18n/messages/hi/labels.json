@@ -92,6 +92,101 @@
     "contemporary-of": "समकालीन",
     "related-to": "संबंधित"
   },
+  "bond": {
+    "child-of": "संतान",
+    "spouse-of": "जीवनसाथी",
+    "kin-of": "संबंधी",
+    "incarnation-of": "अवतार",
+    "ally-of": "मित्र",
+    "devotee-of": "भक्त",
+    "minister-of": "मंत्री",
+    "servant-of": "सेवक",
+    "slain-by": "वध करने वाले",
+    "cursed-by": "शाप देने वाले"
+  },
+  "bondInbound": {
+    "child-of": "माता-पिता",
+    "spouse-of": "जीवनसाथी",
+    "kin-of": "संबंधी",
+    "incarnation-of": "इनके अवतार",
+    "ally-of": "मित्र",
+    "devotee-of": "आराध्य",
+    "minister-of": "इनके मंत्री",
+    "servant-of": "स्वामी",
+    "slain-by": "इनके द्वारा वध",
+    "cursed-by": "इनके द्वारा शापित"
+  },
+  "bondRole": {
+    "father": "पिता",
+    "mother": "माता"
+  },
+  "parentage": {
+    "birth": "जन्म से",
+    "adoptive": "गोद लेने से",
+    "foster": "पालन-पोषण से",
+    "divine": "दैवी उत्पत्ति से",
+    "boon": "वरदान से",
+    "emanation": "अंश रूप में"
+  },
+  "kin": {
+    "father": "पिता",
+    "mother": "माता",
+    "child": "संतान",
+    "spouse": "जीवनसाथी",
+    "full-sibling": "सगे भाई-बहन",
+    "half-sibling": "सौतेले भाई-बहन",
+    "sibling": "भाई-बहन",
+    "adoptive-sibling": "गोद या पालन से भाई-बहन",
+    "co-wife": "सपत्नी",
+    "co-husband": "सह-पति",
+    "co-spouse": "सह-जीवनसाथी",
+    "parent-in-law": "सास-ससुर",
+    "child-in-law": "बहू या दामाद"
+  },
+  "kinRelation": {
+    "maternal-uncle": "मामा",
+    "paternal-uncle": "चाचा या ताऊ",
+    "maternal-aunt": "मौसी",
+    "paternal-aunt": "बुआ",
+    "grandparent": "दादा-दादी या नाना-नानी",
+    "grandchild": "पोता-पोती या नाती-नातिन",
+    "nephew-niece": "भतीजा-भतीजी या भांजा-भांजी",
+    "cousin": "चचेरे या ममेरे भाई-बहन",
+    "parent-in-law": "सास-ससुर",
+    "child-in-law": "बहू या दामाद",
+    "sibling-in-law": "ससुराल पक्ष के भाई-बहन",
+    "sibling": "भाई-बहन"
+  },
+  "kinRelationInbound": {
+    "maternal-uncle": "भांजा-भांजी",
+    "paternal-uncle": "भतीजा-भतीजी",
+    "maternal-aunt": "बहन की संतान",
+    "paternal-aunt": "भाई की संतान",
+    "grandparent": "पोता-पोती या नाती-नातिन",
+    "grandchild": "दादा-दादी या नाना-नानी",
+    "nephew-niece": "चाचा-मामा या बुआ-मौसी",
+    "cousin": "चचेरे या ममेरे भाई-बहन",
+    "parent-in-law": "बहू या दामाद",
+    "child-in-law": "सास-ससुर",
+    "sibling-in-law": "ससुराल पक्ष के भाई-बहन",
+    "sibling": "भाई-बहन"
+  },
+  "tellingFamily": {
+    "valmiki": "वाल्मीकि रामायण",
+    "epic-purana": "इतिहास और पुराण",
+    "sanskrit-later": "परवर्ती संस्कृत रचनाएँ",
+    "regional": "क्षेत्रीय भाषाओं की कथाएँ",
+    "jain": "जैन कथाएँ",
+    "buddhist": "बौद्ध कथाएँ",
+    "southeast-asian": "दक्षिण-पूर्व एशिया की कथाएँ",
+    "folk": "लोक और मंच परंपराएँ"
+  },
+  "lineageLink": {
+    "son": "पुत्र",
+    "successor": "उत्तराधिकारी",
+    "descendant": "वंशज"
+  },
+  "asToldIn": "{telling} {locator} के अनुसार",
   "routeKind": {
     "trade": "व्यापार मार्ग",
     "pilgrimage": "तीर्थ मार्ग"

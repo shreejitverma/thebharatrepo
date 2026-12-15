@@ -1,0 +1,11 @@
+# Test fixture, not content: part of the fictional two-house family that exercises bonds, tellings, lineages and
+# wheel clusters end to end (docs/ramayana/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+- id: e2e-fixture-epic
+  label: "Test fixture: a fictional epic"
+  summary: >-
+    The figures of a fictional epic, told in traditional reckoning only. The Kaalchakra draws them as one mark.
+  hub: /archive
+  corpus: e2e-fixture-epic
+  kind: person

@@ -4,6 +4,7 @@ import { Suspense, use, useCallback, useEffect, useId, useMemo, useRef, useState
 import { useSearchParams } from 'next/navigation';
 import { ENTITY_ID, KINDS, type Kind } from '@/lib/content/labels';
 import type { KcCoreItem } from '@/lib/content/kaalchakra';
+import { drawnItems, entryItems } from '@/lib/content/clusters';
 import type { Lens } from '@/lib/content/lens';
 import type { Size } from '@/lib/geo/projection';
 import { panWindow, zoomWindow, type UnitWindow } from '@/lib/time/scale';
@@ -236,7 +237,11 @@ function KaalchakraInner({
   const words = useMemo(() => s.q.toLowerCase().split(/\s+/).filter(Boolean), [s.q]);
 
   const kindSet = useMemo(() => new Set(s.kinds), [s.kinds]);
-  const visible = useMemo(() => orderedItems(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)), s.lens), [items, kindSet, haystacks, words, s.lens]);
+  const filtered = useMemo(() => orderedItems(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)), s.lens), [items, kindSet, haystacks, words, s.lens]);
+  // A wheel cluster is drawn as one mark and its members draw none of their own. The list is the complete, accessible
+  // form of the archive, so it keeps every entry and leaves the cluster's synthetic item out.
+  const visible = useMemo(() => drawnItems(filtered), [filtered]);
+  const listed = useMemo(() => entryItems(filtered), [filtered]);
   const ringKinds = useMemo(() => KINDS.filter((k) => kindSet.has(k)), [kindSet]);
   const selected = s.sel ? byId.get(s.sel) : undefined;
 
@@ -251,7 +256,7 @@ function KaalchakraInner({
   const mapView = useMemo(() => resolveRegion(s.region, mapSize), [s.region, mapSize]);
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
-  const shown = isMap ? mapItems : visible;
+  const shown = isMap ? mapItems : s.view === 'list' ? listed : visible;
   const selIdx = selected ? shown.findIndex((i) => i.id === selected.id) : -1;
 
   // Earlier and Later, and the arrow keys, open the neighbours next: their text is requested with the selection's.
@@ -443,7 +448,7 @@ function KaalchakraInner({
               />
             </Suspense>
           ) : (
-            <ListView items={visible} lens={s.lens} cal={s.cal} selectedId={s.sel} onSelect={select} />
+            <ListView items={listed} lens={s.lens} cal={s.cal} selectedId={s.sel} onSelect={select} />
           )}
           {hover && hoverItem ? (
             <div className="kc-tooltip" style={{ left: hover.x, top: hover.y }}>

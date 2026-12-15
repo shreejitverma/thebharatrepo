@@ -24,8 +24,15 @@ import {
   CATEGORIES,
   REVIEW_STATUSES,
   ROUTE_KINDS,
+  BOND_KINDS,
+  BOND_ROLES,
+  KIN_RELATIONS,
+  PARENTAGES,
+  TELLING_FAMILIES,
+  LINEAGE_LINKS,
   isTraditional,
 } from './labels';
+import { parseLocatorScheme } from './locators';
 
 export * from './labels';
 
@@ -107,10 +114,15 @@ export const DatingSchema = z
   });
 export type Dating = z.infer<typeof DatingSchema>;
 
+/** A telling id, as registered in content/tellings.yaml: "valmiki-ce", "kamban". */
+const TellingRef = z.string().regex(slug, 'a telling id from content/tellings.yaml, such as valmiki-ce');
+
 export const ClaimSchema = z.strictObject({
   text: z.string().min(10),
   grade: z.enum(GRADES),
   sources: z.array(CitationRef).min(1, 'every claim needs at least one source'),
+  /** The telling this claim reports, when it holds in one telling of a story and not in the others. */
+  telling: TellingRef.optional(),
 });
 export type Claim = z.infer<typeof ClaimSchema>;
 
@@ -119,6 +131,55 @@ export const RelationSchema = z.strictObject({
   target: z.string().regex(ENTITY_ID),
   note: z.string().optional(),
 });
+
+/** A citation that must say where in the source the statement is: page, chapter, verse, edict or figure. */
+export const LocatedCitation = z.strictObject({
+  id: z.string().regex(SOURCE_ID, 'source ids look like src.author-year-short-title'),
+  locator: z.string().min(1, 'this citation needs a locator (page, chapter, verse, edict, figure)'),
+});
+export type LocatedCitation = z.infer<typeof LocatedCitation>;
+
+/**
+ * A bond: what one telling of a story says ties this entity to another person, such as "child of", "spouse of" or
+ * "slain by". Bonds are kinship and personal ties; `relations` stay structural (part of, authored, located at).
+ * A bond carries no grade: it does not claim the tie is historical, it states that the named telling says so, at
+ * the cited place. Authored on one record only; the build derives the other side (kinship.ts).
+ */
+export const BondSchema = z
+  .strictObject({
+    bond: z.enum(BOND_KINDS),
+    target: z.string().regex(ENTITY_ID),
+    /** For child-of: which parent the target is. */
+    role: z.enum(BOND_ROLES).optional(),
+    /** For child-of: how the tie holds. Divine, boon, adoptive and foster parents stand beside the birth parents. */
+    parentage: z.enum(PARENTAGES).optional(),
+    /** For kin-of: what the target is to this entity, as the text names it ("maternal-uncle": the target is this entity's maternal uncle). */
+    relation: z.enum(KIN_RELATIONS).optional(),
+    telling: TellingRef,
+    sources: z.array(LocatedCitation).min(1, 'every bond cites where its telling says so: at least one source with a locator'),
+    /** A qualification the text itself makes, such as the portion of a deity an incarnation carries. Translatable. */
+    note: z.string().min(3).optional(),
+  })
+  .superRefine((b, ctx) => {
+    if (b.bond === 'child-of') {
+      if (!b.role) ctx.addIssue({ code: 'custom', path: ['role'], message: 'a child-of bond says which parent the target is: role father or mother' });
+      if (!b.parentage) ctx.addIssue({ code: 'custom', path: ['parentage'], message: `a child-of bond says how it holds: parentage ${PARENTAGES.join(', ')}` });
+    } else {
+      if (b.role) ctx.addIssue({ code: 'custom', path: ['role'], message: `role belongs to child-of bonds, not ${b.bond}` });
+      if (b.parentage) ctx.addIssue({ code: 'custom', path: ['parentage'], message: `parentage belongs to child-of bonds, not ${b.bond}` });
+    }
+    if (b.bond === 'kin-of' && !b.relation) ctx.addIssue({ code: 'custom', path: ['relation'], message: `a kin-of bond says what the target is to this entity: relation ${KIN_RELATIONS.join(', ')}` });
+    if (b.bond !== 'kin-of' && b.relation) ctx.addIssue({ code: 'custom', path: ['relation'], message: `relation belongs to kin-of bonds, not ${b.bond}` });
+  });
+export type Bond = z.infer<typeof BondSchema>;
+
+/** Where a telling names or tells of an entity. */
+export const AttestationSchema = z.strictObject({
+  telling: TellingRef,
+  source: z.string().regex(SOURCE_ID, 'source ids look like src.author-year-short-title'),
+  locator: z.string().min(1).optional(),
+});
+export type Attestation = z.infer<typeof AttestationSchema>;
 
 export const LocationSchema = z.strictObject({
   name: z.string().min(1),
@@ -268,6 +329,15 @@ export const EntitySchema = z
     datings: z.array(DatingSchema).min(1, 'every entity needs at least one dating'),
     claims: z.array(ClaimSchema).default([]),
     relations: z.array(RelationSchema).default([]),
+    /** Kinship and personal ties as one telling states them, on person entities only. See BondSchema. */
+    bonds: z.array(BondSchema).min(1).optional(),
+    /**
+     * The story corpora this entity belongs to, such as [ramayana]. A corpus entity must say where it is attested
+     * (`attested`), and a cluster (content/clusters.yaml) gathers a corpus's traditionally dated members into one mark.
+     */
+    corpus: z.array(z.string().regex(slug, 'a corpus is a slug, such as ramayana')).min(1).optional(),
+    /** The tellings that name or tell of this entity, each with the edition and place. Required for a corpus entity. */
+    attested: z.array(AttestationSchema).min(1).optional(),
     /**
      * Former ids of entities merged into this one. Each alias keeps its old URLs working: the build turns it
      * into permanent redirects from /archive/<type>/<slug> and /kaalchakra?id=<id> to this entity.
@@ -309,6 +379,11 @@ export const EntitySchema = z
       if (seen.has(a)) ctx.addIssue({ code: 'custom', path: ['aliases'], message: `alias ${a} is listed twice` });
       seen.add(a);
     }
+    for (const c of (e.corpus ?? []).filter((x, i, all) => all.indexOf(x) !== i)) ctx.addIssue({ code: 'custom', path: ['corpus'], message: `corpus ${c} is listed twice` });
+    if (e.corpus && !e.attested) {
+      ctx.addIssue({ code: 'custom', path: ['attested'], message: `${e.id} belongs to the ${e.corpus.join(', ')} corpus, so it must say where it is attested: attested [{ telling, source, locator }]` });
+    }
+    if (e.bonds && e.type !== 'person') ctx.addIssue({ code: 'custom', path: ['bonds'], message: `bonds join persons, and ${e.id} is a ${e.type}; use relations for structural links` });
   });
 export type Entity = z.infer<typeof EntitySchema>;
 
@@ -355,6 +430,11 @@ export const SourceSchema = z
     corpus: z.string().optional(),
     note: z.string().optional(),
     /**
+     * The shape of a locator in this source, such as "kanda.sarga.verse" or "kanda.sarga.verse|App.I.n" (locators.ts).
+     * When set, every locator that cites this source must fit it.
+     */
+    locatorScheme: z.string().min(1).optional(),
+    /**
      * Former ids of this source, such as an id that named the wrong author or year. Each keeps its old
      * /sources/<slug> URL working: the build turns it into a permanent redirect to this source. Content must
      * cite the live id; citing an alias is an error.
@@ -362,6 +442,10 @@ export const SourceSchema = z
     aliases: z.array(z.string().regex(SOURCE_ID, 'an alias is a former source id, such as src.author-year-title')).optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.locatorScheme) {
+      const parsed = parseLocatorScheme(s.locatorScheme);
+      if (!parsed.ok) ctx.addIssue({ code: 'custom', path: ['locatorScheme'], message: parsed.message });
+    }
     if (s.aliases?.includes(s.id)) ctx.addIssue({ code: 'custom', path: ['aliases'], message: `alias ${s.id} is the source's own id` });
     for (const a of (s.aliases ?? []).filter((x, i, all) => all.indexOf(x) !== i)) ctx.addIssue({ code: 'custom', path: ['aliases'], message: `alias ${a} is listed twice` });
     if (s.type === 'journal-article' && !s.doi && !s.url) {
@@ -411,13 +495,6 @@ export const DEBATE_ID = /^debate\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** An article reference: "<category>/<slug>", for example "history/maurya-empire". */
 export const ARTICLE_REF = new RegExp(`^(${CATEGORIES.join('|')})/[a-z0-9]+(?:-[a-z0-9]+)*$`);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-/** A citation that must say where in the source the evidence is: page, chapter, verse, edict or figure. */
-export const LocatedCitation = z.strictObject({
-  id: z.string().regex(SOURCE_ID, 'source ids look like src.author-year-short-title'),
-  locator: z.string().min(1, 'debate evidence needs a locator (page, chapter, verse, edict, figure)'),
-});
-export type LocatedCitation = z.infer<typeof LocatedCitation>;
 
 export const ProponentSchema = z.strictObject({
   /** A named person (or a named tradition such as "Theravada chronicle tradition"). */
@@ -566,5 +643,97 @@ export const LearningPathSchema = z
     }
   });
 export type LearningPath = z.infer<typeof LearningPathSchema>;
+
+/* ---------- Tellings (content/tellings.yaml) ---------- */
+
+/**
+ * A telling: one named version of a story, such as the critical edition of the Valmiki Ramayana or Kamban's
+ * Iramavataram. Bonds, attestations and lineages name the telling they report, so no telling is ever shown as a
+ * departure from another. A row is added only when one of its editions is a registered source.
+ */
+export const TellingSchema = z.strictObject({
+  id: z.string().regex(slug, 'telling ids are slugs, such as valmiki-ce'),
+  label: z.string().min(3),
+  /** The text entity this is a telling of or in, when the archive has one. */
+  text: z.string().regex(ENTITY_ID).optional(),
+  family: z.enum(TELLING_FAMILIES),
+  editions: z.array(z.string().regex(SOURCE_ID, 'an edition is a source id, such as src.author-year-short-title')).min(1, 'a telling names at least one registered edition'),
+  /** The telling a page shows first. Exactly one row of the registry carries it. */
+  default: z.literal(true, { message: 'default is true on exactly one telling, and absent on the others' }).optional(),
+});
+export type Telling = z.infer<typeof TellingSchema>;
+
+/* ---------- Lineages (content/lineages/<slug>.yaml) ---------- */
+
+export const LINEAGE_ID = /^lineage\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const LineageMemberBase = { link: z.enum(LINEAGE_LINKS).optional() };
+
+/**
+ * One name in a recited lineage: an entity of the archive, or a name-only node for a figure the texts only list.
+ * A node has no page; its key is shared by every recitation of the house that names the same figure, which is how
+ * recitations are aligned (lineages.ts).
+ */
+export const LineageMemberSchema = z.union([
+  z.strictObject({ entity: z.string().regex(ENTITY_ID), ...LineageMemberBase }),
+  z.strictObject({
+    node: z.string().regex(slug, 'node keys are slugs, such as kakutstha'),
+    name: z.strictObject({ en: z.string().min(1), iast: z.string().optional(), native: z.string().optional() }),
+    ...LineageMemberBase,
+  }),
+]);
+export type LineageMember = z.infer<typeof LineageMemberSchema>;
+
+/** The key a member is aligned by: its entity id, or its node key. An entity id has a dot and a node key has none, so the two never collide. */
+export function lineageMemberKey(m: LineageMember): string {
+  return 'entity' in m ? m.entity : m.node;
+}
+
+/** One recitation of a house's line of descent or succession, as one telling gives it at one place. */
+export const LineageSchema = z
+  .strictObject({
+    id: z.string().regex(LINEAGE_ID, 'lineage ids look like lineage.<slug>'),
+    /** The house recited, such as polity.ikshvaku-dynasty. */
+    house: z.string().regex(ENTITY_ID),
+    telling: TellingRef,
+    /** Who recites the line, to whom and on what occasion. */
+    context: z.string().min(10),
+    source: LocatedCitation,
+    /** In the order recited, eldest first. Every member after the first says how it follows the one before it. */
+    members: z.array(LineageMemberSchema).min(2, 'a lineage has at least two members'),
+    review: ReviewSchema,
+  })
+  .superRefine((l, ctx) => {
+    const seen = new Set<string>();
+    l.members.forEach((m, i) => {
+      if (i === 0 && m.link) ctx.addIssue({ code: 'custom', path: ['members', 0, 'link'], message: 'the first member follows nobody, so it has no link' });
+      if (i > 0 && !m.link) ctx.addIssue({ code: 'custom', path: ['members', i, 'link'], message: `member ${lineageMemberKey(m)} must say how it follows the member before it: link ${LINEAGE_LINKS.join(', ')}` });
+      const key = lineageMemberKey(m);
+      if (seen.has(key)) ctx.addIssue({ code: 'custom', path: ['members', i], message: `${'entity' in m ? 'entity' : 'node'} ${key} appears twice; a lineage names each figure once` });
+      seen.add(key);
+    });
+  });
+export type Lineage = z.infer<typeof LineageSchema>;
+
+/* ---------- Clusters (content/clusters.yaml) ---------- */
+
+/**
+ * A wheel cluster: the members of one story corpus that carry only traditional datings, drawn on the Kaalchakra
+ * as one mark with a count instead of one mark each (clusters.ts). The rule is fixed: an entity is a member when
+ * its `corpus` names the cluster's corpus and none of its datings is scholarly. A scholarly dated entity of the
+ * corpus (a text, a festival, a dispute) keeps its own mark.
+ */
+export const ClusterSchema = z.strictObject({
+  id: z.string().regex(slug, 'cluster ids are slugs, such as ramayana'),
+  label: z.string().min(3),
+  /** One or two sentences for the cluster's panel on the Kaalchakra. */
+  summary: z.string().min(20).max(400),
+  /** Site path of the page that gathers the corpus, such as /ramayana. */
+  hub: z.string().regex(/^\/[a-z0-9]+(?:[/-][a-z0-9]+)*$/, 'a hub is a site path, such as /ramayana'),
+  corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana'),
+  /** The wheel ring the cluster's mark is drawn on. */
+  kind: z.enum(KINDS),
+});
+export type Cluster = z.infer<typeof ClusterSchema>;
 
 export { slug as SLUG };

@@ -1,0 +1,11 @@
+# Registry of tellings: the named versions of a story that bonds, attestations, claims and lineages cite.
+# A row is added only when one of its editions is a registered source in content/sources/ (docs/editorial/STYLE.md,
+# "Tellings and attestation"). Exactly one row is the default, the telling a page shows first.
+- id: valmiki-ce
+  label: Valmiki Ramayana, critical edition
+  text: text.valmiki-ramayana
+  family: valmiki
+  editions:
+    - src.bhatt-1960-valmiki-ramayana
+    - src.shah-1975-uttarakanda
+  default: true

@@ -1,7 +1,7 @@
 /** Site-wide data helpers for server components. */
 
 import { loadContentOrThrow, type ContentGraph } from './load';
-import { buildKaalchakraIndex, type KcItem } from './kaalchakra';
+import { buildKaalchakraIndex, drawnItems, entryItems, type KcItem } from './kaalchakra';
 import { buildCitationIndex, type CitedBy } from './references';
 import { localizeGraph, type LocalizedGraph } from './translations';
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
@@ -35,8 +35,13 @@ function perLocale<T>(build: (locale: Locale) => T): (locale?: Locale) => T {
  */
 export const getGraph: (locale?: Locale) => LocalizedGraph = perLocale((locale) => localizeGraph(loadContentOrThrow(), locale));
 
-/** The Kaalchakra index in a language, each item linking to its page in that language. */
-export const getIndex: (locale?: Locale) => KcItem[] = perLocale((locale) => buildKaalchakraIndex(getGraph(locale), (path) => localePath(locale, path)));
+const fullIndex: (locale?: Locale) => KcItem[] = perLocale((locale) => buildKaalchakraIndex(getGraph(locale), (path) => localePath(locale, path)));
+
+/** The entities of the Kaalchakra index in a language, each item linking to its page in that language. */
+export const getIndex: (locale?: Locale) => KcItem[] = perLocale((locale) => entryItems(fullIndex(locale)));
+
+/** What the Kaalchakra draws a mark for in a language: every wheel cluster as one item, and every entity outside a cluster. */
+export const getDrawnIndex: (locale?: Locale) => KcItem[] = perLocale((locale) => drawnItems(fullIndex(locale)));
 
 /** Source id -> every entity, article, correction, quiz and published debate that cites it. */
 export const getCitationIndex: (locale?: Locale) => Map<string, CitedBy> = perLocale((locale) => buildCitationIndex(getGraph(locale)));

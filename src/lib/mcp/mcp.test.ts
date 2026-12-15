@@ -98,8 +98,8 @@ describe('archive index', () => {
 });
 
 describe('tools', () => {
-  it('defines eight read-only tools with input schemas', () => {
-    expect(TOOL_NAMES).toEqual(['search', 'get_entity', 'get_article', 'get_source', 'list_debates', 'get_debate', 'timeline', 'cite']);
+  it('defines ten read-only tools with input schemas', () => {
+    expect(TOOL_NAMES).toEqual(['search', 'get_entity', 'get_article', 'get_source', 'list_debates', 'get_debate', 'timeline', 'cite', 'get_family', 'get_lineage']);
     for (const t of TOOLS) {
       expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
       expect(t.inputSchema).toMatchObject({ type: 'object', additionalProperties: false });

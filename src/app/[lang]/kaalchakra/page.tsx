@@ -6,7 +6,7 @@ import { preload } from 'react-dom';
 import Kaalchakra from '@/components/kaalchakra/Kaalchakra';
 import KaalchakraFallback from '@/components/kaalchakra/KaalchakraFallback';
 import { KC_ITEMS_URL, kcNamesUrl } from '@/lib/content/public-data';
-import { getGraph, getIndex } from '@/lib/content/site';
+import { getDrawnIndex, getGraph, getIndex } from '@/lib/content/site';
 import { fmt } from '@/i18n/format';
 import { DEFAULT_LOCALE } from '@/i18n/locales';
 import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
@@ -45,7 +45,7 @@ export default async function KaalchakraPage({ params }: { params: Params }) {
       {/* The interactive views are English in every language for now, and are tagged as such; translated entry text is tagged with its own language. */}
       <div lang={locale === DEFAULT_LOCALE ? undefined : 'en'}>
         {/* Kaalchakra reads its state from the search params and fetches its items, so static prerendering stops at this boundary. */}
-        <Suspense fallback={<KaalchakraFallback items={items} href={href} />}>
+        <Suspense fallback={<KaalchakraFallback items={getDrawnIndex(locale)} href={href} />}>
           <Kaalchakra aliases={aliases} />
         </Suspense>
       </div>

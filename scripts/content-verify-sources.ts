@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { loadContentUncached, CONTENT_DIR } from '../src/lib/content/load';
+import { loadContentUncached, CONTENT_DIR, E2E_FIXTURE_ROOT } from '../src/lib/content/load';
 import { checkArguments, scopedContent } from './content-check';
 import type { Entity, Source } from '../src/lib/content/schema';
 import { cachedTitleMatches, registryRecord, sameName, sameTitle, urlMatchKind } from '../src/lib/content/similarity';
@@ -345,8 +345,10 @@ async function main() {
   if (CACHE_FILE !== shared) for (const [k, v] of Object.entries(loadCache(shared))) if (!cache[k] && v.ok) cache[k] = v;
 
   // Staging runs verify only the sources and entities defined in their own roots.
+  // The e2e fixture root is the exception: its records are invented (a fictional edition at example.invalid), are
+  // never deployed (assertFixturesNotDeployed) and have nothing a registry could confirm, so none of them is verified.
   const own = new Set<string>();
-  for (const r of stagingRoots) {
+  for (const r of stagingRoots.filter((root) => path.resolve(root) !== E2E_FIXTURE_ROOT)) {
     for (const sub of ['sources', 'entities']) {
       const walk = (d: string): string[] =>
         !fs.existsSync(d) ? [] : fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(path.join(d, x.name)) : x.name.endsWith('.yaml') ? [path.join(d, x.name)] : []));

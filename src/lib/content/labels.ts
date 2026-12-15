@@ -152,6 +152,68 @@ export const RELATION_LABELS: Record<RelationKind, string> = en.relation;
  */
 export const RELATION_INBOUND_LABELS: Record<RelationKind, string> = en.relationInbound;
 
+/**
+ * Bond kinds: kinship and the other personal ties a text states between two figures. Like a relation, a bond reads
+ * as a sentence with the entity that declares it as the subject: "<this entity> <bond> <target>". A bond is authored
+ * on one record only; the inverse ("parent of") is derived when the site is built, never written (kinship.ts).
+ */
+export const BOND_KINDS = ['child-of', 'spouse-of', 'kin-of', 'incarnation-of', 'ally-of', 'devotee-of', 'minister-of', 'servant-of', 'slain-by', 'cursed-by'] as const;
+export type BondKind = (typeof BOND_KINDS)[number];
+
+/** Bonds that mean the same in both directions; each is authored once, on either record. */
+export const SYMMETRIC_BONDS: readonly BondKind[] = ['spouse-of', 'ally-of'];
+
+/**
+ * Directed bonds that two figures can hold towards each other in one story: two warriors who kill each other, two
+ * sages who curse each other. Every other directed bond is one-way, so authoring it in both directions is an error.
+ */
+export const MUTUAL_BONDS: readonly BondKind[] = ['slain-by', 'cursed-by'];
+
+/** Which parent a child-of bond names. */
+export const BOND_ROLES = ['father', 'mother'] as const;
+export type BondRole = (typeof BOND_ROLES)[number];
+
+/** How a child-of bond holds. Only `birth` builds descent (siblings, cycles, one father and one mother per telling). */
+export const PARENTAGES = ['birth', 'adoptive', 'foster', 'divine', 'boon', 'emanation'] as const;
+export type Parentage = (typeof PARENTAGES)[number];
+
+/**
+ * What a kin-of bond says the target is to the entity that declares it: "X kin-of Y, relation maternal-uncle" means
+ * Y is X's maternal uncle. For kinship a text states that the parent links cannot produce, because a parent in
+ * between is unnamed, and for a sibling the text names as one without naming the parents.
+ */
+export const KIN_RELATIONS = [
+  'maternal-uncle', 'paternal-uncle', 'maternal-aunt', 'paternal-aunt', 'grandparent', 'grandchild', 'nephew-niece', 'cousin', 'parent-in-law', 'child-in-law', 'sibling-in-law', 'sibling',
+] as const;
+export type KinRelation = (typeof KIN_RELATIONS)[number];
+/** What the target of a kin-of bond is to its author: "maternal uncle". */
+export const KIN_RELATION_LABELS: Record<KinRelation, string> = en.kinRelation;
+/** What the author of a kin-of bond is to its target: for maternal-uncle, "sister's child". */
+export const KIN_RELATION_INBOUND_LABELS: Record<KinRelation, string> = en.kinRelationInbound;
+
+/** Phrase for an authored bond, read as "<this entity> <phrase> <target>". */
+export const BOND_LABELS: Record<BondKind, string> = en.bond;
+/** Phrase for the same bond seen from its target, read as "<this entity> <phrase> <source>". */
+export const BOND_INBOUND_LABELS: Record<BondKind, string> = en.bondInbound;
+export const PARENTAGE_LABELS: Record<Parentage, string> = en.parentage;
+
+/** Kinship the build derives from bonds (kinship.ts), as a noun for the other person: "<other> is this entity's <term>". */
+export const KIN_TERMS = [
+  'father', 'mother', 'child', 'spouse', 'full-sibling', 'half-sibling', 'sibling', 'adoptive-sibling', 'co-wife', 'co-husband', 'co-spouse', 'parent-in-law', 'child-in-law',
+] as const;
+export type KinTerm = (typeof KIN_TERMS)[number];
+export const KIN_LABELS: Record<KinTerm, string> = en.kin;
+
+/** Families of tellings (content/tellings.yaml): the tradition a telling of a story belongs to. */
+export const TELLING_FAMILIES = ['valmiki', 'epic-purana', 'sanskrit-later', 'regional', 'jain', 'buddhist', 'southeast-asian', 'folk'] as const;
+export type TellingFamily = (typeof TELLING_FAMILIES)[number];
+export const TELLING_FAMILY_LABELS: Record<TellingFamily, string> = en.tellingFamily;
+
+/** How a member of a lineage follows the member before it (content/lineages/). */
+export const LINEAGE_LINKS = ['son', 'successor', 'descendant'] as const;
+export type LineageLink = (typeof LINEAGE_LINKS)[number];
+export const LINEAGE_LINK_LABELS: Record<LineageLink, string> = en.lineageLink;
+
 /** What a route on the Map view was used for; the map draws trade routes solid and pilgrimage routes dotted. */
 export const ROUTE_KINDS = ['trade', 'pilgrimage'] as const;
 export type RouteKind = (typeof ROUTE_KINDS)[number];

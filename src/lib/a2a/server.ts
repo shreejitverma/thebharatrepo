@@ -63,6 +63,20 @@ export const A2A_SKILLS = [
     tags: ['timeline', 'chronology'],
     examples: ['{"skill":"timeline","from":-300,"to":-250,"lens":"scholarship"}'],
   },
+  {
+    id: 'get_family',
+    name: 'Family of a person',
+    description: 'Parents, spouses, siblings, children, co-wives, in-laws and other bonds of a person, each tie with the telling that states it and its cited locator. Send {"skill":"get_family","focus":"<person id>"}; add "telling" for one telling only and "depth" (1 to 3) for the relatives\' own families.',
+    tags: ['kinship', 'family', 'tellings'],
+    examples: ['{"skill":"get_family","focus":"person.rama"}', '{"skill":"get_family","focus":"person.rama","telling":"valmiki-ce","depth":2}'],
+  },
+  {
+    id: 'get_lineage',
+    name: 'Recited lineage of a house',
+    description: 'The line of a house as each telling recites it, with name-only nodes for figures the texts only list, and the recitations aligned row by row. Send {"skill":"get_lineage","id":"<lineage id or house id>"}, or {"skill":"get_lineage"} to list every lineage.',
+    tags: ['lineage', 'genealogy', 'tellings'],
+    examples: ['{"skill":"get_lineage"}', '{"skill":"get_lineage","id":"polity.ikshvaku-dynasty"}'],
+  },
 ] as const;
 
 type SkillId = (typeof A2A_SKILLS)[number]['id'];
@@ -139,8 +153,36 @@ async function runSkill(skill: SkillId, args: Record<string, unknown>, ctx: Tool
   const t = tool(skill);
   const data = await t.handler(checkArguments(t.inputSchema, args), ctx);
   if (skill === 'cite') return { text: `${data.text as string}\n\n${data.bibtex as string}`, data };
+  if (skill === 'get_family') return { text: familyText(data), data };
+  if (skill === 'get_lineage') return { text: lineageText(data), data };
   const entities = data.entities as { name: string; url: string; dating: { when: string; grade: string } }[];
   return { text: `${data.total} entities between ${data.from} and ${data.to}:\n${entities.map((e) => `- ${e.name} (${e.dating.when}, grade ${e.dating.grade}): ${e.url}`).join('\n')}`, data };
+}
+
+interface FamilyLine { name: string; termLabel?: string; label?: string; parentageLabel?: string; asTold: string }
+
+/** The get_family result as plain text: the focus's relatives, one per line, each with the telling that says so. */
+function familyText(data: Record<string, unknown>): string {
+  const focus = data.focus as { name: string; url: string };
+  const [self] = data.people as Record<string, FamilyLine[]>[];
+  if (!self) return data.note as string;
+  const lines = ['parents', 'spouses', 'siblings', 'children', 'coSpouses', 'inLaws', 'bonds'].flatMap((group) =>
+    self[group].map((l) => `- ${l.termLabel ?? l.label}: ${l.name}${l.parentageLabel ? `, ${l.parentageLabel}` : ''}. ${l.asTold}`),
+  );
+  return `Family of ${focus.name} (${focus.url}):\n${lines.join('\n')}`;
+}
+
+/** The get_lineage result as plain text: the list of lineages, or each recitation of a house with its members in order. */
+function lineageText(data: Record<string, unknown>): string {
+  const lineages = data.lineages as Record<string, unknown>[];
+  if (!data.house) return `${data.total} lineages:\n${lineages.map((l) => `- ${l.id as string}: ${(l.house as { name: string }).name}, ${l.telling as string}, ${l.members as number} members`).join('\n')}`;
+  const house = data.house as { name: string };
+  return lineages
+    .map((l) => {
+      const members = (l.members as { entity?: { name: string }; name?: { en: string } }[]).map((m) => m.entity?.name ?? m.name!.en);
+      return `${house.name}, ${l.asTold as string} (${l.id as string}):\n${members.join(' > ')}`;
+    })
+    .join('\n\n');
 }
 
 /** A reply Message in the shape of the version asked for. */

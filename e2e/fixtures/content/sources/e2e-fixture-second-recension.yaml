@@ -1,0 +1,10 @@
+# Test fixture, not content: part of the fictional two-house family that exercises bonds, tellings, lineages and
+# wheel clusters end to end (docs/ramayana/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: src.e2e-fixture-second-recension
+type: primary-text
+title: "Test fixture: the second recension of a fictional epic"
+publisher: Test fixture
+url: https://example.invalid/e2e-fixture-second-recension
+locatorScheme: canto.verse

@@ -129,3 +129,48 @@ If you are reporting an issue without submitting a change, choose the relevant [
 
 Contributions to the archive are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The repository's code is under the [MIT License](LICENSE).
+
+## 6. Kinship, tellings and lineages
+
+Epic and Puranic figures are related differently in different tellings, so kinship is authored per telling and cited to the verse.
+The rules are in the editorial standard: tellings and attestation (section 16), locator schemes (17), bonds (18), lineages (19), original prose (20), deities (21) and the corpus rules (22).
+The design behind them is in [`docs/ramayana/design.md`](docs/ramayana/design.md).
+
+Work in this order, because each step is checked against the one before it.
+
+1. Register the edition you read as a source (section 2 above), and verify it.
+   If its locators have a fixed shape, declare it with `locatorScheme`.
+2. Add the telling to `content/tellings.yaml` if it is not there, naming that source under `editions`.
+   Never add a telling whose edition is not registered.
+3. Write the entity as usual.
+   A deity is `type: person` with the tag `deity`.
+   For a member of a story corpus add `corpus` and `attested`:
+
+   ```yaml
+   corpus:
+     - ramayana
+   attested:
+     - { telling: valmiki-ce, source: src.<edition>, locator: "<kanda.sarga.verse>" }
+   ```
+
+4. Add `bonds` on one record of each pair, in one direction only.
+   Write `child-of` on the child; never write the parent's side.
+   Write `spouse-of` and `ally-of` once, on either record.
+   Give each bond its `telling` and at least one source with a locator, read from the edition itself.
+   Where the text names a kinship that the recorded parents cannot produce (an uncle whose sister is unnamed), use `kin-of` with its `relation`, on the junior side.
+   Where the text contradicts itself, author both statements, each with its own locator.
+5. Add a lineage under `content/lineages/` for a line a text recites, one file per recitation.
+   Use an `entity` member for a figure that has a page and a name-only `node` for one the text only lists, with the same node key in every recitation of the house.
+6. Validate:
+
+   ```sh
+   npm run content:validate
+   ```
+
+   The validator names the record and the rule for each problem.
+   The common ones are a locator that does not fit the source's scheme, a bond authored on both records, a second birth father or mother in one telling, a `related-to` relation left on a bonded pair, a lineage `son` link with no matching `child-of` bond in that telling, and a node key that is the slug of an existing entity.
+7. To translate a bond note, run `npm run i18n:scaffold -- <locale> <entity id>`; the scaffold lists one entry per bond ([`docs/i18n.md`](docs/i18n.md)).
+
+Write every summary, claim and note in your own words.
+Never copy or closely paraphrase a translation, and never state a verse number you have not read in the cited edition.
+Where tellings disagree, author each under its own telling and leave both in place.
