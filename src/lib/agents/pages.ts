@@ -20,6 +20,8 @@ import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
 import { entityHref, sourceHref } from '../content/hrefs';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
+import { HUBS, compareHref, lineageHref, treeHref } from '../epics/hubs';
+import { hubData } from '../epics/hub-data';
 
 /** File name of an Atom feed (src/lib/agents/feed.ts), here because the feeds are among the files this list owns. */
 export const FEED_FILE = 'feed.xml';
@@ -105,7 +107,7 @@ export function markdownAlternate(locale: Locale, path: string): { types?: { 'te
   return locale === DEFAULT_LOCALE ? { types: { 'text/markdown': markdownPath(path) } } : {};
 }
 
-type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
+type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations' | 'tellings' | 'lineages'>;
 
 type Translated = Exclude<keyof TranslationSet, 'sources'>;
 
@@ -144,6 +146,18 @@ export function publicPages(g: Graph): PublicPage[] {
     { path: '/methodology', kind: 'index', files: [], markdown: false, ...every },
     { path: '/data', kind: 'index', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/corrections', kind: 'index', files: ['content/corrections.yaml'], markdown: false, ...every },
+    // Epic hubs (src/lib/epics/hubs.ts): the hub in every language; its trees and lineages once there is one to show.
+    ...HUBS.flatMap((hub) => {
+      const d = hubData(g, hub);
+      const page = (path: string) => ({ path, kind: 'index' as const, files: [], wholeArchive: true, markdown: false, ...every });
+      return [
+        page(hub.path),
+        ...(d.combined.nodes.length ? [page(treeHref(hub)), ...d.named.map((h) => page(treeHref(hub, h.id)))] : []),
+        ...(d.lineages.length
+          ? [page(lineageHref(hub)), ...d.lineages.map((l) => page(lineageHref(hub, l.id))), ...[...d.lineagesByHouse].filter(([, ls]) => ls.length > 1).map(([house]) => page(compareHref(hub, house)))]
+          : []),
+      ];
+    }),
     ...CATEGORIES.map((c) => {
       const articles = g.articles.filter((a) => a.category === c);
       return { path: `/${c}`, kind: 'category' as const, files: articles.map((a) => a.file), markdown: false, ...everyWith('articles', articles.map((a) => `${a.category}/${a.slug}`)) };

@@ -27,6 +27,7 @@ import { learnHref } from '../content/learning';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, type Locale } from '../../i18n/locales';
 import { getMessages, timeFormat, type Messages } from '../../i18n/messages';
 import { fmt } from '../../i18n/format';
+import { HUBS, type Hub } from '../epics/hubs';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -141,6 +142,13 @@ export function debateOg(locale: Locale, d: Pick<DebateDoc, 'slug' | 'title' | '
   return spec(DEFAULT_LOCALE, debateHref(d).slice(1), t.debates.page.eyebrow, d.title, d.question);
 }
 
+/** The image of an epic hub and every page under it (its trees and lineages): the hub's title and description. */
+export function hubOg(locale: Locale, hub: Pick<Hub, 'id'>): OgSpec {
+  const t = getMessages(locale);
+  const strings = t.epic.hubs[hub.id as keyof Messages['epic']['hubs']];
+  return spec(locale, hub.id, t.common.site.name, strings.title, strings.metaDescription);
+}
+
 /** Every image the build renders, each once, in a stable order. */
 export function ogImages(graphs: Graphs, debates: readonly Pick<DebateDoc, 'slug' | 'title' | 'question' | 'published'>[]): OgSpec[] {
   const out = new Map<string, OgSpec>();
@@ -150,6 +158,7 @@ export function ogImages(graphs: Graphs, debates: readonly Pick<DebateDoc, 'slug
     for (const page of OG_SITE_PAGES) add(sitePageOg(locale, page));
     for (const category of CATEGORIES) add(categoryOg(locale, category));
     for (const kind of KINDS) add(entityKindOg(locale, kind));
+    for (const hub of HUBS) add(hubOg(locale, hub));
     for (const a of english.articles) add(articleOg(graphs, locale, a));
     for (const p of english.learningPaths) add(learningOg(graphs, locale, p));
   }

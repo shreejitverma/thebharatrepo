@@ -1,0 +1,651 @@
+/**
+ * The pages of an epic hub, written once for every hub: the hub itself, its family trees and its lineages. Each hub
+ * has a static route directory (src/app/[lang]/ramayana) whose files bind these factories to the hub's config
+ * (src/lib/epics/hubs.ts), so the Mahabharata's pages are the same code with another row.
+ *
+ *   /<hub>                                  the hub
+ *   /<hub>/tree                             every house in one tree
+ *   /<hub>/tree/<house>                     one named house
+ *   /<hub>/lineages                         every recitation, by house
+ *   /<hub>/lineages/<lineage>               one recitation
+ *   /<hub>/lineages/compare/<house>         the recitations of a house side by side
+ *
+ * Optional catch-all segments keep every route non-empty for the static export even before a hub has houses or
+ * lineages (an empty generateStaticParams fails an `output: export` build).
+ */
+
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import JsonLd from '@/components/JsonLd';
+import SourceCitation from '@/components/SourceCitation';
+import { fmt, plural } from '@/i18n/format';
+import { rich } from '@/i18n/rich';
+import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
+import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
+import { debateHref, visibleDebates } from '@/lib/content/debates';
+import { alignLineages } from '@/lib/content/lineages';
+import { getGraph } from '@/lib/content/site';
+import type { LocalizedGraph } from '@/lib/content/translations';
+import { langAttr } from '@/lib/content/translations';
+import { clusterItemId } from '@/lib/content/clusters';
+import { entityHref } from '@/lib/content/hrefs';
+import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
+import { hubData, type HubData } from '@/lib/epics/hub-data';
+import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, type Hub } from '@/lib/epics/hubs';
+import { personRef, tellingLabeller } from '@/lib/epics/view';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { hubOg } from '@/lib/seo/og';
+import type { Messages } from '@/i18n/messages';
+import TellingFilter from './TellingFilter';
+import TreeView from './TreeView';
+
+type HubStrings = Messages['epic']['hubs'][keyof Messages['epic']['hubs']];
+
+function strings(i18n: PageI18n, hub: Hub): HubStrings {
+  return i18n.t.epic.hubs[hub.id as keyof Messages['epic']['hubs']];
+}
+
+/** The data of a hub, from the English graph (layouts depend on ids only). */
+function data(hub: Hub): HubData {
+  return hubData(getGraph(), hub);
+}
+
+/** A house's name in the page's language: its entity's name, or "Family of <root>". */
+export function houseName(g: LocalizedGraph, i18n: PageI18n, d: HubData, house: string): string {
+  const h = d.houses.find((x) => x.id === house);
+  const name = g.entities.get(house)?.names.en ?? house;
+  return h && !h.named ? fmt(i18n.t.epic.tree.familyOf, { name }) : name;
+}
+
+function meta(i18n: PageI18n, hub: Hub, path: string, title: string, description: string): Metadata {
+  const alt = alternates(i18n.locale, path);
+  return { title, description, alternates: alt, ...socialMetadata({ locale: i18n.locale, title, description, image: hubOg(i18n.locale, hub), canonical: alt.canonical as string }) };
+}
+
+/** A page that has nothing to show yet stays out of search engines (it is not in the sitemap either; see publicPages). */
+const EMPTY: Metadata = { robots: { index: false, follow: true } };
+
+function Breadcrumbs({ i18n, hub, trail }: { i18n: PageI18n; hub: Hub; trail: { name: string; path?: string }[] }) {
+  const s = strings(i18n, hub);
+  return (
+    <nav className="breadcrumbs" aria-label={i18n.t.entity.breadcrumb}>
+      <Link href={i18n.href(hub.path)} prefetch={false}>
+        {s.name}
+      </Link>
+      {trail.map((c, i) => (
+        <span key={i}>
+          {' / '}
+          {c.path ? (
+            <Link href={i18n.href(c.path)} prefetch={false}>
+              {c.name}
+            </Link>
+          ) : (
+            c.name
+          )}
+        </span>
+      ))}
+    </nav>
+  );
+}
+
+/* ---------- The hub ---------- */
+
+export function hubRoute(hub: Hub) {
+  async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const i18n = await metadataI18n(params);
+    const s = strings(i18n, hub);
+    return meta(i18n, hub, hub.path, s.title, s.metaDescription);
+  }
+
+  async function Page({ params }: { params: Promise<{ lang: string }> }) {
+    const i18n = await pageI18n(params);
+    const { t, href, locale } = i18n;
+    const x = t.epic.hub;
+    const s = strings(i18n, hub);
+    const g = getGraph(locale);
+    const d = data(hub);
+    const telling = tellingLabeller(g);
+    const person = (id: string) => personRef(g, id, href);
+    const housed = new Set(d.houses.flatMap((h) => h.members));
+    const others = [...g.entities.values()].filter((e) => e.type === 'person' && inCorpus(e, hub.corpus) && !housed.has(e.id)).map((e) => e.id).sort();
+    const groups = [...d.houses.map((h) => ({ id: h.id, name: houseName(g, i18n, d, h.id), members: h.members, named: h.named })), ...(others.length ? [{ id: 'others', name: x.otherCharacters, members: others, named: false }] : [])];
+    const registryTexts = [...g.tellings.values()].filter((row) => row.text && hub.texts.includes(row.text)).map((row) => row.id);
+    const tellings = [...g.tellings.keys()].filter((id) => d.tellings.includes(id) || registryTexts.includes(id));
+    const debates = hub.debates.map((slug) => visibleDebates(g.debates).find((db) => db.slug === slug && db.published)).filter((db) => db !== undefined);
+    const cluster = g.clusters.find((c) => c.hub === hub.path);
+    const sections = [
+      { id: 'story', label: x.story },
+      { id: 'characters', label: x.characters },
+      { id: 'trees', label: x.trees },
+      { id: 'lineages', label: x.lineages },
+      { id: 'route', label: x.route },
+      { id: 'tellings', label: x.tellings },
+      ...(debates.length ? [{ id: 'debates', label: x.debates }] : []),
+      { id: 'learning', label: x.learning },
+    ];
+    return (
+      <div className="main-content hub">
+        <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }])} />
+        <header className="hub__head">
+          <p className="eyebrow">{t.common.site.name}</p>
+          <h1>{s.title}</h1>
+          <p className="lede">{s.lede}</p>
+          <nav className="hub__nav" aria-label={x.nav}>
+            <ul>
+              {sections.map((sec) => (
+                <li key={sec.id}>
+                  <a href={`#${sec.id}`}>{sec.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </header>
+
+        <section className="hub__section" aria-labelledby="story">
+          <h2 id="story">{x.story}</h2>
+          <p className="hub__note">{x.storyNote}</p>
+          <ol className="hub__books">
+            {hub.books.map((b, i) => (
+              <li key={b.id}>
+                <span className="hub__book-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="hub__book-name">{s.books[b.id as keyof HubStrings['books']]}</span>
+                <span className="hub__book-iast" lang="sa-Latn">
+                  {b.iast}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="muted">{x.noEpisodes}</p>
+        </section>
+
+        <section className="hub__section telling-scope" aria-labelledby="characters">
+          <h2 id="characters">{x.characters}</h2>
+          <TellingFilter name="hub-telling" options={d.tellings.map((id) => ({ id, ...telling(id) }))} initial={d.primary ?? 'all'} i18n={i18n} />
+          {groups.length ? (
+            <div className="hub__houses">
+              {groups.map((h) => (
+                <section key={h.id} className="hub__house" aria-labelledby={`house-${slugOf(h.id)}`}>
+                  <h3 id={`house-${slugOf(h.id)}`}>
+                    {h.named ? (
+                      <Link href={href(treeHref(hub, h.id))} prefetch={false}>
+                        {h.name}
+                      </Link>
+                    ) : (
+                      h.name
+                    )}{' '}
+                    <span className="muted">{plural(locale, h.members.length, x.members)}</span>
+                  </h3>
+                  <ul className="relations">
+                    {h.members.map((id) => {
+                      const p = person(id);
+                      const e = g.entities.get(id);
+                      return (
+                        <li key={id} data-t={e ? [...tellingsOf(e)].join(' ') || undefined : undefined}>
+                          <Link href={p.href} prefetch={false} lang={p.lang}>
+                            {p.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <p className="muted">{x.noCharacters}</p>
+          )}
+        </section>
+
+        <section className="hub__section" aria-labelledby="trees">
+          <h2 id="trees">{x.trees}</h2>
+          {d.combined.nodes.length ? (
+            <ul className="hub__cards">
+              <li>
+                <Link className="card" href={href(treeHref(hub))} prefetch={false}>
+                  <h3>{x.treesAll}</h3>
+                  <p>{plural(locale, d.combined.nodes.length, x.members)}</p>
+                </Link>
+              </li>
+              {d.named.map((h) => (
+                <li key={h.id}>
+                  <Link className="card" href={href(treeHref(hub, h.id))} prefetch={false}>
+                    <h3 lang={langAttr(g, h.id)}>{houseName(g, i18n, d, h.id)}</h3>
+                    <p>{plural(locale, d.trees.get(h.id)!.nodes.length, x.members)}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted">{fmt(t.epic.tree.empty, { hub: s.name })}</p>
+          )}
+        </section>
+
+        <section className="hub__section" aria-labelledby="lineages">
+          <h2 id="lineages">{x.lineages}</h2>
+          {d.lineages.length ? (
+            <ul className="hub__cards">
+              {[...d.lineagesByHouse].map(([house, ls]) => (
+                <li key={house}>
+                  <Link className="card" href={href(ls.length > 1 ? compareHref(hub, house) : lineageHref(hub, ls[0].id))} prefetch={false}>
+                    <h3 lang={langAttr(g, house)}>{houseName(g, i18n, d, house)}</h3>
+                    <p>{plural(locale, ls.length, t.epic.lineage.recitations)}</p>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link className="card" href={href(lineageHref(hub))} prefetch={false}>
+                  <h3>{x.lineagesAll}</h3>
+                  <p>{plural(locale, d.lineages.length, t.epic.lineage.recitations)}</p>
+                </Link>
+              </li>
+            </ul>
+          ) : (
+            <p className="muted">{fmt(t.epic.lineage.empty, {})}</p>
+          )}
+        </section>
+
+        <section className="hub__section" aria-labelledby="route">
+          <h2 id="route">{x.route}</h2>
+          <p className="hub__text">{x.routeText}</p>
+          <p>
+            <Link className="btn" href={href('/kaalchakra?view=map')} prefetch={false}>
+              {x.routeLink}
+            </Link>
+          </p>
+          {cluster ? (
+            <>
+              <h3>{x.wheel}</h3>
+              <p className="hub__text">{x.wheelText}</p>
+              <p>
+                <Link href={href(`/kaalchakra?id=${encodeURIComponent(clusterItemId(cluster))}`)} prefetch={false}>
+                  {cluster.label}
+                </Link>
+              </p>
+            </>
+          ) : null}
+        </section>
+
+        <section className="hub__section" aria-labelledby="tellings">
+          <h2 id="tellings">{x.tellings}</h2>
+          <p className="hub__text">{x.tellingsIntro}</p>
+          <ul className="hub__tellings">
+            {tellings.map((id) => {
+              const row = g.tellings.get(id)!;
+              const label = telling(id);
+              return (
+                <li key={id}>
+                  <span className="hub__telling-name" lang={label.lang}>
+                    {label.label}
+                  </span>{' '}
+                  <span className="muted">{t.labels.tellingFamily[row.family]}</span>
+                  {id === d.primary || (!d.primary && id === tellings[0]) ? <span className="kin__telling">{t.epic.telling.default}</span> : null}
+                  <ul className="hub__editions" aria-label={x.editions}>
+                    {row.editions.map((src) => {
+                      const source = g.sources.get(src);
+                      return <li key={src}>{source ? <SourceCitation source={source} record i18n={i18n} /> : src}</li>;
+                    })}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {debates.length ? (
+          <section className="hub__section" aria-labelledby="debates">
+            <h2 id="debates">{x.debates}</h2>
+            <p className="hub__text">{x.debatesIntro}</p>
+            <ul className="hub__cards">
+              {debates.map((db) => (
+                <li key={db.slug}>
+                  {/* Debates are not translated: the title is English in every language. */}
+                  <Link className="card" href={href(debateHref(db))} prefetch={false} lang={locale === 'en' ? undefined : 'en'}>
+                    <h3>{db.title}</h3>
+                    <p>{db.question}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <section className="hub__section" aria-labelledby="learning">
+          <h2 id="learning">{x.learning}</h2>
+          <p className="hub__text">{x.learningText}</p>
+          <p>
+            <Link href={href('/learn')} prefetch={false}>
+              {x.learningLink}
+            </Link>
+          </p>
+        </section>
+      </div>
+    );
+  }
+
+  return { generateMetadata, Page };
+}
+
+/* ---------- Family trees ---------- */
+
+type TreeParams = Promise<{ lang: string; house?: string[] }>;
+
+export function treeRoute(hub: Hub) {
+  const find = (house: string[] | undefined) => {
+    const d = data(hub);
+    if (!house || house.length === 0) return { d, house: undefined, model: d.combined };
+    if (house.length !== 1) return undefined;
+    const h = d.named.find((x) => slugOf(x.id) === house[0]);
+    return h ? { d, house: h.id, model: d.trees.get(h.id)! } : undefined;
+  };
+
+  function generateStaticParams() {
+    return [{ house: [] as string[] }, ...data(hub).named.map((h) => ({ house: [slugOf(h.id)] }))];
+  }
+
+  async function generateMetadata({ params }: { params: TreeParams }): Promise<Metadata> {
+    const { house } = await params;
+    const i18n = await metadataI18n(params);
+    const found = find(house);
+    if (!found) return {};
+    const s = strings(i18n, hub);
+    const x = i18n.t.epic.tree;
+    const g = getGraph(i18n.locale);
+    const title = found.house ? fmt(x.metaHouse, { house: houseName(g, i18n, found.d, found.house) }) : fmt(x.metaTitle, { hub: s.name });
+    return { ...meta(i18n, hub, treeHref(hub, found.house), title, fmt(x.metaDescription, { hub: s.name })), ...(found.model.nodes.length ? {} : EMPTY) };
+  }
+
+  async function Page({ params }: { params: TreeParams }) {
+    const { house } = await params;
+    const i18n = await pageI18n(params);
+    const found = find(house);
+    if (!found) notFound();
+    const { t, href, locale } = i18n;
+    const x = t.epic.tree;
+    const s = strings(i18n, hub);
+    const g = getGraph(locale);
+    const { d, model } = found;
+    const title = found.house ? houseName(g, i18n, d, found.house) : x.combined;
+    const path = treeHref(hub, found.house);
+    return (
+      <div className="main-content tree-page">
+        <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }, { name: x.title, path: treeHref(hub) }, ...(found.house ? [{ name: title, path }] : [])])} />
+        <Breadcrumbs i18n={i18n} hub={hub} trail={found.house ? [{ name: x.title, path: treeHref(hub) }, { name: title }] : [{ name: x.title }]} />
+        <p className="eyebrow">{x.eyebrow}</p>
+        <h1 lang={found.house ? langAttr(g, found.house) : undefined}>{title}</h1>
+        <p className="lede">{found.house ? x.houseLede : fmt(x.combinedLede, { hub: s.name })}</p>
+        {d.named.length ? (
+          <nav className="tree-page__nav" aria-label={x.houses}>
+            <ul className="relations">
+              <li>
+                <Link href={href(treeHref(hub))} prefetch={false} aria-current={found.house ? undefined : 'page'}>
+                  {x.combined}
+                </Link>
+              </li>
+              {d.named.map((h) => (
+                <li key={h.id}>
+                  <Link href={href(treeHref(hub, h.id))} prefetch={false} aria-current={found.house === h.id ? 'page' : undefined} lang={langAttr(g, h.id)}>
+                    {houseName(g, i18n, d, h.id)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+        {model.nodes.length ? <TreeView model={model} g={g} i18n={i18n} houseName={(h) => houseName(g, i18n, d, h)} id="tree" /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
+      </div>
+    );
+  }
+
+  return { generateStaticParams, generateMetadata, Page };
+}
+
+/* ---------- Lineages ---------- */
+
+type LineageParams = Promise<{ lang: string; path?: string[] }>;
+
+export function lineagesRoute(hub: Hub) {
+  const find = (path: string[] | undefined) => {
+    const d = data(hub);
+    if (!path || path.length === 0) return { d, view: 'index' as const };
+    if (path.length === 1) {
+      const lineage = d.lineages.find((l) => slugOf(l.id) === path[0]);
+      return lineage ? { d, view: 'recitation' as const, lineage } : undefined;
+    }
+    if (path.length === 2 && path[0] === COMPARE_SEGMENT) {
+      const house = [...d.lineagesByHouse.keys()].find((h) => slugOf(h) === path[1]);
+      return house && d.lineagesByHouse.get(house)!.length > 1 ? { d, view: 'compare' as const, house } : undefined;
+    }
+    return undefined;
+  };
+
+  function generateStaticParams() {
+    const d = data(hub);
+    return [
+      { path: [] as string[] },
+      ...d.lineages.map((l) => ({ path: [slugOf(l.id)] })),
+      ...[...d.lineagesByHouse].filter(([, ls]) => ls.length > 1).map(([house]) => ({ path: [COMPARE_SEGMENT, slugOf(house)] })),
+    ];
+  }
+
+  async function generateMetadata({ params }: { params: LineageParams }): Promise<Metadata> {
+    const { path } = await params;
+    const i18n = await metadataI18n(params);
+    const found = find(path);
+    if (!found) return {};
+    const s = strings(i18n, hub);
+    const x = i18n.t.epic.lineage;
+    const g = getGraph(i18n.locale);
+    const description = fmt(x.metaDescription, { hub: s.name });
+    if (found.view === 'index') return { ...meta(i18n, hub, lineageHref(hub), fmt(x.metaTitle, { hub: s.name }), description), ...(found.d.lineages.length ? {} : EMPTY) };
+    if (found.view === 'compare') return meta(i18n, hub, compareHref(hub, found.house), fmt(x.compareTitle, { house: houseName(g, i18n, found.d, found.house) }), description);
+    const l = found.lineage;
+    return meta(i18n, hub, lineageHref(hub, l.id), fmt(x.metaRecitation, { house: houseName(g, i18n, found.d, l.house), telling: tellingLabeller(g)(l.telling).label }), l.context);
+  }
+
+  async function Page({ params }: { params: LineageParams }) {
+    const { path } = await params;
+    const i18n = await pageI18n(params);
+    const found = find(path);
+    if (!found) notFound();
+    const { t, href, locale } = i18n;
+    const x = t.epic.lineage;
+    const s = strings(i18n, hub);
+    const g = getGraph(locale);
+    const d = found.d;
+    const telling = tellingLabeller(g);
+    const crumbs = [{ name: s.name, path: hub.path }, { name: x.title, path: lineageHref(hub) }];
+
+    if (found.view === 'index') {
+      return (
+        <div className="main-content lineage-page">
+          <JsonLd data={breadcrumbJsonLd(locale, crumbs)} />
+          <Breadcrumbs i18n={i18n} hub={hub} trail={[{ name: x.title }]} />
+          <h1>{x.title}</h1>
+          <p className="lede">{x.lede}</p>
+          {d.lineages.length ? (
+            [...d.lineagesByHouse].map(([house, ls]) => (
+              <section key={house} className="lineage-house" aria-labelledby={`h-${slugOf(house)}`}>
+                <h2 id={`h-${slugOf(house)}`} lang={langAttr(g, house)}>
+                  {houseName(g, i18n, d, house)}
+                </h2>
+                <ul className="lineage-list">
+                  {ls.map((l) => (
+                    <li key={l.id}>
+                      <Link href={href(lineageHref(hub, l.id))} prefetch={false}>
+                        {rich(x.toldIn, { telling: <span lang={telling(l.telling).lang}>{telling(l.telling).label}</span>, locator: l.source.locator })}
+                      </Link>{' '}
+                      <span className="muted">{plural(locale, l.members.length, x.members)}</span>
+                    </li>
+                  ))}
+                </ul>
+                {ls.length > 1 ? (
+                  <p>
+                    <Link className="btn" href={href(compareHref(hub, house))} prefetch={false}>
+                      {x.compare}
+                    </Link>
+                  </p>
+                ) : null}
+              </section>
+            ))
+          ) : (
+            <p className="muted">{x.empty}</p>
+          )}
+        </div>
+      );
+    }
+
+    if (found.view === 'recitation') {
+      const l = found.lineage;
+      const source = g.sources.get(l.source.id);
+      const siblings = d.lineagesByHouse.get(l.house) ?? [];
+      const name = houseName(g, i18n, d, l.house);
+      return (
+        <div className="main-content lineage-page">
+          <JsonLd data={breadcrumbJsonLd(locale, [...crumbs, { name, path: lineageHref(hub, l.id) }])} />
+          <Breadcrumbs i18n={i18n} hub={hub} trail={[{ name: x.title, path: lineageHref(hub) }, { name }]} />
+          <p className="eyebrow">{x.recitation}</p>
+          <h1 lang={langAttr(g, l.house)}>{name}</h1>
+          <dl className="lineage-meta">
+            <div>
+              <dt>{t.epic.telling.legend}</dt>
+              <dd>{rich(x.toldIn, { telling: <span lang={telling(l.telling).lang}>{telling(l.telling).label}</span>, locator: l.source.locator })}</dd>
+            </div>
+            <div>
+              <dt>{x.context}</dt>
+              <dd lang={locale === 'en' ? undefined : 'en'}>{l.context}</dd>
+            </div>
+            <div>
+              <dt>{x.source}</dt>
+              <dd>{source ? <SourceCitation source={source} locator={l.source.locator} record i18n={i18n} /> : l.source.id}</dd>
+            </div>
+          </dl>
+          <ol className="lineage-members">
+            {l.members.map((m, i) => (
+              <li key={i}>
+                <span className="lineage-members__link">{m.link ? t.labels.lineageLink[m.link] : null}</span>
+                <Member g={g} i18n={i18n} m={m} />
+              </li>
+            ))}
+          </ol>
+          <p className="lineage-actions">
+            {siblings.length > 1 ? (
+              <Link className="btn" href={href(compareHref(hub, l.house))} prefetch={false}>
+                {x.compare}
+              </Link>
+            ) : null}
+            {d.named.some((h) => h.id === l.house) ? (
+              <Link className="btn" href={href(treeHref(hub, l.house))} prefetch={false}>
+                {t.epic.family.treeLink}
+              </Link>
+            ) : null}
+          </p>
+        </div>
+      );
+    }
+
+    const house = found.house;
+    const ls = d.lineagesByHouse.get(house)!;
+    const alignment = alignLineages(house, ls);
+    const name = houseName(g, i18n, d, house);
+    const title = fmt(x.compareTitle, { house: name });
+    return (
+      <div className="main-content lineage-page">
+        <JsonLd data={breadcrumbJsonLd(locale, [...crumbs, { name: title, path: compareHref(hub, house) }])} />
+        <Breadcrumbs i18n={i18n} hub={hub} trail={[{ name: x.title, path: lineageHref(hub) }, { name: title }]} />
+        <h1>{title}</h1>
+        <p className="lede">{x.compareLede}</p>
+        <div className="lineage-compare" role="region" aria-labelledby="compare-caption" tabIndex={0}>
+          <table>
+            <caption id="compare-caption" className="visually-hidden">
+              {title}
+            </caption>
+            <thead>
+              <tr>
+                <td />
+                {ls.map((l) => (
+                  <th key={l.id} scope="col">
+                    <Link href={href(lineageHref(hub, l.id))} prefetch={false}>
+                      <span lang={telling(l.telling).lang}>{telling(l.telling).label}</span>
+                    </Link>
+                    <span className="muted"> {l.source.locator}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {alignment.rows.map((row) => {
+                const first = row.cells.find((c) => c !== null)!;
+                const label = row.entity ? personRef(g, row.key, href) : undefined;
+                return (
+                  <tr key={row.key}>
+                    <th scope="row">
+                      {label ? (
+                        <Link href={label.href} prefetch={false} lang={label.lang}>
+                          {label.name}
+                        </Link>
+                      ) : (
+                        <span>
+                          {first.name?.en}
+                          {first.name?.iast ? (
+                            <span className="muted" lang="sa-Latn">
+                              {' '}
+                              {first.name.iast}
+                            </span>
+                          ) : null}
+                        </span>
+                      )}
+                    </th>
+                    {row.cells.map((c, i) =>
+                      c ? (
+                        <td key={i} className={c.displaced ? 'is-displaced' : undefined}>
+                          <span className="lineage-compare__n">{fmt(x.position, { n: c.position })}</span>
+                          {c.link ? <span className="muted"> {t.labels.lineageLink[c.link]}</span> : null}
+                          {c.name && c.name.en !== first.name?.en ? <span className="lineage-compare__variant">{c.name.en}</span> : null}
+                          {c.displaced ? <span className="lineage-compare__flag">{x.displaced}</span> : null}
+                        </td>
+                      ) : (
+                        <td key={i} className="is-gap">
+                          <span aria-hidden="true">&mdash;</span>
+                          <span className="visually-hidden">{x.gap}</span>
+                        </td>
+                      ),
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  }
+
+  return { generateStaticParams, generateMetadata, Page };
+}
+
+function Member({ g, i18n, m }: { g: LocalizedGraph; i18n: PageI18n; m: LocalizedGraph['lineages'][number]['members'][number] }) {
+  if ('entity' in m) {
+    const e = g.entities.get(m.entity);
+    return (
+      <Link href={i18n.href(entityHref(m.entity))} prefetch={false} lang={e ? langAttr(g, m.entity) : undefined}>
+        {e?.names.en ?? m.entity}
+      </Link>
+    );
+  }
+  return (
+    <span>
+      <span className="lineage-members__name">{m.name.en}</span>
+      {m.name.iast ? (
+        <span className="muted" lang="sa-Latn">
+          {' '}
+          {m.name.iast}
+        </span>
+      ) : null}{' '}
+      <span className="kin__term">{i18n.t.epic.lineage.nameOnly}</span>
+    </span>
+  );
+}
+
