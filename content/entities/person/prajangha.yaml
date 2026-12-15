@@ -38,6 +38,12 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.33.7" }
+bonds:
+  - bond: slain-by
+    target: person.sampati-vanara
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.20" }
 tags:
   - ramayana
   - rakshasa

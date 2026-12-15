@@ -85,6 +85,13 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.2" }
     note: >-
       The narrator calls him the son of the Grandsire (pitamahasuta); at 6.61.14 he is the son of Prajapati.
+  - bond: kin-of
+    target: person.dhumra
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.sarana
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.10-12" }
 tags:
   - ramayana
   - riksha

@@ -57,6 +57,11 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.70.14-15" }
+  - bond: cursed-by
+    target: person.shukra
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.72.6-7" }
 relations:
   - { kind: related-to, target: site.dandakaranya }
 tags:

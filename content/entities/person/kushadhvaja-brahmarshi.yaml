@@ -49,6 +49,12 @@ bonds:
     speaker: person.vedavati
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.17.7" }
+  - bond: slain-by
+    target: person.shambhu-daitya
+    telling: valmiki-ce
+    speaker: person.vedavati
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.12" }
 tags:
   - ramayana
   - rishi

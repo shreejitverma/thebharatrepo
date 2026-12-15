@@ -46,6 +46,15 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.71.8" }
+bonds:
+  - bond: child-of
+    target: person.shukra
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.araja
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.71.8" }
 tags:
   - ramayana
 review:

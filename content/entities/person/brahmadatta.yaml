@@ -45,6 +45,15 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.32.18" }
+bonds:
+  - bond: child-of
+    target: person.somada
+    role: mother
+    parentage: boon
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.16-18" }
 tags:
   - ramayana
 review:
