@@ -102,10 +102,17 @@ test.describe('a wheel cluster', () => {
     // On a phone the two marks overlap, so a real pointer reaches only the one on top: hover each mark by sending
     // the pointer event to it directly (React derives onPointerEnter from pointerover), as the click below does.
     const hover = (i: number) => clusters.nth(i).locator('rect').last().dispatchEvent('pointerover');
+    const tooltip = page.locator('.kc-tooltip');
+    const tooltipText = async () => ((await tooltip.count()) ? ((await tooltip.textContent()) ?? '') : '');
+    // pointerover is a continuous event, so React may render the tooltip a frame after the dispatch returns: wait for
+    // the tooltip to show the hovered mark (its text changes from the previous mark's) before reading it.
     let found = -1;
+    let previous = '';
     for (let i = 0; i < 2; i++) {
       await hover(i);
-      if (((await page.locator('.kc-tooltip').textContent()) ?? '').includes(NAME)) found = i;
+      await expect.poll(tooltipText).not.toBe(previous);
+      previous = await tooltipText();
+      if (previous.includes(NAME)) found = i;
     }
     expect(found).toBeGreaterThanOrEqual(0);
     const mark = clusters.nth(found);
