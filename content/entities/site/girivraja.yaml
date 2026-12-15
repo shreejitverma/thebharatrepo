@@ -52,6 +52,7 @@ claims:
       - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "p. 32" }
 relations:
   - { kind: related-to, target: polity.magadha, note: "The text sets Vasu's Girivraja in the Magadha country; the archive's polity record is the historical kingdom." }
+  - { kind: related-to, target: person.vasu-son-of-kusha }
 corpus:
   - ramayana
 attested:

@@ -63,6 +63,9 @@ relations:
   - { kind: related-to, target: person.sugriva }
   - { kind: related-to, target: person.angada }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.virupaksha-general }
+  - { kind: related-to, target: person.mahodara-ravana-minister }
+  - { kind: related-to, target: person.mahaparshva-ravana-minister }
 corpus:
   - ramayana
 attested:

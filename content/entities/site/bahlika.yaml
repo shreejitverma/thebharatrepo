@@ -51,6 +51,7 @@ claims:
       - { id: src.shah-1975-uttarakanda, locator: "7.78.3" }
 relations:
   - { kind: related-to, target: site.kekaya, note: "The messengers pass through Bahlika on the road to Kekaya." }
+  - { kind: related-to, target: person.ila }
 corpus:
   - ramayana
 attested:

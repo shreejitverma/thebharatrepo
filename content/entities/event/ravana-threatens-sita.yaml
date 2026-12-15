@@ -67,6 +67,7 @@ relations:
   - { kind: related-to, target: person.trijata }
   - { kind: related-to, target: person.hanuman }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.dhanyamalini, note: "Embraces Ravana and draws him away from Sita (5.20.37-39)" }
 corpus:
   - ramayana
 attested:

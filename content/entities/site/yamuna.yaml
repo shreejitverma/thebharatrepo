@@ -75,6 +75,7 @@ relations:
   - { kind: related-to, target: site.prayaga }
   - { kind: related-to, target: site.shyama-vata, note: "The banyan on the far bank of the Yamuna." }
   - { kind: related-to, target: person.chyavana }
+  - { kind: related-to, target: event.exiles-cross-yamuna }
 corpus:
   - ramayana
 attested:

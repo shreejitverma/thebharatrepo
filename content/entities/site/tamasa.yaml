@@ -53,6 +53,7 @@ claims:
 relations:
   - { kind: related-to, target: site.valmiki-ashrama }
   - { kind: related-to, target: event.rama-goes-into-exile }
+  - { kind: related-to, target: event.exiles-at-tamasa }
 corpus:
   - ramayana
 attested:

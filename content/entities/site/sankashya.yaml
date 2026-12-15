@@ -52,6 +52,7 @@ relations:
   - { kind: related-to, target: person.kushadhvaja }
   - { kind: related-to, target: person.janaka }
   - { kind: related-to, target: site.mithila }
+  - { kind: related-to, target: person.sudhanvan }
 corpus:
   - ramayana
 attested:

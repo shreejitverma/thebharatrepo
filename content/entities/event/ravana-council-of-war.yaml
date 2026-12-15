@@ -68,6 +68,8 @@ relations:
   - { kind: related-to, target: person.kubera }
   - { kind: related-to, target: person.hanuman }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.durmukha-rakshasa }
+  - { kind: related-to, target: person.vajrahanu }
 corpus:
   - ramayana
 attested:

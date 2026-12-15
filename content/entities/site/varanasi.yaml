@@ -43,6 +43,7 @@ claims:
       - { id: src.shah-1975-uttarakanda, locator: "7.37.2-3" }
 relations:
   - { kind: related-to, target: polity.kashi, note: "The archive's record of the historical kingdom of Kashi, whose city was Varanasi." }
+  - { kind: related-to, target: person.pratardana, note: "Rama sends him home to it (7.37.3)" }
 corpus:
   - ramayana
 attested:

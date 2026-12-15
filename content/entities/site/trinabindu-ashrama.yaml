@@ -53,6 +53,7 @@ relations:
   - { kind: related-to, target: person.trinabindu-daughter }
   - { kind: related-to, target: person.vishravas }
   - { kind: related-to, target: site.meru, note: "The hermitage lies on Meru's flank." }
+  - { kind: related-to, target: person.trinabindu }
 corpus:
   - ramayana
 attested:

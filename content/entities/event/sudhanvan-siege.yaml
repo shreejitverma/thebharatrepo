@@ -51,6 +51,7 @@ relations:
   - { kind: related-to, target: artifact.shiva-bow }
   - { kind: located-at, target: site.mithila }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sudhanvan }
 corpus:
   - ramayana
 attested:

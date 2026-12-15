@@ -66,6 +66,7 @@ relations:
   - { kind: related-to, target: person.vishvakarman, note: "Made the ornament (7.67.12)" }
   - { kind: related-to, target: artifact.agastya-ornament, note: "Shveta gives it to Agastya, who gives it to Rama (7.69.23-27, 7.67.12-14)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.shveta-vaidarbha }
 corpus:
   - ramayana
 attested:

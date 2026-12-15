@@ -54,6 +54,7 @@ relations:
   - { kind: related-to, target: site.paithan-pratishthana, note: "The Deccan city of the same name, a different place." }
   - { kind: related-to, target: site.bahlika, note: "Ila's former kingdom." }
   - { kind: related-to, target: site.prayaga }
+  - { kind: related-to, target: person.ila, note: "Founds and rules it (7.81.21-22)" }
 corpus:
   - ramayana
 attested:

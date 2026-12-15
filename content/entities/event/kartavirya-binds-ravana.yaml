@@ -85,6 +85,7 @@ relations:
   - { kind: related-to, target: person.shuka }
   - { kind: related-to, target: person.shiva }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sarana }
 corpus:
   - ramayana
 attested:

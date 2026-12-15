@@ -65,6 +65,8 @@ relations:
   - { kind: related-to, target: person.kusha-son-of-brahma }
   - { kind: related-to, target: person.vishvamitra }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.ghritachi }
+  - { kind: related-to, target: person.brahmadatta }
 corpus:
   - ramayana
 attested:

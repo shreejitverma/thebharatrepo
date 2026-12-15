@@ -80,6 +80,11 @@ relations:
   - { kind: related-to, target: person.sita }
   - { kind: related-to, target: person.trijata }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sarana, note: "Wounded by Rama in the night battle (6.34.18-19)" }
+  - { kind: related-to, target: person.shuka, note: "Wounded by Rama in the night battle (6.34.18-19)" }
+  - { kind: related-to, target: person.yajnashatru, note: "Wounded by Rama in the night battle (6.34.18-19)" }
+  - { kind: related-to, target: person.vajradamshtra, note: "Wounded by Rama in the night battle (6.34.18-19)" }
+  - { kind: related-to, target: person.kadru, note: "The serpent arrows are her sons (6.40.49)" }
 corpus:
   - ramayana
 attested:

@@ -67,6 +67,7 @@ relations:
   - { kind: related-to, target: person.shanta }
   - { kind: related-to, target: event.dasharatha-ashvamedha }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sanatkumara }
 corpus:
   - ramayana
 attested:

@@ -64,6 +64,8 @@ relations:
   - { kind: related-to, target: person.brahma }
   - { kind: related-to, target: person.varuna }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.nivatakavacha }
+  - { kind: related-to, target: person.kalakeya }
 corpus:
   - ramayana
 attested:

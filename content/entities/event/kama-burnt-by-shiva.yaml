@@ -61,6 +61,7 @@ relations:
   - { kind: related-to, target: person.rama }
   - { kind: related-to, target: person.lakshmana }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.kama }
 corpus:
   - ramayana
 attested:

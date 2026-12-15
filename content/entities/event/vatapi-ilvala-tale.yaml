@@ -66,6 +66,8 @@ relations:
   - { kind: related-to, target: person.sutikshna }
   - { kind: related-to, target: event.agastya-gives-rama-weapons }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.vatapi }
+  - { kind: related-to, target: person.ilvala }
 corpus:
   - ramayana
 attested:

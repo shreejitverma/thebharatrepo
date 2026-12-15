@@ -52,6 +52,7 @@ claims:
 relations:
   - { kind: related-to, target: person.shiva }
   - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.kama }
 corpus:
   - ramayana
 attested:

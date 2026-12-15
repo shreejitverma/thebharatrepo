@@ -69,6 +69,7 @@ relations:
   - { kind: related-to, target: person.rama }
   - { kind: related-to, target: event.sita-abandoned, note: "Follows the abandonment (7.49.1)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.durvasas }
 corpus:
   - ramayana
 attested:

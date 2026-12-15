@@ -69,6 +69,8 @@ relations:
   - { kind: related-to, target: person.lakshmana }
   - { kind: related-to, target: person.jambavan }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.maya-sita }
+  - { kind: related-to, target: site.nikumbhila, note: "Indrajit goes there for his fire rite" }
 corpus:
   - ramayana
 attested:

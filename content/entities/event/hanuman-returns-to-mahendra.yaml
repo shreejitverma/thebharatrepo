@@ -60,6 +60,7 @@ relations:
   - { kind: related-to, target: person.jambavan }
   - { kind: related-to, target: person.angada }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: site.arishta }
 corpus:
   - ramayana
 attested:

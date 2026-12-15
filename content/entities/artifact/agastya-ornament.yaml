@@ -63,6 +63,7 @@ relations:
   - { kind: related-to, target: person.rama, note: "Receives it (7.67.14)" }
   - { kind: related-to, target: person.vishvakarman, note: "Made it (7.67.12)" }
   - { kind: related-to, target: event.shambuka-slain, note: "Given on Rama's visit after this episode (7.67.10-14)" }
+  - { kind: related-to, target: person.shveta-vaidarbha }
 corpus:
   - ramayana
 attested:

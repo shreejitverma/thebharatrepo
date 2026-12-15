@@ -89,6 +89,8 @@ relations:
   - { kind: related-to, target: person.malyavan }
   - { kind: related-to, target: person.shiva }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.shukra, note: "As Ushanas, Indrajit's preceptor at the sacrifices (7.25.6)" }
+  - { kind: related-to, target: site.nikumbhila }
 corpus:
   - ramayana
 attested:

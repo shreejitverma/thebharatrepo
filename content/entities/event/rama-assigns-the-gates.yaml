@@ -71,6 +71,7 @@ relations:
   - { kind: related-to, target: person.indrajit }
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.anala-minister, note: "One of the four ministers who scout Lanka (6.28.6-8)" }
 corpus:
   - ramayana
 attested:

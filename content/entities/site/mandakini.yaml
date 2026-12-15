@@ -65,6 +65,7 @@ relations:
   - { kind: related-to, target: site.chitrakuta }
   - { kind: related-to, target: event.rama-settles-at-chitrakuta }
   - { kind: related-to, target: event.death-of-dasharatha }
+  - { kind: related-to, target: event.rama-offers-libations }
 corpus:
   - ramayana
 attested:

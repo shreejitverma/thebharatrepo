@@ -80,6 +80,7 @@ relations:
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: person.anaranya }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.pururavas, note: "One of the kings who own themselves beaten (7.19.5)" }
 corpus:
   - ramayana
 attested:

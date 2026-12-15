@@ -87,6 +87,9 @@ relations:
   - { kind: related-to, target: person.ikshvaku, note: "Danda's father (7.70.12-15)" }
   - { kind: related-to, target: site.dandakaranya, note: "The forest is named after Danda (7.72.18)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.danda-ikshvaku }
+  - { kind: related-to, target: person.araja }
+  - { kind: related-to, target: person.shukra, note: "As Ushanas, Danda's priest" }
 corpus:
   - ramayana
 attested:
