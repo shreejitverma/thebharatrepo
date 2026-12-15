@@ -41,6 +41,7 @@ import { AGENT_CARD_PATH, AI_CATALOG_PATH, AGENT_SKILLS_INDEX_PATH, ARD_PATH, RE
 import { MCP_TOOL_NAMES } from '../src/lib/agents/mcp-constants';
 import { AGENT_INDEX_PATH, buildAgentIndex } from '../src/lib/agents/agent-index';
 import { contentFileDates } from './content-commit-date';
+import { MIN_SOURCE_CITATIONS } from '../src/lib/seo/indexing';
 import { publishedDirectory } from '../src/lib/webbotauth/keys';
 import { DIRECTORY_PATH } from '../src/lib/webbotauth/signatures';
 
@@ -55,14 +56,19 @@ async function main() {
 
   const { dates, note } = await contentFileDates(ROOT);
   const archiveDate = dates.size ? [...dates.values()].reduce((a, b) => (b > a ? b : a)) : manifest.contentCommitDate;
-  const pages = publicPages(g);
+  const citedBy = buildCitationIndex(g);
+  const pages = publicPages(g, citedBy);
   const localeOf = new Map(LOCALES.map((l) => [l.code, l]));
+  // Only the pages a search engine may index, in the languages it may index them in (PublicPage.indexable).
+  const listed = pages.filter((p) => p.indexable.length);
   const sitemaps = buildSitemaps(
-    pages.map((p) => ({ path: p.path, versions: p.locales.map((code) => ({ locale: localeOf.get(code)!, lastModified: pageLastModified(p, dates, archiveDate, code) })) })),
+    listed.map((p) => ({ path: p.path, versions: p.indexable.map((code) => ({ locale: localeOf.get(code)!, lastModified: pageLastModified(p, dates, archiveDate, code) })) })),
   );
-  const urls = pages.reduce((n, p) => n + p.locales.length, 0);
+  const urls = listed.reduce((n, p) => n + p.indexable.length, 0);
+  const sources = pages.filter((p) => p.kind === 'source');
+  const indexableSources = sources.filter((p) => p.indexable.length).length;
 
-  const markdown = renderMarkdownPages({ graph: g, citedBy: buildCitationIndex(g) });
+  const markdown = renderMarkdownPages({ graph: g, citedBy });
   const expected = pages.filter((p) => p.markdown).map((p) => markdownPath(p.path));
   const missing = expected.filter((p) => !markdown.has(p));
   const expectedSet = new Set(expected);
@@ -129,9 +135,10 @@ async function main() {
     fs.rmSync(staging, { recursive: true, force: true });
   }
 
-  const dated = pages.filter((p) => pageLastModified(p, dates, archiveDate)).length;
+  const dated = listed.filter((p) => pageLastModified(p, dates, archiveDate)).length;
   console.log(
-    `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date), ` +
+    `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${listed.length} of ${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date; ` +
+      `${indexableSources} of ${sources.length} source pages indexable in English, cited at least ${MIN_SOURCE_CITATIONS} times, the other ${sources.length - indexableSources} and every source page in another language noindex), ` +
       `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), MCP index of ${agentIndex.records.length} pages, ${atom.length} Atom feeds, in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
   if (note) console.log(`warning: ${note} Pages whose files did not change within that history have no last-modified date in the sitemap.`);

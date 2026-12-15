@@ -7,7 +7,9 @@ import { CATEGORIES } from '../content/labels';
 import type { Manifest } from '../content/open-data';
 import { robotsTxt } from './robots';
 import { buildSitemaps, LOCALES, type SitemapEntry } from './sitemap';
-import { LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
+import { LOCALES as LANGUAGES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
+import { buildCitationIndex } from '../content/references';
+import { MIN_SOURCE_CITATIONS, sourceCitationTotal } from '../seo/indexing';
 import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, type PublicPage } from './pages';
 import { llmsTxt } from './llms';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from './negotiation';
@@ -104,8 +106,25 @@ describe('public pages', () => {
     expect(hindi.get('/history')!.translationFiles!.hi).toEqual([expect.stringMatching(/i18n\/hi\/articles\/history\/fixture\.md$/)]);
   });
 
+  it('marks every page indexable where it is published, but a source page in English only, and only when cited enough', () => {
+    const g = fixtureGraph();
+    const pages = publicPages(g);
+    for (const p of pages.filter((p) => p.kind !== 'source')) expect(p.indexable, p.path).toEqual(p.locales);
+    const source = () => publicPages(g, citedBy).find((p) => p.path === '/sources/doe-2001-a-book')!;
+    // The fixture's one source is cited by its person, its event and its article.
+    let citedBy = buildCitationIndex(g);
+    expect(sourceCitationTotal(citedBy.get('src.doe-2001-a-book'))).toBeGreaterThanOrEqual(MIN_SOURCE_CITATIONS);
+    expect(source()).toMatchObject({ locales: ['en', 'hi'], indexable: ['en'], markdown: true });
+    // Cited by one record only, or by quizzes and debates alone: published as before, indexable nowhere.
+    const one = citedBy.get('src.doe-2001-a-book')!;
+    citedBy = new Map([['src.doe-2001-a-book', { ...one, entities: one.entities.slice(0, 1), articles: [], corrections: [] }]]);
+    expect(source()).toMatchObject({ locales: ['en', 'hi'], indexable: [], markdown: true });
+    citedBy = new Map();
+    expect(source()).toMatchObject({ locales: ['en', 'hi'], indexable: [], markdown: true });
+  });
+
   it('dates a page by the latest change among its files, and the archive pages by the archive', () => {
-    const page = (files: string[], wholeArchive = false): PublicPage => ({ path: '/x', kind: 'index', files, wholeArchive, markdown: false, locales: ['en', 'hi'], translationFiles: { hi: ['content/i18n/hi/c.yaml'] } });
+    const page = (files: string[], wholeArchive = false): PublicPage => ({ path: '/x', kind: 'index', files, wholeArchive, markdown: false, locales: ['en', 'hi'], indexable: ['en', 'hi'], translationFiles: { hi: ['content/i18n/hi/c.yaml'] } });
     const dates = new Map([
       ['content/a.yaml', '2026-11-01T00:00:00.000Z'],
       ['content/b.yaml', '2026-11-03T00:00:00.000Z'],
@@ -238,7 +257,9 @@ describe('sitemap.xml', () => {
     expect([...paths].filter((p) => /^\/search|\/print$/.test(p))).toEqual([]);
     // Markdown renditions exist for exactly the content pages.
     expect(pages.filter((p) => p.markdown).length).toBe(g.entities.size + g.articles.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
-    const sitemap = buildSitemaps(pages.map((p) => ({ path: p.path, versions: p.locales.map((code) => ({ locale: LOCALES.find((l) => l.code === code)!, lastModified: null })) })))['sitemap.xml'];
+    const sitemap = buildSitemaps(
+      pages.filter((p) => p.indexable.length).map((p) => ({ path: p.path, versions: p.indexable.map((code) => ({ locale: LOCALES.find((l) => l.code === code)!, lastModified: null })) })),
+    )['sitemap.xml'];
     expect(Buffer.byteLength(sitemap)).toBeLessThan(50 * 1024 * 1024);
 
     // A page is listed in a language exactly when that language's page names itself as canonical (its hreflang set):
@@ -250,7 +271,7 @@ describe('sitemap.xml', () => {
       [/^\/debates\/([a-z0-9-]+)$/, (m, lang) => debate.generateMetadata({ params: Promise.resolve({ lang, slug: m[1] }) })],
       [new RegExp(`^/(${CATEGORIES.join('|')})/([a-z0-9-]+)$`), (m, lang) => article.generateMetadata({ params: Promise.resolve({ lang, category: m[1], slug: m[2] }) })],
     ];
-    const checked = { listed: 0, unlisted: 0 };
+    const checked = { listed: 0, unlisted: 0, noindex: 0 };
     for (const page of pages.filter((p) => p.markdown)) {
       const [re, metadata] = routes.find(([re]) => re.test(page.path))!;
       for (const lang of LOCALE_CODES) {
@@ -258,8 +279,20 @@ describe('sitemap.xml', () => {
         const self = meta.alternates?.canonical === localePath(lang as Locale, page.path);
         expect(self, `${lang} ${page.path}`).toBe(page.locales.includes(lang));
         checked[self ? 'listed' : 'unlisted'] += 1;
+        // Indexable exactly as the page's own robots meta says, and hreflang names only indexable versions: a source
+        // page, indexable in English at most, names no other language.
+        const noindex = (meta.robots as { index?: boolean } | null | undefined)?.index === false;
+        expect(self && !noindex, `robots of ${lang} ${page.path}`).toBe(page.indexable.includes(lang));
+        const named = Object.keys(meta.alternates?.languages ?? {}).filter((l) => l !== 'x-default');
+        expect(named.filter((l) => !page.indexable.some((code) => LANGUAGES[code].htmlLang === l)), `hreflang of ${lang} ${page.path}`).toEqual([]);
+        if (noindex) checked.noindex += 1;
       }
     }
+    // Source pages: every one in Hindi and the thinly cited ones in English are noindex, and some English ones are not.
+    const sources = pages.filter((p) => p.kind === 'source');
+    expect(sources.every((p) => !p.indexable.includes('hi'))).toBe(true);
+    expect(sources.filter((p) => p.indexable.length).length).toBeGreaterThan(0);
+    expect(checked.noindex).toBe(sources.length * LOCALE_CODES.length - sources.filter((p) => p.indexable.length).length);
     // Both kinds occur: the real content has Hindi translations and pages still in the English fallback.
     expect(checked.listed).toBeGreaterThan(pages.filter((p) => p.markdown).length);
     expect(checked.unlisted).toBeGreaterThan(0);

@@ -916,7 +916,10 @@ test.describe('files for search engines and AI agents', () => {
     for (const [lang, href] of [['en', `${SITE}/archive/person/ashoka`], ['hi', `${SITE}/hi/archive/person/ashoka`], ['x-default', `${SITE}/archive/person/ashoka`]]) {
       expect(ashoka!.body).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
     }
-    for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources/thapar-2012-asoka-decline-mauryas']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
+    for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
+    // A source page is indexable in English only (src/lib/seo/indexing.ts): no Hindi source page is listed, and the English one names no alternate.
+    expect(urls.filter((u) => u.loc.startsWith(`${SITE}/hi/sources/`))).toEqual([]);
+    expect(urls.find((u) => u.loc === `${SITE}/sources/thapar-2012-asoka-decline-mauryas`)!.body).not.toContain('xhtml:link');
     // An entity with no Hindi translation, chosen from the build because translation keeps growing (e2e/i18n-samples.ts),
     // and a debate (debates are not translated): English only, with no alternates.
     for (const path of [(await untranslatedEntity(request)).path, '/debates/date-of-the-buddha']) {

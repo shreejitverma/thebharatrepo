@@ -18,11 +18,13 @@ import { debateHref } from '@/lib/content/debates';
 import { learnHref } from '@/lib/content/learning';
 import { articleRef, langAttr } from '@/lib/content/translations';
 import { sourceIdentifiers } from '@/lib/content/verification';
+import { summarizeDatings } from '@/lib/content/lens';
+import { sourceIndexable } from '@/lib/seo/indexing';
 import { formatRange, formatYear } from '@/lib/time';
 import { fmt, plural } from '@/i18n/format';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import { rich } from '@/i18n/rich';
-import { alternates, metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
+import { metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -38,12 +40,14 @@ function find(locale: Locale, slug: string) {
 }
 
 /**
- * A source's bibliographic fields are never translated and its page is interface text around them, so every
- * language is a real translation of the page; an untranslated note is tagged as English where it is shown.
+ * A source's bibliographic fields are never translated, so its page in another language repeats the English data under
+ * translated labels: only the English page may be indexed, and only when enough of the archive cites the work
+ * (src/lib/seo/indexing.ts). Every other source page is `noindex, follow`. No source page names another language's
+ * page in hreflang, since at most one of them is indexable; each is its own canonical URL.
  */
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const { locale, t } = await metadataI18n(params);
+  const { locale, t, href } = await metadataI18n(params);
   const s = find(locale, slug);
   if (!s) return {};
   // The full sentence when it fits; else the short one with the whole citation, when that reaches 120 characters; else the
@@ -53,7 +57,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const full = templateDescription(t.sources.record.description, 'citation', citation, Infinity);
   const short = templateDescription(t.sources.record.descriptionShort, 'citation', citation);
   const description = length(full) <= max ? full : length(short) >= min ? short : templateDescription(t.sources.record.description, 'citation', citation);
-  const alt = alternates(locale, sourceHref(s.id));
+  const canonical = href(sourceHref(s.id));
+  const indexable = sourceIndexable(locale, getCitationIndex(locale).get(s.id));
   // Works share titles with records and with each other (two books called "Vinaya Texts"); the kind of work and its
   // year tell them apart, in the page's language, so the English and Hindi pages do not repeat one title either.
   const type = t.common.sourceType[s.type];
@@ -70,8 +75,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title,
     description,
-    alternates: { ...alt, ...markdownAlternate(locale, sourceHref(s.id)) },
-    ...socialMetadata({ locale, title: coreTitle(title), description, image: sitePageOg(locale, 'sources'), canonical: alt.canonical as string }),
+    alternates: { canonical, ...markdownAlternate(locale, sourceHref(s.id)) },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
+    ...socialMetadata({ locale, title: coreTitle(title), description, image: sitePageOg(locale, 'sources'), canonical }),
   };
 }
 
@@ -146,7 +152,7 @@ function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the en
 export default async function SourcePage({ params }: { params: Params }) {
   const { slug } = await params;
   const i18n = await pageI18n(params);
-  const { locale, t, href } = i18n;
+  const { locale, t, tf, href } = i18n;
   const x = t.sources.record;
   const s = find(locale, slug);
   if (!s) notFound();
@@ -156,6 +162,10 @@ export default async function SourcePage({ params }: { params: Params }) {
   const cited = getCitationIndex(locale).get(s.id) ?? emptyCitedBy();
   const total = citedByCount(cited);
   const ids = sourceIdentifiers(s);
+  // The records block is what an indexable page adds to the bibliographic fields; a noindex page stays as it was.
+  const records = sourceIndexable(locale, cited) ? cited.entities : [];
+  const type = capitalize(t.common.sourceType[s.type]);
+  const identifiers = ids.map((i) => `${i.kind} ${i.value}`).join(x.records.identifierSeparator);
   const linked = ids.filter((i) => i.href).map((i) => i.kind);
   const unlinkedNote = linked.length
     ? linked.length === 1
@@ -185,7 +195,7 @@ export default async function SourcePage({ params }: { params: Params }) {
         <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>
       </nav>
       <div className="prose-wrap">
-        <p className="eyebrow">{capitalize(t.common.sourceType[s.type])}</p>
+        <p className="eyebrow">{type}</p>
         <h1>{s.title}</h1>
         <p className="source-citation" data-pagefind-ignore>
           <SourceCitation source={s} identifier={false} i18n={i18n} />
@@ -236,6 +246,24 @@ export default async function SourcePage({ params }: { params: Params }) {
           ) : null}
         </dl>
       </div>
+
+      {records.length ? (
+        <section className="source-records" aria-labelledby="source-records" data-pagefind-ignore>
+          <h2 id="source-records">{x.records.heading}</h2>
+          <p className="muted">{identifiers ? fmt(x.records.profile, { type, identifiers }) : fmt(x.records.profileBare, { type })}</p>
+          <ul className="source-records__list">
+            {records.map(({ entity: e }) => (
+              <li key={e.id}>
+                <Link href={href(entityHref(e.id))} lang={langAttr(g, e.id)}>{e.names.en}</Link>{' '}
+                <span className="muted">
+                  {t.labels.kind[e.kind]}, {summarizeDatings(e.datings, tf)}
+                </span>
+                <p className="source-records__summary" lang={langAttr(g, e.id)}>{e.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="cited-by" aria-labelledby="cited-by" data-pagefind-ignore>
         <h2 id="cited-by">{x.citedIn}</h2>

@@ -398,6 +398,37 @@ test.describe('search engines', () => {
     expect(await alternates(page)).toEqual({ en: path, 'x-default': path });
   });
 
+  test('a source page is indexable in English only, and only when cited at least twice; no source page names another language', async ({ page, request }) => {
+    const robots = page.locator('meta[name="robots"]');
+    const records = page.locator('section.source-records');
+    // Cited by many records: the English page is indexable and lists them with their dating and summary.
+    await page.goto(ROUTES_SOURCE);
+    await expect(robots).toHaveCount(0);
+    expect(await alternates(page)).toEqual({});
+    expect(await canonical(page)).toBe(ROUTES_SOURCE);
+    await expect(records.locator('h2')).toHaveText('Archive records that cite this source');
+    const first = records.locator('.source-records__list > li').first();
+    await expect(first.locator('a')).toHaveAttribute('href', /^\/archive\/[a-z]+\/[a-z0-9-]+$/);
+    await expect(first.locator('.source-records__summary')).toHaveText(/\S{3,}/);
+    // The same data under Hindi labels: noindex, still followed, with no records block and no English alternate.
+    await page.goto(`/hi${ROUTES_SOURCE}`);
+    await expect(robots).toHaveAttribute('content', 'noindex, follow');
+    expect(await alternates(page)).toEqual({});
+    expect(await canonical(page)).toBe(`/hi${ROUTES_SOURCE}`);
+    await expect(records).toHaveCount(0);
+    await expect(page.locator('#cited-by')).toBeVisible();
+    // A work cited once, taken from the bibliography, which still links it: noindex, unchanged, and still served as Markdown.
+    const thin = (await (await request.get('/sources')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
+    expect(thin).toBeDefined();
+    await page.goto(thin!);
+    await expect(robots).toHaveAttribute('content', 'noindex, follow');
+    expect(await alternates(page)).toEqual({});
+    expect(await canonical(page)).toBe(thin);
+    await expect(records).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', new RegExp(`${thin}\\.md$`));
+    expect((await request.get(`${thin}.md`)).status()).toBe(200);
+  });
+
   test('interface pages name both languages', async ({ page }) => {
     for (const path of ['/', '/archive', '/kaalchakra', '/learn', '/methodology', '/search']) {
       await page.goto(`/hi${path === '/' ? '' : path}`);

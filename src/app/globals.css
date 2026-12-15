@@ -3296,30 +3296,35 @@ a.source-record {
   }
 }
 
-.cited-by {
+.cited-by,
+.source-records {
   max-width: 860px;
 }
 
-.cited-by__list {
+.cited-by__list,
+.source-records__list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
 }
 
-.cited-by__list > li {
+.cited-by__list > li,
+.source-records__list > li {
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.cited-by__list > li > a {
+.cited-by__list > li > a,
+.source-records__list > li > a {
   display: inline-block;
   padding: 2px 0;
   font-weight: 600;
 }
 
 .cited-by__detail,
-.cited-by__contexts {
+.cited-by__contexts,
+.source-records__summary {
   margin: 4px 0 0;
   font-size: 0.92rem;
   color: var(--ink-soft);
@@ -3443,6 +3448,7 @@ a.source-record {
 .dating__sources,
 .biblio li,
 .cited-by,
+.source-records,
 .source-ids {
   overflow-wrap: anywhere;
 }
