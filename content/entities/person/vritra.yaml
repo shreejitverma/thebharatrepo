@@ -60,9 +60,16 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.29.28" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.123" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.44" }
+    note: >-
+      The narrator recalls the killing in similes for a warrior struck down.
+  - bond: slain-by
+    target: person.indra
+    speaker: person.lakshmana
+    telling: valmiki-ce
+    sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.76.13" }
     note: >-
-      Outside the Uttara Kanda story the killing is recalled in similes for a warrior struck down.
+      Lakshmana tells the full story to Rama (7.75-76).
   - bond: slain-by
     target: person.indra
     speaker: person.vishvamitra
