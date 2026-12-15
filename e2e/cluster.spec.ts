@@ -80,7 +80,8 @@ test.describe('a wheel cluster', () => {
     // The group's own row selects the cluster.
     await group.locator('> button').first().click();
     await expectMemberPanel(page);
-    await noSeriousA11yViolations(page, '.kc-list');
+    // The group alone: a scan of the whole list grows with the archive and took 18 s on a loaded Firefox runner.
+    await noSeriousA11yViolations(page, `.kc-list__group[data-cluster="${CLUSTER}"]`);
   });
 
   test('a member linked in the List view unfolds its group', async ({ page }) => {
