@@ -1,0 +1,55 @@
+id: person.sampati-vanara
+type: person
+kind: person
+names:
+  en: Sampati (vanara)
+  iast: Saṃpāti (vānara)
+  native: सम्पाति
+  qualifier: "vanara chief, not the vulture Sampati"
+summary: >-
+  Sampati is a vanara chief, distinct from the vulture of the same name. His house stands on the royal road of
+  Kishkindha, and in the night battle at Lanka he kills the rakshasa Prajangha with an ashvakarna tree. Rama
+  praises his fighting, and Sushena names him among the vanaras to be sent for healing herbs.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Struck by three of Prajangha's arrows, Sampati kills the rakshasa with an ashvakarna tree at the front of
+      the battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.20" }
+  - text: >-
+      Rama counts Sampati's fierce fighting among the deeds of the vanaras, and Sushena proposes sending
+      Sampati, Panasa and others to the Ocean of Milk for herbs.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.39.26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.29" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.32.10" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

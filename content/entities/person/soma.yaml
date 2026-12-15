@@ -1,0 +1,60 @@
+id: person.soma
+type: person
+kind: person
+names:
+  en: Soma
+  iast: Soma
+  native: सोम
+  alternates:
+    - Chandra
+    - Chandramas
+    - Nishakara
+  shared:
+    - Shashanka
+  qualifier: the Moon as a god
+summary: >-
+  Soma, the Moon, is above all an image in the Valmiki Ramayana: the husband of the star Rohini, the enemy of
+  Rahu, and the measure of a lovely face. As a god he is called on to feed Bharata's army at Bharadvaja's
+  hermitage, the spy Shardula names him the father of the vanara Dadhimukha, and in the Uttara Kanda he is the
+  father of Budha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Bharadvaja, preparing a feast for Bharata and his army, calls on Soma to provide food of every kind.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.85.17" }
+  - text: >-
+      The spy Shardula tells Ravana that the vanara Dadhimukha is Soma's son, and the Uttara Kanda calls Budha,
+      who meets Ila and fathers Pururavas, the son of Soma.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.22" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.79.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.15.23" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

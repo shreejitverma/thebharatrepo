@@ -61,6 +61,13 @@ bonds:
     event: event.origin-of-rakshasas
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.7.37-39" }
+  - bond: child-of
+    target: person.devavati
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.5" }
 tags:
   - ramayana
   - rakshasa

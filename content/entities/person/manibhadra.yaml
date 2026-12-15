@@ -1,0 +1,49 @@
+id: person.manibhadra
+type: person
+kind: person
+names:
+  en: Manibhadra
+  iast: Māṇibhadra
+  native: माणिभद्र
+  alternates:
+    - Parshvamauli
+  qualifier: yaksha champion of Kubera
+summary: >-
+  Manibhadra is a great yaksha who fights for Kubera when Ravana attacks the yakshas. He fells the rakshasa
+  Dhumraksha with his mace, but Ravana's mace strikes him so hard that his crown slips to one side, and from
+  then on he is known as Parshvamauli, the one with the crown askew.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Manibhadra withstands Dhumraksha's club and knocks him down with a mace; when Ravana strikes him, his
+      crown is knocked sideways, and he is called Parshvamauli from that day.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.15.6-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.15.6" }
+tags:
+  - ramayana
+  - yaksha
+review:
+  status: draft
+  author: claude-opus-5-5

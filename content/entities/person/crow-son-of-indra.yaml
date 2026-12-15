@@ -1,0 +1,78 @@
+id: person.crow-son-of-indra
+type: person
+kind: person
+names:
+  en: The crow (son of Indra)
+  iast: Vāyasa
+  native: वायस
+  alternates:
+    - Kakasura
+  qualifier: the crow that attacked Sita at Chitrakuta
+summary: >-
+  The crow is the bird that attacks Sita at Chitrakuta while Rama sleeps in her lap, in the token story she
+  gives Hanuman. Rama sets a Brahma weapon on a blade of darbha grass and looses it at him; finding no refuge in
+  the three worlds, the crow returns to Rama, who spares his life, and the weapon, which cannot be spent in
+  vain, takes his right eye. Sita reports that he is said to be Indra's son; the critical text gives him no
+  name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sita reminds Rama, through Hanuman, of a crow that tore at her breast at Chitrakuta and was said to be a
+      son of Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.12-24" }
+  - text: >-
+      Rama looses a darbha blade charged with the Brahma weapon at the crow; abandoned by his father and the
+      gods, the crow seeks Rama's protection, and the weapon takes only his right eye.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.25-32" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.36.16" }
+bonds:
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.sita
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.24" }
+    note: >-
+      Reported as hearsay (kila).
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.65.10" }
+    note: >-
+      Hanuman repeats Sita's account to Rama, again as hearsay (kila).
+tags:
+  - ramayana
+  - bird
+review:
+  status: draft
+  author: claude-opus-5-5

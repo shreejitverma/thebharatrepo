@@ -1,0 +1,71 @@
+id: person.rambha
+type: person
+kind: person
+names:
+  en: Rambha
+  iast: Rambhā
+  native: रम्भा
+  qualifier: foremost of the apsarases
+summary: >-
+  Rambha is the foremost of the apsarases. Sent by Indra to tempt Vishvamitra, she is cursed by the sage to
+  stand as a rock for ten thousand years until a brahmin frees her. In the Uttara Kanda Ravana seizes and
+  violates her on Mount Kailasa although she tells him she is the wife of his nephew Nalakubara, and
+  Nalakubara's curse follows.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Indra sends Rambha to entice Vishvamitra; seeing through the scheme, the sage curses her to become a rock
+      for ten thousand years, to be released by a brahmin of great power.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.62.26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.1-14" }
+  - text: >-
+      Ravana stops Rambha on her way to Nalakubara and takes her by force although she calls herself his
+      daughter-in-law; Nalakubara then curses him that his head will split if he ever again forces an unwilling
+      woman.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.22-30" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.40-44" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.62.26" }
+bonds:
+  - bond: cursed-by
+    target: person.vishvamitra
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.10-11" }
+  - bond: spouse-of
+    target: person.nalakubara
+    telling: valmiki-ce
+    speaker: person.rambha
+    marriage: by her own account, his wife by dharma
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.23-24" }
+tags:
+  - ramayana
+  - apsaras
+review:
+  status: draft
+  author: claude-opus-5-5

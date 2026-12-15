@@ -1,0 +1,47 @@
+id: person.suketu-yaksha
+type: person
+kind: person
+names:
+  en: Suketu (yaksha)
+  iast: Suketu (yakṣa)
+  native: सुकेतु
+  qualifier: "yaksha, father of Tataka"
+summary: >-
+  Suketu is a mighty yaksha of former times in the story Vishvamitra tells Rama at the edge of Tataka's forest.
+  Childless, he practised severe austerities, and Brahma, pleased with him, gave him a daughter, Tataka, with
+  the strength of a thousand elephants, but would not give him a son.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The childless yaksha Suketu performs great austerities; Brahma grants him a daughter, Tataka, with the
+      strength of a thousand elephants, and withholds the son he hoped for.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.4-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.24.4" }
+tags:
+  - ramayana
+  - yaksha
+review:
+  status: draft
+  author: claude-opus-5-5

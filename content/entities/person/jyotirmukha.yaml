@@ -1,0 +1,63 @@
+id: person.jyotirmukha
+type: person
+kind: person
+names:
+  en: Jyotirmukha
+  iast: Jyotirmukha
+  native: ज्योतिर्मुख
+  alternates:
+    - Jyotimukha
+  qualifier: "vanara chief, son of the sun"
+summary: >-
+  Jyotirmukha is a vanara chief whom the spy Shardula names, with Shveta, as a son of the sun. When Ravana fells
+  Sugriva with an arrow, Jyotirmukha joins Gavaksha, Gavaya, Sudamshtra, Rishabha and Nala in charging the
+  rakshasa king with uplifted mountain peaks.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Shardula tells Ravana that Shveta and Jyotirmukha are sons of the sun.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.27" }
+  - text: >-
+      After Sugriva falls to Ravana's arrow, Jyotirmukha and five other chiefs rush at Ravana with mountain
+      peaks.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.38-40" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.21.27" }
+bonds:
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.shardula
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.27" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

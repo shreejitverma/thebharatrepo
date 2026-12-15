@@ -1,0 +1,63 @@
+id: person.shabala
+type: person
+kind: person
+names:
+  en: Shabala
+  iast: "Śabalā"
+  native: शबला
+  alternates:
+    - Kalmashi
+  shared:
+    - Kamadhenu
+    - Kamadhuk
+  qualifier: "Vasishtha's wish-granting cow"
+summary: >-
+  Shabala is the dappled wish-granting cow of the sage Vasishtha. At his bidding she feasts King Vishvamitra and
+  his whole army; when the king tries to carry her off by force she breaks free, returns weeping to Vasishtha,
+  and at his word brings forth hosts of Pahlavas, Shakas, Yavanas, Kambojas and others who destroy Vishvamitra's
+  forces.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vasishtha calls on Shabala to provide a feast for Vishvamitra and his army, and she produces food and
+      drink of every kind.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.51.20-23" }
+  - text: >-
+      When Vishvamitra's men drag her away, she breaks loose and returns to Vasishtha, and at his command she
+      brings forth armies of Pahlavas, Shakas, Yavanas, Kambojas and others that destroy the king's host.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.53.1-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.53.18-21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.54.1-4" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.51.21" }
+relations:
+  - { kind: related-to, target: event.vishvamitra-shabala }
+tags:
+  - ramayana
+  - animal
+review:
+  status: draft
+  author: claude-opus-5-5

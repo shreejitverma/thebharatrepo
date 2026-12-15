@@ -72,6 +72,16 @@ bonds:
     event: event.tataka-slain
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.13-14" }
+  - bond: child-of
+    target: person.suketu-yaksha
+    role: father
+    parentage: boon
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.4-5" }
+    note: >-
+      Brahma grants the childless yaksha a daughter.
 tags:
   - ramayana
   - yakshi

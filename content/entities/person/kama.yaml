@@ -1,0 +1,61 @@
+id: person.kama
+type: person
+kind: person
+names:
+  en: Kama
+  iast: Kāma
+  native: काम
+  alternates:
+    - Kandarpa
+    - Manmatha
+    - Madana
+    - Ananga
+    - Kamadeva
+  qualifier: god of love
+summary: >-
+  Kama, also called Kandarpa, is the god of love. Vishvamitra tells Rama how Kama assailed Shiva at his
+  austerities and was burnt by the god's angry eye, so that he lost his body and has been called Ananga, the
+  bodiless, ever since; the land where he shed his limbs became Anga. The later books name him mostly in similes
+  of beauty and desire.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Kama troubles Shiva while the god is absorbed in his austerities; Shiva's eye burns him, his limbs fall
+      away, and from then on he is known as Ananga, and the place where he left his body as Anga.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.10-14" }
+  - text: >-
+      When Indra sends Rambha to tempt Vishvamitra, he promises to stand beside her with Kandarpa; after the
+      sage curses her, Kandarpa slips away.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.4-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.22.10" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5
