@@ -1,0 +1,78 @@
+id: site.panchavati
+type: site
+kind: site
+names:
+  en: Panchavati
+  iast: Pañcavaṭī
+  native: पञ्चवटी
+summary: >-
+  In the Valmiki Ramayana, Panchavati is the place near the Godavari, two yojanas from Agastya's hermitage,
+  where Lakshmana builds the leaf hut from which Ravana carries Sita away. Pilgrimage tradition identifies
+  it with Panchavati at Nashik on the Godavari.
+summaries:
+  kids: >-
+    Panchavati is a lovely spot by the Godavari River where Rama, Sita and Lakshmana live in a hut of leaves.
+    It is from here that Ravana carries Sita away.
+  teen: >-
+    Agastya sends the exiles to Panchavati, a place rich in roots, fruit and game near the Godavari. Their
+    hut there is where Shurpanakha comes to Rama and where Ravana later seizes Sita.
+region: "The Godavari in the Dandaka forest, in epic geography"
+location: { name: "Panchavati, Nashik (traditional site)", lat: 20.0074, lon: 73.7943 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Agastya tells Rama of a place two yojanas away, rich in roots, fruit, water and game, known as
+      Panchavati and close to the Godavari, where Sita will be happy and Rama can protect the ascetics.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.12.13-20" }
+  - text: >-
+      Arriving at Panchavati, Rama asks Lakshmana to choose a site for the hermitage near water, with
+      firewood, flowers and kusha grass close at hand.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.14.1-5" }
+  - text: >-
+      On the flight home Rama shows Sita the leaf hut from which Ravana took her, the Godavari and Agastya's
+      hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.21-22" }
+  - text: >-
+      Pilgrimage tradition identifies the epic Panchavati with Panchavati at Nashik on the Godavari.
+    grade: D
+    sources:
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+relations:
+  - { kind: part-of, target: site.dandakaranya }
+  - { kind: related-to, target: event.ravana-abducts-sita }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.12.13" }
+tags: [ramayana, godavari, sacred-geography, pilgrimage]
+review: { status: draft, author: claude-opus-5-5 }
