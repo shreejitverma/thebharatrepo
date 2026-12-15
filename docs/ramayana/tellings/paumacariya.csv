@@ -1,9 +1,9 @@
 row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
 1,Invocation and table of contents,,event,episode,1,,event.paumacariya-table-of-contents,2,new,"Praise of the twenty-four Jinas (1.1-7), the poet on his sources (1.8-33) and the list of the topics of the whole poem (1.34-88), including events after Part I: Lavana and Ankusha (1.84-87), Lakshmana's death and Rama's final release (1.87-88)."
 2,Vimalasuri,vimala,being,human,1.31,,person.vimalasuri,2,new,"The poet names himself (vimaleṇa) as the teller of the Paumacariya in brief, and again in the closing verse of the uddesa (1.90) and the signature verse of every uddesa."
-3,Lavana (son of Rama),lavaṇa,being,human,1.85,1487,person.lava,2,exists,"Named only in the table of contents in Part I (born to Sita in Vajrajangha's realm, 1.85; their ascetic life, 1.87). Identified with Lava of the critical text as Sita's son by Rama; the Paumacariya calls him Lavana."
-4,Vajrajangha,vajjajaṅgha,being,human,1.85,,person.vajrajangha,3,new,Named only in the table of contents in Part I: the king who shelters the exiled Sita (1.85).
-5,Ankusha (son of Rama),aṅkusa,being,human,1.87,1486,person.kusha,2,exists,"Named only in the table of contents in Part I (1.87, OCR khvaṇakarusāṇa for lavaṇaṅkusāṇa). Identified with Kusha by his place as Sita's second son; the name differs."
+3,Lavana (son of Rama),lavaṇa,being,human,1.84,1487,person.lava,2,exists,"Named only in the table of contents in Part I: born to Sita in Vajrajangha's realm (1.84, in the compound lavakusa, read on the page image) and their ascetic life (1.87, lavaṇaṅkusa). Identified with Lava of the critical text as Sita's son by Rama; the Paumacariya calls him Lava and Lavana."
+4,Vajrajangha,vajjajaṅgha,being,human,1.84,,person.vajrajangha,3,new,"Named only in the table of contents in Part I: the king who shelters the exiled Sita (1.84, read on the page image)."
+5,Ankusha (son of Rama),aṅkusa,being,human,1.84,1486,person.kusha,2,exists,"Named only in the table of contents in Part I: born to Sita (1.84, kusa in the compound lavakusa, read on the page image) and their ascetic life (1.87, aṅkusa in lavaṇaṅkusa; OCR khvaṇakarusāṇa). Identified with Kusha by his place as Sita's second son; the telling calls him Kusa and Ankusa."
 6,Jambudvipa,jambuddīva,place,continent,2.1,,cosmology.jambudvipa-and-meru,2,exists,The central continent of the Jain world; Bharata lies in it (2.1); described at 3.21-23.
 7,Bharata (the land),bharaha,place,region,2.1,,site.bharatavarsha,2,new,"Bharata-kshetra, the southern land of Jambudvipa where the story takes place (2.1, 3.31-41)."
 8,Magadha,magahā,place,region,2.1,,polity.magadha,2,exists,The country of King Shrenika.
@@ -105,7 +105,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 104,Vidyuddamshtra,vijjudāḍha,being,vidyadhara,5.18,,node:vidyuddamshtra,3,new,Lord of both rows; seizes the muni Sanjayanta and loses his vidyas (5.20-26).
 105,Sanjayanta and Vidyuddamshtra,,event,episode,5.20-41,,event.sanjayanta-and-vidyuddamshtra,3,new,Dharanendra takes away Vidyuddamshtra's vidyas and decrees that a vidyadhara who passes over a Jina temple or a muni loses his vidyas.
 106,Sanjayanta,saṃjayanta,being,human,5.21,,node:sanjayanta,3,new,A muni in Aparavideha who reaches omniscience under Vidyuddamshtra's assault (5.21-23); his former births are told (5.27-38).
-107,Dridharatha (vidyadhara),daḍharaha,being,vidyadhara,5.42,,node:dridharatha-vidyadhara,3,new,"Vidyuddamshtra's son; the vidyadhara list continues to Kanakacuda and others (5.42-46), not entered one by one."
+107,Dridharatha (vidyadhara),daḍharaha,being,vidyadhara,5.41,,node:dridharatha-vidyadhara,3,new,"Vidyuddamshtra's son; the vidyadhara list continues to Kanakacuda and others (5.42-46), not entered one by one."
 108,Birth and renunciation of Ajita,,event,episode,5.48-61,,event.birth-of-ajita,3,new,Ajita renounces with ten thousand kings; Brahmadatta gives him alms in Saketa; omniscience in the twelfth year.
 109,Dharanidhara,dharaṇidhara,being,human,5.50,,node:dharanidhara,3,new,"King of Saketa in the Ikshvaku line, grandfather of Ajita."
 110,Tridashanjaya,tiyasaṃjaya,being,human,5.51,,node:tridashanjaya,3,new,"Dharanidhara's son; father of Jitashatru and Vijayasagara (5.51, 5.62)."
@@ -239,13 +239,13 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 238,Indra of Rathanupura,,event,episode,7.1-14,,event.birth-of-indra-vidyadhara,2,new,Born after his mother's longing; rules both rows of Vaitadhya with the gods' titles.
 239,Manasasundari,māṇasasundarī,being,vidyadhara,7.2,,node:manasasundari,3,new,"Sahasrara's queen, mother of Indra."
 240,Indra (vidyadhara king),inda,being,vidyadhara,7.8,,person.indra-vidyadhara,1,new,"Son of Sahasrara, king of Rathanupura; takes the name and the trappings of the king of the gods (Airavata, the vajra, Brihaspati as minister) and sets up lokapalas (7.8-14, 7.42-58); kills Mali (7.35). Not the deity Indra: the telling makes the conqueror of Ravana's grandfather a vidyadhara."
-241,Brihaspati (Indra's minister),vihappai,being,vidyadhara,7.14,,node:brihaspati-vidyadhara,3,new,"Indra's minister, named after the gods' preceptor."
-242,Harinaigamesi,hariṇegamesi,being,vidyadhara,7.14,,node:harinaigamesi,3,new,Indra's general.
+241,Brihaspati (Indra's minister),vihappai,being,vidyadhara,7.11,,node:brihaspati-vidyadhara,3,new,"Indra's minister, named after the gods' preceptor."
+242,Harinaigamesi,hariṇegamesi,being,vidyadhara,7.11,,node:harinaigamesi,3,new,Indra's general.
 243,Mali's war with Indra,,event,episode,7.14-41,,event.mali-fights-indra,1,new,Mali ignores Sumali's warning of evil omens and attacks Rathanupura; Indra cuts off his head with the discus (7.35); the Rakshasas withdraw to Patalalankarapura.
 244,Indra's lokapalas,,event,episode,7.42-52,,event.indra-appoints-lokapalas,2,new,"Soma, Varuna, Kubera and Yama, and vidyadhara clans called asuras, yakshas, kinnaras and gandharvas after their cities (7.48-51)."
 245,Makaradhvaja,mayaraddhaya,being,vidyadhara,7.43,,node:makaradhvaja,3,new,Father of Soma the lokapala.
 246,Soma (lokapala),soma,being,vidyadhara,7.43,,node:soma-lokapala,3,new,"Lord of Jyotihpura, Indra's lokapala of the east."
-247,Varuna (lokapala),varuṇa,being,vidyadhara,7.45,,person.varuna-vidyadhara,2,new,"Lord of Meghapura, Indra's lokapala of the west; later Ravana's enemy (uddesas 16-19). Not the deity."
+247,Varuna (lokapala),varuṇa,being,vidyadhara,7.44,,person.varuna-vidyadhara,2,new,"Lord of Meghapura, Indra's lokapala of the west; later Ravana's enemy (uddesas 16-19). Not the deity."
 248,Kubera (lokapala),kuvera,being,vidyadhara,7.45,,node:kubera-lokapala,3,new,"Lord of Kanchanapura, Indra's lokapala of the north. Not Vaishravana."
 249,Yama (lokapala),jama,being,vidyadhara,7.46,,person.yama-vidyadhara,2,new,Son of Kalagni and Shriprabha; Indra's lokapala of the south. Not the deity.
 250,Vyomabindu,vomabindu,being,vidyadhara,7.53,,node:vyomabindu,2,new,Father of Kaushiki and Kekasi.
@@ -403,8 +403,8 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 402,Indra renounces and reaches release,,event,episode,13.49-52,,event.indra-renounces,2,new,
 403,Viryadatta,vīriyadatta,being,vidyadhara,13.50,,node:viryadatta,3,new,"Indra's son, made king when Indra renounces."
 404,Anantavirya's sermon,,event,episode,14.1-150,,event.anantavirya-sermon,3,new,"Ravana, returning from Meru, hears the gods' drums and goes to the kevalin."
-405,Anantavirya,aṇantavīriya,being,human,14.5,,node:anantavirya-kevalin,2,new,"A muni who reaches omniscience on Mount Suvarnatunga (14.5); his sermon on the hells, the gods, giving, the vows and fasting (14.9-150)."
-406,Suvarnatunga,suvaṇṇatuṃga,place,mountain,14.5,,site.suvarnatunga,3,new,
+405,Anantavirya,aṇantavīriya,being,human,14.4,,node:anantavirya-kevalin,2,new,"A muni who reaches omniscience on Mount Suvarnatunga (14.4); his sermon on the hells, the gods, giving, the vows and fasting (14.9-150)."
+406,Suvarnatunga,suvaṇṇatuṃga,place,mountain,14.4,,site.suvarnatunga,3,new,
 407,Ravana's vow,,event,episode,14.151-158,,event.ravana-vow,1,new,"Unable to take a monk's vows, Ravana vows never to take another man's wife who does not desire him (14.151-153); Bhanukarna vows daily worship of the Jinas (14.154-155). The vow governs his conduct toward Sita."
 408,Hanuman,haṇumanta|haṇuya,being,vidyadhara,15.1,781,person.hanuman,1,exists,"Takes right faith with Vibhishana from Anantavirya (15.1-2); Gautama then tells his parentage. A vidyadhara, son of Pavananjaya and Anjana; called Haṇuya, Haṇumanta and Siriseila. Identified with Hanuman by name, mother Anjana and his part in the story."
 409,Marriage of Pavananjaya and Anjana,,event,episode,15.3-100,,event.pavananjaya-marries-anjana,1,new,"The suitors weighed (Ravana's sons, Vidyutprabha); Pavananjaya visits her by night, overhears Mishrakeshi and turns against Anjana; he is held back, marries her and then neglects her."
@@ -448,7 +448,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 447,Sundaramala,sundaramālā,being,vidyadhara,17.103,,node:sundaramala,3,new,Pratisurya's mother.
 448,Hanuruha,haṇuruha,place,city,17.112,,site.hanuruha,2,new,Pratisurya's island city where Hanuman grows up and from which he takes his name (17.121).
 449,Pavananjaya searches for Anjana and is reunited with her,,event,episode,18.1-58,,event.pavananjaya-finds-anjana,1,new,"He makes peace with Varuna and frees Kharadushana (18.2-4), finds Anjana gone, vows to die in the Bhutarava forest; Pratisurya and the vidyadharas find him and bring him to Hanuruha."
-450,Bhutarava forest,bhūyaravaṇa,place,forest,18.22,,site.bhutarava-forest,3,new,
+450,Bhutarava forest,bhūyaravaṇa,place,forest,18.20,,site.bhutarava-forest,3,new,
 451,Hanuman in Ravana's war with Varuna,,event,episode,19.1-33,,event.hanuman-defeats-varuna,1,new,"Ravana calls his allies; Hanuman goes in his father's place, enters Lanka (19.14-18), and in the battle at Varuna's city binds Varuna's sons while Ravana takes Varuna (19.27-28); Varuna submits."
 452,Satyavati,saccamaī,being,vidyadhara,19.32,,node:satyavati,3,new,"Varuna's daughter, given to Hanuman."
 453,Anangakusuma,aṇaṃgakusumā,being,vidyadhara,19.34,,node:anangakusuma,2,new,"Daughter of Candranakha (and Kharadushana), given to Hanuman by Ravana; they live at Karnakundala (19.34-35)."
@@ -469,7 +469,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 468,Sumitra (father of Munisuvrata),sumitta,being,human,21.11,,node:sumitra-father-of-munisuvrata,3,new,King of the Hari house at Kushagranagara.
 469,Padmavati (mother of Munisuvrata),paumāvaī,being,human,21.11,,node:padmavati-mother-of-munisuvrata,3,new,
 470,Birth and life of Munisuvrata,,event,episode,21.11-28,,event.life-of-munisuvrata,2,new,"The fourteen dreams, the birth bath on Meru, his renunciation, the first alms from Vrishabhadatta in Rajagriha, kevala under a champaka tree and release on Sammeta."
-471,Suvrata (son of Munisuvrata),suvvaya,being,human,21.27,,node:suvrata-son-of-munisuvrata,3,new,"Munisuvrata's son, who installs Daksha and renounces."
+471,Suvrata (son of Munisuvrata),suvvaya,being,human,21.23,,node:suvrata-son-of-munisuvrata,3,new,"Munisuvrata's son, installed by him (21.23); installs Daksha and renounces (21.27)."
 472,Daksha,dakkha,being,human,21.27,,node:daksha-hari,3,new,Of the Hari house; ancestor of Janaka.
 473,Recitation of Janaka's ancestors,,event,episode,21.29-33,387,event.recitation-of-janakas-ancestors,2,new,From Ilavardhana son of Daksha to Vasavaketu of Mithila and his son Janaka: Janaka is of the Hari house. Matched to the critical text's Videha genealogy; the names differ.
 474,Mithila,mihilā,place,city,21.32,45,site.mithila,1,exists,Vasavaketu's city and Janaka's.
@@ -612,7 +612,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 611,Sushamma,susammā,being,human,35.48,,node:sushamma,3,new,"Kapila's wife, who gives Sita water."
 612,Nandajata,nandajaya,being,human,35.79,,node:nandajata,3,new,The muni under whom Kapila renounces.
 613,The yaksha's parting gifts,,event,episode,36.1-6,,event.yaksha-gifts-at-ramapuri,3,new,"At the end of the rains the yaksha lord gives Rama the necklace Svayamprabha, Lakshmana ear-rings and Sita a jewel and a lute, and the magic city vanishes."
-614,Svayamprabha necklace,sayaṃpabha,object,ornament,36.5,,artifact.svayamprabha-necklace,3,new,
+614,Svayamprabha necklace,sayaṃpabha,object,ornament,36.4,,artifact.svayamprabha-necklace,3,new,
 615,Vijayapura,vijayapura,place,city,36.7,,site.vijayapura,3,new,Mahidhara's city.
 616,Vanamala saved by Lakshmana,,event,episode,36.7-42,,event.vanamala-saved-by-lakshmana,1,new,
 617,Mahidhara,mahīhara,being,human,36.9,,node:mahidhara,2,new,"King of Vijayapura, father of Vanamala; joins Rama against Ativirya (36.9-37.33)."
@@ -702,7 +702,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 701,Mahodadhi (vidyadhara),mahoyahi,being,vidyadhara,48.121,,node:mahodadhi-vidyadhara,3,new,Says no one but Hanuman can go to Lanka and return (48.121-123).
 702,Shribhuti,siribhūi,being,vidyadhara,49.1,,node:shribhuti,3,new,The messenger who brings Hanuman the news (49.1-10).
 703,Hanuman joins Rama,,event,episode,49.1-38,780,event.hanuman-joins-rama,1,new,"Anangakusuma grieves for her father and brother (49.5-8); Hanuman goes to Kishkindha and is welcomed by Rama among Sugriva, Angada, Jambavan, Nala, Nila, Kumuda and Viradhita (49.18-22); he offers to bring Sita. Matched to the critical text's meeting of Hanuman and Rama."
-704,Kumuda,kumuya,being,vidyadhara,49.22,,node:kumuda-vanara,3,new,Among Sugriva's chiefs.
+704,Kumuda,kumuya,being,vidyadhara,49.21,,node:kumuda-vanara,3,new,Among Sugriva's chiefs.
 705,Rama sends his ring by Hanuman,,event,episode,49.28-38,977,event.rama-gives-ring-to-hanuman,1,new,Rama gives his message of comfort and the ring as a token and asks for Sita's crest-jewel (49.31-35). Matched to the critical text's gift of the ring.
 706,Rama's signet ring,aṃgulīyaya,object,ring,49.35,978,artifact.rama-signet-ring,1,exists,The token Hanuman carries (49.35).
 707,Hanuman and Mahendra,,event,episode,50.1-22,,event.hanuman-and-mahendra,2,new,"Passing Mahendranagara, Hanuman remembers how Mahendra turned away Anjana, defeats and captures Prasannakirti and overcomes Mahendra (50.9-13), then begs pardon; Mahendra and Prasannakirti go to serve Rama (50.17-19)."

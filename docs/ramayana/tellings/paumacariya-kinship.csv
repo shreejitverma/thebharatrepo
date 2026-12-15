@@ -23,7 +23,7 @@ PC021,99,Uditavirya,child-of,father,birth,98,Mahavirya,5.6,,,absent-in-ce,
 PC022,100,Mahendravikrama,child-of,father,birth,99,Uditavirya,5.6,,,absent-in-ce,
 PC023,101,Somaprabha,child-of,father,birth,83,Bahubali,5.10,,,absent-in-ce,
 PC024,102,Ratnamali,child-of,father,birth,69,Nami,5.14,,,absent-in-ce,
-PC025,107,Dridharatha (vidyadhara),child-of,father,birth,104,Vidyuddamshtra,5.42,,,absent-in-ce,
+PC025,107,Dridharatha (vidyadhara),child-of,father,birth,104,Vidyuddamshtra,5.41,,,absent-in-ce,
 PC026,110,Tridashanjaya,child-of,father,birth,109,Dharanidhara,5.51,,,absent-in-ce,
 PC027,111,Indralekha,spouse-of,,,110,Tridashanjaya,5.51,,,absent-in-ce,
 PC028,112,Jitashatru (father of Ajita),child-of,father,birth,110,Tridashanjaya,5.51,,,absent-in-ce,
@@ -274,7 +274,7 @@ PC272,461,Parashurama,slain-by,,,460,Subhauma,20.140,,,absent-in-ce,
 PC273,140,Munisuvrata,child-of,father,birth,468,Sumitra (father of Munisuvrata),21.11,,,absent-in-ce,
 PC274,140,Munisuvrata,child-of,mother,birth,469,Padmavati (mother of Munisuvrata),21.17,,,absent-in-ce,
 PC275,469,Padmavati (mother of Munisuvrata),spouse-of,,,468,Sumitra (father of Munisuvrata),21.11,,,absent-in-ce,
-PC276,471,Suvrata (son of Munisuvrata),child-of,father,birth,140,Munisuvrata,21.27,,,absent-in-ce,
+PC276,471,Suvrata (son of Munisuvrata),child-of,father,birth,140,Munisuvrata,21.23,,,absent-in-ce,
 PC277,472,Daksha,child-of,father,birth,471,Suvrata (son of Munisuvrata),21.27,,,absent-in-ce,
 PC278,476,Ila (mother of Janaka),spouse-of,,,475,Vasavaketu,21.33,,,absent-in-ce,
 PC279,477,Janaka,child-of,father,birth,475,Vasavaketu,21.33,,K0040,differs,In the critical text Janaka (Sita's father) is son of Hrasvaroman.
@@ -295,7 +295,7 @@ PC293,490,Sahadevi,spouse-of,,,489,Kirtidhara,21.79,,,absent-in-ce,
 PC294,492,Sukoshala,child-of,father,birth,489,Kirtidhara,21.89,,,absent-in-ce,
 PC295,492,Sukoshala,child-of,mother,birth,490,Sahadevi,21.89,,,absent-in-ce,
 PC296,495,Vichitramala,spouse-of,,,492,Sukoshala,22.19,,,absent-in-ce,
-PC297,492,Sukoshala,slain-by,,,490,Sahadevi,22.41,,,absent-in-ce,"Reborn as a tigress, his mother devours him."
+PC297,492,Sukoshala,slain-by,,,490,Sahadevi,22.41-44,,,absent-in-ce,"Reborn as a tigress, his mother devours him."
 PC298,496,Hiranyagarbha,child-of,father,birth,492,Sukoshala,22.50,,,absent-in-ce,
 PC299,496,Hiranyagarbha,child-of,mother,birth,495,Vichitramala,22.50,,,absent-in-ce,
 PC300,497,Mrigavati (wife of Hiranyagarbha),spouse-of,,,496,Hiranyagarbha,22.51,,,absent-in-ce,
@@ -344,7 +344,7 @@ PC342,542,Kundalamandita,reborn-as,,,545,Bhamandala,26.70,,,absent-in-ce,"Born i
 PC343,545,Bhamandala,child-of,mother,birth,536,Videha (queen of Janaka),26.70,,,absent-in-ce,
 PC344,545,Bhamandala,child-of,father,birth,477,Janaka,26.72,,,absent-in-ce,
 PC345,546,Sita,child-of,mother,birth,536,Videha (queen of Janaka),26.70,,,absent-in-ce,Sita's twin; in the critical text Sita is found in a furrow and has no mother.
-PC346,546,Sita,child-of,father,birth,477,Janaka,26.98,,K0395,differs,Janaka's daughter by birth here; in the critical text he finds her in the furrow and calls her his daughter.
+PC346,546,Sita,child-of,father,birth,477,Janaka,27.3,,K0395,differs,Janaka's daughter by birth here; in the critical text he finds her in the furrow and calls her his daughter.
 PC347,546,Sita,kin-of,twin,,545,Bhamandala,26.70,,,absent-in-ce,Two souls in the one womb (26.70).
 PC348,545,Bhamandala,child-of,father,foster,544,Chandragati,26.86,,,absent-in-ce,Chandragati raises him as his son.
 PC349,477,Janaka,ally-of,,,508,Dasharatha,27.9,,,absent-in-ce,He sends to Dasharatha for help against the Mlecchas.
@@ -400,11 +400,11 @@ PC398,635,Kulabhushana,child-of,father,birth,639,Kshemankara (father of the muni
 PC399,641,Kamalotsava,child-of,father,birth,639,Kshemankara (father of the munis),39.94,,,absent-in-ce,
 PC400,639,Kshemankara (father of the munis),reborn-as,,,642,Mahalocana,39.98,,,absent-in-ce,
 PC401,637,Udita and Mudita,reborn-as,,,634,Deshabhushana,39.86-87,Deshabhushana,,absent-in-ce,Through several births.
-PC402,638,Vasubhuti,reborn-as,,,636,Analaprabha,39.120,Deshabhushana,,absent-in-ce,Through several births.
+PC402,638,Vasubhuti,reborn-as,,,636,Analaprabha,39.119,Deshabhushana,,absent-in-ce,Through several births.
 PC403,28,Rama,boon-from,,,642,Mahalocana,39.131,,,absent-in-ce,Rama asks the Garuda lord to remember him in need.
 PC404,654,Mashkari,spouse-of,,,651,Dandaka (king),41.20,Sugupti,,absent-in-ce,
 PC405,651,Dandaka (king),reborn-as,,,649,Jatayu,41.37,Sugupti,,absent-in-ce,
-PC406,650,Sugupti,child-of,father,birth,655,Acala of Varanasi,41.48,Sugupti,,absent-in-ce,
+PC406,650,Sugupti,child-of,father,birth,655,Acala of Varanasi,41.43-44,Sugupti,,absent-in-ce,"The muni tells his own birth: two sons born to Acala's queen Shri, both named Sugupti after a muni (41.43-44)."
 PC407,649,Jatayu,devotee-of,,,650,Sugupti,41.69,,,absent-in-ce,He takes the lay vows from the muni.
 PC408,662,Shambuka,child-of,father,birth,320,Kharadushana,43.18,,,absent-in-ce,
 PC409,662,Shambuka,child-of,mother,birth,261,Shurpanakha,43.29-30,,,absent-in-ce,Candranakha mourns him as her son (43.29-30).
