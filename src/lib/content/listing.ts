@@ -61,7 +61,8 @@ export function filingPrefix(name: string): string {
 
 export interface ListingEntry {
   id: string;
-  type: EntityType;
+  /** Absent on an index item that is no entity (a wheel cluster's): it is in no type's listing. */
+  type?: EntityType;
   name: string;
 }
 

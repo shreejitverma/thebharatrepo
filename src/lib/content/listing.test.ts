@@ -37,6 +37,11 @@ describe('record type listings', () => {
     expect(byLetter(pages.flatMap((p) => p.entries)).map((g) => [g.letter, g.entries.length])).toEqual([['A', 1], ['B', 2], ['C', 1]]);
   });
 
+  it('leaves an index item with no type, such as a wheel cluster, out of every listing', () => {
+    const entries = [entry('event.a', 'Ashoka'), { id: 'cluster.ramayana', name: 'Ramayana' }];
+    expect(ENTITY_TYPES.flatMap((type) => typeListing(entries, type, 'en')).flatMap((p) => p.entries.map((e) => e.id))).toEqual(['event.a']);
+  });
+
   it('lists every record of the archive exactly once, on pages of at most the page size, in every type', () => {
     const g = loadContentUncached();
     const entries = [...g.entities.values()].map((e) => ({ id: e.id, type: e.type, name: e.names.en }));
