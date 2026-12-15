@@ -1,0 +1,82 @@
+id: event.tataka-slain
+type: event
+kind: dharma
+names:
+  en: "Rama slays Tataka"
+  iast: "Tāṭakāvadha"
+  native: "ताटकावध"
+summary: >-
+  In the Valmiki Ramayana, Vishvamitra leads the princes into a forest laid waste by the yakshi Tataka,
+  mother of Maricha, whom Agastya's curse had made a man-eater. At the sage's urging Rama kills her with a
+  single arrow.
+summaries:
+  kids: >-
+    In the Ramayana, a fierce giantess named Tataka has ruined a forest and the lands around it.
+    Vishvamitra asks Rama to stop her, and Rama defeats her with one arrow, so the forest becomes safe
+    again.
+  teen: >-
+    Tataka is Rama's first fight. Vishvamitra explains her past and argues that a prince may kill a woman
+    who harms the people; Rama, who first meant only to disable her, shoots her when she charges.
+region: "The Tataka forest in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that Tataka, a yakshi with the strength of a thousand elephants, wife of
+      Sunda and mother of Maricha, was turned into a man-eating form by Agastya's curse and now lays
+      waste the lands of Malada and Karusha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.25-29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.4-12" }
+  - text: >-
+      The sage tells Rama to feel no aversion at killing a woman when the welfare of the people requires
+      it, citing earlier slayings of women; Rama agrees for his father's sake.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.13-19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.1-5" }
+  - text: >-
+      Rama first means only to maim her and take away her strength, but when she rushes at him he
+      strikes her in the chest with one arrow and she falls dead.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.11-14" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.tataka }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.23-25" }
+sequence: { corpus: ramayana, book: 1, order: 23 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

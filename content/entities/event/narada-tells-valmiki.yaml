@@ -1,0 +1,64 @@
+id: event.narada-tells-valmiki
+type: event
+kind: dharma
+names:
+  en: "Narada tells Valmiki the story of Rama"
+  iast: "Nāradavālmīkisaṃvāda"
+  native: "नारदवाल्मीकिसंवाद"
+summary: >-
+  In the opening sarga of the Valmiki Ramayana, Valmiki asks the divine sage Narada whether any man now
+  living unites virtue, valour, truthfulness and self-mastery. Narada answers with Rama of the Ikshvaku line
+  and tells his whole story in brief.
+region: "Valmiki's hermitage in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Valmiki asks Narada who in the present world is virtuous, valiant, grateful, truthful and
+      steadfast, and Narada, promising to name a man with all these qualities, names Rama, born in the
+      line of Ikshvaku.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1-8" }
+  - text: >-
+      Narada's answer runs through the whole story in outline, ending with Rama's reign of eleven
+      thousand years and the merit of reciting his deeds.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.8-79" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.valmiki }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.1" }
+sequence: { corpus: ramayana, book: 1, order: 1 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
