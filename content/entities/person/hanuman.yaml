@@ -1,0 +1,204 @@
+id: person.hanuman
+type: person
+kind: person
+names:
+  en: Hanuman
+  iast: Hanumān
+  native: हनुमान्
+  alternates:
+    - Hanumat
+    - Hanumant
+    - Anjaneya
+    - Maruti
+    - Bajrangbali
+    - Pavanaputra
+  qualifier: vanara minister of Sugriva, son of Vayu and Anjana
+summary: >-
+  Hanuman, the vanara minister of Sugriva, is born to Anjana by the wind god Vayu and is the kshetraja son
+  of her husband Kesari. In the Valmiki Ramayana he brings Rama and Sugriva together, leaps the ocean to find
+  Sita in Lanka, burns the city, and in the war twice carries the mountain of healing herbs to the field.
+summaries:
+  kids: >-
+    Hanuman is a strong and clever vanara, a monkey hero, and the son of the wind god. As a baby he jumped at
+    the sun, thinking it was a fruit. He leapt across the sea to find Sita, and later carried a whole
+    mountain of healing herbs to save his friends.
+  teen: >-
+    Jambavan tells Hanuman his own story: the wind god embraced Anjana, wife of Kesari, in spirit, so Hanuman
+    is Kesari's son in law and Vayu's by birth. Indra's thunderbolt broke his jaw (hanu) when he leapt at the
+    sun, which gave him his name. He finds Sita in Lanka and becomes Rama's most trusted messenger.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jambavan tells Hanuman that his mother Anjana, wife of the vanara Kesari, was embraced in spirit by the
+      wind god, who promised her a mighty son; he calls Hanuman the kshetraja son of Kesari and the aurasa son
+      of Maruta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.8-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.27-28" }
+  - text: >-
+      Hanuman leaps from the mainland across the ocean to Lanka, shows Sita the ring marked with Rama's name
+      as a token, and before leaving sets the city of the rakshasas on fire.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.35-36" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.190" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.34.2-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.52.14-16" }
+  - text: >-
+      Twice in the war Hanuman flies north to the mountain of herbs and, unable to pick out the herbs, carries
+      back its peak: once at Jambavan's direction to revive Rama, Lakshmana and the army, and once at
+      Sushena's to heal Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.29-67" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.89.13-23" }
+  - text: >-
+      Philip Lutgendorf traces how Hanuman, in the Valmiki Ramayana a minister of the vanara king, grew in later
+      tellings and devotion into one of the most widely worshipped deities of northern India.
+    grade: B
+    sources:
+      - src.lutgendorf-2007-hanumans-tale
+image:
+  commons: "File:Hanuman before Rama and Lakshmana (IA mma hanuman before rama and lakshmana 37986).jpg"
+  alt: Painting of Hanuman meeting Rama and Lakshmana, from the Metropolitan Museum of Art
+  credit: Metropolitan Museum of Art, via the Internet Archive
+  license: Public domain
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.2.13" }
+bonds:
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.29.12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.35.41" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.3.6" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.20" }
+    note: >-
+      The narrator calls him the aurasa son of Maruta (5.35.41); Vayu begot him on Anjana (7.35.20).
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.jambavan
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.18" }
+    note: >-
+      Jambavan calls him the aurasa son of Maruta, begotten when the wind god embraced Anjana in spirit.
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.3.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.75" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.49.14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.113" }
+    note: >-
+      Hanuman tells Sita he was begotten by the wind in Kesari's field (5.33.75).
+  - bond: child-of
+    target: person.kesari
+    role: father
+    parentage: legal
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.17" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.19" }
+    note: >-
+      Kesari is called Hanuman's father; Jambavan types the son as kshetraja, born in Kesari's field to a
+      begetter who is not Kesari (4.65.27-28).
+  - bond: child-of
+    target: person.kesari
+    role: father
+    parentage: legal
+    telling: valmiki-ce
+    speaker: person.jambavan
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.27" }
+    note: Jambavan calls Hanuman the kshetraja son of Kesari.
+  - bond: child-of
+    target: person.kesari
+    role: father
+    parentage: legal
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.74-75" }
+    note: Hanuman calls Kesari his father and says he was born in Kesari's field.
+  - bond: child-of
+    target: person.anjana
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.20-21" }
+  - bond: child-of
+    target: person.anjana
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jambavan
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.17-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.18" }
+  - bond: minister-of
+    target: person.sugriva
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.29.12" }
+  - bond: minister-of
+    target: person.sugriva
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.3.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.32.37" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.66" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.114" }
+  - bond: servant-of
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.41.7" }
+    note: Hanuman proclaims himself the servant of Rama, lord of Kosala.
+  - bond: devotee-of
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.39.14-15" }
+    note: Taking leave of Rama, Hanuman says his love and devotion rest on Rama alone.
+tags:
+  - ramayana
+  - vanara
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

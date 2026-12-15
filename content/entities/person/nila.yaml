@@ -1,0 +1,62 @@
+id: person.nila
+type: person
+kind: person
+names:
+  en: Nila
+  iast: Nīla
+  native: नील
+  alternates:
+    - Neela
+  qualifier: vanara commander, son of Agni
+summary: >-
+  Nila, son of the fire god Agni, is the commander of the vanara army in the Valmiki Ramayana. Sugriva
+  charges him with mustering the hosts, he goes south in the search for Sita, and in the war at Lanka he kills
+  Ravana's general Prahasta with a rock.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sugriva charges Nila with gathering the vanara armies from every quarter.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.28.28-29" }
+  - text: >-
+      Nila brings a rock down on Prahasta's head and kills him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.44-46" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.13.4" }
+bonds:
+  - bond: child-of
+    target: person.agni
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.76" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

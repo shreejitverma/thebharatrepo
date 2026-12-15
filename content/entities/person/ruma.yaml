@@ -1,0 +1,70 @@
+id: person.ruma
+type: person
+kind: person
+names:
+  en: Ruma
+  iast: Rumā
+  native: रुमा
+  qualifier: wife of Sugriva
+summary: >-
+  Ruma is Sugriva's wife in the Valmiki Ramayana. Vali takes her when he drives Sugriva out, and Rama names
+  this among his reasons for killing Vali; Sugriva regains her when he is crowned at Kishkindha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Rama tells the dying Vali that he has lived with Ruma, the wife of his living younger brother, whom he
+      should have treated as a daughter-in-law.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.18.18-19" }
+  - text: >-
+      After his consecration Sugriva takes back his wife Ruma and gains the kingdom.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.38" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.18.19" }
+bonds:
+  - bond: spouse-of
+    target: person.sugriva
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.38" }
+  - bond: spouse-of
+    target: person.sugriva
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.18.19" }
+  - bond: spouse-of
+    target: person.sugriva
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.11.29" }
+    note: Hanuman, weighing the cost of failure, says Ruma would die of grief for her husband.
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

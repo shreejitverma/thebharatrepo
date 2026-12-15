@@ -1,0 +1,50 @@
+id: person.gavaksha
+type: person
+kind: person
+names:
+  en: Gavaksha
+  iast: Gavākṣa
+  native: गवाक्ष
+  qualifier: king of the golangula vanaras
+summary: >-
+  Gavaksha, king of the golangula vanaras, is one of the chiefs who consecrate Sugriva and join the southern
+  search in the Valmiki Ramayana. At the shore he says he can leap twenty yojanas, too little to reach Lanka.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Gavaksha, great king of the golangulas, comes to Sugriva's muster with a thousand koti of vanaras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.18" }
+  - text: >-
+      When the southern party weighs the leap to Lanka, Gavaksha says he can cover twenty yojanas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.64.3" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

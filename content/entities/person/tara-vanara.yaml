@@ -1,0 +1,63 @@
+id: person.tara-vanara
+type: person
+kind: person
+names:
+  en: Tara (vanara chief)
+  native: तार
+  qualifier: vanara chief and minister of Vali; not Queen Tara
+summary: >-
+  Tara is a male vanara chief and minister of Vali in the Valmiki Ramayana, distinct from Vali's queen Tara.
+  He fetches the litter for Vali's funeral and goes with the southern search, and the Uttara Kanda calls him
+  the father of Queen Tara, though elsewhere her father is Sushena.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      At Lakshmana's word Tara brings the litter on which the vanaras carry Vali's body.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.24.17-21" }
+  - text: >-
+      When Ravana comes to Kishkindha to fight Vali, Vali's minister Tara, called the father of Tara, tells him
+      that Vali is away at his evening rites by the oceans.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.3-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.13.4" }
+bonds:
+  - bond: minister-of
+    target: person.vali
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.4" }
+  - bond: minister-of
+    target: person.vali
+    telling: valmiki-ce
+    speaker: person.tara
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.24.37" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

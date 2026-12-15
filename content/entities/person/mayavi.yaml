@@ -1,0 +1,87 @@
+id: person.mayavi
+type: person
+kind: person
+names:
+  en: Mayavi
+  iast: Māyāvin
+  native: मायावी
+  alternates:
+    - Mayavin
+  qualifier: asura whom Vali fought in a cave
+summary: >-
+  Mayavi is the asura whose feud with Vali, over a woman, sets Vali against Sugriva in the Valmiki Ramayana.
+  Challenged at night, Vali chases him into a cave and stays a year, and Sugriva, thinking his brother dead,
+  seals the cave. The Kishkindha Kanda calls Mayavi a son of Dundubhi, while the Uttara Kanda makes him
+  Dundubhi's elder brother.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sugriva tells Rama that Mayavi, who had a great feud with Vali over a woman, came to the gate of Kishkindha
+      at night and challenged him, then fled into a cave where Vali followed and fought him for a year.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4-15" }
+  - text: >-
+      The text does not agree on Mayavi's kin: Sugriva names him the first-born son of Dundubhi, and Vali, as
+      Sugriva reports him, the son of Dundubhi, while in the Uttara Kanda the asura Maya says that his wife Hema
+      bore him two sons, Mayavi first and Dundubhi after.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.17" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4" }
+bonds:
+  - bond: child-of
+    target: person.dundubhi
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.sugriva
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4" }
+    note: >-
+      The verse calls him purvaja and the son (suta) of Dundubhi, most plainly read as Dundubhi's first-born
+      son; read with the Uttara Kanda, purvaja has also been taken as "elder brother" of Dundubhi.
+  - bond: child-of
+    target: person.dundubhi
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vali
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.17" }
+    note: Vali's words, as Sugriva reports them, call the foe he killed in the cave the son of Dundubhi.
+  - bond: slain-by
+    target: person.vali
+    telling: valmiki-ce
+    speaker: person.vali
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.15-17" }
+    note: Vali's words, as Sugriva reports them.
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

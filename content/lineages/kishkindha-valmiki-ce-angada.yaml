@@ -1,0 +1,21 @@
+# Angada's account of his line (4.56.5-6), spoken to the vulture Sampati. Each child link between entities is also
+# stated by the narrator (Sugriva 3.71.24, Vali and Sugriva 7.36.35, Angada 5.55.25), so the members are entities.
+# Angada names Sugriva before Vali; the order of the verse is kept.
+id: lineage.kishkindha-valmiki-ce-angada
+house: house.kishkindha
+telling: valmiki-ce
+context: >-
+  On the southern shore, where the search party has sat down to fast to death, Angada tells the vulture Sampati
+  who they are: his grandfather Riksharajas was a righteous vanara king, whose two sons were Sugriva and Vali,
+  and King Vali was his own father.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "4.56.5-6" }
+members:
+  - entity: person.riksharajas
+  - entity: person.sugriva
+    link: child
+  - entity: person.vali
+    link: child
+    parent: person.riksharajas
+  - entity: person.angada
+    link: child
+review: { status: draft, author: claude-opus-5-5 }

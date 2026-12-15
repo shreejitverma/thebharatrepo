@@ -1,0 +1,137 @@
+id: person.sugriva
+type: person
+kind: person
+names:
+  en: Sugriva
+  iast: Sugrīva
+  native: सुग्रीव
+  alternates:
+    - Sugreeva
+  qualifier: vanara king of Kishkindha, son of Surya and Riksharajas
+summary: >-
+  Sugriva, son of the sun god and of the vanara king Riksharajas, is the younger brother of Vali in the
+  Valmiki Ramayana. Driven out by Vali and robbed of his wife Ruma, he lives on Rishyamuka until he swears
+  friendship with Rama before a fire. After Rama kills Vali he is crowned at Kishkindha, sends the vanara
+  hosts to search for Sita, and leads them in the war at Lanka.
+summaries:
+  kids: >-
+    Sugriva is a monkey king and the son of the sun god. His brother Vali chased him away, so he hid on a
+    mountain. Rama became his friend and helped him win back his kingdom, and in return Sugriva sent his
+    whole army to find Sita.
+  teen: >-
+    Sugriva's pact with Rama is one of the turning points of the epic: each promises to help the other, Rama
+    to defeat Vali and Sugriva to find Sita. Once crowned, Sugriva forgets his promise through the rains until
+    an angry Lakshmana reminds him, and then sends search parties to every quarter of the earth.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Hanuman kindles a fire between Rama and Sugriva, and the two walk round it and become friends.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.5.14-16" }
+  - text: >-
+      Sugriva tells Rama that the ministers made the elder brother Vali king when their father died, and that
+      Vali, returning from a year in a cave where he had pursued the asura Mayavi, believed Sugriva had sealed
+      him in, drove him out and took his wife.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.13-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.20-22" }
+  - text: >-
+      After Vali's death the vanara chiefs consecrate Sugriva king at Kishkindha, he makes Angada heir
+      apparent at Rama's word, and he regains his wife Ruma.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32-38" }
+  - text: >-
+      In the battle at Lanka Kumbhakarna seizes Sugriva and carries him off, and Sugriva frees himself by tearing
+      off the rakshasa's ears and nose.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.50-52" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.66-68" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+bonds:
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.14.21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.60.34" }
+    note: >-
+      Born when Brahma has the gods beget sons in vanara form to help Vishnu (1.16.1-7).
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.4.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.3.16" }
+  - bond: child-of
+    target: person.riksharajas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.71.24" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.36.35" }
+  - bond: child-of
+    target: person.riksharajas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.56.5-6" }
+  - bond: sworn-friend-of
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.5.14-16" }
+    note: The friendship is made by walking round a fire that Hanuman kindles.
+  - bond: sworn-friend-of
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.118" }
+    note: Hanuman says Rama made his friendship with Sugriva with fire as witness.
+  - bond: kin-of
+    target: person.dadhimukha
+    relation: maternal-uncle
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.59.9" }
+    note: Dadhimukha, guardian of the Madhuvana, is called Sugriva's maternal uncle; his mother is not named.
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

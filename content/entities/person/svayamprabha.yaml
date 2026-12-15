@@ -1,0 +1,63 @@
+id: person.svayamprabha
+type: person
+kind: person
+names:
+  en: Svayamprabha
+  iast: Svayaṃprabhā
+  native: स्वयम्प्रभा
+  alternates:
+    - Swayamprabha
+  qualifier: ascetic who guards Hema's golden palace in the cave
+summary: >-
+  Svayamprabha, daughter of Merusavarni, is the ascetic woman whom the southern search party finds in a cave of
+  golden trees in the Valmiki Ramayana. She guards the palace the asura Maya built for her friend, the apsaras
+  Hema, feeds the starving vanaras, and at their plea brings them out of the cave.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Svayamprabha tells the vanaras that the golden forest was made by the asura Maya, that it was given to the
+      apsaras Hema, her dear friend, and that she, daughter of Merusavarni, guards it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.10-17" }
+  - text: >-
+      Having fed the vanaras, she hears that their time for the search has run out and, at their plea, has
+      them close their eyes and by the power of her austerity brings them out of the cave in an instant.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.52.1-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.50.16" }
+bonds:
+  - bond: friend-of
+    target: person.hema
+    telling: valmiki-ce
+    speaker: person.svayamprabha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.17" }
+    note: She calls Hema her dear friend (priyasakhi).
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

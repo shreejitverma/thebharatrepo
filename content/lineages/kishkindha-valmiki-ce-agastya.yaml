@@ -1,0 +1,17 @@
+# Agastya's account of the vanara kings (7.36.35-37), told to Rama in the Uttara Kanda while explaining why Hanuman
+# did not use his strength for Sugriva. The Uttara is cited from its own volume of the critical edition.
+id: lineage.kishkindha-valmiki-ce-agastya
+house: house.kishkindha
+telling: valmiki-ce
+context: >-
+  Agastya tells Rama that Riksharajas, father of Vali and Sugriva, ruled all the vanaras; when he died the
+  ministers made Vali king in his father's place, with Sugriva beside him.
+source: { id: src.shah-1975-uttarakanda, locator: "7.36.35-37" }
+members:
+  - entity: person.riksharajas
+  - entity: person.vali
+    link: child
+  - entity: person.sugriva
+    link: child
+    parent: person.riksharajas
+review: { status: draft, author: claude-opus-5-5 }

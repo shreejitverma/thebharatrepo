@@ -1,0 +1,55 @@
+id: person.kesari
+type: person
+kind: person
+names:
+  en: Kesari
+  iast: Kesarin
+  native: केसरी
+  alternates:
+    - Kesarin
+  qualifier: vanara chief, husband of Anjana, father of Hanuman
+summary: >-
+  Kesari is the vanara chief who is called Hanuman's father in the Valmiki Ramayana. Hanuman was born to his
+  wife Anjana by the wind god, and the text calls him Kesari's kshetraja son, his son in law. Kesari brings a
+  great host to Sugriva's muster and, Hanuman says, once killed the asura Shambasadana at the seers' urging.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      At Sugriva's muster Kesari, Hanuman's father, arrives with many thousands of vanara troops.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.17" }
+  - text: >-
+      Hanuman tells Sita that his father Kesari, urged by the divine seers, killed the asura Shambasadana at a
+      holy ford of the ocean near Gokarna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.73-74" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.80" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.38.17" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

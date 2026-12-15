@@ -1,0 +1,52 @@
+id: person.gandhamadana
+type: person
+kind: person
+names:
+  en: Gandhamadana
+  iast: Gandhamādana
+  native: गन्धमादन
+  qualifier: vanara chief, not the mountain of the same name
+summary: >-
+  Gandhamadana is a vanara chief in the Valmiki Ramayana, named like the mountain but distinct from it. He goes
+  south in the search for Sita, offers at the shore to leap fifty yojanas, and in the war at Lanka helps kill
+  Indrajit's horses.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      When the southern party weighs the leap to Lanka, Gandhamadana says he can cover fifty yojanas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.64.6" }
+  - text: >-
+      With Sharabha, Pramathin and Rabhasa he leaps onto Indrajit's four horses, kills them and wrecks the
+      chariot.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.77.33-36" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5
