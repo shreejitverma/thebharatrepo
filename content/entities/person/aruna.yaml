@@ -1,0 +1,56 @@
+id: person.aruna
+type: person
+kind: person
+names:
+  en: Aruna
+  iast: Aruṇa
+  native: अरुण
+  qualifier: son of Vinata, father of Sampati and Jatayu
+summary: >-
+  Aruna, son of Vinata and brother of Garuda, is the father of the vultures Sampati and Jatayu in the Valmiki
+  Ramayana. He is named only in genealogy: in Jatayu's account of the descent of beings and in Sampati's
+  patronymic.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu tells Rama that Vinata bore Garuda and Aruna, and that he and his elder brother Sampati are the
+      sons of Aruna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32-33" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32" }
+bonds:
+  - bond: child-of
+    target: person.vinata
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32" }
+tags:
+  - ramayana
+  - bird
+review:
+  status: draft
+  author: claude-opus-5-5

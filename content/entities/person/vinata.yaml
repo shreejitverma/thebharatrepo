@@ -1,0 +1,54 @@
+id: person.vinata
+type: person
+kind: person
+names:
+  en: Vinata
+  iast: Vinatā
+  native: विनता
+  qualifier: mother of Garuda and Aruna; not the vanara chief Vinata
+summary: >-
+  Vinata is the mother of Garuda and Aruna in the Valmiki Ramayana. Jatayu, reciting the descent of beings,
+  makes her the daughter of Nata and granddaughter of Shuki, and Kausalya recalls the blessing Vinata gave
+  Garuda when he set out for the amrita. She is a different figure from the vanara chief Vinata.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu tells Rama that Shuki bore Nata, that Nata's daughter was Vinata, and that Vinata had two sons,
+      Garuda and Aruna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32" }
+  - text: >-
+      Blessing Rama as he leaves for exile, Kausalya wishes him the blessing that Vinata once gave Suparna when
+      he sought the amrita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.22.14" }
+tags:
+  - ramayana
+  - bird
+review:
+  status: draft
+  author: claude-opus-5-5
