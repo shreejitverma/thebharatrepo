@@ -17,6 +17,7 @@ import {
   datedWithin,
   entriesAt,
   extentsAt,
+  isPreset,
   onBasemap,
   routesAt,
   panRegion,
@@ -333,6 +334,32 @@ describe('places at the edge of and beyond the basemap', () => {
 
   it('open a deep link on the default region when the place lies beyond the basemap', () => {
     for (const place of [london, chicago, cambridge]) expect(regionFor(place), place.name).toEqual({ preset: DEFAULT_REGION });
+  });
+
+  it('open a deep link to an entry with a route on a view that shows every stop the basemap holds, on any canvas', () => {
+    const delhi = { name: 'Delhi', lat: 28.6, lon: 77.2 };
+    const path = (...p: [number, number][]) => ({ path: p });
+    // Rama's exile journey (content/entities/event/rama-goes-into-exile.yaml), Ayodhya to Lanka by way of Nashik.
+    const exile = path([82.2044, 26.7992], [81.6418, 25.5873], [80.87, 25.18], [73.7943, 20.0074], [76.49, 15.37], [79.444, 9.152], [80.7718, 7.8731]);
+    const west = path([77.2, 28.6], [51.39, 35.69], [34.62, 40.02]);
+    const east = path([113.26, 23.13], [121.47, 31.23], [135.77, 35.01]);
+    expect(regionFor({ name: 'Ayodhya', lat: 26.7992, lon: 82.2044 }, [exile])).toEqual({ preset: DEFAULT_REGION });
+    // The place alone opens on the default region; its route runs out of it.
+    expect(regionFor(delhi)).toEqual({ preset: DEFAULT_REGION });
+    expect(regionFor(delhi, [west])).toEqual({ preset: 'wide' });
+    expect(regionFor(delhi, [exile, west])).toEqual({ preset: 'wide' });
+    // A stop beyond the basemap cannot be shown, so it does not move the view.
+    expect(regionFor(delhi, [path([77.2, 28.6], [london.lon, london.lat])])).toEqual({ preset: DEFAULT_REGION });
+    for (const [place, label] of [
+      [guangzhou, 'placed at its start'],
+      [delhi, 'placed far from it'],
+      [undefined, 'unplaced'],
+    ] as const) {
+      const r = regionFor(place, [east]);
+      expect(isPreset(r), label).toBe(false);
+      const stops = [...(place ? [place] : []), ...east.path.map(([lon, lat]) => ({ lon, lat }))];
+      for (const s of sizes) for (const p of stops) expect(clearance(r, s, p), `${label}, ${p.lon} on ${s.width}x${s.height}`).toBeGreaterThanOrEqual(1 / 40);
+    }
   });
 
   it('are revealed by moving the map only when the map can show them', () => {

@@ -261,7 +261,7 @@ function KaalchakraInner({
     [items, kindSet, haystacks, words],
   );
   // A wheel cluster is drawn as one mark, shown while it or any of its members passes the filters, and its members draw
-  // none of their own. The list is the complete, accessible form of the archive: a cluster is one group there, which
+  // no mark of their own. The list is the complete, accessible form of the archive: a cluster is one group there, which
   // unfolds to its members, so every entry is still listed (clusterView.ts).
   const visible = useMemo(() => drawnMarks(ordered, matched, (c) => kindSet.has(c.kind)), [ordered, matched, kindSet]);
   const rows = useMemo(() => listRows(drawnMarks(ordered, matched, () => true), entryItems(ordered.filter((i) => matched.has(i.id)))), [ordered, matched]);
@@ -278,7 +278,11 @@ function KaalchakraInner({
   const onMapSize = useCallback((next: Size) => setMapSize((prev) => (prev.width === next.width && prev.height === next.height ? prev : next)), []);
   const atMoment = useMemo(() => entriesAt(visible, s.lens, s.t, s.zoom), [visible, s.lens, s.t, s.zoom]);
   const mapItems = useMemo(() => atMoment.filter((i) => i.place), [atMoment]);
-  const overlayItems = useMemo(() => atMoment.filter((i) => i.extents?.length || i.routes?.length), [atMoment]);
+  // A cluster's members draw no routes or extents of their own, except the selected member, at its own datings.
+  const overlayItems = useMemo(() => {
+    const member = selected?.cluster !== undefined && matched.has(selected.id) ? entriesAt([selected], s.lens, s.t, s.zoom) : [];
+    return [...atMoment, ...member].filter((i) => i.extents?.length || i.routes?.length);
+  }, [atMoment, selected, matched, s.lens, s.t, s.zoom]);
   const mapView = useMemo(() => resolveRegion(s.region, mapSize), [s.region, mapSize]);
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
@@ -476,6 +480,7 @@ function KaalchakraInner({
                 lens={s.lens}
                 cal={s.cal}
                 selectedId={markSel}
+                selectedEntry={s.sel}
                 t={s.t}
                 zoom={s.zoom}
                 region={s.region}

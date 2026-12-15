@@ -80,7 +80,10 @@ export interface MapViewProps {
   unplaced: number;
   lens: Lens;
   cal: CalendarSystem;
+  /** The selection's mark: the selected entry, or the cluster that draws it. */
   selectedId: string | null;
+  /** The selected entry itself, a cluster's member included: its routes are drawn emphasised. */
+  selectedEntry: string | null;
   t: number | null;
   zoom: TimeZoom;
   region: MapRegion;
@@ -135,7 +138,7 @@ function clusterRadius(n: number): number {
   return Math.min(CLUSTER_RADIUS / 2, 9 + 1.1 * Math.sqrt(n));
 }
 
-export default function MapView({ items, overlayItems, unplaced, lens, cal, selectedId, t, zoom, region, view, size, onSize, onTime, onZoom, onRegion, onSelect, onHover }: MapViewProps) {
+export default function MapView({ items, overlayItems, unplaced, lens, cal, selectedId, selectedEntry, t, zoom, region, view, size, onSize, onTime, onZoom, onRegion, onSelect, onHover }: MapViewProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   // Handlers read these synchronously so consecutive pointer events never start from a stale view.
@@ -336,6 +339,12 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
       }),
     );
   }, [overlayItems, lens, t, zoom, view, size]);
+  /**
+   * The selected entry's routes in view. They are drawn again above the others, heavier and in the accent, and named
+   * first, while every other route and outline steps back, so a selected route can be found among dozens of lines.
+   */
+  const chosen = routes.filter((r) => r.item.id === selectedEntry);
+  const emphasis = (id: string) => (chosen.length ? (id === selectedEntry ? 'selected' : 'muted') : undefined);
 
   // When the arrow keys step the selection while a marker has focus, focus follows the selected marker. The
   // marker that had focus may have unmounted in the same commit: the old selection is no longer kept out of the
@@ -392,7 +401,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
   /** A route is named just above its midpoint, where the name stays on the canvas and covers no marker, cluster or other name. */
   const routeLabels = new Map<string, { x: number; y: number }>();
   const routeTaken: Box[] = [...layout.boxes, ...extents.filter(extentLabelShown).map(extentLabelBox)];
-  for (const r of routes) {
+  for (const r of [...chosen, ...routes.filter((r) => r.item.id !== selectedEntry)]) {
     if (!r.mid) continue;
     const half = (r.label.length * ROUTE_CHAR_PX) / 2;
     const y = r.mid.y - 7;
@@ -704,6 +713,16 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
           {fmt(m.beyond, { name: layout.selectedBeyond.name, place: layout.selectedBeyond.place!.name, extent: basemapExtentText(m.basemap) })}
         </p>
       ) : null}
+      {chosen.length ? (
+        <p className="kc-map-beyond kc-map-chosen" data-testid="map-selected-route">
+          <svg className="kc-map-legend__swatch" width="28" height="10" viewBox="0 0 28 10" aria-hidden="true">
+            <g className="kc-map-route-top" data-route={chosen[0].kind}>
+              <path className="kc-map-route__line" d="M3 5H25" />
+            </g>
+          </svg>{' '}
+          {fmt(m.selectedRoute, { route: [...new Set(chosen.map((r) => r.label))].join('; ') })}
+        </p>
+      ) : null}
       <div className="kc-map-controls">
         <label className="kc-map-field">
           <span>Region</span>
@@ -800,6 +819,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
               data-id={x.item.id}
               data-key={x.key}
               data-tinted={tinted(x)}
+              data-emphasis={emphasis(x.item.id)}
               onClick={() => click(x.item.id)}
               onKeyDown={(e) => activateKey(e, () => onSelect(x.item.id))}
               onPointerEnter={(e) => onHover(x.item.id, e.clientX, e.clientY)}
@@ -816,17 +836,21 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
             </g>
           ))}
           {routes.map((r) => {
-            const at = routeLabels.get(r.key);
+            const sel = r.item.id === selectedEntry;
+            // The selected route's name is drawn with its copy on top.
+            const at = sel ? undefined : routeLabels.get(r.key);
             return (
               <g
                 key={r.key}
                 className="kc-map-route"
                 role="button"
                 tabIndex={0}
-                aria-label={r.name}
+                aria-label={sel ? `${r.name}, selected` : r.name}
+                aria-current={sel || undefined}
                 data-id={r.item.id}
                 data-key={r.key}
                 data-route={r.kind}
+                data-emphasis={emphasis(r.item.id)}
                 onClick={() => click(r.item.id)}
                 onKeyDown={(e) => activateKey(e, () => onSelect(r.item.id))}
                 onPointerEnter={(e) => onHover(r.item.id, e.clientX, e.clientY)}
@@ -838,6 +862,21 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                 <path className="kc-map-route__hit" d={r.d} />
                 {at ? (
                   <text x={at.x} y={at.y} textAnchor="middle" aria-hidden="true">
+                    {r.label}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
+          {/* The selected routes stay in place for focus and pointer, and are drawn again here, above the other lines. */}
+          {chosen.map((r) => {
+            const at = routeLabels.get(r.key);
+            return (
+              <g key={r.key} className="kc-map-route-top" data-route={r.kind} aria-hidden="true">
+                <path className="kc-map-route__casing" d={r.d} />
+                <path className="kc-map-route__line" d={r.d} />
+                {at ? (
+                  <text x={at.x} y={at.y} textAnchor="middle">
                     {r.label}
                   </text>
                 ) : null}

@@ -9,13 +9,24 @@ import { websiteJsonLd } from '@/lib/agents/jsonld';
 import { getDrawnIndex, getGraph, getIndex } from '@/lib/content/site';
 import { CATEGORIES } from '@/lib/content/schema';
 import { GRADES, KINDS, isTraditional } from '@/lib/content/labels';
+import { linkedHubs, type HubSummary } from '@/lib/epics/summary';
 import { orderedItems } from '@/components/kaalchakra/shared';
 import { STATIC_WHEEL_LENS, WHEEL_MARKS_ID } from '@/components/kaalchakra/wheelMarks';
 import { KC_WHEEL_MARKS_URL } from '@/lib/content/public-data';
 import { fmt, plural } from '@/i18n/format';
+import type { Locale } from '@/i18n/locales';
+import type { Messages } from '@/i18n/messages';
 import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string }>;
+
+type HubId = keyof Messages['home']['epic'];
+
+/** What an epic's card counts: its characters and episodes, leaving out a count of none, or failing both its records. */
+function epicCounts(locale: Locale, h: Messages['home'], s: HubSummary): string {
+  const parts = [s.characters ? plural(locale, s.characters, h.characters) : '', s.episodes ? plural(locale, s.episodes, h.episodes) : ''].filter(Boolean);
+  return parts.length ? parts.join(', ') : plural(locale, s.records, h.records);
+}
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
@@ -31,6 +42,8 @@ export default async function Home({ params }: { params: Params }) {
   const items = getIndex(locale);
   const datings = [...g.entities.values()].flatMap((e) => e.datings);
   const scholarly = datings.filter((d) => !isTraditional(d.method));
+  // Counted on the English graph: a hub's data depends on ids only (src/components/epics/routes.tsx).
+  const epics = linkedHubs(getGraph());
   const ab = scholarly.length ? Math.round((100 * scholarly.filter((d) => d.grade === 'A' || d.grade === 'B').length) / scholarly.length) : 0;
 
   return (
@@ -69,6 +82,21 @@ export default async function Home({ params }: { params: Params }) {
           <WheelSvg items={[]} count={orderedItems(getDrawnIndex(locale), STATIC_WHEEL_LENS).length} marksHref={`${KC_WHEEL_MARKS_URL}#${WHEEL_MARKS_ID}`} kinds={KINDS} lens={STATIC_WHEEL_LENS} selectedId={null} />
         </Link>
       </section>
+
+      {epics.length ? (
+        <section aria-labelledby="epics">
+          <h2 id="epics">{h.epics}</h2>
+          <div className="category-grid">
+            {epics.map((s) => (
+              <Link key={s.hub.id} href={href(s.hub.path)} prefetch={false} className="card">
+                <h3>{t.epic.hubs[s.hub.id as HubId].title}</h3>
+                <p>{h.epic[s.hub.id as HubId]}</p>
+                <p className="card__meta">{epicCounts(locale, h, s)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="how">
         <h2 id="how">{h.gradesTitle}</h2>

@@ -30,11 +30,12 @@ import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { langAttr } from '@/lib/content/translations';
 import { clusterItemId, clusterMembership } from '@/lib/content/clusters';
-import { entityHref } from '@/lib/content/hrefs';
+import { entityHref, kaalchakraHref } from '@/lib/content/hrefs';
 import { learnHref } from '@/lib/content/learning';
 import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
 import { hubData, hubHasContent, lineageSummary, type HubData } from '@/lib/epics/hub-data';
 import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
+import { hubJourneys, isJourney } from '@/lib/epics/summary';
 import { warDayCount } from '@/lib/epics/war';
 import { houseLabel, memberAnchor, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
@@ -148,6 +149,7 @@ export function hubRoute(hub: Hub) {
     const paths = hubLearningPaths(g, hub);
     const cluster = hubCluster(g, hub);
     const days = warDayCount(d.wars);
+    const journeys = hub.route ? hubJourneys(g, hub).map((id) => g.entities.get(id)!) : [];
     const episodes = d.story.reduce((n, b) => n + b.length, 0);
     // A section with nothing to show is left out, and so is its place in the list of sections.
     const sections = [
@@ -312,12 +314,42 @@ export function hubRoute(hub: Hub) {
         {shown.has('route') ? (
           <section className="hub__section" aria-labelledby="route">
             <h2 id="route">{x.route}</h2>
-            <p className="hub__text">{x.routeText}</p>
-            <p>
-              <Link className="btn" href={href('/kaalchakra?view=map')} prefetch={false}>
-                {x.routeLink}
-              </Link>
-            </p>
+            {journeys.length ? (
+              <>
+                {/* Each journey's record, and the Map view with it selected: the Map draws the routes of every entry it shows. */}
+                <p className="hub__text">{x.routeDrawn}</p>
+                <ul className="hub__cards">
+                  {journeys.map((e) => (
+                    <li key={e.id}>
+                      <Link className="card" href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>
+                        <h3>{e.names.en}</h3>
+                        {(e.routes ?? [])
+                          .filter(isJourney)
+                          .map((r, i) => (
+                            <p key={i}>{r.label}</p>
+                          ))}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="hub__actions">
+                  {journeys.map((e) => (
+                    <Link key={e.id} className="btn" href={href(kaalchakraHref({ id: e.id, view: 'map' }))} prefetch={false}>
+                      {journeys.length > 1 ? fmt(x.routeOnMapOf, { entry: e.names.en }) : x.routeOnMap}
+                    </Link>
+                  ))}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="hub__text">{x.routeText}</p>
+                <p>
+                  <Link className="btn" href={href('/kaalchakra?view=map')} prefetch={false}>
+                    {x.routeLink}
+                  </Link>
+                </p>
+              </>
+            )}
             {cluster ? <WheelLink i18n={i18n} cluster={cluster} /> : null}
           </section>
         ) : null}

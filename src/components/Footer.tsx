@@ -2,20 +2,23 @@ import Link from 'next/link';
 import { REPO_URL } from '@/lib/content/site-url';
 import { getGraph } from '@/lib/content/site';
 import { visibleDebates } from '@/lib/content/debates';
+import { linkedHubs } from '@/lib/epics/summary';
 import { typeListingHref } from '@/lib/content/listing';
 import { listedTypes } from './TypeListing';
 import { LOCALES, LOCALE_CODES, localePath, pageHasFontsFor, type Locale } from '@/i18n/locales';
-import { getMessages } from '@/i18n/messages';
+import { getMessages, type Messages } from '@/i18n/messages';
 
 // The archive-wide index routes are not prefetched; see Header. Nor is /search: prefetching it also downloads Pagefind's
 // runtime and the search interface (about 22 KB compressed), which a short page, whose footer is in view on load, then
 // pays for on every visit (measured on the empty /ramayana/tree, 2026-12-15).
 export default function Footer({ locale }: { locale: Locale }) {
-  const { common: t, archive } = getMessages(locale);
+  const { common: t, archive, epic } = getMessages(locale);
   const f = t.footer;
   const href = (path: string) => localePath(locale, path);
   // The debates index is linked only once it lists something: owner approval publishes the first debate.
   const showDebates = visibleDebates(getGraph().debates).length > 0;
+  // An epic hub is linked once its corpus has an entity and its page has something to show (src/lib/epics/summary.ts).
+  const hubs = linkedHubs(getGraph()).map((s) => s.hub);
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -30,6 +33,9 @@ export default function Footer({ locale }: { locale: Locale }) {
             <li><Link href={href('/archive')} prefetch={false}>{t.nav.archive}</Link></li>
             <li><Link href={href('/learn')} prefetch={false}>{t.nav.learn}</Link></li>
             {showDebates ? <li><Link href={href('/debates')} prefetch={false}>{t.nav.debates}</Link></li> : null}
+            {hubs.map((hub) => (
+              <li key={hub.id}><Link href={href(hub.path)} prefetch={false}>{epic.hubs[hub.id as keyof Messages['epic']['hubs']].name}</Link></li>
+            ))}
             <li><Link href={href('/search')} prefetch={false}>{f.search}</Link></li>
           </ul>
         </div>
