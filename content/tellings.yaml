@@ -8,4 +8,80 @@
   editions:
     - src.bhatt-1960-valmiki-ramayana
     - src.shah-1975-uttarakanda
+    - src.goldman-1984-ramayana-balakanda
+    - src.pollock-1986-ramayana-ayodhyakanda
+    - src.pollock-1991-ramayana-aranyakanda
+    - src.lefeber-1994-ramayana-kiskindhakanda
+    - src.goldman-1996-ramayana-sundarakanda
+    - src.goldman-2009-ramayana-yuddhakanda
+    - src.goldman-2017-ramayana-uttarakanda
+    - src.goldman-2022-ramayana-complete
   default: true
+- id: valmiki-uttara
+  label: Valmiki Ramayana, Uttara Kanda
+  text: text.valmiki-ramayana
+  family: valmiki
+  editions:
+    - src.shah-1975-uttarakanda
+    - src.goldman-2017-ramayana-uttarakanda
+- id: valmiki-vulgate
+  label: Valmiki Ramayana, vulgate
+  text: text.valmiki-ramayana
+  family: valmiki
+  editions:
+    - src.pansikar-1930-ramayana-of-valmiki
+- id: mbh-ramopakhyana
+  label: Ramopakhyana of the Mahabharata
+  text: text.mahabharata
+  family: epic-purana
+  editions:
+    - src.sukthankar-1942-aranyakaparvan-part-2
+- id: adhyatma
+  label: Adhyatma Ramayana
+  family: sanskrit-later
+  editions:
+    - src.baijnath-1913-adhyatma-ramayana
+- id: raghuvamsha
+  label: Raghuvamsha of Kalidasa
+  family: sanskrit-later
+  editions:
+    - src.johnstone-1902-raghuvanca
+- id: bhavabhuti-uttararamacarita
+  label: Uttararamacarita of Bhavabhuti
+  family: sanskrit-later
+  editions:
+    - src.belvalkar-1915-ramas-later-history
+- id: tulsidas
+  label: Ramcharitmanas of Tulsidas
+  text: text.ramcharitmanas
+  family: regional
+  editions:
+    - src.lutgendorf-2016-epic-of-ram
+- id: krittivasa
+  label: Krittivasi Ramayana
+  text: text.krittivasi-ramayana
+  family: regional
+  editions:
+    - src.chattopadhyay-1946-saptakanda-ramayan
+- id: paumacariya
+  label: Paumacariya of Vimalasuri
+  family: jain
+  editions:
+    - src.jacobi-1962-paumacariyam-part-1
+- id: ravishena-padmapurana
+  label: Padmapurana of Ravishena
+  family: jain
+  editions:
+    - src.jain-1958-padmapurana-volume-1
+- id: dasaratha-jataka
+  label: Dasaratha Jataka
+  text: text.jataka-tales
+  family: buddhist
+  editions:
+    - src.fausboll-1887-jataka-volume-4
+    - src.rouse-1901-jataka-volume-4
+- id: reamker
+  label: Reamker
+  family: southeast-asian
+  editions:
+    - src.jacob-1986-reamker

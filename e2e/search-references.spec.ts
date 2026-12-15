@@ -72,6 +72,24 @@ test.describe('search', () => {
     await expect(status(page)).toHaveText(/results? for “Chola”/);
   });
 
+  test('a query typed in the header box before the page hydrates is still searched', async ({ page }) => {
+    // Hold the scripts so the text goes into the server-rendered box, then submit once React has hydrated it.
+    let release!: () => void;
+    const released = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/_next/static/chunks/**/*.js', async (route) => {
+      await released;
+      await route.continue();
+    });
+    await page.goto('/archive', { waitUntil: 'domcontentloaded' });
+    const box = page.getByRole('search', { name: 'Site' }).getByRole('searchbox');
+    await box.fill('Chola');
+    release();
+    await expect.poll(() => box.evaluate((el) => Object.keys(el).some((k) => k.startsWith('__reactProps$')))).toBe(true);
+    await box.press('Enter');
+    await expectUrl(page, /\/search\?q=Chola$/);
+    await expect(status(page)).toHaveText(/results? for “Chola”/);
+  });
+
   test('kind, category, grade and lens filters narrow results and are reflected in the URL', async ({ page }) => {
     await page.goto('/search?q=ashoka');
     await expect(status(page)).toHaveText(/results? for “ashoka”\.$/);

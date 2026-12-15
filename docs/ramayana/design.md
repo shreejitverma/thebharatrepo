@@ -65,6 +65,9 @@ Exactly one row is `default: true`.
 The planned ids are `valmiki-ce` (the default), `valmiki-vulgate` (passages excised from the critical text), `valmiki-uttara` (the Uttara Kanda, treated by scholarship as later), `mbh-ramopakhyana`, `purana-<name>`, `adhyatma`, `ananda`, `adbhuta`, `raghuvamsha`, `bhavabhuti-uttararamacarita`, `kamban`, `krittivasa`, `tulsidas`, `ezhuthachan`, `molla`, further regional tellings, `paumacariya`, `ravishena-padmapurana`, `dasaratha-jataka`, `kakawin`, `ramakien`, `reamker`, `hikayat-seri-rama` and `folk-performance`.
 A row is added only when its edition is registered or registrable.
 Phase 1 seeds `valmiki-ce` alone, with the two Baroda source records the archive already holds.
+Phase 3 adds a row for every telling whose edition could be verified: `valmiki-uttara`, `valmiki-vulgate`, `mbh-ramopakhyana`, `adhyatma`, `raghuvamsha`, `bhavabhuti-uttararamacarita`, `tulsidas`, `krittivasa`, `paumacariya`, `ravishena-padmapurana`, `dasaratha-jataka` and `reamker`.
+The vulgate is read in the Nirnaya Sagar Press edition (Bombay, 1930), because no record of the Gita Press Gorakhpur edition could be verified (decision 10).
+Kamban, the Kakawin, the Ramakien, the Hikayat Seri Rama, the Ananda and Adbhuta Ramayanas and the other planned ids wait for a verifiable edition.
 
 ### Source locator schemes
 
@@ -137,8 +140,9 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 
 1. Schema, validator, export, tests, fixtures (`e2e/fixtures/content`), STYLE.md, CONTRIBUTING.md and this document.
 2. Tree view, family panel and hub shell, against the fixtures (built; see "Phase 2 as built").
-3. Sources and the ledger, `docs/ramayana/ledger.csv`, with the columns `row`, `name_en`, `name_iast`, `kind`, `first_locator`, `kinship`, `tellings`, `tier`, `entity_or_node`, `status` and `notes`.
+3. Sources and the ledger, `docs/ramayana/ledger.csv`.
    The ledger is swept kanda by kanda from the critical text, then the vulgate-only passages, then each retelling, and every locator is mechanically checked against the e-text index.
+   The sweep of the critical text is done: [`ledger.md`](ledger.md) describes the method and the columns as built, and [`kinship.csv`](kinship.csv) holds the kinship statements.
 4. Houses, one pull request each: Ikshvaku and Videha; Pulastya and Lanka; vanaras, rikshas and birds; rishis and devas.
 5. Events, places, the route, objects and ideas.
 6. Tellings and their comparison.
