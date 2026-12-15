@@ -50,7 +50,7 @@ export default function WarView({ wars, g, i18n, primary }: { wars: readonly War
                 </li>
               ))}
             </ol>
-            <Warriors warriors={war.warriors} g={g} i18n={i18n} id={`${headId}-warriors`} />
+            <Warriors warriors={war.warriors} g={g} i18n={i18n} primary={primary} id={`${headId}-warriors`} />
           </section>
         );
       })}
@@ -172,11 +172,19 @@ function Day({ day, g, i18n, primary }: { day: WarDay; g: LocalizedGraph; i18n: 
   );
 }
 
-function Warriors({ warriors, g, i18n, id }: { warriors: readonly Warrior[]; g: LocalizedGraph; i18n: PageI18n; id: string }) {
+function Warriors({ warriors, g, i18n, primary, id }: { warriors: readonly Warrior[]; g: LocalizedGraph; i18n: PageI18n; primary: string | undefined; id: string }) {
   const { t, href } = i18n;
   const x = t.epic.war;
   const person = (pid: string) => personRef(g, pid, href);
   const dayLink = (n: number) => fmt(x.day, { n });
+  const telling = tellingLabeller(g);
+  const toldIn = (told: string) =>
+    told !== primary ? (
+      <>
+        {' '}
+        <span className="kin__telling">{fmt(t.epic.telling.asToldIn, { telling: telling(told).label })}</span>
+      </>
+    ) : null;
   if (!warriors.length) return null;
   return (
     <section className="war__warriors" aria-labelledby={id}>
@@ -184,7 +192,7 @@ function Warriors({ warriors, g, i18n, id }: { warriors: readonly Warrior[]; g: 
       <p className="hub__text">{x.warriorsIntro}</p>
       <ul className="war-fates">
         {warriors.map((w) => (
-          <li key={w.id} className="war-fate" data-fate={w.fell.length ? 'fell' : 'unrecorded'}>
+          <li key={w.id} className="war-fate" data-fate={w.fell.some((f) => f.telling === primary) ? 'fell' : 'unrecorded'}>
             <PersonLink person={person(w.id)} className="war-fate__name" />
             {w.sides.length ? (
               <span className="war-fate__side muted">
@@ -201,7 +209,10 @@ function Warriors({ warriors, g, i18n, id }: { warriors: readonly Warrior[]; g: 
                 <li key={`c${i}`}>{fmt(x.led, { side: sideName(g, c.side), day: dayLink(c.day) })}</li>
               ))}
               {w.slew.map((s, i) => (
-                <li key={`s${i}`}>{fmt(x.slew, { name: person(s.victim).name, day: dayLink(s.day) })}</li>
+                <li key={`s${i}`}>
+                  {fmt(x.slew, { name: person(s.victim).name, day: dayLink(s.day) })}
+                  {toldIn(s.telling)}
+                </li>
               ))}
             </ul>
             <p className="war-fate__end">
@@ -211,6 +222,7 @@ function Warriors({ warriors, g, i18n, id }: { warriors: readonly Warrior[]; g: 
                       {i ? '; ' : null}
                       {fmt(x.fell, { day: dayLink(f.day), name: person(f.slayer).name })}
                       {f.contested ? ` (${t.labels.bondStatus.contested})` : null}
+                      {toldIn(f.telling)}
                     </span>
                   ))
                 : x.survived}

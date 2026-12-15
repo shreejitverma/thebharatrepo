@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { parse } from 'yaml';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -12,6 +15,11 @@ import AxeBuilder from '@axe-core/playwright';
  */
 
 const f = (name: string) => `person.fixture-${name}`;
+
+/** The label of every telling the end-to-end build registers: the real registry and the fixture root's. */
+function registeredTellingLabels(): string[] {
+  return ['content/tellings.yaml', 'e2e/fixtures/content/tellings.yaml'].flatMap((file) => (parse(fs.readFileSync(path.join(__dirname, '..', file), 'utf8')) as { label: string }[]).map((row) => row.label));
+}
 
 async function axeClean(page: Page, include: string) {
   const results = await new AxeBuilder({ page }).include(include).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
@@ -35,7 +43,11 @@ test.describe('hub', () => {
     await expect(page.locator('a[href="/mahabharata/lineages/compare/fixture-lunar"]')).toBeVisible();
     await expect(page.locator('#war ~ .hub__cards a[href="/mahabharata/war"]')).toContainText('1 day');
     for (const text of ['mahabharata', 'harivamsha', 'bhagavad-gita']) await expect(page.locator(`#texts ~ .hub__cards a[href="/archive/text/${text}"]`)).toBeVisible();
-    await expect(page.locator('.hub__tellings > li')).toHaveText([/Fixture epic, main telling \(test fixture\)/, /Fixture epic, a regional variant \(test fixture\)/]);
+    // The fixture's tellings are listed among the registry's Mahabharata rows, and every telling listed is a registered one.
+    const listed = await page.locator('.hub__tellings > li > .hub__telling-name').allTextContents();
+    expect(listed).toEqual(expect.arrayContaining(['Fixture epic, main telling (test fixture)', 'Fixture epic, a regional variant (test fixture)']));
+    const registered = new Set(registeredTellingLabels());
+    for (const label of listed) expect(registered).toContain(label);
     await expect(page.locator('a[href="/debates/date-of-the-mahabharata-war"]')).toBeVisible();
     await expect(page.locator('a[href="/debates/dwarka-underwater-findings"]')).toBeVisible();
     await expect(page.locator('a[href="/kaalchakra?id=cluster.fixture-epic"]')).toBeVisible();

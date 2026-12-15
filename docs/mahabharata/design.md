@@ -215,11 +215,13 @@ Choices made while building:
 - The tree's focus view (`#focus=<id>`) reads the focused person's ladders from their own page when they are focused, instead of carrying a ladder for every person in the tree page, which would grow with every generation of every house.
 - The war view groups the days of a corpus by the event each is `part-of`, orders them by `battle.day`, and reads a day's dead from the narrator's `slain-by` bonds that name it; a bond a character only asserts, or one denied or foretold, is no death.
   A warrior is everyone the days name as a commander, a slayer or one who falls, and where no day records a death none is assumed.
+  A death or a kill that a telling other than the one shown first tells is labelled with its telling on the day and on the warrior's card, and only a death the first telling tells marks the card as fallen.
   A side is named by the house `house.<side>` when the registry has it, else by its slug in words.
 - A hub lists the tellings its records cite, the registry rows of its corpus, and the rows with no corpus whose text is one of its texts.
   The Ramopakhyana, a telling of the Ramayana inside the Mahabharata, now names the `ramayana` corpus, so the Ramayana hub lists it and the Mahabharata hub does not.
 - A hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, day of war or telling) is `noindex`, names no other language and is left out of the sitemap; so is a war view with no day.
-  A deployment build has no Mahabharata record yet, so `/mahabharata` and `/mahabharata/war` are both, until the houses are entered.
+  A deployment build lists the seven registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
+  It has no day of war yet, so `/mahabharata/war` is `noindex` until the first day is entered.
 - A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
   The hub links its texts and the learning paths that step on its texts or its corpus.
 - The `mahabharata` wheel cluster is registered with the hub; it gathers nothing until the corpus's first entities are entered, so the validator warns, the Kaalchakra draws no mark and the hub links none.
