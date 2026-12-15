@@ -1,0 +1,54 @@
+id: person.shatrunjaya
+type: person
+kind: person
+names:
+  en: "Shatrunjaya (Rama's elephant)"
+  iast: "Śatruṃjaya (Rāma)"
+  native: शत्रुंजय
+  qualifier: elephant Rama gives away before his exile
+summary: >-
+  Shatrunjaya is the elephant Rama's maternal uncle gave him. Before leaving for the forest Rama gives it,
+  together with a thousand other elephants, to the brahmin Suyajna. When Bharata's army approaches Chitrakuta,
+  Rama sees an old elephant of the same name, his father's, swaying at its head; the text does not say whether
+  the two are one animal.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Rama gives Suyajna the elephant Shatrunjaya, a gift from his maternal uncle, with a thousand more
+      elephants.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.9-10" }
+  - text: >-
+      Watching Bharata's army arrive, Rama points out to Lakshmana the great old elephant Shatrunjaya, which
+      belonged to their father, at the head of the host.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.91.13" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.29.9" }
+tags:
+  - ramayana
+  - animal
+review:
+  status: draft
+  author: claude-opus-5-5

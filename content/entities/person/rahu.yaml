@@ -1,0 +1,58 @@
+id: person.rahu
+type: person
+kind: person
+names:
+  en: Rahu
+  iast: Rāhu
+  native: राहु
+  alternates:
+    - Svarbhanu
+  qualifier: "the eclipse demon, son of Simhika"
+summary: >-
+  Rahu, also Svarbhanu, is the demon who seizes the sun and moon in eclipse. The Valmiki Ramayana uses him in
+  omens and similes, as when he swallows the sun out of season before Rama's battle with Khara's army. The
+  Uttara Kanda tells how the infant Hanuman, leaping at the sun, brushed Rahu aside, so that Rahu complained to
+  Indra and the god struck the child with his thunderbolt.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Among the omens before Rama's fight with Khara's army, Svarbhanu seizes the sun though it is not the time
+      of an eclipse.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.22.11" }
+  - text: >-
+      On the day the infant Hanuman leaps to seize the sun, Rahu, coming for the sun himself, is pushed aside
+      and complains to Indra; when Hanuman turns on Rahu and then on Indra's elephant, Indra strikes him with
+      his thunderbolt.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.31-36" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.40-46" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.4.18" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

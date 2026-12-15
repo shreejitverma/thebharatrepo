@@ -1,0 +1,59 @@
+id: person.shesha
+type: person
+kind: person
+names:
+  en: Ananta
+  iast: Ananta
+  native: अनन्त
+  alternates:
+    - Shesha
+    - Adishesha
+    - Sheshanaga
+  qualifier: thousand-headed serpent god
+summary: >-
+  Ananta, the thousand-headed serpent god also called Shesha, appears in Sugriva's description of the east,
+  seated in dark garments on the summit of the golden mountain Jatarupashila and honoured by all beings, with a
+  golden three-headed palm banner set up before him. In the Uttara Kanda Brahma's message reminds Vishnu that he
+  brought forth by his maya the serpent Ananta who lies in the waters.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sugriva tells the eastern search party of the thousand-headed god Ananta, clad in dark blue, seated on the
+      summit of Jatarupashila, with a three-headed golden palm-tree banner standing there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.45-47" }
+  - text: >-
+      In the message Kala brings Rama from Brahma, Brahma recalls that Vishnu created by his maya the coiled
+      serpent Ananta who lies in the waters.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.94.4-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.39.46" }
+tags:
+  - ramayana
+  - naga
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

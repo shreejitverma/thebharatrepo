@@ -1,0 +1,53 @@
+id: person.suryabhanu
+type: person
+kind: person
+names:
+  en: Suryabhanu
+  iast: Sūryabhānu
+  native: सूर्यभानु
+  qualifier: yaksha gatekeeper killed by Ravana
+summary: >-
+  Suryabhanu is a yaksha gatekeeper in Kubera's domain. When Ravana forces his way to the gate, Suryabhanu tears
+  up its arch and strikes him with it, but Ravana, protected by Brahma's boon, strikes back with the same arch,
+  and the yaksha is reduced to ashes.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The gatekeeper Suryabhanu bars Ravana's way and strikes him with the uprooted gate arch; Ravana, unhurt by
+      virtue of Brahma's boon, hits him with the same arch and burns him to ashes.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.14.22-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.14.22" }
+bonds:
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.14.24" }
+tags:
+  - ramayana
+  - yaksha
+review:
+  status: draft
+  author: claude-opus-5-5

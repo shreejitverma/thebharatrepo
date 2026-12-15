@@ -1,0 +1,56 @@
+id: person.surasa
+type: person
+kind: person
+names:
+  en: Surasa
+  iast: Surasā
+  native: सुरसा
+  shared:
+    - Nagamata
+  qualifier: "mother of the nagas, who tests Hanuman"
+summary: >-
+  Surasa is the mother of the nagas. Jatayu makes her a daughter of Krodhavasha and the sister of Kadru. In the
+  Sundara Kanda the gods ask her to test Hanuman's strength as he leaps the ocean: she bars his way in a
+  monstrous rakshasi's form, widening her mouth as he grows, until he shrinks to the size of a thumb, darts in
+  and out of her mouth, and is sent on with her blessing.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      At the gods' request Surasa takes a fearsome form in mid-ocean and demands that Hanuman enter her mouth,
+      saying the gods have given him to her as food.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.130-136" }
+  - text: >-
+      As Hanuman grows she opens her mouth wider each time; he then makes himself thumb-sized, passes in and
+      out, and Surasa, in her own form again, blesses his mission.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.144-155" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.22" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

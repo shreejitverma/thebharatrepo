@@ -1,0 +1,53 @@
+id: person.ghritachi
+type: person
+kind: person
+names:
+  en: Ghritachi
+  iast: Ghṛtācī
+  native: घृताची
+  qualifier: "apsaras, mother of Kushanabha's hundred daughters"
+summary: >-
+  Ghritachi is a celestial nymph, named among the apsarases in the Ayodhya Kanda. In the Bala Kanda the royal
+  seer Kushanabha begets on her a hundred peerless daughters. In the Kishkindha Kanda Tara tells Lakshmana that
+  Vishvamitra once spent ten years with Ghritachi thinking them a single day; the Bala Kanda tells that story of
+  Menaka.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Kushanabha begets a hundred matchless daughters on Ghritachi.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.9" }
+  - text: >-
+      Tara, pleading for Sugriva, reminds Lakshmana that even the great sage Vishvamitra, attached to Ghritachi,
+      took ten years for a day.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.34.7" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.9" }
+tags:
+  - ramayana
+  - apsaras
+review:
+  status: draft
+  author: claude-opus-5-5
