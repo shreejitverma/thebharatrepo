@@ -812,9 +812,12 @@
     height: min(64vh, var(--tree-h, 64vh));
   }
 
+  /* On a phone the fitted drawing spans the frame's width, so tools floating over its top corner would cover the
+     nodes there: they sit in a row above the frame instead. */
   .tree__tools {
-    top: 8px;
-    right: 8px;
+    position: static;
+    justify-content: flex-end;
+    margin-bottom: 8px;
   }
 }
 

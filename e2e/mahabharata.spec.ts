@@ -104,6 +104,23 @@ test.describe('two fathers in the tree', () => {
     await expect(pop).toContainText('1.1.23');
   });
 
+  test('keeps its zoom and Fit buttons off the drawing on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/mahabharata/tree/fixture-lunar');
+    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    await page.getByRole('button', { name: 'Fit' }).click();
+    const tools = (await page.locator('.tree__tools').boundingBox())!;
+    const frame = (await page.locator('.tree__frame').boundingBox())!;
+    // The tools sit above the frame, so no node, wherever the drawing is panned, can lie under them.
+    expect(tools.y + tools.height).toBeLessThanOrEqual(frame.y);
+    for (const node of await page.locator('.tree__node rect').all()) {
+      const box = await node.boundingBox();
+      if (!box) continue;
+      const overlaps = box.x < tools.x + tools.width && tools.x < box.x + box.width && box.y < tools.y + tools.height && tools.y < box.y + box.height;
+      expect(overlaps).toBe(false);
+    }
+  });
+
   test('keys the lines in Hindi', async ({ page }) => {
     await page.goto('/hi/mahabharata/tree/fixture-lunar');
     await expect(page.locator('.tree__legend')).toContainText('विधिक पिता से भिन्न जनक से उत्पन्न');
