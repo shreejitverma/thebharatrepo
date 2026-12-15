@@ -86,7 +86,7 @@ RV084,159,Rama,pupil-of,,,164,Vishvamitra,11.9,,,absent-in-ce,Learns Bala and At
 RV085,161,Lakshmana,pupil-of,,,164,Vishvamitra,11.9,,,absent-in-ce,As above.
 RV086,164,Vishvamitra,friend-of,,,125,Dasharatha,11.10,,,absent-in-ce,"pitṛsakha, the father's friend."
 RV087,159,Rama,child-of,father,unstated,125,Dasharatha,11.13,,K0122,same,Patronymic dāśarathi.
-RV088,168,Tataka,child-of,father,birth,169,Suketu,11.14,,K0252,same,suketusutā. The critical text has her granted to Suketu as a boon.
+RV088,168,Tataka,child-of,father,unstated,169,Suketu,11.14,,K0252,same,suketusutā; the poem does not say how she was born. The critical text has her granted to Suketu as a boon.
 RV089,168,Tataka,slain-by,,,159,Rama,11.18,,K0254,same,
 RV090,159,Rama,child-of,father,birth,125,Dasharatha,11.24,,K0122,same,"daśarathātmajau, Rama and Lakshmana."
 RV091,161,Lakshmana,child-of,father,birth,125,Dasharatha,11.24,,K0190,same,As above.
@@ -100,11 +100,11 @@ RV098,182,Sita,spouse-of,,,159,Rama,11.54,,K0388,same,Raghu's descendant weds th
 RV099,185,Urmila,spouse-of,,,161,Lakshmana,11.54,,K0492,same,
 RV100,185,Urmila,sibling-of,younger sister,,182,Sita,11.54,,K0494,same,tadanujā.
 RV101,159,Rama,incarnation-of,,,149,Vishnu,11.85,Parashurama,K0125,same,"Parashurama knows him as the ancient Person, Vishnu's splendour on earth."
-RV102,102,Kartavirya,slain-by,,,57,Parashurama,11.86,Parashurama,,absent-in-ce,He burnt his father's enemy to ashes; the enemy is the Haihaya of 11.74. The critical text recalls the feud (ledger row 418) without a kinship row.
+RV102,102,Kartavirya,slain-by,,,57,Parashurama,11.86,Parashurama,,absent-in-ce,"pitṛdviṣaḥ, the father's enemies (plural), burnt to ashes; at 11.74 Parashurama names the Haihaya, thief of the sacrificial cow, as one of his two offenders, so the bond is read from the two verses together. The critical text recalls the feud (ledger row 418) without a kinship row."
 RV103,160,Bharata,child-of,mother,birth,157,Kaikeyi,12.13,,K0166,same,kaikeyītanaya.
 RV104,161,Lakshmana,child-of,mother,unstated,158,Sumitra,12.14,,K0182,same,Patronymic saumitri.
 RV105,196,The crow (son of Indra),child-of,father,unstated,8,Indra,12.22,,K0828,same,"Patronymic aindri. The critical text has the crow as Indra's son, as Sita reports it (K0828)."
-RV106,182,Sita,child-of,father,birth,176,Janaka,12.26,,K0395,same,videhādhipateḥ sutā.
+RV106,182,Sita,child-of,father,unstated,176,Janaka,12.26,,K0395,same,videhādhipateḥ sutā. Parentage unstated: the poem makes her not born of a womb (11.47).
 RV107,200,Viradha,slain-by,,,159,Rama,12.30,,K0550,same,The two Kakutsthas crush and bury him.
 RV108,200,Viradha,slain-by,,,161,Lakshmana,12.30,,,absent-in-ce,As above; the critical text gives the death to Rama.
 RV109,203,Shurpanakha,sibling-of,younger sister,,68,Ravana,12.32,,K0621,same,rāvaṇāvarajā.
@@ -134,8 +134,8 @@ RV132,182,Sita,spouse-of,,,159,Rama,13.1,,K0398,same,jāyā.
 RV133,239,Nahusha,cursed-by,,,42,Agastya,13.36,Rama,,absent-in-ce,The sage who toppled Nahusha with a frown is not named; the place is Agastya's.
 RV134,159,Rama,sibling-of,,,160,Bharata,13.70,,K0145,same,bhrātaram bharatam.
 RV135,212,Sugriva,friend-of,,,159,Rama,13.72,Rama,K0100,same,"durjātabandhu, friend in misfortune."
-RV136,182,Sita,child-of,father,birth,176,Janaka,13.77,,K0395,same,maithilasutā.
-RV137,182,Sita,child-of,father,birth,176,Janaka,13.78,,K0395,same,janakātmajā.
+RV136,182,Sita,child-of,father,unstated,176,Janaka,13.77,,K0395,same,"maithilasutā. Parentage unstated, as at 11.47."
+RV137,182,Sita,child-of,father,unstated,176,Janaka,13.78,,K0395,same,"janakātmajā. Parentage unstated, as at 11.47."
 RV138,160,Bharata,child-of,mother,birth,157,Kaikeyi,14.16,,K0166,same,Kaikeyi named only as Bharata's mother.
 RV139,161,Lakshmana,sibling-of,younger brother,,159,Rama,14.44,,K0185,same,Rama is lakṣmaṇapūrvajanman.
 RV140,259,Ganga (goddess),child-of,father,unstated,135,Jahnu,14.51,,K0281,differs,jahnor duhitṛ. The critical text makes Ganga Himavat's daughter (K0281).
@@ -144,7 +144,7 @@ RV142,182,Sita,child-of,mother,unstated,260,Earth (goddess),14.55,,,absent-in-ce
 RV143,161,Lakshmana,sibling-of,younger brother,,159,Rama,14.59,Sita,K0193,same,Dependent on his elder brother.
 RV144,149,Vishnu,sibling-of,younger brother,,8,Indra,14.59,Sita,,absent-in-ce,Simile: Vishnu dependent on his elder brother Indra.
 RV145,257,Valmiki,friend-of,,,125,Dasharatha,14.74,Valmiki,K0991,same,"Your father-in-law is my friend. The critical text records ally-of, spoken by Lakshmana."
-RV146,182,Sita,child-of,father,birth,176,Janaka,14.74,Valmiki,K0395,same,"Your father, a freer of the good from rebirth; Janaka is not named."
+RV146,182,Sita,child-of,father,unstated,176,Janaka,14.74,Valmiki,K0395,same,"Your father, a freer of the good from rebirth; Janaka is not named. Parentage unstated, as at 11.47."
 RV147,227,Meghanada (Indrajit),slain-by,,,161,Lakshmana,14.83,,K0796,same,śakrajito hantā.
 RV148,162,Shatrughna,child-of,father,unstated,125,Dasharatha,15.8,,K0218,same,Patronymic dāśarathi.
 RV149,271,Kusha,child-of,mother,birth,182,Sita,15.13,,K0998,same,"The expectant one bears two sons; she is Sita (named 15.39), here called prajāvatī, the elder brother's wife."
