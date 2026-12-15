@@ -127,9 +127,9 @@ describe('buildCitationIndex', () => {
 
     const a = index.get('src.a')!;
     expect(a.entities.map((x) => x.entity.names.en)).toEqual(['Alpha', 'Zeta']);
-    expect(a.entities[1].contexts.map((c) => [c.kind, c.index, c.locator])).toEqual([
-      ['dating', 0, undefined],
-      ['claim', 0, 'p. 3'],
+    expect(a.entities[1].contexts.map((c) => [c.kind, c.index, c.locators])).toEqual([
+      ['dating', 0, []],
+      ['claim', 0, ['p. 3']],
     ]);
     expect(a.articles).toHaveLength(1);
     expect(a.articles[0]).toMatchObject({ inText: 3, dating: false, locators: ['p. 7'] });
@@ -145,6 +145,28 @@ describe('buildCitationIndex', () => {
     expect(index.get('src.unused')).toBeUndefined();
   });
 
+  it('gives a dating that cites one source at several passages a single context with every distinct locator', () => {
+    // The live case: event.draupadi-questions-assembly cites the Mahabharata e-text twice in one dating. Listing that
+    // dating twice repeated it on the source page and gave two list items the same React key.
+    const e = entity({
+      id: 'person.twice',
+      datings: [
+        {
+          method: 'textual-internal',
+          range: { earliest: '400 BCE', latest: '400 CE', precision: 'century', circa: true },
+          grade: 'C',
+          sources: [{ id: 'src.epic', locator: 'Sabha Parvan, Dyuta episode' }, { id: 'src.epic', locator: 'Mausala Parvan 16.1' }, { id: 'src.epic', locator: 'mausala parvan  16.1' }],
+        },
+      ],
+      claims: [{ text: 'A checkable claim citing the epic.', grade: 'C', sources: [{ id: 'src.epic', locator: 'Sabha Parvan 2.60' }] }],
+    });
+    const index = buildCitationIndex({ entities: new Map([[e.id, e]]), articles: [], corrections: [] });
+    expect(index.get('src.epic')!.entities[0].contexts.map((c) => [c.kind, c.index, c.locators])).toEqual([
+      ['dating', 0, ['Sabha Parvan, Dyuta episode', 'Mausala Parvan 16.1']],
+      ['claim', 0, ['Sabha Parvan 2.60']],
+    ]);
+  });
+
   it('lists a source cited only by an extent or a route, so the map atlas has its backlinks', () => {
     const e = entity({
       id: 'polity.zeta',
@@ -155,11 +177,11 @@ describe('buildCitationIndex', () => {
       routes: [{ label: 'Road', kind: 'trade', path: [[70, 20], [80, 30]], grade: 'C', sources: ['src.atlas', 'src.road'] }],
     });
     const index = buildCitationIndex({ entities: new Map([[e.id, e]]), articles: [], corrections: [] });
-    expect(index.get('src.atlas')!.entities[0].contexts.map((c) => [c.kind, c.index, c.locator])).toEqual([
-      ['extent', 0, 'Plate III.B.4, p. 18'],
-      ['route', 0, undefined],
+    expect(index.get('src.atlas')!.entities[0].contexts.map((c) => [c.kind, c.index, c.locators])).toEqual([
+      ['extent', 0, ['Plate III.B.4, p. 18']],
+      ['route', 0, []],
     ]);
-    expect(index.get('src.road')!.entities[0].contexts).toEqual([{ kind: 'route', index: 0, route: e.routes![0], locator: undefined }]);
+    expect(index.get('src.road')!.entities[0].contexts).toEqual([{ kind: 'route', index: 0, route: e.routes![0], locators: [] }]);
   });
 });
 
