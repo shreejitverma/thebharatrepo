@@ -3,7 +3,7 @@ PC001,16,Mahavira,child-of,father,birth,12,Siddhartha (father of Mahavira),2.21-
 PC002,16,Mahavira,child-of,mother,birth,13,Trishala (Priyakarini),2.22,,,absent-in-ce,
 PC003,13,Trishala (Priyakarini),spouse-of,,,12,Siddhartha (father of Mahavira),2.22,,,absent-in-ce,
 PC004,21,Gautama (Indrabhuti),pupil-of,,,16,Mahavira,2.60,,,absent-in-ce,"Gautama, the chief disciple, asks the Jina about dharma."
-PC005,24,Kumbhakarna,kin-of,sibling,,23,Ravana,2.108,Shrenika,,absent-in-ce,Shrenika recalls what others say: Kumbhakarna is Ravana's brother.
+PC005,24,Kumbhakarna,kin-of,sibling,,23,Ravana,2.108,Shrenika,K0626,same,Shrenika recalls what others say: Kumbhakarna is Ravana's brother.
 PC006,56,Marudevi,spouse-of,,,54,Nabhi,3.58,,,absent-in-ce,
 PC007,58,Rishabha,child-of,mother,birth,56,Marudevi,3.65,,,absent-in-ce,Nabhi tells Marudevi her dreams mean a Jina son.
 PC008,58,Rishabha,child-of,father,birth,54,Nabhi,3.106,,,absent-in-ce,Nabhi names his son Usabha.
@@ -127,7 +127,7 @@ PC125,237,Kanakavali,spouse-of,,,229,Malyavan,6.241,,,absent-in-ce,
 PC126,240,Indra (vidyadhara king),child-of,father,birth,214,Sahasrara,7.8,,,absent-in-ce,Born to Sahasrara's queen after her longing (7.2-8).
 PC127,240,Indra (vidyadhara king),child-of,mother,birth,239,Manasasundari,7.7,,,absent-in-ce,
 PC128,239,Manasasundari,spouse-of,,,214,Sahasrara,7.2,,,absent-in-ce,
-PC129,227,Mali,kin-of,sibling,,228,Sumali,7.15,,,absent-in-ce,"Sumali, Mali's brother (sahoyara), warns him."
+PC129,227,Mali,kin-of,sibling,,228,Sumali,7.15,,K0954,same,"Sumali, Mali's brother (sahoyara), warns him."
 PC130,227,Mali,slain-by,,,240,Indra (vidyadhara king),7.35,,K0956,differs,Beheaded with the discus. In the critical text Mali is slain by Vishnu.
 PC131,246,Soma (lokapala),child-of,father,birth,245,Makaradhvaja,7.43,,,absent-in-ce,
 PC132,253,Kaushiki,child-of,father,birth,250,Vyomabindu,7.54,,,absent-in-ce,
@@ -166,7 +166,7 @@ PC164,288,Indrajit,child-of,father,birth,23,Ravana,8.63,,K0794,same,
 PC165,288,Indrajit,child-of,mother,birth,272,Mandodari,8.63,,K0797,same,
 PC166,289,Meghavahana (son of Ravana),child-of,father,birth,23,Ravana,8.64,,,absent-in-ce,
 PC167,289,Meghavahana (son of Ravana),child-of,mother,birth,272,Mandodari,8.64,,,absent-in-ce,
-PC168,256,Vaishravana,kin-of,cousin,,23,Ravana,8.106,Vaishravana,,absent-in-ce,Vaishravana tells Ravana they are sons of two sisters (8.106-107).
+PC168,256,Vaishravana,kin-of,cousin,,23,Ravana,8.106,Vaishravana,K0054,differs,"Vaishravana tells Ravana they are sons of two sisters (8.106-107). In the critical text they are sons of one father, Vishravas, by different mothers."
 PC169,292,Harishena,child-of,father,birth,295,Simhadhvaja,8.144,Sumali,,absent-in-ce,Sumali tells the story.
 PC170,292,Harishena,child-of,mother,birth,296,Vapra,8.144,Sumali,,absent-in-ce,
 PC171,299,Madanavali,child-of,mother,birth,298,Nagavati,8.160,Sumali,,absent-in-ce,
@@ -180,7 +180,7 @@ PC178,318,Nala,child-of,mother,birth,317,Harikanta,9.5,,,absent-in-ce,
 PC179,319,Nila,child-of,father,birth,219,Riksharaja,9.5,,K0724,differs,
 PC180,319,Nila,child-of,mother,birth,317,Harikanta,9.5,,,absent-in-ce,
 PC181,320,Kharadushana,child-of,father,birth,321,Meghaprabha (father of Kharadushana),9.10,,,absent-in-ce,
-PC182,261,Shurpanakha,spouse-of,,,320,Kharadushana,9.12,,,absent-in-ce,"Candranakha, carried off and then married. In the critical text Shurpanakha's husband is Vidyujjihva and Khara her cousin."
+PC182,261,Shurpanakha,spouse-of,,,320,Kharadushana,9.12,,K0537,differs,"Candranakha, carried off and then married. In the critical text Shurpanakha's husband is Vidyujjihva and Khara her cousin."
 PC183,324,Anuradha,spouse-of,,,323,Candrodara,9.20,,,absent-in-ce,
 PC184,326,Viradhita,child-of,mother,birth,324,Anuradha,9.21,,,absent-in-ce,
 PC185,326,Viradhita,child-of,father,birth,323,Candrodara,9.21,,,absent-in-ce,
@@ -349,7 +349,7 @@ PC347,546,Sita,kin-of,twin,,545,Bhamandala,26.70,,,absent-in-ce,Two souls in the
 PC348,545,Bhamandala,child-of,father,foster,544,Chandragati,26.86,,,absent-in-ce,Chandragati raises him as his son.
 PC349,477,Janaka,ally-of,,,508,Dasharatha,27.9,,,absent-in-ce,He sends to Dasharatha for help against the Mlecchas.
 PC350,546,Sita,spouse-of,,,28,Rama,28.139,,K0398,same,Rama marries Sita after stringing Vajravarta.
-PC351,558,Kanaka (brother of Janaka),kin-of,sibling,,477,Janaka,28.132,,,absent-in-ce,
+PC351,558,Kanaka (brother of Janaka),kin-of,sibling,,477,Janaka,28.132,,K0041,same,
 PC352,559,Suprabha (wife of Kanaka),spouse-of,,,558,Kanaka (brother of Janaka),28.132,,,absent-in-ce,
 PC353,560,Subhadra (wife of Bharata),child-of,father,birth,558,Kanaka (brother of Janaka),28.132,,K0498,same,
 PC354,560,Subhadra (wife of Bharata),child-of,mother,birth,559,Suprabha (wife of Kanaka),28.132,,,absent-in-ce,
@@ -431,7 +431,7 @@ PC429,715,Lankasundari,child-of,father,birth,714,Vajramukha,52.13,Lankasundari,,
 PC430,715,Lankasundari,spouse-of,,,408,Hanuman,52.22,,,absent-in-ce,
 PC431,408,Hanuman,child-of,father,birth,413,Pavananjaya,53.18,Hanuman,K0682,differs,He names his father and mother to Sita.
 PC432,408,Hanuman,child-of,mother,birth,419,Anjana,53.18,Hanuman,K0702,same,
-PC433,408,Hanuman,servant-of,,,29,Sugriva,53.18,Hanuman,,absent-in-ce,He calls himself Sugriva's servant.
+PC433,408,Hanuman,servant-of,,,29,Sugriva,53.18,Hanuman,K0692,differs,He calls himself Sugriva's servant (bhicca). In the critical text he is Sugriva's minister.
 PC434,728,Daughters of Samudra,child-of,father,birth,727,Samudra (king of Velandhara),54.42,,,absent-in-ce,
 PC435,728,Daughters of Samudra,spouse-of,,,141,Lakshmana,54.42,,,absent-in-ce,Given to Lakshmana.
 PC436,727,Samudra (king of Velandhara),servant-of,,,28,Rama,54.41,,,absent-in-ce,"Defeated by Nala, he submits."
@@ -444,6 +444,6 @@ PC442,308,Hasta,child-of,mother,birth,742,Ashvini (mother of Hasta and Prahasta)
 PC443,309,Prahasta,child-of,father,birth,743,Vahnikumara,58.13,,K0785,differs,
 PC444,309,Prahasta,child-of,mother,birth,742,Ashvini (mother of Hasta and Prahasta),58.12,,K0786,differs,
 PC445,308,Hasta,servant-of,,,23,Ravana,58.13,,,absent-in-ce,Servants of Ratnashravas' son.
-PC446,309,Prahasta,servant-of,,,23,Ravana,58.13,,,absent-in-ce,
+PC446,309,Prahasta,servant-of,,,23,Ravana,58.13,,K0782,differs,Hasta and Prahasta are servants (bhicca) of Ratnashravas' son. In the critical text Prahasta is Ravana's minister.
 PC447,745,Vajrodara,slain-by,,,408,Hanuman,59.21,,,absent-in-ce,
 PC448,746,Jambumali,child-of,father,birth,23,Ravana,59.22,,K0802,differs,In the critical text Jambumali is Prahasta's son.
