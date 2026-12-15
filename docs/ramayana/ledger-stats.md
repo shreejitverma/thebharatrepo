@@ -2,7 +2,7 @@
 
 > Copied from the desk's working directory, where paths such as `ledger/`, `tools/` and `corpus/` are relative to it; none of them is in this repository.
 > The repository's [`ledger.csv`](ledger.csv) and [`kinship.csv`](kinship.csv) are v3 (these v2 figures with the print corrections of [`print-checks.md`](print-checks.md) applied) with the later content-wave corrections, as [`ledger.md`](ledger.md) explains; the figures below are those of v2.
-> Row and statement counts are unchanged since v2.
+> The row count is unchanged since v2; `kinship.csv` has since grown to 1,032 statements, 627 of them with a speaker, as `ledger.md` gives.
 
 v2 applies the four independent reviews in `ledger/review/` (r1 Bala and Ayodhya, r2 Aranya and Kishkindha, r3 Sundara and Yuddha 6.1-6.58, r4 Yuddha 6.59-6.116 and Uttara) to the v1 ledger.
 Build: `python3 tools/apply-reviews.py` reads `ledger/ledger.csv` and `ledger/review/*.csv` and writes `ledger/ledger.v2.csv`, `ledger/kinship.csv` and `ledger/v2-report.json`; every judgement call is a table in that script, with the review it comes from.

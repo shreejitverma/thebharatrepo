@@ -59,7 +59,7 @@ relations:
   - { kind: related-to, target: event.dasharatha-plans-rama-consecration }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: person.yudhajit, note: "Comes to fetch Bharata (2.1.2)" }
-  - { kind: related-to, target: person.ashvapati }
+  - { kind: related-to, target: person.ashvapati, note: "2.1.6 gives this name to the brothers' maternal uncle; this record is Kaikeyi's father, the Kekaya king" }
 corpus:
   - ramayana
 attested:
