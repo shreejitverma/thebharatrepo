@@ -1,0 +1,62 @@
+id: person.sumukha
+type: person
+kind: person
+names:
+  en: Sumukha
+  iast: Sumukha
+  native: सुमुख
+  qualifier: "vanara chief, son of Mrityu"
+summary: >-
+  Sumukha is a vanara chief. Shuka names him with Vimukha as a son of Mrityu, Death, while the spy Shardula
+  counts him with Durmukha and Vegadarshin as Death himself made in vanara form; the text leaves both accounts
+  standing. After Indrajit's arrows bring down Rama and Lakshmana, Sumukha is among the chiefs who mourn them.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Shuka calls Sumukha and Vimukha sons of Mrityu; Shardula says Sumukha, Durmukha and Vegadarshin are Death
+      himself, created by Svayambhu in vanara form.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.23" }
+  - text: >-
+      Sumukha grieves with Nila, Dvivida, Mainda, Sushena and Angada over the fallen brothers.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.36.3" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.19.8" }
+bonds:
+  - bond: child-of
+    target: person.mrityu
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.shuka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.8" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5
