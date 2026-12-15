@@ -136,19 +136,16 @@ test.describe('family tree', () => {
     expect(zoomed[2]).toBeLessThan(panned!.split(' ').map(Number)[2]);
     await page.getByRole('button', { name: 'Fit' }).click();
 
-    // Collapse the elder king: his sons go, the found princess (of the other house) stays. Fitted on a phone, the combined
-    // tree (the archive's own families beside the fixture) makes the toggle a few pixels wide, so a phone uses the keyboard.
+    // Collapse the elder king: his sons go, the found princess (of the other house) stays. The combined tree (the archive's
+    // own families beside the fixture) is wider than a fitted frame, so a #focus= link brings the king into view first.
+    await page.evaluate((id) => (window.location.hash = `#focus=${id}`), p('elder-king'));
+    await expect(node(page, p('elder-king'))).toHaveAttribute('data-focus', 'true');
     const toggle = node(page, p('elder-king')).locator('[data-toggle]');
-    const press = async () => {
-      if (!hasTouch) return toggle.click();
-      await toggle.focus();
-      await page.keyboard.press('Enter');
-    };
-    await press();
+    await toggle.click();
     await expect(node(page, p('heir'))).toBeHidden();
     await expect(node(page, p('found-princess'))).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await press();
+    await toggle.click();
     await expect(node(page, p('heir'))).toBeVisible();
 
     // The second telling: the rival lord's fatherhood appears, the first telling's lines go.

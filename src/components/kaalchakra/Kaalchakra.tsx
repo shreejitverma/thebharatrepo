@@ -266,16 +266,19 @@ function KaalchakraInner({
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
   const shown = isMap ? mapItems : s.view === 'list' ? listed : visible;
-  /** How many entries the current view shows: a cluster's mark or list group counts its members that pass the filters, not itself. */
+  /**
+   * How many entries the current view shows, never counting a cluster itself. The List view lists a cluster's matching
+   * members as rows of their own. A mark stands for its matching members, or, when the cluster matches the filter text
+   * itself, for every member of a kind that is shown.
+   */
   const shownEntries = useMemo(() => {
     const ids = new Set<string>();
     for (const i of shown) {
-      if (i.members) {
-        for (const m of i.members) if (matched.has(m)) ids.add(m);
-      } else ids.add(i.id);
+      if (!i.members) ids.add(i.id);
+      else if (s.view !== 'list') for (const m of i.members) if (matched.has(m) || (matched.has(i.id) && kindSet.has(byId.get(m)!.kind))) ids.add(m);
     }
     return ids.size;
-  }, [shown, matched]);
+  }, [shown, s.view, matched, kindSet, byId]);
   const shownSel = s.view === 'list' ? (selected?.id ?? null) : markSel;
   const selIdx = shownSel ? shown.findIndex((i) => i.id === shownSel) : -1;
 

@@ -119,6 +119,10 @@ export interface KcItem extends KcCoreItem, Omit<KcEntryText, 'datings'> {
   datings: KcDating[];
 }
 
+function kcPlace(location: Entity['location']): KcPlace | undefined {
+  return location ? { name: location.name, lat: location.lat, lon: location.lon } : undefined;
+}
+
 /** `href` turns the entity's site path into the URL of the language the item is built for; the default is English. */
 export function toKcItem(e: Entity, href: (path: string) => string = (path) => path): KcItem {
   const datings: KcDating[] = e.datings.map((d) => ({
@@ -148,7 +152,7 @@ export function toKcItem(e: Entity, href: (path: string) => string = (path) => p
     kids: e.summaries?.kids,
     teen: e.summaries?.teen,
     region: e.region,
-    place: e.location ? { name: e.location.name, lat: e.location.lat, lon: e.location.lon } : undefined,
+    place: kcPlace(e.location),
     // Grade D is reserved for traditional reckoning, so it decides the lens of an extent or route as it does for datings.
     extents: e.extents?.map((x) => ({ label: x.label, from: x.from, to: x.to, polygon: x.polygon, grade: x.grade, lens: x.grade === 'D' ? 'tradition' : 'scholarship', note: x.note })),
     routes: e.routes?.map((r) => ({ label: r.label, kind: r.kind, from: r.from, to: r.to, path: r.path, grade: r.grade, lens: r.grade === 'D' ? 'tradition' : 'scholarship', note: r.note })),
@@ -227,9 +231,9 @@ export function buildKaalchakraIndex(
   const groups = (g.clusters ?? []).flatMap((cluster) => {
     const members = items.filter((i) => i.cluster === clusterItemId(cluster));
     if (!members.length) return [];
-    const authored = (m: KcItem) => {
+    const authored = (m: KcItem): Pick<KcCoreItem, 'place'> => {
       const e = g.sourceEntities?.get(m.id);
-      return e ? toKcItem(e, href) : m;
+      return e ? { place: kcPlace(e.location) } : m;
     };
     return [clusterItem(cluster, members, href, clusterPlace(members.map(authored)))];
   });

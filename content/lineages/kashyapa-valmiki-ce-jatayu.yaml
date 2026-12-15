@@ -241,11 +241,12 @@ members:
     link: child
     parent: aruna
     locator: "3.13.33"
-  # Jatayu calls himself the son of Shyeni; the verse gives no mother for his elder brother.
+  # Jatayu calls himself the son of Shyeni (śyenīputra) without saying she is Tamra's daughter of 3.13.17, so his
+  # mother is named, not joined to that node. The verse gives no mother for his elder brother.
   - node: jatayu
     name: { en: Jatayu, iast: Jaṭāyu }
     link: child
     parent: aruna
-    mother: { node: shyeni }
+    mother: { name: { en: Shyeni, iast: Śyenī } }
     locator: "3.13.33"
 review: { status: draft, author: claude-opus-5-5 }
