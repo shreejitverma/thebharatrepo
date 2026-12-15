@@ -1,4 +1,4 @@
-/** Page paths of archive records and Kaalchakra links. A plain module with no dependencies, so the browser can import it. */
+/** Page paths of archive records, printable pages and Kaalchakra links. A plain module with no dependencies, so the browser can import it. */
 
 /** Page of an entity: event.slug -> /archive/event/slug. */
 export function entityHref(id: string): string {
@@ -9,6 +9,16 @@ export function entityHref(id: string): string {
 /** Page of a source and everything that cites it: src.<slug> -> /sources/<slug>. */
 export function sourceHref(id: string): string {
   return `/sources/${id.replace(/^src\./, '')}`;
+}
+
+/** A printable page, /learn/<slug>/print in any language: `noindex, follow`, with no canonical URL. */
+export function isPrintPath(href: string): boolean {
+  return /^(?:\/[a-z-]+)?\/learn\/[^/]+\/print$/.test(href.split(/[?#]/)[0]);
+}
+
+/** The rel of a link to `href`: nofollow for a printable page, so crawlers spend nothing on pages kept out of the index. */
+export function linkRel(href: string): 'nofollow' | undefined {
+  return isPrintPath(href) ? 'nofollow' : undefined;
 }
 
 /**

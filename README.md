@@ -203,6 +203,7 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
   Both are published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` and `_content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
   On Cloudflare a second guard stands behind that one: `scripts/cloudflare-deploy.ts` uploads only a build stamped as made for deployment, and never the e2e export ([Deployment](#deployment)).
 - Learning paths (`/learn`) have ordered steps, a quiz scored in the browser, per-viewer progress in `localStorage`, and a printable pack at `/learn/<slug>/print` with the answer key on its own page.
+  A pack is `noindex, follow` and names no canonical URL or `hreflang` alternates, and every link to one is `rel="nofollow"` (`linkRel` in `src/lib/content/hrefs.ts`), so crawlers spend nothing on pages kept out of the index.
   Choices show in the order written; `content:validate` rejects a quiz of three or more questions whose correct answers all share one position.
 - The reading level (Full, Teen, Kids) is chosen with the switcher on entity pages and in the Kaalchakra panel; it is read from `?level=` first, then `localStorage`, and applied before paint by an inline script in the root layout (`src/lib/reading-level.ts`).
 - Native-script names carry `lang` tags derived from their script (`src/lib/content/script.ts`); `content:validate` prints a warning with the count of entities missing `names.iast` or `names.native`.
@@ -430,6 +431,7 @@ A page that sets `openGraph` replaces the root layout's whole block, because Nex
 `npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, a record or article page without a `BreadcrumbList`, an entity page without links to its type's A to Z listing, the Kaalchakra and another record, an article without a link to another article, or a Kaalchakra link not in the canonical form the Kaalchakra writes itself.
 `--strict` exits 1 on any error, `--json <file>` writes the whole report.
 Uniqueness counts only indexable pages that are their own canonical, since a Hindi page in the English fallback repeats the English page by design.
+A printable pack is the exception to the canonical rule: it is an error for one to carry a canonical URL or to lack `noindex`.
 
 The templates that make titles and descriptions (`src/lib/seo/text.ts`):
 

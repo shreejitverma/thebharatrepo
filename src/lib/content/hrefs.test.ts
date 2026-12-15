@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { KAALCHAKRA_PARAMS, WIN_DECIMALS, entityHref, focusWindow, formatWindow, kaalchakraFocusHref, kaalchakraHref, kaalchakraQuery, roundWindowEdge, sourceHref } from './hrefs';
+import { KAALCHAKRA_PARAMS, WIN_DECIMALS, entityHref, focusWindow, formatWindow, isPrintPath, kaalchakraFocusHref, kaalchakraHref, kaalchakraQuery, linkRel, roundWindowEdge, sourceHref } from './hrefs';
 
 describe('page paths', () => {
   it('maps an entity and a source to their pages', () => {
     expect(entityHref('person.ashoka')).toBe('/archive/person/ashoka');
     expect(sourceHref('src.thapar-2012')).toBe('/sources/thapar-2012');
+  });
+
+  it('marks links to printable pages, and only those, nofollow', () => {
+    for (const href of ['/learn/a-path/print', '/hi/learn/a-path/print', '/learn/a-path/print?x=1', '/learn/a-path/print#quiz']) {
+      expect(isPrintPath(href), href).toBe(true);
+      expect(linkRel(href), href).toBe('nofollow');
+    }
+    for (const href of ['/learn/a-path', '/learn/printing-press', '/history/print-culture', '/archive/text/print', '/learn']) {
+      expect(isPrintPath(href), href).toBe(false);
+      expect(linkRel(href), href).toBeUndefined();
+    }
   });
 });
 

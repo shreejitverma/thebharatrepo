@@ -35,8 +35,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, t } = await metadataI18n(params);
   const p = find(locale, slug);
   if (!p) return {};
-  // A printable pack is never indexed, so it names no canonical URL and no hreflang alternate: either would point a
-  // search engine at a noindex page (scripts/seo-verify.ts fails the build on that).
+  // A printable pack is kept out of the index (noindex, follow), so it names no canonical URL and no hreflang
+  // alternates: those would point search engines at pages they must not index (scripts/seo-verify.ts and
+  // scripts/seo-audit.ts fail the build on either). Links to it are nofollow (linkRel).
   return {
     title: fmt(t.learn.print.metaTitle, { title: p.title }),
     description: p.summary,
