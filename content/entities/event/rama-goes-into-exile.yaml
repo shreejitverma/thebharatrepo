@@ -33,11 +33,11 @@ routes:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.44.1; 2.48.5-8; 2.50.11; 3.14.1; 3.71.10; 4.25.37; 6.4.66; 6.15.20-31" }
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, sections Ayodhya to Rameshvara" }
       - { id: src.ramayana-sites-lal, locator: "Results of the Excavations" }
-      - src.fritz-michell-2014-hampi-vijayanagara
+      - { id: src.fritz-michell-2014-hampi-vijayanagara, locator: "pp. 14-15" }
       - { id: src.jayarajan-2026-geomythology-ram-setu, locator: "Abstract" }
-      - { id: src.burgess-1860-surya-siddhanta, locator: "1.62 and note" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.62 and note, pp. 184-185" }
     note: >-
       The order of stops is the text's: Ayodhya, Shringaverapura on the Ganga, Bharadvaja's hermitage at
       Prayaga, Chitrakuta, Panchavati in the Dandaka forest, Pampa and Kishkindha, the seashore camp, and

@@ -12,8 +12,8 @@ names:
 summary: >-
   Ramarajya, "the rule of Rama", names the ideal of righteous and prosperous kingship that the Valmiki
   Ramayana describes for Rama's reign after his return to Ayodhya: no untimely deaths, no fear of disease,
-  beasts or robbers, rain in its season and subjects devoted to dharma. Scholarship has studied how this
-  picture of a divine king shaped later political imagination in India.
+  beasts or robbers, rain in its season and subjects devoted to dharma. Scholars of the epic note that this
+  picture of Rama as the ideal king still shapes political imagination in India.
 summaries:
   kids: >-
     In the Ramayana, when Rama becomes king, his kingdom is peaceful and happy: no one fears illness or
@@ -21,8 +21,8 @@ summaries:
     Ramarajya, the rule of Rama.
   teen: >-
     The Yuddhakanda closes with a description of Rama's long reign as a time of health, plenty, safety and
-    righteousness. Ramarajya became a name for this ideal, and historians have traced how rulers and
-    writers in later centuries drew on the image of Rama as a model king.
+    righteousness. Ramarajya became a name for this ideal, and scholars note that the image of Rama as the
+    model king still shapes how people in India think about good government.
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
@@ -65,13 +65,13 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.71-76" }
   - text: >-
-      Sheldon Pollock argues that the Ramayana offered a political imagination built on a divinized king
-      opposed to a demonized enemy, and that in medieval India, in the period of conflict with Turkic
-      powers in the north, kings and their poets drew on it to cast themselves as Rama and their foes as
-      rakshasas.
+      Robert and Sally Sutherland Goldman, introducing their translation of the critical Uttarakanda,
+      describe Rama as honored to this day as the model righteous ruler whose reign, remembered as
+      Ramarajya, still feeds Indian political thought, and observe that the first six books say almost
+      nothing of what he actually did as king, a gap the Uttarakanda fills.
     grade: C
     sources:
-      - src.pollock-1993-ramayana-political-imagination
+      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction, pp. 55-56" }
 relations:
   - { kind: related-to, target: person.rama, note: "The reign the ideal is named for (6.116.80-90)" }
 corpus:

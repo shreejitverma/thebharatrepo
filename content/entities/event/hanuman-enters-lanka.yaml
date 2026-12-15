@@ -54,7 +54,7 @@ claims:
       would face ruin when a vanara overcame her.
     grade: D
     sources:
-      - src.pansikar-1930-ramayana-of-valmiki
+      - { id: src.pansikar-1930-ramayana-of-valmiki, locator: "5.3.20-51" }
     telling: valmiki-vulgate
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }

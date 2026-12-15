@@ -62,8 +62,8 @@ claims:
       ruins, including a Pampa lake, with the Kishkindha episodes of the Ramayana.
     grade: D
     sources:
-      - src.fritz-michell-2014-hampi-vijayanagara
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.fritz-michell-2014-hampi-vijayanagara, locator: "pp. 14-15" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Kishkindha" }
 relations:
   - { kind: related-to, target: event.shabari-receives-rama }
   - { kind: related-to, target: site.hampi, note: "Tradition places the epic Pampa near Hampi." }

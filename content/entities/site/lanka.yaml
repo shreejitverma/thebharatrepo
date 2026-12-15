@@ -67,13 +67,13 @@ claims:
       through Ujjayini; Burgess notes that how far the astronomers equated the two cannot easily be decided.
     grade: D
     sources:
-      - { id: src.burgess-1860-surya-siddhanta, locator: "1.62 and note; 12.39" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.62 and note, pp. 184-185; 12.39" }
   - text: >-
-      The archaeologist H. D. Sankalia argued that the Lanka of the Valmiki Ramayana was not the island of Sri
-      Lanka but lay in central India.
+      The archaeologist H. D. Sankalia argued that the Lanka of the original Ramayana story was not the
+      island of Sri Lanka but lay in eastern Madhya Pradesh, in central India.
     grade: C
     sources:
-      - src.sankalia-1973-ramayana-myth-or-reality
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "Chapter 9, Location of Lanka, pp. 141-164" }
 relations:
   - { kind: ruled-by, target: person.ravana }
   - { kind: related-to, target: person.kubera, note: "Kubera lives in Lanka before Ravana takes it." }

@@ -70,7 +70,7 @@ claims:
       Pilgrimage tradition places the epic confluence at Prayagraj, where the Ganga and Yamuna meet.
     grade: D
     sources:
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Crossing the Ganga, on to Prayaga" }
 relations:
   - { kind: related-to, target: person.bharadvaja, note: "Bharadvaja's hermitage stands at the confluence." }
 corpus:

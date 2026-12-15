@@ -66,8 +66,8 @@ claims:
       with Kishkindha and the other places of the Kishkindha episodes.
     grade: D
     sources:
-      - src.fritz-michell-2014-hampi-vijayanagara
-      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+      - { id: src.fritz-michell-2014-hampi-vijayanagara, locator: "pp. 14-15" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Kishkindha" }
 relations:
   - { kind: ruled-by, target: person.sugriva }
   - { kind: related-to, target: person.vali, note: "Vali rules Kishkindha until Rama kills him." }

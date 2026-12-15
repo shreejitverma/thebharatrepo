@@ -57,7 +57,7 @@ claims:
       Rama's army before their identity is known.
     grade: D
     sources:
-      - src.chattopadhyay-1946-saptakanda-ramayan
+      - { id: src.chattopadhyay-1946-saptakanda-ramayan, locator: "Uttarakanda, pp. 548-566" }
     telling: krittivasa
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
