@@ -61,7 +61,7 @@ npm run data:verify-export      # check checksums, re-import through the validat
 npm run agents:build            # robots.txt, sitemap.xml, llms.txt and the Markdown page renditions (needs data:export first)
 npm run og:build                # the Open Graph and Twitter card images in public/og/ (run by content:build)
 npm run build                   # validate, offline verification gate, open data export and its round trip, then next build and the Pagefind index
-npm run build:e2e               # the same build plus the e2e fixtures (e2e/fixtures/content): a debate draft the suite proves never reaches the site, and a never-translated entity
+npm run build:e2e               # the same build plus the e2e fixtures (e2e/fixtures/content): a debate draft the suite proves never reaches the site, and a never-translated entity and article
 npm run search:build            # rebuild only the Pagefind index from an existing .next build
 npm run test:e2e                # Playwright, axe and visual snapshots against a production build (Chromium, Firefox, WebKit, Pixel 7, iPhone 14)
 npx vitest run src/lib/design/palette.test.ts  # contrast of every documented colour pair in light and dark; fails below AA
@@ -199,7 +199,8 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
 - No real draft is needed to keep that rule tested: `e2e/fixtures/content/debates/e2e-unpublished-fixture.yaml` is a fixture draft, outside `content/`, loaded only through `CONTENT_ROOTS=content:e2e/fixtures/content` (`npm run build:e2e` and the Playwright preview server).
   `e2e/debates.spec.ts` checks, from `.next/debates-build.json`, that the build under test loaded it, then that it has no page, link, search entry or export record; `e2e/debates.preview.spec.ts` checks that the preview renders it as a marked draft.
 - The same fixture root holds `e2e/fixtures/content/entities/event/e2e-untranslated-fixture.yaml`, a published entity that no language translates, the English-fallback subject of `e2e/i18n.spec.ts` once every real entity is translated (docs/i18n.md, Tests and a growing translation).
-  It is published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
+  It also holds `e2e/fixtures/content/_content/science/e2e-untranslated-fixture.md`, a published article that no language translates, the subject of every article fallback test: the loader reads the fixture root's `_content/` beside the articles root whenever `CONTENT_ROOTS` names that root, and never otherwise.
+  Both are published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` and `_content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
   On Cloudflare a second guard stands behind that one: `scripts/cloudflare-deploy.ts` uploads only a build stamped as made for deployment, and never the e2e export ([Deployment](#deployment)).
 - Learning paths (`/learn`) have ordered steps, a quiz scored in the browser, per-viewer progress in `localStorage`, and a printable pack at `/learn/<slug>/print` with the answer key on its own page.
   Choices show in the order written; `content:validate` rejects a quiz of three or more questions whose correct answers all share one position.

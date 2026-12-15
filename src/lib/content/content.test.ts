@@ -326,6 +326,15 @@ describe('loader against fixtures', () => {
       process.chdir(cwd);
     }
   });
+  it('rejects two articles at one address, as from two articles roots', async () => {
+    const { assembleContent, readContentRecords } = await import('./load');
+    const { records, errors } = readContentRecords([path.join(FIX, 'content')], path.join(FIX, '_content'));
+    const [article] = records.articles;
+    records.articles.push({ ...article, file: `e2e/fixtures/content/_content/${article.category}/${article.slug}.md` });
+    expect(assembleContent(records, errors).errors).toEqual([
+      { file: `e2e/fixtures/content/_content/${article.category}/${article.slug}.md`, message: `duplicate article ${article.category}/${article.slug}: another article has the same category and slug` },
+    ]);
+  });
   it('reports unknown sources, unknown relation targets and uncited articles instead of throwing', async () => {
     const cwd = process.cwd();
     process.chdir(path.join(__dirname, '__fixtures__', 'bad'));

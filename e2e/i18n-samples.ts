@@ -5,17 +5,15 @@
  * a test as untranslated stops being so and the test breaks. These helpers pick the subject at test time from
  * the build's open data export (/data/archive.json), which carries every usable translation under
  * `translations.<code>`: a record without one is shown in the English fallback (docs/i18n.md, Content).
- * The choice is deterministic: the first by id among the records that suit every fallback test (for articles,
- * those whose body links the site come first, so the link check has something to check).
+ * The choice is deterministic: the first by id among the records that suit every fallback test.
  *
  * Once every real entity is translated, the entity tests use the e2e fixture entity instead
  * (e2e/fixtures/content/entities/event/e2e-untranslated-fixture.yaml), which no language translates and which
- * only `npm run build:e2e` loads; the export never carries it, so it is named here. Articles have no fixture,
- * because articles are read from one directory (ARTICLES_ROOT) with no fixture root: once every article is
- * translated, the article fallback tests skip and say so.
+ * only `npm run build:e2e` loads; the export never carries it, so it is named here. The article tests always use
+ * the e2e fixture article (e2e/fixtures/content/_content/science/e2e-untranslated-fixture.md), read from the
+ * fixture root's own articles by the same build: every real article is already translated, and the fixture's body
+ * links the site, so the link check always has something to check.
  */
-import fs from 'node:fs';
-import path from 'node:path';
 import { expect, type APIRequestContext } from '@playwright/test';
 
 export interface EntitySample {
@@ -29,13 +27,15 @@ export interface EntitySample {
 export interface ArticleSample {
   /** "<category>/<slug>", as translations write it. */
   ref: string;
+  /** The English title, which the fallback page shows as its heading. */
+  title: string;
+  /** The English page; the Hindi one is under /hi. */
   path: string;
 }
 
 interface Archive {
   entities: { id: string; names: { en: string }; datings: unknown[] }[];
-  articles: { category: string; slug: string; file: string }[];
-  translations: Record<string, { entities: { id: string }[]; articles: { ref: string }[] } | undefined>;
+  translations: Record<string, { entities: { id: string }[] } | undefined>;
 }
 
 export const FIXTURE_ENTITY: EntitySample = {
@@ -44,8 +44,12 @@ export const FIXTURE_ENTITY: EntitySample = {
   path: '/archive/event/e2e-untranslated-fixture',
 };
 
-/** The reason an article fallback test skips once every article is translated. */
-export const NO_UNTRANSLATED_ARTICLE = 'every article has a Hindi translation, and articles have no fixture root (e2e/i18n-samples.ts)';
+/** The never-translated e2e fixture article, the subject of every article fallback test. */
+export const FIXTURE_ARTICLE: ArticleSample = {
+  ref: 'science/e2e-untranslated-fixture',
+  title: 'Test fixture: an article without a translation',
+  path: '/science/e2e-untranslated-fixture',
+};
 
 const entityPath = (id: string) => `/archive/${id.replace('.', '/')}`;
 /** A Kaalchakra entry's English text file: the entity is in the Kaalchakra, and so on the archive list. */
@@ -53,7 +57,7 @@ const kaalchakraEntry = (id: string) => `/data/kaalchakra/${id}.json`;
 const byKey = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Read once per worker; a failed read is not kept, so it fails only the test that made it. */
-const cache: { archive?: Archive; entity?: EntitySample; article?: ArticleSample | null } = {};
+const cache: { archive?: Archive; entity?: EntitySample } = {};
 
 /** The build's open data export. */
 async function readArchive(request: APIRequestContext): Promise<Archive> {
@@ -79,25 +83,4 @@ export async function untranslatedEntity(request: APIRequestContext): Promise<En
   }
   expect((await request.get(kaalchakraEntry(FIXTURE_ENTITY.id))).ok(), 'every real entity is translated and the fixture entity is not in this build: build with `npm run build:e2e`').toBe(true);
   return (cache.entity = FIXTURE_ENTITY);
-}
-
-/** Whether an article's English body links another page of the site, so the fallback test has links to check. */
-function linksTheSite(file: string): boolean {
-  return /\]\(\/[^)]/.test(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'));
-}
-
-/**
- * An article with no Hindi translation, preferring one whose body links other pages of the site: the first such
- * article by reference, or null once every article is translated.
- */
-export async function untranslatedArticle(request: APIRequestContext): Promise<ArticleSample | null> {
-  if (cache.article !== undefined) return cache.article;
-  const { articles, translations } = await readArchive(request);
-  const translated = new Set((translations.hi?.articles ?? []).map((t) => t.ref));
-  const [first] = articles
-    .map((a) => ({ ref: `${a.category}/${a.slug}`, file: a.file }))
-    .filter((a) => !translated.has(a.ref))
-    .map((a) => ({ ...a, links: linksTheSite(a.file) }))
-    .sort((a, b) => Number(b.links) - Number(a.links) || byKey(a.ref, b.ref));
-  return (cache.article = first ? { ref: first.ref, path: `/${first.ref}` } : null);
 }

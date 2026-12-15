@@ -141,10 +141,17 @@ export function contentRoots(env: Readonly<Record<string, string | undefined>> =
 
 /**
  * The end-to-end fixture content, loaded beside the real content by `npm run build:e2e` and the Playwright
- * preview server. Besides the unpublished debate draft it holds a published entity that is never translated
- * (e2e/i18n-samples.ts), which would show on every list of a build that loads this root.
+ * preview server. Besides the unpublished debate draft it holds a published entity and a published article that
+ * are never translated (e2e/i18n-samples.ts), which would show on every list of a build that loads this root.
  */
 export const E2E_FIXTURE_ROOT = path.join(ROOT, 'e2e', 'fixtures', 'content');
+
+/**
+ * The fixture root's own articles, `_content/<category>/<slug>.md` inside it as in a staging batch. They are read
+ * beside the articles root whenever the fixture root is a content root (readContentRecords), never on their own,
+ * so the guard on CONTENT_ROOTS (assertFixturesNotDeployed) keeps them out of every deployment too.
+ */
+export const E2E_FIXTURE_ARTICLES = path.join(E2E_FIXTURE_ROOT, '_content');
 
 /** Throws if a deployment build, for Vercel or Cloudflare, would load the e2e fixture content, which would publish its test records. */
 export function assertFixturesNotDeployed(env: Readonly<Record<string, string | undefined>> = process.env): void {
@@ -156,7 +163,10 @@ export function assertFixturesNotDeployed(env: Readonly<Record<string, string | 
   }
 }
 
-/** Articles root. ARTICLES_ROOT="" skips articles (used by entity-only staging batches). */
+/**
+ * Articles root. ARTICLES_ROOT="" skips articles (used by entity-only staging batches), the e2e fixture articles included.
+ * A build that loads the e2e fixture root also reads its articles (E2E_FIXTURE_ARTICLES).
+ */
 export function articlesDir(): string | null {
   const v = process.env.ARTICLES_ROOT ?? '_content';
   return v === '' ? null : path.join(ROOT, v);
@@ -460,18 +470,21 @@ export function readContentRecords(
     else for (const message of formatZod(parsed.error)) errors.push({ file: rel(file), message });
   }
 
-  if (artDir && fs.existsSync(artDir)) {
-    for (const entry of fs.readdirSync(artDir, { withFileTypes: true })) {
+  // The e2e fixture root carries its own articles, read with the real ones whenever that root is loaded.
+  const loadsFixtures = roots.some((root) => path.resolve(root) === E2E_FIXTURE_ROOT);
+  const artDirs = artDir ? [artDir, ...(loadsFixtures ? [E2E_FIXTURE_ARTICLES] : [])] : [];
+  for (const dir of artDirs.filter((d) => fs.existsSync(d))) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name.startsWith('.')) continue;
       if (!entry.isDirectory() || !(CATEGORIES as readonly string[]).includes(entry.name)) {
-        errors.push({ file: rel(path.join(artDir, entry.name)), message: `not a category directory; categories are ${CATEGORIES.join(', ')}` });
+        errors.push({ file: rel(path.join(dir, entry.name)), message: `not a category directory; categories are ${CATEGORIES.join(', ')}` });
       }
     }
   }
-  for (const category of artDir ? CATEGORIES : []) {
-    for (const file of walk(path.join(artDir!, category), '.md', strays)) {
+  for (const [dir, category] of artDirs.flatMap((d) => CATEGORIES.map((c) => [d, c] as const))) {
+    for (const file of walk(path.join(dir, category), '.md', strays)) {
       const relFile = rel(file);
-      if (path.dirname(file) !== path.join(artDir!, category)) {
+      if (path.dirname(file) !== path.join(dir, category)) {
         errors.push({ file: relFile, message: 'articles must sit directly in their category directory' });
         continue;
       }
@@ -586,9 +599,14 @@ export function assembleContent<T extends ArticleMetadata>(
   }
 
   const articleFiles = new Set<string>();
+  const articleRefs = new Set<string>();
   for (const article of articles) {
     if (articleFiles.has(article.file)) errors.push({ file: article.file, message: 'duplicate article path' });
     articleFiles.add(article.file);
+    // Two articles roots (the e2e fixture articles beside the real ones) must not both hold a page's address.
+    const ref = `${article.category}/${article.slug}`;
+    if (articleRefs.has(ref)) errors.push({ file: article.file, message: `duplicate article ${ref}: another article has the same category and slug` });
+    articleRefs.add(ref);
     if (article.inlineCitations.length === 0) errors.push({ file: article.file, message: 'article body cites no sources; use [@src.id, locator]' });
     checkDatingYears(article.file, article.datings, article.summary);
   }

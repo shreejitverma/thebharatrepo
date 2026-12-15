@@ -246,9 +246,12 @@ describe('loader: debates and learning paths', () => {
     // so it gets a timeout that scales with the corpus instead of vitest's 5 s default.
   }, 30_000);
 
-  it('publishes the never-translated e2e fixture entity only in a build that loads the fixture root, never in the open data export', async () => {
-    // The English-fallback subject of e2e/i18n.spec.ts once every real record is translated (e2e/i18n-samples.ts).
+  it('publishes the never-translated e2e fixture entity and article only in a build that loads the fixture root, never in the open data export', async () => {
+    // The English-fallback subjects of e2e/i18n.spec.ts (e2e/i18n-samples.ts): the entity once every real entity is
+    // translated, the article always.
     const FIXTURE_ENTITY = 'event.e2e-untranslated-fixture';
+    const FIXTURE_ARTICLE = 'science/e2e-untranslated-fixture';
+    const ref = (a: { category: string; slug: string }) => `${a.category}/${a.slug}`;
     vi.stubEnv('CONTENT_ROOTS', 'content:e2e/fixtures/content');
     vi.resetModules();
     const { loadContentUncached } = await import('./load');
@@ -257,10 +260,24 @@ describe('loader: debates and learning paths', () => {
     const g = loadContentUncached();
     expect(g.errors).toEqual([]);
     expect(g.entities.get(FIXTURE_ENTITY)?.names.en).toMatch(/^Test fixture: /);
-    // No language translates it, so every language other than English shows it in the English fallback.
+    // The fixture root's articles are read beside the real ones, under the fixture root, not in _content/.
+    const article = g.articles.find((a) => ref(a) === FIXTURE_ARTICLE);
+    expect(article).toMatchObject({ title: expect.stringMatching(/^Test fixture: /), file: `e2e/fixtures/content/_content/${FIXTURE_ARTICLE}.md` });
+    const page = await import('../../app/[lang]/[category]/[slug]/page');
+    expect(page.generateStaticParams()).toContainEqual({ category: 'science', slug: 'e2e-untranslated-fixture' });
+    // No language translates them, so every language other than English shows them in the English fallback.
     expect(localizeGraph(g, 'hi').state(FIXTURE_ENTITY)).toBe('fallback');
-    // The export reads the real content only, whatever CONTENT_ROOTS says, so even the e2e build never exports it.
-    expect(loadPublicContent().entities.has(FIXTURE_ENTITY)).toBe(false);
+    expect(localizeGraph(g, 'hi').state(FIXTURE_ARTICLE)).toBe('fallback');
+    // The export reads the real content only, whatever CONTENT_ROOTS says, so even the e2e build never exports them.
+    const exported = loadPublicContent();
+    expect(exported.entities.has(FIXTURE_ENTITY)).toBe(false);
+    expect(exported.articles.map(ref)).not.toContain(FIXTURE_ARTICLE);
+    // A build that does not load the fixture root reads none of its articles.
+    vi.unstubAllEnvs();
+    vi.resetModules();
+    const real = (await import('./load')).loadContentUncached();
+    expect(real.articles.filter((a) => a.file.startsWith('e2e/'))).toEqual([]);
+    expect(real.articles).toHaveLength(g.articles.length - 1);
   }, 30_000);
 
   it('never loads the e2e fixture content in a deployment build', async () => {
