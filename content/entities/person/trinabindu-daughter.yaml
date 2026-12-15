@@ -1,0 +1,58 @@
+id: person.trinabindu-daughter
+type: person
+kind: person
+names:
+  en: Daughter of Trinabindu
+  qualifier: wife of Pulastya, mother of Vishravas
+summary: >-
+  The daughter of the royal seer Trinabindu is the mother of Vishravas in the Uttara Kanda. Pulastya has
+  declared that any woman who comes into his sight will conceive; wandering near his hermitage, she hears him
+  reciting the Veda and finds herself with child. Her father gives her to Pulastya, and she bears Vishravas.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Hearing Pulastya's Vedic recitation, Trinabindu's daughter shows signs of pregnancy, and her father,
+      learning the cause by meditation, gives her to Pulastya as his wife.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.10-25" }
+  - text: >-
+      Pleased with her service, Pulastya says her son will be called Vishravas because she heard the Veda he
+      recited, and she soon bears him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.26-28" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.2.12" }
+bonds:
+  - bond: spouse-of
+    target: person.pulastya
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.21-25" }
+    note: >-
+      Trinabindu gives her to Pulastya after she has conceived on hearing him recite the Veda.
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

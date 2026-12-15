@@ -1,0 +1,56 @@
+id: person.vishvakarman
+type: person
+kind: person
+names:
+  en: Vishvakarman
+  iast: Viśvakarman
+  native: विश्वकर्मन्
+  alternates:
+    - Vishvakarma
+    - Vishwakarma
+  qualifier: craftsman of the gods, father of Nala
+summary: >-
+  Vishvakarman, the craftsman of the gods, is named throughout the Valmiki Ramayana as the maker of divine
+  bows, palaces, the Pushpaka and the city of Lanka. In the Uttara Kanda he sends the sons of Sukesha to
+  Lanka, which he built at Indra's command, and the vanara Nala is called his son.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      When the sons of Sukesha ask him for a dwelling, Vishvakarman tells them of Lanka, a city on Mount
+      Trikuta by the southern ocean that he built at Indra's command, and they go and live there.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.17-25" }
+  - text: >-
+      Nala tells Rama that Vishvakarman gave his mother a boon on Mount Mandara and that he is Vishvakarman's
+      own son, his equal in skill.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.11-12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.74.11" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

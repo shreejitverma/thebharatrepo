@@ -1,0 +1,65 @@
+id: person.kala
+type: person
+kind: person
+names:
+  en: Kala
+  iast: Kāla
+  native: काल
+  qualifier: Time, personified
+summary: >-
+  Kala, Time personified, comes to Ayodhya in the form of an ascetic with a message from Brahma and asks that
+  no one see or hear his talk with Rama, on pain of death. He tells Rama that he was born of him in his former
+  existence as Vishnu and that Rama's chosen span among men is complete. Lakshmana, set to guard the door,
+  breaks the condition to save the city from Durvasas, and it costs him his life.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Time comes to Rama's gate as an ascetic, the messenger of a great seer, and asks that anyone who sees or
+      hears their talk be put to death; Rama sets Lakshmana at the door.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.93.1-16" }
+  - text: >-
+      Time tells Rama that he is his son from his former existence, produced by his own power, and relays
+      Brahma's message that the span Rama set for his life among men is complete.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.94.1-14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.4.16" }
+bonds:
+  - bond: child-of
+    target: person.vishnu
+    role: father
+    parentage: emanation
+    telling: valmiki-ce
+    speaker: person.kala
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.94.2" }
+    note: >-
+      Time calls himself the son of Rama's former existence, brought forth by his maya.
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5
