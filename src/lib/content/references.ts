@@ -7,7 +7,7 @@
 
 import { GRADES, isTraditional, type DatingMethod, type Grade } from './labels';
 import { rankDatings } from './lens';
-import { citationId, type CitationRef, type Claim, type Correction, type Dating, type Entity, type Extent, type Route } from './schema';
+import { type CitationRef, type Claim, type Correction, type Dating, type Entity, type Extent, type Route } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 import { publishedDebates } from './debates';
 
@@ -84,11 +84,16 @@ export function backlinkLabel(i: number): string {
 
 // ---------- Reverse index: what cites each source ----------
 
-export type EntityContext =
-  | { kind: 'dating'; index: number; dating: Dating; locator?: string }
-  | { kind: 'claim'; index: number; claim: Claim; locator?: string }
-  | { kind: 'extent'; index: number; extent: Extent; locator?: string }
-  | { kind: 'route'; index: number; route: Route; locator?: string };
+/**
+ * One dating, claim, extent or route of an entity that cites the source. A context that cites the same source more than
+ * once (a dating citing two passages of one edition) is one context with every distinct locator, in order of first use.
+ */
+export type EntityContext = { index: number; locators: string[] } & (
+  | { kind: 'dating'; dating: Dating }
+  | { kind: 'claim'; claim: Claim }
+  | { kind: 'extent'; extent: Extent }
+  | { kind: 'route'; route: Route }
+);
 
 export interface EntityCitation {
   entity: Entity;
@@ -194,11 +199,19 @@ export function buildCitationIndex(g: {
 
   for (const e of g.entities.values()) {
     const perSource = new Map<string, EntityContext[]>();
-    const push = (id: string, ctx: EntityContext) => (perSource.get(id) ?? perSource.set(id, []).get(id)!).push(ctx);
-    e.datings.forEach((d, i) => d.sources.forEach((s) => push(citationId(s), { kind: 'dating', index: i, dating: d, locator: toCitationUse(s).locator })));
-    e.claims.forEach((c, i) => c.sources.forEach((s) => push(citationId(s), { kind: 'claim', index: i, claim: c, locator: toCitationUse(s).locator })));
-    e.extents?.forEach((x, i) => x.sources.forEach((s) => push(citationId(s), { kind: 'extent', index: i, extent: x, locator: toCitationUse(s).locator })));
-    e.routes?.forEach((r, i) => r.sources.forEach((s) => push(citationId(s), { kind: 'route', index: i, route: r, locator: toCitationUse(s).locator })));
+    const push = (ref: CitationRef, ctx: EntityContext) => {
+      const use = toCitationUse(ref);
+      const contexts = perSource.get(use.id) ?? perSource.set(use.id, []).get(use.id)!;
+      const found = contexts.find((c) => c.kind === ctx.kind && c.index === ctx.index);
+      const target = found ?? ctx;
+      if (!found) contexts.push(ctx);
+      const locator = use.locator ? normalizeLocator(use.locator) : '';
+      if (locator && !target.locators.some((l) => locatorKey(l) === locatorKey(locator))) target.locators.push(locator);
+    };
+    e.datings.forEach((d, i) => d.sources.forEach((s) => push(s, { kind: 'dating', index: i, dating: d, locators: [] })));
+    e.claims.forEach((c, i) => c.sources.forEach((s) => push(s, { kind: 'claim', index: i, claim: c, locators: [] })));
+    e.extents?.forEach((x, i) => x.sources.forEach((s) => push(s, { kind: 'extent', index: i, extent: x, locators: [] })));
+    e.routes?.forEach((r, i) => r.sources.forEach((s) => push(s, { kind: 'route', index: i, route: r, locators: [] })));
     for (const [id, contexts] of perSource) slot(id).entities.push({ entity: e, contexts });
   }
 

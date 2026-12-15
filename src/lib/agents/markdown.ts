@@ -377,7 +377,7 @@ export function articleMarkdown(ctx: MarkdownContext, a: Article): string {
 /* ---------- Sources ---------- */
 
 function contextLine(ctx: EntityContext): string {
-  const at = ctx.locator ? `, cited at ${escapeMarkdown(ctx.locator)}` : '';
+  const at = ctx.locators.length ? `, cited at ${ctx.locators.map(escapeMarkdown).join('; ')}` : '';
   switch (ctx.kind) {
     case 'dating':
       return `Dating ${formatRange(ctx.dating.range)}, ${METHOD_LABELS[ctx.dating.method]}${ctx.dating.label ? ` (${escapeMarkdown(ctx.dating.label)})` : ''}, grade ${ctx.dating.grade}${at}`;

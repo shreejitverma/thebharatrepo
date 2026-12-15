@@ -112,7 +112,7 @@ function articleDetail(inText: number, dating: boolean, locators: string[], { lo
 function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the entity's text on this page. */ lang: string | undefined; i18n: PageI18n }) {
   const { t, tf } = i18n;
   const x = t.sources.record;
-  const locator = ctx.locator ? <span className="muted">, {fmt(x.citedAt, { locator: ctx.locator })}</span> : null;
+  const locator = ctx.locators.length ? <span className="muted">, {fmt(x.citedAt, { locator: ctx.locators.join('; ') })}</span> : null;
   if (ctx.kind === 'dating') {
     const d = ctx.dating;
     return (
