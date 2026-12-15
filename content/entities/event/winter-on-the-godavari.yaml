@@ -43,6 +43,7 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.15.1-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.15.11" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.15.16-17" }
   - text: >-
       Lakshmana thinks of Bharata, who has given up the kingdom and its pleasures, lives as an ascetic
