@@ -290,20 +290,20 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 289,Meghavahana (son of Ravana),mehavāhaṇa,being,vidyadhara,8.64,,person.meghavahana-son-of-ravana,2,new,Ravana's second son. In the critical text Meghanada is Indrajit himself; here two brothers.
 290,Ravana defeats Vaishravana,,event,episode,8.66-129,1392,event.ravana-defeats-kubera,1,new,"Bhanukarna raids Vaishravana's land; the envoy to Sumali is beaten (8.68-86); Vaishravana, wounded, renounces (8.125-127); Ravana takes Pushpaka (8.128). Matched to the critical text's defeat of Kubera and seizure of Pushpaka."
 291,Pushpaka,pupphavimāṇa,object,vimana,8.128,356,artifact.pushpaka,1,exists,"Vaishravana's vimana, taken by Ravana."
-292,Harishena,hariseṇa,being,human,8.140,,person.harishena,2,new,"The tenth Chakravartin, whose Jina temples Ravana sees on the way south; his story (8.142-211)."
+292,Harishena,hariseṇa,being,human,8.139,,person.harishena,2,new,"The tenth Chakravartin, whose Jina temples Ravana sees on the way south; his story (8.142-211)."
 293,Story of Harishena,,event,episode,8.140-211,,event.story-of-harishena,3,new,"His mother Vapra's chariot procession, his wanderings, Madanavali, his elephant feat and his victory."
 294,Kampilyapura,kampillapura,place,city,8.143,,site.kampilya,3,new,Harishena's birthplace.
 295,Simhadhvaja,sīhaddhaya,being,human,8.143,,node:simhadhvaja,3,new,Harishena's father.
 296,Vapra,vappā,being,human,8.144,,node:vapra,3,new,Harishena's mother.
 297,Lakshmi (co-wife of Vapra),lacchī,being,human,8.146,,node:lakshmi-co-wife-of-vapra,3,new,
 298,Nagavati,nāgavaī,being,human,8.158,,node:nagavati,3,new,Mother of Madanavali.
-299,Madanavali,mayaṇāvalī,being,human,8.160,,node:madanavali,3,new,"Harishena's beloved, later his queen (8.204)."
+299,Madanavali,mayaṇāvalī,being,human,8.158,,node:madanavali,3,new,"Daughter of Janamejaya and Nagavati of Champa, who flees with her mother to a hermitage (8.158, read on the page image); Harishena's beloved, named Mayanavali at 8.183, later his queen (8.204)."
 300,Sindhunada,sindhuṇada,place,city,8.168,,site.sindhunada,3,new,Where Harishena tames the elephant.
 301,Suryodaya city,sūrodaya,place,city,8.186,,site.suryodaya,3,new,
 302,Bhuvanalankara,bhuvaṇālaṃkāra,being,elephant,8.225,,node:bhuvanalankara,2,new,The wild elephant Ravana tames near Sammeta and names (8.212-225).
 303,Yama captures Adityaraja and Riksharaja,,event,episode,8.228-235,,event.yama-captures-vanara-kings,3,new,"The Vanara kings, back in Kishkindhi, are seized by Indra's lokapala Yama and his hells."
 304,Ravana defeats Yama,,event,episode,8.236-254,1410,event.ravana-defeats-yama,2,new,"Vibhishana beats Yama's warrior Adova (8.240-241); Ravana defeats Yama, who flees to Indra and is given Surasangita. Matched to the critical text's battle with Yama; here Yama is a vidyadhara and loses."
-305,Adova,āḍova,being,vidyadhara,8.240,,node:adova,3,new,Yama's warrior.
+305,Adova,āḍova,being,vidyadhara,8.239,,node:adova,3,new,Yama's warrior.
 306,Rikshapura,rikkhapura,place,city,8.255,,site.rikshapura,3,new,On Madhu hill; given to Riksharaja (8.255).
 307,Ravana enters Lanka,,event,episode,8.256-285,,event.ravana-enters-lanka,1,new,"The voyage over the ocean, the city, the women at the windows and his entry."
 308,Hasta,hattha,being,vidyadhara,8.274,,node:hasta,2,new,In Ravana's retinue with Prahasta (8.274).
@@ -362,7 +362,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 361,Marutta,maruya,being,human,11.46,1403,person.marutta,2,new,King of Rajapura who holds the sacrifice and submits to Ravana (11.46-100). Identified with Marutta by name and his sacrifice that Ravana interrupts.
 362,Brahmaruci,bambharui,being,human,11.50,,node:brahmaruci,3,new,"Narada's father, a brahmin ascetic who becomes a Jain monk (11.50-57)."
 363,Kurmi,kummī,being,human,11.50,,node:kurmi,3,new,Narada's mother; renounces after his birth (11.58-63).
-364,Jrimbhaka gods,jambhaya,being,deity,11.65,,node:jrimbhaka-gods,3,new,They rear the child Narada and give him the sky-going vidya (11.64-65).
+364,Jrimbhaka gods,jambhaya,being,deity,11.64,,node:jrimbhaka-gods,3,new,They rear the child Narada and give him the sky-going vidya (11.64-65).
 365,Origin of the forest ascetics,,event,episode,11.93-96,,event.origin-of-the-tapasas,3,new,Narada recalls the kings who fell away from Rishabha's discipline.
 366,Kanakaprabha,kaṇayappabhā,being,human,11.100,,node:kanakaprabha,3,new,"Marutta's daughter, married to Ravana."
 367,Kritachitra,kayacittā,being,vidyadhara,11.101,,node:kritachitra,3,new,Daughter of Ravana and Kanakaprabha.
@@ -719,7 +719,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 718,Hanuman finds Sita and gives the ring,,event,episode,53.9-40,1055,event.hanuman-finds-sita,1,new,"He drops the ring in her lap in the Padma garden; Sita rejoices; Mandodari comes; Hanuman tells Sita all that has passed (53.17-36). Matched to the critical text's finding of Sita and the gift of the ring (rows 1055, 1080)."
 719,Mandodari and Hanuman; Sita breaks her fast,,event,episode,53.41-59,,event.mandodari-and-hanuman,2,new,Mandodari reproaches Hanuman for serving men of the earth (53.41-48); Sita answers; the women threaten Sita and are driven off; Sita eats after eleven days (53.56-59).
 720,Sita's tokens and crest-jewel,,event,episode,53.60-74,1087,event.sita-gives-crest-jewel,1,new,Sita will not be carried off on another man's shoulder (53.61-62); she gives Hanuman tokens from their life in the forest and the crest-jewel (53.64-74). Matched to the critical text's episode of the crow and the crest-jewel; the tokens differ.
-721,Crest-jewel of Sita,cūḍāmaṇi,object,ornament,53.72,,artifact.sita-chudamani,1,exists,
+721,Crest-jewel of Sita,cūḍāmaṇi,object,ornament,53.72,,artifact.sita-chudamani,1,exists,The crest-jewel Sita gives Hanuman as her token (53.72). A yaksha gives Sita a crest-jewel at 36.5; the text does not say it is this one.
 722,Hanuman wrecks the garden and is bound by Indrajit,,event,episode,53.75-119,1104,event.indrajit-binds-hanuman,1,exists,He uproots the garden and routs Ravana's servants; Indrajit and Meghavahana come out; Indrajit binds him with serpent nooses (53.118). Matched to the critical text's binding of Hanuman.
 723,Hanuman before Ravana; he breaks Ravana's palace and returns,,event,episode,53.120-149,1110,event.hanuman-breaks-ravanas-palace,1,new,"His deeds are listed; Ravana reviles him and orders him paraded in chains (53.128-142); Hanuman bursts the bonds, smashes Ravana's palace with his feet and flies off (53.143-148). Matched to the critical text's burning of Lanka; here there is no fire."
 724,Hanuman's report and the march to Lanka,,event,episode,54.1-38,844,event.march-to-lanka,1,new,"Hanuman gives Rama the crest-jewel and Sita's message (54.3-11); the vanara chiefs are named (54.20-24, not entered one by one); the host sets out by air on the fifth of the bright half of Margashirsha with good omens and banners (54.28-38). Matched to the critical text's muster of the chiefs."
