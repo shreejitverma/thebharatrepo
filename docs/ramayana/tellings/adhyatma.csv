@@ -9,15 +9,15 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 8,Ravana,rāvaṇa,being,rakshasa,1.1.26,55,person.ravana,1,exists,Named in Shiva's account of Rama's return; Brahma describes him as Pulastya's line and proud of Brahma's boon at 1.2.23.
 9,Sugriva,sugrīva,being,vanara,1.1.27,64,person.sugriva,1,exists,Only in the coronation scene of the frame and Sita's summary in this range.
 10,Lakshmana,lakṣmaṇa,being,human,1.1.27,71,person.lakshmana,1,exists,Twin of Shatrughna born to Sumitra (1.3.38); Vasishtha says he is Shesha (1.4.17).
-11,Ayodhya,ayodhyā,place,city,1.1.27,10,site.ayodhya,1,new,Capital of Dasharatha; called Saketa at 1.7.57 and 2.7.10.
+11,Ayodhya,ayodhyā,place,city,1.1.27,10,site.ayodhya,1,exists,Capital of Dasharatha; called Saketa at 1.7.57 and 2.7.10.
 12,Vasishtha,vasiṣṭha,being,rishi,1.1.28,29,person.vasishtha,1,exists,Family teacher of Dasharatha; reveals Rama's divinity to Dasharatha (1.4.12-19) and to Bharata (2.9.42-47).
 13,Parvati asks Shiva about the nature of Rama,pārvatī,event,episode,1.1,,event.adhyatma-parvati-questions-shiva,1,new,"Frame of this telling on Kailasa; not in the critical text, whose frame is Narada and Valmiki (ledger rows 1-4), checked in ledger.csv."
 14,Rama Hridaya: Sita and Rama instruct Hanuman after the coronation,hanūmat,event,episode,1.1,,event.adhyatma-rama-hridaya,2,new,"Sita teaches Hanuman that Rama is Brahman and she is Prakriti, with a summary of the story at 1.1.35-42, then Rama teaches the three selves; not in the critical text."
 15,Vishvamitra,viśvāmitra,being,rishi,1.1.36,73,person.vishvamitra,1,exists,First in Sita's summary; narrative entrance at 1.4.1 as Kaushika.
 16,Ahalya,ahalyā,being,human,1.1.36,302,person.ahalya,1,exists,"In this telling she does penance on a rock in Gautama's hermitage, invisible to all, and is freed when Rama treads on the rock (1.5.27-36)."
-17,Bow of Shiva (the svayamvara bow),cāpa,object,weapon,1.1.36,208,artifact.shiva-bow,1,new,Called the great lord's bow at 1.1.36; Janaka says Shiva left it in his grandfather's house after burning the cities (1.6.68-69).
+17,Bow of Shiva (the svayamvara bow),cāpa,object,weapon,1.1.36,208,artifact.shiva-bow,1,exists,Called the great lord's bow at 1.1.36; Janaka says Shiva left it in his grandfather's house after burning the cities (1.6.68-69).
 18,Parashurama,bhārgava,being,human,1.1.37,416,person.parashurama,1,exists,First in Sita's summary; narrative entrance at 1.7.6 as Jamadagnya.
-19,Dandaka forest,daṇḍaka,place,forest,1.1.38,437,site.dandakaranya,1,new,Named in Sita's summary; Kaikeyi's boon sends Rama there for fourteen years (2.3.19).
+19,Dandaka forest,daṇḍaka,place,forest,1.1.38,437,site.dandakaranya,1,exists,Named in Sita's summary; Kaikeyi's boon sends Rama there for fourteen years (2.3.19).
 20,Viradha,virādha,being,rakshasa,1.1.38,633,person.viradha,3,exists,Only in Sita's summary in this range.
 21,Maricha,mārīca,being,rakshasa,1.1.38,75,person.maricha,1,exists,Summary mention at 1.1.38; narrative entrance at 1.4.6; Rama's arrow hurls him into the ocean (1.5.7).
 22,Maya Sita,māyāsītā,being,illusion,1.1.38,,person.maya-sita-adhyatma,2,new,"The illusory Sita: Sita's summary says the Sita carried off is an illusory one (1.1.38); she stands in for Sita in captivity, enters the fire and Agni returns the real Sita, the reflection vanishing (6.12.67-6.13.22). Not in the critical text, and not ledger row 1272, which is Indrajit's illusion in the Yuddha Kanda. Row 3038 (the same figure, with the id of ledger row 1272) was merged here in review."
@@ -26,9 +26,9 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 25,Shabari,śabarī,being,human,1.1.39,774,person.shabari,3,exists,Only in Sita's summary in this range.
 26,Vali,vālin,being,vanara,1.1.40,65,person.vali,3,exists,Only in Sita's summary in this range.
 27,Setu (Nala's bridge),setu,place,bridge,1.1.40,1123,site.rama-setu,3,new,Only as the bridging of the ocean in Sita's summary in this range.
-28,Lanka,laṅkā,place,city,1.1.40,741,site.lanka,3,new,Only in Sita's summary in this range.
+28,Lanka,laṅkā,place,city,1.1.40,741,site.lanka,3,exists,Only in Sita's summary in this range.
 29,Vibhishana,vibhīṣaṇa,being,rakshasa,1.1.41,717,person.vibhishana,3,exists,"Only in Sita's summary in this range, as the one given the kingdom."
-30,Pushpaka,puṣpaka,object,vimana,1.1.41,356,artifact.pushpaka,3,new,Only in Sita's summary in this range.
+30,Pushpaka,puṣpaka,object,vimana,1.1.41,356,artifact.pushpaka,3,exists,Only in Sita's summary in this range.
 31,"Earth's appeal, Brahma's hymn and Vishnu's promise to be born as Dasharatha's son",brahman,event,episode,1.2,53,event.vishnu-agrees-to-incarnate,1,new,"Here Earth as a cow goes to Brahma, who takes the gods to the Ocean of Milk and praises Hari; Vishnu names Kashyapa reborn as Dasharatha and Yogamaya to be born as Sita. Same episode as the ledger row, told differently."
 32,Earth goddess,bhūmi,being,deity,1.2.6,1532,person.bhumi,2,new,Takes the form of a cow to tell Brahma of her burden; also stands beside Vishnu with Shri at 1.2.12.
 33,Brahma,brahman,being,deity,1.2.6,54,person.brahma,1,exists,Leads the gods to Vishnu and asks him to be born as a man to kill Ravana.
@@ -48,18 +48,18 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 47,Janaka (father of Sita),janaka,being,human,1.2.28,44,person.janaka,1,exists,First as the house where Yogamaya will be born; king of Videha at Mithila from 1.5.13.
 48,Raghu,raghu,being,human,1.2.29,373,person.raghu,3,exists,Named only as the house in which Vishnu will be born.
 49,The gods are to be born as vanaras to help Vishnu,vānara,event,episode,1.2,62,event.vanara-hosts-created,1,new,Told in two verses (1.2.30-32) as Brahma's instruction to the gods.
-50,Putrakameshti and the payasa,pāyasa,event,episode,1.3,58,event.putrakameshti-payasa,1,new,Vasishtha advises the rite with Rishyashringa; Agni gives the payasa; Kausalya and Kaikeyi each give Sumitra half of their halves (1.3.10-12).
+50,Putrakameshti and the payasa,pāyasa,event,episode,1.3,58,event.putrakameshti-payasa,1,exists,Vasishtha advises the rite with Rishyashringa; Agni gives the payasa; Kausalya and Kaikeyi each give Sumitra half of their halves (1.3.10-12).
 51,Shanta,śāntā,being,human,1.3.5,37,person.shanta,3,exists,Named only as Rishyashringa's wife; this range does not say whose daughter she is.
 52,Rishyashringa,ṛṣyaśṛṅga,being,rishi,1.3.5,33,person.rishyashringa,2,exists,"Spelt ṛṣyaśṛṅga in this e-text; officiates at the rite for sons. His luring to Anga (ledger rows 30, 38, 39) is not told."
 53,Agni,havyavāh,being,deity,1.3.7,205,person.agni,1,exists,Rises from the sacrificial fire with the payasa; named havyavāṭ at 1.3.7 and anala at 1.3.9.
 54,Kaikeyi,kaikeyī,being,human,1.3.10,60,person.kaikeyi,1,exists,Mother of Bharata; called daughter of Kekaya at 2.2.76; the gods send Sarasvati to work through Manthara and her (2.2.44-46).
 55,Sumitra,sumitrā,being,human,1.3.11,61,person.sumitra,1,exists,Mother of the twins Lakshmana and Shatrughna (1.3.38).
-56,Birth of Rama; birth and naming of the four brothers,kausalyā,event,episode,1.3,66,event.four-brothers-born,1,new,Rama is born of Kausalya in the four-armed form and becomes a child at her request (1.3.13-35); Vasishtha names the four at 1.3.40-41.
+56,Birth of Rama; birth and naming of the four brothers,kausalyā,event,episode,1.3,66,event.four-brothers-born,1,exists,Rama is born of Kausalya in the four-armed form and becomes a child at her request (1.3.13-35); Vasishtha names the four at 1.3.40-41.
 57,Kausalya's hymn to the four-armed child,kausalyā,event,episode,1.3,,event.adhyatma-kausalya-hymn,2,new,Kausalya praises the four-armed form and Vishnu tells her of her past penance (1.3.19-34); not in the critical text.
 58,Bharata,bharata,being,human,1.3.38,70,person.bharata,1,exists,Son of Kaikeyi; Vasishtha says he was born as Vishnu's conch (1.4.18).
 59,Shatrughna,śatrughna,being,human,1.3.41,72,person.shatrughna,1,exists,"One of Sumitra's twins (1.3.38), named at 1.3.41; Vasishtha says he was born as Vishnu's discus (1.4.18)."
 60,Childhood of the four brothers,rāma,event,episode,1.3,,event.adhyatma-rama-childhood,2,new,"Rama's play as a child, including breaking the pots and sharing the butter with his brothers (1.3.43-59), then their schooling under Vasishtha; not in the critical text."
-61,Vishvamitra asks Dasharatha for Rama; Vasishtha reveals who Rama is,viśvāmitra,event,episode,1.4,67,event.vishvamitra-asks-for-rama,1,new,"Vasishtha tells Dasharatha in secret that Rama is the supreme self and the brothers are Shesha, conch and discus (1.4.12-19); the critical text has no such disclosure."
+61,Vishvamitra asks Dasharatha for Rama; Vasishtha reveals who Rama is,viśvāmitra,event,episode,1.4,67,event.vishvamitra-asks-for-rama,1,exists,"Vasishtha tells Dasharatha in secret that Rama is the supreme self and the brothers are Shesha, conch and discus (1.4.12-19); the critical text has no such disclosure."
 62,Subahu (rakshasa),subāhu,being,rakshasa,1.4.6,76,person.subahu,2,exists,Killed by Rama's fiery arrow at the sacrifice (1.5.8).
 63,Aditi,aditi,being,deity,1.4.14,69,person.aditi,2,exists,"Vasishtha says Kausalya was Aditi, mother of the gods, in her former birth."
 64,Ananta (Shesha),śeṣa,being,naga,1.4.17,886,person.shesha,2,new,"Vasishtha and Vamadeva say Lakshmana is Shesha (1.4.17, 2.5.12, 2.9.44)."
@@ -69,11 +69,11 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 68,Ganga (river),gaṅgā,place,river,1.4.26,91,site.ganga,1,new,Crossed on the way to Tataka's forest (1.4.26) and by the boatman (1.6.2-5); crossed into exile at 2.6.21.
 69,Tataka's forest,tāṭakāvana,place,forest,1.4.26,,site.tataka-vana,3,new,Forest beyond the Ganga where Tataka lives; no place row in ledger.csv.
 70,Tataka,tāṭakā,being,yakshi,1.4.27,100,person.tataka,2,exists,"Rakshasi killed by one arrow; from the body rises a yakshi freed from a curse that had made her a pishachi, who goes to heaven (1.4.31-32). Who cursed her is not said."
-71,Slaying of Tataka,tāṭakā,event,episode,1.4,94,event.tataka-slain,1,new,"Told in 1.4.26-32 with Tataka's release, which the critical text lacks."
-72,Vishvamitra gives Rama the divine weapons,astra,event,episode,1.4,108,event.divine-weapons-given,1,new,One verse (1.4.33); no weapon is named.
+71,Slaying of Tataka,tāṭakā,event,episode,1.4,94,event.tataka-slain,1,exists,"Told in 1.4.26-32 with Tataka's release, which the critical text lacks."
+72,Vishvamitra gives Rama the divine weapons,astra,event,episode,1.4,108,event.divine-weapons-given,1,exists,One verse (1.4.33); no weapon is named.
 73,Kama's hermitage,kāmāśrama,place,ashrama,1.5.1,93,site.kamashrama,2,new,Night halt; the story of Kama's burning (ledger row 90) is not told.
-74,Siddhashrama,siddhāśrama,place,ashrama,1.5.2,203,site.siddhashrama,2,new,Vishvamitra's hermitage; the Vamana story told there in the critical text (ledger row 201) is absent.
-75,Defence of Vishvamitra's sacrifice,subāhu,event,episode,1.5,206,event.vishvamitra-sacrifice-defended,1,new,Maricha is thrown a hundred yojanas into the sea and Subahu burnt; Lakshmana kills the followers (1.5.5-8).
+74,Siddhashrama,siddhāśrama,place,ashrama,1.5.2,203,site.siddhashrama,2,exists,Vishvamitra's hermitage; the Vamana story told there in the critical text (ledger row 201) is absent.
+75,Defence of Vishvamitra's sacrifice,subāhu,event,episode,1.5,206,event.vishvamitra-sacrifice-defended,1,exists,Maricha is thrown a hundred yojanas into the sea and Subahu burnt; Lakshmana kills the followers (1.5.5-8).
 76,Videha,videha,place,region,1.5.13,350,polity.videha,2,exists,Janaka is king of Videha; his city is Mithila.
 77,Departure for Mithila,janaka,event,episode,1.5,207,event.departure-for-mithila,2,new,1.5.12-14; Vishvamitra's tales on the road (ledger rows 211-290) are not told.
 78,Gautama (husband of Ahalya),gautama,being,rishi,1.5.15,301,person.gautama-rishi,2,exists,"Married to Ahalya by Brahma; curses Indra and Ahalya and foretells her release, then goes to the Himalaya."
@@ -84,32 +84,32 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 83,Ahalya's hymn to Rama,ahalyā,event,episode,1.5,,event.adhyatma-ahalya-hymn,2,new,1.5.43-60; not in the critical text.
 84,Narada,nārada,being,rishi,1.5.48,457,person.narada,1,exists,First in Ahalya's hymn among those who sing of Rama; acts in Janaka's account (1.6.61-66) and visits Rama in person at 2.1.3.
 85,Sarasvati (goddess),vāṇī,being,deity,1.5.48,1306,person.sarasvati,2,new,"Named vāgīśvarī in Ahalya's hymn at 1.5.48; as vāṇī the gods send her into Manthara (2.2.44-46), and Rama says he made her speak through Kaikeyi (2.9.63)."
-86,Mithila,mithilā,place,city,1.6.1,45,site.mithila,1,new,Janaka's city; called the city of the Videha king at 1.5.13.
+86,Mithila,mithilā,place,city,1.6.1,45,site.mithila,1,exists,Janaka's city; called the city of the Videha king at 1.5.13.
 87,A boatman washes Rama's feet before ferrying him across the Ganga,nāvika,event,episode,1.6,,event.adhyatma-boatman-washes-feet,2,new,"An unnamed boatman fears Rama's feet will turn his boat into a woman as they did the rock, and washes them first (1.6.2-5); not in the critical text."
 88,Arrival at Mithila; Janaka receives Vishvamitra,janaka,event,episode,1.6,304,event.arrival-at-janaka-sacrifice,2,new,1.6.5-17.
 89,Rama breaks Shiva's bow; Sita garlands him,cāpa,event,episode,1.6,348,event.rama-lifts-shiva-bow,1,exists,"Janaka sets the bow as the condition (1.6.19-20); Sita places a golden garland on Rama (1.6.29-31), a detail the critical text lacks."
 90,Rasatala,rasātala,place,region,1.6.26,256,site.rasatala,3,new,The sound of the bow reaches it; the earth sinks there in the Varaha story (2.5.16).
 91,Dasharatha travels to Mithila,daśaratha,event,episode,1.6,349,event.dasharatha-to-mithila,2,new,1.6.33-44.
 92,Shatananda,śatānanda,being,rishi,1.6.40,305,person.shatananda,2,exists,Janaka's purohita; officiates at the wedding.
-93,Wedding of the four brothers,sītā,event,episode,1.6,411,event.four-brothers-wed,1,new,"Sita to Rama, Urmila to Lakshmana, and Janaka's two nieces to Bharata and Shatrughna (1.6.45-57); covers the betrothal of ledger row 385."
+93,Wedding of the four brothers,sītā,event,episode,1.6,411,event.four-brothers-wed,1,exists,"Sita to Rama, Urmila to Lakshmana, and Janaka's two nieces to Bharata and Shatrughna (1.6.45-57); covers the betrothal of ledger row 385."
 94,Urmila,urmilā,being,human,1.6.55,409,person.urmila,1,exists,"Janaka's own daughter, given to Lakshmana; spelt urmilā in this e-text."
 95,Mandavi,māṇḍavī,being,human,1.6.56,413,person.mandavi,2,exists,Daughter of Janaka's unnamed brother; the verse gives the two nieces to Bharata and Shatrughna without saying which goes to whom.
 96,Shrutakirti,śrutikīrti,being,human,1.6.56,414,person.shrutakirti,2,exists,Spelt śrutikīrti; the other daughter of Janaka's unnamed brother.
 97,"Janaka tells of Sita's finding, Narada's revelation and the bow",nārada,event,episode,1.6,344,event.janaka-tells-bow-history,1,new,"After the wedding Janaka tells how he found Sita while ploughing, how Narada told him she was Yogamaya destined for Rama, and why the bow was the test, then praises Rama (1.6.58-75)."
 98,Bali (Mahabali),bali,being,asura,1.6.73,204,person.mahabali,3,new,Named in Janaka's praise as one who became lord of the gods by holding the water of Rama's feet.
-99,Encounter with Parashurama,bhārgava,event,episode,1.7,415,event.parashurama-encounter,1,new,Parashurama challenges Rama with Vishnu's bow; Rama strings it and asks for a target (1.7.5-19).
+99,Encounter with Parashurama,bhārgava,event,episode,1.7,415,event.parashurama-encounter,1,exists,Parashurama challenges Rama with Vishnu's bow; Rama strings it and asks for a target (1.7.5-19).
 100,Jamadagni,jamadagni,being,rishi,1.7.6,422,person.jamadagni,3,exists,"Named only through the patronymic jāmadagnya at 1.7.6, which the checker does not match to jamadagni; at 1.7.25 Kartavirya is called the slayer of Parashurama's father."
 101,Kartavirya Arjuna,kārtavīrya,being,human,1.7.8,423,person.kartavirya-arjuna,3,exists,Haihaya king slain by Parashurama; the name Arjuna is not used in this range.
-102,Vishnu's bow (Parashurama's),vaiṣṇava,object,weapon,1.7.13,421,artifact.vishnu-bow,2,new,Parashurama offers it as the test; Rama strings it.
+102,Vishnu's bow (Parashurama's),vaiṣṇava,object,weapon,1.7.13,421,artifact.vishnu-bow,2,exists,Parashurama offers it as the test; Rama strings it.
 103,Chakratirtha,cakratīrtha,place,tirtha,1.7.22,,site.chakratirtha,3,new,Where Parashurama did penance to Vishnu in his youth.
 104,Parashurama's past: Vishnu's charge and the destruction of the kshatriyas,kārtavīrya,event,episode,1.7,418,event.parashurama-avenges-jamadagni,3,exists,"Parashurama recalls that Vishnu gave him a share of his power to kill Kartavirya and then the kshatriyas, and foretold Rama (1.7.20-29)."
 105,Parashurama's hymn to Rama,bhārgava,event,episode,1.7,,event.adhyatma-parashurama-hymn,2,new,1.7.29-49; the critical text has Parashurama recognise Vishnu (1.75.17) but no hymn.
-106,Mahendra (mountain),mahendra,place,mountain,1.7.50,419,site.mahendra-mountain,2,new,Parashurama goes there after the encounter.
+106,Mahendra (mountain),mahendra,place,mountain,1.7.50,419,site.mahendra-mountain,2,exists,Parashurama goes there after the encounter.
 107,Return to Ayodhya,daśaratha,event,episode,1.7,424,event.return-to-ayodhya-bala,1,new,1.7.51-53.
 108,Yudhajit,yudhājit,being,human,1.7.54,412,person.yudhajit,2,new,"Kaikeyi's brother and Bharata's maternal uncle; takes Bharata and Shatrughna to his kingdom, which is not named."
 109,Bharata and Shatrughna go to Kekaya,yudhājit,event,episode,1.7,425,event.bharata-goes-to-kekaya,2,new,"Told at the end of the Bala Kanda here (1.7.54-55), at the opening of the Ayodhya Kanda in the critical text."
 110,Narada visits Rama and reminds him of his purpose,nārada,event,episode,2.1,,event.adhyatma-narada-visits-rama,1,new,"Narada praises Rama and Sita as every god and goddess, and Rama promises to go to the Dandaka forest the next day to destroy Ravana; not in the critical text."
-111,Dasharatha resolves to make Rama heir,daśaratha,event,episode,2.2,426,event.dasharatha-plans-rama-consecration,1,new,2.2.1-16.
+111,Dasharatha resolves to make Rama heir,daśaratha,event,episode,2.2,426,event.dasharatha-plans-rama-consecration,1,exists,2.2.1-16.
 112,Sumantra,sumantra,being,human,2.2.6,26,person.sumantra,1,exists,Dasharatha's chief minister; drives Rama into exile (2.5.41-59).
 113,Airavata,airāvata,being,animal,2.2.10,703,person.airavata,3,new,Named only as the line of the four-tusked elephant for the consecration.
 114,Eve of the consecration: Vasishtha visits Rama,vasiṣṭha,event,episode,2.2,429,event.rama-consecration-vigil,2,new,Vasishtha tells Rama he knows who he is and took the office of family priest to be near him (2.2.16-35).
@@ -117,10 +117,10 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 116,Durga,durgā,being,deity,2.2.43,,person.durga,3,new,Kausalya worships her for Rama's success; no row in ledger.csv.
 117,The gods send Sarasvati into Manthara,vāṇī,event,episode,2.2,,event.adhyatma-sarasvati-enters-manthara,1,new,The gods send Vani to obstruct the consecration by entering Manthara and then Kaikeyi (2.2.44-46); not in the critical text.
 118,Manthara,mantharā,being,human,2.2.45,434,person.manthara,1,exists,Hunchbacked woman whom Sarasvati enters; this range does not call her Kaikeyi's servant.
-119,Manthara incites Kaikeyi,mantharā,event,episode,2.2,433,event.manthara-incites-kaikeyi,1,new,2.2.47-82.
+119,Manthara incites Kaikeyi,mantharā,event,episode,2.2,433,event.manthara-incites-kaikeyi,1,exists,2.2.47-82.
 120,Dasharatha's two boons recalled,kaikeyī,event,episode,2.2,435,event.kaikeyi-earns-two-boons,2,new,Manthara tells how Kaikeyi kept her hand in the broken axle of Dasharatha's chariot in the war of gods and asuras (2.2.66-73); the critical text has a different deed in the war with Shambara.
 121,Kekaya,kekaya,place,region,2.2.76,47,polity.kekaya,3,new,Named only in Kaikeyi's patronymic kekayanandinī; her father is not named.
-122,Kaikeyi claims her boons,kaikeyī,event,episode,2.3,441,event.kaikeyi-claims-boons,1,new,2.3.1-33.
+122,Kaikeyi claims her boons,kaikeyī,event,episode,2.3,441,event.kaikeyi-claims-boons,1,exists,2.3.1-33.
 123,Rama learns of the exile and accepts,rāma,event,episode,2.3,444,event.rama-accepts-exile,1,new,2.3.34-80.
 124,Rama with Kausalya; Lakshmana's anger,kausalyā,event,episode,2.4,446,event.rama-takes-leave-of-kausalya,2,new,2.4.1-17.
 125,Rama teaches Lakshmana and Kausalya,lakṣmaṇa,event,episode,2.4,,event.adhyatma-rama-teaches-lakshmana,2,new,"Rama answers Lakshmana's anger with a teaching on the body, anger and the self (2.4.18-47); ledger row 446 describes Rama's answer there as an argument from fate and duty."
@@ -144,34 +144,34 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 143,Rama leaves Ayodhya for exile,sumantra,event,episode,2.5,474,event.rama-goes-into-exile,1,exists,2.5.41-50.
 144,Tamasa,tamasā,place,river,2.5.51,479,site.tamasa,2,new,First night of the exile.
 145,Night on the Tamasa; citizens left behind,tamasā,event,episode,2.5,478,event.exiles-at-tamasa,2,new,2.5.51-58.
-146,Shringaverapura,śṛṅgavera,place,city,2.5.60,485,site.shringaverapura,2,new,Guha's seat on the Ganga; called śṛṅgaverapura at 2.7.7 and 2.8.14.
+146,Shringaverapura,śṛṅgavera,place,city,2.5.60,485,site.shringaverapura,2,exists,Guha's seat on the Ganga; called śṛṅgaverapura at 2.7.7 and 2.8.14.
 147,Guha,guha,being,human,2.5.61,486,person.guha,1,exists,"Nishada chief, Rama's friend; tests Bharata's intent (2.8.15-35)."
 148,Guha receives the exiles at the Ganga,guha,event,episode,2.5,484,event.guha-receives-rama,1,exists,2.5.59-73.
 149,Lakshmana instructs Guha,lakṣmaṇa,event,episode,2.6,,event.adhyatma-lakshmana-instructs-guha,2,new,"Lakshmana answers Guha's blame of Kaikeyi with a teaching that one's own deeds give joy and sorrow (2.6.1-15); ledger row 484 has Lakshmana's night talk with Guha, without this teaching."
-150,Crossing the Ganga,gaṅgā,event,episode,2.6,488,event.rama-crosses-ganga,1,new,2.6.16-28; Sumantra tells the king he waited until they had crossed (2.7.14).
+150,Crossing the Ganga,gaṅgā,event,episode,2.6,488,event.rama-crosses-ganga,1,exists,2.6.16-28; Sumantra tells the king he waited until they had crossed (2.7.14).
 151,Ganga (goddess),gaṅgā,being,deity,2.6.22,241,person.ganga,1,exists,Sita addresses her midstream and vows offerings on return.
-152,Rama at Bharadvaja's ashrama,bharadvāja,event,episode,2.6,491,event.rama-visits-bharadvaja,1,new,2.6.29-41.
+152,Rama at Bharadvaja's ashrama,bharadvāja,event,episode,2.6,491,event.rama-visits-bharadvaja,1,exists,2.6.29-41.
 153,Bharadvaja's ashrama,bharadvājāśrama,place,ashrama,2.6.29,494,site.bharadvaja-ashrama,2,new,
 154,Bharadvaja,bharadvāja,being,rishi,2.6.29,493,person.bharadvaja,1,exists,Named in his hermitage at 2.6.29 and in person at 2.6.32; feasts Bharata's army with the wish-granting cow (2.8.55-58).
 155,Crossing the Yamuna,yamunā,event,episode,2.6,497,event.exiles-cross-yamuna,2,new,One verse (2.6.42).
 156,Yamuna,yamunā,place,river,2.6.42,445,site.yamuna,1,new,
-157,Chitrakuta,citrakūṭa,place,mountain,2.6.43,495,site.chitrakuta,1,new,
+157,Chitrakuta,citrakūṭa,place,mountain,2.6.43,495,site.chitrakuta,1,exists,
 158,Valmiki,vālmīki,being,rishi,2.6.43,1468,person.valmiki,1,exists,Receives Rama at Chitrakuta and tells of his life as a robber among the Kiratas and his rebirth from the anthill (2.6.64-87); the critical text has no Valmiki in the Ayodhya Kanda.
 159,Valmiki's ashrama at Chitrakuta,vālmīkerāśrama,place,ashrama,2.6.43,,site.valmiki-ashrama-chitrakuta,2,new,"On Chitrakuta; not ledger row 1469, which is on the Ganga by the Tamasa."
 160,Valmiki receives Rama and tells of his past,vālmīki,event,episode,2.6,,event.adhyatma-valmiki-receives-rama,1,new,Valmiki names the hearts of devotees as Rama's dwelling and tells how the seven sages taught him to repeat the name reversed (2.6.43-88); not in the critical text.
 161,Kiratas,kirāta,place,people,2.6.65,317,node:kiratas,3,new,Valmiki says he was raised among them.
 162,Saptarshis,sapta,being,rishi,2.6.67,51,node:saptarshis,2,new,The verse says only seven sages; identity with the Saptarshis of ledger row 51 is a judgement. They teach Valmiki the reversed name.
-163,Settling at Chitrakuta,citrakūṭa,event,episode,2.6,499,event.rama-settles-at-chitrakuta,1,new,Valmiki has a dwelling built between the hill and the river (2.6.88-92).
+163,Settling at Chitrakuta,citrakūṭa,event,episode,2.6,499,event.rama-settles-at-chitrakuta,1,exists,Valmiki has a dwelling built between the hill and the river (2.6.88-92).
 164,Sumantra's return and report,sumantra,event,episode,2.7,502,event.sumantra-returns,2,new,2.7.1-14.
 165,Kausalya reproaches Dasharatha,kausalyā,event,episode,2.7,503,event.kausalya-reproaches-dasharatha,2,new,2.7.15-18.
-166,Dasharatha's account of the ascetic's son,daśaratha,event,episode,2.7,504,event.dasharatha-slays-ascetic-boy,1,new,The boy and his blind parents are unnamed and the river is not named; the boy says he is a vaishya (2.7.27).
-167,Death of Dasharatha,daśaratha,event,episode,2.7,506,event.death-of-dasharatha,1,new,2.7.46-49.
+166,Dasharatha's account of the ascetic's son,daśaratha,event,episode,2.7,504,event.dasharatha-slays-ascetic-boy,1,exists,The boy and his blind parents are unnamed and the river is not named; the boy says he is a vaishya (2.7.27).
+167,Death of Dasharatha,daśaratha,event,episode,2.7,506,event.death-of-dasharatha,1,exists,2.7.46-49.
 168,Body kept in oil; messengers sent to Yudhajit,yudhājit,event,episode,2.7,516,event.messengers-to-kekaya,2,new,2.7.49-55; covers ledger row 511 as well.
 169,Bharata learns the truth and rebukes Kaikeyi,kaikeyī,event,episode,2.7,560,event.bharata-rebukes-kaikeyi,1,new,2.7.56-82; covers Bharata's journey (ledger row 535). Bharata's ill dream (row 534) is absent.
 170,Kumbhipaka,kumbhīpāka,place,hell,2.7.81,,site.kumbhipaka,3,new,The hell Bharata says awaits Kaikeyi; no row in ledger.csv.
 171,Bharata's oath before Kausalya,kausalyā,event,episode,2.7,562,event.bharata-oaths-to-kausalya,2,new,2.7.82-91.
 172,Vasishtha consoles Bharata; funeral of Dasharatha,vasiṣṭha,event,episode,2.7,563,event.funeral-of-dasharatha,1,new,2.7.92-113.
-173,Bharata refuses the throne and resolves to fetch Rama,bharata,event,episode,2.8,565,event.bharata-refuses-throne,2,new,2.8.1-11; covers the assembly of ledger row 567.
+173,Bharata refuses the throne and resolves to fetch Rama,bharata,event,episode,2.8,565,event.bharata-refuses-throne,2,exists,2.8.1-11; covers the assembly of ledger row 567.
 174,Guha meets Bharata,guha,event,episode,2.8,569,event.guha-meets-bharata,2,new,2.8.12-41; includes Bharata at the grass bed (ledger row 572) and the crossing (row 573).
 175,Mandakini (at Chitrakuta),mandākinī,place,river,2.8.36,594,site.mandakini,2,new,Named by Guha; Rama gives the water offerings there (2.9.17).
 176,Bharadvaja's hospitality to Bharata's army,bharadvāja,event,episode,2.8,574,event.bharadvaja-feasts-bharata,1,new,Bharadvaja summons the wish-granting cow (2.8.55-58) where the critical text has him call on the gods.
@@ -181,12 +181,12 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 180,Rama learns of his father's death; water rites,mandākinī,event,episode,2.9,602,event.rama-offers-libations,1,new,2.9.12-21.
 181,Bharata's plea and Rama's refusal,bharata,event,episode,2.9,603,event.bharata-pleads-with-rama,1,new,2.9.22-41; Jabali's argument (ledger row 606) and the genealogy (row 607) are absent.
 182,Vasishtha tells Bharata who Rama is,vasiṣṭha,event,episode,2.9,,event.adhyatma-vasishtha-counsels-bharata,2,new,Vasishtha tells Bharata in private that Rama is Narayana and the exile is the gods' work (2.9.42-47); not in the critical text.
-183,Sandals of Rama,pādukā,object,regalia,2.9.49,618,artifact.rama-padukas,1,new,
-184,Gift of the sandals,pādukā,event,episode,2.9,617,event.rama-gives-padukas,1,new,2.9.48-53.
+183,Sandals of Rama,pādukā,object,regalia,2.9.49,618,artifact.rama-padukas,1,exists,
+184,Gift of the sandals,pādukā,event,episode,2.9,617,event.rama-gives-padukas,1,exists,2.9.48-53.
 185,Kaikeyi's repentance and hymn,kaikeyī,event,episode,2.9,,event.adhyatma-kaikeyi-repents,1,new,Kaikeyi asks Rama's pardon and praises him as Vishnu; he says he moved Vani to speak through her (2.9.55-68); not in the critical text.
-186,Nandigrama,nandigrāma,place,city,2.9.71,622,site.nandigrama,2,new,
+186,Nandigrama,nandigrāma,place,city,2.9.71,622,site.nandigrama,2,exists,
 187,Bharata rules from Nandigrama,nandigrāma,event,episode,2.9,621,event.bharata-rules-nandigram,1,exists,2.9.69-75.
-188,Rama leaves Chitrakuta; Atri and Anasuya,atri,event,episode,2.9,626,event.rama-visits-atri,2,new,"2.9.76-91; Anasuya's gifts to Sita are told, Sita's account of her birth to Anasuya (ledger row 630) is not, up to 2.9.91."
+188,Rama leaves Chitrakuta; Atri and Anasuya,atri,event,episode,2.9,626,event.rama-visits-atri,2,exists,"2.9.76-91; Anasuya's gifts to Sita are told, Sita's account of her birth to Anasuya (ledger row 630) is not, up to 2.9.91."
 189,Atri,atri,being,rishi,2.9.79,627,person.atri,2,exists,Named in sandhi as hyatrer- in the hermitage compound at 2.9.79; receives Rama and presents Anasuya to Sita.
 190,Atri's ashrama,atrerāśrama,place,ashrama,2.9.79,628,site.atri-ashrama,2,new,
 191,Anasuya,anasūyā,being,human,2.9.84,629,person.anasuya,1,exists,"Atri's wife; gives Sita earrings made by Vishvakarma, garments and an unguent."
@@ -195,14 +195,14 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 194,Ascetic boy of the Sarayu,muni,being,human,2.7.25,505,person.sarayu-ascetic-boy,3,new,"Unnamed: the young ascetic Dasharatha shot by the Sarayu, in Dasharatha's account; called muni here, a vaishya by birth (2.7.27). Added at consolidation for its statement."
 195,Blind ascetic of the Sarayu,pitṛ,being,human,2.7.24,507,person.sarayu-blind-ascetic,3,exists,"Unnamed: the boy's father, first named as his waiting father (2.7.24); curses Dasharatha (2.7.45). Added at consolidation for its statement."
 1001,Rama leaves Atri's hermitage and enters the Dandaka forest,daṇḍakāraṇyapraveśa,event,episode,3.1,631,event.rama-enters-dandaka,2,new,Atri's pupils ferry the three across a river by boat before they enter the forest; Rama sets the order of march with Sita between the brothers.
-1009,Slaying of Viradha,virādhavadha,event,episode,3.1,632,event.viradha-slain,2,new,"Rama cuts off Viradha's arms, legs and head; a vidyadhara rises from the body, tells of a curse of Durvasas and receives a boon of release."
+1009,Slaying of Viradha,virādhavadha,event,episode,3.1,632,event.viradha-slain,2,exists,"Rama cuts off Viradha's arms, legs and head; a vidyadhara rises from the body, tells of a curse of Durvasas and receives a boon of release."
 1011,Durvasas,durvāsas,being,rishi,3.1.38,1473,person.durvasas,2,new,Named by Viradha as the sage whose curse made him a rakshasa; the critical text names Durvasas only in the Uttara Kanda (row 1473).
 1012,Viradha's hymn to Rama,virādhastuti,event,episode,3.1,,event.adhyatma-viradha-hymn,2,new,The freed vidyadhara praises Rama and asks for constant remembrance; Rama grants it. Not in the critical text (checked ledger.csv).
-1013,Sharabhanga gives Rama his merit and ascends,śarabhaṅgasvargagamana,event,episode,3.2,638,event.sharabhanga-ascends,2,new,"Sharabhanga offers Rama the fruit of his austerity, burns his body on a pyre while gazing on Rama and goes to Brahma's world."
+1013,Sharabhanga gives Rama his merit and ascends,śarabhaṅgasvargagamana,event,episode,3.2,638,event.sharabhanga-ascends,2,exists,"Sharabhanga offers Rama the fruit of his austerity, burns his body on a pyre while gazing on Rama and goes to Brahma's world."
 1014,Sharabhanga,śarabhaṅga,being,rishi,3.2.1,637,person.sharabhanga,2,exists,"Has waited a long time to see Rama, then enters the fire."
 1015,Hermitage of Sharabhanga,śarabhaṅga,place,ashrama,3.2.1,639,site.sharabhanga-ashrama,2,new,"Called Sharabhanga's forest at 3.2.1 and his dwelling at 3.2.12, where the sages gather."
 1018,Sages of the Dandaka forest recognise Rama and show him the bones,ṛṣiśaraṇāgati,event,episode,3.2,641,event.ascetics-seek-rama-protection,2,new,"The forest sages name Rama, Sita, Lakshmana, Bharata and Shatrughna as Hari, Lakshmi, a portion of Shesha and the conch and discus, show him skulls of sages eaten by rakshasas, and Rama vows to destroy the rakshasas."
-1028,Rama at Sutikshna's hermitage,sutīkṣṇāśramavāsa,event,episode,3.2,645,event.rama-with-sutikshna,2,new,"After some years among the hermitages Rama reaches Sutikshna, a worshipper of his mantra and pupil of Agastya, and sets out with him for Agastya."
+1028,Rama at Sutikshna's hermitage,sutīkṣṇāśramavāsa,event,episode,3.2,645,event.rama-with-sutikshna,2,exists,"After some years among the hermitages Rama reaches Sutikshna, a worshipper of his mantra and pupil of Agastya, and sets out with him for Agastya."
 1029,Sutikshna,sutīkṣṇa,being,rishi,3.2.25,640,person.sutikshna,2,exists,Here a pupil of Agastya and a worshipper of Rama's mantra; he guides Rama to his teacher.
 1030,Hermitage of Sutikshna,sutīkṣṇa,place,ashrama,3.2.25,646,site.sutikshna-ashrama,2,new,Described as famous and full of sages.
 1031,Agastya,agastya,being,rishi,3.2.26,103,person.agastya,1,exists,"Named as Sutikshna's teacher; receives Rama at 3.3, praises him and gives him weapons; his form of the fire rite is cited at 4.4.31."
@@ -210,20 +210,20 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 1033,Brother of Agastya,agastya,being,rishi,3.2.41,653,person.agastya-brother,2,new,"Unnamed younger brother (anuja) of Agastya, who hosts Rama for a night at 3.3.1-2."
 1034,Hermitage of Agastya's brother,agastya,place,ashrama,3.2.41,654,node:agastya-brother-ashrama,3,new,Named as the dwelling of Agastya's younger brother.
 1035,Rama at the hermitage of Agastya's brother,agastyānujāśrama,event,episode,3.3,648,event.vatapi-ilvala-tale,3,new,A one-night stay with a meal; the tale of Vatapi and Ilvala that the critical text tells here is absent.
-1036,Agastya's ashrama,agastya,place,ashrama,3.3.2,655,site.agastya-ashrama,1,new,Called Agastya's circle (maṇḍala) and likened to Brahma's world.
+1036,Agastya's ashrama,agastya,place,ashrama,3.3.2,655,site.agastya-ashrama,1,exists,Called Agastya's circle (maṇḍala) and likened to Brahma's world.
 1037,Agastya's hymn to Rama,agastyastuti,event,episode,3.3,,event.adhyatma-agastya-hymn,2,new,Agastya receives Rama and expounds the creation of the world from Rama's maya and the primacy of devotion and of the company of the good. Not in the critical text (checked ledger.csv).
-1040,Agastya arms Rama and directs him to Panchavati,agastyāstradāna,event,episode,3.3,658,event.agastya-gives-rama-weapons,2,new,"Agastya gives a bow placed with him by Indra for Rama, two inexhaustible quivers and a jewelled sword, and sends Rama to Panchavati on the Gautami."
-1042,Vishnu's bow given by Agastya,cāpa|aindra,object,weapon,3.3.45,659,artifact.vaishnava-bow,2,new,"Agastya's gift bow; the critical text calls it Vishnu's bow, here Indra deposited it, and Rama shoots Vali with an Aindra bow at 4.2.45. Identity rests on the shared role as Agastya's gift."
-1043,Panchavati,pañcavaṭī,place,forest,3.3.48,662,site.panchavati,1,new,Agastya places it two yojanas away on the bank of the Gautami; Lakshmana builds a dwelling there.
+1040,Agastya arms Rama and directs him to Panchavati,agastyāstradāna,event,episode,3.3,658,event.agastya-gives-rama-weapons,2,exists,"Agastya gives a bow placed with him by Indra for Rama, two inexhaustible quivers and a jewelled sword, and sends Rama to Panchavati on the Gautami."
+1042,Vishnu's bow given by Agastya,cāpa|aindra,object,weapon,3.3.45,659,artifact.vaishnava-bow,2,exists,"Agastya's gift bow; the critical text calls it Vishnu's bow, here Indra deposited it, and Rama shoots Vali with an Aindra bow at 4.2.45. Identity rests on the shared role as Agastya's gift."
+1043,Panchavati,pañcavaṭī,place,forest,3.3.48,662,site.panchavati,1,exists,Agastya places it two yojanas away on the bank of the Gautami; Lakshmana builds a dwelling there.
 1044,Godavari,godāvarī|gautamī,place,river,3.3.48,663,site.godavari,2,new,Named Gautami by Agastya; called Ganga at 3.4.10 and Godavari at 3.5.23.
 1045,Rama meets Jatayu,jaṭāyusamāgama,event,episode,3.4,664,event.rama-meets-jatayu,2,new,Rama takes Jatayu for a rakshasa; Jatayu names himself his father's friend and offers to guard Sita. The critical text's recitation of the Prajapatis and of Jatayu's descent (row 665) is absent.
-1047,Hermitage at Panchavati,pañcavaṭyāśrama,event,episode,3.4,710,event.panchavati-hermitage-built,2,new,"Lakshmana builds the dwelling on the north bank of the river, and the three live there at ease."
+1047,Hermitage at Panchavati,pañcavaṭyāśrama,event,episode,3.4,710,event.panchavati-hermitage-built,2,exists,"Lakshmana builds the dwelling on the north bank of the river, and the three live there at ease."
 1048,"Rama's teaching to Lakshmana on maya, knowledge and devotion",rāmagītā,event,episode,3.4,,event.adhyatma-rama-teaches-lakshmana-panchavati,2,new,"Asked by Lakshmana about release, Rama explains maya, the body, the means to knowledge and the place of devotion. Not in the critical text (checked ledger.csv); the winter description of row 711 is absent."
-1049,Shurpanakha's advances and mutilation,śūrpaṇakhāvirūpaṇa,event,episode,3.5,713,event.shurpanakha-mutilated,1,new,"Drawn by Rama's footprints, Shurpanakha woos Rama and then Lakshmana; on Rama's order Lakshmana cuts off her nose and ears."
-1050,Janasthana,janasthāna,place,region,3.5.1,625,site.janasthana,1,new,Shurpanakha's home; after the battle she tells Ravana it has been freed of fear for the sages.
+1049,Shurpanakha's advances and mutilation,śūrpaṇakhāvirūpaṇa,event,episode,3.5,713,event.shurpanakha-mutilated,1,exists,"Drawn by Rama's footprints, Shurpanakha woos Rama and then Lakshmana; on Rama's order Lakshmana cuts off her nose and ears."
+1050,Janasthana,janasthāna,place,region,3.5.1,625,site.janasthana,1,exists,Shurpanakha's home; after the battle she tells Ravana it has been freed of fear for the sages.
 1051,Shurpanakha,śūrpaṇakhā,being,rakshasa,3.5.6,714,person.shurpanakha,1,exists,Names herself as Ravana's sister living with her brother Khara; she reports to Ravana in Lanka and urges him to take Sita by guile.
 1052,Khara,khara,being,rakshasa,3.5.7,624,person.khara,1,exists,Brother of Shurpanakha and of Ravana; sends fourteen thousand rakshasas and is killed by Rama.
-1053,Battle of Janasthana,janasthānayuddha,event,episode,3.5,719,event.battle-of-janasthana,1,new,Khara sends fourteen thousand rakshasas with Trishiras and Dushana; Lakshmana takes Sita to a cave and Rama kills them all in half a watch. The critical text's prior skirmish with fourteen rakshasas (row 718) is absent.
+1053,Battle of Janasthana,janasthānayuddha,event,episode,3.5,719,event.battle-of-janasthana,1,exists,Khara sends fourteen thousand rakshasas with Trishiras and Dushana; Lakshmana takes Sita to a cave and Rama kills them all in half a watch. The critical text's prior skirmish with fourteen rakshasas (row 718) is absent.
 1054,Trishiras (Khara's general),triśiras,being,rakshasa,3.5.27,735,person.trishiras-khara-general,2,exists,Leader with Khara and Dushana; killed by Rama.
 1055,Dushana,dūṣaṇa,being,rakshasa,3.5.27,716,person.dushana,2,exists,Leader with Khara and Trishiras; killed by Rama.
 1056,Shurpanakha goes to Ravana,śūrpaṇakhāprarocanā,event,episode,3.5,740,event.shurpanakha-incites-ravana,2,new,"Shurpanakha falls at Ravana's feet in his assembly, reproaches him and praises Sita's beauty."
@@ -235,36 +235,36 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 1064,Ravana's journey to Maricha,rāvaṇamārīcābhigamana,event,episode,3.6,745,event.ravana-visits-maricha,2,new,"Ravana drives alone to Maricha, who lives as an ascetic beyond the ocean."
 1066,Southern ocean,udanvat|samudra|udadhi|vāridhi,place,ocean,3.6.2,920,site.southern-ocean,2,new,The ocean beyond which Maricha lives and which Ravana crosses to Lanka (3.7.65); the vanaras reach its shore at 4.7.23-25.
 1067,Maricha's counsel,mārīcavākya,event,episode,3.6,748,event.maricha-counsels-ravana,2,new,"Maricha recalls being struck into the sea at Vishvamitra's sacrifice and again in Dandaka, tells Ravana that Rama is Narayana, then agrees, preferring death at Rama's hands."
-1070,The golden deer,māyāmṛga,event,episode,3.6-7,749,event.golden-deer,1,new,"Maricha takes the form of a golden deer with silver spots; Rama pursues and kills him, and Maricha cries out in Rama's voice."
+1070,The golden deer,māyāmṛga,event,episode,3.6-7,749,event.golden-deer,1,exists,"Maricha takes the form of a golden deer with silver spots; Rama pursues and kills him, and Maricha cries out in Rama's voice."
 1071,Sita's illusory double is put in her place,māyāsītā,event,episode,3.7,,event.adhyatma-shadow-sita,1,new,"Knowing Ravana's plan, Rama tells Sita to leave a shadow of herself in the hut and to live unseen in the fire for a year; the illusory Sita asks for the deer and is carried off. Not in the critical text (checked ledger.csv; row 1271 is a different illusion made by Indrajit)."
-1074,Sita sends Lakshmana away,lakṣmaṇapreṣaṇa,event,episode,3.7,750,event.sita-sends-lakshmana,1,new,The illusory Sita accuses Lakshmana of wanting her and of being sent by Bharata; he leaves her in the care of the forest goddesses.
+1074,Sita sends Lakshmana away,lakṣmaṇapreṣaṇa,event,episode,3.7,750,event.sita-sends-lakshmana,1,exists,The illusory Sita accuses Lakshmana of wanting her and of being sent by Bharata; he leaves her in the care of the forest goddesses.
 1075,Abduction of Sita,sītāharaṇa,event,episode,3.7,751,event.ravana-abducts-sita,1,exists,"Ravana comes as a mendicant, names himself, shows his ten-headed form and lifts her with the ground she stands on."
 1076,Jatayu fights Ravana,jaṭāyurāvaṇayuddha,event,episode,3.7,758,event.jatayu-opposes-ravana,1,exists,"Jatayu wrecks Ravana's chariot, horses and bow; Ravana cuts his wings with a sword and goes on in another chariot."
 1077,Flight to Lanka; Sita in the Ashoka grove,laṅkāgamana,event,episode,3.7,759,event.ravana-flies-to-lanka,2,new,Sita drops ornaments tied in her upper cloth to five vanaras on a mountain; Ravana places her in the Ashoka grove under rakshasis and guards her as one would a mother. Ravana's courting and ultimatum (row 762) are absent here.
 1078,Sita's upper garment and ornaments,ābharaṇa|uttarīya,object,jewel,3.7.63,786,artifact.sita-ornaments,2,new,Ornaments tied in half of Sita's upper cloth and thrown to the vanaras; Sugriva shows them to Rama at 4.1.40.
-1079,Ashoka grove (Lanka),aśoka,place,grove,3.7.65,763,site.ashoka-vanika,1,new,Called the Ashoka wood (vipina) here and aśokavana by Sampati (4.7.51).
+1079,Ashoka grove (Lanka),aśoka,place,grove,3.7.65,763,site.ashoka-vanika,1,exists,Called the Ashoka wood (vipina) here and aśokavana by Sampati (4.7.51).
 1080,Rama finds the hermitage empty,rāmavilāpa,event,episode,3.8,764,event.rama-finds-hermitage-empty,2,new,"Rama reflects that he must grieve as a man though he made the illusory Sita, rebukes Lakshmana, laments and searches; Rama's wrath against the worlds (row 765) is absent."
-1081,Death of Jatayu,jaṭāyumaraṇa,event,episode,3.8,766,event.jatayu-dies,1,new,"The dying Jatayu names Ravana, calls Rama Vishnu and dies at his touch; Rama cremates him and he rises on a vimana in a form like Vishnu's."
+1081,Death of Jatayu,jaṭāyumaraṇa,event,episode,3.8,766,event.jatayu-dies,1,exists,"The dying Jatayu names Ravana, calls Rama Vishnu and dies at his touch; Rama cremates him and he rises on a vimana in a form like Vishnu's."
 1082,Jatayu's hymn to Rama,jaṭāyustuti,event,episode,3.8,,event.adhyatma-jatayu-hymn,2,new,"Jatayu in his divine form praises Rama, and Rama sends him to Vishnu's highest abode. Not in the critical text (checked ledger.csv)."
-1085,Freeing of Kabandha,kabandhavadha,event,episode,3.9,767,event.kabandha-freed,1,new,"Rama and Lakshmana cut off his arms; he tells of the curse and the thunderbolt, Lakshmana burns him in a pit, and a gandharva rises from the fire."
+1085,Freeing of Kabandha,kabandhavadha,event,episode,3.9,767,event.kabandha-freed,1,exists,"Rama and Lakshmana cut off his arms; he tells of the curse and the thunderbolt, Lakshmana burns him in a pit, and a gandharva rises from the fire."
 1087,Ashtavakra,aṣṭāvakra,being,rishi,3.9.17,1308,node:ashtavakra,2,new,"Curses Kabandha and foretells his release by Rama. The critical text names Ashtavakra only in Dasharatha's speech at 6.107.16; same name, a different role."
 1088,Kabandha's hymn to Rama,kabandhastuti,event,episode,3.9,,event.adhyatma-kabandha-hymn,2,new,The freed gandharva describes Rama's cosmic body and asks to keep Rama's human form in mind. Not in the critical text (checked ledger.csv).
 1089,Kashi,kāśī,place,city,3.9.51,46,polity.kashi,3,exists,Named by Kabandha as the place where Shankara gives the dying Rama's name.
 1090,Shabari receives Rama,śabarīsvargagamana,event,episode,3.10,776,event.shabari-receives-rama,1,exists,"Kabandha points Rama to Shabari; she honours him, tells of Sita in Lanka and of Sugriva at Rishyamuka, then enters the fire and is released."
 1092,Shabari's hermitage,śabarī|āśrama,place,ashrama,3.10.1,,site.adhyatma-shabari-ashrama,2,new,"Hermitage of Shabari's unnamed teachers near Pampa; the critical text places Shabari in Matanga's forest (row 775), which this text names only at 4.1.65 without linking it to her."
 1094,Rama teaches Shabari the ninefold devotion,navavidhabhakti,event,episode,3.10,,event.adhyatma-rama-teaches-shabari,2,new,"Rama tells Shabari that devotion, not sex, caste or rite, makes him visible, and lists nine means of devotion. Not in the critical text (checked ledger.csv)."
-1095,Pampa,pampā,place,lake,3.10.36,644,site.pampa,1,new,Named by Shabari; Rama reaches it at 4.1.1.
-1096,Rishyamuka,ṛṣyamūka,place,mountain,3.10.36,771,site.rishyamuka,1,new,"Sugriva's refuge, barred to Vali by a sage's curse."
+1095,Pampa,pampā,place,lake,3.10.36,644,site.pampa,1,exists,Named by Shabari; Rama reaches it at 4.1.1.
+1096,Rishyamuka,ṛṣyamūka,place,mountain,3.10.36,771,site.rishyamuka,1,exists,"Sugriva's refuge, barred to Vali by a sage's curse."
 1099,Rama reaches Pampa,pampādarśana,event,episode,4.1,777,event.rama-reaches-pampa,2,new,Rama admires the lake and walks along it towards Rishyamuka; the long spring lament of the critical text (row 779) is absent.
-1100,Hanuman meets Rama,hanumatsamāgama,event,episode,4.1,780,event.hanuman-meets-rama,1,new,"Sugriva sends Hanuman disguised as a young brahmin; Hanuman takes the brothers for Nara and Narayana, names himself, and carries them on his shoulders to Sugriva."
+1100,Hanuman meets Rama,hanumatsamāgama,event,episode,4.1,780,event.hanuman-meets-rama,1,exists,"Sugriva sends Hanuman disguised as a young brahmin; Hanuman takes the brothers for Nara and Narayana, names himself, and carries them on his shoulders to Sugriva."
 1102,Nara and Narayana,naranārāyaṇa,being,rishi,4.1.16,,node:nara-narayana,3,new,"Named by Hanuman, who guesses that the two princes are Nara and Narayana. Not in ledger.csv."
 1104,Anjana (mother of Hanuman),añjanī|añjanā,being,vanara,4.1.24,998,person.anjana,2,exists,Named in Hanuman's self-description as the one in whose womb he was born; the text spells her Anjani.
-1105,Alliance of Rama and Sugriva before the fire,sakhya,event,episode,4.1,784,event.rama-sugriva-alliance,1,new,Hanuman lights a fire and the two embrace with it as witness; Sugriva vows to recover Sita and Rama to kill Vali.
+1105,Alliance of Rama and Sugriva before the fire,sakhya,event,episode,4.1,784,event.rama-sugriva-alliance,1,exists,Hanuman lights a fire and the two embrace with it as witness; Sugriva vows to recover Sita and Rama to kill Vali.
 1106,Sugriva shows Sita's ornaments,ābharaṇadarśana,event,episode,4.1,785,event.sugriva-shows-sita-ornaments,2,new,Sugriva tells of a woman carried through the sky calling on Rama and shows the ornaments he hid in a cave; Rama weeps over them.
 1107,Sugriva's account of the feud with Vali,vālisugrīvavaira,event,episode,4.1,787,event.sugriva-tells-vali-feud,1,new,"Maya's son Mayavi challenges Vali; Sugriva, thinking Vali dead in the cave, blocks it and is made king; Vali returns, beats him, drives him out and keeps his wife."
 1108,Mayavi,māyāvin,being,asura,4.1.47,789,person.mayavi,2,exists,Called Maya's son; the critical text makes him Dundubhi's son in the Kishkindha Kanda and Maya's in the Uttara.
 1109,Maya,maya,being,asura,4.1.47,761,person.maya-danava,3,exists,Named only in Mayavi's epithet mayaputra.
-1110,Kishkindha,kiṣkindhā,place,city,4.1.47,790,site.kishkindha,1,new,Vali's city; Sugriva rules there after Vali's death.
+1110,Kishkindha,kiṣkindhā,place,city,4.1.47,790,site.kishkindha,1,exists,Vali's city; Sugriva rules there after Vali's death.
 1111,Dundubhi slain by Vali and Matanga's curse,dundubhivadha,event,episode,4.1,791,event.vali-slays-dundubhi,2,new,Vali kills the buffalo-shaped Dundubhi and flings his head into Matanga's hermitage; Matanga curses Vali to die if he comes to the mountain.
 1112,Dundubhi,dundubhi,being,asura,4.1.61,788,person.dundubhi,2,exists,Comes to Kishkindha in the form of a great buffalo; Vali kills him.
 1113,Matanga's ashrama and forest,mātaṅga,place,ashrama,4.1.65,775,site.matangavana,2,new,The hermitage near which Dundubhi's head falls; here not linked to Shabari.
@@ -272,24 +272,24 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 1115,Rama casts Dundubhi's skull and pierces seven palms,tālabheda,event,episode,4.1,792,event.rama-pierces-seven-salas,1,new,"Rama flicks the skull ten yojanas with his toe, and his arrow pierces seven tala palms, the hill and the earth and returns to the quiver; the critical text has sala trees."
 1116,Sugriva's hymn to Rama,sugrīvastuti,event,episode,4.1,,event.adhyatma-sugriva-hymn,2,new,Sugriva renounces the wish for victory and family and asks only for devotion. Not in the critical text (checked ledger.csv).
 1117,First duel of Vali and Sugriva,prathamayuddha,event,episode,4.2,796,event.vali-sugriva-first-duel,1,new,Rama cannot tell the brothers apart and holds his arrow; Lakshmana hangs a flower garland on Sugriva. The critical text's passage by the Saptajana hermitage (row 798) is absent.
-1118,Second duel and the shooting of Vali,vālivadha,event,episode,4.2,804,event.rama-shoots-vali,1,new,"Tara tries to restrain Vali with news from Angada; Vali, calling Rama Narayana, goes out, and Rama shoots him from behind a tree with the Aindra bow."
+1118,Second duel and the shooting of Vali,vālivadha,event,episode,4.2,804,event.rama-shoots-vali,1,exists,"Tara tries to restrain Vali with news from Angada; Vali, calling Rama Narayana, goes out, and Rama shoots him from behind a tree with the Aindra bow."
 1119,Tara (queen),tārā,being,vanara,4.2.20,793,person.tara,1,exists,"Vali's queen; after his death Rama's teaching frees her, and she later lives with Sugriva."
 1120,Angada (vanara),aṅgada,being,vanara,4.2.25,805,person.angada,1,exists,Son of Vali and Tara; made heir apparent by Sugriva and leads the southern search.
 1121,Vali reproaches Rama and Rama replies,vālirāmasaṃvāda,event,episode,4.2,806,event.vali-rama-dialogue,1,new,"Vali charges Rama with killing from hiding; Rama answers that Vali took his younger brother's wife, and Vali, recognising him as the Lord, asks for his son's welfare."
 1123,Vali's death,vālimokṣa,event,episode,4.2,809,event.vali-dies,1,new,"Rama draws out the arrow at Vali's request; Vali leaves the vanara body, becomes Indra and reaches the highest state."
-1124,Tara's lament over Vali,tārāvilāpa,event,episode,4.3,808,event.tara-laments-vali,1,new,Tara asks Rama to kill her with the same arrow so that she may join her husband.
+1124,Tara's lament over Vali,tārāvilāpa,event,episode,4.3,808,event.tara-laments-vali,1,exists,Tara asks Rama to kill her with the same arrow so that she may join her husband.
 1125,Rama's teaching to Tara,tāropadeśa,event,episode,4.3,,event.adhyatma-rama-teaches-tara,2,new,"Rama tells Tara that neither body nor self is a fit object of grief and shows her his form; she and Sugriva are freed of ignorance. Not in the critical text, where Rama only consoles her (checked ledger.csv, row 808)."
 1126,Ruma,rumā,being,vanara,4.3.11,807,person.ruma,2,exists,Named by Tara as the wife with whom Sugriva will enjoy the kingdom; seen in his embrace at 4.5.50.
 1127,Funeral of Vali,vālisaṃskāra,event,episode,4.3,811,event.vali-funeral,2,new,"At Rama's word Sugriva has Vali carried with royal honours, with Tara and Angada, and performs the rites."
 1128,Consecration of Sugriva and Angada,sugrīvābhiṣeka,event,episode,4.3,812,event.sugriva-consecrated,1,new,Rama will not enter the city for fourteen years and tells Sugriva to consecrate himself and make Angada heir apparent; Lakshmana goes with him.
-1129,Rama and Lakshmana on Pravarshana in the rains,pravarṣaṇavāsa,event,episode,4.3-4,821,event.rama-on-prasravana,2,new,They live in a crystal cave on the peak through the rains; siddhas attend Rama in the form of beasts and birds.
-1130,Prasravana (near Kishkindha),pravarṣaṇa,place,mountain,4.3.53,822,site.prasravana,2,new,The rainy-season mountain; the critical text calls it Prasravana. Identity rests on the shared role.
+1129,Rama and Lakshmana on Pravarshana in the rains,pravarṣaṇavāsa,event,episode,4.3-4,821,event.rama-on-prasravana,2,exists,They live in a crystal cave on the peak through the rains; siddhas attend Rama in the form of beasts and birds.
+1130,Prasravana (near Kishkindha),pravarṣaṇa,place,mountain,4.3.53,822,site.prasravana,2,exists,The rainy-season mountain; the critical text calls it Prasravana. Identity rests on the shared role.
 1131,Rama teaches Lakshmana ritual worship,kriyāyoga,event,episode,4.4,,event.adhyatma-kriya-yoga,2,new,"At Lakshmana's request Rama sets out the rite of worshipping him in image, fire or heart, with Agastya's form of the fire offering. Not in the critical text (checked ledger.csv)."
 1133,Vyasa,vyāsa,being,rishi,4.4.9,,person.vyasa,3,new,Named by Lakshmana with Narada and Brahma; not in ledger.csv.
 1134,Hanuman counsels Sugriva; the vanaras summoned,hanumatsugrīvasaṃvāda,event,episode,4.4,824,event.hanuman-counsels-sugriva,2,new,Hanuman warns Sugriva that he has forgotten Rama's service; Sugriva has ten thousand vanaras sent to call all vanaras from the seven continents within a fortnight.
 1135,Rama's lament; Lakshmana sent to Kishkindha,lakṣmaṇapreṣaṇa,event,episode,4.5,825,event.lakshmana-sent-to-kishkindha,2,new,"Rama grieves at nightfall, threatens Sugriva and sends Lakshmana to frighten but not kill him; the narrator explains the Lord's grief as play."
 1136,Ramayana (poem),rāmāyaṇa,object,text,4.5.21,1525,text.valmiki-ramayana,3,exists,Named by the narrator as the story the Lord acts out so that it may be told for the world's release.
-1137,Lakshmana's wrath at Kishkindha and Tara's intercession,lakṣmaṇakopa,event,episode,4.5,826,event.lakshmana-wrath-kishkindha,1,new,"Angada, Hanuman and Tara calm Lakshmana; he finds Sugriva with Ruma, rebukes him, is checked by Hanuman, and Sugriva rides out with him to Rama."
+1137,Lakshmana's wrath at Kishkindha and Tara's intercession,lakṣmaṇakopa,event,episode,4.5,826,event.lakshmana-wrath-kishkindha,1,exists,"Angada, Hanuman and Tara calm Lakshmana; he finds Sugriva with Ruma, rebukes him, is checked by Hanuman, and Sugriva rides out with him to Rama."
 1138,Nila,nīla,being,vanara,4.5.62,800,person.nila,1,exists,Named among the leaders escorting Sugriva to Rama and in Sugriva's list at 4.6.13.
 1139,Muster of the vanara chiefs,vānarasenā,event,episode,4.6,844,event.vanara-muster,1,new,"Sugriva presents the arriving host, born of portions of the gods, and names its chiefs."
 1140,Jambavan,jāmbavat,being,riksha,4.6.11,818,person.jambavan,1,exists,Lord of the rikshas and Sugriva's chief minister; rouses Hanuman to the leap.
@@ -309,11 +309,11 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 1154,Dispatch of the southern search party,dakṣiṇadiśāpreṣaṇa,event,episode,4.6,890,event.southern-search-party,1,new,"Sugriva sends parties in all directions but names only the southern one under Angada, with a month's limit on pain of death. The other three parties (rows 856, 933, 952) are not described."
 1155,Dvivida,dvivida,being,vanara,4.6.24,813,person.dvivida,2,exists,Member of the southern party.
 1156,Rama gives his ring to Hanuman,aṅgulīyakadāna,event,episode,4.6,977,event.rama-gives-ring,1,new,Rama gives Hanuman a ring inscribed with his name as a token for Sita.
-1157,Rama's signet ring,aṅgulīyaka,object,jewel,4.6.28,978,artifact.rama-signet-ring,1,new,Rama's ring bearing the letters of his name.
+1157,Rama's signet ring,aṅgulīyaka,object,jewel,4.6.28,978,artifact.rama-signet-ring,1,exists,Rama's ring bearing the letters of his name.
 1158,Southern party in the Vindhya,vindhyabhramaṇa,event,episode,4.6,982,event.southern-party-in-vindhya,2,new,"In the Vindhya some vanaras kill a huge rakshasa, taking him for Ravana, then wander thirsty."
 1159,Vindhya,vindhya,place,mountain,4.6.31,17,site.vindhya,1,new,The southern party searches it; Sampati fell on its summit (4.8.5).
 1160,Svayamprabha's cave,gahvara|guhā,place,cave,4.6.34,986,site.svayamprabha-cave,2,new,"A cavern marked by water birds, leading to Hema's city; named only as gahvara and guhā."
-1161,The vanaras in Svayamprabha's cave,svayamprabhābila,event,episode,4.6,985,event.svayamprabha-cave,1,new,"The vanaras enter the dark cave, find a city and an ascetic woman who feeds them, tells her story and sends them out with eyes shut."
+1161,The vanaras in Svayamprabha's cave,svayamprabhābila,event,episode,4.6,985,event.svayamprabha-cave,1,exists,"The vanaras enter the dark cave, find a city and an ascetic woman who feeds them, tells her story and sends them out with eyes shut."
 1162,Hema,hemā,being,celestial,4.6.51,987,person.hema,2,exists,"Daughter of Vishvakarman who pleased Shiva by dancing and received the city; the critical text makes her an apsaras loved by Maya, with the city from Brahma."
 1164,Svayamprabha,svayamprabhā,being,gandharva,4.6.53,988,person.svayamprabha,2,exists,"Hema's friend, daughter of an unnamed divine gandharva (the critical text: of Merusavarni); she goes to Rama, praises him and dies at Badari."
 1165,Svayamprabha goes to Rama and is released at Badari,svayamprabhāmokṣa,event,episode,4.6,,event.adhyatma-svayamprabha-meets-rama,2,new,"Svayamprabha comes to Rama, praises him, asks for unwavering devotion and is sent to Badarivana, where she leaves the body. Not in the critical text, where she stays in her cave (checked ledger.csv)."
@@ -321,7 +321,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 1168,Badarivana,badarīvana,place,forest,4.6.83,,site.badarivana,2,new,Rama sends Svayamprabha there to leave the body; not in ledger.csv.
 1169,Angada resolves to fast to death,prāyopaveśa,event,episode,4.7,989,event.angada-prayopavesha,1,new,"Fearing Sugriva, Angada weeps; Hanuman consoles him, and later all sit on darbha grass on the shore to die."
 1170,Hanuman reveals the divine identities to Angada,hanumadrahasya,event,episode,4.7,,event.adhyatma-hanuman-reveals-to-angada,2,new,"Hanuman tells Angada that Rama is Narayana, Sita maya, Lakshmana Shesha, and the vanaras Vishnu's attendants born in vanara form. Not in the critical text (checked ledger.csv)."
-1172,Sampati meets the vanaras,sampātisamāgama,event,episode,4.7,990,event.sampati-meets-vanaras,1,new,"Sampati comes out of a cave on Mahendra meaning to eat the vanaras, hears Jatayu's name, learns of his death and offers him water."
+1172,Sampati meets the vanaras,sampātisamāgama,event,episode,4.7,990,event.sampati-meets-vanaras,1,exists,"Sampati comes out of a cave on Mahendra meaning to eat the vanaras, hears Jatayu's name, learns of his death and offers him water."
 1173,Sampati (vulture),sampāti,being,bird,4.7.35,709,person.sampati,1,exists,"Jatayu's brother; with burnt wings, he locates Sita for the vanaras and his wings grow again."
 1174,Sampati's tidings of Lanka,sampātivākya,event,episode,4.7,991,event.sampati-locates-sita,1,new,Sampati tells them Lanka is on Trikuta a hundred yojanas out to sea and that he can see Sita in the Ashoka grove.
 1175,Trikuta,trikūṭa,place,mountain,4.7.51,1010,site.trikuta,2,new,Named by Sampati as Lanka's mountain.
@@ -331,10 +331,10 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 1180,Nishakara,candramas,being,rishi,4.8.8,994,person.nishakara,2,new,"Called Chandrama (candranāmā at 4.8.53) here and Nishakara in the critical text; both names mean the moon, and the role is the same."
 1181,Chandrama's teaching on the body and rebirth,candramopadeśa,event,episode,4.8,,event.adhyatma-chandrama-teaches-sampati,2,new,"The sage explains bondage through the body, the growth of the embryo and the knowledge that frees, before foretelling the vanaras' coming. Not in the critical text (checked ledger.csv)."
 1182,The vanaras at the ocean shore; boasts of leaping,laṅghanasāmarthya,event,episode,4.9,996,event.vanaras-boast-leaps,1,new,Each states his range; Jambavan recalls circling Trivikrama twenty-one times; Angada can go but doubts his return.
-1184,Jambavan rouses Hanuman,hanumatprabodhana,event,episode,4.9,997,event.jambavan-rouses-hanuman,1,new,Jambavan reminds Hanuman that he is Vayu's son and leapt at the sun as an infant; Hanuman roars and grows.
+1184,Jambavan rouses Hanuman,hanumatprabodhana,event,episode,4.9,997,event.jambavan-rouses-hanuman,1,exists,Jambavan reminds Hanuman that he is Vayu's son and leapt at the sun as an infant; Hanuman roars and grows.
 1185,Hanuman grows and ascends Mahendra,mahendrārohaṇa,event,episode,4.9,1000,event.hanuman-ascends-mahendra,1,new,Jambavan bids him only find Sita; Hanuman goes to the summit of Mahendra.
 2002,Samudra (the Ocean),samudra,being,deity,5.1.1,448,person.samudra,2,exists,"The ocean Hanuman crosses; personified at 5.1.26, where he bids Mainaka rise, and at 6.3.68, where he appears to Rama and offers a passage."
-2004,Hanuman leaps the ocean,,event,episode,5.1.1-9,1001,event.hanuman-leaps-the-ocean,1,new,Hanuman meditates on Rama and leaps south toward Lanka while the gods watch. The critical text has him leap from Mahendra; no mountain is named here.
+2004,Hanuman leaps the ocean,,event,episode,5.1.1-9,1001,event.hanuman-leaps-the-ocean,1,exists,Hanuman meditates on Rama and leaps south toward Lanka while the gods watch. The critical text has him leap from Mahendra; no mountain is named here.
 2009,Surasa,surasā,being,deity,5.1.10,702,person.surasa,2,new,"Mother of the nagas, sent by the gods to test Hanuman's strength."
 2010,Surasa tests Hanuman,,event,episode,5.1.10-25,1005,event.surasa-tests-hanuman,2,new,"Surasa demands that Hanuman enter her mouth; he grows, then shrinks to thumb size, passes through and wins her blessing."
 2011,Mainaka,maināka,being,mountain,5.1.26,1003,person.mainaka,2,exists,Golden mountain in the ocean; rises at Samudra's bidding to offer Hanuman rest and appears in human form on its peak.
@@ -342,13 +342,13 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2013,Sons of Sagara,sagara,being,human,5.1.27,258,person.sagara-sons,3,new,Samudra recalls that the Sagaras enlarged him and that Rama is born in Sagara's line (5.1.27-28); named only in the plural.
 2014,Hanuman kills Simhika,,event,episode,5.1.34-39,1006,event.hanuman-kills-simhika,2,new,"Simhika halts Hanuman by his shadow; he drops into the water and kills her, then reaches the southern shore."
 2015,Simhika,siṃhikā,being,rakshasa,5.1.35,1007,person.simhika,2,new,Shadow-seizer who lives in the ocean and seizes Hanuman by his shadow; he kills her.
-2016,Hanuman enters Lanka and overcomes Lankini,,event,episode,5.1.39-57,1009,event.hanuman-enters-lanka,2,new,"Hanuman shrinks, enters at night and fells the guardian Lankini, who recalls Brahma's prophecy and directs him to the Ashoka grove. The guardian is absent from the critical text's entry episode."
+2016,Hanuman enters Lanka and overcomes Lankini,,event,episode,5.1.39-57,1009,event.hanuman-enters-lanka,2,exists,"Hanuman shrinks, enters at night and fells the guardian Lankini, who recalls Brahma's prophecy and directs him to the Ashoka grove. The guardian is absent from the critical text's entry episode."
 2020,Lankini,laṅkinī,being,rakshasa,5.1.44,,person.lankini,2,new,"The city of Lanka in the shape of a rakshasi; she strikes Hanuman at the gate, is felled by his fist and recalls Brahma's prophecy. Not in the critical text, which has no personified Lanka (ledger row 1009 notes)."
 2025,Shimshapa tree,śiṃśapā,place,tree,5.1.55,1056,site.shimshapa-tree,2,new,Great tree in the middle of the Ashoka grove under which Sita sits.
 2027,Hanuman finds Sita in the Ashoka grove,,event,episode,5.2.1-12,1055,event.hanuman-reaches-ashoka-grove,1,exists,"Hanuman searches the palace by night and, following Lankini's word, finds Sita under the Shimshapa tree."
 2028,Chaitya palace,caityaprāsāda,place,building,5.2.6,1057,site.chaitya-palace,2,new,Tall pillared palace in the Ashoka grove; Hanuman wrecks it (5.3.76-78).
 2029,Ravana's dream of the vanara,,event,episode,5.2.15-19,,event.adhyatma-ravana-dreams-of-the-vanara,2,new,"Ravana, always thinking of Rama and wishing to die by him, dreams that a vanara sent by Rama watches from a tree and resolves to wound Sita with words so the vanara will report it. Not in the critical text."
-2030,Ravana threatens Sita; Mandodari restrains him,,event,episode,5.2.20-43,1059,event.ravana-threatens-sita,2,new,"Ravana courts Sita and sets a two-month limit; when he draws his sword Mandodari holds him back. In the critical text it is the rakshasi Dhanyamalini who leads him away, not Mandodari."
+2030,Ravana threatens Sita; Mandodari restrains him,,event,episode,5.2.20-43,1059,event.ravana-threatens-sita,2,exists,"Ravana courts Sita and sets a two-month limit; when he draws his sword Mandodari holds him back. In the critical text it is the rakshasi Dhanyamalini who leads him away, not Mandodari."
 2032,Mandodari,mandodarī,being,rakshasa,5.2.38,1054,person.mandodari,1,exists,"Ravana's chief wife; restrains him from killing Sita, is dragged out by Angada at the homa and recounts Rama's earlier forms."
 2033,Rakshasis threaten Sita,,event,episode,5.2.43-46,1063,event.rakshasis-threaten-sita,2,new,The rakshasi guards threaten to cut up and eat Sita.
 2034,Trijata,trijaṭā,being,rakshasa,5.2.47,1075,person.trijata,1,exists,Old rakshasi who stops the guards and tells her dream of Rama's victory.
@@ -356,17 +356,17 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2038,Sita resolves to die,,event,episode,5.2.56-58;5.3.1-2,1076,event.sita-omens-in-ashoka-grove,2,new,"Despairing, Sita plans to hang herself with her braid."
 2039,Hanuman recounts Rama's story to Sita,,event,episode,5.3.3-15,1077,event.hanuman-speaks-to-sita,2,new,From the tree Hanuman softly tells the story of Dasharatha's sons down to his own arrival.
 2052,Hanuman shows himself and gives Rama's ring,,event,episode,5.3.16-37,1080,event.hanuman-gives-rama-ring,1,new,"Hanuman descends, allays Sita's fear that he is Ravana in disguise, tells of the alliance and gives the ring."
-2055,Sita gives the chudamani and tells of the crow,,event,episode,5.3.37-66,1087,event.sita-gives-chudamani,1,new,"Sita asks for rescue within two months, gives her hair jewel and recounts the crow episode; Hanuman shows his true size to reassure her."
-2056,Sita's chudamani,cūḍāmaṇi,object,jewel,5.3.52,1090,artifact.sita-chudamani,2,new,Hair jewel Sita gives Hanuman as a token for Rama; śiroratna at 5.5.53.
+2055,Sita gives the chudamani and tells of the crow,,event,episode,5.3.37-66,1087,event.sita-gives-chudamani,1,exists,"Sita asks for rescue within two months, gives her hair jewel and recounts the crow episode; Hanuman shows his true size to reassure her."
+2056,Sita's chudamani,cūḍāmaṇi,object,jewel,5.3.52,1090,artifact.sita-chudamani,2,exists,Hair jewel Sita gives Hanuman as a token for Rama; śiroratna at 5.5.53.
 2058,The crow (son of Indra),kāka,being,bird,5.3.54,1088,person.crow-son-of-indra,2,new,Crow of Indra (aindra) that clawed Sita at Chitrakuta and lost an eye to Rama's grass-blade weapon; no proper name here either.
 2060,Hanuman wrecks the Ashoka grove and the Chaitya palace,,event,episode,5.3.67-77,1091,event.hanuman-wrecks-ashoka-grove,2,new,"After eating fruit with Sita's leave, Hanuman uproots the grove except Sita's tree and breaks the Chaitya palace, killing its guards."
 2061,Hanuman kills the Kinkaras,,event,episode,5.3.78-82,1092,event.hanuman-kills-kinkaras,2,new,Ravana sends a myriad of kinkaras; Hanuman crushes them with an iron club.
 2062,Hanuman kills the five generals,,event,episode,5.3.83-84,1097,event.hanuman-kills-five-generals,2,new,"Five unnamed generals killed with the iron pillar; here they come before the ministers' sons, the reverse of the critical text's order."
 2063,Hanuman kills the seven ministers' sons,,event,episode,5.3.84-85,1096,event.hanuman-kills-ministers-sons,2,new,Seven unnamed sons of ministers killed.
 2064,Aksha,akṣa,being,rakshasa,5.3.86,1102,person.aksha,2,exists,"Prince, son of Ravana and Mandodari, killed by Hanuman."
-2065,Hanuman kills Aksha,,event,episode,5.3.86-88,1103,event.hanuman-kills-akshakumara,2,new,Hanuman leaps into the sky and strikes Aksha's head with a club.
+2065,Hanuman kills Aksha,,event,episode,5.3.86-88,1103,event.hanuman-kills-akshakumara,2,exists,Hanuman leaps into the sky and strikes Aksha's head with a club.
 2066,Indrajit,indrajit,being,rakshasa,5.3.89,1025,person.indrajit,1,exists,"Ravana's son Meghanada; binds Hanuman, fells the vanaras with the Brahma weapon, and is killed by Lakshmana at Nikumbhila."
-2067,Indrajit binds Hanuman with the Brahma weapon,,event,episode,5.3.89-98,1104,event.indrajit-binds-hanuman,1,new,Indrajit offers to go in his father's place and binds Hanuman with the Brahma weapon.
+2067,Indrajit binds Hanuman with the Brahma weapon,,event,episode,5.3.89-98,1104,event.indrajit-binds-hanuman,1,exists,Indrajit offers to go in his father's place and binds Hanuman with the Brahma weapon.
 2068,Brahma weapon,brahmāstra,object,weapon,5.3.92,115,artifact.brahmastra,2,new,"Indrajit binds Hanuman with it (named brahmapāśa at 5.3.92, brahmāstra at 5.3.98) and later fells the vanara army (6.5.66)."
 2069,Hanuman before Ravana,,event,episode,5.4.1-29,1105,event.hanuman-before-ravana,2,new,Hanuman tells Prahasta and Ravana his errand and urges Ravana toward devotion to Rama; Ravana orders him killed.
 2070,Prahasta,prahasta,being,rakshasa,5.4.4,1019,person.prahasta,2,exists,"Ravana's minister who questions Hanuman; later leads the rakshasas in battle (6.5.45, 6.5.79)."
@@ -374,10 +374,10 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2073,Vishravas,paulastya,being,rishi,1.2.23,77,person.vishravas,3,exists,"Ravana's father, named only by the patronymic Paulastya, a descendant of Pulastya (paulastyatanaya 1.2.23, 3.7.45, 6.4.52; paulastyaputra 5.4.16); the verses could also be read as naming Pulastya's line generally."
 2075,Vibhishana forbids killing an envoy,,event,episode,5.4.30-33,1108,event.vibhishana-saves-envoy,2,new,Vibhishana stops Ravana from killing Hanuman and proposes a mark instead.
 2076,Hanuman's tail is set alight,,event,episode,5.4.34-41,1109,event.hanuman-tail-set-alight,2,new,The rakshasas wrap and fire Hanuman's tail and parade him; he slips his bonds at the western gate.
-2077,Hanuman burns Lanka,,event,episode,5.4.42-47,1110,event.hanuman-burns-lanka,1,new,"Hanuman burns the city, sparing Vibhishana's house, and quenches his tail in the sea."
+2077,Hanuman burns Lanka,,event,episode,5.4.42-47,1110,event.hanuman-burns-lanka,1,exists,"Hanuman burns the city, sparing Vibhishana's house, and quenches his tail in the sea."
 2079,Hanuman takes leave of Sita and offers to carry her,,event,episode,5.5.1-8,1084,event.sita-declines-hanumans-offer,2,new,"Before leaving, Hanuman offers to carry Sita to Rama; she declines for Rama's glory. In the critical text the offer comes before the grove is wrecked."
 2080,Hanuman's return leap and report to the vanaras,,event,episode,5.5.9-16,1112,event.hanuman-returns-to-mahendra,2,new,"Hanuman leaps back from a mountain, pressing it to the ground, and tells the waiting vanaras in brief."
-2081,The vanaras raid Madhuvana,,event,episode,5.5.17-35,1118,event.vanaras-raid-madhuvana,2,new,"The vanaras drink the honey and beat the guards; Dadhimukha complains to Sugriva, who infers success and summons them."
+2081,The vanaras raid Madhuvana,,event,episode,5.5.17-35,1118,event.vanaras-raid-madhuvana,2,exists,"The vanaras drink the honey and beat the guards; Dadhimukha complains to Sugriva, who infers success and summons them."
 2083,Madhuvana,madhuvana,place,forest,5.5.18,1119,site.madhuvana,2,new,"Sugriva's honey grove, guarded by Dadhimukha; named as the grove called Madhu at 5.5.18 and madhuvana at 5.5.25."
 2085,Hanuman reports to Rama,,event,episode,5.5.36-64,1121,event.hanuman-reports-to-rama,2,new,Hanuman tells Rama all and gives the hair jewel; Rama embraces him as his devotee.
 2086,Rama honours Hanuman; Hanuman describes Lanka's defences,,event,episode,6.1.1-26,1122,event.hanuman-describes-lanka,2,new,"Rama praises Hanuman's deed; Sugriva encourages him; Hanuman describes the walls, gates and garrisons of Lanka."
@@ -400,7 +400,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2120,Shuka,śuka,being,rakshasa,6.3.49,1027,person.shuka,2,exists,Ravana's envoy and spy; once a brahmin cursed by Agastya to be a rakshasa until he saw Rama (6.5.5-24).
 2121,Shuka's embassy to Sugriva,,event,episode,6.3.49-58,1154,event.shuka-sarana-catalogue,2,new,"Shuka delivers Ravana's message from the air; the vanaras seize him, Rama spares him and Sugriva answers defiantly."
 2123,Shardula,śārdūla,being,rakshasa,6.3.59,1170,person.shardula,2,exists,Rakshasa spy who reports the vanara army to Ravana.
-2124,Rama and the Ocean,,event,episode,6.3.60-85,1152,event.rama-confronts-the-ocean,2,new,"Rama draws his bow to dry the ocean; Samudra appears, praises him, and has the arrow loosed at Drumakulya, then names Nala to build the bridge. The critical text has three nights' vigil and lacks the Drumakulya target (ledger row 1152 notes)."
+2124,Rama and the Ocean,,event,episode,6.3.60-85,1152,event.rama-confronts-the-ocean,2,exists,"Rama draws his bow to dry the ocean; Samudra appears, praises him, and has the arrow loosed at Drumakulya, then names Nala to build the bridge. The critical text has three nights' vigil and lacks the Drumakulya target (ledger row 1152 notes)."
 2125,Drumakulya,drumakulya,place,region,6.3.81,,site.drumakulya,3,new,Region north of the ocean whose sinful folk trouble Samudra; Rama's arrow destroys them. Absent from the critical text (ledger row 1152 notes).
 2126,Abhira,ābhīra,place,region,6.3.82,934,node:abhira,3,new,The Abhira country (ābhīramaṇḍala) struck by Rama's arrow; in the critical text a name in the list of southern regions.
 2129,Nala builds the bridge; the army crosses,,event,episode,6.3.86-87;6.4.5-8,1153,event.rama-setu-built,1,exists,"Nala builds the bridge with the vanaras in five days (14, 20, 21, 22 and 23 yojanas) and the army reaches Suvela."
@@ -421,7 +421,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2149,Siege and first assault on Lanka,,event,episode,6.5.46-64,1187,event.first-assault-on-lanka,2,new,The rakshasas sally from every gate; the vanara chiefs storm the walls and three quarters of the rakshasa force fall.
 2150,Kumuda,kumuda,being,vanara,6.5.54,835,person.kumuda,3,exists,Vanara chief in the assault.
 2153,Indrajit's Brahma weapon fells the vanaras,,event,episode,6.5.65-70,1238,event.indrajit-brahmastra,2,new,"Invisible, Indrajit fells the army with the Brahma weapon; Rama stands still to honour the weapon, then threatens to burn him, and Indrajit withdraws. In the critical text Rama and Lakshmana fall as well."
-2156,Hanuman brings Drona mountain (first time),,event,episode,6.5.71-74,1246,event.hanuman-brings-herb-mountain,1,new,"Sent by Rama, Hanuman brings Drona mountain from the Ocean of Milk, revives the army and returns it. In the critical text Jambavan sends him."
+2156,Hanuman brings Drona mountain (first time),,event,episode,6.5.71-74,1246,event.hanuman-brings-herb-mountain,1,exists,"Sent by Rama, Hanuman brings Drona mountain from the Ocean of Milk, revives the army and returns it. In the critical text Jambavan sends him."
 2157,Drona mountain,droṇa,place,mountain,6.5.72,1208,node:drona-mountain,2,new,Herb mountain in the Ocean of Milk that Hanuman brings twice.
 2158,General sortie of the rakshasa champions,,event,episode,6.5.75-86,1233,event.sortie-of-ravanas-sons,2,new,"Ravana sends Atikaya, Prahasta, Mahanada, Mahodara, Devashatru, Nikumbha, Devantaka and Narantaka; all are slain by Rama, Sugriva, Hanuman, Angada, Lakshmana and the troop leaders, the killers unassigned. The critical text gives these deaths separate sorties (rows 1212, 1233, 1235, 1265)."
 2159,Mahanada,mahānāda,being,rakshasa,6.5.79,1214,person.mahanada,3,new,"Rakshasa in the general sortie (dual mahānādamahodarau); identity with the critical text's Mahanada, Prahasta's minister, is uncertain."
@@ -438,7 +438,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2175,Anaranya,anaraṇya,being,human,6.7.46,361,person.anaranya,2,exists,King who cursed Ravana that the supreme self would be born in his line to kill him (Ravana's recollection).
 2176,Kumbhakarna's counsel,,event,episode,6.7.51-70;6.8.1-4,1226,event.kumbhakarna-counsels-ravana,2,new,"Kumbhakarna reproaches Ravana, recounts Narada's tale of the gods' petition and urges devotion to Rama; stung, he goes out to fight."
 2177,Vishala,viśālā,place,forest,6.7.59,,site.vishala-badari,3,new,"Mountain forest where Kumbhakarna met Narada; probably Badari, called Vishala, and not the critical text's city Vishala (row 271)."
-2179,Kumbhakarna's battle and death,,event,episode,6.8.4-30,1230,event.death-of-kumbhakarna,1,new,"Kumbhakarna devours vanaras; Rama cuts off his arms with the Vayavya and Aindra weapons, then his feet and head."
+2179,Kumbhakarna's battle and death,,event,episode,6.8.4-30,1230,event.death-of-kumbhakarna,1,exists,"Kumbhakarna devours vanaras; Rama cuts off his arms with the Vayavya and Aindra weapons, then his feet and head."
 2180,Vibhishana meets Kumbhakarna on the field,,event,episode,6.8.9-16,,event.adhyatma-vibhishana-meets-kumbhakarna,2,new,"Vibhishana bows to his elder brother and explains his defection; Kumbhakarna embraces him and tells him to live under Rama's protection. Not in the critical text, checked against ledger.csv."
 2181,Vayavya weapon,vāyavya,object,weapon,6.8.18,131,artifact.vayavya-astra,3,new,Rama cuts off Kumbhakarna's right arm with it.
 2182,Aindra weapon,aindra,object,weapon,6.8.22,1116,artifact.aindra-astra,2,new,Rama cuts off Kumbhakarna's left arm and head with it; Lakshmana kills Indrajit with it (6.9.43).
@@ -448,7 +448,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 2186,Indrajit's rite at Nikumbhila; Lakshmana sent,,event,episode,6.8.57-68;6.9.1-11,1273,event.lakshmana-to-nikumbhila,2,new,"Indrajit begins a rite to become invincible; Vibhishana tells Rama that by Brahma's decree only one who has gone twelve years without sleep or food can kill him, which Lakshmana has done; Rama sends Lakshmana. The critical text's condition is instead that Indrajit dies if attacked before the rite ends (ledger row 1273 notes)."
 2187,Agneya weapon,āgneya,object,weapon,6.8.63,126,artifact.agneya-astra,3,new,Rama offers to kill Indrajit with it himself.
 2188,Bhogavati,bhogavatī,place,river,6.9.8,743,site.bhogavati,3,new,"Its waters in Patala, where Lakshmana says his arrows will bathe; the critical text's Bhogavati is the naga city."
-2189,Indrajit slain by Lakshmana,,event,episode,6.9.12-58,1274,event.indrajit-slain,1,new,"Lakshmana breaks the rite, fights Indrajit, and beheads him with the Aindra weapon invoking Rama's truth."
+2189,Indrajit slain by Lakshmana,,event,episode,6.9.12-58,1274,event.indrajit-slain,1,exists,"Lakshmana breaks the rite, fights Indrajit, and beheads him with the Aindra weapon invoking Rama's truth."
 2190,Ravana's grief and attempt to kill Sita,,event,episode,6.9.59-68,1278,event.ravana-attempts-to-kill-sita,2,new,Ravana mourns Indrajit and rushes at Sita with a sword; Suparshva dissuades him.
 2191,Suparshva,supārśva,being,rakshasa,6.9.65,1279,person.suparshva-counsellor,2,new,Ravana's minister who stops him killing Sita.
 2192,Ravana's sortie and wound,,event,episode,6.10.1-3,1280,event.gandharva-astra-rout,2,new,Rama kills all the remaining rakshasas and wounds Ravana in the chest. The critical text's Gandharva weapon is not named here.
@@ -502,7 +502,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 3139,Vali's golden garland,svarṇamālā,object,jewel,7.3.12,794,artifact.vali-golden-garland,2,new,Given by Indra to the newborn Vali (7.3.12).
 3140,Sanatkumara,sanatkumāra,being,rishi,7.3.30,31,person.sanatkumara,2,new,"Son of Prajapati; teaches Ravana that those killed by Vishnu reach Vishnu's state, and foretells Rama (7.3.30-57)."
 3142,Shvetadvipa,śvetadvīpa,place,island,7.4.3,,site.shvetadvipa,2,new,Island of Vishnu's devotees where women seize and release Ravana (7.4.3-8). No row in the ledger.
-3144,Valmiki's ashrama,vālmīki,place,ashrama,7.4.42,1469,site.valmiki-ashrama,2,new,
+3144,Valmiki's ashrama,vālmīki,place,ashrama,7.4.42,1469,site.valmiki-ashrama,2,exists,
 3145,Vijaya (companion),vijaya,being,human,7.4.47,1466,node:vijaya-jester,2,new,Rama's companion who reports the citizens' talk about Sita (7.4.47-52). In the CE the report is Bhadra's (ledger row 1457) and Vijaya is only a name in the companions' list; identity uncertain.
 3146,Nriga,nṛga,being,human,7.5.2,,person.nriga,3,new,"King turned into an animal by a brahmin's curse, a story Rama tells Lakshmana (7.5.2). Not in the critical text (ledger and CE e-text checked)."
 3147,Lavana,lavaṇa,being,rakshasa,7.6.1,1477,person.lavana,2,exists,Son of Madhu and Kumbhinasi; killed by Shatrughna (7.6.8-25).
@@ -539,7 +539,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 3181,Ravana's light enters Rama; Narada on Ravana's liberation,,event,episode,6.11,,event.adhyatma-ravana-liberation,2,new,Not in the critical text (ledger checked).
 3182,Lakshmana's teaching to Vibhishana,,event,episode,6.12,,event.adhyatma-lakshmana-teaches-vibhishana,2,new,"Lakshmana consoles Vibhishana with a teaching on body and self (6.12.9-28). Not in the critical text (ledger checked), where Rama urges the rites (row 1299)."
 3183,Lament of Ravana's women; Ravana's funeral,,event,episode,6.12,1299,event.mandodari-lament,1,new,The lament is brief (6.12.5-8); Vibhishana refuses the rites and Rama overrules him (6.12.31-33).
-3184,Consecration of Vibhishana,,event,episode,6.12,1300,event.vibhishana-consecrated,1,new,
+3184,Consecration of Vibhishana,,event,episode,6.12,1300,event.vibhishana-consecrated,1,exists,
 3185,Hanuman brings Sita the news,,event,episode,6.12,1301,event.hanuman-tells-sita-of-victory,2,new,
 3186,Sita brought before Rama; his repudiation,,event,episode,6.12,1302,event.rama-repudiates-sita,1,new,Rama speaks harshly to the illusory Sita (6.12.75-76).
 3187,Sita's ordeal by fire,,event,episode,6.12-13,1303,event.sita-enters-fire,1,exists,"The Sita who enters the fire is the illusory Sita (6.12.67, 6.12.75)."
@@ -562,43 +562,43 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 3204,"Pulastya, Trinabindu's daughter and the birth of Vishravas",,event,episode,7.1,1338,event.vishrava-born,2,new,
 3205,Kubera's boon and his settling in Lanka,,event,episode,7.1,1342,event.kubera-made-lord-of-wealth,2,new,
 3206,"Kaikasi approaches the sage; birth of Ravana, Kumbhakarna, Shurpanakha and Vibhishana",,event,episode,7.1,1377,event.ravana-born,1,new,
-3207,Austerities of the three brothers and Brahma's boons,,event,episode,7.2,1378,event.ravana-boon-from-brahma,1,new,Brahma adds immortality to Vibhishana unasked (7.2.20).
+3207,Austerities of the three brothers and Brahma's boons,,event,episode,7.2,1378,event.ravana-boon-from-brahma,1,exists,Brahma adds immortality to Vibhishana unasked (7.2.20).
 3208,Ravana takes Lanka; Kubera moves to Kailasa and builds Alaka,,event,episode,7.2,1380,event.ravana-takes-lanka,2,new,
 3209,Marriages of Ravana's house; birth of Meghanada,,event,episode,7.2,1382,event.ravana-marries-mandodari,1,new,
 3210,Kumbhakarna's cave; Ravana ravages the worlds; Kubera's envoys,,event,episode,7.2,1387,event.kubera-envoy-slain,2,new,
 3211,Ravana defeats Kubera and seizes the Pushpaka,,event,episode,7.2,1392,event.ravana-seizes-pushpaka,1,new,
 3212,Ravana defeats Yama and Varuna,,event,episode,7.2,1410,event.ravana-fights-yama,1,new,"One line (7.2.50); matched to the critical text's battle with Yama, which tells it at length."
-3213,War on heaven; Meghanada binds Indra; Brahma frees him,,event,episode,7.2,1436,event.indrajit-captures-indra,1,new,
-3214,Ravana lifts Kailasa; Nandishvara's curse,,event,episode,7.2,1397,event.ravana-lifts-kailasa,1,new,
+3213,War on heaven; Meghanada binds Indra; Brahma frees him,,event,episode,7.2,1436,event.indrajit-captures-indra,1,exists,
+3214,Ravana lifts Kailasa; Nandishvara's curse,,event,episode,7.2,1397,event.ravana-lifts-kailasa,1,exists,
 3215,Ravana bound at the Haihaya city; Pulastya frees him,,event,episode,7.2,1438,event.kartavirya-binds-ravana,1,new,
 3216,Vali carries Ravana round the four oceans; their friendship,,event,episode,7.2,1444,event.vali-humbles-ravana,1,new,
 3218,Birth of Vali and Sugriva from Riksharaja,,event,episode,7.3,,event.adhyatma-vali-sugriva-birth,1,new,Includes Riksharaja's crowning at Kishkindha (7.3.17-24). Not in the critical text (ledger checked).
 3219,Sanatkumara instructs Ravana,,event,episode,7.3,,event.adhyatma-sanatkumara-instructs-ravana,2,new,Explains why Ravana carried off Sita: to die by Vishnu (7.3.29-59). Not in the critical text (ledger checked).
 3220,Narada sends Ravana to Shvetadvipa,,event,episode,7.4,,event.adhyatma-ravana-at-shvetadvipa,2,new,"Ravana resolves to anger Vishnu by taking Sita (7.4.1-11). Not in the critical text, where Narada sends Ravana to Yama instead (row 1409)."
 3221,Pushpaka returns to serve Rama,,event,episode,7.4,1453,event.pushpaka-returns-to-rama,2,new,
-3222,A brahmin's son revived; the ascetic shudra slain,,event,episode,7.4,1495,event.shambuka-slain,1,new,Told in two verses without names (7.4.24-26); the shudra is given heaven.
+3222,A brahmin's son revived; the ascetic shudra slain,,event,episode,7.4,1495,event.shambuka-slain,1,exists,Told in two verses without names (7.4.24-26); the shudra is given heaven.
 3223,Sita conveys the gods' request; Rama plans her departure,,event,episode,7.4,,event.adhyatma-sita-departure-planned,1,new,The public talk is to be a pretext; Rama foretells the twins and Sita's return through the earth (7.4.32-44). Not in the critical text (ledger checked).
 3224,Vijaya reports the citizens' talk,,event,episode,7.4,1456,event.bhadra-reports-rumour,1,new,"The informant is Vijaya here, Bhadra in the critical text."
-3225,Sita abandoned near Valmiki's ashrama,,event,episode,7.4,1470,event.sita-abandoned,1,new,Covers Rama's order (row 1467) and the abandonment (7.4.54-60).
+3225,Sita abandoned near Valmiki's ashrama,,event,episode,7.4,1470,event.sita-abandoned,1,exists,Covers Rama's order (row 1467) and the abandonment (7.4.54-60).
 3226,Valmiki receives Sita,,event,episode,7.4,1471,event.valmiki-shelters-sita,1,new,
 3227,Rama Gita: Rama's teaching to Lakshmana,,event,episode,7.5,,event.adhyatma-rama-gita,1,new,Not in the critical text (ledger checked).
 3228,Yamuna sages led by Chyavana seek protection from Lavana,,event,episode,7.6,1474,event.yamuna-sages-seek-protection,1,new,
 3229,Shatrughna consecrated king,,event,episode,7.6,1478,event.shatrughna-consecrated,1,new,
-3230,Shatrughna slays Lavana and founds Mathura,,event,episode,7.6,1489,event.shatrughna-slays-lavana,1,new,
-3231,Birth of Kusha and Lava; Valmiki teaches them the Ramayana,,event,episode,7.6,1485,event.kusha-lava-born,1,new,Valmiki teaches them the Ramayana that Shiva told Parvati (7.6.28-29).
-3232,Rama's horse sacrifices with a golden Sita,,event,episode,7.6,1521,event.rama-ashvamedha,1,new,
+3230,Shatrughna slays Lavana and founds Mathura,,event,episode,7.6,1489,event.shatrughna-slays-lavana,1,exists,
+3231,Birth of Kusha and Lava; Valmiki teaches them the Ramayana,,event,episode,7.6,1485,event.kusha-lava-born,1,exists,Valmiki teaches them the Ramayana that Shiva told Parvati (7.6.28-29).
+3232,Rama's horse sacrifices with a golden Sita,,event,episode,7.6,1521,event.rama-ashvamedha,1,exists,
 3233,Valmiki's teaching to Kusha,,event,episode,7.6,,event.adhyatma-valmiki-teaches-kusha,2,new,On bondage and release (7.6.37-56). Not in the critical text (ledger checked).
 3234,Kusha and Lava sing before Rama,,event,episode,7.7,1524,event.lava-kusha-recite,1,exists,
 3235,Rama asks for Sita's oath,,event,episode,7.7,1526,event.rama-asks-sita-oath,1,new,
-3236,Sita's oath and her descent into the earth,,event,episode,7.7,1527,event.sita-enters-earth,1,new,
+3236,Sita's oath and her descent into the earth,,event,episode,7.7,1527,event.sita-enters-earth,1,exists,
 3237,Rama's teaching to Kausalya,,event,episode,7.7,,event.adhyatma-rama-teaches-kausalya,2,new,On the three paths and bhakti (7.7.53-82). Not in the critical text (ledger checked).
 3238,Deaths of the queens,,event,episode,7.7,1533,event.rama-reign-after-sita,2,new,Kausalya is liberated; Kaikeyi joins Dasharatha in heaven; Sumitra goes to her husband (7.7.83-84).
 3239,Bharata conquers the Gandharvas and installs his sons,,event,episode,7.8,1534,event.bharata-conquers-gandharva-country,1,new,
 3240,Lakshmana's sons installed in the west,,event,episode,7.8,1542,event.lakshmana-sons-kingdoms,1,new,
 3241,Kala's visit,,event,episode,7.8,1549,event.kala-visits-rama,1,new,
 3242,Durvasas at the door,,event,episode,7.8,1550,event.durvasas-at-the-door,1,new,
-3243,Lakshmana renounced; his departure,,event,episode,7.8,1551,event.lakshmana-departs,1,new,
+3243,Lakshmana renounced; his departure,,event,episode,7.8,1551,event.lakshmana-departs,1,exists,
 3244,Kusha and Lava installed; the citizens resolve to follow,,event,episode,7.9,1552,event.kusha-lava-installed,1,new,Bharata proposes the installation (7.9.6).
 3245,"Shatrughna installs his sons; Vibhishana, Hanuman and Jambavan told to remain",,event,episode,7.9,1553,event.shatrughna-sons-installed,1,new,Jambavan's charge (7.9.35-36) is not in the critical text.
 3246,The great departure from Ayodhya,,event,episode,7.9,1560,event.rama-mahaprasthana,1,new,
-3247,Rama resumes Vishnu's form at the Sarayu; the followers reach the Santanika worlds,,event,episode,7.9,1564,event.rama-enters-sarayu,1,new,"Lakshmana becomes Shesha, Bharata and Shatrughna the discus and conch, Sita Lakshmi (7.9.56-58)."
+3247,Rama resumes Vishnu's form at the Sarayu; the followers reach the Santanika worlds,,event,episode,7.9,1564,event.rama-enters-sarayu,1,exists,"Lakshmana becomes Shesha, Bharata and Shatrughna the discus and conch, Sita Lakshmi (7.9.56-58)."
