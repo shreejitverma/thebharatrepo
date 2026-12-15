@@ -67,7 +67,7 @@ PC065,160,Adityagati,child-of,father,birth,157,Rakshasa (eponym),5.252,,,absent-
 PC066,161,Mahakirti,child-of,father,birth,157,Rakshasa (eponym),5.252,,,absent-in-ce,
 PC067,162,Madanapadma,spouse-of,,,160,Adityagati,5.254,,,absent-in-ce,
 PC068,163,Bhimaratha,child-of,father,birth,160,Adityagati,5.255,,,absent-in-ce,
-PC069,165,Sugriva (Rakshasa king),child-of,father,unstated,164,Jitabhanu,5.260,,,absent-in-ce,The Hindi has an intermediate king (Samparikirti) between them; the OCR of 5.260 is garbled. Recorded as unstated parentage.
+PC069,165,Sugriva (Rakshasa king),child-of,father,birth,751,Saparikirti,5.260,,,absent-in-ce,"Read on the page image (leaf 108): Jitabhanu's son is Saparikirti, and Sugriva is Saparikirti's son."
 PC070,166,Harigriva,child-of,father,birth,165,Sugriva (Rakshasa king),5.260,,,absent-in-ce,
 PC071,168,Kirtidhavala,child-of,father,birth,167,Meghaprabha,5.269,,,absent-in-ce,
 PC072,173,Shrikantha,child-of,father,birth,169,Atindra,6.3,,,absent-in-ce,
@@ -229,7 +229,7 @@ PC227,380,Nalakubara,servant-of,,,240,Indra (vidyadhara king),12.38,,,absent-in-
 PC228,387,Shrimali,child-of,father,birth,229,Malyavan,12.97,,,absent-in-ce,
 PC229,387,Shrimali,slain-by,,,388,Jayanta,12.104,,,absent-in-ce,
 PC230,388,Jayanta,child-of,father,birth,240,Indra (vidyadhara king),12.100,,,absent-in-ce,"The critical text's Jayanta is the son of the god Indra, a different figure."
-PC231,240,Indra (vidyadhara king),kin-of,sibling,,23,Ravana,13.8,Ravana,,absent-in-ce,"Ravana tells Indra that from now he is his brother; a declared bond, not birth."
+PC231,240,Indra (vidyadhara king),friend-of,,,23,Ravana,13.8,Ravana,,absent-in-ce,"Ravana tells the released Indra that from now he is his brother (bhāyā): a declared bond, not kinship, recorded as friendship."
 PC232,398,Ahalya,child-of,father,birth,396,Jvalanashikha of Arinjayapura,13.35,Nirvanasangama,,absent-in-ce,
 PC233,398,Ahalya,child-of,mother,birth,397,Vegavati (mother of Ahalya),13.35,Nirvanasangama,,absent-in-ce,
 PC234,398,Ahalya,spouse-of,,,399,Anandamali,13.37,Nirvanasangama,,absent-in-ce,She chooses him at her svayamvara. In the critical text Ahalya is Gautama's wife.
@@ -447,3 +447,6 @@ PC445,308,Hasta,servant-of,,,23,Ravana,58.13,,,absent-in-ce,Servants of Ratnashr
 PC446,309,Prahasta,servant-of,,,23,Ravana,58.13,,K0782,differs,Hasta and Prahasta are servants (bhicca) of Ratnashravas' son. In the critical text Prahasta is Ravana's minister.
 PC447,745,Vajrodara,slain-by,,,408,Hanuman,59.21,,,absent-in-ce,
 PC448,746,Jambumali,child-of,father,birth,23,Ravana,59.22,,K0802,differs,In the critical text Jambumali is Prahasta's son.
+PC449,751,Saparikirti,child-of,father,birth,164,Jitabhanu,5.260,,,absent-in-ce,
+PC450,740,Indhana and Pallava,reborn-as,,,319,Nila,58.15,,,absent-in-ce,The pair is reborn as Nala and Nila (58.15); PC440 has Nala.
+PC451,637,Udita and Mudita,reborn-as,,,635,Kulabhushana,39.86-87,Deshabhushana,,absent-in-ce,The pair is reborn as Deshabhushana and Kulabhushana (39.86-87); PC401 has Deshabhushana.
