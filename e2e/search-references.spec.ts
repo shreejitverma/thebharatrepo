@@ -403,7 +403,9 @@ test.describe('references', () => {
 
   test('an entity page links its sources to their records', async ({ page }) => {
     await page.goto('/archive');
-    await page.locator('a.card[href^="/archive/"]').first().click();
+    // Load the first entry directly: in Firefox on CI a client-side navigation out of the 2,000-card archive
+    // has taken longer than the expect timeout below to render the entity page.
+    await page.goto((await page.locator('a.card[href^="/archive/"]').first().getAttribute('href'))!);
     const record = page.locator('.dating__sources a.source-record').first();
     await expect(record).toBeVisible();
     const entity = await page.locator('h1').textContent();
