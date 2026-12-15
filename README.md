@@ -301,6 +301,7 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 | `kaalchakra.json` (core) | per entry: id, kind, name, each dating's method, grade, range and precision, place, extents and routes | before the first paint | 581.1 KB | 107.8 KB (83.4 KB) |
 | `kaalchakra/<id>.json` (one per entry) | summaries (full, teen, kids), native and romanised names with their language tags, each dating's label and note | when the panel opens the entry; its Earlier and Later neighbours are requested with it | median 900 B | median 539 B |
 | `kaalchakra-search.json` | per entry, what the filter matches besides the name: romanised and native names, region, summary | when the filter is focused or used | 768.1 KB | 289.0 KB (227.5 KB) |
+| `kaalchakra-wheel.svg` | the home page wheel's marks as an SVG document (`src/components/kaalchakra/wheelMarks.ts`), drawn there with `<use>` | by the home page, in every language, after its HTML | 360.9 KB | 33.4 KB (25.8 KB) |
 
 - The text is about two thirds of the archive's bytes and only the panel and the filter read it, so it stays out of the first paint.
 - Fields the browser can derive are left out of the core: the lens of a dating (from its method) and of an extent or route (from its grade), the per-lens anchors and the entry's link.
@@ -309,6 +310,8 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - Every file carries the content version of the build that wrote it (a hash of the index); text from another build is not shown beside the core, and the panel asks for a reload instead.
 - Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/data/<code>/` (below).
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
+- The home page's wheel is static, so its marks are a file too: inline, every mark was in the HTML and again in the RSC payload, 2.0 MB raw and 208 KB gzip of a 2.0 MB page; the page is now 65 KB raw and 13 KB gzip (measured 2026-12-14).
+  Its colours are CSS variables that the shapes inherit from the `<use>` element, so the marks follow the page's theme; a unit test holds the file to the shapes `WheelSvg` draws inline.
 
 Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
 Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compressed as above):

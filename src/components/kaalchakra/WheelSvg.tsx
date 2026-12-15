@@ -3,8 +3,9 @@ import type { Kind } from '@/lib/content/labels';
 import type { Lens } from '@/lib/content/lens';
 import { PRESENT_YEAR, formatYear } from '@/lib/time';
 import { SEGMENT_STARTS } from '@/lib/time/scale';
-import { BOUNDARY_LABELS, SEGMENTS, SHORT_SEGMENT_LABELS, anchorIn, hash, kindColor, visibleDatings, wrapText, yearToUnit, type PlacedItem } from './shared';
+import { BOUNDARY_LABELS, SEGMENTS, SHORT_SEGMENT_LABELS, anchorIn, wrapText, yearToUnit, type PlacedItem } from './shared';
 import { C, INDICATOR, R_INNER, R_OUTER, VB, angleOf, polarXY, radialLabel, shortestDelta, tangentLabel } from './wheelGeometry';
+import { f, polar, wheelMarks, type MarkShape } from './wheelMarks';
 
 /*
  * Pure wheel renderer shared by the interactive client Wheel and static server renders (home page,
@@ -18,22 +19,6 @@ import { C, INDICATOR, R_INNER, R_OUTER, VB, angleOf, polarXY, radialLabel, shor
  *     data attributes by placeLabels), the hub and the indicator. It never takes pointer events.
  * Every emitted coordinate is rounded to two decimals so server and client output match exactly.
  */
-
-function f(n: number): string {
-  return n.toFixed(2);
-}
-
-function polar(r: number, a: number): [string, string] {
-  const { x, y } = polarXY(r, a);
-  return [f(x), f(y)];
-}
-
-function arcPath(r: number, a0: number, a1: number): string {
-  const [x0, y0] = polar(r, a0);
-  const [x1, y1] = polar(r, a1);
-  const large = a1 - a0 > Math.PI ? 1 : 0;
-  return `M${x0} ${y0}A${f(r)} ${f(r)} 0 ${large} 1 ${x1} ${y1}`;
-}
 
 function sectorPath(r0: number, r1: number, a0: number, a1: number): string {
   const [x0, y0] = polar(r1, a0);
@@ -122,60 +107,8 @@ function OverlayLabel({ mode, a, r, side = 0, rotation, children, ...rest }: { m
   );
 }
 
-function markElements(item: PlacedItem, r: number, ringW: number, lens: Lens): ReactNode[] {
-  const ds = visibleDatings(item, lens);
-  const color = kindColor(item.kind);
-  const els: ReactNode[] = [];
-  const anchors: number[] = [];
-  ds.forEach((d, k) => {
-    const a0 = angleOf(yearToUnit(d.earliest));
-    const a1 = angleOf(yearToUnit(d.latest));
-    const trad = d.lens === 'tradition';
-    anchors.push(angleOf(yearToUnit(d.best ?? (d.earliest + d.latest) / 2)));
-    if ((a1 - a0) * r < 7) {
-      const [x, y] = polar(r, (a0 + a1) / 2);
-      els.push(
-        <circle
-          key={k}
-          cx={x}
-          cy={y}
-          r={trad ? 4.6 : 5.2}
-          fill={trad ? 'var(--wheel-trad-fill)' : color}
-          stroke={trad ? 'var(--lens-tradition)' : 'var(--wheel-mark-edge)'}
-          strokeWidth={trad ? 2.4 : 1.2}
-        />,
-      );
-    } else {
-      // Very long spans (living traditions, long-occupied sites) recede so point events stay legible.
-      const long = a1 - a0 > 0.6;
-      els.push(
-        <path
-          key={k}
-          d={arcPath(r, a0, a1)}
-          fill="none"
-          stroke={trad ? 'var(--lens-tradition)' : color}
-          strokeWidth={trad ? 4 : long ? 4 : 7}
-          strokeLinecap="round"
-          strokeDasharray={trad ? '2 5' : undefined}
-          opacity={trad ? 0.95 : long ? 0.5 : 0.85}
-        />,
-      );
-    }
-  });
-  if (lens === 'both' && item.anchor.scholarship !== null && item.anchor.tradition !== null && anchors.length > 1) {
-    const lo = Math.min(...anchors);
-    const hi = Math.max(...anchors);
-    if ((hi - lo) * r > 10) {
-      els.unshift(<path key="bridge" d={arcPath(r - ringW * 0.42, lo, hi)} fill="none" stroke="var(--lens-tradition)" strokeWidth={1} strokeDasharray="1 4" opacity={0.7} />);
-    }
-  }
-  // Generous invisible hit target at the primary anchor for touch.
-  const anchor = anchorIn(item, lens);
-  if (anchor !== null) {
-    const [hx, hy] = polar(r, angleOf(yearToUnit(anchor)));
-    els.push(<circle key="hit" cx={hx} cy={hy} r={11} fill="transparent" />);
-  }
-  return els;
+function MarkShapeEl({ shape }: { shape: MarkShape }) {
+  return shape.tag === 'circle' ? <circle {...shape.attrs} /> : <path {...shape.attrs} />;
 }
 
 export interface WheelCore {
@@ -202,6 +135,12 @@ export interface WheelSvgProps {
   title?: string;
   /** Entries the wheel stands for, when it draws fewer marks than that (the server placeholder draws none); defaults to items.length. */
   count?: number;
+  /**
+   * URL of a marks document (wheelMarksDocument, written by scripts/build-content.ts) that a static wheel draws with
+   * <use> instead of rendering its marks: the home page passes no items and this, so its HTML and RSC payload carry one
+   * element instead of every mark twice.
+   */
+  marksHref?: string;
   /** Rotation in radians for the first paint; the client turns the wheel from here without re-rendering. */
   rotation?: number;
   /** Draw the fixed indicator at the top that a selection spins to. */
@@ -287,20 +226,14 @@ function HubTag({ y, text, size }: { y: number; text: string; size: number }) {
   );
 }
 
-export default function WheelSvg({ items, kinds, lens, selectedId, core, title, count = items.length, rotation = 0, indicator = false, refs, onSelect, onHover, onRotorPointerDown, onRotorClick }: WheelSvgProps) {
+export default function WheelSvg({ items, kinds, lens, selectedId, core, title, count = items.length, marksHref, rotation = 0, indicator = false, refs, onSelect, onHover, onRotorPointerDown, onRotorClick }: WheelSvgProps) {
   const ringW = (R_OUTER - R_INNER) / Math.max(kinds.length, 1);
   const ringIndex = new Map(kinds.map((k, i) => [k, i]));
   const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined;
   const selAnchor = selected ? anchorIn(selected, lens) : null;
   const selRing = selected ? ringIndex.get(selected.kind) : undefined;
   // Kept independent of selection so selecting an entry does not rebuild every mark.
-  const marks = items.flatMap((item) => {
-    const ri = ringIndex.get(item.kind);
-    if (ri === undefined || visibleDatings(item, lens).length === 0) return [];
-    const lane = (hash(item.id) % 3) - 1;
-    const r = R_INNER + (ri + 0.5) * ringW + lane * ringW * 0.27;
-    return [{ id: item.id, els: markElements(item, r, ringW, lens) }];
-  });
+  const marks = wheelMarks(items, kinds, lens);
   const rotorStyle: CSSProperties = { transform: `rotate(${f((rotation * 180) / Math.PI)}deg)` };
   const interactive = Boolean(onSelect);
 
@@ -339,8 +272,10 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
           <line {...lineProps(R_INNER - 10, R_OUTER, angleOf(yearToUnit(selAnchor)))} stroke="var(--ink)" strokeWidth={1.2} opacity={0.6} />
         ) : null}
 
+        {marksHref ? <use href={marksHref} /> : null}
+
         <g>
-          {marks.map(({ id, els }) => (
+          {marks.map(({ id, shapes }) => (
             <g
               key={id}
               className="kc-mark"
@@ -350,7 +285,9 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
               onPointerEnter={onHover ? (e) => onHover(id, e.clientX, e.clientY) : undefined}
               onPointerLeave={onHover ? (e) => onHover(null, e.clientX, e.clientY) : undefined}
             >
-              {els}
+              {shapes.map((shape) => (
+                <MarkShapeEl key={shape.key} shape={shape} />
+              ))}
             </g>
           ))}
         </g>

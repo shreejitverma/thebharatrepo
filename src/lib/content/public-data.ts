@@ -12,6 +12,12 @@ import { DEFAULT_LOCALE, type Locale } from '../../i18n/locales';
 /** The Kaalchakra core: every entry with what the views draw from, fetched by the client instead of being inlined in the page. Shared by every language. */
 export const KC_ITEMS_URL = '/data/kaalchakra.json';
 
+/**
+ * The static wheel's marks (src/components/kaalchakra/wheelMarks.ts), an SVG document the home page's wheel draws with
+ * <use> instead of inlining every mark in its HTML and RSC payload. Shared by every language: marks carry no text.
+ */
+export const KC_WHEEL_MARKS_URL = '/data/kaalchakra-wheel.svg';
+
 /** Directory of a language's files: /data for English, /data/<code> for every other language. */
 function dataDir(locale: Locale): string {
   return locale === DEFAULT_LOCALE ? '/data' : `/data/${locale}`;
