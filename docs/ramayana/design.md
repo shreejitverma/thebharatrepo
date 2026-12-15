@@ -259,7 +259,7 @@ Choices made while building:
   A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.
 - The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
   `elkjs` was not needed.
-- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a numbered badge whose number the key gives the telling of.
+- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a badge numbering its tellings in the key.
   The Mahabharata desk added the begetter and ritual styles and the badges (docs/mahabharata/design.md, "Phase 2 as built").
   Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves.
   One descent line from a married couple's junction carries both parents' bonds.
