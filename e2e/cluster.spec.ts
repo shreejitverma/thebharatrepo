@@ -99,15 +99,18 @@ test.describe('a wheel cluster', () => {
     // carry no id, so find this cluster's by its tooltip, which names the cluster and counts its entries.
     const clusters = page.locator(`.kc-river .kc-mark[data-cluster]`);
     await expect(clusters).toHaveCount(2);
+    // On a phone the two marks overlap, so a real pointer reaches only the one on top: hover each mark by sending
+    // the pointer event to it directly (React derives onPointerEnter from pointerover), as the click below does.
+    const hover = (i: number) => clusters.nth(i).locator('rect').last().dispatchEvent('pointerover');
     let found = -1;
     for (let i = 0; i < 2; i++) {
-      await clusters.nth(i).locator('rect').last().hover();
+      await hover(i);
       if (((await page.locator('.kc-tooltip').textContent()) ?? '').includes(NAME)) found = i;
     }
     expect(found).toBeGreaterThanOrEqual(0);
     const mark = clusters.nth(found);
     // Traditional reckonings carry no lane label; the tooltip names the cluster and counts its entries.
-    await mark.locator('rect').last().hover();
+    await hover(found);
     await expect(page.locator('.kc-tooltip')).toContainText(`${NAME}${MEMBERS} entries`);
     await mark.locator('circle').last().dispatchEvent('click');
     await expectMemberPanel(page);
