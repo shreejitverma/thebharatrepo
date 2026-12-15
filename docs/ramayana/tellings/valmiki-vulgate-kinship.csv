@@ -43,9 +43,46 @@ VK0041,V0205,Angada (vanara),kin-of,paternal-uncle called father (pitr),,V0009,S
 VK0042,V0205,Angada (vanara),child-of,mother,birth,V0010,Tara (queen),4.31,Sugriva's ministers,K0730,same,This is Tara's dear son Angada.,4.31.48
 VK0043,V0219,Sampati (vulture),sibling-of,,,V0196,Jatayu,4.60,Nishakara,K0613,same,"Nishakara: you are the elder, Sampati, and Jatayu your younger brother.",4.60.20
 VK0044,V0022,Hanuman,child-of,mother,birth,V0221,Anjana (mother of Hanuman),4.66,Jambavan,K0683,same,Anjana bore Hanuman in a cave.,4.66.20
-VK0045,V0056,Ravana,cursed-by,,,V0225,Nandin,5.50,Ravana,K0066,same,Ravana recalls that Nandin cursed him on Kailasa when he moved the mountain.,5.50.3
+VK0045,V0056,Ravana,cursed-by,,,V0226,Nandin,5.50,Ravana,K0066,same,Ravana recalls that Nandin cursed him on Kailasa when he moved the mountain.,5.50.3
 VK0046,V0022,Hanuman,child-of,father,divine,V0030,Vayu,5.53,,K0680,same,"The wind, Hanuman's father, blows cool for Sita's sake as the tail burns.",5.53.33
 VK0047,V0022,Hanuman,servant-of,,,V0001,Rama,5.59,Hanuman,K0696,same,Hanuman's proclamation in Lanka: I am the servant of the king of Kosala.,5.59.24
 VK0048,V0009,Sugriva,kin-of,maternal-uncle,,V0212,Dadhimukha,5.62,,,absent-in-ce,Dadhimukha is called the king's maternal uncle (rajamatula) as he checks the vanaras in the Madhuvana.,5.62.29
 VK0049,V0056,Ravana,cursed-by,,,V0014,Brahma,6.13,Ravana,,absent-in-ce,Brahma curses Ravana for forcing Punjikasthala: his head will split if he forces another woman. Found by the motif check.,6.13.13-14
-VK0050,V0228,Vajradamshtra,slain-by,,,V0205,Angada (vanara),6.54,,,absent-in-ce,The son of Vali beheads Vajradamshtra; in the critical text he survives (ledger-stats.md). Found by the motif check.,6.54.35-36
+VK0050,V0241,Nikumbha,child-of,father,birth,V0225,Kumbhakarna,6.14,Vibhishana,K0844,same,Vibhishana names Kumbhakarna and his son Nikumbha.,6.14.15
+VK0051,V0230,Indrajit,child-of,father,birth,V0056,Ravana,6.15,Vibhishana,K0792,same,Vibhishana to Indrajit: in the name of a son of Ravana you are his enemy.,6.15.10
+VK0052,V0225,Kumbhakarna,sibling-of,,,V0242,Vibhishana,6.19,Vibhishana,,absent-in-ce,"Vibhishana: Kumbhakarna, next after Ravana, is my elder brother.",6.19.10
+VK0053,V0009,Sugriva,child-of,father,birth,V0252,Riksharajas,6.20,Ravana,K0090,same,"Ravana's message to Sugriva, carried by Shuka: you are the son of Riksharajas.",6.20.10
+VK0054,V0205,Angada (vanara),child-of,father,birth,V0061,Vali,6.20,,K0729,same,"Angada, Vali's son (valisuta).",6.20.30
+VK0055,V0066,Nala,child-of,father,divine,V0067,Vishvakarman,6.22,,K0721,same,"Nala, son of Vishvakarman, builds the bridge as his father would have.",6.22.71
+VK0056,V0205,Angada (vanara),child-of,father,birth,V0061,Vali,6.26,Sarana,K0729,same,"Sarana: Vali's son, like him, dear to Sugriva.",6.26.18
+VK0057,V0205,Angada (vanara),kin-of,grandparent,,V0059,Indra,6.29,Shardula,,absent-in-ce,Shardula names Angada the son of the son of the thunderbolt-bearer (vajrahastatmajatmaja).,6.29.3
+VK0058,V0009,Sugriva,friend-of,,,V0001,Rama,6.40,Sugriva,,absent-in-ce,Sugriva to Ravana: I am the friend and servant of Rama.,6.40.10
+VK0059,V0009,Sugriva,child-of,father,divine,V0060,Surya,6.40,,K0085,same,"Sugriva, the son of the Sun (arkasunu), returns to Rama.",6.40.29
+VK0060,V0232,Vajradamshtra,slain-by,,,V0205,Angada (vanara),6.54,,,absent-in-ce,The son of Vali beheads Vajradamshtra; in the critical text he survives (ledger-stats.md). Found by the motif check.,6.54.35-36
+VK0061,V0056,Ravana,cursed-by,,,V0267,Anaranya,6.60,Ravana,K0061,same,"Ravana recalls Anaranya of the Ikshvaku line, who foretold that a man of his line would kill him.",6.60.8-9
+VK0062,V0056,Ravana,cursed-by,,,V0269,Vedavati,6.60,Ravana,,absent-in-ce,"Ravana recalls the curse of Vedavati, whom he once assaulted.",6.60.10
+VK0063,V0006,Sita,incarnation-of,,,V0269,Vedavati,6.60,Ravana,K0406,same,"Ravana: this Sita is she, born as the daughter of Janaka.",6.60.11
+VK0064,V0056,Ravana,cursed-by,,,V0271,Uma,6.60,Ravana,,absent-in-ce,"Ravana names among those whose words have come true Uma, Nandishvara, Rambha and the daughter of Varuna.",6.60.11-12
+VK0065,V0056,Ravana,cursed-by,,,V0226,Nandin,6.60,Ravana,K0066,same,As above (Nandishvara).,6.60.11-12
+VK0066,V0056,Ravana,cursed-by,,,V0117,Rambha (apsaras),6.60,Ravana,,absent-in-ce,As above.,6.60.11-12
+VK0067,V0056,Ravana,cursed-by,,,V0270,Daughter of Varuna,6.60,Ravana,,absent-in-ce,As above.,6.60.11-12
+VK0068,V0225,Kumbhakarna,sibling-of,,,V0056,Ravana,6.68,,K0626,same,"The messengers to Ravana: Kumbhakarna, your brother, is slain.",6.68.5
+VK0069,V0272,Trishiras (son of Ravana),child-of,father,birth,V0056,Ravana,6.70,,K0912,same,"Hanuman showers trees on the son of Ravana, Trishiras.",6.70.35
+VK0070,V0259,Rishabha (vanara),child-of,father,divine,V0076,Varuna,6.70,,,absent-in-ce,"Matta strikes the son of the lord of waters, Rishabha.",6.70.61
+VK0071,V0274,Yupaksha,kin-of,paternal-uncle,,V0273,Prajangha (rakshasa),6.76,,,absent-in-ce,"Yupaksha weeps for his paternal uncle Prajangha, slain by Angada.",6.76.27
+VK0072,V0237,Shonitaksha,sibling-of,,,V0274,Yupaksha,6.76,,,absent-in-ce,Shonitaksha sees his brother Yupaksha seized by Dvivida.,6.76.29
+VK0073,V0230,Indrajit,child-of,mother,birth,V0286,Mandodari,6.90,,K0797,same,"Indrajit, the son of Mandodari.",6.90.43
+VK0074,V0230,Indrajit,kin-of,paternal-uncle,,V0242,Vibhishana,6.91,,,absent-in-ce,Indrajit hurls a spear at his paternal uncle Vibhishana.,6.91.44
+VK0075,V0009,Sugriva,child-of,father,divine,V0060,Surya,6.98,,K0085,same,The son of the Sun shines after killing Mahodara.,6.98.37
+VK0076,V0001,Rama,incarnation-of,,,V0055,Vishnu,6.114,Mandodari,K0124,same,"Mandodari: Vishnu, taking human form, has slain you.",6.114.16
+VK0077,V0286,Mandodari,child-of,father,birth,V0292,Maya,6.114,Mandodari,K0820,same,"Mandodari: my father the king of the danavas, my husband the lord of the rakshasas, my son the conqueror of Indra.",6.114.39
+VK0078,V0286,Mandodari,spouse-of,,,V0056,Ravana,6.114,Mandodari,K0818,same,As above.,6.114.39
+VK0079,V0230,Indrajit,child-of,mother,birth,V0286,Mandodari,6.114,Mandodari,K0797,same,As above.,6.114.40
+VK0080,V0236,Dhumraksha,slain-by,,,V0022,Hanuman,6.126,Rama,K0811,same,"Rama, pointing out the battlefield: here Hanuman killed Dhumraksha.",6.126.6
+VK0081,V0296,Vidyunmali (rakshasa),slain-by,,,V0075,Sushena (father of Tara),6.126,Rama,K0787,same,"Here Sushena killed Vidyunmali; Sushena taken as Tara's father (row 810), the army's physician.",6.126.7
+VK0082,V0283,Vikata (rakshasa),slain-by,,,V0205,Angada (vanara),6.126,Rama,,absent-in-ce,Here Angada killed the rakshasa Vikata.,6.126.8
+VK0083,V0241,Nikumbha,child-of,father,birth,V0225,Kumbhakarna,6.126,Rama,K0844,same,"Nikumbha and Kumbha, sons of Kumbhakarna.",6.126.10
+VK0084,V0239,Kumbha,child-of,father,birth,V0225,Kumbhakarna,6.126,Rama,K0915,same,As above.,6.126.10
+VK0085,V0009,Sugriva,sworn-friend-of,,,V0007,Bharata,6.130,Bharata,,absent-in-ce,Bharata to Sugriva: you are the fifth brother of us four.,6.130.45
+VK0086,V0001,Rama,incarnation-of,,,V0055,Vishnu,6.131,,K0124,same,"The closing verses: Rama is the eternal Vishnu, Hari Narayana.",6.131.120
+VK0087,V0005,Lakshmana,incarnation-of,,,V0300,Ananta (Shesha),6.131,,,absent-in-ce,The closing verses: Lakshmana is called Shesha; the critical text makes him a portion of Vishnu (K0184).,6.131.121
