@@ -39,16 +39,23 @@ export function personRef(g: Graph, id: string, href: (path: string) => string):
   if (node) {
     const lineage = g.lineages.find((l) => l.id === node.lineage);
     const member = lineage?.members.find((m) => 'node' in m && m.node === node.node);
-    const hub = lineage && HUBS.find((h) => hubLineages({ entities: g.entities, houses: g.houses, lineages: [lineage] }, h).length);
+    const page = lineagePageHref(g, node.lineage, href);
     return {
       id,
       name: member && 'node' in member ? member.name.en : node.node,
-      href: hub ? `${href(lineageHref(hub, node.lineage))}#${memberAnchor(node.node)}` : undefined,
+      href: page ? `${page}#${memberAnchor(node.node)}` : undefined,
       lang: langAttr(g, id),
     };
   }
   const e = g.entities.get(id);
   return { id, name: e?.names.en ?? id, href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
+}
+
+/** The page of a lineage in the page's language, under the first hub that shows it; undefined when no hub does. */
+export function lineagePageHref(g: Pick<LocalizedGraph, 'entities' | 'lineages' | 'houses'>, lineageId: string, href: (path: string) => string): string | undefined {
+  const lineage = g.lineages.find((l) => l.id === lineageId);
+  const hub = lineage && HUBS.find((h) => hubLineages({ entities: g.entities, houses: g.houses, lineages: [lineage] }, h).length);
+  return hub ? href(lineageHref(hub, lineageId)) : undefined;
 }
 
 /** The name of a house a lineage names: its row of the houses registry, else the entity an older lineage names, else its id. */

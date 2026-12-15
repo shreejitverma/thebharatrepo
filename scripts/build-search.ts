@@ -168,7 +168,7 @@ async function main() {
       else {
         const names = pageNames.get(href) ?? [];
         const keys = exactKeys([res.file.meta.title, ...names]);
-        const want = [...new Set(exactFilterValues(res.file.meta.title, names))].sort().join(' ');
+        const want = [...new Set(exactFilterValues(res.file.meta.title, names, { titleIsAlias: type === 'source' }))].sort().join(' ');
         const got = [...new Set([...content.matchAll(EXACT_VALUE)].map((m) => m[1]))].sort().join(' ');
         if (got !== want) problems.push(`${url}: exact-name filter [${got}] does not match its title and names [${want}]`);
         for (const k of keys) {

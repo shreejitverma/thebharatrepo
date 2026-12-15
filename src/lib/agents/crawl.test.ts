@@ -83,7 +83,7 @@ describe('public pages', () => {
       '/methodology',
       '/data',
       '/corrections',
-      '/ramayana',
+      // No epic hub: the fixture graph gives no corpus anything to show, so each hub is noindex and left out.
       ...CATEGORIES.map((c) => `/${c}`),
       '/archive/event/thing',
       '/archive/person/someone',

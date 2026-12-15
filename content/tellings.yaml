@@ -33,6 +33,9 @@
 - id: mbh-ramopakhyana
   label: Ramopakhyana of the Mahabharata
   text: text.mahabharata
+  # A telling of the Ramayana told inside the Mahabharata: its corpus is the story it tells, so the Ramayana hub lists
+  # it and the Mahabharata hub, which lists the tellings of its texts, does not.
+  corpus: ramayana
   family: epic-purana
   editions:
     - src.sukthankar-1942-aranyakaparvan-part-2

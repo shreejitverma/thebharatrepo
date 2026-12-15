@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, use, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Suspense, use, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ENTITY_ID, KINDS, type Kind } from '@/lib/content/labels';
 import type { KcCoreItem } from '@/lib/content/kaalchakra';
@@ -50,16 +50,6 @@ function usableSearchText(result: SearchTextResult | undefined, version: string)
   return result?.ok && result.version === version ? result.text : undefined;
 }
 
-interface Mount {
-  /** Search params last seen from the router. */
-  seen: string;
-  /** Query string this component last wrote to history (in URLSearchParams encoding), if any since the last outside change. */
-  written: string | null;
-  /** Bumped by every outside change: Back and Forward, or a link to /kaalchakra. */
-  epoch: number;
-  state: State;
-}
-
 /**
  * The items arrive as static JSON files rather than in the page, so the HTML stays small as the archive grows: the core,
  * which every view draws from, and the text of an entry or of the filter only when they are needed (see data.ts).
@@ -98,27 +88,17 @@ export default function Kaalchakra({ aliases = NO_ALIASES }: { aliases?: Readonl
 
 /**
  * The URL is the source of truth. State is initialised from useSearchParams, so deep links work on first
- * load and on client-side navigation. When the search params change to something this component did not
- * write itself (Back and Forward, a `t=` or `id=` edit, or a link such as the nav link to /kaalchakra),
- * the parsed state replaces the current one in place, without a remount, so the wheel animates to it.
- * Its own debounced history writes are recognised and change nothing.
+ * load and on client-side navigation; KaalchakraInner then follows the search params (see there).
  */
 function KaalchakraMount({ items, version, locale, search, aliases }: { items: KcCoreItem[]; version: string; locale: Locale; search: string; aliases: Readonly<Record<string, string>> }) {
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
-  const [mount, setMount] = useState<Mount>(() => ({ seen: search, written: null, epoch: 0, state: parseState(search, byId, aliases) }));
+  const [initial] = useState(() => parseState(search, byId, aliases));
   // The first paint of a link holds its panel and its filter results complete, so nothing moves when their text arrives.
   // The selection is the parsed one: an alias or a `t=` moment resolves to an entry only once the core is in.
-  // Later selections load their text as they are made (see Panel).
-  if (mount.epoch === 0) {
-    if (mount.state.sel) use(loadEntryText(mount.state.sel, locale));
-    if (mount.state.q) use(loadSearchText(locale));
-  }
-  if (search !== mount.seen) {
-    if (search === mount.written) setMount({ ...mount, seen: search });
-    else setMount({ seen: search, written: null, epoch: mount.epoch + 1, state: parseState(search, byId, aliases) });
-  }
-  const onWrite = useCallback((query: string) => setMount((m) => ({ ...m, written: query })), []);
-  return <KaalchakraInner items={items} version={version} locale={locale} byId={byId} external={mount.state} epoch={mount.epoch} onWrite={onWrite} />;
+  // Later selections load their text as they are made (see Panel). Once settled, these promises no longer suspend.
+  if (initial.sel) use(loadEntryText(initial.sel, locale));
+  if (initial.q) use(loadSearchText(locale));
+  return <KaalchakraInner items={items} version={version} locale={locale} byId={byId} aliases={aliases} initial={initial} search={search} />;
 }
 
 /** Changes that are worth their own history entry, so Back returns to them; filters and pans only replace. */
@@ -136,40 +116,73 @@ function reveal(win: UnitWindow, item: KcCoreItem, lens: Lens): UnitWindow {
   return panWindow(win, u - (win.start + win.end) / 2);
 }
 
+/**
+ * When the search params change to something this component did not write itself (Back and Forward, a `t=` or `id=`
+ * edit, or a link such as the nav link to /kaalchakra), the parsed state replaces the current one in place, without a
+ * remount, so the wheel animates to it. Its own history writes reach the router as search params too, possibly late,
+ * after newer writes (a key held down outpaces the router's transitions); those are recognised and change nothing.
+ *
+ * The comparison runs on committed values only, in a layout effect, with the writes kept in a ref. It used to run during
+ * render, through an epoch handed down in state; React keeps the render-phase updates of an interrupted render queued
+ * and replays them later, and once in CI the selection fell back to the state the page loaded with while the URL still
+ * named the entry, so the next arrow key started from no selection and wrapped to the last entry.
+ */
 function KaalchakraInner({
   items,
   version,
   locale,
   byId,
-  external,
-  epoch,
-  onWrite,
+  aliases,
+  initial,
+  search,
 }: {
   items: KcCoreItem[];
   version: string;
   locale: Locale;
   byId: ReadonlyMap<string, KcCoreItem>;
-  external: State;
-  epoch: number;
-  onWrite: (query: string) => void;
+  aliases: Readonly<Record<string, string>>;
+  /** The state the URL held when the page mounted. */
+  initial: State;
+  /** The router's search params, as a query string. */
+  search: string;
 }) {
-  const [s, setS] = useState<State>(external);
-  const [seenEpoch, setSeenEpoch] = useState(epoch);
-  if (epoch !== seenEpoch) {
-    setSeenEpoch(epoch);
-    setS(external);
-  }
+  const [s, setS] = useState<State>(initial);
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
   // The wheel announces a selection when its spin ends; the other views announce at once.
-  const [settledSel, setSettledSel] = useState<string | null>(external.sel);
+  const [settledSel, setSettledSel] = useState<string | null>(initial.sel);
   const canvasRef = useRef<HTMLDivElement>(null);
   const keysId = useId();
   /** The state behind the current history entry. */
-  const committed = useRef<State>(external);
-  // An outside change already has its own history entry: writing its canonical form replaces that entry.
+  const committed = useRef<State>(initial);
+  /** Query strings written to history that the router has not reported back yet, oldest first. */
+  const ownWrites = useRef<string[]>([]);
+  /** The search params last handled. */
+  const seenSearch = useRef(search);
+  useLayoutEffect(() => {
+    if (search === seenSearch.current) return;
+    seenSearch.current = search;
+    // Writes reach the router in order, so one reported back settles every write before it.
+    const own = ownWrites.current.indexOf(search);
+    if (own >= 0) {
+      ownWrites.current.splice(0, own + 1);
+      return;
+    }
+    ownWrites.current = [];
+    const next = parseState(search, byId, aliases);
+    // An outside change already has its own history entry: writing its canonical form replaces that entry.
+    committed.current = next;
+    // The router is the outside system here, and only its committed value can tell an outside change from a late echo.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setS(next);
+  }, [search, byId, aliases]);
+  // Back and Forward lead to an entry this component may also have written: what the router reports next is the traversal.
   useEffect(() => {
-    committed.current = external;
-  }, [external]);
+    const onPopState = () => {
+      ownWrites.current = [];
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   // A new selection, view or lens is written at once as its own history entry, so Back and Forward step through
   // them and a link clicked straight afterwards is never overtaken by a late write. A burst of such changes (an
@@ -190,7 +203,7 @@ function KaalchakraInner({
         return;
       }
       // The router reports search params in URLSearchParams encoding, so the write is recorded in that form.
-      onWrite(new URLSearchParams(query).toString());
+      ownWrites.current.push(new URLSearchParams(query).toString());
       const href = hrefFor(window.location.pathname, query);
       const now = performance.now();
       if (navigation && now - lastPush.current > 700) {
@@ -206,7 +219,7 @@ function KaalchakraInner({
     const t = setTimeout(write, 250);
     pendingWrite.current = t;
     return () => clearTimeout(t);
-  }, [s, byId, onWrite]);
+  }, [s, byId]);
 
   // Following a link away drops a pending debounced write, which would otherwise land on the next page's entry.
   useEffect(() => {
@@ -237,12 +250,16 @@ function KaalchakraInner({
     if (filtering) void loadSearchText(locale);
   }, [filtering, locale]);
   const searchText = usableSearchText(searchResult, version);
-  const haystacks = useMemo(() => new Map(items.map((i) => [i.id, `${i.name} ${searchText?.[i.id] ?? ''}`.toLowerCase()])), [items, searchText]);
+  // Built only while a filter is typed: on the first paint it was a few thousand strings for nothing.
+  const haystacks = useMemo(() => (filtering ? new Map(items.map((i) => [i.id, `${i.name} ${searchText?.[i.id] ?? ''}`.toLowerCase()])) : null), [filtering, items, searchText]);
   const words = useMemo(() => s.q.toLowerCase().split(/\s+/).filter(Boolean), [s.q]);
 
   const kindSet = useMemo(() => new Set(s.kinds), [s.kinds]);
   const ordered = useMemo(() => orderedItems(items, s.lens), [items, s.lens]);
-  const matched = useMemo(() => new Set(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)).map((i) => i.id)), [items, kindSet, haystacks, words]);
+  const matched = useMemo(
+    () => new Set(items.filter((i) => kindSet.has(i.kind) && (haystacks === null || matches(haystacks.get(i.id)!, words))).map((i) => i.id)),
+    [items, kindSet, haystacks, words],
+  );
   // A wheel cluster is drawn as one mark, shown while it or any of its members passes the filters, and its members draw
   // none of their own. The list is the complete, accessible form of the archive: a cluster is one group there, which
   // unfolds to its members, so every entry is still listed (clusterView.ts).

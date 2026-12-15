@@ -15,6 +15,7 @@ export default function SearchIndexMeta({
   kind,
   when,
   names = [],
+  titleIsAlias = false,
   filters,
 }: {
   title: string;
@@ -22,6 +23,8 @@ export default function SearchIndexMeta({
   when?: string;
   /** Alternate names a reader may type instead of the title. */
   names?: (string | undefined)[];
+  /** Write the title as an alternate name: a page that bears a name without being the record of it (a source). */
+  titleIsAlias?: boolean;
   filters: Partial<Record<Facet, string[]>>;
 }) {
   const grades = filters.grade ?? [];
@@ -35,7 +38,7 @@ export default function SearchIndexMeta({
       {(Object.entries(filters) as [Facet, string[]][]).flatMap(([facet, values]) =>
         [...new Set(values)].map((v) => <span key={`${facet}:${v}`} data-pagefind-filter={`${facet}[data-v]`} data-v={v} />),
       )}
-      {exactFilterValues(title, names).map((v) => (
+      {exactFilterValues(title, names, { titleIsAlias }).map((v) => (
         <span key={`${EXACT_FILTER}:${v}`} data-pagefind-filter={`${EXACT_FILTER}[data-v]`} data-v={v} />
       ))}
     </span>

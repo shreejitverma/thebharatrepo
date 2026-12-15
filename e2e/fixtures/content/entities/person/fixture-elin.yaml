@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. First queen of Fixture Calen in the invented Fixture Lunar house and mother of two of his sons in law, found in a ploughed field: the case of an origin from the earth.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.15" }
 sequence: { corpus: fixture-epic, book: 1, order: 6 }

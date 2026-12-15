@@ -100,8 +100,8 @@ test.describe('family tree', () => {
     const edges = await page.locator('.tree__edges [data-e]').evaluateAll((els) => els.map((e) => e.getAttribute('data-e')));
     expect(edges.length).toBeGreaterThan(8);
     for (const e of edges) await expect(page.locator(`#cite-${e}`)).toHaveCount(1);
-    // The marriage that joins the two houses is marked.
-    await expect(page.locator('.tree__edges .tree__edge--marriage.is-joining')).toHaveCount(1);
+    // The fixture marriage that joins its two houses is marked (the archive's own families have joining marriages too).
+    await expect(page.locator(`.tree__edges .tree__edge--marriage.is-joining[data-t~="${FIRST}"]`)).toHaveCount(1);
     await axeClean(page, '.tree');
   });
 
@@ -159,7 +159,8 @@ test.describe('family tree', () => {
   test('opens where a line is stated', async ({ page }) => {
     await page.goto('/ramayana/tree');
     await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
-    const edge = page.locator('.tree__edge--divine .tree__edge-hit');
+    // The fixture's one divine line; the archive's own families (Hanuman and Vayu, among others) draw divine lines too.
+    const edge = page.locator(`.tree__edge--divine[data-t~="${FIRST}"] .tree__edge-hit`);
     await edge.dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     const pop = page.locator('.tree__pop');
     await expect(pop).toBeVisible();
@@ -178,14 +179,16 @@ test.describe('family tree', () => {
   });
 
   test('names the name-only sons of a catalogue without linking them into the archive', async ({ page }) => {
-    // lineage.fixture-rival-sons lists three name-only sons of Fixture Ulan; no hub shows the Fixture epic's lineages.
+    // lineage.fixture-rival-sons lists three name-only sons of Fixture Ulan; the Mahabharata hub shows the Fixture
+    // epic's lineages, so each name links to its line on the catalogue's page there.
     await page.goto('/archive/person/fixture-ulan');
     const panel = page.locator('section.family');
     const children = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Children' }) });
-    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' })).toHaveCount(1);
-    // The name is plain text; the entry's only link is its citation's source record, never an archive page.
-    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('a[href*="/archive/"]')).toHaveCount(0);
-    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('> span').first()).toHaveText('Fixture Second Son');
+    const son = children.locator('.kin', { hasText: 'Fixture Second Son' });
+    await expect(son).toHaveCount(1);
+    await expect(son.locator('> a').first()).toHaveText('Fixture Second Son');
+    await expect(son.locator('> a').first()).toHaveAttribute('href', '/mahabharata/lineages/fixture-rival-sons#member-fixture-second-son');
+    await expect(son.locator('a[href*="/archive/"]')).toHaveCount(0);
     await expect(panel).not.toContainText('lineage.fixture-rival-sons');
     await expect(panel.locator('a[href*="/archive/lineage"]')).toHaveCount(0);
   });
@@ -231,7 +234,7 @@ test.describe('hub', () => {
   test('gathers the corpus in English and Hindi', async ({ page }) => {
     await page.goto('/ramayana');
     await expect(page.locator('h1')).toHaveText('The Ramayana');
-    await expect(page.locator('.hub__books li')).toHaveCount(7);
+    await expect(page.locator('.hub__books > li')).toHaveCount(7);
     await expect(page.locator('#story ~ .hub__note')).toContainText('not historical time');
     await expect(page.locator('.hub__house h3', { hasText: 'Test fixture: the first house' })).toHaveCount(1);
     await expect(page.locator('a[href="/debates/date-of-the-ramayana"]')).toBeVisible();

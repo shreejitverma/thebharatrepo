@@ -78,11 +78,16 @@ export function aliasValue(hash: string): string {
 /**
  * The `exact` filter values for a page: the hash of its title's key, then the marked hash of each alternate
  * name whose key differs from the title's. A title with no key (punctuation only) adds no value of its own.
+ *
+ * With `titleIsAlias`, the title is written as an alternate name too. A bibliography entry is titled with the
+ * name of the work it records ("The Mahabharata", a translation), so a reader who types that name still finds
+ * it among the pinned hits, but after the archive record titled with the name: the record the reader named.
  */
-export function exactFilterValues(title: string, names: (string | null | undefined)[] = []): string[] {
+export function exactFilterValues(title: string, names: (string | null | undefined)[] = [], { titleIsAlias = false }: { titleIsAlias?: boolean } = {}): string[] {
   const own = exactKey(title);
   const aliases = exactKeys(names)
     .filter((k) => k !== own)
     .map((k) => aliasValue(exactHash(k)));
-  return own ? [exactHash(own), ...aliases] : aliases;
+  if (!own) return aliases;
+  return titleIsAlias ? [aliasValue(exactHash(own)), ...aliases] : [exactHash(own), ...aliases];
 }

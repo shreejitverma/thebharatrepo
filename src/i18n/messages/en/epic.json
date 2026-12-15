@@ -53,10 +53,13 @@
     "empty": "No family trees yet. They appear here as the houses of the {hub} are entered, each bond with its telling and place.",
     "legend": {
       "title": "Key",
-      "birth": "Child by birth",
+      "birth": "By birth, or in law: the line a house descends through",
       "adoptive": "By adoption or fostering",
+      "begetter": "Begotten by one who is not the father in law",
       "divine": "Divine parentage, a boon or an emanation",
-      "variant": "In a telling other than the one shown first",
+      "ritual": "Born of a parent's rite",
+      "variant": "In a telling other than the one shown first, numbered by telling",
+      "badges": "Tellings of the numbered lines",
       "marriage": "Marriage",
       "joins": "Marriage joining two houses"
     },
@@ -75,7 +78,12 @@
     "parents": "Parents",
     "spouses": "Married to",
     "childOf": "child of {names}",
-    "married": "married to {name}"
+    "married": "married to {name}",
+    "focusTitle": "Line of descent of {name}",
+    "focusLoading": "Reading the line of descent of {name}…",
+    "focusNone": "No recited line or parent reaches {name} in this tree.",
+    "focusPage": "Open the page of {name}",
+    "focusClose": "Close the line of descent"
   },
   "lineage": {
     "title": "Lineages",
@@ -110,16 +118,14 @@
     "empty": "No lineages yet. Each house's recitations appear here as they are entered, with the telling and place of each."
   },
   "hub": {
-    "story": "The story, book by book",
     "storyNote": "Narrative order, not historical time: the story's own sequence of events, which no date is given for here.",
+    "episodesOf": "Episodes of the {book}",
     "episodes": {
       "one": "{count} episode",
       "other": "{count} episodes"
     },
-    "noEpisodes": "Episodes are added book by book.",
     "characters": "Characters by house",
     "otherCharacters": "Other characters",
-    "noCharacters": "Characters appear here, grouped by house, as their records and bonds are entered.",
     "members": {
       "one": "{count} person",
       "other": "{count} people"
@@ -128,16 +134,19 @@
     "treesAll": "All houses in one tree",
     "lineages": "Lineages",
     "lineagesAll": "Every recitation",
+    "war": "The war",
+    "warText": "The days of the war in the story’s order, with the commanders, formations and dead of each day.",
     "route": "The exile route",
     "routeText": "The route of the exile is being mapped from the text, stop by stop. Until then the Kaalchakra map shows the places already in the archive.",
     "routeLink": "Open the Map view",
+    "texts": "The texts",
+    "textsIntro": "The texts of the epic in the archive, each with its record, datings and sources.",
     "tellings": "Tellings",
     "tellingsIntro": "The tellings the archive cites, each named and sourced as a version of its own. Pages show the first one first and label every other.",
     "editions": "Editions",
     "debates": "Debates",
     "debatesIntro": "Where the evidence is argued, position by position.",
     "learning": "Learning paths",
-    "learningText": "Guided paths through the story and its evidence are planned. The existing paths are on the learning page.",
     "learningLink": "All learning paths",
     "nav": "On this page",
     "wheel": "On the Kaalchakra",
@@ -149,6 +158,8 @@
       "title": "The Ramayana",
       "lede": "The story of Rama as its tellings give it: the critical edition of the Valmiki Ramayana first, and every other telling named and sourced as a version of its own.",
       "metaDescription": "The Ramayana in the archive: the story book by book, its characters and their families, recited lineages, tellings and the debates about its date and geography.",
+      "story": "The story, book by book",
+      "noEpisodes": "Episodes are added book by book.",
       "books": {
         "bala": "Book of Childhood",
         "ayodhya": "Book of Ayodhya",
@@ -158,6 +169,72 @@
         "yuddha": "Book of the War",
         "uttara": "The Last Book"
       }
+    },
+    "mahabharata": {
+      "name": "Mahabharata",
+      "title": "The Mahabharata",
+      "lede": "The story of the Bharatas as its tellings give it: the Pune critical edition first, the Harivamsha beside it, and every other telling named and sourced as a version of its own.",
+      "metaDescription": "The Mahabharata in the archive: the story parvan by parvan, its characters and their families, recited lineages, the war day by day, tellings and the debates about its date and Dwarka.",
+      "story": "The story, parvan by parvan",
+      "noEpisodes": "Episodes are added parvan by parvan.",
+      "books": {
+        "adi": "Book of the Beginning",
+        "sabha": "Book of the Assembly Hall",
+        "aranyaka": "Book of the Forest",
+        "virata": "Book of Virata",
+        "udyoga": "Book of the Effort",
+        "bhishma": "Book of Bhishma",
+        "drona": "Book of Drona",
+        "karna": "Book of Karna",
+        "shalya": "Book of Shalya",
+        "sauptika": "Book of the Night Raid",
+        "stri": "Book of the Women",
+        "shanti": "Book of Peace",
+        "anushasana": "Book of the Teachings",
+        "ashvamedhika": "Book of the Horse Sacrifice",
+        "ashramavasika": "Book of the Hermitage",
+        "mausala": "Book of the Clubs",
+        "mahaprasthanika": "Book of the Great Journey",
+        "svargarohana": "Book of the Ascent to Heaven"
+      }
     }
+  },
+  "ancestry": {
+    "title": "Line of descent",
+    "intro": "The way up to the root of the house: through the father in law where the telling names one, with the begetter beside him, then along each recitation of the line. Recitations disagree, so each is shown as it is told.",
+    "recitation": "Recited in {telling} at {locator}",
+    "bondsOnly": "From the parent links alone; no recitation reaches this line yet",
+    "incomplete": "The parent links end here.",
+    "root": "root of the recitation",
+    "begetter": "begotten by {name}",
+    "mother": "mother {name}",
+    "alongside": "also {name}, {parentage}",
+    "via": "{link} of",
+    "person": "{name}, the person asked about"
+  },
+  "war": {
+    "title": "The war, day by day",
+    "lede": "The days of the war in the story’s own order, as the events record them: who led each side, how each side was arrayed, who fell, and the fate of every warrior the days name.",
+    "metaTitle": "The war of the {hub}, day by day",
+    "metaDescription": "The days of the war of the {hub} in story order: the commanders and formations of each side and who fell, each death with the telling and place it is told.",
+    "empty": "No days of the war yet. They appear here as the days of the {hub} war are entered, each with its commanders, formations and dead.",
+    "days": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "day": "Day {n}",
+    "unnamed": "Battle days",
+    "jump": "Days of {war}",
+    "commanders": "Commanders",
+    "formations": "Formations",
+    "fallen": "Fallen",
+    "noneFell": "No death is recorded for this day.",
+    "slainBy": "slain by {name}",
+    "warriors": "The fate of each warrior",
+    "warriorsIntro": "Everyone the days name as a commander, a slayer or one who falls. Where no day records a death, none is assumed.",
+    "led": "Led the {side} on {day}",
+    "slew": "Slew {name} on {day}",
+    "fell": "Fell on {day}, slain by {name}",
+    "survived": "No death in the war is recorded."
   }
 }

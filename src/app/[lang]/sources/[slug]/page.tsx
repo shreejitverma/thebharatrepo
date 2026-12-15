@@ -190,7 +190,7 @@ export default async function SourcePage({ params }: { params: Params }) {
     <div className="main-content" data-pagefind-body>
       <JsonLd data={sourcePageJsonLd(locale, s)} />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: x.bibliography, path: '/sources' }, { name: s.title, path: sourceHref(s.id) }])} />
-      <SearchIndexMeta title={s.title} kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
+      <SearchIndexMeta title={s.title} titleIsAlias kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>
       </nav>

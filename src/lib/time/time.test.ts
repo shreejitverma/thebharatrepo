@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   formatInCalendar,
+  formatNumber,
   formatRange,
   formatYear,
   fromAstronomical,
@@ -38,6 +39,24 @@ describe('astronomical year numbering', () => {
 });
 
 describe('formatting', () => {
+  it('writes numbers exactly as en-US Intl does, without loading Intl', () => {
+    const values = [0, -0, 1, -1, 7, 999, 1000, 9999, 10000, 123456, -123456, 1234567.891, 0.5, 1.5, 2.5, -2.5, 1.005, 1.0049, 0.0001, 0.12345, 2.675, 12.5, 999.9996, 1972.949, 1.4495, 4320000, 1e15 + 0.5, 1e20, 1e21, 1.5e21, NaN, Infinity, -Infinity];
+    // Deterministic pseudo-random values across the magnitudes the formatters see, positive and negative.
+    let seed = 7;
+    for (let i = 0; i < 2000; i++) {
+      seed = (seed * 48271) % 2147483647;
+      const magnitude = 10 ** ((seed % 13) - 3);
+      values.push(((seed / 2147483647) * 2 - 1) * magnitude);
+    }
+    for (const n of values) {
+      for (const digits of [0, 1, 2, 3, 4]) {
+        for (const useGrouping of [true, false]) {
+          expect(formatNumber(n, digits, useGrouping), `${n} ${digits} ${useGrouping}`).toBe(n.toLocaleString('en-US', { maximumFractionDigits: digits, useGrouping }));
+        }
+      }
+    }
+  });
+
   it('formats historical years', () => {
     expect(formatYear(-267, 'year', true)).toBe('c. 268 BCE');
     expect(formatYear(499)).toBe('499 CE');
