@@ -109,9 +109,9 @@ PC107,220,Suryakamala,child-of,mother,birth,212,Shrimala,6.215,,,absent-in-ce,
 PC108,223,Mrigaridamana,child-of,father,birth,221,Meru of Ratnapura,6.216,,,absent-in-ce,
 PC109,223,Mrigaridamana,child-of,mother,birth,222,Madhavi (wife of Meru),6.216,,,absent-in-ce,
 PC110,220,Suryakamala,spouse-of,,,223,Mrigaridamana,6.217,,,absent-in-ce,
-PC111,227,Mali,child-of,father,birth,203,Sukesha,6.219-220,,K0952,differs,
+PC111,227,Mali,child-of,father,birth,203,Sukesha,6.219-220,,K0952,same,
 PC112,227,Mali,child-of,mother,birth,225,Indrani (wife of Sukesha),6.219-220,,K0953,differs,
-PC113,228,Sumali,child-of,father,birth,203,Sukesha,6.219-220,,K0807,differs,
+PC113,228,Sumali,child-of,father,birth,203,Sukesha,6.219-220,,K0807,same,
 PC114,228,Sumali,child-of,mother,birth,225,Indrani (wife of Sukesha),6.219-220,,K0808,differs,
 PC115,229,Malyavan,child-of,father,birth,203,Sukesha,6.219-220,,,absent-in-ce,
 PC116,229,Malyavan,child-of,mother,birth,225,Indrani (wife of Sukesha),6.219-220,,,absent-in-ce,
@@ -228,7 +228,7 @@ PC226,382,Uparambha,child-of,father,birth,384,Akashadhvaja,12.70,Ravana,,absent-
 PC227,380,Nalakubara,servant-of,,,240,Indra (vidyadhara king),12.38,,,absent-in-ce,Indra's lokapala.
 PC228,387,Shrimali,child-of,father,birth,229,Malyavan,12.97,,,absent-in-ce,
 PC229,387,Shrimali,slain-by,,,388,Jayanta,12.104,,,absent-in-ce,
-PC230,388,Jayanta,child-of,father,birth,240,Indra (vidyadhara king),12.100,,K0988,differs,
+PC230,388,Jayanta,child-of,father,birth,240,Indra (vidyadhara king),12.100,,,absent-in-ce,"The critical text's Jayanta is the son of the god Indra, a different figure."
 PC231,240,Indra (vidyadhara king),kin-of,sibling,,23,Ravana,13.8,Ravana,,absent-in-ce,"Ravana tells Indra that from now he is his brother; a declared bond, not birth."
 PC232,398,Ahalya,child-of,father,birth,396,Jvalanashikha of Arinjayapura,13.35,Nirvanasangama,,absent-in-ce,
 PC233,398,Ahalya,child-of,mother,birth,397,Vegavati (mother of Ahalya),13.35,Nirvanasangama,,absent-in-ce,
@@ -269,7 +269,7 @@ PC267,455,Padmaraga,child-of,mother,birth,30,Sutara,19.37,,,absent-in-ce,Sutara 
 PC268,455,Padmaraga,spouse-of,,,408,Hanuman,19.41,,,absent-in-ce,
 PC269,408,Hanuman,ally-of,,,23,Ravana,19.17,,,absent-in-ce,He comes to Lanka at Ravana's summons and fights for him against Varuna.
 PC270,460,Subhauma,child-of,father,birth,459,Kartavirya (father of Subhauma),20.139,,,absent-in-ce,
-PC271,461,Parashurama,child-of,father,birth,462,Jamadagni,20.140,,K0502,differs,
+PC271,461,Parashurama,child-of,father,birth,462,Jamadagni,20.140,,K0502,same,
 PC272,461,Parashurama,slain-by,,,460,Subhauma,20.140,,,absent-in-ce,
 PC273,140,Munisuvrata,child-of,father,birth,468,Sumitra (father of Munisuvrata),21.11,,,absent-in-ce,
 PC274,140,Munisuvrata,child-of,mother,birth,469,Padmavati (mother of Munisuvrata),21.17,,,absent-in-ce,
