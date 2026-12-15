@@ -133,15 +133,18 @@ The repository's code is under the [MIT License](LICENSE).
 ## 6. Kinship, tellings and lineages
 
 Epic and Puranic figures are related differently in different tellings, so kinship is authored per telling and cited to the verse.
-The rules are in the editorial standard: tellings and attestation (section 16), locator schemes (17), bonds (18), lineages (19), original prose (20), deities (21) and the corpus rules (22).
-The design behind them is in [`docs/ramayana/design.md`](docs/ramayana/design.md).
+The rules are in the editorial standard: tellings and attestation (section 16), locator schemes (17), bonds (18), lineages (19), original prose (20), deities (21), the corpus rules (22), corpora and houses (23), dating profiles (24), battle days and journeys (25) and namesakes (26).
+The design behind them is in [`docs/ramayana/design.md`](docs/ramayana/design.md) and [`docs/mahabharata/design.md`](docs/mahabharata/design.md).
+There is one model for both epics and the Puranic lines.
 
 Work in this order, because each step is checked against the one before it.
 
 1. Register the edition you read as a source (section 2 above), and verify it.
-   If its locators have a fixed shape, declare it with `locatorScheme`.
+   If its locators have a fixed shape, declare it with `locatorScheme`: a pattern, or a named scheme (`mbh-ce`, `harivamsha-ce`, `ramayana-ce`) for a critical edition.
+   Where the verse counts of the edition have been counted from its e-text, name the shape file with `locatorShape`; the printed edition and its e-text name the same shape.
 2. Add the telling to `content/tellings.yaml` if it is not there, naming that source under `editions`.
    Never add a telling whose edition is not registered.
+   Give the telling its `corpus`, a row of `content/corpora.yaml`, and mark one telling of the corpus `default: true`.
 3. Write the entity as usual.
    A deity is `type: person` with the tag `deity`.
    For a member of a story corpus add `corpus` and `attested`:
@@ -155,12 +158,20 @@ Work in this order, because each step is checked against the one before it.
 
 4. Add `bonds` on one record of each pair, in one direction only.
    Write `child-of` on the child; never write the parent's side.
-   Write `spouse-of` and `ally-of` once, on either record.
+   Write `spouse-of`, `ally-of`, `sworn-friend-of` and `friend-of` once, on either record.
+   Where a parent in law and a begetter differ, write two `child-of` bonds: `parentage: legal` for the parent in law, and `begetter` or `divine` for the one who begot the child.
+   Where the place cited is a character's speech and the narrator does not say the same, name the character in `speaker`.
+   Where the telling contests, denies, conditions or only foretells the tie, say so with `status`.
+   Teaching between two figures of a corpus is a `pupil-of` bond, never a `taught` or `student-of` relation.
+   A birth outside a womb goes in the entity's `origin`.
    Give each bond its `telling` and at least one source with a locator, read from the edition itself.
    Where the text names a kinship that the recorded parents cannot produce (an uncle whose sister is unnamed), use `kin-of` with its `relation`, on the junior side.
    Where the text contradicts itself, author both statements, each with its own locator.
 5. Add a lineage under `content/lineages/` for a line a text recites, one file per recitation.
-   Use an `entity` member for a figure that has a page and a name-only `node` for one the text only lists, with the same node key in every recitation of the house.
+   Name its house, a row of `content/houses.yaml`, as `house.<slug>`.
+   Use an `entity` member for a figure that has a page and a name-only `node` for one the text only lists, with the same node key, or an `alignKey`, in every recitation of the house.
+   Give a member `parent` where it does not follow the member before it, and `mother` or `begetter` where the passage names one.
+   For a list of names a passage gives together, write a catalogue (`kind: catalogue`) with the `sharedBonds` its members have.
 6. Validate:
 
    ```sh
@@ -168,8 +179,14 @@ Work in this order, because each step is checked against the one before it.
    ```
 
    The validator names the record and the rule for each problem.
-   The common ones are a locator that does not fit the source's scheme, a bond authored on both records, a second birth father or mother in one telling, a `related-to` relation left on a bonded pair, a lineage `son` link with no matching `child-of` bond in that telling, and a node key that is the slug of an existing entity.
-7. To translate a bond note, run `npm run i18n:scaffold -- <locale> <entity id>`; the scaffold lists one entry per bond ([`docs/i18n.md`](docs/i18n.md)).
+   The common ones are a locator that does not fit the source's scheme, a bond authored on both records, a second birth father or mother in one telling, a `related-to` relation left on a bonded pair, a lineage `child` or `son` link with no matching `child-of` bond in that telling, a node key that is the slug of an existing entity, an unregistered corpus or house, a traditional dating written by hand where the corpus has a dating profile, and a name that two entities both pin.
+7. To translate a bond note or marriage text, a qualifier, or the note of an origin or a battle, run `npm run i18n:scaffold -- <locale> <entity id>`; the scaffold lists one entry per bond ([`docs/i18n.md`](docs/i18n.md)).
+
+An entity of a corpus that has a dating profile takes its traditional datings from it: write `- { profile: <id>, phase: <id> }` among its `datings`, and never the datings themselves (section 24).
+
+A staging batch may carry the same records.
+`npm run content:merge` copies `lineages/<slug>.yaml` and `locator-shapes/<id>.json` like entities, and refuses a file that already exists.
+It appends the rows of a batch's `corpora.yaml`, `tellings.yaml`, `houses.yaml`, `dating-profiles.yaml` and `clusters.yaml` to the published files, keeping their comments; a row whose id is already published fails validation before anything is written.
 
 Write every summary, claim and note in your own words.
 Never copy or closely paraphrase a translation, and never state a verse number you have not read in the cited edition.

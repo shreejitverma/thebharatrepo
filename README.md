@@ -37,7 +37,11 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 | `content/debates/<slug>.yaml` | One debate page; id `debate.<slug>`; built only when `published: true` (owner approval required) |
 | `content/learning/<slug>.yaml` | One learning path with its quiz; id `learn.<slug>` |
 | `content/tellings.yaml` | Registry of the named tellings of a story; bonds, attestations and lineages cite one by id |
-| `content/lineages/<slug>.yaml` | One recitation of a house's line, with name-only nodes; id `lineage.<slug>` |
+| `content/corpora.yaml` | Registry of the story corpora an entity's `corpus` names |
+| `content/houses.yaml` | Registry of the houses a lineage belongs to; id `house.<slug>` |
+| `content/dating-profiles.yaml` | Traditional reckonings of one anchor event and phases relative to it; an entity's dating line `{ profile, phase }` is expanded from it |
+| `content/locator-shapes/<id>.json` | Verse counts of an edition, for the locator check of a source that names it with `locatorShape`; never exported |
+| `content/lineages/<slug>.yaml` | One recitation of a house's line, or one catalogue of names a passage lists together, with name-only nodes; id `lineage.<slug>` |
 | `content/clusters.yaml` | Registry of the Kaalchakra's wheel clusters: a corpus's traditionally dated entries drawn as one mark |
 | `_content/<category>/<slug>.md` | Articles, with inline citations `[@src.id, locator]` |
 | `content/i18n/<locale>/...` | Translations, one file per record and language: text only, never facts (`docs/i18n.md`) |
@@ -281,9 +285,11 @@ Every entity page draws its relations as a tree, merging both declarations of on
 `npm run build` regenerates it and then runs `npm run data:verify-export`, so no build ships a bundle that fails the round trip.
 `npm run dev` regenerates it first as well.
 
-- `archive.json` includes schema version 3, tellings, lineages, wheel clusters, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
+- `archive.json` includes schema version 4, tellings, lineages, wheel clusters, story corpora, houses, dating profiles, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
   Version 2 added `translations`; every field of version 1 is unchanged.
   Version 3 added the kinship fields (`tellings`, `lineages`, `clusters`, and on records `bonds`, `attested`, `corpus`, a claim's `telling` and a source's `locatorScheme`); every field of version 2 is unchanged.
+  Version 4 completed the kinship model for both epics: the lists `corpora`, `houses` and `datingProfiles`; on entities `origin`, `sequence`, `battle`, `datingProfile`, `names.qualifier` and `names.shared`; on bonds `speaker`, `status`, `event`, `portion`, `patronymic` and `marriage`, the bond kinds `reborn-as`, `pupil-of`, `charioteer-of`, `sworn-friend-of`, `boon-from`, `purohita-of` and `friend-of`, the parentages `legal`, `begetter`, `ritual` and `unstated`, and the `kin-of` relation `twin`; on lineages `kind`, `sharedBonds`, a `house` that may be a house id, and on their members `parent`, `mother`, `begetter`, `locator`, `alignKey` and the link `child`; on tellings `corpus`; on sources `locatorShape`; on clusters `rule`; the route kind `journey`; and in an entity's translation `qualifier`, `originNote`, `battleNote` and a bond's `marriage`.
+  Every field of version 3 is unchanged, and a record without the new fields is written exactly as version 3 wrote it.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
