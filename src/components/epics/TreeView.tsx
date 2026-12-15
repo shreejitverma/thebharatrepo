@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
@@ -10,6 +9,7 @@ import { personRef, tellingLabeller } from '@/lib/epics/view';
 import Cite from './Cite';
 import TellingFilter from './TellingFilter';
 import TreeIsland from './TreeIsland';
+import PersonLink from './PersonLink';
 
 /** Houses beyond the palette's length share its colours, in order. */
 export const HOUSE_COLOURS = 6;
@@ -74,7 +74,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
               const cx = n.x + NODE_W / 2;
               return (
                 <g key={n.id} className="tree__node" data-id={n.id} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
-                  <a href={p.href} tabIndex={-1}>
+                  <NodeBox href={p.href}>
                     <title>{p.name}</title>
                     <rect x={n.x} y={n.y} width={NODE_W} height={NODE_H} rx={7} />
                     <text x={cx} y={n.y + (second ? 20 : 28)} textAnchor="middle" lang={p.lang}>
@@ -85,7 +85,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
                         </tspan>
                       ) : null}
                     </text>
-                  </a>
+                  </NodeBox>
                   {n.collapsible ? (
                     <g className="tree__toggle" role="button" tabIndex={0} aria-expanded="true" data-toggle={n.id} aria-label={fmt(x.collapse, { name: p.name })} data-collapse-label={fmt(x.collapse, { name: p.name })} data-expand-label={fmt(x.expand, { name: p.name })}>
                       <circle cx={n.x + NODE_W - 12} cy={n.y + NODE_H} r={10} />
@@ -157,6 +157,17 @@ function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: 
   const x = i18n.t.epic.tree;
   if (e.kind === 'marriage') return `${person(e.spouses![0]).name}, ${fmt(x.married, { name: person(e.spouses![1]).name })}`;
   return `${person(e.child!).name}, ${fmt(x.childOf, { names: e.parents!.map((p) => person(p).name).join(', ') })}`;
+}
+
+/** A node's box: a link to the person's page, or for a name with no page the box alone. */
+function NodeBox({ href, children }: { href: string | undefined; children: React.ReactNode }) {
+  return href ? (
+    <a href={href} tabIndex={-1}>
+      {children}
+    </a>
+  ) : (
+    <>{children}</>
+  );
 }
 
 function Swatch({ kind }: { kind: 'birth' | 'adoptive' | 'divine' | 'marriage' | 'joins' | 'variant' }) {
@@ -262,9 +273,7 @@ function TreeList({
       const kids = (children.get(id) ?? []).sort(order);
       return (
         <li key={id} data-id={id}>
-          <Link href={p.href} prefetch={false} lang={p.lang} className="tree-list__name">
-            {p.name}
-          </Link>
+          <PersonLink person={p} className="tree-list__name" />
           {asChild.length || asSpouse.length ? (
             <ul className="tree-list__links">
               {asChild.map((e) => (

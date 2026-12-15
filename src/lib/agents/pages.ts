@@ -184,7 +184,7 @@ export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = bu
         page(hub.path),
         ...(d.combined.nodes.length ? [page(treeHref(hub)), ...d.named.map((h) => page(treeHref(hub, h.id)))] : []),
         ...(d.lineages.length
-          ? [page(lineageHref(hub)), ...d.lineages.map((l) => page(lineageHref(hub, l.id))), ...[...d.lineagesByHouse].filter(([, ls]) => ls.length > 1).map(([house]) => page(compareHref(hub, house)))]
+          ? [page(lineageHref(hub)), ...d.lineages.map((l) => page(lineageHref(hub, l.id))), ...[...d.comparable.keys()].map((house) => page(compareHref(hub, house)))]
           : []),
       ];
     }),

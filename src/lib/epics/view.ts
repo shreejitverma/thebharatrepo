@@ -7,9 +7,12 @@ import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales';
 import type { LocalizedGraph } from '../content/translations';
 import { langAttr } from '../content/translations';
 import { entityHref } from '../content/hrefs';
+import { parseNodeRef } from '../content/kinship';
 import type { TellingLabel } from '@/components/epics/Cite';
+import { hubLineages } from './houses';
+import { HUBS, lineageHref } from './hubs';
 
-type Graph = Pick<LocalizedGraph, 'entities' | 'tellings' | 'lang' | 'locale'>;
+type Graph = Pick<LocalizedGraph, 'entities' | 'tellings' | 'lineages' | 'lang' | 'locale'>;
 
 /** The registry's labels are English: on a page in another language they carry lang="en". */
 export function tellingLabeller(g: Graph): (id: string) => TellingLabel {
@@ -20,12 +23,35 @@ export function tellingLabeller(g: Graph): (id: string) => TellingLabel {
 export interface PersonRef {
   id: string;
   name: string;
-  /** Path of the person's page in the page's language. */
-  href: string;
+  /** Path of the person's page in the page's language; for a name-only member of a lineage, its place on the lineage's page, if a hub shows that lineage. */
+  href?: string;
   lang?: string;
 }
 
+/** The id of a name-only lineage member's line on the lineage's page. */
+export function memberAnchor(node: string): string {
+  return `member-${node}`;
+}
+
+/** A person of a family or a tree: an entity, or a name-only member of a lineage (a node reference, kinship.ts nodeRef), which has no page of its own. */
 export function personRef(g: Graph, id: string, href: (path: string) => string): PersonRef {
+  const node = parseNodeRef(id);
+  if (node) {
+    const lineage = g.lineages.find((l) => l.id === node.lineage);
+    const member = lineage?.members.find((m) => 'node' in m && m.node === node.node);
+    const hub = lineage && HUBS.find((h) => hubLineages({ entities: g.entities, lineages: [lineage] }, h).length);
+    return {
+      id,
+      name: member && 'node' in member ? member.name.en : node.node,
+      href: hub ? `${href(lineageHref(hub, node.lineage))}#${memberAnchor(node.node)}` : undefined,
+      lang: langAttr(g, id),
+    };
+  }
   const e = g.entities.get(id);
   return { id, name: e?.names.en ?? id, href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
+}
+
+/** The name of a house a lineage names: its row of the houses registry, else the entity an older lineage names, else its id. */
+export function houseLabel(g: Pick<LocalizedGraph, 'houses' | 'entities'>, house: string): string {
+  return g.houses.get(house)?.label ?? g.entities.get(house)?.names.en ?? house;
 }

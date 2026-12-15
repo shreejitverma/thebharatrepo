@@ -4,11 +4,15 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { familyGraph, FIRST_TELLING, SECOND_TELLING, p } from '../content/__fixtures__/family';
+import { familyGraph, FIRST_TELLING, HOUSE, SECOND_TELLING, p } from '../content/__fixtures__/family';
+import { LUNAR, epicGraph, f } from '../content/__fixtures__/fixture-epic';
+import { kinshipOf } from '../content/kinship';
+import type { ContentGraph, LineageDoc } from '../content/load';
 import { localizeGraph } from '../content/translations';
 import { publicPages } from '../agents/pages';
 import { entityJsonLd } from '../agents/jsonld';
 import { corpusTellings, primaryTelling, primaryTellingOf, registryDefault } from './corpus';
+import { hubHouses } from './houses';
 import { hubData } from './hub-data';
 import { RAMAYANA, treeHref, compareHref, lineageHref } from './hubs';
 import { nameLines } from './text';
@@ -58,6 +62,62 @@ describe('the hub', () => {
     expect(person.sibling).toEqual([expect.objectContaining({ name: 'Test fixture: the born princess' })]);
     const heir = (entityJsonLd(lg, lg.entities.get(p('heir'))!) as { '@graph': Record<string, unknown>[] })['@graph'].find((n) => n['@type'] === 'Person')!;
     expect(JSON.stringify(heir.parent)).not.toContain('sky deity');
+  });
+});
+
+describe('the comparison view of a house', () => {
+  const FIRST = 'lineage.e2e-fixture-first-recitation';
+  const SECOND = 'lineage.e2e-fixture-second-recitation';
+  /** The fixture family with its lineages replaced; fresh entity and kinship caches, which are keyed by the entity map. */
+  const withLineages = (g: ContentGraph, pick: (ls: LineageDoc[]) => LineageDoc[]): ContentGraph => ({ ...g, entities: new Map(g.entities), lineages: pick(g.lineages) });
+  /** A catalogue of the first house: a list of names, which has no order of descent to compare. */
+  const catalogue = (g: ContentGraph, id: string): LineageDoc => ({
+    ...g.lineages.find((l) => l.id === FIRST)!,
+    id,
+    slug: id.slice('lineage.'.length),
+    kind: 'catalogue',
+    members: [{ entity: p('heir') }, { node: 'e2e-fixture-listed-son', name: { en: 'Fixture Listed Son' } }],
+  });
+  const comparePaths = (g: ContentGraph) => publicPages(g).map((x) => x.path).filter((x) => x.startsWith('/ramayana/lineages/compare/'));
+
+  it('compares the recitations of a house and leaves its catalogues out', () => {
+    const base = familyGraph();
+    const g = withLineages(base, (ls) => [...ls, catalogue(base, 'lineage.e2e-fixture-listed-sons')]);
+    const d = hubData(g, RAMAYANA);
+    expect(d.lineagesByHouse.get(HOUSE)!.map((l) => l.id).sort()).toEqual([FIRST, 'lineage.e2e-fixture-listed-sons', SECOND]);
+    expect(d.comparable.get(HOUSE)!.map((l) => l.id).sort()).toEqual([FIRST, SECOND]);
+    expect(comparePaths(g)).toEqual([compareHref(RAMAYANA, HOUSE)]);
+  });
+
+  it('has no comparison view for one recitation beside a catalogue, or for catalogues alone', () => {
+    const base = familyGraph();
+    const one = withLineages(base, (ls) => [...ls.filter((l) => l.id === FIRST), catalogue(base, 'lineage.e2e-fixture-listed-sons')]);
+    expect(hubData(one, RAMAYANA).lineagesByHouse.get(HOUSE)).toHaveLength(2);
+    expect(hubData(one, RAMAYANA).comparable.size).toBe(0);
+    expect(comparePaths(one)).toEqual([]);
+    const none = withLineages(base, () => [catalogue(base, 'lineage.e2e-fixture-listed-sons'), catalogue(base, 'lineage.e2e-fixture-more-sons')]);
+    expect(hubData(none, RAMAYANA).comparable.size).toBe(0);
+    expect(comparePaths(none)).toEqual([]);
+  });
+});
+
+describe('household parents', () => {
+  // Fixture Ivar has a father in law (Fixture Calen, of the Lunar house), a divine father and a birth mother of no house.
+  it("places a son in law in his legal father's house, not in a family of his own", () => {
+    const base = epicGraph();
+    // Out of the recitation that names him, so his house comes from his parents alone.
+    const g = { ...base, entities: new Map(base.entities), lineages: base.lineages.map((l) => ({ ...l, members: l.members.filter((m) => !('entity' in m && m.entity === f('ivar'))) })) };
+    const { houseOf } = hubHouses(g, kinshipOf(g), { corpus: 'fixture-epic' });
+    expect(houseOf.get(f('calen'))).toBe(LUNAR);
+    expect(houseOf.get(f('ivar'))).toBe(LUNAR);
+  });
+
+  it('gives schema.org a father in law as a parent, and not a divine father', () => {
+    const lg = localizeGraph(epicGraph(), 'en');
+    const data = entityJsonLd(lg, lg.entities.get(f('ivar'))!) as { '@graph': Record<string, unknown>[] };
+    const person = data['@graph'].find((n) => n['@type'] === 'Person')!;
+    expect(person.parent).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'Fixture Calen' })]));
+    expect(JSON.stringify(person.parent)).not.toContain('Fixture Jorun');
   });
 });
 

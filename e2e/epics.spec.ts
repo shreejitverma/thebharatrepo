@@ -170,6 +170,17 @@ test.describe('family tree', () => {
     await expect(node(page, p('heir'))).not.toHaveAttribute('data-focus', 'true');
   });
 
+  test('names the name-only sons of a catalogue without linking them into the archive', async ({ page }) => {
+    // lineage.fixture-rival-sons lists three name-only sons of Fixture Ulan; no hub shows the Fixture epic's lineages.
+    await page.goto('/archive/person/fixture-ulan');
+    const panel = page.locator('section.family');
+    const children = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Children' }) });
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' })).toHaveCount(1);
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('a')).toHaveCount(0);
+    await expect(panel).not.toContainText('lineage.fixture-rival-sons');
+    await expect(panel.locator('a[href*="/archive/lineage"]')).toHaveCount(0);
+  });
+
   test('is a list when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/ramayana/tree');

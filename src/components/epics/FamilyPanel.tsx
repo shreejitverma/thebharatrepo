@@ -13,6 +13,7 @@ import { hubData } from '@/lib/epics/hub-data';
 import { personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
 import Cite, { type Statement } from './Cite';
 import FamilyMini from './FamilyMini';
+import PersonLink from './PersonLink';
 import TellingFilter from './TellingFilter';
 
 type Group = 'parents' | 'spouses' | 'siblings' | 'children' | 'coSpouses' | 'inLaws' | 'kin' | 'ties';
@@ -100,9 +101,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
                       <li key={entry.key} className="kin" data-t={entry.telling}>
                         {/* A bond reads as a phrase before the other person ("slew X", "devotee of X"); a kin term after ("X, father"). */}
                         {group === 'ties' ? <span className="kin__term">{entry.term}</span> : null}
-                        <Link href={entry.person.href} prefetch={false} lang={entry.person.lang}>
-                          {entry.person.name}
-                        </Link>
+                        <PersonLink person={entry.person} />
                         {entry.term && group !== 'ties' ? <span className="kin__term">{entry.term}</span> : null}
                         {entry.telling !== primary ? (
                           <span className="kin__telling">{rich(t.epic.telling.asToldIn, { telling: <span lang={telling(entry.telling).lang}>{telling(entry.telling).label}</span> })}</span>

@@ -26,8 +26,10 @@ export interface HubData {
   combined: TreeModel;
   trees: Map<string, TreeModel>;
   lineages: LineageDoc[];
-  /** house id -> its recitations, primary telling first. */
+  /** house id -> its lineages (recitations and catalogues), primary telling first. */
   lineagesByHouse: Map<string, LineageDoc[]>;
+  /** house id -> its recitations, primary telling first, for each house with two or more: the houses with a comparison view. A catalogue is no column of it. */
+  comparable: Map<string, LineageDoc[]>;
 }
 
 const cache = new WeakMap<object, Map<string, HubData>>();
@@ -46,7 +48,9 @@ export function hubData(g: Graph, hub: Hub): HubData {
   const trees = new Map(named.map((h) => [h.id, buildTree({ persons: h.drawn, kinship, tellingOrder: tellings, houseOf, houseOrder })]));
   const lineages = hubLineages(g, hub) as LineageDoc[];
   for (const l of lineages) if (slugOf(l.id) === COMPARE_SEGMENT) throw new Error(`${l.id}: the slug "${COMPARE_SEGMENT}" is the path of the comparison views under ${hub.path}/lineages; choose another`);
-  const data: HubData = { hub, tellings, primary: primaryTelling(g, hub.corpus), houses, houseOf, named, combined, trees, lineages, lineagesByHouse: lineagesByHouse(lineages, tellings) };
+  const byHouse = lineagesByHouse(lineages, tellings);
+  const comparable = new Map([...byHouse].map(([house, ls]) => [house, ls.filter((l) => l.kind !== 'catalogue')] as const).filter(([, ls]) => ls.length > 1));
+  const data: HubData = { hub, tellings, primary: primaryTelling(g, hub.corpus), houses, houseOf, named, combined, trees, lineages, lineagesByHouse: byHouse, comparable };
   byHub.set(hub.id, data);
   return data;
 }
