@@ -65,6 +65,9 @@ test.describe('a wheel cluster', () => {
   test('is one collapsible group in the List view that unfolds to its members', async ({ page }) => {
     await openKaalchakra(page, '?view=list');
     await page.locator('.kc-list:not([aria-busy])').waitFor();
+    // The intro counts entries, not rows: a cluster's group stands for its members and is not an entry of its own.
+    const entries = (await page.getByText(/entries from the archive, each placed in time/).textContent())!.match(/(\d+) entries/)![1];
+    await expect(page.locator('.kc-panel')).toContainText(`${entries} entries currently shown`);
     const group = page.locator(`.kc-list__group[data-cluster="${CLUSTER}"]`);
     await expect(group).toHaveCount(1);
     const toggle = group.locator('.kc-list__toggle');
