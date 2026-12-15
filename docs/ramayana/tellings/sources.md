@@ -20,7 +20,7 @@ E-texts, scans and indexes are kept in the desk's working directory (`corpus/<te
 - Found: the sanskritdocuments.org ITRANS files of all seven kandas (`doc_raama/adhyaatmaRam*.itx`), 4,248 verses in 65 sargas; licence in the file header: personal study and research only, no reposting.
   The registered record's scan (archive.org `adhyatmaramayana0001unse`, the 1974 reprint) is lending-only, but the 1913 printing itself is open as `in.gov.ignca.24134`.
 - Verification: Baij Nath numbers the verses of each chapter, and his chapters are the e-text's sargas. Twenty-two places compared on the scan, every chapter's last number compared, and a fuzzy name test over the whole text show the two numberings agree except at seven local places where a half-verse or long verse is counted differently; those are mapped (details in the method note).
-- Verdict: sweepable with a mapping. Swept: 607 rows, 472 statements.
+- Verdict: sweepable with a mapping. Swept: 603 rows, 472 statements (607 before review merged four figures split in two rows).
 
 ## bhavabhuti-uttararamacarita
 
@@ -69,3 +69,10 @@ E-texts, scans and indexes are kept in the desk's working directory (`corpus/<te
 Two tellings are swept (Adhyatma, Uttararamacarita).
 Two can be swept now from the scans of their own editions, with an OCR-based index and page images to settle readings: the Paumacariya (first) and Ravishena's Padmapurana.
 Three are blocked: the Ramcharitmanas until Lutgendorf's numbering can be seen, the Krittivasi Ramayana until a page-based locator scheme is decided, and the Reamker until the text or the translation is available.
+
+## Review
+
+An independent review (2026-12-15) checked the verdicts on the five unswept tellings against archive.org's item metadata and GRETIL's catalogue, and found them accurate.
+The four scans are as described: the Paumacariya part I (OCR 3.3 MB, its last colophon the 59th pavva), the Padmapurana volume 1 (OCR 4.5 MB, a colophon of parvan 16 legible), the Krittivasi Ramayana (open, OCR with no verse numbering found), and Lutgendorf's volume (lending-only).
+GRETIL lists Svayambhu's Apabhramsha Paumacariu and the Ratlam input of the Ramacaritamanasa, and has no Paumacariya of Vimalasuri, Adhyatma Ramayana or Uttararamacarita.
+The samples said to have been read in the OCR were not kept in the desk's corpus, so the readings themselves could not be rechecked.
