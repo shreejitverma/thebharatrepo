@@ -1,0 +1,80 @@
+id: artifact.rama-padukas
+type: artifact
+kind: dharma
+names:
+  en: "Rama's sandals"
+  iast: "Rāmapādukā"
+  native: "रामपादुका"
+  alternates:
+    - "Rama's padukas"
+    - "Padukas of Rama"
+  qualifier: "the sandals Bharata rules through at Nandigrama"
+summary: >-
+  In the Valmiki Ramayana, the gold-adorned sandals Rama steps into and gives Bharata at Chitrakuta when
+  he refuses to return before his exile ends. Bharata consecrates them at Nandigrama, governs in their
+  name for fourteen years, and puts them back on Rama's feet when he returns.
+summaries:
+  kids: >-
+    In the Ramayana, Bharata cannot persuade Rama to come home, so he asks for Rama's sandals instead. He
+    honours the sandals as if they were the king and looks after the kingdom for Rama until his brother
+    returns.
+  teen: >-
+    Bharata refuses a throne won by his mother's scheme. Taking Rama's sandals back from Chitrakuta, he
+    lives as an ascetic at Nandigrama and reports every affair of state to the sandals, ruling only as
+    Rama's stand-in until the exile ends.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bharata asks Rama to step into the gold-adorned sandals, saying they will secure the welfare of the
+      whole world; Rama steps into them, steps out again and gives them to Bharata, who walks round Rama and
+      sets the sandals on the head of a royal elephant.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.20-23" }
+  - text: >-
+      At Nandigrama Bharata declares that he holds the kingdom only in trust for Rama, consecrates the
+      sandals, and lives there in bark garments and matted hair, laying every matter of government before
+      them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.107.12-22" }
+  - text: >-
+      When Rama returns, Bharata himself fits the sandals back on Rama's feet and tells him that the kingdom
+      kept in his charge is handed back.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.115.42-43" }
+relations:
+  - { kind: related-to, target: event.bharata-rules-nandigram, note: "Bharata rules through the sandals in this episode" }
+  - { kind: related-to, target: person.bharata, note: "Receives the sandals and governs in their name (2.104.22, 2.107.22)" }
+  - { kind: related-to, target: person.rama, note: "Gives the sandals and receives them back (2.104.22, 6.115.42)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.104.21" }
+tags: [ramayana, regalia, bharata, nandigrama]
+review: { status: draft, author: claude-opus-5-5 }

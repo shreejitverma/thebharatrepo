@@ -1,0 +1,77 @@
+id: site.valmiki-ashrama
+type: site
+kind: site
+names:
+  en: Valmiki's hermitage
+  iast: Vālmīky-āśrama
+  native: वाल्मीकि आश्रम
+summary: >-
+  In the Valmiki Ramayana, Valmiki's hermitage stands by the Tamasa river, not far from the Ganga. The poet
+  bathes there before composing the poem, and in the Uttarakanda Sita, sent away by Rama, is taken in there
+  and gives birth to Lava and Kusha.
+summaries:
+  kids: >-
+    Valmiki's hermitage is the forest home of the poet Valmiki by the Tamasa River. Sita lives there after
+    she leaves Ayodhya, and her twin sons Lava and Kusha are born there.
+  teen: >-
+    The hermitage frames the poem: Valmiki bathes in the Tamasa nearby before he composes it, and in the
+    Uttarakanda it shelters Sita and her twins, who later sing the poem at Rama's horse sacrifice.
+region: "By the Tamasa near the Ganga, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Valmiki goes to the bank of the Tamasa, not far from the Ganga, and points out to his disciple Bharadvaja
+      a clear, mud-free bathing place; after the krauncha episode there he returns with the disciple to his
+      hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.3-5, 1.2.21" }
+  - text: >-
+      Rama tells Lakshmana to leave Sita at Valmiki's hermitage, which lies on the far bank of the Ganga beside
+      the Tamasa; there the sage receives her as Rama's wife, blameless though abandoned, and places her in the
+      care of the ascetics' wives.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.44.16, 7.48.17-19" }
+  - text: >-
+      Sita gives birth to two sons in the hermitage on the night Shatrughna stays there, and Valmiki performs a
+      protective rite and names them Kusha and Lava after the parts of the kusha grass used in it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.58.1-6" }
+relations:
+  - { kind: related-to, target: person.valmiki, note: "The poet's own hermitage." }
+  - { kind: related-to, target: event.lava-kusha-recite }
+debate: >-
+  The text places the hermitage only by the Tamasa and the Ganga, and the archive records no identification
+  of it on the map.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.2.21" }
+tags: [ramayana, ashrama]
+review: { status: draft, author: claude-opus-5-5 }

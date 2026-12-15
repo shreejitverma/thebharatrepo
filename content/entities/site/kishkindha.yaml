@@ -1,0 +1,86 @@
+id: site.kishkindha
+type: site
+kind: site
+names:
+  en: Kishkindha
+  iast: Kiṣkindhā
+  native: किष्किन्धा
+summary: >-
+  In the Valmiki Ramayana, Kishkindha is the vanara capital, a city built in a mountain cleft and cave,
+  ruled by Vali and then by Sugriva, from which the search for Sita sets out. Local and pilgrimage tradition
+  places it in the Hampi and Anegundi area of Karnataka; the text itself gives only its neighbours.
+summaries:
+  kids: >-
+    Kishkindha is the city of the vanaras, built inside a mountain. Sugriva becomes its king with Rama's help,
+    and from here his monkeys go out in every direction to look for Sita.
+  teen: >-
+    Kishkindha's throne is the prize in the quarrel of Vali and Sugriva. After Vali's death Sugriva rules
+    there, and when he forgets his promise Lakshmana storms into the cave-city to remind him.
+region: "Near Pampa and Rishyamuka, in epic geography"
+location: { name: "Anegundi, near Hampi, Karnataka (traditional site)", lat: 15.35, lon: 76.49 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      After Sugriva and Angada are consecrated, Kishkindha, a city in a mountain cleft, fills with glad,
+      well-fed people and is decked with banners.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.37" }
+  - text: >-
+      Sent by Rama when Sugriva delays the search, Lakshmana enters Kishkindha, which the text calls a cave,
+      and the vanaras at the gate stand back in fear.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.32.1-3" }
+  - text: >-
+      On the flight home Rama points out Kishkindha to Sita as Sugriva's city, where he killed Vali.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.14" }
+  - text: >-
+      Local and pilgrimage tradition identifies the landscape around Hampi and Anegundi, on the Tungabhadra,
+      with Kishkindha and the other places of the Kishkindha episodes.
+    grade: D
+    sources:
+      - src.fritz-michell-2014-hampi-vijayanagara
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+relations:
+  - { kind: ruled-by, target: person.sugriva }
+  - { kind: related-to, target: person.vali, note: "Vali rules Kishkindha until Rama kills him." }
+  - { kind: related-to, target: site.hampi, note: "Tradition places Kishkindha in the Hampi and Anegundi landscape; the monuments of Hampi are of the Vijayanagara capital." }
+debate: >-
+  The identification with the Hampi and Anegundi area is local and pilgrimage tradition. The text places
+  Kishkindha only near Pampa and Rishyamuka, and the archaeological remains at Hampi belong to the
+  Vijayanagara capital of the fourteenth to sixteenth centuries, not to any period the story names.
+  H. D. Sankalia argued that the story's Lanka lay in central India rather than in the far south (see
+  Lanka); this record does not settle where Kishkindha lay.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.9.5" }
+tags: [ramayana, vanara, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

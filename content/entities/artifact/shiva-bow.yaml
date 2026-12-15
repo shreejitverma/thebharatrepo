@@ -1,0 +1,89 @@
+id: artifact.shiva-bow
+type: artifact
+kind: dharma
+names:
+  en: "Shiva's bow"
+  iast: "Śaiva dhanus"
+  native: "शैव धनुस्"
+  alternates:
+    - "Shiva Dhanush"
+    - "Bow of Shiva"
+  qualifier: "the bow Rama breaks at Mithila"
+summary: >-
+  In the Valmiki Ramayana, the great bow kept at Janaka's court in Mithila, which no king could even
+  lift and which Rama strings and snaps in two. Janaka had made it the bride-price of strength for his
+  daughter Sita, so its breaking wins her for Rama.
+summaries:
+  kids: >-
+    In the Ramayana, King Janaka keeps a huge bow that no prince can lift. Rama lifts it, strings it and
+    bends it so far that it breaks, and so he wins Sita as his bride.
+  teen: >-
+    Janaka promised Sita to whoever could string the ancient bow at his court. Rama not only strings it but
+    breaks it in the middle with a crash like thunder, and the text gives two different accounts of where
+    the bow came from.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Janaka tells Vishvamitra that the bow is Rudra's: Rudra raised it against the gods when they denied him
+      his share at Daksha's sacrifice, gave it up once they appeased him, and it was then left in trust with
+      Devarata, sixth king after Nimi, in whose house it has stayed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.8-13" }
+  - text: >-
+      The bow is brought out in an eight-wheeled chest hauled by five thousand men; Rama lifts it at
+      Vishvamitra's word, strings and draws it, and it breaks in the middle with a noise that throws the
+      onlookers to the ground, after which Janaka gives Sita to him as the bride won by strength.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.66.3-23" }
+  - text: >-
+      Telling the story to Anasuya in the Ayodhyakanda, Sita gives the bow another origin: Varuna gave it to
+      Janaka, with two inexhaustible quivers, at his great sacrifice. The two accounts stand side by side in
+      the critical text.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.38-47" }
+  - text: >-
+      Parashurama later tells Rama that Vishvakarman made two matching bows, and that the one Rama broke was
+      the bow the gods gave to Shiva, the destroyer of the Tripura cities.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.74.11-12" }
+relations:
+  - { kind: related-to, target: event.rama-lifts-shiva-bow, note: "The bow is broken in this episode" }
+  - { kind: related-to, target: person.shiva, note: "Rudra's bow in Janaka's account (1.65.8-13)" }
+  - { kind: related-to, target: person.janaka, note: "Kept at Janaka's court and offered as Sita's bride-price" }
+  - { kind: related-to, target: person.devarata, note: "Left in trust with this ancestor of Janaka (1.65.8)" }
+  - { kind: related-to, target: person.varuna, note: "Giver of the bow in Sita's account (2.110.38)" }
+  - { kind: related-to, target: artifact.vishnu-bow, note: "Its twin, made by Vishvakarman (1.74.11-13)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.30.7" }
+tags: [ramayana, weapon, bow, mithila]
+review: { status: draft, author: claude-opus-5-5 }
