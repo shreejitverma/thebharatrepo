@@ -87,6 +87,40 @@ describe('the tree drawing', () => {
     expect(reads(garen)).toContain('Parents: Fixture Hesh (as begetter)');
   });
 
+  it('flags a parent whose bond the telling contests, in the list and in the line name', () => {
+    // Fixture Garen's begetter, Fixture Hesh, is contested in the main telling: the only telling of that line.
+    const graph = epicGraph();
+    const garen = graph.entities.get(f('garen'))!;
+    const bonds = garen.bonds!.map((b) => (b.target === f('hesh') ? { ...b, status: 'contested' as const } : b));
+    const entities = new Map([...graph.entities, [garen.id, { ...garen, bonds }]]);
+    const tellingOrder = [MAIN, VARIANT];
+    const model = buildTree({ persons: hubData(graph, MAHABHARATA).combined.nodes.map((n) => n.id), kinship: deriveKinship(entities.values(), tellingOrder), tellingOrder });
+    const out = render('en', { ...graph, entities }, model);
+    const list = /<section class="tree__list"[\s\S]*$/.exec(out)![0].replace(/<details[\s\S]*?<\/details>/g, '');
+    const garenItem = /<li data-id="person.fixture-garen">([\s\S]*?)<\/ul>/.exec(list)![1];
+    expect(reads(garenItem)).toContain('Parents: Fixture Hesh (as begetter, contested in the telling)');
+    // The uncontested line keeps its plain reading.
+    expect(reads(garenItem)).toContain('Parents: Fixture Calen (by law), Fixture Elin');
+    const titles = [...out.matchAll(/<path class="tree__edge-hit"[^>]*><title>([^<]*)<\/title>/g)].map((m) => unescape(m[1]));
+    expect(titles).toContain('Fixture Garen, child of Fixture Hesh, as begetter, contested in the telling');
+    expect(titles).toContain('Fixture Garen, child of Fixture Calen, by law; Fixture Elin');
+    expect(render('hi', { ...graph, entities }, model)).toContain('कथा में विवादित');
+  });
+
+  it('names the tellings that contest a line when another telling of it states it', () => {
+    // A third telling repeats the variant's mother of Fixture Kesh and contests it; the variant states it.
+    const THIRD = 'fixture-third';
+    const graph = epicGraph();
+    const kesh = graph.entities.get(f('kesh'))!;
+    const again = kesh.bonds!.filter((b) => b.telling === VARIANT).map((b) => ({ ...b, telling: THIRD, status: 'contested' as const }));
+    const entities = new Map([...graph.entities, [kesh.id, { ...kesh, bonds: [...kesh.bonds!, ...again] }]]);
+    const tellingOrder = [MAIN, VARIANT, THIRD];
+    const model = buildTree({ persons: hubData(graph, MAHABHARATA).combined.nodes.map((n) => n.id), kinship: deriveKinship(entities.values(), tellingOrder), tellingOrder });
+    const out = render('en', { ...graph, entities }, model);
+    const titles = [...out.matchAll(/<path class="tree__edge-hit"[^>]*><title>([^<]*)<\/title>/g)].map((m) => unescape(m[1]));
+    expect(titles.find((t) => t.startsWith('Fixture Kesh, child of Fixture Elin'))).toContain(`Fixture Elin, contested in ${THIRD}`);
+  });
+
   it('is translated', () => {
     expect(render('hi')).toContain('विधिक पिता से भिन्न जनक से उत्पन्न');
   });
