@@ -1,0 +1,123 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+MR001,2,Draupadi,spouse-of,,,7,Yudhishthira,3.257.5-6,Yudhishthira,,absent-in-ce,"Frame: Yudhishthira speaks of our wife (patnīm asmākam, 3.257.5) and names her Draupadi (3.257.6)."
+MR002,10,Sita,spouse-of,,,9,Rama,3.258.1,,K0398,same,Janaki is Rama's wife carried off by Ravana.
+MR003,13,Jatayu,slain-by,,,12,Ravana,3.258.2,,K0601,same,In the opening summary.
+MR004,20,Dasharatha,child-of,father,birth,18,Aja,3.258.6,,K0006,same,
+MR005,9,Rama,child-of,father,birth,20,Dasharatha,3.258.6-7,,K0122,same,Dasharatha's four sons are named at 3.258.7.
+MR006,22,Lakshmana,child-of,father,birth,20,Dasharatha,3.258.6-7,,K0190,same,
+MR007,23,Shatrughna,child-of,father,birth,20,Dasharatha,3.258.6-7,,K0218,same,
+MR008,24,Bharata,child-of,father,birth,20,Dasharatha,3.258.6-7,,K0169,same,
+MR009,9,Rama,child-of,mother,birth,25,Kausalya,3.258.8,,K0121,same,
+MR010,24,Bharata,child-of,mother,birth,26,Kaikeyi,3.258.8,,K0166,same,
+MR011,22,Lakshmana,child-of,mother,birth,27,Sumitra,3.258.8,,K0182,same,
+MR012,23,Shatrughna,child-of,mother,birth,27,Sumitra,3.258.8,,K0209,same,
+MR013,10,Sita,child-of,father,birth,29,Janaka,3.258.9,,K0395,differs,Called his own daughter (ātmajā); the critical text has Janaka find her in the furrow and records the tie as adoptive.
+MR014,10,Sita,spouse-of,,,9,Rama,3.258.9,,K0398,same,Tvashtr made her to be Rama's queen (mahiṣī).
+MR015,12,Ravana,kin-of,grandparent,,31,Brahma,3.258.11,,,absent-in-ce,"The verse calls Prajapati Ravana's pitāmaha; Brahma is also the Grandsire by title, so the kin reading is the literal one."
+MR016,33,Pulastya,child-of,father,emanation,31,Brahma,3.258.12,,K0560,same,Mind-born (mānasa) son.
+MR017,34,Kubera,child-of,father,birth,33,Pulastya,3.258.12,,K0013,differs,Born of a cow (gavi). In the critical text Kubera is Vishravas's son.
+MR018,35,Vishravas,child-of,father,emanation,33,Pulastya,3.258.13-14,,K0232,same,Pulastya in anger makes himself anew from half of his own body.
+MR019,37,Nalakubara,child-of,father,boon,34,Kubera,3.258.16,,K0987,differs,"Brahma gives Vaishravana a son, Nalakubara."
+MR020,34,Kubera,friend-of,,,36,Shiva,3.258.16,,K0015,same,Brahma grants him friendship with Ishana.
+MR021,39,Pushpotkata,servant-of,,,35,Vishravas,3.259.3-5,,,absent-in-ce,"Kubera gives his father three rakshasis as attendants (paricārikā), named at 3.259.5."
+MR022,40,Raka,servant-of,,,35,Vishravas,3.259.3-5,,,absent-in-ce,
+MR023,41,Malini,servant-of,,,35,Vishravas,3.259.3-5,,,absent-in-ce,
+MR024,12,Ravana,child-of,father,birth,35,Vishravas,3.259.6-7,,K0051,same,Vishravas (sa bhagavān) grants each attendant sons; Pushpotkata bears Kumbhakarna and Dashagriva (daśagrīva).
+MR025,12,Ravana,child-of,mother,birth,39,Pushpotkata,3.259.7,,K0065,differs,The critical text names Kaikasi as his mother.
+MR026,42,Kumbhakarna,child-of,father,birth,35,Vishravas,3.259.6-7,,K0632,same,
+MR027,42,Kumbhakarna,child-of,mother,birth,39,Pushpotkata,3.259.7,,K0631,differs,
+MR028,43,Vibhishana,child-of,father,birth,35,Vishravas,3.259.6-8,,K0655,same,
+MR029,43,Vibhishana,child-of,mother,birth,41,Malini,3.259.8,,K0653,differs,
+MR030,44,Khara,child-of,father,birth,35,Vishravas,3.259.6-8,,,absent-in-ce,
+MR031,44,Khara,child-of,mother,birth,40,Raka,3.259.8,,,absent-in-ce,
+MR032,45,Shurpanakha,child-of,father,birth,35,Vishravas,3.259.6-8,,,absent-in-ce,
+MR033,45,Shurpanakha,child-of,mother,birth,40,Raka,3.259.8,,K0622,differs,
+MR034,44,Khara,kin-of,twin,,45,Shurpanakha,3.259.8,,K0544,differs,Raka bears a pair (mithuna).
+MR035,12,Ravana,boon-from,,,31,Brahma,3.259.21-26,,,absent-in-ce,Immunity from all beings but men; Brahma speaks 3.259.22-26.
+MR036,42,Kumbhakarna,boon-from,,,31,Brahma,3.259.28,,,absent-in-ce,He chooses long sleep; Brahma is called prapitāmaha here.
+MR037,43,Vibhishana,boon-from,,,31,Brahma,3.259.29-31,,,absent-in-ce,"Immortality, given for his love of dharma."
+MR038,12,Ravana,cursed-by,,,34,Kubera,3.259.34-35,,,absent-in-ce,Pushpaka will not carry him but will carry his slayer.
+MR039,43,Vibhishana,sibling-of,,,34,Kubera,3.259.37,,K0651,same,"Kubera is the lord of wealth (dhaneśvara) here. Called brothers (bhrātā bhrātre), though here Kubera is Pulastya's son and Vibhishana Vishravas's."
+MR040,12,Ravana,child-of,father,birth,35,Vishravas,3.260.2,Agni,K0051,same,
+MR041,9,Rama,incarnation-of,,,53,Vishnu,3.260.5,Brahma,K0124,same,"Brahma says Vishnu has descended to kill Ravana; Rama is not named in the verse, and the identification is by the context of 3.260-261."
+MR042,55,Manthara,incarnation-of,,,54,Dundubhi (gandharvi),3.260.9-10,,,absent-in-ce,At Brahma's command the gandharvi Dundubhi becomes the hunchback Manthara among men.
+MR043,26,Kaikeyi,spouse-of,,,20,Dasharatha,3.261.20,,K0073,same,"She (Kaikeyi, named at 3.261.16) approaches her husband (patim āsādya)."
+MR044,26,Kaikeyi,spouse-of,,,20,Dasharatha,3.261.32,Bharata,K0073,same,"Bharata (the righteous one, named at 3.261.30) says she has killed her husband."
+MR045,24,Bharata,child-of,mother,birth,26,Kaikeyi,3.261.33,Bharata,K0166,same,"Bharata calls her mother (mātar), by pronoun in this verse."
+MR046,44,Khara,slain-by,,,9,Rama,3.261.43,,K0539,same,
+MR047,75,Dushana,slain-by,,,9,Rama,3.261.43,,K0638,same,
+MR048,45,Shurpanakha,sibling-of,,,12,Ravana,3.261.44-45,,K0621,same,She goes to her brother's house and falls at her brother's feet; bhaginī at 3.261.51.
+MR049,81,Maricha,minister-of,,,12,Ravana,3.261.55,,,absent-in-ce,A former minister (pūrvāmātya).
+MR050,81,Maricha,slain-by,,,9,Rama,3.262.21,,K0227,same,"Rama as rāghava, Maricha as the deer-formed night-walker."
+MR051,10,Sita,spouse-of,,,9,Rama,3.262.28,Sita,K0398,same,She will not leave Rama her husband (bhartāram).
+MR052,13,Jatayu,friend-of,,,20,Dasharatha,3.263.1,,K0604,same,
+MR053,13,Jatayu,child-of,father,birth,86,Aruna,3.263.1,,K0602,same,aruṇātmaja.
+MR054,87,Sampati (vulture),sibling-of,,,13,Jatayu,3.263.1,,K0614,same,Full brother (sodara).
+MR055,13,Jatayu,slain-by,,,12,Ravana,3.263.5-6,,K0601,same,Ravana (the rakshasa) cuts off his wings with a sword and kills the vulture king.
+MR056,13,Jatayu,friend-of,,,20,Dasharatha,3.263.17,Jatayu,K0604,same,
+MR057,9,Rama,child-of,father,birth,20,Dasharatha,3.263.18,Rama,K0122,same,Rama and Lakshmana together speak of our father; Dasharatha and the brothers are named in the verse before (3.263.17).
+MR058,22,Lakshmana,child-of,father,birth,20,Dasharatha,3.263.18,Lakshmana,K0190,same,As the previous statement.
+MR059,94,Kabandha,slain-by,,,22,Lakshmana,3.263.33-35,,K0677,differs,"Rama cuts off the left arm and Lakshmana the right, and Lakshmana's blow to the side kills him."
+MR060,94,Kabandha,slain-by,,,9,Rama,3.263.32-33,,K0677,same,Rama's share in the same killing.
+MR061,98,Vishvavasu,reborn-as,,,94,Kabandha,3.263.38,Vishvavasu,,absent-in-ce,He obtained a birth among rakshasas by Brahma's curse.
+MR062,98,Vishvavasu,cursed-by,,,31,Brahma,3.263.38,Vishvavasu,,absent-in-ce,
+MR063,14,Sugriva,sibling-of,,,101,Vali,3.263.41,Vishvavasu,K0086,same,
+MR064,104,Hanuman,minister-of,,,14,Sugriva,3.264.10,,K0692,same,
+MR065,14,Sugriva,friend-of,,,9,Rama,3.264.11,,K0094,same,Rama makes friendship (sakhya); no fire is mentioned.
+MR066,107,Tara (queen),spouse-of,,,101,Vali,3.264.18,,K0714,same,Vali her husband (pati).
+MR067,9,Rama,child-of,father,birth,20,Dasharatha,3.264.21,Tara (queen),K0122,same,daśarathātmaja.
+MR068,104,Hanuman,child-of,father,divine,111,Vayu,3.264.23,Tara (queen),K0688,same,anilātmaja.
+MR069,109,Mainda,minister-of,,,14,Sugriva,3.264.23,Tara (queen),,absent-in-ce,
+MR070,110,Dvivida,minister-of,,,14,Sugriva,3.264.23,Tara (queen),,absent-in-ce,
+MR071,104,Hanuman,minister-of,,,14,Sugriva,3.264.23,Tara (queen),K0692,same,
+MR072,112,Jambavan,minister-of,,,14,Sugriva,3.264.23,Tara (queen),,absent-in-ce,
+MR073,14,Sugriva,sibling-of,,,101,Vali,3.264.28,,K0086,same,
+MR074,101,Vali,slain-by,,,9,Rama,3.264.36-39,,K0112,same,
+MR075,107,Tara (queen),spouse-of,,,14,Sugriva,3.264.39,,K0717,same,"Sugriva takes Kishkindha and Tara, whose lord has fallen."
+MR076,12,Ravana,cursed-by,,,37,Nalakubara,3.264.58-59,Trijata,K0062,same,
+MR077,34,Kubera,sibling-of,,,12,Ravana,3.265.12,Ravana,K0014,same,Ravana calls the lord of wealth (dhanādhyakṣa) his brother.
+MR078,12,Ravana,child-of,father,birth,35,Vishravas,3.265.14,Ravana,K0051,same,
+MR079,129,Mandodari,spouse-of,,,12,Ravana,3.265.16,Ravana,K0818,same,
+MR080,34,Kubera,sibling-of,,,12,Ravana,3.265.23,Sita,K0014,same,"Kubera as rājarāja and dhaneśvara, Ravana as you."
+MR081,34,Kubera,friend-of,,,36,Shiva,3.265.23,Sita,K0015,same,maheśvarasakha; Kubera as rājarāja and dhaneśvara.
+MR082,101,Vali,slain-by,,,9,Rama,3.266.7,Rama,K0112,same,
+MR083,134,Angada (vanara),child-of,father,birth,101,Vali,3.266.27,,K0734,same,"vāliputra, in the vanaras' message to Sugriva, quoted by the narrator."
+MR084,104,Hanuman,child-of,father,divine,111,Vayu,3.266.36,,K0688,same,anilātmaja; neither name stands alone.
+MR085,87,Sampati (vulture),sibling-of,,,13,Jatayu,3.266.47-48,Sampati (vulture),K0614,same,In Hanuman's report: Sampati calls himself Jatayu's elder brother.
+MR086,104,Hanuman,child-of,father,divine,111,Vayu,3.266.60,Hanuman,K0688,same,mārutātmaja; neither name stands alone. At 3.266.57 he leaps by entering his father.
+MR087,101,Vali,kin-of,parent-in-law,,146,Sushena (father of Tara),3.267.2,,K0715,same,Sushena is Vali's father-in-law (śvaśura); Tara's father is not named in this telling. The critical text gives the same tie through Tara's father (K0715) and her marriage.
+MR088,9,Rama,child-of,mother,birth,25,Kausalya,3.267.34,Samudra (the Ocean),K0121,same,kausalyāmātaḥ.
+MR089,154,Nala,child-of,father,divine,158,Vishvakarman,3.267.41,Samudra (the Ocean),K0721,same,
+MR090,43,Vibhishana,sibling-of,,,12,Ravana,3.267.46,,K0647,same,
+MR091,43,Vibhishana,minister-of,,,9,Rama,3.267.49,,,absent-in-ce,Rama makes him his counsellor (mantrānucara).
+MR092,43,Vibhishana,friend-of,,,22,Lakshmana,3.267.49,,,absent-in-ce,And Lakshmana's friend (suhṛd).
+MR093,162,Shuka,minister-of,,,12,Ravana,3.267.52,,K0800,same,
+MR094,163,Sarana,minister-of,,,12,Ravana,3.267.52,,K0799,same,
+MR095,185,Prahasta,slain-by,,,43,Vibhishana,3.270.3-4,,K0783,differs,
+MR096,187,Dhumraksha,slain-by,,,104,Hanuman,3.270.14,,K0811,same,
+MR097,10,Sita,spouse-of,,,9,Rama,3.270.24,Ravana,K0398,same,
+MR098,191,Vajravega,sibling-of,,,75,Dushana,3.270.27,Ravana,,absent-in-ce,Dushana's younger brothers (dūṣaṇāvarajau).
+MR099,192,Pramathin (rakshasa),sibling-of,,,75,Dushana,3.270.27,Ravana,,absent-in-ce,
+MR100,191,Vajravega,sibling-of,,,75,Dushana,3.270.29,,,absent-in-ce,dūṣaṇānujau.
+MR101,192,Pramathin (rakshasa),sibling-of,,,75,Dushana,3.270.29,,,absent-in-ce,
+MR102,151,Panasa,slain-by,,,42,Kumbhakarna,3.271.4,,,absent-in-ce,Kumbhakarna devours him.
+MR103,149,Gavaksha,slain-by,,,42,Kumbhakarna,3.271.4,,,absent-in-ce,Devoured.
+MR104,194,Vajrabahu,slain-by,,,42,Kumbhakarna,3.271.4,,,absent-in-ce,Devoured.
+MR105,42,Kumbhakarna,slain-by,,,22,Lakshmana,3.271.16-17,,K0628,differs,"With the Brahma weapon; Lakshmana as saumitri, Kumbhakarna as he, named at 3.271.18."
+MR106,191,Vajravega,slain-by,,,104,Hanuman,3.271.24,,,absent-in-ce,
+MR107,192,Pramathin (rakshasa),slain-by,,,155,Nila,3.271.25,,K0658,differs,
+MR108,179,Indrajit,child-of,father,birth,12,Ravana,3.272.2,,K0794,same,
+MR109,134,Angada (vanara),child-of,father,birth,101,Vali,3.272.14,,K0734,same,vālisuta.
+MR110,179,Indrajit,slain-by,,,22,Lakshmana,3.273.21-24,,K0796,same,Lakshmana as saumitri; Indrajit named at 3.273.19.
+MR111,208,Matali,charioteer-of,,,56,Indra,3.274.12,,K0517,same,śakrasārathi. The critical-text statement is recorded as servant-of.
+MR112,12,Ravana,slain-by,,,9,Rama,3.274.27-29,,K0056,same,
+MR113,12,Ravana,cursed-by,,,37,Nalakubara,3.275.32-33,Brahma,K0062,same,Brahma says the curse protected Sita.
+MR114,9,Rama,child-of,father,birth,20,Dasharatha,3.275.35,Dasharatha,K0122,same,
+MR115,9,Rama,child-of,father,birth,20,Dasharatha,3.275.36,Rama,K0122,same,janaka.
+MR116,9,Rama,child-of,father,birth,20,Dasharatha,3.275.37,,K0122,same,pitā.
+MR117,10,Sita,spouse-of,,,9,Rama,3.275.38,,K0398,same,"He (Rama, named at 3.275.37) rejoins his wife (bhāryā)."
+MR118,122,Avindhya,boon-from,,,9,Rama,3.275.39,,,absent-in-ce,
+MR119,9,Rama,child-of,mother,birth,25,Kausalya,3.275.40,Brahma,K0121,same,kausalyāmātaḥ.
+MR120,9,Rama,boon-from,,,31,Brahma,3.275.40-41,,,absent-in-ce,"Rama chooses steadfast dharma, victory and the revival of the slain vanaras."
+MR121,104,Hanuman,boon-from,,,10,Sita,3.275.43-44,,,absent-in-ce,Life as long as Rama's fame lasts.
+MR122,230,Arjuna,sibling-of,,,7,Yudhishthira,3.276.5,Markandeya,,absent-in-ce,Frame.
