@@ -1,0 +1,174 @@
+id: learn.ramayana-families-adult
+title: Families of the Ramayana
+level: adult
+audience: Adult readers, for self-study or a reading group
+summary: >-
+  Whom does Dasharatha name as Shanta's father?
+  Much of the Ramayana's family history comes from conversations, so it matters who is speaking.
+  Follow the family records from Dasharatha's four sons to Hanuman's two fathers.
+  Compare the accounts of Mayavi's family in two books of the critical edition of the Valmiki Ramayana.
+goals:
+  - Use a family panel to trace a relationship to the verses behind it.
+  - Tell birth, legal, divine and adoptive parentage apart, with an example of each from the Ramayana.
+  - Distinguish the narrator's statements from a character's words and explain which ties the archive uses to work out kinship.
+  - Describe how the archive keeps different accounts of the same family in one telling.
+steps:
+  - entity: person.rama
+    title: Reading a family panel
+    note: >-
+      In Rama's Family panel, open the citations for his parents, Dasharatha and Kausalya, and for his marriage to Sita.
+      Compare those entries with the ones for his brothers.
+      The archive works out who his brothers are from the parents they share.
+      Follow the link to the family tree to see how the brothers fit into the house of Ikshvaku.
+  - entity: person.dasharatha
+    title: Four sons, three mothers
+    note: >-
+      Match each son of Dasharatha to his mother in the birth account at 1.17.6-10.
+      Kausalya bears Rama and Kaikeyi bears Bharata.
+      Sumitra bears both Lakshmana and Shatrughna.
+      Which two sons are full brothers?
+      Now look under "What characters say" to see who names Aja as Dasharatha's father.
+  - entity: person.sita
+    title: Parentage by adoption
+    note: >-
+      Janaka recalls finding Sita as he ploughed a field and raising her as his daughter.
+      Compare his account with what Sita tells Anasuya.
+      The record describes her origin as the earth and her relationship to Janaka as adoption.
+      At 1.76.17, how does the narrator identify Sita as Janaka's daughter?
+      Compare that description with Brahma's statement about Lakshmi.
+  - entity: person.hanuman
+    title: Two kinds of fatherhood
+    note: >-
+      At 4.65.27-28 Jambavan uses two words for Hanuman's parentage.
+      He calls Hanuman the kshetraja son of Kesari, Anjana's husband, and the aurasa son of Vayu, the wind god who fathered him.
+      See how the panel distinguishes Kesari as his legal father, Vayu as his divine father and Anjana as his mother by birth.
+  - entity: person.sugriva
+    title: Sugriva's fathers
+    note: >-
+      Under Sugriva's parents, find Riksharajas as his father by birth and the sun god Surya as his divine father.
+      Then find Kabandha's account at 3.68.16.
+      The archive lists Riksharajas as Sugriva's legal father in that speech.
+      Why does the panel keep the speech separate?
+  - entity: person.vali
+    title: What Vali and Sugriva share
+    note: >-
+      Compare Vali's parents with Sugriva's.
+      At 1.16.19 the brothers have different divine fathers, Indra for Vali and Surya for Sugriva.
+      At 7.36.35 the archive records Riksharajas as father by birth for each.
+      Look for the shared parent the panel uses to connect the brothers.
+  - entity: person.urmila
+    title: What a character says
+    note: >-
+      The narrator describes Urmila's marriage to Lakshmana.
+      Janaka names her as his daughter at the betrothal, and Sita calls her a younger sister when talking to Anasuya.
+      Find both speakers under "What characters say".
+      The archive keeps their words separate when it works out kinship from the narrator's account.
+  - entity: person.khara
+    title: Brother or cousin?
+    note: >-
+      At 3.16.20 Shurpanakha names Khara among her brothers.
+      At 7.24.30 Ravana speaks to Shurpanakha of Khara as her brother and also as the son of her mother's sister.
+      Compare the two speakers' accounts with the narrator's description of Shurpanakha as Khara's sister.
+  - entity: person.mayavi
+    title: Two accounts in one text
+    note: >-
+      Read the two interpretations of Sugriva's words at 4.9.4 in the note on Mayavi's parentage.
+      Then compare the words Sugriva attributes to Vali at 4.10.17 with Maya's account at 7.12.12.
+      Vali calls Mayavi the son of Dundubhi.
+      Maya counts both among his own sons, with Mayavi the elder.
+  - entity: person.shanta
+    title: Whose daughter is Shanta?
+    note: >-
+      Sumantra recounts an old prophecy in which Dasharatha asks King Lomapada of Anga to send Shanta and her husband Rishyashringa to Ayodhya.
+      Compare how Dasharatha describes himself at 1.10.5 with what he says about Shanta at 1.10.19.
+      Look for the speaker beside each family tie.
+quiz:
+  - id: kesari
+    question: How does the archive record Hanuman's relationship to Kesari?
+    choices:
+      - text: Kesari is his father by birth.
+        explanation: Jambavan identifies Vayu as the god who fathered Hanuman.
+      - text: Kesari is his legal father.
+        correct: true
+        explanation: >-
+          Jambavan calls Hanuman the kshetraja son of Kesari.
+          The panel records this as legal parentage and lists Vayu separately as his divine father.
+      - text: Kesari is his adoptive father.
+        explanation: The account concerns a child born to Kesari's wife Anjana by Vayu, with no adoption.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.8-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.27-28" }
+  - id: sita-adoptive
+    question: Which account of how Sita became Janaka's daughter explains the label "adoptive"?
+    choices:
+      - text: Janaka found her in a furrow and raised her as his daughter.
+        correct: true
+        explanation: Janaka describes how she rose from the earth as he ploughed, and Sita tells Anasuya the same story.
+      - text: Sita was born to Janaka's wife in the palace.
+        explanation: Janaka says the child came from the earth without being born of a womb.
+      - text: Brahma brought the child to Janaka and asked him to raise her.
+        explanation: Brahma identifies Sita with Lakshmi. Janaka himself describes finding her in the field.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14-15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.27-31" }
+  - id: brothers
+    question: Which parent links Vali and Sugriva as brothers in their family panels?
+    choices:
+      - text: Indra
+        explanation: The panel lists Indra as Vali's divine father alone.
+      - text: Surya
+        explanation: Surya is Sugriva's divine father. Vali's is Indra.
+      - text: Riksharajas
+        correct: true
+        explanation: >-
+          Both records cite 7.36.35 for Riksharajas as their father by birth.
+          When the narrator names a father by birth, the archive uses that link to work out sibling relationships.
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.36.35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+  - id: spoken
+    question: How does Urmila's family panel show that she is Janaka's daughter?
+    choices:
+      - text: It lists separate statements by Janaka and Sita.
+        correct: true
+        explanation: >-
+          Janaka speaks at the betrothal and Sita speaks to Anasuya.
+          The panel names each speaker and keeps the two statements out of its calculation of kinship.
+      - text: It attributes the relationship to the narrator.
+        explanation: The narrator describes the weddings. The two statements about Urmila's father come from characters.
+      - text: It leaves out the relationship altogether.
+        explanation: Both statements appear under "What characters say".
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.21-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.51" }
+  - id: mayavi
+    question: How does Mayavi's relationship to Dundubhi differ between Vali's words as reported by Sugriva and Maya's account?
+    choices:
+      - text: Vali calls Mayavi Dundubhi's father. Maya names Mayavi as the younger son.
+        explanation: Vali calls Mayavi a son, and Maya puts Mayavi first in birth order.
+      - text: Vali calls Mayavi Dundubhi's son. Maya names both as his sons, Mayavi first.
+        correct: true
+        explanation: >-
+          At 4.10.17 Vali identifies the foe in the cave as Dundubhi's son.
+          At 7.12.12 Maya says Hema bore him Mayavi first and then Dundubhi.
+      - text: Both describe Mayavi as Dundubhi's younger brother.
+        explanation: Maya names Dundubhi second, and Vali describes a father and son.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.17" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+  - id: shanta
+    question: In Sumantra's account, whom does Dasharatha identify as Shanta's father?
+    choices:
+      - text: Himself
+        explanation: Dasharatha describes himself as childless when asking for the couple's help.
+      - text: Rishyashringa
+        explanation: Sumantra identifies Rishyashringa as Shanta's husband.
+      - text: Lomapada
+        correct: true
+        explanation: Dasharatha addresses Lomapada as Shanta's father when asking him to send the couple to Ayodhya.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
+tags: [ramayana, kinship, families]
+review: { status: draft, author: "claude-opus-5-5" }
