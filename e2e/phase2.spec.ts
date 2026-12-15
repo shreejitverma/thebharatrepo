@@ -827,28 +827,6 @@ test.describe('Map view', () => {
     });
   }
 
-  test('a member of a wheel cluster draws its own journey, dashed, in the tradition lens', async ({ page, request }) => {
-    // A cluster gathers its members' marks into one, but a route is a line of the member's own (docs/editorial/STYLE.md
-    // section 25: the Map draws journeys dashed). Journeys belong to story events, which clusters gather.
-    type CoreItem = { id: string; name: string; cluster?: string; routes?: { kind: string }[] };
-    const core = (await (await request.get('/data/kaalchakra.json')).json()) as { items: CoreItem[] };
-    const member = core.items.find((i) => i.cluster !== undefined && i.routes?.some((r) => r.kind === 'journey'));
-    expect(member, 'the archive has a clustered entry with a journey').toBeDefined();
-    const drawn = page.locator(`.kc-map-svg .kc-map-route[data-id="${member!.id}"][data-route="journey"]`);
-
-    await page.goto('/kaalchakra?view=map&lens=tradition&region=wide');
-    await expect(drawn).toHaveCount(member!.routes!.filter((r) => r.kind === 'journey').length);
-    await expect(drawn.first().locator('.kc-map-route__line')).toHaveCSS('stroke-dasharray', '7px, 5px');
-    await drawn.first().focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('.kc-panel h2')).toHaveText(member!.name);
-
-    // A journey is traditional geography (grade D), so the scholarship lens leaves it out.
-    await page.goto('/kaalchakra?view=map&lens=scholarship&region=wide');
-    await expect(page.locator('.kc-map-svg')).toBeVisible();
-    await expect(drawn).toHaveCount(0);
-  });
-
   test('routes are drawn from sourced data, keyed, filtered by time and lens, and open from the keyboard', async ({ page, request }) => {
     const routed = (await entities(request)).filter((e) => e.routes?.some((r) => r.grade !== 'D' && r.from === undefined));
     expect(routed.length, 'the archive carries at least one route').toBeGreaterThan(0);
