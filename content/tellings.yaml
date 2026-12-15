@@ -92,7 +92,6 @@
   corpus: mahabharata
   editions:
     - src.sukthankar-1933-mahabharata-critical-edition
-    - src.sukthankar-1942-aranyakaparvan-part-2
   default: true
 - id: mbh-ce-apparatus
   label: Mahabharata, critical edition, star passages and appendices
@@ -101,7 +100,6 @@
   corpus: mahabharata
   editions:
     - src.sukthankar-1933-mahabharata-critical-edition
-    - src.sukthankar-1942-aranyakaparvan-part-2
 - id: mbh-vulgate-nilakantha
   label: Mahabharata, vulgate with Nilakantha's commentary
   text: text.mahabharata
@@ -116,12 +114,6 @@
   corpus: mahabharata
   editions:
     - src.vaidya-1969-harivamsa-critical-edition
-- id: sarala-mahabharata
-  label: Odia Mahabharata of Sarala Das
-  family: regional
-  corpus: mahabharata
-  editions:
-    - src.mohanty-1989-stories-from-saralas-mahabharat
 - id: jinasena-harivamshapurana
   label: Harivamshapurana of Jinasena
   family: jain
