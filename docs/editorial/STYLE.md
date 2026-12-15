@@ -826,15 +826,16 @@ review: { status: draft, author: <model or person> }
 - A node key may not be the slug of an existing entity: name the entity instead, so one figure is never both a page and a node.
 - Use the same node key for the same figure in every recitation of a house.
   Where one recitation names an entity and another only a name, or the two spell the name differently, give the member an `alignKey` that equals the other's key or `alignKey`.
-  An `alignKey` is used once in a lineage.
+  No two members of a lineage share an alignment key: a member's `alignKey`, or its own key where it has none.
 - `mother` names the mother the passage gives for the member, and `begetter` the begetter it gives when he is not the member that is followed.
   Each is `{ entity: person.<id> }`, `{ node: <key of a member of this lineage> }` or `{ name: { en: <Name> } }`.
+  An `entity` given here must exist and be a person, on a node member as on an entity member.
 - `locator` says where in the lineage's source the member is named, when that is not the lineage's own locator; it is checked against the source's scheme.
 - A figure appears once in a lineage.
 - A lineage never creates a bond.
   A `child` or `son` link between two entities must already be a `child-of` bond in the same telling.
-  A `mother` given as an entity must already be a `child-of` bond with `role: mother` in that telling.
-  A `begetter` given as an entity must already be a `child-of` bond of `parentage: begetter` or `divine` in that telling.
+  On an entity member, a `mother` given as an entity must already be a `child-of` bond with `role: mother` in that telling.
+  On an entity member, a `begetter` given as an entity must already be a `child-of` bond of `parentage: begetter` or `divine` in that telling.
   Only a bond the narrator states or the telling contests counts.
 - Texts disagree about a line, and each recitation is recorded as it stands.
   Never correct one recitation to match another, and never fill a gap from a different telling.
