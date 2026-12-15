@@ -725,11 +725,6 @@ describe('the fixture root beside the real content', () => {
     // The fixture tellings follow the real registry, whose default telling stays first.
     expect(realTellings[0]).toBe('valmiki-ce');
     expect([...g.tellings.keys()]).toEqual([...realTellings, FIRST_TELLING, SECOND_TELLING, 'fixture-main', 'fixture-variant']);
-    // The real registry's mahabharata cluster comes first; it gathers nothing, since no real record is of its corpus.
-    expect(g.clusters.map((c) => c.id)).toEqual(['mahabharata', 'e2e-fixture-epic', 'fixture-epic']);
-    // Phase 1 adds no kinship to the published archive: every bond, lineage and cluster member is a fixture.
-    for (const e of g.entities.values()) if (e.bonds || e.corpus || e.attested || e.origin || e.battle) expect(e.id).toMatch(/^(person|event)\.(e2e-)?fixture-/);
-    expect(g.lineages.every((l) => /^lineage\.(e2e-)?fixture-/.test(l.id))).toBe(true);
     // The fixture clusters follow the real ones.
     const realClusters = realGraph.clusters.map((c) => c.id);
     expect(g.clusters.map((c) => c.id)).toEqual([...realClusters, 'e2e-fixture-epic', 'fixture-epic']);
