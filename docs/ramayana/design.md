@@ -249,9 +249,12 @@ Choices made while building:
 - The registry has one default telling, `valmiki-ce`.
   A corpus that cites it shows it first; a corpus that does not shows first the earliest telling in registry order that it cites, so no epic shows another's default.
   The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`), and only it changes when the registry gives each corpus a default.
-- A named house is a lineage's `house`; its members are the entities its recitations name and everyone whose household father (else mother) is a member.
-  Divine, boon and emanation parents make nobody a member.
+- A named house is a lineage's `house`, named by its row of `content/houses.yaml` (else the entity an older lineage names); its members are the entities its recitations name and everyone whose household father (else mother) is a member.
+  Household parentage is `HOUSEHOLD_PARENTAGES` (STYLE.md section 18.2); divine, boon, emanation and begetter parents make nobody a member.
+  A house whose lineages name no entity (a catalogue of names alone) has no members and no tree.
   Kin left without a house form a family named after its eldest root; a spouse or parent kin only to members of houses is drawn in their trees and has no family of their own.
+- A hub shows a lineage whose house is a registry row of its corpus, or that names an entity of its corpus as a member or as the target of a catalogue's `sharedBonds`.
+  A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.
 - The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
   `elkjs` was not needed.
 - Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): birth solid, adoption or fostering a double line, divine, boon or emanation gold dots; an edge no bond of the first telling states is dashed.
@@ -266,7 +269,8 @@ Choices made while building:
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`; the hub itself is always listed.
   Like a `noindex` source page, it keeps its own canonical URL but names no other language (`unindexed` in `src/components/epics/routes.tsx`), since `seo-verify` rejects `hreflang` on or to a `noindex` page.
-- The comparison view of a house is `/ramayana/lineages/compare/<house>`; no lineage may take the slug `compare`.
+- The comparison view of a house is `/ramayana/lineages/compare/<house>`, for a house with two or more recitations; a catalogue is no column of it and is listed after the recitations on the lineage index.
+  No lineage may take the slug `compare`.
 - The story-by-kanda section lists the seven kandas in narrative order; episodes are attached to them in phase 5, when events gain their place in the story.
 - The hub, its trees and its lineages share one Open Graph image per language.
 
