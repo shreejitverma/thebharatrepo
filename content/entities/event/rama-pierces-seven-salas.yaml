@@ -65,7 +65,7 @@ claims:
       returns to his own quiver, and Sugriva falls at his feet.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.12.1-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.12.1-9" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }
