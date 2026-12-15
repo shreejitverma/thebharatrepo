@@ -8,8 +8,8 @@ Like the ledger, it is a working document for editors and is not built into the 
 
 | File | What it holds |
 |------|---------------|
-| [`valmiki-vulgate.csv`](valmiki-vulgate.csv) | One row per named being, place, object or episode in the vulgate-only passages (404 rows). |
-| [`valmiki-vulgate-kinship.csv`](valmiki-vulgate-kinship.csv) | One row per kinship or bond statement those passages make (136 statements). |
+| [`valmiki-vulgate.csv`](valmiki-vulgate.csv) | One row per named being, place, object or episode in the vulgate-only passages (394 rows). |
+| [`valmiki-vulgate-kinship.csv`](valmiki-vulgate-kinship.csv) | One row per kinship or bond statement those passages make (132 statements). |
 
 Both files have the columns the phase 3 brief sets, and one more at the end, `etext_locator`, explained under "Locators".
 
@@ -47,11 +47,11 @@ The e-text was compared with page images of the scan at 15 leaves, and with the 
 | 350 (318) | 2.102.16-39 | DharmicData | agrees (checked at 16-18, 29, 37-39) |
 | 500 (468) | 4.1.129-130, sarga ends at 130, and 4.2.1-18 | DharmicData | agrees |
 | 650 (618) | 5.15.44-54, sarga ends at 54, and 5.16.1-3 | DharmicData | sarga and count agree; at 53 the e-text has another verse, at 54 it agrees |
-| 800 (768) | 6.30.23-35, sarga ends at 35, and 6.31.1-13 | IITK | agrees; DharmicData's 6.31 is another sarga |
+| 800 (768) | 6.30.23-35, sarga ends at 35, and 6.31.1-13 | IITK | agrees; DharmicData's 6.31 is another sarga; at 6.31.10-11 the e-text carries the scan's 11a as a third line of 10 (review) |
 | 950 (918) | 6.107.2-8, the Aditya Hridaya, with the hymn's name at 4 | IITK | agrees |
 | 1040 | 7.23.51-53, sarga ends at 53 | IITK | sarga agrees; the e-text has 54 verses |
 | 1044 (1012) | third and fourth interpolated sargas after 7.23 | none | not in the e-text |
-| 1050 | 7.25.34-52, sarga ends at 52 | IITK | agrees |
+| 1050 (1018) | 7.25.26-52, sarga ends at 52 | IITK | sarga and count agree; from 41 to 49 the e-text is half a verse out (its 45 is the scan's 45b-46a), at 50-52 it agrees again (review) |
 | 1100 (1058) | 7.57.7-21, sarga ends at 21, and 7.58.1-6 | IITK | sarga agrees; the e-text joins the closing verses into 20 |
 
 The subject index was checked at 57 entries across all seven kandas (for example Ahalya 1.48, Dasharatha's death 2.63-64, Ayomukhi 3.69, Kandu 4.48, Jambumali 5.44, Lanka struck down 5.3, Anaranya 7.19, the sword given at Kailasa 7.16, the coronation of Kusha and Lava 7.107).
@@ -88,7 +88,7 @@ Similes that compare a figure with a god or a hero name that figure in passing a
 ## What the sweep covers, and what it does not
 
 - Read in full: the vulgate-only and partial passages of all seven kandas (Bala to Uttara), in order.
-- Read on the scan: the six unnumbered interpolated sargas, one after 2.95 (leaves 335-336: Indra's crow at Chitrakuta) and five after 7.23 (leaves 1040-1047: Ravana and Bali, Ravana at the Sun, Ravana and Mandhata, Ravana at the Moon, Ravana and Kapila); 17 rows and 3 statements come from them (see "Locators").
+- Read on the scan: the six unnumbered interpolated sargas, one after 2.95 (leaves 335-336: Indra's crow at Chitrakuta) and five after 7.23 (leaves 1040-1047: Ravana and Bali, Ravana at the Sun, Ravana and Mandhata, Ravana at the Moon, Ravana and Kapila); 18 rows and 3 statements come from them (see "Locators").
   Other such sargas may exist in the edition beyond the places checked (the scan was not paged through in full).
 - DharmicData's 4.11 is malformed (verses merged and repeated); the alignment marks much of it vulgate-only, but on reading it adds nothing absent from the critical text.
 
@@ -98,26 +98,26 @@ Rows by kind and tier:
 
 | kind | tier 1 | tier 2 | tier 3 | total |
 |---|---|---|---|---|
-| being | 52 | 135 | 85 | 272 |
+| being | 51 | 128 | 85 | 264 |
 | place | 11 | 24 | 33 | 68 |
-| object | 2 | 6 | 5 | 13 |
+| object | 2 | 5 | 4 | 11 |
 | event | 1 | 37 | 13 | 51 |
-| total | 66 | 202 | 136 | 404 |
+| total | 65 | 194 | 135 | 394 |
 
-265 rows map to a ledger row (211 beings, 43 places, 10 objects, 1 event); 139 are figures, places, objects or episodes the critical text does not have.
-By kanda of first occurrence: Bala 137, Ayodhya 50, Aranya 17, Kishkindha 19, Sundara 21, Yuddha 59 and Uttara 101.
+255 rows map to a ledger row (203 beings, 43 places, 8 objects, 1 event); 139 are figures, places, objects or episodes the critical text does not have.
+By kanda of first occurrence: Bala 128, Ayodhya 54, Aranya 18, Kishkindha 18, Sundara 22, Yuddha 62 and Uttara 92.
 
-Statements: 136, of which 72 are the same as a statement of the critical text, 4 differ and 60 are absent from it.
-The four that differ: Jambavan born from Brahma's yawn (1.17.7, where the critical text has a son of Brahma), Vasishtha born of Mitra and Varuna (7.57.7, two statements, where the critical text has a son of Brahma), and Mithi churned from Nimi's body (7.57.18-19, where the critical text lists Mithi as Nimi's son by birth).
-Among those absent: the divine fathers of Tara, Gandhamadana, Sushena and Sharabha (1.17.11-15), Kashyapa as Vamana's father (1.29.16), the Ganga as Jahnu's daughter (1.43.36-37), Vishvamitra as Shunahshepa's maternal uncle (1.62.3), Kaikeyi's mother (2.35), Angada as Indra's grandson (6.29.3), Prajangha as Yupaksha's paternal uncle (6.76.27), Lakshmana as Shesha (6.131.121), Bhrigu's curse on Vishnu (7.51.14-15), and the Nimi, Pururavas and Yayati lines of the Uttara (7.55-7.59).
+Statements: 132, of which 78 are the same as a statement of the critical text, 7 differ and 47 are absent from it.
+The seven that differ: the divine fathers of Gandhamadana (Kubera), Sushena (Varuna) and Sharabha (Parjanya) at 1.17.12-15, where the critical text has Yama, Dharma and Yama (6.21.22-26, 6.33.14), Jambavan born from Brahma's yawn (1.17.7, where the critical text has a son of Brahma), Vasishtha born of Mitra and Varuna (7.57.7, two statements, where the critical text has a son of Brahma), and Mithi churned from Nimi's body (7.57.18-19, where the critical text lists Mithi as Nimi's son by birth).
+Among those absent: Brihaspati as Tara's father (1.17.11), Kashyapa as Vamana's father (1.29.16), the Ganga as Jahnu's daughter (1.43.36-37), Vishvamitra as Shunahshepa's maternal uncle (1.62.3), Kaikeyi's mother (2.35), Prajangha as Yupaksha's paternal uncle (6.76.27), Lakshmana as Shesha (6.131.121), Bhrigu's curse on Vishnu (7.51.14-15), and the Nimi, Pururavas and Yayati lines of the Uttara (7.55-7.59).
 
 ## Check results
 
 `tools/vulgate.mjs check` (desk), run on 2026-12-15:
 
-- `valmiki-vulgate.csv`: 404 rows, all with a valid edition locator whose sarga exists; the 387 with an `etext_locator` have it in the index and in the cited sarga, and the 17 read on the scan in the interpolated sargas have none and are counted apart; exit 0.
-  In 46 rows the name is not in the cited verse in the form searched: episodes, unnamed figures (Kaikeyi's mother, the earth as Madhava's queen), epithets (Vainateya for Garuda, Dhanada for Kubera, Kalindi for the Yamuna) and e-text spellings (kashaypa, shashibindavah); each was read.
-- `valmiki-vulgate-kinship.csv`: 136 statements, all valid and present (3 read on the scan only); exit 0.
+- `valmiki-vulgate.csv`: 394 rows, all with a valid edition locator whose sarga exists; the 376 with an `etext_locator` have it in the index and in the cited sarga, and the 18 read on the scan in the interpolated sargas have none and are counted apart; exit 0.
+  In 49 rows the name is not in the cited verse in the form searched (after review; it adds Hanuman as hanumanta at 1.1.87, Diti as the unnamed speaker of 1.46.15 and Sagara unnamed at his birth, 1.70.36): episodes, unnamed figures (Kaikeyi's mother, the earth as Madhava's queen), epithets (Vainateya for Garuda, Dhanada for Kubera, Kalindi for the Yamuna) and e-text spellings (kashaypa, shashibindavah); each was read.
+- `valmiki-vulgate-kinship.csv`: 132 statements, all valid and present (3 read on the scan only); exit 0.
 
 ```sh
 node tools/vulgate.mjs check <repo>/docs/ramayana/tellings/valmiki-vulgate.csv --locator-col first_locator --etext-col etext_locator --name-col name_telling
@@ -173,6 +173,48 @@ Every kanda of the e-text was searched (`tools/vulgate-motifs.mjs`), every hit c
 | Trijata as kin of Vibhishana | no | |
 | Sarama's husband | no | not named in 6.33 |
 | Drumakulya | yes | 6.22 (6.22.29-37) |
+
+## Review
+
+An independent review (2026-12-15) read every statement, every tier 1 and tier 2 row and every fourth tier 3 row (34) against the e-text verse, and checked every row and statement mechanically: the alignment status of each cited half-verse, an earlier vulgate-only occurrence of each name, and a match of each cited half-verse against the whole critical text, not only the aligner's window.
+It reopened five numbering comparisons on the scan (leaves 46, 500, 800, 950 and 1050), checked every motif answer above by search and reading, and reran both checks (results above).
+The counts, the lists under "Counts" and the numbering table above are as corrected.
+
+Statements, 136 checked:
+
+| verdict | statements |
+|---|---|
+| correct as recorded | 115 |
+| relation_to_ce wrong: `differs`, not absent (Gandhamadana, Sushena, Sharabha; the critical text has other divine fathers in Shardula's report) | 3 |
+| relation_to_ce wrong: `same`, not absent (the critical text states the tie, mostly in verses kinship.csv does not record) | 9 |
+| speaker wrong (Vasishtha, not Janaka, at 1.70; Rama, not Hanuman, at 4.26.13) | 4 |
+| not from a vulgate-only passage, removed (1.77.17, 4.60.20, 7.28.20 twice) | 4 |
+| ce_stmt missing (Jatayu, K0604) | 1 |
+
+No statement had a wrong bond, target or parentage, and none was not stated by its verse; VK0057 (6.29.3) also had the wrong speaker (the narrator, not Shardula) and is counted once, under relation.
+
+Rows, 302 read (66 tier 1, 202 tier 2, 34 tier 3) and all 404 audited:
+
+| verdict | rows |
+|---|---|
+| correct as recorded | 366 |
+| not named in any vulgate-only passage, removed (each cited verse is a reading of a critical-text verse at the same place) | 10 |
+| first occurrence in another sarga: the cited verse is not vulgate-only | 14 |
+| first occurrence in another sarga: an earlier vulgate-only occurrence was missed | 7 |
+| e-text verse corrected inside the same sarga (one a homograph: sagaram at 1.70.30 is sa-gara, with poison) | 7 |
+| identity, tier or subkind wrong | 0 |
+
+Removed rows and statements leave gaps in the ids; nothing is renumbered, so a relocated row keeps its old place in the row order.
+
+Most of these errors share one cause, a limit of the aligner: it looks for a critical-text match only within 40 verses of its anchors, and counts a half-verse as matched only above a score of 0.5.
+It therefore marks as vulgate-only a critical-text passage the vulgate places across a kanda boundary (1.77.15b-23 is the critical text's 2.1.1-9) and the vulgate's reading of a critical-text half-verse when the wording differs (scores of 0.35 to 0.5, for example 1.42.16, 4.60.20, 7.27.42, 7.28.20, 7.90.22, 7.100.5, 7.109.6).
+A later sweep of the vulgate should read every half-verse scoring above 0.3 against its critical-text neighbour, and search the whole critical text for each vulgate-only passage.
+
+The scan confirms the corrected `differs` statements: the vulgate itself keeps Shardula's report (6.30.25-26 on leaf 800, with Angada as Indra's grandson and Sharabha and Gandhamadana as sons of Vaivasvata), and the Tilaka there notes its clash with 1.17.
+The five reopened comparisons agree at the sarga and at the verses the sweep cited; two half-verse shifts not recorded before are now in the table (6.31.10-11 and 7.25.41-49).
+The motif answers stand as written.
+
+Left open: Sushena of 1.17.15 as Tara's father (row 810) rests on the name; Indra as Kashyapa's son (1.46.15) is marked absent although the critical text has Diti call the gods Kashyapa's sons (1.45.2); the 102 tier 3 rows outside the sample were audited mechanically but not read one by one.
 
 ## Reproducing
 
