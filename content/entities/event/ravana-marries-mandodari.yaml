@@ -87,6 +87,7 @@ relations:
   - { kind: related-to, target: person.vibhishana }
   - { kind: related-to, target: person.sarama }
   - { kind: related-to, target: person.indrajit, note: "Born to Mandodari and named Meghanada (7.12.26-28)" }
+  - { kind: related-to, target: artifact.ravanas-shakti, note: "Maya gives Ravana the unfailing spear (7.12.19)" }
   - { kind: related-to, target: cosmology.treta-yuga }
 corpus:
   - ramayana

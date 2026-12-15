@@ -64,6 +64,7 @@ relations:
   - { kind: related-to, target: person.sumitra, note: "Dies (7.89.12)" }
   - { kind: related-to, target: person.kaikeyi, note: "Dies (7.89.12)" }
   - { kind: related-to, target: event.sita-enters-earth, note: "Follows the horse sacrifice at which Sita enters the earth (7.89.1)" }
+  - { kind: related-to, target: artifact.golden-sita, note: "Stands as Rama's consort at every sacrifice (7.89.4)" }
   - { kind: related-to, target: cosmology.treta-yuga }
 corpus:
   - ramayana

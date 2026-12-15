@@ -82,6 +82,8 @@ relations:
   - { kind: related-to, target: person.yama }
   - { kind: related-to, target: person.narada }
   - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: artifact.pashupata, note: "Ravana looses it on Yama's host (7.21.24-28)" }
+  - { kind: related-to, target: artifact.kaladanda, note: "Yama raises it and Brahma stops the blow (7.22.26-41)" }
   - { kind: related-to, target: cosmology.treta-yuga }
 corpus:
   - ramayana

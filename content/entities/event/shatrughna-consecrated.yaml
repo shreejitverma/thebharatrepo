@@ -84,6 +84,7 @@ relations:
   - { kind: related-to, target: person.bharata }
   - { kind: related-to, target: person.lakshmana }
   - { kind: related-to, target: person.lavana, note: "The rakshasa Shatrughna is sent to kill (7.54.19)" }
+  - { kind: related-to, target: artifact.vishnu-arrow-madhu-kaitabha, note: "Rama gives it to Shatrughna (7.55.9-13)" }
   - { kind: related-to, target: event.shatrughna-slays-lavana, note: "Precedes the slaying of Lavana (7.55.9)" }
   - { kind: related-to, target: cosmology.treta-yuga }
 corpus:

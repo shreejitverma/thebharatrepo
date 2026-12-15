@@ -83,6 +83,7 @@ relations:
   - { kind: related-to, target: person.lavana, note: "The rakshasa the sages fear (7.53.17-21)" }
   - { kind: related-to, target: person.kumbhinasi, note: "Madhu's wife and Lavana's mother (7.53.16-17)" }
   - { kind: related-to, target: person.shiva, note: "Gives Madhu the trident (7.53.5-14)" }
+  - { kind: related-to, target: artifact.madhu-trident, note: "Its origin is told here (7.53.5-19)" }
   - { kind: related-to, target: person.sumantra }
   - { kind: related-to, target: event.shatrughna-slays-lavana, note: "The sages' appeal leads to Lavana's death (7.53.23)" }
   - { kind: related-to, target: cosmology.treta-yuga }
