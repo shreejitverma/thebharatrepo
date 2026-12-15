@@ -269,7 +269,7 @@ Example: `/kaalchakra?view=map&lens=scholarship&kinds=site,event&t=-268&zoom=dec
 - The basemap is physical geography only (land, lakes, rivers) and draws no modern political boundary.
 - A polity extent is drawn only where an entity carries sourced `extents` data (see `docs/editorial/STYLE.md`); none is inferred.
   When several extents are drawn, as at All time, they are dashed outlines that take the pointer only on the line; a lone extent, or the selected entry's, is tinted.
-- A trade or pilgrimage route is drawn only where an entity carries sourced `routes` data, as a line in the entity's kind colour on a land-coloured casing (solid for trade, dotted for pilgrimage), with a key below the map; the time scrubber and the lens filter routes as they do extents, and a route is a tab stop only while part of it is in view (clipping in `src/lib/geo/polyline.ts`).
+- A trade, pilgrimage or journey route is drawn only where an entity carries sourced `routes` data, as a line in the entity's kind colour on a land-coloured casing (solid for trade, dotted for pilgrimage, dashed for a story's journey), with a key below the map; a wheel cluster's members draw their own routes and extents (`docs/editorial/STYLE.md` section 22); the time scrubber and the lens filter routes as they do extents, and a route is a tab stop only while part of it is in view (clipping in `src/lib/geo/polyline.ts`).
 - Extents and routes are exported with their grades and sources in `archive.json` and described in `schema.json`.
 - Projection, viewport, clustering and route clipping are pure functions in `src/lib/geo/`; scrubber and region state are in `src/components/kaalchakra/mapState.ts`.
 - `src/data/basemap/README.md` records the source, licence and rebuild steps of the basemap.
