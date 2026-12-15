@@ -24,7 +24,10 @@ if (report) {
   const scholarly = datings.filter((d) => !isTraditional(d.method));
   const ab = scholarly.filter((d) => d.grade === 'A' || d.grade === 'B').length;
   const cited = new Set<string>();
-  for (const e of ents) for (const d of [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? [])]) for (const s of d.sources) cited.add(citationId(s));
+  for (const e of ents) for (const d of [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? []), ...(e.bonds ?? [])]) for (const s of d.sources) cited.add(citationId(s));
+  for (const e of ents) for (const a of e.attested ?? []) cited.add(a.source);
+  for (const t of g.tellings.values()) for (const id of t.editions) cited.add(id);
+  for (const l of g.lineages) cited.add(l.source.id);
   for (const a of g.articles) {
     for (const c of a.inlineCitations) cited.add(c.id);
     for (const d of a.datings) for (const s of d.sources) cited.add(citationId(s));
@@ -80,6 +83,8 @@ for (const [locale, set] of g.translations) {
     `content:validate translations (${locale}): ${set.entities.size} entities, ${set.articles.size} articles, ${set.learningPaths.size} learning paths, ${set.sources.size} source notes; ${all.filter((t) => t.stale).length} stale (npm run i18n:status for coverage)`,
   );
 }
+const bonds = ents.reduce((n, e) => n + (e.bonds?.length ?? 0), 0);
+console.log(`content:validate kinship: ${g.tellings.size} tellings, ${bonds} bonds on ${ents.filter((e) => e.bonds).length} entities, ${g.lineages.length} lineages, ${g.clusters.length} wheel clusters`);
 const unpublished = g.debates.filter((d) => !d.published).length;
 console.log(`content:validate debates: ${g.debates.length} (${g.debates.length - unpublished} published, ${unpublished} awaiting owner approval); learning paths: ${g.learningPaths.length}`);
 
