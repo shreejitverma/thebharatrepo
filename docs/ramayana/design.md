@@ -219,7 +219,7 @@ Choices made while building, each within the decisions above:
 - The Kaalchakra index keeps a cluster's members beside the synthetic item, each marked with `cluster`, and the item lists its `members`.
   The views draw the item and not its members (`drawnItems`); lists of entries hold the members and not the item (`entryItems`).
   The member panel, the collapsible list group and the single River and Map mark are phase 2.
-- `content/clusters.yaml` is empty.
+- `content/clusters.yaml` held no row in phase 1; the Mahabharata desk added the `mahabharata` row with its hub page.
   The `ramayana` row is added with its first members and its hub page.
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
 - Source pages do not yet list the bonds that cite a source.
@@ -257,8 +257,9 @@ Choices made while building:
   A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.
 - The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
   `elkjs` was not needed.
-- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): birth solid, adoption or fostering a double line, divine, boon or emanation gold dots; an edge no bond of the first telling states is dashed.
-  Household edges of the first telling are drawn square on bus lines; the others are curves.
+- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a numbered badge whose number the key gives the telling of.
+  The Mahabharata desk added the begetter and ritual styles and the badges (docs/mahabharata/design.md, "Phase 2 as built").
+  Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves.
   One descent line from a married couple's junction carries both parents' bonds.
   A person may have several parents of one role (a birth father and a divine father, or two birth fathers in two tellings); each is its own edge.
 - The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
@@ -267,11 +268,13 @@ Choices made while building:
   Without script the whole drawing is fitted in its frame, and the list below is complete.
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
-  A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`; the hub itself is always listed.
+  A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`.
+  So is a hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, day of war or telling; `hubHasContent`), added by the Mahabharata desk: the Ramayana hub lists the Valmiki tellings, so it stays listed.
   Like a `noindex` source page, it keeps its own canonical URL but names no other language (`unindexed` in `src/components/epics/routes.tsx`), since `seo-verify` rejects `hreflang` on or to a `noindex` page.
 - The comparison view of a house is `/ramayana/lineages/compare/<house>`, for a house with two or more recitations; a catalogue is no column of it and is listed after the recitations on the lineage index.
   No lineage may take the slug `compare`.
-- The story-by-kanda section lists the seven kandas in narrative order; episodes are attached to them in phase 5, when events gain their place in the story.
+- The story-by-kanda section lists the seven kandas in narrative order; an entry that is not a person and whose `sequence` names the corpus is listed under its book, in story order.
+- A section with nothing to show is left out of the hub and of its menu, except the story, whose books are always listed.
 - The hub, its trees and its lineages share one Open Graph image per language.
 
 ## Fixtures
