@@ -58,5 +58,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.35-37" }
+sequence: { corpus: ramayana, book: 2, order: 35 }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }

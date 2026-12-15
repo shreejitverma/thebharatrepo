@@ -1,0 +1,80 @@
+id: event.kaikeyi-claims-boons
+type: event
+kind: dharma
+names:
+  en: "Kaikeyi claims her two boons"
+  iast: "Kaikeyīvarayācana"
+  native: "कैकेयीवरयाचन"
+summary: >-
+  In the Valmiki Ramayana, Dasharatha finds Kaikeyi lying on the floor of the chamber of anger. She reminds
+  him of his promise and names the two boons: Bharata consecrated with the rites prepared for Rama, and Rama
+  sent to the Dandaka forest for fourteen years.
+summaries:
+  kids: >-
+    In the Ramayana, Queen Kaikeyi asks King Dasharatha for the two wishes he once promised her: make her
+    son Bharata the prince, and send Rama to live in the forest for fourteen years. The king is
+    heartbroken.
+  teen: >-
+    Dasharatha is trapped by his own promise. He faints, reproaches her and begs at her feet, but she
+    holds him to the word of truth he gave her, and the consecration turns into an exile.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Kaikeyi asks Dasharatha to grant the two boons he once gave her: that Bharata be consecrated with
+      the preparations made for Rama, and that Rama live for fourteen years in the Dandaka forest
+      wearing bark and matted hair.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.26-29" }
+  - text: >-
+      The king faints, recovers, reproaches Kaikeyi, and finally falls at her feet begging her to give
+      up her demand.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.30-41" }
+  - text: >-
+      Kaikeyi answers that the wise call truth the highest dharma and that she holds him to his promise.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.12.1-3" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: event.rama-goes-into-exile }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.10-12" }
+sequence: { corpus: ramayana, book: 2, order: 10 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

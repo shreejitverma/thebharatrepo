@@ -1,0 +1,82 @@
+id: event.dasharatha-slays-ascetic-boy
+type: event
+kind: dharma
+names:
+  en: "Dasharatha's account of the ascetic's son he killed"
+  iast: "Muniputravadha"
+  native: "मुनिपुत्रवध"
+summary: >-
+  In the Valmiki Ramayana, on the sixth night after Rama leaves, Dasharatha tells Kausalya how as a young
+  prince he shot at a sound in the dark at the Sarayu and killed an ascetic's son drawing water. The boy's
+  blind father cursed him to die grieving for a son. The text does not name the boy.
+summaries:
+  kids: >-
+    In the Ramayana, King Dasharatha remembers a terrible mistake from his youth. Hunting at night, he
+    shot an arrow at a sound and killed a boy fetching water for his blind parents. The grieving father
+    said the king too would die of sorrow for a son.
+  teen: >-
+    Dasharatha reads his present grief as the fruit of an old deed. The boy's blind parents and the
+    father's curse give the king's death a cause inside the story; the critical text names neither the boy
+    nor his parents.
+region: "The Sarayu in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      At midnight on the sixth night after Rama's departure Dasharatha tells Kausalya that as a young
+      heir apparent, proud of his skill at shooting by sound, he went to the Sarayu by night and shot at
+      what he took for an elephant drinking.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.8-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.14-17" }
+  - text: >-
+      The arrow struck an ascetic's son filling a pot for his blind parents; dying, the boy says he is
+      not a brahmin but the son of a Vaishya father and a Shudra mother, and asks for the arrow to be
+      drawn out.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.18-20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.27-30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.36-37" }
+  - text: >-
+      The boy's blind father curses Dasharatha to die grieving for a son, as he himself now grieves.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.43-46" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.57-58" }
+sequence: { corpus: ramayana, book: 2, order: 57 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
