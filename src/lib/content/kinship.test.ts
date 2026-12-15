@@ -10,7 +10,7 @@ import { CONTENT_DIR, E2E_FIXTURE_ROOT, assembleContent, readContentRecords, typ
 import { checkBonds, cycles, deriveKinship, derivedRelations, familyAround, familyInTelling, kinshipOf, type AuthoredBond } from './kinship';
 import { alignLineages, checkLineages, lineagesByHouse, type LineageLike } from './lineages';
 import { locatorMismatch, parseLocatorScheme } from './locators';
-import { checkClusters, clusterItemId, drawnItems, entryItems } from './clusters';
+import { checkClusters, clusterItemId, clusterMembership, drawnItems, entryItems } from './clusters';
 import { buildKaalchakraIndex } from './kaalchakra';
 import { decodeCore, encodeCore, encodeEntryText } from './kaalchakra-files';
 import { BondSchema, ClusterSchema, EntitySchema, LineageSchema, SourceSchema, TellingSchema } from './schema';
@@ -389,6 +389,18 @@ describe('derived kinship', () => {
     expect(links('younger-prince', 'siblings')).toEqual(['half-sibling heir T1 via elder-king', 'half-sibling twin-prince T1 via elder-king']);
   });
 
+  it('one shared birth parent and a telling silent on the other makes siblings, not half-siblings', () => {
+    const birth = (target: string, role: 'father' | 'mother'): AuthoredBond => ({ bond: 'child-of', target, role, parentage: 'birth', telling: 't', sources: [] });
+    const terms = (kinship: Map<string, { siblings: { id: string; term: string }[] }>, id: string) => kinship.get(id)!.siblings.map((l) => `${l.term} ${l.id}`);
+    const fatherOnly = deriveKinship([{ id: 'person.a', bonds: [birth('person.f', 'father')] }, { id: 'person.b', bonds: [birth('person.f', 'father')] }]);
+    expect(terms(fatherOnly, 'person.a')).toEqual(['sibling person.b']);
+    const oneMother = deriveKinship([{ id: 'person.a', bonds: [birth('person.f', 'father'), birth('person.m', 'mother')] }, { id: 'person.b', bonds: [birth('person.f', 'father')] }]);
+    expect(terms(oneMother, 'person.a')).toEqual(['sibling person.b']);
+    expect(terms(oneMother, 'person.b')).toEqual(['sibling person.a']);
+    const twoMothers = deriveKinship([{ id: 'person.a', bonds: [birth('person.f', 'father'), birth('person.m', 'mother')] }, { id: 'person.b', bonds: [birth('person.f', 'father'), birth('person.n', 'mother')] }]);
+    expect(terms(twoMothers, 'person.a')).toEqual(['half-sibling person.b']);
+  });
+
   it('a shared divine parent makes no siblings; a shared adoptive parent makes siblings by adoption', () => {
     expect(kin.get(p('sky-deity'))!.siblings).toEqual([]);
     expect(links('found-princess', 'siblings')).toEqual(['adoptive-sibling born-princess T1 via neighbour-king']);
@@ -588,7 +600,17 @@ describe('wheel clusters', () => {
     expect(errorsAfter((r) => void r.clusters!.push({ file, data: { ...r.clusters![0].data } }))).toEqual([`${file}: duplicate cluster id e2e-fixture-epic`]);
     expect(errorsAfter((r) => void r.clusters!.push({ file, data: { ...r.clusters![0].data, id: 'e2e-fixture-other' } }))).toEqual([`${file}: cluster e2e-fixture-other gathers the e2e-fixture-epic corpus, which cluster e2e-fixture-epic already gathers; one corpus has one cluster`]);
     const empty = checkClusters([{ ...row, kind: 'event' }], g.entities.values());
-    expect(empty).toEqual({ errors: [], warnings: ['cluster ramayana gathers no entity: none has corpus ramayana and only traditional datings'] });
+    expect(empty).toEqual({ errors: [], warnings: ['cluster ramayana gathers no entity: none has corpus ramayana and only traditional datings, ahead of any other clustered corpus'] });
+  });
+
+  it('an entity in two clustered corpora is gathered by the cluster of the corpus it lists first', () => {
+    const ramayana = { ...row, kind: 'event' as const };
+    const other = { ...ramayana, id: 'other', corpus: 'other' };
+    const datings = [{ method: 'traditional-puranic' as const }];
+    const both = (corpus: string[]) => [{ id: 'person.x', corpus, datings }];
+    expect(clusterMembership(both(['ramayana', 'other']), [other, ramayana]).get('person.x')!.id).toBe('ramayana');
+    expect(clusterMembership(both(['other', 'ramayana']), [ramayana, other]).get('person.x')!.id).toBe('other');
+    expect(checkClusters([ramayana, other], both(['other', 'ramayana'])).warnings).toEqual(['cluster ramayana gathers no entity: none has corpus ramayana and only traditional datings, ahead of any other clustered corpus']);
   });
 
   it('gathers the corpus members that carry only traditional datings into one synthetic item', () => {

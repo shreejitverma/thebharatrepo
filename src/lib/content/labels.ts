@@ -199,7 +199,7 @@ export const PARENTAGE_LABELS: Record<Parentage, string> = en.parentage;
 
 /** Kinship the build derives from bonds (kinship.ts), as a noun for the other person: "<other> is this entity's <term>". */
 export const KIN_TERMS = [
-  'father', 'mother', 'child', 'spouse', 'full-sibling', 'half-sibling', 'adoptive-sibling', 'co-wife', 'co-husband', 'co-spouse', 'parent-in-law', 'child-in-law',
+  'father', 'mother', 'child', 'spouse', 'full-sibling', 'half-sibling', 'sibling', 'adoptive-sibling', 'co-wife', 'co-husband', 'co-spouse', 'parent-in-law', 'child-in-law',
 ] as const;
 export type KinTerm = (typeof KIN_TERMS)[number];
 export const KIN_LABELS: Record<KinTerm, string> = en.kin;

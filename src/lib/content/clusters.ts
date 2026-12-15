@@ -9,6 +9,7 @@
  *
  * So an entity of the corpus that scholarship dates (a text, a festival, a modern dispute, a retelling) is never
  * clustered and keeps its own mark at its scholarly date. Members keep their pages and their datings unchanged.
+ * An entity whose `corpus` names more than one clustered corpus is gathered by the cluster of the one it lists first.
  *
  * Client-safe: no zod, no Node modules.
  */
@@ -35,38 +36,37 @@ export function clusterItemId(cluster: Pick<ClusterLike, 'id'>): string {
   return `cluster.${cluster.id}`;
 }
 
-export function isClusterMember(e: ClusterEntity, cluster: Pick<ClusterLike, 'corpus'>): boolean {
-  return (e.corpus ?? []).includes(cluster.corpus) && e.datings.every((d) => isTraditional(d.method));
-}
-
-/** Entity id -> the cluster that gathers it. An entity is in at most one cluster (checkClusters). */
+/** Entity id -> the cluster that gathers it: of the clustered corpora the entity names, the one it lists first. */
 export function clusterMembership(entities: Iterable<ClusterEntity>, clusters: readonly ClusterLike[]): Map<string, ClusterLike> {
+  const byCorpus = new Map<string, ClusterLike>();
+  for (const c of clusters) if (!byCorpus.has(c.corpus)) byCorpus.set(c.corpus, c);
   const out = new Map<string, ClusterLike>();
   for (const e of entities) {
-    const cluster = clusters.find((c) => isClusterMember(e, c));
-    if (cluster) out.set(e.id, cluster);
+    if (!e.datings.every((d) => isTraditional(d.method))) continue;
+    const corpus = (e.corpus ?? []).find((c) => byCorpus.has(c));
+    if (corpus) out.set(e.id, byCorpus.get(corpus)!);
   }
   return out;
 }
 
 /**
- * Registry rules: ids are unique and one corpus has one cluster, so no entity can fall into two. A cluster that
- * gathers nothing is a warning, not an error: the registry row may be merged before the corpus's entities are.
+ * Registry rules: ids are unique and one corpus has one cluster. A cluster that gathers nothing is a warning, not an
+ * error: the registry row may be merged before the corpus's entities are.
  */
 export function checkClusters(clusters: readonly ClusterLike[], entities: Iterable<ClusterEntity>): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
   const ids = new Set<string>();
   const corpora = new Map<string, string>();
-  const list = [...entities];
+  const gathered = new Set([...clusterMembership(entities, clusters).values()].map((c) => c.id));
   for (const c of clusters) {
     if (ids.has(c.id)) errors.push(`duplicate cluster id ${c.id}`);
     ids.add(c.id);
     const other = corpora.get(c.corpus);
     if (other && other !== c.id) errors.push(`cluster ${c.id} gathers the ${c.corpus} corpus, which cluster ${other} already gathers; one corpus has one cluster`);
     else corpora.set(c.corpus, c.id);
-    if (!list.some((e) => isClusterMember(e, c))) {
-      warnings.push(`cluster ${c.id} gathers no entity: none has corpus ${c.corpus} and only traditional datings`);
+    if (!gathered.has(c.id)) {
+      warnings.push(`cluster ${c.id} gathers no entity: none has corpus ${c.corpus} and only traditional datings, ahead of any other clustered corpus`);
     }
   }
   return { errors, warnings };
