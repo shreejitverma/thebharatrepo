@@ -1,0 +1,71 @@
+id: person.ikshvaku
+type: person
+kind: person
+names:
+  en: Ikshvaku
+  iast: Ikṣvāku Mānava
+  native: इक्ष्वाकु
+  qualifier: "son of Manu, first king of Ayodhya"
+summary: >-
+  Ikshvaku, son of Manu, is the first king of Ayodhya and the ancestor after whom Rama's line is named. Both
+  of Vasishtha's recitations of the line pass through him, and the Uttara Kanda tells of his sons, the
+  youngest of them Danda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vasishtha names Ikshvaku, son of Manu, as the first king of Ayodhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.18-19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.5-6" }
+  - text: >-
+      Agastya tells Rama that Manu installed his son Ikshvaku in his own kingdom and told him to found royal
+      lines on earth.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.70.5-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.46.11" }
+bonds:
+  - bond: child-of
+    target: person.vaivasvata-manu
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.5" }
+  - bond: child-of
+    target: person.vaivasvata-manu
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.agastya
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.70.5" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

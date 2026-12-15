@@ -1,0 +1,54 @@
+id: person.taksha
+type: person
+kind: person
+names:
+  en: Taksha
+  iast: Takṣa
+  native: तक्ष
+  qualifier: "son of Bharata, king of Takshashila"
+summary: >-
+  Taksha, a son of Bharata, is settled by his father at Takshashila in the Gandhara country after Bharata
+  conquers the gandharvas there, in the Uttara Kanda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      After the gandharvas are destroyed, Bharata settles Taksha at Takshashila.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.91.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.90.16" }
+bonds:
+  - bond: child-of
+    target: person.bharata
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.90.16" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,70 @@
+id: person.shanta
+type: person
+kind: person
+names:
+  en: Shanta
+  iast: Śāntā
+  native: शान्ता
+  qualifier: "daughter of Lomapada, wife of Rishyashringa"
+summary: >-
+  Shanta is the daughter of King Lomapada of Anga in the critical text and the wife of the seer Rishyashringa.
+  Dasharatha, who calls himself childless, asks Lomapada to send her and her husband to Ayodhya, where
+  Rishyashringa performs the rites for Dasharatha's sons.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      In Sumantra's account Lomapada gives Shanta to Rishyashringa, and the seer lives in Anga with her as his
+      wife.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
+  - text: >-
+      Asking for Shanta and her husband to come to Ayodhya, Dasharatha calls himself childless and addresses
+      Lomapada with the words "Shanta, your daughter".
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.16" }
+bonds:
+  - bond: child-of
+    target: person.lomapada
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.dasharatha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.19" }
+    note: >-
+      Dasharatha's words to Lomapada, within Sumantra's account of an old prophecy.
+  - bond: spouse-of
+    target: person.rishyashringa
+    telling: valmiki-ce
+    speaker: person.sumantra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

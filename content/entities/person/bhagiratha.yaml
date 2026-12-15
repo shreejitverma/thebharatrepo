@@ -1,0 +1,93 @@
+id: person.bhagiratha
+type: person
+kind: person
+names:
+  en: Bhagiratha
+  iast: Bhagīratha
+  native: भगीरथ
+  qualifier: "son of Dilipa, who brought down the Ganga"
+summary: >-
+  Bhagiratha, son of Dilipa in the Ikshvaku line, brings the river Ganga down from heaven in Vishvamitra's
+  account. By long austerity he wins Brahma's consent and Shiva's help, leads the river behind his chariot to
+  the ashes of Sagara's sixty thousand sons and frees them, and the river is named Bhagirathi after him.
+summaries:
+  kids: >-
+    Bhagiratha was a king who prayed for many years to bring the holy river Ganga down from heaven. Shiva
+    caught the river in his hair so it would not crush the earth, and Ganga followed Bhagiratha's chariot
+    across the land.
+  teen: >-
+    Bhagiratha completes what Sagara, Amshuman and Dilipa could not: by austerity he persuades Brahma to send
+    the Ganga and Shiva to bear her fall. The river follows his chariot to the underworld, where her water
+    frees his ancestors, and she is called Bhagirathi after him.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Childless and grieving for his ancestors, Bhagiratha practises severe austerities at Gokarna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.11-12" }
+  - text: >-
+      Shiva agrees to receive the falling Ganga on his head, holds her in his matted hair for years, and then
+      releases her toward Lake Bindu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.42.2-6" }
+  - text: >-
+      Bhagiratha drives ahead in his chariot and the Ganga follows him to the sea and down to the ashes of
+      Sagara's sons, which her water floods.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.42.21-24" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.43.1-2" }
+  - text: >-
+      Brahma tells Bhagiratha that the Ganga will be his eldest daughter and will be known by a name from his,
+      Bhagirathi.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.43.5-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.41.7" }
+bonds:
+  - bond: child-of
+    target: person.dilipa
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.41.10" }
+  - bond: child-of
+    target: person.dilipa
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.21" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

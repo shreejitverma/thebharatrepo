@@ -1,0 +1,55 @@
+id: person.chandraketu
+type: person
+kind: person
+names:
+  en: Chandraketu
+  iast: Candraketu
+  native: चन्द्रकेतु
+  qualifier: "son of Lakshmana, king of Chandrakanta"
+summary: >-
+  Chandraketu, a son of Lakshmana, is made king of the city of Chandrakanta in the Malla country in the Uttara
+  Kanda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Chandraketu is given the city of Chandrakanta in the Malla land and consecrated with his brother Angada.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.92.6" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.92.9-11" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.92.2" }
+bonds:
+  - bond: child-of
+    target: person.lakshmana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.92.2" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

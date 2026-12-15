@@ -1,0 +1,82 @@
+id: person.kaikeyi
+type: person
+kind: person
+names:
+  en: Kaikeyi
+  iast: Kaikeyī
+  native: कैकेयी
+  alternates:
+    - Kaikayi
+  qualifier: "queen of Dasharatha, mother of Bharata"
+summary: >-
+  Kaikeyi, a queen of King Dasharatha and a princess of Kekaya, is the mother of Bharata. Urged on by her
+  servant Manthara, she claims two boons the king once granted her, Bharata's consecration and Rama's exile
+  for fourteen years, and her son condemns her for it.
+summaries:
+  kids: >-
+    Kaikeyi was a queen of Ayodhya and the mother of Bharata. Listening to her maid Manthara, she asked King
+    Dasharatha to send Rama to the forest and make Bharata king, but Bharata was angry with her and would not
+    take the throne.
+  teen: >-
+    Kaikeyi had once carried the wounded Dasharatha out of battle and earned two boons. Persuaded by Manthara,
+    she uses them to demand Rama's exile and Bharata's crowning, which leads to the king's death; Bharata
+    condemns her and refuses the throne.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Kaikeyi receives a share of the payasa and gives birth to Bharata.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.8" }
+  - text: >-
+      Manthara reminds Kaikeyi that she once carried the wounded king out of a battle and was granted two
+      boons, and tells her to ask for Bharata's consecration and Rama's exile.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.12-15" }
+  - text: >-
+      Kaikeyi asks Dasharatha for Bharata's consecration and for Rama to live fourteen years in the Dandaka
+      forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.26-29" }
+  - text: >-
+      On his return Bharata reproaches his mother and tells her to give up the kingdom she has won for him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.68.1-3" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25" }
+bonds:
+  - bond: spouse-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25-27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.3" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

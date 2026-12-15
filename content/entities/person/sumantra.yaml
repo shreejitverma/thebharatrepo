@@ -1,0 +1,59 @@
+id: person.sumantra
+type: person
+kind: person
+names:
+  en: Sumantra
+  iast: Sumantra
+  native: सुमन्त्र
+  qualifier: minister and charioteer of Dasharatha
+summary: >-
+  Sumantra is the eighth of King Dasharatha's ministers and his charioteer. He tells the king the old prophecy
+  of Rishyashringa that leads to the sacrifice for sons, and he drives Rama into exile.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sumantra is the eighth of Dasharatha's ministers and is called the charioteer when he tells the king of
+      the prophecy.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.7.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.4-5" }
+  - text: >-
+      Sumantra the charioteer weeps as Rama goes on into the forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.46.13" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.7.2" }
+bonds:
+  - bond: minister-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.7.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.7.15" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

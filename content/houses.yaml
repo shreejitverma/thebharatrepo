@@ -6,3 +6,14 @@
 - id: house.kushika
   label: Kushika line of Vishvamitra
   corpus: ramayana
+- id: house.ikshvaku
+  label: Ikshvaku line of Ayodhya, the house of Raghu
+  corpus: ramayana
+- id: house.videha
+  label: Videha line of Mithila, the house of Janaka
+  corpus: ramayana
+  polity: polity.videha
+  polityNote: >-
+    The late Vedic kingdom of Videha is known from the Shatapatha Brahmana and the Upanishads, which also name a
+    King Janaka; the epic's line of Videha kings is the story's own, and the archive does not identify its
+    members with that kingdom's rulers.

@@ -1,0 +1,123 @@
+id: person.sita
+type: person
+kind: person
+names:
+  en: Sita
+  iast: Sītā
+  native: सीता
+  alternates:
+    - Janaki
+    - Vaidehi
+    - Maithili
+  qualifier: "daughter of Janaka, wife of Rama"
+summary: >-
+  Sita, found by King Janaka of Videha in a ploughed field and raised as his daughter, is Rama's wife and the
+  heroine of the Valmiki Ramayana. She shares Rama's exile and is carried off by Ravana to Lanka; after the
+  war she enters the fire, and in the Uttara Kanda, sent away by Rama, she ends her life on earth by passing
+  into the ground.
+summaries:
+  kids: >-
+    Sita is the heroine of the Ramayana. King Janaka found her in a field and raised her as his daughter. She
+    married Rama, went with him to the forest, and was carried off by Ravana until Rama rescued her.
+  teen: >-
+    Sita rises from the furrow of King Janaka's field and is married to Rama after he breaks Shiva's bow. Her
+    abduction by Ravana drives the war. The text tells of her ordeal by fire and, in the Uttara Kanda, of her
+    exile and her final return into the earth.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Janaka tells how, as he ploughed a field, a girl rose from the furrow; he named her Sita and raised her
+      as his own daughter, not born of a womb.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14-15" }
+  - text: >-
+      Janaka gives Sita to Rama at Mithila, and the four sons of Dasharatha take their brides' hands before
+      the fire.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.22-23" }
+  - text: >-
+      Ravana seizes Sita by her hair and thighs and carries her off in his chariot while she cries out for
+      Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.47.15-20" }
+  - text: >-
+      Before the assembled court, Sita swears that she has never thought of anyone but Rama and calls on the
+      earth goddess, who rises on a throne, takes her in her arms and goes down into the earth.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.88.9-14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14" }
+origin:
+  mode: earth
+  telling: valmiki-ce
+  sources:
+    - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14-15" }
+    - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.27-31" }
+  note: >-
+    Janaka tells that she rose from the earth as he ploughed a field, and Sita tells Anasuya the same.
+bonds:
+  - bond: child-of
+    target: person.janaka
+    role: father
+    parentage: adoptive
+    patronymic: true
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.76.17" }
+    note: >-
+      The narrator calls her Janaka's daughter by the epithet janakātmajā; the text tells that she rose from a
+      furrow and was raised by him.
+  - bond: child-of
+    target: person.janaka
+    role: father
+    parentage: adoptive
+    telling: valmiki-ce
+    speaker: person.janaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14-15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.17" }
+  - bond: child-of
+    target: person.janaka
+    role: father
+    parentage: adoptive
+    telling: valmiki-ce
+    speaker: person.sita
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.29-31" }
+  - bond: incarnation-of
+    target: person.lakshmi
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25" }
+tags:
+  - ramayana
+  - videha
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

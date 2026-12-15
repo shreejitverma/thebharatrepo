@@ -1,0 +1,53 @@
+id: person.anaranya
+type: person
+kind: person
+names:
+  en: Anaranya
+  iast: Anaraṇya
+  native: अनरण्य
+  qualifier: Ikshvaku king who cursed Ravana
+summary: >-
+  Anaranya, a king of Ayodhya in the Ikshvaku line, is named in both of Vasishtha's recitations. In Agastya's
+  account in the Uttara Kanda he fights Ravana and, dying, foretells that a king of his own line will take
+  Ravana's life.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      In Vasishtha's recitation no drought, famine or thief troubles Anaranya's reign.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.8-9" }
+  - text: >-
+      Agastya tells how Anaranya accepts Ravana's challenge to single combat and, falling, declares that a
+      king born in the house of the Ikshvakus will take Ravana's life.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.6-8" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.20" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

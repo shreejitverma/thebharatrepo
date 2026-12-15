@@ -1,0 +1,76 @@
+id: person.sumitra
+type: person
+kind: person
+names:
+  en: Sumitra
+  iast: Sumitrā
+  native: सुमित्रा
+  qualifier: "queen of Dasharatha, mother of Lakshmana and Shatrughna"
+summary: >-
+  Sumitra, a queen of King Dasharatha, is the mother of Lakshmana and Shatrughna in the Valmiki Ramayana. She
+  receives two portions of the payasa, and when Lakshmana follows Rama into exile she tells him to regard Rama
+  as his father and Sita as his mother.
+summaries:
+  kids: >-
+    Sumitra was a queen of Ayodhya and the mother of Lakshmana and Shatrughna. When Lakshmana went to the
+    forest with Rama, she told him to treat Rama like his father and Sita like his mother.
+  teen: >-
+    Sumitra receives two shares of the divine payasa and bears two sons. Her parting words to Lakshmana, that
+    serving an elder brother is the way of their house, show how the text frames his loyalty to Rama.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Dasharatha gives Sumitra a quarter of the payasa and later the last remaining portion as well.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25-26" }
+  - text: >-
+      Sumitra gives birth to Lakshmana and Shatrughna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.9" }
+  - text: >-
+      As Lakshmana leaves with Rama, Sumitra tells him to be watchful of his brother, to see Rama as
+      Dasharatha and Sita as herself, and to take the forest for Ayodhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.35.4-8" }
+  - text: >-
+      Sumitra dies after Kausalya, during Rama's reign.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.89.12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25" }
+bonds:
+  - bond: spouse-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25-27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.115.10" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

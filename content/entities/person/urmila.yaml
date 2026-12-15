@@ -1,0 +1,101 @@
+id: person.urmila
+type: person
+kind: person
+names:
+  en: Urmila
+  iast: Ūrmilā
+  native: ऊर्मिला
+  qualifier: "daughter of Janaka, wife of Lakshmana"
+summary: >-
+  Urmila, King Janaka's second daughter, is married to Lakshmana at the wedding of the four sons of
+  Dasharatha. The critical text names her in only a few verses: at the betrothal, at the wedding, among the
+  brides welcomed at Ayodhya, and in Sita's account of her marriage to Anasuya.
+summaries:
+  kids: >-
+    Urmila was Sita's younger sister. She married Lakshmana, Rama's brother, on the same day that Sita married
+    Rama.
+  teen: >-
+    Urmila is the second daughter of King Janaka of Mithila. Janaka gives her to Lakshmana, and she is married
+    together with her sister Sita and her two cousins in a single ceremony before the fire.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Janaka gives his daughters Sita and Urmila, his second, to Rama and Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.21-22" }
+  - text: >-
+      At the wedding Janaka tells Lakshmana to take Urmila's hand, and the four brothers marry before the
+      fire.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.22-23" }
+  - text: >-
+      Telling Anasuya of her own marriage, Sita says that her younger sister Urmila was given by their father
+      to Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.51" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.70.21" }
+bonds:
+  - bond: child-of
+    target: person.janaka
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.janaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.21-22" }
+  - bond: child-of
+    target: person.janaka
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.sita
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.51" }
+  - bond: kin-of
+    target: person.sita
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.sita
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.51" }
+    note: >-
+      Sita calls Urmila her younger sister.
+  - bond: spouse-of
+    target: person.lakshmana
+    marriage: given by Janaka at Mithila
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.22-23" }
+    note: >-
+      Janaka names the pair; the narrator tells of the four marriages.
+tags:
+  - ramayana
+  - videha
+review:
+  status: draft
+  author: claude-opus-5-5

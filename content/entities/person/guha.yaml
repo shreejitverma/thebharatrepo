@@ -1,0 +1,57 @@
+id: person.guha
+type: person
+kind: person
+names:
+  en: Guha
+  iast: Guha
+  native: गुह
+  qualifier: "Nishada king, friend of Rama"
+summary: >-
+  Guha, a king of the Nishadas and Rama's friend, receives the exiles on the bank of the Ganga and later meets
+  Bharata's army there.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Guha, a strong Nishada king and Rama's friend as dear as himself, comes with his elders and kin to meet
+      Rama when he hears that Rama has entered his land.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.44.9-10" }
+  - text: >-
+      Seeing Bharata's great army by the Ganga, Guha fears it has come to harm Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.78.1-3" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.44.9" }
+bonds:
+  - bond: friend-of
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.44.9" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5
