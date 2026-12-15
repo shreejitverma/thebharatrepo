@@ -1,0 +1,81 @@
+id: event.hanuman-leaps-the-ocean
+type: event
+kind: dharma
+names:
+  en: "Hanuman's leap across the ocean"
+  iast: "Samudralaṅghana"
+  native: "समुद्रलङ्घन"
+summary: >-
+  In the Sundarakanda, Hanuman leaps from Mount Mahendra across the ocean toward Lanka. On the way
+  the mountain Mainaka rises from the sea to offer him rest, Surasa, mother of the serpents, tests
+  him at the gods' request, and he kills the rakshasi Simhika, who seizes him by his shadow.
+summaries:
+  kids: >-
+    In the Ramayana, Hanuman jumps from a mountain and flies over the wide ocean. A mountain called
+    Mainaka rises from the water to let him rest. A serpent mother named Surasa tests him with her
+    huge mouth, and he escapes by becoming tiny. He also defeats a sea monster called Simhika.
+  teen: >-
+    The first sarga of the Sundarakanda is a series of tests on one flight: courtesy from Mainaka,
+    which Hanuman touches but will not stop on; wit against Surasa, whose widening mouth he escapes
+    by shrinking to the size of a thumb; and force against Simhika, who drags him down by his
+    shadow.
+region: "The southern ocean in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Ocean asks the mountain Mainaka to rise and give Hanuman rest; Hanuman touches the
+      mountain with his hand and goes on.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.79" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.89-93" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.118-120" }
+  - text: >-
+      At the gods' request Surasa takes a fearsome form to test Hanuman; as each widens, she her
+      mouth and he his body, he finally shrinks to the size of a thumb, passes in and out of her
+      mouth, and she blesses his mission.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.130-134" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.143-155" }
+  - text: >-
+      The rakshasi Simhika seizes Hanuman by his shadow; he enters her open mouth and tears her
+      vitals, killing her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.166-178" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.1" }
+sequence: { corpus: ramayana, book: 5, order: 1 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
