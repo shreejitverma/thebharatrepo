@@ -405,7 +405,7 @@ WebMCP: in a browser that exposes `document.modelContext`, every page registers 
 
 DNS-AID: `npx tsx scripts/dns-aid.ts` prints the SVCB and TXT records to publish under `_agents.thebharatrepo.com`; nothing in the repository changes DNS.
 
-Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 2.6 MB (114 KB gzipped) for 6,455 URLs, 4,337 English and 2,118 Hindi (633 KB for the 4,337 English URLs alone; each page in two languages carries three `xhtml:link` alternates per version), `llms.txt` 46 KB and `robots.txt` 1.5 KB, together 18.1 MB more in `public/`.
+Sizes at 2,116 entities (measured 2026-12-15): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped file by file, 3.4 MB as one stream), the `sitemap.xml` index under 1 KB and its five children 1.5 MB together (94 KB gzipped, each file alone) for 4,450 URLs, 3,245 English and 1,205 Hindi (the largest, `archive-en.xml`, is 709 KB for 2,136 URLs; a record in both languages carries three `xhtml:link` alternates per version, a source page none), `llms.txt` 48 KB and `robots.txt` 1.7 KB, together 17.1 MB more in `public/`.
 The step itself took 6 to 22 s on a heavily loaded laptop.
 The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
 
