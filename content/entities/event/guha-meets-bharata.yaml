@@ -1,0 +1,78 @@
+id: event.guha-meets-bharata
+type: event
+kind: dharma
+names:
+  en: "Guha meets Bharata at the Ganga"
+  iast: "Guhabharatasaṃvāda"
+  native: "गुहभरतसंवाद"
+summary: >-
+  In the Valmiki Ramayana, the Nishada chief Guha sees Bharata's army camped on the Ganga and fears it has
+  come to kill Rama, so he guards the river with armed boatmen. Assured of Bharata's purpose, he welcomes
+  him and tells how Lakshmana kept watch through the night while Rama and Sita slept on the ground.
+region: "Guha's country on the Ganga in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Seeing the host on the Ganga, Guha suspects that Bharata means to kill Rama and has his kinsmen stand
+      ready with five hundred boats, each manned by a hundred armed young fishermen, to bar the crossing
+      unless Bharata proves well disposed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.78.1-8" }
+  - text: >-
+      Introduced by Sumantra as Rama's friend, Guha brings gifts and offers hospitality, asks whether Bharata
+      goes against Rama in malice, and rejoices when Bharata answers that he goes to bring back his elder
+      brother, whom he regards as a father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.78.9-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.79.7-13" }
+  - text: >-
+      Guha tells how Lakshmana refused to rest and stood guard all night with his bow while Rama and Sita
+      slept on grass at the foot of an ingudi tree, and how at dawn Guha ferried the brothers, now wearing
+      matted hair, across the river; at this Bharata falls senseless, and Kausalya comforts him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.80.1-11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.80.24-25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.81.3-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.81.19-23" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.guha }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.78-81" }
+sequence: { corpus: ramayana, book: 2, order: 78 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

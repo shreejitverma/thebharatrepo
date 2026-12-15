@@ -1,0 +1,74 @@
+id: event.kaikeyi-earns-two-boons
+type: event
+kind: dharma
+names:
+  en: "Kaikeyi wins two boons in the war with Shambara"
+  iast: "Kaikeyīvaralābha"
+  native: "कैकेयीवरलाभ"
+summary: >-
+  In the Valmiki Ramayana, Manthara reminds Kaikeyi how she once won two boons: in a war of the gods
+  against the asura Shambara, Dasharatha was wounded and Kaikeyi carried him from the battle and saved
+  him. Kaikeyi tells Rama the same story when she announces his exile.
+region: "The Dandaka country and the city of Vaijayanta in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Manthara recalls that Dasharatha, taking Kaikeyi with him, went south towards the Dandaka country to
+      help Indra in a war of gods and asuras, at the city called Vaijayanta, where the asura Shambara,
+      master of a hundred illusions, gave battle to Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.9-11" }
+  - text: >-
+      Kaikeyi carried the senseless king out of that battle and protected him when he was wounded;
+      pleased, he granted her two boons, which she chose to claim later. Manthara adds that she knows this
+      only because Kaikeyi once told her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.12-14" }
+  - text: >-
+      Kaikeyi gives Rama the same account in her own words: his father granted her two boons in the great
+      war of gods and asuras because she protected him while a weapon was still lodged in his body.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.21" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.manthara }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: event.manthara-incites-kaikeyi }
+  - { kind: related-to, target: event.kaikeyi-claims-boons }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.9" }
+sequence: { corpus: ramayana, book: 2, order: 9 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

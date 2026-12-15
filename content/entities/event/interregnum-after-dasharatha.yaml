@@ -1,0 +1,80 @@
+id: event.interregnum-after-dasharatha
+type: event
+kind: dharma
+names:
+  en: "Dasharatha's body kept in oil; the kingmakers meet"
+  iast: "Arājakavicāra"
+  native: "अराजकविचार"
+summary: >-
+  In the Valmiki Ramayana, Kausalya cradles the dead king's head and rebukes Kaikeyi. Because no son
+  is present for the rites, the ministers lay Dasharatha's body in a vat of oil. Next morning the
+  brahmin kingmakers urge Vasishtha to appoint a king, describing the ruin of a kingless land.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Holding the dead king's head, Kausalya tells Kaikeyi to enjoy her kingdom free of rivals, since for
+      the hunchback's sake she has destroyed the house of the Raghus.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.60.2-6" }
+  - text: >-
+      Because the ministers will not perform the king's last rites without a son present, they lay his
+      body in a vat of oil and keep it, while the palace women and the whole city mourn.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.60.12-17" }
+  - text: >-
+      At dawn the kingmakers, among them Markandeya, Maudgalya, Vamadeva, Kashyapa, Katyayana, Gautama and
+      Jabali, tell Vasishtha that with the king dead, Rama and Lakshmana in the forest and Bharata and
+      Shatrughna in Kekaya, a king must be chosen at once, for in a kingless land the rain fails, nothing
+      is secure and people devour one another like fish.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.61.1-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.61.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.61.21" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.markandeya }
+  - { kind: related-to, target: person.vamadeva }
+  - { kind: related-to, target: person.jabali }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: event.death-of-dasharatha }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.60-61" }
+sequence: { corpus: ramayana, book: 2, order: 60 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

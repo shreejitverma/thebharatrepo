@@ -1,0 +1,72 @@
+id: event.kausalya-blesses-rama
+type: event
+kind: dharma
+names:
+  en: "Kausalya's blessing for Rama's journey"
+  iast: "Kausalyāsvastyayana"
+  native: "कौसल्यास्वस्त्ययन"
+summary: >-
+  In the Valmiki Ramayana, Kausalya, resigned to Rama's going, performs a rite of blessing for his
+  safe journey. She calls on the gods, seasons, seers and stars to protect him from the beasts and
+  demons of the forest, ties a protective herb on him and embraces him.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Kausalya purifies herself with water and calls on the Sadhyas, the Vishvedevas, the Maruts and the
+      great seers, the seasons, months, days and hours, Skanda, Soma, Brihaspati, the seven seers and
+      Narada to guard Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.1-5" }
+  - text: >-
+      She asks that snakes, scorpions, insects, elephants, lions, tigers and man-eating creatures do him
+      no harm, and wishes on him the good fortune that attended Indra at the slaying of Vritra and Garuda
+      when he sought the amrita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.6-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.13-14" }
+  - text: >-
+      She binds on him a protective herb that draws out arrows, recites mantras over it, embraces him and
+      says she hopes to see him back in Ayodhya, well and with his purpose fulfilled.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.15-17" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.rama }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.22" }
+sequence: { corpus: ramayana, book: 2, order: 22 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
