@@ -64,6 +64,14 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.10.30-40" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.ravana }
