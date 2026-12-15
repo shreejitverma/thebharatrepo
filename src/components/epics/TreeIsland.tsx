@@ -63,8 +63,10 @@ export default function TreeIsland({ width, height, labels, children }: { width:
   const fit = () => {
     const el = frame.current;
     if (!el) return;
-    // Fit the width, but never so small that names cannot be read: a wide tree starts at its top centre.
-    const k = clampK(Math.max(0.55, Math.min(1, el.clientWidth / width, el.clientHeight / height)));
+    // Fit the width, but never so small that names cannot be read (a phone needs a larger floor than a desktop):
+    // a wide tree starts at its top centre.
+    const floor = el.clientWidth < 600 ? 0.75 : 0.55;
+    const k = clampK(Math.max(floor, Math.min(1, el.clientWidth / width, el.clientHeight / height)));
     view.current = { k, x: (width - el.clientWidth / k) / 2, y: Math.min(0, (height - el.clientHeight / k) / 2) };
     apply();
   };

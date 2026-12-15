@@ -9,6 +9,7 @@ import { OG_HEIGHT, OG_SITE_PAGES, OG_WIDTH, articleOg, categoryOg, debateOg, en
 import { createOgRenderer } from './og-render';
 import { encodePng, paletteOf } from './png';
 import { socialMetadata } from './metadata';
+import { HUBS } from '../epics/hubs';
 
 function graphsOf(content: ReturnType<typeof i18nFixtureGraph>) {
   const cache = new Map<Locale, LocalizedGraph>();
@@ -46,7 +47,8 @@ describe('Open Graph images', () => {
       expect(s.title.trim(), s.path).not.toBe('');
       expect(s.alt, s.path).toContain(s.title);
     }
-    const perLanguage = OG_SITE_PAGES.length + CATEGORIES.length + KINDS.length;
+    // Every epic hub (src/lib/epics/hubs.ts) has one image per language, shared by its trees and lineages.
+    const perLanguage = OG_SITE_PAGES.length + CATEGORIES.length + KINDS.length + HUBS.length;
     // The fixture article and learning path are translated into Hindi, so each has two images; the published debate one.
     expect(specs.length).toBe(perLanguage * 2 + 2 + 2 + 1);
     expect(paths).toContain('/og/en/history/fixture.png');

@@ -688,7 +688,11 @@
   font-size: 1.05rem;
 }
 
-.tree-list__links {
+/* One link per line: a parent line and a marriage never run together on a phone. */
+.tree-list .tree-list__links {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
   margin-top: 4px;
 }
 
@@ -705,11 +709,6 @@
   flex-basis: 100%;
 }
 
-.tree-list__links > li + li::before {
-  content: '\00b7';
-  margin-right: 4px;
-  color: var(--ink-faint);
-}
 
 /* Reduced motion: the list is the view; the drawing is a choice away. */
 .tree__show-toggle,
@@ -1047,4 +1046,15 @@
   margin: 6px 0 0;
   padding-left: 18px;
   font-size: 0.88rem;
+}
+
+.hub__editions li + li {
+  margin-top: 4px;
+}
+
+/* The record link of a citation in a dense list still meets the 24 px target size. */
+:is(.hub__editions, .cite__pop) .source-record {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
 }

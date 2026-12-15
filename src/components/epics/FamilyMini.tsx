@@ -1,4 +1,5 @@
-import { fmt, plural } from '@/i18n/format';
+import { plural } from '@/i18n/format';
+import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import type { Family } from '@/lib/content/kinship';
 import type { Entity } from '@/lib/content/schema';
@@ -71,7 +72,8 @@ export default function FamilyMini({ g, focus, family, telling, i18n }: { g: Loc
   for (const s of mid) if (s !== focusBox) lines.push({ d: s.x < focusBox.x ? `M${s.x + BOX_W} ${midY + BOX_H / 2}H${focusBox.x}` : `M${focusBox.x + BOX_W} ${midY + BOX_H / 2}H${s.x}` });
   const busDown = bottom - (ROW - BOX_H) / 2;
   for (const c of down) lines.push({ d: `M${cx(focusBox)} ${midY + BOX_H}V${busDown}H${cx(c)}V${c.y}`, dashed: c.dashed });
-  const caption = fmt(t.mini, { telling: tellingLabeller(g)(telling).label });
+  const label = tellingLabeller(g)(telling);
+  const caption = rich(t.mini, { telling: <span lang={label.lang}>{label.label}</span> });
   return (
     <figure className="family-mini">
       <svg viewBox={`0 0 ${W} ${height}`} width={W} height={height} aria-hidden="true" focusable="false">
