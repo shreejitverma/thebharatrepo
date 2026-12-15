@@ -3,234 +3,203 @@ title: Valmiki and the later tellings
 level: adult
 audience: Adult readers, for self-study or a reading group
 summary: >-
-  Several episodes that readers know from the Ramayana are not in the critical edition of Valmiki's poem. This
-  path shows what the Baroda critical edition is, how the archive keeps its constituted text apart from the
-  vulgate and from later tellings, and how to check where a well-known episode comes from. Where the archive
-  has a registered edition of a telling that carries an episode, the step names it; where it has none, the
-  step says only that the critical text lacks it.
+  Does Hanuman meet a goddess at the gate of Lanka?
+  The answer depends on which text you open.
+  Compare two editions of the Valmiki Ramayana, then follow Ahalya, Sita and the horse of Rama's sacrifice across tellings.
+  Use the source beside each claim to see where a particular detail comes from and how far the evidence goes.
 goals:
-  - Explain what the Baroda critical edition is and why the archive reads its constituted text first without ranking it above other tellings.
-  - Tell the critical edition, the vulgate and a later telling apart by the source and locator a claim cites.
-  - Check whether a well-known episode is in the critical text before attributing it to Valmiki or to any other telling.
-  - Read the telling labels on the Ramayana page and in the citations of a family panel.
+  - Distinguish the main text of the Baroda critical edition from passages in its apparatus and appendices.
+  - Use a claim's source and location to distinguish the critical edition, the vulgate and other tellings.
+  - Check whether a record supports a familiar detail before attributing it to a telling.
+  - Read the telling and speaker labels in a family panel.
 steps:
   - entity: text.valmiki-ramayana
-    title: The critical edition
+    title: One story in several texts
     note: >-
-      The Oriental Institute at Baroda published the critical edition in seven volumes between 1960 and 1975.
-      Its editors constituted a text from the manuscripts and kept passages that only some manuscripts carry in
-      the apparatus and appendices. On the Ramayana page the Tellings list marks this edition "shown first": it
-      is where pages begin, not the telling that is right, and every other telling is listed with its family
-      and editions.
+      Begin with the seven books of the Sanskrit poem.
+      The first claim describes what scholars learned by comparing the books in the Baroda critical edition.
+      The second points to a shorter account of Rama in the Mahabharata.
+      What is that account called, and in which book does it appear?
+  - entity: event.baroda-begins-publishing-critical-ramayana
+    title: Reading the Baroda edition
+    note: >-
+      The first instalment appeared in 1958 and the full first volume in 1960.
+      Open the source for G. H. Bhatt's 1960 volume and read the note on how to cite the edition.
+      The editors' main text, called the constituted text, uses book, chapter and verse numbers.
+      A star marks a passage in the apparatus, and App.I marks Appendix I.
+      Both sit outside the main text.
   - entity: event.hanuman-enters-lanka
-    title: One poem, two texts
+    title: One poem, two editions
     note: >-
-      In the constituted text Hanuman slips into Lanka by night, the size of a cat, with no encounter at the
-      gate. The vulgate, the text of the common printed editions, here the Bombay printing of 1930, adds the
-      goddess of the city, who bars his way until he strikes her down. Open the record and compare the claims:
-      each names its own edition and place, 5.3.1-37 in the critical edition and 5.3.20-51 in the vulgate.
+      The archive shows the critical edition first.
+      Compare its account at 5.3.1-37 with the vulgate at 5.3.20-51.
+      The archive uses the 1930 Bombay printing for the vulgate.
+      In the first, Hanuman passes the guards without an encounter at the gate.
+      In the second, the city's goddess blocks his way and lets him pass after he strikes her down.
   - entity: person.ahalya
     title: Ahalya and the stone
     note: >-
-      In the Balakanda Gautama curses Ahalya to live unseen in the hermitage, fasting and lying in ashes, until
-      Rama comes; the critical text does not turn her to stone. The stone is reported from Tulsidas's
-      Ramcharitmanas, cited from Philip Lutgendorf's edition under that telling's name. In her Family panel,
-      each tie to Gautama is "said by" Vishvamitra or Brahma; open the verse beside it to read "As told in" the
-      telling, with the edition.
+      In the critical Balakanda, Gautama curses Ahalya to live unseen, fasting and lying in ashes until Rama comes.
+      Compare this with the stone in Tulsidas's Ramcharitmanas.
+      In the Balakanda, Rama and Lakshmana touch Ahalya's feet.
+      Whose feet touch Ahalya in the Ramcharitmanas?
+      In the Family panel, find the accounts of Gautama's curse attributed to Vishvamitra and Brahma and open their citations.
   - entity: person.urmila
     title: Urmila in a handful of verses
     note: >-
-      Urmila, Janaka's second daughter, is married to Lakshmana at Mithila. The critical text names her in only
-      a few verses: the betrothal, the wedding, the welcome of the brides at Ayodhya and Sita's account of her
-      own marriage. It has no episode of Urmila sleeping through the years of the exile, and the archive has no
-      registered edition of a telling that carries one.
+      Follow Urmila from her betrothal to Lakshmana through the wedding and the welcome in Ayodhya.
+      In Book 2, Sita recalls her younger sister's marriage when speaking to Anasuya.
+      Do any of the cited passages describe Urmila sleeping through the exile?
   - entity: event.sita-sends-lakshmana
-    title: No line drawn on the ground
+    title: Lakshmana leaves Sita
     note: >-
-      Hearing a cry in Rama's voice, Sita sends Lakshmana after him with hard words. In the critical text he
-      commends her to the deities of the forest and leaves; no protective line is drawn. The line known as the
-      Lakshmana Rekha is not in the critical text, and the archive has no registered edition of a telling that
-      carries it, so the record says only what the critical text has.
+      Sita hears a cry in Rama's voice and urges Lakshmana to go to him.
+      At 3.43.30-37 Lakshmana asks the forest deities to protect her, bows and leaves.
+      The record explicitly says that he draws no protective line in the critical text.
   - entity: person.shabari
     title: Shabari's forest food
     note: >-
-      By Lake Pampa the aged ascetic Shabari clasps the brothers' feet and offers the forest food she has
-      gathered for Rama, then enters the fire and goes to the world of her teachers. The critical text has no
-      episode of berries she tastes before offering them, and the archive has no registered edition of a
-      telling that carries one.
+      Shabari welcomes Rama and Lakshmana at her hermitage near Lake Pampa.
+      Read her account of gathering food for Rama at 3.70.13.
+      The critical text describes forest food and has no scene of Shabari tasting berries first.
   - entity: event.rama-setu-built
-    title: The Setu without the squirrel
+    title: What the bridge builders bring
     note: >-
-      Under Nala the vanaras bring trees and rocks and build the causeway to Lanka. The critical text's account
-      of the building has no squirrel helping at the bridge and no stones inscribed with Rama's name, and the
-      archive has no registered edition of a telling that carries either episode.
+      Nala directs the vanaras as they build the causeway to Lanka with trees and rocks.
+      Does the cited claim give you evidence for a squirrel helping them or for stones bearing Rama's name?
+      What would you need before assigning either detail to a particular telling?
   - entity: event.rama-abhisheka
-    title: The coronation, and what is not there
+    title: The close of the Yuddhakanda
     note: >-
-      The Yuddhakanda closes with Rama's consecration in Ayodhya. At the coronation the critical text has the
-      gift of a necklace to Hanuman and no scene of his opening his chest. The rakshasa Ahiravana does not occur
-      anywhere in the critical text. The archive has no registered edition of a telling that carries either,
-      so it says only that the critical text lacks them.
+      The record follows Rama's coronation in Ayodhya with a description of his reign.
+      Compare its reference to the whole Yuddhakanda with the verse numbers on Shabari's record.
+      Which gives you a narrower place to start checking a detail?
   - entity: event.rama-ashvamedha
     title: Lava, Kusha and the horse
     note: >-
-      In the Uttarakanda Rama releases the sacrificial horse under Lakshmana's guard, and nothing in the critical
-      text tells of its capture or of a battle. The Krittivasi Ramayana of Bengal has the twins seize the horse
-      and fight Rama's army before anyone knows who they are; the record cites that from Chattopadhyay's printed
-      edition, by page, under the telling's own name.
+      At 7.83.1-4 in the critical Uttarakanda, Rama releases the horse in the care of Lakshmana and the priests.
+      The record cites the Krittivasi Ramayana for Lava and Kusha capturing the horse and fighting Rama's army.
+      Find the page range in Chattopadhyay's Bengali edition beside that claim.
   - entity: event.sita-enters-earth
     title: Two endings for Sita
     note: >-
-      The Uttarakanda ends Sita's story with her oath before the assembly and the earth goddess taking her in.
-      Bhavabhuti's Sanskrit play, the Uttararamacarita, ends instead with Rama and Sita reunited. The record sets
-      down both, each under its own telling and source, and gives no verdict on either.
+      In the critical Uttarakanda, Sita takes an oath before the assembly and the earth goddess takes her into the earth.
+      In Bhavabhuti's Sanskrit play, the Uttararamacarita, Rama and Sita are reunited.
+      Compare the verse reference for Sita's oath with the act and pages cited for the play's ending.
   - entity: text.ramcharitmanas
     title: The Ramcharitmanas of Tulsidas
     note: >-
-      Tulsidas's Awadhi Ramcharitmanas, dated by tradition from 1574, is a telling in its own right, not a copy
-      of Valmiki with changes. The archive registers it with Lutgendorf's edition and translation, and cites
-      that edition wherever it reports what the Manas says, as on Ahalya's record.
+      Tradition dates the start of Tulsidas's Awadhi poem to 1574.
+      Notice how its text and performance continued to develop as manuscripts circulated.
+      Compare the study cited for that history with the edition used for the story of Ahalya.
   - entity: text.krittivasi-ramayana
     title: The Krittivasi Ramayana of Bengal
     note: >-
-      Krittibas Ojha's Bengali Ramayana reworks the story in payar verse, with episodes of its own such as Rama's
-      autumn worship of the goddess. Notice the record's caution: its manuscripts grew by scribal additions over
-      three centuries, and the familiar printed text owes much to nineteenth-century editors, so the archive
-      cites a named printed edition by page.
+      The Bengali poem attributed to Krittibas Ojha tells of Rama's autumn worship of Durga.
+      Read how scribes added to the manuscripts over three centuries and how editors shaped the printed text in the nineteenth century.
+      Why does it matter which edition the horse sacrifice record cites?
   - entity: event.reamker-verses-compiled
-    title: Beyond India, the Reamker
+    title: Cambodia's Reamker
     note: >-
-      The Khmer Reamker, compiled between the sixteenth and eighteenth centuries, tells the story of Rama in a
-      Theravada Buddhist frame and supplies Cambodia's masked dance-drama and shadow theatre. The archive
-      registers it as a Southeast Asian telling of its own, and no telling is ever described as a deviation from
-      Valmiki.
+      Cambodian poets composed the Khmer Reamker in stages between the sixteenth and eighteenth centuries.
+      Look for Rama's Khmer name and the Theravada Buddhist setting of his story.
+      Which two forms of theatre draw on this telling?
   - article: literature/the-ramayana
     title: Going further, many Ramayanas
     note: >-
-      The article sets Valmiki's poem among the many tellings that A. K. Ramanujan surveyed, Jain, Tamil, Thai
-      and others, and keeps the dating of the text apart from the traditional placement of Rama. Read it last,
-      as a frame for the records you have opened.
+      Read how the Baroda editors worked from manuscripts of several regional versions.
+      Then turn to the Jain, Tamil and Thai examples in the discussion of A. K. Ramanujan's essay.
+      How can a change of telling affect the role a character plays?
 quiz:
   - id: apparatus
-    question: The critical edition prints some passages only in its apparatus, cited with a star as 3.n*. How does the archive treat such a passage?
+    question: According to the source note for the Baroda edition, what does a star after a passage number indicate?
     choices:
-      - text: As part of the constituted text, like any numbered verse
-        explanation: >-
-          The constituted text is the numbered text; a starred passage is one the editors set aside because only
-          some manuscripts carry it.
-      - text: As outside the constituted text, cited with its starred locator and described as such
+      - text: A verse in the constituted text
+        explanation: Main-text verses use book, chapter and verse numbers without a star.
+      - text: A passage in the apparatus, outside the constituted text
         correct: true
-        explanation: >-
-          The edition's record sets out the scheme: the constituted text by kanda.sarga.verse, a star passage of
-          the apparatus as kanda.n*, and an appendix passage as kanda.App.I.n, both outside the constituted text.
-      - text: As a later telling of its own, with a row in the registry of tellings
-        explanation: >-
-          The apparatus belongs to the critical edition itself. A telling has its own row only when an edition of
-          it is registered, as the vulgate's is.
+        explanation: The source note gives the pattern kanda.n*, where n is the passage number in that book's apparatus.
+      - text: A passage in Appendix I
+        explanation: The edition uses App.I in references to this appendix.
     sources:
       - src.bhatt-1960-valmiki-ramayana
   - id: lanka-goddess
-    question: Where does the goddess of Lanka bar Hanuman's way into the city?
+    question: Which citation on the record of Hanuman's entry into Lanka supports the encounter with the city's goddess?
     choices:
-      - text: In the vulgate, at 5.3.20-51 of the 1930 Bombay printing
+      - text: The Bombay vulgate at 5.3.20-51
         correct: true
-        explanation: >-
-          The claim names the vulgate as its telling and cites that edition at its own place, so the reader can
-          see which text says it.
-      - text: In the constituted text of the critical edition, at 5.3.1-37
-        explanation: >-
-          There Hanuman passes through the city's guard posts to Ravana's palace without any encounter at the
-          gate.
-      - text: In the Uttarakanda's account of how Lanka was built
-        explanation: >-
-          The Uttarakanda tells of Vishvakarma building Lanka and of Kubera living there, not of Hanuman at the
-          gate.
+        explanation: The 1930 edition describes the goddess blocking Hanuman and then letting him pass.
+      - text: The Baroda critical edition at 5.3.1-37
+        explanation: Hanuman makes his way through the guard posts without meeting the goddess in this passage.
+      - text: The Baroda critical edition at 5.2.45-47
+        explanation: The record cites these verses for Hanuman's entry at nightfall.
     sources:
       - { id: src.pansikar-1930-ramayana-of-valmiki, locator: "5.3.20-51" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.3.1-37" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.2.45-47" }
   - id: lakshmana-leaves
-    question: In the critical text, what does Lakshmana do when Sita sends him after Rama?
+    question: In the critical text, how does the scene end when Sita sends Lakshmana after Rama?
     choices:
-      - text: He stays at the hut, sure that Rama cannot be harmed
-        explanation: >-
-          He first insists that Rama cannot be harmed, but after Sita's accusations he goes.
-      - text: He draws a line round the hut that no stranger can cross
-        explanation: >-
-          The critical text has no protective line at this place.
-      - text: He asks the deities of the forest to protect her, bows and leaves
+      - text: He refuses to leave the hut.
+        explanation: Lakshmana initially argues that Rama is safe, but he agrees to go.
+      - text: He draws a protective line round the hut.
+        explanation: The critical text has no protective line in this scene.
+      - text: He asks the forest deities to protect her, bows and leaves.
         correct: true
-        explanation: >-
-          That is how the scene ends in the critical text, after Sita threatens to end her life rather than touch
-          any man but Rama.
+        explanation: The final verses of the exchange record his appeal to the deities and his departure.
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.43.30-37" }
   - id: ahalya-stone
-    question: In which telling does the archive find Ahalya turned to stone?
+    question: Which of the accounts on Ahalya's record describes her taking the form of a stone?
     choices:
-      - text: In the Balakanda of the critical edition
-        explanation: >-
-          There Gautama curses her to live unseen in the hermitage, eating nothing and lying in ashes, until Rama
-          arrives.
-      - text: In Tulsidas's Ramcharitmanas, cited from Lutgendorf's edition
+      - text: The Balakanda of the critical edition
+        explanation: Ahalya lives unseen in the hermitage until Rama arrives.
+      - text: Tulsidas's Ramcharitmanas
         correct: true
-        explanation: >-
-          The claim names that telling and its source: the stone, and Ahalya's release by the touch of Rama's
-          feet, are its account, not the critical text's.
-      - text: In the Uttarakanda of the critical edition
-        explanation: >-
-          The Uttarakanda gives another account of Ahalya, in which Brahma fashions her and Gautama's curse takes
-          away her beauty.
+        explanation: The claim citing Philip Lutgendorf's edition describes the stone and Ahalya's release when Rama's feet touch her.
+      - text: The Uttarakanda of the critical edition
+        explanation: In Brahma's account, Gautama's curse takes away Ahalya's beauty.
     sources:
       - src.lutgendorf-2016-epic-of-ram
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.28-31" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.34-35" }
   - id: shabari
-    question: What does the critical text say Shabari has ready for Rama?
+    question: What does Shabari tell Rama she has gathered for him in the critical text?
     choices:
-      - text: Forest food she has gathered from the banks of the Pampa
+      - text: Forest food from the banks of the Pampa
         correct: true
-        explanation: >-
-          She tells Rama she has gathered it for him, and after honouring the brothers she enters the fire with
-          his leave.
-      - text: Berries she has tasted first to keep only the sweet ones
-        explanation: >-
-          The critical text has no episode of tasted berries.
-      - text: A bow left for him by the seer Matanga
-        explanation: >-
-          Shabari served the disciples of Matanga, but the record has no gift of a bow.
+        explanation: At 3.70.13 Shabari describes gathering food for Rama near the lake.
+      - text: Berries she has tasted to select the sweet ones
+        explanation: The record explicitly rules out a tasting scene in the critical text.
+      - text: Stones for the crossing to Lanka
+        explanation: The vanaras collect rocks for Nala's causeway. Shabari describes gathering food.
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.70.13" }
   - id: horse
-    question: What happens to the horse of Rama's sacrifice in the critical Uttarakanda?
+    question: Which telling does the horse sacrifice record cite for Lava and Kusha capturing the horse and fighting Rama's army?
     choices:
-      - text: It is never released, because Sita is absent from the rite
-        explanation: >-
-          A golden image of Sita takes the queen's place, and the horse is released.
-      - text: It is released under Lakshmana's guard, with no capture and no battle
+      - text: The Uttarakanda of the Baroda critical edition
+        explanation: The passage in Book 7 describes Rama releasing the horse under the care of Lakshmana and the priests.
+      - text: The Krittivasi Ramayana
         correct: true
-        explanation: >-
-          The capture of the horse by Lava and Kusha and their fight with Rama's army are the Krittivasi
-          Ramayana's account, which the record cites from its own edition.
-      - text: Lava and Kusha capture it and fight Rama's army
-        explanation: >-
-          The archive reports that episode from the Krittivasi Ramayana of Bengal, not from the critical text.
+        explanation: The record cites pages 548 to 566 of the Uttarakanda in Chattopadhyay's Bengali edition for the capture and battle.
+      - text: Tulsidas's Ramcharitmanas
+        explanation: The citation for the battle names the Bengali edition. The Awadhi poem is cited on Ahalya's record.
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.83.1-4" }
       - { id: src.chattopadhyay-1946-saptakanda-ramayan, locator: "Uttarakanda, pp. 548-566" }
   - id: bhavabhuti
     question: How does Bhavabhuti's Uttararamacarita end Sita's story?
     choices:
-      - text: Sita takes her oath and the earth goddess takes her into the earth
-        explanation: >-
-          That is the Uttarakanda's ending, recorded under the critical edition.
-      - text: Sita stays in Valmiki's hermitage and never meets Rama again
-        explanation: >-
-          The play brings the two together at its close.
-      - text: Rama and Sita are reunited, after a play staged by Valmiki shows the goddesses of the earth and the Ganga protecting her
+      - text: The earth goddess takes Sita into the earth after her oath.
+        explanation: This is the ending for Sita in the critical Uttarakanda.
+      - text: Sita stays in Valmiki's hermitage and never meets Rama again.
+        explanation: Rama and Sita meet again in the final act.
+      - text: Rama and Sita are reunited.
         correct: true
-        explanation: >-
-          The archive records this ending under Bhavabhuti's telling and source, beside the Uttarakanda's, and
-          gives no verdict between them.
+        explanation: In Act VII, Valmiki stages a play showing the earth and Ganga goddesses protecting Sita before the reunion.
     sources:
       - { id: src.belvalkar-1915-ramas-later-history, locator: "Act VII; translation pp. 94-102" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.88.9-14" }
 tags: [ramayana, tellings, valmiki, evidence]
 review: { status: draft, author: "claude-opus-5-5" }
