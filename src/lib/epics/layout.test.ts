@@ -207,6 +207,25 @@ describe('the fixture family tree', () => {
     expect(t.edges).toHaveLength(1);
     expect(t.edges[0]).toMatchObject({ style: 'divine', variant: true });
   });
+
+  it('numbers every telling of a line the telling shown first does not state, on its badge', () => {
+    const THIRD = 'third-telling';
+    const bond = (b: Partial<AuthoredBond>, telling: string) => ({ telling, sources: [{ id: 'src.x', locator: '1' }], ...b }) as AuthoredBond;
+    const holders: BondHolder[] = [
+      { id: 'person.a', bonds: [bond({ bond: 'child-of', target: 'person.p', role: 'father', parentage: 'birth' }, FIRST_TELLING)] },
+      {
+        id: 'person.x',
+        bonds: [SECOND_TELLING, THIRD].flatMap((telling) => [bond({ bond: 'child-of', target: 'person.p', role: 'father', parentage: 'boon' }, telling), bond({ bond: 'spouse-of', target: 'person.s' }, telling)]),
+      },
+    ];
+    const t = buildTree({ persons: ['person.a', 'person.p', 'person.s', 'person.x'], kinship: deriveKinship(holders, [FIRST_TELLING, SECOND_TELLING, THIRD]), tellingOrder: [FIRST_TELLING, SECOND_TELLING, THIRD] });
+    expect(t.tellings).toEqual([FIRST_TELLING, SECOND_TELLING, THIRD]);
+    const descent = t.edges.find((e) => e.kind === 'descent' && e.child === 'person.x')!;
+    const marriage = t.edges.find((e) => e.kind === 'marriage')!;
+    expect(descent).toMatchObject({ variant: true, tellings: [SECOND_TELLING, THIRD], badge: { ns: [2, 3] } });
+    expect(marriage).toMatchObject({ variant: true, tellings: [SECOND_TELLING, THIRD], badge: { ns: [2, 3] } });
+    expect(t.edges.find((e) => e.child === 'person.a')!.badge).toBeUndefined();
+  });
 });
 
 describe('two fathers: the Fixture epic tree', () => {
@@ -259,7 +278,7 @@ describe('two fathers: the Fixture epic tree', () => {
     const variant = descent('kesh', 'elin');
     expect(variant).toMatchObject({ style: 'birth', variant: true, tellings: [VARIANT] });
     expect(t.tellings).toEqual([MAIN, VARIANT]);
-    expect(variant.badge).toMatchObject({ n: 2 });
+    expect(variant.badge).toMatchObject({ ns: [2] });
     expect(curve(variant.d)).toBe(true);
     for (const e of t.edges) expect(e.badge === undefined, e.id).toBe(!e.variant);
   });

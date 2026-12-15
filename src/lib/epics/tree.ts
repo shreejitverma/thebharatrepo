@@ -54,8 +54,8 @@ export interface TreeEdge {
   bonds: TreeBond[];
   /** SVG path data. */
   d: string;
-  /** For a variant edge: where its badge sits (the middle of the line) and the number of its telling in TreeModel.tellings, counted from 1. */
-  badge?: { x: number; y: number; n: number };
+  /** For a variant edge: where its badge sits (the middle of the line) and the number of each of its tellings in TreeModel.tellings, counted from 1, in order. */
+  badge?: { x: number; y: number; ns: number[] };
   /** Collapsing any of these persons hides the edge. */
   hiddenBy: string[];
 }
@@ -291,8 +291,8 @@ export function buildTree(input: TreeInput): TreeModel {
   }
   const BUS_STEP = 7;
   const tellings = [...new Set(list.flatMap((e) => e.tellings))].sort(byTelling);
-  /** The number a badge shows: the edge's first telling in the model's list, counted from 1. */
-  const tellingNumber = (e: TreeEdge) => tellings.indexOf(e.tellings[0]) + 1;
+  /** The numbers a badge shows: each of the edge's tellings in the model's list, counted from 1, in order. */
+  const tellingNumbers = (e: TreeEdge) => e.tellings.map((t) => tellings.indexOf(t) + 1).sort((a, b) => a - b);
   list.forEach((e, i) => {
     e.id = `e${i}`;
     if (e.kind === 'marriage') {
@@ -311,7 +311,7 @@ export function buildTree(input: TreeInput): TreeModel {
         e.d = `M${r(x0)} ${r(y0)}C${r(x0)} ${j.y + 20} ${r(x3)} ${j.y - 20} ${r(x3)} ${r(y3)}`;
         mid = { x: bezierMid(x0, x0, x3, x3), y: bezierMid(y0, j.y + 20, j.y - 20, y3) };
       }
-      if (e.variant) e.badge = { x: r(mid.x), y: r(mid.y), n: tellingNumber(e) };
+      if (e.variant) e.badge = { x: r(mid.x), y: r(mid.y), ns: tellingNumbers(e) };
       e.hiddenBy = [...new Set([...hiddenBy.get(a)!, ...hiddenBy.get(b)!])].sort(compare);
       return;
     }
@@ -339,7 +339,7 @@ export function buildTree(input: TreeInput): TreeModel {
       const ex = r(cx + CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style]);
       const dy = Math.max(30, (cy - sy) / 2);
       e.d = `M${sx} ${sy}C${sx} ${r(sy + dy)} ${ex} ${r(cy - dy)} ${ex} ${cy}`;
-      if (e.variant) e.badge = { x: r(bezierMid(sx, sx, ex, ex)), y: r(bezierMid(sy, sy + dy, cy - dy, cy)), n: tellingNumber(e) };
+      if (e.variant) e.badge = { x: r(bezierMid(sx, sx, ex, ex)), y: r(bezierMid(sy, sy + dy, cy - dy, cy)), ns: tellingNumbers(e) };
     }
     e.hiddenBy = [...new Set([...hiddenBy.get(e.child!)!, ...e.parents!.flatMap((p) => [...hiddenBy.get(p)!])])].sort(compare);
   });

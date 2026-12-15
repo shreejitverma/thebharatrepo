@@ -207,7 +207,7 @@ Choices made while building:
 - The legal line draws as the main line: a father in law (`legal`) and a birth mother share one line from their marriage, and `unstated` draws there too.
   A begetter (long dash), a deity, a boon or an emanation (dots in the accent colour) and a parent of whose rite the child is born (dash and dot in gold) draw as secondary curves, each ending at its own place on the child's box, so two never meet.
   The lookup table `PARENTAGE_STYLE` names a style for every parentage; an unknown one draws as a secondary curve.
-- A line of a telling other than the one shown first is dashed and grey, and carries a badge with a number; the key lists each number beside its telling.
+- A line of a telling other than the one shown first is dashed and grey, and carries a badge with the number of every telling that tells it ("2,3"); the key lists each number beside its telling.
   The badge is hidden from assistive technology: each line's accessible name says the telling, and names every parent with how the bond holds ("child of Fixture Hesh, as begetter").
 - The line of descent is `ancestryPaths` for each telling the family is told in; tellings that give the same paths share one set, so a member of a recitation has one.
   Each recitation is a column from the person down to its root, side by side, and on a narrow screen the columns scroll sideways inside the panel.

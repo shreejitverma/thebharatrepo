@@ -219,10 +219,9 @@ Choices made while building, each within the decisions above:
 - The Kaalchakra index keeps a cluster's members beside the synthetic item, each marked with `cluster`, and the item lists its `members`.
   The views draw the item and not its members (`drawnItems`); lists of entries hold the members and not the item (`entryItems`).
   The member panel, the collapsible list group and the single River and Map mark are phase 2.
-- `content/clusters.yaml` held no row in phase 1; the Mahabharata desk added the `mahabharata` row with its hub page.
-  The `ramayana` row is added with its first members and its hub page.
 - `content/clusters.yaml` was empty in phase 1.
   The `ramayana` row was added in content wave 1, whose deities and rishis, `person.rama` and the 17 story events are its first members; its hub is `/ramayana`.
+  The Mahabharata desk added the `mahabharata` row with its hub page, `/mahabharata`.
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
 - Source pages do not yet list the bonds that cite a source.
 
@@ -259,7 +258,7 @@ Choices made while building:
   A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.
 - The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
   `elkjs` was not needed.
-- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a numbered badge whose number the key gives the telling of.
+- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): the main line (birth, legal, unstated) solid, adoption or fostering a double line, a begetter a long dash, divine, boon or emanation dots in the accent colour, a rite's child dash and dot in gold; an edge no bond of the first telling states is dashed and grey, with a badge numbering its tellings in the key.
   The Mahabharata desk added the begetter and ritual styles and the badges (docs/mahabharata/design.md, "Phase 2 as built").
   Main-line and adoptive edges of the first telling are drawn square on bus lines; secondary and variant edges are curves.
   One descent line from a married couple's junction carries both parents' bonds.
