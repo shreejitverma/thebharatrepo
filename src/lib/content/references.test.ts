@@ -146,8 +146,8 @@ describe('buildCitationIndex', () => {
   });
 
   it('gives a dating that cites one source at several passages a single context with every distinct locator', () => {
-    // The live case: event.draupadi-questions-assembly cites the Mahabharata e-text twice in one dating. Listing that
-    // dating twice repeated it on the source page and gave two list items the same React key.
+    // The live case: event.draupadi-questions-assembly cites the Mahabharata critical edition twice in one dating.
+    // Listing that dating twice repeated it on the source page and gave two list items the same React key.
     const e = entity({
       id: 'person.twice',
       datings: [

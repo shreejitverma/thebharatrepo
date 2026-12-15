@@ -22,8 +22,8 @@ datings:
     grade: D
     label: "Puranic reckoning from Krishna's departure"
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan, Kundalaharana episode" }
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mausala Parvan 16.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284-294" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.1.1-10" }
       - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -35,7 +35,7 @@ datings:
     grade: D
     label: "Reckoning from the Aihole inscription"
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan, Kundalaharana episode" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284-294" }
       - src.kielhorn-1900-aihole-inscription
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -47,7 +47,7 @@ datings:
     grade: D
     label: "Varahamihira's Yudhishthira reckoning"
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan, Kundalaharana episode" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284-294" }
       - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
       - src.pingree-1981-jyotihsastra
     note: >-
@@ -61,7 +61,7 @@ claims:
       Indra's approach as a Brahmin and Karna's exchange with him.
     grade: A
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan, Kundalaharana episode" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284.9-16; 3.294.1-39" }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: event.kurukshetra-war }
