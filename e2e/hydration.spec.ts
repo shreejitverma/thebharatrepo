@@ -70,9 +70,14 @@ test.describe('entity pages hydrate without a mismatch', () => {
       const errors: string[] = [];
       // WebKit reports each prefetch that the next navigation cancels as a load failed "due to access control checks"
       // (as e2e/learning.spec.ts notes): the browser describing its own cancellation, not an error on the page.
-      const cancelledPrefetch = (text: string) => /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text);
-      page.on('pageerror', (e) => !cancelledPrefetch(e.message) && errors.push(e.message));
-      page.on('console', (m) => m.type() === 'error' && !cancelledPrefetch(m.text()) && errors.push(m.text()));
+      // Firefox likewise logs each image or font download that the next navigation cuts short: an image as "corrupt or
+      // truncated" (the same image decodes when its page is left to load), a font as failed with NS_BINDING_ABORTED.
+      const cancelledLoad = (text: string) =>
+        /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text) ||
+        /^\[JavaScript Error: "Image corrupt or truncated\." \{file: "https?:/.test(text) ||
+        /downloadable font: download failed .*status=2152398850\b/.test(text);
+      page.on('pageerror', (e) => !cancelledLoad(e.message) && errors.push(e.message));
+      page.on('console', (m) => m.type() === 'error' && !cancelledLoad(m.text()) && errors.push(m.text()));
       const pages = (await entityPages(request)).filter((_, i) => i % SHARDS === shard);
       expect(pages.length).toBeGreaterThan(0);
       for (const path of pages) {
