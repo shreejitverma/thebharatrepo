@@ -14,6 +14,7 @@ It is a working document for editors, not content: nothing under `docs/` is buil
 | [`print-checks.md`](print-checks.md) | The 100 readings checked against the printed Baroda edition, with the verdict and the page of each. |
 
 The files are version 3 of the ledger: version 2 (the swept ledger after the four independent reviews, described in `ledger-stats.md`) with the print corrections applied.
+The content waves that author entities from the ledger then set `status` to `exists` and correct statements in place, each correction with a note naming its wave in the row's `notes` (for example `wave 2 fix:`), so the counts in `ledger-stats.md` are those of version 2.
 
 ### `ledger.csv` columns
 
@@ -60,7 +61,7 @@ The archive writes original prose about the text and quotes no verse from the el
 ### Speakers
 
 A statement made by a character is not the narrator's statement.
-`speaker` names the character who makes it (557 of the 1,023 statements), and is empty when the narrator states it.
+`speaker` names the character who makes it (583 of the 1,023 statements), and is empty when the narrator states it.
 Qualifiers, such as a statement quoted inside another character's narration or made in a simile, are recorded in `notes` as `speaker note:`.
 
 ### Verdicts
