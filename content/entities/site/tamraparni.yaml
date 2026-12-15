@@ -45,11 +45,11 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.17-18" }
   - text: >-
-      H. D. Sankalia discusses Tamraparni as an old name used for Lanka in his argument about where the
-      poem's Lanka lay.
+      H. D. Sankalia notes that early Indian and Greek sources call the island of Ceylon Tamraparni or
+      Simhala rather than Lanka, as part of his argument about where the poem's Lanka lay.
     grade: C
     sources:
-      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "p. 151" }
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 151, 154" }
 relations:
   - { kind: related-to, target: person.agastya }
 corpus:

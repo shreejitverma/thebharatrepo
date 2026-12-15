@@ -11,9 +11,10 @@ names:
 summary: >-
   In the Uttarakanda of the Valmiki Ramayana, Pushkalavati is one of the two cities Bharata founds in the
   conquered Gandharva country of Gandhara, settling his son Pushkala there and Taksha at Takshashila.
-  Scholars identify it with Charsadda in the Peshawar plain.
+  H. D. Sankalia, following Mortimer Wheeler's excavation, identifies it with Charsadda in the Peshawar
+  plain.
 region: "Gandhara, in epic geography"
-location: { name: "Charsadda, Peshawar plain (identification)", lat: 34.17, lon: 71.73 }
+location: { name: "Charsadda, Peshawar plain (Sankalia's identification)", lat: 34.17, lon: 71.73 }
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
@@ -52,7 +53,7 @@ claims:
       of the Indo-Greek or Parthian period rather than the earliest settlements.
     grade: C
     sources:
-      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 131-132" }
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 131-134" }
 relations:
   - { kind: related-to, target: person.pushkala }
   - { kind: related-to, target: person.bharata }
@@ -62,5 +63,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.91.9" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.91.9" }
 tags: [ramayana, city, gandhara]
 review: { status: draft, author: claude-opus-5-5 }

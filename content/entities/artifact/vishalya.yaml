@@ -9,8 +9,8 @@ names:
     - "Vishalya herb"
   qualifier: "the herb that draws out arrows"
 summary: >-
-  In the Valmiki Ramayana, a herb that removes arrows and heals their wounds. Sushena and Jambavan name
-  it among the great herbs, and when Ravana's spear fells Lakshmana, Hanuman brings the mountain peak on
+  In the Valmiki Ramayana, a herb that removes arrows and heals their wounds. Kausalya binds it on Rama
+  as a protective charm when he leaves for exile; Sushena and Jambavan name it among the great herbs, and when Ravana's spear fells Lakshmana, Hanuman brings the mountain peak on
   which it grows; Sushena gives it to Lakshmana to smell, and he rises free of the arrows and their
   pain.
 datings:
@@ -40,6 +40,12 @@ datings:
       scheme to this episode in the same narrative.
 claims:
   - text: >-
+      Blessing Rama before he leaves for the forest, Kausalya makes a protective charm of the
+      auspicious arrow-removing herb, Vishalyakarani, and recites spells over it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.15" }
+  - text: >-
       Sushena names Vishalya, made by the gods, beside the reviving herb on the milk-ocean mountains,
       and Jambavan lists Vishalyakarani among the four herbs of the Himalayan herb mountain.
     grade: D
@@ -61,6 +67,6 @@ relations:
 corpus:
   - ramayana
 attested:
-  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.40.30" }
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.22.15" }
 tags: [ramayana, herb, hanuman, lakshmana]
 review: { status: draft, author: claude-opus-5-5 }

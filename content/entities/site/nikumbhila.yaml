@@ -55,12 +55,9 @@ relations:
   - { kind: related-to, target: person.indrajit }
   - { kind: related-to, target: person.vibhishana }
   - { kind: related-to, target: event.indrajit-slain }
-debate: >-
-  The Sundarakanda's rakshasis speak of dancing to Nikumbhila (5.22.41) without saying what it is; the
-  Yuddhakanda calls Nikumbhila a sanctuary (caitya), and the archive records it as a place.
 corpus:
   - ramayana
 attested:
-  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.22.41" }
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.60.18" }
 tags: [ramayana, shrine, lanka]
 review: { status: draft, author: claude-opus-5-5 }

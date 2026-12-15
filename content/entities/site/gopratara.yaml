@@ -50,5 +50,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.100.20" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.100.20" }
 tags: [ramayana, tirtha]
 review: { status: draft, author: claude-opus-5-5 }

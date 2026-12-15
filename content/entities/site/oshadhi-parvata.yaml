@@ -63,9 +63,6 @@ relations:
   - { kind: related-to, target: person.hanuman }
   - { kind: related-to, target: person.jambavan }
   - { kind: related-to, target: person.sushena }
-debate: >-
-  The critical text names the mountain only by its herbs and places it between Rishabha and Kailasa; the
-  archive records no identification of it on the map.
 corpus:
   - ramayana
 attested:

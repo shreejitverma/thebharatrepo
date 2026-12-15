@@ -17,7 +17,7 @@ summaries:
     The Himalaya are the snowy mountains in the north. In the Ramayana, Hanuman flies all the way there to
     bring back healing herbs for Rama's wounded army.
   teen: >-
-    The range frames the poem's north: Chyavana lives there, the vanaras gather from it, and when Indrajit's
+    The range frames the poem's north: Chyavana lives there, the vanaras sent to summon the army pass it, and when Indrajit's
     weapon strikes down the army, Jambavan sends Hanuman over the sea to the Himalaya for the mountain of
     herbs.
 region: "The north, in epic geography"
@@ -72,6 +72,6 @@ relations:
 corpus:
   - ramayana
 attested:
-  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.79.18" }
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.30.14" }
 tags: [ramayana, mountain]
 review: { status: draft, author: claude-opus-5-5 }

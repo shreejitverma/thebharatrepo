@@ -8,7 +8,7 @@ names:
   qualifier: "Chandraketu's city in Mallabhumi"
 summary: >-
   In the Uttarakanda of the Valmiki Ramayana, Chandrakanta is the city founded for Lakshmana's son
-  Chandraketu in Mallabhumi, the land of the Mallas, famed as a city of heaven.
+  Chandraketu in Mallabhumi, renowned and divine like a city of heaven.
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
@@ -55,5 +55,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.92.6" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.92.6" }
 tags: [ramayana, city]
 review: { status: draft, author: claude-opus-5-5 }

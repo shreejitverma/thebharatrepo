@@ -7,10 +7,10 @@ names:
   native: "पाञ्चजन्य"
   qualifier: "the conch of Vishnu in the Ramayana"
 summary: >-
-  In the Valmiki Ramayana, the great conch of Vishnu. The Kishkindhakanda says, without naming it, that
-  Vishnu carried off a conch with the discus after killing Panchajana and Hayagriva on Mount Chakravan;
-  in the Uttarakanda Vishnu blows the conch Panchajanya against the sons of Sukesha, and its roar breaks
-  the rakshasa host.
+  In the Uttarakanda of the Valmiki Ramayana, the great conch of Vishnu, which he blows against the sons
+  of Sukesha, and its roar breaks the rakshasa host. The name occurs nowhere else in the critical text;
+  the Kishkindhakanda tells only that Vishnu took a conch, which it leaves unnamed, after killing
+  Panchajana and Hayagriva on Mount Chakravan.
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
@@ -40,7 +40,7 @@ claims:
   - text: >-
       Sending the search party west, Sugriva describes Mount Chakravan, where Vishvakarman made a
       thousand-spoked discus and where Vishnu, having killed Panchajana and the danava Hayagriva, took
-      the discus and a conch.
+      the discus and a conch; the text does not name the conch.
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.21-22" }
@@ -57,7 +57,7 @@ relations:
 corpus:
   - ramayana
 attested:
-  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.41.22" }
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.7.9" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.7.9" }
 tags: [ramayana, conch, vishnu]
 review: { status: draft, author: claude-opus-5-5 }
