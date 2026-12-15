@@ -1,0 +1,57 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+U0001,7,Shanta,child-of,father,birth,6,Dasharatha,1.4,Sutradhara,,absent-in-ce,"Dasharatha begot her; the critical text makes her Lomapada's (K0037). Spoken by the stage-manager in Belvalkar's text, by the actor in the e-text."
+U0002,7,Shanta,child-of,father,adoptive,8,Lomapada,1.4,Sutradhara,K0037,differs,Given to Lomapada as an adopted child (apatyakṛtikā); the critical text states her his daughter by birth.
+U0003,10,Rishyashringa,spouse-of,,,7,Shanta,1.4p,Sutradhara,K0038,same,
+U0004,10,Rishyashringa,child-of,father,birth,9,Vibhandaka,1.4p,Sutradhara,K0033,same,Named as Vibhandaka's son.
+U0005,11,Sita,child-of,mother,divine,15,Earth goddess,1.9,Ashtavakra,,absent-in-ce,"Vasishtha's message, relayed: the Earth bore her. The critical text has no such statement (she is found in the furrow)."
+U0006,11,Sita,child-of,father,unstated,12,Janaka,1.9,Ashtavakra,K0387,differs,Janaka is named her father without saying how; the critical text has him an adoptive father.
+U0007,64,Hanuman,child-of,mother,birth,65,Anjana (mother of Hanuman),1.32,Rama,K0683,same,Named as the joy of Anjana.
+U0008,71,Trijata,friend-of,,,1,Rama,1.47p,Rama,,absent-in-ce,Rama calls Trijata friend (sakhi) in his lament.
+U0009,69,Sugriva,friend-of,,,1,Rama,1.47p,Rama,K0094,differs,Rama calls him dear friend; the critical text records an alliance (ally-of).
+U0010,72,Lavana,child-of,mother,birth,73,Kumbhinasi,1.50p,Rama,K0995,same,Named as Kumbhinasi's son.
+U0011,11,Sita,child-of,mother,divine,15,Earth goddess,1.50p,Rama,,absent-in-ce,"Rama commends her to the Earth as its daughter, whom it bore in the sacrificial ground."
+U0012,79,Kusha (son of Rama),child-of,father,foster,77,Valmiki,2.4,Atreyi,,absent-in-ce,Valmiki takes the twins as their nurse and rears them.
+U0013,80,Lava,child-of,father,foster,77,Valmiki,2.4,Atreyi,,absent-in-ce,As U0012.
+U0014,79,Kusha (son of Rama),pupil-of,,,77,Valmiki,2.4,Atreyi,,absent-in-ce,Taught the three sciences and then the Veda.
+U0015,80,Lava,pupil-of,,,77,Valmiki,2.4,Atreyi,,absent-in-ce,As U0014.
+U0016,77,Valmiki,child-of,father,unstated,78,Pracetas,2.3p,Vasanti,K0992,differs,Patronymic Pracetasa only; the critical text has Valmiki state it (birth).
+U0017,86,Chandraketu,child-of,father,birth,17,Lakshmana,2.7p,Atreyi,K1020,same,
+U0018,83,Vasanti,friend-of,,,11,Sita,2.6p,Vasanti,,absent-in-ce,Vasanti calls Sita her dear friend.
+U0019,87,Shambuka,slain-by,,,1,Rama,2.11,Shambuka,K1006,same,"He speaks after his death at Rama's hand, which has saved him."
+U0020,93,Lopamudra,spouse-of,,,76,Agastya,3.0p,Murala,,absent-in-ce,
+U0021,104,Nala,child-of,father,divine,105,Vishvakarman,3.46,Rama,K0721,same,
+U0022,64,Hanuman,child-of,father,divine,103,Vayu,3.46,Rama,K0680,same,Named as the son of the Wind.
+U0023,109,Kausalya,spouse-of,,,6,Dasharatha,4.5p,Janaka,K0042,same,
+U0024,109,Kausalya,friend-of,,,12,Janaka,4.5p,Janaka,,absent-in-ce,Janaka calls Kausalya his dear friend.
+U0025,12,Janaka,pupil-of,,,112,Yajnavalkya,4.9,Arundhati,,absent-in-ce,Yajnavalkya taught him the knowledge of Brahman.
+U0026,11,Sita,child-of,father,unstated,12,Janaka,4.9p,Kausalya,K0387,differs,Kausalya calls the royal sage her daughter-in-law's father; Janaka names himself Siradhvaja at 4.10 (the e-text gives the name to Kausalya).
+U0027,5,Arundhati,spouse-of,,,4,Vasishtha,4.10,Janaka,K0559,same,
+U0028,12,Janaka,friend-of,,,6,Dasharatha,4.13,Janaka,,absent-in-ce,Janaka remembers Dasharatha as his dear friend.
+U0029,1,Rama,child-of,father,birth,6,Dasharatha,4.22p,Janaka,K0122,same,"Janaka asks Lava about the sons of Dasharatha, Rama and Lakshmana."
+U0030,17,Lakshmana,child-of,father,birth,6,Dasharatha,4.22p,Janaka,K0183,same,As U0029.
+U0031,86,Chandraketu,child-of,father,birth,17,Lakshmana,4.22p,Janaka,K1020,same,
+U0032,86,Chandraketu,child-of,mother,birth,31,Urmila,4.22p,Lava,,absent-in-ce,Lava infers he is Urmila's son.
+U0033,86,Chandraketu,kin-of,grandparent,,12,Janaka,4.22p,Lava,,absent-in-ce,"Daughter's son (dauhitra) of the Maithila royal sage; Urmila is not named Janaka's daughter in this text, so the parent links cannot give it."
+U0034,80,Lava,kin-of,twin,,79,Kusha (son of Rama),4.22p,Lava,K1004,same,Kusha is the elder by order of birth; the critical text's statement is a sibling-of.
+U0035,114,Sumantra,charioteer-of,,,86,Chandraketu,5.1,,,absent-in-ce,Announced from behind the curtain; Chandraketu enters in the chariot Sumantra drives.
+U0036,114,Sumantra,friend-of,,,17,Lakshmana,5.21p,Chandraketu,,absent-in-ce,"Chandraketu calls Sumantra his father's dear friend; Lakshmana is named as his father, not by name."
+U0037,116,Indrajit,slain-by,,,17,Lakshmana,5.24,Sumantra,K0796,same,
+U0038,32,Parashurama,child-of,father,unstated,118,Jamadagni,5.32,Sumantra,K0502,differs,Patronymic Jamadagnya only.
+U0039,23,Tataka,spouse-of,,,119,Sunda (husband of Tataka),5.35,Lava,K0251,same,Called Sunda's woman.
+U0040,23,Tataka,slain-by,,,1,Rama,5.35,Lava,K0254,same,Tataka is named as Sunda's woman and Rama as lord of the Raghus.
+U0041,120,Vali,child-of,father,divine,121,Indra,5.35,Lava,K0104,same,Named as the son of Indra.
+U0042,120,Vali,slain-by,,,1,Rama,5.35,Lava,K0112,same,
+U0043,22,Vishvamitra,pupil-of,,,19,Krishashva,6.15p,Rama,,absent-in-ce,Krishashva taught the weapon-lore to his pupil Kaushika.
+U0044,1,Rama,pupil-of,,,22,Vishvamitra,6.15p,Rama,,absent-in-ce,Kaushika taught the weapons to Rama.
+U0045,80,Lava,kin-of,twin,,79,Kusha (son of Rama),6.15p,Lava,K1004,same,Lava tells Rama they are twin brothers.
+U0046,86,Chandraketu,child-of,mother,unstated,31,Urmila,6.19p,Lava,,absent-in-ce,Matronymic aurmileya.
+U0047,11,Sita,spouse-of,,,1,Rama,6.31,Kusha,K0132,same,Kusha recites a verse of the Ramayana.
+U0048,11,Sita,child-of,mother,divine,15,Earth goddess,7.2,Sutradhara,,absent-in-ce,Said by the stage-manager of Valmiki's play within the play.
+U0049,79,Kusha (son of Rama),child-of,mother,birth,11,Sita,7.3,Ganga,K0998,same,The two goddesses tell Sita she has borne two sons in the water.
+U0050,80,Lava,child-of,mother,birth,11,Sita,7.3,Ganga,K1002,same,As U0049.
+U0051,11,Sita,child-of,mother,divine,15,Earth goddess,7.3p,Ganga,,absent-in-ce,The Ganga presents the Earth to Sita as her mother.
+U0052,79,Kusha (son of Rama),child-of,father,birth,1,Rama,7.19p,Valmiki,K1001,same,Valmiki presents Rama to the twins as their father and Sita as their mother.
+U0053,80,Lava,child-of,father,birth,1,Rama,7.19p,Valmiki,K1005,same,
+U0055,4,Vasishtha,child-of,father,unstated,20,Mitra,1.11p,Rama,,absent-in-ce,Patronymic maitrāvaruṇi.
+U0056,4,Vasishtha,child-of,father,unstated,21,Varuna,1.11p,Rama,,absent-in-ce,Patronymic maitrāvaruṇi.
+U0054,72,Lavana,slain-by,,,74,Shatrughna,7.19p,,K0996,same,"Announced from behind the curtain: the lord of Mathura, who has uprooted Lavana, has arrived."
