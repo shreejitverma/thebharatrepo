@@ -116,6 +116,42 @@ function MarkShapeEl({ shape }: { shape: MarkShape }) {
   return shape.tag === 'circle' ? <circle {...shape.attrs} /> : <path {...shape.attrs} />;
 }
 
+/**
+ * Entries per MarkGroup. A wheel draws a mark for each of some two thousand entries; computed and rendered by one
+ * component that was a single long task on a phone (Lighthouse TBT), while each group is its own unit of work, so
+ * React can yield to the browser between groups. Marks are drawn in the same order either way.
+ */
+const MARKS_PER_GROUP = 150;
+
+interface MarkGroupProps {
+  items: PlacedItem[];
+  kinds: readonly Kind[];
+  lens: Lens;
+  /** The selection, when it is one of this group's items; otherwise null, so the other groups do not re-render. */
+  selectedId: string | null;
+  onSelect?: (id: string) => void;
+  onHover?: (id: string | null, clientX: number, clientY: number) => void;
+}
+
+function MarkGroup({ items, kinds, lens, selectedId, onSelect, onHover }: MarkGroupProps) {
+  return wheelMarks(items, kinds, lens).map(({ id, shapes, badge }) => (
+    <g
+      key={id}
+      className="kc-mark"
+      data-id={id}
+      data-active={id === selectedId}
+      data-cluster={badge ? '' : undefined}
+      onClick={onSelect ? () => onSelect(id) : undefined}
+      onPointerEnter={onHover ? (e) => onHover(id, e.clientX, e.clientY) : undefined}
+      onPointerLeave={onHover ? (e) => onHover(null, e.clientX, e.clientY) : undefined}
+    >
+      {shapes.map((shape) => (
+        <MarkShapeEl key={shape.key} shape={shape} />
+      ))}
+    </g>
+  ));
+}
+
 export interface WheelCore {
   lines: string[];
   sub: string;
@@ -237,8 +273,14 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
   const selected = selectedId ? items.find((i) => i.id === selectedId) : undefined;
   const selAnchor = selected ? anchorIn(selected, lens) : null;
   const selRing = selected ? ringIndex.get(selected.kind) : undefined;
-  // Kept independent of selection so selecting an entry does not rebuild every mark.
-  const marks = wheelMarks(items, kinds, lens);
+  const groups: PlacedItem[][] = [];
+  for (let i = 0; i < items.length; i += MARKS_PER_GROUP) groups.push(items.slice(i, i + MARKS_PER_GROUP));
+  // The overlay draws a count over each cluster's mark; only clusters have one, so only they are measured here.
+  const badges = wheelMarks(
+    items.filter((i) => i.members),
+    kinds,
+    lens,
+  );
   const rotorStyle: CSSProperties = { transform: `rotate(${f((rotation * 180) / Math.PI)}deg)` };
   const interactive = Boolean(onSelect);
 
@@ -280,21 +322,17 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
         {marksHref ? <use href={marksHref} /> : null}
 
         <g>
-          {marks.map(({ id, shapes, badge }) => (
-            <g
-              key={id}
-              className="kc-mark"
-              data-id={id}
-              data-active={id === selectedId}
-              data-cluster={badge ? '' : undefined}
-              onClick={onSelect ? () => onSelect(id) : undefined}
-              onPointerEnter={onHover ? (e) => onHover(id, e.clientX, e.clientY) : undefined}
-              onPointerLeave={onHover ? (e) => onHover(null, e.clientX, e.clientY) : undefined}
-            >
-              {shapes.map((shape) => (
-                <MarkShapeEl key={shape.key} shape={shape} />
-              ))}
-            </g>
+          {groups.map((group, i) => (
+            <MarkGroup
+              // Groups are keyed by position: a change of items (a filter or a lens) re-renders them rather than remounting.
+              key={i}
+              items={group}
+              kinds={kinds}
+              lens={lens}
+              selectedId={selected && group.includes(selected) ? selected.id : null}
+              onSelect={onSelect}
+              onHover={onHover}
+            />
           ))}
         </g>
       </svg>
@@ -312,7 +350,7 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
             {SHORT_SEGMENT_LABELS[seg.id]}
           </OverlayLabel>
         ))}
-        {marks.map(({ id, badge }) =>
+        {badges.map(({ id, badge }) =>
           badge ? (
             <OverlayLabel key={`badge-${id}`} mode="upright" a={badge.a} r={badge.r} rotation={rotation} fontSize={BADGE_FONT} fontWeight={700} fill="var(--wheel-tag-ink)" className="kc-wheel__badge">
               {badge.text}

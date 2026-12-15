@@ -250,12 +250,16 @@ function KaalchakraInner({
     if (filtering) void loadSearchText(locale);
   }, [filtering, locale]);
   const searchText = usableSearchText(searchResult, version);
-  const haystacks = useMemo(() => new Map(items.map((i) => [i.id, `${i.name} ${searchText?.[i.id] ?? ''}`.toLowerCase()])), [items, searchText]);
+  // Built only while a filter is typed: on the first paint it was a few thousand strings for nothing.
+  const haystacks = useMemo(() => (filtering ? new Map(items.map((i) => [i.id, `${i.name} ${searchText?.[i.id] ?? ''}`.toLowerCase()])) : null), [filtering, items, searchText]);
   const words = useMemo(() => s.q.toLowerCase().split(/\s+/).filter(Boolean), [s.q]);
 
   const kindSet = useMemo(() => new Set(s.kinds), [s.kinds]);
   const ordered = useMemo(() => orderedItems(items, s.lens), [items, s.lens]);
-  const matched = useMemo(() => new Set(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)).map((i) => i.id)), [items, kindSet, haystacks, words]);
+  const matched = useMemo(
+    () => new Set(items.filter((i) => kindSet.has(i.kind) && (haystacks === null || matches(haystacks.get(i.id)!, words))).map((i) => i.id)),
+    [items, kindSet, haystacks, words],
+  );
   // A wheel cluster is drawn as one mark, shown while it or any of its members passes the filters, and its members draw
   // none of their own. The list is the complete, accessible form of the archive: a cluster is one group there, which
   // unfolds to its members, so every entry is still listed (clusterView.ts).
