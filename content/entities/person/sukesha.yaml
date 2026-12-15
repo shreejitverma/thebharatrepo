@@ -1,0 +1,61 @@
+id: person.sukesha
+type: person
+kind: person
+names:
+  en: Sukesha
+  iast: Sukeśa
+  native: सुकेश
+  qualifier: rakshasa foundling raised up by Shiva, father of Malyavan, Sumali and Mali
+summary: >-
+  Sukesha is the rakshasa whose line first holds Lanka in the Uttara Kanda. Born to Vidyutkesha and
+  Salakatankata and abandoned by his mother on Mount Mandara, he is found crying by Shiva and Uma; Shiva makes him
+  grow at once, immortal, and gives him a city that travels through the air. By Devavati he fathers Malyavan,
+  Sumali and Mali.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Salakatankata leaves her newborn son on Mount Mandara to return to her husband; Shiva, passing with Uma, takes
+      pity, makes the child as old as his mother and immortal, and gives him an aerial city, and Uma grants rakshasa
+      women that their children are born and grown at once.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.23-31" }
+  - text: >-
+      The gandharva Gramani gives him his daughter Devavati, who bears him three sons, Malyavan, Sumali and Mali.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.4.31" }
+bonds:
+  - bond: boon-from
+    target: person.shiva
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.27-29" }
+    note: Shiva makes him immortal and gives him a city that moves through the sky.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

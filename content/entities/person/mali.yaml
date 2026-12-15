@@ -1,0 +1,68 @@
+id: person.mali
+type: person
+kind: person
+names:
+  en: Mali
+  iast: Mālin
+  native: मालिन्
+  alternates:
+    - Malin
+  qualifier: youngest son of Sukesha, slain by Vishnu
+summary: >-
+  Mali is the youngest of the three sons of Sukesha who first rule Lanka in the Uttara Kanda. Leading the
+  rakshasas against the gods, he strikes Garuda with his mace and turns him from the fight, and Vishnu beheads
+  him with his discus. His four sons by the gandharvi Vasuda later serve Vibhishana as ministers.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Unhorsed by Vishnu's arrows, Mali leaps at Garuda with his mace and turns him from the battle; Vishnu, though
+      turned away, hurls his discus and cuts off Mali's head.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.7.30-39" }
+  - text: >-
+      Mali's sons by Vasuda, Anala, Anila, Hara and Sampati, are named as the ministers of Vibhishana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.37-39" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.5.5" }
+bonds:
+  - bond: child-of
+    target: person.sukesha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.5" }
+    note: His mother is Devavati, daughter of the gandharva Gramani.
+  - bond: slain-by
+    target: person.vishnu
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.7.37-39" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,61 @@
+id: person.akampana
+type: person
+kind: person
+names:
+  en: Akampana
+  iast: Akampana
+  native: अकम्पन
+  qualifier: son of Sumali, killed by Hanuman
+summary: >-
+  Akampana, a son of Sumali in the Uttara Kanda, leads a sortie for Ravana after Dhumraksha's death and is
+  killed by Hanuman with a tree. The text later has Vibhishana point him out in Ravana's host, and lists him
+  among the slain.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Hanuman strikes Akampana on the head with an uprooted tree and kills him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.44.27-29" }
+  - text: >-
+      Vibhishana still points Akampana out to Rama in Ravana's array after his death, and later lists
+      him among the slain; the text does not reconcile the two.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.77.10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.43.2" }
+bonds:
+  - bond: child-of
+    target: person.sumali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.35" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

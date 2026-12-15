@@ -1,0 +1,70 @@
+id: person.kaikasi
+type: person
+kind: person
+names:
+  en: Kaikasi
+  iast: Kaikasī
+  native: कैकसी
+  qualifier: daughter of Sumali, mother of Ravana
+summary: >-
+  Kaikasi, daughter of the rakshasa Sumali, is the mother of Ravana, Kumbhakarna, Shurpanakha and Vibhishana in
+  the Uttara Kanda. Sent by her father to choose the seer Vishrava, she comes to him at the fearful hour of his
+  evening fire rite, and he tells her that her sons will be cruel, all but the last. Later she spurs Dashagriva to
+  match the splendour of his half-brother Kubera.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sumali tells her to go and choose Vishrava for herself; she approaches him while he tends the sacred fire at
+      a dread hour, and he foretells cruel rakshasa sons, though the last will be righteous and worthy of his line.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.3-20" }
+  - text: >-
+      Seeing Kubera arrive in splendour to visit his father, she urges Dashagriva to make himself his brother's
+      equal, and he vows to do so.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.31-36" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.5.36" }
+bonds:
+  - bond: child-of
+    target: person.sumali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.34-36" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.3" }
+    note: Her mother is Sumali's wife Ketumati (7.5.33-36).
+  - bond: spouse-of
+    target: person.vishravas
+    telling: valmiki-ce
+    marriage: sent by her father, she chooses Vishrava herself and comes to him at the hour of his fire rite
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.8-21" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

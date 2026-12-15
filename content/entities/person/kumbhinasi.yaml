@@ -1,0 +1,83 @@
+id: person.kumbhinasi
+type: person
+kind: person
+names:
+  en: Kumbhinasi
+  iast: Kumbhīnasī
+  native: कुम्भीनसी
+  qualifier: rakshasi, wife of Madhu and mother of Lavana
+summary: >-
+  Kumbhinasi is a rakshasi of Ravana's kin, carried off from Lanka by Madhu and made his wife. The Uttara Kanda
+  gives her three parentages: a daughter of Sumali, the granddaughter of Malyavan through his daughter Anala, and
+  a daughter of the gandharva Vishvavasu by Anala. At her plea Ravana spares Madhu, and she becomes the mother of
+  Lavana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Agastya lists her among the children of Sumali and Ketumati; Vibhishana calls her the daughter of Anala,
+      Malyavan's daughter, and a sister to the brothers by dharma; Chyavana makes her the daughter of Vishvavasu by
+      Anala. The text leaves the three accounts side by side.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.34-36" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.23-25" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.16" }
+  - text: >-
+      Vibhishana tells Ravana that Madhu carried her off from the inner palace; Ravana marches on Madhupura, but she
+      begs him not to kill her husband, and he spares Madhu and takes him along against the gods.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.20-27" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.38-46" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.7.7" }
+bonds:
+  - bond: child-of
+    target: person.sumali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.34-36" }
+  - bond: kin-of
+    target: person.ravana
+    relation: cousin
+    telling: valmiki-ce
+    speaker: person.vibhishana
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.23-25" }
+    note: >-
+      Vibhishana makes her the daughter of their mother's sister Anala, Malyavan's daughter, and a sister to the
+      brothers by dharma.
+  - bond: spouse-of
+    target: person.madhu-rakshasa
+    telling: valmiki-ce
+    speaker: person.kumbhinasi
+    marriage: carried off from Ravana's palace by Madhu
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.41" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

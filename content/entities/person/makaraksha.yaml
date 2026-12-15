@@ -1,0 +1,67 @@
+id: person.makaraksha
+type: person
+kind: person
+names:
+  en: Makaraksha
+  iast: Makarākṣa
+  native: मकराक्ष
+  qualifier: son of Khara
+summary: >-
+  Makaraksha, the son of Khara, is sent out by Ravana after the deaths of Kumbha and Nikumbha. He challenges
+  Rama to single combat to avenge the father Rama killed in the Dandaka forest, and Rama kills him with the fire
+  weapon.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Maddened by grief and anger at the fall of Kumbha and Nikumbha, Ravana sends Khara's son Makaraksha against
+      Rama and Lakshmana, and Makaraksha calls on Rama to fight him alone for killing his father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.65.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.66.10-11" }
+  - text: >-
+      When Rama has shattered his spear, Makaraksha comes at him with his fist, and Rama kills him with the fire
+      weapon.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.66.34-36" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.65.2" }
+bonds:
+  - bond: child-of
+    target: person.khara
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.65.2" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.66.35-36" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

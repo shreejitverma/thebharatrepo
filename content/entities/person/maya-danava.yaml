@@ -1,0 +1,64 @@
+id: person.maya-danava
+type: person
+kind: person
+names:
+  en: Maya
+  iast: Maya
+  native: मय
+  alternates:
+    - Mayasura
+    - Mayadanava
+  qualifier: danava architect, father of Mandodari
+summary: >-
+  Maya is the master builder of the danavas in the Valmiki Ramayana. Svayamprabha tells Hanuman that he made the
+  golden forest-cave by his art and was killed by Indra over the apsaras Hema. In the Uttara Kanda Maya, a son of
+  Diti, meets Ravana in the forest and gives him his daughter Mandodari as wife, with a spear that never misses.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      The ascetic Svayamprabha tells Hanuman that the danava Maya, once the architect of the danavas, built the
+      golden forest with a boon won from Brahma, and that Indra slew him with the thunderbolt for his love of Hema.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.10-14" }
+  - text: >-
+      In the Uttara Kanda Maya tells Ravana of his life with Hema and the city he built for her, gives him his
+      daughter Mandodari and an unfailing spear, the weapon with which Ravana later strikes Lakshmana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.5-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.50.10" }
+bonds:
+  - bond: child-of
+    target: person.diti
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.3" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

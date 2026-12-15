@@ -1,0 +1,59 @@
+id: person.subahu
+type: person
+kind: person
+names:
+  en: Subahu (rakshasa)
+  iast: Subāhu
+  native: सुबाहु
+  qualifier: rakshasa who defiled Vishvamitra's altar
+summary: >-
+  Subahu is the rakshasa who, with Maricha, rains flesh and blood on Vishvamitra's altar and so brings the seer
+  to Ayodhya to ask for Rama. Dasharatha calls the pair the sons of Sunda and Upasunda. When the rakshasas attack
+  the sacrifice, Rama kills Subahu with the fire weapon. He is not Shatrughna's son Subahu.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vishvamitra tells Dasharatha that two rakshasas, Maricha and Subahu, have drenched his altar with flesh and
+      blood each time his vow neared completion.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.18.4-5" }
+  - text: >-
+      At the sacrifice Rama drives Maricha into the sea with the Manava weapon and kills Subahu with the Agneya
+      weapon.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.14-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.18.5" }
+bonds:
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.19" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

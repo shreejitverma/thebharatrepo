@@ -1,0 +1,60 @@
+id: person.dhumraksha
+type: person
+kind: person
+names:
+  en: Dhumraksha
+  iast: Dhūmrākṣa
+  native: धूम्राक्ष
+  qualifier: son of Sumali, killed by Hanuman
+summary: >-
+  Dhumraksha, a son of Sumali in the Uttara Kanda, is the first rakshasa Ravana sends out after Rama and
+  Lakshmana free themselves from Indrajit's serpent arrows. He strikes Hanuman with a spiked mace, and
+  Hanuman kills him with a mountain peak.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Angered that Rama and Lakshmana have been freed from the serpent arrows, Ravana sends Dhumraksha
+      out with a great force.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.41.16-19" }
+  - text: >-
+      Hanuman, struck by Dhumraksha's mace, brings a mountain peak down on his head and kills him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.42.31-35" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.21" }
+bonds:
+  - bond: child-of
+    target: person.sumali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.35" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

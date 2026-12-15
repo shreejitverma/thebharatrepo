@@ -1,0 +1,96 @@
+id: person.indrajit
+type: person
+kind: person
+names:
+  en: Indrajit
+  iast: Indrajit
+  native: इन्द्रजित्
+  alternates:
+    - Meghanada
+    - Ravani
+    - Indrajeet
+  qualifier: son of Ravana and Mandodari, conqueror of Indra
+summary: >-
+  Indrajit, born Meghanada, is the son of Ravana and Mandodari and the most dangerous warrior of Lanka in the
+  Valmiki Ramayana. He binds Hanuman with Brahma's weapon, fights invisible to strike Rama and Lakshmana down with
+  serpent arrows, and kills an illusory Sita before the vanaras. Lakshmana kills him with the Aindra weapon. The
+  Uttara Kanda tells how he got both his names.
+summaries:
+  kids: >-
+    Indrajit is Ravana's mighty son. As a baby he roared like thunder, so he was named Meghanada, and later he
+    defeated Indra, the king of the gods, and was called Indrajit. He could fight while invisible. Lakshmana
+    defeated him in the great war.
+  teen: >-
+    Indrajit is the war's master of illusion. He fights from hiding, binds the princes with serpent arrows and
+    stages the killing of a phantom Sita to break the vanaras' will. The Uttara Kanda explains his names: his
+    thunderous cry at birth made him Meghanada, and Brahma called him Indrajit after he captured Indra.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In the Uttara Kanda Mandodari bears Meghanada, so named by his father because his cry at birth thundered
+      like a cloud; after he defeats Indra, Brahma tells Ravana the boy will be known as Indrajit.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.26-28" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.1-5" }
+  - text: >-
+      Made invisible after Angada kills his charioteer and horses, he strikes Rama and Lakshmana with serpent arrows
+      in the night battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.27-30" }
+  - text: >-
+      Before Hanuman and the vanaras he cuts down an illusory Sita with his sword, to break their resolve.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.68.4-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.68.28-30" }
+  - text: >-
+      Lakshmana, invoking Rama's truth and righteousness, joins the Aindra weapon to an arrow and severs Indrajit's
+      head.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.78.28-34" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.19" }
+bonds:
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.46.13-15" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.28" }
+  - bond: child-of
+    target: person.mandodari
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.26" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

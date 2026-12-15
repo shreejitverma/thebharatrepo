@@ -1,0 +1,146 @@
+id: person.ravana
+type: person
+kind: person
+names:
+  en: Ravana
+  iast: Rāvaṇa
+  native: रावण
+  alternates:
+    - Dashagriva
+    - Dashanana
+    - Dashamukha
+    - Ravan
+    - Lankesh
+  shared:
+    - Paulastya
+  qualifier: ten-headed king of the rakshasas of Lanka
+summary: >-
+  Ravana, also called Dashagriva, is the ten-headed king of the rakshasas of Lanka and the adversary of Rama in
+  the Valmiki Ramayana. A son of the seer Vishrava and grandson of Pulastya, he holds a boon from Brahma that
+  guards him from gods and demons but not from men, carries Sita off from the forest and is killed by Rama in
+  battle. The Uttara Kanda tells of his birth to Kaikasi, his austerities and his conquests.
+summaries:
+  kids: >-
+    Ravana is the ten-headed king of Lanka in the Ramayana. The god Brahma gave him a boon that made him very hard
+    to defeat, but he did not ask to be safe from humans. He carried Sita away to Lanka, and Rama fought him and
+    won her back.
+  teen: >-
+    Ravana is a sage's son who turns to conquest. His boon from Brahma shields him from every kind of being he
+    thought worth naming, and his contempt for men leaves the opening that Rama uses. The Uttara Kanda adds his
+    birth, his seizure of Lanka from his half-brother Kubera, and the curses he gathers on the way, among them
+    Nalakubara's after he forces the apsaras Rambha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      When the gods complain of Ravana, Brahma recalls that he had asked to be safe from gandharvas, yakshas, gods,
+      danavas and rakshasas and, scorning them, did not name men; so only a man can kill him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.14.6-14" }
+  - text: >-
+      In the Uttara Kanda Kaikasi bears him to Vishrava with ten heads and twenty arms, and his father names him
+      Dashagriva; Shiva later gives him the name Ravana for the cry he raised when pinned beneath Mount Kailasa.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.21-25" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.16.25-28" }
+  - text: >-
+      Ravana approaches Sita disguised as a wandering ascetic, then seizes her by the hair and the thighs, lifts her
+      into his chariot and carries her off through the sky while she cries out for Rama and Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.44.2-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.47.15-23" }
+  - text: >-
+      Prompted by Matali, Rama looses the arrow made by Brahma that Agastya had given him, and it pierces Ravana's
+      heart and kills him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.97.1-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.14.6" }
+bonds:
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.16.24" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.25" }
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.19.17" }
+  - bond: child-of
+    target: person.kaikasi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.21-22" }
+  - bond: boon-from
+    target: person.brahma
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.16-20" }
+    note: >-
+      Ravana asks to be beyond the reach of suparnas, nagas, yakshas, daityas, danavas, rakshasas and gods, saying
+      men and other creatures are like straw to him.
+  - bond: cursed-by
+    target: person.vishravas
+    telling: valmiki-ce
+    speaker: person.vishravas
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.33" }
+    note: >-
+      Vishrava tells Kubera that Ravana, blinded by his boon, has fallen into a cruel nature through his father's
+      curse.
+  - bond: cursed-by
+    target: person.nalakubara
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.42-44" }
+    note: >-
+      After Rambha tells Nalakubara that Ravana forced her, he curses Ravana: should he again take an unwilling
+      woman, his head will split into seven pieces.
+  - bond: devotee-of
+    target: person.shiva
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.31.38-40" }
+    note: On the bank of the Narmada he sets up a golden linga and worships it.
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.97.17" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

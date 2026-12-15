@@ -1,0 +1,55 @@
+id: person.narantaka
+type: person
+kind: person
+names:
+  en: Narantaka (son of Ravana)
+  iast: Narāntaka
+  native: नरान्तक
+  qualifier: son of Ravana, killed by Angada
+summary: >-
+  Narantaka, a son of Ravana, rides into battle on a horse with a lance after Kumbhakarna's death and cuts
+  down many vanaras. Angada kills his horse with a blow of the palm and then kills Narantaka with his fist
+  to the chest. He is not the minister of Prahasta who bears the same name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      After Narantaka strikes him on the head, Angada brings his fist down on Narantaka's chest and the
+      rakshasa falls dead, to the cheers of gods and vanaras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.85-89" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.47.22" }
+bonds:
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.9-10" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

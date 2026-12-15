@@ -1,0 +1,80 @@
+id: person.kabandha
+type: person
+kind: person
+names:
+  en: Kabandha
+  iast: Kabandha
+  native: कबन्ध
+  shared:
+    - Danu
+  qualifier: headless danava of the forest who sends Rama to Sugriva
+summary: >-
+  Kabandha is a danava with a headless trunk, a mouth in his belly and arms a yojana long, who seizes Rama and
+  Lakshmana in the forest. When they cut off his arms he tells how a seer's curse and Indra's thunderbolt gave
+  him that form, and once his body is burned he rises in his own shining form and sends Rama to Sugriva. The
+  text also calls him Danu.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Kabandha tells the brothers that the seer Sthulashiras cursed him to keep the frightful form he had put on
+      to scare ascetics, and that Indra's thunderbolt, struck when he grew proud of the long life Brahma had
+      given him, drove his head and thighs into his body; both said he would be freed when Rama cut off his
+      arms.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.67.2-15" }
+  - text: >-
+      Rama and Lakshmana cut off his arms with their swords and burn his body on a pyre, from which he rises in
+      bright garments and garlands, tells Rama of Sugriva on Rishyamuka by the Pampa, and shows him the way
+      west.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.66.5-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.11-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.69.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.65.24" }
+bonds:
+  - bond: boon-from
+    target: person.brahma
+    telling: valmiki-ce
+    speaker: person.kabandha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.67.8" }
+    note: >-
+      A long life, won by austerity.
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.18" }
+    note: >-
+      Rama points out the place to Sita on the flight home. The narrative itself tells of the arms cut off and
+      the body burned, from which Kabandha rises alive in a heavenly form.
+tags:
+  - ramayana
+  - danava
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,107 @@
+id: person.maricha
+type: person
+kind: person
+names:
+  en: Maricha
+  iast: Mārīca
+  native: मारीच
+  alternates:
+    - Marich
+    - Mareecha
+  qualifier: son of Tataka, the golden deer
+summary: >-
+  Maricha is the son of Tataka who became a rakshasa by Agastya's curse. As a youth Rama drives him into the
+  ocean with the Manava weapon at Vishvamitra's sacrifice. Years later Ravana forces him to take the form of a
+  jewelled golden deer to draw Rama away from Sita, and Rama kills him; dying, he cries out in Rama's voice for
+  Sita and Lakshmana.
+summaries:
+  kids: >-
+    Maricha is a rakshasa who could change his shape. Ravana made him turn into a beautiful golden deer so that
+    Rama would chase it and leave Sita alone. Rama shot the deer, and as Maricha died he called out in Rama's voice
+    to trick Lakshmana.
+  teen: >-
+    Maricha is the one rakshasa who already knows Rama's power. Struck into the sea by the boy Rama and nearly
+    killed a second time, he warns Ravana that the plan will ruin Lanka and goes only under threat. His golden deer
+    and his last cry in Rama's voice open the way for Sita's abduction.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that the yakshi Tataka, wife of Sunda, bore Maricha, and that when they assailed
+      Agastya after Sunda's death the sage cursed Maricha to become a rakshasa.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.7-10" }
+  - text: >-
+      At Vishvamitra's sacrifice Rama strikes Maricha with the Manava weapon, which hurls him a hundred yojanas into
+      the sea without taking his life.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.14-17" }
+  - text: >-
+      Warning Ravana that the plan will destroy him and Lanka, Maricha agrees to go only under threat, and takes the
+      form of a jewelled deer at Rama's hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.36.20-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.40.1-16" }
+  - text: >-
+      Rama's arrow pierces the deer's heart; dying, Maricha resumes his rakshasa form and cries out in Rama's voice
+      for Sita and Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.42.10-18" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.18.5" }
+bonds:
+  - bond: child-of
+    target: person.tataka
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.8" }
+  - bond: child-of
+    target: person.sunda
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.7-8" }
+  - bond: cursed-by
+    target: person.agastya
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.10" }
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.42.12-18" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

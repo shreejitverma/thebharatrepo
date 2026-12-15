@@ -1,0 +1,54 @@
+id: person.trijata
+type: person
+kind: person
+names:
+  en: Trijata
+  iast: Trijaṭā
+  native: त्रिजटा
+  qualifier: rakshasi of the Ashoka grove
+summary: >-
+  Trijata is an elderly rakshasi among Sita's guards in the Ashoka grove. When the others threaten to eat
+  Sita, she stops them with a dream that foretells Ravana's fall and Rama's victory. Sent with Sita over the
+  battlefield on Pushpaka, she reassures her that Rama and Lakshmana, bound by Indrajit's arrows, are alive.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Trijata tells the guard rakshasis of a dream in which Ravana is dragged south and Lanka sinks into
+      the sea, and warns them to spare Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.25.4-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.25.20-23" }
+  - text: >-
+      On Pushpaka over the battlefield, Trijata tells the grieving Sita that the faces of Rama and
+      Lakshmana show they are alive.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.38.22-31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.25.4" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

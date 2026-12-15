@@ -1,0 +1,96 @@
+id: person.kubera
+type: person
+kind: person
+names:
+  en: Kubera
+  iast: Kubera
+  native: कुबेर
+  alternates:
+    - Vaishravana
+    - Dhanada
+    - Dhaneshvara
+    - Kuber
+  qualifier: lord of wealth, half-brother of Ravana
+summary: >-
+  Kubera, also Vaishravana and Dhanada, is the lord of wealth and guardian of a quarter in the Valmiki Ramayana,
+  the son of the seer Vishrava by a daughter of Bharadvaja and so the elder half-brother of Ravana. The Uttara
+  Kanda tells how Brahma made him the fourth world guardian and gave him the aerial car Pushpaka, how he settled
+  in the empty Lanka, and how Ravana drove him out and took the car.
+summaries:
+  kids: >-
+    Kubera is the god of wealth and Ravana's older half-brother. Brahma gave him a flying chariot called Pushpaka,
+    and he lived in Lanka first. Ravana took Lanka and the chariot from him, so Kubera made a new home on Mount
+    Kailasa.
+  teen: >-
+    Kubera shows what Ravana might have been: a sage's son who wins his place by austerity. Brahma makes him lord
+    of wealth beside Yama, Indra and Varuna and gives him Pushpaka. Their father tells him to yield Lanka rather
+    than quarrel, and Ravana still defeats him and seizes the car, which Rama sends back to him after the war.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity whom tradition places across many ages.
+claims:
+  - text: >-
+      Vishrava begets a son on the daughter of Bharadvaja, and the child is named Vaishravana for his likeness to
+      his father.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.3-7" }
+  - text: >-
+      Pleased by his austerities, Brahma makes him the fourth world guardian beside Yama, Indra and Varuna, lord of
+      wealth, and gives him the aerial car Pushpaka.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.12-18" }
+  - text: >-
+      On his father's advice he settles in Lanka, left empty by the rakshasas; when Ravana demands the city,
+      Vishrava tells him to yield it and he moves to Mount Kailasa.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.23-29" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.28-41" }
+  - text: >-
+      Ravana defeats him with a mace blow and takes Pushpaka; after the war Rama dismisses the car to return to
+      Vaishravana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.15.26-31" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.115.49-50" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.6.3" }
+bonds:
+  - bond: child-of
+    target: person.vishravas
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.5-7" }
+    note: His mother is the daughter of Bharadvaja, given to Vishrava as wife (7.3.3).
+  - bond: boon-from
+    target: person.brahma
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.14-18" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

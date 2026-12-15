@@ -1,0 +1,60 @@
+id: person.devantaka
+type: person
+kind: person
+names:
+  en: Devantaka
+  iast: Devāntaka
+  native: देवान्तक
+  qualifier: son of Ravana, killed by Hanuman
+summary: >-
+  Devantaka, a son of Ravana, weeps with his brothers for their paternal uncle Kumbhakarna and goes out to
+  battle with them. After Angada kills Narantaka he attacks Angada with a blazing iron club, and Hanuman
+  kills him with a blow of his fist.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Devantaka, Narantaka, Trishiras and Atikaya grieve when they hear that their paternal uncle
+      Kumbhakarna has been killed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.56.3" }
+  - text: >-
+      Hanuman strikes Devantaka on the head with his fist, and the son of the rakshasa king falls dead.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.22-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.56.3" }
+bonds:
+  - bond: child-of
+    target: person.ravana
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.9-10" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

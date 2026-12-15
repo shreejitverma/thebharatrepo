@@ -1,0 +1,60 @@
+id: person.nalakubara
+type: person
+kind: person
+names:
+  en: Nalakubara
+  iast: Nalakūbara
+  native: नलकूबर
+  qualifier: son of Kubera, who cursed Ravana
+summary: >-
+  Nalakubara, the son of Kubera, is the betrothed of the apsaras Rambha in the Uttara Kanda. When Ravana forces
+  Rambha, who tells him she is his son's bride and so his daughter-in-law by right, Nalakubara learns of it through
+  meditation and curses Ravana: if he ever again takes an unwilling woman, his head will split into seven pieces.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Rambha, on her way to Nalakubara, pleads with Ravana that she is his brother's son's bride; he forces her all
+      the same, and she goes to Nalakubara and tells him what was done.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.20-38" }
+  - text: >-
+      Nalakubara touches water and curses Ravana that his head will split into seven if he forces an unwilling woman
+      again; the gods rejoice, and from then on Ravana does not force himself on unwilling women.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.41-47" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.26.24" }
+bonds:
+  - bond: child-of
+    target: person.kubera
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.41" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

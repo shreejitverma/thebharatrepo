@@ -1,0 +1,52 @@
+id: person.sunda
+type: person
+kind: person
+names:
+  en: Sunda (husband of Tataka)
+  iast: Sunda
+  native: सुन्द
+  qualifier: son of Jambha, husband of Tataka
+summary: >-
+  Sunda, son of Jambha, is the husband of the yakshi Tataka and the father of Maricha in Vishvamitra's account.
+  Dasharatha pairs him with Upasunda as the fathers of Maricha and Subahu. He is dead before the story begins;
+  the text does not say who killed him, and it never calls him a rakshasa.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that Tataka, once grown, was given as wife to Sunda, son of Jambha, and that after
+      Sunda was killed she and her son Maricha attacked Agastya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.7-9" }
+  - text: >-
+      Refusing to send Rama, Dasharatha speaks of Maricha and Subahu together as the sons of Sunda and Upasunda.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.19.24-25" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.19.24" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5
