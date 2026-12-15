@@ -7,9 +7,12 @@ import { describe, expect, it } from 'vitest';
 import { kinshipOf, deriveKinship, type AuthoredBond, type BondHolder } from '../content/kinship';
 import { familyGraph, FIRST_TELLING, SECOND_TELLING, HOUSE, p } from '../content/__fixtures__/family';
 import { layoutTree, placeRow, NODE_H, NODE_W, SPOUSE_GAP, UNIT_GAP, type Layout } from './layout';
-import { buildTree, type TreeModel } from './tree';
+import { buildTree, edgeStyle, PARENTAGE_STYLE, SECONDARY_STYLES, type TreeModel } from './tree';
 import { hubHouses } from './houses';
-import { RAMAYANA } from './hubs';
+import { MAHABHARATA, RAMAYANA } from './hubs';
+import { hubData } from './hub-data';
+import { epicGraph, f, MAIN, VARIANT } from '../content/__fixtures__/fixture-epic';
+import { PARENTAGES } from '../content/labels';
 import { corpusTellings, primaryTelling } from './corpus';
 
 function overlaps(layout: Pick<Layout, 'nodes'>): string[] {
@@ -203,5 +206,69 @@ describe('the fixture family tree', () => {
     const t = buildTree({ persons: ['person.x', p('rival-lord')], kinship: k, tellingOrder: [FIRST_TELLING, SECOND_TELLING] });
     expect(t.edges).toHaveLength(1);
     expect(t.edges[0]).toMatchObject({ style: 'divine', variant: true });
+  });
+});
+
+describe('two fathers: the Fixture epic tree', () => {
+  // Bonds that enter no kinship (a character's assertion, a denied bond) are drawn nowhere, so the tree is compared
+  // with the bonds kinship derives from.
+  const g = epicGraph();
+  const t = hubData(g, MAHABHARATA).combined;
+  const descent = (child: string, parent: string, style?: string) => t.edges.find((e) => e.kind === 'descent' && e.child === f(child) && e.parents!.includes(f(parent)) && (!style || e.style === style))!;
+  const curve = (d: string) => d.includes('C');
+
+  it('draws every parentage by a style the lookup table gives it, the unknown as a secondary curve', () => {
+    for (const parentage of PARENTAGES) expect(PARENTAGE_STYLE[parentage], parentage).toBeDefined();
+    expect(edgeStyle('legal')).toBe('birth');
+    expect(edgeStyle('begetter')).toBe('begetter');
+    expect(edgeStyle('ritual')).toBe('ritual');
+    expect(edgeStyle('boon')).toBe('divine');
+    expect(edgeStyle(undefined)).toBe('birth');
+    expect(edgeStyle('something-new' as never)).toBe('divine');
+    expect([...SECONDARY_STYLES].sort()).toEqual(['begetter', 'divine', 'ritual']);
+  });
+
+  it('runs the main line from the father in law and the birth mother, and draws the begetter beside it as a curve', () => {
+    // Fixture Garen: Fixture Calen his father in law, Fixture Hesh his begetter, Fixture Elin his mother (fixture-garen.yaml).
+    const main = descent('garen', 'calen');
+    expect(main).toMatchObject({ style: 'birth', variant: false, parents: [f('calen'), f('elin')], tellings: [MAIN] });
+    expect(main.bonds.map((b) => [b.to, b.parentage])).toEqual([
+      [f('calen'), 'legal'],
+      [f('elin'), 'birth'],
+    ]);
+    expect(curve(main.d)).toBe(false);
+    const begetter = descent('garen', 'hesh');
+    expect(begetter).toMatchObject({ style: 'begetter', variant: false, parents: [f('hesh')] });
+    expect(curve(begetter.d)).toBe(true);
+  });
+
+  it("draws a deity's share and a rite's child as secondary curves, each ending at its own place on the child", () => {
+    const divine = descent('ivar', 'jorun');
+    expect(divine).toMatchObject({ style: 'divine', variant: false });
+    expect(curve(divine.d)).toBe(true);
+    const ritual = descent('lera', 'noru');
+    expect(ritual).toMatchObject({ style: 'ritual', variant: false });
+    expect(curve(ritual.d)).toBe(true);
+    // Where each curve meets the child's top, from the end of its path: never the same point for two styles.
+    const end = (d: string) => d.split(' ').slice(-2).join(' ');
+    expect(end(divine.d)).not.toBe(end(descent('ivar', 'calen').d));
+  });
+
+  it("numbers a line of another telling with a badge naming that telling's place in the list", () => {
+    // Fixture Kesh: the variant telling makes Fixture Elin his mother (fixture-kesh.yaml).
+    const variant = descent('kesh', 'elin');
+    expect(variant).toMatchObject({ style: 'birth', variant: true, tellings: [VARIANT] });
+    expect(t.tellings).toEqual([MAIN, VARIANT]);
+    expect(variant.badge).toMatchObject({ n: 2 });
+    expect(curve(variant.d)).toBe(true);
+    for (const e of t.edges) expect(e.badge === undefined, e.id).toBe(!e.variant);
+  });
+
+  it('draws every bond kinship derives between its persons, once, with nothing overlapping', () => {
+    const drawn = new Set(t.nodes.map((n) => n.id));
+    const kinship = kinshipOf(g);
+    const derived = [...drawn].flatMap((id) => (kinship.get(id)?.parents ?? []).filter((l) => drawn.has(l.id)).map((l) => `${id} child-of ${l.id} ${l.telling} ${l.term}`)).sort();
+    expect(drawnBonds(t).filter((b) => b.includes(' child-of '))).toEqual(derived);
+    expect(treeOverlaps(t)).toEqual([]);
   });
 });

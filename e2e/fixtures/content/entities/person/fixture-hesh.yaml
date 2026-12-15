@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. An invented sage of the Fixture epic: the begetter of an heir under the levirate, a giver of boons and of a curse.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.20" }
 sequence: { corpus: fixture-epic, book: 1, order: 8 }

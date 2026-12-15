@@ -28,8 +28,9 @@ import { LISTING_PAGE_SIZE, typeListingHref } from '../content/listing';
 import { buildCitationIndex, type CitedBy } from '../content/references';
 import { sourceIndexable } from '../seo/indexing';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
-import { HUBS, compareHref, lineageHref, treeHref } from '../epics/hubs';
-import { hubData } from '../epics/hub-data';
+import { HUBS, compareHref, lineageHref, treeHref, warHref } from '../epics/hubs';
+import { hubData, hubHasContent } from '../epics/hub-data';
+import { warDayCount } from '../epics/war';
 
 /** File name of an Atom feed (src/lib/agents/feed.ts), here because the feeds are among the files this list owns. */
 export const FEED_FILE = 'feed.xml';
@@ -176,12 +177,14 @@ export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = bu
     { path: '/methodology', kind: 'index', files: [], markdown: false, ...every },
     { path: '/data', kind: 'index', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/corrections', kind: 'index', files: ['content/corrections.yaml'], markdown: false, ...every },
-    // Epic hubs (src/lib/epics/hubs.ts): the hub in every language; its trees and lineages once there is one to show.
+    // Epic hubs (src/lib/epics/hubs.ts): the hub in every language once its corpus has something to show (hubHasContent),
+    // and its trees, lineages and war once there is one to show. A page left out is noindex (routes.tsx, unindexed).
     ...HUBS.flatMap((hub) => {
       const d = hubData(g, hub);
       const page = (path: string) => ({ path, kind: 'index' as const, files: [], wholeArchive: true, markdown: false, ...every });
       return [
-        page(hub.path),
+        ...(hubHasContent(d) ? [page(hub.path)] : []),
+        ...(hub.war && warDayCount(d.wars) ? [page(warHref(hub))] : []),
         ...(d.combined.nodes.length ? [page(treeHref(hub)), ...d.named.map((h) => page(treeHref(hub, h.id)))] : []),
         ...(d.lineages.length
           ? [page(lineageHref(hub)), ...d.lineages.map((l) => page(lineageHref(hub, l.id))), ...[...d.comparable.keys()].map((house) => page(compareHref(hub, house)))]

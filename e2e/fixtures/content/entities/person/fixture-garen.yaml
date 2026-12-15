@@ -12,7 +12,7 @@ names:
 summary: >-
   Test fixture, not content. Eldest son in law of Fixture Calen: begotten by the sage Fixture Hesh on Fixture Elin, the case of a father in law and a begetter.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.27" }
 sequence: { corpus: fixture-epic, book: 1, order: 10 }

@@ -133,7 +133,7 @@ Three deliberate departures from the product brief, all measured:
 the brief's 100 KB JavaScript budget for article pages is below the roughly 128 KB that React 19 and the Next.js 16 App Router runtime ship on every page, so the gate is 150 KB;
 `/search` also carries Pagefind's runtime and the search interface, 161.4 KB in all (158.4 KB before the language switcher and the per-language links, which add about 2 KB to every page), so it is held to 164 KB;
 and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 3.4 s LCP ratchet (measured 2.8 s, 3.6 to 3.8 s before the latin-ext fonts were subset, `public/fonts/README.md`) until search results are rendered on the server.
-Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate, the open data page, and an epic hub and its family tree (`/ramayana`, `/ramayana/tree`; a deployment build has no Ramayana bonds yet, so the drawn tree is measured on the end-to-end build).
+Lighthouse runs against one page of each type, including the epic hubs, the Ramayana's family tree and the Mahabharata's war view; the list, and which pages are measured filled only on the end-to-end build, is the header comment of `lighthouserc.js`.
 The Hindi site is held to the same budgets on its home page, Kaalchakra, a translated entity, a translated article and search.
 English pages fetch no Devanagari font for untagged Devanagari text or for the language switcher (`src/i18n/fonts.test.ts`, `e2e/i18n.spec.ts`): the 50 KB Noto Serif Devanagari file, fetched for names quoted in search excerpts, pushed `/search?q=Harappa` from 3.6 to 3.8 s to 3.9 to 4.1 s in CI, over its 4.0 s ratchet of the time.
 `package.json` overrides Lighthouse to 13.7.0, which `@lhci/cli` 0.16.1 pins at 13.6.0.
@@ -430,7 +430,7 @@ A page that sets `openGraph` replaces the root layout's whole block, because Nex
 
 - Images of their own: the home page, every index page and article category, every article and learning path (and its translation into each language), and every published debate, at `/og/<language>/<page path>.png`.
   Every entity of one kind shares one image per language (`/og/en/archive/person.png`), and every source the bibliography's: 2,116 entities would otherwise need 4,232 images at two languages, about 6% of Cloudflare's 100,000-file limit for a picture that would only repeat the page title.
-  An epic hub, its trees and its lineages share the hub's image per language (`/og/en/ramayana.png`).
+  An epic hub, its trees, its lineages and its war view share the hub's image per language (`/og/en/ramayana.png`).
   A Hindi page shown in the English fallback names the English image.
 - Text is shaped with HarfBuzz (`harfbuzzjs`) in the site's own fonts (the WOFF2 subsets in `public/fonts/v1`, decoded with `wawoff2`) and drawn as outlines, then rasterised by `resvg`; resvg's own text layout and satori both draw Devanagari conjuncts and vowel signs wrongly, which is why neither lays out text here.
 - The PNGs are written with an 8-bit palette of the 256 most used colours (`src/lib/seo/png.ts`; every other colour moves at most 12 levels, else the image is written as lossless RGB), which cut the mean from 61 KB to 24 KB.

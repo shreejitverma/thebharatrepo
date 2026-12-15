@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. An invented attendant of the queen mother who dies wronged and is reborn as Fixture Miro: the case of rebirth.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.52" }
 sequence: { corpus: fixture-epic, book: 1, order: 16 }

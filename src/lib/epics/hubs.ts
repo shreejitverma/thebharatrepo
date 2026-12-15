@@ -1,8 +1,8 @@
 /**
  * Epic hubs: the pages that gather one story corpus (docs/ramayana/design.md, "Surfaces"). A hub is a static route
- * of its own (src/app/[lang]/ramayana), and everything under it (family trees, lineages, the hub sections) is built
- * by the generic code in this directory from the hub's corpus, so the Mahabharata adds a hub by adding a row here
- * and a route directory that renders the same components.
+ * of its own (src/app/[lang]/ramayana, src/app/[lang]/mahabharata), and everything under it (family trees, lineages,
+ * the war, the hub sections) is built by the generic code in this directory from the hub's corpus, so an epic adds a
+ * hub by adding a row here and a route directory that renders the same components.
  *
  * Client-safe: plain data.
  */
@@ -23,10 +23,17 @@ export interface Hub {
   corpus: string;
   /** The books of the epic in narrative order, which is not historical time. */
   books: readonly HubBook[];
-  /** Text entities whose tellings (registry rows naming them as `text`) the hub lists even before any record cites them. */
+  /**
+   * The text entities of the epic. The hub links each one that exists, and lists the tellings of them (registry rows
+   * naming one as `text` and no other corpus) even before any record cites them.
+   */
   texts: readonly string[];
   /** Slugs of the published debates the hub links to. The hub only links them; it never publishes or alters a debate. */
   debates: readonly string[];
+  /** The hub has a war view at <path>/war (a route directory binding warRoute), shown once a day of a war is entered. */
+  war: boolean;
+  /** The hub has a section for the route a figure of the story travels (the Ramayana's exile). */
+  route: boolean;
 }
 
 export const RAMAYANA: Hub = {
@@ -44,9 +51,42 @@ export const RAMAYANA: Hub = {
   ],
   texts: ['text.valmiki-ramayana'],
   debates: ['date-of-the-ramayana', 'ram-setu'],
+  war: false,
+  route: true,
 };
 
-export const HUBS: readonly Hub[] = [RAMAYANA];
+export const MAHABHARATA: Hub = {
+  id: 'mahabharata',
+  path: '/mahabharata',
+  corpus: 'mahabharata',
+  // The eighteen parvans in the order of the Pune critical edition, named as it names them.
+  books: [
+    { id: 'adi', iast: 'Ādiparvan' },
+    { id: 'sabha', iast: 'Sabhāparvan' },
+    { id: 'aranyaka', iast: 'Āraṇyakaparvan' },
+    { id: 'virata', iast: 'Virāṭaparvan' },
+    { id: 'udyoga', iast: 'Udyogaparvan' },
+    { id: 'bhishma', iast: 'Bhīṣmaparvan' },
+    { id: 'drona', iast: 'Droṇaparvan' },
+    { id: 'karna', iast: 'Karṇaparvan' },
+    { id: 'shalya', iast: 'Śalyaparvan' },
+    { id: 'sauptika', iast: 'Sauptikaparvan' },
+    { id: 'stri', iast: 'Strīparvan' },
+    { id: 'shanti', iast: 'Śāntiparvan' },
+    { id: 'anushasana', iast: 'Anuśāsanaparvan' },
+    { id: 'ashvamedhika', iast: 'Āśvamedhikaparvan' },
+    { id: 'ashramavasika', iast: 'Āśramavāsikaparvan' },
+    { id: 'mausala', iast: 'Mausalaparvan' },
+    { id: 'mahaprasthanika', iast: 'Mahāprasthānikaparvan' },
+    { id: 'svargarohana', iast: 'Svargārohaṇaparvan' },
+  ],
+  texts: ['text.mahabharata', 'text.harivamsha', 'text.bhagavad-gita'],
+  debates: ['date-of-the-mahabharata-war', 'dwarka-underwater-findings'],
+  war: true,
+  route: false,
+};
+
+export const HUBS: readonly Hub[] = [RAMAYANA, MAHABHARATA];
 
 /** The hub that gathers a corpus, if any. */
 export function hubForCorpus(corpus: string): Hub | undefined {
@@ -82,4 +122,9 @@ export function lineageHref(hub: Pick<Hub, 'path'>, lineageId?: string): string 
 
 export function compareHref(hub: Pick<Hub, 'path'>, house: string): string {
   return `${hub.path}/lineages/${COMPARE_SEGMENT}/${slugOf(house)}`;
+}
+
+/** The war view of a hub; `day` is the event of one day, whose card the link scrolls to. */
+export function warHref(hub: Pick<Hub, 'path'>, day?: string): string {
+  return `${hub.path}/war${day ? `#${slugOf(day)}` : ''}`;
 }

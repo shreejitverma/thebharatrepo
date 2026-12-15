@@ -1,0 +1,74 @@
+/**
+ * The drawn tree as static markup, over the fictional Fixture epic (__fixtures__/fixture-epic.ts), whose combined tree
+ * holds a father in law beside a human begetter (Fixture Garen), a divine father (Fixture Ivar), a rite's child
+ * (Fixture Lera) and lines of a second telling (Fixture Kesh's mother in the variant telling).
+ */
+
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { i18n } from '@/i18n/server';
+import type { Locale } from '@/i18n/locales';
+import { epicGraph } from '@/lib/content/__fixtures__/fixture-epic';
+import { localizeGraph } from '@/lib/content/translations';
+import { hubData } from '@/lib/epics/hub-data';
+import { MAHABHARATA } from '@/lib/epics/hubs';
+import TreeView from './TreeView';
+
+function render(locale: Locale = 'en'): string {
+  const graph = epicGraph();
+  const g = localizeGraph(graph, locale);
+  return renderToStaticMarkup(createElement(TreeView, { model: hubData(graph, MAHABHARATA).combined, g, i18n: i18n(locale), houseName: (h: string) => h, id: 'tree' }));
+}
+
+const unescape = (s: string) => s.replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+const text = (s: string) => unescape(s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+/** Text as it reads: tags dropped without a space, so punctuation stays where the markup puts it. */
+const reads = (s: string) => unescape(s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+
+describe('the tree drawing', () => {
+  const html = render();
+  const legend = /<section class="tree__legend"[\s\S]*?<\/section>/.exec(html)![0];
+
+  it('keys every style it draws, and numbers the tellings of its badged lines', () => {
+    const items = [...legend.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]));
+    expect(items).toEqual(
+      expect.arrayContaining([
+        'By birth, or in law: the line a house descends through',
+        'By adoption or fostering',
+        'Begotten by one who is not the father in law',
+        'Divine parentage, a boon or an emanation',
+        "Born of a parent's rite",
+        'In a telling other than the one shown first, numbered by telling',
+        '2 Fixture epic, a regional variant (test fixture)',
+      ]),
+    );
+    for (const style of ['birth', 'adoptive', 'begetter', 'divine', 'ritual']) expect(legend).toContain(`tree__edge--${style}`);
+  });
+
+  it('names each line with how every parent holds, and a line of another telling with its telling', () => {
+    const titles = [...html.matchAll(/<path class="tree__edge-hit"[^>]*><title>([^<]*)<\/title>/g)].map((m) => unescape(m[1]));
+    expect(titles).toContain('Fixture Garen, child of Fixture Calen, by law; Fixture Elin');
+    expect(titles).toContain('Fixture Garen, child of Fixture Hesh, as begetter');
+    expect(titles).toContain('Fixture Lera, child of Fixture Noru, by a rite');
+    expect(titles).toContain('Fixture Kesh, child of Fixture Elin; As told in Fixture epic, a regional variant (test fixture)');
+  });
+
+  it('draws a numbered badge on every line of another telling, hidden from assistive technology', () => {
+    const badges = [...html.matchAll(/<g class="tree__badge" aria-hidden="true">[\s\S]*?<text[^>]*>(\d+)<\/text><\/g>/g)].map((m) => m[1]);
+    const svg = /<svg class="tree__svg"[\s\S]*?<\/svg>/.exec(html)![0];
+    expect(badges.length).toBe([...svg.matchAll(/<g class="tree__edge [^"]*is-variant/g)].length);
+    expect(new Set(badges)).toEqual(new Set(['2']));
+  });
+
+  it('lists each parent with how the bond holds in the accessible list', () => {
+    const list = /<section class="tree__list"[\s\S]*$/.exec(html)![0].replace(/<details[\s\S]*?<\/details>/g, '');
+    const garen = /<li data-id="person.fixture-garen">([\s\S]*?)<\/ul>/.exec(list)![1];
+    expect(reads(garen)).toContain('Parents: Fixture Calen (by law), Fixture Elin');
+    expect(reads(garen)).toContain('Parents: Fixture Hesh (as begetter)');
+  });
+
+  it('is translated', () => {
+    expect(render('hi')).toContain('विधिक पिता से भिन्न जनक से उत्पन्न');
+  });
+});

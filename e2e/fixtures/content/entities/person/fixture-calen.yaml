@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. King of the invented Fixture Lunar house, husband of two queens and father in law, never by birth, of three sons.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.14" }
 sequence: { corpus: fixture-epic, book: 1, order: 5 }

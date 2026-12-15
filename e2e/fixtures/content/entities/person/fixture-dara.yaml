@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. Queen mother of the invented Fixture Lunar house, wife of Fixture Belan and mother of Fixture Calen.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.7" }
 sequence: { corpus: fixture-epic, book: 1, order: 4 }

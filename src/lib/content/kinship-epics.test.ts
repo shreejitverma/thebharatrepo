@@ -1012,7 +1012,8 @@ describe('registries: corpora, houses and tellings', () => {
   it('loads the Fixture epic with its registries', () => {
     expect(g.errors).toEqual([]);
     expect(g.warnings).toEqual([]);
-    expect([...g.corpora.keys()]).toEqual(['fixture-epic']);
+    // The real registry's mahabharata row comes with the Fixture epic, whose entities list that corpus second.
+    expect([...g.corpora.keys()]).toEqual(['fixture-epic', 'mahabharata']);
     expect([...g.houses.keys()]).toEqual([LUNAR, RIVAL]);
     expect([...g.datingProfiles.keys()]).toEqual(['fixture-war']);
     expect([...g.tellings.keys()]).toEqual([MAIN, VARIANT]);

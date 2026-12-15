@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. Twin of Fixture Lera, born from the same fire altar; an earlier person is reborn as him.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.48" }
 sequence: { corpus: fixture-epic, book: 1, order: 15 }
