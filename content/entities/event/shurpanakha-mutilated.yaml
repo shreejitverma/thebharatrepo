@@ -1,0 +1,88 @@
+id: event.shurpanakha-mutilated
+type: event
+kind: dharma
+names:
+  en: "Shurpanakha is disfigured at Panchavati"
+  iast: "Śūrpaṇakhāvirūpaṇa"
+  native: "शूर्पणखाविरूपण"
+summary: >-
+  In the Valmiki Ramayana, the rakshasi Shurpanakha, Ravana's sister, desires Rama at Panchavati. Rama and
+  then Lakshmana answer her with mockery; when she rushes at Sita, Rama tells Lakshmana to disfigure her and
+  Lakshmana cuts off her ears and nose. She flees to Khara.
+summaries:
+  kids: >-
+    In the Ramayana, Ravana's sister Shurpanakha wants to marry Rama. When he and Lakshmana refuse and she
+    tries to attack Sita, Lakshmana wounds her face. She runs to her brother Khara for revenge.
+  teen: >-
+    The scene sets off the chain that leads to Sita's abduction. Valmiki tells it with the brothers'
+    teasing and Lakshmana's sword; later tellings and modern readers have retold and judged it in many
+    different ways.
+region: "Panchavati on the Godavari in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Seeing Rama at Panchavati, Shurpanakha desires him, names her brothers Ravana, Kumbhakarna,
+      Vibhishana, Khara and Dushana, and asks him to make her his wife instead of Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.16.5-22" }
+  - text: >-
+      Rama, smiling, says he is married and sends her to Lakshmana as an unmarried man; Lakshmana mocks
+      her in turn, and she, not grasping the jest, turns back to Rama and threatens to devour Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.17.1-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.17.12-16" }
+  - text: >-
+      As she rushes at Sita, Rama holds her off and tells Lakshmana that one must not jest with such
+      cruel beings and that he should disfigure her; Lakshmana draws his sword and cuts off her ears and
+      nose.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.17.17-22" }
+  - text: >-
+      Kathleen Erndl's essay on the episode, in Paula Richman's collection on the many tellings of the
+      Ramayana, compares how Valmiki and later retellers portray Shurpanakha and her mutilation, and
+      reads her against the figure of Sita.
+    grade: B
+    sources:
+      - { id: src.richman-1991-many-ramayanas, locator: "Kathleen M. Erndl, The Mutilation of Surpanakha, pp. 67-88" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.khara }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.16-17" }
+sequence: { corpus: ramayana, book: 3, order: 16 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

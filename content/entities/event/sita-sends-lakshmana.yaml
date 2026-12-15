@@ -1,0 +1,74 @@
+id: event.sita-sends-lakshmana
+type: event
+kind: dharma
+names:
+  en: "Sita sends Lakshmana after Rama"
+  iast: "Sītālakṣmaṇasaṃvāda"
+  native: "सीतालक्ष्मणसंवाद"
+summary: >-
+  In the Valmiki Ramayana, hearing the cry in Rama's voice, Sita urges Lakshmana to go to him. When he
+  insists that Rama cannot be harmed, she accuses him of wanting her for himself. Lakshmana commends her to
+  the forest deities and leaves; no protective line is drawn in the critical text.
+summaries:
+  kids: >-
+    In the Ramayana, Sita hears what sounds like Rama calling for help and begs Lakshmana to go. Lakshmana
+    knows it is a trick, but Sita is so upset that he finally leaves her, asking the forest gods to keep
+    her safe.
+  teen: >-
+    Lakshmana is caught between Rama's order to guard Sita and Sita's fear for Rama, and her harsh
+    accusations decide it. The protective line that many later retellings add at this point does not occur
+    in the critical edition.
+region: "Panchavati on the Godavari in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sita tells Lakshmana that he is an enemy in a friend's guise if he will not go to his brother in
+      danger, and accuses him of following Rama in order to win her, perhaps at Bharata's prompting.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.43.5-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.43.20-24" }
+  - text: >-
+      Lakshmana says he will go and asks all the deities of the forest to protect her; Sita threatens to
+      end her life rather than touch any man but Rama, and Lakshmana bows and leaves.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.43.30-37" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: event.ravana-abducts-sita }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.43" }
+sequence: { corpus: ramayana, book: 3, order: 43 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

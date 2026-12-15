@@ -1,0 +1,87 @@
+id: event.battle-of-janasthana
+type: event
+kind: dharma
+names:
+  en: "Rama destroys Khara's army at Janasthana"
+  iast: "Janasthānayuddha"
+  native: "जनस्थानयुद्ध"
+  alternates:
+    - "Battle of Janasthana"
+summary: >-
+  In the Valmiki Ramayana, after Rama kills fourteen rakshasas sent against him, Khara leads fourteen
+  thousand rakshasas to Panchavati. Rama sends Lakshmana with Sita to a cave and alone kills the whole army
+  with its commanders Dushana and Trishiras, and then Khara himself.
+summaries:
+  kids: >-
+    In the Ramayana, Shurpanakha's brother Khara attacks Rama with a huge army. Rama sends Sita and
+    Lakshmana to a safe cave and fights all alone. He defeats the whole army and its leaders.
+  teen: >-
+    The battle shows Rama's power as a warrior and turns the rakshasas' attention to him. Its outcome,
+    fourteen thousand killed by one man, is what drives Shurpanakha to Lanka to rouse Ravana.
+region: "Janasthana in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Khara first sends fourteen rakshasas, whom Rama kills with his arrows; then he orders his general
+      Dushana to ready fourteen thousand.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.18.21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.19.20-25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.21.7-8" }
+  - text: >-
+      Rama sends Lakshmana with Sita to a cave in the hills and faces the host alone, cutting down
+      Dushana and then Trishiras, whose three heads he severs.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.23.11-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.25.8-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.26.14-18" }
+  - text: >-
+      Rama kills Khara with an arrow that Indra had given; Shurpanakha sees the fourteen thousand,
+      Dushana, Khara and Trishiras dead at the hand of Rama alone.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.29.25-28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.1-2" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.khara }
+  - { kind: related-to, target: person.dushana }
+  - { kind: related-to, target: person.trishiras-khara-general }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: event.shurpanakha-mutilated }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.20-29" }
+sequence: { corpus: ramayana, book: 3, order: 20 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
