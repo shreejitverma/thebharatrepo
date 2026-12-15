@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { onBasemap } from '../src/components/kaalchakra/mapState';
-import { FIXTURE_ENTITY, NO_UNTRANSLATED_ARTICLE, untranslatedArticle, untranslatedEntity } from './i18n-samples';
+import { FIXTURE_ARTICLE, FIXTURE_ENTITY, untranslatedEntity } from './i18n-samples';
 import { expectUrl } from './url';
 
 /**
@@ -42,7 +42,7 @@ function collectErrors(page: Page): string[] {
  * route, so in Hindi it covers the routes marked `dark`: those that show what only another language has (the
  * translation notice, text tagged as English inside a Hindi page, Devanagari headings and reading text).
  */
-const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext) => Promise<string | null>); ready?: string; dark?: true }[] = [
+const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext) => Promise<string>); ready?: string; dark?: true }[] = [
   { name: 'home', path: '/hi', dark: true },
   { name: 'kaalchakra wheel', path: '/hi/kaalchakra', ready: '.kc-wheel', dark: true },
   { name: 'kaalchakra list', path: '/hi/kaalchakra?view=list', ready: '.kc-list' },
@@ -50,7 +50,7 @@ const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext)
   { name: 'translated entity', path: `/hi${TRANSLATED_ENTITY}`, ready: '.dating', dark: true },
   { name: 'entity in the English fallback', path: async (request) => `/hi${(await untranslatedEntity(request)).path}`, ready: '.dating', dark: true },
   { name: 'translated article', path: `/hi${TRANSLATED_ARTICLE}`, ready: '.article-content', dark: true },
-  { name: 'article in the English fallback', path: async (request) => { const a = await untranslatedArticle(request); return a && `/hi${a.path}`; }, ready: '.article-content' },
+  { name: 'article in the English fallback', path: `/hi${FIXTURE_ARTICLE.path}`, ready: '.article-content' },
   { name: 'category', path: '/hi/science', ready: 'a.card' },
   { name: 'archive', path: '/hi/archive', ready: 'a.card' },
   { name: 'sources', path: '/hi/sources' },
@@ -75,9 +75,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
         // entries carry a lang attribute for axe to check as well. Firefox needs the most time, more so while recording a trace.
         test.setTimeout(180_000);
         const path = typeof r.path === 'string' ? r.path : await r.path(request);
-        test.skip(path === null, NO_UNTRANSLATED_ARTICLE);
         const errors = collectErrors(page);
-        const res = await page.goto(path!);
+        const res = await page.goto(path);
         expect(res?.status()).toBe(200);
         await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
         await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
@@ -118,7 +117,7 @@ test.describe('English URLs are unchanged', () => {
   });
 
   test('static files are served as before, not rewritten into a language', async ({ request }) => {
-    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/hi/kaalchakra-names.json', '/data/hi/kaalchakra-search.json', '/data/hi/kaalchakra/person.ashoka.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
+    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/kaalchakra-wheel.svg', '/data/hi/kaalchakra-names.json', '/data/hi/kaalchakra-search.json', '/data/hi/kaalchakra/person.ashoka.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
       expect((await request.get(path)).status(), path).toBe(200);
     }
   });
@@ -353,14 +352,19 @@ test.describe('translated and untranslated content', () => {
   });
 
   test('an untranslated article shows the English original, marked', async ({ page, request }) => {
-    const untranslated = await untranslatedArticle(request);
-    test.skip(!untranslated, NO_UNTRANSLATED_ARTICLE);
-    await page.goto(`/hi${untranslated!.path}`);
+    // The e2e fixture article: every real article is translated, and no language translates the fixture.
+    const res = await page.goto(`/hi${FIXTURE_ARTICLE.path}`);
+    expect(res?.status(), 'build with `npm run build:e2e`, which adds e2e/fixtures/content and its articles to the content roots').toBe(200);
     await expect(page.locator('.translation-notice')).toHaveAttribute('data-translation', 'fallback');
+    await expect(page.locator('h1')).toHaveText(FIXTURE_ARTICLE.title);
     await expect(page.locator('.article-content')).toHaveAttribute('lang', 'en');
-    // Links inside the English text still lead to Hindi pages.
+    // Links inside the English text still lead to Hindi pages; the fixture's body links the site, so this is never vacuous.
     const internal = await page.locator('.article-content a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    expect(internal.length).toBeGreaterThan(0);
     expect(internal.filter((h) => !h?.startsWith('/hi/'))).toEqual([]);
+    // The open data export is the real content alone, so even this build never exports the fixture.
+    const archive = (await (await request.get('/data/archive.json')).json()) as { articles: { category: string; slug: string }[] };
+    expect(archive.articles.map((a) => `${a.category}/${a.slug}`)).not.toContain(FIXTURE_ARTICLE.ref);
   });
 
   test('lists mix translated and untranslated entries, each tagged with its own language', async ({ page, request }) => {

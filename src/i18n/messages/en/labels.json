@@ -92,6 +92,101 @@
     "contemporary-of": "contemporary of",
     "related-to": "related to"
   },
+  "bond": {
+    "child-of": "child of",
+    "spouse-of": "spouse of",
+    "kin-of": "kin of",
+    "incarnation-of": "incarnation of",
+    "ally-of": "ally of",
+    "devotee-of": "devotee of",
+    "minister-of": "minister of",
+    "servant-of": "servant of",
+    "slain-by": "slain by",
+    "cursed-by": "cursed by"
+  },
+  "bondInbound": {
+    "child-of": "parent of",
+    "spouse-of": "spouse of",
+    "kin-of": "kin of",
+    "incarnation-of": "incarnate as",
+    "ally-of": "ally of",
+    "devotee-of": "worshipped by",
+    "minister-of": "served as minister by",
+    "servant-of": "served by",
+    "slain-by": "slew",
+    "cursed-by": "cursed"
+  },
+  "bondRole": {
+    "father": "father",
+    "mother": "mother"
+  },
+  "parentage": {
+    "birth": "by birth",
+    "adoptive": "by adoption",
+    "foster": "by fostering",
+    "divine": "by divine parentage",
+    "boon": "by a boon",
+    "emanation": "by emanation"
+  },
+  "kin": {
+    "father": "father",
+    "mother": "mother",
+    "child": "child",
+    "spouse": "spouse",
+    "full-sibling": "full sibling",
+    "half-sibling": "half-sibling",
+    "sibling": "sibling",
+    "adoptive-sibling": "sibling by adoption or fostering",
+    "co-wife": "co-wife",
+    "co-husband": "co-husband",
+    "co-spouse": "co-spouse",
+    "parent-in-law": "parent-in-law",
+    "child-in-law": "child-in-law"
+  },
+  "kinRelation": {
+    "maternal-uncle": "maternal uncle",
+    "paternal-uncle": "paternal uncle",
+    "maternal-aunt": "maternal aunt",
+    "paternal-aunt": "paternal aunt",
+    "grandparent": "grandparent",
+    "grandchild": "grandchild",
+    "nephew-niece": "nephew or niece",
+    "cousin": "cousin",
+    "parent-in-law": "parent-in-law",
+    "child-in-law": "child-in-law",
+    "sibling-in-law": "sibling-in-law",
+    "sibling": "sibling"
+  },
+  "kinRelationInbound": {
+    "maternal-uncle": "sister's child",
+    "paternal-uncle": "brother's child",
+    "maternal-aunt": "sister's child",
+    "paternal-aunt": "brother's child",
+    "grandparent": "grandchild",
+    "grandchild": "grandparent",
+    "nephew-niece": "uncle or aunt",
+    "cousin": "cousin",
+    "parent-in-law": "child-in-law",
+    "child-in-law": "parent-in-law",
+    "sibling-in-law": "sibling-in-law",
+    "sibling": "sibling"
+  },
+  "tellingFamily": {
+    "valmiki": "Valmiki Ramayana",
+    "epic-purana": "Epics and Puranas",
+    "sanskrit-later": "Later Sanskrit works",
+    "regional": "Regional-language tellings",
+    "jain": "Jain tellings",
+    "buddhist": "Buddhist tellings",
+    "southeast-asian": "Southeast Asian tellings",
+    "folk": "Folk and performance traditions"
+  },
+  "lineageLink": {
+    "son": "son",
+    "successor": "successor",
+    "descendant": "descendant"
+  },
+  "asToldIn": "As told in {telling} {locator}",
   "routeKind": {
     "trade": "trade route",
     "pilgrimage": "pilgrimage route"

@@ -4,6 +4,7 @@
  *   public/data/kaalchakra.json          the core, every entry with what the views draw from; shared by every language
  *   public/data/kaalchakra/<id>.json     one entry's text, read when the panel opens it
  *   public/data/kaalchakra-search.json   the text the filter matches besides names
+ *   public/data/kaalchakra-wheel.svg     the marks of the home page's static wheel, drawn there with <use>
  * and, for each other language (src/i18n/locales.ts), under public/data/<code>/:
  *   kaalchakra-names.json                the names of the translated entries, laid over the core
  *   kaalchakra/<id>.json                 the text of each translated entry
@@ -17,11 +18,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadContentUncached } from '../src/lib/content/load';
-import { buildKaalchakraIndex, type KcItem } from '../src/lib/content/kaalchakra';
+import { buildKaalchakraIndex, drawnItems, type KcItem } from '../src/lib/content/kaalchakra';
 import { encodeCore, encodeEntryText, encodeNames, encodeSearch } from '../src/lib/content/kaalchakra-files';
-import { KC_ITEMS_URL, kcEntryDir, kcEntryTextUrl, kcNamesUrl, kcSearchUrl } from '../src/lib/content/public-data';
+import { KC_ITEMS_URL, KC_WHEEL_MARKS_URL, kcEntryDir, kcEntryTextUrl, kcNamesUrl, kcSearchUrl } from '../src/lib/content/public-data';
 import { localizeGraph } from '../src/lib/content/translations';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, type Locale } from '../src/i18n/locales';
+import { KINDS } from '../src/lib/content/labels';
+import { orderedItems, toPlacedItem } from '../src/components/kaalchakra/shared';
+import { STATIC_WHEEL_LENS, wheelMarksDocument } from '../src/components/kaalchakra/wheelMarks';
 
 const g = loadContentUncached();
 if (g.errors.length) {
@@ -69,6 +73,7 @@ for (const locale of LOCALE_CODES) {
 
 writeEntries(DEFAULT_LOCALE, items);
 fs.writeFileSync(file(kcSearchUrl()), JSON.stringify(encodeSearch(items, version)));
+fs.writeFileSync(file(KC_WHEEL_MARKS_URL), wheelMarksDocument(orderedItems(drawnItems(items), STATIC_WHEEL_LENS).map(toPlacedItem), KINDS, STATIC_WHEEL_LENS));
 fs.writeFileSync(file(KC_ITEMS_URL), JSON.stringify(encodeCore(items, version)));
 
-console.log(`build-content: ${KC_ITEMS_URL.slice(1)}, ${kcSearchUrl().slice(1)} and ${items.length} files in ${kcEntryDir().slice(1)}/ (version ${version})`);
+console.log(`build-content: ${KC_ITEMS_URL.slice(1)}, ${kcSearchUrl().slice(1)}, ${KC_WHEEL_MARKS_URL.slice(1)} and ${items.length} files in ${kcEntryDir().slice(1)}/ (version ${version})`);

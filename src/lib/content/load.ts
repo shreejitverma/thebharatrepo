@@ -7,6 +7,9 @@
  *   content/corrections.yaml              public corrections log
  *   content/debates/<slug>.yaml           debate pages, id = debate.<slug> (validated even when unpublished)
  *   content/learning/<slug>.yaml          learning paths with quizzes, id = learn.<slug>
+ *   content/tellings.yaml                 registry of the named tellings of a story (bonds and lineages cite one)
+ *   content/lineages/<slug>.yaml          one recitation of a house's line, id = lineage.<slug>
+ *   content/clusters.yaml                 registry of the Kaalchakra's wheel clusters
  *   _content/<category>/<slug>.md         articles (frontmatter + Markdown with [@src.id, locator] citations)
  *   content/i18n/<locale>/...             translations of the above, one file per record (see translations.ts)
  *
@@ -20,6 +23,10 @@ import matter from 'gray-matter';
 import YAML from 'yaml';
 import { internalLinks } from './links';
 import { checkRelations, type RelationStats } from './relations';
+import { checkBonds } from './kinship';
+import { checkLineages } from './lineages';
+import { checkClusters } from './clusters';
+import { locatorMismatch, parseLocatorScheme, type LocatorScheme } from './locators';
 import { unfinishedFields } from './scaffold-markers';
 import { watchContent, type ContentWatch } from './watch';
 import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
@@ -39,20 +46,27 @@ import {
 import {
   ArticleFrontmatterSchema,
   CATEGORIES,
+  ClusterSchema,
   CorrectionSchema,
   DebateSchema,
   EntitySchema,
   LearningPathSchema,
+  LineageSchema,
   SourceSchema,
+  TellingSchema,
   citationId,
   isTraditional,
   type ArticleFrontmatter,
+  type CitationRef,
+  type Cluster,
   type DatingMethod,
   type Correction,
   type Debate,
   type Entity,
   type LearningPath,
+  type Lineage,
   type Source,
+  type Telling,
 } from './schema';
 
 export interface ArticleMetadata extends ArticleFrontmatter {
@@ -71,6 +85,12 @@ export interface DebateDoc extends Debate {
 }
 
 export interface LearningPathDoc extends LearningPath {
+  slug: string;
+  file: string;
+}
+
+/** A lineage with its file location. */
+export interface LineageDoc extends Lineage {
   slug: string;
   file: string;
 }
@@ -99,6 +119,11 @@ export interface ContentRecords<T extends ArticleMetadata = Article> {
   learningPaths: LearningPathDoc[];
   /** Every parsed translation file (content/i18n/<locale>/...), not yet checked against its record. */
   translations?: TranslationRecord[];
+  /** The rows of every content root's tellings.yaml, in file order. */
+  tellings?: ContentRecord<Telling>[];
+  lineages?: LineageDoc[];
+  /** The rows of every content root's clusters.yaml, in file order. */
+  clusters?: ContentRecord<Cluster>[];
 }
 
 export interface ContentGraph<T extends ArticleMetadata = Article> {
@@ -109,6 +134,12 @@ export interface ContentGraph<T extends ArticleMetadata = Article> {
   /** Every debate, published or not, sorted by id. Pages must filter with visibleDebates(). */
   debates: DebateDoc[];
   learningPaths: LearningPathDoc[];
+  /** The registry of tellings by id, the default telling first, then in registry order. */
+  tellings: Map<string, Telling>;
+  /** Every lineage, sorted by id. */
+  lineages: LineageDoc[];
+  /** The wheel clusters, in registry order. */
+  clusters: Cluster[];
   /** entity id -> articles about it */
   articlesByEntity: Map<string, T[]>;
   /** entity id -> entities pointing at it */
@@ -141,10 +172,17 @@ export function contentRoots(env: Readonly<Record<string, string | undefined>> =
 
 /**
  * The end-to-end fixture content, loaded beside the real content by `npm run build:e2e` and the Playwright
- * preview server. Besides the unpublished debate draft it holds a published entity that is never translated
- * (e2e/i18n-samples.ts), which would show on every list of a build that loads this root.
+ * preview server. Besides the unpublished debate draft it holds a published entity and a published article that
+ * are never translated (e2e/i18n-samples.ts), which would show on every list of a build that loads this root.
  */
 export const E2E_FIXTURE_ROOT = path.join(ROOT, 'e2e', 'fixtures', 'content');
+
+/**
+ * The fixture root's own articles, `_content/<category>/<slug>.md` inside it as in a staging batch. They are read
+ * beside the articles root whenever the fixture root is a content root (readContentRecords), never on their own,
+ * so the guard on CONTENT_ROOTS (assertFixturesNotDeployed) keeps them out of every deployment too.
+ */
+export const E2E_FIXTURE_ARTICLES = path.join(E2E_FIXTURE_ROOT, '_content');
 
 /** Throws if a deployment build, for Vercel or Cloudflare, would load the e2e fixture content, which would publish its test records. */
 export function assertFixturesNotDeployed(env: Readonly<Record<string, string | undefined>> = process.env): void {
@@ -156,7 +194,10 @@ export function assertFixturesNotDeployed(env: Readonly<Record<string, string | 
   }
 }
 
-/** Articles root. ARTICLES_ROOT="" skips articles (used by entity-only staging batches). */
+/**
+ * Articles root. ARTICLES_ROOT="" skips articles (used by entity-only staging batches), the e2e fixture articles included.
+ * A build that loads the e2e fixture root also reads its articles (E2E_FIXTURE_ARTICLES).
+ */
 export function articlesDir(): string | null {
   const v = process.env.ARTICLES_ROOT ?? '_content';
   return v === '' ? null : path.join(ROOT, v);
@@ -460,18 +501,21 @@ export function readContentRecords(
     else for (const message of formatZod(parsed.error)) errors.push({ file: rel(file), message });
   }
 
-  if (artDir && fs.existsSync(artDir)) {
-    for (const entry of fs.readdirSync(artDir, { withFileTypes: true })) {
+  // The e2e fixture root carries its own articles, read with the real ones whenever that root is loaded.
+  const loadsFixtures = roots.some((root) => path.resolve(root) === E2E_FIXTURE_ROOT);
+  const artDirs = artDir ? [artDir, ...(loadsFixtures ? [E2E_FIXTURE_ARTICLES] : [])] : [];
+  for (const dir of artDirs.filter((d) => fs.existsSync(d))) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name.startsWith('.')) continue;
       if (!entry.isDirectory() || !(CATEGORIES as readonly string[]).includes(entry.name)) {
-        errors.push({ file: rel(path.join(artDir, entry.name)), message: `not a category directory; categories are ${CATEGORIES.join(', ')}` });
+        errors.push({ file: rel(path.join(dir, entry.name)), message: `not a category directory; categories are ${CATEGORIES.join(', ')}` });
       }
     }
   }
-  for (const category of artDir ? CATEGORIES : []) {
-    for (const file of walk(path.join(artDir!, category), '.md', strays)) {
+  for (const [dir, category] of artDirs.flatMap((d) => CATEGORIES.map((c) => [d, c] as const))) {
+    for (const file of walk(path.join(dir, category), '.md', strays)) {
       const relFile = rel(file);
-      if (path.dirname(file) !== path.join(artDir!, category)) {
+      if (path.dirname(file) !== path.join(dir, category)) {
         errors.push({ file: relFile, message: 'articles must sit directly in their category directory' });
         continue;
       }
@@ -513,9 +557,12 @@ export function readContentRecords(
 
   records.debates = loadDebates(roots, errors, strays);
   records.learningPaths = loadLearningPaths(roots, errors, strays);
+  records.tellings = loadRegistry(roots, 'tellings.yaml', (raw) => TellingSchema.safeParse(raw), errors);
+  records.clusters = loadRegistry(roots, 'clusters.yaml', (raw) => ClusterSchema.safeParse(raw), errors);
+  records.lineages = loadTyped(roots, 'lineages', 'lineage', (raw) => LineageSchema.safeParse(raw), errors, strays);
   records.translations = loadTranslations(roots, errors, strays);
 
-  for (const p of strays) errors.push({ file: rel(p), message: 'unexpected file: entities and sources must be .yaml, articles must be .md' });
+  for (const p of strays) errors.push({ file: rel(p), message: 'unexpected file: entities, sources and lineages must be .yaml, articles must be .md' });
   return { records, errors };
 }
 
@@ -586,9 +633,14 @@ export function assembleContent<T extends ArticleMetadata>(
   }
 
   const articleFiles = new Set<string>();
+  const articleRefs = new Set<string>();
   for (const article of articles) {
     if (articleFiles.has(article.file)) errors.push({ file: article.file, message: 'duplicate article path' });
     articleFiles.add(article.file);
+    // Two articles roots (the e2e fixture articles beside the real ones) must not both hold a page's address.
+    const ref = `${article.category}/${article.slug}`;
+    if (articleRefs.has(ref)) errors.push({ file: article.file, message: `duplicate article ${ref}: another article has the same category and slug` });
+    articleRefs.add(ref);
     if (article.inlineCitations.length === 0) errors.push({ file: article.file, message: 'article body cites no sources; use [@src.id, locator]' });
     checkDatingYears(article.file, article.datings, article.summary);
   }
@@ -596,23 +648,72 @@ export function assembleContent<T extends ArticleMetadata>(
   // Cross-reference checks.
   const { aliases: sourceAliases, problems: sourceAliasProblems } = resolveAliases(sources.values(), 'source');
   for (const p of sourceAliasProblems) errors.push({ file: sourceFile.get(p.id) ?? p.id, message: p.message });
-  const checkSource = (file: string, where: string, id: string) => {
+  const schemes = new Map<string, LocatorScheme>();
+  for (const s of sources.values()) {
+    const parsed = s.locatorScheme ? parseLocatorScheme(s.locatorScheme) : undefined;
+    if (parsed?.ok) schemes.set(s.id, parsed.scheme);
+  }
+  /** A cited source must exist under its live id, and a locator must fit the source's locator scheme when it has one. */
+  const checkSource = (file: string, where: string, id: string, locator?: string) => {
     if (id.startsWith('!invalid:')) errors.push({ file, message: `${where}: malformed citation "${id.slice(9)}"` });
     else if (sourceAliases.has(id)) errors.push({ file, message: `${where}: ${id} is a former id of ${sourceAliases.get(id)}; cite that id` });
     else if (!sources.has(id)) errors.push({ file, message: `${where}: unknown source ${id}` });
+    else if (locator !== undefined && schemes.has(id)) {
+      const scheme = schemes.get(id)!;
+      const misfit = locatorMismatch(scheme, locator);
+      if (misfit !== null) errors.push({ file, message: `${where}: locator "${locator}" does not fit the locator scheme of ${id} (${scheme.source})${misfit === locator ? '' : `: "${misfit}"`}` });
+    }
+  };
+  const cite = (file: string, where: string, ref: CitationRef) => checkSource(file, where, citationId(ref), typeof ref === 'string' ? undefined : ref.locator);
+
+  // Tellings: one registry over every content root, the default first.
+  const tellingFile = new Map<string, string>();
+  const tellingRows = new Map<string, Telling>();
+  for (const { file, data: telling } of records.tellings ?? []) {
+    if (tellingRows.has(telling.id)) {
+      reportConflict(file, tellingFile.get(telling.id)!, `duplicate telling id ${telling.id}`);
+      continue;
+    }
+    tellingRows.set(telling.id, telling);
+    tellingFile.set(telling.id, file);
+    telling.editions.forEach((id, i) => checkSource(file, `telling ${telling.id}: editions[${i}]`, id));
+    for (const id of telling.editions.filter((x, i, all) => all.indexOf(x) !== i)) errors.push({ file, message: `telling ${telling.id}: edition ${id} is listed twice` });
+  }
+  const defaults = [...tellingRows.values()].filter((t) => t.default);
+  if (tellingRows.size > 0 && defaults.length !== 1) {
+    const file = tellingFile.get((defaults[1] ?? [...tellingRows.values()][0]).id)!;
+    errors.push({ file, message: defaults.length === 0 ? 'no telling is the default; mark exactly one row default: true' : `${defaults.length} tellings are marked default (${defaults.map((t) => t.id).join(', ')}); exactly one is` });
+  }
+  const tellings = new Map([...defaults.slice(0, 1), ...[...tellingRows.values()].filter((t) => t !== defaults[0])].map((t) => [t.id, t]));
+  const tellingIds: ReadonlySet<string> = new Set(tellings.keys());
+  const checkTelling = (file: string, where: string, id: string) => {
+    if (!tellingIds.has(id)) errors.push({ file, message: `${where}: unknown telling ${id}; tellings are registered in content/tellings.yaml` });
   };
 
   const { aliases, problems: aliasProblems } = resolveAliases(entities.values());
-  for (const p of [...aliasProblems, ...duplicateRelations(entities.values())]) errors.push({ file: entityFile.get(p.id) ?? p.id, message: p.message });
+  const bondProblems = checkBonds(entities.values(), tellingIds);
+  for (const p of [...aliasProblems, ...duplicateRelations(entities.values()), ...bondProblems.filter((b) => !b.warning)]) errors.push({ file: entityFile.get(p.id) ?? p.id, message: p.message });
   const unknownEntity = (id: string) => (aliases.has(id) ? `${id} (merged into ${aliases.get(id)}; link to that id)` : id);
 
   const inbound = new Map<string, { from: string; kind: string }[]>();
   for (const e of entities.values()) {
     const file = entityFile.get(e.id) ?? e.id;
-    e.datings.forEach((d, i) => d.sources.forEach((s) => checkSource(file, `datings[${i}]`, citationId(s))));
-    e.claims.forEach((c, i) => c.sources.forEach((s) => checkSource(file, `claims[${i}]`, citationId(s))));
-    e.extents?.forEach((x, i) => x.sources.forEach((s) => checkSource(file, `extents[${i}]`, citationId(s))));
-    e.routes?.forEach((r, i) => r.sources.forEach((s) => checkSource(file, `routes[${i}]`, citationId(s))));
+    e.datings.forEach((d, i) => d.sources.forEach((s) => cite(file, `datings[${i}]`, s)));
+    e.claims.forEach((c, i) => {
+      c.sources.forEach((s) => cite(file, `claims[${i}]`, s));
+      if (c.telling) checkTelling(file, `claims[${i}]`, c.telling);
+    });
+    e.extents?.forEach((x, i) => x.sources.forEach((s) => cite(file, `extents[${i}]`, s)));
+    e.routes?.forEach((r, i) => r.sources.forEach((s) => cite(file, `routes[${i}]`, s)));
+    e.bonds?.forEach((b, i) => b.sources.forEach((s) => cite(file, `bonds[${i}]`, s)));
+    const attestedIn = new Set<string>();
+    e.attested?.forEach((a, i) => {
+      checkSource(file, `attested[${i}]`, a.source, a.locator);
+      checkTelling(file, `attested[${i}]`, a.telling);
+      const key = `${a.telling} ${a.source} ${a.locator ?? ''}`;
+      if (attestedIn.has(key)) errors.push({ file, message: `attested[${i}]: ${a.telling} at ${a.source}${a.locator ? `, ${a.locator}` : ''} is listed twice` });
+      attestedIn.add(key);
+    });
     for (const r of e.relations) {
       if (!entities.has(r.target)) errors.push({ file, message: `relation ${r.kind} -> unknown entity ${unknownEntity(r.target)}` });
       else {
@@ -626,8 +727,8 @@ export function assembleContent<T extends ArticleMetadata>(
   const articlesByEntity = new Map<string, T[]>();
   for (const a of articles) {
     const file = a.file;
-    a.datings.forEach((d, i) => d.sources.forEach((s) => checkSource(file, `datings[${i}]`, citationId(s))));
-    a.inlineCitations.forEach((c) => checkSource(file, 'body', c.id));
+    a.datings.forEach((d, i) => d.sources.forEach((s) => cite(file, `datings[${i}]`, s)));
+    a.inlineCitations.forEach((c) => checkSource(file, 'body', c.id, c.locator));
     for (const id of a.entities) {
       if (!entities.has(id)) errors.push({ file, message: `unknown entity ${unknownEntity(id)}` });
       const list = articlesByEntity.get(id) ?? [];
@@ -656,17 +757,17 @@ export function assembleContent<T extends ArticleMetadata>(
   }
 
   for (const { file, data } of records.corrections) {
-    data.sources.forEach((s) => checkSource(file, data.target, citationId(s)));
+    data.sources.forEach((s) => cite(file, data.target, s));
   }
 
   const debates = records.debates;
   const learningPaths = records.learningPaths;
   const articleKeys = new Set(articles.map((a) => `${a.category}/${a.slug}`));
   for (const d of debates) {
-    d.commonGround.forEach((ev, j) => ev.sources.forEach((s) => checkSource(d.file, `commonGround[${j}]`, s.id)));
+    d.commonGround.forEach((ev, j) => ev.sources.forEach((s) => cite(d.file, `commonGround[${j}]`, s)));
     d.positions.forEach((p, i) => {
-      p.evidence.forEach((ev, j) => ev.sources.forEach((s) => checkSource(d.file, `positions[${i}].evidence[${j}]`, s.id)));
-      p.proponents.forEach((pr, j) => pr.work && checkSource(d.file, `positions[${i}].proponents[${j}].work`, citationId(pr.work)));
+      p.evidence.forEach((ev, j) => ev.sources.forEach((s) => cite(d.file, `positions[${i}].evidence[${j}]`, s)));
+      p.proponents.forEach((pr, j) => pr.work && cite(d.file, `positions[${i}].proponents[${j}].work`, pr.work));
     });
     for (const id of d.relatedEntities) if (!entities.has(id)) errors.push({ file: d.file, message: `relatedEntities: unknown entity ${id}` });
     for (const ref of d.relatedArticles) if (!articleKeys.has(ref)) errors.push({ file: d.file, message: `relatedArticles: unknown article ${ref}` });
@@ -681,14 +782,30 @@ export function assembleContent<T extends ArticleMetadata>(
         errors.push({ file: lp.file, message: `steps[${i}]: ${st.entity} has no ${lp.level} summary; every entity on a ${lp.level} path needs one` });
       }
     });
-    lp.quiz.forEach((q, i) => q.sources.forEach((s) => checkSource(lp.file, `quiz[${i}] (${q.id})`, citationId(s))));
+    lp.quiz.forEach((q, i) => q.sources.forEach((s) => cite(lp.file, `quiz[${i}] (${q.id})`, s)));
   }
 
+  for (const [id, telling] of tellings) {
+    if (telling.text && !entities.has(telling.text)) errors.push({ file: tellingFile.get(id)!, message: `telling ${id}: text: unknown entity ${unknownEntity(telling.text)}` });
+    else if (telling.text && entities.get(telling.text)!.type !== 'text') errors.push({ file: tellingFile.get(id)!, message: `telling ${id}: text: ${telling.text} is not a text entity` });
+  }
+
+  const lineages = records.lineages ?? [];
+  const lineageFile = new Map(lineages.map((l) => [l.id, l.file]));
+  for (const l of lineages) cite(l.file, 'source', l.source);
+  for (const p of checkLineages(lineages, entities, tellingIds)) errors.push({ file: lineageFile.get(p.id) ?? p.id, message: p.message });
+
+  const clusterRows = records.clusters ?? [];
+  const clusters = clusterRows.map(({ data }) => data);
+  const clusterFile = clusterRows[0]?.file ?? 'content/clusters.yaml';
+  const clusterCheck = checkClusters(clusters, entities.values());
+  for (const message of clusterCheck.errors) errors.push({ file: clusterFile, message });
+
   const relations = checkRelations(entities.values());
-  const warnings = relations.warnings.map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message }));
+  const warnings = [...relations.warnings, ...bondProblems.filter((b) => b.warning)].map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message })).concat(clusterCheck.warnings.map((message) => ({ file: clusterFile, message })));
   const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths }, errors, warnings);
 
-  return { entities, sources, articles, corrections, debates, learningPaths, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
+  return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
 }
 
 /* ---------- Debates and learning paths ---------- */
@@ -725,6 +842,28 @@ function loadTyped<T extends { id: string }>(roots: string[], dir: string, prefi
     out.push({ ...parsed.data, slug: slugName, file: relFile });
   }
   return out.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * Reads <root>/<name> for every root: a registry file holding a list of rows. Rows are validated one by one, so a bad
+ * row is reported with its position and the others still load.
+ */
+function loadRegistry<T>(roots: string[], name: string, parse: (raw: unknown) => z.ZodSafeParseResult<T>, errors: ContentProblem[]): ContentRecord<T>[] {
+  const out: ContentRecord<T>[] = [];
+  for (const file of roots.map((r) => path.join(r, name)).filter((f) => fs.existsSync(f))) {
+    const raw = readYaml(file, errors);
+    if (raw === undefined || raw === null) continue;
+    if (!Array.isArray(raw)) {
+      errors.push({ file: rel(file), message: `${name} must be a list` });
+      continue;
+    }
+    raw.forEach((row, i) => {
+      const parsed = parse(row);
+      if (parsed.success) out.push({ file: rel(file), data: parsed.data });
+      else for (const m of formatZod(parsed.error)) errors.push({ file: rel(file), message: `[${i}] ${m}` });
+    });
+  }
+  return out;
 }
 
 function loadDebates(roots: string[], errors: ContentProblem[], strays: string[]): DebateDoc[] {

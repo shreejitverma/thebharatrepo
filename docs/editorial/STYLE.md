@@ -121,6 +121,7 @@ Web sources need a `url`.
 The build turns each into a permanent (308) redirect from `/sources/<old-slug>`, so published URLs keep working.
 An alias must not be a live source id, and content cites the live id: citing an alias is an error.
 When you rename a source, add its old id here and record the change in `corrections.yaml`.
+`locatorScheme` (optional) declares the shape of the source's locators, such as `kanda.sarga.verse`; every locator that cites the source must then fit it (section 17).
 
 ## 6. Entities
 
@@ -426,9 +427,195 @@ A translation is a separate file under `content/i18n/<locale>/`, one per record 
 This standard applies to a translation exactly as to the original.
 
 - A translation carries text only: it never states a grade, a source, a year range or a relation, and the validator rejects one that tries.
+- Of a bond (section 18) only the `note` is translated, by position in the entity's `bonds` list; relation notes are not translated.
 - Translate faithfully: keep every hedge ("about", "earliest known", "tradition holds"), every number and every named proponent, and add nothing.
 - Tradition stays tradition and scholarship stays scholarship in every language.
 - An article translation keeps every citation with its locator and every internal link; the validator rejects an added, dropped or changed one.
 - Each translation records `basis`, the digest of the English text it was made from; when the English text changes the translation is stale, and it is updated before `basis` is.
 - A translation has its own `review` record, `draft` until a reviewer who reads the language signs it off (section 10); a reviewed English record does not vouch for its translations.
 - Debates are not translated until the owner approves a process for it (section 12).
+
+## 16. Tellings and attestation
+
+A story such as the Ramayana exists in many tellings, and the archive names the telling it reports instead of blending them.
+No telling is ever described as a deviation, a corruption or a variant of another: each is shown under its own name with its own source.
+
+- The registry of tellings is `content/tellings.yaml`, one row per telling: `id`, `label`, `family`, `editions` and, where the archive has the text as an entity, `text`.
+- `family` is one of `valmiki`, `epic-purana`, `sanskrit-later`, `regional`, `jain`, `buddhist`, `southeast-asian`, `folk`.
+- `editions` lists source ids, and every one must be a registered source: a telling is added only when the edition it is read in is in `content/sources/`.
+  Never add a row for a telling whose edition you have not registered, and never invent an edition to register one.
+- Exactly one row carries `default: true`.
+  It is the telling a page shows first, not the telling that is right.
+- Jain, Buddhist and Southeast Asian tellings are their own traditions, with their own families in the registry, and are presented as such.
+
+A claim that holds in one telling and not in the others names it with `telling`:
+
+```yaml
+claims:
+  - text: <what this telling says, in the archive's own words>
+    grade: D
+    sources:
+      - { id: src.<a registered edition>, locator: "<the place in that edition>" }
+    telling: <telling id>
+```
+
+An entity says where it is attested with `attested`, a list of `{ telling, source, locator }`.
+`attested` is required for every entity that belongs to a story corpus (section 22), and each entry names a registered telling and an existing source.
+A figure who appears in one telling only is attested in that telling only, and its page says so.
+
+## 17. Locator schemes
+
+A source may declare the shape of its locators with `locatorScheme`, and then every locator that cites the source must fit it.
+The scheme is a mechanical guard against a mistyped or invented verse number; it does not prove the verse says what the citation claims.
+
+- A scheme is one or more alternatives separated by `|`, each a dot-separated list of parts.
+- A lower-case word is a number the citation supplies, named for the reader: `kanda.sarga.verse`.
+- A capitalised word is written as it stands: `App.I.n` fits `App.I.8`.
+- A lower-case word followed by `*` is a number followed by an asterisk, for the star passages of a critical edition: `kanda.n*` fits `2.1034*`.
+- The last number may carry quarter-verse letters and a range: `2.16.4ab`, `2.16.4-9`, `2.16.4cd-5ab`.
+- A locator may list several references separated by `,` or `;`.
+- A source that should also accept a whole chapter says so with its own alternative: `kanda.sarga.verse|kanda.sarga`.
+
+```yaml
+id: src.<editor>-<year>-<short-title>
+type: primary-text
+locatorScheme: kanda.sarga.verse|App.I.n
+```
+
+Set a scheme only on a source whose every existing citation already fits it, since the check applies to all of them at once.
+Never invent a locator.
+A locator is written only from the edition named by the source record, and a finding aid such as an electronic text is used to find and check a place, never cited in place of the edition.
+
+## 18. Bonds and kinship
+
+Kinship and personal ties between persons live in `bonds`, a field of its own.
+`relations` stay structural (part of, authored, ruled, located at); a pair joined by a bond must not also carry a `related-to` relation.
+
+A bond states what one telling says, at one cited place.
+It carries no evidence grade, because it does not claim the tie is historical: it claims that the named telling says so.
+
+```yaml
+bonds:
+  - bond: child-of
+    target: person.<the parent>
+    role: father            # father or mother; child-of only
+    parentage: birth        # birth, adoptive, foster, divine, boon or emanation; child-of only
+    telling: valmiki-ce
+    sources:
+      - { id: src.<a registered edition>, locator: "<kanda.sarga.verse>" }
+    note: <a qualification the text itself makes>
+```
+
+The vocabulary is `child-of`, `spouse-of`, `kin-of`, `incarnation-of`, `ally-of`, `devotee-of`, `minister-of`, `servant-of`, `slain-by` and `cursed-by`.
+Each reads as a sentence with the entity that declares it as the subject.
+
+- Author every bond in one direction only.
+  There is no `parent-of`: write `child-of` on the child, and the build derives the parent's side.
+- `spouse-of` and `ally-of` read the same both ways, so each is authored once, on one of the two records, for every telling.
+- `slain-by` and `cursed-by` may be mutual, when the text has two figures kill or curse each other; no other bond may be authored in both directions.
+- Every bond names its `telling` and cites at least one source with a locator.
+- Both ends of a bond are persons.
+- A person has at most one birth father and one birth mother in a telling.
+  A divine father, a parent by boon, an adoptive parent or a foster parent stands beside the birth parents with its own `parentage`, and another telling may name different parents.
+- Use `note` for a qualification the text makes, such as the portion of a deity an incarnation carries.
+  A note is translatable (section 15); nothing else of a bond is.
+- Birth descent may not loop, within a telling or across them.
+
+`kin-of` records kinship that a text states outright and the parent links cannot produce, because a parent in between is unnamed.
+It carries a required `relation`: `maternal-uncle`, `paternal-uncle`, `maternal-aunt`, `paternal-aunt`, `grandparent`, `grandchild`, `nephew-niece`, `cousin`, `parent-in-law`, `child-in-law`, `sibling-in-law` or `sibling`.
+
+```yaml
+bonds:
+  - bond: kin-of
+    target: person.<the uncle>
+    relation: maternal-uncle   # the target is this entity's maternal uncle
+    telling: valmiki-ce
+    sources:
+      - { id: src.<a registered edition>, locator: "<kanda.sarga.verse>" }
+```
+
+- The `relation` says what the target is to the entity that declares the bond: "X kin-of Y, relation maternal-uncle" means Y is X's maternal uncle.
+- Author it from the younger or junior side, on one record only; the other side is derived and labelled from the catalogue.
+- Use it only where the text names the kinship and the parents that would produce it are not recorded.
+  `relation: sibling` is for siblings the text calls siblings without naming their parents.
+- Where `child-of` and `spouse-of` bonds of the same telling already give the kinship, the validator warns that the `kin-of` bond is redundant; record the parents instead.
+
+A text sometimes contradicts itself: one verse makes a figure another's elder brother, a later one his son.
+Record both statements in the same telling, each as its own bond with its own locator, and resolve neither.
+The validator accepts them: the same statement twice (same target, kind, role or relation, and telling) is the only duplicate, and two birth fathers or two birth mothers in one telling are a warning when they are cited to different places and an error only when cited to the same place.
+
+Never author what the build derives.
+From the bonds of one telling it derives the parents and children, full siblings (both birth parents shared), half-siblings (one shared, and a different one recorded for each on the other side), siblings (one shared, and the telling silent on the other parent of either), siblings by adoption or fostering, co-wives, and parents-in-law and children-in-law.
+Divine, boon and emanation parentage is shown and derives nothing: two figures fathered by the same deity are not thereby siblings.
+The site words a bond as "As told in <telling> <locator>".
+
+## 19. Lineages and name-only nodes
+
+A lineage is one recitation of a house's line: the line as one telling gives it, at one cited place.
+It lives at `content/lineages/<slug>.yaml` with id `lineage.<slug>`.
+
+```yaml
+id: lineage.<house>-<telling>-<occasion>
+house: polity.<the house>
+telling: valmiki-ce
+context: <who recites the line, to whom, on what occasion>
+source: { id: src.<a registered edition>, locator: "<the place of the recitation>" }
+members:
+  - node: <key>
+    name: { en: <Name>, iast: <Nāma> }
+  - entity: person.<an entity of the archive>
+    link: son
+  - node: <another key>
+    name: { en: <Name> }
+    link: descendant
+review: { status: draft, author: <model or person> }
+```
+
+- Members are in the order recited, eldest first, and every member after the first says how it follows the one before it: `son`, `successor` or `descendant`.
+  Use `son` only where the text says son; `successor` where it gives the next ruler; `descendant` where it skips generations.
+- A member is an `entity` of the archive, or a name-only `node` for a figure the texts only list.
+  A node has a key and a name and no page of its own.
+- A node key may not be the slug of an existing entity: name the entity instead, so one figure is never both a page and a node.
+- Use the same node key for the same figure in every recitation of a house.
+  The key is how recitations are aligned; the `name` is what this recitation calls the figure, and may differ between recitations.
+- A figure appears once in a lineage.
+- A lineage never creates a bond.
+  A `son` link between two entities must already be a `child-of` bond in the same telling, or the validator rejects it.
+- Texts disagree about a line, and each recitation is recorded as it stands.
+  Never correct one recitation to match another, and never fill a gap from a different telling.
+  The comparison view aligns the recitations of a house and shows the gaps.
+
+## 20. Original prose only
+
+Every summary, claim, note and article is written in the archive's own words.
+
+- Never copy a translation, in whole or in part, and never paraphrase one sentence by sentence.
+- Never quote a translated verse as content; cite the place and state what the text says there.
+- A short quotation of a published scholar is marked as a quotation and cited with a page.
+- Never invent a source, an identifier, a file name or a locator.
+  If the place cannot be found in the edition, the statement is not made.
+
+## 21. Deities
+
+A deity is a `person` entity, like any figure who acts in a story, and carries the tag `deity`.
+There is no deity type and no deity kind: kinds are the rings of the Kaalchakra, and a deity is drawn on the ring of persons.
+A deity may be either end of a bond: a divine father is a `child-of` bond with `parentage: divine`, an incarnation is `incarnation-of`, a worshipper is `devotee-of`.
+A deity's datings are traditional reckoning, grade D, unless a dating is of the worship of the deity and has its own scholarly evidence, which belongs on the tradition or the site.
+
+## 22. Ramayana corpus rules
+
+These rules hold for the Ramayana and, with the corpus name changed, for any story corpus the archive takes on.
+
+- An entity of the corpus carries `corpus: [ramayana]` and an `attested` list (section 16).
+- The critical edition of the Valmiki Ramayana (`valmiki-ce`) is read first, and is the default telling.
+  A passage that the critical edition places in its apparatus or appendix is cited there, with the appendix locator, and described as outside the constituted text.
+- Every other telling is named and shown with its own source.
+  An episode that is known from a later telling and absent from the critical edition is attributed to the telling that has it; check before you attribute, and never assume.
+- The hard episodes (the killing of Vali, the fire ordeal, the exile of Sita, Shambuka, Shurpanakha) are told as the text tells them, with the readings of the classical commentators and of scholarship beside them, each cited.
+  The archive gives no editorial verdict on them.
+- The date of the events is the subject of an existing debate page; a corpus entity carries the traditional reckoning as grade D and does not restate that debate.
+- A wheel cluster (`content/clusters.yaml`) gathers the members of the corpus that carry only traditional datings into one mark on the Kaalchakra, with a count.
+  An entity of the corpus that scholarship dates (a text, a festival, a modern dispute, a retelling) is never clustered and keeps its own mark at its scholarly date.
+  An entity in more than one clustered corpus is gathered by the cluster of the corpus it lists first in `corpus`, so list its home corpus first.
+  Members keep their pages and their datings.
+- New records are `review.status: draft` with the drafting model or person as `author`, and every drafted batch is reviewed by a different model or person before it is merged.

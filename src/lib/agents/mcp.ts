@@ -6,7 +6,7 @@
  * search runs over /agents/index.json (src/lib/agents/agent-index.ts), and a page is its Markdown rendition. Every
  * result carries the page URL and its Markdown URL, for citation.
  *
- * The record tools (get_entity, get_article, get_source, list_debates, get_debate, timeline, cite) answer with
+ * The record tools (get_entity, get_article, get_source, list_debates, get_debate, timeline, cite, get_family, get_lineage) answer with
  * structured data from the open data export, /data/archive.json (src/lib/mcp/tools.ts, shared with the A2A agent):
  * every dating with its grade, method and lens, every claim with its cited works, relations, and how to cite.
  *
@@ -83,7 +83,8 @@ export const MCP_INSTRUCTIONS =
   'history. Use search_archive to find pages, then read_page for the full record with its datings, graded claims and ' +
   'citations, or get_entity, get_article, get_source and get_debate for the same record as structured data; timeline ' +
   'lists entities in a span of years (negative years are BCE, no year 0) and cite gives a citation, BibTeX and the ' +
-  'licence. Cite the page URL and give the evidence grade when you repeat a claim. Content is CC BY-SA 4.0.';
+  'licence. get_family gives the kinship of a person and get_lineage the recited line of a house, every tie with the ' +
+  'telling that states it and its locator; tellings that disagree are all given. Cite the page URL and give the evidence grade when you repeat a claim. Content is CC BY-SA 4.0.';
 
 function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): McpServer {
   const server = new McpServer(

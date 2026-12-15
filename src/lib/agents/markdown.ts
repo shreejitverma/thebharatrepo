@@ -15,7 +15,13 @@ import { CITATION_GROUP, extractCitations, parseCitationGroup } from '../content
 import type { CitationRef, Dating, Entity, Source } from '../content/schema';
 import {
   CATEGORY_LABELS,
+  BOND_INBOUND_LABELS,
+  BOND_LABELS,
   GRADE_LABELS,
+  KIN_LABELS,
+  KIN_RELATION_INBOUND_LABELS,
+  KIN_RELATION_LABELS,
+  PARENTAGE_LABELS,
   KIND_LABELS,
   METHOD_LABELS,
   READING_LEVEL_LABELS,
@@ -27,6 +33,7 @@ import {
 import { primaryDating, rankDatings, summarizeDatings } from '../content/lens';
 import { buildReferences, toCitationUse, type CitedBy, type EntityContext } from '../content/references';
 import { relationGroups } from '../content/relations';
+import { FAMILY_GROUPS, kinshipOf, type Family, type KinLink } from '../content/kinship';
 import { debateHref, debatePlacement, placementLabel, publishedDebates } from '../content/debates';
 import { learnHref, pathPlacement, pathsForEntity, resolveSteps } from '../content/learning';
 import { entityHref, sourceHref } from '../content/hrefs';
@@ -164,6 +171,53 @@ function years(x: { from?: number; to?: number }): string {
 
 /* ---------- Entities ---------- */
 
+const FAMILY_HEADINGS: Record<(typeof FAMILY_GROUPS)[number], string> = { parents: 'Parents', spouses: 'Spouses', siblings: 'Siblings', children: 'Children', coSpouses: 'Co-spouses', inLaws: 'In-laws' };
+
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * The Family section of a person's page: the kinship the build derives from the authored bonds (kinship.ts), each
+ * line with the telling that says so and, for a parent, child or spouse, the place in its text. Empty for an entity
+ * without bonds, so every other page is unchanged.
+ */
+function familySection(ctx: MarkdownContext, e: Entity, refs: References): string[] {
+  const g = ctx.graph;
+  const family: Family | undefined = kinshipOf(g).get(e.id);
+  if (!family) return [];
+  const person = (id: string) => {
+    const other = g.entities.get(id);
+    return other ? link(ctx, other.names.en, entityHref(other.id)) : escapeMarkdown(id);
+  };
+  const told = (telling: string) => fmtTold(g.tellings.get(telling)?.label ?? telling);
+  const kin = (l: KinLink) =>
+    `- ${capital(KIN_LABELS[l.term])}: ${person(l.id)}` +
+    (l.parentage ? `, ${PARENTAGE_LABELS[l.parentage]}` : '') +
+    (l.via?.length ? `, through ${l.via.map(person).join(' and ')}` : '') +
+    `. ${told(l.telling)}.` +
+    (l.note ? ` ${escapeMarkdown(l.note)}` : '') +
+    (l.sources?.length ? ` Sources: ${refs.marker(l.sources)}` : '');
+  const out = ['## Family', '', 'Each line gives a tie as one telling of the story states it, with that telling named. A tie without a source line is derived from the parent, child and spouse ties of the same telling.', ''];
+  for (const group of FAMILY_GROUPS) {
+    if (!family[group].length) continue;
+    out.push(`### ${FAMILY_HEADINGS[group]}`, '', ...family[group].map(kin), '');
+  }
+  if (family.ties.length) {
+    out.push('### Other bonds', '', `Each line reads "${escapeMarkdown(e.names.en)} <bond> <person>"; a line that names a kinship says what that person is to ${escapeMarkdown(e.names.en)}, as the text states it.`, '');
+    for (const t of family.ties) {
+      // A stated kinship names what the other person is to this one: "Maternal uncle: X", and from the other end "Sister's child: Y".
+      const label = t.relation ? `${(t.direction === 'outbound' ? KIN_RELATION_LABELS : KIN_RELATION_INBOUND_LABELS)[t.relation]}:` : t.direction === 'outbound' ? BOND_LABELS[t.bond] : BOND_INBOUND_LABELS[t.bond];
+      out.push(`- ${capital(label)} ${person(t.id)}. ${told(t.telling)}.${t.note ? ` ${escapeMarkdown(t.note)}` : ''} Sources: ${refs.marker(t.sources)}`);
+    }
+    out.push('');
+  }
+  return out;
+}
+
+/** "As told in <telling>": the locator is given with the numbered source that follows. */
+function fmtTold(telling: string): string {
+  return `As told in ${escapeMarkdown(telling)}`;
+}
+
 export function entityMarkdown(ctx: MarkdownContext, e: Entity): string {
   const g = ctx.graph;
   const path = entityHref(e.id);
@@ -214,6 +268,7 @@ export function entityMarkdown(ctx: MarkdownContext, e: Entity): string {
       body.push('');
     }
   }
+  body.push(...familySection(ctx, e, refs));
   const debates = publishedDebates(g.debates).filter((d) => d.relatedEntities.includes(e.id));
   if (debates.length) body.push('## Debates', '', ...debates.map((d) => `- ${link(ctx, d.title, debateHref(d))}: ${escapeMarkdown(d.question)}`), '');
   const paths = pathsForEntity(g, e.id);

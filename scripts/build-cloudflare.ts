@@ -30,7 +30,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
-import { E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
+import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
 import { LIMITS, agentData, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 
@@ -100,8 +100,15 @@ function fixturePages(): string[] {
       for (const f of fs.readdirSync(path.join(entities, type))) if (f.endsWith('.yaml')) pages.push(`archive/${type}/${f.slice(0, -'.yaml'.length)}`);
     }
   }
+  if (fs.existsSync(E2E_FIXTURE_ARTICLES)) {
+    for (const category of fs.readdirSync(E2E_FIXTURE_ARTICLES)) {
+      for (const f of fs.readdirSync(path.join(E2E_FIXTURE_ARTICLES, category))) if (f.endsWith('.md')) pages.push(`${category}/${f.slice(0, -'.md'.length)}`);
+    }
+  }
   const debates = path.join(E2E_FIXTURE_ROOT, 'debates');
   if (fs.existsSync(debates)) for (const f of fs.readdirSync(debates)) if (f.endsWith('.yaml')) pages.push(`debates/${f.slice(0, -'.yaml'.length)}`);
+  const sources = path.join(E2E_FIXTURE_ROOT, 'sources');
+  if (fs.existsSync(sources)) for (const f of fs.readdirSync(sources)) if (f.endsWith('.yaml')) pages.push(`sources/${f.slice(0, -'.yaml'.length)}`);
   return pages;
 }
 

@@ -1,0 +1,44 @@
+# Test fixture, not content: part of the fictional two-house family that exercises bonds, tellings, lineages and
+# wheel clusters end to end (docs/ramayana/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.e2e-fixture-younger-prince
+type: person
+kind: person
+names:
+  en: "Test fixture: the younger prince"
+summary: >-
+  A fictional prince of the first test house, son of the second queen and half-brother of the heir.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3000 BCE"
+      latest: "3000 BCE"
+      precision: millennium
+      circa: true
+    grade: D
+    label: Test fixture reckoning
+    sources:
+      - { id: src.e2e-fixture-first-recension, locator: "1.1.1" }
+corpus:
+  - e2e-fixture-epic
+attested:
+  - { telling: e2e-fixture-first-telling, source: src.e2e-fixture-first-recension, locator: "1.1.1" }
+bonds:
+  - bond: child-of
+    target: person.e2e-fixture-elder-king
+    role: father
+    parentage: birth
+    telling: e2e-fixture-first-telling
+    sources:
+      - { id: src.e2e-fixture-first-recension, locator: "1.4.6" }
+  - bond: child-of
+    target: person.e2e-fixture-second-queen
+    role: mother
+    parentage: birth
+    telling: e2e-fixture-first-telling
+    sources:
+      - { id: src.e2e-fixture-first-recension, locator: "1.4.6" }
+tags:
+  - test-fixture
+review: { status: draft, author: test-fixture }

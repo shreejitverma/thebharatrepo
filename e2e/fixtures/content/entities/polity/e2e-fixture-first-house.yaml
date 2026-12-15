@@ -1,0 +1,26 @@
+# Test fixture, not content: part of the fictional two-house family that exercises bonds, tellings, lineages and
+# wheel clusters end to end (docs/ramayana/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: polity.e2e-fixture-first-house
+type: polity
+kind: polity
+names:
+  en: "Test fixture: the first house"
+summary: >-
+  The fictional royal house whose line two tellings recite differently. It stands outside the fixture corpus, so
+  the wheel cluster does not gather it.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3000 BCE"
+      latest: "3000 BCE"
+      precision: millennium
+      circa: true
+    grade: D
+    label: Test fixture reckoning
+    sources:
+      - { id: src.e2e-fixture-first-recension, locator: "1.2.1" }
+tags:
+  - test-fixture
+review: { status: draft, author: test-fixture }

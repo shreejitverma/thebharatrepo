@@ -344,7 +344,8 @@ Pages write CE and BCE. The MCP tools take and return historical years: negative
 2. Read the record: \`read_page\` gives any page as Markdown; \`get_entity\`, \`get_article\`, \`get_source\` and \`get_debate\` give it as structured data, with its datings, grades and lenses, its claims with citations, and its relations. \`timeline\` lists entities in a span of years.
 3. For a contested question, read the debate (\`list_debates\`, \`get_debate\`): each position at its strongest, with its evidence, proponents and objections.
 4. Follow the cited works (\`get_source\`): only verified identifiers (DOI, ISBN, OCLC) carry links.
-5. Records marked draft have not yet been reviewed by a subject editor; say so when it matters.
+5. For who is related to whom in an epic or Puranic story, use \`get_family\` (a person's parents, spouses, siblings and children) and \`get_lineage\` (the recited line of a house). Each tie names the telling that states it and its locator; when tellings disagree, report each with its own telling and never merge them.
+6. Records marked draft have not yet been reviewed by a subject editor; say so when it matters.
 
 ## How to answer
 

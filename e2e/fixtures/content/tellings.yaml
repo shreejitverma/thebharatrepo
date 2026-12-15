@@ -1,0 +1,14 @@
+# Test fixture, not content: part of the fictional two-house family that exercises bonds, tellings, lineages and
+# wheel clusters end to end (docs/ramayana/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+- id: e2e-fixture-first-telling
+  label: "Test fixture: first telling"
+  family: folk
+  editions:
+    - src.e2e-fixture-first-recension
+- id: e2e-fixture-second-telling
+  label: "Test fixture: second telling"
+  family: folk
+  editions:
+    - src.e2e-fixture-second-recension

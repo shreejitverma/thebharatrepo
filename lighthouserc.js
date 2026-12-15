@@ -19,8 +19,9 @@
  *   LCP: a hard load of search results (/search?q=...) paints its first result only after hydration and a chain
  *   of downloads (runtime, index entry, engine and metadata, index chunk, result fragments), so it cannot reach
  *   2.0 s with a static, client-searched index; that needs server-rendered results. It is held to a ratchet just
- *   above its measured 3.6 to 3.8 s (it was 4.5 s before the page chrome stopped prefetching other routes ahead of
- *   the search requests). The search page itself (/search) meets every other budget.
+ *   above its measured 2.8 s (4.5 s before the page chrome stopped prefetching other routes ahead of the search
+ *   requests, 3.6 to 3.8 s before the latin-ext fonts were subset to the IAST diacritics).
+ *   The search page itself (/search) meets every other budget.
  *
  * Page types measured: home, Kaalchakra (wheel and Map view), entity, article, search and search results, a source
  * record, the learning index and a learning path, a debate (the longest, the Mahabharata war), and the open data page.
@@ -100,7 +101,7 @@ module.exports = {
           assertions: {
             ...everyPage,
             'categories:performance': ['error', { minScore: 0.85, aggregationMethod: 'median' }],
-            'largest-contentful-paint': ['error', { maxNumericValue: 4000, aggregationMethod: 'median' }],
+            'largest-contentful-paint': ['error', { maxNumericValue: 3400, aggregationMethod: 'median' }],
           },
         },
         {

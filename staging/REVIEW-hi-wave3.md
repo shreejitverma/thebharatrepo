@@ -38,8 +38,10 @@ Every field was present, in the English order, with list lengths matching the En
 
 ## Doubts for human review
 
-- `science/ancient-astronomy` (English) says Nilakantha revised "the models of the inner planets" and then lists Mercury, Venus, Mars, Jupiter and Saturn; the Hindi follows the English, which an editor may want to correct at source.
-- `polity.rashtrakuta-dynasty` (English) says the dynasty ruled "from Manyakheta (Malkhed) after the reign of Amoghavarsha I", whereas Manyakheta is usually credited to Amoghavarsha I himself; the Hindi follows the English.
+- `science/ancient-astronomy` (English) said Nilakantha revised "the models of the inner planets" and then lists Mercury, Venus, Mars, Jupiter and Saturn; the Hindi followed the English.
+  Corrected at source in commit f6ed0f2 (all five planets), with the Hindi and its `basis` updated.
+- `polity.rashtrakuta-dynasty` (English) said the dynasty ruled "from Manyakheta (Malkhed) after the reign of Amoghavarsha I", whereas Manyakheta is usually credited to Amoghavarsha I himself.
+  Corrected at source in commit f6ed0f2 ("from the reign of"), with the Hindi and its `basis` updated.
 - "Persianate" is rendered फ़ारसी-प्रभावित संस्कृति वाला; a shorter specialist term may be preferred.
 - Large numbers keep the English grouping (150,000, 4,320,000) rather than Indian grouping (1,50,000); this matches earlier waves but is a house-style choice.
 - The kids path renders "5 plus 0" as 5 धन 0, the school-textbook form; जमा would be more colloquial.
