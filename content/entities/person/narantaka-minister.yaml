@@ -1,0 +1,55 @@
+id: person.narantaka-minister
+type: person
+kind: person
+names:
+  en: Narantaka (minister of Prahasta)
+  native: नरान्तक
+  qualifier: minister of Prahasta, killed by Dvivida; not Ravana's son
+summary: >-
+  Narantaka is one of the four ministers who go out with Prahasta in his sortie and kill many vanaras. Dvivida kills
+  him with a mountain peak. He is a different figure from Ravana's son Narantaka, whom Angada kills.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      As Prahasta's ministers fall on the vanaras, Dvivida kills Narantaka with a mountain peak.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15-16" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15" }
+bonds:
+  - bond: minister-of
+    target: person.prahasta
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15" }
+  - bond: slain-by
+    target: person.dvivida
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.16" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5
