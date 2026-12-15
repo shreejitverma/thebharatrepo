@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { KINDS } from '@/lib/content/labels';
 import { buildKaalchakraIndex, clusterPlace, type KcItem } from '@/lib/content/kaalchakra';
 import { familyGraph, p } from '@/lib/content/__fixtures__/family';
-import { drawnMarks, listOrder, listRows, markFor } from './clusterView';
+import { drawnMarks, listOrder, listRows, markedEntries, markFor } from './clusterView';
 import WheelSvg from './WheelSvg';
 import { orderedItems, toPlacedItem } from './shared';
 import { BADGE_R, wheelMarks, wheelMarksDocument } from './wheelMarks';
@@ -34,6 +34,31 @@ describe('drawnMarks', () => {
     const plain = buildKaalchakraIndex({ entities: familyGraph().entities });
     const some = new Set(plain.slice(0, 4).map((i) => i.id));
     expect(drawnMarks(plain, some, () => true)).toEqual(plain.filter((i) => some.has(i.id)));
+  });
+});
+
+describe('markedEntries', () => {
+  const byId = new Map(index.map((i) => [i.id, i]));
+  const members = index.find((i) => i.id === CLUSTER)!.members!;
+
+  it('gives the entries a mark stands for, every member of a matched cluster included, and never the cluster itself', () => {
+    const got = markedEntries(drawnMarks(index, all, () => true), byId, all, () => true).map((i) => i.id);
+    expect(new Set(got)).toEqual(new Set([HOUSE, ...members]));
+    expect(got).not.toContain(CLUSTER);
+  });
+
+  it('gives only the matching members when the cluster is drawn for them', () => {
+    const matched = new Set([p('heir')]);
+    expect(markedEntries(drawnMarks(index, matched, () => true), byId, matched, () => true).map((i) => i.id)).toEqual([p('heir')]);
+  });
+
+  it('gives the members whose kind is shown when the cluster matches the filters itself', () => {
+    const matched = new Set([CLUSTER]);
+    const kind = byId.get(p('heir'))!.kind;
+    const got = markedEntries(drawnMarks(index, matched, () => true), byId, matched, (m) => m.kind === kind);
+    expect(got.length).toBeGreaterThan(0);
+    expect(got.every((m) => m.kind === kind && members.includes(m.id))).toBe(true);
+    expect(markedEntries(drawnMarks(index, matched, () => true), byId, matched, () => false)).toEqual([]);
   });
 });
 
