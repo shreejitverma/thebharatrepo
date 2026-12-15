@@ -107,6 +107,8 @@ function fixturePages(): string[] {
   }
   const debates = path.join(E2E_FIXTURE_ROOT, 'debates');
   if (fs.existsSync(debates)) for (const f of fs.readdirSync(debates)) if (f.endsWith('.yaml')) pages.push(`debates/${f.slice(0, -'.yaml'.length)}`);
+  const sources = path.join(E2E_FIXTURE_ROOT, 'sources');
+  if (fs.existsSync(sources)) for (const f of fs.readdirSync(sources)) if (f.endsWith('.yaml')) pages.push(`sources/${f.slice(0, -'.yaml'.length)}`);
   return pages;
 }
 

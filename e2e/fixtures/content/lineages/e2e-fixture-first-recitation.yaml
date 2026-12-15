@@ -1,0 +1,23 @@
+# Test fixture, not content: part of the fictional two-house family that exercises bonds, tellings, lineages and
+# wheel clusters end to end (docs/ramayana/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: lineage.e2e-fixture-first-recitation
+house: polity.e2e-fixture-first-house
+telling: e2e-fixture-first-telling
+context: Recited by a fictional court bard at the heir's wedding.
+source: { id: src.e2e-fixture-first-recension, locator: "1.2.1-9" }
+members:
+  - node: e2e-fixture-founder
+    name: { en: "Fixture Founder" }
+  - node: e2e-fixture-second-ancestor
+    name: { en: "Fixture Second Ancestor" }
+    link: son
+  - node: e2e-fixture-third-ancestor
+    name: { en: "Fixture Third Ancestor" }
+    link: son
+  - entity: person.e2e-fixture-elder-king
+    link: descendant
+  - entity: person.e2e-fixture-heir
+    link: son
+review: { status: draft, author: test-fixture }
