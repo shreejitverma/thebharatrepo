@@ -1,8 +1,11 @@
 /**
- * Fails the build when an indexable archive record is more than MAX_RECORD_DEPTH static-link clicks from the site's
- * home page (/) or from the home page of its own language (/hi for a Hindi record), measured on the static export in
- * out/ (after scripts/build-cloudflare.ts has laid it out at its public paths). A crawler enters at /, so a Hindi
- * record must be close to it too: the footer links every language's listings (src/components/Footer.tsx).
+ * Finds every indexable archive record more than MAX_RECORD_DEPTH static-link clicks from the site's home page (/) or
+ * from the home page of its own language (/hi for a Hindi record), measured on the static export in out/ as
+ * scripts/build-cloudflare.ts lays it out at its public paths. A crawler enters at /, so a Hindi record must be close
+ * to it too: the footer links every language's listings (src/components/Footer.tsx).
+ *
+ * scripts/build-cloudflare.ts runs checkClickDepth() before it stamps the build as deployable, so a build with a
+ * record too deep fails and cannot be deployed. To run it again on a finished build:
  *
  *   npx tsx scripts/check-click-depth.ts
  *
@@ -25,11 +28,6 @@ import { MAX_RECORD_DEPTH, clickDepths, followedLinks } from '../src/lib/seo/cli
 
 const OUT_DIR = path.join(ROOT, 'out');
 const RECORD = /^(?:\/[a-z]{2})?\/archive\/[a-z]+\/[a-z0-9-]+$/;
-
-function fail(message: string): never {
-  console.log(`error: check-click-depth: ${message}`);
-  process.exit(1);
-}
 
 /** The built file of a public path: /x is out/x.html, the home page out/index.html. */
 function fileOf(page: string): string {
@@ -54,9 +52,17 @@ function recordPages(): string[] {
   return pages.sort();
 }
 
-function main() {
+export interface ClickDepthReport {
+  /** The counts of each measure, the first problems, and the time taken, to print. */
+  lines: string[];
+  /** Every indexable record deeper than MAX_RECORD_DEPTH or unreachable, once per measure. */
+  problems: string[];
+}
+
+/** Measures out/, laid out by scripts/build-cloudflare.ts (English at the unprefixed URLs). */
+export function checkClickDepth(): ClickDepthReport {
   const started = performance.now();
-  if (!fs.existsSync(fileOf('/'))) fail('out/index.html is missing: run `npm run build:cloudflare` first');
+  if (!fs.existsSync(fileOf('/'))) throw new Error('out/index.html is missing: run `npm run build:cloudflare` first');
   const cache = new Map<string, string[] | null>();
   const links = (page: string): string[] | undefined => {
     let found = cache.get(page);
@@ -73,7 +79,7 @@ function main() {
     const head = readHead(`${SITE_URL}${page}`, fs.readFileSync(fileOf(page), 'utf8'));
     return !head.noindex && head.canonical === `${SITE_URL}${page}`;
   });
-  if (!indexable.length) fail('found no indexable record pages in out/');
+  if (!indexable.length) throw new Error('found no indexable record pages in out/');
 
   const wholeArchive = new Set(LOCALE_CODES.map((l) => localePath(l, '/archive')));
   const withoutIndex = (page: string) => (wholeArchive.has(page) ? undefined : links(page));
@@ -90,6 +96,7 @@ function main() {
     { name: 'every page', depths: fromHomes(links) },
     { name: 'without the whole-archive index', depths: fromHomes(withoutIndex) },
   ];
+  const lines: string[] = [];
   const problems: string[] = [];
   for (const run of runs) {
     const histogram = new Map<number, number>();
@@ -103,13 +110,24 @@ function main() {
       }
     }
     const spread = [...histogram].sort((a, b) => a[0] - b[0]).map(([d, n]) => `${n} at ${d}`).join(', ');
-    console.log(`check-click-depth: ${run.name}: ${indexable.length} indexable records, deepest ${deepest} click(s) from / and from their language's home page; ${spread}`);
+    lines.push(`check-click-depth: ${run.name}: ${indexable.length} indexable records, deepest ${deepest} click(s) from / and from their language's home page; ${spread}`);
   }
-  if (problems.length) {
-    for (const p of problems.slice(0, 20)) console.log(`  ${p}`);
-    fail(`${problems.length} indexable record(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page`);
-  }
-  console.log(`check-click-depth: ${records.length - indexable.length} record pages are not indexable (fallback copies); ${cache.size} pages read; ${((performance.now() - started) / 1000).toFixed(1)} s`);
+  for (const p of problems.slice(0, 20)) lines.push(`  ${p}`);
+  if (problems.length > 20) lines.push(`  and ${problems.length - 20} more`);
+  lines.push(`check-click-depth: ${records.length - indexable.length} record pages are not indexable (fallback copies); ${cache.size} pages read; ${((performance.now() - started) / 1000).toFixed(1)} s`);
+  return { lines, problems };
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {
+  try {
+    const report = checkClickDepth();
+    for (const line of report.lines) console.log(line);
+    if (report.problems.length) {
+      console.log(`error: check-click-depth: ${report.problems.length} indexable record(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page`);
+      process.exitCode = 1;
+    }
+  } catch (error) {
+    console.log(`error: check-click-depth: ${(error as Error).message}`);
+    process.exitCode = 1;
+  }
+}

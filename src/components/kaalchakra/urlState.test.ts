@@ -148,6 +148,12 @@ describe('canonical URLs', () => {
     expect(serialise({ ...DEFAULT, view: 'river', win: { start: 1 / 3, end: 2 / 3 } })).toBe('view=river&win=0.33333,0.66667');
     expect(serialise({ ...DEFAULT, view: 'river', win: { start: -0, end: 0.5 } })).toBe('view=river&win=0.00000,0.50000');
   });
+  it('leaves out a River window that rounds to the whole axis, as it leaves out the whole axis itself', () => {
+    const written = serialise({ ...DEFAULT, view: 'river', win: { start: 0.000003, end: 0.999999 } });
+    expect(written).toBe('view=river');
+    expect(isCanonicalQuery(written)).toBe(true);
+    expect(serialise({ ...DEFAULT, view: 'river', win: { start: 0.000003, end: 0.5 } })).toBe('view=river&win=0.00000,0.50000');
+  });
   it('treats a server deep link as canonical: the Kaalchakra leaves it as it is on load', () => {
     // The links the archive, article, debate and learning pages render (hrefs.ts), across the whole axis and its edges.
     const us = [0, 1e-7, 0.00001, 0.019999, 0.02, 0.5, 0.123456789, 0.98, 0.99999, 1, ...Array.from({ length: 500 }, (_, i) => (i * 7919) % 1000 / 1000 + i / 1e7)];

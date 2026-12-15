@@ -158,7 +158,8 @@ export function serialise(s: State, items: ReadonlyMap<string, StateItem>): stri
   if (s.sel) q.id = s.sel;
   // Reduced motion changes the default view, so its readers always get an explicit view: their links then open the same view for everyone.
   if (s.view !== DEFAULT.view || prefersReducedMotion()) q.view = s.view;
-  if (s.view === 'river' && (s.win.start > 0 || s.win.end < 1)) q.win = formatWindow(s.win);
+  const win = { start: roundWindowEdge(s.win.start), end: roundWindowEdge(s.win.end) };
+  if (s.view === 'river' && (win.start > 0 || win.end < 1)) q.win = formatWindow(win);
   if (s.lens !== DEFAULT.lens) q.lens = s.lens;
   if (s.cal !== DEFAULT.cal) q.cal = s.cal;
   if (s.kinds.length !== KINDS.length) q.kinds = s.kinds.join(',');

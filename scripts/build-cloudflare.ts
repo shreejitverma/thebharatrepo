@@ -17,7 +17,9 @@
  *    room left.
  * 6. Indexing: the sitemaps, canonical URLs and hreflang alternates of the laid-out export are checked together
  *    (scripts/seo-verify.ts, src/lib/seo/verify.ts); any problem fails the build before it is stamped.
- * 7. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
+ * 7. Click depth: every indexable archive record must be within MAX_RECORD_DEPTH static-link clicks of the home pages
+ *    (scripts/check-click-depth.ts); a record deeper fails the build before it is stamped.
+ * 8. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
  *    DEPLOY_TARGET=cloudflare may: that is the build next.config.ts guarded against the e2e fixture content and
  *    the debates preview, and scripts/cloudflare-deploy.ts refuses any other. As a second check the output itself
  *    must hold no page of an e2e fixture record or of an unpublished debate.
@@ -35,6 +37,8 @@ import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
 import { LIMITS, agentData, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
+import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
+import { checkClickDepth } from './check-click-depth';
 import { reportLines, verifyExport } from './seo-verify';
 
 export const OUT_DIR = path.join(ROOT, 'out');
@@ -189,7 +193,12 @@ function main() {
   for (const line of reportLines(indexing)) console.log(line);
   if (indexing.problems.length) fail(`the export has ${indexing.problems.length} indexing problem(s), listed above (src/lib/seo/verify.ts says what each rule is for)`);
 
-  // 7. The stamp.
+  // 7. Click depth: how far each indexable record is from the home pages over static links.
+  const depth = checkClickDepth();
+  for (const line of depth.lines) console.log(line);
+  if (depth.problems.length) fail(`${depth.problems.length} indexable record(s) deeper than ${MAX_RECORD_DEPTH} clicks from a home page, listed above`);
+
+  // 8. The stamp.
   const host = deploymentHost();
   let reason: string | null = host === 'Cloudflare' ? null : 'built without DEPLOY_TARGET=cloudflare, so the deploy guards did not run (an end-to-end or local build)';
   if (!reason && debatesPreview()) reason = 'built with DEBATES_PREVIEW=1';

@@ -10,7 +10,7 @@
     "build:e2e": "CONTENT_ROOTS=content:e2e/fixtures/content npm run build",
     "build:cloudflare": "DEPLOY_TARGET=cloudflare npm run build:cloudflare:steps",
     "build:cloudflare:e2e": "BUILD_TARGET=cloudflare CONTENT_ROOTS=content:e2e/fixtures/content npm run build:cloudflare:steps",
-    "build:cloudflare:steps": "npm run build && tsx scripts/build-cloudflare.ts && tsx scripts/check-click-depth.ts",
+    "build:cloudflare:steps": "npm run build && tsx scripts/build-cloudflare.ts",
     "preview:cloudflare": "tsx scripts/cloudflare-serve.ts",
     "deploy:cloudflare": "tsx scripts/cloudflare-deploy.ts",
     "start": "next start",

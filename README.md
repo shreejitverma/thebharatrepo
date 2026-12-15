@@ -464,7 +464,7 @@ No record slug may be `page`, the listing's page directory (`src/lib/content/lis
 Related records (`src/lib/content/related-records.ts`): up to eight records the page does not already link as connections, ranked by a polity both are connected to, then any other record both are connected to, then shared sources weighted by how specific each source is, with an overlapping period and then the nearest date breaking ties; records of the same type and period fill a short list.
 They are worked out from the English graph, so every language lists the same records.
 
-`scripts/check-click-depth.ts`, the last step of `npm run build:cloudflare`, reads the static export and fails the build when an indexable record (not noindex, its own canonical) is more than three clicks from the home page `/` or from its language's home page, over every page and again with `/archive` left out.
+`scripts/check-click-depth.ts`, run by `scripts/build-cloudflare.ts` before it stamps the build as deployable, reads the static export and fails the build when an indexable record (not noindex, its own canonical) is more than three clicks from the home page `/` or from its language's home page, over every page and again with `/archive` left out.
 On the build of 2026-12-15 (3,188 indexable records, English and Hindi, each measured from `/` and from its language's home page): at most three clicks over every page (3,014 at two, 174 at three) and without `/archive` (1,800 at two, 1,388 at three).
 
 ## Deployment
