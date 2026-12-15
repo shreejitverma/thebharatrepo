@@ -51,6 +51,7 @@ bonds:
     role: father
     parentage: birth
     telling: valmiki-ce
+    speaker: person.rama
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.79.9" }
 tags:

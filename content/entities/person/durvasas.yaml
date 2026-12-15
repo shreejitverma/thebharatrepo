@@ -55,6 +55,7 @@ bonds:
     role: father
     parentage: birth
     telling: valmiki-ce
+    speaker: person.sumantra
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.50.2" }
 tags:
