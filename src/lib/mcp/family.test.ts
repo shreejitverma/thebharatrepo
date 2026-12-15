@@ -52,11 +52,11 @@ describe('kinship in the open data export', () => {
     expect(exported.lineages.map((l) => l.id)).toEqual(['lineage.e2e-fixture-first-recitation', 'lineage.e2e-fixture-second-recitation']);
     expect(exported.lineages[0]).not.toHaveProperty('file');
     expect(exported.lineages[0].members[0]).toEqual({ name: { en: 'Fixture Founder' }, node: 'e2e-fixture-founder' });
-    expect(exported.clusters).toEqual([expect.objectContaining({ id: 'e2e-fixture-epic', corpus: 'e2e-fixture-epic', hub: '/archive', kind: 'person' })]);
+    expect(exported.clusters).toEqual([expect.objectContaining({ id: 'e2e-fixture-epic', corpus: 'e2e-fixture-epic', hub: '/ramayana', kind: 'person' })]);
     const heir = exported.entities.find((e) => e.id === p('heir'))!;
     expect(heir.bonds).toHaveLength(3);
     expect(heir.bonds![2]).toEqual({ bond: 'child-of', note: expect.stringContaining('share in the birth'), parentage: 'divine', role: 'father', sources: [{ id: FIRST_SOURCE, locator: '1.4.3-5' }], target: p('sky-deity'), telling: FIRST_TELLING });
-    expect(heir.corpus).toEqual(['e2e-fixture-epic']);
+    expect(heir.corpus).toEqual(['e2e-fixture-epic', 'ramayana']);
     expect(heir.attested).toEqual([{ locator: '1.1.1', source: FIRST_SOURCE, telling: FIRST_TELLING }]);
     expect(heir.claims[0]).toMatchObject({ telling: SECOND_TELLING });
     expect(exported.sources.find((s) => s.id === FIRST_SOURCE)).toMatchObject({ locatorScheme: 'book.chapter.verse|App.I.n' });
