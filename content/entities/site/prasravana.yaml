@@ -48,6 +48,13 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.26.6" }
+  - text: >-
+      The next sarga, with no move between, has Rama speaking to Lakshmana as he dwells on the back of Malyavat
+      when the rains arrive; the text does not say whether Malyavat is another name for Prasravana or a ridge of
+      it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.27.1-2" }
 relations:
   - { kind: related-to, target: site.kishkindha }
 corpus:
