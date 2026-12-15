@@ -4,7 +4,7 @@ import { ACCEPTS_MARKDOWN, discoveryHeaders, homeMarkdownRewrite } from '../agen
 import { publicPages } from '../agents/pages';
 import { loadContentUncached } from '../content/load';
 import { aliasRedirects, sourceAliasRedirects } from '../content/redirects';
-import { LIMITS, SITE_HEADERS, aliasPagePaths, discoveryRouting, headersFile, markdownPagesPattern, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
+import { FILE_BUDGET_SHARE, LIMITS, SITE_HEADERS, aliasPagePaths, fileCountCheck, discoveryRouting, headersFile, markdownPagesPattern, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
 import { cloudflareBuild, deploymentHost } from './target';
 
 /** wrangler.jsonc with its comment lines dropped; no value in it holds "//" at the start of a line. */
@@ -278,4 +278,33 @@ describe('the Worker routes', () => {
       expect(workerRunsFirst(patterns, path), path).toBe(false);
     }
   }, 30_000);
+});
+
+describe('the file budget', () => {
+  const budget = LIMITS.files * FILE_BUDGET_SHARE;
+
+  it('fails a build over 90% of the limit, well before Cloudflare would refuse the deploy', () => {
+    expect(budget).toBe(90_000);
+    expect(fileCountCheck(budget).level).not.toBe('error');
+    const over = fileCountCheck(budget + 1);
+    expect(over.level).toBe('error');
+    expect(over.message).toContain('90,001 static asset files');
+    expect(over.message).toContain('budget of 90,000');
+    expect(over.message).toContain('File count and limits');
+    expect(fileCountCheck(LIMITS.files + 1).level).toBe('error');
+  });
+
+  it('warns above 80% and states the room left below the budget', () => {
+    expect(fileCountCheck(80_000).level).toBe('ok');
+    const near = fileCountCheck(85_000);
+    expect(near.level).toBe('warning');
+    expect(near.message).toContain('85.0% of the 100,000');
+    expect(near.message).toContain('5,000 below the 90% budget');
+  });
+
+  it('reports the count of a build well within the budget', () => {
+    const fine = fileCountCheck(65_933);
+    expect(fine).toEqual({ level: 'ok', message: expect.stringContaining('65,933 static asset files, 65.9% of the 100,000') });
+    expect(fine.message).toContain('24,067 below the 90% budget');
+  });
 });

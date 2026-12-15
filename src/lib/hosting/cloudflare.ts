@@ -37,6 +37,42 @@ export const LIMITS = {
   fileBytes: 25 * 1024 * 1024,
 } as const;
 
+/**
+ * The share of LIMITS.files a build may use. Above it the build fails, in the pull request's production-export job
+ * and again in the deploy job before anything is uploaded, so growing content is stopped in review while the live
+ * site keeps serving the previous version, instead of a deploy failing at Cloudflare's hard limit. Above
+ * FILE_WARNING_SHARE the build passes and says how much room is left. docs/deploy/cloudflare.md, "File count".
+ */
+export const FILE_BUDGET_SHARE = 0.9;
+export const FILE_WARNING_SHARE = 0.8;
+
+export interface FileCountCheck {
+  level: 'ok' | 'warning' | 'error';
+  /** One line for the build log, with the count, the budget and the limit. */
+  message: string;
+}
+
+/** How a static export of `files` files stands against the file budget and Cloudflare's limit. */
+export function fileCountCheck(files: number): FileCountCheck {
+  const budget = Math.floor(LIMITS.files * FILE_BUDGET_SHARE);
+  const percent = `${((files / LIMITS.files) * 100).toFixed(1)}%`;
+  const count = `${files.toLocaleString('en-US')} static asset files, ${percent} of the ${LIMITS.files.toLocaleString('en-US')} Cloudflare allows per Worker version on Workers Paid`;
+  if (files > budget) {
+    return {
+      level: 'error',
+      message:
+        `${count}: over the build's budget of ${budget.toLocaleString('en-US')} (${FILE_BUDGET_SHARE * 100}%). ` +
+        `Nothing is deployed from this build, so production keeps its current version. Reduce the file count before adding content ` +
+        `(docs/deploy/cloudflare.md, "File count and limits", lists what to trim).`,
+    };
+  }
+  const room = `${(budget - files).toLocaleString('en-US')} below the ${FILE_BUDGET_SHARE * 100}% budget at which the build fails`;
+  if (files > LIMITS.files * FILE_WARNING_SHARE) {
+    return { level: 'warning', message: `${count}, ${room}. Plan a reduction now (docs/deploy/cloudflare.md, "File count and limits").` };
+  }
+  return { level: 'ok', message: `${count}, ${room}.` };
+}
+
 /** Sent with every response. Vercel adds both to everything it serves, so the open data stays readable cross-origin. */
 export const SITE_HEADERS: Readonly<Record<string, string>> = {
   'Strict-Transport-Security': 'max-age=63072000',

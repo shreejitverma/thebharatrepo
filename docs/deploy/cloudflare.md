@@ -160,34 +160,58 @@ Not compared by the script, and worth knowing:
 
 ## File count and limits
 
-Measured by `build-cloudflare.ts`, which prints the numbers on every build and fails a build that exceeds a limit.
-The figures below are `npm run build:cloudflare` on 2026-12-06, at 2,116 entities, 82 articles, 2,097 sources, 16 learning paths and 10 debates in 2 languages; every build prints the current ones.
+Measured by `build-cloudflare.ts`, which prints the file count on every build (in GitHub Actions also as an annotation on the run) and fails a build that exceeds a limit.
+The file count has a budget below Cloudflare's limit: a build over 90% of it fails, and one over 80% passes with a warning (`fileCountCheck` in `src/lib/hosting/cloudflare.ts`).
+The pull request's `production-export` job runs that build, so content that would take the site over the budget is stopped in review; the deploy job runs it again before anything is uploaded, so a failing build leaves production on its current version.
+The figures below are `npm run build:cloudflare` on 2026-12-15, at 2,412 entities and 2,149 sources in 2 languages; every build prints the current ones.
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
-| Files per Worker version | 68,195 | 100,000 | 68.2%, 31,805 to spare |
-| Largest file | 8.9 MiB (`data/archive.json`) | 25 MiB | 36% |
-| Total size | 1,651 MiB | none stated | |
-| `_redirects` static rules | 39 | 2,000 | 2% |
-| `_redirects` dynamic rules | 2 | 100 | 2% |
+| Files per Worker version | 65,932 | 100,000 (budget 90,000) | 65.9%, 24,068 below the budget |
+| Largest file | 14.6 MiB (`data/archive.json`) | 25 MiB | 58% |
+| Total size | 1,724 MiB | none stated | |
+| `_redirects` static and dynamic rules | 43 | 2,000 and 100 | 2% |
 | `_headers` rules | 23 | 100 | 23% |
 | `run_worker_first` entries | 29 | 100 | 29% |
 
 Workers Free allows 20,000 files, so the site needs Workers Paid.
-The limits were read from <https://developers.cloudflare.com/workers/platform/limits/#static-assets> on 2026-12-06.
+The limits were read from <https://developers.cloudflare.com/workers/platform/limits/#static-assets> on 2026-12-15 ("Files per Worker version: 20,000 Free, 100,000 Paid"; Wrangler 4.34.0 or later is needed for the higher limit, and this repository pins 4.171.0).
+Wrangler counts the paths in its asset manifest, so a file is counted once per path even where two paths hold the same bytes.
 
-What the files are: 34,832 per-segment payloads (`__next.*.txt`, four per page), 8,714 page payloads and text files (`.txt`), 8,709 pages (`.html`), 8,642 search fragments, 4,324 Markdown renditions, 2,453 JSON files, 241 Open Graph images (`og/`, 5.8 MiB), 16 Atom feeds, and a few hundred others.
-The social images and feeds added 260 files; the images are per page only where a page has its own title (articles, learning paths, debates, index and category pages), and entities share one per kind and language, because one per entity would have cost 4,232 files, about 4% of the limit, for an image that only repeats the page's title (README, "Social cards").
-The total size grew from 1,576 MiB with them and with the Open Graph, Twitter and breadcrumb markup that every page and its payload files now carry.
-Wrangler's own line, "Read 76,666 files from the assets directory", counts directories as well; the limit applies to files.
-Each record costs about 16 files: a page, five payload files and a search fragment in each of two languages, a Markdown rendition and its Kaalchakra text file per language.
-The room left is therefore about 2,000 more records at two languages, and a third language would not fit today.
+What the files are, by category:
 
-If the count nears the limit (the build warns at 90%), in order of preference:
+| Files | What | Requested by |
+|---|---|---|
+| 28,527 | Per-segment payloads, three per page: `__next._tree.txt`, the layout's `__next.$d$lang.txt` and the page's `__next.….__PAGE__.txt` | The router, to prefetch a link in view (after a `HEAD` of the page) |
+| 9,516 | Page payloads, `<page>.txt` | The router, for a navigation to a link with `prefetch={false}` or one not yet prefetched |
+| 9,511 | Pages, `.html` (4,757 English, 4,754 Hindi) | Browsers and crawlers |
+| 9,344 | Search fragments, `/pagefind/fragment` | Search, one per result shown |
+| 4,677 | Markdown renditions, `.md` | Agents (content negotiation and `rel="alternate"`) |
+| 3,762 | Open data, `/data` (3,749 of them Kaalchakra entry files, one per entity and translated language) | The Kaalchakra, when an entry is opened |
+| 269 | Open Graph images, `/og` | Link previews |
+| 238 | The rest of the search index, `/pagefind` | Search |
+| 88 | Scripts, styles, fonts, feeds, sitemaps and site files | Browsers, crawlers, feed readers |
 
-1. Drop the per-segment payloads (`__next.*.txt`, half of all files). The router uses them to prefetch a route in parts; without them it should fall back to the whole-page `.txt`, but that fallback was not tested here, so test soft navigation and prefetching before shipping it.
-2. Serve the search fragments (`/pagefind/fragment`, 8,644 files) from R2 behind the Worker.
-3. Move the alias redirects out of `_redirects` only if they pass 2,000: the Worker already holds them, and Bulk Redirects is the zone-level alternative.
+A record costs about 14 files: in each of two languages a page, its page payload, three segment payloads and a search fragment, plus a Markdown rendition and its Kaalchakra entry file per translated language.
+With 24,068 files below the budget that is room for about 1,700 more records at two languages; a third language would cost about 7 files a record more.
+Wrangler's own line, "Read N files from the assets directory", counts directories as well; the limit applies to files.
+
+### Files the build removes
+
+Next.js also writes each page's whole payload a second time, as `<page>/__next._full.txt`, a byte-for-byte copy of `<page>.txt` (the `/_full` segment of `next/dist/server/app-render/collect-segment-data.js`).
+No browser asks for it: the router prefetches `_tree` and the segment files and navigates with `<page>.txt`, the shipped client code has no `_full` segment path in it, and the only code that names it is Next.js's instant-navigation test bootstrap, which sends it as a request header to a server.
+`build-cloudflare.ts` removes those copies (9,510 files, 430 MiB, 12.6% of the export on 2026-12-15) and fails the build if the client code ever names the segment.
+Checked in a browser on the Cloudflare build, desktop Chromium and iPhone WebKit, across soft navigations and prefetching in both languages: the same requests before and after, none for `_full`, no 404 and no console error.
+The e2e test "soft navigation and link prefetching ask only for files the host serves" (`e2e/site.spec.ts`) repeats that check on every run against the Cloudflare build.
+
+### If the count nears the budget
+
+In order of preference:
+
+1. Serve the search fragments (`/pagefind/fragment`, about 14% of the files) from one bundle per language through the Worker or from R2. Pagefind 1.6 has no option to write fewer fragments. The cost is a billed Worker request per search result shown.
+2. Serve the layout segment `__next.$d$lang.txt` (one per page, 14% of the files) from the Worker for paths with no file. The copies are not all identical (a few pages render their layout differently), so the Worker would need the page-to-variant map, and every prefetch becomes a billed Worker request.
+3. Turn prefetching off (`prefetch={false}`) on every link to a kind of page, after which that kind's segment payloads are never requested and can be removed (three files per page). That changes behaviour: a click then waits for the page payload instead of using a prefetched one.
+4. Move the alias redirects out of `_redirects` only if they pass 2,000: the Worker already holds them, and Bulk Redirects is the zone-level alternative.
 
 ## Deploy guards
 
@@ -406,5 +430,5 @@ They point at the Worker endpoints and the discovery files, so publish them at o
 - `_redirects` and `_headers` applying before or after the Worker on its own paths: the Worker does not depend on either answer, because it holds its own redirects and sets its own headers.
 - Version skew: for a short time after a deploy, a page from the old version can ask for a script that only the old version had (<https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/>). The Worker answers 404 and the browser does not cache it, so a reload gets the new page; nothing here makes the old script available.
 - The local server and the CI job were verified on macOS; the `cloudflare` CI job runs the same scripts on Linux for the first time when this branch is pushed.
-- File count: 68% of the limit today. See [File count and limits](#file-count-and-limits).
+- File count: 66% of the limit on 2026-12-15; the build fails above 90%. See [File count and limits](#file-count-and-limits).
 - Request cost: English content page views, their `HEAD` prefetch checks, and 404s are billed Worker requests: 10 million a month are included in Workers Paid and each further million costs 0.30 USD (<https://developers.cloudflare.com/workers/platform/pricing/>, read 2026-12-06). A crawler storm on unknown URLs counts against that.
