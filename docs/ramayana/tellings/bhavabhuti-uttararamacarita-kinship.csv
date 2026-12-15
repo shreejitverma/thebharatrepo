@@ -10,10 +10,10 @@ U0008,71,Trijata,friend-of,,,1,Rama,1.47p,Rama,,absent-in-ce,Rama calls Trijata 
 U0009,69,Sugriva,friend-of,,,1,Rama,1.47p,Rama,K0094,same,"Rama calls him dear friend (priyasakha); the critical text also calls Sugriva Rama's friend, and kinship.csv records the tie as ally-of (K0094)."
 U0010,72,Lavana,child-of,mother,birth,73,Kumbhinasi,1.50p,Rama,K0995,same,Named as Kumbhinasi's son.
 U0011,11,Sita,child-of,mother,divine,15,Earth goddess,1.50p,Rama,,absent-in-ce,"Rama commends her to the Earth as its daughter, whom it bore in the sacrificial ground."
-U0012,79,Kusha (son of Rama),child-of,father,foster,77,Valmiki,2.3p,Atreyi,,absent-in-ce,Valmiki takes the twins as their nurse and rears them.
-U0013,80,Lava,child-of,father,foster,77,Valmiki,2.3p,Atreyi,,absent-in-ce,As U0012.
-U0014,79,Kusha (son of Rama),pupil-of,,,77,Valmiki,2.3p,Atreyi,,absent-in-ce,Taught the three sciences and then the Veda (2.3p); stanza 2.4 follows on the teacher's equal gift to all pupils.
-U0015,80,Lava,pupil-of,,,77,Valmiki,2.3p,Atreyi,,absent-in-ce,As U0014.
+U0012,79,Kusha (son of Rama),child-of,father,foster,77,Valmiki,2.3p,Atreyi,,absent-in-ce,"Valmiki takes the twins as their nurse and rears them. The e-text index files the end of this prose with stanza 2.4, so the checker reads it under 2.4, not 2.3p."
+U0013,80,Lava,child-of,father,foster,77,Valmiki,2.3p,Atreyi,,absent-in-ce,As U0012. As U0012; the checker does not see Valmiki or Lava (in the dual kuśalavau) in its reading of 2.3p.
+U0014,79,Kusha (son of Rama),pupil-of,,,77,Valmiki,2.3p,Atreyi,,absent-in-ce,Taught the three sciences and then the Veda (2.3p); stanza 2.4 follows on the teacher's equal gift to all pupils. As U0012.
+U0015,80,Lava,pupil-of,,,77,Valmiki,2.3p,Atreyi,,absent-in-ce,As U0014. As U0013.
 U0016,77,Valmiki,child-of,father,unstated,78,Pracetas,2.3p,Vasanti,K0992,same,"Patronymic Pracetasa only; the critical text states the same father (K0992, birth)."
 U0017,86,Chandraketu,child-of,father,birth,17,Lakshmana,2.7p,Atreyi,K1020,same,
 U0018,83,Vasanti,friend-of,,,11,Sita,2.6p,Vasanti,,absent-in-ce,Vasanti calls Sita her dear friend.
