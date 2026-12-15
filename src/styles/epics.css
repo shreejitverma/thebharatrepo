@@ -1089,6 +1089,12 @@
   box-sizing: border-box;
 }
 
+.hub__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .hub__tellings {
   display: grid;
   gap: 12px;
