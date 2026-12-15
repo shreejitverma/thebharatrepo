@@ -1,0 +1,99 @@
+id: event.madhu-abducts-kumbhinasi
+type: event
+kind: dharma
+names:
+  en: "Madhu carries off Kumbhinasi"
+  iast: "Kumbhīnasīharaṇam"
+  native: "कुम्भीनसीहरणम्"
+summary: >-
+  In the Uttarakanda, Ravana finds Meghanada at Nikumbhila completing seven sacrifices, with boons
+  from Shiva. When Ravana brings in the captive women, Vibhishana rebukes him and reports that the
+  rakshasa Madhu has meanwhile carried off their kinswoman Kumbhinasi. Ravana marches on Madhupura,
+  but at Kumbhinasi's plea spares Madhu, who joins his march on Indra's heaven.
+summaries:
+  kids: >-
+    Ravana's son Meghanada has been praying and making offerings, and the god Shiva has given him
+    magic gifts. Meanwhile a rakshasa named Madhu has carried off Ravana's cousin Kumbhinasi. Ravana
+    goes to fight Madhu, but Kumbhinasi, now Madhu's wife, begs him to spare her husband, and Ravana
+    agrees.
+  teen: >-
+    Vibhishana's rebuke ties the episode together: Ravana takes other men's women, and now another
+    has taken a woman of his own family. Ravana, the abductor, is asked to honour a marriage made by
+    abduction, and he does, turning his enemy Madhu into an ally for the war on the gods.
+region: "Lanka and Madhupura in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      In the Nikumbhila grove, Ushanas tells Ravana that Meghanada has completed seven great
+      sacrifices and won from Shiva a sky-going chariot, the tamasi magic that makes darkness,
+      inexhaustible quivers, a bow and a weapon; Ravana says it was wrong to honour his enemies
+      the gods.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.2-15" }
+  - text: >-
+      Seeing the weeping captive women, Vibhishana condemns Ravana's conduct and tells him that
+      Madhu has carried off Kumbhinasi, the daughter of Malyavan's daughter and of their mother's
+      sister, and so their sister by dharma, while Meghanada was at sacrifice and Vibhishana in
+      the water.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.16-28" }
+  - text: >-
+      Ravana marches on Madhupura with Kumbhakarna and Meghanada, but Kumbhinasi begs him not to
+      kill her husband; Ravana relents, Madhu honours him, and he spends a night there before
+      going on to Kailasa.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.29-50" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.indrajit }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.kumbhinasi }
+  - { kind: related-to, target: person.madhu-rakshasa }
+  - { kind: related-to, target: person.kumbhakarna }
+  - { kind: related-to, target: person.malyavan }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.25" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.25" }
+sequence: { corpus: ramayana, book: 7, order: 25 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

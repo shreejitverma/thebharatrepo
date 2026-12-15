@@ -1,0 +1,95 @@
+id: event.kartavirya-binds-ravana
+type: event
+kind: dharma
+names:
+  en: "Kartavirya Arjuna binds Ravana"
+  iast: "Kārtavīryārjunena rāvaṇabandhanam"
+  native: "कार्तवीर्यार्जुनेन रावणबन्धनम्"
+summary: >-
+  In the Uttarakanda, Agastya tells how Ravana came to Mahishmati while its Haihaya king Arjuna was
+  away at the Narmada, and worshipped a golden linga on the riverbank. Arjuna, at play with his women,
+  dams the river with his thousand arms and the backflow sweeps away the offering; Ravana attacks, and
+  Arjuna fells Prahasta, overcomes Ravana with his mace, binds him and takes him into his city.
+summaries:
+  kids: >-
+    Ravana is worshipping Shiva beside the river Narmada when the water suddenly rises and washes
+    his flowers away. Upstream, King Arjuna, who has a thousand arms, is holding back the river for
+    fun. Ravana attacks him, but Arjuna wins, ties Ravana up and carries him off to his city.
+  teen: >-
+    Rama asks whether the kings of earth were all too weak to resist Ravana, and Agastya answers
+    with this story. Ravana, fresh from defeating gods, is captured by a human king, Kartavirya
+    Arjuna of Mahishmati, after a long mace duel. The lesson Agastya draws in the next sarga is that
+    there is always someone stronger.
+region: "The Narmada and Mahishmati in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana, seeking battle, comes to Mahishmati and finds that its king Arjuna has gone to sport
+      in the Narmada; he goes there, bathes, and worships a golden linga, carried wherever he
+      goes, with a mountain of flowers on the riverbank.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.31.5-40" }
+  - text: >-
+      Arjuna, testing the strength of his thousand arms, holds back the Narmada; the water flows
+      backward and sweeps away Ravana's offering, and Ravana, learning from Shuka and Sarana who
+      did it, goes to fight him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.32.1-20" }
+  - text: >-
+      Arjuna fells Prahasta with his mace, and after a duel of maces seizes Ravana with his
+      thousand arms, binds him as Narayana bound Bali, and enters his city, showered with flowers.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.32.44-72" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.kartavirya-arjuna }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: person.shuka }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.31-32" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.31-32" }
+sequence: { corpus: ramayana, book: 7, order: 31 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

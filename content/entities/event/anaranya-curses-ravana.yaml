@@ -1,0 +1,90 @@
+id: event.anaranya-curses-ravana
+type: event
+kind: dharma
+names:
+  en: "Anaranya curses Ravana"
+  iast: "Anaraṇyaśāpaḥ"
+  native: "अनरण्यशापः"
+summary: >-
+  In the Uttarakanda, Ravana goes from kingdom to kingdom demanding battle or surrender, and many
+  kings declare themselves beaten. At Ayodhya the Ikshvaku king Anaranya fights; his army perishes and
+  Ravana fells him with a blow of his palm. Dying, Anaranya says that Time, not Ravana, has beaten
+  him, and declares that a king of the Ikshvaku line will be born who will take Ravana's life.
+summaries:
+  kids: >-
+    Ravana travels from kingdom to kingdom, and most kings are too afraid to fight him. But King
+    Anaranya of Ayodhya fights bravely. Ravana knocks him down, and as he dies Anaranya says that
+    one day a king of his own family will be born who will defeat Ravana.
+  teen: >-
+    Anaranya's last words turn defeat into prophecy: he swears by his gifts, sacrifices, austerity
+    and just rule that a future Ikshvaku king will kill Ravana, and heaven's drums answer him.
+    Agastya tells this to Rama, the Ikshvaku king in whom the reader sees the curse fulfilled.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana demands of each king that he fight or admit defeat; Dushyanta, Suratha, Gadhi, Gaya
+      and Pururavas, knowing the strength of his boon, say that they are beaten.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.1-5" }
+  - text: >-
+      At Ayodhya Anaranya accepts single combat; his host of elephants, horses and chariots is
+      destroyed, his eight hundred arrows do Ravana no harm, and a blow of Ravana's palm throws
+      him from his chariot.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.6-17" }
+  - text: >-
+      As he dies Anaranya says that Time has brought him down, and swears that a king of great
+      splendour will be born in the Ikshvaku line who will take Ravana's life; drums sound in
+      heaven, flowers fall, and the king goes to heaven.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.20-26" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.anaranya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.19" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.19" }
+sequence: { corpus: ramayana, book: 7, order: 19 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
