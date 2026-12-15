@@ -1,0 +1,64 @@
+id: event.hanuman-kills-ministers-sons
+type: event
+kind: dharma
+names:
+  en: "Hanuman kills the seven sons of Ravana's ministers"
+  iast: "Mantriputravadha"
+  native: "मन्त्रिपुत्रवध"
+summary: >-
+  In the Valmiki Ramayana, after Jambumali's death Ravana sends out the seven sons of his
+  ministers, skilled archers in bannered chariots with a large escort. Hanuman evades their arrows
+  in the sky and kills them with his hands, feet, nails and chest, and their army scatters.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Seven sons of Ravana's ministers ride out in chariots with a great force; Hanuman dodges their
+      arrows in the air and then kills them with blows of his palms, feet and fists, with his nails
+      and by crushing them, while some fall at his roar alone.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.43.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.43.9-13" }
+  - text: >-
+      With the leaders fallen their army flees in all directions, and Hanuman returns to the gateway
+      to wait for more opponents.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.43.14-16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.43" }
+sequence: { corpus: ramayana, book: 5, order: 43 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,69 @@
+id: event.hanuman-returns-to-mahendra
+type: event
+kind: dharma
+names:
+  en: "Hanuman's return leap from Arishta"
+  iast: "Hanumatpratyāgamana"
+  native: "हनुमत्प्रत्यागमन"
+summary: >-
+  In the Valmiki Ramayana, after Lanka burns, Hanuman takes leave of Sita and climbs Mount Arishta,
+  pressing it so hard as he springs that the mountain sinks into the earth. Roaring as he nears
+  Mount Mahendra, he lands among the waiting vanaras, greets Jambavan and Angada, and tells them in
+  a few words that he has seen Sita.
+region: "Lanka and the southern shore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Hanuman salutes Sita under the shimshapa tree, climbs Mount Arishta to leap, and the mountain,
+      crushed by his spring, sinks down into the underworld.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.54.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.54.9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.54.19-25" }
+  - text: >-
+      Hearing his roar the vanaras rejoice; Hanuman alights on Mahendra, bows to the elders led by
+      Jambavan and to Angada, and tells them he has seen Sita in the Ashoka grove.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.55.10-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.55.18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.55.23-26" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.54-55" }
+sequence: { corpus: ramayana, book: 5, order: 54 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

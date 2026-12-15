@@ -1,0 +1,69 @@
+id: event.hanuman-before-ravana
+type: event
+kind: dharma
+names:
+  en: "Hanuman before Ravana"
+  iast: "Hanumadrāvaṇasaṃvāda"
+  native: "हनुमद्रावणसंवाद"
+summary: >-
+  In the Valmiki Ramayana, the bound Hanuman is brought before Ravana in his council. Questioned by
+  Prahasta, he denies being an envoy of Indra, Kubera, Yama, Varuna or Vishnu, says he is a vanara
+  who wrecked the grove to gain an audience, and delivers Sugriva's message as Rama's envoy: return
+  Sita, or she will be the ruin of Lanka.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana has Prahasta ask who sent him; Hanuman answers that he serves none of the gods, is a
+      vanara by birth, wrecked the grove only to be brought before the king, and is the envoy of
+      Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.48.2-16" }
+  - text: >-
+      Speaking for Sugriva, Hanuman tells Ravana how Rama lost Sita, made Sugriva king by killing
+      Vali and sent the vanaras searching, names himself the son of the wind god, and urges him to
+      give Sita back, warning that the woman he holds is the night of doom for all Lanka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.49.2-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.49.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.49.33" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.47-49" }
+sequence: { corpus: ramayana, book: 5, order: 47 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
