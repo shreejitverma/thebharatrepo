@@ -49,10 +49,8 @@ export default function Cite({
     return (
       <details className="cite cite--derived" id={id}>
         <summary title={derived}>
-          <span className="cite__loc" aria-hidden="true">
-            &#8801;
-          </span>
-          <span className="visually-hidden">{t.epic.telling.stated}</span>
+          <span className="cite__loc">{t.epic.telling.derivedBadge}</span>
+          <span className="visually-hidden">{t.epic.telling.derivedHint}</span>
         </summary>
         <div className="cite__pop">
           <p>{derived}</p>

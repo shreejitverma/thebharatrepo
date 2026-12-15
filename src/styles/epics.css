@@ -110,6 +110,11 @@
   opacity: 0.8;
 }
 
+.cite--derived summary {
+  border-style: dashed;
+  font-style: italic;
+}
+
 /* An open citation takes a line of its own below its entry, so it is never clipped at the edge of a narrow screen. */
 .cite[open] {
   flex-basis: 100%;
@@ -273,12 +278,27 @@
   margin: 0;
 }
 
+/* Each drawing is at most its own size (its max-width is set inline), so names keep their 12.5 px; phones get the
+   two-a-row drawing, which fits a 360 px screen at that size. */
 .family-mini svg {
   display: block;
   width: 100%;
-  max-width: 440px;
   height: auto;
   margin: 0 auto;
+}
+
+.family-mini__svg--narrow {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  .family-mini__svg--wide {
+    display: none !important;
+  }
+
+  .family-mini__svg--narrow {
+    display: block !important;
+  }
 }
 
 .family-mini rect {

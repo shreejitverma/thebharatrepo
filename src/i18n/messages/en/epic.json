@@ -6,7 +6,9 @@
     "default": "shown first",
     "stated": "Where it is stated",
     "derived": "Derived from the parent and spouse links",
-    "derivedVia": "Derived from the parent and spouse links, through {names}"
+    "derivedVia": "Derived from the parent and spouse links, through {names}",
+    "derivedBadge": "derived",
+    "derivedHint": ": from the parent links; see the parents’ sources"
   },
   "family": {
     "title": "Family",

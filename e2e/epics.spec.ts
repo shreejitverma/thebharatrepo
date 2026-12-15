@@ -39,9 +39,25 @@ test.describe('family panel', () => {
     await expect(cite.locator('.cite__pop')).toBeVisible();
     await expect(cite.locator('.cite__told')).toHaveText('As told in Test fixture: first telling');
     await expect(cite.locator('.cite__pop')).toContainText('the first recension of a fictional epic');
-    await expect(panel.locator('figure.family-mini svg')).toBeVisible();
+    await expect(panel.locator('figure.family-mini svg:visible')).toHaveCount(1);
     await expect(panel.locator('.family__tree a')).toHaveAttribute('href', `/ramayana/tree/e2e-fixture-first-house#focus=${p('heir')}`);
     await axeClean(page, 'section.family');
+  });
+
+  test('names derived kin as derived, and keeps the drawing readable on a phone', async ({ page }) => {
+    const sibling = (pg: Page) => pg.locator('section.family .kin', { hasText: 'the twin prince' }).locator('details.cite summary');
+    await page.goto('/archive/person/e2e-fixture-heir');
+    await expect(sibling(page)).toHaveText("derived: from the parent links; see the parents\u2019 sources");
+    await expect(sibling(page).locator('.cite__loc')).toHaveText('derived');
+    for (const width of [360, 390, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      // The drawing shown: its labels are drawn at 12.5 px scaled by its width over its viewBox, at least 12 px.
+      const scale = await page.locator('figure.family-mini svg').evaluateAll((svgs) =>
+        svgs.filter((el) => getComputedStyle(el).display !== 'none').map((el) => (el as SVGSVGElement).getBoundingClientRect().width / (el as SVGSVGElement).viewBox.baseVal.width),
+      );
+      expect(scale, `${width} px`).toHaveLength(1);
+      expect(12.5 * scale[0], `${width} px`).toBeGreaterThanOrEqual(12);
+    }
   });
 
   test('shows the first telling and labels another when it is chosen', async ({ page }) => {
@@ -88,7 +104,7 @@ test.describe('family tree', () => {
     await axeClean(page, '.tree');
   });
 
-  test('pans, zooms, collapses and switches telling', async ({ page }) => {
+  test('pans, zooms, collapses and switches telling', async ({ page, hasTouch }) => {
     await page.goto('/ramayana/tree');
     const frame = page.locator('.tree__frame[data-live]');
     await expect(frame).toBeVisible();
@@ -96,10 +112,20 @@ test.describe('family tree', () => {
     const viewBox = () => svg.getAttribute('viewBox');
     const start = await viewBox();
     const box = (await frame.boundingBox())!;
-    await page.mouse.move(box.x + 40, box.y + 40);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 140, box.y + 90, { steps: 5 });
-    await page.mouse.up();
+    if (hasTouch) {
+      // Playwright cannot drag a finger, so a phone gets the pointer events a one-finger drag fires.
+      await frame.evaluate((el, b) => {
+        const at = (type: string, x: number, y: number) => el.dispatchEvent(new PointerEvent(type, { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true }));
+        at('pointerdown', b.x + 40, b.y + 40);
+        for (let i = 1; i <= 5; i++) at('pointermove', b.x + 40 + 20 * i, b.y + 40 + 10 * i);
+        at('pointerup', b.x + 140, b.y + 90);
+      }, box);
+    } else {
+      await page.mouse.move(box.x + 40, box.y + 40);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 140, box.y + 90, { steps: 5 });
+      await page.mouse.up();
+    }
     const panned = await viewBox();
     expect(panned).not.toBe(start);
     await page.locator('.tree__tool').first().click();

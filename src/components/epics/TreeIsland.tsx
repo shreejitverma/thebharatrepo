@@ -104,10 +104,12 @@ export default function TreeIsland({ width, height, labels, children }: { width:
     // Drag and pinch with pointer events; the wheel zooms about the pointer.
     const pointers = new Map<number, { x: number; y: number }>();
     let moved = 0;
+    /** When the last drag ended: the click a mouse fires on release is not a click on a line or a name. */
+    let dragEnded = -Infinity;
     const down = (e: PointerEvent) => {
+      moved = 0;
       if ((e.target as Element).closest('.tree__toggle')) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      moved = 0;
     };
     const move = (e: PointerEvent) => {
       const last = pointers.get(e.pointerId);
@@ -127,19 +129,22 @@ export default function TreeIsland({ width, height, labels, children }: { width:
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     };
     const up = (e: PointerEvent) => {
-      pointers.delete(e.pointerId);
+      // A mouse or pen fires a click on release; a finger that dragged fires none.
+      if (pointers.delete(e.pointerId) && moved > 4 && e.pointerType !== 'touch') dragEnded = performance.now();
+      moved = 0;
     };
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       const r = el.getBoundingClientRect();
       zoom(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
     };
-    // A click that ended a drag is not a click on a line or a name.
+    // A click that ended a drag is not a click on a line or a name. A touch drag fires no click, so only a click
+    // right after the release is swallowed, and the next tap always works.
     const click = (e: MouseEvent) => {
-      if (moved > 4) {
+      if (performance.now() - dragEnded < 250) {
         e.preventDefault();
         e.stopPropagation();
-        moved = 0;
+        dragEnded = -Infinity;
         return;
       }
       const target = e.target as Element;
