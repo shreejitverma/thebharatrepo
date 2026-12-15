@@ -69,12 +69,11 @@ bonds:
     role: father
     parentage: birth
     telling: valmiki-ce
-    speaker: person.dasharatha
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.1.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.2" }
     note: >-
-      The verse calls him son of the Kekaya king, whom the text names Ashvapati elsewhere (2.9.16,
-      2.64.19).
+      The narrator calls him son of the Kekaya king. Kaikeyi's father, the Kekaya king, is called Ashvapati at
+      2.9.16 and 2.64.19, though the same word is given to Bharata's maternal uncle at 2.1.6 and 7.90.4.
   - bond: pupil-of
     target: person.gargya
     telling: valmiki-ce
