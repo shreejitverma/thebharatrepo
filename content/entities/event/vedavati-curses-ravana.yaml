@@ -1,0 +1,79 @@
+id: event.vedavati-curses-ravana
+type: event
+kind: dharma
+names:
+  en: "Vedavati's curse on Ravana"
+  iast: "Vedavatīśāpa"
+  native: "वेदवतीशाप"
+summary: >-
+  In the Uttarakanda, Ravana finds the ascetic maiden Vedavati in a Himalayan forest and seizes her
+  by the hair. She cuts off her hair, enters a fire, and vows to be born again, not from a womb, to
+  bring about his death; Agastya tells Rama that she was reborn as Sita, found in a ploughed field.
+summaries:
+  kids: >-
+    In the Ramayana's last book, Ravana grabs a holy young woman named Vedavati. She escapes him by
+    entering a fire and promises to be born again to bring about his end. The sage Agastya says she
+    came back as Sita.
+  teen: >-
+    The Vedavati story gives Sita a past life and turns Ravana's later abduction of her into the
+    fulfilment of a curse. It also links Sita's birth from the earth, told in the Balakanda, to a
+    vow made in an earlier age.
+region: "The Himalaya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      When Ravana seizes her hair, Vedavati cuts it off and enters a fire, vowing to be reborn, not
+      from a womb, as the daughter of a righteous man in order to destroy him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.22-28" }
+  - text: >-
+      Agastya says she was born again in a ploughed field and is called Sita among men.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.29-31" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.brockington-1998-sanskrit-epics
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.17" }
+sequence: { corpus: ramayana, book: 7, order: 17 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
