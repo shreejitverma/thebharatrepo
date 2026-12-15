@@ -779,7 +779,8 @@ test.describe('Kaalchakra', () => {
       await list.waitFor();
       const first = await list.boundingBox();
       await listComplete(page);
-      await expect(list.locator('li')).toHaveCount(total);
+      // Every entry once; a wheel cluster's own row (the e2e build's fixture cluster) is a group around its members, not an entry.
+      await expect(list.locator('li:not(.kc-list__group)')).toHaveCount(total);
       expect(await list.boundingBox()).toEqual(first);
     });
 

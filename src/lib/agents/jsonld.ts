@@ -37,13 +37,18 @@ import { DEFAULT_LOCALE, LOCALES, localePath, type Locale } from '../../i18n/loc
 import { getMessages, timeFormat } from '../../i18n/messages';
 import { articleHref } from './pages';
 import { OG_HEIGHT, OG_WIDTH, type OgImage } from '../seo/og';
+import { familyInTelling, kinshipOf } from '../content/kinship';
+import { primaryTellingOf } from '../epics/corpus';
 
 export type JsonLd = { [key: string]: unknown };
 
 const CONTEXT = 'https://schema.org';
 
-/** What the builders read from the graph a page renders: its records, its language and the language of each record's text. */
-type Graph = Pick<LocalizedGraph, 'entities' | 'sources' | 'locale' | 'lang'>;
+/**
+ * What the builders read from the graph a page renders: its records, its language and the language of each record's
+ * text, and for kinship the tellings and lineages (a graph without them gives no kinship).
+ */
+type Graph = Pick<LocalizedGraph, 'entities' | 'sources' | 'locale' | 'lang'> & Partial<Pick<LocalizedGraph, 'tellings' | 'lineages'>>;
 
 /** Absolute URL of a language-free site path in a language: /archive in Hindi is https://.../hi/archive. */
 export function pageUrl(locale: Locale, path: string): string {
@@ -250,6 +255,32 @@ export function entitySchemaType(e: Pick<Entity, 'type' | 'location' | 'extents'
   }
 }
 
+const HOUSEHOLD = new Set(['birth', 'adoptive', 'foster']);
+
+/**
+ * A person's parents, children, spouses and siblings as schema.org Person references, from the telling the page
+ * shows first only (src/lib/epics/corpus.ts): the default telling for the Ramayana. Divine, boon and emanation
+ * parentage is left out: schema.org's `parent` is a parent in the plain sense. Other tellings are on the page itself.
+ */
+function kinJsonLd(g: Graph, e: Entity): JsonLd {
+  if (e.type !== 'person' || !g.tellings || !g.lineages) return {};
+  const telling = primaryTellingOf({ entities: g.entities, tellings: g.tellings, lineages: g.lineages }, e);
+  const all = kinshipOf({ entities: g.entities, tellings: g.tellings }).get(e.id);
+  if (!telling || !all) return {};
+  const f = familyInTelling(all, telling);
+  const refs = (ids: readonly string[]) =>
+    [...new Set(ids)]
+      .map((id) => g.entities.get(id))
+      .filter((o): o is Entity => o !== undefined && o.type === 'person')
+      .map((o) => ({ '@type': 'Person', name: o.names.en, url: pageUrl(g.locale, entityHref(o.id)) }));
+  return {
+    parent: refs(f.parents.filter((l) => l.parentage && HOUSEHOLD.has(l.parentage)).map((l) => l.id)),
+    children: refs(f.children.filter((l) => l.parentage && HOUSEHOLD.has(l.parentage)).map((l) => l.id)),
+    spouse: refs(f.spouses.map((l) => l.id)),
+    sibling: refs(f.siblings.map((l) => l.id)),
+  };
+}
+
 function geo(location: NonNullable<Entity['location']>): JsonLd {
   return { '@type': 'GeoCoordinates', latitude: location.lat, longitude: location.lon };
 }
@@ -287,6 +318,7 @@ export function entityJsonLd(g: Graph, e: Entity): JsonLd {
     startDate: type === 'Event' && !isTraditional(primary.method) && primary.range.earliest >= 1 ? isoYear(primary.range.earliest) : undefined,
     endDate: type === 'Event' && !isTraditional(primary.method) && primary.range.earliest >= 1 ? isoYear(primary.range.latest) : undefined,
     author: authors,
+    ...kinJsonLd(g, e),
   });
   const refs = [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? [])].flatMap((x) => x.sources);
   return compact({

@@ -73,18 +73,20 @@ function WheelImpl({ items, kinds, lens, selectedId, cal, onSelect, onHover, onS
   });
 
   const spinner = useRef<Spinner | null>(null);
+  /** The overlay's labels the Spinner re-places each frame; read again when the marks change (a cluster's count comes and goes). */
+  const labelsRef = useRef<SVGTextElement[]>([]);
   const pending = useRef<{ id: string; to: number; v0: number } | null>(null);
 
   useEffect(() => {
     const rotor = rotorRef.current;
     const overlay = overlayRef.current;
     if (!rotor || !overlay) return;
-    const labels = Array.from(overlay.querySelectorAll<SVGTextElement>('text[data-mode]'));
+    labelsRef.current = Array.from(overlay.querySelectorAll<SVGTextElement>('text[data-mode]'));
     const s = new Spinner(
       initialRotation,
       (a, v) => {
         rotor.style.transform = `rotate(${((a * 180) / Math.PI).toFixed(3)}deg)`;
-        placeLabels(labels, a, v);
+        placeLabels(labelsRef.current, a, v);
       },
       () => {
         rotor.removeAttribute('data-spinning');
@@ -98,6 +100,16 @@ function WheelImpl({ items, kinds, lens, selectedId, cal, onSelect, onHover, onS
       spinner.current = null;
     };
   }, [initialRotation]);
+
+  // A new set of marks can add or drop a cluster's count, rendered for the first paint's rotation: pick the labels up
+  // again and place them for the wheel's rotation now.
+  useEffect(() => {
+    const overlay = overlayRef.current;
+    const s = spinner.current;
+    if (!overlay || !s) return;
+    labelsRef.current = Array.from(overlay.querySelectorAll<SVGTextElement>('text[data-mode]'));
+    placeLabels(labelsRef.current, s.current, 0);
+  }, [items, lens, kinds]);
 
   // Spin whenever the target moves (a new selection, a lens that moves the anchor, or Back and Forward), and
   // whenever a drag or tap hands over a turn, even to another entry at the same place on the wheel.
@@ -294,7 +306,7 @@ function WheelImpl({ items, kinds, lens, selectedId, cal, onSelect, onHover, onS
   const selected = selIdx >= 0 ? items[selIdx] : undefined;
   const d = selected ? primaryDating(selected, lens) : undefined;
   const core = selected
-    ? { lines: wrapText(selected.name, 17, 2), sub: d ? formatDatingRange(d, cal) : '', tag: d?.lens === 'tradition' ? 'Tradition' : undefined, kind: KIND_LABELS[selected.kind] }
+    ? { lines: wrapText(selected.name, 17, 2), sub: d ? formatDatingRange(d, cal) : '', tag: d?.lens === 'tradition' ? 'Tradition' : undefined, kind: selected.members ? `${selected.members.length} entries` : KIND_LABELS[selected.kind] }
     : undefined;
   const refs = useMemo(() => ({ container: containerRef, rotor: rotorRef, overlay: overlayRef }), []);
 

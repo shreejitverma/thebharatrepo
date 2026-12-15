@@ -4,7 +4,7 @@ import { Suspense, use, useCallback, useEffect, useId, useMemo, useRef, useState
 import { useSearchParams } from 'next/navigation';
 import { ENTITY_ID, KINDS, type Kind } from '@/lib/content/labels';
 import type { KcCoreItem } from '@/lib/content/kaalchakra';
-import { drawnItems, entryItems } from '@/lib/content/clusters';
+import { entryItems } from '@/lib/content/clusters';
 import type { Lens } from '@/lib/content/lens';
 import type { Size } from '@/lib/geo/projection';
 import { panWindow, zoomWindow, type UnitWindow } from '@/lib/time/scale';
@@ -21,6 +21,7 @@ import { splitLocale, type Locale } from '@/i18n/locales';
 import { entriesAt, panRegion, resolveRegion, revealPlace, zoomRegion, type MapRegion, type TimeZoom } from './mapState';
 import { SEGMENTS, formatDating, orderedItems, primaryAnchor, primaryDating, segmentUnitBounds, yearToUnit } from './shared';
 import { hrefFor, parseState, serialise, type State } from './urlState';
+import { drawnMarks, listOrder, listRows, markFor } from './clusterView';
 
 // The map and its basemap load only when the Map view is opened, so the other views do not pay for them.
 let mapViewModule: Promise<typeof import('./MapView')> | undefined;
@@ -240,13 +241,18 @@ function KaalchakraInner({
   const words = useMemo(() => s.q.toLowerCase().split(/\s+/).filter(Boolean), [s.q]);
 
   const kindSet = useMemo(() => new Set(s.kinds), [s.kinds]);
-  const filtered = useMemo(() => orderedItems(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)), s.lens), [items, kindSet, haystacks, words, s.lens]);
-  // A wheel cluster is drawn as one mark and its members draw none of their own. The list is the complete, accessible
-  // form of the archive, so it keeps every entry and leaves the cluster's synthetic item out.
-  const visible = useMemo(() => drawnItems(filtered), [filtered]);
-  const listed = useMemo(() => entryItems(filtered), [filtered]);
+  const ordered = useMemo(() => orderedItems(items, s.lens), [items, s.lens]);
+  const matched = useMemo(() => new Set(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)).map((i) => i.id)), [items, kindSet, haystacks, words]);
+  // A wheel cluster is drawn as one mark, shown while it or any of its members passes the filters, and its members draw
+  // none of their own. The list is the complete, accessible form of the archive: a cluster is one group there, which
+  // unfolds to its members, so every entry is still listed (clusterView.ts).
+  const visible = useMemo(() => drawnMarks(ordered, matched, (c) => kindSet.has(c.kind)), [ordered, matched, kindSet]);
+  const rows = useMemo(() => listRows(drawnMarks(ordered, matched, () => true), entryItems(ordered.filter((i) => matched.has(i.id)))), [ordered, matched]);
+  const listed = useMemo(() => listOrder(rows), [rows]);
   const ringKinds = useMemo(() => KINDS.filter((k) => kindSet.has(k)), [kindSet]);
   const selected = s.sel ? byId.get(s.sel) : undefined;
+  /** The mark that stands for the selection in the wheel, the River and the Map: a selected member's cluster. */
+  const markSel = markFor(selected);
 
   // Map view: the same filtered entries, narrowed to the scrubber's moment and to those with a place.
   const [mapSize, setMapSize] = useState<Size>(INITIAL_MAP_SIZE);
@@ -260,7 +266,8 @@ function KaalchakraInner({
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
   const shown = isMap ? mapItems : s.view === 'list' ? listed : visible;
-  const selIdx = selected ? shown.findIndex((i) => i.id === selected.id) : -1;
+  const shownSel = s.view === 'list' ? (selected?.id ?? null) : markSel;
+  const selIdx = shownSel ? shown.findIndex((i) => i.id === shownSel) : -1;
 
   // Earlier and Later, and the arrow keys, open the neighbours next: their text is requested with the selection's.
   const prevId = selIdx > 0 ? shown[selIdx - 1].id : undefined;
@@ -282,10 +289,12 @@ function KaalchakraInner({
     const t = setTimeout(() => setAnnouncedCount(shown.length), 800);
     return () => clearTimeout(t);
   }, [shown.length]);
-  const announcedSel = s.view === 'wheel' ? settledSel : s.sel;
+  // The wheel settles on a member's cluster; once it has, the member itself is announced.
+  const announcedSel = s.view === 'wheel' ? (settledSel !== null && settledSel === markSel ? s.sel : settledSel) : s.sel;
   const announced = announcedSel ? byId.get(announcedSel) : undefined;
   const announcedDating = announced ? primaryDating(announced, s.lens) : undefined;
-  const announcement = announced ? (announcedDating ? `${announced.name}, ${formatDating(announcedDating, s.cal)}` : announced.name) : `${announcedCount} entries shown`;
+  const announcedName = announced?.members ? `${announced.name}, ${announced.members.length} entries` : announced?.name;
+  const announcement = announced ? (announcedDating ? `${announcedName}, ${formatDating(announcedDating, s.cal)}` : announcedName) : `${announcedCount} entries shown`;
 
   const select = useCallback((id: string) => update({ sel: id }), [update]);
   /** Select from the map or its list, moving the map only if the place is not comfortably in view. */
@@ -423,11 +432,11 @@ function KaalchakraInner({
         <div className="kc-canvas" ref={canvasRef} tabIndex={0} onKeyDown={onKey} role="group" aria-roledescription="timeline" aria-label="Kaalchakra" aria-describedby={keysId}>
           {s.view === 'wheel' ? (
             <>
-              <Wheel items={visible} kinds={ringKinds} lens={s.lens} selectedId={s.sel} cal={s.cal} onSelect={select} onHover={onHover} onStep={onWheelStep} onSettled={setSettledSel} />
+              <Wheel items={visible} kinds={ringKinds} lens={s.lens} selectedId={markSel} cal={s.cal} onSelect={select} onHover={onHover} onStep={onWheelStep} onSettled={setSettledSel} />
               <WheelScaleNote onSegment={onSegment} />
             </>
           ) : s.view === 'river' ? (
-            <River items={visible} kinds={ringKinds} lens={s.lens} selectedId={s.sel} win={s.win} onWindow={onWindow} onSelect={select} onHover={onHover} />
+            <River items={visible} kinds={ringKinds} lens={s.lens} selectedId={markSel} win={s.win} onWindow={onWindow} onSelect={select} onHover={onHover} />
           ) : isMap ? (
             <Suspense fallback={<p className="empty">Loading the map.</p>}>
               <LoadedMapView
@@ -436,7 +445,7 @@ function KaalchakraInner({
                 unplaced={atMoment.length - mapItems.length}
                 lens={s.lens}
                 cal={s.cal}
-                selectedId={s.sel}
+                selectedId={markSel}
                 t={s.t}
                 zoom={s.zoom}
                 region={s.region}
@@ -451,17 +460,20 @@ function KaalchakraInner({
               />
             </Suspense>
           ) : (
-            <ListView items={listed} lens={s.lens} cal={s.cal} selectedId={s.sel} onSelect={select} />
+            <ListView rows={rows} lens={s.lens} cal={s.cal} selectedId={s.sel} onSelect={select} />
           )}
           {hover && hoverItem ? (
             <div className="kc-tooltip" style={{ left: hover.x, top: hover.y }}>
               <strong lang={hoverItem.lang}>{hoverItem.name}</strong>
+              {hoverItem.members ? <div>{hoverItem.members.length} entries</div> : null}
               {hoverDating ? <div>{formatDating(hoverDating, s.cal)}</div> : null}
             </div>
           ) : null}
         </div>
         <Panel
           item={selected}
+          byId={byId}
+          onSelect={select}
           version={version}
           lens={s.lens}
           cal={s.cal}

@@ -22,6 +22,7 @@ datings:
       - { id: src.e2e-fixture-first-recension, locator: "1.1.1" }
 corpus:
   - e2e-fixture-epic
+  - ramayana
 attested:
   - { telling: e2e-fixture-first-telling, source: src.e2e-fixture-first-recension, locator: "1.1.1" }
 tags:

@@ -1,0 +1,129 @@
+import Link from 'next/link';
+import { fmt } from '@/i18n/format';
+import { rich } from '@/i18n/rich';
+import type { PageI18n } from '@/i18n/server';
+import type { Family, KinLink, TieLink } from '@/lib/content/kinship';
+import { familyInTelling } from '@/lib/content/kinship';
+import type { Entity } from '@/lib/content/schema';
+import { getGraph } from '@/lib/content/site';
+import type { LocalizedGraph } from '@/lib/content/translations';
+import { langAttr } from '@/lib/content/translations';
+import { hubOf, treeHref } from '@/lib/epics/hubs';
+import { hubData } from '@/lib/epics/hub-data';
+import { personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
+import Cite, { type Statement } from './Cite';
+import FamilyMini from './FamilyMini';
+import TellingFilter from './TellingFilter';
+
+type Group = 'parents' | 'spouses' | 'siblings' | 'children' | 'coSpouses' | 'inLaws' | 'kin' | 'ties';
+const GROUPS: readonly Group[] = ['parents', 'spouses', 'siblings', 'children', 'coSpouses', 'inLaws', 'kin', 'ties'];
+
+interface Entry {
+  key: string;
+  person: PersonRef;
+  term: string;
+  telling: string;
+  statements: Statement[];
+  derived?: string;
+}
+
+/**
+ * The family of a person, server-rendered from the derived kinship (src/lib/content/kinship.ts): parents, spouses,
+ * siblings (full, half and by adoption), children, co-spouses, in-laws, stated kin (kin-of) and the other bonds
+ * (ally, devotee, minister, servant, slain by, cursed by). The telling shown first is checked in the filter and the
+ * others are a choice away, each entry labelled "As told in <telling>". Every entry opens where it is stated.
+ */
+export default function FamilyPanel({ g, e, family, primary, i18n }: { g: LocalizedGraph; e: Entity; family: Family; primary: string; i18n: PageI18n }) {
+  const { t, href } = i18n;
+  const x = t.epic.family;
+  const labels = t.labels;
+  const telling = tellingLabeller(g);
+  const person = (id: string) => personRef(g, id, href);
+  const order = [primary, ...[...g.tellings.keys()].filter((id) => id !== primary)];
+  const used = new Set([...family.parents, ...family.children, ...family.spouses, ...family.siblings, ...family.coSpouses, ...family.inLaws, ...family.ties].map((l) => l.telling));
+  const tellings = order.filter((id) => used.has(id));
+  const names = (ids: readonly string[] | undefined) => (ids ?? []).map((id) => person(id).name).join(', ');
+  const stated = (l: KinLink | TieLink): Statement[] => (l.sources?.length ? [{ telling: l.telling, sources: l.sources, note: l.note, noteLang: l.authored ? langAttr(g, l.authored.on) : undefined }] : []);
+  const derived = (l: KinLink) => (l.via?.length ? fmt(t.epic.telling.derivedVia, { names: names(l.via) }) : t.epic.telling.derived);
+
+  const entries = new Map<Group, Entry[]>(GROUPS.map((group) => [group, []]));
+  const push = (group: Group, entry: Entry) => entries.get(group)!.push(entry);
+  family.parents.forEach((l, i) =>
+    push('parents', { key: `p${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: fmt(x.parentTerm, { role: labels.kin[l.term], parentage: labels.parentage[l.parentage!] }) }),
+  );
+  family.spouses.forEach((l, i) => push('spouses', { key: `s${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: '' }));
+  family.siblings.forEach((l, i) => push('siblings', { key: `b${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.children.forEach((l, i) => push('children', { key: `c${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: l.parentage === 'birth' ? '' : labels.parentage[l.parentage!] }));
+  family.coSpouses.forEach((l, i) => push('coSpouses', { key: `w${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.inLaws.forEach((l, i) => push('inLaws', { key: `l${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.ties.forEach((l, i) => {
+    const term =
+      l.bond === 'kin-of' && l.relation
+        ? l.direction === 'outbound'
+          ? labels.kinRelation[l.relation]
+          : labels.kinRelationInbound[l.relation]
+        : l.direction === 'outbound'
+          ? labels.bond[l.bond]
+          : labels.bondInbound[l.bond];
+    push(l.bond === 'kin-of' ? 'kin' : 'ties', { key: `t${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term });
+  });
+
+  const primaryFamily = familyInTelling(family, primary);
+  const hub = hubOf(e);
+  const d = hub ? hubData(getGraph(), hub) : undefined;
+  let tree: string | undefined;
+  if (d?.combined.nodes.some((n) => n.id === e.id)) {
+    const house = d.named.find((h) => h.id === d.houseOf.get(e.id));
+    tree = href(treeHref(d.hub, house?.id, e.id));
+  }
+  const hasPrimary = tellings.includes(primary);
+  const initial = hasPrimary ? primary : (tellings[0] ?? primary);
+
+  return (
+    <section className="family telling-scope" aria-labelledby="family">
+      <h2 id="family">{x.title}</h2>
+      <p className="family__intro">{x.intro}</p>
+      <TellingFilter name="family-telling" options={tellings.map((id) => ({ id, ...telling(id) }))} primary={primary} initial={initial} i18n={i18n} />
+      {!hasPrimary ? <p className="family__none">{fmt(x.none, { telling: telling(primary).label })}</p> : null}
+      <div className="family__body">
+        {hasPrimary ? <FamilyMini g={g} focus={e} family={primaryFamily} telling={primary} i18n={i18n} /> : null}
+        <dl className="family__groups">
+          {GROUPS.map((group) => {
+            const list = entries.get(group)!;
+            if (!list.length) return null;
+            return (
+              <div key={group} className="family__group" data-t={[...new Set(list.map((l) => l.telling))].join(' ')}>
+                <dt>{x.groups[group]}</dt>
+                <dd>
+                  <ul>
+                    {list.map((entry) => (
+                      <li key={entry.key} className="kin" data-t={entry.telling}>
+                        {/* A bond reads as a phrase before the other person ("slew X", "devotee of X"); a kin term after ("X, father"). */}
+                        {group === 'ties' ? <span className="kin__term">{entry.term}</span> : null}
+                        <Link href={entry.person.href} prefetch={false} lang={entry.person.lang}>
+                          {entry.person.name}
+                        </Link>
+                        {entry.term && group !== 'ties' ? <span className="kin__term">{entry.term}</span> : null}
+                        {entry.telling !== primary ? (
+                          <span className="kin__telling">{rich(t.epic.telling.asToldIn, { telling: <span lang={telling(entry.telling).lang}>{telling(entry.telling).label}</span> })}</span>
+                        ) : null}
+                        <Cite statements={entry.statements} derived={entry.derived} tellingLabel={telling} sources={g.sources} i18n={i18n} />
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+      {tree ? (
+        <p className="family__tree">
+          <Link href={tree} prefetch={false}>
+            {x.treeLink}
+          </Link>
+        </p>
+      ) : null}
+    </section>
+  );
+}

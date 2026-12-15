@@ -83,6 +83,7 @@ describe('public pages', () => {
       '/methodology',
       '/data',
       '/corrections',
+      '/ramayana',
       ...CATEGORIES.map((c) => `/${c}`),
       '/archive/event/thing',
       '/archive/person/someone',

@@ -136,7 +136,7 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 ## Phases
 
 1. Schema, validator, export, tests, fixtures (`e2e/fixtures/content`), STYLE.md, CONTRIBUTING.md and this document.
-2. Tree view, family panel and hub shell, against the fixtures.
+2. Tree view, family panel and hub shell, against the fixtures (built; see "Phase 2 as built").
 3. Sources and the ledger, `docs/ramayana/ledger.csv`, with the columns `row`, `name_en`, `name_iast`, `kind`, `first_locator`, `kinship`, `tellings`, `tier`, `entity_or_node`, `status` and `notes`.
    The ledger is swept kanda by kanda from the critical text, then the vulgate-only passages, then each retelling, and every locator is mechanically checked against the e-text index.
 4. Houses, one pull request each: Ikshvaku and Videha; Pulastya and Lanka; vanaras, rikshas and birds; rishis and devas.
@@ -201,8 +201,54 @@ Choices made while building, each within the decisions above:
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
 - Source pages do not yet list the bonds that cite a source.
 
+## Phase 2 as built
+
+Every surface is generic: a hub is a row of `src/lib/epics/hubs.ts` (path, corpus, books, texts, debates) and a static route directory whose files bind the shared route factories of `src/components/epics/routes.tsx`.
+The Mahabharata adds a row and a directory.
+
+| Part | File |
+|------|------|
+| Hub registry and paths | `src/lib/epics/hubs.ts` |
+| The telling a corpus shows first | `src/lib/epics/corpus.ts` |
+| Houses and families | `src/lib/epics/houses.ts` |
+| Layered layout | `src/lib/epics/layout.ts` |
+| Drawn tree: edges, styles, collapse | `src/lib/epics/tree.ts` |
+| Per-hub data, derived once per graph | `src/lib/epics/hub-data.ts` |
+| Family panel, three-generation drawing, citations, telling filter | `src/components/epics/FamilyPanel.tsx`, `FamilyMini.tsx`, `Cite.tsx`, `TellingFilter.tsx` |
+| Tree drawing, list and island | `src/components/epics/TreeView.tsx`, `TreeIsland.tsx` |
+| Hub, tree and lineage pages | `src/components/epics/routes.tsx`, `src/app/[lang]/ramayana/` |
+| Styles | `src/styles/epics.css` |
+| Strings | `src/i18n/messages/<locale>/epic.json` |
+| Tests | `src/lib/epics/layout.test.ts`, `src/lib/epics/hub.test.ts`, `e2e/epics.spec.ts`, `e2e/cluster.spec.ts` |
+
+Choices made while building:
+
+- The registry has one default telling, `valmiki-ce`.
+  A corpus that cites it shows it first; a corpus that does not shows first the earliest telling in registry order that it cites, so no epic shows another's default.
+  The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`), and only it changes when the registry gives each corpus a default.
+- A named house is a lineage's `house`; its members are the entities its recitations name and everyone whose household father (else mother) is a member.
+  Divine, boon and emanation parents make nobody a member.
+  Kin left without a house form a family named after its eldest root; a spouse or parent kin only to members of houses is drawn in their trees and has no family of their own.
+- The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
+  `elkjs` was not needed.
+- Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): birth solid, adoption or fostering a double line, divine, boon or emanation gold dots; an edge no bond of the first telling states is dashed.
+  Household edges of the first telling are drawn square on bus lines; the others are curves.
+  One descent line from a married couple's junction carries both parents' bonds.
+  A person may have several parents of one role (a birth father and a divine father, or two birth fathers in two tellings); each is its own edge.
+- The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
+- The island is about 2.4 KB gzipped.
+  It moves the SVG's `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation by cloning it from the list, and follows `#focus=<id>`.
+  Without script the whole drawing is fitted in its frame, and the list below is complete.
+- Under reduced motion the list is the view and the drawing is a choice away.
+- Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
+  A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`; the hub itself is always listed.
+- The comparison view of a house is `/ramayana/lineages/compare/<house>`; no lineage may take the slug `compare`.
+- The story-by-kanda section lists the seven kandas in narrative order; episodes are attached to them in phase 5, when events gain their place in the story.
+- The hub, its trees and its lineages share one Open Graph image per language.
+
 ## Fixtures
 
-`e2e/fixtures/content` holds a fictional two-house family that exercises every part of phase 1: an adoption, a divine parent beside the birth father, a variant edge in a second telling, a stated maternal uncle whose sister is unnamed, full and half siblings, co-wives, a marriage between the houses with its in-laws, a `slain-by` bond, two recitations of one house that disagree and use name-only nodes, two sources with locator schemes, two tellings and a cluster.
+`e2e/fixtures/content` holds a fictional two-house family that exercises every part of phases 1 and 2: an adoption, a divine parent beside the birth father, a variant edge in a second telling, a stated maternal uncle whose sister is unnamed, full and half siblings, co-wives, a marriage between the houses with its in-laws, a `slain-by` bond, two recitations of one house that disagree and use name-only nodes, two sources with locator schemes, two tellings and a cluster.
+The fixture persons also belong to the `ramayana` corpus and the fixture cluster's hub is `/ramayana`, so the end-to-end build fills the hub, its trees and its lineages.
 Every id begins `e2e-fixture-`, and every name, source and locator is invented.
 The fixture root is loaded only by the end-to-end builds, is refused by a deployment build, and is never exported.

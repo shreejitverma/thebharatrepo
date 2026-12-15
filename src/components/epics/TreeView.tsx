@@ -1,0 +1,291 @@
+import Link from 'next/link';
+import { fmt } from '@/i18n/format';
+import { rich } from '@/i18n/rich';
+import type { PageI18n } from '@/i18n/server';
+import type { LocalizedGraph } from '@/lib/content/translations';
+import { NODE_H, NODE_W } from '@/lib/epics/layout';
+import { nameLines } from '@/lib/epics/text';
+import type { TreeEdge, TreeModel } from '@/lib/epics/tree';
+import { personRef, tellingLabeller } from '@/lib/epics/view';
+import Cite from './Cite';
+import TellingFilter from './TellingFilter';
+import TreeIsland from './TreeIsland';
+
+/** Houses beyond the palette's length share its colours, in order. */
+export const HOUSE_COLOURS = 6;
+
+/**
+ * A family tree: the drawing (static SVG, laid out at build time, made pannable, zoomable and collapsible by a small
+ * client island), its key, and the complete nested list that is its accessible form and its reduced-motion view.
+ * The telling filter is CSS only (TellingFilter): every node, line and list line carries the tellings it is in.
+ */
+export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; houseName: (house: string) => string; id: string }) {
+  const { t } = i18n;
+  const x = t.epic.tree;
+  const telling = tellingLabeller(g);
+  const person = (pid: string) => personRef(g, pid, i18n.href);
+  const citeId = (e: TreeEdge) => `${id}-${e.id}`;
+  const primary = model.primary ?? model.tellings[0];
+  const options = model.tellings.map((tid) => ({ id: tid, ...telling(tid) }));
+  const nodeById = new Map(model.nodes.map((n) => [n.id, n]));
+  const styles = new Set(model.edges.map((e) => (e.kind === 'marriage' ? 'marriage' : e.style)));
+  const hasVariant = model.edges.some((e) => e.variant);
+  const joins = model.edges.some((e) => e.joinsHouses);
+
+  return (
+    <div className="tree telling-scope" id={id}>
+      <TellingFilter name={`${id}-telling`} options={options} primary={model.primary} initial={primary ?? 'all'} i18n={i18n} />
+      <input type="checkbox" id={`${id}-draw`} className="tree__show-toggle visually-hidden" />
+      <p className="tree__motion-note">
+        {x.reducedMotion}{' '}
+        <label htmlFor={`${id}-draw`} className="btn">
+          {x.showDrawing}
+        </label>
+      </p>
+      <TreeIsland
+        width={model.width}
+        height={model.height}
+        labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys }}
+      >
+        <svg className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={x.canvas}>
+          <g className="tree__edges">
+            {model.edges.map((e) => {
+              const cls = ['tree__edge', `tree__edge--${e.kind === 'marriage' ? 'marriage' : e.style}`, e.variant ? 'is-variant' : '', e.joinsHouses ? 'is-joining' : ''].filter(Boolean).join(' ');
+              return (
+                <g key={e.id} className={cls} data-t={e.tellings.join(' ')} data-h={e.hiddenBy.join(' ') || undefined} data-e={citeId(e)}>
+                  {e.style === 'adoptive' && e.kind === 'descent' ? <path className="tree__edge-under" d={e.d} /> : null}
+                  <path className="tree__edge-line" d={e.d} />
+                  <path className="tree__edge-hit" d={e.d}>
+                    <title>{edgeTitle(e, person, i18n)}</title>
+                  </path>
+                </g>
+              );
+            })}
+          </g>
+          <g className="tree__junctions">
+            {model.junctions.map((j) => (
+              <circle key={j.id} className={j.variant ? 'tree__junction is-variant' : 'tree__junction'} cx={j.x} cy={j.y} r={4.5} data-t={j.tellings.join(' ')} data-h={j.hiddenBy.join(' ') || undefined} />
+            ))}
+          </g>
+          <g className="tree__nodes">
+            {model.nodes.map((n) => {
+              const p = person(n.id);
+              const [first, second] = nameLines(p.name, 19);
+              const cx = n.x + NODE_W / 2;
+              return (
+                <g key={n.id} className="tree__node" data-id={n.id} data-t={n.tellings.join(' ') || undefined} data-h={n.hiddenBy.join(' ') || undefined} data-hc={n.house === undefined ? undefined : n.house % HOUSE_COLOURS}>
+                  <a href={p.href} tabIndex={-1}>
+                    <title>{p.name}</title>
+                    <rect x={n.x} y={n.y} width={NODE_W} height={NODE_H} rx={7} />
+                    <text x={cx} y={n.y + (second ? 20 : 28)} textAnchor="middle" lang={p.lang}>
+                      <tspan x={cx}>{first}</tspan>
+                      {second ? (
+                        <tspan x={cx} dy={16}>
+                          {second}
+                        </tspan>
+                      ) : null}
+                    </text>
+                  </a>
+                  {n.collapsible ? (
+                    <g className="tree__toggle" role="button" tabIndex={0} aria-expanded="true" data-toggle={n.id} aria-label={fmt(x.collapse, { name: p.name })} data-collapse-label={fmt(x.collapse, { name: p.name })} data-expand-label={fmt(x.expand, { name: p.name })}>
+                      <circle cx={n.x + NODE_W - 12} cy={n.y + NODE_H} r={10} />
+                      <path className="tree__toggle-minus" d={`M${n.x + NODE_W - 17} ${n.y + NODE_H}h10`} />
+                      <path className="tree__toggle-plus" d={`M${n.x + NODE_W - 12} ${n.y + NODE_H - 5}v10`} />
+                    </g>
+                  ) : null}
+                </g>
+              );
+            })}
+          </g>
+        </svg>
+      </TreeIsland>
+
+      <section className="tree__legend" aria-labelledby={`${id}-legend`}>
+        <h2 id={`${id}-legend`} className="tree__legend-title">
+          {x.legend.title}
+        </h2>
+        <ul>
+          {(['birth', 'adoptive', 'divine'] as const)
+            .filter((s) => styles.has(s))
+            .map((s) => (
+              <li key={s}>
+                <Swatch kind={s} />
+                {x.legend[s]}
+              </li>
+            ))}
+          {styles.has('marriage') ? (
+            <li>
+              <Swatch kind="marriage" />
+              {x.legend.marriage}
+            </li>
+          ) : null}
+          {joins ? (
+            <li>
+              <Swatch kind="joins" />
+              {x.legend.joins}
+            </li>
+          ) : null}
+          {hasVariant ? (
+            <li>
+              <Swatch kind="variant" />
+              {x.legend.variant}
+            </li>
+          ) : null}
+        </ul>
+        {model.houses.length > 1 ? (
+          <ul className="tree__houses">
+            {model.houses.map((h, i) => (
+              <li key={h} data-hc={i % HOUSE_COLOURS}>
+                <span className="tree__house-dot" aria-hidden="true" />
+                {houseName(h)}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      <section className="tree__list" aria-labelledby={`${id}-list`}>
+        <h2 id={`${id}-list`}>{x.listTitle}</h2>
+        <p className="muted">{x.listIntro}</p>
+        <TreeList model={model} nodeById={nodeById} g={g} i18n={i18n} citeId={citeId} telling={telling} primary={primary} />
+      </section>
+    </div>
+  );
+}
+
+function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: PageI18n): string {
+  const x = i18n.t.epic.tree;
+  if (e.kind === 'marriage') return `${person(e.spouses![0]).name}, ${fmt(x.married, { name: person(e.spouses![1]).name })}`;
+  return `${person(e.child!).name}, ${fmt(x.childOf, { names: e.parents!.map((p) => person(p).name).join(', ') })}`;
+}
+
+function Swatch({ kind }: { kind: 'birth' | 'adoptive' | 'divine' | 'marriage' | 'joins' | 'variant' }) {
+  const cls = kind === 'variant' ? 'tree__edge tree__edge--birth is-variant' : kind === 'joins' ? 'tree__edge tree__edge--marriage is-joining' : `tree__edge tree__edge--${kind}`;
+  return (
+    <svg className="tree__swatch" width="36" height="12" viewBox="0 0 36 12" aria-hidden="true" focusable="false">
+      <g className={cls}>
+        {kind === 'adoptive' ? <path className="tree__edge-under" d="M2 6H34" /> : null}
+        <path className="tree__edge-line" d="M2 6H34" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * The tree as nested lists: each person under the parent the forest is built from (a household parent of the primary
+ * telling, else any household parent, else any parent drawn), a spouse who married in right after the person they
+ * married. Every person is listed once and every line of the drawing is listed with where it is stated.
+ */
+function TreeList({
+  model,
+  nodeById,
+  g,
+  i18n,
+  citeId,
+  telling,
+  primary,
+}: {
+  model: TreeModel;
+  nodeById: ReadonlyMap<string, TreeModel['nodes'][number]>;
+  g: LocalizedGraph;
+  i18n: PageI18n;
+  citeId: (e: TreeEdge) => string;
+  telling: ReturnType<typeof tellingLabeller>;
+  primary: string | undefined;
+}) {
+  const x = i18n.t.epic.tree;
+  const person = (pid: string) => personRef(g, pid, i18n.href);
+  const order = (a: string, b: string) => {
+    const na = nodeById.get(a)!;
+    const nb = nodeById.get(b)!;
+    return na.gen - nb.gen || na.x - nb.x || (a < b ? -1 : 1);
+  };
+  const descents = model.edges.filter((e) => e.kind === 'descent');
+  const marriages = model.edges.filter((e) => e.kind === 'marriage');
+  const rank = (e: TreeEdge) => (e.style === 'divine' ? 2 : 0) + (e.tellings.includes(primary ?? '') ? 0 : 1);
+  const forestParent = new Map<string, string>();
+  for (const n of [...model.nodes].sort((a, b) => order(a.id, b.id))) {
+    const edges = descents.filter((e) => e.child === n.id).sort((a, b) => rank(a) - rank(b));
+    // Under the father where the bond names one, so a house reads down its line; else the parent drawn first.
+    const father = edges[0]?.bonds.find((b) => b.role === 'father')?.to;
+    const from = father ?? edges[0]?.parents?.slice().sort(order)[0];
+    if (from) forestParent.set(n.id, from);
+  }
+  // Guard against a loop across tellings: a person whose forest parent descends from them is a root.
+  for (const id of [...forestParent.keys()]) {
+    const seen = new Set([id]);
+    let p = forestParent.get(id);
+    while (p && !seen.has(p)) {
+      seen.add(p);
+      p = forestParent.get(p);
+    }
+    if (p) forestParent.delete(id);
+  }
+  // A spouse with no parent drawn is listed right after the person they married, when that person is listed under
+  // a parent or has more children listed under them; the eldest of the house stays a root.
+  const kidCount = new Map<string, number>();
+  for (const p of forestParent.values()) kidCount.set(p, (kidCount.get(p) ?? 0) + 1);
+  const weight = (id: string) => (forestParent.has(id) ? 1000 : 0) + (kidCount.get(id) ?? 0);
+  const marriedIn = new Map<string, string>();
+  for (const n of [...model.nodes].sort((a, b) => order(a.id, b.id))) {
+    if (forestParent.has(n.id)) continue;
+    const others = marriages.filter((e) => e.spouses!.includes(n.id)).map((e) => e.spouses!.find((s) => s !== n.id)!);
+    const other = others.sort((a, b) => weight(b) - weight(a) || order(a, b))[0];
+    if (other && !marriedIn.has(other) && (weight(other) > weight(n.id) || (weight(other) === weight(n.id) && order(other, n.id) < 0))) marriedIn.set(n.id, other);
+  }
+  const children = new Map<string, string[]>();
+  for (const [c, p] of forestParent) children.set(p, [...(children.get(p) ?? []), c]);
+  const after = new Map<string, string[]>();
+  for (const [s, other] of marriedIn) after.set(other, [...(after.get(other) ?? []), s]);
+  const roots = model.nodes.map((n) => n.id).filter((id) => !forestParent.has(id) && !marriedIn.has(id)).sort(order);
+
+  const cite = (e: TreeEdge, withId: boolean) => (
+    <Cite id={withId ? `cite-${citeId(e)}` : undefined} statements={e.bonds.map((b) => ({ telling: b.telling, sources: b.sources, note: b.note }))} tellingLabel={telling} sources={g.sources} i18n={i18n} />
+  );
+  const variantNote = (e: TreeEdge) =>
+    e.variant ? (
+      <span className="kin__telling">
+        {rich(i18n.t.epic.telling.asToldIn, {
+          telling: (
+            <span lang={telling(e.tellings[0]).lang}>
+              {e.tellings.map((tid) => telling(tid).label).join(', ')}
+            </span>
+          ),
+        })}
+      </span>
+    ) : null;
+  const items = (ids: readonly string[]): React.ReactNode[] =>
+    ids.flatMap((id) => [id, ...(after.get(id) ?? []).sort(order)]).map((id) => {
+      const p = person(id);
+      const asChild = descents.filter((e) => e.child === id);
+      const asSpouse = marriages.filter((e) => e.spouses!.includes(id));
+      const kids = (children.get(id) ?? []).sort(order);
+      return (
+        <li key={id} data-id={id}>
+          <Link href={p.href} prefetch={false} lang={p.lang} className="tree-list__name">
+            {p.name}
+          </Link>
+          {asChild.length || asSpouse.length ? (
+            <ul className="tree-list__links">
+              {asChild.map((e) => (
+                <li key={e.id} data-t={e.tellings.join(' ')}>
+                  <span className="kin__term">{x.parents}:</span> {e.parents!.map((pid) => person(pid).name).join(', ')}
+                  {e.style !== 'birth' ? <span className="kin__term"> ({i18n.t.labels.parentage[e.bonds[0].parentage ?? 'birth']})</span> : null} {variantNote(e)} {cite(e, true)}
+                </li>
+              ))}
+              {asSpouse.map((e) => {
+                const other = e.spouses!.find((s) => s !== id)!;
+                return (
+                  <li key={e.id} data-t={e.tellings.join(' ')}>
+                    <span className="kin__term">{x.spouses}:</span> {person(other).name} {variantNote(e)} {cite(e, e.spouses![0] === id)}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+          {kids.length ? <ul className="tree-list__children">{items(kids)}</ul> : null}
+        </li>
+      );
+    });
+  return <ul className="tree-list">{items(roots)}</ul>;
+}

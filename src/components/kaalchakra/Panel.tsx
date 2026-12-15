@@ -18,6 +18,10 @@ import { formatDatingRange, summaryFor, visibleDatings, type Level, type View } 
 
 export interface PanelProps {
   item: KcCoreItem | undefined;
+  /** Every item of the core, for a cluster's members and a member's cluster. */
+  byId: ReadonlyMap<string, KcCoreItem>;
+  /** Select an entry in the views: a member from its cluster's panel, or the cluster from a member's. */
+  onSelect: (id: string) => void;
   /** Version of the core the item comes from; text written by another build is not shown beside it. */
   version: string;
   lens: Lens;
@@ -56,13 +60,14 @@ function useEntryText(id: string | undefined, version: string, locale: Locale): 
   return { status: 'ready', text: result.text, lang: result.lang };
 }
 
-export default function Panel({ item, version, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
+export default function Panel({ item, byId, onSelect, version, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
   const [copied, setCopied] = useState(false);
   const locale = useLocale();
   const methodology = localePath(locale, '/methodology');
   const text = useEntryText(item?.id, version, locale);
 
   if (!item) return <PanelIntro view={view} total={total} methodologyHref={methodology} />;
+  const cluster = item.cluster ? byId.get(item.cluster) : undefined;
 
   const t = text.status === 'ready' ? text.text : undefined;
   // The panel sits in the interface's language (English for now), so translated text names its own language.
@@ -90,14 +95,26 @@ export default function Panel({ item, version, lens, cal, level, onLevel, onPrev
           {filteredNote ?? 'Hidden by the current filters or lens, so it is not drawn in the view.'}
         </p>
       ) : null}
-      {t ? <EntityNames native={t.native} iast={t.iast} nativeLang={t.nativeLang} iastLang={t.iastLang} /> : null}
-      <div className="segmented level-tabs" role="group" aria-label="Reading level">
-        {(['adult', 'teen', 'kids'] as Level[]).map((l) => (
-          <button key={l} type="button" aria-pressed={level === l} onClick={() => onLevel(l)}>
-            {l === 'adult' ? 'Full' : l === 'teen' ? 'Teen' : 'Kids'}
+      {cluster?.members ? (
+        <p className="kc-panel__cluster-of">
+          One of the {cluster.members.length} entries the wheel draws as one mark,{' '}
+          <button type="button" className="kc-panel__link-btn" onClick={() => onSelect(cluster.id)}>
+            {cluster.name}
           </button>
-        ))}
-      </div>
+          .
+        </p>
+      ) : null}
+      {t ? <EntityNames native={t.native} iast={t.iast} nativeLang={t.nativeLang} iastLang={t.iastLang} /> : null}
+      {/* A cluster has one summary; its members carry the reading levels. */}
+      {item.members ? null : (
+        <div className="segmented level-tabs" role="group" aria-label="Reading level">
+          {(['adult', 'teen', 'kids'] as Level[]).map((l) => (
+            <button key={l} type="button" aria-pressed={level === l} onClick={() => onLevel(l)}>
+              {l === 'adult' ? 'Full' : l === 'teen' ? 'Teen' : 'Kids'}
+            </button>
+          ))}
+        </div>
+      )}
       {t ? (
         <p className="kc-panel__summary" lang={textLang}>
           {summaryFor(t, level)}
@@ -120,6 +137,7 @@ export default function Panel({ item, version, lens, cal, level, onLevel, onPrev
           Loading the summary.
         </p>
       )}
+      {item.members ? <ClusterMembers members={item.members} byId={byId} onSelect={onSelect} /> : null}
       <h3 style={{ fontSize: '1rem', margin: '0 0 8px' }}>When, and how we know</h3>
       <div className="datings">
         {ds.map((d, i) => (
@@ -150,7 +168,7 @@ export default function Panel({ item, version, lens, cal, level, onLevel, onPrev
       ) : null}
       <p style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
         <Link className="btn btn--primary" href={item.href}>
-          Full record and sources
+          {item.members ? `Open the ${item.name} hub` : 'Full record and sources'}
         </Link>
         <button type="button" className="btn" onClick={copy}>
           {copied ? 'Link copied' : 'Copy link'}
@@ -166,5 +184,41 @@ export default function Panel({ item, version, lens, cal, level, onLevel, onPrev
         </button>
       </div>
     </aside>
+  );
+}
+
+/**
+ * A wheel cluster's members, in time order (they share the cluster's traditional dating, given once below): each name
+ * links to its page, and Show selects it in the current view,
+ * where the wheel, the River and the Map keep pointing at the cluster's one mark.
+ */
+function ClusterMembers({ members, byId, onSelect }: { members: readonly string[]; byId: ReadonlyMap<string, KcCoreItem>; onSelect: (id: string) => void }) {
+  const items = members.flatMap((id) => {
+    const m = byId.get(id);
+    return m ? [m] : [];
+  });
+  return (
+    <section className="kc-panel__members" aria-label={`The ${items.length} entries`}>
+      <h3>
+        {items.length} {items.length === 1 ? 'entry' : 'entries'}
+      </h3>
+      <ol>
+        {items.map((m) => {
+          return (
+            <li key={m.id}>
+              <span className="kc-panel__member">
+                <Link href={m.href} lang={m.lang}>
+                  {m.name}
+                </Link>
+                <span className="muted">{KIND_LABELS[m.kind]}</span>
+              </span>
+              <button type="button" className="btn kc-panel__show" onClick={() => onSelect(m.id)} aria-label={`Show ${m.name}`}>
+                Show
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }

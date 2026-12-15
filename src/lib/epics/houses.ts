@@ -1,0 +1,239 @@
+/**
+ * Houses: how the persons of a hub are grouped into family trees.
+ *
+ * A named house is the house a recitation names (a lineage's `house`, such as polity.ikshvaku-dynasty). Its seeds are
+ * the entities its recitations name. Every other person of the hub belongs to the house of their household father
+ * (birth, adoptive or foster, in the corpus's primary telling first), or failing one, of their household mother.
+ * Divine, boon and emanation parents make nobody a member of a house: the Ramayana's divine fathers are not of the
+ * Ikshvaku line.
+ *
+ * Persons left without a house who are kin to one another by birth, adoption or marriage form a family of their own,
+ * named after its eldest root ("the family of Janaka" until Videha's recitation is entered). A person kin only to
+ * members of houses (a queen who married in, a deity who fathered a prince) is drawn in those houses' trees and is in
+ * no family of their own.
+ *
+ * A tree draws a house's members, their spouses and all their parents, so every bond of a member is on it.
+ *
+ * Pure functions over the content graph and its derived kinship.
+ */
+
+import type { ContentGraph } from '../content/load';
+import type { Family } from '../content/kinship';
+import { lineagesByHouse } from '../content/lineages';
+import type { Hub } from './hubs';
+import { corpusTellings, inCorpus } from './corpus';
+
+type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages'>;
+
+export interface House {
+  /** The house entity a recitation names, or for a family no recitation names, its root person's id. */
+  id: string;
+  /** True for a house a recitation names; false for a family grouped from the bonds alone. */
+  named: boolean;
+  /** For a family: its root person, the eldest without parents in it. */
+  root?: string;
+  /** The persons of the house, by generation and then id. */
+  members: string[];
+  /** Everyone its tree draws: the members, their spouses and their parents, by id. */
+  drawn: string[];
+  /** The recitations of a named house, the primary telling's first. */
+  lineages: string[];
+}
+
+export interface HubHouses {
+  /** Named houses first (by id), then families (by root id). */
+  houses: House[];
+  /** person id -> the house it is a member of. */
+  houseOf: Map<string, string>;
+  /** Every person a hub tree draws (the combined tree), by id. */
+  persons: string[];
+}
+
+const HOUSEHOLD = new Set(['birth', 'adoptive', 'foster']);
+const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** The family links of a person: parents, spouses and children, in every telling. */
+function links(f: Family | undefined) {
+  return f ? [...f.parents, ...f.spouses, ...f.children] : [];
+}
+
+/** The lineages of a hub: those naming at least one entity of its corpus. */
+export function hubLineages<L extends Graph['lineages'][number]>(g: { entities: Graph['entities']; lineages: readonly L[] }, hub: Pick<Hub, 'corpus'>): L[] {
+  return g.lineages.filter((l) => l.members.some((m) => 'entity' in m && g.entities.get(m.entity) && inCorpus(g.entities.get(m.entity)!, hub.corpus)));
+}
+
+/**
+ * Generation of each person by birth depth: 0 for a person with no parent in the set, else one more than their
+ * deepest parent, spouses levelled to the deeper of the two. Parents who are roots sit just above their highest child.
+ * Uses household parents first and every other parent where it creates no loop. Shared with the tree layout.
+ */
+export function generations(persons: readonly string[], parentsOf: (id: string) => readonly string[], spousesOf: (id: string) => readonly string[]): Map<string, number> {
+  const inSet = new Set(persons);
+  const gen = new Map<string, number>();
+  const visiting = new Set<string>();
+  const depth = (id: string): number => {
+    const known = gen.get(id);
+    if (known !== undefined) return known;
+    if (visiting.has(id)) return 0;
+    visiting.add(id);
+    let d = 0;
+    for (const p of parentsOf(id)) if (inSet.has(p) && p !== id) d = Math.max(d, depth(p) + 1);
+    visiting.delete(id);
+    gen.set(id, d);
+    return d;
+  };
+  for (const id of [...persons].sort(compare)) depth(id);
+  // Spouses share a generation: lift the shallower to the deeper, then carry the change down to descendants.
+  const children = new Map<string, string[]>();
+  for (const id of persons) for (const p of parentsOf(id)) if (inSet.has(p)) children.set(p, [...(children.get(p) ?? []), id]);
+  const push = (id: string, to: number, seen: Set<string>) => {
+    if ((gen.get(id) ?? 0) >= to || seen.has(id)) return;
+    seen.add(id);
+    gen.set(id, to);
+    for (const c of children.get(id) ?? []) push(c, to + 1, seen);
+  };
+  for (let pass = 0; pass < persons.length; pass++) {
+    let changed = false;
+    for (const id of [...persons].sort(compare)) {
+      for (const s of spousesOf(id)) {
+        if (!inSet.has(s)) continue;
+        const a = gen.get(id)!;
+        const b = gen.get(s)!;
+        if (a === b) continue;
+        // A marriage between generations of one line (a spouse who is also an ancestor) cannot be levelled; leave it.
+        if (isAncestor(s, id, parentsOf) || isAncestor(id, s, parentsOf)) continue;
+        push(a < b ? id : s, Math.max(a, b), new Set());
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  // A root parent (no parents of their own, married to nobody in the set) sits just above their highest child.
+  for (const id of [...persons].sort(compare)) {
+    if (parentsOf(id).some((p) => inSet.has(p)) || spousesOf(id).some((s) => inSet.has(s))) continue;
+    const kids = children.get(id) ?? [];
+    if (kids.length) gen.set(id, Math.max(0, Math.min(...kids.map((c) => gen.get(c)!)) - 1));
+  }
+  // Renumber from 0.
+  const min = Math.min(0, ...gen.values());
+  if (min !== 0) for (const [id, d] of gen) gen.set(id, d - min);
+  return gen;
+}
+
+function isAncestor(a: string, b: string, parentsOf: (id: string) => readonly string[]): boolean {
+  const seen = new Set<string>();
+  const stack = [...parentsOf(b)];
+  while (stack.length) {
+    const x = stack.pop()!;
+    if (x === a) return true;
+    if (seen.has(x)) continue;
+    seen.add(x);
+    stack.push(...parentsOf(x));
+  }
+  return false;
+}
+
+/** The houses of a hub (see the module comment). */
+export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: Pick<Hub, 'corpus'>): HubHouses {
+  const order = corpusTellings(g, hub.corpus);
+  const rank = (t: string) => {
+    const i = order.indexOf(t);
+    return i < 0 ? order.length : i;
+  };
+  const lineages = hubLineages(g, hub);
+  const byHouse = lineagesByHouse(lineages, order);
+
+  // The persons of the hub: corpus persons with any family link, and every entity a recitation names.
+  const core = new Set<string>();
+  for (const e of g.entities.values()) if (e.type === 'person' && inCorpus(e, hub.corpus) && links(kinship.get(e.id)).length) core.add(e.id);
+  for (const l of lineages) for (const m of l.members) if ('entity' in m && g.entities.get(m.entity)?.type === 'person') core.add(m.entity);
+
+  const houseOf = new Map<string, string>();
+  for (const [house, ls] of byHouse) for (const l of ls) for (const m of l.members) if ('entity' in m && core.has(m.entity) && !houseOf.has(m.entity)) houseOf.set(m.entity, house);
+
+  /** Household parents of a person, father first, in telling order. */
+  const household = (id: string) =>
+    [...(kinship.get(id)?.parents ?? [])]
+      .filter((l) => l.parentage && HOUSEHOLD.has(l.parentage))
+      .sort((a, b) => (a.term === b.term ? 0 : a.term === 'father' ? -1 : 1) || rank(a.telling) - rank(b.telling) || compare(a.id, b.id));
+  const resolving = new Set<string>();
+  const resolve = (id: string): string | undefined => {
+    if (houseOf.has(id)) return houseOf.get(id);
+    if (resolving.has(id)) return undefined;
+    resolving.add(id);
+    let found: string | undefined;
+    for (const p of household(id)) {
+      found = core.has(p.id) ? resolve(p.id) : undefined;
+      if (found) break;
+    }
+    resolving.delete(id);
+    if (found) houseOf.set(id, found);
+    return found;
+  };
+  for (const id of [...core].sort(compare)) resolve(id);
+
+  // Families: kin without a house, joined by any family link to one another.
+  const homeless = [...core].filter((id) => !houseOf.has(id)).sort(compare);
+  const homelessSet = new Set(homeless);
+  const families: string[][] = [];
+  const placed = new Set<string>();
+  for (const start of homeless) {
+    if (placed.has(start)) continue;
+    const component: string[] = [];
+    const stack = [start];
+    placed.add(start);
+    while (stack.length) {
+      const id = stack.pop()!;
+      component.push(id);
+      for (const l of links(kinship.get(id))) {
+        if (!homelessSet.has(l.id) || placed.has(l.id)) continue;
+        placed.add(l.id);
+        stack.push(l.id);
+      }
+    }
+    if (component.length > 1) families.push(component.sort(compare));
+  }
+
+  const parentIds = (id: string) => [...new Set((kinship.get(id)?.parents ?? []).map((l) => l.id))];
+  const spouseIds = (id: string) => [...new Set((kinship.get(id)?.spouses ?? []).map((l) => l.id))];
+  const drawnFor = (members: readonly string[]) => {
+    const out = new Set(members);
+    for (const id of members) for (const other of [...parentIds(id), ...spouseIds(id)]) out.add(other);
+    return [...out].sort(compare);
+  };
+  const byGeneration = (members: string[], drawn: string[]) => {
+    const gen = generations(drawn, parentIds, spouseIds);
+    return [...members].sort((a, b) => gen.get(a)! - gen.get(b)! || compare(a, b));
+  };
+
+  const houses: House[] = [];
+  for (const [house, ls] of byHouse) {
+    const members = [...core].filter((id) => houseOf.get(id) === house);
+    const drawn = drawnFor(members);
+    houses.push({ id: house, named: true, members: byGeneration(members, drawn), drawn, lineages: ls.map((l) => l.id) });
+  }
+  for (const members of families) {
+    const drawn = drawnFor(members);
+    const gen = generations(drawn, parentIds, spouseIds);
+    const inFamily = new Set(members);
+    const descendants = (id: string) => {
+      const seen = new Set<string>();
+      const stack = [id];
+      while (stack.length) for (const c of kinship.get(stack.pop()!)?.children ?? []) {
+        if (!inFamily.has(c.id) || seen.has(c.id)) continue;
+        seen.add(c.id);
+        stack.push(c.id);
+      }
+      return seen.size;
+    };
+    const roots = members.filter((id) => !parentIds(id).some((p) => inFamily.has(p)));
+    const root = [...roots].sort((a, b) => gen.get(a)! - gen.get(b)! || descendants(b) - descendants(a) || compare(a, b))[0];
+    houses.push({ id: root, named: false, root, members: byGeneration(members, drawn), drawn, lineages: [] });
+  }
+  houses.sort((a, b) => Number(b.named) - Number(a.named) || compare(a.id, b.id));
+  for (const h of houses) if (!h.named) for (const id of h.members) houseOf.set(id, h.id);
+
+  const persons = new Set<string>();
+  for (const id of core) for (const x of drawnFor([id])) persons.add(x);
+  return { houses, houseOf, persons: [...persons].sort(compare) };
+}

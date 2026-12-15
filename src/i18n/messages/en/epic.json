@@ -1,0 +1,152 @@
+{
+  "telling": {
+    "legend": "Telling",
+    "all": "All tellings",
+    "asToldIn": "As told in {telling}",
+    "default": "shown first",
+    "stated": "Where it is stated",
+    "derived": "Derived from the parent and spouse links",
+    "derivedVia": "Derived from the parent and spouse links, through {names}",
+    "derivedBadge": "derived",
+    "derivedHint": ": from the parent links; see the parents’ sources"
+  },
+  "family": {
+    "title": "Family",
+    "intro": "Kinship as each telling states it, with the place it is stated. Siblings, co-spouses and in-laws are derived from the parent and spouse links.",
+    "groups": {
+      "parents": "Parents",
+      "spouses": "Spouses",
+      "siblings": "Siblings",
+      "children": "Children",
+      "coSpouses": "Co-spouses",
+      "inLaws": "In-laws",
+      "kin": "Other kin",
+      "ties": "Other bonds"
+    },
+    "parentTerm": "{role}, {parentage}",
+    "none": "{telling} records no family for this person. The other tellings above do.",
+    "treeLink": "See the family tree",
+    "mini": "Parents, spouses and children as told in {telling}",
+    "more": {
+      "one": "and {count} more",
+      "other": "and {count} more"
+    }
+  },
+  "tree": {
+    "eyebrow": "Family trees",
+    "title": "Family trees",
+    "combined": "All houses together",
+    "combinedLede": "Every house of the {hub} in one tree. Marriages that join two houses are drawn in the accent colour.",
+    "houseLede": "The members of this house, the spouses who married into it and every parent the tellings give them.",
+    "familyOf": "Family of {name}",
+    "metaTitle": "Family trees of the {hub}",
+    "metaHouse": "{house}: family tree",
+    "metaDescription": "The families of the {hub} drawn from their sourced bonds: each link names the telling and the place it is stated.",
+    "houses": "Trees",
+    "empty": "No family trees yet. They appear here as the houses of the {hub} are entered, each bond with its telling and place.",
+    "legend": {
+      "title": "Key",
+      "birth": "Child by birth",
+      "adoptive": "By adoption or fostering",
+      "divine": "Divine parentage, a boon or an emanation",
+      "variant": "In a telling other than the one shown first",
+      "marriage": "Marriage",
+      "joins": "Marriage joining two houses"
+    },
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit",
+    "collapse": "Hide the descendants of {name}",
+    "expand": "Show the descendants of {name}",
+    "canvas": "Family tree drawing",
+    "keys": "Drag, or use the arrow keys, to move the drawing; + and - zoom. Tap a line for where it is stated. The list below gives every person and link.",
+    "close": "Close",
+    "listTitle": "Every person and link",
+    "listIntro": "The whole tree as a list, eldest first, each person under the parents of the telling shown first. It is the accessible form of the drawing.",
+    "reducedMotion": "Motion is reduced on this device, so the tree is shown as a list.",
+    "showDrawing": "Show the drawing",
+    "parents": "Parents",
+    "spouses": "Married to",
+    "childOf": "child of {names}",
+    "married": "married to {name}"
+  },
+  "lineage": {
+    "title": "Lineages",
+    "lede": "Each recitation of a house's line, as one telling gives it at one place. Recitations disagree, so each is kept as it is told, and none is corrected to match another.",
+    "metaTitle": "Lineages of the {hub}",
+    "metaDescription": "The recited lines of the houses of the {hub}, each as one telling gives it, and the recitations of each house compared side by side.",
+    "recitation": "Recitation",
+    "recitations": {
+      "one": "{count} recitation",
+      "other": "{count} recitations"
+    },
+    "members": {
+      "one": "{count} name",
+      "other": "{count} names"
+    },
+    "house": "House",
+    "toldIn": "Recited in {telling} at {locator}",
+    "context": "Occasion",
+    "source": "Source",
+    "nameOnly": "named only in recitations",
+    "compare": "Compare the recitations",
+    "compareTitle": "{house}: the recitations compared",
+    "compareLede": "One column for each recitation, one row for each figure. A gap marks a figure the recitation does not name; rows follow the first recitation.",
+    "position": "No. {n}",
+    "gap": "not named",
+    "displaced": "named out of this order",
+    "metaRecitation": "{house}: a recitation in {telling}",
+    "empty": "No lineages yet. Each house's recitations appear here as they are entered, with the telling and place of each."
+  },
+  "hub": {
+    "story": "The story, book by book",
+    "storyNote": "Narrative order, not historical time: the story's own sequence of events, which no date is given for here.",
+    "episodes": {
+      "one": "{count} episode",
+      "other": "{count} episodes"
+    },
+    "noEpisodes": "Episodes are added book by book.",
+    "characters": "Characters by house",
+    "otherCharacters": "Other characters",
+    "noCharacters": "Characters appear here, grouped by house, as their records and bonds are entered.",
+    "members": {
+      "one": "{count} person",
+      "other": "{count} people"
+    },
+    "trees": "Family trees",
+    "treesAll": "All houses in one tree",
+    "lineages": "Lineages",
+    "lineagesAll": "Every recitation",
+    "route": "The exile route",
+    "routeText": "The route of the exile is being mapped from the text, stop by stop. Until then the Kaalchakra map shows the places already in the archive.",
+    "routeLink": "Open the Map view",
+    "tellings": "Tellings",
+    "tellingsIntro": "The tellings the archive cites, each named and sourced as a version of its own. Pages show the first one first and label every other.",
+    "editions": "Editions",
+    "debates": "Debates",
+    "debatesIntro": "Where the evidence is argued, position by position.",
+    "learning": "Learning paths",
+    "learningText": "Guided paths through the story and its evidence are planned. The existing paths are on the learning page.",
+    "learningLink": "All learning paths",
+    "nav": "On this page",
+    "wheel": "On the Kaalchakra",
+    "wheelText": "The figures and episodes told only in traditional reckoning are drawn on the Kaalchakra as one mark."
+  },
+  "hubs": {
+    "ramayana": {
+      "name": "Ramayana",
+      "title": "The Ramayana",
+      "lede": "The story of Rama as its tellings give it: the critical edition of the Valmiki Ramayana first, and every other telling named and sourced as a version of its own.",
+      "metaDescription": "The Ramayana in the archive: the story book by book, its characters and their families, recited lineages, tellings and the debates about its date and geography.",
+      "books": {
+        "bala": "Book of Childhood",
+        "ayodhya": "Book of Ayodhya",
+        "aranya": "Book of the Forest",
+        "kishkindha": "Book of Kishkindha",
+        "sundara": "The Beautiful Book",
+        "yuddha": "Book of the War",
+        "uttara": "The Last Book"
+      }
+    }
+  }
+}

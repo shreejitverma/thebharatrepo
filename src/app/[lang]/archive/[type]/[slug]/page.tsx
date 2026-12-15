@@ -13,6 +13,7 @@ import ReadingLevelSwitcher from '@/components/ReadingLevel';
 import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import RelationGraph from '@/components/RelationGraph';
+import FamilyPanel from '@/components/epics/FamilyPanel';
 import SourceCitation from '@/components/SourceCitation';
 import JsonLd from '@/components/JsonLd';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
@@ -24,6 +25,8 @@ import { debateHref, debatesForEntity } from '@/lib/content/debates';
 import { learnHref, pathsForEntity } from '@/lib/content/learning';
 import { rankDatings, summarizeDatings } from '@/lib/content/lens';
 import { relationGroups } from '@/lib/content/relations';
+import { familyIsEmpty, kinshipOf } from '@/lib/content/kinship';
+import { primaryTellingOf } from '@/lib/epics/corpus';
 import { relatedRecords } from '@/lib/content/related-records';
 import { typeListingHref } from '@/lib/content/listing';
 import { isTraditional, citationId, reviewStatusText, type ReadingLevel } from '@/lib/content/schema';
@@ -118,6 +121,8 @@ export default async function EntityPage({ params }: { params: Params }) {
   }
   const articles = g.articlesByEntity.get(e.id) ?? [];
   const item = toKcItem(e);
+  const family = kinshipOf(g).get(e.id);
+  const firstTelling = primaryTellingOf(g, e);
   const levels: ReadingLevel[] = ['adult', ...(e.summaries?.teen ? (['teen'] as const) : []), ...(e.summaries?.kids ? (['kids'] as const) : [])];
   // Ids, relations, sources and datings are the same in every language, so the English graph decides, and every language lists the same records.
   const source = getGraph();
@@ -257,6 +262,8 @@ export default async function EntityPage({ params }: { params: Params }) {
           </ul>
         </section>
       ) : null}
+
+      {family && firstTelling && !familyIsEmpty(family) ? <FamilyPanel g={g} e={e} family={family} primary={firstTelling} i18n={i18n} /> : null}
 
       <RelationGraph name={e.names.en} groups={groups} node={relationNode} i18n={i18n} lang={lang} />
 

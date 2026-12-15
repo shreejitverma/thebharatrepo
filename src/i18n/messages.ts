@@ -24,6 +24,7 @@ import enCommon from './messages/en/common.json';
 import enComponents from './messages/en/components.json';
 import enDebates from './messages/en/debates.json';
 import enEntity from './messages/en/entity.json';
+import enEpic from './messages/en/epic.json';
 import enHome from './messages/en/home.json';
 import enKaalchakra from './messages/en/kaalchakra.json';
 import enLabels from './messages/en/labels.json';
@@ -41,6 +42,7 @@ import hiCommon from './messages/hi/common.json';
 import hiComponents from './messages/hi/components.json';
 import hiDebates from './messages/hi/debates.json';
 import hiEntity from './messages/hi/entity.json';
+import hiEpic from './messages/hi/epic.json';
 import hiHome from './messages/hi/home.json';
 import hiKaalchakra from './messages/hi/kaalchakra.json';
 import hiLabels from './messages/hi/labels.json';
@@ -59,6 +61,7 @@ const en = {
   components: enComponents,
   debates: enDebates,
   entity: enEntity,
+  epic: enEpic,
   home: enHome,
   kaalchakra: enKaalchakra,
   labels: enLabels,
@@ -81,6 +84,7 @@ const hi: Messages = {
   components: hiComponents,
   debates: hiDebates,
   entity: hiEntity,
+  epic: hiEpic,
   home: hiHome,
   kaalchakra: hiKaalchakra,
   labels: hiLabels,

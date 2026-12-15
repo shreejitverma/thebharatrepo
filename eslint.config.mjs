@@ -23,6 +23,8 @@ const eslintConfig = defineConfig([
     "**/.tmp*/**",
     // Agent worktrees (full checkouts of other branches) and agent settings.
     ".claude/**",
+    // Wrangler's generated bundles from local Worker runs (gitignored).
+    ".wrangler/**",
   ]),
 ]);
 

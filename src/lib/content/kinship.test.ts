@@ -143,7 +143,7 @@ describe('attestation and corpus', () => {
   it('an entity in a corpus must say where it is attested', () => {
     const e = base();
     delete e.attested;
-    expect(issues(EntitySchema.safeParse(e))).toEqual([`${p('heir')} belongs to the e2e-fixture-epic corpus, so it must say where it is attested: attested [{ telling, source, locator }]`]);
+    expect(issues(EntitySchema.safeParse(e))).toEqual([`${p('heir')} belongs to the e2e-fixture-epic, ramayana corpus, so it must say where it is attested: attested [{ telling, source, locator }]`]);
     expect(issues(EntitySchema.safeParse({ ...base(), corpus: ['e2e-fixture-epic', 'e2e-fixture-epic'] }))).toEqual(['corpus e2e-fixture-epic is listed twice']);
   });
 
@@ -599,8 +599,8 @@ describe('wheel clusters', () => {
     const file = 'e2e/fixtures/content/clusters.yaml';
     expect(errorsAfter((r) => void r.clusters!.push({ file, data: { ...r.clusters![0].data } }))).toEqual([`${file}: duplicate cluster id e2e-fixture-epic`]);
     expect(errorsAfter((r) => void r.clusters!.push({ file, data: { ...r.clusters![0].data, id: 'e2e-fixture-other' } }))).toEqual([`${file}: cluster e2e-fixture-other gathers the e2e-fixture-epic corpus, which cluster e2e-fixture-epic already gathers; one corpus has one cluster`]);
-    const empty = checkClusters([{ ...row, kind: 'event' }], g.entities.values());
-    expect(empty).toEqual({ errors: [], warnings: ['cluster ramayana gathers no entity: none has corpus ramayana and only traditional datings, ahead of any other clustered corpus'] });
+    const empty = checkClusters([{ ...row, id: 'mahabharata', corpus: 'mahabharata', kind: 'event' }], g.entities.values());
+    expect(empty).toEqual({ errors: [], warnings: ['cluster mahabharata gathers no entity: none has corpus mahabharata and only traditional datings, ahead of any other clustered corpus'] });
   });
 
   it('an entity in two clustered corpora is gathered by the cluster of the corpus it lists first', () => {
@@ -616,7 +616,7 @@ describe('wheel clusters', () => {
   it('gathers the corpus members that carry only traditional datings into one synthetic item', () => {
     const index = buildKaalchakraIndex(g);
     const group = index.find((i) => i.members)!;
-    expect(group).toMatchObject({ id: clusterItemId({ id: 'e2e-fixture-epic' }), kind: 'person', name: 'Test fixture: a fictional epic', href: '/archive' });
+    expect(group).toMatchObject({ id: clusterItemId({ id: 'e2e-fixture-epic' }), kind: 'person', name: 'Test fixture: a fictional epic', href: '/ramayana' });
     expect(group.id).toBe('cluster.e2e-fixture-epic');
     expect(group.members).toHaveLength(11);
     expect(group.type).toBeUndefined();
@@ -647,10 +647,10 @@ describe('wheel clusters', () => {
     const index = buildKaalchakraIndex(g);
     const file = encodeCore(index, 'v');
     const wire = file.items.find((i) => i.members)!;
-    expect(wire).toMatchObject({ id: 'cluster.e2e-fixture-epic', hub: '/archive' });
+    expect(wire).toMatchObject({ id: 'cluster.e2e-fixture-epic', hub: '/ramayana' });
     const decoded = decodeCore(JSON.parse(JSON.stringify(file)));
     const group = decoded.find((i) => i.members)!;
-    expect(group).toMatchObject({ href: '/archive', members: wire.members, anchor: { scholarship: null, tradition: -2999 } });
+    expect(group).toMatchObject({ href: '/ramayana', members: wire.members, anchor: { scholarship: null, tradition: -2999 } });
     expect(decoded.filter((i) => i.cluster === 'cluster.e2e-fixture-epic')).toHaveLength(11);
     expect(decoded.find((i) => i.id === p('heir'))!.href).toBe('/archive/person/e2e-fixture-heir');
     expect(encodeEntryText(index.find((i) => i.members)!, 'v').summary).toMatch(/fictional epic/);
