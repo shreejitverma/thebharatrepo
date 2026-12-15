@@ -1,0 +1,449 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+PC001,16,Mahavira,child-of,father,birth,12,Siddhartha (father of Mahavira),2.21-23,,,absent-in-ce,The Jina descends into the womb of Siddhartha's queen.
+PC002,16,Mahavira,child-of,mother,birth,13,Trishala (Priyakarini),2.22,,,absent-in-ce,
+PC003,13,Trishala (Priyakarini),spouse-of,,,12,Siddhartha (father of Mahavira),2.22,,,absent-in-ce,
+PC004,21,Gautama (Indrabhuti),pupil-of,,,16,Mahavira,2.60,,,absent-in-ce,"Gautama, the chief disciple, asks the Jina about dharma."
+PC005,24,Kumbhakarna,kin-of,sibling,,23,Ravana,2.108,Shrenika,,absent-in-ce,Shrenika recalls what others say: Kumbhakarna is Ravana's brother.
+PC006,56,Marudevi,spouse-of,,,54,Nabhi,3.58,,,absent-in-ce,
+PC007,58,Rishabha,child-of,mother,birth,56,Marudevi,3.65,,,absent-in-ce,Nabhi tells Marudevi her dreams mean a Jina son.
+PC008,58,Rishabha,child-of,father,birth,54,Nabhi,3.106,,,absent-in-ce,Nabhi names his son Usabha.
+PC009,64,Sumangala,spouse-of,,,58,Rishabha,3.119,,,absent-in-ce,
+PC010,65,Nanda (wife of Rishabha),spouse-of,,,58,Rishabha,3.119,,,absent-in-ce,
+PC011,66,Bharata (son of Rishabha),child-of,father,birth,58,Rishabha,3.119,,,absent-in-ce,Eldest of a hundred sons.
+PC012,67,Brahmi,child-of,father,birth,58,Rishabha,3.120,,,absent-in-ce,
+PC013,68,Sundari,child-of,father,birth,58,Rishabha,3.120,,,absent-in-ce,
+PC014,69,Nami,boon-from,,,72,Dharanendra,3.149,,,absent-in-ce,Dharanendra gives Nami and Vinami the vidyas.
+PC015,70,Vinami,boon-from,,,72,Dharanendra,3.149,,,absent-in-ce,
+PC016,83,Bahubali,child-of,father,birth,58,Rishabha,5.10,,,absent-in-ce,Rishabha's second son.
+PC017,93,Adityayasas,child-of,father,birth,66,Bharata (son of Rishabha),5.3,,,absent-in-ce,First son of Bharata; again 5.180.
+PC018,94,Simhayasas,child-of,father,birth,93,Adityayasas,5.3,,,absent-in-ce,
+PC019,95,Balabhadra (Ikshvaku),child-of,father,birth,94,Simhayasas,5.3,,,absent-in-ce,
+PC020,98,Mahavirya,child-of,father,birth,97,Ativirya (Ikshvaku),5.5,,,absent-in-ce,
+PC021,99,Uditavirya,child-of,father,birth,98,Mahavirya,5.6,,,absent-in-ce,
+PC022,100,Mahendravikrama,child-of,father,birth,99,Uditavirya,5.6,,,absent-in-ce,
+PC023,101,Somaprabha,child-of,father,birth,83,Bahubali,5.10,,,absent-in-ce,
+PC024,102,Ratnamali,child-of,father,birth,69,Nami,5.14,,,absent-in-ce,
+PC025,107,Dridharatha (vidyadhara),child-of,father,birth,104,Vidyuddamshtra,5.42,,,absent-in-ce,
+PC026,110,Tridashanjaya,child-of,father,birth,109,Dharanidhara,5.51,,,absent-in-ce,
+PC027,111,Indralekha,spouse-of,,,110,Tridashanjaya,5.51,,,absent-in-ce,
+PC028,112,Jitashatru (father of Ajita),child-of,father,birth,110,Tridashanjaya,5.51,,,absent-in-ce,
+PC029,112,Jitashatru (father of Ajita),child-of,mother,birth,111,Indralekha,5.51,,,absent-in-ce,
+PC030,114,Vijaya (mother of Ajita),child-of,father,birth,113,Ananda of Potanapura,5.52,,,absent-in-ce,
+PC031,114,Vijaya (mother of Ajita),spouse-of,,,112,Jitashatru (father of Ajita),5.53,,,absent-in-ce,
+PC032,116,Ajita,child-of,father,birth,112,Jitashatru (father of Ajita),5.54,,,absent-in-ce,
+PC033,118,Vijayasagara,child-of,father,birth,110,Tridashanjaya,5.62,,,absent-in-ce,His second son.
+PC034,119,Sumangala (mother of Sagara),spouse-of,,,118,Vijayasagara,5.62,,,absent-in-ce,
+PC035,120,Sagara,child-of,father,birth,118,Vijayasagara,5.63,,K0001,differs,
+PC036,120,Sagara,child-of,mother,birth,119,Sumangala (mother of Sagara),5.63,,K0002,differs,
+PC037,123,Meghavahana (founder of the Rakshasa house),child-of,father,birth,122,Purnaghana,5.65,,,absent-in-ce,
+PC038,125,Sahasranayana,child-of,father,birth,124,Sulocana,5.67,,,absent-in-ce,
+PC039,126,Sister of Sahasranayana,child-of,father,birth,124,Sulocana,5.67,,,absent-in-ce,
+PC040,126,Sister of Sahasranayana,spouse-of,,,120,Sagara,5.73,,,absent-in-ce,Her brother gives her to Sagara.
+PC041,122,Purnaghana,slain-by,,,125,Sahasranayana,5.76,,,absent-in-ce,
+PC042,124,Sulocana,slain-by,,,122,Purnaghana,5.71,,,absent-in-ce,
+PC043,128,Haridasa,child-of,father,birth,127,Bhavana (merchant),5.83,,,absent-in-ce,"A former birth, told by the omniscient."
+PC044,127,Bhavana (merchant),slain-by,,,128,Haridasa,5.89,,,absent-in-ce,Taking his father for an enemy in the dark.
+PC045,127,Bhavana (merchant),reborn-as,,,122,Purnaghana,5.91,Ajita,,absent-in-ce,After births as animals.
+PC046,128,Haridasa,reborn-as,,,124,Sulocana,5.91,Ajita,,absent-in-ce,
+PC047,130,Shashi and Avali,pupil-of,,,129,Rambha (of Padmapura),5.94,Ajita,,absent-in-ce,
+PC048,130,Shashi and Avali,reborn-as,,,123,Meghavahana (founder of the Rakshasa house),5.111,Ajita,,absent-in-ce,"Shashi becomes Meghavahana and Avali Sahasranayana, after many births."
+PC049,123,Meghavahana (founder of the Rakshasa house),boon-from,,,131,Bhima (lord of the Rakshasas),5.131,,,absent-in-ce,"Lanka, the vidyas and the necklace."
+PC050,137,Suprabha (wife of Meghavahana),child-of,mother,birth,136,Bhanumati (Kinnaragita),5.138,,,absent-in-ce,
+PC051,137,Suprabha (wife of Meghavahana),spouse-of,,,123,Meghavahana (founder of the Rakshasa house),5.138,,,absent-in-ce,
+PC052,138,Maharakshasa,child-of,father,birth,123,Meghavahana (founder of the Rakshasa house),5.139,,,absent-in-ce,
+PC053,138,Maharakshasa,child-of,mother,birth,137,Suprabha (wife of Meghavahana),5.139,,,absent-in-ce,
+PC054,142,Vimalabha (wife of Maharakshasa),spouse-of,,,138,Maharakshasa,5.166,,,absent-in-ce,
+PC055,143,Devaraksha,child-of,father,birth,138,Maharakshasa,5.166,,,absent-in-ce,
+PC056,143,Devaraksha,child-of,mother,birth,142,Vimalabha (wife of Maharakshasa),5.166,,,absent-in-ce,
+PC057,152,Bhanuraksha,child-of,father,birth,138,Maharakshasa,5.166,,,absent-in-ce,Named Adityaraksha at 5.166 and Bhanuraksha at 5.240.
+PC058,146,Sixty thousand sons of Sagara,child-of,father,birth,120,Sagara,5.169,,K0309,same,
+PC059,148,Bhima (son of Sagara),child-of,father,birth,120,Sagara,5.175,,,absent-in-ce,
+PC060,149,Bhagiratha,child-of,father,birth,120,Sagara,5.201,,,differs,Sagara consecrates his son Bhagiratha. In the critical text Bhagiratha is Sagara's great-great-grandson.
+PC061,153,Ratvega (wife of Devaraksha),spouse-of,,,143,Devaraksha,5.242,,,absent-in-ce,
+PC062,154,Gandharva (wife of Bhanuraksha),spouse-of,,,152,Bhanuraksha,5.243,,,absent-in-ce,
+PC063,157,Rakshasa (eponym),child-of,father,birth,155,Meghavahana (father of Rakshasa),5.251,,,absent-in-ce,
+PC064,157,Rakshasa (eponym),child-of,mother,birth,156,Manovega,5.251,,,absent-in-ce,
+PC065,160,Adityagati,child-of,father,birth,157,Rakshasa (eponym),5.252,,,absent-in-ce,
+PC066,161,Mahakirti,child-of,father,birth,157,Rakshasa (eponym),5.252,,,absent-in-ce,
+PC067,162,Madanapadma,spouse-of,,,160,Adityagati,5.254,,,absent-in-ce,
+PC068,163,Bhimaratha,child-of,father,birth,160,Adityagati,5.255,,,absent-in-ce,
+PC069,165,Sugriva (Rakshasa king),child-of,father,unstated,164,Jitabhanu,5.260,,,absent-in-ce,The Hindi has an intermediate king (Samparikirti) between them; the OCR of 5.260 is garbled. Recorded as unstated parentage.
+PC070,166,Harigriva,child-of,father,birth,165,Sugriva (Rakshasa king),5.260,,,absent-in-ce,
+PC071,168,Kirtidhavala,child-of,father,birth,167,Meghaprabha,5.269,,,absent-in-ce,
+PC072,173,Shrikantha,child-of,father,birth,169,Atindra,6.3,,,absent-in-ce,
+PC073,173,Shrikantha,child-of,mother,birth,172,Shrimati (wife of Atindra),6.3,,,absent-in-ce,
+PC074,174,Devi (wife of Kirtidhavala),child-of,father,birth,169,Atindra,6.4,,,absent-in-ce,Shrikantha's sister.
+PC075,176,Padmottara,child-of,father,birth,175,Pushpottara,6.5,,,absent-in-ce,
+PC076,174,Devi (wife of Kirtidhavala),spouse-of,,,168,Kirtidhavala,6.6,,,absent-in-ce,
+PC077,177,Padmabha,child-of,father,birth,175,Pushpottara,6.11,,,absent-in-ce,
+PC078,177,Padmabha,spouse-of,,,173,Shrikantha,6.27,,,absent-in-ce,Married after Kirtidhavala's envoy reconciles her father.
+PC079,185,Vajrakantha,child-of,father,birth,173,Shrikantha,6.59,,,absent-in-ce,
+PC080,186,Indrayudhaprabha,child-of,father,birth,185,Vajrakantha,6.66,,,absent-in-ce,
+PC081,187,Indramata,child-of,father,birth,186,Indrayudhaprabha,6.67,,,absent-in-ce,
+PC082,188,Marutkumara,child-of,father,birth,187,Indramata,6.67,,,absent-in-ce,
+PC083,189,Mandara (Vanara king),child-of,father,birth,188,Marutkumara,6.67,,,absent-in-ce,
+PC084,190,Pavanagati (Vanara king),child-of,father,birth,189,Mandara (Vanara king),6.68,,,absent-in-ce,
+PC085,191,Raviprabha,child-of,father,birth,190,Pavanagati (Vanara king),6.68,,,absent-in-ce,
+PC086,192,Amaraprabha,child-of,father,birth,191,Raviprabha,6.69,,,absent-in-ce,
+PC087,193,Gunavati,spouse-of,,,192,Amaraprabha,6.69,,,absent-in-ce,
+PC088,195,Kapidhvaja,child-of,father,birth,192,Amaraprabha,6.83,,,absent-in-ce,
+PC089,196,Shriprabha (wife of Kapidhvaja),spouse-of,,,195,Kapidhvaja,6.83,,,absent-in-ce,
+PC090,201,Shricandra,spouse-of,,,199,Tadikesha,6.102,,,absent-in-ce,
+PC091,203,Sukesha,child-of,father,birth,199,Tadikesha,6.148,,,absent-in-ce,
+PC092,204,Pratindra,child-of,father,birth,198,Mahodadhiraya,6.152,,,absent-in-ce,
+PC093,205,Kishkindhi,child-of,father,birth,204,Pratindra,6.154,,,absent-in-ce,
+PC094,208,Vijayasimha,child-of,father,birth,207,Ashanivega,6.157,,,absent-in-ce,
+PC095,209,Vidyudvega,child-of,father,birth,207,Ashanivega,6.157,,,absent-in-ce,
+PC096,212,Shrimala,child-of,father,birth,210,Mandaramali of Adityapura,6.158,,,absent-in-ce,
+PC097,212,Shrimala,child-of,mother,birth,211,Vegavati (mother of Shrimala),6.158,,,absent-in-ce,
+PC098,212,Shrimala,spouse-of,,,205,Kishkindhi,6.174,,,absent-in-ce,She chooses him at her svayamvara.
+PC099,213,Andhaka,kin-of,sibling,,205,Kishkindhi,6.185,,,absent-in-ce,Kishkindhi's brother (sahoyara).
+PC100,208,Vijayasimha,slain-by,,,213,Andhaka,6.185,,,absent-in-ce,
+PC101,213,Andhaka,slain-by,,,207,Ashanivega,6.193,,,absent-in-ce,
+PC102,218,Adityaraja,child-of,father,birth,205,Kishkindhi,6.214,,,absent-in-ce,
+PC103,218,Adityaraja,child-of,mother,birth,212,Shrimala,6.214,,,absent-in-ce,
+PC104,219,Riksharaja,child-of,father,birth,205,Kishkindhi,6.214,,,absent-in-ce,
+PC105,219,Riksharaja,child-of,mother,birth,212,Shrimala,6.214,,,absent-in-ce,
+PC106,220,Suryakamala,child-of,father,birth,205,Kishkindhi,6.215,,,absent-in-ce,
+PC107,220,Suryakamala,child-of,mother,birth,212,Shrimala,6.215,,,absent-in-ce,
+PC108,223,Mrigaridamana,child-of,father,birth,221,Meru of Ratnapura,6.216,,,absent-in-ce,
+PC109,223,Mrigaridamana,child-of,mother,birth,222,Madhavi (wife of Meru),6.216,,,absent-in-ce,
+PC110,220,Suryakamala,spouse-of,,,223,Mrigaridamana,6.217,,,absent-in-ce,
+PC111,227,Mali,child-of,father,birth,203,Sukesha,6.219-220,,K0952,differs,
+PC112,227,Mali,child-of,mother,birth,225,Indrani (wife of Sukesha),6.219-220,,K0953,differs,
+PC113,228,Sumali,child-of,father,birth,203,Sukesha,6.219-220,,K0807,differs,
+PC114,228,Sumali,child-of,mother,birth,225,Indrani (wife of Sukesha),6.219-220,,K0808,differs,
+PC115,229,Malyavan,child-of,father,birth,203,Sukesha,6.219-220,,,absent-in-ce,
+PC116,229,Malyavan,child-of,mother,birth,225,Indrani (wife of Sukesha),6.219-220,,,absent-in-ce,
+PC117,215,Nirghata,slain-by,,,227,Mali,6.233,,,absent-in-ce,
+PC118,232,Chandramati,child-of,father,birth,230,Hemaraja,6.236,,,absent-in-ce,
+PC119,232,Chandramati,child-of,mother,birth,231,Bhogavati (mother of Chandramati),6.236,,,absent-in-ce,
+PC120,232,Chandramati,spouse-of,,,227,Mali,6.238,,,absent-in-ce,
+PC121,235,Pritimahā (wife of Sumali),child-of,father,birth,233,Priyankara,6.239,,,absent-in-ce,
+PC122,235,Pritimahā (wife of Sumali),child-of,mother,birth,234,Pritimati,6.239,,,absent-in-ce,
+PC123,235,Pritimahā (wife of Sumali),spouse-of,,,228,Sumali,6.240,,,absent-in-ce,
+PC124,237,Kanakavali,child-of,father,birth,236,Kanaka of Kanakapura,6.241,,,absent-in-ce,
+PC125,237,Kanakavali,spouse-of,,,229,Malyavan,6.241,,,absent-in-ce,
+PC126,240,Indra (vidyadhara king),child-of,father,birth,214,Sahasrara,7.8,,,absent-in-ce,Born to Sahasrara's queen after her longing (7.2-8).
+PC127,240,Indra (vidyadhara king),child-of,mother,birth,239,Manasasundari,7.7,,,absent-in-ce,
+PC128,239,Manasasundari,spouse-of,,,214,Sahasrara,7.2,,,absent-in-ce,
+PC129,227,Mali,kin-of,sibling,,228,Sumali,7.15,,,absent-in-ce,"Sumali, Mali's brother (sahoyara), warns him."
+PC130,227,Mali,slain-by,,,240,Indra (vidyadhara king),7.35,,K0956,differs,Beheaded with the discus. In the critical text Mali is slain by Vishnu.
+PC131,246,Soma (lokapala),child-of,father,birth,245,Makaradhvaja,7.43,,,absent-in-ce,
+PC132,253,Kaushiki,child-of,father,birth,250,Vyomabindu,7.54,,,absent-in-ce,
+PC133,253,Kaushiki,child-of,mother,birth,251,Nandavati,7.54,,,absent-in-ce,
+PC134,254,Kekasi,child-of,father,birth,250,Vyomabindu,7.54,,K0968,differs,
+PC135,254,Kekasi,child-of,mother,birth,251,Nandavati,7.54,,K0969,differs,
+PC136,253,Kaushiki,spouse-of,,,255,Vishvasena,7.55,,,absent-in-ce,
+PC137,256,Vaishravana,child-of,mother,birth,253,Kaushiki,7.55,,K0016,differs,
+PC138,256,Vaishravana,child-of,father,birth,255,Vishvasena,7.55,,K0013,differs,
+PC139,256,Vaishravana,servant-of,,,240,Indra (vidyadhara king),7.57,Indra (vidyadhara king),,absent-in-ce,Made lokapala.
+PC140,257,Ratnashravas,child-of,father,birth,228,Sumali,7.59,,,absent-in-ce,
+PC141,257,Ratnashravas,child-of,mother,birth,235,Pritimahā (wife of Sumali),7.59,,,absent-in-ce,Born of Pritimati (the OCR and the Hindi of 7.59); she is the wife of Sumali of 6.239-240.
+PC142,254,Kekasi,spouse-of,,,257,Ratnashravas,7.75,,,absent-in-ce,
+PC143,23,Ravana,child-of,father,birth,257,Ratnashravas,7.90,,K0051,differs,
+PC144,23,Ravana,child-of,mother,birth,254,Kekasi,7.89,,K0065,same,
+PC145,24,Kumbhakarna,child-of,mother,birth,254,Kekasi,7.97,,K0631,same,Born as Bhanukarna.
+PC146,24,Kumbhakarna,child-of,father,birth,257,Ratnashravas,7.97,,K0632,differs,
+PC147,261,Shurpanakha,child-of,mother,birth,254,Kekasi,7.98,,K0622,same,"Candranakha, the youngest daughter (kaṇiṭṭhā)."
+PC148,261,Shurpanakha,child-of,father,birth,257,Ratnashravas,7.98,,,absent-in-ce,
+PC149,262,Vibhishana,child-of,mother,birth,254,Kekasi,7.98,,K0653,same,
+PC150,262,Vibhishana,child-of,father,birth,257,Ratnashravas,7.98,,K0655,differs,
+PC151,23,Ravana,boon-from,,,265,Anadhrita,7.147,,,absent-in-ce,The yaksha lord blesses him and has Svayamprabha built.
+PC152,270,Hemavati,spouse-of,,,269,Maya,8.1,,,absent-in-ce,
+PC153,272,Mandodari,child-of,father,birth,269,Maya,8.2,,K0820,same,
+PC154,272,Mandodari,child-of,mother,birth,270,Hemavati,8.2,,K0821,differs,
+PC155,272,Mandodari,spouse-of,,,23,Ravana,8.21,,K0818,same,
+PC156,279,Padmavati (daughter of Surasundara),spouse-of,,,23,Ravana,8.38,,,absent-in-ce,One of the six thousand married at Meghavara.
+PC157,280,Ashokalata,spouse-of,,,23,Ravana,8.38,,,absent-in-ce,
+PC158,281,Vidyutprabha (daughter of Kanaka),spouse-of,,,23,Ravana,8.38,,,absent-in-ce,
+PC159,279,Padmavati (daughter of Surasundara),child-of,father,birth,282,Surasundara,8.34,,,absent-in-ce,
+PC160,285,Tadinmala,child-of,father,birth,283,Mahodara of Kumbhapura,8.55,,,absent-in-ce,
+PC161,285,Tadinmala,spouse-of,,,24,Kumbhakarna,8.56,,,absent-in-ce,
+PC162,287,Rajivasarasi,child-of,father,birth,286,Vira (father of Vibhishana's wife),8.62,,,absent-in-ce,
+PC163,287,Rajivasarasi,spouse-of,,,262,Vibhishana,8.62,,,absent-in-ce,
+PC164,288,Indrajit,child-of,father,birth,23,Ravana,8.63,,K0794,same,
+PC165,288,Indrajit,child-of,mother,birth,272,Mandodari,8.63,,K0797,same,
+PC166,289,Meghavahana (son of Ravana),child-of,father,birth,23,Ravana,8.64,,,absent-in-ce,
+PC167,289,Meghavahana (son of Ravana),child-of,mother,birth,272,Mandodari,8.64,,,absent-in-ce,
+PC168,256,Vaishravana,kin-of,cousin,,23,Ravana,8.106,Vaishravana,,absent-in-ce,Vaishravana tells Ravana they are sons of two sisters (8.106-107).
+PC169,292,Harishena,child-of,father,birth,295,Simhadhvaja,8.144,Sumali,,absent-in-ce,Sumali tells the story.
+PC170,292,Harishena,child-of,mother,birth,296,Vapra,8.144,Sumali,,absent-in-ce,
+PC171,299,Madanavali,child-of,mother,birth,298,Nagavati,8.160,Sumali,,absent-in-ce,
+PC172,299,Madanavali,spouse-of,,,292,Harishena,8.204,Sumali,,absent-in-ce,
+PC173,31,Vali,child-of,father,birth,218,Adityaraja,9.1,,K0104,differs,
+PC174,31,Vali,child-of,mother,birth,314,Indramalini,9.1,,,absent-in-ce,
+PC175,29,Sugriva,child-of,father,birth,218,Adityaraja,9.4,,K0085,differs,Vali's younger brother (aṇuttaro bhāyā).
+PC176,316,Shriprabha (sister of Vali),child-of,father,birth,218,Adityaraja,9.4,,,absent-in-ce,Their sister.
+PC177,318,Nala,child-of,father,birth,219,Riksharaja,9.5,,K0721,differs,
+PC178,318,Nala,child-of,mother,birth,317,Harikanta,9.5,,,absent-in-ce,
+PC179,319,Nila,child-of,father,birth,219,Riksharaja,9.5,,K0724,differs,
+PC180,319,Nila,child-of,mother,birth,317,Harikanta,9.5,,,absent-in-ce,
+PC181,320,Kharadushana,child-of,father,birth,321,Meghaprabha (father of Kharadushana),9.10,,,absent-in-ce,
+PC182,261,Shurpanakha,spouse-of,,,320,Kharadushana,9.12,,,absent-in-ce,"Candranakha, carried off and then married. In the critical text Shurpanakha's husband is Vidyujjihva and Khara her cousin."
+PC183,324,Anuradha,spouse-of,,,323,Candrodara,9.20,,,absent-in-ce,
+PC184,326,Viradhita,child-of,mother,birth,324,Anuradha,9.21,,,absent-in-ce,
+PC185,326,Viradhita,child-of,father,birth,323,Candrodara,9.21,,,absent-in-ce,
+PC186,31,Vali,pupil-of,,,329,Gaganacandra,9.46,,,absent-in-ce,Renounces under him.
+PC187,316,Shriprabha (sister of Vali),spouse-of,,,23,Ravana,9.50,,,absent-in-ce,Sugriva gives her to Ravana.
+PC188,332,Ratnavali,child-of,father,birth,331,Nityaloka (king),9.52,,,absent-in-ce,
+PC189,23,Ravana,boon-from,,,72,Dharanendra,9.101,,,absent-in-ce,The spear Amoghavijaya.
+PC190,30,Sutara,child-of,father,birth,336,Jvalanashikha,10.2,,K0716,differs,
+PC191,30,Sutara,child-of,mother,birth,337,Shrimati (mother of Sutara),10.2,,,absent-in-ce,
+PC192,338,Sahasagati,child-of,father,birth,339,Chakranka,10.3,,,absent-in-ce,
+PC193,30,Sutara,spouse-of,,,29,Sugriva,10.9,,K0717,same,In the critical text Tara is Vali's queen and Ruma Sugriva's.
+PC194,340,Angada,child-of,father,birth,29,Sugriva,10.10,,K0734,differs,
+PC195,340,Angada,child-of,mother,birth,30,Sutara,10.10,,K0736,same,
+PC196,341,Jayananda,child-of,father,birth,29,Sugriva,10.10,,,absent-in-ce,
+PC197,341,Jayananda,child-of,mother,birth,30,Sutara,10.10,,,absent-in-ce,
+PC198,320,Kharadushana,ally-of,,,23,Ravana,10.19,,,absent-in-ce,He gives Ravana fourteen thousand warriors.
+PC199,347,Sahasrakirana,child-of,father,birth,348,Shatabahu,10.75,Shatabahu,,absent-in-ce,
+PC200,347,Sahasrakirana,friend-of,,,349,Anaranya,10.84,,,absent-in-ce,They had agreed to tell each other when one renounced (10.84-86).
+PC201,354,Surakanta,spouse-of,,,353,Jita (king of Ayodhya),11.8,,,absent-in-ce,
+PC202,355,Vasu (king),child-of,father,birth,353,Jita (king of Ayodhya),11.8,,,absent-in-ce,
+PC203,355,Vasu (king),child-of,mother,birth,354,Surakanta,11.8,,,absent-in-ce,
+PC204,357,Svastimati,spouse-of,,,356,Kshirakadamba,11.9,,,absent-in-ce,
+PC205,358,Parvata,child-of,father,birth,356,Kshirakadamba,11.9,,,absent-in-ce,
+PC206,358,Parvata,child-of,mother,birth,357,Svastimati,11.9,,,absent-in-ce,
+PC207,359,Narada,pupil-of,,,356,Kshirakadamba,11.9,,,absent-in-ce,
+PC208,355,Vasu (king),pupil-of,,,356,Kshirakadamba,11.8,,,absent-in-ce,
+PC209,358,Parvata,pupil-of,,,356,Kshirakadamba,11.9,,,absent-in-ce,
+PC210,363,Kurmi,spouse-of,,,362,Brahmaruci,11.50,,,absent-in-ce,
+PC211,359,Narada,child-of,father,birth,362,Brahmaruci,11.58,,,absent-in-ce,
+PC212,359,Narada,child-of,mother,birth,363,Kurmi,11.58,,,absent-in-ce,
+PC213,361,Marutta,servant-of,,,23,Ravana,11.99,Marutta,,absent-in-ce,Marutta bows and calls himself Ravana's servant.
+PC214,366,Kanakaprabha,child-of,father,birth,361,Marutta,11.100,,,absent-in-ce,
+PC215,366,Kanakaprabha,spouse-of,,,23,Ravana,11.100,,,absent-in-ce,
+PC216,367,Kritachitra,child-of,father,birth,23,Ravana,11.101,,,absent-in-ce,
+PC217,367,Kritachitra,child-of,mother,birth,366,Kanakaprabha,11.101,,,absent-in-ce,
+PC218,372,Madhu,child-of,father,birth,371,Harivahana,12.2,,,absent-in-ce,
+PC219,374,Manorama (daughter of Ravana),child-of,father,birth,23,Ravana,12.1,,,absent-in-ce,Ravana asks to whom he should give his daughter.
+PC220,374,Manorama (daughter of Ravana),spouse-of,,,372,Madhu,12.8,,,absent-in-ce,
+PC221,372,Madhu,boon-from,,,378,Camara,12.6,,,absent-in-ce,The trident.
+PC222,377,Vanamala (wife of Sumitra),spouse-of,,,375,Sumitra (former Madhu),12.14,,,absent-in-ce,
+PC223,375,Sumitra (former Madhu),reborn-as,,,372,Madhu,12.31,,,absent-in-ce,
+PC224,376,Prabhava,reborn-as,,,378,Camara,12.33,,,absent-in-ce,
+PC225,382,Uparambha,spouse-of,,,380,Nalakubara,12.55,,,absent-in-ce,
+PC226,382,Uparambha,child-of,father,birth,384,Akashadhvaja,12.70,Ravana,,absent-in-ce,
+PC227,380,Nalakubara,servant-of,,,240,Indra (vidyadhara king),12.38,,,absent-in-ce,Indra's lokapala.
+PC228,387,Shrimali,child-of,father,birth,229,Malyavan,12.97,,,absent-in-ce,
+PC229,387,Shrimali,slain-by,,,388,Jayanta,12.104,,,absent-in-ce,
+PC230,388,Jayanta,child-of,father,birth,240,Indra (vidyadhara king),12.100,,K0988,differs,
+PC231,240,Indra (vidyadhara king),kin-of,sibling,,23,Ravana,13.8,Ravana,,absent-in-ce,"Ravana tells Indra that from now he is his brother; a declared bond, not birth."
+PC232,398,Ahalya,child-of,father,birth,396,Jvalanashikha of Arinjayapura,13.35,Nirvanasangama,,absent-in-ce,
+PC233,398,Ahalya,child-of,mother,birth,397,Vegavati (mother of Ahalya),13.35,Nirvanasangama,,absent-in-ce,
+PC234,398,Ahalya,spouse-of,,,399,Anandamali,13.37,Nirvanasangama,,absent-in-ce,She chooses him at her svayamvara. In the critical text Ahalya is Gautama's wife.
+PC235,401,Kalyanagunadhara,kin-of,sibling,,399,Anandamali,13.44,Nirvanasangama,,absent-in-ce,
+PC236,403,Viryadatta,child-of,father,birth,240,Indra (vidyadhara king),13.50,,,absent-in-ce,
+PC237,23,Ravana,devotee-of,,,405,Anantavirya,14.152,,,absent-in-ce,He bows to the kevalin and takes a vow at his word.
+PC238,412,Ketumati,spouse-of,,,411,Prahlada,15.6,,,absent-in-ce,
+PC239,413,Pavananjaya,child-of,father,birth,411,Prahlada,15.6,,,absent-in-ce,
+PC240,413,Pavananjaya,child-of,mother,birth,412,Ketumati,15.6,,,absent-in-ce,
+PC241,417,Hridayasundari,spouse-of,,,416,Mahendra (father of Anjana),15.11,,,absent-in-ce,
+PC242,418,Arindama,child-of,father,birth,416,Mahendra (father of Anjana),15.11,,,absent-in-ce,
+PC243,418,Arindama,child-of,mother,birth,417,Hridayasundari,15.11,,,absent-in-ce,
+PC244,419,Anjana,child-of,father,birth,416,Mahendra (father of Anjana),15.12,,K0777,differs,"The youngest, after a hundred sons."
+PC245,419,Anjana,child-of,mother,birth,417,Hridayasundari,15.12,,,absent-in-ce,
+PC246,423,Vidyutprabha,child-of,father,birth,421,Hiranabha,15.21,Sumati (minister of Mahendra),,absent-in-ce,
+PC247,423,Vidyutprabha,child-of,mother,birth,422,Sumana,15.21,Sumati (minister of Mahendra),,absent-in-ce,
+PC248,425,Prahasita,friend-of,,,413,Pavananjaya,15.52,,,absent-in-ce,
+PC249,426,Vasantatilaka,friend-of,,,419,Anjana,15.65,,,absent-in-ce,
+PC250,419,Anjana,spouse-of,,,413,Pavananjaya,15.95,,,absent-in-ce,
+PC251,430,Rajiva and Pundarika,child-of,father,birth,247,Varuna (lokapala),16.19,,,absent-in-ce,
+PC252,417,Hridayasundari,kin-of,sibling,,445,Pratisurya,17.103,Pratisurya,,absent-in-ce,"He is the brother of Hridayasundari, Mahendra's wife."
+PC253,419,Anjana,kin-of,maternal-uncle,,445,Pratisurya,17.104,Pratisurya,,absent-in-ce,Anjana is his sister's daughter (bhāiṇijjī).
+PC254,445,Pratisurya,child-of,father,birth,446,Chitrabhanu,17.102,Pratisurya,,absent-in-ce,
+PC255,445,Pratisurya,child-of,mother,birth,447,Sundaramala,17.103,Pratisurya,,absent-in-ce,
+PC256,408,Hanuman,child-of,mother,birth,419,Anjana,17.89,,K0702,same,
+PC257,408,Hanuman,child-of,father,birth,413,Pavananjaya,17.92,Anjana,K0682,differs,She tells the newborn who his father is.
+PC258,437,Damayanta,reborn-as,,,408,Hanuman,17.58,Amitagati,,absent-in-ce,Through several births.
+PC259,439,Kanakodari,reborn-as,,,419,Anjana,17.69,Amitagati,,absent-in-ce,
+PC260,443,Chitramala (wife of Manicula),spouse-of,,,442,Manicula,17.84,,,absent-in-ce,
+PC261,452,Satyavati,child-of,father,birth,247,Varuna (lokapala),19.32,,,absent-in-ce,
+PC262,452,Satyavati,spouse-of,,,408,Hanuman,19.33,,,absent-in-ce,
+PC263,453,Anangakusuma,child-of,mother,birth,261,Shurpanakha,19.34,,,absent-in-ce,Candranakha's daughter.
+PC264,453,Anangakusuma,spouse-of,,,408,Hanuman,19.35,,,absent-in-ce,
+PC265,454,Harimalini,spouse-of,,,408,Hanuman,19.36,,,absent-in-ce,Nala's gift; the OCR has 'naleṇa'.
+PC266,455,Padmaraga,child-of,father,birth,29,Sugriva,19.37,,,absent-in-ce,
+PC267,455,Padmaraga,child-of,mother,birth,30,Sutara,19.37,,,absent-in-ce,Sutara is called Tara here (tārā).
+PC268,455,Padmaraga,spouse-of,,,408,Hanuman,19.41,,,absent-in-ce,
+PC269,408,Hanuman,ally-of,,,23,Ravana,19.17,,,absent-in-ce,He comes to Lanka at Ravana's summons and fights for him against Varuna.
+PC270,460,Subhauma,child-of,father,birth,459,Kartavirya (father of Subhauma),20.139,,,absent-in-ce,
+PC271,461,Parashurama,child-of,father,birth,462,Jamadagni,20.140,,K0502,differs,
+PC272,461,Parashurama,slain-by,,,460,Subhauma,20.140,,,absent-in-ce,
+PC273,140,Munisuvrata,child-of,father,birth,468,Sumitra (father of Munisuvrata),21.11,,,absent-in-ce,
+PC274,140,Munisuvrata,child-of,mother,birth,469,Padmavati (mother of Munisuvrata),21.17,,,absent-in-ce,
+PC275,469,Padmavati (mother of Munisuvrata),spouse-of,,,468,Sumitra (father of Munisuvrata),21.11,,,absent-in-ce,
+PC276,471,Suvrata (son of Munisuvrata),child-of,father,birth,140,Munisuvrata,21.27,,,absent-in-ce,
+PC277,472,Daksha,child-of,father,birth,471,Suvrata (son of Munisuvrata),21.27,,,absent-in-ce,
+PC278,476,Ila (mother of Janaka),spouse-of,,,475,Vasavaketu,21.33,,,absent-in-ce,
+PC279,477,Janaka,child-of,father,birth,475,Vasavaketu,21.33,,K0040,differs,In the critical text Janaka (Sita's father) is son of Hrasvaroman.
+PC280,477,Janaka,child-of,mother,birth,476,Ila (mother of Janaka),21.33,,,absent-in-ce,
+PC281,480,Himacula,spouse-of,,,478,Vijaya of Saketa,21.42,,,absent-in-ce,
+PC282,481,Vajrabahu,child-of,father,birth,478,Vijaya of Saketa,21.42,,,absent-in-ce,
+PC283,481,Vajrabahu,child-of,mother,birth,480,Himacula,21.42,,,absent-in-ce,
+PC284,482,Purandara,child-of,father,birth,478,Vijaya of Saketa,21.42,,,absent-in-ce,
+PC285,482,Purandara,child-of,mother,birth,480,Himacula,21.42,,,absent-in-ce,
+PC286,485,Manorama (wife of Vajrabahu),child-of,father,birth,483,Ibhavahana,21.43,,,absent-in-ce,
+PC287,485,Manorama (wife of Vajrabahu),child-of,mother,birth,484,Chudamani (queen of Ibhavahana),21.43,,,absent-in-ce,
+PC288,485,Manorama (wife of Vajrabahu),spouse-of,,,481,Vajrabahu,21.44,,,absent-in-ce,
+PC289,486,Udayasundara,kin-of,sibling,,485,Manorama (wife of Vajrabahu),21.45,,,absent-in-ce,Her brother.
+PC290,481,Vajrabahu,pupil-of,,,487,Gunasagara,21.72,,,absent-in-ce,
+PC291,489,Kirtidhara,child-of,father,birth,482,Purandara,21.78,,,absent-in-ce,
+PC292,489,Kirtidhara,child-of,mother,birth,488,Prithvi (wife of Purandara),21.78,,,absent-in-ce,
+PC293,490,Sahadevi,spouse-of,,,489,Kirtidhara,21.79,,,absent-in-ce,
+PC294,492,Sukoshala,child-of,father,birth,489,Kirtidhara,21.89,,,absent-in-ce,
+PC295,492,Sukoshala,child-of,mother,birth,490,Sahadevi,21.89,,,absent-in-ce,
+PC296,495,Vichitramala,spouse-of,,,492,Sukoshala,22.19,,,absent-in-ce,
+PC297,492,Sukoshala,slain-by,,,490,Sahadevi,22.41,,,absent-in-ce,"Reborn as a tigress, his mother devours him."
+PC298,496,Hiranyagarbha,child-of,father,birth,492,Sukoshala,22.50,,,absent-in-ce,
+PC299,496,Hiranyagarbha,child-of,mother,birth,495,Vichitramala,22.50,,,absent-in-ce,
+PC300,497,Mrigavati (wife of Hiranyagarbha),spouse-of,,,496,Hiranyagarbha,22.51,,,absent-in-ce,
+PC301,498,Nahusha,child-of,father,birth,496,Hiranyagarbha,22.55,,K0460,differs,
+PC302,498,Nahusha,child-of,mother,birth,497,Mrigavati (wife of Hiranyagarbha),22.55,,,absent-in-ce,
+PC303,499,Simhika,spouse-of,,,498,Nahusha,22.57,,,absent-in-ce,
+PC304,500,Saudasa,child-of,father,birth,498,Nahusha,22.71,,K0447,differs,In the critical text Kalmashapada is Raghu's son.
+PC305,500,Saudasa,child-of,mother,birth,499,Simhika,22.71,,,absent-in-ce,
+PC306,501,Simharatha,child-of,father,birth,500,Saudasa,22.76,,,absent-in-ce,
+PC307,506,Prithvi (wife of Anaranya),spouse-of,,,349,Anaranya,22.101,,,absent-in-ce,
+PC308,507,Anantaratha,child-of,father,birth,349,Anaranya,22.101,,,absent-in-ce,
+PC309,507,Anantaratha,child-of,mother,birth,506,Prithvi (wife of Anaranya),22.101,,,absent-in-ce,
+PC310,508,Dasharatha,child-of,father,birth,349,Anaranya,22.101,,K0006,differs,
+PC311,508,Dasharatha,child-of,mother,birth,506,Prithvi (wife of Anaranya),22.101,,,absent-in-ce,
+PC312,349,Anaranya,pupil-of,,,509,Abhayasena,22.103,,,absent-in-ce,
+PC313,513,Kausalya,child-of,father,birth,511,Sukoshala of Arusthala,22.106,,,absent-in-ce,
+PC314,513,Kausalya,child-of,mother,birth,512,Amritaprabha,22.106,,,absent-in-ce,
+PC315,513,Kausalya,spouse-of,,,508,Dasharatha,22.107,,K0042,same,
+PC316,517,Sumitra,child-of,father,birth,515,Subandhutilaka,22.108,,,absent-in-ce,
+PC317,517,Sumitra,child-of,mother,birth,516,Mitra (mother of Sumitra),22.108,,,absent-in-ce,
+PC318,517,Sumitra,spouse-of,,,508,Dasharatha,22.108,,K0082,same,
+PC319,523,Prithvishri,spouse-of,,,522,Shubhamati,24.3,,,absent-in-ce,
+PC320,524,Kaikeyi,child-of,father,birth,522,Shubhamati,24.3,,K0075,differs,
+PC321,524,Kaikeyi,child-of,mother,birth,523,Prithvishri,24.3,,,absent-in-ce,
+PC322,525,Dronamegha,child-of,father,birth,522,Shubhamati,24.3,,,absent-in-ce,
+PC323,524,Kaikeyi,spouse-of,,,508,Dasharatha,24.33,,K0073,same,
+PC324,524,Kaikeyi,boon-from,,,508,Dasharatha,24.37,,,absent-in-ce,For driving his chariot; she keeps it in reserve.
+PC325,524,Kaikeyi,charioteer-of,,,508,Dasharatha,24.23,,,absent-in-ce,
+PC326,28,Rama,child-of,mother,birth,513,Kausalya,25.7,,K0121,same,Aparajita.
+PC327,28,Rama,child-of,father,birth,508,Dasharatha,25.8,,K0122,same,Dasharatha holds the birth feast and names him Pauma.
+PC328,141,Lakshmana,child-of,mother,birth,517,Sumitra,25.9,,K0182,same,
+PC329,141,Lakshmana,child-of,father,birth,508,Dasharatha,25.9,,K0190,same,
+PC330,528,Bharata,child-of,mother,birth,524,Kaikeyi,25.14,,K0166,same,
+PC331,528,Bharata,child-of,father,birth,508,Dasharatha,25.14,,K0169,same,
+PC332,529,Shatrughna,child-of,mother,birth,524,Kaikeyi,25.14,,K0209,differs,
+PC333,529,Shatrughna,child-of,father,birth,508,Dasharatha,25.14,,K0218,same,
+PC334,531,Acira,spouse-of,,,530,Bhargava of Kampilya,25.16,,,absent-in-ce,
+PC335,532,Son of Bhargava (teacher of the princes),child-of,father,birth,530,Bhargava of Kampilya,25.16,,,absent-in-ce,
+PC336,532,Son of Bhargava (teacher of the princes),pupil-of,,,534,Vaivasvata (archer),25.19,,,absent-in-ce,
+PC337,28,Rama,pupil-of,,,532,Son of Bhargava (teacher of the princes),25.23,,,absent-in-ce,Dasharatha entrusts the princes to him.
+PC338,141,Lakshmana,pupil-of,,,532,Son of Bhargava (teacher of the princes),25.23,,,absent-in-ce,
+PC339,536,Videha (queen of Janaka),spouse-of,,,477,Janaka,26.2,,,absent-in-ce,
+PC340,538,Atisundara,child-of,father,birth,537,Chakradhvaja,26.5,,,absent-in-ce,
+PC341,542,Kundalamandita,child-of,father,birth,541,Prakashasimha,26.10,,,absent-in-ce,
+PC342,542,Kundalamandita,reborn-as,,,545,Bhamandala,26.70,,,absent-in-ce,"Born in Videha's womb with another soul, Sita."
+PC343,545,Bhamandala,child-of,mother,birth,536,Videha (queen of Janaka),26.70,,,absent-in-ce,
+PC344,545,Bhamandala,child-of,father,birth,477,Janaka,26.72,,,absent-in-ce,
+PC345,546,Sita,child-of,mother,birth,536,Videha (queen of Janaka),26.70,,,absent-in-ce,Sita's twin; in the critical text Sita is found in a furrow and has no mother.
+PC346,546,Sita,child-of,father,birth,477,Janaka,26.98,,K0395,differs,Janaka's daughter by birth here; in the critical text he finds her in the furrow and calls her his daughter.
+PC347,546,Sita,kin-of,twin,,545,Bhamandala,26.70,,,absent-in-ce,Two souls in the one womb (26.70).
+PC348,545,Bhamandala,child-of,father,foster,544,Chandragati,26.86,,,absent-in-ce,Chandragati raises him as his son.
+PC349,477,Janaka,ally-of,,,508,Dasharatha,27.9,,,absent-in-ce,He sends to Dasharatha for help against the Mlecchas.
+PC350,546,Sita,spouse-of,,,28,Rama,28.139,,K0398,same,Rama marries Sita after stringing Vajravarta.
+PC351,558,Kanaka (brother of Janaka),kin-of,sibling,,477,Janaka,28.132,,,absent-in-ce,
+PC352,559,Suprabha (wife of Kanaka),spouse-of,,,558,Kanaka (brother of Janaka),28.132,,,absent-in-ce,
+PC353,560,Subhadra (wife of Bharata),child-of,father,birth,558,Kanaka (brother of Janaka),28.132,,K0498,same,
+PC354,560,Subhadra (wife of Bharata),child-of,mother,birth,559,Suprabha (wife of Kanaka),28.132,,,absent-in-ce,
+PC355,560,Subhadra (wife of Bharata),spouse-of,,,528,Bharata,28.139,,K0499,same,
+PC356,544,Chandragati,pupil-of,,,562,Sarvabhutasharana,30.28,,,absent-in-ce,He renounces under the muni.
+PC357,570,Amshumati,spouse-of,,,544,Chandragati,30.75,Sarvabhutasharana,,absent-in-ce,
+PC358,565,Vimuci,reborn-as,,,544,Chandragati,30.75,Sarvabhutasharana,,absent-in-ce,
+PC359,566,Anukosha,reborn-as,,,570,Amshumati,30.75,Sarvabhutasharana,,absent-in-ce,
+PC360,569,Kayana,reborn-as,,,539,Madhupingala,30.76,Sarvabhutasharana,,absent-in-ce,
+PC361,567,Atibhuti,child-of,father,birth,565,Vimuci,30.60,Sarvabhutasharana,,absent-in-ce,
+PC362,566,Anukosha,spouse-of,,,565,Vimuci,30.60,Sarvabhutasharana,,absent-in-ce,
+PC363,568,Sarasa,spouse-of,,,567,Atibhuti,30.60,Sarvabhutasharana,,absent-in-ce,
+PC364,545,Bhamandala,child-of,mother,birth,536,Videha (queen of Janaka),30.55,Bhamandala,,absent-in-ce,He declares Videha his mother and Janaka his father and Sita his sister.
+PC365,545,Bhamandala,child-of,father,birth,477,Janaka,30.55,Bhamandala,,absent-in-ce,
+PC366,573,Upasti,reborn-as,,,508,Dasharatha,31.32,Sarvabhutasharana,,absent-in-ce,Through many births.
+PC367,577,Bhuri and Upamanyu,reborn-as,,,477,Janaka,31.35,Sarvabhutasharana,,absent-in-ce,Bhuri and Upamanyu are now Janaka and Kanaka.
+PC368,578,Suryanjaya,child-of,father,birth,576,Ratnamali (former Dasharatha),31.30,Sarvabhutasharana,,absent-in-ce,
+PC369,575,Nandivardhana (former Dasharatha),child-of,father,birth,574,Nandighosha,31.10,Sarvabhutasharana,,absent-in-ce,
+PC370,508,Dasharatha,pupil-of,,,562,Sarvabhutasharana,32.27,,,absent-in-ce,He renounces under the muni.
+PC371,528,Bharata,pupil-of,,,587,Dyuti,32.94,,,absent-in-ce,He takes the lay vows before the muni.
+PC372,593,Vajrakarna,servant-of,,,591,Simhodara,33.25,,,absent-in-ce,His vassal (bhicca).
+PC373,597,Shridhara (queen of Simhodara),spouse-of,,,591,Simhodara,33.72,,,absent-in-ce,
+PC374,593,Vajrakarna,pupil-of,,,595,Pritivardhana,33.54,,,absent-in-ce,He takes the lay vows from the muni.
+PC375,591,Simhodara,servant-of,,,28,Rama,33.124,Simhodara,,absent-in-ce,He calls himself Rama's servant.
+PC376,600,Kalyanamala,child-of,father,birth,601,Valikhilya,34.19,Kalyanamala,,absent-in-ce,
+PC377,604,Raudrabhuti,child-of,father,birth,603,Vaishvanara (brahmin),34.45,Raudrabhuti,,absent-in-ce,
+PC378,604,Raudrabhuti,servant-of,,,28,Rama,34.49,Raudrabhuti,,absent-in-ce,
+PC379,610,Sushamma,spouse-of,,,608,Kapila,35.64,Kapila,,absent-in-ce,
+PC380,608,Kapila,pupil-of,,,611,Nandajata,35.79,,,absent-in-ce,
+PC381,617,Indrani (queen of Mahidhara),spouse-of,,,616,Mahidhara,36.9,,,absent-in-ce,
+PC382,618,Vanamala,child-of,father,birth,616,Mahidhara,36.9,,,absent-in-ce,
+PC383,618,Vanamala,child-of,mother,birth,617,Indrani (queen of Mahidhara),36.9,,,absent-in-ce,
+PC384,616,Mahidhara,ally-of,,,28,Rama,37.31,,,absent-in-ce,
+PC385,622,Vijayaratha,child-of,father,birth,621,Ativirya,37.68,,,absent-in-ce,
+PC386,621,Ativirya,servant-of,,,528,Bharata,37.64,Lakshmana,,absent-in-ce,He is made to accept Bharata's lordship.
+PC387,623,Ratimala,spouse-of,,,141,Lakshmana,38.1,,,absent-in-ce,Given by her brother Vijayaratha.
+PC388,623,Ratimala,kin-of,sibling,,622,Vijayaratha,38.1,,,absent-in-ce,
+PC389,625,Vijayasundari,kin-of,sibling,,623,Ratimala,38.7,Vijayaratha,,absent-in-ce,
+PC390,625,Vijayasundari,spouse-of,,,528,Bharata,38.8,,,absent-in-ce,
+PC391,628,Kanakabha (queen of Shatrudamana),spouse-of,,,627,Shatrudamana,38.27,,,absent-in-ce,
+PC392,629,Jitapadma,child-of,father,birth,627,Shatrudamana,38.28,,,absent-in-ce,
+PC393,629,Jitapadma,child-of,mother,birth,628,Kanakabha (queen of Shatrudamana),38.27,,,absent-in-ce,
+PC394,629,Jitapadma,spouse-of,,,141,Lakshmana,38.47,,,absent-in-ce,Shatrudamana asks him to marry her; he defers it (38.47-55).
+PC395,633,Deshabhushana,kin-of,sibling,,634,Kulabhushana,39.87,,,absent-in-ce,
+PC396,633,Deshabhushana,child-of,father,birth,638,Kshemankara (father of the munis),39.87,,,absent-in-ce,
+PC397,633,Deshabhushana,child-of,mother,birth,639,Vimala (queen of Kshemankara),39.86,,,absent-in-ce,
+PC398,634,Kulabhushana,child-of,father,birth,638,Kshemankara (father of the munis),39.87,,,absent-in-ce,
+PC399,640,Kamalotsava,child-of,father,birth,638,Kshemankara (father of the munis),39.93,,,absent-in-ce,
+PC400,638,Kshemankara (father of the munis),reborn-as,,,641,Mahalocana,39.98,,,absent-in-ce,
+PC401,636,Udita and Mudita,reborn-as,,,633,Deshabhushana,39.122,Deshabhushana,,absent-in-ce,Through several births.
+PC402,637,Vasubhuti,reborn-as,,,635,Analaprabha,39.120,Deshabhushana,,absent-in-ce,Through several births.
+PC403,28,Rama,boon-from,,,641,Mahalocana,39.131,,,absent-in-ce,Rama asks the Garuda lord to remember him in need.
+PC404,653,Mashkari,spouse-of,,,650,Dandaka (king),41.20,Sugupti,,absent-in-ce,
+PC405,650,Dandaka (king),reborn-as,,,648,Jatayu,41.37,Sugupti,,absent-in-ce,
+PC406,649,Sugupti,child-of,father,birth,654,Acala of Varanasi,41.48,Sugupti,,absent-in-ce,
+PC407,648,Jatayu,devotee-of,,,649,Sugupti,41.69,,,absent-in-ce,He takes the lay vows from the muni.
+PC408,661,Shambuka,child-of,father,birth,320,Kharadushana,43.18,,,absent-in-ce,
+PC409,661,Shambuka,child-of,mother,birth,261,Shurpanakha,43.18,,,absent-in-ce,Candranakha is his mother (43.29-35).
+PC410,660,Sunda,child-of,father,birth,320,Kharadushana,43.18,,,absent-in-ce,
+PC411,660,Sunda,child-of,mother,birth,261,Shurpanakha,43.18,,,absent-in-ce,
+PC412,661,Shambuka,slain-by,,,141,Lakshmana,43.26,,,absent-in-ce,Lakshmana tests the sword on the thicket and does not see him.
+PC413,665,Chitraprabha (minister of Kharadushana),minister-of,,,320,Kharadushana,44.12,,,absent-in-ce,
+PC414,648,Jatayu,slain-by,,,23,Ravana,44.41,,K0601,same,Struck down; he dies later at 44.55.
+PC415,326,Viradhita,servant-of,,,141,Lakshmana,45.2,Viradhita,,absent-in-ce,He offers himself as Lakshmana's servant.
+PC416,320,Kharadushana,slain-by,,,141,Lakshmana,45.14,,K0539,differs,Beheaded with Suryahasa. In the critical text Khara is slain by Rama.
+PC417,673,Ratnajati,child-of,father,birth,674,Arkajati,45.28,,,absent-in-ce,
+PC418,546,Sita,child-of,father,birth,477,Janaka,46.57,Sita,K0395,differs,"She tells Vibhishana she is Janaka's daughter, Bhamandala's sister and Rama's wife."
+PC419,545,Bhamandala,kin-of,sibling,,546,Sita,46.57,Sita,,absent-in-ce,
+PC420,688,Jambavan,minister-of,,,29,Sugriva,47.8,,,absent-in-ce,
+PC421,690,Chandrarashmi,child-of,father,birth,31,Vali,47.23,,,absent-in-ce,
+PC422,29,Sugriva,ally-of,,,28,Rama,47.33,,K0094,same,They make a covenant in the Jina temple.
+PC423,338,Sahasagati,slain-by,,,28,Rama,47.47,,,absent-in-ce,
+PC424,693,Thirteen daughters of Sugriva,child-of,father,birth,29,Sugriva,47.52,,,absent-in-ce,
+PC425,408,Hanuman,servant-of,,,28,Rama,49.36,Hanuman,K0696,same,He takes Rama's command.
+PC426,416,Mahendra (father of Anjana),ally-of,,,28,Rama,50.19,,,absent-in-ce,He goes with Prasannakirti to Rama.
+PC427,710,"Chandralekha, Vidyutprabha and Tarangamala",child-of,father,birth,709,Gandharva (king of Dadhimukha),51.12,"Chandralekha, Vidyutprabha and Tarangamala",,absent-in-ce,
+PC428,713,Vajramukha,slain-by,,,408,Hanuman,52.11,,,absent-in-ce,
+PC429,714,Lankasundari,child-of,father,birth,713,Vajramukha,52.13,Lankasundari,,absent-in-ce,
+PC430,714,Lankasundari,spouse-of,,,408,Hanuman,52.22,,,absent-in-ce,
+PC431,408,Hanuman,child-of,father,birth,413,Pavananjaya,53.18,Hanuman,K0682,differs,He names his father and mother to Sita.
+PC432,408,Hanuman,child-of,mother,birth,419,Anjana,53.18,Hanuman,K0702,same,
+PC433,408,Hanuman,servant-of,,,29,Sugriva,53.18,Hanuman,,absent-in-ce,He calls himself Sugriva's servant.
+PC434,727,Daughters of Samudra,child-of,father,birth,726,Samudra (king of Velandhara),54.42,,,absent-in-ce,
+PC435,727,Daughters of Samudra,spouse-of,,,141,Lakshmana,54.42,,,absent-in-ce,Given to Lakshmana.
+PC436,726,Samudra (king of Velandhara),servant-of,,,28,Rama,54.41,,,absent-in-ce,"Defeated by Nala, he submits."
+PC437,262,Vibhishana,ally-of,,,28,Rama,55.46,,K0649,same,Rama embraces him.
+PC438,308,Hasta,slain-by,,,318,Nala,57.34,,,absent-in-ce,
+PC439,309,Prahasta,slain-by,,,319,Nila,57.34,,K0783,same,
+PC440,739,Indhana and Pallava,reborn-as,,,318,Nala,58.15,,,absent-in-ce,Indhana and Pallava are reborn as Nala and Nila.
+PC441,308,Hasta,child-of,father,birth,742,Vahnikumara,58.13,,,absent-in-ce,
+PC442,308,Hasta,child-of,mother,birth,741,Ashvini (mother of Hasta and Prahasta),58.12,,,absent-in-ce,
+PC443,309,Prahasta,child-of,father,birth,742,Vahnikumara,58.13,,K0785,differs,
+PC444,309,Prahasta,child-of,mother,birth,741,Ashvini (mother of Hasta and Prahasta),58.12,,K0786,differs,
+PC445,308,Hasta,servant-of,,,23,Ravana,58.13,,,absent-in-ce,Servants of Ratnashravas' son.
+PC446,309,Prahasta,servant-of,,,23,Ravana,58.13,,,absent-in-ce,
+PC447,744,Vajrodara,slain-by,,,408,Hanuman,59.21,,,absent-in-ce,
+PC448,745,Jambumali,child-of,father,birth,23,Ravana,59.22,,K0802,differs,In the critical text Jambumali is Prahasta's son.
