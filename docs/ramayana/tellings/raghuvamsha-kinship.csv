@@ -1,0 +1,220 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+RV001,6,Manu,child-of,father,unstated,4,Surya,1.11,,K0004,same,Patronymic vaivasvata. The critical text has the tie in Vasishtha's recitation.
+RV002,7,Dilipa,descendant-of,,,6,Manu,1.12,,,absent-in-ce,Born in Manu's line; no generations named. Not a STYLE bond: a lineage member link (descendant).
+RV003,9,Sudakshina,spouse-of,,,7,Dilipa,1.31,,,absent-in-ce,
+RV004,12,Vasishtha,purohita-of,,,7,Dilipa,1.35,,,absent-in-ce,Called the couple's guru; purodhas at 3.18.
+RV005,14,Arundhati,spouse-of,,,12,Vasishtha,1.57,,K0559,same,"gurupatnī, the guru's wife; seated beside him at 1.56."
+RV006,12,Vasishtha,child-of,father,birth,15,Brahma,1.64,Dilipa,K0027,same,"brahmayoni, born of Brahma."
+RV007,7,Dilipa,cursed-by,,,16,Surabhi,1.77,Vasishtha,,absent-in-ce,Cursed to have no offspring until he honours her progeny.
+RV008,20,Nandini,child-of,mother,birth,16,Surabhi,1.81,Vasishtha,,absent-in-ce,
+RV009,12,Vasishtha,child-of,father,birth,15,Brahma,1.93,,K0027,same,"sraṣṭuḥ sūnuḥ, the Creator's son."
+RV010,20,Nandini,child-of,mother,unstated,16,Surabhi,2.3,,,absent-in-ce,Matronymic saurabheyī.
+RV011,3,Parvati,child-of,father,birth,23,Himavat (father of Parvati),2.26,,K0284,same,"The mountain called gaurīguru, Gauri's father; Gauri is Parvati."
+RV012,25,Kumbhodara,servant-of,,,2,Shiva,2.35,Kumbhodara,,absent-in-ce,
+RV013,25,Kumbhodara,friend-of,,,26,Nikumbha (Shiva's attendant),2.35,Kumbhodara,,absent-in-ce,
+RV014,27,Shiva's pine,child-of,father,adoptive,2,Shiva,2.36,Kumbhodara,,absent-in-ce,"A tree made a son by Shiva; the target of a bond must be a person, so this stays a ledger note."
+RV015,28,Skanda,child-of,mother,birth,3,Parvati,2.36,Kumbhodara,K0289,differs,skandasya mātuḥ. The critical text makes Ganga Kartikeya's mother and Agni his father (K0288-K0289).
+RV016,3,Parvati,child-of,father,birth,23,Himavat (father of Parvati),2.37,Kumbhodara,K0284,same,"adres tanayā, the mountain's daughter."
+RV017,7,Dilipa,boon-from,,,20,Nandini,2.65,,,absent-in-ce,Nandini promises the son he asks for (2.63-65).
+RV018,33,Raghu,child-of,father,birth,7,Dilipa,3.18,,K0443,differs,dilīpasūnu. The critical text makes Raghu Kakutstha's son.
+RV019,33,Raghu,child-of,father,birth,7,Dilipa,3.21,,K0443,differs,Dilipa names his own son Raghu.
+RV020,28,Skanda,child-of,mother,birth,3,Parvati,3.23,,K0289,differs,Simile: Uma and Shiva with their son śarajanman. Critical text: K0288-K0289.
+RV021,28,Skanda,child-of,father,birth,2,Shiva,3.23,,K0288,differs,"Simile, as above. The critical text gives Agni as father (K0288)."
+RV022,34,Jayanta,child-of,mother,birth,32,Shachi,3.23,,K0989,same,Simile: Shachi and Puramdara with Jayanta.
+RV023,34,Jayanta,child-of,father,birth,8,Indra,3.23,,K0988,same,"Simile, as above."
+RV024,33,Raghu,child-of,mother,birth,9,Sudakshina,3.23,,,absent-in-ce,The king and the Magadhi (Sudakshina) rejoice in their son.
+RV025,33,Raghu,child-of,father,birth,7,Dilipa,3.41,,K0443,differs,dilīpanandana.
+RV026,33,Raghu,child-of,father,birth,7,Dilipa,3.50,Indra,K0443,differs,Indra speaks of the horse of Raghu's father.
+RV027,33,Raghu,child-of,father,birth,7,Dilipa,3.54,,K0443,differs,dilīpasūnu.
+RV028,33,Raghu,boon-from,,,8,Indra,3.67,,,absent-in-ce,Indra grants that Dilipa will have the full merit of the sacrifice (3.63-67).
+RV029,39,Matali,charioteer-of,,,8,Indra,3.67,,K0517,same,mātalisārathi. The critical text records Matali as Indra's servant (K0517).
+RV030,33,Raghu,child-of,mother,birth,9,Sudakshina,3.67,,,absent-in-ce,sudakṣiṇāsūnu.
+RV031,74,Kautsa,pupil-of,,,75,Varatantu,5.1,,,absent-in-ce,varatantuśiṣya; again at 5.12.
+RV032,79,Aja,child-of,father,birth,33,Raghu,5.36,,K0464,differs,The father names his son Aja. The critical text makes Aja Nabhaga's son.
+RV033,80,Indumati,sibling-of,younger sister,,81,Bhoja (king of Vidarbha),5.39,,,absent-in-ce,"svasṛ, sister; younger at 6.84 and 7.32."
+RV034,87,Priyamvada,child-of,father,birth,88,Priyadarshana,5.53,Priyamvada,,absent-in-ce,
+RV035,87,Priyamvada,cursed-by,,,89,Matanga,5.53,Priyamvada,,absent-in-ce,
+RV036,87,Priyamvada,friend-of,,,79,Aja,5.60,,,absent-in-ce,Their friendship begun by chance on the road; Priyamvada calls Aja friend at 5.57.
+RV037,79,Aja,child-of,father,birth,33,Raghu,6.6,,K0464,differs,raghusūnu.
+RV038,103,Pratipa,descendant-of,,,102,Kartavirya,6.41,Sunanda,,absent-in-ce,"Born in Kartavirya's line. A lineage link, not a STYLE bond."
+RV039,80,Indumati,sibling-of,younger sister,,81,Bhoja (king of Vidarbha),6.66,,,absent-in-ce,svasur vidarbhādhipateḥ.
+RV040,7,Dilipa,descendant-of,,,118,Kakutstha,6.74,Sunanda,K0313,differs,"Born in Kakutstha's house. In the critical text Kakutstha is Dilipa's grandson (K0441, K0316-K0318), so the order is reversed. A lineage link, not a STYLE bond."
+RV041,33,Raghu,child-of,father,birth,7,Dilipa,6.76,Sunanda,K0443,differs,putro raghus tasya.
+RV042,79,Aja,child-of,father,birth,33,Raghu,6.78,Sunanda,K0464,differs,Aja born after him (anujāta) as Jayanta after Indra.
+RV043,34,Jayanta,child-of,father,birth,8,Indra,6.78,Sunanda,K0988,same,Simile.
+RV044,79,Aja,child-of,father,birth,33,Raghu,6.83,,K0464,differs,"raghunandana, here literally Raghu's son."
+RV045,80,Indumati,sibling-of,younger sister,,81,Bhoja (king of Vidarbha),6.84,,,absent-in-ce,vidarbharājāvarajā.
+RV046,121,Devasena,spouse-of,,,28,Skanda,7.1,,,absent-in-ce,Simile for Aja and Indumati.
+RV047,80,Indumati,sibling-of,younger sister,,81,Bhoja (king of Vidarbha),7.1,,,absent-in-ce,svasāram.
+RV048,80,Indumati,spouse-of,,,79,Aja,7.21,,,absent-in-ce,Aja takes her hand in the fire rite (7.20-29). The critical text does not name Aja's wife.
+RV049,80,Indumati,sibling-of,younger sister,,81,Bhoja (king of Vidarbha),7.29,,,absent-in-ce,Bhoja completes his sister's marriage.
+RV050,80,Indumati,sibling-of,younger sister,,81,Bhoja (king of Vidarbha),7.32,,,absent-in-ce,"anantarajā, the next-born."
+RV051,79,Aja,child-of,father,birth,33,Raghu,7.34,,K0464,differs,"tadātmaja, the Kosala lord's son."
+RV052,12,Vasishtha,purohita-of,,,79,Aja,8.4,,,absent-in-ce,The guru versed in the Atharvan performs Aja's rites (8.3-4).
+RV053,79,Aja,child-of,father,birth,33,Raghu,8.12,,K0464,differs,The son bows to his father (8.12).
+RV054,125,Dasharatha,child-of,father,birth,79,Aja,8.28-29,,K0006,same,"Indumati bears her husband a son (8.28), named Dasharatha (8.29)."
+RV055,125,Dasharatha,child-of,mother,birth,80,Indumati,8.28-29,,,absent-in-ce,As above; the critical text names no mother for Dasharatha.
+RV056,159,Rama,child-of,father,birth,125,Dasharatha,8.29,,K0122,same,"Dasharatha is daśakaṇṭhāriguru, the father of Ravana's foe."
+RV057,125,Dasharatha,child-of,father,birth,79,Aja,8.65,Aja,K0006,same,Aja in his lament speaks of their son.
+RV058,125,Dasharatha,child-of,mother,birth,80,Indumati,8.65,Aja,,absent-in-ce,
+RV059,133,Harini,cursed-by,,,132,Trinabindu,8.80,Vasishtha,,absent-in-ce,Spoken through Vasishtha's pupil.
+RV060,133,Harini,reborn-as,,,80,Indumati,8.82,Vasishtha,,absent-in-ce,Born in the Krathakaishika house as Aja's queen until the heavenly garland frees her.
+RV061,259,Ganga (goddess),child-of,father,unstated,135,Jahnu,8.95,,K0281,differs,"jahnukanyā, of the river at the confluence. The critical text makes Ganga Himavat's daughter (K0281) and calls her jāhnavī without a kinship row."
+RV062,125,Dasharatha,child-of,father,birth,79,Aja,9.4,,K0006,same,ajanandana.
+RV063,125,Dasharatha,ally-of,,,8,Indra,9.20,,,absent-in-ce,Fights at Indra's side.
+RV064,143,Ascetic boy,child-of,father,birth,144,Blind ascetic,9.77,,,same,The only son is carried to his parents. The critical text has the boy and his parents (ledger rows 505-508) without a kinship row.
+RV065,143,Ascetic boy,child-of,mother,birth,145,Blind ascetic's wife,9.77,,,same,As above.
+RV066,143,Ascetic boy,slain-by,,,125,Dasharatha,9.78,,,same,Dies when the arrow is drawn out. The critical text's episode (ledger row 504) has no kinship row for it.
+RV067,125,Dasharatha,cursed-by,,,144,Blind ascetic,9.78,,K0008,same,To die of grief for a son (9.79).
+RV068,68,Ravana,boon-from,,,15,Brahma,10.44,Vishnu,,absent-in-ce,Ravana asked the pleased Creator for safety from all but men.
+RV069,159,Rama,incarnation-of,,,149,Vishnu,10.45,Vishnu,K0124,same,Foretold: Vishnu will become Dasharatha's son.
+RV070,156,Kausalya,spouse-of,,,125,Dasharatha,10.56,,K0042,same,Dasharatha's honoured queen (10.55-57).
+RV071,157,Kaikeyi,spouse-of,,,125,Dasharatha,10.56,,K0073,same,"His beloved, of the Kekaya house."
+RV072,158,Sumitra,spouse-of,,,125,Dasharatha,10.56,,K0082,same,Dasharatha wishes her honoured by both co-wives.
+RV073,159,Rama,incarnation-of,,,149,Vishnu,10.66,,K0124,same,The Lord dwells divided in the queens' wombs. Kausalya and Kaikeyi each keep half of their share of the payasa and give the other half to Sumitra (10.55-57); the critical text gives other portions (1.17.6-9).
+RV074,160,Bharata,incarnation-of,,,149,Vishnu,10.66,,K0168,same,As above.
+RV075,161,Lakshmana,incarnation-of,,,149,Vishnu,10.66,,K0184,same,As above.
+RV076,162,Shatrughna,incarnation-of,,,149,Vishnu,10.66,,K0211,same,As above.
+RV077,159,Rama,child-of,father,birth,125,Dasharatha,10.67,,K0122,same,The king's chief queen bears a son.
+RV078,159,Rama,child-of,mother,birth,156,Kausalya,10.67,,K0121,same,The text says the chief queen (agramahiṣī); Kausalya is the queen named first and honoured at 10.56 but is not named at the birth or anywhere as Rama's mother.
+RV079,160,Bharata,child-of,mother,birth,157,Kaikeyi,10.71,,K0166,same,
+RV080,161,Lakshmana,child-of,mother,birth,158,Sumitra,10.72,,K0182,same,
+RV081,162,Shatrughna,child-of,mother,birth,158,Sumitra,10.72,,K0209,same,
+RV082,162,Shatrughna,kin-of,twin,,161,Lakshmana,10.72,,K0212,differs,"yamau, twins. The critical text calls Shatrughna Lakshmana's younger brother (1.17.19) and does not say twins."
+RV083,160,Bharata,child-of,father,birth,125,Dasharatha,10.85,,K0169,same,The king's progeny is fourfold.
+RV084,159,Rama,pupil-of,,,164,Vishvamitra,11.9,,,absent-in-ce,Learns Bala and Atibala from the sage. The ledger records the episode (row 85) without a bond.
+RV085,161,Lakshmana,pupil-of,,,164,Vishvamitra,11.9,,,absent-in-ce,As above.
+RV086,164,Vishvamitra,friend-of,,,125,Dasharatha,11.10,,,absent-in-ce,"pitṛsakha, the father's friend."
+RV087,159,Rama,child-of,father,unstated,125,Dasharatha,11.13,,K0122,same,Patronymic dāśarathi.
+RV088,168,Tataka,child-of,father,birth,169,Suketu,11.14,,K0252,same,suketusutā. The critical text has her granted to Suketu as a boon.
+RV089,168,Tataka,slain-by,,,159,Rama,11.18,,K0254,same,
+RV090,159,Rama,child-of,father,birth,125,Dasharatha,11.24,,K0122,same,"daśarathātmajau, Rama and Lakshmana."
+RV091,161,Lakshmana,child-of,father,birth,125,Dasharatha,11.24,,K0190,same,As above.
+RV092,173,Maricha,child-of,mother,birth,168,Tataka,11.28,,K0224,same,"tāḍakāsuta; Maricha is thrown down, not killed."
+RV093,174,Subahu,slain-by,,,159,Rama,11.29,,K0231,same,
+RV094,181,Ahalya,spouse-of,,,180,Gautama,11.34,,K0344,same,gautamavadhū; Dirghatapas's wife at 11.33.
+RV095,182,Sita,child-of,father,unstated,176,Janaka,11.47,,K0387,same,His daughter not born of a womb (ayonijā); the critical text records Janaka as adoptive father.
+RV096,176,Janaka,descendant-of,,,184,Nimi,11.49,Janaka,,absent-in-ce,"His family is Nimi's. A lineage link, not a STYLE bond."
+RV097,125,Dasharatha,friend-of,,,8,Indra,11.51,,,absent-in-ce,"valabhitsakha, Indra's friend."
+RV098,182,Sita,spouse-of,,,159,Rama,11.54,,K0388,same,Raghu's descendant weds the earth-born princess.
+RV099,185,Urmila,spouse-of,,,161,Lakshmana,11.54,,K0492,same,
+RV100,185,Urmila,sibling-of,younger sister,,182,Sita,11.54,,K0494,same,tadanujā.
+RV101,159,Rama,incarnation-of,,,149,Vishnu,11.85,Parashurama,K0125,same,"Parashurama knows him as the ancient Person, Vishnu's splendour on earth."
+RV102,102,Kartavirya,slain-by,,,57,Parashurama,11.86,Parashurama,,absent-in-ce,He burnt his father's enemy to ashes; the enemy is the Haihaya of 11.74. The critical text recalls the feud (ledger row 418) without a kinship row.
+RV103,160,Bharata,child-of,mother,birth,157,Kaikeyi,12.13,,K0166,same,kaikeyītanaya.
+RV104,161,Lakshmana,child-of,mother,unstated,158,Sumitra,12.14,,K0182,same,Patronymic saumitri.
+RV105,196,The crow (son of Indra),child-of,father,unstated,8,Indra,12.22,,,same,Patronymic aindri. The ledger's crow is Indra's son (row 1088) without a kinship row.
+RV106,182,Sita,child-of,father,birth,176,Janaka,12.26,,K0395,same,videhādhipateḥ sutā.
+RV107,200,Viradha,slain-by,,,159,Rama,12.30,,K0550,same,The two Kakutsthas crush and bury him.
+RV108,200,Viradha,slain-by,,,161,Lakshmana,12.30,,,absent-in-ce,As above; the critical text gives the death to Rama.
+RV109,203,Shurpanakha,sibling-of,younger sister,,68,Ravana,12.32,,K0621,same,rāvaṇāvarajā.
+RV110,206,Dushana,slain-by,,,159,Rama,12.46,,K0638,same,
+RV111,205,Khara,slain-by,,,159,Rama,12.47,,K0539,same,
+RV112,207,Trishiras,slain-by,,,159,Rama,12.47,,K0661,same,
+RV113,68,Ravana,sibling-of,younger brother,,76,Kubera,12.52,,K0053,same,dhanadānuja.
+RV114,203,Shurpanakha,sibling-of,,,68,Ravana,12.52,,K0621,same,The maiming of his sister.
+RV115,209,Jatayu,friend-of,,,125,Dasharatha,12.54,,K0604,same,He gives his life out of love for Dasharatha; the critical text records ally-of.
+RV116,211,Kabandha,slain-by,,,159,Rama,12.57,,K0677,same,His curse is shaken off by being killed.
+RV117,212,Sugriva,friend-of,,,159,Rama,12.57,,K0094,same,Friendship with the monkey in like misfortune; the critical text records ally-of.
+RV118,214,Vali,slain-by,,,159,Rama,12.58,,K0112,same,
+RV119,218,Hanuman,child-of,father,unstated,217,Vayu,12.60,,K0688,same,Patronymic māruti; the critical text records Vayu as divine father.
+RV120,221,Aksha,slain-by,,,218,Hanuman,12.63,,K0840,same,
+RV121,227,Meghanada (Indrajit),slain-by,,,161,Lakshmana,12.79,,K0796,same,Lakshmana leaves nothing of Meghanada's roar or bow.
+RV122,230,Kumbhakarna,sibling-of,,,203,Shurpanakha,12.80,,K0624,same,Made like his sister by Sugriva.
+RV123,230,Kumbhakarna,sibling-of,,,68,Ravana,12.81,,K0626,same,Woken untimely by his brother.
+RV124,230,Kumbhakarna,slain-by,,,159,Rama,12.81,,K0628,same,Put to the long sleep by Rama's arrows.
+RV125,68,Ravana,sibling-of,younger brother,,76,Kubera,12.88,,K0054,same,dhanadānuja.
+RV126,68,Ravana,devotee-of,,,2,Shiva,12.89,,K0064,same,He worshipped the Lord with his own heads.
+RV127,68,Ravana,slain-by,,,159,Rama,12.99,,K0056,same,
+RV128,212,Sugriva,child-of,father,divine,4,Surya,12.104,,K0085,same,ravisuta.
+RV129,224,Vibhishana,friend-of,,,159,Rama,12.104,,K0649,same,priyasuhṛd; the critical text records ally-of.
+RV130,161,Lakshmana,child-of,mother,unstated,158,Sumitra,12.104,,K0182,same,Patronymic saumitri.
+RV131,159,Rama,incarnation-of,,,149,Vishnu,13.1,,K0124,same,Hari named Rama.
+RV132,182,Sita,spouse-of,,,159,Rama,13.1,,K0398,same,jāyā.
+RV133,239,Nahusha,cursed-by,,,42,Agastya,13.36,Rama,,absent-in-ce,The sage who toppled Nahusha with a frown is not named; the place is Agastya's.
+RV134,159,Rama,sibling-of,,,160,Bharata,13.70,,,same,bhrātaram bharatam. The critical text's siblings are derived from parents.
+RV135,212,Sugriva,friend-of,,,159,Rama,13.72,Rama,K0100,same,"durjātabandhu, friend in misfortune."
+RV136,182,Sita,child-of,father,birth,176,Janaka,13.77,,K0395,same,maithilasutā.
+RV137,182,Sita,child-of,father,birth,176,Janaka,13.78,,K0395,same,janakātmajā.
+RV138,160,Bharata,child-of,mother,birth,157,Kaikeyi,14.16,,K0166,same,Kaikeyi named only as Bharata's mother.
+RV139,161,Lakshmana,sibling-of,younger brother,,159,Rama,14.44,,K0185,same,Rama is lakṣmaṇapūrvajanman.
+RV140,259,Ganga (goddess),child-of,father,unstated,135,Jahnu,14.51,,K0281,differs,jahnor duhitṛ. The critical text makes Ganga Himavat's daughter (K0281).
+RV141,161,Lakshmana,child-of,mother,birth,158,Sumitra,14.51,,K0182,same,sumitrātanaya.
+RV142,182,Sita,child-of,mother,unstated,260,Earth (goddess),14.55,,,absent-in-ce,"Earth is her mother (jananī), the source of her body (14.54)."
+RV143,161,Lakshmana,sibling-of,younger brother,,159,Rama,14.59,Sita,K0193,same,Dependent on his elder brother.
+RV144,149,Vishnu,sibling-of,younger brother,,8,Indra,14.59,Sita,,absent-in-ce,Simile: Vishnu dependent on his elder brother Indra.
+RV145,257,Valmiki,friend-of,,,125,Dasharatha,14.74,Valmiki,K0991,same,"Your father-in-law is my friend. The critical text records ally-of, spoken by Lakshmana."
+RV146,182,Sita,child-of,father,birth,176,Janaka,14.74,Valmiki,K0395,same,"Your father, a freer of the good from rebirth; Janaka is not named."
+RV147,227,Meghanada (Indrajit),slain-by,,,161,Lakshmana,14.83,,K0796,same,śakrajito hantā.
+RV148,162,Shatrughna,child-of,father,unstated,125,Dasharatha,15.8,,K0218,same,Patronymic dāśarathi.
+RV149,271,Kusha,child-of,mother,birth,182,Sita,15.13,,K0998,same,"The expectant one bears two sons; she is Sita (named 15.39), here called prajāvatī, the elder brother's wife."
+RV150,272,Lava,child-of,mother,birth,182,Sita,15.13,,K1002,same,As above.
+RV151,271,Kusha,kin-of,twin,,272,Lava,15.13,,,absent-in-ce,Born together the same night.
+RV152,162,Shatrughna,child-of,mother,unstated,158,Sumitra,15.14,,K0209,same,"Patronymic saumitri, used of Shatrughna."
+RV153,265,Lavana,child-of,mother,birth,268,Kumbhinasi,15.15,,K0995,same,kumbhīnasyāḥ kukṣija. The critical text has it from Chyavana.
+RV154,162,Shatrughna,sibling-of,younger brother,,161,Lakshmana,15.17,,K0212,same,lakṣmaṇānuja.
+RV155,265,Lavana,slain-by,,,162,Shatrughna,15.24,,K0996,same,With Vishnu's arrow.
+RV156,162,Shatrughna,sibling-of,full brother,,161,Lakshmana,15.26,,K0212,same,"sodarya, of the same womb."
+RV157,257,Valmiki,friend-of,,,125,Dasharatha,15.31,,K0991,same,sakhā daśarathasya.
+RV158,257,Valmiki,friend-of,,,176,Janaka,15.31,,,absent-in-ce,sakhā janakasya.
+RV159,271,Kusha,child-of,mother,unstated,182,Sita,15.31,,K0998,same,Matronymic maithileya.
+RV160,272,Lava,child-of,mother,unstated,182,Sita,15.31,,K1002,same,Matronymic maithileya.
+RV161,271,Kusha,pupil-of,,,257,Valmiki,15.33,,,absent-in-ce,Taught the Veda and his poem.
+RV162,272,Lava,pupil-of,,,257,Valmiki,15.33,,,absent-in-ce,As above.
+RV163,274,Shatrughatin,child-of,father,birth,162,Shatrughna,15.36,,K1021,same,
+RV164,275,Subahu (son of Shatrughna),child-of,father,birth,162,Shatrughna,15.36,,K1022,same,
+RV165,278,Shambuka,slain-by,,,159,Rama,15.52,,K1006,same,
+RV166,257,Valmiki,child-of,father,unstated,282,Pracetas (father of Valmiki),15.63,,K0992,same,Patronymic prācetasa.
+RV167,271,Kusha,child-of,father,birth,159,Rama,15.71,Valmiki,K1001,same,The Maithileyas are Rama's sons.
+RV168,272,Lava,child-of,father,birth,159,Rama,15.71,Valmiki,K1005,same,As above.
+RV169,286,Taksha,child-of,father,birth,160,Bharata,15.89,,K1018,same,
+RV170,287,Pushkala,child-of,father,birth,160,Bharata,15.89,,K1017,same,
+RV171,288,Angada (son of Lakshmana),child-of,father,birth,161,Lakshmana,15.90,,K1019,same,
+RV172,289,Chandraketu,child-of,father,birth,161,Lakshmana,15.90,,K1020,same,
+RV173,161,Lakshmana,incarnation-of,,,149,Vishnu,15.96,,K0205,same,Called Rama's own fourth part.
+RV174,159,Rama,incarnation-of,,,149,Vishnu,15.103,,K0159,same,Vishvaksena re-enters his own body.
+RV175,218,Hanuman,child-of,father,unstated,217,Vayu,15.103,,K0688,same,pavanatanaya.
+RV176,271,Kusha,child-of,father,birth,159,Rama,16.6,,K0999,same,dāśarathes tanūja.
+RV177,271,Kusha,child-of,mother,unstated,182,Sita,16.42,,K0998,same,Matronymic maithileya.
+RV178,305,Kumudvati,sibling-of,younger sister,,303,Kumuda (naga),16.85,Kumuda,,absent-in-ce,
+RV179,305,Kumudvati,spouse-of,,,271,Kusha,16.86,,,absent-in-ce,
+RV180,303,Kumuda (naga),child-of,father,birth,306,Takshaka,16.88,,,absent-in-ce,Fifth son of Takshaka.
+RV181,271,Kusha,child-of,father,birth,159,Rama,16.88,,K0999,same,"aurasa, begotten son of the lord of the three worlds."
+RV182,271,Kusha,child-of,mother,unstated,182,Sita,16.88,,K0998,same,maithileya.
+RV183,307,Atithi,child-of,father,birth,271,Kusha,17.1,,,absent-in-ce,Kumudvati bears Kakutstha (Kusha) a son; the e-text reads aithiṃ for atithiṃ.
+RV184,307,Atithi,child-of,mother,birth,305,Kumudvati,17.1,,,absent-in-ce,
+RV185,271,Kusha,ally-of,,,8,Indra,17.5,,,absent-in-ce,
+RV186,271,Kusha,slain-by,,,309,Durjaya,17.5,,,absent-in-ce,Each kills the other.
+RV187,309,Durjaya,slain-by,,,271,Kusha,17.5,,,absent-in-ce,Each kills the other.
+RV188,305,Kumudvati,sibling-of,,,303,Kumuda (naga),17.6,,,absent-in-ce,svasā nāgarājasya.
+RV189,305,Kumudvati,friend-of,,,32,Shachi,17.7,,,absent-in-ce,Shachi's companion in heaven.
+RV190,12,Vasishtha,purohita-of,,,307,Atithi,17.38,,,absent-in-ce,vasiṣṭhasya guroḥ mantrāḥ.
+RV191,314,Nishadha,child-of,father,birth,307,Atithi,18.1,,,absent-in-ce,
+RV192,314,Nishadha,child-of,mother,birth,313,Princess of Nishadha,18.1,,,absent-in-ce,
+RV193,307,Atithi,child-of,mother,unstated,305,Kumudvati,18.3,,,absent-in-ce,Matronymic kaumudvateya.
+RV194,314,Nishadha,kin-of,grandparent,,271,Kusha,18.4,,,absent-in-ce,pautraḥ kuśasya; the parent links already give it.
+RV195,315,Nala (son of Nishadha),child-of,father,birth,314,Nishadha,18.5,,,absent-in-ce,
+RV196,316,Nabhas,child-of,father,birth,315,Nala (son of Nishadha),18.6,,,absent-in-ce,
+RV197,317,Pundarika,child-of,father,birth,316,Nabhas,18.8,,,absent-in-ce,
+RV198,318,Kshemadhanvan,child-of,father,birth,317,Pundarika,18.9,,,absent-in-ce,
+RV199,319,Devanika,child-of,father,birth,318,Kshemadhanvan,18.10,,,absent-in-ce,
+RV200,320,Ahinagu,child-of,father,birth,319,Devanika,18.13-14,,,absent-in-ce,"His son (18.13), named Ahinagu (18.14)."
+RV201,321,Pariyatra,child-of,father,birth,320,Ahinagu,18.16,,,absent-in-ce,
+RV202,322,Shila,child-of,father,birth,321,Pariyatra,18.17,,,absent-in-ce,
+RV203,324,Unnabha,child-of,father,birth,322,Shila,18.20,,,absent-in-ce,"tasya suto, his son, in the e-text; Johnstone has Unnabha follow Kuça, Shila's heir (p. 186)."
+RV204,325,Vajranabha,child-of,father,birth,324,Unnabha,18.21,,,absent-in-ce,
+RV205,326,Shankhana (son of Vajranabha),child-of,father,birth,325,Vajranabha,18.22,,,absent-in-ce,
+RV206,327,Vyushitashva,child-of,father,birth,326,Shankhana (son of Vajranabha),18.23,,,absent-in-ce,He takes his father's throne (pitryaṃ padam).
+RV207,327,Vyushitashva,devotee-of,,,2,Shiva,18.24,,,absent-in-ce,He worships Vishveshvara.
+RV208,328,Vishvasaha,child-of,father,birth,327,Vyushitashva,18.24,,,absent-in-ce,
+RV209,329,Hiranyanabha,child-of,father,birth,328,Vishvasaha,18.25,,,absent-in-ce,
+RV210,329,Hiranyanabha,incarnation-of,,,149,Vishnu,18.25,,,absent-in-ce,Born as a portion of Hiranyaksha's foe.
+RV211,330,Kausalya (king),child-of,father,birth,329,Hiranyanabha,18.27,,,absent-in-ce,aurasa suta.
+RV212,331,Brahmishtha,child-of,father,birth,330,Kausalya (king),18.28,,,absent-in-ce,
+RV213,332,Putra,child-of,father,birth,331,Brahmishtha,18.30,,,absent-in-ce,
+RV214,333,Pushya,child-of,father,birth,332,Putra,18.32,,,absent-in-ce,
+RV215,333,Pushya,pupil-of,,,334,Jaimini,18.33,,,absent-in-ce,
+RV216,335,Dhruvasandhi (son of Pushya),child-of,father,birth,333,Pushya,18.34,,,absent-in-ce,
+RV217,336,Sudarshana (son of Dhruvasandhi),child-of,father,birth,335,Dhruvasandhi (son of Pushya),18.35,,,absent-in-ce,
+RV218,338,Agnivarna (son of Sudarshana),child-of,father,birth,336,Sudarshana (son of Dhruvasandhi),19.1,,,absent-in-ce,
+RV219,340,Agnivarna's queen,spouse-of,,,338,Agnivarna (son of Sudarshana),19.55,,,absent-in-ce,sahadharmacāriṇī.
