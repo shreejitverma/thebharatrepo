@@ -32,8 +32,8 @@ interface Entry {
   said?: string;
   /** What the link itself carries: contested in the telling, read from a patronymic, of the same legal father. */
   marks?: string;
-  /** How a marriage is made, as the authored bond words it (English). */
-  marriage?: string;
+  /** How a marriage is made, as the authored bond words it, with the language of the record it is authored on. */
+  marriage?: { text: string; lang?: string };
 }
 
 /**
@@ -62,7 +62,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   const marks = (l: KinLink | TieLink) =>
     [...('patronymic' in l && l.patronymic ? [x.patronymic] : []), ...('legal' in l && l.legal ? [x.sameLegalFather] : []), ...(l.contested ? [labels.bondStatus.contested] : [])].join(', ') || undefined;
   const push = (group: Group, l: KinLink | TieLink, entry: Omit<Entry, 'person' | 'telling' | 'marks' | 'marriage'>) =>
-    entries.get(group)!.push({ ...entry, person: person(l.id), telling: l.telling, marks: marks(l), marriage: 'marriage' in l ? l.marriage : undefined });
+    entries.get(group)!.push({ ...entry, person: person(l.id), telling: l.telling, marks: marks(l), marriage: 'marriage' in l && l.marriage ? { text: l.marriage, lang: l.authored ? langAttr(g, l.authored.on) : undefined } : undefined });
   family.parents.forEach((l, i) => push('parents', l, { key: `p${i}`, statements: stated(l), term: fmt(x.parentTerm, { role: labels.kin[l.term], parentage: labels.parentage[l.parentage!] }) }));
   family.spouses.forEach((l, i) => push('spouses', l, { key: `s${i}`, statements: stated(l), term: '' }));
   family.siblings.forEach((l, i) => push('siblings', l, { key: `b${i}`, statements: [], derived: derived(l), term: labels.kin[l.term] }));
@@ -121,8 +121,8 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
                         {entry.term && !PHRASED.has(group) ? <span className="kin__term">{entry.term}</span> : null}
                         {entry.said ? <span className="kin__term">{entry.said}</span> : null}
                         {entry.marriage ? (
-                          <span className="kin__term" lang={i18n.locale === 'en' ? undefined : 'en'}>
-                            {entry.marriage}
+                          <span className="kin__term" lang={entry.marriage.lang}>
+                            {entry.marriage.text}
                           </span>
                         ) : null}
                         {entry.marks ? <span className="kin__term kin__flag">{entry.marks}</span> : null}
