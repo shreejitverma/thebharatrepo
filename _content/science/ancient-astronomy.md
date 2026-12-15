@@ -65,7 +65,7 @@ It is not a law of gravitation: it says nothing about attraction between other b
 ## Kerala and a partly Sun-centred model
 
 The Kerala tradition refined planetary theory with observation.
-Nilakantha Somayaji's *Tantrasamgraha* (1501) revised the models of the inner planets so that Mercury, Venus, Mars, Jupiter and Saturn move around the Sun, which itself moves around the Earth [@src.plofker-2009-mathematics-in-india].
+Nilakantha Somayaji's *Tantrasamgraha* (1501) revised the planetary models so that Mercury, Venus, Mars, Jupiter and Saturn move around the Sun, which itself moves around the Earth [@src.plofker-2009-mathematics-in-india].
 That is a geo-heliocentric arrangement of the kind Tycho Brahe later proposed.
 It is not the Sun-centred system of Copernicus, and it belongs to the 16th century, not to Aryabhata's time [@src.plofker-2009-mathematics-in-india].
 
