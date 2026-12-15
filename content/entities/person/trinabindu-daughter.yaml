@@ -51,6 +51,13 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.2.21-25" }
     note: >-
       Trinabindu gives her to Pulastya after she has conceived on hearing him recite the Veda.
+  - bond: child-of
+    target: person.trinabindu
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.12" }
 tags:
   - ramayana
 review:

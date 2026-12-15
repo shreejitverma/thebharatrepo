@@ -94,6 +94,13 @@ bonds:
     speaker: person.kubera
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.13.29-31" }
+  - bond: child-of
+    target: person.devavarnini
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.3-7" }
 tags:
   - ramayana
   - deity
