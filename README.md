@@ -61,7 +61,7 @@ npm run data:verify-export      # check checksums, re-import through the validat
 npm run agents:build            # robots.txt, sitemap.xml, llms.txt and the Markdown page renditions (needs data:export first)
 npm run og:build                # the Open Graph and Twitter card images in public/og/ (run by content:build)
 npm run build                   # validate, offline verification gate, open data export and its round trip, then next build and the Pagefind index
-npm run build:e2e               # the same build plus the e2e fixtures (e2e/fixtures/content): a debate draft the suite proves never reaches the site, and a never-translated entity
+npm run build:e2e               # the same build plus the e2e fixtures (e2e/fixtures/content): a debate draft the suite proves never reaches the site, and a never-translated entity and article
 npm run search:build            # rebuild only the Pagefind index from an existing .next build
 npm run test:e2e                # Playwright, axe and visual snapshots against a production build (Chromium, Firefox, WebKit, Pixel 7, iPhone 14)
 npx vitest run src/lib/design/palette.test.ts  # contrast of every documented colour pair in light and dark; fails below AA
@@ -124,10 +124,10 @@ Performance budgets (`lighthouserc.js`, median of three runs, Moto G Power class
 Three deliberate departures from the product brief, all measured:
 the brief's 100 KB JavaScript budget for article pages is below the roughly 128 KB that React 19 and the Next.js 16 App Router runtime ship on every page, so the gate is 150 KB;
 `/search` also carries Pagefind's runtime and the search interface, 161.4 KB in all (158.4 KB before the language switcher and the per-language links, which add about 2 KB to every page), so it is held to 164 KB;
-and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 4.0 s LCP ratchet (measured 3.6 to 3.8 s) until search results are rendered on the server.
+and a hard load of search results (`/search?q=...`) paints its first result only after hydration and the index downloads, so it is held to a 3.4 s LCP ratchet (measured 2.8 s, 3.6 to 3.8 s before the latin-ext fonts were subset, `public/fonts/README.md`) until search results are rendered on the server.
 Lighthouse runs against the home page, the Kaalchakra wheel and Map view, an entity, an article, search and search results, a source record, the learning index, a learning path, a debate and the open data page.
 The Hindi site is held to the same budgets on its home page, Kaalchakra, a translated entity, a translated article and search.
-English pages fetch no Devanagari font for untagged Devanagari text or for the language switcher (`src/i18n/fonts.test.ts`, `e2e/i18n.spec.ts`): the 50 KB Noto Serif Devanagari file, fetched for names quoted in search excerpts, pushed `/search?q=Harappa` from 3.6 to 3.8 s to 3.9 to 4.1 s in CI, over its 4.0 s ratchet.
+English pages fetch no Devanagari font for untagged Devanagari text or for the language switcher (`src/i18n/fonts.test.ts`, `e2e/i18n.spec.ts`): the 50 KB Noto Serif Devanagari file, fetched for names quoted in search excerpts, pushed `/search?q=Harappa` from 3.6 to 3.8 s to 3.9 to 4.1 s in CI, over its 4.0 s ratchet of the time.
 `package.json` overrides Lighthouse to 13.7.0, which `@lhci/cli` 0.16.1 pins at 13.6.0.
 Lighthouse 13.6.0 estimated a text LCP painted in the first frame from the small FCP graph only when Chrome's two trace timestamps matched exactly, and Chrome writes the FCP one 1 µs early in some runs (crbug.com/583885865), so the same page measured 0.9 s or 1.8 to 4.1 s at random (`/learn/how-we-date-ashoka`); 13.7.0 accepts timestamps within 10 µs as the same frame.
 
@@ -199,7 +199,8 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
 - No real draft is needed to keep that rule tested: `e2e/fixtures/content/debates/e2e-unpublished-fixture.yaml` is a fixture draft, outside `content/`, loaded only through `CONTENT_ROOTS=content:e2e/fixtures/content` (`npm run build:e2e` and the Playwright preview server).
   `e2e/debates.spec.ts` checks, from `.next/debates-build.json`, that the build under test loaded it, then that it has no page, link, search entry or export record; `e2e/debates.preview.spec.ts` checks that the preview renders it as a marked draft.
 - The same fixture root holds `e2e/fixtures/content/entities/event/e2e-untranslated-fixture.yaml`, a published entity that no language translates, the English-fallback subject of `e2e/i18n.spec.ts` once every real entity is translated (docs/i18n.md, Tests and a growing translation).
-  It is published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
+  It also holds `e2e/fixtures/content/_content/science/e2e-untranslated-fixture.md`, a published article that no language translates, the subject of every article fallback test: the loader reads the fixture root's `_content/` beside the articles root whenever `CONTENT_ROOTS` names that root, and never otherwise.
+  Both are published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` and `_content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
   On Cloudflare a second guard stands behind that one: `scripts/cloudflare-deploy.ts` uploads only a build stamped as made for deployment, and never the e2e export ([Deployment](#deployment)).
 - Learning paths (`/learn`) have ordered steps, a quiz scored in the browser, per-viewer progress in `localStorage`, and a printable pack at `/learn/<slug>/print` with the answer key on its own page.
   Choices show in the order written; `content:validate` rejects a quiz of three or more questions whose correct answers all share one position.
@@ -300,6 +301,7 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 | `kaalchakra.json` (core) | per entry: id, kind, name, each dating's method, grade, range and precision, place, extents and routes | before the first paint | 581.1 KB | 107.8 KB (83.4 KB) |
 | `kaalchakra/<id>.json` (one per entry) | summaries (full, teen, kids), native and romanised names with their language tags, each dating's label and note | when the panel opens the entry; its Earlier and Later neighbours are requested with it | median 900 B | median 539 B |
 | `kaalchakra-search.json` | per entry, what the filter matches besides the name: romanised and native names, region, summary | when the filter is focused or used | 768.1 KB | 289.0 KB (227.5 KB) |
+| `kaalchakra-wheel.svg` | the home page wheel's marks as an SVG document (`src/components/kaalchakra/wheelMarks.ts`), drawn there with `<use>` | by the home page, in every language, after its HTML | 360.9 KB | 33.4 KB (25.8 KB) |
 
 - The text is about two thirds of the archive's bytes and only the panel and the filter read it, so it stays out of the first paint.
 - Fields the browser can derive are left out of the core: the lens of a dating (from its method) and of an extent or route (from its grade), the per-lens anchors and the entry's link.
@@ -308,6 +310,8 @@ Sizes at 2,116 entities, compressed as `next start` serves them (gzip), with bro
 - Every file carries the content version of the build that wrote it (a hash of the index); text from another build is not shown beside the core, and the panel asks for a reload instead.
 - Only text depends on the language, so every language shares the core, and a translation adds its own files under `public/data/<code>/` (below).
 - Positional arrays and string dictionaries were measured on the core and saved 5 to 13% compressed (3 to 7% with brotli), not enough to give up a self-describing file.
+- The home page's wheel is static, so its marks are a file too: inline, every mark was in the HTML and again in the RSC payload, 2.0 MB raw and 208 KB gzip of a 2.0 MB page; the page is now 65 KB raw and 13 KB gzip (measured 2026-12-14).
+  Its colours are CSS variables that the shapes inherit from the `<use>` element, so the marks follow the page's theme; a unit test holds the file to the shapes `WheelSvg` draws inline.
 
 Each other language (`src/i18n/locales.ts`) shares the core and adds three kinds of file under `public/data/<code>/`.
 Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compressed as above):

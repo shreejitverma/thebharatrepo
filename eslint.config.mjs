@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     // Local scratch directories (gitignored).
     "**/.tmp*/**",
+    // Agent worktrees (full checkouts of other branches) and agent settings.
+    ".claude/**",
   ]),
 ]);
 
