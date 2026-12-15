@@ -25,7 +25,7 @@ A0023,1,Rama,pupil-of,,,12,Vasishtha,1.3.60,,,absent-in-ce,Vasishtha performs th
 A0024,10,Lakshmana,pupil-of,,,12,Vasishtha,1.3.60,,,absent-in-ce,As for Rama.
 A0025,58,Bharata,pupil-of,,,12,Vasishtha,1.3.60,,,absent-in-ce,As for Rama.
 A0026,59,Shatrughna,pupil-of,,,12,Vasishtha,1.3.60,,,absent-in-ce,As for Rama.
-A0027,10,Lakshmana,servant-of,,,1,Rama,1.3.62,,,absent-in-ce,Lakshmana follows Rama as servant to master (1.3.61-62); the critical text has their closeness (1.17.15-16) as a sibling statement only.
+A0027,10,Lakshmana,servant-of,,,1,Rama,1.3.61-62,,,absent-in-ce,"Lakshmana always follows Rama (1.3.61), as servant to master, like Shatrughna with Bharata (1.3.62); the critical text has their closeness (1.17.15-16) as a sibling statement only."
 A0028,59,Shatrughna,servant-of,,,58,Bharata,1.3.62,,,absent-in-ce,Shatrughna serves Bharata as servant to master.
 A0029,1,Rama,child-of,mother,birth,45,Kausalya,1.4.13,Vasishtha,K0121,same,Vasishtha says the supreme self was born of Kausalya in Dasharatha's house.
 A0030,43,Kashyapa (Prajapati),child-of,father,unstated,33,Brahma,1.4.14,Vasishtha,K0030,differs,Vasishtha calls Kashyapa Brahma's son; the critical text makes him the son of Marichi (K0030).
@@ -76,7 +76,7 @@ A0074,18,Parashurama,incarnation-of,,,36,Vishnu,1.7.24,Vishnu,,absent-in-ce,spea
 A0075,100,Jamadagni,slain-by,,,101,Kartavirya Arjuna,1.7.25,Vishnu,K0506,same,speaker note: Vishnu's words as Parashurama reports them; Kartavirya is called the slayer of Parashurama's father.
 A0076,1,Rama,incarnation-of,,,36,Vishnu,1.7.29,Parashurama,K0125,same,
 A0077,108,Yudhajit,kin-of,sibling,,54,Kaikeyi,1.7.54,,K0496,same,Yudhajit is called Kaikeyi's brother.
-A0078,58,Bharata,kin-of,maternal-uncle,,108,Yudhajit,1.7.54,,,absent-in-ce,Yudhajit is called Bharata's maternal uncle; kinship.csv derives it through K0496 and K0497 without a kin-of statement.
+A0078,58,Bharata,kin-of,maternal-uncle,,108,Yudhajit,1.7.54,,,same,"Yudhajit is called Bharata's maternal uncle; the critical text says the same at 2.1.2 (yudhājin mātulas tava), which kinship.csv records only through K0496 and K0497."
 A0079,1,Rama,incarnation-of,,,36,Vishnu,2.1.13,Narada,K0124,same,First of Narada's pairs: Rama is every god and Sita every goddess (2.1.13-18).
 A0080,5,Sita,incarnation-of,,,41,Lakshmi,2.1.13,Narada,K0405,same,
 A0081,84,Narada,child-of,father,unstated,33,Brahma,2.1.31,Narada,,absent-in-ce,Narada calls Brahma his father.
@@ -106,9 +106,9 @@ A0104,140,Prahlada,boon-from,,,139,Narasimha,2.5.17,Vamadeva,,absent-in-ce,Naras
 A0105,141,Vamana (form of Vishnu),incarnation-of,,,36,Vishnu,2.5.19,Vamadeva,K0257,same,As for Matsya.
 A0106,18,Parashurama,incarnation-of,,,36,Vishnu,2.5.19,Vamadeva,,absent-in-ce,Vamadeva says Rama became the Bhargava to relieve the earth of wicked kshatriyas.
 A0107,112,Sumantra,charioteer-of,,,1,Rama,2.5.45,,,absent-in-ce,"Sumantra drives the chariot carrying Rama, Sita and Lakshmana at the king's order."
-A0108,147,Guha,friend-of,,,1,Rama,2.5.62,,K0519,differs,Guha comes to see his friend and lord; he is named in 2.5.61. kinship.csv records the critical text's tie as ally-of.
+A0108,147,Guha,friend-of,,,1,Rama,2.5.62,,K0519,same,"Guha comes to see his friend and lord; he is named in 2.5.61. The critical text also calls Guha Rama's friend (sakhā, 2.44.9); kinship.csv records the tie as ally-of (K0519)."
 A0109,147,Guha,servant-of,,,1,Rama,2.5.67,Guha,,absent-in-ce,"Guha calls himself Rama's servant; neither name is in the verse, Guha is named at 2.5.64."
-A0110,147,Guha,friend-of,,,1,Rama,2.5.68,Rama,K0519,differs,Rama calls Guha his friend (also 2.5.69).
+A0110,147,Guha,friend-of,,,1,Rama,2.5.68,Rama,K0519,same,"Rama calls Guha his friend (also 2.5.69); the critical text calls him sakhā at 2.44.9, recorded in kinship.csv as ally-of (K0519)."
 A0111,147,Guha,devotee-of,,,1,Rama,2.6.26,,,absent-in-ce,Rama embraces his devotee Guha; Guha is named at 2.6.24 and 2.6.27.
 A0112,158,Valmiki,pupil-of,,,162,Saptarshis,2.6.80,Valmiki,,absent-in-ce,The seven sages teach him to repeat Rama's name with its syllables reversed; neither name is in the verse.
 A0113,54,Kaikeyi,spouse-of,,,44,Dasharatha,2.7.16,Kausalya,K0073,same,Kausalya calls Kaikeyi the king's beloved wife.
@@ -194,7 +194,7 @@ A0192,1,Rama,incarnation-of,,,36,Vishnu,4.2.35,Vali,K0124,same,Vali calls Rama N
 A0193,26,Vali,slain-by,,,1,Rama,4.2.46-47,,K0112,same,
 A0194,9,Sugriva,kin-of,sibling,,26,Vali,4.2.62,Rama,K0086,same,"Rama tells Vali he has taken his younger brother's wife; neither brother is named in the verse, which is addressed to Vali."
 A0195,5,Sita,incarnation-of,,,41,Lakshmi,4.2.68,Vali,K0405,same,Vali calls Sita Shri and Rama the Purusha.
-A0196,26,Vali,incarnation-of,,,80,Indra,4.2.70,,,differs,Leaving the vanara body he at once becomes the lord of the gods; the critical text makes Vali Indra's son (K0104).
+A0196,26,Vali,incarnation-of,,,80,Indra,4.2.70,,,absent-in-ce,"Leaving the vanara body he at once becomes the lord of the gods; the critical text makes Vali Indra's son (K0104), a different bond, which this telling also states (A0420)."
 A0197,1119,Tara (queen),spouse-of,,,26,Vali,4.3.6,,K0714,same,She goes to her husband's body (bhartṛkalevara).
 A0198,1119,Tara (queen),spouse-of,,,26,Vali,4.3.10,Tara (queen),K0714,same,She asks Rama to give her to Vali as a wife.
 A0199,1126,Ruma,spouse-of,,,9,Sugriva,4.3.11,Tara (queen),K0741,same,
@@ -223,12 +223,12 @@ A0221,1162,Hema,boon-from,,,3,Shiva,4.6.51-52,Svayamprabha,,differs,"Shiva, plea
 A0222,1164,Svayamprabha,friend-of,,,1162,Hema,4.6.53,Svayamprabha,K0774,same,She calls herself Hema's friend (sakhī); kinship.csv codes the pair as ally-of.
 A0223,1164,Svayamprabha,devotee-of,,,36,Vishnu,4.6.53,Svayamprabha,,absent-in-ce,She calls herself devoted to Vishnu (viṣṇutatparā).
 A0224,1,Rama,incarnation-of,,,36,Vishnu,4.6.55,Svayamprabha,K0124,same,Svayamprabha repeats Hema's foretelling that Narayana will be born as Dasharatha's son.
-A0225,1164,Svayamprabha,devotee-of,,,1,Rama,4.6.60-61,Svayamprabha,,absent-in-ce,She calls herself his servant (dāsī) come to see him.
+A0225,1164,Svayamprabha,servant-of,,,1,Rama,4.6.60-61,Svayamprabha,,absent-in-ce,She calls herself his servant (dāsī) come to see him.
 A0226,1,Rama,child-of,mother,birth,45,Kausalya,4.6.73-74,Svayamprabha,K0121,same,Given as one of several accounts of why he was born: at Kausalya's prayer.
 A0227,10,Lakshmana,kin-of,sibling,,1,Rama,4.6.77,Svayamprabha,K0185,same,
 A0228,1120,Angada (vanara),child-of,mother,unstated,1119,Tara (queen),4.7.11-12,Hanuman,K0730,same,Read from the epithet tārāputra; kinship.csv has parentage birth.
 A0229,1,Rama,incarnation-of,,,36,Vishnu,4.7.16,Hanuman,K0124,same,
-A0230,5,Sita,incarnation-of,,,1109,Maya,4.7.17,Hanuman,,absent-in-ce,Hanuman calls Sita the Lord's maya that deludes the world; the target is a personified power with no row.
+A0230,5,Sita,incarnation-of,,,46,Yogamaya,4.7.17,Hanuman,,absent-in-ce,"Hanuman calls Sita the Lord's divine maya (bhagavatī māyā) that deludes the world, the Yogamaya of 1.2.28 and 1.4.18; not Maya the danava (row 1109)."
 A0231,10,Lakshmana,incarnation-of,,,64,Ananta (Shesha),4.7.17,Hanuman,,absent-in-ce,Hanuman calls Lakshmana Shesha himself; the critical text makes him a share of Vishnu (K0184).
 A0232,1173,Sampati (vulture),kin-of,sibling,,23,Jatayu,4.7.35-36,Sampati (vulture),K0618,same,Sampati hears his brother's name; kinship.csv codes the pair as sibling-of.
 A0233,5,Sita,spouse-of,,,1,Rama,4.7.37-38,Angada (vanara),K0388,same,
@@ -266,12 +266,12 @@ A0264,6,Hanuman,child-of,father,divine,7,Vayu,5.3.24,Hanuman,K0680,same,
 A0265,2058,The crow (son of Indra),child-of,father,unstated,80,Indra,5.3.54,Sita,K0828,same,"The crow is called aindra, of Indra; kinship.csv records birth."
 A0266,2064,Aksha,slain-by,,,6,Hanuman,5.3.86-88,,K0840,same,
 A0267,2066,Indrajit,child-of,father,birth,8,Ravana,5.3.91,,K0794,same,The narrator has Indrajit answer his father (pitaram); Ravana calls him son at 5.3.90.
-A0268,1,Rama,sworn-friend-of,,,9,Sugriva,5.4.9,Hanuman,K0094,differs,Friendship made in the presence of fire; kinship.csv records the pact as ally-of.
+A0268,1,Rama,sworn-friend-of,,,9,Sugriva,5.4.9,Hanuman,K0094,same,"Friendship made in the presence of fire; the same pact as A0186, which kinship.csv records as ally-of (K0094)."
 A0269,26,Vali,slain-by,,,1,Rama,5.4.9,Hanuman,K0114,same,
 A0270,8,Ravana,child-of,father,unstated,2073,Vishravas,5.4.16,Hanuman,K0045,same,"Called son of Paulastya; the father is named only by the patronymic, and the compound could be read as a descendant of Pulastya."
 A0271,8,Ravana,kin-of,kinsman (bāndhava),,1060,Kubera,5.4.16,Hanuman,K0046,same,"Called Kubera's bāndhava, kinsman; the relation is not specified here. Compare 6.9.66."
 A0272,5,Sita,child-of,father,unstated,47,Janaka (father of Sita),5.4.28,Ravana,K0401,same,janakātmajā.
-A0273,53,Agni,friend-of,,,7,Vayu,5.4.46,,K0260,differs,The fire spares Hanuman's tail for its dear friendship with Vayu and at Sita's prayer; kinship.csv records ally-of from Hanuman's speech.
+A0273,53,Agni,friend-of,,,7,Vayu,5.4.46,,K0260,same,"The fire spares Hanuman's tail for its dear friendship with Vayu and at Sita's prayer; the critical text names the same friendship (sakhya, 5.51.33), recorded in kinship.csv as ally-of (K0260)."
 A0274,1150,Dadhimukha,kin-of,maternal-uncle,,9,Sugriva,5.5.24,,,same,"No statement in kinship.csv, but the critical text calls him Sugriva's mātula at 5.59.9 (ledger row 1120 notes)."
 A0275,2064,Aksha,child-of,father,birth,8,Ravana,5.5.58,Hanuman,K0838,same,
 A0276,6,Hanuman,devotee-of,,,1,Rama,5.5.63,Rama,K0705,same,
@@ -284,7 +284,7 @@ A0282,29,Vibhishana,devotee-of,,,1,Rama,6.2.20,,K0652,same,"Called foremost of t
 A0283,29,Vibhishana,kin-of,sibling,,8,Ravana,6.2.33-34,Vibhishana,K0648,same,"Ravana is his elder brother, in a father's place; kinship.csv uses sibling-of."
 A0284,8,Ravana,slain-by,,,1,Rama,6.2.44,Vibhishana,K0056,same,A warning; the killing falls outside this range.
 A0285,29,Vibhishana,kin-of,sibling,,8,Ravana,6.3.7,Sugriva,K0647,same,rāvaṇasyānuja.
-A0286,1,Rama,friend-of,,,9,Sugriva,6.3.18,Vibhishana,K0094,differs,Epithet sugrīvamitra; kinship.csv records ally-of.
+A0286,1,Rama,friend-of,,,9,Sugriva,6.3.18,Vibhishana,K0094,same,"Epithet sugrīvamitra; the critical text also calls Sugriva Rama's friend, and kinship.csv records the tie as ally-of (K0094)."
 A0287,1052,Khara,slain-by,,,1,Rama,6.3.28,Vibhishana,K0541,same,In the epithet kharāntaka.
 A0288,29,Vibhishana,servant-of,,,1,Rama,6.3.48,Vibhishana,,absent-in-ce,He offers service (dāsya) rather than help; kinship.csv has ally-of and devotee-of for the pair.
 A0289,2120,Shuka,servant-of,,,8,Ravana,6.3.49,,K0800,differs,"Sent by Ravana as envoy, later called his spy (cāra, 6.5.21); kinship.csv records minister-of."
@@ -312,7 +312,7 @@ A0310,8,Ravana,cursed-by,,,2175,Anaranya,6.7.46,Ravana,K0061,same,The curse fore
 A0311,2107,Kumbhakarna,kin-of,sibling,,8,Ravana,6.7.51,,K0626,same,kinship.csv uses sibling-of.
 A0312,1,Rama,incarnation-of,,,36,Vishnu,6.7.58,Kumbhakarna,K0124,same,
 A0313,1,Rama,incarnation-of,,,36,Vishnu,6.7.64,Kumbhakarna,K0124,same,Kumbhakarna reports Narada's account of Vishnu agreeing to be born in the Raghu line.
-A0314,29,Vibhishana,kin-of,sibling,,2107,Kumbhakarna,6.8.9,,,absent-in-ce,"Kumbhakarna is his elder brother; kinship.csv has no statement for this pair, though both are Vishravas's sons there."
+A0314,29,Vibhishana,kin-of,sibling,,2107,Kumbhakarna,6.8.9,,,same,"Kumbhakarna is his elder brother; kinship.csv has no statement for this pair, but the critical text has both born of Kaikasi (7.9.26-27)."
 A0315,29,Vibhishana,devotee-of,,,1,Rama,6.8.13-14,Kumbhakarna,K0652,same,Kumbhakarna tells him to live under Rama's protection and calls him a great bhāgavata.
 A0316,2107,Kumbhakarna,slain-by,,,1,Rama,6.8.27-28,,K0628,same,
 A0317,2066,Indrajit,slain-by,,,10,Lakshmana,6.8.50,Narada,K0796,same,"Narada's prophecy, fulfilled at 6.9.47."
@@ -321,7 +321,7 @@ A0319,2066,Indrajit,kin-of,paternal-uncle,,2107,Kumbhakarna,6.8.54-55,,,absent-i
 A0320,10,Lakshmana,kin-of,sibling,,1,Rama,6.8.62,Vibhishana,K0185,same,tavānuja.
 A0321,10,Lakshmana,incarnation-of,,,64,Ananta (Shesha),6.8.68,Vibhishana,,absent-in-ce,"Rama is Narayana and Lakshmana Shesha, born to lift the earth's burden (also 6.8.67)."
 A0322,1,Rama,incarnation-of,,,36,Vishnu,6.8.68,Vibhishana,K0124,same,
-A0323,2066,Indrajit,kin-of,paternal-uncle,,29,Vibhishana,6.9.22,,,absent-in-ce,The narrator calls Vibhishana Indrajit's pitṛvya; kinship.csv has only the matching sibling-of of Vibhishana and Ravana.
+A0323,2066,Indrajit,kin-of,paternal-uncle,,29,Vibhishana,6.9.22,,,same,"The narrator calls Vibhishana Indrajit's pitṛvya; the critical text has Indrajit call him so (6.74.11), with no kin-of statement in kinship.csv."
 A0324,29,Vibhishana,kin-of,sibling,,8,Ravana,6.9.22-23,Indrajit,K0650,same,Indrajit calls him his father's own brother (6.9.23); Indrajit names himself at 6.9.22.
 A0325,10,Lakshmana,child-of,father,birth,44,Dasharatha,6.9.29,,K0190,same,daśarathātmaja.
 A0326,2066,Indrajit,child-of,father,birth,8,Ravana,6.9.35,,K0794,same,rāvaṇātmaja.
@@ -341,7 +341,7 @@ A0339,5,Sita,spouse-of,,,1,Rama,6.10.53,Mandodari,K0398,same,
 A0340,1,Rama,incarnation-of,,,36,Vishnu,6.10.57,Ravana,K0124,same,
 A0341,5,Sita,incarnation-of,,,41,Lakshmi,6.10.57,Ravana,K0405,same,Ravana says he took Sita knowing she is Lakshmi.
 A0342,2032,Mandodari,spouse-of,,,8,Ravana,6.11.1,,K0818,same,Called the queen (rājñī) whom Ravana leaves for battle.
-A0343,3013,Matali,charioteer-of,,,80,Indra,6.11.21,,K0517,differs,"devasārathi; kinship.csv records servant-of at CE 6.90.8, where the CE also calls him Indra's charioteer."
+A0343,3013,Matali,charioteer-of,,,80,Indra,6.11.21,,K0517,same,"devasārathi; the critical text also calls Matali Indra's charioteer (6.90), and kinship.csv records the tie as servant-of (K0517)."
 A0344,3013,Matali,charioteer-of,,,1,Rama,6.11.24-25,Matali,,same,"Offers himself as Rama's charioteer; not in kinship.csv, though the CE has Matali drive Rama from 6.90."
 A0345,3009,Agnivarna (rakshasa),slain-by,,,6,Hanuman,6.11.12-14,,,absent-in-ce,The four vanaras kill the four chiefs in order (kramaśaḥ); pairing by list order.
 A0346,3010,Sarparoman,slain-by,,,1120,Angada (vanara),6.11.12-14,,,absent-in-ce,Pairing by list order (kramaśaḥ).
@@ -448,7 +448,7 @@ A0446,1,Rama,incarnation-of,,,36,Vishnu,7.7.53,,K0124,same,Kausalya knows him as
 A0447,1,Rama,child-of,mother,birth,45,Kausalya,7.7.54-55,Kausalya,K0121,same,Born in my womb.
 A0448,55,Sumitra,spouse-of,,,44,Dasharatha,7.7.84,,K0082,same,Lakshmana's mother goes to her husband; she is not named in the verse.
 A0449,10,Lakshmana,child-of,mother,birth,55,Sumitra,7.7.84,,K0182,same,Sumitra described as Lakshmana's mother.
-A0450,58,Bharata,kin-of,maternal-uncle,,108,Yudhajit,7.8.1,,,absent-in-ce,"kinship.csv states no such bond; it has Yudhajit sibling-of Kaikeyi (K0496), which implies the same tie."
+A0450,58,Bharata,kin-of,maternal-uncle,,108,Yudhajit,7.8.1,,,same,As A0078: the critical text calls Yudhajit Bharata's maternal uncle at 2.1.2; kinship.csv has no kin-of statement for it.
 A0451,3160,Pushkala,child-of,father,birth,58,Bharata,7.8.2-3,,K1017,same,
 A0452,3161,Taksha,child-of,father,birth,58,Bharata,7.8.2-3,,K1018,same,
 A0453,3165,Angada (son of Lakshmana),child-of,father,birth,10,Lakshmana,7.8.5-6,Rama,K1019,same,
