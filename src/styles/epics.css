@@ -1029,11 +1029,14 @@
   list-style: none;
 }
 
-.hub__books li {
+/* Only a book is a card: the episodes listed inside it are plain lines. align-content keeps a short book's name at
+   the top of its card when a longer book in the same row stretches it. */
+.hub__books > li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0 10px;
   align-items: baseline;
+  align-content: start;
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
