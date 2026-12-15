@@ -1,0 +1,77 @@
+id: event.shatrughna-departs
+type: event
+kind: dharma
+names:
+  en: "Shatrughna sets out against Lavana"
+  iast: "Śatrughnaprasthāna"
+  native: "शत्रुघ्नप्रस्थान"
+summary: >-
+  In the Uttarakanda, Rama gives Shatrughna horses, chariots, elephants, merchants, performers and a
+  great treasure, and advises him to keep his army content and to strike Lavana when the hot season
+  ends, going ahead alone with his bow so that the rakshasa has no warning. Shatrughna takes leave
+  of the three queens, his brothers and Vasishtha and sets out.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama gives Shatrughna four thousand horses, two thousand chariots, a hundred elephants, market
+      streets of traders, actors and dancers and ten thousand pieces of gold, and tells him to keep
+      his soldiers well paid, since a contented following is what stands by a king.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.56.1-6" }
+  - text: >-
+      Rama tells him to send the army ahead with the sages, cross the Ganga before the rains, and go
+      on alone with his bow so that Lavana does not know he is coming, and to kill him when the
+      rains begin.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.56.7-12" }
+  - text: >-
+      Shatrughna salutes Kausalya, Sumitra and Kaikeyi, circles Rama and bows to him, bows to
+      Lakshmana, Bharata and the family priest Vasishtha, and departs.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.56.15-17" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.sumitra }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.56" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.56" }
+sequence: { corpus: ramayana, book: 7, order: 56 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

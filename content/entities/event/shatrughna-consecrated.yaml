@@ -1,0 +1,96 @@
+id: event.shatrughna-consecrated
+type: event
+kind: dharma
+names:
+  en: "Shatrughna is consecrated king of Madhu's realm"
+  iast: "Śatrughnābhiṣeka"
+  native: "शत्रुघ्नाभिषेक"
+summary: >-
+  In the Uttarakanda, Rama asks his brothers who will kill Lavana. Bharata offers, but Shatrughna
+  claims the task, and Rama has him consecrated king of Madhu's city and its lands before he sets
+  out. Rama then gives him the unfailing arrow with which Vishnu slew Madhu and Kaitabha and tells
+  him to challenge Lavana before the rakshasa can take up his trident.
+summaries:
+  kids: >-
+    Rama asks his brothers who will fight Lavana. Shatrughna, the youngest, says he will go. Rama
+    crowns him king of the land Lavana rules and gives him a special arrow made by the creator
+    himself.
+  teen: >-
+    Shatrughna asks for the task so that Bharata, who suffered so long at Nandigrama while Rama was
+    in exile, need not suffer again. Rama crowns him before he leaves, saying that whoever destroys
+    a royal line must set a king in its place, and explains the one weakness of Lavana's trident: it
+    protects him only when it is in his hand.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama asks whether Bharata or Shatrughna will kill Lavana; Bharata offers, but Shatrughna,
+      recalling Bharata's hardships at Nandigrama, asks for the task himself.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.54.6-14" }
+  - text: >-
+      Rama declares that he will consecrate Shatrughna king in Madhu's city, since one who uproots a
+      royal line and installs no king there goes to hell, and the rite is performed with the family
+      priest, the priests and the ministers.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.54.15-21" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.55.1-7" }
+  - text: >-
+      Rama gives Shatrughna the unfailing arrow that Svayambhu made to destroy Madhu and Kaitabha,
+      which Rama did not loose even against Ravana for fear of the terror it would cause, and tells
+      him to wait at Lavana's door and fight him before he can fetch the trident from his house.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.55.8-19" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shatrughna, note: "Consecrated king (7.55.7)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.lavana, note: "The rakshasa Shatrughna is sent to kill (7.54.19)" }
+  - { kind: related-to, target: event.shatrughna-slays-lavana, note: "Precedes the slaying of Lavana (7.55.9)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.54-55" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.54-55" }
+sequence: { corpus: ramayana, book: 7, order: 54 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

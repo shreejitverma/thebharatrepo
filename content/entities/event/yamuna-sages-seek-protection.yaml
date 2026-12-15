@@ -1,0 +1,96 @@
+id: event.yamuna-sages-seek-protection
+type: event
+kind: dharma
+names:
+  en: "The sages of the Yamuna seek protection from Lavana"
+  iast: "Yāmunarṣiyācana"
+  native: "यामुनर्षियाचन"
+summary: >-
+  In the Uttarakanda, more than a hundred ascetics who live on the bank of the Yamuna come to Rama's
+  court, led by Chyavana of the line of Bhrigu. When Rama offers his kingdom and his life for the
+  sake of brahmins, Chyavana tells him of the asura Madhu, who received a trident from Rudra, and of
+  Madhu's cruel son Lavana, who now holds it and torments the sages, and asks Rama to protect them.
+summaries:
+  kids: >-
+    A group of sages from the banks of the river Yamuna come to King Rama for help. They tell him
+    about Lavana, a cruel rakshasa who carries a trident no one can stand against, and Rama promises
+    to save them.
+  teen: >-
+    The sages' visit opens the story of Lavana. Chyavana explains where Lavana's power comes from:
+    Shiva gave Madhu a trident that burns any attacker to ash and returns to its holder's hand, and
+    agreed that one son of Madhu would inherit it. Many kings had refused the sages before; now they
+    turn to the king who defeated Ravana.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sumantra announces more than a hundred ascetics of the Yamuna led by Chyavana; Rama receives
+      them with honour and declares that his kingdom and his life are at the service of brahmins.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.52.1-12" }
+  - text: >-
+      Chyavana tells how Shiva, pleased with the righteous asura Madhu, eldest son of Lola, drew a
+      trident from his own and gave it to him, and agreed that it would pass to one son; Madhu's son
+      by Kumbhinasi was the cruel Lavana, to whom Madhu left the trident when he entered the ocean.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.3-19" }
+  - text: >-
+      The sages say that many kings refused them protection, but now that Ravana is slain they know
+      of no other protector than Rama against Lavana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.20-23" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.chyavana, note: "Leads the sages and tells the story of Madhu (7.52.2, 7.53.2)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.madhu-rakshasa, note: "Receives the trident from Rudra (7.53.3-15)" }
+  - { kind: related-to, target: person.lavana, note: "The rakshasa the sages fear (7.53.17-21)" }
+  - { kind: related-to, target: person.kumbhinasi, note: "Madhu's wife and Lavana's mother (7.53.16-17)" }
+  - { kind: related-to, target: person.shiva, note: "Gives Madhu the trident (7.53.5-14)" }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: event.shatrughna-slays-lavana, note: "The sages' appeal leads to Lavana's death (7.53.23)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.52-53" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.52-53" }
+sequence: { corpus: ramayana, book: 7, order: 52 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

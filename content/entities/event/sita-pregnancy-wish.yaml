@@ -1,0 +1,94 @@
+id: event.sita-pregnancy-wish
+type: event
+kind: dharma
+names:
+  en: "Sita's wish to visit the hermitages"
+  iast: "Sītādohada"
+  native: "सीतादोहद"
+summary: >-
+  In the Uttarakanda, Rama and Sita pass the cool season in the palace's Ashoka garden at Ayodhya.
+  Seeing that Sita is with child, Rama asks what she desires; she asks to visit the holy hermitages
+  on the bank of the Ganga and stay even one night among the sages who live on roots and fruit, and
+  Rama promises that she will go the next day.
+summaries:
+  kids: >-
+    In Ayodhya, Rama and Sita are happy together in a beautiful garden. When Rama sees that Sita is
+    expecting a baby, he asks what she would like most. Sita says she wants to visit the peaceful
+    forest homes of the sages by the river Ganga, and Rama promises she can go.
+  teen: >-
+    This calm sarga sets up the hardest turn of the last book. Rama rejoices that Sita is carrying a
+    child and offers her any wish; she asks to see the hermitages by the Ganga. In the next sargas
+    the townspeople's talk about Sita reaches Rama, and when he orders Lakshmana to leave her near
+    Valmiki's hermitage he names her wish as the occasion.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Telling Sita that the birth of a child is now at hand, Rama asks what she wishes; she asks to
+      visit the hermitages of the sages on the bank of the Ganga and spend at least one night among
+      them, and he promises she will go the next day.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.41.21-26" }
+  - text: >-
+      When Rama later orders Lakshmana to leave Sita across the Ganga near Valmiki's hermitage, he
+      recalls that she had asked to see the great hermitages on the Ganga and tells him to let that
+      wish be fulfilled.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.44.15-21" }
+  - text: >-
+      In the introduction to their translation of the critical Uttarakanda, Robert and Sally
+      Sutherland Goldman discuss the abandonment of Sita and the killing of Shambuka as the most
+      contested episodes of the book and survey how later poets and modern readers have responded to
+      them.
+    grade: B
+    sources:
+      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction, pp. 14-15, 82-113" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: event.sita-abandoned, note: "Her wish becomes the occasion of her abandonment (7.44.21)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.41" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.41" }
+sequence: { corpus: ramayana, book: 7, order: 41 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

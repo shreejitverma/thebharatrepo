@@ -1,0 +1,95 @@
+id: event.lakshmana-sons-kingdoms
+type: event
+kind: dharma
+names:
+  en: "Kingdoms for Lakshmana's sons"
+  iast: "Aṅgadacandraketvabhiṣeka"
+  native: "अङ्गदचन्द्रकेत्वभिषेक"
+summary: >-
+  In the Uttarakanda, Rama resolves to crown Lakshmana's sons Angada and Chandraketu in a land where
+  setting up new kings will harm neither other rulers nor hermitages, and Bharata proposes the
+  country of Karapatha. Rama has the city of Angadiya built for Angada in the west and Chandrakanta
+  for Chandraketu in the Malla country to the north; Lakshmana and Bharata go with the princes and
+  return to Ayodhya after about a year.
+summaries:
+  kids: >-
+    Rama gives kingdoms to Lakshmana's two sons, Angada and Chandraketu. Each gets a beautiful new
+    city, and their father Lakshmana and their uncle Bharata travel with them to help them settle
+    in.
+  teen: >-
+    After Bharata's sons, Lakshmana's sons receive their realms. Rama asks for a land where new
+    kings will trouble neither other rulers nor ascetics. Bharata suggests Karapatha, Angada's city
+    Angadiya is founded in the west and Chandraketu's city Chandrakanta in the north, and the
+    brothers then rule together in Ayodhya for ten thousand years.
+region: "Karapatha in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama tells Lakshmana that he will consecrate his sons Angada and Chandraketu and asks for a
+      pleasant land where no king is oppressed and no hermitage destroyed; Bharata proposes
+      Karapatha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.92.1-6" }
+  - text: >-
+      Rama has the city of Angadiya founded for Angada and Chandrakanta for Chandraketu in the land
+      of the Mallas, consecrates both princes and sends Angada to the west and Chandraketu to the
+      north.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.92.7-11" }
+  - text: >-
+      Lakshmana goes with Angada and stays a year in Angadiya, Bharata with Chandraketu for somewhat
+      more than a year, and both return to Rama in Ayodhya, where the brothers spend ten thousand
+      years in dharma.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.92.12-16" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.angada-son-of-lakshmana, note: "Settled in Angadiya (7.92.8)" }
+  - { kind: related-to, target: person.chandraketu, note: "Settled in Chandrakanta (7.92.9)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.92" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.92" }
+sequence: { corpus: ramayana, book: 7, order: 92 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
