@@ -167,7 +167,7 @@ describe('JSON-LD', () => {
 
   it('describes the open data as a Dataset with a download per file and its licence', () => {
     const manifest: Manifest = {
-      schemaVersion: 3,
+      schemaVersion: 4,
       license: 'CC BY-SA 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       contentCommitDate: '2026-12-01T00:00:00.000Z',
@@ -283,7 +283,7 @@ describe('JSON-LD', () => {
   });
 
   it('names the Organization behind the open data and the learning paths, not only its @id', () => {
-    const manifest = { schemaVersion: 3, contentCommitDate: null, contentCommitDateNote: 'unknown', counts: {}, files: {} } as unknown as Manifest;
+    const manifest = { schemaVersion: 4, contentCommitDate: null, contentCommitDateNote: 'unknown', counts: {}, files: {} } as unknown as Manifest;
     const data = datasetJsonLd(manifest);
     expect(data.creator).toMatchObject({ '@type': 'Organization', name: 'The Bharat Repo' });
     expect(learningJsonLd(g, g.learningPaths[0]).provider).toMatchObject({ '@type': 'Organization', name: 'The Bharat Repo', url: `${SITE}/` });

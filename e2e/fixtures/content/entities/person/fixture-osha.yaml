@@ -1,0 +1,30 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-osha
+type: person
+kind: person
+names:
+  en: "Fixture Osha"
+summary: >-
+  Test fixture, not content. Son of the god Fixture Jorun and Fixture Fara, born before her marriage and raised by the charioteer Fixture Pell: fostering, a bond a character asserts, and a variant father.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.69" }
+sequence: { corpus: fixture-epic, book: 1, order: 20 }
+datings:
+  - { profile: fixture-war, phase: war }
+bonds:
+  - { bond: child-of, target: person.fixture-jorun, role: father, parentage: divine, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.61" }] }
+  - { bond: child-of, target: person.fixture-fara, role: mother, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.62" }] }
+  - { bond: child-of, target: person.fixture-pell, role: father, parentage: foster, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.63" }] }
+  - { bond: child-of, target: person.fixture-calen, role: father, parentage: legal, telling: fixture-main, speaker: person.fixture-jorun, note: "The god tells him that by law he is the king's eldest son; the narrator does not say so.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.64" }] }
+  - { bond: child-of, target: person.fixture-pell, role: father, parentage: birth, telling: fixture-variant, note: "The variant telling knows no divine father.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.65" }] }
+  - { bond: devotee-of, target: person.fixture-jorun, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.66" }] }
+  - { bond: sworn-friend-of, target: person.fixture-tovan, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.67" }] }
+  - { bond: slain-by, target: person.fixture-kesh, telling: fixture-main, event: event.fixture-war-day-01, sources: [{ id: src.fixture-epic-edition, locator: "1.1.68" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

@@ -29,7 +29,7 @@ test.describe('family panel', () => {
     const parents = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Parents' }) });
     await expect(parents.locator('.kin')).toHaveCount(3);
     await expect(parents.locator('.kin', { hasText: 'the sky deity' })).toContainText('by divine parentage');
-    await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Siblings' }) }).locator('.kin')).toHaveText([/the twin prince\s*full sibling/, /the younger prince\s*half-sibling/]);
+    await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: /^Siblings$/ }) }).locator('.kin')).toHaveText([/the twin prince\s*full sibling/, /the younger prince\s*half-sibling/]);
     // A slaying reads as a phrase before the other person.
     await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Other bonds' }) }).locator('.kin')).toContainText(/slew\s*Test fixture: the rival lord/);
     // Tap a locator: the telling, the place and the source open below it.
@@ -168,6 +168,31 @@ test.describe('family tree', () => {
     await page.evaluate(() => (window.location.hash = '#focus=person.e2e-fixture-twin-prince'));
     await expect(node(page, p('twin-prince'))).toHaveAttribute('data-focus', 'true');
     await expect(node(page, p('heir'))).not.toHaveAttribute('data-focus', 'true');
+  });
+
+  test('names the name-only sons of a catalogue without linking them into the archive', async ({ page }) => {
+    // lineage.fixture-rival-sons lists three name-only sons of Fixture Ulan; no hub shows the Fixture epic's lineages.
+    await page.goto('/archive/person/fixture-ulan');
+    const panel = page.locator('section.family');
+    const children = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Children' }) });
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' })).toHaveCount(1);
+    // The name is plain text; the entry's only link is its citation's source record, never an archive page.
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('a[href*="/archive/"]')).toHaveCount(0);
+    await expect(children.locator('.kin', { hasText: 'Fixture Second Son' }).locator('> span').first()).toHaveText('Fixture Second Son');
+    await expect(panel).not.toContainText('lineage.fixture-rival-sons');
+    await expect(panel.locator('a[href*="/archive/lineage"]')).toHaveCount(0);
+  });
+
+  test('sets apart what a character says and what the telling denies', async ({ page }) => {
+    const group = (title: string) => page.locator('section.family .family__group', { has: page.locator('dt', { hasText: title }) });
+    // Fixture Osha: only the god Fixture Jorun says Fixture Calen is his father in law.
+    await page.goto('/archive/person/fixture-osha');
+    await expect(group('What characters say').locator('.kin', { hasText: 'Fixture Calen' })).toContainText('said by Fixture Jorun');
+    await expect(group('Parents').locator('.kin', { hasText: 'Fixture Calen' })).toHaveCount(0);
+    // Fixture Xan: the rival king denies that the child is his.
+    await page.goto('/archive/person/fixture-xan');
+    await expect(group('Denied, conditional or foretold').locator('.kin', { hasText: 'Fixture Ulan' })).toContainText('denied in the telling');
+    await axeClean(page, 'section.family');
   });
 
   test('is a list when motion is reduced', async ({ page }) => {

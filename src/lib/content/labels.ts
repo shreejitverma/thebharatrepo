@@ -157,25 +157,86 @@ export const RELATION_INBOUND_LABELS: Record<RelationKind, string> = en.relation
  * as a sentence with the entity that declares it as the subject: "<this entity> <bond> <target>". A bond is authored
  * on one record only; the inverse ("parent of") is derived when the site is built, never written (kinship.ts).
  */
-export const BOND_KINDS = ['child-of', 'spouse-of', 'kin-of', 'incarnation-of', 'ally-of', 'devotee-of', 'minister-of', 'servant-of', 'slain-by', 'cursed-by'] as const;
+export const BOND_KINDS = [
+  'child-of', 'spouse-of', 'kin-of', 'incarnation-of', 'ally-of', 'devotee-of', 'minister-of', 'servant-of', 'slain-by', 'cursed-by',
+  'reborn-as', 'pupil-of', 'charioteer-of', 'sworn-friend-of', 'boon-from', 'purohita-of', 'friend-of',
+] as const;
 export type BondKind = (typeof BOND_KINDS)[number];
 
 /** Bonds that mean the same in both directions; each is authored once, on either record. */
-export const SYMMETRIC_BONDS: readonly BondKind[] = ['spouse-of', 'ally-of'];
+export const SYMMETRIC_BONDS: readonly BondKind[] = ['spouse-of', 'ally-of', 'sworn-friend-of', 'friend-of'];
+
+/**
+ * How a telling holds a bond:
+ *
+ *   stated       the telling says so (the default, and never written)
+ *   contested    the telling itself gives rival accounts, such as two claimants to one son; each is recorded
+ *   denied       the telling has it denied, such as a king who denies his paternity
+ *   conditional  said under a condition that the telling leaves open ("if you are my pupil")
+ *   foretold     prophesied, and not told as having come about
+ *
+ * Kinship is derived from stated and contested bonds only, and a contested one is flagged wherever it shows. A
+ * denied, conditional or foretold bond is returned on its own, like a bond a character asserts.
+ */
+export const BOND_STATUSES = ['stated', 'contested', 'denied', 'conditional', 'foretold'] as const;
+export type BondStatus = (typeof BOND_STATUSES)[number];
+export const BOND_STATUS_LABELS: Record<BondStatus, string> = en.bondStatus;
+/** True for a status kinship is derived from: stated (also when absent) and contested. */
+export function holdsInTelling(status: BondStatus | undefined): boolean {
+  return status === undefined || status === 'stated' || status === 'contested';
+}
 
 /**
  * Directed bonds that two figures can hold towards each other in one story: two warriors who kill each other, two
- * sages who curse each other. Every other directed bond is one-way, so authoring it in both directions is an error.
+ * sages who curse each other, two who grant each other a boon, two who each learn from the other. Every other
+ * directed bond is one-way, so authoring it in both directions is an error.
  */
-export const MUTUAL_BONDS: readonly BondKind[] = ['slain-by', 'cursed-by'];
+export const MUTUAL_BONDS: readonly BondKind[] = ['slain-by', 'cursed-by', 'boon-from', 'pupil-of'];
 
 /** Which parent a child-of bond names. */
 export const BOND_ROLES = ['father', 'mother'] as const;
 export type BondRole = (typeof BOND_ROLES)[number];
 
-/** How a child-of bond holds. Only `birth` builds descent (siblings, cycles, one father and one mother per telling). */
-export const PARENTAGES = ['birth', 'adoptive', 'foster', 'divine', 'boon', 'emanation'] as const;
+/**
+ * How a child-of bond holds:
+ *
+ *   birth      begetter and parent in law at once: the ordinary case
+ *   legal      parent in law only, where another begot the child (the husband of a mother who bore a son by niyoga)
+ *   begetter   a human begetter who is not the parent in law
+ *   divine     a deity as begetter, or a deity's share in a birth beside the birth parent
+ *   adoptive   a parent by adoption
+ *   foster     a parent who raises the child
+ *   ritual     the parent of whose rite the child is born
+ *   boon       the child is granted to the parent as a boon
+ *   emanation  the child is produced from the parent's own body or mind
+ *   unstated   the text names the parent without saying in what sense, as a patronymic does
+ */
+export const PARENTAGES = ['birth', 'adoptive', 'foster', 'divine', 'boon', 'emanation', 'legal', 'begetter', 'ritual', 'unstated'] as const;
 export type Parentage = (typeof PARENTAGES)[number];
+
+/**
+ * Parentages that say whom the child comes from. Full and half siblings, and loops of descent, are reckoned on this
+ * line. `unstated` is on it for loops, and stands in for a begetter only where the telling names no other; it is
+ * never counted as a second parent, since it may be the same tie in other words.
+ */
+export const BIRTH_LINE: readonly Parentage[] = ['birth', 'begetter', 'divine', 'ritual', 'boon', 'emanation', 'unstated'];
+/** Parentages that say whose child the person is in law. A house descends on this line. */
+export const LEGAL_LINE: readonly Parentage[] = ['birth', 'legal'];
+/**
+ * Parentages that make a household: in-laws and siblings by adoption are derived through these. A begetter who is
+ * not the parent in law, and a divine, boon or emanation parent, are shown and make no household.
+ */
+export const HOUSEHOLD_PARENTAGES: readonly Parentage[] = ['birth', 'legal', 'adoptive', 'foster', 'ritual', 'unstated'];
+
+/** For an incarnation-of bond, where the telling says it: a full or a partial portion of the target. */
+export const PORTIONS = ['full', 'partial'] as const;
+export type Portion = (typeof PORTIONS)[number];
+export const PORTION_LABELS: Record<Portion, string> = en.portion;
+
+/** How a figure came into the world, for the entity field `origin`. `womb` is the ordinary case and is rarely written. */
+export const ORIGIN_MODES = ['womb', 'pot', 'reeds', 'fire-altar', 'joined-halves', 'earth', 'other'] as const;
+export type OriginMode = (typeof ORIGIN_MODES)[number];
+export const ORIGIN_MODE_LABELS: Record<OriginMode, string> = en.originMode;
 
 /**
  * What a kin-of bond says the target is to the entity that declares it: "X kin-of Y, relation maternal-uncle" means
@@ -183,7 +244,7 @@ export type Parentage = (typeof PARENTAGES)[number];
  * between is unnamed, and for a sibling the text names as one without naming the parents.
  */
 export const KIN_RELATIONS = [
-  'maternal-uncle', 'paternal-uncle', 'maternal-aunt', 'paternal-aunt', 'grandparent', 'grandchild', 'nephew-niece', 'cousin', 'parent-in-law', 'child-in-law', 'sibling-in-law', 'sibling',
+  'maternal-uncle', 'paternal-uncle', 'maternal-aunt', 'paternal-aunt', 'grandparent', 'grandchild', 'nephew-niece', 'cousin', 'parent-in-law', 'child-in-law', 'sibling-in-law', 'sibling', 'twin',
 ] as const;
 export type KinRelation = (typeof KIN_RELATIONS)[number];
 /** What the target of a kin-of bond is to its author: "maternal uncle". */
@@ -200,22 +261,42 @@ export const PARENTAGE_LABELS: Record<Parentage, string> = en.parentage;
 /** Kinship the build derives from bonds (kinship.ts), as a noun for the other person: "<other> is this entity's <term>". */
 export const KIN_TERMS = [
   'father', 'mother', 'child', 'spouse', 'full-sibling', 'half-sibling', 'sibling', 'adoptive-sibling', 'co-wife', 'co-husband', 'co-spouse', 'parent-in-law', 'child-in-law',
+  'legal-sibling', 'sibling-in-law', 'cousin',
 ] as const;
 export type KinTerm = (typeof KIN_TERMS)[number];
 export const KIN_LABELS: Record<KinTerm, string> = en.kin;
 
 /** Families of tellings (content/tellings.yaml): the tradition a telling of a story belongs to. */
-export const TELLING_FAMILIES = ['valmiki', 'epic-purana', 'sanskrit-later', 'regional', 'jain', 'buddhist', 'southeast-asian', 'folk'] as const;
+export const TELLING_FAMILIES = [
+  'valmiki', 'epic-purana', 'sanskrit-later', 'regional', 'jain', 'buddhist', 'southeast-asian', 'folk',
+  'critical', 'recension', 'vulgate', 'epic-supplement', 'purana', 'vedic', 'persian', 'modern',
+] as const;
 export type TellingFamily = (typeof TELLING_FAMILIES)[number];
 export const TELLING_FAMILY_LABELS: Record<TellingFamily, string> = en.tellingFamily;
 
-/** How a member of a lineage follows the member before it (content/lineages/). */
-export const LINEAGE_LINKS = ['son', 'successor', 'descendant'] as const;
+/**
+ * How a member of a lineage follows the member it descends from (content/lineages/). `child` is the neutral word and
+ * `son` its older synonym: both say the text makes the member the child of the one before, and both are checked
+ * against a child-of bond.
+ */
+export const LINEAGE_LINKS = ['son', 'successor', 'descendant', 'child'] as const;
 export type LineageLink = (typeof LINEAGE_LINKS)[number];
 export const LINEAGE_LINK_LABELS: Record<LineageLink, string> = en.lineageLink;
+/** True for a link that says "child of the member before": `child`, and its synonym `son`. */
+export function isChildLink(link: LineageLink | undefined): boolean {
+  return link === 'child' || link === 'son';
+}
 
-/** What a route on the Map view was used for; the map draws trade routes solid and pilgrimage routes dotted. */
-export const ROUTE_KINDS = ['trade', 'pilgrimage'] as const;
+/** A lineage is a recitation (a line of descent as one passage recites it) or a catalogue (a list of names one passage gives together). */
+export const LINEAGE_KINDS = ['recitation', 'catalogue'] as const;
+export type LineageKind = (typeof LINEAGE_KINDS)[number];
+
+/**
+ * What a route on the Map view was used for; the map draws trade routes solid, pilgrimage routes dotted and
+ * journeys dashed. A journey is a route a narrative gives one of its figures (an exile, a campaign of conquest, a
+ * last journey): traditional geography, so it is graded D.
+ */
+export const ROUTE_KINDS = ['trade', 'pilgrimage', 'journey'] as const;
 export type RouteKind = (typeof ROUTE_KINDS)[number];
 
 export const ROUTE_KIND_LABELS: Record<RouteKind, string> = en.routeKind;

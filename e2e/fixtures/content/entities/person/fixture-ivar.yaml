@@ -1,0 +1,28 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-ivar
+type: person
+kind: person
+names:
+  en: "Fixture Ivar"
+  shared: ["Fixture Prince"]
+  qualifier: "son of Fixture Elin and the sky god"
+summary: >-
+  Test fixture, not content. Second son in law of Fixture Calen: fathered by the god Fixture Jorun on Fixture Elin, the case of a divine begetter.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.33" }
+sequence: { corpus: fixture-epic, book: 1, order: 11 }
+datings:
+  - { profile: fixture-war, phase: war }
+bonds:
+  - { bond: child-of, target: person.fixture-calen, role: father, parentage: legal, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.29" }] }
+  - { bond: child-of, target: person.fixture-jorun, role: father, parentage: divine, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.30" }] }
+  - { bond: child-of, target: person.fixture-elin, role: mother, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.31" }] }
+  - { bond: pupil-of, target: person.fixture-rhun, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.32" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

@@ -1,0 +1,24 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-hesh
+type: person
+kind: person
+names:
+  en: "Fixture Hesh"
+summary: >-
+  Test fixture, not content. An invented sage of the Fixture epic: the begetter of an heir under the levirate, a giver of boons and of a curse.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.20" }
+sequence: { corpus: fixture-epic, book: 1, order: 8 }
+datings:
+  - { profile: fixture-war, phase: before-war }
+bonds:
+  - { bond: purohita-of, target: person.fixture-calen, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.74" }] }
+  - { bond: friend-of, target: person.fixture-quen, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.77" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

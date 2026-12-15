@@ -1,0 +1,26 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-zia
+type: person
+kind: person
+names:
+  en: "Fixture Zia"
+summary: >-
+  Test fixture, not content. An invented attendant of the queen mother who dies wronged and is reborn as Fixture Miro: the case of rebirth.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.52" }
+sequence: { corpus: fixture-epic, book: 1, order: 16 }
+datings:
+  - { profile: fixture-war, phase: before-war }
+bonds:
+  - { bond: reborn-as, target: person.fixture-miro, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.50" }] }
+  - { bond: servant-of, target: person.fixture-dara, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.51" }] }
+  - { bond: child-of, target: person.fixture-quen, role: father, parentage: birth, status: contested, telling: fixture-main, note: "One account at court names the old king as her father.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.52" }] }
+  - { bond: child-of, target: person.fixture-noru, role: father, parentage: birth, status: contested, telling: fixture-main, note: "A rival account names the allied king.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.52" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

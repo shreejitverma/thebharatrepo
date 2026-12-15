@@ -16,8 +16,18 @@ import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
  * the optional fields `bonds`, `attested` and `corpus` (entities), `telling` (claims) and `locatorScheme` (sources),
  * with `bonds` in an entity's translation for its bond notes. Every field of version 2 is unchanged, and a record
  * without the new fields is byte for byte what version 2 wrote.
+ *
+ * Version 4 completed the kinship model for both epics: the top-level lists `corpora`, `houses` and
+ * `datingProfiles`; on entities the optional fields `origin`, `sequence`, `battle`, `datingProfile`,
+ * `names.qualifier` and `names.shared`; on bonds `speaker`, `status`, `event`, `portion`, `patronymic` and
+ * `marriage`, the bond kinds reborn-as, pupil-of, charioteer-of, sworn-friend-of, boon-from, purohita-of and
+ * friend-of, the parentages legal, begetter, ritual and unstated, and the kin-of relation twin; on lineages `kind`,
+ * `sharedBonds`, a `house` that may be a house id, and on their members `parent`, `mother`, `begetter`, `locator`,
+ * `alignKey` and the link `child`; on tellings `corpus`; on sources `locatorShape`; on clusters `rule`; the route
+ * kind `journey`; and in an entity's translation `qualifier`, `originNote`, `battleNote` and a bond's `marriage`.
+ * Every field of version 3 is unchanged, and a record without the new fields is byte for byte what version 3 wrote.
  */
-export const DATA_SCHEMA_VERSION = 3;
+export const DATA_SCHEMA_VERSION = 4;
 export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */
@@ -30,7 +40,7 @@ export const DATA_FILES = {
   'archive.json': {
     label: 'Full archive',
     format: 'JSON',
-    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages and wheel clusters, and the translations of these records.',
+    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses and dating profiles, and the translations of these records.',
   },
   'entities.csv': {
     label: 'Entities',

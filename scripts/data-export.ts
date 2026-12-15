@@ -14,8 +14,8 @@ import {
   type DataFile, type Manifest,
 } from '../src/lib/content/open-data';
 import {
-  ArticleFrontmatterSchema, CATEGORIES, ClusterSchema, CorrectionSchema, DebateSchema, EntitySchema, LearningPathSchema, LineageSchema, SLUG, SOURCE_ID, SourceSchema,
-  TellingSchema,
+  ArticleFrontmatterSchema, CATEGORIES, ClusterSchema, CorpusSchema, CorrectionSchema, DatingProfileSchema, DebateSchema, EntitySchema, HouseSchema, LearningPathSchema, LineageSchema,
+  SLUG, SOURCE_ID, SourceSchema, TellingSchema,
 } from '../src/lib/content/schema';
 import {
   ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, SourceTranslationSchema,
@@ -83,6 +83,12 @@ const ArchiveSchema = z.strictObject({
   lineages: z.array(LineageSchema),
   /** The Kaalchakra's wheel clusters. */
   clusters: z.array(ClusterSchema),
+  /** The story corpora an entity's `corpus` names. */
+  corpora: z.array(CorpusSchema),
+  /** The houses a lineage's `house` names. */
+  houses: z.array(HouseSchema),
+  /** The traditional reckonings and phases an entity's `datingProfile` names; the entity's datings already hold the expanded result. */
+  datingProfiles: z.array(DatingProfileSchema),
   translations: TranslationsSchema,
 });
 
@@ -130,6 +136,9 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const tellings = [...graph.tellings.values()];
   const lineages = graph.lineages.map(authored).sort(byId);
   const clusters = graph.clusters;
+  const corpora = [...graph.corpora.values()];
+  const houses = [...graph.houses.values()];
+  const datingProfiles = [...graph.datingProfiles.values()];
   // Every usable translation (see assembleTranslations): a stale one that no longer fits its record is not exported.
   const translations = Object.fromEntries(
     [...graph.translations].sort(([a], [b]) => compare(a, b)).map(([locale, set]) => [
@@ -170,7 +179,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const csvOptions = { header: true, record_delimiter: 'windows' } as const;
   const files: Record<DataFile, string> = {
     'archive.json': json(ArchiveSchema.parse({
-      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, translations,
+      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, translations,
     })),
     'entities.csv': csv(entities.map((entity) => ({
       id: entity.id, type: entity.type, kind: entity.kind, name: entity.names.en, primaryDate: summarizeDatings(entity.datings),
@@ -256,6 +265,9 @@ export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetad
     tellings: imported.tellings.map((data) => ({ data, file: 'content/tellings.yaml' })),
     lineages: imported.lineages.map((data) => ({ ...data, slug: data.id.slice('lineage.'.length), file: `content/lineages/${data.id.slice('lineage.'.length)}.yaml` })),
     clusters: imported.clusters.map((data) => ({ data, file: 'content/clusters.yaml' })),
+    corpora: imported.corpora.map((data) => ({ data, file: 'content/corpora.yaml' })),
+    houses: imported.houses.map((data) => ({ data, file: 'content/houses.yaml' })),
+    datingProfiles: imported.datingProfiles.map((data) => ({ data, file: 'content/dating-profiles.yaml' })),
     translations: Object.entries(imported.translations).flatMap(([code, set]): TranslationRecord[] => {
       const locale = code as Locale;
       const dir = `content/i18n/${locale}`;

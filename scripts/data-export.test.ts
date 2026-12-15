@@ -105,7 +105,7 @@ describe('open data export', () => {
     expect(fs.readdirSync(temp).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
 
     const archive = JSON.parse(contents('archive.json'));
-    expect(archive).toMatchObject({ schemaVersion: 3, license: 'CC BY-SA 4.0', corrections: [] });
+    expect(archive).toMatchObject({ schemaVersion: 4, license: 'CC BY-SA 4.0', corrections: [] });
     expect(archive.entities.map((e: { id: string }) => e.id)).toEqual(['event.thing', 'person.someone']);
     expect(archive.articles[0]).not.toHaveProperty('body');
     expect(archive.articles[0].inlineCitations).toEqual([{ id: 'src.doe-2001-a-book', locator: 'p. 12' }, { id: 'src.doe-2001-a-book' }]);
@@ -217,7 +217,7 @@ describe('open data export', () => {
     const entitySchema = JSON.parse(contents('schema.json')).properties.entities.items;
     const routeSchema = entitySchema.properties.routes.items;
     expect(routeSchema.required).toEqual(expect.arrayContaining(['label', 'kind', 'path', 'grade', 'sources']));
-    expect(routeSchema.properties.kind.enum).toEqual(['trade', 'pilgrimage']);
+    expect(routeSchema.properties.kind.enum).toEqual(['trade', 'pilgrimage', 'journey']);
     expect(routeSchema.properties.path).toMatchObject({ type: 'array', minItems: 2, maxItems: 200 });
     expect(entitySchema.properties.extents.items.properties.polygon).toMatchObject({ type: 'array', minItems: 3, maxItems: 400 });
     expect(verifyDataExport(temp, graph, known)).toEqual(manifest);

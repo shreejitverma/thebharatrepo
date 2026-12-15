@@ -1,0 +1,13 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: src.fixture-epic-edition
+type: primary-text
+title: "Test fixture: the edition of the fictional Fixture epic"
+publisher: Test fixture
+url: https://example.invalid/fixture-epic-edition
+locatorScheme: ramayana-ce
+locatorShape: fixture-epic
+note: A fictional edition, cited by book, chapter and verse in the form of a named locator scheme and checked against the shape locator-shapes/fixture-epic.json.

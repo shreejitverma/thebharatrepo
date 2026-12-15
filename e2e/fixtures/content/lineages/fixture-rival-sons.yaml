@@ -1,0 +1,23 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: lineage.fixture-rival-sons
+kind: catalogue
+house: house.fixture-rival
+telling: fixture-main
+context: The invented list of the sons of Fixture Ulan, named together in one passage.
+source: { id: src.fixture-epic-edition, locator: "1.4.1-4" }
+sharedBonds:
+  - { bond: child-of, target: person.fixture-ulan, role: father, parentage: birth }
+members:
+  - entity: person.fixture-tovan
+  - node: fixture-second-son
+    name: { en: Fixture Second Son }
+  - node: fixture-third-son
+    name: { en: Fixture Third Son }
+  - node: fixture-fourth-son
+    name: { en: Fixture Fourth Son }
+    mother: { entity: person.fixture-vena }
+review: { status: draft, author: test-fixture }

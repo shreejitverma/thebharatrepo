@@ -1,0 +1,30 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-miro
+type: person
+kind: person
+names:
+  en: "Fixture Miro"
+summary: >-
+  Test fixture, not content. Twin of Fixture Lera, born from the same fire altar; an earlier person is reborn as him.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.48" }
+sequence: { corpus: fixture-epic, book: 1, order: 15 }
+datings:
+  - { profile: fixture-war, phase: war }
+origin:
+  mode: fire-altar
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.49" }]
+  note: "He rises armed from the altar of his father's rite."
+bonds:
+  - { bond: child-of, target: person.fixture-noru, role: father, parentage: ritual, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.47" }] }
+  - { bond: child-of, target: person.fixture-noru, role: father, parentage: unstated, patronymic: true, telling: fixture-variant, note: "The variant calls him by a patronymic and says no more.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.48" }] }
+  - { bond: kin-of, target: person.fixture-lera, relation: twin, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.49" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

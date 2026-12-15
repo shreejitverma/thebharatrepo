@@ -1,0 +1,21 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: event.fixture-war
+type: event
+kind: event
+names:
+  en: "Fixture War"
+summary: >-
+  Test fixture, not content. The invented war between the Fixture Lunar house and its rival, the anchor of the fixture dating profile.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.86" }
+sequence: { corpus: fixture-epic, book: 2, order: 1, epicYear: 0 }
+datings:
+  - { profile: fixture-war, phase: war }
+tags: [test-fixture]
+review: { status: draft, author: test-fixture }

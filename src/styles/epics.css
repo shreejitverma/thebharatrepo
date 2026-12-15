@@ -259,6 +259,10 @@
   font-size: 0.8rem;
 }
 
+.kin__flag {
+  color: var(--lens-tradition);
+}
+
 .kin__telling {
   display: inline-block;
   padding: 1px 8px;

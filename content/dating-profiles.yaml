@@ -1,0 +1,54 @@
+# Dating profiles: the traditional reckonings of one anchor event, and phases placed relative to it.
+# An entity writes `- { profile: mbh-war, phase: war }` among its datings and receives one dating per reckoning.
+# Format and rules: docs/editorial/STYLE.md, section 24.
+#
+# mbh-war: the three reckonings, their labels, sources and notes are those the archive already publishes on
+# event.kurukshetra-war, and they agree with debate.date-of-the-mahabharata-war. Change them in both places or not at all.
+- id: mbh-war
+  label: The Kurukshetra war in traditional reckoning
+  corpus: mahabharata
+  anchor: the Kurukshetra war
+  reckonings:
+    - id: puranic-3138
+      method: traditional-puranic
+      year: "3138 BCE"
+      label: War 36 years before the Kali Yuga epoch
+      sources:
+        - src.bhatnagar-2017-date-mahabharata-war
+        - src.plofker-2009-mathematics-in-india
+      note: The epic puts Krishna's death in the thirty-sixth year after the war. In the reckoning that equates his death with the Kali epoch of 3102 BCE, counting back 36 years gives 3138 BCE.
+    - id: siddhantic-3102
+      method: traditional-siddhantic
+      year: "3102 BCE"
+      label: Aryabhata and Aihole inscription Kali Yuga epoch (3102 BCE)
+      sources:
+        - src.plofker-2009-mathematics-in-india
+        - src.kielhorn-1900-aihole-inscription
+        - src.bhatnagar-2017-date-mahabharata-war
+      note: The 634 CE Aihole inscription of Pulakeshin II equates Saka 556 with 3,735 years elapsed since the Bharata war, matching Aryabhata's 3102 BCE Kali Yuga epoch.
+    - id: siddhantic-2449
+      method: traditional-siddhantic
+      year: "2449 BCE"
+      label: Varahamihira's Yudhishthira reckoning
+      sources:
+        - src.pingree-1981-jyotihsastra
+        - src.stein-1900-rajatarangini
+      note: The Brihat Samhita reckoning places Yudhishthira 2,526 years before the Shaka era. On this reckoning the epic's events are placed around 2449 BCE.
+  phases:
+    - id: exile
+      label: The years of exile before the war
+      from: -13
+      to: -1
+    - id: war
+      label: The war
+      from: 0
+      to: 0
+      anchor: true
+    - id: post-war
+      label: The years after the war
+      from: 1
+      to: 35
+    - id: yadava-end
+      label: The thirty-sixth year after the war
+      from: 36
+      to: 36

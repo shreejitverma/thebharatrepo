@@ -2,7 +2,11 @@
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision ("do what is best").
 Phase 1 (schema, validator, export, tests, fixtures and documentation) is implemented; later phases are planned here.
-The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 22, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
+The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 27, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
+
+The shared machinery (bonds, lineages, catalogues, houses, tellings, clusters, dating profiles) is one model for both epics.
+The Mahabharata desk extended it, and those extensions are described in [`docs/mahabharata/design.md`](../mahabharata/design.md) and in STYLE.md.
+Where this document and that one differ on shared machinery, that one and STYLE.md describe the model as built; the Schema section below records the Ramayana desk's first design and marks what changed.
 
 ## Mission
 
@@ -56,11 +60,15 @@ These are final.
 
 ## Schema
 
+This section is the Ramayana desk's own schema, all of which still validates unchanged.
+The single model adds to it, and each subsection ends with what was added.
+
 ### Tellings registry: `content/tellings.yaml`
 
-Each row is `{ id, label, text?, family, editions, default? }`.
+Each row is `{ id, label, text?, family, corpus?, editions, default? }`.
 `text` is an entity id, `family` is one of `valmiki`, `epic-purana`, `sanskrit-later`, `regional`, `jain`, `buddhist`, `southeast-asian` and `folk`, and `editions` is a list of source ids.
-Exactly one row is `default: true`.
+Added: the families `critical`, `recension`, `vulgate`, `epic-supplement`, `purana`, `vedic`, `persian` and `modern`, and `corpus`, a row of `content/corpora.yaml`.
+The registry has exactly one default of its own, listed first, and each corpus has at most one default telling (STYLE.md section 16).
 
 The planned ids are `valmiki-ce` (the default), `valmiki-vulgate` (passages excised from the critical text), `valmiki-uttara` (the Uttara Kanda, treated by scholarship as later), `mbh-ramopakhyana`, `purana-<name>`, `adhyatma`, `ananda`, `adbhuta`, `raghuvamsha`, `bhavabhuti-uttararamacarita`, `kamban`, `krittivasa`, `tulsidas`, `ezhuthachan`, `molla`, further regional tellings, `paumacariya`, `ravishena-padmapurana`, `dasaratha-jataka`, `kakawin`, `ramakien`, `reamker`, `hikayat-seri-rama` and `folk-performance`.
 A row is added only when its edition is registered or registrable.
@@ -74,6 +82,8 @@ Kamban, the Kakawin, the Ramakien, the Hikayat Seri Rama, the Ananda and Adbhuta
 A source record may carry `locatorScheme`, for example `kanda.sarga.verse`, or `kanda.sarga.verse|App.I.n` for appendix passages.
 The validator checks every locator citing that source against the scheme.
 The grammar is in STYLE.md section 17 and `src/lib/content/locators.ts`.
+Added: the named schemes `mbh-ce`, `harivamsha-ce` and `ramayana-ce` for critical editions, and `locatorShape`, which names a file of verse counts the locators are checked against.
+A shape lists star passages and appendices only where the e-text has them.
 
 ### Attestation
 
@@ -83,7 +93,11 @@ The grammar is in STYLE.md section 17 and `src/lib/content/locators.ts`.
 
 ### Bonds
 
-`bonds: [{ bond, target, role?, parentage?, telling, sources, note? }]`.
+`bonds: [{ bond, target, role?, parentage?, relation?, telling, sources, note? }]`.
+Added: the fields `speaker`, `status`, `event`, `portion`, `marriage` and `patronymic`; the kinds `reborn-as`, `pupil-of`, `charioteer-of`, `sworn-friend-of`, `boon-from`, `purohita-of` and `friend-of`; the parentages `legal`, `begetter`, `ritual` and `unstated`; the `kin-of` relation `twin`; and the entity field `origin`.
+A bond with a `speaker` is a character's statement and enters no derived kinship; it is returned apart, as `asserted`.
+A bond whose `status` is `denied`, `conditional` or `foretold` is returned apart, as `qualified`, and a `contested` one is derived from and flagged.
+The build also derives siblings through the legal father, siblings-in-law, cousins and the way up to the root of a recited line (STYLE.md section 18).
 
 Derived when the site is built, and never authored: parents, children, full siblings (both birth parents shared within a telling), half-siblings (one shared birth parent, and a different one recorded for each on the other side), siblings (one shared, and the telling silent on the other parent), co-wives and in-laws.
 Inverse labels come from the message catalogue, as `relationInbound` does for relations.
@@ -96,7 +110,8 @@ The validator rejects:
 - a duplicate of the same entity, bond, target and telling;
 - reverse authoring: a bond is written on one side only, and `spouse-of` and `ally-of` are authored once;
 - a cycle of birth `child-of` bonds, within a telling or across all tellings;
-- more than one birth father or birth mother in a telling, cited to the same place (divine, boon, adoptive and foster parents are separate);
+- more than one birth father or birth mother in a telling, cited to the same place (divine, boon, adoptive and foster parents are separate), and the further parent-count rules of the two lines of parentage (STYLE.md section 18.2);
+- a `taught` or `student-of` relation between two persons of a story corpus, which is a `pupil-of` bond;
 - a `related-to` relation on a pair that a bond joins.
 
 The validator warns, without failing the build, about:
@@ -106,9 +121,10 @@ The validator warns, without failing the build, about:
 
 ### Lineages: `content/lineages/<slug>.yaml`
 
-`{ id: lineage.<slug>, house, telling, context, source: { id, locator }, members }`.
-`house` is an entity id such as `polity.ikshvaku-dynasty`.
-A member is `{ entity: id }` or `{ node: key, name: { en, iast?, native? } }`, and every member after the first has `link: son | successor | descendant`.
+`{ id: lineage.<slug>, kind?, house, telling, context, source: { id, locator }, sharedBonds?, members }`.
+`house` is a row of `content/houses.yaml`, written `house.<slug>`; an entity id such as `polity.ikshvaku-dynasty` is still accepted.
+A member is `{ entity: id }` or `{ node: key, name: { en, iast?, native? } }`, and every member of a recitation after the first has `link: child | son | successor | descendant`, where `son` is a synonym of `child`.
+Added: `kind: catalogue` with `sharedBonds`, and on members `parent` (so a recitation can branch), `mother`, `begetter`, `locator` and `alignKey` (STYLE.md section 19).
 
 The validator requires a source with a locator, a unique member order, and each entity at most once per lineage.
 A node key may not equal the slug of an existing entity, which forces the use of the entity and prevents duplicates.
@@ -119,7 +135,8 @@ The comparison view aligns the recitations of one house by node key and entity i
 
 ### Clusters: `content/clusters.yaml`
 
-`{ id, label, hub, rule }`, where the rule for `ramayana` is: corpus `ramayana` and only traditional datings.
+`{ id, label, summary, hub, corpus, kind, rule? }`, where the rule for `ramayana` is: corpus `ramayana` and only traditional datings.
+`rule: traditional-only` may be written, and is the only rule and the default.
 `buildKaalchakraIndex` collapses the matching items into one synthetic group item, one Treta arc with a count.
 Selecting it opens a member panel that links the hub; the List view shows a collapsible group; the River and the Map show one mark.
 Members keep their pages.
@@ -173,10 +190,11 @@ Where the code lives:
 | Loading and cross-reference checks | `src/lib/content/load.ts` |
 | Synthetic group item of the Kaalchakra index | `src/lib/content/kaalchakra.ts`, `src/lib/content/kaalchakra-files.ts` |
 | Bond notes in translations | `src/lib/content/translations.ts` |
-| Open data export, schema version 3 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 4 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Corpora, houses, dating profiles and names (added by the single model) | `src/lib/content/corpus-rules.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
-| Tests | `src/lib/content/kinship.test.ts`, `src/lib/mcp/family.test.ts` |
+| Tests | `src/lib/content/kinship.test.ts`, `src/lib/mcp/family.test.ts`, and for the extensions `src/lib/content/kinship-epics.test.ts`, `src/lib/mcp/family-epics.test.ts` |
 
 Choices made while building, each within the decisions above:
 
@@ -192,7 +210,8 @@ Choices made while building, each within the decisions above:
 - `slain-by` and `cursed-by` may be authored in both directions, because two figures can kill or curse each other in one story.
   Every other directed bond is rejected in reverse.
 - Siblings by adoption or fostering are derived as a third degree beside full and half siblings, so a foundling and a daughter by birth of the same king are shown as sisters.
-  Divine, boon and emanation parentage derives no siblings and no in-laws.
+  A divine, boon or emanation parent beside a birth parent derives no siblings, and none of the three derives in-laws.
+  In the single model a deity who is the only begetter named does make his children siblings (STYLE.md section 18.7).
 - Co-spouses are labelled co-wife or co-husband from the bonds themselves: the shared spouse is a father or a mother in some `child-of` bond.
   Where the bonds do not say, the neutral "co-spouse" is used.
 - A lineage record carries `review`, like every other record with a file of its own.
@@ -227,12 +246,15 @@ The Mahabharata adds a row and a directory.
 
 Choices made while building:
 
-- The registry has one default telling, `valmiki-ce`.
-  A corpus that cites it shows it first; a corpus that does not shows first the earliest telling in registry order that it cites, so no epic shows another's default.
-  The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`), and only it changes when the registry gives each corpus a default.
-- A named house is a lineage's `house`; its members are the entities its recitations name and everyone whose household father (else mother) is a member.
-  Divine, boon and emanation parents make nobody a member.
+- A corpus shows first the telling `content/tellings.yaml` marks `default: true` for that corpus, when its records cite it; otherwise the earliest telling in registry order that it cites, so no epic shows another's default.
+  The registry's own default, `valmiki-ce`, names no corpus and leads the registry, so the Ramayana shows it first.
+  The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`).
+- A named house is a lineage's `house`, named by its row of `content/houses.yaml` (else the entity an older lineage names); its members are the entities its recitations name and everyone whose household father (else mother) is a member.
+  Household parentage is `HOUSEHOLD_PARENTAGES` (STYLE.md section 18.2); divine, boon, emanation and begetter parents make nobody a member.
+  A house whose lineages name no entity (a catalogue of names alone) has no members and no tree.
   Kin left without a house form a family named after its eldest root; a spouse or parent kin only to members of houses is drawn in their trees and has no family of their own.
+- A hub shows a lineage whose house is a registry row of its corpus, or that names an entity of its corpus as a member or as the target of a catalogue's `sharedBonds`.
+  A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.
 - The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
   `elkjs` was not needed.
 - Edge styles come from a lookup table on parentage (`PARENTAGE_STYLE`): birth solid, adoption or fostering a double line, divine, boon or emanation gold dots; an edge no bond of the first telling states is dashed.
@@ -247,7 +269,8 @@ Choices made while building:
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`; the hub itself is always listed.
   Like a `noindex` source page, it keeps its own canonical URL but names no other language (`unindexed` in `src/components/epics/routes.tsx`), since `seo-verify` rejects `hreflang` on or to a `noindex` page.
-- The comparison view of a house is `/ramayana/lineages/compare/<house>`; no lineage may take the slug `compare`.
+- The comparison view of a house is `/ramayana/lineages/compare/<house>`, for a house with two or more recitations; a catalogue is no column of it and is listed after the recitations on the lineage index.
+  No lineage may take the slug `compare`.
 - The story-by-kanda section lists the seven kandas in narrative order; episodes are attached to them in phase 5, when events gain their place in the story.
 - The hub, its trees and its lineages share one Open Graph image per language.
 
@@ -257,3 +280,4 @@ Choices made while building:
 The fixture persons also belong to the `ramayana` corpus and the fixture cluster's hub is `/ramayana`, so the end-to-end build fills the hub, its trees and its lineages.
 Every id begins `e2e-fixture-`, and every name, source and locator is invented.
 The fixture root is loaded only by the end-to-end builds, is refused by a deployment build, and is never exported.
+The same root holds a second fictional family, the Fixture epic, whose ids begin `fixture-`; it exercises the extensions and is described in [`docs/mahabharata/design.md`](../mahabharata/design.md).

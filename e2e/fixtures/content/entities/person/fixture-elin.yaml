@@ -1,0 +1,26 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-elin
+type: person
+kind: person
+names:
+  en: "Fixture Elin"
+summary: >-
+  Test fixture, not content. First queen of Fixture Calen in the invented Fixture Lunar house and mother of two of his sons in law, found in a ploughed field: the case of an origin from the earth.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.15" }
+sequence: { corpus: fixture-epic, book: 1, order: 6 }
+datings:
+  - { profile: fixture-war, phase: before-war }
+origin:
+  mode: earth
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.90" }]
+  note: "A king turning the soil for a rite finds her in the furrow."
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

@@ -24,7 +24,7 @@ import type { Article, LearningPathDoc } from '../content/load';
 import type { LocalizedGraph } from '../content/translations';
 import { articleRef } from '../content/translations';
 import { citationId, type CitationRef, type Entity, type Source } from '../content/schema';
-import { isTraditional } from '../content/labels';
+import { HOUSEHOLD_PARENTAGES, isTraditional } from '../content/labels';
 import { rankDatings, summarizeDatings } from '../content/lens';
 import { buildReferences, toCitationUse } from '../content/references';
 import { entityHref, sourceHref } from '../content/hrefs';
@@ -255,17 +255,16 @@ export function entitySchemaType(e: Pick<Entity, 'type' | 'location' | 'extents'
   }
 }
 
-const HOUSEHOLD = new Set(['birth', 'adoptive', 'foster']);
-
 /**
  * A person's parents, children, spouses and siblings as schema.org Person references, from the telling the page
- * shows first only (src/lib/epics/corpus.ts): the default telling for the Ramayana. Divine, boon and emanation
- * parentage is left out: schema.org's `parent` is a parent in the plain sense. Other tellings are on the page itself.
+ * shows first only (src/lib/epics/corpus.ts): the default telling for the Ramayana. Only household parentage
+ * (HOUSEHOLD_PARENTAGES) is kept; divine, boon, emanation and begetter parentage is left out: schema.org's `parent` is
+ * a parent in the plain sense. Other tellings are on the page itself.
  */
 function kinJsonLd(g: Graph, e: Entity): JsonLd {
   if (e.type !== 'person' || !g.tellings || !g.lineages) return {};
   const telling = primaryTellingOf({ entities: g.entities, tellings: g.tellings, lineages: g.lineages }, e);
-  const all = kinshipOf({ entities: g.entities, tellings: g.tellings }).get(e.id);
+  const all = kinshipOf({ entities: g.entities, tellings: g.tellings, lineages: g.lineages }).get(e.id);
   if (!telling || !all) return {};
   const f = familyInTelling(all, telling);
   const refs = (ids: readonly string[]) =>
@@ -274,8 +273,8 @@ function kinJsonLd(g: Graph, e: Entity): JsonLd {
       .filter((o): o is Entity => o !== undefined && o.type === 'person')
       .map((o) => ({ '@type': 'Person', name: o.names.en, url: pageUrl(g.locale, entityHref(o.id)) }));
   return {
-    parent: refs(f.parents.filter((l) => l.parentage && HOUSEHOLD.has(l.parentage)).map((l) => l.id)),
-    children: refs(f.children.filter((l) => l.parentage && HOUSEHOLD.has(l.parentage)).map((l) => l.id)),
+    parent: refs(f.parents.filter((l) => l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage)).map((l) => l.id)),
+    children: refs(f.children.filter((l) => l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage)).map((l) => l.id)),
     spouse: refs(f.spouses.map((l) => l.id)),
     sibling: refs(f.siblings.map((l) => l.id)),
   };

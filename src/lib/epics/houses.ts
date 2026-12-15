@@ -2,10 +2,12 @@
  * Houses: how the persons of a hub are grouped into family trees.
  *
  * A named house is the house a recitation names (a lineage's `house`, such as polity.ikshvaku-dynasty). Its seeds are
- * the entities its recitations name. Every other person of the hub belongs to the house of their household father
- * (birth, adoptive or foster, in the corpus's primary telling first), or failing one, of their household mother.
- * Divine, boon and emanation parents make nobody a member of a house: the Ramayana's divine fathers are not of the
- * Ikshvaku line.
+ * the entities its recitations name; a house none of whose lineages names a person (a catalogue of names alone) has no
+ * members and no tree, though its lineages are still the hub's. Every other person of the hub belongs to the house of their household father
+ * (HOUSEHOLD_PARENTAGES: birth, legal, adoptive, foster, ritual or unstated, in the corpus's primary telling first), or
+ * failing one, of their household mother. Divine, boon, emanation and begetter parents make nobody a member of a
+ * house: the Ramayana's divine fathers are not of the Ikshvaku line, and a son a god begets on a queen is of her
+ * husband's house, his father in law.
  *
  * Persons left without a house who are kin to one another by birth, adoption or marriage form a family of their own,
  * named after its eldest root ("the family of Janaka" until Videha's recitation is entered). A person kin only to
@@ -19,11 +21,12 @@
 
 import type { ContentGraph } from '../content/load';
 import type { Family } from '../content/kinship';
+import { HOUSEHOLD_PARENTAGES } from '../content/labels';
 import { lineagesByHouse } from '../content/lineages';
 import type { Hub } from './hubs';
 import { corpusTellings, inCorpus } from './corpus';
 
-type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages'>;
+type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses'>;
 
 export interface House {
   /** The house entity a recitation names, or for a family no recitation names, its root person's id. */
@@ -49,7 +52,6 @@ export interface HubHouses {
   persons: string[];
 }
 
-const HOUSEHOLD = new Set(['birth', 'adoptive', 'foster']);
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** The family links of a person: parents, spouses and children, in every telling. */
@@ -57,9 +59,16 @@ function links(f: Family | undefined) {
   return f ? [...f.parents, ...f.spouses, ...f.children] : [];
 }
 
-/** The lineages of a hub: those naming at least one entity of its corpus. */
-export function hubLineages<L extends Graph['lineages'][number]>(g: { entities: Graph['entities']; lineages: readonly L[] }, hub: Pick<Hub, 'corpus'>): L[] {
-  return g.lineages.filter((l) => l.members.some((m) => 'entity' in m && g.entities.get(m.entity) && inCorpus(g.entities.get(m.entity)!, hub.corpus)));
+/**
+ * The lineages of a hub: those whose house is a row of the houses registry in its corpus, or that name an entity of its
+ * corpus as a member or as the target of a bond the lineage gives every member (a catalogue's sharedBonds).
+ */
+export function hubLineages<L extends Graph['lineages'][number]>(g: { entities: Graph['entities']; houses: ReadonlyMap<string, { corpus: string }>; lineages: readonly L[] }, hub: Pick<Hub, 'corpus'>): L[] {
+  const ofCorpus = (id: string) => {
+    const e = g.entities.get(id);
+    return e !== undefined && inCorpus(e, hub.corpus);
+  };
+  return g.lineages.filter((l) => g.houses.get(l.house)?.corpus === hub.corpus || l.members.some((m) => 'entity' in m && ofCorpus(m.entity)) || (l.sharedBonds ?? []).some((b) => ofCorpus(b.target)));
 }
 
 /**
@@ -154,7 +163,7 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   /** Household parents of a person, father first, in telling order. */
   const household = (id: string) =>
     [...(kinship.get(id)?.parents ?? [])]
-      .filter((l) => l.parentage && HOUSEHOLD.has(l.parentage))
+      .filter((l) => l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage))
       .sort((a, b) => (a.term === b.term ? 0 : a.term === 'father' ? -1 : 1) || rank(a.telling) - rank(b.telling) || compare(a.id, b.id));
   const resolving = new Set<string>();
   const resolve = (id: string): string | undefined => {
@@ -209,6 +218,7 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   const houses: House[] = [];
   for (const [house, ls] of byHouse) {
     const members = [...core].filter((id) => houseOf.get(id) === house);
+    if (!members.length) continue;
     const drawn = drawnFor(members);
     houses.push({ id: house, named: true, members: byGeneration(members, drawn), drawn, lineages: ls.map((l) => l.id) });
   }

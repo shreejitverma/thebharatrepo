@@ -1,5 +1,5 @@
 /**
- * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 3, the
+ * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 4, the
  * same file anyone can download) indexed in memory for lookups, search and timelines, plus the one fact the export
  * does not carry, which identifiers of each source passed the verification gate (build/cloudflare/mcp.json, written
  * by scripts/build-cloudflare.ts from content/verification.json).
@@ -16,11 +16,12 @@ import { formatSource } from '../content/citation';
 import { entityHref, sourceHref } from '../content/hrefs';
 import {
   CATEGORIES, ENTITY_TYPES, GRADES, GRADE_LABELS, KINDS, METHOD_LABELS, RELATION_INBOUND_LABELS, RELATION_LABELS, isTraditional,
-  type Category, type DatingMethod, type EntityType, type Grade, type Kind, type RelationKind,
+  type Category, type DatingMethod, type EntityType, type Grade, type Kind, type OriginMode, type RelationKind,
 } from '../content/labels';
 import { rankDatings } from '../content/lens';
-import { deriveKinship, familyAround, type AuthoredBond, type Family, type KinLink, type TieLink } from '../content/kinship';
-import { alignLineages, lineagesByHouse, memberKey, type LineageMemberLike } from '../content/lineages';
+import { ancestryPaths, catalogueHolders, deriveKinship, familyAround, parseNodeRef, type AncestorRef, type AuthoredBond, type Family, type KinLink, type QualifiedLink, type SetApartLink, type TieLink } from '../content/kinship';
+import { alignLineages, alignmentKey, lineagesByHouse, type LineageMemberLike, type SharedBondLike } from '../content/lineages';
+import type { LineageKind } from '../content/labels';
 import { DATA_LICENSE, DATA_LICENSE_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { EN_TIME_FORMAT, formatRange, type TimeFormat, type TimeTerms, type YearRange } from '../time';
 
@@ -49,14 +50,19 @@ export interface ExportEntity {
   bonds?: AuthoredBond[];
   attested?: { telling: string; source: string; locator?: string }[];
   corpus?: string[];
+  /** How the figure comes into the world, when a telling says it is not by an ordinary birth (schema version 4). */
+  origin?: { mode: OriginMode; telling: string; sources: { id: string; locator: string }[]; note?: string };
   debate?: string;
   review: Review;
 }
 
-export interface ExportTelling { id: string; label: string; text?: string; family: string; editions: string[]; default?: true }
+export interface ExportTelling { id: string; label: string; text?: string; family: string; corpus?: string; editions: string[]; default?: true }
+export interface ExportHouse { id: string; label: string; corpus: string; polity?: string; polityNote?: string }
 
 export interface ExportLineage {
   id: string;
+  kind?: LineageKind;
+  sharedBonds?: SharedBondLike[];
   house: string;
   telling: string;
   context: string;
@@ -134,8 +140,14 @@ export interface ExportLearningPath {
   steps: { entity?: string; article?: string; title: string; note?: string }[];
 }
 
-export interface ExportEntityTranslation { id: string; name: string; summary: string; claims?: string[]; datings?: { label?: string; note?: string }[]; bonds?: { note?: string }[]; region?: string; place?: string }
+export interface ExportEntityTranslation { id: string; name: string; summary: string; claims?: string[]; datings?: { label?: string; note?: string }[]; bonds?: { note?: string; marriage?: string }[]; originNote?: string; region?: string; place?: string }
 export interface ExportArticleTranslation { ref: string; title: string; summary: string }
+
+/**
+ * The archive.json schema version this module reads: DATA_SCHEMA_VERSION of src/lib/content/open-data.ts, repeated
+ * here because that module is not bundled into the Worker. A test holds the two together.
+ */
+export const ARCHIVE_SCHEMA_VERSION = 4;
 
 export interface ArchiveExport {
   schemaVersion: number;
@@ -147,6 +159,7 @@ export interface ArchiveExport {
   learningPaths: ExportLearningPath[];
   tellings: ExportTelling[];
   lineages: ExportLineage[];
+  houses: ExportHouse[];
   translations: Partial<Record<string, { entities: ExportEntityTranslation[]; articles: ExportArticleTranslation[] }>>;
 }
 
@@ -235,7 +248,9 @@ export class Archive {
   /** The registry of tellings by id, the default first. */
   readonly tellings = new Map<string, ExportTelling>();
   readonly lineages = new Map<string, ExportLineage>();
-  /** House entity id -> its recitations, the default telling's first. */
+  /** The registry of houses by id (schema version 4). */
+  readonly houses = new Map<string, ExportHouse>();
+  /** House id (a row of the houses registry, or an entity id) -> its recitations and catalogues, the default telling's first. */
   readonly lineagesOfHouse: Map<string, ExportLineage[]>;
   /** Entity id -> the family derived from the authored bonds, for every entity that has one (kinship.ts). */
   readonly kinship: Map<string, Family>;
@@ -246,12 +261,13 @@ export class Archive {
     readonly verified: VerifiedIdentifiers = {},
     readonly site: string = SITE_URL,
   ) {
-    if (data.schemaVersion !== 3) throw new Error(`archive.json schema version ${data.schemaVersion}; this server reads version 3`);
+    if (data.schemaVersion !== ARCHIVE_SCHEMA_VERSION) throw new Error(`archive.json schema version ${data.schemaVersion}; this server reads version ${ARCHIVE_SCHEMA_VERSION}`);
+    for (const h of data.houses) this.houses.set(h.id, h);
     for (const t of data.tellings) this.tellings.set(t.id, t);
     for (const l of data.lineages) this.lineages.set(l.id, l);
     const tellingOrder = [...this.tellings.keys()];
     this.lineagesOfHouse = lineagesByHouse(data.lineages, tellingOrder);
-    this.kinship = deriveKinship(data.entities, tellingOrder);
+    this.kinship = deriveKinship([...data.entities, ...catalogueHolders(data.lineages)], tellingOrder);
     for (const e of data.entities) this.entities.set(e.id, e);
     for (const s of data.sources) this.sources.set(s.id, s);
     for (const a of data.articles) this.articles.set(`${a.category}/${a.slug}`, a);
@@ -276,7 +292,7 @@ export class Archive {
         list.push({ kind: r.kind, source: e.id });
         this.inbound.set(r.target, list);
       }
-      for (const x of [...e.datings, ...e.claims, ...(e.bonds ?? [])]) cite(x.sources, (c) => c.entities.add(e.id));
+      for (const x of [...e.datings, ...e.claims, ...(e.bonds ?? []), ...(e.origin ? [e.origin] : [])]) cite(x.sources, (c) => c.entities.add(e.id));
       cite((e.attested ?? []).map((a) => a.source), (c) => c.entities.add(e.id));
     }
     for (const a of data.articles) {
@@ -477,8 +493,25 @@ export class Archive {
 
   /* ----- Kinship and lineages ----- */
 
+  /** A person of a family: an entity with its page, or a name-only member of a catalogue, which has a name and no page. */
   private person(id: string, lang: Lang) {
+    const node = parseNodeRef(id);
+    if (node) {
+      const member = this.lineages.get(node.lineage)?.members.find((m) => 'node' in m && m.node === node.node);
+      return { id, name: member && 'node' in member ? member.name.en : node.node, lineage: node.lineage };
+    }
     return { id, name: this.entities.has(id) ? this.name({ kind: 'entity', id }, lang) : id, url: this.url({ kind: 'entity', id }, lang) };
+  }
+
+  /** A house: a row of the houses registry, or the entity an older lineage names as its house. */
+  private houseRef(id: string, lang: Lang) {
+    const house = this.houses.get(id);
+    return house ? { id, name: house.label, corpus: house.corpus, ...(house.polity ? { polity: this.person(house.polity, lang), ...(house.polityNote ? { polityNote: house.polityNote } : {}) } : {}) } : this.person(id, lang);
+  }
+
+  /** A house id as given, or the house whose registry row or entity it names. */
+  houseName(id: string, lang: Lang = 'en'): string {
+    return this.houseRef(id, lang).name;
   }
 
   private told(telling: string, sources: readonly { locator: string }[] | undefined, lang: Lang): { telling: string; tellingLabel: string; asTold: string } {
@@ -494,6 +527,13 @@ export class Archive {
     return { note: hi ?? link.note };
   }
 
+  /** The marriage text of a spouse-of bond in the asked language, like its note. */
+  private marriage(link: { marriage?: string; authored?: { on: string; index: number } }, lang: Lang): { marriage?: string } {
+    if (!link.marriage) return {};
+    const hi = lang === 'hi' && link.authored ? this.hiEntities.get(link.authored.on)?.bonds?.[link.authored.index]?.marriage : undefined;
+    return { marriage: hi ?? link.marriage };
+  }
+
   private kinLink(l: KinLink, lang: Lang) {
     const labels = lang === 'hi' ? hiLabels : enLabels;
     return {
@@ -503,6 +543,10 @@ export class Archive {
       ...(l.parentage ? { parentage: l.parentage, parentageLabel: labels.parentage[l.parentage] } : {}),
       ...this.told(l.telling, l.sources, lang),
       ...(l.via ? { via: l.via.map((id) => this.person(id, lang)) } : {}),
+      ...(l.legal ? { legal: true } : {}),
+      ...(l.patronymic ? { patronymic: true } : {}),
+      ...(l.contested ? { contested: true, statusLabel: labels.bondStatus.contested } : {}),
+      ...this.marriage(l, lang),
       ...this.bondNote(l, lang),
       ...(l.sources ? { sources: this.citations(l.sources) } : {}),
     };
@@ -515,12 +559,65 @@ export class Archive {
       bond: t.bond,
       direction: t.direction,
       ...(t.relation ? { relation: t.relation } : {}),
+      ...(t.portion ? { portion: t.portion, portionLabel: labels.portion[t.portion] } : {}),
+      ...(t.event ? { event: this.person(t.event, lang) } : {}),
+      ...(t.contested ? { contested: true, statusLabel: labels.bondStatus.contested } : {}),
       // A stated kinship is labelled with what the other person is to this one.
       label: t.relation ? (t.direction === 'outbound' ? labels.kinRelation : labels.kinRelationInbound)[t.relation] : (t.direction === 'outbound' ? labels.bond : labels.bondInbound)[t.bond],
       ...this.told(t.telling, t.sources, lang),
       ...this.bondNote(t, lang),
       sources: this.citations(t.sources),
     };
+  }
+
+  /**
+   * A bond set apart from derived kinship: one a character asserts (with its speaker), or one the telling denies,
+   * leaves under a condition or only foretells (with its status). The tie as it is said, and for a parent the role
+   * and parentage said.
+   */
+  private setApartLink(t: SetApartLink & { speaker?: string; status?: QualifiedLink['status'] }, lang: Lang) {
+    const labels = lang === 'hi' ? hiLabels : enLabels;
+    const speaker = t.speaker ? this.person(t.speaker, lang) : undefined;
+    return {
+      ...this.tieLink(t, lang),
+      ...(t.status ? { status: t.status, statusLabel: labels.bondStatus[t.status] } : {}),
+      ...(speaker ? { speaker, saidBy: labels.saidBy.replace('{speaker}', speaker.name) } : {}),
+      ...(t.role ? { role: t.role } : {}),
+      ...(t.parentage ? { parentage: t.parentage, parentageLabel: labels.parentage[t.parentage] } : {}),
+      ...(t.patronymic ? { patronymic: true } : {}),
+      ...this.marriage(t, lang),
+    };
+  }
+
+  /** How an entity comes into the world, when a telling says it is not by an ordinary birth. */
+  origin(id: string, lang: Lang = 'en') {
+    const origin = this.entities.get(id)?.origin;
+    if (!origin) return undefined;
+    const hi = lang === 'hi' ? this.hiEntities.get(id)?.originNote : undefined;
+    return { mode: origin.mode, modeLabel: (lang === 'hi' ? hiLabels : enLabels).originMode[origin.mode], ...this.told(origin.telling, origin.sources, lang), ...(origin.note ? { note: hi ?? origin.note } : {}), sources: this.citations(origin.sources) };
+  }
+
+  private ancestor(ref: AncestorRef, lang: Lang) {
+    return 'entity' in ref ? this.person(ref.entity, lang) : { node: ref.node, name: ref.name.en, lineage: ref.lineage };
+  }
+
+  /**
+   * The ways from a person up to the root of their house in one telling: the bonds upwards through the father in
+   * law (else the begetter, else the mother) to the first member of a recitation, then each recitation to its root.
+   * A begetter who is not the father in law stands `alongside` the step he belongs to.
+   */
+  ancestry(focus: string, telling: string, lang: Lang = 'en') {
+    const labels = lang === 'hi' ? hiLabels : enLabels;
+    return ancestryPaths(this.kinship, this.data.lineages, focus, telling).map((path) => ({
+      ...(path.lineage ? { lineage: path.lineage } : {}),
+      complete: path.complete,
+      steps: path.steps.map((step) => ({
+        ...this.ancestor(step.ref, lang),
+        ...(step.via?.kind === 'bond' ? { via: { kind: 'bond', role: step.via.role, parentage: step.via.parentage, parentageLabel: labels.parentage[step.via.parentage], ...this.told(step.via.telling, step.via.sources, lang) } } : {}),
+        ...(step.via?.kind === 'lineage' ? { via: { kind: 'lineage', lineage: step.via.lineage, link: step.via.link, linkLabel: labels.lineageLink[step.via.link], ...(step.via.locator ? { locator: step.via.locator } : {}) } } : {}),
+        ...(step.alongside.length ? { alongside: step.alongside.map((l) => this.kinLink(l, lang)) } : {}),
+      })),
+    }));
   }
 
   /**
@@ -538,7 +635,12 @@ export class Archive {
       children: family.children.map((l) => this.kinLink(l, lang)),
       coSpouses: family.coSpouses.map((l) => this.kinLink(l, lang)),
       inLaws: family.inLaws.map((l) => this.kinLink(l, lang)),
+      siblingsInLaw: family.siblingsInLaw.map((l) => this.kinLink(l, lang)),
+      cousins: family.cousins.map((l) => this.kinLink(l, lang)),
       bonds: family.ties.map((t) => this.tieLink(t, lang)),
+      asserted: family.asserted.map((t) => this.setApartLink(t, lang)),
+      qualified: family.qualified.map((t) => this.setApartLink(t, lang)),
+      ...(this.origin(id, lang) ? { origin: this.origin(id, lang) } : {}),
     }));
   }
 
@@ -546,6 +648,7 @@ export class Archive {
   lineage(l: ExportLineage, lang: Lang = 'en') {
     return {
       id: l.id,
+      kind: l.kind ?? 'recitation',
       ...this.told(l.telling, [l.source], lang),
       context: l.context,
       source: this.citations([l.source])[0],
@@ -553,7 +656,13 @@ export class Archive {
         position: i + 1,
         ...(m.link ? { link: m.link, linkLabel: (lang === 'hi' ? hiLabels : enLabels).lineageLink[m.link] } : {}),
         ...('entity' in m ? { entity: this.person(m.entity, lang) } : { node: m.node, name: m.name }),
+        ...(m.parent ? { parent: m.parent } : {}),
+        ...(m.mother ? { mother: 'entity' in m.mother ? { entity: this.person(m.mother.entity, lang) } : m.mother } : {}),
+        ...(m.begetter ? { begetter: 'entity' in m.begetter ? { entity: this.person(m.begetter.entity, lang) } : m.begetter } : {}),
+        ...(m.locator ? { locator: m.locator } : {}),
+        ...(m.alignKey ? { alignKey: m.alignKey } : {}),
       })),
+      ...(l.sharedBonds ? { sharedBonds: l.sharedBonds.map((b) => ({ ...b, target: this.person(b.target, lang), label: (lang === 'hi' ? hiLabels : enLabels).bond[b.bond] })) } : {}),
       review: l.review,
     };
   }
@@ -565,9 +674,9 @@ export class Archive {
   house(house: string, lang: Lang = 'en') {
     const recitations = this.lineagesOfHouse.get(house) ?? [];
     const alignment = alignLineages(house, recitations);
-    const nodeName = (key: string) => recitations.flatMap((l) => l.members).find((m): m is Extract<LineageMemberLike, { node: string }> => 'node' in m && memberKey(m) === key)?.name.en ?? key;
+    const nodeName = (key: string) => recitations.flatMap((l) => l.members).find((m): m is Extract<LineageMemberLike, { node: string }> => 'node' in m && alignmentKey(m) === key)?.name.en ?? key;
     return {
-      house: this.person(house, lang),
+      house: this.houseRef(house, lang),
       lineages: recitations.map((l) => this.lineage(l, lang)),
       alignment: {
         lineages: alignment.lineages,

@@ -1,16 +1,16 @@
 /**
  * A story corpus as the epic surfaces read it: its entities, the tellings it uses and the one a page shows first.
  *
- * The registry (content/tellings.yaml) has one default telling, the critical edition of the Valmiki Ramayana. A
- * corpus that cites it shows it first; a corpus that does not (the Mahabharata, or the fictional e2e fixture family)
- * shows first the earliest telling in registry order that it cites, so its own primary text leads and no telling of
- * one epic is ever shown as the default of another. With a registry that gives each corpus its default, only this
- * function changes.
+ * A corpus shows first the telling the registry (content/tellings.yaml) marks `default: true` for that corpus, when its
+ * records cite it (defaultTelling, src/lib/content/corpus-rules.ts). A corpus with no default of its own, or none it
+ * cites, shows first the earliest telling in registry order that it cites, so its own primary text leads and no
+ * telling of one epic is ever shown as the default of another.
  *
  * Pure functions over the content graph.
  */
 
 import type { ContentGraph } from '../content/load';
+import { defaultTelling } from '../content/corpus-rules';
 import type { Entity } from '../content/schema';
 
 type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages'>;
@@ -31,7 +31,7 @@ export function tellingsOf(e: Pick<Entity, 'bonds' | 'attested' | 'claims'>): Se
 
 const cache = new WeakMap<object, Map<string, string[]>>();
 
-/** The tellings a corpus cites (its entities' bonds, attestations and claims, and lineages of its members), in registry order, the default first. */
+/** The tellings a corpus cites (its entities' bonds, attestations and claims, and lineages of its members): the corpus's default first, then registry order. */
 export function corpusTellings(g: Graph, corpus: string): string[] {
   let byCorpus = cache.get(g.entities);
   if (!byCorpus) cache.set(g.entities, (byCorpus = new Map()));
@@ -45,7 +45,8 @@ export function corpusTellings(g: Graph, corpus: string): string[] {
     for (const t of tellingsOf(e)) used.add(t);
   }
   for (const l of g.lineages) if (l.members.some((m) => 'entity' in m && members.has(m.entity))) used.add(l.telling);
-  const ordered = [...g.tellings.keys()].filter((t) => used.has(t));
+  const own = defaultTelling(g.tellings.values(), corpus)?.id;
+  const ordered = [...g.tellings.keys()].filter((t) => used.has(t)).sort((a, b) => Number(b === own) - Number(a === own));
   byCorpus.set(corpus, ordered);
   return ordered;
 }
