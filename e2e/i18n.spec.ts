@@ -118,7 +118,7 @@ test.describe('English URLs are unchanged', () => {
   });
 
   test('static files are served as before, not rewritten into a language', async ({ request }) => {
-    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/hi/kaalchakra-names.json', '/data/hi/kaalchakra-search.json', '/data/hi/kaalchakra/person.ashoka.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
+    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/kaalchakra-wheel.svg', '/data/hi/kaalchakra-names.json', '/data/hi/kaalchakra-search.json', '/data/hi/kaalchakra/person.ashoka.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
       expect((await request.get(path)).status(), path).toBe(200);
     }
   });
