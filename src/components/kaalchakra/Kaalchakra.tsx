@@ -21,7 +21,7 @@ import { splitLocale, type Locale } from '@/i18n/locales';
 import { entriesAt, panRegion, resolveRegion, revealPlace, zoomRegion, type MapRegion, type TimeZoom } from './mapState';
 import { SEGMENTS, formatDating, orderedItems, primaryAnchor, primaryDating, segmentUnitBounds, yearToUnit } from './shared';
 import { hrefFor, parseState, serialise, type State } from './urlState';
-import { drawnMarks, listOrder, listRows, markedEntries, markFor } from './clusterView';
+import { drawnMarks, listOrder, listRows, markFor } from './clusterView';
 
 // The map and its basemap load only when the Map view is opened, so the other views do not pay for them.
 let mapViewModule: Promise<typeof import('./MapView')> | undefined;
@@ -278,12 +278,11 @@ function KaalchakraInner({
   const onMapSize = useCallback((next: Size) => setMapSize((prev) => (prev.width === next.width && prev.height === next.height ? prev : next)), []);
   const atMoment = useMemo(() => entriesAt(visible, s.lens, s.t, s.zoom), [visible, s.lens, s.t, s.zoom]);
   const mapItems = useMemo(() => atMoment.filter((i) => i.place), [atMoment]);
-  // A member's routes and extents are lines and areas of its own, not marks, so the Map draws them for every entry the
-  // marks stand for, a cluster's members included, at the entry's own datings.
-  const overlayItems = useMemo(
-    () => entriesAt(markedEntries(visible, byId, matched, (m) => kindSet.has(m.kind)), s.lens, s.t, s.zoom).filter((i) => i.extents?.length || i.routes?.length),
-    [visible, byId, matched, kindSet, s.lens, s.t, s.zoom],
-  );
+  // A cluster's members draw no routes or extents of their own, except the selected member, at its own datings.
+  const overlayItems = useMemo(() => {
+    const member = selected?.cluster !== undefined && matched.has(selected.id) ? entriesAt([selected], s.lens, s.t, s.zoom) : [];
+    return [...atMoment, ...member].filter((i) => i.extents?.length || i.routes?.length);
+  }, [atMoment, selected, matched, s.lens, s.t, s.zoom]);
   const mapView = useMemo(() => resolveRegion(s.region, mapSize), [s.region, mapSize]);
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
@@ -293,10 +292,14 @@ function KaalchakraInner({
    * members as rows of their own. A mark stands for its matching members, or, when the cluster matches the filter text
    * itself, for every member of a kind that is shown.
    */
-  const shownEntries = useMemo(
-    () => new Set((s.view === 'list' ? shown.filter((i) => !i.members) : markedEntries(shown, byId, matched, (m) => kindSet.has(m.kind))).map((i) => i.id)).size,
-    [shown, s.view, matched, kindSet, byId],
-  );
+  const shownEntries = useMemo(() => {
+    const ids = new Set<string>();
+    for (const i of shown) {
+      if (!i.members) ids.add(i.id);
+      else if (s.view !== 'list') for (const m of i.members) if (matched.has(m) || (matched.has(i.id) && kindSet.has(byId.get(m)!.kind))) ids.add(m);
+    }
+    return ids.size;
+  }, [shown, s.view, matched, kindSet, byId]);
   const shownSel = s.view === 'list' ? (selected?.id ?? null) : markSel;
   const selIdx = shownSel ? shown.findIndex((i) => i.id === shownSel) : -1;
 

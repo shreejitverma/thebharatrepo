@@ -22,18 +22,6 @@ export function drawnMarks<T extends Clustered>(all: readonly T[], matched: Read
   return all.filter((i) => i.cluster === undefined && (matched.has(i.id) || (i.members !== undefined && hit.has(i.id) && eligible(i))));
 }
 
-/**
- * The entries the drawn marks stand for, never a cluster itself: an entry outside a cluster stands for itself, and a
- * cluster for its members that match, or, when the cluster matches the filters itself, for every member `shown`
- * accepts (its kind is shown). `byId` resolves member ids.
- */
-export function markedEntries<T extends Clustered>(drawn: readonly T[], byId: ReadonlyMap<string, T>, matched: ReadonlySet<string>, shown: (member: T) => boolean): T[] {
-  return drawn.flatMap((i) => {
-    if (i.members === undefined) return [i];
-    return i.members.map((id) => byId.get(id)!).filter((m) => matched.has(m.id) || (matched.has(i.id) && shown(m)));
-  });
-}
-
 /** One row of the List view: an entry, or a cluster with the members that pass the filters, in time order. */
 export type ListRow<T> = { item: T; members?: undefined } | { item: T; members: T[] };
 

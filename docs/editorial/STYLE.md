@@ -909,7 +909,7 @@ The registries a corpus uses (corpora, houses, dating profiles) are in sections 
   An entity of the corpus that scholarship dates (a text, a festival, a modern dispute, a retelling) is never clustered and keeps its own mark at its scholarly date.
   An entity in more than one clustered corpus is gathered by the cluster of the corpus it lists first in `corpus`, so list its home corpus first.
   Members keep their pages and their datings.
-  A member's routes and extents are lines and areas, not marks, so the Map still draws them for the member at its own datings.
+  The Map draws a member's routes and extents only while that member is selected, at its own datings, as the Ramayana hub's link to the exile route does.
 - New records are `review.status: draft` with the drafting model or person as `author`, and every drafted batch is reviewed by a different model or person before it is merged.
 
 ## 23. Story corpora, houses and sequence

@@ -71,6 +71,11 @@ describe('parseState', () => {
     expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.west-road', region: { preset: 'wide' } })).get('region')).toBeNull();
     expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.west-road' })).get('region')).toBe('subcontinent');
   });
+  it('frames only the routes the lens draws: a grade C route is scholarship, so the tradition lens frames the place alone', () => {
+    expect(parse('view=map&lens=scholarship&id=event.west-road').region).toEqual({ preset: 'wide' });
+    expect(parse('view=map&lens=tradition&id=event.west-road').region).toEqual({ preset: 'subcontinent' });
+    expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', lens: 'tradition', sel: 'event.west-road' })).get('region')).toBeNull();
+  });
   it('reads the River window and the selection', () => {
     expect(parse('view=river&win=0.25000,0.50000&id=text.rigveda')).toMatchObject({ win: { start: 0.25, end: 0.5 }, sel: 'text.rigveda' });
   });

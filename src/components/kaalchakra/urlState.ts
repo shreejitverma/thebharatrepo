@@ -99,10 +99,13 @@ function nearestTo(items: ReadonlyMap<string, StateItem>, year: number, lens: Le
   return best;
 }
 
-/** The region a link without `region` opens on: one that shows the selected place and routes, as far as the map can (see regionFor). */
-function inferredRegion(sel: string | null, items: ReadonlyMap<string, StateItem>): MapRegion {
+/**
+ * The region a link without `region` opens on: one that shows the selected place and the routes the lens draws, as far
+ * as the map can (see regionFor).
+ */
+function inferredRegion(sel: string | null, items: ReadonlyMap<string, StateItem>, lens: Lens): MapRegion {
   const item = sel ? items.get(sel) : undefined;
-  return regionFor(item?.place, item?.routes);
+  return regionFor(item?.place, item?.routes?.filter((r) => lens === 'both' || r.lens === lens));
 }
 
 const NO_ALIASES: Readonly<Record<string, string>> = {};
@@ -146,7 +149,7 @@ export function parseState(search: string, items: ReadonlyMap<string, StateItem>
   if (s.sel === null && s.t !== null && s.view !== 'map') s.sel = nearestTo(items, s.t, s.lens);
   const z = p.get('zoom');
   if (z && (TIME_ZOOMS as readonly string[]).includes(z)) s.zoom = z as TimeZoom;
-  s.region = parseRegion(p.get('region')) ?? inferredRegion(s.sel, items);
+  s.region = parseRegion(p.get('region')) ?? inferredRegion(s.sel, items, s.lens);
   return s;
 }
 
@@ -174,7 +177,7 @@ export function serialise(s: State, items: ReadonlyMap<string, StateItem>): stri
     }
     // The region is left out only when parsing would infer the same one, so a link always reopens the view it was made from.
     const region = serialiseRegion(s.region);
-    if (region !== serialiseRegion(inferredRegion(s.sel, items))) q.region = region;
+    if (region !== serialiseRegion(inferredRegion(s.sel, items, s.lens))) q.region = region;
   }
   return kaalchakraQuery(q);
 }
