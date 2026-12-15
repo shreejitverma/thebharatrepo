@@ -8,7 +8,7 @@
  *   content/i18n/<locale>/learning/<slug>.yaml           translates a learning path and its quiz
  *   content/i18n/<locale>/articles/<category>/<slug>.md  translates _content/<category>/<slug>.md
  *
- * A translation carries text only. Datings, grades, sources, relations and every other fact stay in the
+ * A translation carries text only. Datings, grades, sources, relations, bonds and every other fact stay in the
  * English record and are never repeated, so a translation cannot change what the archive claims.
  *
  * Each translation records `basis`: a digest of the English text it was made from. When the English text
@@ -50,6 +50,8 @@ export function entityText(e: Entity) {
     datings: e.datings.some((d) => d.label || d.note) ? e.datings.map((d) => compact({ label: d.label, note: d.note })) : undefined,
     extents: e.extents?.some((x) => x.label || x.note) ? e.extents.map((x) => compact({ label: x.label, note: x.note })) : undefined,
     routes: e.routes?.length ? e.routes.map((r) => compact({ label: r.label, note: r.note })) : undefined,
+    // Present only when a bond has a note, so the basis of every record without one is unchanged.
+    bonds: e.bonds?.some((b) => b.note) ? e.bonds.map((b) => compact({ note: b.note })) : undefined,
     imageAlt: e.image?.alt,
   });
 }
@@ -104,6 +106,8 @@ export const EntityTranslationSchema = z.strictObject({
   extents: z.array(labelNote).optional(),
   /** One entry per English route, in the same order: its label, and its note where it has one. The path, kind, grade and sources stay in English. */
   routes: z.array(labelNote).optional(),
+  /** One entry per English bond, in the same order: its note where it has one, and {} where it has none. The bond itself (kind, target, telling, sources) stays in English. */
+  bonds: z.array(z.strictObject({ note: text(3).optional() })).optional(),
   imageAlt: text(5).optional(),
   review: ReviewSchema,
 });
@@ -358,6 +362,7 @@ export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity 
     datings: e.datings.map((d, i) => ({ ...d, label: t.datings?.[i]?.label ?? d.label, note: t.datings?.[i]?.note ?? d.note })),
     extents: e.extents?.map((x, i) => ({ ...x, label: t.extents?.[i]?.label ?? x.label, note: t.extents?.[i]?.note ?? x.note })),
     routes: e.routes?.map((r, i) => ({ ...r, label: t.routes?.[i]?.label ?? r.label, note: t.routes?.[i]?.note ?? r.note })),
+    bonds: e.bonds?.map((b, i) => ({ ...b, note: t.bonds?.[i]?.note ?? b.note })),
     image: e.image ? { ...e.image, alt: t.imageAlt ?? e.image.alt } : undefined,
   };
 }
