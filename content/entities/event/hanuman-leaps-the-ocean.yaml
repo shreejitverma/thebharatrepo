@@ -71,6 +71,8 @@ claims:
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.mainaka }
+  - { kind: related-to, target: person.samudra }
   - { kind: related-to, target: cosmology.treta-yuga }
 corpus:
   - ramayana

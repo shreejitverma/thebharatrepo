@@ -51,6 +51,8 @@ claims:
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.agni }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: event.ravana-falls-in-lanka }
   - { kind: related-to, target: text.ramcharitmanas }

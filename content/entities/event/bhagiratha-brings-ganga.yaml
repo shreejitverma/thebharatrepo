@@ -46,6 +46,9 @@ relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: text.vishnu-purana }
   - { kind: related-to, target: person.vaivasvata-manu }
+  - { kind: related-to, target: person.bhagiratha }
+  - { kind: related-to, target: person.ganga }
+  - { kind: related-to, target: person.shiva }
   - { kind: related-to, target: cosmology.vaivasvata-manvantara }
   - { kind: related-to, target: site.mamallapuram, note: "The Descent of the Ganga is one interpretation of the site's great Pallava relief." }
 image:

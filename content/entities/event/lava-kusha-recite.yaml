@@ -58,6 +58,8 @@ claims:
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lava }
+  - { kind: related-to, target: person.kusha }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: tradition.shrauta-ritual }
   - { kind: related-to, target: event.valmiki-composes-in-tradition }
