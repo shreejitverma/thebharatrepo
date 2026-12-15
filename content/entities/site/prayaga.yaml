@@ -1,0 +1,81 @@
+id: site.prayaga
+type: site
+kind: site
+names:
+  en: Prayaga
+  iast: Prayāga
+  native: प्रयाग
+  qualifier: "the Ganga-Yamuna confluence in the Ramayana"
+  alternates:
+    - Bharadvaja's hermitage
+summary: >-
+  In the Valmiki Ramayana, Prayaga is the meeting of the Ganga and the Yamuna, where the sage Bharadvaja has
+  his hermitage. Rama stays a night there on the way out and again on the way home, and Bharata visits it in
+  search of Rama. Tradition places it at the confluence at Prayagraj.
+summaries:
+  kids: >-
+    Prayaga is where two great rivers, the Ganga and the Yamuna, meet. In the Ramayana the wise sage
+    Bharadvaja lives there and tells Rama where to make his forest home.
+  teen: >-
+    The exiles find Bharadvaja's hermitage by the smoke of his fire at the river confluence. He sends them on
+    to Chitrakuta, later hosts Bharata's army, and welcomes Rama again at the end of the fourteen years.
+region: "Confluence of the Ganga and Yamuna, in epic geography"
+location: { name: "Ganga-Yamuna confluence, Prayagraj (traditional site)", lat: 25.4246, lon: 81.8856 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      At dusk Rama sees smoke rising near Prayaga, hears the two rivers striking each other, and concludes
+      they have reached the confluence of the Ganga and Yamuna; the brothers reach Bharadvaja's dwelling at
+      the junction.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.5-8" }
+  - text: >-
+      Bharadvaja directs Rama to a hill ten krośas away, Chitrakuta, as a fit place to live.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.25-26" }
+  - text: >-
+      Bharata, following Rama, leaves his army a krośa from the hermitage and goes on foot to Bharadvaja; on
+      the fifth lunar day, with the fourteenth year complete, Rama returns to the hermitage and asks the sage for news
+      of Ayodhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.84.1-2, 6.112.1-2" }
+  - text: >-
+      Pilgrimage tradition places the epic confluence at Prayagraj, where the Ganga and Yamuna meet.
+    grade: D
+    sources:
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9" }
+relations:
+  - { kind: related-to, target: person.bharadvaja, note: "Bharadvaja's hermitage stands at the confluence." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.48.5" }
+tags: [ramayana, ganga, yamuna, ashrama, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }
