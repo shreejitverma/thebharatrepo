@@ -1,0 +1,46 @@
+id: person.harijata
+type: person
+kind: person
+names:
+  en: Harijata
+  iast: Harijaṭā
+  native: हरिजटा
+  qualifier: rakshasi guard of Sita
+summary: >-
+  Harijata is one of the rakshasis who guard Sita in the Ashoka grove. Her cat-like eyes opened wide in anger, she
+  presses Sita to become the wife of Ravana, the conqueror of the gods.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Harijata tells Sita that she should be the wife of the king who defeated the thirty-three gods and their lord,
+      and who would leave his other wives for her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.21.9-13" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.21.9" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5
