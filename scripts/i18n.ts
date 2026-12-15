@@ -9,7 +9,7 @@
  *       Writes a translation file for each record, filled with the English text to replace and the `basis`
  *       digest of that text. An id is an entity id (person.ashoka), a source id (src.x), a learning path id
  *       (learn.x) or an article reference (history/maurya-empire). --out writes into another content root,
- *       for example staging/<batch> (default: content).
+ *       relative to the repository root or absolute, for example staging/<batch> (default: content).
  *
  * The file formats and the workflow are in docs/i18n.md.
  */
