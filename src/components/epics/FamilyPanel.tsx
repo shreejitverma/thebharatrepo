@@ -3,12 +3,13 @@ import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
 import type { Family, KinLink, TieLink } from '@/lib/content/kinship';
-import { familyInTelling, kinshipOf } from '@/lib/content/kinship';
+import { familyInTelling } from '@/lib/content/kinship';
 import type { Entity } from '@/lib/content/schema';
+import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { langAttr } from '@/lib/content/translations';
 import { hubOf, treeHref } from '@/lib/epics/hubs';
-import { hubHouses } from '@/lib/epics/houses';
+import { hubData } from '@/lib/epics/hub-data';
 import { personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
 import Cite, { type Statement } from './Cite';
 import FamilyMini from './FamilyMini';
@@ -69,11 +70,11 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
 
   const primaryFamily = familyInTelling(family, primary);
   const hub = hubOf(e);
+  const d = hub ? hubData(getGraph(), hub) : undefined;
   let tree: string | undefined;
-  if (hub) {
-    const { houses, houseOf } = hubHouses(g, kinshipOf(g), hub);
-    const house = houses.find((h) => h.named && h.id === houseOf.get(e.id));
-    tree = href(treeHref(hub, house?.id, e.id));
+  if (d?.combined.nodes.some((n) => n.id === e.id)) {
+    const house = d.named.find((h) => h.id === d.houseOf.get(e.id));
+    tree = href(treeHref(d.hub, house?.id, e.id));
   }
   const hasPrimary = tellings.includes(primary);
   const initial = hasPrimary ? primary : (tellings[0] ?? primary);
@@ -82,7 +83,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
     <section className="family telling-scope" aria-labelledby="family">
       <h2 id="family">{x.title}</h2>
       <p className="family__intro">{x.intro}</p>
-      <TellingFilter name="family-telling" options={tellings.map((id) => ({ id, ...telling(id) }))} initial={initial} i18n={i18n} />
+      <TellingFilter name="family-telling" options={tellings.map((id) => ({ id, ...telling(id) }))} primary={primary} initial={initial} i18n={i18n} />
       {!hasPrimary ? <p className="family__none">{fmt(x.none, { telling: telling(primary).label })}</p> : null}
       <div className="family__body">
         {hasPrimary ? <FamilyMini g={g} focus={e} family={primaryFamily} telling={primary} i18n={i18n} /> : null}

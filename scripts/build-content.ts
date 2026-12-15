@@ -10,8 +10,6 @@
  *   kaalchakra/<id>.json                 the text of each translated entry
  *   kaalchakra-search.json               the filter's text for every entry in that language
  *
- *   public/data/trees/<hub>/<tree>.json  each epic hub's laid-out family trees (src/lib/epics), `all` and one per house
- *
  * The open data export in public/data (archive.json and its companions) is written by scripts/data.ts.
  * The full-text search index is built after next build from the rendered pages (scripts/build-search.ts).
  */
@@ -26,9 +24,6 @@ import { KC_ITEMS_URL, KC_WHEEL_MARKS_URL, kcEntryDir, kcEntryTextUrl, kcNamesUr
 import { localizeGraph } from '../src/lib/content/translations';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, type Locale } from '../src/i18n/locales';
 import { KINDS } from '../src/lib/content/labels';
-import { HUBS, slugOf } from '../src/lib/epics/hubs';
-import { hubData } from '../src/lib/epics/hub-data';
-import { treeDataUrl } from '../src/lib/content/public-data';
 import { orderedItems, toPlacedItem } from '../src/components/kaalchakra/shared';
 import { STATIC_WHEEL_LENS, wheelMarksDocument } from '../src/components/kaalchakra/wheelMarks';
 
@@ -80,19 +75,5 @@ writeEntries(DEFAULT_LOCALE, items);
 fs.writeFileSync(file(kcSearchUrl()), JSON.stringify(encodeSearch(items, version)));
 fs.writeFileSync(file(KC_WHEEL_MARKS_URL), wheelMarksDocument(orderedItems(drawnItems(items), STATIC_WHEEL_LENS).map(toPlacedItem), KINDS, STATIC_WHEEL_LENS));
 fs.writeFileSync(file(KC_ITEMS_URL), JSON.stringify(encodeCore(items, version)));
-
-// Family trees: the same layout the pages draw, as data, replaced whole on every run.
-fs.rmSync(path.join(pub, 'data', 'trees'), { recursive: true, force: true });
-for (const hub of HUBS) {
-  const d = hubData(g, hub);
-  if (!d.combined.nodes.length) continue;
-  const trees = [['all', d.combined] as const, ...[...d.trees].map(([house, model]) => [slugOf(house), model] as const)];
-  for (const [name, model] of trees) {
-    const target = file(treeDataUrl(hub.id, name));
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, JSON.stringify({ hub: hub.id, tree: name, ...model }));
-  }
-  console.log(`build-content: ${trees.length} family trees in data/trees/${hub.id}/`);
-}
 
 console.log(`build-content: ${KC_ITEMS_URL.slice(1)}, ${kcSearchUrl().slice(1)}, ${KC_WHEEL_MARKS_URL.slice(1)} and ${items.length} files in ${kcEntryDir().slice(1)}/ (version ${version})`);

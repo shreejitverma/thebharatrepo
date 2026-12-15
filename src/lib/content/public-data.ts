@@ -48,11 +48,3 @@ export function kcEntryTextUrl(id: string, locale: Locale = DEFAULT_LOCALE): str
 /** The English files, under the names they have always had. */
 export const KC_ENTRY_DIR = kcEntryDir();
 export const KC_SEARCH_URL = kcSearchUrl();
-
-/**
- * A hub's laid-out family tree (src/lib/epics/tree.ts) as JSON, beside the page that draws it: `all` for the combined
- * tree, else the house's slug. Shared by every language: the layout and the bonds carry ids, not names.
- */
-export function treeDataUrl(hub: string, tree: string): string {
-  return `/data/trees/${hub}/${tree}.json`;
-}

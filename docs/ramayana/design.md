@@ -219,7 +219,6 @@ The Mahabharata adds a row and a directory.
 | Hub, tree and lineage pages | `src/components/epics/routes.tsx`, `src/app/[lang]/ramayana/` |
 | Styles | `src/styles/epics.css` |
 | Strings | `src/i18n/messages/<locale>/epic.json` |
-| Tree data | `public/data/trees/<hub>/<tree>.json`, written by `scripts/build-content.ts` |
 | Tests | `src/lib/epics/layout.test.ts`, `src/lib/epics/hub.test.ts`, `e2e/epics.spec.ts`, `e2e/cluster.spec.ts` |
 
 Choices made while building:
@@ -239,7 +238,7 @@ Choices made while building:
 - The telling filter is CSS only: radio buttons read with `:has()`, and every item carries the tellings it is in (`data-t`).
 - The island is about 2.4 KB gzipped.
   It moves the SVG's `viewBox` (drag, wheel, pinch, keys), hides collapsed branches with one generated rule per person (`data-h`), opens a line's citation by cloning it from the list, and follows `#focus=<id>`.
-  Without script the drawing scrolls natively.
+  Without script the whole drawing is fitted in its frame, and the list below is complete.
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`; the hub itself is always listed.

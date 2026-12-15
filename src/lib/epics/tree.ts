@@ -281,7 +281,7 @@ export function buildTree(input: TreeInput): TreeModel {
     if (e.parents!.length === 2) {
       const j = layout.junctions.get(junctionId(e.parents![0], e.parents![1]))!;
       sx = j.x;
-      sy = j.adjacent ? j.y : j.y;
+      sy = j.y;
     } else {
       sx = r(centreX(e.parents![0]));
       sy = node(e.parents![0]).y + NODE_H;

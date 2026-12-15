@@ -30,7 +30,7 @@ export const MARGIN = 24;
 export interface LayoutInput {
   /** Every person the tree draws. `group` (a house) only seeds the first order, so a house starts together. */
   nodes: readonly { id: string; group?: number }[];
-  /** child -> parent links. `layering: false` draws the link without placing the child below that parent (none yet). */
+  /** child -> parent links. */
   parents: readonly { child: string; parent: string }[];
   marriages: readonly { a: string; b: string }[];
 }

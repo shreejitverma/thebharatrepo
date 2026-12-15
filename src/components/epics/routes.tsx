@@ -163,7 +163,7 @@ export function hubRoute(hub: Hub) {
 
         <section className="hub__section telling-scope" aria-labelledby="characters">
           <h2 id="characters">{x.characters}</h2>
-          <TellingFilter name="hub-telling" options={d.tellings.map((id) => ({ id, ...telling(id) }))} initial={d.primary ?? 'all'} i18n={i18n} />
+          <TellingFilter name="hub-telling" options={d.tellings.map((id) => ({ id, ...telling(id) }))} primary={d.primary} initial={d.primary ?? 'all'} i18n={i18n} />
           {groups.length ? (
             <div className="hub__houses">
               {groups.map((h) => (

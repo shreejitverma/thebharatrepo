@@ -34,7 +34,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
 
   return (
     <div className="tree telling-scope" id={id}>
-      <TellingFilter name={`${id}-telling`} options={options} initial={primary ?? 'all'} i18n={i18n} />
+      <TellingFilter name={`${id}-telling`} options={options} primary={model.primary} initial={primary ?? 'all'} i18n={i18n} />
       <input type="checkbox" id={`${id}-draw`} className="tree__show-toggle visually-hidden" />
       <p className="tree__motion-note">
         {x.reducedMotion}{' '}

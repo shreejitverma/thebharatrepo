@@ -25,7 +25,7 @@ const MAX_K = 2.5;
  * The interactive layer of a family tree. The drawing is server-rendered SVG passed in as children; this island only
  * moves its viewBox (drag, wheel, pinch, keys), hides collapsed branches with one generated style rule per collapsed
  * person, opens the citation of a tapped line (cloned from the list below, which holds every citation), and follows
- * `#focus=<id>` in the address. Without script the drawing scrolls natively and the list below is complete.
+ * `#focus=<id>` in the address. Without script the whole drawing is fitted in its frame and the list below is complete.
  */
 export default function TreeIsland({ width, height, labels, children }: { width: number; height: number; labels: Labels; children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null);
