@@ -1,0 +1,85 @@
+id: event.tara-laments-vali
+type: event
+kind: dharma
+names:
+  en: "Tara's lament for Vali"
+  iast: "Tārāvilāpa"
+  native: "ताराविलाप"
+summary: >-
+  In the Valmiki Ramayana, Tara hears that Vali has fallen and, ignoring the fleeing vanaras who
+  urge her to guard the city and consecrate Angada, runs to the battlefield. She embraces her dying
+  husband, laments over him and resolves to fast to death beside him, and Hanuman tries to console
+  her.
+summaries:
+  kids: >-
+    In the Ramayana, Queen Tara hears that her husband Vali has been struck down. She runs to him
+    and cries over him, saying she will stay by his side. Hanuman gently comforts her and speaks of
+    her son Angada.
+  teen: >-
+    Tara had warned Vali not to answer Sugriva's challenge, so her grief carries the weight of
+    advice ignored. Hanuman speaks to her of karma and of Angada's future, but she answers that
+    Sugriva now has charge of the boy and that her place is beside her husband.
+region: "Kishkindha in epic geography"
+location: { name: "Kishkindha (traditional site, Hampi)", lat: 15.335, lon: 76.46 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Before the duel Tara warns Vali that Sugriva would not challenge him again without a powerful
+      ally, and that she has heard from Angada that the ally is Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.15.6-15" }
+  - text: >-
+      The fleeing vanaras urge Tara to protect the city and consecrate Angada, but she goes to the
+      field, embraces Vali and resolves to fast to death beside him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.19.10-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.20.1-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.20.25" }
+  - text: >-
+      Hanuman consoles Tara, and she replies that Sugriva, Angada's paternal uncle, now has charge
+      of him and that she would rather lie beside her husband.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.21.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.21.14-16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.tara }
+  - { kind: related-to, target: person.vali }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.19-21" }
+sequence: { corpus: ramayana, book: 4, order: 19 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

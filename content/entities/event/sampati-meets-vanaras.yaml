@@ -1,0 +1,83 @@
+id: event.sampati-meets-vanaras
+type: event
+kind: dharma
+names:
+  en: "Sampati tells the vanaras where Sita is"
+  iast: "Saṃpātidarśana"
+  native: "संपातिदर्शन"
+summary: >-
+  In the Valmiki Ramayana, as the vanaras sit fasting, the old wingless vulture Sampati, Jatayu's
+  elder brother, comes upon them. Hearing of Jatayu's death he asks for news, then tells them that
+  Ravana holds Sita in Lanka, a hundred yojanas across the sea, and his wings grow back as the sage
+  Nishakara had foretold.
+summaries:
+  kids: >-
+    In the Ramayana, the vanaras are about to give up when an old bird with no wings appears. He is
+    Sampati, the brother of brave Jatayu. Sampati tells them that Sita is in Lanka across the sea,
+    and then, as a wise sage had promised, his wings grow back.
+  teen: >-
+    Sampati's arrival turns despair into direction. At first he sees the fasting vanaras as food,
+    but Jatayu's name changes everything. He saw Sita carried off, places Lanka across a hundred
+    yojanas of ocean, and the return of his burnt wings is taken as a sign that the search will
+    succeed.
+region: "Vindhya and the southern shore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sampati, the elder brother of Jatayu, comes upon the vanaras as they fast, and on hearing of
+      Jatayu's death asks for news of him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.55.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.2-3" }
+  - text: >-
+      Sampati says he saw Ravana carry off a woman calling Rama's name, and that Ravana lives in
+      Lanka on an island a hundred yojanas across the ocean.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.15-23" }
+  - text: >-
+      As he speaks with the vanaras his wings grow back, which he attributes to the power of the
+      sage Nishakara.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.62.8-12" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sampati }
+  - { kind: related-to, target: person.jatayu }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.55-62" }
+sequence: { corpus: ramayana, book: 4, order: 55 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
