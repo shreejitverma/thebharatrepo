@@ -1,0 +1,74 @@
+id: event.rama-ravana-duel
+type: event
+kind: dharma
+names:
+  en: "Rama and Ravana duel; Ravana's charioteer withdraws him"
+  iast: "Rāmarāvaṇadvairatha"
+  native: "रामरावणद्वैरथ"
+summary: >-
+  In the Valmiki Ramayana, Rama and Ravana fight chariot to chariot. Rama breaks Ravana's great
+  trident with the spear Indra sent him, and when Ravana is too battered to draw his bow, his
+  charioteer drives him out of the fight. Ravana berates him, the charioteer explains that he acted
+  for his master's good, and he drives Ravana back to face Rama.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana hurls a great trident that burns up Rama's arrows in the air, and Rama shatters it with the
+      spear made by Indra that Matali had brought.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.91.17-26" }
+  - text: >-
+      When Ravana, battered by Rama and the vanaras, can no longer draw his bow, his charioteer quietly
+      drives the chariot out of the fight; Ravana reviles him, and the charioteer answers that he acted
+      out of care for Ravana's good and his fame.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.92.27-30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.93.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.93.10-14" }
+  - text: >-
+      The critical text has no hymn to the sun taught by Agastya, the Aditya Hridaya, at this point:
+      Agastya does not appear in these sargas, and the charioteer's answer leads straight to Ravana's
+      return to the fight.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.93.24-27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.94.1-4" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.91-93" }
+sequence: { corpus: ramayana, book: 6, order: 91 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

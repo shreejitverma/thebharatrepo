@@ -1,0 +1,72 @@
+id: event.ravana-sortie-ministers-slain
+type: event
+kind: dharma
+names:
+  en: "Ravana's sortie; Virupaksha, Mahodara and Mahaparshva slain"
+  iast: "Virūpākṣamahodaramahāpārśvavadha"
+  native: "विरूपाक्षमहोदरमहापार्श्ववध"
+summary: >-
+  In the Valmiki Ramayana, the wailing of Lanka's widows drives Ravana to lead out his army himself
+  with the rakshasas Mahodara, Mahaparshva and Virupaksha, while omens of his death attend him at the
+  gate. In the fighting that follows Sugriva kills Virupaksha and then Mahodara, and Angada kills
+  Mahaparshva.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Hearing the lament of the rakshasa women, Ravana orders Mahodara, Mahaparshva and Virupaksha to
+      lead out the troops and rides out himself; as he leaves the city the sun loses its light, a vulture
+      settles on his banner and his left eye throbs, signs that foretell his death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.83.1-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.83.31-37" }
+  - text: >-
+      Sugriva fells Virupaksha with a blow of his palm to the temple, and then, fighting Mahodara sword
+      against sword, cuts off his head.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.84.28-30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.85.22-29" }
+  - text: >-
+      Angada kills Mahaparshva with a blow of his fist to the chest that bursts his heart.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.86.20-22" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.83-86" }
+sequence: { corpus: ramayana, book: 6, order: 83 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
