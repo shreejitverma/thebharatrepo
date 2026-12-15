@@ -2384,7 +2384,7 @@ a.pager__page:hover {
 }
 
 /* A route is its entity's kind colour on a land-coloured casing, so it reads over rivers, coasts and extents alike:
-   solid for a trade route, dotted for a pilgrimage route. */
+   solid for a trade route, dotted for a pilgrimage route, dashed for a journey. */
 .kc-map-route {
   cursor: pointer;
 }
@@ -2409,6 +2409,11 @@ a.pager__page:hover {
 .kc-map-route__line[data-route='pilgrimage'] {
   stroke-width: 3;
   stroke-dasharray: 0.1 5;
+}
+
+[data-route='journey'] > .kc-map-route__line,
+.kc-map-route__line[data-route='journey'] {
+  stroke-dasharray: 7 5;
 }
 
 .kc-map-route__hit {

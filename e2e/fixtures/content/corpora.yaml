@@ -1,0 +1,8 @@
+# Test fixture, not content: the story corpora of the two fictional fixture families (docs/ramayana/design.md and
+# docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+- id: e2e-fixture-epic
+  label: "Test fixture: a fictional epic"
+- id: fixture-epic
+  label: Fixture epic (test fixture)

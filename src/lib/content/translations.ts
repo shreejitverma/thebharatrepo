@@ -50,9 +50,13 @@ export function entityText(e: Entity) {
     datings: e.datings.some((d) => d.label || d.note) ? e.datings.map((d) => compact({ label: d.label, note: d.note })) : undefined,
     extents: e.extents?.some((x) => x.label || x.note) ? e.extents.map((x) => compact({ label: x.label, note: x.note })) : undefined,
     routes: e.routes?.length ? e.routes.map((r) => compact({ label: r.label, note: r.note })) : undefined,
-    // Present only when a bond has a note, so the basis of every record without one is unchanged.
-    bonds: e.bonds?.some((b) => b.note) ? e.bonds.map((b) => compact({ note: b.note })) : undefined,
+    // Present only when a bond has a note or a marriage text, so the basis of every record without one is unchanged.
+    bonds: e.bonds?.some((b) => b.note || b.marriage) ? e.bonds.map((b) => compact({ note: b.note, marriage: b.marriage })) : undefined,
     imageAlt: e.image?.alt,
+    // Each of these keys is present only when the English record has that text.
+    qualifier: e.names.qualifier,
+    originNote: e.origin?.note,
+    battleNote: e.battle?.note,
   });
 }
 
@@ -107,8 +111,14 @@ export const EntityTranslationSchema = z.strictObject({
   /** One entry per English route, in the same order: its label, and its note where it has one. The path, kind, grade and sources stay in English. */
   routes: z.array(labelNote).optional(),
   /** One entry per English bond, in the same order: its note where it has one, and {} where it has none. The bond itself (kind, target, telling, sources) stays in English. */
-  bonds: z.array(z.strictObject({ note: text(3).optional() })).optional(),
+  bonds: z.array(z.strictObject({ note: text(3).optional(), marriage: text(3).optional() })).optional(),
   imageAlt: text(5).optional(),
+  /** `names.qualifier`: the few words that tell namesakes apart. */
+  qualifier: text(3).max(80 * HEADROOM).optional(),
+  /** `origin.note`. */
+  originNote: text(3).optional(),
+  /** `battle.note`. */
+  battleNote: text(3).optional(),
   review: ReviewSchema,
 });
 export type EntityTranslation = z.infer<typeof EntityTranslationSchema>;
@@ -352,7 +362,7 @@ const unique = (list: (string | undefined)[]) => [...new Set(list.filter((x): x 
 export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity {
   return {
     ...e,
-    names: { ...e.names, en: t.name, alternates: unique([...(e.names.alternates ?? []), t.name === e.names.en ? undefined : e.names.en]) },
+    names: { ...e.names, en: t.name, alternates: unique([...(e.names.alternates ?? []), t.name === e.names.en ? undefined : e.names.en]), ...(e.names.qualifier ? { qualifier: t.qualifier ?? e.names.qualifier } : {}) },
     summary: t.summary,
     summaries: e.summaries ? { ...e.summaries, ...t.summaries } : undefined,
     region: t.region ?? e.region,
@@ -362,7 +372,9 @@ export function applyEntityTranslation(e: Entity, t: EntityTranslation): Entity 
     datings: e.datings.map((d, i) => ({ ...d, label: t.datings?.[i]?.label ?? d.label, note: t.datings?.[i]?.note ?? d.note })),
     extents: e.extents?.map((x, i) => ({ ...x, label: t.extents?.[i]?.label ?? x.label, note: t.extents?.[i]?.note ?? x.note })),
     routes: e.routes?.map((r, i) => ({ ...r, label: t.routes?.[i]?.label ?? r.label, note: t.routes?.[i]?.note ?? r.note })),
-    bonds: e.bonds?.map((b, i) => ({ ...b, note: t.bonds?.[i]?.note ?? b.note })),
+    bonds: e.bonds?.map((b, i) => ({ ...b, note: t.bonds?.[i]?.note ?? b.note, ...(b.marriage ? { marriage: t.bonds?.[i]?.marriage ?? b.marriage } : {}) })),
+    origin: e.origin ? { ...e.origin, ...(e.origin.note ? { note: t.originNote ?? e.origin.note } : {}) } : undefined,
+    battle: e.battle ? { ...e.battle, ...(e.battle.note ? { note: t.battleNote ?? e.battle.note } : {}) } : undefined,
     image: e.image ? { ...e.image, alt: t.imageAlt ?? e.image.alt } : undefined,
   };
 }

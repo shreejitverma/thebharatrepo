@@ -399,8 +399,9 @@ export const TOOLS: readonly ToolDefinition[] = [
     name: 'get_family',
     title: 'Get the family of a person',
     description:
-      'The kinship of one person as the texts tell it: parents (by birth, adoption, fostering, divine parentage, boon or emanation), spouses, full and half siblings, children, co-wives, in-laws, ' +
-      'and other bonds (kinship a text states outright, such as a maternal uncle, and incarnation, ally, devotee, minister, servant, slain by, cursed by). Every tie names the telling that states it and cites the edition and locator; tellings that disagree are all listed, none as a deviation. ' +
+      'The kinship of one person as the texts tell it: parents (by birth, in law, as begetter, by adoption, fostering, divine parentage, rite, boon or emanation), spouses, full, half and legal siblings, children, co-spouses, in-laws, cousins, ' +
+      'and other bonds (kinship a text states outright, such as a maternal uncle, and incarnation, rebirth, pupil, charioteer, ally, sworn friend, devotee, minister, servant, slain by, cursed by, boon from). Every tie names the telling that states it and cites the edition and locator; tellings that disagree are all listed, none as a deviation. ' +
+      'A tie a character asserts and the narrator does not is listed apart, under asserted, with its speaker, and a tie the telling denies, states under a condition or only foretells under qualified, with its status; a tie the telling itself contests stays in place and is flagged contested. With telling, the result also gives ancestry: the way up to the root of each recited line of the house, the father in law first and a begetter alongside. ' +
       'Pass telling to read one telling only, and depth 2 or 3 to include the families of the relatives.',
     inputSchema: object(
       {
@@ -418,13 +419,14 @@ export const TOOLS: readonly ToolDefinition[] = [
       const telling = args.telling as string | undefined;
       if (telling !== undefined && !a.tellings.has(telling)) throw new ToolError(`unknown telling "${telling}". Tellings: ${[...a.tellings.keys()].join(', ') || '(none)'}.`);
       const people = a.family(ref.id, { telling, depth: args.depth as number }, lang);
-      const tellings = [...a.tellings.values()].map((t) => ({ id: t.id, label: t.label, family: t.family, ...(t.default ? { default: true } : {}) }));
+      const tellings = [...a.tellings.values()].map((t) => ({ id: t.id, label: t.label, family: t.family, ...(t.corpus ? { corpus: t.corpus } : {}), ...(t.default ? { default: true } : {}) }));
       return {
         focus: { id: ref.id, name: a.name(ref, lang), url: a.url(ref, lang) },
         telling: telling ?? 'all',
         depth: args.depth,
         total: people.length,
         people,
+        ...(telling !== undefined && people.length ? { ancestry: a.ancestry(ref.id, telling, lang) } : {}),
         ...(people.length ? {} : { note: `No kinship is recorded for ${ref.id}${telling ? ` in telling ${telling}` : ''}.` }),
         tellings,
         license: DATA_LICENSE,
@@ -435,9 +437,10 @@ export const TOOLS: readonly ToolDefinition[] = [
     name: 'get_lineage',
     title: 'Get a recited lineage',
     description:
-      'The line of a house as the texts recite it. Each recitation is one telling at one cited place, its members in order: archive entities, and name-only nodes for figures the texts only list. ' +
-      'Pass a lineage id or the id of a house to get every recitation of that house and their alignment (one row per figure, a gap where a recitation omits it). Omit id to list every lineage.',
-    inputSchema: object({ id: { type: 'string', minLength: 1, maxLength: 500, description: 'A lineage id (lineage.<slug>) or the id of the house recited (an entity id). Omit to list every lineage.' }, lang: LANG }),
+      'The line of a house as the texts recite it. Each recitation is one telling at one cited place, its members in order: archive entities, and name-only nodes for figures the texts only list. A member may name the member it follows (a branch), its mother and its own locator. ' +
+      'A catalogue is a list of names a passage gives together, with the bonds its members share. ' +
+      'Pass a lineage id or the id of a house to get every recitation and catalogue of that house and the alignment of its recitations (one row per figure, a gap where a recitation omits it). Omit id to list every lineage.',
+    inputSchema: object({ id: { type: 'string', minLength: 1, maxLength: 500, description: 'A lineage id (lineage.<slug>) or the id of the house recited (house.<slug>, or an entity id). Omit to list every lineage.' }, lang: LANG }),
     async handler(args, ctx) {
       const lang = args.lang as Lang;
       const a = ctx.archive;
@@ -445,11 +448,11 @@ export const TOOLS: readonly ToolDefinition[] = [
       if (!id) {
         return {
           total: a.lineages.size,
-          lineages: [...a.lineages.values()].map((l) => ({ id: l.id, house: { id: l.house, name: a.entities.has(l.house) ? a.name({ kind: 'entity', id: l.house }, lang) : l.house }, telling: l.telling, members: l.members.length })),
+          lineages: [...a.lineages.values()].map((l) => ({ id: l.id, house: { id: l.house, name: a.houseName(l.house, lang) }, ...(l.kind === 'catalogue' ? { kind: l.kind } : {}), telling: l.telling, members: l.members.length })),
         };
       }
       const lineage = a.lineages.get(id);
-      const house = lineage ? lineage.house : resolveAs(ctx, id, 'entity', 'lineage or house').id;
+      const house = lineage ? lineage.house : a.houses.has(id) ? id : resolveAs(ctx, id, 'entity', 'lineage or house').id;
       const result = a.house(house, lang);
       if (!result.lineages.length) throw new ToolError(`no lineage is recorded for the house ${house}. Call get_lineage without an id to list every lineage.`);
       return { ...(lineage ? { requested: lineage.id } : {}), ...result, license: DATA_LICENSE };

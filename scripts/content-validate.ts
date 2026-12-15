@@ -24,10 +24,11 @@ if (report) {
   const scholarly = datings.filter((d) => !isTraditional(d.method));
   const ab = scholarly.filter((d) => d.grade === 'A' || d.grade === 'B').length;
   const cited = new Set<string>();
-  for (const e of ents) for (const d of [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? []), ...(e.bonds ?? [])]) for (const s of d.sources) cited.add(citationId(s));
+  for (const e of ents) for (const d of [...e.datings, ...e.claims, ...(e.extents ?? []), ...(e.routes ?? []), ...(e.bonds ?? []), ...(e.origin ? [e.origin] : []), ...(e.battle?.formations ?? [])]) for (const s of d.sources) cited.add(citationId(s));
   for (const e of ents) for (const a of e.attested ?? []) cited.add(a.source);
   for (const t of g.tellings.values()) for (const id of t.editions) cited.add(id);
-  for (const l of g.lineages) cited.add(l.source.id);
+  for (const l of g.lineages) for (const s of [l.source, ...(l.sharedBonds ?? []).flatMap((b) => b.sources ?? [])]) cited.add(s.id);
+  for (const p of g.datingProfiles.values()) for (const r of p.reckonings) for (const s of r.sources) cited.add(citationId(s));
   for (const a of g.articles) {
     for (const c of a.inlineCitations) cited.add(c.id);
     for (const d of a.datings) for (const s of d.sources) cited.add(citationId(s));
@@ -85,6 +86,7 @@ for (const [locale, set] of g.translations) {
 }
 const bonds = ents.reduce((n, e) => n + (e.bonds?.length ?? 0), 0);
 console.log(`content:validate kinship: ${g.tellings.size} tellings, ${bonds} bonds on ${ents.filter((e) => e.bonds).length} entities, ${g.lineages.length} lineages, ${g.clusters.length} wheel clusters`);
+console.log(`content:validate corpora: ${g.corpora.size} corpora, ${g.houses.size} houses, ${g.datingProfiles.size} dating profiles; ${ents.filter((e) => e.corpus).length} entities in a corpus`);
 const unpublished = g.debates.filter((d) => !d.published).length;
 console.log(`content:validate debates: ${g.debates.length} (${g.debates.length - unpublished} published, ${unpublished} awaiting owner approval); learning paths: ${g.learningPaths.length}`);
 

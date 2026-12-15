@@ -1,0 +1,28 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-rhun
+type: person
+kind: person
+names:
+  en: "Fixture Rhun"
+summary: >-
+  Test fixture, not content. Teacher of arms to the three brothers, born in a pot from the seed of the sage Fixture Hesh.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.71" }
+sequence: { corpus: fixture-epic, book: 1, order: 21 }
+datings:
+  - { profile: fixture-war, phase: before-war }
+origin:
+  mode: pot
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.72" }]
+  note: "The sage's seed is kept in a pot, and the child is born from it."
+bonds:
+  - { bond: child-of, target: person.fixture-hesh, role: father, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.70" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

@@ -1,0 +1,25 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-arv
+type: person
+kind: person
+names:
+  en: "Fixture Arv"
+summary: >-
+  Test fixture, not content. Minister of Fixture Calen in the invented Fixture epic.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.74" }
+sequence: { corpus: fixture-epic, book: 1, order: 22 }
+datings:
+  - { profile: fixture-war, phase: before-war }
+bonds:
+  - { bond: minister-of, target: person.fixture-calen, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.73" }] }
+  - { bond: pupil-of, target: person.fixture-rhun, status: conditional, telling: fixture-main, note: "The teacher says he will teach him if he first serves a year.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.78" }] }
+  - { bond: slain-by, target: person.fixture-tovan, status: foretold, speaker: person.fixture-hesh, telling: fixture-main, note: "The sage foretells his death at the rival heir's hand; the epic does not tell it.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.79" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

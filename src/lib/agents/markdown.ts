@@ -22,6 +22,9 @@ import {
   KIN_RELATION_INBOUND_LABELS,
   KIN_RELATION_LABELS,
   PARENTAGE_LABELS,
+  PORTION_LABELS,
+  BOND_STATUS_LABELS,
+  ORIGIN_MODE_LABELS,
   KIND_LABELS,
   METHOD_LABELS,
   READING_LEVEL_LABELS,
@@ -33,7 +36,7 @@ import {
 import { primaryDating, rankDatings, summarizeDatings } from '../content/lens';
 import { buildReferences, toCitationUse, type CitedBy, type EntityContext } from '../content/references';
 import { relationGroups } from '../content/relations';
-import { FAMILY_GROUPS, kinshipOf, type Family, type KinLink } from '../content/kinship';
+import { FAMILY_GROUPS, kinshipOf, parseNodeRef, type Family, type KinLink, type TieLink } from '../content/kinship';
 import { debateHref, debatePlacement, placementLabel, publishedDebates } from '../content/debates';
 import { learnHref, pathPlacement, pathsForEntity, resolveSteps } from '../content/learning';
 import { entityHref, kaalchakraHref, sourceHref } from '../content/hrefs';
@@ -171,7 +174,7 @@ function years(x: { from?: number; to?: number }): string {
 
 /* ---------- Entities ---------- */
 
-const FAMILY_HEADINGS: Record<(typeof FAMILY_GROUPS)[number], string> = { parents: 'Parents', spouses: 'Spouses', siblings: 'Siblings', children: 'Children', coSpouses: 'Co-spouses', inLaws: 'In-laws' };
+const FAMILY_HEADINGS: Record<(typeof FAMILY_GROUPS)[number], string> = { parents: 'Parents', spouses: 'Spouses', siblings: 'Siblings', children: 'Children', coSpouses: 'Co-spouses', inLaws: 'In-laws', siblingsInLaw: 'Siblings-in-law', cousins: 'Cousins' };
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
@@ -183,31 +186,56 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 function familySection(ctx: MarkdownContext, e: Entity, refs: References): string[] {
   const g = ctx.graph;
   const family: Family | undefined = kinshipOf(g).get(e.id);
-  if (!family) return [];
+  if (!family && !e.origin) return [];
   const person = (id: string) => {
     const other = g.entities.get(id);
-    return other ? link(ctx, other.names.en, entityHref(other.id)) : escapeMarkdown(id);
+    if (other) return link(ctx, other.names.en, entityHref(other.id));
+    // A name-only member of a catalogue has a name and no page.
+    const node = parseNodeRef(id);
+    const member = node && g.lineages.find((l) => l.id === node.lineage)?.members.find((m) => 'node' in m && m.node === node.node);
+    return escapeMarkdown(member && 'node' in member ? member.name.en : id);
   };
   const told = (telling: string) => fmtTold(g.tellings.get(telling)?.label ?? telling);
   const kin = (l: KinLink) =>
     `- ${capital(KIN_LABELS[l.term])}: ${person(l.id)}` +
     (l.parentage ? `, ${PARENTAGE_LABELS[l.parentage]}` : '') +
+    (l.patronymic ? ' (read from a patronymic)' : '') +
     (l.via?.length ? `, through ${l.via.map(person).join(' and ')}` : '') +
+    (l.legal ? ', and of the same father in law' : '') +
+    (l.marriage ? `, ${escapeMarkdown(l.marriage)}` : '') +
+    (l.contested ? `, ${BOND_STATUS_LABELS.contested}` : '') +
     `. ${told(l.telling)}.` +
     (l.note ? ` ${escapeMarkdown(l.note)}` : '') +
     (l.sources?.length ? ` Sources: ${refs.marker(l.sources)}` : '');
   const out = ['## Family', '', 'Each line gives a tie as one telling of the story states it, with that telling named. A tie without a source line is derived from the parent, child and spouse ties of the same telling.', ''];
+  if (e.origin) {
+    out.push('### Origin', '', `- ${capital(ORIGIN_MODE_LABELS[e.origin.mode])}. ${told(e.origin.telling)}.${e.origin.note ? ` ${escapeMarkdown(e.origin.note)}` : ''} Sources: ${refs.marker(e.origin.sources)}`, '');
+  }
+  if (!family) return out;
+  // What the other person is to this one, or this one to them: "Maternal uncle: X", "slain by X", "slew Y".
+  const tie = (t: TieLink) => {
+    const label = t.relation ? `${(t.direction === 'outbound' ? KIN_RELATION_LABELS : KIN_RELATION_INBOUND_LABELS)[t.relation]}:` : t.direction === 'outbound' ? BOND_LABELS[t.bond] : BOND_INBOUND_LABELS[t.bond];
+    const event = t.event ? g.entities.get(t.event) : undefined;
+    return `${capital(label)} ${person(t.id)}${t.portion ? `, ${PORTION_LABELS[t.portion]}` : ''}${event ? `, in ${link(ctx, event.names.en, entityHref(event.id))}` : ''}${t.contested ? `, ${BOND_STATUS_LABELS.contested}` : ''}`;
+  };
+  const how = (t: { role?: string; parentage?: keyof typeof PARENTAGE_LABELS }) => (t.role && t.parentage ? ` (as ${t.role}, ${PARENTAGE_LABELS[t.parentage]})` : '');
   for (const group of FAMILY_GROUPS) {
     if (!family[group].length) continue;
     out.push(`### ${FAMILY_HEADINGS[group]}`, '', ...family[group].map(kin), '');
   }
   if (family.ties.length) {
     out.push('### Other bonds', '', `Each line reads "${escapeMarkdown(e.names.en)} <bond> <person>"; a line that names a kinship says what that person is to ${escapeMarkdown(e.names.en)}, as the text states it.`, '');
-    for (const t of family.ties) {
-      // A stated kinship names what the other person is to this one: "Maternal uncle: X", and from the other end "Sister's child: Y".
-      const label = t.relation ? `${(t.direction === 'outbound' ? KIN_RELATION_LABELS : KIN_RELATION_INBOUND_LABELS)[t.relation]}:` : t.direction === 'outbound' ? BOND_LABELS[t.bond] : BOND_INBOUND_LABELS[t.bond];
-      out.push(`- ${capital(label)} ${person(t.id)}. ${told(t.telling)}.${t.note ? ` ${escapeMarkdown(t.note)}` : ''} Sources: ${refs.marker(t.sources)}`);
-    }
+    for (const t of family.ties) out.push(`- ${tie(t)}. ${told(t.telling)}.${t.note ? ` ${escapeMarkdown(t.note)}` : ''} Sources: ${refs.marker(t.sources)}`);
+    out.push('');
+  }
+  if (family.asserted.length) {
+    out.push('### Said by a character', '', 'A tie on this list is asserted by a character of the story, not stated by its narrator. It is recorded as that character\'s statement and enters none of the lists above.', '');
+    for (const t of family.asserted) out.push(`- ${tie(t)}${how(t)}, as ${person(t.speaker)} says. ${told(t.telling)}.${t.note ? ` ${escapeMarkdown(t.note)}` : ''} Sources: ${refs.marker(t.sources)}`);
+    out.push('');
+  }
+  if (family.qualified.length) {
+    out.push('### Denied, conditional or foretold', '', 'A tie on this list is one its telling denies, states under a condition it leaves open, or only foretells. It enters none of the lists above.', '');
+    for (const t of family.qualified) out.push(`- ${tie(t)}${how(t)}: ${BOND_STATUS_LABELS[t.status]}${t.speaker ? `, as ${person(t.speaker)} says` : ''}. ${told(t.telling)}.${t.note ? ` ${escapeMarkdown(t.note)}` : ''} Sources: ${refs.marker(t.sources)}`);
     out.push('');
   }
   return out;

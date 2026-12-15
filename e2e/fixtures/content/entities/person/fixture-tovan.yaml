@@ -1,0 +1,31 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-tovan
+type: person
+kind: person
+names:
+  en: "Fixture Tovan"
+summary: >-
+  Test fixture, not content. Heir of the rival house, born in two halves to two mothers and joined into one child: the case of two mothers by birth.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.84" }
+sequence: { corpus: fixture-epic, book: 1, order: 26 }
+datings:
+  - { profile: fixture-war, phase: war }
+origin:
+  mode: joined-halves
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.85" }]
+  note: "Each queen bears half a child; the halves are joined and live."
+bonds:
+  - { bond: child-of, target: person.fixture-ulan, role: father, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.80" }] }
+  - { bond: child-of, target: person.fixture-vena, role: mother, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.81" }] }
+  - { bond: child-of, target: person.fixture-wyn, role: mother, parentage: birth, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.82" }] }
+  - { bond: slain-by, target: person.fixture-ivar, telling: fixture-main, event: event.fixture-war-day-01, sources: [{ id: src.fixture-epic-edition, locator: "1.1.83" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

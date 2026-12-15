@@ -387,7 +387,7 @@ describe('sitemap.xml', () => {
 
 describe('llms.txt', () => {
   const manifest: Manifest = {
-    schemaVersion: 3,
+    schemaVersion: 4,
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     contentCommitDate: '2026-12-01T00:00:00.000Z',

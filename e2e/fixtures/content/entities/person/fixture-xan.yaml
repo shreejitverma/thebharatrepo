@@ -1,0 +1,29 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-xan
+type: person
+kind: person
+names:
+  en: "Fixture Xan"
+summary: >-
+  Test fixture, not content. A child granted to Fixture Noru as a boon, born from a fruit: the case of parentage by boon and of an origin of another kind.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.54" }
+sequence: { corpus: fixture-epic, book: 1, order: 17 }
+datings:
+  - { profile: fixture-war, phase: war }
+origin:
+  mode: other
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.55" }]
+  note: "Born from a fruit the sage gives the king."
+bonds:
+  - { bond: child-of, target: person.fixture-noru, role: father, parentage: boon, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.53" }] }
+  - { bond: child-of, target: person.fixture-ulan, role: father, parentage: birth, status: denied, telling: fixture-main, note: "The rival king denies before his court that the child is his.", sources: [{ id: src.fixture-epic-edition, locator: "1.1.54" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

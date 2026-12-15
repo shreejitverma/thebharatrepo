@@ -12,3 +12,15 @@
   family: folk
   editions:
     - src.e2e-fixture-second-recension
+# The Fixture epic (docs/mahabharata/design.md, "Fixtures"): a corpus with a default telling of its own.
+- id: fixture-main
+  label: Fixture epic, main telling (test fixture)
+  family: critical
+  corpus: fixture-epic
+  editions: [src.fixture-epic-edition]
+  default: true
+- id: fixture-variant
+  label: Fixture epic, a regional variant (test fixture)
+  family: regional
+  corpus: fixture-epic
+  editions: [src.fixture-epic-edition]

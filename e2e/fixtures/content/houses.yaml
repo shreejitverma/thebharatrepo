@@ -1,0 +1,11 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+- id: house.fixture-lunar
+  label: Fixture Lunar house (test fixture)
+  corpus: fixture-epic
+- id: house.fixture-rival
+  label: Fixture rival house (test fixture)
+  corpus: fixture-epic

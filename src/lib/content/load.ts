@@ -10,6 +10,10 @@
  *   content/tellings.yaml                 registry of the named tellings of a story (bonds and lineages cite one)
  *   content/lineages/<slug>.yaml          one recitation of a house's line, id = lineage.<slug>
  *   content/clusters.yaml                 registry of the Kaalchakra's wheel clusters
+ *   content/corpora.yaml                  registry of the story corpora an entity can belong to
+ *   content/houses.yaml                   registry of the houses a lineage belongs to
+ *   content/dating-profiles.yaml          traditional reckonings of one anchor event, and phases relative to it
+ *   content/locator-shapes/<id>.json      verse counts of an edition, for the locator check (see locators.ts)
  *   _content/<category>/<slug>.md         articles (frontmatter + Markdown with [@src.id, locator] citations)
  *   content/i18n/<locale>/...             translations of the above, one file per record (see translations.ts)
  *
@@ -26,7 +30,8 @@ import { checkRelations, type RelationStats } from './relations';
 import { checkBonds } from './kinship';
 import { checkLineages } from './lineages';
 import { checkClusters } from './clusters';
-import { locatorMismatch, parseLocatorScheme, type LocatorScheme } from './locators';
+import { describeScheme, locatorMismatch, parseLocatorScheme, shapeProblems, type LocatorScheme, type LocatorShape } from './locators';
+import { checkCorpusEntities, checkNames, checkRegistries, registryKey, type RuleProblem } from './corpus-rules';
 import { unfinishedFields } from './scaffold-markers';
 import { watchContent, type ContentWatch } from './watch';
 import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
@@ -47,18 +52,28 @@ import {
   ArticleFrontmatterSchema,
   CATEGORIES,
   ClusterSchema,
+  CorpusSchema,
   CorrectionSchema,
+  DatingProfileLineSchema,
+  DatingProfileSchema,
   DebateSchema,
   EntitySchema,
+  HouseSchema,
   LearningPathSchema,
   LineageSchema,
+  LocatorShapeSchema,
   SourceSchema,
   TellingSchema,
   citationId,
+  expandDatingProfile,
+  isProfileLine,
   isTraditional,
   type ArticleFrontmatter,
   type CitationRef,
   type Cluster,
+  type Corpus,
+  type DatingProfile,
+  type House,
   type DatingMethod,
   type Correction,
   type Debate,
@@ -124,6 +139,12 @@ export interface ContentRecords<T extends ArticleMetadata = Article> {
   lineages?: LineageDoc[];
   /** The rows of every content root's clusters.yaml, in file order. */
   clusters?: ContentRecord<Cluster>[];
+  /** The rows of every content root's corpora.yaml, houses.yaml and dating-profiles.yaml, in file order. */
+  corpora?: ContentRecord<Corpus>[];
+  houses?: ContentRecord<House>[];
+  datingProfiles?: ContentRecord<DatingProfile>[];
+  /** Verse counts of editions (locator-shapes/<id>.json). A check aid: never exported, so absent from a re-imported archive. */
+  locatorShapes?: ContentRecord<LocatorShape>[];
 }
 
 export interface ContentGraph<T extends ArticleMetadata = Article> {
@@ -140,6 +161,10 @@ export interface ContentGraph<T extends ArticleMetadata = Article> {
   lineages: LineageDoc[];
   /** The wheel clusters, in registry order. */
   clusters: Cluster[];
+  /** The story corpora, the houses and the dating profiles by id, in registry order. */
+  corpora: Map<string, Corpus>;
+  houses: Map<string, House>;
+  datingProfiles: Map<string, DatingProfile>;
   /** entity id -> articles about it */
   articlesByEntity: Map<string, T[]>;
   /** entity id -> entities pointing at it */
@@ -489,13 +514,24 @@ export function readContentRecords(
     else for (const message of formatZod(parsed.error)) errors.push({ file: rel(file), message });
   }
 
+  // Dating profiles come before the entities: an entity's dating line may name one.
+  records.datingProfiles = loadRegistry(roots, 'dating-profiles.yaml', (raw) => DatingProfileSchema.safeParse(raw), errors);
+  const profiles = new Map<string, DatingProfile>();
+  for (const { data } of records.datingProfiles) if (!profiles.has(data.id)) profiles.set(data.id, data);
+
   for (const file of roots.flatMap((r) => walk(path.join(r, 'entities'), '.yaml', strays))) {
-    const raw = readYaml(file, errors);
-    if (raw === undefined) continue;
-    const rawDatings = (raw as { datings?: unknown } | null)?.datings;
+    const authored = readYaml(file, errors);
+    if (authored === undefined) continue;
+    const rawDatings = (authored as { datings?: unknown } | null)?.datings;
     for (const message of [...rawNegativeYears(rawDatings), ...deepTimeBceYears(rawDatings)]) {
       errors.push({ file: rel(file), message });
     }
+    const expanded = expandProfileLines(authored, profiles);
+    if ('problems' in expanded) {
+      for (const message of expanded.problems) errors.push({ file: rel(file), message });
+      continue;
+    }
+    const raw = expanded.raw;
     const parsed = EntitySchema.safeParse(raw);
     if (parsed.success) records.entities.push({ file: rel(file), data: parsed.data });
     else for (const message of formatZod(parsed.error)) errors.push({ file: rel(file), message });
@@ -559,6 +595,9 @@ export function readContentRecords(
   records.learningPaths = loadLearningPaths(roots, errors, strays);
   records.tellings = loadRegistry(roots, 'tellings.yaml', (raw) => TellingSchema.safeParse(raw), errors);
   records.clusters = loadRegistry(roots, 'clusters.yaml', (raw) => ClusterSchema.safeParse(raw), errors);
+  records.corpora = loadRegistry(roots, 'corpora.yaml', (raw) => CorpusSchema.safeParse(raw), errors);
+  records.houses = loadRegistry(roots, 'houses.yaml', (raw) => HouseSchema.safeParse(raw), errors);
+  records.locatorShapes = loadLocatorShapes(roots, errors);
   records.lineages = loadTyped(roots, 'lineages', 'lineage', (raw) => LineageSchema.safeParse(raw), errors, strays);
   records.translations = loadTranslations(roots, errors, strays);
 
@@ -609,7 +648,9 @@ export function assembleContent<T extends ArticleMetadata>(
   for (const { file, data: entity } of records.entities) {
     for (const message of unfinishedFields(entity)) errors.push({ file, message });
     const text = [entity.summary, entity.summaries?.kids, entity.summaries?.teen, ...entity.claims.map((c) => c.text)].join(' ');
-    checkDatingYears(file, entity.datings, text);
+    // A dating profile's datings are computed from its reckonings, not typed, so the typing-slip checks pass them by:
+    // a phase one year after an epoch would otherwise read as that epoch written one year out.
+    checkDatingYears(file, entity.datings, text, entity.datingProfile ? (d) => isTraditional(d.method) : undefined);
     const expected = `${path.basename(path.dirname(file))}.${path.basename(file, '.yaml')}`;
     if (entity.id !== expected) errors.push({ file, message: `id ${entity.id} must match path (${expected})` });
     const previous = entityFile.get(entity.id);
@@ -618,8 +659,9 @@ export function assembleContent<T extends ArticleMetadata>(
     entityFile.set(entity.id, file);
   }
 
-  function checkDatingYears(file: string, datings: Entity['datings'], text: string) {
+  function checkDatingYears(file: string, datings: Entity['datings'], text: string, skip?: (d: Entity['datings'][number]) => boolean) {
     datings.forEach((d, i) => {
+      if (skip?.(d)) return;
       const context = `${text} ${d.label ?? ''} ${d.note ?? ''}`;
       for (const n of bceOffByOne(d.range, context)) {
         errors.push({ file, message: `datings[${i}]: endpoint is written as "${n + 1} BCE" but the text says "${n} BCE"; check which is meant` });
@@ -653,7 +695,37 @@ export function assembleContent<T extends ArticleMetadata>(
     const parsed = s.locatorScheme ? parseLocatorScheme(s.locatorScheme) : undefined;
     if (parsed?.ok) schemes.set(s.id, parsed.scheme);
   }
-  /** A cited source must exist under its live id, and a locator must fit the source's locator scheme when it has one. */
+  // Verse counts of editions, by shape id: the second level of the locator check (locators.ts). A source names its
+  // shape, so one shape serves every source record of the same numbering and no shape file names a source.
+  const shapes = new Map<string, LocatorShape>();
+  const shapeFile = new Map<string, string>();
+  for (const { file, data: shape } of records.locatorShapes ?? []) {
+    if (path.basename(file) !== `${shape.id}.json`) errors.push({ file, message: `a locator shape is named after its id: ${shape.id} belongs in locator-shapes/${shape.id}.json` });
+    else if (shapes.has(shape.id)) reportConflict(file, shapeFile.get(shape.id)!, `duplicate locator shape id ${shape.id}`);
+    else {
+      shapes.set(shape.id, shape);
+      shapeFile.set(shape.id, file);
+    }
+  }
+  const shapeOf = new Map<string, LocatorShape>();
+  const usedShapes = new Set<string>();
+  for (const source of sources.values()) {
+    if (!source.locatorShape) continue;
+    const shape = shapes.get(source.locatorShape);
+    usedShapes.add(source.locatorShape);
+    // A re-imported archive carries no shape files (records.locatorShapes is absent), so there the name alone stands.
+    if (!shape) {
+      if (records.locatorShapes) errors.push({ file: sourceFile.get(source.id)!, message: `locatorShape: unknown locator shape ${source.locatorShape}; shapes are the files of locator-shapes/` });
+    } else if (shape.scheme !== source.locatorScheme) {
+      errors.push({ file: sourceFile.get(source.id)!, message: `locatorShape: shape ${shape.id} is written in the ${shape.scheme} scheme, and the source's locatorScheme is ${source.locatorScheme}` });
+    } else shapeOf.set(source.id, shape);
+  }
+  const unusedShapes = [...shapes.keys()].filter((id) => !usedShapes.has(id));
+
+  /**
+   * A cited source must exist under its live id, a locator must fit the source's locator scheme when it has one,
+   * and where the source names a shape the cited chapter and verse must exist in the edition.
+   */
   const checkSource = (file: string, where: string, id: string, locator?: string) => {
     if (id.startsWith('!invalid:')) errors.push({ file, message: `${where}: malformed citation "${id.slice(9)}"` });
     else if (sourceAliases.has(id)) errors.push({ file, message: `${where}: ${id} is a former id of ${sourceAliases.get(id)}; cite that id` });
@@ -661,7 +733,9 @@ export function assembleContent<T extends ArticleMetadata>(
     else if (locator !== undefined && schemes.has(id)) {
       const scheme = schemes.get(id)!;
       const misfit = locatorMismatch(scheme, locator);
-      if (misfit !== null) errors.push({ file, message: `${where}: locator "${locator}" does not fit the locator scheme of ${id} (${scheme.source})${misfit === locator ? '' : `: "${misfit}"`}` });
+      if (misfit !== null) errors.push({ file, message: `${where}: locator "${locator}" does not fit the locator scheme of ${id} (${describeScheme(scheme)})${misfit === locator ? '' : `: "${misfit}"`}` });
+      const shape = shapeOf.get(id);
+      if (scheme.named && shape) for (const problem of shapeProblems(scheme.named, locator, shape)) errors.push({ file, message: `${where}: ${id}: locator ${problem}` });
     }
   };
   const cite = (file: string, where: string, ref: CitationRef) => checkSource(file, where, citationId(ref), typeof ref === 'string' ? undefined : ref.locator);
@@ -679,7 +753,10 @@ export function assembleContent<T extends ArticleMetadata>(
     telling.editions.forEach((id, i) => checkSource(file, `telling ${telling.id}: editions[${i}]`, id));
     for (const id of telling.editions.filter((x, i, all) => all.indexOf(x) !== i)) errors.push({ file, message: `telling ${telling.id}: edition ${id} is listed twice` });
   }
-  const defaults = [...tellingRows.values()].filter((t) => t.default);
+  // The registry's own default is the default telling that belongs to no corpus, and where every default belongs to
+  // a corpus, the first of them. Each corpus has one default of its own at most (checkRegistries).
+  const allDefaults = [...tellingRows.values()].filter((t) => t.default);
+  const defaults = allDefaults.some((t) => !t.corpus) ? allDefaults.filter((t) => !t.corpus) : allDefaults.slice(0, 1);
   if (tellingRows.size > 0 && defaults.length !== 1) {
     const file = tellingFile.get((defaults[1] ?? [...tellingRows.values()][0]).id)!;
     errors.push({ file, message: defaults.length === 0 ? 'no telling is the default; mark exactly one row default: true' : `${defaults.length} tellings are marked default (${defaults.map((t) => t.id).join(', ')}); exactly one is` });
@@ -706,6 +783,8 @@ export function assembleContent<T extends ArticleMetadata>(
     e.extents?.forEach((x, i) => x.sources.forEach((s) => cite(file, `extents[${i}]`, s)));
     e.routes?.forEach((r, i) => r.sources.forEach((s) => cite(file, `routes[${i}]`, s)));
     e.bonds?.forEach((b, i) => b.sources.forEach((s) => cite(file, `bonds[${i}]`, s)));
+    e.origin?.sources.forEach((s) => cite(file, 'origin', s));
+    e.battle?.formations.forEach((f, i) => f.sources.forEach((s) => cite(file, `battle.formations[${i}]`, s)));
     const attestedIn = new Set<string>();
     e.attested?.forEach((a, i) => {
       checkSource(file, `attested[${i}]`, a.source, a.locator);
@@ -792,20 +871,57 @@ export function assembleContent<T extends ArticleMetadata>(
 
   const lineages = records.lineages ?? [];
   const lineageFile = new Map(lineages.map((l) => [l.id, l.file]));
-  for (const l of lineages) cite(l.file, 'source', l.source);
-  for (const p of checkLineages(lineages, entities, tellingIds)) errors.push({ file: lineageFile.get(p.id) ?? p.id, message: p.message });
+  // The registries of corpora, houses and dating profiles, each over every content root.
+  /** The file of each record a corpus rule can be filed against: entities and registry rows. */
+  const ruleFile = new Map<string, string>(entityFile);
+  for (const [id, file] of tellingFile) ruleFile.set(registryKey('telling', id), file);
+  const register = <T extends { id: string }>(rows: ContentRecord<T>[] | undefined, registry: 'corpus' | 'house' | 'dating-profile', noun: string) => {
+    const into = new Map<string, T>();
+    for (const { file, data } of rows ?? []) {
+      if (into.has(data.id)) reportConflict(file, ruleFile.get(registryKey(registry, data.id))!, `duplicate ${noun} id ${data.id}`);
+      else {
+        into.set(data.id, data);
+        ruleFile.set(registryKey(registry, data.id), file);
+      }
+    }
+    return into;
+  };
+  const corpora = register(records.corpora, 'corpus', 'corpus');
+  const houses = register(records.houses, 'house', 'house');
+  const datingProfiles = register(records.datingProfiles, 'dating-profile', 'dating profile');
+  for (const p of datingProfiles.values()) {
+    for (const r of p.reckonings) r.sources.forEach((s) => cite(ruleFile.get(registryKey('dating-profile', p.id))!, `dating profile ${p.id}: reckoning ${r.id}`, s));
+  }
+
+  for (const l of lineages) {
+    cite(l.file, 'source', l.source);
+    l.sharedBonds?.forEach((b, i) => b.sources?.forEach((s) => cite(l.file, `sharedBonds[${i}]`, s)));
+    // A member's own locator is a place in the lineage's source.
+    l.members.forEach((m, i) => {
+      if (m.locator !== undefined) checkSource(l.file, `members[${i}]`, l.source.id, m.locator);
+    });
+  }
+  for (const p of checkLineages(lineages, entities, tellingIds, new Set(houses.keys()))) errors.push({ file: lineageFile.get(p.id) ?? p.id, message: p.message });
 
   const clusterRows = records.clusters ?? [];
   const clusters = clusterRows.map(({ data }) => data);
   const clusterFile = clusterRows[0]?.file ?? 'content/clusters.yaml';
   const clusterCheck = checkClusters(clusters, entities.values());
   for (const message of clusterCheck.errors) errors.push({ file: clusterFile, message });
+  for (const { file, data } of clusterRows) ruleFile.set(registryKey('cluster', data.id), file);
+
+  const registries = { corpora, tellings, houses, datingProfiles, clusters };
+  const names = checkNames(entities.values());
+  const filed = (problems: RuleProblem[]) => problems.map((p) => ({ file: ruleFile.get(p.key) ?? p.key, message: p.message }));
+  errors.push(...filed([...checkRegistries(registries, entities), ...checkCorpusEntities(entities, registries, unknownEntity), ...names.errors]));
 
   const relations = checkRelations(entities.values());
   const warnings = [...relations.warnings, ...bondProblems.filter((b) => b.warning)].map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message })).concat(clusterCheck.warnings.map((message) => ({ file: clusterFile, message })));
+  warnings.push(...filed(names.warnings));
+  for (const id of unusedShapes) warnings.push({ file: shapeFile.get(id)!, message: `no source names locator shape ${id} (locatorShape: ${id}), so nothing is checked against it` });
   const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths }, errors, warnings);
 
-  return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
+  return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
 }
 
 /* ---------- Debates and learning paths ---------- */
@@ -862,6 +978,57 @@ function loadRegistry<T>(roots: string[], name: string, parse: (raw: unknown) =>
       if (parsed.success) out.push({ file: rel(file), data: parsed.data });
       else for (const m of formatZod(parsed.error)) errors.push({ file: rel(file), message: `[${i}] ${m}` });
     });
+  }
+  return out;
+}
+
+/**
+ * Replaces the dating line `{ profile, phase }` of an authored entity with the datings that phase of the profile
+ * stands for, in place, and records which profile and phase they came from (`datingProfile`). An entity names one
+ * profile line at most. Returns the problems instead when the line cannot be expanded; the entity is then not
+ * loaded, since its datings are unknown.
+ */
+export function expandProfileLines(authored: unknown, profiles: ReadonlyMap<string, DatingProfile>): { raw: unknown } | { problems: string[] } {
+  if (typeof authored !== 'object' || authored === null || Array.isArray(authored)) return { raw: authored };
+  const entity = authored as { datings?: unknown; datingProfile?: unknown };
+  if (entity.datingProfile !== undefined) {
+    return { problems: ['datingProfile is written by the loader; among the datings write the line { profile: <id>, phase: <id> } instead'] };
+  }
+  if (!Array.isArray(entity.datings) || !entity.datings.some(isProfileLine)) return { raw: authored };
+  const lines = entity.datings.filter(isProfileLine);
+  if (lines.length > 1) return { problems: [`datings: ${lines.length} dating profile lines; an entity takes its traditional datings from one profile and one phase`] };
+  const index = entity.datings.findIndex(isProfileLine);
+  const line = DatingProfileLineSchema.safeParse(lines[0]);
+  if (!line.success) return { problems: formatZod(line.error).map((m) => `datings[${index}]: ${m}`) };
+  const profile = profiles.get(line.data.profile);
+  if (!profile) return { problems: [`datings[${index}]: unknown dating profile ${line.data.profile}; profiles are registered in content/dating-profiles.yaml`] };
+  const datings = expandDatingProfile(profile, line.data.phase);
+  if (!datings) return { problems: [`datings[${index}]: dating profile ${profile.id} has no phase ${line.data.phase}; its phases are ${profile.phases.map((p) => p.id).join(', ')}`] };
+  return { raw: { ...entity, datings: entity.datings.flatMap((d) => (isProfileLine(d) ? datings : [d])), datingProfile: line.data } };
+}
+
+/** Reads <root>/locator-shapes/<id>.json for every root. */
+function loadLocatorShapes(roots: string[], errors: ContentProblem[]): ContentRecord<LocatorShape>[] {
+  const out: ContentRecord<LocatorShape>[] = [];
+  for (const dir of roots.map((r) => path.join(r, 'locator-shapes')).filter((d) => fs.existsSync(d))) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entry.name.startsWith('.')) continue;
+      const file = path.join(dir, entry.name);
+      if (!entry.isFile() || !entry.name.endsWith('.json')) {
+        errors.push({ file: rel(file), message: 'unexpected file: locator-shapes holds one <shape-id>.json per edition' });
+        continue;
+      }
+      let raw: unknown;
+      try {
+        raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      } catch (e) {
+        errors.push({ file: rel(file), message: `JSON parse error: ${(e as Error).message}` });
+        continue;
+      }
+      const parsed = LocatorShapeSchema.safeParse(raw);
+      if (parsed.success) out.push({ file: rel(file), data: parsed.data });
+      else for (const m of formatZod(parsed.error)) errors.push({ file: rel(file), message: m });
+    }
   }
   return out;
 }

@@ -1,0 +1,39 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: lineage.fixture-lunar-verse
+kind: recitation
+house: house.fixture-lunar
+telling: fixture-main
+context: The invented verse genealogy of the Fixture Lunar house, recited to a king by a bard.
+source: { id: src.fixture-epic-edition, locator: "1.2.1-20" }
+members:
+  - node: fixture-amun
+    name: { en: Fixture Amun }
+  - node: fixture-besh
+    name: { en: Fixture Besh }
+    link: child
+  - entity: person.fixture-orun
+    link: descendant
+    locator: "1.2.3"
+  - entity: person.fixture-belan
+    link: child
+    mother: { name: { en: Fixture Cira } }
+  - entity: person.fixture-calen
+    link: child
+    mother: { entity: person.fixture-dara }
+  - entity: person.fixture-garen
+    link: child
+    # The verse names the sage who begot him beside the king he follows.
+    begetter: { entity: person.fixture-hesh }
+  # The recitation branches here: the three sons each follow Fixture Calen, not one another.
+  - entity: person.fixture-ivar
+    link: child
+    parent: person.fixture-calen
+  - entity: person.fixture-kesh
+    link: child
+    parent: person.fixture-calen
+    mother: { entity: person.fixture-fara }
+review: { status: draft, author: test-fixture }

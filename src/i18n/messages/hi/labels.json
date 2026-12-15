@@ -102,7 +102,14 @@
     "minister-of": "मंत्री",
     "servant-of": "सेवक",
     "slain-by": "वध करने वाले",
-    "cursed-by": "शाप देने वाले"
+    "cursed-by": "शाप देने वाले",
+    "reborn-as": "पुनर्जन्म",
+    "pupil-of": "शिष्य",
+    "charioteer-of": "सारथी",
+    "sworn-friend-of": "प्रतिज्ञाबद्ध मित्र",
+    "boon-from": "वर देने वाले",
+    "purohita-of": "पुरोहित",
+    "friend-of": "मित्र"
   },
   "bondInbound": {
     "child-of": "माता-पिता",
@@ -114,7 +121,14 @@
     "minister-of": "इनके मंत्री",
     "servant-of": "स्वामी",
     "slain-by": "इनके द्वारा वध",
-    "cursed-by": "इनके द्वारा शापित"
+    "cursed-by": "इनके द्वारा शापित",
+    "reborn-as": "पूर्वजन्म",
+    "pupil-of": "गुरु",
+    "charioteer-of": "इनके सारथी",
+    "sworn-friend-of": "प्रतिज्ञाबद्ध मित्र",
+    "boon-from": "इनसे वर पाने वाले",
+    "purohita-of": "इनके पुरोहित",
+    "friend-of": "मित्र"
   },
   "bondRole": {
     "father": "पिता",
@@ -126,7 +140,11 @@
     "foster": "पालन-पोषण से",
     "divine": "दैवी उत्पत्ति से",
     "boon": "वरदान से",
-    "emanation": "अंश रूप में"
+    "emanation": "अंश रूप में",
+    "legal": "विधि से",
+    "begetter": "जनक रूप में",
+    "ritual": "यज्ञ से",
+    "unstated": "ग्रंथ में अनिर्दिष्ट रूप से"
   },
   "kin": {
     "father": "पिता",
@@ -141,7 +159,10 @@
     "co-husband": "सह-पति",
     "co-spouse": "सह-जीवनसाथी",
     "parent-in-law": "सास-ससुर",
-    "child-in-law": "बहू या दामाद"
+    "child-in-law": "बहू या दामाद",
+    "legal-sibling": "विधि से भाई-बहन",
+    "sibling-in-law": "ससुराल पक्ष के भाई-बहन",
+    "cousin": "चचेरे या ममेरे भाई-बहन"
   },
   "kinRelation": {
     "maternal-uncle": "मामा",
@@ -155,7 +176,8 @@
     "parent-in-law": "सास-ससुर",
     "child-in-law": "बहू या दामाद",
     "sibling-in-law": "ससुराल पक्ष के भाई-बहन",
-    "sibling": "भाई-बहन"
+    "sibling": "भाई-बहन",
+    "twin": "जुड़वाँ"
   },
   "kinRelationInbound": {
     "maternal-uncle": "भांजा-भांजी",
@@ -169,7 +191,8 @@
     "parent-in-law": "बहू या दामाद",
     "child-in-law": "सास-ससुर",
     "sibling-in-law": "ससुराल पक्ष के भाई-बहन",
-    "sibling": "भाई-बहन"
+    "sibling": "भाई-बहन",
+    "twin": "जुड़वाँ"
   },
   "tellingFamily": {
     "valmiki": "वाल्मीकि रामायण",
@@ -179,17 +202,51 @@
     "jain": "जैन कथाएँ",
     "buddhist": "बौद्ध कथाएँ",
     "southeast-asian": "दक्षिण-पूर्व एशिया की कथाएँ",
-    "folk": "लोक और मंच परंपराएँ"
+    "folk": "लोक और मंच परंपराएँ",
+    "critical": "समीक्षित संस्करण",
+    "recension": "पाठ-शाखाएँ",
+    "vulgate": "प्रचलित पाठ",
+    "epic-supplement": "महाकाव्यों के परिशिष्ट",
+    "purana": "पुराण",
+    "vedic": "वैदिक ग्रंथ",
+    "persian": "फ़ारसी कथाएँ",
+    "modern": "आधुनिक पुनर्कथन"
   },
   "lineageLink": {
     "son": "पुत्र",
     "successor": "उत्तराधिकारी",
-    "descendant": "वंशज"
+    "descendant": "वंशज",
+    "child": "संतान"
   },
+  "portion": {
+    "full": "पूर्ण रूप से",
+    "partial": "अंश रूप से"
+  },
+  "bondStatus": {
+    "stated": "कथित",
+    "contested": "कथा में विवादित",
+    "denied": "कथा में अस्वीकृत",
+    "conditional": "शर्त के साथ कथित",
+    "foretold": "भविष्यवाणी"
+  },
+  "originMode": {
+    "womb": "गर्भ से जन्म",
+    "pot": "कलश से जन्म",
+    "reeds": "सरकंडों में जन्म",
+    "fire-altar": "यज्ञवेदी से जन्म",
+    "joined-halves": "दो अर्धभागों के जुड़ने से जन्म",
+    "other": "अन्य प्रकार से जन्म"
+  },
+  "lineageKind": {
+    "recitation": "वंश-पाठ",
+    "catalogue": "नाम-सूची"
+  },
+  "saidBy": "{speaker} के कथन के अनुसार",
   "asToldIn": "{telling} {locator} के अनुसार",
   "routeKind": {
     "trade": "व्यापार मार्ग",
-    "pilgrimage": "तीर्थ मार्ग"
+    "pilgrimage": "तीर्थ मार्ग",
+    "journey": "यात्रा मार्ग"
   },
   "readingLevel": {
     "adult": "पूर्ण",

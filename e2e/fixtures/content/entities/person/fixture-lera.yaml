@@ -1,0 +1,31 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-lera
+type: person
+kind: person
+names:
+  en: "Fixture Lera"
+summary: >-
+  Test fixture, not content. Born from a fire altar to Fixture Noru, and wife of three brothers at once: the case of one person with several spouses.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.45" }
+sequence: { corpus: fixture-epic, book: 1, order: 14 }
+datings:
+  - { profile: fixture-war, phase: war }
+origin:
+  mode: fire-altar
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.46" }]
+  note: "She rises full grown from the altar of her father's rite."
+bonds:
+  - { bond: child-of, target: person.fixture-noru, role: father, parentage: ritual, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.41" }] }
+  - { bond: spouse-of, target: person.fixture-garen, telling: fixture-main, marriage: "won at a contest of arms", sources: [{ id: src.fixture-epic-edition, locator: "1.1.42" }] }
+  - { bond: spouse-of, target: person.fixture-ivar, telling: fixture-main, marriage: "won at a contest of arms", sources: [{ id: src.fixture-epic-edition, locator: "1.1.43" }] }
+  - { bond: spouse-of, target: person.fixture-kesh, telling: fixture-main, marriage: "won at a contest of arms", sources: [{ id: src.fixture-epic-edition, locator: "1.1.44" }] }
+tags: ["test-fixture"]
+review: { status: draft, author: test-fixture }

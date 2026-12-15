@@ -168,7 +168,7 @@ describe('bond schema', () => {
     expect(BondSchema.safeParse(bond).success).toBe(true);
     expect(issues(BondSchema.safeParse({ ...bond, role: undefined, parentage: undefined }))).toEqual([
       'a child-of bond says which parent the target is: role father or mother',
-      'a child-of bond says how it holds: parentage birth, adoptive, foster, divine, boon, emanation',
+      'a child-of bond says how it holds: parentage birth, adoptive, foster, divine, boon, emanation, legal, begetter, ritual, unstated',
     ]);
     expect(issues(BondSchema.safeParse({ ...bond, bond: 'spouse-of' }))).toEqual(['role belongs to child-of bonds, not spouse-of', 'parentage belongs to child-of bonds, not spouse-of']);
   });
@@ -182,14 +182,14 @@ describe('bond schema', () => {
 
   it('has no inverse kinds to author: parent-of is not a bond', () => {
     expect(BondSchema.safeParse({ ...bond, bond: 'parent-of' }).success).toBe(false);
-    expect(BOND_KINDS).toEqual(['child-of', 'spouse-of', 'kin-of', 'incarnation-of', 'ally-of', 'devotee-of', 'minister-of', 'servant-of', 'slain-by', 'cursed-by']);
+    expect(BOND_KINDS).toEqual(['child-of', 'spouse-of', 'kin-of', 'incarnation-of', 'ally-of', 'devotee-of', 'minister-of', 'servant-of', 'slain-by', 'cursed-by', 'reborn-as', 'pupil-of', 'charioteer-of', 'sworn-friend-of', 'boon-from', 'purohita-of', 'friend-of']);
   });
 
   it('a kin-of bond says what the target is to this entity; no other bond does', () => {
     const kin = { bond: 'kin-of', target: p('rival-lord'), relation: 'maternal-uncle', telling: FIRST_TELLING, sources: [{ id: FIRST_SOURCE, locator: '2.2.3' }] };
     expect(BondSchema.safeParse(kin).success).toBe(true);
     expect(issues(BondSchema.safeParse({ ...kin, relation: undefined }))).toEqual([
-      'a kin-of bond says what the target is to this entity: relation maternal-uncle, paternal-uncle, maternal-aunt, paternal-aunt, grandparent, grandchild, nephew-niece, cousin, parent-in-law, child-in-law, sibling-in-law, sibling',
+      'a kin-of bond says what the target is to this entity: relation maternal-uncle, paternal-uncle, maternal-aunt, paternal-aunt, grandparent, grandchild, nephew-niece, cousin, parent-in-law, child-in-law, sibling-in-law, sibling, twin',
     ]);
     expect(BondSchema.safeParse({ ...kin, relation: 'uncle' }).success).toBe(false);
     expect(issues(BondSchema.safeParse({ ...bond, relation: 'sibling' }))).toEqual(['relation belongs to kin-of bonds, not child-of']);
@@ -507,7 +507,7 @@ describe('lineages', () => {
     const l = lineage();
     const { members } = l;
     expect(issues(LineageSchema.safeParse({ ...l, members: [{ ...members[0], link: 'son' }, ...members.slice(1)] }))).toEqual(['the first member follows nobody, so it has no link']);
-    expect(issues(LineageSchema.safeParse({ ...l, members: [members[0], { node: 'e2e-fixture-second-ancestor', name: { en: 'X' } }] }))).toEqual(['member e2e-fixture-second-ancestor must say how it follows the member before it: link son, successor, descendant']);
+    expect(issues(LineageSchema.safeParse({ ...l, members: [members[0], { node: 'e2e-fixture-second-ancestor', name: { en: 'X' } }] }))).toEqual(['member e2e-fixture-second-ancestor must say how it follows the member before it: link son, successor, descendant, child']);
     expect(issues(LineageSchema.safeParse({ ...l, members: [members[0]] }))).toEqual(['a lineage has at least two members']);
   });
 
@@ -707,11 +707,11 @@ describe('the fixture root beside the real content', () => {
     expect(g.errors).toEqual([]);
     // The fixture tellings follow the real registry, whose default telling stays first.
     expect(realTellings[0]).toBe('valmiki-ce');
-    expect([...g.tellings.keys()]).toEqual([...realTellings, FIRST_TELLING, SECOND_TELLING]);
-    expect(g.clusters.map((c) => c.id)).toEqual(['e2e-fixture-epic']);
+    expect([...g.tellings.keys()]).toEqual([...realTellings, FIRST_TELLING, SECOND_TELLING, 'fixture-main', 'fixture-variant']);
+    expect(g.clusters.map((c) => c.id)).toEqual(['e2e-fixture-epic', 'fixture-epic']);
     // Phase 1 adds no kinship to the published archive: every bond, lineage and cluster member is a fixture.
-    for (const e of g.entities.values()) if (e.bonds || e.corpus || e.attested) expect(e.id).toMatch(/^person\.e2e-fixture-/);
-    expect(g.lineages.every((l) => l.id.startsWith('lineage.e2e-fixture-'))).toBe(true);
+    for (const e of g.entities.values()) if (e.bonds || e.corpus || e.attested || e.origin || e.battle) expect(e.id).toMatch(/^(person|event)\.(e2e-)?fixture-/);
+    expect(g.lineages.every((l) => /^lineage\.(e2e-)?fixture-/.test(l.id))).toBe(true);
     expect(g.entities.get('person.rama')!.relations).toContainEqual(expect.objectContaining({ kind: 'related-to', target: 'person.vaivasvata-manu' }));
   }, 120_000);
 });

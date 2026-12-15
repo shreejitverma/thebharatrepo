@@ -9,3 +9,12 @@
   hub: /ramayana
   corpus: e2e-fixture-epic
   kind: person
+# The Fixture epic (docs/mahabharata/design.md, "Fixtures").
+- id: fixture-epic
+  label: Fixture epic (test fixture)
+  summary: >-
+    The figures of the fictional Fixture epic, dated only by its invented dating profile. The Kaalchakra draws them as one mark.
+  hub: /archive
+  corpus: fixture-epic
+  kind: person
+  rule: traditional-only

@@ -1,0 +1,21 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: person.fixture-jorun
+type: person
+kind: person
+names:
+  en: "Fixture Jorun"
+summary: >-
+  Test fixture, not content. An invented sky god of the Fixture epic, typed as a person with the tag deity: a divine begetter and the source of a mind-born son.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.21" }
+sequence: { corpus: fixture-epic, book: 1, order: 9 }
+datings:
+  - { profile: fixture-war, phase: before-war }
+tags: ["test-fixture", "deity"]
+review: { status: draft, author: test-fixture }

@@ -30,9 +30,14 @@ import {
   PARENTAGES,
   TELLING_FAMILIES,
   LINEAGE_LINKS,
+  LINEAGE_KINDS,
+  PORTIONS,
+  BOND_STATUSES,
+  ORIGIN_MODES,
+  TRADITIONAL_METHODS,
   isTraditional,
 } from './labels';
-import { parseLocatorScheme } from './locators';
+import { NAMED_SCHEME_IDS, parseLocatorScheme, type LocatorShape } from './locators';
 
 export * from './labels';
 
@@ -116,6 +121,8 @@ export type Dating = z.infer<typeof DatingSchema>;
 
 /** A telling id, as registered in content/tellings.yaml: "valmiki-ce", "kamban". */
 const TellingRef = z.string().regex(slug, 'a telling id from content/tellings.yaml, such as valmiki-ce');
+const PersonRef = z.string().regex(/^person\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'a person id, such as person.someone');
+const EVENT_ID = /^event\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const ClaimSchema = z.strictObject({
   text: z.string().min(10),
@@ -155,23 +162,132 @@ export const BondSchema = z
     parentage: z.enum(PARENTAGES).optional(),
     /** For kin-of: what the target is to this entity, as the text names it ("maternal-uncle": the target is this entity's maternal uncle). */
     relation: z.enum(KIN_RELATIONS).optional(),
+    /** For incarnation-of, and only where the telling says it: a full or a partial portion of the target. Absent when the telling does not say. */
+    portion: z.enum(PORTIONS).optional(),
+    /** For child-of: true when the bond is read from a patronymic form and no passage states the tie outright. */
+    patronymic: z.literal(true, { message: 'patronymic is true, or absent' }).optional(),
+    /**
+     * How the telling holds the bond, when it is not simply stated: contested, denied, conditional or foretold
+     * (BOND_STATUSES in labels.ts). Kinship is derived from stated and contested bonds only.
+     */
+    status: z.enum(BOND_STATUSES).optional(),
     telling: TellingRef,
     sources: z.array(LocatedCitation).min(1, 'every bond cites where its telling says so: at least one source with a locator'),
+    /**
+     * The character who asserts the bond, when the narrator does not state it. Such a bond is shown as that
+     * character's statement: it enters no derived kinship and no parent count (kinship.ts).
+     */
+    speaker: PersonRef.optional(),
+    /** For slain-by: the event in which it happens, such as one day of a war. */
+    event: z.string().regex(EVENT_ID, 'an event id, such as event.something').optional(),
+    /** For spouse-of: how the marriage is made, in a few words (a svayamvara, a gift, a gandharva marriage). Translatable. */
+    marriage: z.string().min(3).optional(),
     /** A qualification the text itself makes, such as the portion of a deity an incarnation carries. Translatable. */
     note: z.string().min(3).optional(),
   })
-  .superRefine((b, ctx) => {
-    if (b.bond === 'child-of') {
-      if (!b.role) ctx.addIssue({ code: 'custom', path: ['role'], message: 'a child-of bond says which parent the target is: role father or mother' });
-      if (!b.parentage) ctx.addIssue({ code: 'custom', path: ['parentage'], message: `a child-of bond says how it holds: parentage ${PARENTAGES.join(', ')}` });
-    } else {
-      if (b.role) ctx.addIssue({ code: 'custom', path: ['role'], message: `role belongs to child-of bonds, not ${b.bond}` });
-      if (b.parentage) ctx.addIssue({ code: 'custom', path: ['parentage'], message: `parentage belongs to child-of bonds, not ${b.bond}` });
-    }
-    if (b.bond === 'kin-of' && !b.relation) ctx.addIssue({ code: 'custom', path: ['relation'], message: `a kin-of bond says what the target is to this entity: relation ${KIN_RELATIONS.join(', ')}` });
-    if (b.bond !== 'kin-of' && b.relation) ctx.addIssue({ code: 'custom', path: ['relation'], message: `relation belongs to kin-of bonds, not ${b.bond}` });
-  });
+  .superRefine(checkBondShape);
 export type Bond = z.infer<typeof BondSchema>;
+
+/**
+ * The rules one bond keeps on its own, shared by a bond on an entity and a bond a catalogue gives its members
+ * (SharedBondSchema): which fields belong to which kind.
+ */
+function checkBondShape(b: { bond: (typeof BOND_KINDS)[number]; role?: unknown; parentage?: unknown; relation?: unknown; portion?: unknown; event?: unknown; marriage?: unknown; patronymic?: unknown }, ctx: z.RefinementCtx) {
+  if (b.bond === 'child-of') {
+    if (!b.role) ctx.addIssue({ code: 'custom', path: ['role'], message: 'a child-of bond says which parent the target is: role father or mother' });
+    if (!b.parentage) ctx.addIssue({ code: 'custom', path: ['parentage'], message: `a child-of bond says how it holds: parentage ${PARENTAGES.join(', ')}` });
+  } else {
+    if (b.role) ctx.addIssue({ code: 'custom', path: ['role'], message: `role belongs to child-of bonds, not ${b.bond}` });
+    if (b.parentage) ctx.addIssue({ code: 'custom', path: ['parentage'], message: `parentage belongs to child-of bonds, not ${b.bond}` });
+  }
+  if (b.bond === 'kin-of' && !b.relation) ctx.addIssue({ code: 'custom', path: ['relation'], message: `a kin-of bond says what the target is to this entity: relation ${KIN_RELATIONS.join(', ')}` });
+  if (b.bond !== 'kin-of' && b.relation) ctx.addIssue({ code: 'custom', path: ['relation'], message: `relation belongs to kin-of bonds, not ${b.bond}` });
+  if (b.bond !== 'incarnation-of' && b.portion) ctx.addIssue({ code: 'custom', path: ['portion'], message: `portion belongs to incarnation-of bonds, not ${b.bond}` });
+  if (b.bond !== 'slain-by' && b.event) ctx.addIssue({ code: 'custom', path: ['event'], message: `event belongs to slain-by bonds, not ${b.bond}` });
+  if (b.bond !== 'spouse-of' && b.marriage) ctx.addIssue({ code: 'custom', path: ['marriage'], message: `marriage belongs to spouse-of bonds, not ${b.bond}` });
+  if (b.bond !== 'child-of' && b.patronymic) ctx.addIssue({ code: 'custom', path: ['patronymic'], message: `patronymic belongs to child-of bonds, not ${b.bond}` });
+}
+
+/**
+ * A bond a catalogue gives every one of its members (content/lineages/, `sharedBonds`): the hundred sons of one
+ * father are each child-of that father. The telling is the catalogue's, and the sources are the catalogue's own
+ * source unless the bond names others. A name-only member receives the bond; an entity member carries its own
+ * bonds, which must agree (kinship.ts, catalogueDisagreements).
+ */
+export const SharedBondSchema = z
+  .strictObject({
+    bond: z.enum(BOND_KINDS),
+    target: z.string().regex(ENTITY_ID),
+    role: z.enum(BOND_ROLES).optional(),
+    parentage: z.enum(PARENTAGES).optional(),
+    relation: z.enum(KIN_RELATIONS).optional(),
+    portion: z.enum(PORTIONS).optional(),
+    patronymic: z.literal(true).optional(),
+    marriage: z.string().min(3).optional(),
+    sources: z.array(LocatedCitation).min(1).optional(),
+    note: z.string().min(3).optional(),
+  })
+  .superRefine(checkBondShape);
+export type SharedBond = z.infer<typeof SharedBondSchema>;
+
+/**
+ * How a figure comes into the world when a telling says it is not by an ordinary birth: from a furrow, a pot, a
+ * fire altar, as two halves that are joined. One origin per entity; `joined-halves` also explains a child with two
+ * mothers by birth (kinship.ts).
+ */
+export const OriginSchema = z.strictObject({
+  mode: z.enum(ORIGIN_MODES),
+  telling: TellingRef,
+  sources: z.array(LocatedCitation).min(1, 'an origin cites where its telling says so: at least one source with a locator'),
+  /** What the telling says of the birth, in a sentence. Translatable. */
+  note: z.string().min(3).optional(),
+});
+export type Origin = z.infer<typeof OriginSchema>;
+
+/**
+ * Where the entity stands in a narrative's own order: the book it belongs to and its place among that book's
+ * entries. `epicYear` counts years as the narrative itself does, from the event its dating profile is anchored on.
+ * This is the story's own reckoning and never a date: it places nothing on the Kaalchakra.
+ */
+export const SequenceSchema = z.strictObject({
+  corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana'),
+  book: z.number().int().min(1),
+  order: z.number().min(0),
+  epicYear: z.number().int().optional(),
+});
+export type Sequence = z.infer<typeof SequenceSchema>;
+
+const SideId = z.string().regex(slug, 'a side is a slug, such as the-first-host');
+
+/** One day of a battle, on the event that is that day: who commands each side and how each side is arrayed. */
+export const BattleSchema = z
+  .strictObject({
+    day: z.number().int().min(1),
+    commanders: z.array(z.strictObject({ side: SideId, person: PersonRef })).default([]),
+    formations: z
+      .array(
+        z.strictObject({
+          side: SideId,
+          /** The formation's name as the telling gives it. */
+          name: z.string().min(1),
+          /** The concept entity that describes the formation, when the archive has one. */
+          concept: z.string().regex(ENTITY_ID).optional(),
+          sources: z.array(LocatedCitation).min(1, 'a formation cites where the telling describes it: at least one source with a locator'),
+        }),
+      )
+      .default([]),
+    /** Translatable. */
+    note: z.string().min(3).optional(),
+  })
+  .superRefine((b, ctx) => {
+    const seen = new Set<string>();
+    b.commanders.forEach((c, i) => {
+      const key = `${c.side} ${c.person}`;
+      if (seen.has(key)) ctx.addIssue({ code: 'custom', path: ['commanders', i], message: `${c.person} is listed twice as a commander of ${c.side}` });
+      seen.add(key);
+    });
+  });
+export type Battle = z.infer<typeof BattleSchema>;
 
 /** Where a telling names or tells of an entity. */
 export const AttestationSchema = z.strictObject({
@@ -314,6 +430,16 @@ export const EntitySchema = z
        * query is exactly one of them (or its title, or its IAST name), so add only a name that means this entity.
        */
       alternates: z.array(z.string().min(1)).optional(),
+      /**
+       * Names this entity bears and deliberately shares with others, such as an epithet several figures carry.
+       * They are listed on the page and never pin the entity in search, so they may repeat across entities.
+       */
+      shared: z.array(z.string().min(1)).min(1).optional(),
+      /**
+       * A few words that tell this entity from others of the same name, such as "son of X and Y". Shown beside the
+       * name wherever namesakes could be confused. Translatable.
+       */
+      qualifier: z.string().min(3).max(80).optional(),
     }),
     summary: z.string().min(20).max(600),
     summaries: z
@@ -331,13 +457,27 @@ export const EntitySchema = z
     relations: z.array(RelationSchema).default([]),
     /** Kinship and personal ties as one telling states them, on person entities only. See BondSchema. */
     bonds: z.array(BondSchema).min(1).optional(),
+    /** How the figure comes into the world, when a telling says it is not by an ordinary birth (persons only). See OriginSchema. */
+    origin: OriginSchema.optional(),
     /**
-     * The story corpora this entity belongs to, such as [ramayana]. A corpus entity must say where it is attested
-     * (`attested`), and a cluster (content/clusters.yaml) gathers a corpus's traditionally dated members into one mark.
+     * The story corpora this entity belongs to, such as [ramayana]: rows of content/corpora.yaml. A corpus entity must
+     * say where it is attested (`attested`), and a cluster (content/clusters.yaml) gathers a corpus's traditionally
+     * dated members into one mark.
      */
     corpus: z.array(z.string().regex(slug, 'a corpus is a slug, such as ramayana')).min(1).optional(),
     /** The tellings that name or tell of this entity, each with the edition and place. Required for a corpus entity. */
     attested: z.array(AttestationSchema).min(1).optional(),
+    /** The entity's place in its story's own order. See SequenceSchema. */
+    sequence: SequenceSchema.optional(),
+    /** One day of a battle (events only). See BattleSchema. */
+    battle: BattleSchema.optional(),
+    /**
+     * The dating profile and phase the traditional datings were expanded from (content/dating-profiles.yaml). Never
+     * authored: an entity file writes the line `- { profile, phase }` among its datings, and the loader replaces it
+     * with the profile's datings and records it here, so the export and its re-import can prove the datings are the
+     * profile's.
+     */
+    datingProfile: z.strictObject({ profile: z.string().regex(slug), phase: z.string().regex(slug) }).optional(),
     /**
      * Former ids of entities merged into this one. Each alias keeps its old URLs working: the build turns it
      * into permanent redirects from /archive/<type>/<slug> and /kaalchakra?id=<id> to this entity.
@@ -384,6 +524,13 @@ export const EntitySchema = z
       ctx.addIssue({ code: 'custom', path: ['attested'], message: `${e.id} belongs to the ${e.corpus.join(', ')} corpus, so it must say where it is attested: attested [{ telling, source, locator }]` });
     }
     if (e.bonds && e.type !== 'person') ctx.addIssue({ code: 'custom', path: ['bonds'], message: `bonds join persons, and ${e.id} is a ${e.type}; use relations for structural links` });
+    if (e.origin && e.type !== 'person') ctx.addIssue({ code: 'custom', path: ['origin'], message: `origin says how a person comes into the world, and ${e.id} is a ${e.type}` });
+    if (e.battle && e.type !== 'event') ctx.addIssue({ code: 'custom', path: ['battle'], message: `a battle block belongs on the event that is that day, and ${e.id} is a ${e.type}` });
+    if (e.sequence && !e.corpus?.includes(e.sequence.corpus)) ctx.addIssue({ code: 'custom', path: ['sequence', 'corpus'], message: `sequence is in corpus ${e.sequence.corpus}, which is not among the entity's corpus values` });
+    const pinned = [e.names.en, e.names.iast, ...(e.names.alternates ?? [])];
+    for (const name of e.names.shared ?? []) {
+      if (pinned.includes(name)) ctx.addIssue({ code: 'custom', path: ['names', 'shared'], message: `"${name}" is both a shared name and a name of this entity alone; a shared name never pins the entity, so list it once` });
+    }
   });
 export type Entity = z.infer<typeof EntitySchema>;
 
@@ -435,6 +582,12 @@ export const SourceSchema = z
      */
     locatorScheme: z.string().min(1).optional(),
     /**
+     * The verse counts the locators are checked against: the id of a file locator-shapes/<id>.json of a content root.
+     * Several source records of one numbering (a printed edition and its e-text) name the same shape, and a shape
+     * file never names a source, so renaming a source never edits a shape. Needs a named locatorScheme.
+     */
+    locatorShape: z.string().regex(slug, 'a shape id is a slug, such as ramayana-ce').optional(),
+    /**
      * Former ids of this source, such as an id that named the wrong author or year. Each keeps its old
      * /sources/<slug> URL working: the build turns it into a permanent redirect to this source. Content must
      * cite the live id; citing an alias is an error.
@@ -445,6 +598,11 @@ export const SourceSchema = z
     if (s.locatorScheme) {
       const parsed = parseLocatorScheme(s.locatorScheme);
       if (!parsed.ok) ctx.addIssue({ code: 'custom', path: ['locatorScheme'], message: parsed.message });
+      else if (s.locatorShape && !parsed.scheme.named) {
+        ctx.addIssue({ code: 'custom', path: ['locatorShape'], message: `a locator shape counts the verses of a named scheme (${NAMED_SCHEME_IDS.join(', ')}); "${s.locatorScheme}" is a pattern, which has no chapters to count` });
+      }
+    } else if (s.locatorShape) {
+      ctx.addIssue({ code: 'custom', path: ['locatorShape'], message: 'a locator shape belongs to a locator scheme: give locatorScheme too' });
     }
     if (s.aliases?.includes(s.id)) ctx.addIssue({ code: 'custom', path: ['aliases'], message: `alias ${s.id} is the source's own id` });
     for (const a of (s.aliases ?? []).filter((x, i, all) => all.indexOf(x) !== i)) ctx.addIssue({ code: 'custom', path: ['aliases'], message: `alias ${a} is listed twice` });
@@ -657,8 +815,13 @@ export const TellingSchema = z.strictObject({
   /** The text entity this is a telling of or in, when the archive has one. */
   text: z.string().regex(ENTITY_ID).optional(),
   family: z.enum(TELLING_FAMILIES),
+  /** The corpus the telling belongs to (content/corpora.yaml). A telling that serves several corpora (a Purana, the Vedic texts) has none. */
+  corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana').optional(),
   editions: z.array(z.string().regex(SOURCE_ID, 'an edition is a source id, such as src.author-year-short-title')).min(1, 'a telling names at least one registered edition'),
-  /** The telling a page shows first. Exactly one row of the registry carries it. */
+  /**
+   * The telling a page shows first. One telling of each corpus carries it, and one telling without a corpus may: the
+   * registry's own default, listed first (load.ts).
+   */
   default: z.literal(true, { message: 'default is true on exactly one telling, and absent on the others' }).optional(),
 });
 export type Telling = z.infer<typeof TellingSchema>;
@@ -667,7 +830,33 @@ export type Telling = z.infer<typeof TellingSchema>;
 
 export const LINEAGE_ID = /^lineage\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const LineageMemberBase = { link: z.enum(LINEAGE_LINKS).optional() };
+export const HOUSE_ID = /^house\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const NodeKey = z.string().regex(slug, 'node keys are slugs, such as kakutstha');
+const NodeName = z.strictObject({ en: z.string().min(1), iast: z.string().optional(), native: z.string().optional() });
+
+/** A member's mother or begetter, as the passage names them: an entity, a name-only member of the same lineage, or a bare name. */
+export const MotherRefSchema = z.union([z.strictObject({ entity: PersonRef }), z.strictObject({ node: NodeKey }), z.strictObject({ name: NodeName })]);
+export type MotherRef = z.infer<typeof MotherRefSchema>;
+
+const LineageMemberBase = {
+  /** How the member follows the member it descends from. Required on every member of a recitation after the first. */
+  link: z.enum(LINEAGE_LINKS).optional(),
+  /** The key (entity id or node key) of the member this one follows, when it is not the member listed just before it. This is how a recitation branches. */
+  parent: z.union([z.string().regex(ENTITY_ID), NodeKey]).optional(),
+  /** The mother the passage names for this member. A lineage never creates a bond: for two entities the child-of bond must exist. */
+  mother: MotherRefSchema.optional(),
+  /**
+   * The begetter the passage names for this member, when he is not the member it follows: a son raised up by a seer
+   * within a royal line follows the king and has the seer as begetter. For two entities the child-of bond, of
+   * parentage begetter or divine, must exist.
+   */
+  begetter: MotherRefSchema.optional(),
+  /** Where in the lineage's source this member is named, when it is not the lineage's own locator. */
+  locator: z.string().min(1).optional(),
+  /** A key shared with the same figure in another recitation of the house, when one names an entity and the other only a name, or the two spell the name differently. */
+  alignKey: NodeKey.optional(),
+};
 
 /**
  * One name in a recited lineage: an entity of the archive, or a name-only node for a figure the texts only list.
@@ -676,11 +865,7 @@ const LineageMemberBase = { link: z.enum(LINEAGE_LINKS).optional() };
  */
 export const LineageMemberSchema = z.union([
   z.strictObject({ entity: z.string().regex(ENTITY_ID), ...LineageMemberBase }),
-  z.strictObject({
-    node: z.string().regex(slug, 'node keys are slugs, such as kakutstha'),
-    name: z.strictObject({ en: z.string().min(1), iast: z.string().optional(), native: z.string().optional() }),
-    ...LineageMemberBase,
-  }),
+  z.strictObject({ node: NodeKey, name: NodeName, ...LineageMemberBase }),
 ]);
 export type LineageMember = z.infer<typeof LineageMemberSchema>;
 
@@ -689,28 +874,65 @@ export function lineageMemberKey(m: LineageMember): string {
   return 'entity' in m ? m.entity : m.node;
 }
 
-/** One recitation of a house's line of descent or succession, as one telling gives it at one place. */
+/**
+ * One passage's account of a house, in one telling.
+ *
+ * - A recitation (the default `kind`) is a line of descent or succession: the first member is its root, and every
+ *   later member follows the member before it, or the member its `parent` names.
+ * - A catalogue is a list of names the passage gives together (the hundred sons of one father). Its `sharedBonds`
+ *   give every member the same bonds.
+ *
+ * Two recitations of one house are two records, even when they disagree: the comparison shows both.
+ */
 export const LineageSchema = z
   .strictObject({
     id: z.string().regex(LINEAGE_ID, 'lineage ids look like lineage.<slug>'),
-    /** The house recited, such as polity.ikshvaku-dynasty. */
-    house: z.string().regex(ENTITY_ID),
+    /** Absent for a recitation. */
+    kind: z.enum(LINEAGE_KINDS).optional(),
+    /** The house: a row of content/houses.yaml (house.<slug>). An entity id, such as a polity, is still accepted. */
+    house: z.union([z.string().regex(HOUSE_ID), z.string().regex(ENTITY_ID)], { message: 'a house is a row of content/houses.yaml, such as house.<slug>' }),
     telling: TellingRef,
     /** Who recites the line, to whom and on what occasion. */
     context: z.string().min(10),
     source: LocatedCitation,
-    /** In the order recited, eldest first. Every member after the first says how it follows the one before it. */
-    members: z.array(LineageMemberSchema).min(2, 'a lineage has at least two members'),
+    /** Catalogues only: the bonds every member has. */
+    sharedBonds: z.array(SharedBondSchema).min(1).optional(),
+    /** In the order recited, eldest first. Every member of a recitation after the first says how it follows. */
+    members: z.array(LineageMemberSchema).min(1, 'a lineage has at least two members'),
     review: ReviewSchema,
   })
   .superRefine((l, ctx) => {
+    const catalogue = l.kind === 'catalogue';
+    if (!catalogue && l.members.length < 2) ctx.addIssue({ code: 'custom', path: ['members'], message: 'a lineage has at least two members' });
+    if (!catalogue && l.sharedBonds) ctx.addIssue({ code: 'custom', path: ['sharedBonds'], message: 'sharedBonds belong to a catalogue; in a recitation each member says how it follows' });
     const seen = new Set<string>();
+    const aligns = new Set<string>();
     l.members.forEach((m, i) => {
-      if (i === 0 && m.link) ctx.addIssue({ code: 'custom', path: ['members', 0, 'link'], message: 'the first member follows nobody, so it has no link' });
-      if (i > 0 && !m.link) ctx.addIssue({ code: 'custom', path: ['members', i, 'link'], message: `member ${lineageMemberKey(m)} must say how it follows the member before it: link ${LINEAGE_LINKS.join(', ')}` });
       const key = lineageMemberKey(m);
+      if (catalogue) {
+        if (m.link || m.parent) ctx.addIssue({ code: 'custom', path: ['members', i], message: `a catalogue lists names side by side: link and parent belong to a recitation, not to ${key}` });
+      } else {
+        if (i === 0 && m.link) ctx.addIssue({ code: 'custom', path: ['members', 0, 'link'], message: 'the first member follows nobody, so it has no link' });
+        if (i === 0 && m.parent) ctx.addIssue({ code: 'custom', path: ['members', 0, 'parent'], message: 'the first member follows nobody, so it has no parent' });
+        if (i > 0 && !m.link) ctx.addIssue({ code: 'custom', path: ['members', i, 'link'], message: `member ${key} must say how it follows the member before it: link ${LINEAGE_LINKS.join(', ')}` });
+        // A parent is always an earlier member, so a recitation is a tree by construction and cannot loop.
+        if (i > 0 && m.parent !== undefined && !seen.has(m.parent)) {
+          ctx.addIssue({ code: 'custom', path: ['members', i, 'parent'], message: m.parent === key ? `member ${key} is not its own parent` : `parent ${m.parent} is not a member listed before ${key}` });
+        }
+      }
       if (seen.has(key)) ctx.addIssue({ code: 'custom', path: ['members', i], message: `${'entity' in m ? 'entity' : 'node'} ${key} appears twice; a lineage names each figure once` });
       seen.add(key);
+      if (m.alignKey) {
+        if (aligns.has(m.alignKey)) ctx.addIssue({ code: 'custom', path: ['members', i, 'alignKey'], message: `alignKey ${m.alignKey} is used twice in this lineage` });
+        aligns.add(m.alignKey);
+      }
+      if (m.mother && 'node' in m.mother && m.mother.node === key) ctx.addIssue({ code: 'custom', path: ['members', i, 'mother'], message: `member ${key} is not its own mother` });
+      if (m.begetter && 'node' in m.begetter && m.begetter.node === key) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `member ${key} is not its own begetter` });
+      if (m.begetter && catalogue) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `a begetter stands beside the member a recitation member follows; ${key} is in a catalogue, whose members share their bonds` });
+    });
+    l.members.forEach((m, i) => {
+      if (m.mother && 'node' in m.mother && !seen.has(m.mother.node)) ctx.addIssue({ code: 'custom', path: ['members', i, 'mother'], message: `mother names node ${m.mother.node}, which is not a member of this lineage; give her name instead` });
+      if (m.begetter && 'node' in m.begetter && !seen.has(m.begetter.node)) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `begetter names node ${m.begetter.node}, which is not a member of this lineage; give his name instead` });
     });
   });
 export type Lineage = z.infer<typeof LineageSchema>;
@@ -733,7 +955,158 @@ export const ClusterSchema = z.strictObject({
   corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana'),
   /** The wheel ring the cluster's mark is drawn on. */
   kind: z.enum(KINDS),
+  /** Which members of the corpus the cluster gathers. There is one rule, and it is the default: those with only traditional datings. */
+  rule: z.literal('traditional-only').optional(),
 });
 export type Cluster = z.infer<typeof ClusterSchema>;
+
+/* ---------- Corpora (content/corpora.yaml) ---------- */
+
+/** A story corpus: the body of tellings of one story, such as the Ramayana. An entity's `corpus` names rows of this registry. */
+export const CorpusSchema = z.strictObject({
+  id: z.string().regex(slug, 'corpus ids are slugs, such as ramayana'),
+  label: z.string().min(2),
+});
+export type Corpus = z.infer<typeof CorpusSchema>;
+
+/* ---------- Houses (content/houses.yaml) ---------- */
+
+/**
+ * A house: a line of descent a corpus tells of. A house is not a polity entity. It may point at a historical polity
+ * of the same name, with a note that says how the two stand to each other; the polity's record is never rewritten
+ * as the story's house.
+ */
+export const HouseSchema = z
+  .strictObject({
+    id: z.string().regex(HOUSE_ID, 'house ids look like house.<slug>'),
+    label: z.string().min(2),
+    corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana'),
+    polity: z.string().regex(/^polity\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'a polity entity id, such as polity.something').optional(),
+    polityNote: z.string().min(10).optional(),
+  })
+  .superRefine((h, ctx) => {
+    if (h.polityNote && !h.polity) ctx.addIssue({ code: 'custom', path: ['polityNote'], message: 'polityNote explains the polity the house points at; give polity too' });
+  });
+export type House = z.infer<typeof HouseSchema>;
+
+/* ---------- Dating profiles (content/dating-profiles.yaml) ---------- */
+
+const WholeYear = z.preprocess(parseYear, z.number({ message: 'year must be a number or a string like "3138 BCE"' }).int());
+
+/** One traditional reckoning of a profile's anchor event: a method, the year it gives and the sources that state it. */
+export const ReckoningSchema = z.strictObject({
+  id: z.string().regex(slug),
+  method: z.enum(TRADITIONAL_METHODS),
+  /** The year this reckoning gives the anchor event. */
+  year: WholeYear,
+  label: z.string().min(3),
+  sources: z.array(CitationRef).min(1, 'every reckoning needs at least one source'),
+  note: z.string().min(1).optional(),
+});
+export type Reckoning = z.infer<typeof ReckoningSchema>;
+
+/** A window of years relative to the anchor event: `from` and `to` are whole years, negative before it. */
+export const PhaseSchema = z
+  .strictObject({
+    id: z.string().regex(slug),
+    label: z.string().min(3),
+    from: z.number().int(),
+    to: z.number().int(),
+    precision: z.enum(PRECISIONS).default('year'),
+    circa: z.boolean().default(false),
+    /** The phase that is the anchor event itself. Its datings carry each reckoning's label unchanged. */
+    anchor: z.literal(true).optional(),
+  })
+  .superRefine((p, ctx) => {
+    if (p.from > p.to) ctx.addIssue({ code: 'custom', message: `from (${p.from}) is after to (${p.to})` });
+    if (p.anchor && (p.from !== 0 || p.to !== 0)) ctx.addIssue({ code: 'custom', path: ['anchor'], message: 'the anchor phase is the anchor event itself: from 0, to 0' });
+  });
+export type Phase = z.infer<typeof PhaseSchema>;
+
+/**
+ * A dating profile gives the entities of a corpus their traditional datings from one place. It holds the
+ * traditional reckonings of one anchor event (a war, a coronation) and phases placed relative to that event. An
+ * entity writes `- { profile, phase }` among its datings and receives one dating per reckoning, so the reckonings,
+ * their sources and their wording cannot drift from one entity to the next.
+ */
+export const DatingProfileSchema = z
+  .strictObject({
+    id: z.string().regex(slug, 'dating profile ids are slugs, such as mbh-war'),
+    label: z.string().min(3),
+    corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana'),
+    /** The event the reckonings date and the phases count from, in a few words. */
+    anchor: z.string().min(3),
+    reckonings: z.array(ReckoningSchema).min(1, 'a dating profile has at least one reckoning'),
+    phases: z.array(PhaseSchema).min(1, 'a dating profile has at least one phase'),
+  })
+  .superRefine((p, ctx) => {
+    for (const list of ['reckonings', 'phases'] as const) {
+      const ids = p[list].map((x) => x.id);
+      for (const dup of ids.filter((x, i) => ids.indexOf(x) !== i)) ctx.addIssue({ code: 'custom', path: [list], message: `duplicate id ${dup}` });
+    }
+    if (p.phases.filter((x) => x.anchor).length > 1) ctx.addIssue({ code: 'custom', path: ['phases'], message: 'one phase at most is the anchor' });
+    // Every dating the profile can produce is checked here, at the profile, so an entity never receives a bad one.
+    for (const phase of p.phases) {
+      for (const raw of expandDatingProfile(p, phase.id) ?? []) {
+        const parsed = DatingSchema.safeParse(raw);
+        if (!parsed.success) {
+          for (const issue of parsed.error.issues) ctx.addIssue({ code: 'custom', path: ['phases'], message: `phase ${phase.id}: ${issue.path.join('.')}: ${issue.message}` });
+        }
+      }
+    }
+  });
+export type DatingProfile = z.infer<typeof DatingProfileSchema>;
+
+/** A dating line of an entity file that asks for a profile's datings: `- { profile: mbh-war, phase: war }`. */
+export const DatingProfileLineSchema = z.strictObject({
+  profile: z.string().regex(slug, 'a dating profile id is a slug, such as mbh-war'),
+  phase: z.string().regex(slug, 'a phase id is a slug, such as war'),
+});
+export type DatingProfileLine = z.infer<typeof DatingProfileLineSchema>;
+
+/** True for a raw dating line that names a profile instead of stating a dating. */
+export function isProfileLine(raw: unknown): boolean {
+  return typeof raw === 'object' && raw !== null && !Array.isArray(raw) && 'profile' in raw;
+}
+
+/**
+ * The datings one phase of a profile stands for: one per reckoning, in the profile's order, each grade D with the
+ * reckoning's method, sources and note. Years are astronomical year numbers. Undefined when the profile has no
+ * such phase.
+ */
+export function expandDatingProfile(profile: Pick<DatingProfile, 'reckonings' | 'phases'>, phaseId: string): Dating[] | undefined {
+  const phase = profile.phases.find((p) => p.id === phaseId);
+  if (!phase) return undefined;
+  return profile.reckonings.map((r) => ({
+    method: r.method,
+    range: { earliest: r.year + phase.from, latest: r.year + phase.to, precision: phase.precision, circa: phase.circa },
+    grade: 'D' as const,
+    label: phase.anchor ? r.label : `${phase.label} (${r.label})`,
+    sources: r.sources,
+    ...(r.note ? { note: r.note } : {}),
+  }));
+}
+
+/* ---------- Locator shapes (content/locator-shapes/<id>.json) ---------- */
+
+const BOOK_KEY = '(?:[1-9]\\d*|[A-Z]{2,4})';
+const Count = z.number().int().positive();
+
+/**
+ * The shape of one edition, counted from its e-text (locators.ts): a finding aid for the locator check, never a
+ * source. `stars` and `appendices` are optional: an e-text without star passages or appendices lists none, and a
+ * citation of one is then checked by pattern only.
+ */
+export const LocatorShapeSchema: z.ZodType<LocatorShape> = z.strictObject({
+  /** The shape's id, which source records name in `locatorShape`; the file is named after it. Usually the edition, such as ramayana-ce. */
+  id: z.string().regex(slug, 'a shape id is a slug, such as ramayana-ce'),
+  /** The named scheme the keys are written in; it must be the `locatorScheme` of every source that names the shape. */
+  scheme: z.enum(NAMED_SCHEME_IDS),
+  /** Where the counts come from: the e-text, its version or download date, and how they were counted. */
+  basis: z.string().min(10),
+  chapters: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}\\.[1-9]\\d*$`), 'chapter keys look like "1.57" or "HV.23"'), Count),
+  stars: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}$`), 'star keys are a book, such as "1" or "HV"'), Count).optional(),
+  appendices: z.record(z.string().regex(new RegExp(`^${BOOK_KEY}\\.(?:I|II)\\.[1-9]\\d*$`), 'appendix keys look like "1.I.63" or "HV.I.29"'), Count).optional(),
+});
 
 export { slug as SLUG };

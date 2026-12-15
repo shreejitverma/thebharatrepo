@@ -102,7 +102,14 @@
     "minister-of": "minister of",
     "servant-of": "servant of",
     "slain-by": "slain by",
-    "cursed-by": "cursed by"
+    "cursed-by": "cursed by",
+    "reborn-as": "reborn as",
+    "pupil-of": "pupil of",
+    "charioteer-of": "charioteer of",
+    "sworn-friend-of": "sworn friend of",
+    "boon-from": "granted a boon by",
+    "purohita-of": "family priest of",
+    "friend-of": "friend of"
   },
   "bondInbound": {
     "child-of": "parent of",
@@ -114,7 +121,14 @@
     "minister-of": "served as minister by",
     "servant-of": "served by",
     "slain-by": "slew",
-    "cursed-by": "cursed"
+    "cursed-by": "cursed",
+    "reborn-as": "rebirth of",
+    "pupil-of": "teacher of",
+    "charioteer-of": "driven by",
+    "sworn-friend-of": "sworn friend of",
+    "boon-from": "granted a boon to",
+    "purohita-of": "has as family priest",
+    "friend-of": "friend of"
   },
   "bondRole": {
     "father": "father",
@@ -126,7 +140,11 @@
     "foster": "by fostering",
     "divine": "by divine parentage",
     "boon": "by a boon",
-    "emanation": "by emanation"
+    "emanation": "by emanation",
+    "legal": "in law",
+    "begetter": "as begetter",
+    "ritual": "by a rite",
+    "unstated": "in a sense the text does not state"
   },
   "kin": {
     "father": "father",
@@ -141,7 +159,10 @@
     "co-husband": "co-husband",
     "co-spouse": "co-spouse",
     "parent-in-law": "parent-in-law",
-    "child-in-law": "child-in-law"
+    "child-in-law": "child-in-law",
+    "legal-sibling": "sibling in law",
+    "sibling-in-law": "sibling-in-law",
+    "cousin": "cousin"
   },
   "kinRelation": {
     "maternal-uncle": "maternal uncle",
@@ -155,7 +176,8 @@
     "parent-in-law": "parent-in-law",
     "child-in-law": "child-in-law",
     "sibling-in-law": "sibling-in-law",
-    "sibling": "sibling"
+    "sibling": "sibling",
+    "twin": "twin"
   },
   "kinRelationInbound": {
     "maternal-uncle": "sister's child",
@@ -169,7 +191,8 @@
     "parent-in-law": "child-in-law",
     "child-in-law": "parent-in-law",
     "sibling-in-law": "sibling-in-law",
-    "sibling": "sibling"
+    "sibling": "sibling",
+    "twin": "twin"
   },
   "tellingFamily": {
     "valmiki": "Valmiki Ramayana",
@@ -179,17 +202,51 @@
     "jain": "Jain tellings",
     "buddhist": "Buddhist tellings",
     "southeast-asian": "Southeast Asian tellings",
-    "folk": "Folk and performance traditions"
+    "folk": "Folk and performance traditions",
+    "critical": "Critical editions",
+    "recension": "Recensions",
+    "vulgate": "Vulgate texts",
+    "epic-supplement": "Supplements to the epics",
+    "purana": "Puranas",
+    "vedic": "Vedic texts",
+    "persian": "Persian tellings",
+    "modern": "Modern retellings"
   },
   "lineageLink": {
     "son": "son",
     "successor": "successor",
-    "descendant": "descendant"
+    "descendant": "descendant",
+    "child": "child"
   },
+  "portion": {
+    "full": "in full",
+    "partial": "in part"
+  },
+  "bondStatus": {
+    "stated": "stated",
+    "contested": "contested in the telling",
+    "denied": "denied in the telling",
+    "conditional": "said under a condition",
+    "foretold": "foretold"
+  },
+  "originMode": {
+    "womb": "born of the womb",
+    "pot": "born from a pot",
+    "reeds": "born among reeds",
+    "fire-altar": "born from the fire altar",
+    "joined-halves": "born as two halves that were joined",
+    "other": "born in another way"
+  },
+  "lineageKind": {
+    "recitation": "recitation",
+    "catalogue": "catalogue"
+  },
+  "saidBy": "As {speaker} says",
   "asToldIn": "As told in {telling} {locator}",
   "routeKind": {
     "trade": "trade route",
-    "pilgrimage": "pilgrimage route"
+    "pilgrimage": "pilgrimage route",
+    "journey": "journey"
   },
   "readingLevel": {
     "adult": "Full",

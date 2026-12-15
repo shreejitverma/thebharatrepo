@@ -1,0 +1,32 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+id: event.fixture-war-day-01
+type: event
+kind: event
+names:
+  en: "Fixture War, day 1"
+summary: >-
+  Test fixture, not content. The first day of the invented Fixture War, with its commanders, formations and the deaths recorded as slain-by bonds.
+region: Nowhere (test fixture)
+corpus: [fixture-epic]
+attested:
+  - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.89" }
+sequence: { corpus: fixture-epic, book: 2, order: 2, epicYear: 0 }
+datings:
+  - { profile: fixture-war, phase: war }
+battle:
+  day: 1
+  commanders:
+    - { side: fixture-lunar, person: person.fixture-garen }
+    - { side: fixture-rival, person: person.fixture-tovan }
+  formations:
+    - { side: fixture-lunar, name: "Fixture wedge", sources: [{ id: src.fixture-epic-edition, locator: "1.1.87" }] }
+    - { side: fixture-rival, name: "Fixture crescent", sources: [{ id: src.fixture-epic-edition, locator: "1.1.88" }] }
+  note: Both commanders are named before the first charge.
+relations:
+  - { kind: part-of, target: event.fixture-war }
+tags: [test-fixture]
+review: { status: draft, author: test-fixture }
