@@ -201,12 +201,13 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 
 ## CI and deploys
 
-`.github/workflows/ci.yml` gains three jobs:
+`.github/workflows/ci.yml` gains four jobs:
 
 | Job | Runs | Does |
 |---|---|---|
 | `cloudflare` | Every pull request and `main` | Builds the export with the fixture content and the `next start` build, runs `compare-hosts.ts` between them, and runs the Chromium Playwright project against the Cloudflare build. |
-| `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, `lighthouse` and `cloudflare` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
+| `production-export` | Every pull request and `main` | Builds with `npm run build:cloudflare`, as the deploy does, so the `seo-verify` and click-depth checks run on the production content (the fixture builds fill empty states and would hide a problem). It needs no secrets and uploads nothing. |
+| `deploy-cloudflare` | `main` only, after `verify`, every `e2e` project, `lighthouse`, `cloudflare` and `production-export` pass | Builds with `npm run build:cloudflare` and runs `npm run deploy:cloudflare -- production`. |
 | `preview-cloudflare` | Pull requests from this repository, when the repository variable `CLOUDFLARE_PREVIEWS` is `true` | Builds and uploads a version with the alias `pr-<number>`, which takes no traffic; its address is in the job summary. |
 
 Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing, so nothing fails before setup.

@@ -17,7 +17,7 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: 1
 
-# Parallel jobs: verify, one e2e job per Playwright project, Lighthouse, and the Cloudflare build. Lighthouse runs alone on its runner so Playwright never
+# Parallel jobs: verify, one e2e job per Playwright project, Lighthouse, the Cloudflare build, and the production export. Lighthouse runs alone on its runner so Playwright never
 # competes with it for CPU, which would skew the simulated-throttling metrics its budgets gate on.
 # After them, on main only, the site is deployed to Cloudflare Workers; a pull request can get a preview version. Both skip, with a notice, until the
 # repository has the Cloudflare secrets. Vercel deploys from its own Git integration, independently of this workflow, until cutover (docs/deploy/cloudflare.md).
@@ -118,6 +118,32 @@ jobs:
           include-hidden-files: true
           retention-days: 14
 
+  # The export exactly as the deploy job builds it: production content, no e2e fixtures, and the export-wide checks the deploy
+  # would otherwise be the first to run (seo-verify's canonical, hreflang and sitemap rules, click depth). The e2e builds fill
+  # empty states with fixture content, so a page that is empty, and therefore noindex, only in production is checked here,
+  # before a merge instead of in a failed deploy.
+  production-export:
+    name: Production export (the deploy build and its SEO checks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # The whole history, as the deploy job has, so sitemap lastmod and feed dates come from the same commits.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-export-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'content/**', '_content/**') }}
+          restore-keys: next-export-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - name: Build the static export for Cloudflare, as the deploy does
+        run: npm run build:cloudflare
+
   # The site as Cloudflare serves it (docs/deploy/cloudflare.md): the static export behind the Worker, run locally in workerd. Two checks: it answers
   # the same as `next start`, URL by URL (scripts/compare-hosts.ts lists the known differences and fails on any other), and the Chromium suite passes on it.
   cloudflare:
@@ -178,7 +204,7 @@ jobs:
   deploy-cloudflare:
     name: Deploy to Cloudflare Workers
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [verify, e2e, lighthouse, cloudflare]
+    needs: [verify, e2e, lighthouse, cloudflare, production-export]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

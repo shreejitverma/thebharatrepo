@@ -246,6 +246,7 @@ Choices made while building:
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`; the hub itself is always listed.
+  Like a `noindex` source page, it keeps its own canonical URL but names no other language (`unindexed` in `src/components/epics/routes.tsx`), since `seo-verify` rejects `hreflang` on or to a `noindex` page.
 - The comparison view of a house is `/ramayana/lineages/compare/<house>`; no lineage may take the slug `compare`.
 - The story-by-kanda section lists the seven kandas in narrative order; episodes are attached to them in phase 5, when events gain their place in the story.
 - The hub, its trees and its lineages share one Open Graph image per language.
