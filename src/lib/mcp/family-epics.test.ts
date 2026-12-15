@@ -53,7 +53,10 @@ describe('schema version 4 of the open data export', () => {
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {
-    expect(exported.corpora).toEqual([{ id: 'fixture-epic', label: 'Fixture epic (test fixture)' }]);
+    expect(exported.corpora).toEqual([
+      { id: 'fixture-epic', label: 'Fixture epic (test fixture)' },
+      { id: 'mahabharata', label: 'Mahabharata' },
+    ]);
     expect(exported.houses).toEqual([
       { id: LUNAR, label: 'Fixture Lunar house (test fixture)', corpus: 'fixture-epic' },
       { id: RIVAL, label: 'Fixture rival house (test fixture)', corpus: 'fixture-epic' },

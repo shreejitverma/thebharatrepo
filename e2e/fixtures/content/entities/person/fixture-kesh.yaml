@@ -12,7 +12,7 @@ names:
 summary: >-
   Test fixture, not content. Third son in law of Fixture Calen: fathered by the god Fixture Jorun on the second queen, Fixture Fara; a variant telling names the first queen as his mother.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.39" }
 sequence: { corpus: fixture-epic, book: 1, order: 12 }

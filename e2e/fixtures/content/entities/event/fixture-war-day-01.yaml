@@ -11,7 +11,7 @@ names:
 summary: >-
   Test fixture, not content. The first day of the invented Fixture War, with its commanders, formations and the deaths recorded as slain-by bonds.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.89" }
 sequence: { corpus: fixture-epic, book: 2, order: 2, epicYear: 0 }

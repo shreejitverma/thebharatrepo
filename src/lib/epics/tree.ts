@@ -6,9 +6,12 @@
  *   descent   from the junction of two married parents (or from one parent) down to a child. One edge carries every
  *             bond it stands for: the father's and the mother's, in every telling that states the same parentage.
  *   marriage  between two spouses, through their junction; one edge for every telling that marries them.
- * Styles: birth; adoptive (adoption or fostering); divine (divine, boon or emanation parentage). An edge no bond of
- * the primary telling states is a variant, drawn dashed. Household edges of the primary telling are drawn square;
- * divine and variant edges as curves, so they read as secondary and never share a bus line with the main descent.
+ * Styles come from the parentage (PARENTAGE_STYLE): the main line (birth, or a father in law beside a birth mother)
+ * solid; adoption or fostering a double line; a human begetter beside the father in law a long dash; a deity's share,
+ * a boon or an emanation dotted; a birth of a parent's rite dash and dot. An edge no bond of the primary telling states
+ * is a variant, drawn dashed and grey with a numbered badge naming its telling. Main-line and adoptive edges of the
+ * primary telling are drawn square; secondary and variant edges as curves, so they read as secondary and never share
+ * a bus line with the main descent.
  *
  * Pure and deterministic; the model is serialisable (the build writes it as JSON beside the page).
  */
@@ -17,7 +20,10 @@ import type { BondCitation, Family, KinLink } from '../content/kinship';
 import type { BondRole, Parentage } from '../content/labels';
 import { junctionId, layoutTree, NODE_H, NODE_W, ROW_GAP, type Layout } from './layout';
 
-export type EdgeStyle = 'birth' | 'adoptive' | 'divine';
+export type EdgeStyle = 'birth' | 'adoptive' | 'begetter' | 'divine' | 'ritual';
+
+/** Every style, in the order a key lists them. */
+export const EDGE_STYLES: readonly EdgeStyle[] = ['birth', 'adoptive', 'begetter', 'divine', 'ritual'];
 
 export interface TreeBond {
   bond: 'child-of' | 'spouse-of';
@@ -48,6 +54,8 @@ export interface TreeEdge {
   bonds: TreeBond[];
   /** SVG path data. */
   d: string;
+  /** For a variant edge: where its badge sits (the middle of the line) and the number of its telling in TreeModel.tellings, counted from 1. */
+  badge?: { x: number; y: number; n: number };
   /** Collapsing any of these persons hides the edge. */
   hiddenBy: string[];
 }
@@ -93,24 +101,41 @@ export interface TreeInput {
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
- * How each parentage is drawn. A lookup table, so a new parentage kind (a legal father, a begetter, a ritual birth)
- * is a new row here and a stroke in CSS, with no change to the layout. An unknown kind draws as a secondary curve,
- * so it is never mistaken for the main line.
+ * How each parentage is drawn. A lookup table, so a new parentage kind is a new row here and a stroke in CSS, with no
+ * change to the layout. The legal line (birth, legal) and the rest of the household a house descends through
+ * (unstated) draw as the main line, so a father in law and a birth mother share one line from their marriage; the
+ * parents who make no household (a begetter, a deity, a boon, an emanation) and a parent of whose rite the child is
+ * born draw as secondary curves. An unknown kind draws as a secondary curve, so it is never mistaken for the main line.
  */
-export const PARENTAGE_STYLE: Readonly<Record<string, EdgeStyle>> = {
+export const PARENTAGE_STYLE: Readonly<Record<Parentage, EdgeStyle>> = {
   birth: 'birth',
+  legal: 'birth',
+  unstated: 'birth',
   adoptive: 'adoptive',
   foster: 'adoptive',
+  begetter: 'begetter',
   divine: 'divine',
   boon: 'divine',
   emanation: 'divine',
+  ritual: 'ritual',
 };
 
+/** Styles drawn as secondary curves beside the main descent. */
+export const SECONDARY_STYLES: ReadonlySet<EdgeStyle> = new Set(['begetter', 'divine', 'ritual']);
+
 export function edgeStyle(parentage: Parentage | undefined): EdgeStyle {
-  return parentage === undefined ? 'birth' : (PARENTAGE_STYLE[parentage] ?? 'divine');
+  return parentage === undefined ? 'birth' : ((PARENTAGE_STYLE as Record<string, EdgeStyle | undefined>)[parentage] ?? 'divine');
+}
+
+/** The point halfway along a cubic Bezier curve. */
+function bezierMid(p0: number, p1: number, p2: number, p3: number): number {
+  return (p0 + 3 * p1 + 3 * p2 + p3) / 8;
 }
 
 const r = (v: number) => Math.round(v * 2) / 2;
+
+/** Where a curve meets its child's top, from the child's centre: secondary styles to the left, a variant main line to the right. */
+const CURVE_END: Readonly<Record<EdgeStyle | 'variant', number>> = { birth: 18, adoptive: 18, variant: 18, divine: -18, begetter: -34, ritual: -50 };
 
 export function buildTree(input: TreeInput): TreeModel {
   const persons = [...new Set(input.persons)].sort(compare);
@@ -164,7 +189,11 @@ export function buildTree(input: TreeInput): TreeModel {
   for (const child of persons) {
     const links = parentLinks(child);
     const groups = new Map<string, KinLink[]>();
-    for (const l of links) groups.set(`${l.telling} ${l.parentage}`, [...(groups.get(`${l.telling} ${l.parentage}`) ?? []), l]);
+    // One group per telling and style: a father in law and a birth mother are one main line from their junction.
+    for (const l of links) {
+      const key = `${l.telling} ${edgeStyle(l.parentage)}`;
+      groups.set(key, [...(groups.get(key) ?? []), l]);
+    }
     for (const group of groups.values()) {
       const fathers = group.filter((l) => l.term === 'father');
       const mothers = group.filter((l) => l.term === 'mother');
@@ -230,7 +259,7 @@ export function buildTree(input: TreeInput): TreeModel {
     return compare(kx, ky);
   });
   // Bus lines: each source of square descent in a row gets a level, so two families' horizontal runs never merge.
-  const square = (e: TreeEdge) => e.kind === 'descent' && !e.variant && e.style !== 'divine';
+  const square = (e: TreeEdge) => e.kind === 'descent' && !e.variant && !SECONDARY_STYLES.has(e.style);
   for (const e of list) {
     e.tellings.sort(byTelling);
     e.variant = primary === undefined || !e.tellings.includes(primary);
@@ -261,15 +290,28 @@ export function buildTree(input: TreeInput): TreeModel {
     }
   }
   const BUS_STEP = 7;
+  const tellings = [...new Set(list.flatMap((e) => e.tellings))].sort(byTelling);
+  /** The number a badge shows: the edge's first telling in the model's list, counted from 1. */
+  const tellingNumber = (e: TreeEdge) => tellings.indexOf(e.tellings[0]) + 1;
   list.forEach((e, i) => {
     e.id = `e${i}`;
     if (e.kind === 'marriage') {
       const [a, b] = e.spouses!;
       const j = layout.junctions.get(junctionId(a, b))!;
       const [l, rt] = node(a).x <= node(b).x ? [node(a), node(b)] : [node(b), node(a)];
-      if (j.adjacent) e.d = `M${r(l.x + NODE_W)} ${r(l.y + NODE_H / 2)}H${r(rt.x)}`;
-      else if (l.gen === rt.gen) e.d = `M${r(l.x + NODE_W / 2)} ${r(l.y + NODE_H)}V${j.y}H${r(rt.x + NODE_W / 2)}V${r(rt.y + NODE_H)}`;
-      else e.d = `M${r(l.x + NODE_W / 2)} ${r(l.y + NODE_H)}C${r(l.x + NODE_W / 2)} ${j.y + 20} ${r(rt.x + NODE_W / 2)} ${j.y - 20} ${r(rt.x + NODE_W / 2)} ${r(rt.y)}`;
+      let mid: { x: number; y: number };
+      if (j.adjacent) {
+        e.d = `M${r(l.x + NODE_W)} ${r(l.y + NODE_H / 2)}H${r(rt.x)}`;
+        mid = { x: (l.x + NODE_W + rt.x) / 2, y: l.y + NODE_H / 2 };
+      } else if (l.gen === rt.gen) {
+        e.d = `M${r(l.x + NODE_W / 2)} ${r(l.y + NODE_H)}V${j.y}H${r(rt.x + NODE_W / 2)}V${r(rt.y + NODE_H)}`;
+        mid = { x: (l.x + rt.x + NODE_W) / 2, y: j.y };
+      } else {
+        const [x0, y0, x3, y3] = [l.x + NODE_W / 2, l.y + NODE_H, rt.x + NODE_W / 2, rt.y];
+        e.d = `M${r(x0)} ${r(y0)}C${r(x0)} ${j.y + 20} ${r(x3)} ${j.y - 20} ${r(x3)} ${r(y3)}`;
+        mid = { x: bezierMid(x0, x0, x3, x3), y: bezierMid(y0, j.y + 20, j.y - 20, y3) };
+      }
+      if (e.variant) e.badge = { x: r(mid.x), y: r(mid.y), n: tellingNumber(e) };
       e.hiddenBy = [...new Set([...hiddenBy.get(a)!, ...hiddenBy.get(b)!])].sort(compare);
       return;
     }
@@ -292,17 +334,18 @@ export function buildTree(input: TreeInput): TreeModel {
       const bus = r(cy - ROW_GAP / 2 + 6 + level * BUS_STEP - 10);
       e.d = sx === cx ? `M${sx} ${sy}V${cy}` : `M${sx} ${sy}V${bus}H${cx}V${cy}`;
     } else {
-      // A secondary curve ends a little to the side of the child's top, so it never hides a square line arriving there.
-      const ex = r(cx + (e.style === 'divine' ? -18 : 18));
+      // A secondary curve ends a little to the side of the child's top, so it never hides a square line arriving
+      // there: each secondary style on a side and at a distance of its own, so a begetter and a deity never meet.
+      const ex = r(cx + CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style]);
       const dy = Math.max(30, (cy - sy) / 2);
       e.d = `M${sx} ${sy}C${sx} ${r(sy + dy)} ${ex} ${r(cy - dy)} ${ex} ${cy}`;
+      if (e.variant) e.badge = { x: r(bezierMid(sx, sx, ex, ex)), y: r(bezierMid(sy, sy + dy, cy - dy, cy)), n: tellingNumber(e) };
     }
     e.hiddenBy = [...new Set([...hiddenBy.get(e.child!)!, ...e.parents!.flatMap((p) => [...hiddenBy.get(p)!])])].sort(compare);
   });
 
   const nodeTellings = new Map<string, Set<string>>();
   for (const e of list) for (const id of e.kind === 'marriage' ? e.spouses! : [e.child!, ...e.parents!]) for (const t of e.tellings) nodeTellings.set(id, (nodeTellings.get(id) ?? new Set()).add(t));
-  const tellings = [...new Set(list.flatMap((e) => e.tellings))].sort(byTelling);
   const houses = houseOrder.filter((h) => persons.some((id) => input.houseOf?.get(id) === h));
 
   return {

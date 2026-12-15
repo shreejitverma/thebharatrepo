@@ -9,6 +9,7 @@
  *   /<hub>/lineages                         every recitation, by house
  *   /<hub>/lineages/<lineage>               one recitation
  *   /<hub>/lineages/compare/<house>         the recitations of a house side by side
+ *   /<hub>/war                              the days of the corpus's wars (hubs with `war`)
  *
  * Optional catch-all segments keep every route non-empty for the static export even before a hub has houses or
  * lineages (an empty generateStaticParams fails an `output: export` build).
@@ -28,11 +29,13 @@ import { alignLineages } from '@/lib/content/lineages';
 import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { langAttr } from '@/lib/content/translations';
-import { clusterItemId } from '@/lib/content/clusters';
+import { clusterItemId, clusterMembership } from '@/lib/content/clusters';
 import { entityHref } from '@/lib/content/hrefs';
+import { learnHref } from '@/lib/content/learning';
 import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
-import { hubData, lineageSummary, type HubData } from '@/lib/epics/hub-data';
-import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, type Hub } from '@/lib/epics/hubs';
+import { hubData, hubHasContent, lineageSummary, type HubData } from '@/lib/epics/hub-data';
+import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
+import { warDayCount } from '@/lib/epics/war';
 import { houseLabel, memberAnchor, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { hubOg } from '@/lib/seo/og';
@@ -40,6 +43,7 @@ import type { Messages } from '@/i18n/messages';
 import PersonLink from './PersonLink';
 import TellingFilter from './TellingFilter';
 import TreeView from './TreeView';
+import WarView from './WarView';
 
 type HubStrings = Messages['epic']['hubs'][keyof Messages['epic']['hubs']];
 
@@ -105,11 +109,24 @@ function Breadcrumbs({ i18n, hub, trail }: { i18n: PageI18n; hub: Hub; trail: { 
 
 /* ---------- The hub ---------- */
 
+/** The learning paths of a hub: those with a step on one of its texts or on an entity of its corpus. */
+function hubLearningPaths(g: LocalizedGraph, hub: Hub) {
+  const ids = new Set([...hub.texts, ...[...g.entities.values()].filter((e) => inCorpus(e, hub.corpus)).map((e) => e.id)]);
+  return g.learningPaths.filter((lp) => lp.steps.some((step) => step.entity !== undefined && ids.has(step.entity)));
+}
+
+/** The wheel cluster a hub links: a cluster whose hub it is and that gathers something (an empty cluster has no mark to open). */
+function hubCluster(g: LocalizedGraph, hub: Hub) {
+  const gathered = new Set([...clusterMembership(g.entities.values(), g.clusters).values()].map((c) => c.id));
+  return g.clusters.find((c) => c.hub === hub.path && gathered.has(c.id));
+}
+
 export function hubRoute(hub: Hub) {
   async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const i18n = await metadataI18n(params);
     const s = strings(i18n, hub);
-    return meta(i18n, hub, hub.path, s.title, s.metaDescription);
+    const m = meta(i18n, hub, hub.path, s.title, s.metaDescription);
+    return hubHasContent(data(hub)) ? m : unindexed(m);
   }
 
   async function Page({ params }: { params: Promise<{ lang: string }> }) {
@@ -117,27 +134,35 @@ export function hubRoute(hub: Hub) {
     const { t, href, locale } = i18n;
     const x = t.epic.hub;
     const s = strings(i18n, hub);
+    const books = s.books as Record<string, string>;
     const g = getGraph(locale);
     const d = data(hub);
     const telling = tellingLabeller(g);
     const person = (id: string) => personRef(g, id, href);
-    const housed = new Set(d.houses.flatMap((h) => h.members));
-    const others = [...g.entities.values()].filter((e) => e.type === 'person' && inCorpus(e, hub.corpus) && !housed.has(e.id)).map((e) => e.id).sort();
-    const groups = [...d.houses.map((h) => ({ id: h.id, name: houseName(g, i18n, d, h.id), members: h.members, named: h.named })), ...(others.length ? [{ id: 'others', name: x.otherCharacters, members: others, named: false }] : [])];
-    const registryTexts = [...g.tellings.values()].filter((row) => row.text && hub.texts.includes(row.text)).map((row) => row.id);
-    const tellings = [...g.tellings.keys()].filter((id) => d.tellings.includes(id) || registryTexts.includes(id));
+    const groups = [...d.houses.map((h) => ({ id: h.id, name: houseName(g, i18n, d, h.id), members: h.members, named: h.named })), ...(d.others.length ? [{ id: 'others', name: x.otherCharacters, members: d.others, named: false }] : [])];
     const debates = hub.debates.map((slug) => visibleDebates(g.debates).find((db) => db.slug === slug && db.published)).filter((db) => db !== undefined);
-    const cluster = g.clusters.find((c) => c.hub === hub.path);
+    const texts = hub.texts.flatMap((id) => {
+      const e = g.entities.get(id);
+      return e ? [e] : [];
+    });
+    const paths = hubLearningPaths(g, hub);
+    const cluster = hubCluster(g, hub);
+    const days = warDayCount(d.wars);
+    const episodes = d.story.reduce((n, b) => n + b.length, 0);
+    // A section with nothing to show is left out, and so is its place in the list of sections.
     const sections = [
-      { id: 'story', label: x.story },
-      { id: 'characters', label: x.characters },
-      { id: 'trees', label: x.trees },
-      { id: 'lineages', label: x.lineages },
-      { id: 'route', label: x.route },
-      { id: 'tellings', label: x.tellings },
-      ...(debates.length ? [{ id: 'debates', label: x.debates }] : []),
-      { id: 'learning', label: x.learning },
-    ];
+      { id: 'story', label: s.story, show: true },
+      { id: 'characters', label: x.characters, show: groups.length > 0 },
+      { id: 'trees', label: x.trees, show: d.combined.nodes.length > 0 },
+      { id: 'lineages', label: x.lineages, show: d.lineages.length > 0 },
+      { id: 'war', label: x.war, show: hub.war && days > 0 },
+      { id: 'route', label: x.route, show: hub.route },
+      { id: 'texts', label: x.texts, show: texts.length > 0 },
+      { id: 'tellings', label: x.tellings, show: d.listedTellings.length > 0 },
+      { id: 'debates', label: x.debates, show: debates.length > 0 },
+      { id: 'learning', label: x.learning, show: paths.length > 0 },
+    ].filter((sec) => sec.show);
+    const shown = new Set(sections.map((sec) => sec.id));
     return (
       <div className="main-content hub">
         <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }])} />
@@ -157,28 +182,45 @@ export function hubRoute(hub: Hub) {
         </header>
 
         <section className="hub__section" aria-labelledby="story">
-          <h2 id="story">{x.story}</h2>
+          <h2 id="story">{s.story}</h2>
           <p className="hub__note">{x.storyNote}</p>
-          <ol className="hub__books">
-            {hub.books.map((b, i) => (
-              <li key={b.id}>
-                <span className="hub__book-n" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="hub__book-name">{s.books[b.id as keyof HubStrings['books']]}</span>
-                <span className="hub__book-iast" lang="sa-Latn">
-                  {b.iast}
-                </span>
-              </li>
-            ))}
+          <ol className={episodes ? 'hub__books hub__books--story' : 'hub__books'}>
+            {hub.books.map((b, i) => {
+              const entries = d.story[i] ?? [];
+              return (
+                <li key={b.id}>
+                  <span className="hub__book-n" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="hub__book-name">{books[b.id]}</span>
+                  <span className="hub__book-iast" lang="sa-Latn">
+                    {b.iast}
+                  </span>
+                  {entries.length ? (
+                    <ol className="hub__episodes" aria-label={fmt(x.episodesOf, { book: books[b.id] })}>
+                      {entries.map((id) => {
+                        const e = g.entities.get(id)!;
+                        return (
+                          <li key={id}>
+                            <Link href={href(entityHref(id))} prefetch={false} lang={langAttr(g, id)}>
+                              {e.names.en}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  ) : null}
+                </li>
+              );
+            })}
           </ol>
-          <p className="muted">{x.noEpisodes}</p>
+          {episodes ? null : <p className="muted">{s.noEpisodes}</p>}
         </section>
 
-        <section className="hub__section telling-scope" aria-labelledby="characters">
-          <h2 id="characters">{x.characters}</h2>
-          <TellingFilter name="hub-telling" options={d.tellings.map((id) => ({ id, ...telling(id) }))} primary={d.primary} initial={d.primary ?? 'all'} i18n={i18n} />
-          {groups.length ? (
+        {shown.has('characters') ? (
+          <section className="hub__section telling-scope" aria-labelledby="characters">
+            <h2 id="characters">{x.characters}</h2>
+            <TellingFilter name="hub-telling" options={d.tellings.map((id) => ({ id, ...telling(id) }))} primary={d.primary} initial={d.primary ?? 'all'} i18n={i18n} />
             <div className="hub__houses">
               {groups.map((h) => (
                 <section key={h.id} className="hub__house" aria-labelledby={`house-${slugOf(h.id)}`}>
@@ -205,14 +247,12 @@ export function hubRoute(hub: Hub) {
                 </section>
               ))}
             </div>
-          ) : (
-            <p className="muted">{x.noCharacters}</p>
-          )}
-        </section>
+          </section>
+        ) : null}
 
-        <section className="hub__section" aria-labelledby="trees">
-          <h2 id="trees">{x.trees}</h2>
-          {d.combined.nodes.length ? (
+        {shown.has('trees') ? (
+          <section className="hub__section" aria-labelledby="trees">
+            <h2 id="trees">{x.trees}</h2>
             <ul className="hub__cards">
               <li>
                 <Link className="card" href={href(treeHref(hub))} prefetch={false}>
@@ -229,14 +269,12 @@ export function hubRoute(hub: Hub) {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="muted">{fmt(t.epic.tree.empty, { hub: s.name })}</p>
-          )}
-        </section>
+          </section>
+        ) : null}
 
-        <section className="hub__section" aria-labelledby="lineages">
-          <h2 id="lineages">{x.lineages}</h2>
-          {d.lineages.length ? (
+        {shown.has('lineages') ? (
+          <section className="hub__section" aria-labelledby="lineages">
+            <h2 id="lineages">{x.lineages}</h2>
             <ul className="hub__cards">
               {[...d.lineagesByHouse].map(([house, ls]) => (
                 <li key={house}>
@@ -253,59 +291,88 @@ export function hubRoute(hub: Hub) {
                 </Link>
               </li>
             </ul>
-          ) : (
-            <p className="muted">{fmt(t.epic.lineage.empty, {})}</p>
-          )}
-        </section>
+          </section>
+        ) : null}
 
-        <section className="hub__section" aria-labelledby="route">
-          <h2 id="route">{x.route}</h2>
-          <p className="hub__text">{x.routeText}</p>
-          <p>
-            <Link className="btn" href={href('/kaalchakra?view=map')} prefetch={false}>
-              {x.routeLink}
-            </Link>
-          </p>
-          {cluster ? (
-            <>
-              <h3>{x.wheel}</h3>
-              <p className="hub__text">{x.wheelText}</p>
-              <p>
-                <Link href={href(`/kaalchakra?id=${encodeURIComponent(clusterItemId(cluster))}`)} prefetch={false}>
-                  {cluster.label}
+        {shown.has('war') ? (
+          <section className="hub__section" aria-labelledby="war">
+            <h2 id="war">{x.war}</h2>
+            <p className="hub__text">{x.warText}</p>
+            <ul className="hub__cards">
+              <li>
+                <Link className="card" href={href(warHref(hub))} prefetch={false}>
+                  <h3>{t.epic.war.title}</h3>
+                  <p>{plural(locale, days, t.epic.war.days)}</p>
                 </Link>
-              </p>
-            </>
-          ) : null}
-        </section>
+              </li>
+            </ul>
+          </section>
+        ) : null}
 
-        <section className="hub__section" aria-labelledby="tellings">
-          <h2 id="tellings">{x.tellings}</h2>
-          <p className="hub__text">{x.tellingsIntro}</p>
-          <ul className="hub__tellings">
-            {tellings.map((id) => {
-              const row = g.tellings.get(id)!;
-              const label = telling(id);
-              return (
-                <li key={id}>
-                  <span className="hub__telling-name" lang={label.lang}>
-                    {label.label}
-                  </span>{' '}
-                  <span className="muted">{t.labels.tellingFamily[row.family]}</span>
-                  {id === d.primary || (!d.primary && id === tellings[0]) ? <span className="kin__telling">{t.epic.telling.default}</span> : null}
-                  <ul className="hub__editions" aria-label={x.editions}>
-                    {row.editions.map((src) => {
-                      const source = g.sources.get(src);
-                      return <li key={src}>{source ? <SourceCitation source={source} record i18n={i18n} /> : src}</li>;
-                    })}
-                  </ul>
+        {shown.has('route') ? (
+          <section className="hub__section" aria-labelledby="route">
+            <h2 id="route">{x.route}</h2>
+            <p className="hub__text">{x.routeText}</p>
+            <p>
+              <Link className="btn" href={href('/kaalchakra?view=map')} prefetch={false}>
+                {x.routeLink}
+              </Link>
+            </p>
+            {cluster ? <WheelLink i18n={i18n} cluster={cluster} /> : null}
+          </section>
+        ) : null}
+
+        {shown.has('texts') ? (
+          <section className="hub__section" aria-labelledby="texts">
+            <h2 id="texts">{x.texts}</h2>
+            <p className="hub__text">{x.textsIntro}</p>
+            <ul className="hub__cards">
+              {texts.map((e) => (
+                <li key={e.id}>
+                  <Link className="card" href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>
+                    <h3>{e.names.en}</h3>
+                    {e.names.iast ? (
+                      <p className="muted" lang="sa-Latn">
+                        {e.names.iast}
+                      </p>
+                    ) : null}
+                  </Link>
                 </li>
-              );
-            })}
-          </ul>
-        </section>
+              ))}
+            </ul>
+            {cluster && !shown.has('route') ? <WheelLink i18n={i18n} cluster={cluster} /> : null}
+          </section>
+        ) : null}
 
-        {debates.length ? (
+        {shown.has('tellings') ? (
+          <section className="hub__section" aria-labelledby="tellings">
+            <h2 id="tellings">{x.tellings}</h2>
+            <p className="hub__text">{x.tellingsIntro}</p>
+            <ul className="hub__tellings">
+              {d.listedTellings.map((id) => {
+                const row = g.tellings.get(id)!;
+                const label = telling(id);
+                return (
+                  <li key={id}>
+                    <span className="hub__telling-name" lang={label.lang}>
+                      {label.label}
+                    </span>{' '}
+                    <span className="muted">{t.labels.tellingFamily[row.family]}</span>
+                    {id === d.primary || (!d.primary && id === d.listedTellings[0]) ? <span className="kin__telling">{t.epic.telling.default}</span> : null}
+                    <ul className="hub__editions" aria-label={x.editions}>
+                      {row.editions.map((src) => {
+                        const source = g.sources.get(src);
+                        return <li key={src}>{source ? <SourceCitation source={source} record i18n={i18n} /> : src}</li>;
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
+
+        {shown.has('debates') ? (
           <section className="hub__section" aria-labelledby="debates">
             <h2 id="debates">{x.debates}</h2>
             <p className="hub__text">{x.debatesIntro}</p>
@@ -323,20 +390,47 @@ export function hubRoute(hub: Hub) {
           </section>
         ) : null}
 
-        <section className="hub__section" aria-labelledby="learning">
-          <h2 id="learning">{x.learning}</h2>
-          <p className="hub__text">{x.learningText}</p>
-          <p>
-            <Link href={href('/learn')} prefetch={false}>
-              {x.learningLink}
-            </Link>
-          </p>
-        </section>
+        {shown.has('learning') ? (
+          <section className="hub__section" aria-labelledby="learning">
+            <h2 id="learning">{x.learning}</h2>
+            <ul className="hub__cards">
+              {paths.map((lp) => (
+                <li key={lp.id}>
+                  <Link className="card" href={href(learnHref(lp))} prefetch={false} lang={langAttr(g, lp.id)}>
+                    <h3>{lp.title}</h3>
+                    <p>{lp.audience}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p>
+              <Link href={href('/learn')} prefetch={false}>
+                {x.learningLink}
+              </Link>
+            </p>
+          </section>
+        ) : null}
       </div>
     );
   }
 
   return { generateMetadata, Page };
+}
+
+/** The hub's mark on the Kaalchakra: its wheel cluster, opened. */
+function WheelLink({ i18n, cluster }: { i18n: PageI18n; cluster: LocalizedGraph['clusters'][number] }) {
+  const x = i18n.t.epic.hub;
+  return (
+    <>
+      <h3>{x.wheel}</h3>
+      <p className="hub__text">{x.wheelText}</p>
+      <p>
+        <Link href={i18n.href(`/kaalchakra?id=${encodeURIComponent(clusterItemId(cluster))}`)} prefetch={false}>
+          {cluster.label}
+        </Link>
+      </p>
+    </>
+  );
 }
 
 /* ---------- Family trees ---------- */
@@ -637,6 +731,40 @@ export function lineagesRoute(hub: Hub) {
   }
 
   return { generateStaticParams, generateMetadata, Page };
+}
+
+/* ---------- The war ---------- */
+
+export function warRoute(hub: Hub) {
+  async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+    const i18n = await metadataI18n(params);
+    const s = strings(i18n, hub);
+    const x = i18n.t.epic.war;
+    const m = meta(i18n, hub, warHref(hub), fmt(x.metaTitle, { hub: s.name }), fmt(x.metaDescription, { hub: s.name }));
+    return warDayCount(data(hub).wars) ? m : unindexed(m);
+  }
+
+  async function Page({ params }: { params: Promise<{ lang: string }> }) {
+    const i18n = await pageI18n(params);
+    const { t, locale } = i18n;
+    const x = t.epic.war;
+    const s = strings(i18n, hub);
+    const g = getGraph(locale);
+    const d = data(hub);
+    return (
+      <div className="main-content war-page">
+        <JsonLd data={breadcrumbJsonLd(locale, [{ name: s.name, path: hub.path }, { name: x.title, path: warHref(hub) }])} />
+        <Breadcrumbs i18n={i18n} hub={hub} trail={[{ name: x.title }]} />
+        <p className="eyebrow">{s.name}</p>
+        <h1>{x.title}</h1>
+        <p className="lede">{x.lede}</p>
+        <p className="hub__note">{t.epic.hub.storyNote}</p>
+        {warDayCount(d.wars) ? <WarView wars={d.wars} g={g} i18n={i18n} primary={d.primary} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
+      </div>
+    );
+  }
+
+  return { generateMetadata, Page };
 }
 
 function Member({ g, i18n, m }: { g: LocalizedGraph; i18n: PageI18n; m: LocalizedGraph['lineages'][number]['members'][number] }) {

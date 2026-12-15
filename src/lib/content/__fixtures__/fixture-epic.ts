@@ -32,7 +32,9 @@ export function epicRecords(): ContentRecords {
     tellings: records.tellings!.filter(({ data }) => own(data.id)),
     lineages: records.lineages!.filter((l) => own(l.id)),
     clusters: records.clusters!.filter(({ data }) => own(data.id)),
-    corpora: records.corpora!.filter(({ data }) => own(data.id)),
+    // The Fixture epic's entities also belong to the mahabharata corpus (so the end-to-end build fills /mahabharata),
+    // which the real registry defines; the graph carries that one row of it.
+    corpora: [...records.corpora!.filter(({ data }) => own(data.id)), { file: 'content/corpora.yaml', data: { id: 'mahabharata', label: 'Mahabharata' } }],
     houses: records.houses!.filter(({ data }) => own(data.id)),
     datingProfiles: records.datingProfiles!.filter(({ data }) => own(data.id)),
     locatorShapes: records.locatorShapes!.filter(({ data }) => own(data.id)),

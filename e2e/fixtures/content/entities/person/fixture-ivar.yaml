@@ -13,7 +13,7 @@ names:
 summary: >-
   Test fixture, not content. Second son in law of Fixture Calen: fathered by the god Fixture Jorun on Fixture Elin, the case of a divine begetter.
 region: Nowhere (test fixture)
-corpus: [fixture-epic]
+corpus: [fixture-epic, mahabharata]
 attested:
   - { telling: fixture-main, source: src.fixture-epic-edition, locator: "1.1.33" }
 sequence: { corpus: fixture-epic, book: 1, order: 11 }
