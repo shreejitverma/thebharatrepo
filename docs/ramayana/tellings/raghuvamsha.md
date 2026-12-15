@@ -111,7 +111,7 @@ Statements: 219, of which 34 are spoken by a character.
 | friend-of | 12 | | ally-of, devotee-of | 2 each |
 | incarnation-of | 10 | | servant-of, charioteer-of, reborn-as | 1 each |
 
-Against the critical text: 113 `same`, 19 `differs`, 87 `absent-in-ce`; 127 statements cite a `kinship.csv` id.
+Against the critical text: 114 `same`, 19 `differs`, 86 `absent-in-ce`; 133 statements cite a `kinship.csv` id (after the review below).
 The 19 that differ are the parentage of Raghu (Dilipa, not Kakutstha), Aja (Raghu, not Nabhaga) and Skanda (Shiva and Parvati, not Agni and Ganga), Dilipa's place below Kakutstha, Ganga as Jahnu's daughter (the critical text makes her Himavat's), and Lakshmana and Shatrughna as twins (the critical text calls Shatrughna the younger).
 
 ## The line of Raghu, and Vasishtha's recitations
@@ -198,3 +198,45 @@ Run on 2026-12-15 against the GRETIL index (`node tools/raghuvamsha.mjs check ..
 - Personifications of fortune and speech (Lakshmi as royal fortune, Sarasvati as speech), the seasons, and figures named only as standards of comparison.
 - Bond statements about a tree, a place or a house: Shiva's adopted pine (2.36) is kept as a statement, with a note that a bond's target must be a person; Sudakshina's and Kaikeyi's natal houses are in the notes.
 - The poem's descriptions of places seen from Pushpaka are rows only where a place is named.
+
+## Review
+
+An independent review (2026-12-15) read every statement and the tier 1 and 2 rows against the GRETIL verses, and corrected the files in three commits.
+
+What was checked:
+
+- All 219 statements: the cited verse and its neighbours were read, the bond, target, parentage and speaker checked, and `ce_stmt` and `relation_to_ce` compared with `kinship.csv`, including a search of `kinship.csv` for any statement between the same two ledger rows.
+- Rows: all 88 tier 1 and all 116 tier 2 rows (identity, `name_telling`, first locator, ledger row); all 136 tier 3 rows were screened by searching the index for an earlier occurrence of the name and by their ledger mapping, and 45 of them were read against the verse (the 37 with an earlier hit, and the eight whose notes raise an identity question: Matanga, Trinabindu, Nahusha, Shatakarni, the spy, Kuça, Shankhana, Dhruvasandhi).
+
+Statements, by verdict:
+
+| Verdict | Count |
+|---------|------:|
+| correct (narrator) | 185 |
+| speaker-asserted, speaker already recorded correctly | 34 |
+| wrong-bond, wrong-target, wrong-locator, not-stated | 0 |
+
+Corrections to fields of statements whose bond is right:
+
+- Parentage, 5: Sita as Janaka's daughter by `birth` at 12.26, 13.77, 13.78 and 14.74 contradicted the poem's own ayonijā (11.47) and are now `unstated`, like RV095; Tataka as suketusutā (RV088) was `birth` and marked `same` against the critical text's `boon`, and is now `unstated`.
+- `ce_stmt` or `relation_to_ce`, 7: the ascetic boy's parents and slayer (RV064-RV066, now K0521-K0523), the crow as Indra's son (RV105, K0828) and Rama and Bharata as brothers (RV134, K0145) were `same` with no id although `kinship.csv` has them; Kusha and Lava born together (RV151) was `absent-in-ce`, but the critical text has both born the same night (7.58.1) and records them as siblings (K1000), so it is now `same`; RV040 cited Dilipa's father (K0313) instead of Kakutstha's place in the line (K0441).
+
+Rows: 5 `wrong-locator`, no wrong identity or ledger mapping found.
+The sweep's own rule is the first verse that names the figure, an epithet or a simile included; five rows cited a later verse: Rama (daśakaṇṭhāri at 8.29, not 10.68), Lanka (laṅkeśvara at 6.40, not 12.61), Kaustubha (6.49, not 10.10), Atri (the simile of 2.75, not 13.50) and Yama (the simile of 12.95, not 15.45).
+Row numbers were kept so that the statements' references hold; the five rows now stand out of locator order.
+
+Judgements kept, not changed:
+
+- `friend-of` against the critical text's `ally-of` (Jatayu, Sugriva, Vibhishana, Valmiki) and `charioteer-of` against `servant-of` (Matali) are kept as `same`: the critical-text rows were authored as friendships and Matali is Indra's charioteer there too, so the two texts do not state different things.
+- RV082 (Lakshmana and Shatrughna as twins) stays `differs`, but the critical text has Sumitra bear the two sons together (1.17.9, a dual) and calls Shatrughna the younger (1.17.19), which a twin may be; `absent-in-ce` would be as defensible.
+- `absent-in-ce` means absent from `kinship.csv`: Ravana's boon from Brahma (RV068) is told in the critical text, but `kinship.csv` records no `boon-from` statements.
+
+Numbering, three comparisons reopened: 8.28-29 on the page image n120 (p. 69: Indumati bears one son, Dasharatha, "the Sire of Rama"), 18.18-20 on n249 (p. 186: Shila makes Kuça his young heir and "Unnabha followed Kuça", as the note says) and 15.49-52 in the OCR (pp. 154-155: Shambuka names himself a shudra and is beheaded). All three agree with the table.
+
+Mechanical check, rerun after the corrections: `raghuvamsha.csv` 340 of 340 first locators exist (exit 0; name match exact 158, stem 78, hint 28, prefix 7, none 2, the same two as before); `raghuvamsha-kinship.csv` 219 of 219 (exit 0).
+
+The locator scheme: Johnstone prints no verse numbers, only English line numbers per canto, so a `canto.verse` locator names a verse of Scharpé's (Mallinatha's) numbering and reaches Johnstone only through the order of the passage.
+A reader of the registered edition cannot find 18.25 without a concordance, Johnstone condenses (canto 19), and at 18.18 his base text differs from the e-text.
+A later pass should either give Johnstone's page beside each locator or register a numbered Sanskrit edition of the poem as the locator edition; until then the citations are verse numbers of a text the archive has not registered.
+
+Unresolved: the Kuça of Johnstone's 18.18 against a printed Sanskrit edition with commentary; the identity of Matanga (5.53) and Trinabindu (8.79) with the ledger's namesakes; Shiva's adopted pine (RV014), whose target is not a person; and the four `descendant-of` statements, which are not a STYLE bond.
