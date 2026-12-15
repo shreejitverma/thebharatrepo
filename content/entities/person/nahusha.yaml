@@ -1,0 +1,65 @@
+id: person.nahusha
+type: person
+kind: person
+names:
+  en: Nahusha
+  iast: Nahuṣa
+  native: नहुष
+  qualifier: "Ikshvaku king, father of Yayati"
+summary: >-
+  Nahusha is a king of the Ikshvaku line, the son of Ambarisha in both of Vasishtha's genealogies. Elsewhere
+  in the epic he is a model and a byword: Vasishtha tells Rama he will be consecrated as Nahusha consecrated
+  Yayati, the dead ascetic boy is bidden to go where Nahusha went, and Lakshmana recalls Yayati, son of
+  Nahusha, whom misfortune overtook even in Indra's world.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vasishtha's genealogies name Nahusha as the son of Ambarisha; the Bala Kanda list makes Yayati his
+      son and the Ayodhya Kanda list Nabhaga.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.29-30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.27" }
+  - text: >-
+      On the eve of the planned consecration Vasishtha tells Rama that his father will make him heir as
+      Nahusha installed Yayati.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.5.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.29" }
+bonds:
+  - bond: child-of
+    target: person.ambarisha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.27" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

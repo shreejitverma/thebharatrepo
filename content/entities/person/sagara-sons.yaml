@@ -1,0 +1,96 @@
+id: person.sagara-sons
+type: person
+kind: person
+names:
+  en: Sons of Sagara
+  iast: Sagarātmajāḥ
+  native: सगरात्मजाः
+  alternates:
+    - Sixty thousand sons of Sagara
+  qualifier: the sixty thousand born of Sumati
+summary: >-
+  The sixty thousand sons of King Sagara come out of a gourd borne by his wife Sumati. Sent to find the horse
+  stolen from their father's sacrifice, they dig through the whole earth, and when they find it grazing near
+  the sage Kapila and rush at him as the thief, he burns them to ash. Their ashes are freed when the Ganga,
+  brought down by Bhagiratha, flows over them, and they go to heaven.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sagara tells his sixty thousand sons to search the earth for the horse that was carried off from his
+      sacrifice, each digging a yojana of ground, and the gods complain to Brahma that the earth is being
+      dug up and its creatures killed by them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.38.11-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.38.25" }
+  - text: >-
+      Finding the horse near Kapila, the sons take him for the thief and rush at him in anger, and with a
+      roar of fury he reduces them all to heaps of ash.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.39.24-28" }
+  - text: >-
+      Once the Ganga has flowed over their ashes, Brahma tells Bhagiratha that the sixty thousand sons of
+      Sagara have been saved and have gone to heaven like gods.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.43.3-4" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.37.17" }
+origin:
+  mode: other
+  telling: valmiki-ce
+  sources:
+    - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.17-18" }
+  note: >-
+    As Vishvamitra tells it, Sumati gives birth to a gourd, the sixty thousand sons come out when it splits,
+    and nurses rear them in jars filled with ghee.
+bonds:
+  - bond: child-of
+    target: person.sagara
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.19" }
+  - bond: child-of
+    target: person.sumati-wife-of-sagara
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.17-19" }
+  - bond: slain-by
+    target: person.kapila
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    event: event.sagara-sons-burnt
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.39.28" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

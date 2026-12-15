@@ -1,0 +1,52 @@
+id: person.sudamana
+type: person
+kind: person
+names:
+  en: Sudamana
+  iast: Sudāman
+  native: सुदामन्
+  qualifier: minister of Janaka
+summary: >-
+  Sudamana is the chief minister whom Janaka and his brother Kushadhvaja send to bring King Dasharatha, with
+  his sons and counsellors, to the court of Mithila for the betrothals of the four princes.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Janaka and Kushadhvaja send Sudamana, best of their ministers, to fetch Dasharatha; he goes to the
+      king's lodging and bows his head before him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.9-10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.9" }
+bonds:
+  - bond: minister-of
+    target: person.janaka
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.9" }
+tags:
+  - ramayana
+  - videha
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,55 @@
+id: person.nishakara
+type: person
+kind: person
+names:
+  en: Nishakara
+  iast: Niśākara
+  native: निशाकर
+  qualifier: sage who foretold Sampati's new wings
+summary: >-
+  Nishakara is an ascetic whose hermitage stood on the Vindhya by the southern ocean. Sampati tells the
+  vanaras how, after his wings were burnt, the sage foretold the abduction of Sita and told him to wait for
+  Rama's messengers and tell them where she was, when new wings would grow, and how he has waited on the
+  mountain since the sage went to heaven.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sampati tells the vanaras that a seer named Nishakara practised austerities in a hermitage on this
+      mountain, and that he has lived there for a long time since the seer went to heaven.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.59.7-9" }
+  - text: >-
+      In Sampati's account, Nishakara foretells Rama's exile and Ravana's abduction of Sita, and tells
+      Sampati not to leave but to wait for Rama's vanara messengers and tell them where she is, when his
+      wings will grow again.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.61.1-15" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.59.8" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

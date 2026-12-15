@@ -1,0 +1,62 @@
+id: person.vishvamitra-hundred-sons
+type: person
+kind: person
+names:
+  en: Hundred sons of Vishvamitra
+  iast: Viśvāmitrasutāḥ
+  native: विश्वामित्रसुताः
+  qualifier: burnt by Vasishtha
+summary: >-
+  In Shatananda's story of the quarrel over the cow Shabala, King Vishvamitra's hundred sons, armed with many
+  kinds of weapons, rush at Vasishtha after the sage's forces have destroyed their father's army, and
+  Vasishtha burns them all to ash with a single sound, hum.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Seeing their father's army destroyed, Vishvamitra's hundred sons charge Vasishtha, and he burns
+      them, with their horses, chariots and foot soldiers, to ash with a hum.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.54.4-7" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.54.5" }
+bonds:
+  - bond: child-of
+    target: person.vishvamitra
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.54.5" }
+  - bond: slain-by
+    target: person.vasishtha
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.54.5-7" }
+tags:
+  - ramayana
+  - kushika
+review:
+  status: draft
+  author: claude-opus-5-5

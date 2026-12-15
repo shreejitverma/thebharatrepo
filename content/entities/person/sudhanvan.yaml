@@ -1,0 +1,52 @@
+id: person.sudhanvan
+type: person
+kind: person
+names:
+  en: Sudhanvan (king of Sankashya)
+  iast: Sudhanvan Sāṃkāśya
+  native: सुधन्वन्
+  qualifier: king of Sankashya killed by Janaka
+summary: >-
+  Sudhanvan is the king of Sankashya who, in Janaka's account, besieges Mithila demanding Shiva's bow and
+  Sita. Janaka refuses, kills him in battle and installs his own brother Kushadhvaja as king of Sankashya.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sudhanvan, king of Sankashya, lays siege to Mithila and sends word that the bow and Sita be given to
+      him; when Janaka refuses, they fight, Janaka kills him, and he consecrates Kushadhvaja at Sankashya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.16-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.70.16" }
+bonds:
+  - bond: slain-by
+    target: person.janaka
+    telling: valmiki-ce
+    speaker: person.janaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.18-19" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

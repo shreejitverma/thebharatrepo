@@ -1,0 +1,57 @@
+id: person.krishashva
+type: person
+kind: person
+names:
+  en: Krishashva
+  iast: Kṛśāśva
+  native: कृशाश्व
+  qualifier: "Prajapati, father of the divine weapons"
+summary: >-
+  Krishashva is the Prajapati whose sons are the divine weapons. Vasishtha tells Dasharatha that these
+  weapons, a hundred born to Daksha's daughters Jaya and Suprabha, were given to Vishvamitra long before, and
+  the gods later ask Vishvamitra to hand them on to Rama.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vasishtha tells Dasharatha that all the weapons, the sons of Krishashva, were given to Vishvamitra
+      while he still ruled as king, and that Jaya and Suprabha, daughters of Daksha, bore them, fifty
+      each.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.20.13-17" }
+  - text: >-
+      After the killing of Tataka the gods ask Vishvamitra to give Rama the sons of the Prajapati
+      Krishashva, and in teaching him the weapons Vishvamitra calls them Krishashva's sons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.25.17-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.27.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.20.13" }
+relations:
+  - { kind: related-to, target: artifact.krishashva-weapons }
+tags:
+  - ramayana
+  - prajapati
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,55 @@
+id: person.ashvapati
+type: person
+kind: person
+names:
+  en: Ashvapati
+  iast: Aśvapati
+  native: अश्वपति
+  qualifier: "king of Kekaya, father of Kaikeyi"
+summary: >-
+  Ashvapati, king of Kekaya, is Kaikeyi's father and Bharata's maternal grandfather. When messengers come to
+  call Bharata home, the old king blesses him and sends him off with gifts and trusted ministers. The word
+  aśvapati is also applied to Bharata's maternal uncle (2.1.6), where it may be an epithet of Yudhajit rather
+  than this king's name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Manthara, Rama and Bharata each speak of Kaikeyi as the daughter of Ashvapati.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.28.4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.68.9" }
+  - text: >-
+      When Bharata takes leave to return to Ayodhya, his maternal grandfather, the Kekaya king, blesses
+      him with a kiss on the head, sends greetings to his family, and gives him wealth and trusted
+      ministers to go with him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.64.12-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.9.16" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

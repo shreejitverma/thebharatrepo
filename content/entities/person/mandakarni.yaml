@@ -1,0 +1,48 @@
+id: person.mandakarni
+type: person
+kind: person
+names:
+  en: Mandakarni
+  iast: Māṇḍakarṇi
+  native: माण्डकर्णि
+  qualifier: sage of the Panchapsaras lake
+summary: >-
+  Mandakarni is the sage who made the lake Panchapsaras by his austerities. The sage Dharmabhrit tells Rama
+  that the gods, fearing ten thousand years of his penance, sent five leading apsarases to break it; they
+  became his wives and live with him in a hidden house in the lake, from which travellers hear music.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Asked by Rama about the music heard from an unseen source in a lake, the sage Dharmabhrit explains
+      that Mandakarni made the lake by his penance, that the gods sent five apsarases to disturb it, and
+      that they became his wives and dwell with him in a house hidden in the lake.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.7-17" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.11" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,52 @@
+id: person.merusavarni
+type: person
+kind: person
+names:
+  en: Merusavarni
+  iast: Merusāvarṇi
+  native: मेरुसावर्णि
+  qualifier: "sage of the western mountains, father of Svayamprabha"
+summary: >-
+  Merusavarni is a sage equal to Brahma who lives on the western mountains, to whom Sugriva tells the search
+  party for the west to bow and ask for news of Sita. Svayamprabha, the guardian of Hema's golden dwelling,
+  names herself his daughter.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sugriva describes Merusavarni, a sage equal to Brahma and bright as the sun, and tells the search
+      party to bow to him and ask about Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.42-43" }
+  - text: >-
+      Svayamprabha tells Hanuman that she is the daughter of Merusavarni.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.16" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.41.42" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

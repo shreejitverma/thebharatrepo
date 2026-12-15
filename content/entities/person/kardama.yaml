@@ -1,0 +1,54 @@
+id: person.kardama
+type: person
+kind: person
+names:
+  en: Kardama
+  iast: Kardama
+  native: कर्दम
+  qualifier: "Prajapati, father of Ila"
+summary: >-
+  Kardama is named first among the Prajapatis of old in Jatayu's account of creation. In the Uttara Kanda he
+  is the father of King Ila, and when Ila has been turned into a woman he comes with other seers and proposes
+  the horse sacrifice to Rudra by which Ila's manhood is restored.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Jatayu names Kardama as the first of the Prajapatis of former times.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.6-7" }
+  - text: >-
+      Kardama comes with Pulastya, Kratu and other seers to the hermitage where his son Ila lives as a
+      woman, and proposes a horse sacrifice to please Rudra; the rite is held and Rudra restores Ila's
+      manhood.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.7-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.7" }
+tags:
+  - ramayana
+  - rishi
+  - prajapati
+review:
+  status: draft
+  author: claude-opus-5-5
