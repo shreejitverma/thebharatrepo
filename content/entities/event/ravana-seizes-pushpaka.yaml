@@ -1,0 +1,94 @@
+id: event.ravana-seizes-pushpaka
+type: event
+kind: dharma
+names:
+  en: "Ravana defeats Kubera and seizes the Pushpaka"
+  iast: "Puṣpakaharaṇam"
+  native: "पुष्पकहरणम्"
+summary: >-
+  In the Uttarakanda, Kubera comes out to fight his brother. Ravana's mace knocks the crown of the
+  yaksha Manibhadra to one side, so that he is called Parshvamauli from then on; Kubera rebukes Ravana
+  as one bound for hell, and after a duel of weapons Ravana, using rakshasa illusion, fells him.
+  Kubera's treasures carry him to Nandana, and Ravana takes the Pushpaka.
+summaries:
+  kids: >-
+    Ravana fights his own elder brother Kubera, the lord of wealth, on his mountain. Kubera warns
+    Ravana that his cruelty will bring him to ruin, but Ravana uses magic and strikes him down. Then
+    Ravana takes Kubera's flying chariot, the Pushpaka, as his prize.
+  teen: >-
+    Kubera speaks to Ravana as an elder brother and a teacher of dharma: those who despise parents,
+    brothers and teachers reap what they sow. Ravana answers with force and illusion, wounds Kubera
+    and seizes the Pushpaka, the jewelled flying palace in which Rama will later return from Lanka.
+    The yaksha Manibhadra's new name, Parshvamauli, records the blow he took.
+region: "Kailasa in epic geography"
+location: { name: "Kailasa (traditional identification, Mount Kailash)", lat: 31.0675, lon: 81.3119 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The yaksha Manibhadra fights the rakshasas and fells Dhumraksha; Ravana's mace knocks his
+      crown to one side, and from then on he is known as Parshvamauli, "crown on the side".
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.15.2-11" }
+  - text: >-
+      Kubera, mace in hand, tells his brother that one who scorns mother, father, brothers and
+      teachers reaps the fruit of it in Yama's power, and that he will speak to him no more.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.15.12-21" }
+  - text: >-
+      Kubera's Agneya weapon is checked by Ravana's Varuna weapon; Ravana, entering rakshasa
+      illusion, fells him with a mace, the treasures led by Padma carry Kubera to Nandana to
+      revive him, and Ravana takes the Pushpaka as the sign of victory and descends from Kailasa.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.15.25-31" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.dhumraksha }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: artifact.pushpaka, note: "Ravana takes it from Kubera (7.15.29)" }
+  - { kind: related-to, target: event.ravana-lifts-kailasa, note: "On his way back from this victory he shakes Kailasa (7.16)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.15" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.15" }
+sequence: { corpus: ramayana, book: 7, order: 15 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

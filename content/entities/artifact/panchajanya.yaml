@@ -1,0 +1,63 @@
+id: artifact.panchajanya
+type: artifact
+kind: dharma
+names:
+  en: "Panchajanya"
+  iast: "Pāñcajanya"
+  native: "पाञ्चजन्य"
+  qualifier: "the conch of Vishnu in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the great conch of Vishnu. The Kishkindhakanda says, without naming it, that
+  Vishnu carried off a conch with the discus after killing Panchajana and Hayagriva on Mount Chakravan;
+  in the Uttarakanda Vishnu blows the conch Panchajanya against the sons of Sukesha, and its roar breaks
+  the rakshasa host.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sending the search party west, Sugriva describes Mount Chakravan, where Vishvakarman made a
+      thousand-spoked discus and where Vishnu, having killed Panchajana and the danava Hayagriva, took
+      the discus and a conch.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.21-22" }
+  - text: >-
+      In the Uttarakanda, after scattering the rakshasas' arrows, Vishnu blows the great conch
+      Panchajanya, and its roar terrifies the rakshasas, unsteadies their horses and elephants and
+      throws warriors from their chariots.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.7.9-12" }
+relations:
+  - { kind: related-to, target: person.vishnu, note: "Blows it in battle (7.7.9)" }
+  - { kind: related-to, target: event.origin-of-rakshasas, note: "Sounded against the sons of Sukesha (7.7.9-12)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.41.22" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.7.9" }
+tags: [ramayana, conch, vishnu]
+review: { status: draft, author: claude-opus-5-5 }

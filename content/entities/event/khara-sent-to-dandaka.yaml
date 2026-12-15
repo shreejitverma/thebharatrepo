@@ -1,0 +1,96 @@
+id: event.khara-sent-to-dandaka
+type: event
+kind: dharma
+names:
+  en: "The captive women's curse and Khara sent to Dandaka"
+  iast: "Strīśāpaḥ kharaprasthānaṃ ca"
+  native: "स्त्रीशापः खरप्रस्थानं च"
+summary: >-
+  In the Uttarakanda, Ravana carries off maidens and wives of kings, seers, gods and others, killing
+  their kin; the captive women curse him to die because of a woman. In Lanka Shurpanakha reproaches
+  him for killing her husband in his war on the Kalakeyas, and Ravana sends her with Khara, his
+  mother's sister's son, to rule the Dandaka forest with fourteen thousand rakshasas.
+summaries:
+  kids: >-
+    On his way home Ravana steals away many women and girls from their families. Weeping, they say
+    that because he takes other men's wives, a woman will one day cause his death. In Lanka his
+    sister Shurpanakha is grieving for her husband, and Ravana sends her to live in the Dandaka
+    forest with their cousin Khara.
+  teen: >-
+    The text gives the captive women their own voices: they mourn their families, ask what they did
+    to deserve this, and lay on Ravana the curse that he will die on account of a woman. The same
+    sarga explains how Shurpanakha and Khara come to be in the Dandaka forest, where Rama will meet
+    them, and records that Ravana had killed Shurpanakha's own husband in battle.
+region: "Lanka and the Dandaka forest in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Returning to Lanka, Ravana seizes beautiful women of nagas, yakshas, humans, rakshasas,
+      daityas and danavas, killing their kin; in the Pushpaka they lament, and the virtuous women
+      curse him that, since he delights in the wives of others, he will meet his death because of
+      a woman.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.1-16" }
+  - text: >-
+      Shurpanakha falls at his feet and says he has made her a widow, for he killed her husband
+      among the Kalakeyas; Ravana answers that in the heat of battle he could not tell his own
+      from the enemy, and promises to honour her.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.18-27" }
+  - text: >-
+      He sends her to Khara, the son of their mother's sister, whom he makes lord of fourteen
+      thousand rakshasas with Dushana as general, in the Dandaka forest that Ushanas had once
+      cursed; Khara rules there, and Shurpanakha lives in the forest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.28-35" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: person.khara }
+  - { kind: related-to, target: person.dushana }
+  - { kind: related-to, target: site.dandakaranya, note: "Khara and Shurpanakha are sent to live there (7.24.31-35)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.24" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.24" }
+sequence: { corpus: ramayana, book: 7, order: 24 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

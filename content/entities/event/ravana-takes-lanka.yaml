@@ -1,0 +1,77 @@
+id: event.ravana-takes-lanka
+type: event
+kind: dharma
+names:
+  en: "Ravana takes Lanka from Kubera"
+  iast: "Rāvaṇasya laṅkāprāptiḥ"
+  native: "रावणस्य लङ्काप्राप्तिः"
+summary: >-
+  In the Uttarakanda, once Dashagriva holds Brahma's boons, his maternal grandfather Sumali comes up
+  from Rasatala and urges him to win back Lanka from Kubera. Dashagriva at first refuses to wrong his
+  elder brother, but Prahasta persuades him; Kubera, advised by Vishravas not to quarrel with a
+  brother made arrogant by his boon, leaves for Kailasa, and Dashagriva is consecrated in Lanka.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sumali tells Dashagriva that the fear of Vishnu that drove the rakshasas to Rasatala is
+      over, and that Lanka, their old city now settled by Kubera, should be taken back by
+      persuasion, gifts or force.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.1-9" }
+  - text: >-
+      Dashagriva replies that Kubera is his elder, but Prahasta argues that the gods and the
+      daityas, sons of one father by two sisters, fought for the world, and that there is no
+      brotherhood among heroes; Dashagriva agrees.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.10-18" }
+  - text: >-
+      Kubera answers Ravana's envoy that Lanka may be shared, then consults Vishravas, who tells
+      him to yield it and settle on Kailasa; he leaves with his household, and Ravana enters Lanka
+      with his brothers and is consecrated king.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.20-41" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sumali }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.vishravas }
+  - { kind: related-to, target: site.lanka, note: "Ravana enters the city and is consecrated there (7.11.39-40)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.11" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.11" }
+sequence: { corpus: ramayana, book: 7, order: 11 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

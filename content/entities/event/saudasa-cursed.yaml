@@ -1,0 +1,76 @@
+id: event.saudasa-cursed
+type: event
+kind: dharma
+names:
+  en: "Valmiki tells of the curse on Saudasa"
+  iast: "Saudāsaśāpa"
+  native: "सौदासशाप"
+summary: >-
+  In the Uttarakanda, Shatrughna spends a night at Valmiki's hermitage on his way to Lavana and asks
+  whose sacrificial ground lies nearby. Valmiki tells him it was made by his ancestor Mitrasaha, son
+  of Sudasa: a rakshasa whose companion the young king had killed took Vasishtha's form and had
+  human flesh served to the sage, who cursed the king to eat such food and then limited the curse to
+  twelve years.
+region: "Valmiki's hermitage in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Valmiki says that the young Saudasa, out hunting, shot one of two rakshasas who in the form of
+      tigers were devouring all the game, and that the other vowed to repay him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.57.8-17" }
+  - text: >-
+      When Saudasa, now king, completed a horse sacrifice with Vasishtha, the rakshasa in
+      Vasishtha's form asked for a meal with meat and then, disguised as the cook, served human
+      flesh; Vasishtha cursed the king that such would be his food, and on learning of the deceit
+      set the curse at twelve years and granted that by his grace the king would not remember what
+      had passed.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.57.18-32" }
+  - text: >-
+      The king, called Kalmashapada, lived out the curse and ruled again; the sacrificial ground
+      beside the hermitage is his.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.57.33-34" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shatrughna, note: "Hears the story (7.57.8-9)" }
+  - { kind: related-to, target: person.valmiki, note: "Tells the story (7.57.9-34)" }
+  - { kind: related-to, target: person.vasishtha, note: "Curses the king (7.57.27-32)" }
+  - { kind: related-to, target: site.valmiki-ashrama, note: "Shatrughna lodges there (7.57.2)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.57" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.57" }
+sequence: { corpus: ramayana, book: 7, order: 57 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

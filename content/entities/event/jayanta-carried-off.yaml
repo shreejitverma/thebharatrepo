@@ -1,0 +1,74 @@
+id: event.jayanta-carried-off
+type: event
+kind: dharma
+names:
+  en: "Jayanta carried off by Puloman"
+  iast: "Jayantāpaharaṇam"
+  native: "जयन्तापहरणम्"
+summary: >-
+  In the Uttarakanda, after Sumali's death Meghanada rallies the rakshasas and puts the gods to
+  flight. Indra's son Jayanta fights him, but in the darkness of battle the daitya Puloman, Jayanta's
+  maternal grandfather, carries him off into the ocean; Indra then takes the field in his chariot
+  driven by Matali, and Ravana, holding his son back, fights Indra himself.
+region: "Indra's heaven in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Meghanada turns the fleeing rakshasas back and drives the gods before him; Indra sends his
+      son Jayanta, who fights Meghanada and wounds his charioteer.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.1-11" }
+  - text: >-
+      Meghanada's weapons fill the field with darkness, and the daitya Puloman, father of Shachi,
+      seizes his grandson Jayanta and takes him into the ocean, and the gods flee.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.12-19" }
+  - text: >-
+      Indra rides out with Matali in a chariot amid thunderclouds; Ravana mounts a chariot made by
+      Vishvakarman, sends Meghanada aside and fights Indra, while Kumbhakarna rages among the
+      gods.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.21-46" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.indrajit }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.kumbhakarna }
+  - { kind: related-to, target: event.indrajit-captures-indra, note: "The battle continues to Indra's capture (7.29)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.28" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.28" }
+sequence: { corpus: ramayana, book: 7, order: 28 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

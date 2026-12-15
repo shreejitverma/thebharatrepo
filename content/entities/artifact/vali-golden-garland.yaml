@@ -1,0 +1,67 @@
+id: artifact.vali-golden-garland
+type: artifact
+kind: dharma
+names:
+  en: "Vali's golden garland"
+  iast: "Kāñcanī mālā"
+  native: "काञ्चनी माला"
+  qualifier: "given to Vali by his father Indra"
+summary: >-
+  In the Valmiki Ramayana, the jewelled golden garland that Vali's father, Indra, gave him. It sustains
+  his life, vigour and royal splendour, so that even when he lies mortally wounded they do not leave
+  him, and before he dies he gives it to Sugriva.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      In Sugriva's account, Vali puts on the golden garland given him by his father Mahendra before
+      fighting the buffalo-demon Dundubhi.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.37" }
+  - text: >-
+      Struck down by Rama's arrow, Vali keeps his life, his vigour and his splendour, which the jewelled
+      garland given by Indra upholds.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.17.4-6" }
+  - text: >-
+      Dying, Vali tells Sugriva to wear the garland, since the fortune that dwells in it would leave
+      once he is dead, and Sugriva takes it; Tara, lamenting, misses it on her husband's body.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.22.16-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.23.28" }
+relations:
+  - { kind: related-to, target: person.vali, note: "Wears it (4.11.37)" }
+  - { kind: related-to, target: person.indra, note: "Gave it to his son Vali (4.11.37, 4.17.5)" }
+  - { kind: related-to, target: person.sugriva, note: "Receives it from the dying Vali (4.22.18)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.11.37" }
+tags: [ramayana, jewel, vali, indra]
+review: { status: draft, author: claude-opus-5-5 }

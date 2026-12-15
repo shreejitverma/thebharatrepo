@@ -1,0 +1,74 @@
+id: event.pulastya-frees-ravana
+type: event
+kind: dharma
+names:
+  en: "Pulastya secures Ravana's release"
+  iast: "Pulastyena rāvaṇamokṣaḥ"
+  native: "पुलस्त्येन रावणमोक्षः"
+summary: >-
+  In the Uttarakanda, Pulastya hears from the gods that his grandson Ravana has been captured and goes
+  to Mahishmati, where Arjuna receives him with honour. At Pulastya's request Arjuna frees Ravana,
+  honours him and makes a friendship with him before fire, and Ravana takes leave ashamed; Agastya
+  draws the lesson that there is always someone stronger.
+region: "Mahishmati in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Moved by love for his grandson, Pulastya travels by the path of the wind to Mahishmati,
+      where Arjuna receives him with water, honey and offerings and puts his kingdom at his
+      service.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.33.1-12" }
+  - text: >-
+      Pulastya praises the strength that bound his grandson and asks Arjuna to free him; Arjuna
+      releases Ravana, honours him with ornaments, garlands and clothes, and makes a friendship of
+      non-injury with him before fire, and Ravana, ashamed, is sent home.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.33.13-21" }
+  - text: >-
+      Agastya tells Rama that there are always others stronger than the strong, and that Ravana,
+      freed, went on troubling men across the earth.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.33.22-23" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.pulastya }
+  - { kind: related-to, target: person.kartavirya-arjuna }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: event.kartavirya-binds-ravana, note: "Ends the captivity told there (7.33.1)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.33" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.33" }
+sequence: { corpus: ramayana, book: 7, order: 33 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
