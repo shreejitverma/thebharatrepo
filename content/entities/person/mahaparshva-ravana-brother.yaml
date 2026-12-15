@@ -49,6 +49,17 @@ bonds:
     note: >-
       Ravana sends his two brothers Mahodara and Mahaparshva into battle; the narrator calls Mahaparshva
       Ravana's younger brother (rāvaṇānuja) at 6.58.48. Their parents are not named.
+  - bond: kin-of
+    target: person.kumbhakarna
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.56.4" }
+  - bond: slain-by
+    target: person.rishabha-vanara
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.51-53" }
 tags:
   - ramayana
   - rakshasa

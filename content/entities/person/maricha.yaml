@@ -99,6 +99,12 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.42.12-18" }
+  - bond: servant-of
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.114.18" }
 tags:
   - ramayana
   - rakshasa

@@ -60,6 +60,21 @@ bonds:
     note: >-
       The narrator calls Aksha the king's son (pārthivātmaja) in the episode in which Ravana sends him
       out (5.45.1).
+  - bond: child-of
+    target: person.mandodari
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.106" }
+    note: Hanuman, recounting his mission to the vanaras, names Aksha the son of Mandodari.
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.45.36-39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.57" }
 tags:
   - ramayana
   - rakshasa

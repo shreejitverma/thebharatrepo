@@ -88,6 +88,12 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.3.14-18" }
+  - bond: ally-of
+    target: person.shiva
+    telling: valmiki-ce
+    speaker: person.kubera
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.13.29-31" }
 tags:
   - ramayana
   - deity

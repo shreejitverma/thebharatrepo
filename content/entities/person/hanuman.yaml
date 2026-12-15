@@ -195,6 +195,12 @@ bonds:
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.39.14-15" }
     note: Taking leave of Rama, Hanuman says his love and devotion rest on Rama alone.
+  - bond: ally-of
+    target: person.sugriva
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.10-11" }
 tags:
   - ramayana
   - vanara

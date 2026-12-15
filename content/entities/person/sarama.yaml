@@ -53,6 +53,11 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.12.22" }
+  - bond: friend-of
+    target: person.sita
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.1" }
 tags:
   - ramayana
   - rakshasa

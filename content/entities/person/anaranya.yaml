@@ -45,6 +45,12 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.20" }
+bonds:
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.13-26" }
 tags:
   - ramayana
   - ikshvaku

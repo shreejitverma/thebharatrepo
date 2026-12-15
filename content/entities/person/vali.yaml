@@ -140,6 +140,11 @@ bonds:
     note: >-
       Blood from Dundubhi's body, which Vali hurled, falls on Matanga's hermitage, and the sage curses whoever
       threw it to die if he enters the place.
+  - bond: ally-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.43" }
 tags:
   - ramayana
   - vanara

@@ -52,6 +52,13 @@ bonds:
     speaker: person.vishvamitra
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.4" }
+  - bond: kin-of
+    target: person.garuda
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.14" }
 tags:
   - ramayana
   - ikshvaku

@@ -68,6 +68,11 @@ bonds:
     note: >-
       A Nikumbha sits beside Ravana among his counsellors when Hanuman is brought in; that he is
       Kumbhakarna's son rests on the name alone.
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.64.24" }
 tags:
   - ramayana
   - rakshasa
