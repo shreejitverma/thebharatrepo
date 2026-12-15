@@ -1,0 +1,1050 @@
+/*
+ * The epic surfaces: the family panel on person pages, family trees, lineages and the hub pages
+ * (src/components/epics). Built on the tokens of src/app/globals.css only, so light and dark follow the palette.
+ */
+
+/* ---------- Telling filter (TellingFilter.tsx): radio chips read by :has() ---------- */
+
+.telling-filter {
+  border: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  min-width: 0;
+}
+
+.telling-filter legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.telling-filter__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.telling-filter label {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.telling-filter input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.telling-filter label > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.telling-filter input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.telling-filter input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Citation disclosure (Cite.tsx) ---------- */
+
+.cite {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.cite summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+
+.cite summary::-webkit-details-marker {
+  display: none;
+}
+
+.cite summary:hover {
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+.cite[open] summary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.cite__more {
+  opacity: 0.8;
+}
+
+/* An open citation takes a line of its own below its entry, so it is never clipped at the edge of a narrow screen. */
+.cite[open] {
+  flex-basis: 100%;
+}
+
+.cite__pop {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunk);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.cite__pop p {
+  margin: 0;
+}
+
+.cite__pop ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.cite__pop li {
+  display: grid;
+  gap: 2px;
+}
+
+.cite__told {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cite__note {
+  font-family: var(--font-read);
+}
+
+.cite__pop .source-citation__meta {
+  display: block;
+}
+
+/* ---------- Family panel (FamilyPanel.tsx) ---------- */
+
+.family {
+  max-width: 980px;
+}
+
+.family__intro,
+.family__none {
+  max-width: var(--measure);
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.family__body {
+  display: grid;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.family__groups {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.family__group {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: start;
+}
+
+.family__group dt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.family__group dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.family__group ul,
+.tree-list__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kin {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 5px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--bg);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.kin:has(.cite[open]) {
+  flex-basis: 100%;
+  border-radius: var(--radius-sm);
+  padding-bottom: 8px;
+}
+
+.kin > a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.kin > a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.kin__term {
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+
+.kin__telling {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px dashed var(--lens-tradition);
+  border-radius: 999px;
+  color: var(--lens-tradition);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.family__tree {
+  margin: 12px 0 0;
+}
+
+.family-mini {
+  margin: 0;
+}
+
+.family-mini svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.family-mini rect {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.family-mini__box--focus rect {
+  fill: var(--bg-elev);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.family-mini__box--more rect {
+  fill: transparent;
+  stroke-dasharray: 3 3;
+}
+
+.family-mini a:hover rect {
+  stroke: var(--accent);
+}
+
+.family-mini text {
+  fill: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+}
+
+.family-mini__box--focus text {
+  font-weight: 600;
+}
+
+.family-mini__lines path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.family-mini__lines .is-other {
+  stroke-dasharray: 5 4;
+}
+
+.family-mini figcaption {
+  margin-top: 6px;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .family__body {
+    padding: 12px;
+  }
+
+  .family__group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .family__group dt {
+    min-height: 0;
+  }
+}
+
+/* ---------- Family trees (TreeView.tsx, TreeIsland.tsx) ---------- */
+
+.tree-page__nav {
+  margin: 4px 0 18px;
+}
+
+.tree-page__nav a[aria-current='page'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.tree__drawing {
+  position: relative;
+}
+
+.tree__tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.tree__tool {
+  min-width: 36px;
+  min-height: 36px;
+  justify-content: center;
+  padding: 4px 10px;
+  font-size: 1.05rem;
+  line-height: 1;
+  box-shadow: var(--shadow);
+}
+
+.tree__tool--text {
+  font-size: 0.85rem;
+}
+
+/* Without script the drawing scrolls; the island (data-live) takes over panning and zooming. */
+.tree__frame {
+  position: relative;
+  /* As tall as the drawing needs (--tree-h, set from its height), at most most of the screen. */
+  height: min(72vh, 680px, var(--tree-h, 680px));
+  min-height: 300px;
+  overflow: auto;
+  contain: inline-size;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--bg-elev);
+  touch-action: none;
+}
+
+.tree__frame:not([data-live]) {
+  touch-action: auto;
+}
+
+.tree__frame[data-live] {
+  overflow: hidden;
+  cursor: grab;
+}
+
+.tree__frame[data-live]:active {
+  cursor: grabbing;
+}
+
+.tree__frame[data-live] .tree__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tree__svg {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tree__node rect {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.tree__node text {
+  fill: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.tree__node a:hover rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+
+/* House colours: the border of each box, in the pigments of the wheel's kinds. */
+.tree [data-hc='0'] { --house: var(--k-person); }
+.tree [data-hc='1'] { --house: var(--k-polity); }
+.tree [data-hc='2'] { --house: var(--k-text); }
+.tree [data-hc='3'] { --house: var(--k-art); }
+.tree [data-hc='4'] { --house: var(--k-site); }
+.tree [data-hc='5'] { --house: var(--k-dharma); }
+
+.tree__node[data-hc] rect {
+  stroke: var(--house);
+  stroke-width: 1.6;
+}
+
+.tree__node[data-focus] rect {
+  fill: var(--bg-elev);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.tree__toggle {
+  cursor: pointer;
+}
+
+.tree__toggle circle {
+  fill: var(--bg-elev);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.tree__toggle path {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.tree__toggle-plus {
+  display: none;
+}
+
+.tree__toggle:hover circle,
+.tree__toggle:focus-visible circle {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+.tree__toggle:focus {
+  outline: none;
+}
+
+.tree__edge {
+  fill: none;
+}
+
+.tree__edge-line,
+.tree__edge-under {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tree__edge--birth .tree__edge-line {
+  stroke: var(--ink-soft);
+  stroke-width: 1.8;
+}
+
+/* Adoption or fostering: a double line, a wide stroke with the ground drawn down its middle. */
+.tree__edge--adoptive .tree__edge-under {
+  stroke: var(--indigo);
+  stroke-width: 5;
+}
+
+.tree__edge--adoptive .tree__edge-line {
+  stroke: var(--bg-elev);
+  stroke-width: 1.6;
+}
+
+/* Divine parentage, a boon or an emanation: gold dots. */
+.tree__edge--divine .tree__edge-line {
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-dasharray: 0.1 5;
+}
+
+.tree__edge--marriage .tree__edge-line {
+  stroke: var(--ink-soft);
+  stroke-width: 2.2;
+}
+
+.tree__edge--marriage.is-joining .tree__edge-line {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* A line no bond of the telling shown first states: dashed. */
+.tree__edge.is-variant .tree__edge-line {
+  stroke-dasharray: 7 5;
+}
+
+.tree__edge--divine.is-variant .tree__edge-line {
+  stroke-dasharray: 0.1 5;
+}
+
+.tree__edge-hit {
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.tree__edge:hover .tree__edge-line {
+  stroke: var(--accent);
+}
+
+.tree__junction {
+  fill: var(--ink-soft);
+  stroke: var(--bg-elev);
+  stroke-width: 2;
+}
+
+.tree__junction.is-variant {
+  fill: var(--bg-elev);
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+}
+
+.tree__keys {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+}
+
+.tree__pop {
+  position: absolute;
+  z-index: 5;
+  width: min(300px, calc(100% - 16px));
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+  cursor: auto;
+}
+
+.tree__pop .cite__pop {
+  margin: 0;
+}
+
+.tree__pop-title {
+  margin: 0 28px 8px 0;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.tree__pop-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tree__pop-close:hover {
+  background: var(--bg-sunk);
+}
+
+.tree__legend {
+  margin-top: 14px;
+}
+
+.tree__legend-title {
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.tree__legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.tree__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tree__houses {
+  margin-top: 8px !important;
+}
+
+.tree__house-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--house);
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+.tree__swatch {
+  flex-shrink: 0;
+}
+
+.tree__list {
+  margin-top: 8px;
+}
+
+.tree-list,
+.tree-list__children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-list > li,
+.tree-list__children > li {
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--line);
+}
+
+.tree-list__children {
+  margin-top: 6px;
+  margin-left: 6px;
+}
+
+.tree-list__name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.tree-list__links {
+  margin-top: 4px;
+}
+
+.tree-list__links > li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.tree-list__links > li:has(.cite[open]) {
+  flex-basis: 100%;
+}
+
+.tree-list__links > li + li::before {
+  content: '\00b7';
+  margin-right: 4px;
+  color: var(--ink-faint);
+}
+
+/* Reduced motion: the list is the view; the drawing is a choice away. */
+.tree__show-toggle,
+.tree__motion-note {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree__motion-note {
+    display: block;
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .tree__motion-note .btn {
+    margin-left: 6px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+  }
+
+  .tree:not(:has(.tree__show-toggle:checked)) :is(.tree__drawing, .tree__legend) {
+    display: none;
+  }
+
+  .tree:has(.tree__show-toggle:checked) .tree__motion-note {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .tree__frame {
+    height: min(64vh, var(--tree-h, 64vh));
+  }
+
+  .tree__tools {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* ---------- Lineages ---------- */
+
+.lineage-house {
+  max-width: 860px;
+}
+
+.lineage-list {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.lineage-meta {
+  display: grid;
+  gap: 8px;
+  max-width: 860px;
+  margin: 0 0 20px;
+}
+
+.lineage-meta > div {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 12px;
+}
+
+.lineage-meta dt {
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lineage-meta dd {
+  margin: 0;
+}
+
+.lineage-members {
+  max-width: 860px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: member;
+}
+
+.lineage-members li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 8px 0 8px 44px;
+  border-left: 2px solid var(--line-strong);
+  margin-left: 14px;
+  counter-increment: member;
+}
+
+.lineage-members li::before {
+  content: counter(member);
+  position: absolute;
+  left: -15px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lineage-members__link {
+  min-width: 6.5em;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+}
+
+.lineage-members__name {
+  font-family: var(--font-display);
+}
+
+.lineage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lineage-compare {
+  max-width: 100%;
+  overflow-x: auto;
+  /* A scroll box must not lend its table's width to the page (main is a flex item), or the page scrolls sideways. */
+  contain: inline-size;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.lineage-compare table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 0.9rem;
+}
+
+.lineage-compare th,
+.lineage-compare td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lineage-compare thead th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lineage-compare tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 10em;
+  background: var(--bg-elev);
+  font-weight: 400;
+  font-family: var(--font-display);
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.lineage-compare td {
+  min-width: 8em;
+}
+
+.lineage-compare .is-gap {
+  background: var(--bg-sunk);
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.lineage-compare .is-displaced {
+  background: color-mix(in srgb, var(--lens-tradition) 8%, transparent);
+}
+
+.lineage-compare__n {
+  font-variant-numeric: tabular-nums;
+}
+
+.lineage-compare__variant {
+  display: block;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.lineage-compare__flag {
+  display: block;
+  color: var(--lens-tradition);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 600px) {
+  .lineage-meta > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+/* ---------- Hub ---------- */
+
+.hub__head {
+  max-width: 900px;
+}
+
+.hub__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.hub__section {
+  max-width: 980px;
+  scroll-margin-top: 80px;
+}
+
+.hub__note,
+.hub__text {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+.hub__note {
+  padding: 8px 12px;
+  border-left: 3px solid var(--lens-tradition);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunk);
+  font-size: 0.9rem;
+}
+
+.hub__books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub__books li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: baseline;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.hub__book-n {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--lens-tradition);
+}
+
+.hub__book-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.hub__book-iast {
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+}
+
+.hub__houses {
+  display: grid;
+  gap: 4px;
+}
+
+.hub__house h3 {
+  margin: 0.8em 0 0.4em;
+}
+
+.hub__house h3 .muted {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.hub__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub__cards .card {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.hub__tellings {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub__tellings > li {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+
+.hub__telling-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.hub__tellings .kin__telling {
+  margin-left: 8px;
+}
+
+.hub__editions {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+}

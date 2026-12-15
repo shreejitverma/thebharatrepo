@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import '../../styles/fonts.css';
 import '../globals.css';
 import '../../styles/learning.css';
+import '../../styles/epics.css';
 import '../../styles/print.css';
 import SiteShell from '@/components/SiteShell';
 import { SITE_URL } from '@/lib/content/site';
