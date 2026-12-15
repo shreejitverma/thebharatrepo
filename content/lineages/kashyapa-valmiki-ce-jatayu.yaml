@@ -1,7 +1,7 @@
 # Jatayu's account of the descent of beings (3.13.10-33), spoken to Rama on the way to Panchavati. Every tie is
 # Jatayu's statement, so the figures who have pages are name-only members aligned to them (alignKey); a lineage
-# never creates a bond. Node keys that are ledger ids of entities not yet written (kadru, surasa, surabhi, airavata)
-# become aligned members when those records are added, as Vinata, Garuda, Aruna, Sampati and Jatayu have.
+# never creates a bond. Kadru, Surasa, Surabhi and Airavata, like Vinata, Garuda, Aruna, Sampati and Jatayu, are
+# aligned members now that their records exist.
 # Kashyapa takes eight of Daksha's daughters and promises them sons like himself (3.13.11-13), so he is named as the
 # begetter of their first children. Classes of beings the passage derives (birds, beasts, humans, trees) are not members.
 id: lineage.kashyapa-valmiki-ce-jatayu
@@ -189,43 +189,47 @@ members:
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
     locator: "3.13.22"
-  - node: surabhi
+  - node: surabhi-recited
     name: { en: Surabhi, iast: Surabhī }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
+    alignKey: person.surabhi
     locator: "3.13.22"
-  - node: surasa
+  - node: surasa-recited
     name: { en: Surasa, iast: Surasā }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
+    alignKey: person.surasa
     locator: "3.13.22"
-  - node: kadru
+  - node: kadru-recited
     name: { en: Kadru, iast: Kadrū }
     link: child
     parent: krodhavasha
     begetter: { entity: person.kashyapa }
+    alignKey: person.kadru
     locator: "3.13.22"
   - node: iravati
     name: { en: Iravati, iast: Irāvatī }
     link: child
     parent: bhadramada
     locator: "3.13.24"
-  - node: airavata
+  - node: airavata-recited
     name: { en: Airavata, iast: Airāvata }
     link: child
     parent: iravati
+    alignKey: person.airavata
     locator: "3.13.24"
   - node: rohini-daughter-of-surabhi
     name: { en: Rohini, iast: Rohiṇī }
     link: child
-    parent: surabhi
+    parent: surabhi-recited
     locator: "3.13.27"
   - node: gandharvi
     name: { en: Gandharvi, iast: Gandharvī }
     link: child
-    parent: surabhi
+    parent: surabhi-recited
     locator: "3.13.27"
   - node: garuda-recited
     name: { en: Garuda, iast: Garuḍa }

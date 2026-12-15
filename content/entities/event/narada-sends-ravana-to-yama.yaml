@@ -1,0 +1,72 @@
+id: event.narada-sends-ravana-to-yama
+type: event
+kind: dharma
+names:
+  en: "Narada turns Ravana toward Yama"
+  iast: "Rāvaṇanāradasaṃvādaḥ"
+  native: "रावणनारदसंवादः"
+summary: >-
+  In the Uttarakanda, Narada meets Ravana from a cloud and asks why he torments mortals who are
+  already subject to death. Ravana says he will conquer Rasatala and churn the ocean for amrita; when
+  Narada asks why he is on the road to Yama's city, Ravana vows to put Death himself to death and
+  turns south, and Narada goes ahead to see how it will end.
+region: "Epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Narada praises Ravana's prowess but tells him that the world of men, deluded and bound for
+      death, is already conquered, and asks why he should torment it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.20.1-10" }
+  - text: >-
+      Ravana answers that he will conquer Rasatala and then churn the ocean for amrita; told that
+      his path leads to the city of Yama, he says he has vowed to defeat the four world guardians
+      and sets off south to kill Yama.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.20.11-20" }
+  - text: >-
+      Narada, wondering how Ravana could overcome the one who governs the fate of all beings, goes
+      to Yama's abode to watch.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.20.21-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.yama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.20" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.20" }
+sequence: { corpus: ramayana, book: 7, order: 20 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

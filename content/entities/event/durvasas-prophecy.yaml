@@ -1,0 +1,80 @@
+id: event.durvasas-prophecy
+type: event
+kind: dharma
+names:
+  en: "Sumantra tells of Durvasas' prophecy"
+  iast: "Durvāsovacana"
+  native: "दुर्वासोवचन"
+summary: >-
+  In the Uttarakanda, Lakshmana, driving back after leaving Sita near Valmiki's hermitage, grieves
+  to the charioteer Sumantra that fate has parted Rama from a wife of pure conduct. Sumantra reveals
+  what Dasharatha had told him to keep secret: the sage Durvasas, son of Atri, foretold in
+  Vasishtha's hermitage that Rama would give up Sita and his brothers in time. In Ayodhya Lakshmana
+  consoles Rama.
+region: "The road from the Ganga to Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Lakshmana calls the banishment of Sita on the citizens' word cruel and asks what dharma can
+      lie behind it; Sumantra answers that brahmins long ago foretold to Dasharatha that Rama would
+      give up Lakshmana, Sita, Bharata and Shatrughna, and that the king had forbidden him to repeat
+      it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.49.3-14" }
+  - text: >-
+      In Sumantra's account Durvasas, staying in Vasishtha's hermitage, tells Dasharatha that Rama
+      will rule Ayodhya long, will give up Sita for some cause, will reign for eleven thousand years
+      with many horse sacrifices and found many royal lines, and will then go to Brahma's world.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.50.2-15" }
+  - text: >-
+      Reaching Ayodhya, Lakshmana clasps Rama's feet and urges him to master his grief, since Sita
+      was given up for fear of public blame, and Rama says that his words have eased his sorrow.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.51.2-16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.lakshmana, note: "Questions the banishment (7.49.1-8)" }
+  - { kind: related-to, target: person.sumantra, note: "Recounts the prophecy (7.49.9-7.50.18)" }
+  - { kind: related-to, target: person.dasharatha, note: "Hears the prophecy (7.50.3-10)" }
+  - { kind: related-to, target: person.atri, note: "Father of Durvasas (7.50.2)" }
+  - { kind: related-to, target: person.vasishtha, note: "The prophecy is spoken in his hermitage (7.50.2)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: event.sita-abandoned, note: "Follows the abandonment (7.49.1)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.durvasas }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.49-51" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.49-51" }
+sequence: { corpus: ramayana, book: 7, order: 49 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

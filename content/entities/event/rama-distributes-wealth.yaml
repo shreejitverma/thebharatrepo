@@ -1,0 +1,79 @@
+id: event.rama-distributes-wealth
+type: event
+kind: dharma
+names:
+  en: "Rama gives away his wealth before the exile"
+  iast: "Rāmadhanadāna"
+  native: "रामधनदान"
+summary: >-
+  In the Valmiki Ramayana, before leaving for the forest Rama, with Sita and Lakshmana, gives his
+  wealth to brahmins, teachers, dependants and the poor. He honours Vasishtha's son Suyajna with
+  ornaments and elephants, and in jest lets the poor brahmin Trijata win as many cows as his thrown
+  staff can reach.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama tells Lakshmana he wants to give his own wealth to brahmins and ascetics and sends him for
+      Suyajna, son of Vasishtha; Rama and Sita honour Suyajna with armlets, earrings, necklaces, Sita's
+      girdle and couch, and the elephant Shatrunjaya, a gift to Rama from his maternal uncle, with a
+      thousand more elephants.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.28.18-20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.4-10" }
+  - text: >-
+      At Rama's word Lakshmana gives riches to the brahmins Agastya and Kaushika, to the Taittiriya
+      teacher who attends Kausalya and to the long-serving charioteer and counsellor Chitraratha, and Rama
+      has his treasure brought out and given to brahmins, the young, the old and the needy.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.12-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.20-21" }
+  - text: >-
+      A poor brahmin of the Garga line named Trijata asks for help; Rama jokes that he will give him as
+      many cows as his staff can reach when thrown, and when the staff flies far he gives him the herd and
+      soothes him, saying it was only a jest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.22-27" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.suyajna }
+  - { kind: related-to, target: person.trijata-gargya }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.28-29" }
+sequence: { corpus: ramayana, book: 2, order: 28.5 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

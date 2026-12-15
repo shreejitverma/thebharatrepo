@@ -1,0 +1,78 @@
+id: event.ravana-flies-to-lanka
+type: event
+kind: dharma
+names:
+  en: "Ravana carries Sita through the sky to Lanka"
+  iast: "Rāvaṇākāśagamana"
+  native: "रावणाकाशगमन"
+summary: >-
+  In the Valmiki Ramayana, with Jatayu fallen, Ravana seizes Sita and flies off as her ornaments fall
+  to the earth. She drops her upper cloth and jewels among five vanaras on a peak; Ravana crosses the
+  ocean, keeps her in his inner palace in Lanka and sends eight rakshasas to watch Rama from
+  Janasthana.
+region: "From Janasthana to Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      As Sita clings to the trees crying out for Rama and Lakshmana, Ravana seizes her by the hair and
+      rises into the sky; Brahma, seeing it, declares that the work is done, and her ornaments scatter to
+      the ground as she is carried away.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.50.6-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.50.27-30" }
+  - text: >-
+      Seeing five leading vanaras on a mountain peak, Sita throws down among them her golden silk upper
+      garment with her ornaments, hoping they will tell Rama; in his haste Ravana does not notice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.52.1-4" }
+  - text: >-
+      Passing the Pampa and crossing the ocean, Ravana brings her into his inner apartments in Lanka,
+      orders fearsome attendants to guard her and give her whatever she asks, and sends eight strong
+      rakshasas to live in the emptied Janasthana and report on Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.52.5-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.52.11-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.52.17-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.jatayu }
+  - { kind: related-to, target: person.brahma }
+  - { kind: located-at, target: site.lanka }
+  - { kind: related-to, target: event.jatayu-opposes-ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.50-52" }
+sequence: { corpus: ramayana, book: 3, order: 50 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

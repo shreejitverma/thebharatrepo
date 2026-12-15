@@ -1,0 +1,86 @@
+id: site.ganga
+type: site
+kind: site
+names:
+  en: "Ganga River"
+  iast: "Gaṅgā nadī"
+  native: गङ्गा नदी
+  shared:
+    - "Bhagirathi"
+    - "Jahnavi"
+    - "Tripathaga"
+  qualifier: "the river in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the Ganga is the great river Rama first sees where the Sarayu joins it, crosses
+  at Shringaverapura on his way into exile, and sees again from the Pushpaka on his return. The poem also
+  tells of the goddess Ganga, whose record is separate.
+summaries:
+  kids: >-
+    The Ganga is India's great river. In the Ramayana, Rama, Sita and Lakshmana cross it in a boat on the
+    way to the forest, and in the middle of the river Sita prays to it to bring them home safely.
+  teen: >-
+    The river marks the edge of Rama's home country. Crossing it with Guha's boat, Sita promises the river
+    offerings if they return; fourteen years later, flying home, Rama points it out to her beside
+    Shringaverapura.
+region: "North India, from the Himalaya to the eastern sea, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      On leaving Ayodhya with Vishvamitra, Rama and Lakshmana see the divine Ganga, the river of three
+      paths, at its confluence with the Sarayu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.5" }
+  - text: >-
+      Water drawn from the sacred meeting of the Ganga and the Yamuna is among the waters gathered for
+      Rama's consecration.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.13.5" }
+  - text: >-
+      In midstream at Shringaverapura Sita joins her palms and asks the Ganga to protect Rama, vowing gifts
+      and worship to the river when the three return after fourteen years.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.46.67-73" }
+  - text: >-
+      Flying home in the Pushpaka, Rama shows Sita the Ganga and Shringaverapura, where Guha met them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.28" }
+relations:
+  - { kind: related-to, target: person.ganga, note: "The goddess of the river, who has her own record." }
+  - { kind: related-to, target: event.rama-crosses-ganga }
+  - { kind: related-to, target: event.bhagiratha-brings-ganga }
+  - { kind: related-to, target: site.shringaverapura }
+  - { kind: related-to, target: site.prayaga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.22.5" }
+tags: [ramayana, river, ganga]
+review: { status: draft, author: claude-opus-5-5 }

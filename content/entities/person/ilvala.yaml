@@ -1,0 +1,55 @@
+id: person.ilvala
+type: person
+kind: person
+names:
+  en: Ilvala
+  iast: Ilvala
+  native: इल्वल
+  qualifier: asura brother of Vatapi, burnt by Agastya's glance
+summary: >-
+  Ilvala is an asura who, with his brother Vatapi, preyed on brahmins near the place where Agastya's brother later had
+  his hermitage. Rama tells Lakshmana the story as they approach it: Ilvala's trick of feeding Vatapi to brahmin
+  guests failed when Agastya digested Vatapi, and Ilvala, rushing at the sage, was burnt to death by his glance.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Taking the form of a brahmin, Ilvala invited brahmins to a funeral feast, fed them his brother Vatapi in the
+      shape of a ram, and then called Vatapi out, so that he burst from their bodies; when Agastya had eaten Vatapi
+      and Ilvala attacked him, the sage burnt him to ashes with a look.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.53-64" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.53" }
+bonds:
+  - bond: slain-by
+    target: person.agastya
+    speaker: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.60-64" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

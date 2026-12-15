@@ -1,0 +1,56 @@
+id: person.aviddha
+type: person
+kind: person
+names:
+  en: Aviddha
+  iast: Aviddha
+  native: अविद्ध
+  qualifier: aged minister who urged Ravana to free Sita
+summary: >-
+  Aviddha is an aged minister of Ravana who, together with Ravana's mother, urged him to set Sita free and give her
+  back to Rama with honour. Sarama tells Sita of their advice. The Sundara Kanda's aged counsellor Avindhya plays the
+  same part, and the two names may be readings of one figure.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sarama tells Sita that Ravana's mother and the old minister Aviddha both pressed him at length to release her,
+      pointing to Rama's deeds at Janasthana, the crossing of the sea and Hanuman's visit.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.25.19-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.25.20" }
+bonds:
+  - bond: minister-of
+    target: person.ravana
+    speaker: person.sarama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.25.20" }
+    note: >-
+      Sarama calls him an elder among the ministers (mantrivriddha).
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

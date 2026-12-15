@@ -1,0 +1,79 @@
+id: person.jambumali
+type: person
+kind: person
+names:
+  en: Jambumali
+  iast: Jambumālin
+  native: जम्बुमाली
+  alternates:
+    - Jambumalin
+  qualifier: son of Prahasta, killed by Hanuman
+summary: >-
+  Jambumali, a son of Prahasta, is sent by Ravana against Hanuman after the destruction of the Ashoka grove. He wounds
+  Hanuman with his arrows from his chariot, and Hanuman smashes him with an iron beam. The Yuddha Kanda again has
+  Jambumali fight Hanuman from a chariot and die at his hands; the text does not reconcile the two deaths.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Jambumali cuts down the sala tree Hanuman swings and pierces him with arrows, and Hanuman brings an iron beam
+      down on his chest, so that nothing of him or his chariot remains to be seen.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.42.11-17" }
+  - text: >-
+      In the first day's fighting Jambumali strikes Hanuman with a chariot lance, and Hanuman leaps onto the chariot
+      and destroys it together with the rakshasa.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.21-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.20" }
+bonds:
+  - bond: child-of
+    target: person.prahasta
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.42.1" }
+  - bond: child-of
+    target: person.prahasta
+    role: father
+    parentage: birth
+    speaker: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.101" }
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.42.15-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.21-22" }
+    note: >-
+      The text has Hanuman kill him once in the Sundara Kanda and again in the Yuddha Kanda.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,59 @@
+id: person.kadru
+type: person
+kind: person
+names:
+  en: Kadru
+  iast: Kadrū
+  native: कद्रू
+  alternates:
+    - Kadruka
+  qualifier: mother of the serpents
+summary: >-
+  Kadru is the mother of the serpents. In the account of the creatures' descent that Jatayu gives Rama, she is a
+  daughter of Krodhavasha and the sister of Surasa; she bears the pannagas, among them the serpent brood that
+  holds up the earth. Indrajit's serpent arrows are later called her offspring.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu names Kadru among the daughters of Krodhavasha, calls Surasa her sister, and makes her the mother
+      of the pannagas and of the nagas who bear up the earth.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.21-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.31-32" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.22" }
+bonds:
+  - bond: kin-of
+    target: person.surasa
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.31" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

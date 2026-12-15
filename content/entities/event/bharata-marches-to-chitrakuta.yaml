@@ -1,0 +1,78 @@
+id: event.bharata-marches-to-chitrakuta
+type: event
+kind: dharma
+names:
+  en: "Bharata's march from Prayaga to Chitrakuta"
+  iast: "Citrakūṭaprayāṇa"
+  native: "चित्रकूटप्रयाण"
+summary: >-
+  In the Valmiki Ramayana, Bharadvaja directs Bharata to Chitrakuta, and Bharata presents the three queens to
+  the sage before leading his army south through the forest. Near the mountain his scouts see smoke rising,
+  and he halts the army to go ahead in search of Rama.
+region: "From Prayaga to Chitrakuta in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      In the morning Bharata thanks Bharadvaja and asks the way; the sage tells him that Chitrakuta lies two
+      and a half yojanas off in empty forest, with the Mandakini on its north side and Rama's leaf hut near
+      by.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.86.1-12" }
+  - text: >-
+      Asked about the queens, Bharata presents Kausalya as Rama's mother, Sumitra as the mother of Lakshmana
+      and Shatrughna, and Kaikeyi as the root of the calamity; Bharadvaja tells him not to blame Kaikeyi,
+      because Rama's exile will end in happiness.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.86.18-28" }
+  - text: >-
+      The army marches south through the forest; when Chitrakuta and the Mandakini come into view Bharata
+      sends men to search, they report smoke rising, and he halts the army to go on with Sumantra and his
+      preceptor.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.86.35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.87.6-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.87.20-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.bharadvaja }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.sumitra }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.86-87" }
+sequence: { corpus: ramayana, book: 2, order: 86 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

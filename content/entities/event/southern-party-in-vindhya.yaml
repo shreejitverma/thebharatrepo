@@ -1,0 +1,73 @@
+id: event.southern-party-in-vindhya
+type: event
+kind: dharma
+names:
+  en: "The southern party searches the Vindhya"
+  iast: "Vindhyānveṣaṇa"
+  native: "विन्ध्यान्वेषण"
+summary: >-
+  In the Valmiki Ramayana, Hanuman, Angada and the chief Tara search the caves and forests of the
+  Vindhya. They cross a barren forest cursed by the sage Kandu after his young son died there, and
+  Angada strikes down a huge asura, taking him for Ravana. Weary, they rally at Angada's urging,
+  climb a silver mountain and keep searching the south.
+region: "Vindhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The party enters a waterless forest without fruit, flowers or animals, cursed by the
+      sage Kandu after his ten-year-old son was lost there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.47.6-12" }
+  - text: >-
+      When a mighty asura rushes at them, Angada, thinking him Ravana, strikes him with his
+      palm, and the asura falls dead.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.47.15-19" }
+  - text: >-
+      Angada urges the tired vanaras not to lose heart, as Sugriva is a harsh king;
+      Gandhamadana agrees, and they climb a silver mountain and search on.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.48.1-16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.tara-vanara }
+  - { kind: related-to, target: person.gandhamadana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.kandu, note: "The seer who cursed the forest (4.47.10)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.47-48" }
+sequence: { corpus: ramayana, book: 4, order: 47 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

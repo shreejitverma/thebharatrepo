@@ -1,0 +1,55 @@
+id: person.devavati
+type: person
+kind: person
+names:
+  en: Devavati
+  iast: Devavatī
+  native: देववती
+  qualifier: "gandharvi, mother of Malyavan, Sumali and Mali"
+summary: >-
+  Devavati is the daughter of the gandharva Gramani, who gives her in marriage to the rakshasa Sukesha once
+  Sukesha has won his boons. Her three sons by Sukesha, Malyavan, Sumali and Mali, become the first rakshasa
+  lords of Lanka in Agastya's account.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The gandharva Gramani gives his daughter Devavati to Sukesha, and she bears him three sons, Malyavan,
+      Sumali and Mali.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.5.2" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.5.2" }
+bonds:
+  - bond: spouse-of
+    target: person.sukesha
+    telling: valmiki-ce
+    marriage: given by her father Gramani
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.2-3" }
+tags:
+  - ramayana
+  - gandharva
+review:
+  status: draft
+  author: claude-opus-5-5

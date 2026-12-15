@@ -1,0 +1,56 @@
+id: site.yavadvipa
+type: site
+kind: site
+names:
+  en: "Yavadvipa"
+  iast: "Yavadvīpa"
+  native: यवद्वीप
+  qualifier: "island named in the eastern directions"
+summary: >-
+  In the Valmiki Ramayana, Yavadvipa is a jewel-rich island of seven kingdoms, with mines of gold and
+  silver, that Sugriva names to the eastern search party among the lands reached by swimming or by boat.
+  The text gives no further bearings; H. D. Sankalia takes the name to stand for Java and the archipelago.
+region: "In the east, reached over water, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Among the lands reached over mountains or by swimming and by boat, Sugriva names Yavadvipa, adorned
+      with seven kingdoms, rich in gold and silver and their mines; beyond it rises the mountain Shishira.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.28-29" }
+  - text: >-
+      H. D. Sankalia takes Yavadvipa in Sugriva's eastern list to stand for Java and the archipelago.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "p. 73" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.39.28" }
+tags: [ramayana, island]
+review: { status: draft, author: claude-opus-5-5 }

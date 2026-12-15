@@ -1,0 +1,75 @@
+id: event.rishyashringa-brought-to-ayodhya
+type: event
+kind: dharma
+names:
+  en: "Dasharatha brings Rishyashringa and Shanta to Ayodhya"
+  iast: "Ṛśyaśṛṅgānayana"
+  native: "ऋश्यशृङ्गानयन"
+summary: >-
+  In the Valmiki Ramayana, Sumantra completes Sanatkumara's prophecy: Dasharatha will ask his friend
+  Lomapada for Shanta's husband to perform a rite for sons. With Vasishtha's leave the king goes to
+  Anga, honours Rishyashringa and brings him and Shanta back to a decorated Ayodhya.
+region: "Anga and Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      In the rest of Sanatkumara's story, Dasharatha of the Ikshvakus will befriend the king of Anga and,
+      being without offspring, ask Lomapada to let Shanta's husband perform a rite for him; the rite will
+      bring Dasharatha four sons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.2-10" }
+  - text: >-
+      With Vasishtha's consent Dasharatha goes with his queens and ministers to Lomapada, honours
+      Rishyashringa, and after seven or eight days asks that Lomapada's daughter Shanta come with her
+      husband to his city.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.13-19" }
+  - text: >-
+      Lomapada agrees; Dasharatha has Ayodhya decorated, enters it with the sage to the sound of conches
+      and drums, and the women of the palace welcome Shanta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.20-28" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.lomapada }
+  - { kind: related-to, target: person.rishyashringa }
+  - { kind: related-to, target: person.shanta }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sanatkumara, note: "The end of the story Sumantra tells is Sanatkumara's" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.10" }
+sequence: { corpus: ramayana, book: 1, order: 10 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

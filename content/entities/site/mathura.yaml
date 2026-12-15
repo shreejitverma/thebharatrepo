@@ -1,0 +1,79 @@
+id: site.mathura
+type: site
+kind: site
+names:
+  en: "Madhura"
+  iast: "Madhurā"
+  native: मधुरा
+  alternates:
+    - "Madhupuri"
+  qualifier: "Madhu's city refounded by Shatrughna"
+summary: >-
+  In the Uttarakanda of the Valmiki Ramayana, Madhupura is the city of the rakshasa Madhu, in whose forest,
+  Madhuvana, his son Lavana lives by preying on all creatures. After killing Lavana, Shatrughna asks the
+  gods that Madhu's city become his seat; the text later calls it Madhura, and his son Subahu receives it.
+region: "On the Yamuna, in epic geography"
+location: { name: "Mathura (Sankalia's identification)", lat: 27.49, lon: 77.67 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Ravana and his host travel to Madhupura after Vibhishana is left in Lanka.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.35-36" }
+  - text: >-
+      The sages describe Lavana, who lives always in Madhuvana and eats all creatures, ascetics above all.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.54.3-4" }
+  - text: >-
+      When Lavana is dead the gods offer Shatrughna a boon, and he asks to settle soon in the lovely
+      Madhupuri, built by the gods; the gods say it will be the lovely Shurasena city, and he begins to
+      settle it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.62.1-8" }
+  - text: >-
+      H. D. Sankalia reads the Lavana episode as the conquest of Madhupuri or Mathura, and counts Mathura
+      among the Uttarakanda's cities that are well identified though not properly excavated.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 131, 136" }
+relations:
+  - { kind: related-to, target: person.madhu-rakshasa }
+  - { kind: related-to, target: person.lavana }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.subahu-son-of-shatrughna }
+  - { kind: related-to, target: event.shatrughna-slays-lavana }
+  - { kind: related-to, target: polity.surasena, note: "The gods name Shatrughna's city a Shurasena city; the archive's polity record is the historical mahajanapada." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.25.35" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.25.35" }
+tags: [ramayana, city]
+review: { status: draft, author: claude-opus-5-5 }

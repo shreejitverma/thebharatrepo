@@ -1,7 +1,7 @@
 # Agastya's account of Ravana's house in the Uttara Kanda (7.2-7.12), told to Rama after his return: Pulastya, son of
 # Prajapati; Vishrava, born to Trinabindu's daughter; Vaishravana (Kubera), born to Bharadvaja's daughter; the four
 # children of Kaikasi; and Meghanada (Indrajit), born to Mandodari. The sargas between (7.4-7.8) tell the older line of
-# Sukesha, recorded as lineage.sukesha-valmiki-ce-agastya. The mothers who have no record are named only.
+# Sukesha, recorded as lineage.sukesha-valmiki-ce-agastya. Every mother the passage names has a record.
 id: lineage.pulastya-valmiki-ce-agastya
 house: house.pulastya
 telling: valmiki-ce
@@ -17,11 +17,11 @@ members:
     locator: "7.2.4"
   - entity: person.vishravas
     link: child
-    mother: { name: { en: Daughter of Trinabindu } }
+    mother: { entity: person.trinabindu-daughter }
     locator: "7.2.26-28"
   - entity: person.kubera
     link: child
-    mother: { name: { en: Daughter of Bharadvaja } }
+    mother: { entity: person.devavarnini }
     locator: "7.3.3-7"
   - entity: person.ravana
     link: child

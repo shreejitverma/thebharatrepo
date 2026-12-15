@@ -1,0 +1,61 @@
+id: site.girivraja
+type: site
+kind: site
+names:
+  en: "Girivraja"
+  iast: "Girivraja"
+  native: गिरिव्रज
+  qualifier: "Vasu's city among five hills, in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Girivraja is the city founded by Vasu, son of Kusha, ringed by five great hills,
+  with the Sumagadhi river winding among them through the Magadha country. The same name is used of the
+  Kekaya capital in the Ayodhyakanda, which is a separate place.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Vishvamitra says Vasu, Kusha's son, built Girivraja; the land around it is Vasu's, five great hills
+      shine on every side, and the Sumagadhi river runs among them like a garland, through the country of
+      the Magadhas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.5-8" }
+  - text: >-
+      H. D. Sankalia notes that Rajagriha and Girivraja, the names the Ayodhyakanda gives the Kekaya
+      capital, were also names of the capital of Jarasandha's line in Bihar, and treats their use for Kekaya
+      as a later transfer of names.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "p. 32" }
+relations:
+  - { kind: related-to, target: polity.magadha, note: "The text sets Vasu's Girivraja in the Magadha country; the archive's polity record is the historical kingdom." }
+  - { kind: related-to, target: person.vasu-son-of-kusha }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.5" }
+tags: [ramayana, city, magadha]
+review: { status: draft, author: claude-opus-5-5 }

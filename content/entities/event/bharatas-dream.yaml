@@ -1,0 +1,70 @@
+id: event.bharatas-dream
+type: event
+kind: dharma
+names:
+  en: "Bharata's ominous dream in Kekaya"
+  iast: "Bharatasvapna"
+  native: "भरतस्वप्न"
+summary: >-
+  In the Valmiki Ramayana, on the night the messengers from Ayodhya reach the Kekaya capital, Bharata dreams
+  of his father fallen into a lake of cow dung and riding south in a chariot drawn by donkeys. He reads the
+  dream as a sign that a death is near in his family, and his friends cannot cheer him.
+region: "Rajagriha in Kekaya, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      On the night the messengers enter the city, Bharata has an unwelcome dream; his companions try to
+      lift his spirits with music, dancing, plays and jokes, but he takes no pleasure in any of it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.63.1-6" }
+  - text: >-
+      He tells a friend that he saw his father, soiled and with his hair loose, fall from a mountain top
+      into a lake of cow dung and drink oil from his cupped hands, and then, dressed in black with red
+      garlands, set off southward in a chariot yoked to donkeys.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.63.8-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.63.13-14" }
+  - text: >-
+      Bharata takes the dream to mean that he, Rama, the king or Lakshmana will die, because a man seen in
+      a dream travelling in a donkey chariot is soon seen as smoke rising from his pyre.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.63.15-16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.63" }
+sequence: { corpus: ramayana, book: 2, order: 63 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

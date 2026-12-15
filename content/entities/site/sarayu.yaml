@@ -1,0 +1,85 @@
+id: site.sarayu
+type: site
+kind: site
+names:
+  en: "Sarayu"
+  iast: "Sarayū"
+  native: सरयू
+  alternates:
+    - "Saryu"
+  qualifier: "the river of Ayodhya in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the Sarayu is the river of Kosala on whose bank Ayodhya stands. The poem traces
+  it to a lake on Mount Kailasa and follows it from Dasharatha's sacrifice and his fatal night hunt to the
+  last scene of the Uttarakanda, where Rama's followers enter its water.
+summaries:
+  kids: >-
+    The Sarayu is the river that flows past Ayodhya, Rama's city. Rama's father holds a great sacrifice on
+    its bank, and at the very end of the story Rama and his people walk into its waters.
+  teen: >-
+    The river runs through the whole poem: Vishvamitra explains its source in a lake on Kailasa, Dasharatha
+    shoots an ascetic's son by mistake while hunting along it at night, and in the Uttarakanda the people
+    who follow Rama out of Ayodhya enter it and rise to heaven.
+region: "Kosala, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that the Sarayu flows out of a lake Brahma created by thought on Mount Kailasa,
+      which is why the lake is called Manasa, and that the river runs past Ayodhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.7-8" }
+  - text: >-
+      Dasharatha's priests have the ground for his horse sacrifice laid out on the north bank of the Sarayu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.11.15" }
+  - text: >-
+      Telling Kausalya of his youth, Dasharatha recalls going along the Sarayu at night with his bow, hoping
+      to shoot an animal at the watering place, and loosing his arrow at the sound of a pitcher being
+      filled.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.57.14-17" }
+  - text: >-
+      In the Uttarakanda, Rama's followers come to the Gopratara ford, go down into the Sarayu, and on
+      leaving their bodies in its water take divine forms.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.100.20-22" }
+relations:
+  - { kind: related-to, target: site.ayodhya }
+  - { kind: related-to, target: event.dasharatha-ashvamedha }
+  - { kind: related-to, target: event.dasharatha-slays-ascetic-boy }
+  - { kind: related-to, target: event.rama-enters-sarayu }
+  - { kind: related-to, target: site.manasa, note: "The text traces the Sarayu to the Manasa lake on Kailasa." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.5.5" }
+tags: [ramayana, river, kosala]
+review: { status: draft, author: claude-opus-5-5 }

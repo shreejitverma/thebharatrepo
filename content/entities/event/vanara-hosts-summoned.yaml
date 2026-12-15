@@ -1,0 +1,74 @@
+id: event.vanara-hosts-summoned
+type: event
+kind: dharma
+names:
+  en: "Sugriva summons the vanara hosts"
+  iast: "Vānarasenāsamāhvāna"
+  native: "वानरसेनासमाह्वान"
+summary: >-
+  In the Valmiki Ramayana, after Lakshmana's rebuke, Sugriva has Hanuman send fresh messengers to
+  call the vanaras from Mahendra, Himavat, the Vindhya, Kailasa and the far mountains, with death
+  for any who delay ten days. Myriads come, and the messengers return with fruit, roots and herbs
+  from the old sacrificial ground of Shiva on Himavat. Sugriva then rides out with Lakshmana in a
+  palanquin to Rama, who embraces him.
+region: "Kishkindha in epic geography"
+location: { name: "Kishkindha (traditional site, Hampi)", lat: 15.335, lon: 76.46 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sugriva tells Hanuman to bring vanaras from Mahendra, Himavat, the Vindhya, Kailasa and
+      other mountains, and to kill any who fail to come within ten days.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.36.1-12" }
+  - text: >-
+      The messengers visit a peak of Himavat where Maheshvara once held a sacrifice, and bring
+      Sugriva its fruit, roots and herbs as gifts.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.36.27-37" }
+  - text: >-
+      Sugriva rides with Lakshmana in a golden palanquin to Rama, falls at his feet, and tells
+      him that the vanara and bear chiefs are on their way with their hosts.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.37.8-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.37.27-33" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.36-37" }
+sequence: { corpus: ramayana, book: 4, order: 36 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

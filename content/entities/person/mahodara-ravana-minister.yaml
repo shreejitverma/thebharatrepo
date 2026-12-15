@@ -1,0 +1,61 @@
+id: person.mahodara-ravana-minister
+type: person
+kind: person
+names:
+  en: Mahodara (minister of Ravana)
+  native: महोदर
+  qualifier: minister of Ravana, beheaded by Sugriva; not Ravana's brother
+summary: >-
+  Mahodara is one of the three ministers Ravana sends out with him in his last sorties. He routs the vanaras until
+  Sugriva meets him; after a fight with rock, arrows and then swords, Sugriva cuts off his helmeted head. The Yuddha
+  Kanda has already told of the death of Ravana's brother Mahodara, a different figure.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sent out by Ravana, Mahodara breaks the vanara ranks; Sugriva fights him and, as Mahodara's sword sticks in his
+      shield, beheads him with his own sword.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.85.6-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.85.25-27" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.83.5" }
+bonds:
+  - bond: slain-by
+    target: person.sugriva
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.85.27" }
+  - bond: minister-of
+    target: person.ravana
+    speaker: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.87.3" }
+    note: >-
+      Ravana speaks of the slain Mahodara, Mahaparshva and Virupaksha as his ministers.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,65 @@
+id: person.marutta
+type: person
+kind: person
+names:
+  en: Marutta
+  iast: Marutta
+  native: मरुत्त
+  qualifier: "king, pupil of Samvarta"
+summary: >-
+  Marutta is a king whom Ravana finds sacrificing with the gods at Ushirabija, with Samvarta, Brihaspati's
+  brother, as his priest. When Ravana demands battle, Samvarta stops Marutta because he is consecrated for an
+  unfinished sacrifice to Maheshvara, and Ravana's minister Shuka proclaims Ravana the victor. Marutta is
+  named again as Samvarta's pupil who performs the horse sacrifice for Ila.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana finds King Marutta sacrificing at Ushirabija with the gods, Samvarta officiating; Marutta
+      rebukes Ravana and takes up his bow, but obeys his teacher Samvarta and does not fight, and Shuka
+      proclaims Ravana the winner.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.2-3" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.7-17" }
+  - text: >-
+      The royal sage Marutta, pupil of Samvarta, performs the horse sacrifice through which Ila's manhood
+      is restored.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.18.2" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.18.2" }
+bonds:
+  - bond: pupil-of
+    target: person.samvarta
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.16" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.14" }
+    note: >-
+      Samvarta is his guru at 7.18.16 and he is Samvarta's pupil (śiṣya) at 7.81.14.
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

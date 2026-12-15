@@ -1,0 +1,49 @@
+id: person.kinkaras
+type: person
+kind: person
+names:
+  en: Kinkaras
+  iast: Kiṃkara
+  native: किंकर
+  alternates:
+    - Kinkara
+  qualifier: eighty thousand rakshasas sent against Hanuman
+summary: >-
+  The Kinkaras are a host of eighty thousand rakshasas, as strong as Ravana himself, whom he sends to seize Hanuman
+  after the wrecking of the Ashoka grove. Hanuman kills them all with an iron beam from the gateway, and the few
+  survivors carry the news to Ravana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana orders the Kinkaras to capture Hanuman; eighty thousand of them attack him at the gate with maces and
+      clubs, and Hanuman, seizing an iron beam, kills them all.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.40.23-34" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.40.23" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

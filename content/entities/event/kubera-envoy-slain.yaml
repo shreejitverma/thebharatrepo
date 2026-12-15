@@ -1,0 +1,77 @@
+id: event.kubera-envoy-slain
+type: event
+kind: dharma
+names:
+  en: "Kubera's envoy slain by Ravana"
+  iast: "Dhanadadūtavadhaḥ"
+  native: "धनददूतवधः"
+summary: >-
+  In the Uttarakanda, Kumbhakarna, overcome by sleep, is given a vast sleeping hall, while Dashagriva
+  ravages the gardens of the gods. Kubera sends an envoy to call him back to dharma, telling how his
+  own left eye turned tawny when he glanced at Uma and how Shiva made him his friend; Dashagriva kills
+  the envoy and sets out to conquer the world guardians.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      When sleep comes upon Kumbhakarna, Dashagriva has craftsmen build him a hall a yojana wide and twice as long,
+      where he sleeps for many thousands of years, while Dashagriva destroys Nandana and other
+      divine gardens and harasses seers, yakshas and gandharvas.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.13.1-10" }
+  - text: >-
+      Kubera's envoy, received by Vibhishana, urges Dashagriva to turn back, and recounts how
+      Kubera's left eye was scorched yellow by Uma's power when he looked at her, and how Shiva,
+      pleased by his long vow, made him his friend.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.13.11-32" }
+  - text: >-
+      Enraged, Dashagriva says he will conquer the three worlds and send the four world guardians
+      to Yama, cuts down the envoy with his sword, gives the body to the rakshasas to eat and
+      drives out against Kubera.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.13.33-39" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kumbhakarna }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: person.uma }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.13" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.13" }
+sequence: { corpus: ramayana, book: 7, order: 13 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

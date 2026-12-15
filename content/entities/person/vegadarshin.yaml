@@ -1,0 +1,53 @@
+id: person.vegadarshin
+type: person
+kind: person
+names:
+  en: Vegadarshin
+  iast: Vegadarśin
+  native: वेगदर्शिन्
+  alternates:
+    - Vegadarshi
+  qualifier: vanara chief
+summary: >-
+  Vegadarshin is a vanara chief. On the march to the sea Rama posts him with Jambavan and Sushena to guard the
+  army's centre; the spy Shardula counts him with Sumukha and Durmukha as Death made in vanara form; and after
+  the victory he is among the vanaras who bring water in jars for Rama's consecration.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Rama sets Jambavan, Sushena and Vegadarshin to guard the middle of the army on the march.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.4.17" }
+  - text: >-
+      For Rama's consecration Jambavan, Hanuman, Vegadarshin and Rishabha fly off and bring back jars of water.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.116.46-48" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.4.17" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

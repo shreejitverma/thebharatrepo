@@ -1,0 +1,94 @@
+id: event.ravana-first-sortie
+type: event
+kind: dharma
+names:
+  en: "Ravana's first sortie"
+  iast: "Prathamarāvaṇaniryāṇa"
+  native: "प्रथमरावणनिर्याण"
+summary: >-
+  In the Valmiki Ramayana, after Prahasta's death Ravana rides out to battle himself. Vibhishana
+  names his champions for Rama; Ravana fells Sugriva, trades blows with Hanuman, strikes down Nila
+  and pierces Lakshmana with a spear. Rama, mounted on Hanuman's back, wrecks Ravana's chariot and
+  cuts off his crown, then lets the exhausted king return to Lanka.
+summaries:
+  kids: >-
+    In the Ramayana, Ravana goes to fight himself for the first time. He knocks down Sugriva, Nila
+    and even Lakshmana. Then Rama climbs on Hanuman's back, breaks Ravana's chariot and knocks off
+    his crown, but lets him go home because he is too tired to fight on.
+  teen: >-
+    Ravana's first appearance on the field shows his power: he overwhelms the vanara leaders and
+    drops Lakshmana with a spear Brahma had given him, but cannot lift the fallen prince. Rama answers
+    by stripping him of chariot, bow and crown, but refuses to kill a worn-out enemy and sends him
+    back to Lanka, a choice that keeps the final duel for later.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      As Ravana's host comes out, Vibhishana points out its champions for Rama, among them Akampana,
+      whom Hanuman had killed in an earlier sortie, before Prahasta's, so the text names him alive after his death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.11-25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.44.28-29" }
+  - text: >-
+      Ravana brings down Sugriva with an arrow, exchanges blows with Hanuman, fells Nila with the
+      fire weapon, and drives a spear given by Svayambhu into Lakshmana's chest; unable to lift him,
+      he leaves him, Hanuman carries Lakshmana to Rama, and Lakshmana recovers by remembering that
+      he is a portion of Vishnu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.37-39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.57-65" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.85-87" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.101-115" }
+  - text: >-
+      Riding on Hanuman's back, Rama shatters Ravana's chariot, wounds him and cuts off his crown,
+      then tells him that because he is worn out he will not kill him now, and Ravana retreats into
+      Lanka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.117-118" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.127-133" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: person.akampana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: artifact.svayambhu-spear }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.47" }
+sequence: { corpus: ramayana, book: 6, order: 47 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

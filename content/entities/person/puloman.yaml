@@ -1,0 +1,59 @@
+id: person.puloman
+type: person
+kind: person
+names:
+  en: Puloman
+  iast: Puloman
+  native: पुलोमन्
+  alternates:
+    - Puloma
+  qualifier: daitya, father of Shachi, slain by Indra
+summary: >-
+  Puloman is the daitya father of Indra's queen Shachi, who is called Paulomi and Pulomaja after him. Rama, vowing to
+  kill Ravana, compares himself to Indra slaying the father of Paulomi. In the Uttara Kanda, during Ravana's war on
+  heaven, Puloman carries off his grandson Jayanta, Shachi's son, and hides him in the ocean.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In the confusion of the battle with Ravana's host, the daitya Puloman seizes Jayanta, the son of Shachi, and
+      carries him into the ocean; the text calls him Jayanta's maternal grandfather, through whom Shachi bears the
+      name Paulomi.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.15-18" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.38.7" }
+bonds:
+  - bond: slain-by
+    target: person.indra
+    speaker: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.7" }
+    note: >-
+      A comparison: Rama will kill Ravana as Indra killed the father of Paulomi; neither is named otherwise.
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

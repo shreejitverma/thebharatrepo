@@ -1,0 +1,47 @@
+id: person.durmukha-rakshasa
+type: person
+kind: person
+names:
+  en: Durmukha (rakshasa)
+  native: दुर्मुख
+  qualifier: rakshasa who boasts in Ravana's council
+summary: >-
+  Durmukha is a rakshasa who, in Ravana's council after Hanuman's raid, cries out that the insult to Lanka cannot be
+  borne and boasts that he alone will kill the vanaras wherever they hide. He then takes up arms with Ravana's other
+  champions.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In a rage Durmukha tells the council that the vanara's assault on the city and the royal women's quarters is not
+      to be forgiven, and that he will go out alone and kill the vanaras at once, even if they flee into the sea, the
+      sky or the underworld.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.8.6-8" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.8.6" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

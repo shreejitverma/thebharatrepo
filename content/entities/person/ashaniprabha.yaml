@@ -1,0 +1,52 @@
+id: person.ashaniprabha
+type: person
+kind: person
+names:
+  en: Ashaniprabha
+  iast: Aśaniprabha
+  native: अशनिप्रभ
+  qualifier: rakshasa killed by Dvivida
+summary: >-
+  Ashaniprabha is a rakshasa who in the first day's fighting before Lanka duels the vanara Dvivida. Struck by
+  Dvivida's mountain peak, he wounds the vanara with arrows like thunderbolts, and Dvivida kills him with a sala tree
+  together with his chariot and horses.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Dvivida, pierced by Ashaniprabha's arrows, smashes him, his chariot and his horses with a sala tree.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.29-31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.33.12" }
+bonds:
+  - bond: slain-by
+    target: person.dvivida
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.29-31" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

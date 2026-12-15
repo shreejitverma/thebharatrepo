@@ -1,0 +1,60 @@
+id: person.shashabindu
+type: person
+kind: person
+names:
+  en: Shashabindu
+  iast: Śaśabindu
+  native: शशबिन्दु
+  qualifier: eldest son of Ila
+summary: >-
+  Shashabindu is the eldest son of King Ila. When Ila, turned into a woman, offers to give up his kingdom, he
+  names Shashabindu as heir, and after the horse sacrifice Shashabindu rules in Bahli while Ila reigns at
+  Pratishthana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ila tells Budha that his eldest son, the righteous Shashabindu, will take the kingdom.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.80.16-17" }
+  - text: >-
+      Shashabindu becomes king in Bahli, and Ila rules at Pratishthana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.21-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.80.17" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.80.17" }
+bonds:
+  - bond: child-of
+    target: person.ila
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.ila
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.80.17" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

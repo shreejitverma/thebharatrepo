@@ -1,0 +1,47 @@
+id: person.vajrahanu
+type: person
+kind: person
+names:
+  en: Vajrahanu
+  iast: Vajrahanu
+  native: वज्रहनु
+  qualifier: rakshasa who boasts in Ravana's council
+summary: >-
+  Vajrahanu is a mountain-like rakshasa who, licking his lips in anger in Ravana's council, tells the others to drink
+  and take their ease, because he alone will eat the vanara chiefs and kill Sugriva, Lakshmana, Angada, Hanuman and
+  Rama.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vajrahanu boasts in council that the others may go about their business and drink at leisure, since he will
+      single-handedly devour the vanara leaders and kill Rama, Lakshmana, Sugriva, Angada and Hanuman.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.8.14-16" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.8.14" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

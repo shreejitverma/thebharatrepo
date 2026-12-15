@@ -1,0 +1,77 @@
+id: event.illusory-head-of-rama
+type: event
+kind: dharma
+names:
+  en: "The illusory head of Rama"
+  iast: "Māyāśiras"
+  native: "मायाशिरस्"
+summary: >-
+  In the Valmiki Ramayana, Ravana has the sorcerer Vidyujjihva conjure a likeness of Rama's head and
+  bow, tells Sita that Prahasta has killed Rama in his sleep, and has the head laid before her. Sita
+  knows the features and laments, blaming Kaikeyi and asking to die beside her husband, until Ravana
+  is called away to Prahasta and the illusion vanishes.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana orders the sorcerer Vidyujjihva to make an illusory head of Rama and his bow to deceive
+      Sita, and rewards him when he agrees.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.22.6-9" }
+  - text: >-
+      Ravana claims that Prahasta cut off Rama's head as he slept, and the head and bow are set
+      before Sita; she knows the eyes, face and hair and laments, reproaching Kaikeyi.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.22.19-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.22.40-43" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.23.1-4" }
+  - text: >-
+      Sita begs Ravana to kill her on her husband's body; a messenger reports that Prahasta and the
+      ministers have come on urgent business, Ravana leaves, and the head and bow vanish as he goes.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.23.28-29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.23.34-35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.23.38" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.vidyujjihva }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.22-23" }
+sequence: { corpus: ramayana, book: 6, order: 22 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

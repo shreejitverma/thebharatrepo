@@ -1,0 +1,65 @@
+id: person.praghasa-rakshasa
+type: person
+kind: person
+names:
+  en: Praghasa (rakshasa commander)
+  iast: Praghasa
+  native: प्रघस
+  qualifier: one of Ravana's five generals; not the rakshasi Praghasa
+summary: >-
+  Praghasa is one of the five generals Ravana sends against Hanuman, who kills him with Bhasakarna under a mountain
+  peak. In the Yuddha Kanda a Praghasa fights Sugriva in the first day's fighting and is killed with a saptaparna
+  tree; the text does not reconcile the two deaths.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Hanuman kills Praghasa and Bhasakarna together with a mountain peak after they wound him with a lance and a
+      spear.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.31-35" }
+  - text: >-
+      In the first day's fighting Sugriva meets Praghasa, who seems to devour the vanara ranks, and kills him with a
+      saptaparna tree.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.44.2" }
+bonds:
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.31-35" }
+  - bond: slain-by
+    target: person.sugriva
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.24" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

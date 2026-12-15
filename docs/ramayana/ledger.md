@@ -9,12 +9,14 @@ It is a working document for editors, not content: nothing under `docs/` is buil
 | File | What it holds |
 |------|---------------|
 | [`ledger.csv`](ledger.csv) | One row per named figure, place, object or episode (1,547 rows). |
-| [`kinship.csv`](kinship.csv) | One row per kinship or bond statement (1,023 statements). |
+| [`kinship.csv`](kinship.csv) | One row per kinship or bond statement (1,032 statements: the 1,023 of version 3 and 9 added by content wave 3). |
 | [`ledger-stats.md`](ledger-stats.md) | Counts by kind, tier and kanda; every merge, removal, contradiction and identity decision of the reviews. |
 | [`print-checks.md`](print-checks.md) | The 100 readings checked against the printed Baroda edition, with the verdict and the page of each. |
 
 The files are version 3 of the ledger: version 2 (the swept ledger after the four independent reviews, described in `ledger-stats.md`) with the print corrections applied.
 The content waves that author entities from the ledger then set `status` to `exists` and correct statements in place, each correction with a note naming its wave in the row's `notes` (for example `wave 2 fix:`), so the counts in `ledger-stats.md` are those of version 2.
+A row whose figure, place or episode a wave records under another id takes that id, which may be a lineage (`lineage.<slug>`) for a recited genealogy or a house (`house.<slug>`); a row a wave leaves without a record keeps its proposed id and gets a `wave N:` note saying why.
+The desk's `check-ledger-ids.mjs`, kept with the desk's other tools outside this repository (see [Reproducing the checks](#reproducing-the-checks)), checks that every id that is not a `node:` resolves to a record and that `status` agrees.
 
 ### `ledger.csv` columns
 

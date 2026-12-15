@@ -1,0 +1,78 @@
+id: event.rama-wrath-and-lakshmana-counsel
+type: event
+kind: dharma
+names:
+  en: "Rama's wrath and Lakshmana's counsel"
+  iast: "Rāmakrodha"
+  native: "रामक्रोध"
+summary: >-
+  In the Valmiki Ramayana, the Godavari stays silent when Rama asks for Sita, out of fear of Ravana.
+  Finding her scattered ornaments and the wreck of a chariot, Rama threatens to destroy the three
+  worlds unless the gods return her, and Lakshmana calms him and urges a search for the abductor.
+region: "The Godavari near Panchavati in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama asks the Godavari where Sita has gone, and although the creatures urge it to answer, the river,
+      thinking of Ravana's form and deeds, keeps silent out of fear.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.60.5-9" }
+  - text: >-
+      Rama recognises flowers he had given Sita, then finds a rakshasa's footprints, the gold of her
+      scattered ornaments, drops of blood, and a broken bow, armour, parasol and chariot with its asses
+      slain, and concludes that two rakshasas fought over her and that she has been torn apart or devoured.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.60.15-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.60.22-33" }
+  - text: >-
+      Saying the gods take his gentleness for weakness, Rama threatens to fill the sky with arrows and
+      overturn the worlds unless Sita is returned; Lakshmana, hands joined, urges him not to destroy the
+      worlds for one wrongdoer but to search for the abductor with him and use force only if gentle means
+      fail.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.60.38-52" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.61.3-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.61.8-16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.ravana }
+  - { kind: located-at, target: site.panchavati }
+  - { kind: related-to, target: event.rama-finds-hermitage-empty }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.60-62" }
+sequence: { corpus: ramayana, book: 3, order: 60 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,84 @@
+id: site.yamuna
+type: site
+kind: site
+names:
+  en: "Yamuna"
+  iast: "Yamunā"
+  native: यमुना
+  alternates:
+    - "Kalindi"
+  qualifier: "the river in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the Yamuna is the swift river Rama, Sita and Lakshmana cross on a raft below
+  Bharadvaja's hermitage on their way to Chitrakuta. Bharata crosses it coming home from Kekaya, and Rama
+  sees it again from the Pushpaka.
+summaries:
+  kids: >-
+    The Yamuna is a big river that joins the Ganga. In the Ramayana, Lakshmana ties logs into a raft so that
+    Rama and Sita can cross it on the way to their forest home.
+  teen: >-
+    Bharadvaja tells the exiles how to cross the Kalindi and where the path to Chitrakuta runs; Lakshmana
+    builds the raft and Sita prays to a great banyan on the far bank. Years later the sages of the Yamuna
+    bring Rama their complaint against Lavana.
+region: "Joining the Ganga at Prayaga, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Bharadvaja tells the exiles to make a raft and cross the swift Kalindi, also called Amshumati, and
+      Lakshmana builds one of logs on which the three cross the Yamuna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.49.3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.49.8-11" }
+  - text: >-
+      Returning from Kekaya, Bharata crosses the Yamuna and rests his army there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.65.4" }
+  - text: >-
+      From the Pushpaka, Rama shows Sita the Yamuna with its bright woods and Bharadvaja's hermitage beside
+      it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.27" }
+  - text: >-
+      In the Uttarakanda the sages who live on the Yamuna's bank come to Rama, led by Chyavana, to ask for
+      protection from Lavana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.52.2" }
+relations:
+  - { kind: related-to, target: site.prayaga }
+  - { kind: related-to, target: site.shyama-vata, note: "The banyan on the far bank of the Yamuna." }
+  - { kind: related-to, target: person.chyavana }
+  - { kind: related-to, target: event.exiles-cross-yamuna }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.13.5" }
+tags: [ramayana, river, yamuna]
+review: { status: draft, author: claude-opus-5-5 }

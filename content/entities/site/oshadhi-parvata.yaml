@@ -1,0 +1,71 @@
+id: site.oshadhi-parvata
+type: site
+kind: site
+names:
+  en: "Herb mountain"
+  iast: "Oṣadhiparvata"
+  native: ओषधिपर्वत
+  alternates:
+    - "Mountain of herbs"
+  qualifier: "the mountain of healing herbs in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the herb mountain lies in the Himalaya between the golden Rishabha and the peak
+  of Kailasa, blazing with every healing herb. When the herbs hide from Hanuman he carries off its summit to
+  Lanka, twice; the critical text gives it no other name.
+region: "Himalaya, between Rishabha and Kailasa, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Jambavan tells Hanuman that between the Rishabha and the Kailasa peaks he will see the blazing
+      mountain of all herbs.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.30-31" }
+  - text: >-
+      The herbs, knowing someone is coming for them, vanish; Hanuman tears off the whole peak, carries it to
+      the army, and at its smell Rama, Lakshmana and the wounded vanaras rise healed, after which he takes
+      it back to the Himalaya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.58-68" }
+  - text: >-
+      When Lakshmana is struck down later, Sushena sends Hanuman again for the herbs of the mountain's
+      southern peak, and not knowing them Hanuman brings the whole summit.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.89.14-21" }
+relations:
+  - { kind: related-to, target: event.hanuman-brings-herb-mountain }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.sushena }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.61.31" }
+tags: [ramayana, mountain]
+review: { status: draft, author: claude-opus-5-5 }

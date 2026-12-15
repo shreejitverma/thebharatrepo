@@ -1,0 +1,77 @@
+id: event.bharata-assembly
+type: event
+kind: dharma
+names:
+  en: "Bharata refuses the throne before Vasishtha's assembly"
+  iast: "Vasiṣṭhasabhā"
+  native: "वसिष्ठसभा"
+summary: >-
+  In the Valmiki Ramayana, after the road for the march has been built, Vasishtha summons the leading men of
+  Ayodhya to the royal hall and urges Bharata to be consecrated. Bharata rebukes the purohita, declares that
+  the kingdom is Rama's, and orders Sumantra to muster the army for the journey to bring Rama back.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Woken before dawn by bards, drums and conches hailing him as king, Bharata silences them, saying that
+      he is not the king, and laments to Shatrughna the wrong Kaikeyi has done the world.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.75.1-5" }
+  - text: >-
+      Vasishtha has the brahmins, warriors, ministers and leaders called to the royal hall and tells Bharata
+      to rule the kingdom his father and brother have given him; Bharata reproaches the purohita, says the
+      eldest has the right to rule, and declares that if he cannot bring Rama back he will live in the
+      forest as Lakshmana does.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.75.8-11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.76.3-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.76.9-17" }
+  - text: >-
+      He orders Sumantra to proclaim the march and bring up the army, and the officers and the households
+      of the soldiers make ready with joy for the journey to bring Rama home.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.76.19-24" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: event.bharata-refuses-throne }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.75-76" }
+sequence: { corpus: ramayana, book: 2, order: 75 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

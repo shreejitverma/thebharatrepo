@@ -1,0 +1,79 @@
+id: event.ravana-defeats-yakshas
+type: event
+kind: dharma
+names:
+  en: "Ravana defeats the yakshas"
+  iast: "Yakṣaparājayaḥ"
+  native: "यक्षपराजयः"
+summary: >-
+  In the Uttarakanda, Dashagriva marches on Kailasa with six counsellors, Mahodara, Prahasta, Maricha,
+  Shuka, Sarana and Dhumraksha, and Kubera sends the yakshas against him. The rakshasas cut through
+  the yaksha host; the door-guard Suryabhanu strikes Ravana with a gateway arch but cannot bring him
+  down, because of Brahma's boon, and is burned to ash with it.
+region: "Kailasa in epic geography"
+location: { name: "Kailasa (traditional identification, Mount Kailash)", lat: 31.0675, lon: 81.3119 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana sets out in wrath with Mahodara, Prahasta, Maricha, Shuka, Sarana and Dhumraksha and
+      crosses cities, rivers and forests to reach Kailasa, where Kubera gives the yakshas leave to
+      fight.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.14.1-5" }
+  - text: >-
+      Each counsellor fights a thousand thousand yakshas, and Dashagriva, beset by them, enters the host
+      with a mace like the staff of Time and scatters it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.14.9-16" }
+  - text: >-
+      The yaksha Samyodhakantaka fells Maricha for a moment; the door-guard Suryabhanu tears off a
+      gateway and strikes Ravana with it, but by Brahma's boon he does not fall, and Ravana
+      strikes back with the same arch and burns the yaksha to ash, so that the yakshas flee into
+      rivers and caves.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.14.18-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: person.shuka }
+  - { kind: related-to, target: person.dhumraksha }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.suryabhanu }
+  - { kind: related-to, target: person.sarana }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.14" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.14" }
+sequence: { corpus: ramayana, book: 7, order: 14 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

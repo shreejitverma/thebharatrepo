@@ -1,0 +1,66 @@
+id: event.rama-laments-at-pampa
+type: event
+kind: dharma
+names:
+  en: "Rama's spring lament at Pampa"
+  iast: "Pampāvilāpa"
+  native: "पम्पाविलाप"
+summary: >-
+  In the Valmiki Ramayana, the Kishkindhakanda opens at the lotus lake Pampa in spring. The
+  flowering trees, the breeze and the calling birds deepen Rama's grief for Sita, and after
+  lamenting to Lakshmana he sets out with him for Mount Rishyamuka, where Sugriva's vanaras watch
+  them in alarm.
+region: "Pampa in epic geography"
+location: { name: "Pampa Sarovar, near Hampi, Karnataka (traditional site)", lat: 15.37, lon: 76.49 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Reaching the lake Pampa with Lakshmana, Rama is overcome by the beauty of the spring season,
+      which sharpens his sorrow at the loss of Sita and his grief for Bharata.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.1.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.1.12" }
+  - text: >-
+      After his lament Rama sets out with Lakshmana for Rishyamuka, the hill where Sugriva's
+      vanaras live, and the vanaras are frightened at the sight of the two brothers.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.1.47-49" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.1" }
+sequence: { corpus: ramayana, book: 4, order: 1 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

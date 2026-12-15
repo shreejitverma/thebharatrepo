@@ -1,0 +1,85 @@
+id: event.vishvamitra-history
+type: event
+kind: dharma
+names:
+  en: "Shatananda tells the story of Vishvamitra"
+  iast: "Viśvāmitracarita"
+  native: "विश्वामित्रचरित"
+summary: >-
+  In the Valmiki Ramayana, Janaka's priest Shatananda, son of Gautama and Ahalya, tells Rama how
+  Vishvamitra rose from king to brahmarshi. The narration runs through fifteen sargas and frames the
+  stories of Shabala, Trishanku, Shunahshepa, Menaka and Rambha.
+summaries:
+  kids: >-
+    In the Ramayana, a priest named Shatananda tells young Rama the life story of his teacher
+    Vishvamitra: how a proud king lost a contest with a sage and then spent thousands of years in hard
+    practice until even the gods called him a great sage.
+  teen: >-
+    Shatananda's long story is the Bala Kanda's portrait of Vishvamitra. It follows a king who is
+    humbled by Vasishtha's spiritual power, keeps failing through anger and desire, and at last masters
+    both, so that the rival who defeated him calls him a brahmarshi.
+region: "Mithila in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Shatananda, eldest son of Gautama, asks Vishvamitra whether his mother was shown to Rama and
+      reunited with his father, then welcomes Rama and offers to tell him the deeds of Vishvamitra, whose
+      protection makes Rama fortunate.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.1-16" }
+  - text: >-
+      He begins with Vishvamitra's descent from Kusha, son of Prajapati, through Kushanabha and Gadhi,
+      and tells how the king ruled for many thousands of years before he came with his army to Vasishtha's
+      hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.17-28" }
+  - text: >-
+      The narration ends when Vishvamitra has become a brahmarshi; Janaka, having heard it with Rama and
+      Lakshmana, praises the sage's austerity and takes leave of him for the night.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.64.19-30" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shatananda }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.janaka }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: located-at, target: site.mithila }
+  - { kind: related-to, target: event.vishvamitra-shabala }
+  - { kind: related-to, target: event.vishvamitra-brahmarshi }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.50-64" }
+sequence: { corpus: ramayana, book: 1, order: 50 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

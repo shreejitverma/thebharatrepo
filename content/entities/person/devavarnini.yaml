@@ -1,0 +1,64 @@
+id: person.devavarnini
+type: person
+kind: person
+names:
+  en: Daughter of Bharadvaja
+  iast: Bharadvājasutā
+  native: भरद्वाजसुता
+  alternates:
+    - Devavarnini
+  qualifier: "wife of Vishravas, mother of Kubera"
+summary: >-
+  Bharadvaja's daughter is given by her father to Vishravas, son of Pulastya, and bears him Vaishravana, that
+  is Kubera. The word devavarṇinī that describes her at 7.3.3 may be read as her name, Devavarnini, or as a
+  description, "of divine complexion"; the next verse calls her only Bharadvaja's daughter.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Knowing Vishravas's conduct, the great seer Bharadvaja gives him his own daughter as wife, and she
+      bears him a son, whom his grandfather names Vaishravana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.3-7" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.3.3" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.3.3" }
+bonds:
+  - bond: child-of
+    target: person.bharadvaja
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.3-4" }
+  - bond: spouse-of
+    target: person.vishravas
+    telling: valmiki-ce
+    marriage: given by her father Bharadvaja
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.3-4" }
+tags:
+  - ramayana
+  - pulastya
+review:
+  status: draft
+  author: claude-opus-5-5

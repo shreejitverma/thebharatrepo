@@ -1,0 +1,67 @@
+id: artifact.aindra-astra
+type: artifact
+kind: dharma
+names:
+  en: "Aindra weapon"
+  iast: "Aindra astra"
+  native: "ऐन्द्रास्त्र"
+  alternates:
+    - "Aindrastra"
+summary: >-
+  In the Valmiki Ramayana, the weapon of Indra. Vishvamitra hurls it at Vasishtha; in the war Rama cuts
+  off Kumbhakarna's arm with an arrow charged with it, and Lakshmana kills Indrajit with it.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra hurls the Aindra at Vasishtha among his weapons, and Angada later names it among
+      Indrajit's weapons that he boasts he would scatter.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.6" }
+  - text: >-
+      Rama severs Kumbhakarna's remaining arm, still holding a sal tree, with an arrow joined to the
+      Aindra, and then cuts off his head with a further arrow of Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.115-123" }
+  - text: >-
+      Lakshmana sets to his bow the Aindra weapon, by which Indra once defeated the danavas, invokes
+      Rama's truthfulness and kills Indrajit with it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.78.27-32" }
+relations:
+  - { kind: related-to, target: person.indra, note: "His weapon, with which he defeated the danavas (6.78.27-28)" }
+  - { kind: related-to, target: event.death-of-kumbhakarna, note: "Rama uses it on Kumbhakarna (6.55.115)" }
+  - { kind: related-to, target: event.indrajit-slain, note: "Lakshmana kills Indrajit with it (6.78.32)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.55.6" }
+tags: [ramayana, weapon, astra, indra]
+review: { status: draft, author: claude-opus-5-5 }

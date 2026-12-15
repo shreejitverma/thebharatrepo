@@ -53,6 +53,16 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.17.30-31" }
     note: >-
       She enters the fire vowing to be born again, without a womb, for Ravana's death.
+  - bond: child-of
+    target: person.kushadhvaja-brahmarshi
+    role: father
+    parentage: emanation
+    telling: valmiki-ce
+    speaker: person.vedavati
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.7-8" }
+    note: >-
+      She says she was born, a maiden made of speech, while her father was reciting the Veda.
 tags:
   - ramayana
 review:

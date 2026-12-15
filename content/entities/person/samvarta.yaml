@@ -1,0 +1,60 @@
+id: person.samvarta
+type: person
+kind: person
+names:
+  en: Samvarta
+  iast: Saṃvarta
+  native: संवर्त
+  qualifier: "brahmarshi, brother of Brihaspati"
+summary: >-
+  Samvarta, a brahmarshi and brother of Brihaspati, officiates at King Marutta's sacrifice at Ushirabija when
+  Ravana arrives. When Marutta takes up his bow to fight, Samvarta stops him, warning that a man consecrated
+  for an unfinished sacrifice to Maheshvara must not go to war.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Samvarta, Brihaspati's own brother, is the priest of Marutta's sacrifice at Ushirabija.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.2-3" }
+  - text: >-
+      Samvarta bars Marutta's way and tells him that fighting would ruin the unfinished sacrifice to
+      Maheshvara and that the rakshasa is hard to defeat, and the king puts down his bow.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.13-16" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.18.3" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.18.3" }
+bonds:
+  - bond: kin-of
+    target: person.brihaspati
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.3" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

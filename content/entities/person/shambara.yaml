@@ -1,0 +1,60 @@
+id: person.shambara
+type: person
+kind: person
+names:
+  en: Shambara
+  iast: Śambara
+  native: शम्बर
+  alternates:
+    - Timidhvaja
+  qualifier: asura of many wiles, Indra's foe in the war where Dasharatha fought
+summary: >-
+  Shambara, also called Timidhvaja, is an asura master of illusion whose city Vaijayanta lay to the south toward the
+  Dandaka forest. In the battle in which Dasharatha fought on Indra's side against him, Kaikeyi carried the wounded
+  king from the field and won the two boons on which the exile turns. Elsewhere the epic recalls Indra's victory over
+  Shambara in comparisons.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Manthara reminds Kaikeyi that in the war of gods and asuras Dasharatha went south to Vaijayanta, the city of
+      Timidhvaja, known as Shambara, an asura of a hundred illusions whom the gods could not defeat; when the king
+      fell wounded, Kaikeyi bore him away and saved him, and he granted her two boons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.9-14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.9.10-11" }
+bonds:
+  - bond: slain-by
+    target: person.indra
+    speaker: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.14.8" }
+    note: >-
+      A comparison: Rama killed Viradha as Mahendra killed Shambara.
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,64 @@
+id: person.suyajna
+type: person
+kind: person
+names:
+  en: Suyajna
+  iast: Suyajña
+  native: सुयज्ञ
+  qualifier: son of Vasishtha
+summary: >-
+  Suyajna, a son of Vasishtha, is a learned brahmin of Ayodhya and a friend of Rama. Before going into exile
+  Rama and Sita give him their ornaments, a couch and the elephant Shatrunjaya, and a Suyajna is among the
+  brahmins who consecrate Rama on his return.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Before leaving for the forest, Rama has Lakshmana fetch Suyajna, son of Vasishtha, and with Sita
+      gives him ornaments, a richly spread couch and the elephant Shatrunjaya, which Rama's maternal uncle
+      had given him; Suyajna accepts and blesses the three.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.28.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.1-10" }
+  - text: >-
+      Suyajna is named with Vasishtha, Vamadeva, Jabali and others among those who consecrate Rama as
+      king.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.116.54-56" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.11.6" }
+bonds:
+  - bond: child-of
+    target: person.vasishtha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.28.20" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

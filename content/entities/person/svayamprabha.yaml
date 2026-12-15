@@ -56,6 +56,14 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.17" }
     note: She calls Hema her dear friend (priyasakhi).
+  - bond: child-of
+    target: person.merusavarni
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.svayamprabha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.16" }
 tags:
   - ramayana
 review:

@@ -1,0 +1,84 @@
+id: person.vritra
+type: person
+kind: person
+names:
+  en: Vritra
+  iast: Vṛtra
+  native: वृत्र
+  qualifier: asura slain by Indra with the thunderbolt
+summary: >-
+  Vritra is the great asura whose slaying by Indra the Valmiki Ramayana recalls again and again, in stories and in
+  similes for a warrior felled. In the Uttara Kanda Lakshmana tells the whole story to Rama: a righteous daitya king
+  turned ascetic, struck down by Indra with a thunderbolt that Vishnu's power entered, and the guilt of the killing
+  that a horse sacrifice removed.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In Lakshmana's telling, Vritra was a daitya who ruled the earth righteously and then took up austerities that
+      alarmed Indra. Vishnu, bound to Vritra in friendship, would not kill him himself but divided his power among
+      Indra, the thunderbolt and the earth, and Indra then hurled the thunderbolt at Vritra's head.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.75.4-12" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.76.3-13" }
+  - text: >-
+      The killing leaves Indra seized by the sin of slaying a brahmin; Vishnu tells the gods that a horse sacrifice
+      offered to him will purify Indra, and Lakshmana tells the story to commend the horse sacrifice to Rama.
+      Vishvamitra earlier traces the names of the Malada and Karusha lands to the defilement Indra was washed of after
+      the same killing.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.76.15-21" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.75.1-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.15-21" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.23.17" }
+bonds:
+  - bond: slain-by
+    target: person.indra
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.29.28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.123" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.44" }
+    note: >-
+      The narrator recalls the killing in similes for a warrior struck down.
+  - bond: slain-by
+    target: person.indra
+    speaker: person.lakshmana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.76.13" }
+    note: >-
+      Lakshmana tells the full story to Rama (7.75-76).
+  - bond: slain-by
+    target: person.indra
+    speaker: person.vishvamitra
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.17-18" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

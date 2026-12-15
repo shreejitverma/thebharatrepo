@@ -1,0 +1,70 @@
+id: site.matangavana
+type: site
+kind: site
+names:
+  en: "Matanga's forest"
+  iast: "Mataṅgavana"
+  native: मतङ्गवन
+  alternates:
+    - "Matanga's hermitage"
+summary: >-
+  In the Valmiki Ramayana, Matanga's forest and hermitage lie on the west shore of Lake Pampa, protected by
+  the seer's power. Shabari lives there, and Vali is barred from the neighbourhood by Matanga's curse.
+region: "West shore of Pampa, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Kabandha tells Rama that by the seer Matanga's ordinance not even elephants can enter his hermitage
+      and forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.69.22" }
+  - text: >-
+      Rama and Lakshmana reach Shabari's lovely hermitage on the west shore of Pampa, and she shows them the
+      forest known as Matangavana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.70.4-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.70.17" }
+  - text: >-
+      Sugriva says drops of blood from Dundubhi's body fell on Matanga's hermitage, and the seer cursed Vali
+      to die if he entered the place.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.41-42" }
+relations:
+  - { kind: related-to, target: person.matanga }
+  - { kind: related-to, target: person.shabari }
+  - { kind: related-to, target: site.pampa }
+  - { kind: related-to, target: site.rishyamuka }
+  - { kind: related-to, target: event.shabari-receives-rama }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.69.22" }
+tags: [ramayana, ashrama]
+review: { status: draft, author: claude-opus-5-5 }

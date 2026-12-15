@@ -1,0 +1,83 @@
+id: event.mandodari-lament
+type: event
+kind: dharma
+names:
+  en: "Lament of Mandodari and Ravana's funeral"
+  iast: "Mandodarīvilāpa"
+  native: "मन्दोदरीविलाप"
+summary: >-
+  In the Valmiki Ramayana, Ravana's wives pour out of the city onto the battlefield to mourn him. His
+  chief queen Mandodari asks how a man could have slain the conqueror of the three worlds and says
+  his desire for Sita, against her counsel, was his death. Vibhishana refuses rites to a brother who
+  broke dharma, but Rama tells him enmity ends with death, and Vibhishana cremates Ravana.
+summaries:
+  kids: >-
+    In the Ramayana, when Ravana dies, his wives run onto the battlefield, crying. His chief queen
+    Mandodari mourns him and says that his wish to keep Sita brought about his end. Rama tells
+    Vibhishana to give his brother a proper funeral.
+  teen: >-
+    Mandodari's lament gives the defeated side a voice. She recalls Ravana's power, wonders whether
+    Indra himself came in Rama's form, and blames his desire for Sita. When Vibhishana will not perform
+    rites for a cruel brother, Rama answers that enmity ends at death, and Ravana is cremated with due
+    rites.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Hearing that Ravana is dead, his women leave the inner palace and search the battlefield for their
+      husband, weeping.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.98.1-5" }
+  - text: >-
+      Mandodari asks how a man who wanders the forest could have killed one who had conquered the three
+      worlds, wonders whether Indra came in Rama's form, and says that his death came from his desire for
+      Sita, after he ignored her advice to make peace with Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.5-17" }
+  - text: >-
+      Vibhishana at first declines to perform the rites for a cruel brother who violated others' wives;
+      Rama replies that enmity ends with death and that Ravana is now his own kin as much as
+      Vibhishana's, and Vibhishana cremates Ravana with due rites.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.30-42" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.mandodari }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.98-99" }
+sequence: { corpus: ramayana, book: 6, order: 98 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,65 @@
+id: site.vasishtha-ashrama
+type: site
+kind: site
+names:
+  en: "Vasishtha's hermitage"
+  iast: "Vasiṣṭhāśrama"
+  native: वसिष्ठाश्रम
+summary: >-
+  In the Valmiki Ramayana, Vasishtha's hermitage is the grove of ascetics that King Vishvamitra visits,
+  where his quarrel with Vasishtha over the wish-granting cow begins, and which he later burns with his
+  weapons. In the Uttarakanda Durvasas spends a rainy season there.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Vishvamitra comes upon Vasishtha's hermitage, full of flowering trees, animals and birds, and crowded
+      with seers who live on water, air and fallen leaves, like a second world of Brahma.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.23-28" }
+  - text: >-
+      Defeated, Vishvamitra returns and releases his weapons on the hermitage, which burns while its sages,
+      disciples and animals flee, leaving it silent as a desert.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.54.21-24" }
+  - text: >-
+      Sumantra tells Lakshmana that Durvasas, son of Atri, once spent the rainy season in Vasishtha's
+      hermitage, where Dasharatha came to see his priest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.50.2-3" }
+relations:
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: event.vishvamitra-shabala }
+  - { kind: related-to, target: person.durvasas }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.50.23" }
+tags: [ramayana, ashrama]
+review: { status: draft, author: claude-opus-5-5 }

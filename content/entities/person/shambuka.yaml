@@ -1,0 +1,63 @@
+id: person.shambuka
+type: person
+kind: person
+names:
+  en: Shambuka
+  iast: Śambūka
+  native: शम्बूक
+  qualifier: ascetic killed by Rama
+summary: >-
+  Shambuka is the ascetic whom Rama, searching his kingdom after a brahmin's son dies young, finds practising
+  austerities head downward. When Shambuka says he was born of a Shudra womb and seeks to reach the gods'
+  world in his body, Rama beheads him and the dead child lives again. The episode, in the Uttara Kanda, is
+  among the most debated in the epic.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Asked by Rama who he is, the ascetic replies that he was born of a Shudra womb, is named Shambuka
+      and practises fierce austerity to gain the gods' world in his body; as he speaks, Rama draws his
+      sword and beheads him, and at that moment the brahmin's son comes back to life.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.67.1-5" }
+  - text: >-
+      In the introduction to their translation of the critical Uttarakanda, Robert and Sally Sutherland
+      Goldman discuss the abandonment of Sita and the killing of Shambuka as the most contested episodes
+      of the book and survey how later poets and modern readers have responded to them.
+    grade: B
+    sources:
+      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction, pp. 14-15, 82-113" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.67.3" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.67.3" }
+bonds:
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    event: event.shambuka-slain
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.67.4" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

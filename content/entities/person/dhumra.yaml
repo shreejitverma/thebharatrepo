@@ -1,0 +1,53 @@
+id: person.dhumra
+type: person
+kind: person
+names:
+  en: Dhumra
+  iast: Dhūmra
+  native: धूम्र
+  qualifier: "lord of the rikshas, elder brother of Jambavan"
+summary: >-
+  Dhumra is the lord of all the rikshas, who lives on Mount Rikshavant and drinks from the Narmada. He comes to
+  Sugriva's muster at the head of a vast host of bears, Sarana points him out to Ravana as the elder brother of
+  Jambavan, and he takes his place beside Rama when the army is drawn up before Lanka.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Dhumra joins Sugriva's muster leading two thousand koti of fearsome rikshas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.19" }
+  - text: >-
+      Sarana tells Ravana that Dhumra, lord of the rikshas on Mount Rikshavant by the Narmada, has a younger
+      brother, Jambavan, like him in form and greater in valour; at Lanka Dhumra stands at Rama's side.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.10-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.32.22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.38.19" }
+tags:
+  - ramayana
+  - riksha
+review:
+  status: draft
+  author: claude-opus-5-5

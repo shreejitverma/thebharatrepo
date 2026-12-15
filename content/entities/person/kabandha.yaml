@@ -73,6 +73,12 @@ bonds:
     note: >-
       Rama points out the place to Sita on the flight home. The narrative itself tells of the arms cut off and
       the body burned, from which Kabandha rises alive in a heavenly form.
+  - bond: cursed-by
+    target: person.sthulashiras
+    telling: valmiki-ce
+    speaker: person.kabandha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.67.3-4" }
 tags:
   - ramayana
   - danava

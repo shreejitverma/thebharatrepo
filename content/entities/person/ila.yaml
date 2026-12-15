@@ -1,0 +1,70 @@
+id: person.ila
+type: person
+kind: person
+names:
+  en: Ila
+  iast: Ila
+  native: इल
+  qualifier: "king of Bahli, son of Kardama"
+summary: >-
+  Ila, son of the Prajapati Kardama and king of Bahli, strays while hunting into the grove where Shiva has
+  made every male a female, and becomes a woman. Uma grants that Ila be a woman one month and a man the next;
+  as a woman Ila bears Pururavas to Budha, and a horse sacrifice to Rudra restores Ila's manhood, after which
+  Ila founds Pratishthana. Rama tells the story.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ila, son of Kardama, enters while hunting the place where Shiva, to please Uma, has made himself and
+      every creature female, and finds himself and his followers turned into women.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.78.3" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.78.10-16" }
+  - text: >-
+      Shiva will grant any boon but manhood; Uma grants half, and Ila is to be a woman one month and a man
+      the next, remembering neither state in the other.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.78.19-28" }
+  - text: >-
+      After the horse sacrifice Rudra makes Ila a man again; Ila leaves Bahli to Shashabindu and founds
+      Pratishthana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.15-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.78.3" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.78.3" }
+bonds:
+  - bond: child-of
+    target: person.kardama
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.78.3" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

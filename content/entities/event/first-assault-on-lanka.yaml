@@ -1,0 +1,111 @@
+id: event.first-assault-on-lanka
+type: event
+kind: dharma
+names:
+  en: "The first assault on Lanka and the single combats"
+  iast: "Laṅkāvarodha"
+  native: "लङ्कावरोध"
+summary: >-
+  In the Valmiki Ramayana, after Angada's embassy the vanaras surround Lanka and storm its walls
+  with trees and rocks, investing all four gates. The rakshasas sally out, and the battle breaks
+  into single combats in which Angada wrecks Indrajit's chariot, Hanuman, Sugriva, Lakshmana and
+  other chiefs kill their opponents, and Rama beheads four rakshasas.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Watched by Ravana from his palace, the vanaras besiege the walls, with Kumuda at the eastern
+      gate, Shatabali at the southern, Sushena, Tara's father, at the western and Rama, Lakshmana
+      and Sugriva at the northern.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.32.2-7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.32.17-20" }
+  - text: >-
+      In the paired combats Angada destroys Indrajit's chariot with its horses and driver, Hanuman
+      kills Jambumali with a blow of his palm, Sugriva kills Praghasa, Lakshmana kills Virupaksha
+      with one arrow, Rama cuts off the heads of four rakshasas, and Mainda, Dvivida and Sushena
+      each kill their opponents.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.5-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.18-31" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.35-41" }
+  - text: >-
+      Several of the slain have already died or reappear elsewhere in the critical text: Hanuman
+      killed Jambumali and Praghasa in the Sundarakanda, and Virupaksha is killed again later;
+      Nila's blow at Nikumbha can be read as beheading only Nikumbha's charioteer, and Nikumbha
+      fights on until Hanuman kills him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.42.15-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.31-35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.32-34" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.84.28-30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.64.23-24" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.indrajit }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: person.nikumbha }
+  - { kind: related-to, target: person.mainda }
+  - { kind: related-to, target: person.dvivida }
+  - { kind: related-to, target: person.nala }
+  - { kind: related-to, target: person.sushena }
+  - { kind: related-to, target: person.kumuda }
+  - { kind: related-to, target: person.shatabali }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.gaja, note: "Kills Tapana (6.33.23)" }
+  - { kind: related-to, target: person.tapana, note: "Killed by Gaja (6.33.23)" }
+  - { kind: related-to, target: person.sampati-vanara, note: "Kills Prajangha (6.33.20)" }
+  - { kind: related-to, target: person.prajangha, note: "Killed by the vanara Sampati (6.33.20)" }
+  - { kind: related-to, target: person.jambumali, note: "Killed by Hanuman (6.33.21-22)" }
+  - { kind: related-to, target: person.praghasa-rakshasa, note: "Killed by Sugriva (6.33.24)" }
+  - { kind: related-to, target: person.virupaksha-general, note: "Killed by Lakshmana (6.33.25)" }
+  - { kind: related-to, target: person.mitraghna, note: "Fights Vibhishana (6.33.8)" }
+  - { kind: related-to, target: person.pratapana, note: "Fights Nala (6.33.13)" }
+  - { kind: related-to, target: person.agniketu, note: "Beheaded by Rama (6.33.26-27)" }
+  - { kind: related-to, target: person.rashmiketu, note: "Beheaded by Rama (6.33.26-27)" }
+  - { kind: related-to, target: person.suptaghna, note: "Beheaded by Rama (6.33.26-27)" }
+  - { kind: related-to, target: person.yajnakopa, note: "Beheaded by Rama (6.33.26-27)" }
+  - { kind: related-to, target: person.vajramushti, note: "Killed by Mainda (6.33.28)" }
+  - { kind: related-to, target: person.ashaniprabha, note: "Killed by Dvivida (6.33.29-31)" }
+  - { kind: related-to, target: person.vidyunmali, note: "Killed by Sushena (6.33.35-41)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.32-33" }
+sequence: { corpus: ramayana, book: 6, order: 32 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

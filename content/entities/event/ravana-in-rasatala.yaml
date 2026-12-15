@@ -1,0 +1,76 @@
+id: event.ravana-in-rasatala
+type: event
+kind: dharma
+names:
+  en: "Ravana in Rasatala"
+  iast: "Rasātalavijayaḥ"
+  native: "रसातलविजयः"
+summary: >-
+  In the Uttarakanda, Ravana enters Rasatala, subdues the nagas of Bhogavati and fights the
+  Nivatakavacas for a year until Brahma makes them allies. He learns ninety-nine kinds of magic, slays
+  the daityas of the Kalakeyas' city Ashmanagara and routs the sons of Varuna, but Varuna himself is
+  in Brahma's world, so Ravana turns back toward Lanka.
+region: "Rasatala in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana subdues the nagas of Bhogavati, Vasuki's city, then fights the Nivatakavacas for more
+      than a year; Brahma, saying neither side can destroy the other, has them make friendship
+      with Ravana before fire, and he stays a year as their guest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.23.3-13" }
+  - text: >-
+      Learning ninety-nine kinds of magic, Ravana searches for Varuna's city, conquers
+      Ashmanagara, guarded by the Kalakeyas, and kills four hundred daityas there, and passes the
+      cow Surabhi, whose milk forms the Ocean of Milk.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.23.14-19" }
+  - text: >-
+      Varuna's sons and grandsons fight him in the sky and are routed; Varuna's minister Prabhasa
+      tells Ravana that Varuna has gone to Brahma's world to hear music, and Ravana leaves for
+      Lanka proclaiming victory.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.23.21-46" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.nivatakavacha }
+  - { kind: related-to, target: person.kalakeya }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.23" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.23" }
+sequence: { corpus: ramayana, book: 7, order: 23 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

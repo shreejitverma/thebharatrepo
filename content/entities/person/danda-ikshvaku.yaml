@@ -1,0 +1,73 @@
+id: person.danda-ikshvaku
+type: person
+kind: person
+names:
+  en: Danda
+  iast: Daṇḍa
+  native: दण्ड
+  qualifier: youngest son of Ikshvaku
+summary: >-
+  Danda is the youngest of Ikshvaku's hundred sons, named for the rod of punishment his father foresees
+  falling on him. Made king of the land between the Vindhya and Shaivala mountains, with Ushanas as his
+  priest, he violates Araja, Ushanas's daughter; Ushanas curses his kingdom to be destroyed by a rain of dust,
+  and the waste becomes the Dandaka forest. Agastya tells the story to Rama.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ikshvaku names his dull youngest son Danda, foreseeing that punishment will fall on him, and gives
+      him a kingdom between the Vindhya and the Shaivala, where Danda builds the city of Madhumanta and
+      chooses Ushanas as his priest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.70.13-19" }
+  - text: >-
+      Danda seizes Araja by force despite her plea that he ask her father for her; Ushanas curses him to
+      die within seven nights with his followers and his realm to be buried in dust, and the land is
+      called the Dandaka forest from then on.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.71.12-16" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.72.5-18" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.70.15" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.70.15" }
+bonds:
+  - bond: child-of
+    target: person.ikshvaku
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.70.14-15" }
+  - bond: cursed-by
+    target: person.shukra
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.72.6-7" }
+relations:
+  - { kind: related-to, target: site.dandakaranya }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

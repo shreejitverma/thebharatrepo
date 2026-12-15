@@ -1,0 +1,58 @@
+id: person.nivatakavacha
+type: person
+kind: person
+names:
+  en: Nivatakavachas
+  iast: Nivātakavaca
+  native: निवातकवच
+  alternates:
+    - Nivatakavacha
+  qualifier: daitya clan who swore friendship with Ravana
+summary: >-
+  The Nivatakavachas are a clan of daityas, holders of boons, who live in the city of Manimati in the Uttara Kanda.
+  Ravana fights them for a full year without either side winning, until Brahma stops the battle, and Ravana then
+  swears friendship with them before fire and stays a year as their honoured guest.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      After a year of indecisive fighting, Brahma tells Ravana and the Nivatakavachas that neither can destroy the
+      other and urges them to be friends; Ravana makes a pact of friendship with them with fire as witness.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.23.5-13" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.23.5" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.23.5" }
+bonds:
+  - bond: sworn-friend-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.23.12" }
+    note: >-
+      The friendship is made with fire as witness (agnisakshika), at Brahma's urging.
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

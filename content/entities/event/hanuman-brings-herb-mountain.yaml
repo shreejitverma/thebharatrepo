@@ -47,6 +47,15 @@ datings:
       scheme to this episode in the same narrative.
 claims:
   - text: >-
+      After the fall of Atikaya and his brothers Indrajit offers into the fire at Nikumbhila, takes
+      up the weapon of Brahma and, invisible in the sky, strikes down the vanara chiefs; Rama, saying
+      the weapon is Brahma's, resolves with Lakshmana to bear its arrows, and both fall senseless.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.60.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.60.18-40" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.60.42-48" }
+  - text: >-
       Jambavan sends Hanuman over the ocean to the Himalaya, to the mountain of all herbs between
       the golden Rishabha peak and Kailasa, to heal Rama and Lakshmana.
     grade: D

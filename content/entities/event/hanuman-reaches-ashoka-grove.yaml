@@ -48,6 +48,12 @@ claims:
     grade: A
     sources:
       - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+  - text: >-
+      To win her trust Hanuman shows Sita a ring marked with Rama's name; holding her husband's
+      ornament, she rejoices as if Rama himself had come, and praises the vanara.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.34.1-6" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }

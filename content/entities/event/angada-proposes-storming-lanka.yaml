@@ -1,0 +1,74 @@
+id: event.angada-proposes-storming-lanka
+type: event
+kind: dharma
+names:
+  en: "Angada proposes storming Lanka"
+  iast: "Aṅgadalaṅkābhiyānamantra"
+  native: "अङ्गदलङ्काभियानमन्त्र"
+summary: >-
+  In the Valmiki Ramayana, after Hanuman's report Angada argues that the vanaras should not go back
+  to Rama with news alone: they are strong enough to destroy Lanka, kill Ravana and bring Sita home
+  themselves. Jambavan answers that the plan is not unworthy of them but that they should act as
+  Rama has resolved.
+region: "The southern shore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Angada boasts that he alone could destroy Lanka and Ravana, praises the might of Jambavan,
+      Hanuman, Panasa, Nila, Mainda and Dvivida, and says it would be unseemly to report that Sita
+      was seen but not brought back.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.1-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.17-20" }
+  - text: >-
+      Angada calls Mainda and Dvivida sons of the Ashvins, made unslayable by a boon of Brahma, who
+      once drank the gods' nectar.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.13-15" }
+  - text: >-
+      Jambavan replies that the proposal is not reckless, but that the vanaras should see the task
+      through in the way Rama intends.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.21-22" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.mainda }
+  - { kind: related-to, target: person.dvivida }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.58" }
+sequence: { corpus: ramayana, book: 5, order: 58 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,60 @@
+id: site.mandara
+type: site
+kind: site
+names:
+  en: "Mandara"
+  iast: "Mandara"
+  native: मन्दर
+  qualifier: "the churning mountain in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Mandara is the mountain the gods and asuras use as the churning stick when they
+  churn the milk ocean. It returns as the place of a divine boon and of pleasure trips, and in many of the
+  poem's similes.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      The sons of Diti and Aditi resolve to churn the milk ocean for the elixir, making Vasuki the rope and
+      Mandara the churning stick.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.44.16-17" }
+  - text: >-
+      Nala says Vishvakarman gave his mother a boon on Mandara, which is why he can build the causeway; in
+      the Uttarakanda the rakshasi Salakatankata goes to Mandara to give birth and abandons her child there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.15.11-12" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.24-25" }
+relations:
+  - { kind: related-to, target: event.samudra-manthana }
+  - { kind: related-to, target: person.nala }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.44.17" }
+tags: [ramayana, mountain]
+review: { status: draft, author: claude-opus-5-5 }

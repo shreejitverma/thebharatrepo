@@ -1,0 +1,76 @@
+id: event.sita-counsels-rama-on-violence
+type: event
+kind: dharma
+names:
+  en: "Sita counsels Rama against needless violence"
+  iast: "Sītāhiṃsopadeśa"
+  native: "सीताहिंसोपदेश"
+summary: >-
+  In the Valmiki Ramayana, as Rama sets out from Sutikshna's hermitage armed against the rakshasas,
+  Sita gently warns him against killing those who have done him no wrong. Rama thanks her but holds to
+  his promise to protect the sages of the Dandaka forest.
+region: "The Dandaka forest in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sita names three faults born of desire, falsehood, approaching another's wife and cruelty without
+      enmity, and says Rama is free of the first two but that the third now threatens him, because he has
+      vowed to kill the rakshasas of the Dandaka forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.8.2-8" }
+  - text: >-
+      She tells of an ascetic with whom Indra, disguised as a warrior, left a sword in trust; by carrying
+      it everywhere the sage grew violent, neglected his austerity and went to hell. She asks Rama to use
+      his bow only to protect the afflicted, not to kill without enmity.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.8.13-22" }
+  - text: >-
+      Rama replies that she has spoken out of affection, but that the sages came to him for refuge and he
+      promised them protection; he would give up his life, or even Sita and Lakshmana, sooner than break a
+      promise made to brahmins.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.9.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.9.16-20" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sutikshna }
+  - { kind: related-to, target: person.indra }
+  - { kind: located-at, target: site.dandakaranya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.8-9" }
+sequence: { corpus: ramayana, book: 3, order: 8 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

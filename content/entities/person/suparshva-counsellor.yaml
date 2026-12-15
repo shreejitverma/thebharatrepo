@@ -1,0 +1,46 @@
+id: person.suparshva-counsellor
+type: person
+kind: person
+names:
+  en: Suparshva (counsellor of Ravana)
+  native: सुपार्श्व
+  qualifier: wise counsellor who kept Ravana from killing Sita
+summary: >-
+  Suparshva is a wise rakshasa counsellor who stops Ravana from killing Sita after Indrajit's death. He reminds Ravana
+  that killing a woman is against his own dharma, and urges him instead to march out on the new moon after preparing
+  on the fourteenth night of the dark fortnight, kill Rama and win Sita that way.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      When Ravana, mad with grief, rushes at Sita with a sword, Suparshva asks how a king learned in the Veda could
+      think of killing a woman, and advises a sortie on the new-moon day instead.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.80.51-56" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.80.51" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

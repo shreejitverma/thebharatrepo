@@ -1,0 +1,53 @@
+id: person.mrityu
+type: person
+kind: person
+names:
+  en: Mrityu
+  iast: Mṛtyu
+  native: मृत्यु
+  qualifier: Death personified
+summary: >-
+  Mrityu is Death personified. When Ravana attacks Yama, Mrityu stands in front of Yama's chariot with noose and
+  club; struck by Ravana's arrows, he begs Yama to let him kill the rakshasa, boasting of the great demons he
+  has seen perish. Shuka names the vanaras Sumukha and Vimukha as his sons.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      In Ravana's battle with Yama, Mrityu stands before Yama's chariot; wounded by Ravana's arrows, he asks
+      Yama to release him to slay Ravana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.22.4" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.22.18-23" }
+  - text: >-
+      Shuka points out to Ravana two vanaras, Sumukha and Vimukha, as sons of Mrityu, equal to their father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.8" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.7.13" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

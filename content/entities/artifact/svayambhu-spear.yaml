@@ -1,0 +1,67 @@
+id: artifact.svayambhu-spear
+type: artifact
+kind: dharma
+names:
+  en: "Ravana's spear given by Brahma"
+  iast: "Svayambhudattā śakti"
+  native: "स्वयम्भूदत्ता शक्ति"
+  qualifier: "the spear Ravana hurls at Lakshmana in his first battle"
+summary: >-
+  In the Valmiki Ramayana, the spear that Svayambhu gave Ravana, which he hurls at Lakshmana when
+  Lakshmana has cut his bow in their first encounter. It strikes Lakshmana in the chest and fells him,
+  Hanuman carries him to Rama, and the spear returns to Ravana's chariot.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      With his bow cut and his body wounded, Ravana seizes the spear Svayambhu gave him and hurls it at
+      Lakshmana; it pierces his chest, and Lakshmana, struck down, recalls that he is a portion of
+      Vishnu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.101-104" }
+  - text: >-
+      Ravana cannot lift the fallen Lakshmana, but Hanuman, after felling Ravana with his fist, carries
+      him to Rama, and the spear goes back to its place on Ravana's chariot.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.105-113" }
+  - text: >-
+      Trishiras later reminds the grieving Ravana that he holds a spear, armour, arrows and a bow given
+      by Brahma.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.4" }
+relations:
+  - { kind: related-to, target: person.ravana, note: "Hurls it at Lakshmana (6.47.102)" }
+  - { kind: related-to, target: person.brahma, note: "Gave the spear to Ravana (6.47.101, 6.57.4)" }
+  - { kind: related-to, target: person.lakshmana, note: "Struck by it (6.47.103-104)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.47.101" }
+tags: [ramayana, weapon, spear, ravana]
+review: { status: draft, author: claude-opus-5-5 }

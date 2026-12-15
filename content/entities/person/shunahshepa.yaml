@@ -1,0 +1,65 @@
+id: person.shunahshepa
+type: person
+kind: person
+names:
+  en: Shunahshepa
+  iast: Śunaḥśepa
+  native: शुनःशेप
+  alternates:
+    - Shunashepa
+  qualifier: son of Richika
+summary: >-
+  Shunahshepa is the middle son of the seer Richika, offered by himself as the victim for King Ambarisha's
+  sacrifice when his father will not sell the eldest and his mother the youngest. On the way he throws himself
+  on Vishvamitra's mercy; Vishvamitra teaches him two verses, and bound at the sacrificial post he praises
+  Indra and Indra's younger brother, and Indra grants him long life.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Richika refuses to sell his eldest son and his wife her youngest, so Shunahshepa, the middle son,
+      tells Ambarisha to take him, and the king buys him for a hundred thousand cows.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.60.15-21" }
+  - text: >-
+      At Pushkara Shunahshepa falls at Vishvamitra's feet asking for protection; Vishvamitra teaches him
+      two divine verses, and singing them at the sacrifice he wins long life from Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.61.2-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.61.17-25" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.60.19" }
+bonds:
+  - bond: child-of
+    target: person.richika
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.60.15-21" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

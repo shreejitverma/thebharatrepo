@@ -1,0 +1,69 @@
+id: person.jayanta
+type: person
+kind: person
+names:
+  en: Jayanta
+  iast: Jayanta
+  native: जयन्त
+  qualifier: son of Indra and Shachi
+summary: >-
+  Jayanta is the son of Indra and Shachi. When Ravana's army attacks the gods, Indra sends him to fight Ravana's
+  son Meghanada; in the darkness of that battle his maternal grandfather, the daitya Puloman, carries him off
+  into the ocean, and the gods, seeing him gone, scatter.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Indra sends his son Jayanta into battle; surrounded by the gods, Shachi's son fights Ravana's son and
+      wounds him and his charioteer.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.6-11" }
+  - text: >-
+      In the confusion of the fight Puloman, Shachi's father, seizes his grandson Jayanta and takes him into the
+      ocean, and the gods flee.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.17-19" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.28.7" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.28.7" }
+bonds:
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.6-7" }
+  - bond: child-of
+    target: person.shachi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.8" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

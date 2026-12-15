@@ -1,0 +1,52 @@
+id: person.mahaparshva-house-list
+type: person
+kind: person
+names:
+  en: Mahaparshva (Sundara Kanda)
+  native: महापार्श्व
+  qualifier: rakshasa whose house Hanuman passes, seated with Ravana in council
+summary: >-
+  Mahaparshva is a rakshasa of Lanka whose house Hanuman leaps to, after Prahasta's, while searching the city for
+  Sita, and who sits beside Ravana with Durdhara, Prahasta and Nikumbha when the captured Hanuman is brought to the
+  king. The Sundara Kanda does not say whether he is Ravana's brother of that name or the minister who later falls to
+  Angada.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Searching Lanka by night, Hanuman goes from Prahasta's house to the dwelling of the mighty Mahaparshva.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.5.16" }
+  - text: >-
+      When Hanuman is led before Ravana, the king sits surrounded by Durdhara, Prahasta, the rakshasa Mahaparshva and
+      the minister Nikumbha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.47.9-12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.16" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

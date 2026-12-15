@@ -1,0 +1,75 @@
+id: event.rakshasi-lament
+type: event
+kind: dharma
+names:
+  en: "Lament of the rakshasa women"
+  iast: "Rākṣasīvilāpa"
+  native: "राक्षसीविलाप"
+summary: >-
+  In the Valmiki Ramayana, after Rama destroys Ravana's army, the widowed and bereaved rakshasa
+  women of Lanka gather to mourn. They blame Shurpanakha's advances to Rama for the feud, say that
+  Ravana should have listened to Vibhishana, and recall Shiva's promise to the gods that a woman
+  would arise to destroy the rakshasas, whom they now see in Sita.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The rakshasa women who have lost husbands, sons and kin ask how the old and ugly Shurpanakha
+      could have desired Rama, and trace the feud and Sita's abduction to her approach to him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.82.4-11" }
+  - text: >-
+      They say that had Ravana followed Vibhishana's sound advice, Lanka would not have become a
+      cremation ground.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.82.19-20" }
+  - text: >-
+      They recall that Brahma's boon protected Ravana from gods, danavas and rakshasas but not from
+      men, and that Shiva, appeased by the gods, promised that a woman would be born to destroy the
+      rakshasas, a woman they now see in Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.82.29-36" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.82" }
+sequence: { corpus: ramayana, book: 6, order: 82 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
