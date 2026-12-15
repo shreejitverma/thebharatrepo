@@ -629,6 +629,20 @@ describe('wheel clusters', () => {
     expect(index.find((i) => i.id === HOUSE)).not.toHaveProperty('cluster');
   });
 
+  it("takes a cluster's place from its members as authored, so the mark reads the same in every language", () => {
+    const placed = new Map([...g.entities].map(([id, e]) => [id, id === p('heir') ? { ...e, location: { name: 'Fixture town', lat: 1, lon: 2 } } : e]));
+    const translated = new Map([...placed].map(([id, e]) => [id, e.location ? { ...e, location: { ...e.location, name: 'Translated town' } } : e]));
+    const group = (index: ReturnType<typeof buildKaalchakraIndex>) => index.find((i) => i.members)!;
+    const english = buildKaalchakraIndex({ entities: placed, clusters: g.clusters });
+    expect(group(english).place).toEqual({ name: 'Fixture town', lat: 1, lon: 2 });
+    // A translated graph names its members' places in its own language, but the cluster's item has no translation.
+    const other = buildKaalchakraIndex({ entities: translated, clusters: g.clusters, sourceEntities: placed });
+    expect(other.find((i) => i.id === p('heir'))!.place!.name).toBe('Translated town');
+    expect(group(other).place).toEqual(group(english).place);
+    // Without the authored entities the translated name would leak into the untranslated item.
+    expect(group(buildKaalchakraIndex({ entities: translated, clusters: g.clusters })).place!.name).toBe('Translated town');
+  });
+
   it('a scholarly dated entity of the corpus is never clustered', () => {
     const records = structuredClone(familyRecords());
     const heir = entityOf(records, p('heir'));
