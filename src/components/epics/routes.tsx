@@ -31,7 +31,7 @@ import { langAttr } from '@/lib/content/translations';
 import { clusterItemId } from '@/lib/content/clusters';
 import { entityHref } from '@/lib/content/hrefs';
 import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
-import { hubData, type HubData } from '@/lib/epics/hub-data';
+import { hubData, lineageSummary, type HubData } from '@/lib/epics/hub-data';
 import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, type Hub } from '@/lib/epics/hubs';
 import { houseLabel, memberAnchor, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
@@ -57,6 +57,13 @@ export function houseName(g: LocalizedGraph, i18n: PageI18n, d: HubData, house: 
   const h = d.houses.find((x) => x.id === house);
   const name = houseLabel(g, house);
   return h && !h.named ? fmt(i18n.t.epic.tree.familyOf, { name }) : name;
+}
+
+/** How many recitations and how many catalogues a list of lineages holds, leaving out a kind it has none of. */
+function lineageCounts(i18n: PageI18n, ls: readonly { kind?: string }[]): string {
+  const x = i18n.t.epic.lineage;
+  const { recitations, catalogues } = lineageSummary(ls);
+  return [recitations || !catalogues ? plural(i18n.locale, recitations, x.recitations) : '', catalogues ? plural(i18n.locale, catalogues, x.catalogues) : ''].filter(Boolean).join(', ');
 }
 
 function meta(i18n: PageI18n, hub: Hub, path: string, title: string, description: string): Metadata {
@@ -233,16 +240,16 @@ export function hubRoute(hub: Hub) {
             <ul className="hub__cards">
               {[...d.lineagesByHouse].map(([house, ls]) => (
                 <li key={house}>
-                  <Link className="card" href={href(d.comparable.has(house) ? compareHref(hub, house) : lineageHref(hub, ls[0].id))} prefetch={false}>
+                  <Link className="card" href={href(d.comparable.has(house) ? compareHref(hub, house) : lineageHref(hub, lineageSummary(ls).lead!.id))} prefetch={false}>
                     <h3 lang={langAttr(g, house)}>{houseName(g, i18n, d, house)}</h3>
-                    <p>{plural(locale, ls.length, t.epic.lineage.recitations)}</p>
+                    <p>{lineageCounts(i18n, ls)}</p>
                   </Link>
                 </li>
               ))}
               <li>
                 <Link className="card" href={href(lineageHref(hub))} prefetch={false}>
                   <h3>{x.lineagesAll}</h3>
-                  <p>{plural(locale, d.lineages.length, t.epic.lineage.recitations)}</p>
+                  <p>{lineageCounts(i18n, d.lineages)}</p>
                 </Link>
               </li>
             </ul>

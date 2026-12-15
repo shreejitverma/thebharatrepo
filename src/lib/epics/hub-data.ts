@@ -32,6 +32,19 @@ export interface HubData {
   comparable: Map<string, LineageDoc[]>;
 }
 
+export interface LineageSummary<L> {
+  recitations: number;
+  catalogues: number;
+  /** The lineage a card for the list opens: its first recitation, else its first catalogue. */
+  lead: L | undefined;
+}
+
+/** How many recitations and catalogues a list of lineages holds, and which one a card for it opens. */
+export function lineageSummary<L extends { kind?: string }>(ls: readonly L[]): LineageSummary<L> {
+  const catalogues = ls.filter((l) => l.kind === 'catalogue').length;
+  return { recitations: ls.length - catalogues, catalogues, lead: ls.find((l) => l.kind !== 'catalogue') ?? ls[0] };
+}
+
 const cache = new WeakMap<object, Map<string, HubData>>();
 
 export function hubData(g: Graph, hub: Hub): HubData {

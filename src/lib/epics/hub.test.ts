@@ -13,7 +13,7 @@ import { publicPages } from '../agents/pages';
 import { entityJsonLd } from '../agents/jsonld';
 import { corpusTellings, primaryTelling, primaryTellingOf, registryDefault } from './corpus';
 import { hubHouses } from './houses';
-import { hubData } from './hub-data';
+import { hubData, lineageSummary } from './hub-data';
 import { RAMAYANA, treeHref, compareHref, lineageHref } from './hubs';
 import { nameLines } from './text';
 
@@ -99,6 +99,17 @@ describe('the comparison view of a house', () => {
     expect(hubData(none, RAMAYANA).comparable.size).toBe(0);
     expect(comparePaths(none)).toEqual([]);
   });
+
+  it("counts a house's recitations and catalogues apart, and opens its recitation before a catalogue that sorts first", () => {
+    const base = familyGraph();
+    // "a-listed-sons" sorts before "first-recitation" in the same telling, so the catalogue leads the house's lineages.
+    const one = withLineages(base, (ls) => [...ls.filter((l) => l.id === FIRST), catalogue(base, 'lineage.e2e-fixture-a-listed-sons')]);
+    const ls = hubData(one, RAMAYANA).lineagesByHouse.get(HOUSE)!;
+    expect(ls[0].id).toBe('lineage.e2e-fixture-a-listed-sons');
+    expect(lineageSummary(ls)).toMatchObject({ recitations: 1, catalogues: 1, lead: { id: FIRST } });
+    const none = withLineages(base, () => [catalogue(base, 'lineage.e2e-fixture-listed-sons')]);
+    expect(lineageSummary(hubData(none, RAMAYANA).lineagesByHouse.get(HOUSE)!)).toMatchObject({ recitations: 0, catalogues: 1, lead: { id: 'lineage.e2e-fixture-listed-sons' } });
+  });
 });
 
 describe('household parents', () => {
@@ -118,6 +129,17 @@ describe('household parents', () => {
     const person = data['@graph'].find((n) => n['@type'] === 'Person')!;
     expect(person.parent).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'Fixture Calen' })]));
     expect(JSON.stringify(person.parent)).not.toContain('Fixture Jorun');
+  });
+
+  it("leaves out of schema.org a parent a character asserts and one the telling denies", () => {
+    const lg = localizeGraph(epicGraph(), 'en');
+    const kin = (id: string) => (entityJsonLd(lg, lg.entities.get(id)!) as { '@graph': Record<string, unknown>[] })['@graph'].find((n) => n['@type'] === 'Person')!;
+    // Fixture Osha: the god Fixture Jorun says Fixture Calen is his father in law (speaker). Fixture Xan: Fixture Ulan denies him (status denied).
+    expect(JSON.stringify(kin(f('osha')).parent ?? [])).not.toContain('Fixture Calen');
+    expect(JSON.stringify(kin(f('calen')).children ?? [])).not.toContain('Fixture Osha');
+    expect(JSON.stringify(kin(f('xan')).parent ?? [])).not.toContain('Fixture Ulan');
+    expect(JSON.stringify(kin(f('ulan')).children ?? [])).not.toContain('Fixture Xan');
+    expect(JSON.stringify(kin(f('ulan')).children)).toContain('Fixture Tovan');
   });
 });
 
