@@ -276,6 +276,7 @@ Every entity page draws its relations as a tree, merging both declarations of on
 
 - `archive.json` includes schema version 3, tellings, lineages, wheel clusters, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
   Version 2 added `translations`; every field of version 1 is unchanged.
+  Version 3 added the kinship fields (`tellings`, `lineages`, `clusters`, and on records `bonds`, `attested`, `corpus`, a claim's `telling` and a source's `locatorScheme`); every field of version 2 is unchanged.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
