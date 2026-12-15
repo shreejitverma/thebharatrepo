@@ -1,0 +1,64 @@
+id: event.angada-embassy
+type: event
+kind: dharma
+names:
+  en: "Angada's embassy to Ravana"
+  iast: "Aṅgadadautya"
+  native: "अङ्गददौत्य"
+summary: >-
+  In the Valmiki Ramayana, as the vanara army invests Lanka, Rama sends Angada to give Ravana a last
+  chance to restore Sita. Angada delivers the challenge in Ravana's court; when four rakshasas seize
+  him he leaps to the palace roof, shakes them off, breaks the pinnacle and returns through the air.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama's message warns Ravana that unless he restores Sita and seeks refuge, Rama will rid the
+      world of rakshasas and the kingship will pass to Vibhishana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.50-56" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.70" }
+  - text: >-
+      When Ravana orders him seized, Angada carries the four rakshasas who hold him up to the palace
+      roof, shakes them off, breaks the pinnacle and leaps away.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.71-79" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.31" }
+sequence: { corpus: ramayana, book: 6, order: 31 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,72 @@
+id: event.vibhishana-consecrated
+type: event
+kind: dharma
+names:
+  en: "Vibhishana crowned king of Lanka"
+  iast: "Vibhīṣaṇābhiṣeka"
+  native: "विभीषणाभिषेक"
+summary: >-
+  In the Valmiki Ramayana, after Ravana's funeral Rama asks Lakshmana to consecrate Vibhishana as
+  king in Lanka. Lakshmana anoints him with water from a golden pot among the rakshasas, his
+  ministers rejoice, and the citizens bring him offerings.
+summaries:
+  kids: >-
+    In the Ramayana, after the war is over, Rama wants Vibhishana, Ravana's good brother, to be the
+    new king of Lanka. Lakshmana pours holy water over him from a golden pot, and the people of
+    Lanka bring him gifts.
+  teen: >-
+    Rama does not take Lanka for himself. Vibhishana had first been consecrated on the seashore when
+    he took refuge; now, with Ravana dead, the rite is performed in Lanka itself, before the
+    rakshasas who will be his subjects.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      At Rama's request Lakshmana anoints Vibhishana with water from a golden pot as king of the
+      rakshasas in Lanka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.100.8-14" }
+  - text: >-
+      Rama had already had Lakshmana consecrate Vibhishana with seawater when he first came for
+      refuge.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.13.7-9" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.100" }
+sequence: { corpus: ramayana, book: 6, order: 100 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
