@@ -1,0 +1,71 @@
+id: event.rambha-cursed
+type: event
+kind: dharma
+names:
+  en: "Vishvamitra curses Rambha to stone"
+  iast: "Rambhāśāpa"
+  native: "रम्भाशाप"
+summary: >-
+  In the Valmiki Ramayana, Indra sends the apsaras Rambha to break Vishvamitra's austerity. The sage sees
+  through the plan and curses her to stand as a rock for ten thousand years, but the outburst of anger
+  costs him the fruit of his penance.
+region: "The northern mountains in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Alarmed by the thousand-year austerity Vishvamitra undertakes after Brahma calls him a great seer,
+      Indra orders the apsaras Rambha to tempt him; she fears the sage's anger, and Indra promises to stand
+      near her with Kandarpa, as a cuckoo calling in spring.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.62.22-26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.1-6" }
+  - text: >-
+      Hearing the cuckoo and seeing Rambha, Vishvamitra grows suspicious, recognises Indra's work and
+      curses her to remain a rock for ten thousand years, until a brahmin of great power releases her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.8-12" }
+  - text: >-
+      Rambha turns to stone and Kandarpa slips away; having lost his austerity to anger, the sage finds no
+      peace, his senses still unconquered.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.63.13-15" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: event.menaka-vishvamitra }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.62.25-26; 1.63" }
+sequence: { corpus: ramayana, book: 1, order: 62.5 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

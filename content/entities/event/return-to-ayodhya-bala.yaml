@@ -1,0 +1,86 @@
+id: event.return-to-ayodhya-bala
+type: event
+kind: dharma
+names:
+  en: "Rama and the brides return to Ayodhya"
+  iast: "Vadhūpraveśa"
+  native: "वधूप्रवेश"
+  qualifier: "after the weddings at Mithila"
+summary: >-
+  In the Valmiki Ramayana, after Parashurama departs, Rama gives Vishnu's bow to Varuna and the wedding
+  party enters a festive Ayodhya. The queens receive the four brides, and Rama and Sita live together
+  happily, their love growing; the critical text's Bala Kanda ends here.
+summaries:
+  kids: >-
+    In the Ramayana, the princes come home to Ayodhya with their new wives. The city is decorated, the
+    queens welcome the brides, and Rama and Sita live happily together.
+  teen: >-
+    The Bala Kanda closes on a homecoming. Rama hands back the divine bow he won from Parashurama, the
+    city celebrates, and the poet dwells on how Rama and Sita's love deepens, the calm before the crisis
+    of the next book.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      When Parashurama has gone, Rama gives Vishnu's bow with its arrow into the hands of Varuna, greets
+      the seers, and asks his shaken father to lead the army on to Ayodhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.76.1-5" }
+  - text: >-
+      Dasharatha enters the decorated city; Kausalya, Sumitra and Kaikeyi receive Sita, Urmila and the two
+      daughters of Kushadhvaja, and the brides worship at the shrines.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.76.6-11" }
+  - text: >-
+      The married princes serve their father, and Rama lives with Sita through many seasons; the poet says
+      she was dear to him as the wife his father chose and dearer still for her own qualities.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.76.12-18" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.sumitra }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.urmila }
+  - { kind: related-to, target: artifact.vishnu-bow }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.76" }
+sequence: { corpus: ramayana, book: 1, order: 76 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

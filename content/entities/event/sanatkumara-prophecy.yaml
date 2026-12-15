@@ -1,0 +1,76 @@
+id: event.sanatkumara-prophecy
+type: event
+kind: dharma
+names:
+  en: "Sumantra recounts Sanatkumara's prophecy"
+  iast: "Sanatkumārabhaviṣyakathana"
+  native: "सनत्कुमारभविष्यकथन"
+summary: >-
+  In the Valmiki Ramayana, when the sonless Dasharatha resolves on a horse sacrifice, his minister
+  Sumantra privately recalls a story the sage Sanatkumara once told the seers. It foretold that
+  Rishyashringa, the forest-bred son of Vibhandaka, would be brought to Anga to end a drought, would
+  marry Shanta, and would bring about sons for Dasharatha.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      As Dasharatha orders his priests summoned for the horse sacrifice, Sumantra tells him privately of
+      an old story the sage Sanatkumara related in the presence of seers concerning the king's sons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.4-6" }
+  - text: >-
+      The story foretells that Vibhandaka will have a son, Rishyashringa, raised in the forest and knowing
+      no one but his father, and that a terrible drought will fall on Anga because of a transgression of
+      its king Lomapada.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.7-12" }
+  - text: >-
+      Brahmins will advise Lomapada to bring Vibhandaka's son and give him Shanta; courtesans will bring
+      him, the god will rain, and Rishyashringa will bring about sons for Dasharatha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.15-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.21-22" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.vibhandaka }
+  - { kind: related-to, target: person.rishyashringa }
+  - { kind: related-to, target: person.lomapada }
+  - { kind: related-to, target: person.shanta }
+  - { kind: related-to, target: event.dasharatha-ashvamedha }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8" }
+sequence: { corpus: ramayana, book: 1, order: 8 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
