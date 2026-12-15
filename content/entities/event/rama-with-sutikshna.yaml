@@ -1,0 +1,63 @@
+id: event.rama-with-sutikshna
+type: event
+kind: dharma
+names:
+  en: "Rama at Sutikshna's hermitage"
+  iast: "Sutīkṣṇāśrama"
+  native: "सुतीक्ष्णाश्रम"
+summary: >-
+  In the Valmiki Ramayana, the ascetic Sutikshna welcomes Rama and offers him the worlds he has won by
+  austerity. Rama declines, saying he will win worlds himself, and asks only for a place to stay. When they
+  leave, Sita hands the brothers their weapons.
+region: "The Dandaka forest in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sutikshna offers Rama, Sita and Lakshmana the worlds he has won by his austerity; Rama replies
+      that he will win such worlds himself and asks the sage for a dwelling place in the forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.6.10-14" }
+  - text: >-
+      Next morning, as the brothers set out, Sita gives them their quivers, bows and swords.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.7.18-19" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sutikshna }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.6-7" }
+sequence: { corpus: ramayana, book: 3, order: 6 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

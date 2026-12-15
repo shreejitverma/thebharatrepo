@@ -1,0 +1,83 @@
+id: event.kabandha-freed
+type: event
+kind: dharma
+names:
+  en: "Rama frees Kabandha from his curse"
+  iast: "Kabandhavadha"
+  native: "कबन्धवध"
+summary: >-
+  In the Valmiki Ramayana, the headless monster Kabandha seizes Rama and Lakshmana in his long arms. The
+  brothers cut off his arms and, at his request, burn his body; freed from a curse, Kabandha rises in a
+  radiant form and advises Rama to seek the friendship of Sugriva.
+summaries:
+  kids: >-
+    In the Ramayana, a strange monster with no head and very long arms grabs Rama and Lakshmana. They cut
+    off his arms. He was really a cursed being, and once freed he tells Rama to make friends with the
+    monkey king Sugriva.
+  teen: >-
+    Kabandha turns Rama's search from the forests towards the vanaras. Released from the curse of a sage
+    he once frightened, he advises an alliance with the exiled Sugriva and points the way to Pampa and
+    Shabari's hermitage.
+region: "The forest on the way to Pampa in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Seized by Kabandha, the brothers cut off his arms at the shoulders, Rama the right and Lakshmana
+      the left.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.66.1-8" }
+  - text: >-
+      Kabandha explains that he once frightened ascetics in this monstrous form and that the sage
+      Sthulashiras cursed him to keep it until Rama should cut off his arms and burn him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.67.1-6" }
+  - text: >-
+      After the brothers burn his body, Kabandha rises radiant into the sky and tells Rama to make
+      friends with Sugriva, who lives on Rishyamuka near Pampa, and to visit the ascetic Shabari.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.1-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.10-13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.69.19-23" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.69.30-36" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kabandha }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: event.shabari-receives-rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.65-69" }
+sequence: { corpus: ramayana, book: 3, order: 65 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
