@@ -741,6 +741,7 @@ describe('the fixture root beside the real content', () => {
       else expect(l.id).toMatch(/^lineage\.(e2e-)?fixture-/);
     }
     expect(g.lineages.filter((l) => realLineages.has(l.id))).toHaveLength(realLineages.size);
-    expect(g.entities.get('person.rama')!.relations).toContainEqual(expect.objectContaining({ kind: 'related-to', target: 'person.vaivasvata-manu' }));
+    // A real record keeps its own authored kinship when the fixture root is layered on.
+    expect(g.entities.get('person.rama')!.bonds).toContainEqual(expect.objectContaining({ bond: 'child-of', target: 'person.dasharatha', role: 'father' }));
   }, 120_000);
 });
