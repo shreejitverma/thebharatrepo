@@ -97,7 +97,7 @@ A shape lists star passages and appendices only where the e-text has them.
 Added: the fields `speaker`, `status`, `event`, `portion`, `marriage` and `patronymic`; the kinds `reborn-as`, `pupil-of`, `charioteer-of`, `sworn-friend-of`, `boon-from`, `purohita-of` and `friend-of`; the parentages `legal`, `begetter`, `ritual` and `unstated`; the `kin-of` relation `twin`; and the entity field `origin`.
 A bond with a `speaker` is a character's statement and enters no derived kinship; it is returned apart, as `asserted`.
 A bond whose `status` is `denied`, `conditional` or `foretold` is returned apart, as `qualified`, and a `contested` one is derived from and flagged.
-The build also derives siblings in law, siblings-in-law, cousins and the way up to the root of a recited line (STYLE.md section 18).
+The build also derives siblings through the legal father, siblings-in-law, cousins and the way up to the root of a recited line (STYLE.md section 18).
 
 Derived when the site is built, and never authored: parents, children, full siblings (both birth parents shared within a telling), half-siblings (one shared birth parent, and a different one recorded for each on the other side), siblings (one shared, and the telling silent on the other parent), co-wives and in-laws.
 Inverse labels come from the message catalogue, as `relationInbound` does for relations.

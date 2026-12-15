@@ -3,7 +3,7 @@
  *
  * A bond is authored once, on one record, and says what one telling states: "<this entity> child-of <target>, as
  * its father, by birth, in valmiki-ce at 1.17.6". Nothing else is authored. Parents, children, spouses, siblings
- * (full, half, in law, by adoption), co-spouses, in-laws, cousins and the way up to the root of a recited line are
+ * (full, half, through the legal father, by adoption), co-spouses, in-laws, cousins and the way up to the root of a recited line are
  * all derived here, per telling, so two tellings that disagree are both shown and neither overrides the other.
  *
  * Two lines of parentage run side by side. The birth line says whom a child comes from (birth, begetter, divine,
@@ -561,7 +561,7 @@ export function deriveKinship(holders: Iterable<BondHolder>, tellingOrder: reado
   // Siblings, per telling, one link per pair. On the birth line: full when both have a father and a mother there and
   // both are the same; half when they share a parent there and the telling gives each a different parent of the
   // other role; plain siblings when it is silent on that other parent (a missing mother is not a different mother).
-  // Off it: siblings in law when they have the same father in law, and otherwise siblings by adoption when a
+  // Off it: siblings through the legal father when they have the same father in law, and otherwise siblings by adoption when a
   // household parent is shared.
   for (const [telling, parents] of parentsIn) {
     const children = childrenIn.get(telling)!;

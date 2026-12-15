@@ -66,7 +66,7 @@ export const A2A_SKILLS = [
   {
     id: 'get_family',
     name: 'Family of a person',
-    description: 'Parents (in law, by birth, as begetter and of every other kind), spouses, siblings, children, co-spouses, in-laws, cousins and other bonds of a person, each tie with the telling that states it and its cited locator; what a character asserts is listed apart. Send {"skill":"get_family","focus":"<person id>"}; add "telling" for one telling only and "depth" (1 to 3) for the relatives\' own families.',
+    description: 'Parents (by law, by birth, as begetter and of every other kind), spouses, siblings, children, co-spouses, in-laws, cousins and other bonds of a person, each tie with the telling that states it and its cited locator; what a character asserts is listed apart. Send {"skill":"get_family","focus":"<person id>"}; add "telling" for one telling only and "depth" (1 to 3) for the relatives\' own families.',
     tags: ['kinship', 'family', 'tellings'],
     examples: ['{"skill":"get_family","focus":"person.rama"}', '{"skill":"get_family","focus":"person.rama","telling":"valmiki-ce","depth":2}'],
   },

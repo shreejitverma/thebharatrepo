@@ -142,19 +142,20 @@ describe('Family section of a Markdown page', () => {
 
   it('lists a father in law and a begetter as two parents, each of its kind', () => {
     const family = section(md(f('garen')));
-    expect(family).toContain(`- Father: [Fixture Calen](${SITE}/archive/person/fixture-calen.md), in law. As told in Fixture epic, main telling (test fixture).`);
+    expect(family).toContain(`- Father: [Fixture Calen](${SITE}/archive/person/fixture-calen.md), by law. As told in Fixture epic, main telling (test fixture).`);
     expect(family).toContain('- Father: [Fixture Hesh]');
     expect(family).toContain('as begetter. As told in Fixture epic, main telling (test fixture).');
   });
 
-  it('says how a marriage was made, which siblings are siblings in law, and who the cousins and siblings-in-law are', () => {
+  it('says how a marriage was made, which siblings share only the legal father, and who the cousins and siblings-in-law are', () => {
     const calen = section(md(f('calen')));
     expect(calen).toContain('- Spouse: [Fixture Elin]');
     expect(calen).toContain(', chosen at a bridegroom choice. As told in');
     const garen = section(md(f('garen')));
     expect(garen).toContain('- Half-sibling: [Fixture Ivar]');
-    expect(garen).toContain(', and of the same father in law. As told in');
-    expect(garen).toContain('- Sibling in law: [Fixture Kesh]');
+    expect(garen).toContain(', and of the same legal father. As told in');
+    expect(garen).toContain('- Sibling through the legal father: [Fixture Kesh]');
+    expect(garen).not.toMatch(/sibling[ -]in[ -]law: \[Fixture Kesh\]/i);
     expect(section(md(f('fara')))).toContain('### Siblings-in-law');
   });
 
@@ -168,7 +169,7 @@ describe('Family section of a Markdown page', () => {
   it('lists what a character asserts apart, with the speaker, and derives nothing from it', () => {
     const osha = section(md(f('osha')));
     expect(osha).toContain('### Said by a character');
-    expect(osha).toContain(`- Child of [Fixture Calen](${SITE}/archive/person/fixture-calen.md) (as father, in law), as [Fixture Jorun](${SITE}/archive/person/fixture-jorun.md) says. As told in`);
+    expect(osha).toContain(`- Child of [Fixture Calen](${SITE}/archive/person/fixture-calen.md) (as father, by law), as [Fixture Jorun](${SITE}/archive/person/fixture-jorun.md) says. As told in`);
     expect(osha.slice(osha.indexOf('### Parents'), osha.indexOf('### Siblings'))).not.toContain('Fixture Calen](');
     const calen = section(md(f('calen')));
     expect(calen.slice(calen.indexOf('### Children'), calen.indexOf('### In-laws'))).not.toContain('Fixture Osha');
@@ -187,7 +188,7 @@ describe('get_family', () => {
     const result = await call('get_family', { focus: f('garen') });
     const [garen] = result.people as unknown as Record<string, Line[]>[];
     expect(garen.parents.map((l) => [l.name, l.term, l.parentage, l.parentageLabel])).toEqual([
-      ['Fixture Calen', 'father', 'legal', 'in law'],
+      ['Fixture Calen', 'father', 'legal', 'by law'],
       ['Fixture Hesh', 'father', 'begetter', 'as begetter'],
       ['Fixture Elin', 'mother', 'birth', 'by birth'],
     ]);
@@ -387,10 +388,10 @@ describe('A2A skills', () => {
 
   it('get_family lists the new groups and what a character asserts, as text', async () => {
     const osha = await send({ skill: 'get_family', focus: f('osha') });
-    expect(osha.parts[0].text).toContain('- child of: Fixture Calen, in law. As told in Fixture epic, main telling (test fixture) 1.1.64. As Fixture Jorun says');
+    expect(osha.parts[0].text).toContain('- child of: Fixture Calen, by law. As told in Fixture epic, main telling (test fixture) 1.1.64. As Fixture Jorun says');
     const garen = await send({ skill: 'get_family', focus: f('garen') });
-    expect(garen.parts[0].text).toContain('- father: Fixture Calen, in law.');
-    expect(garen.parts[0].text).toContain('- sibling in law: Fixture Kesh.');
+    expect(garen.parts[0].text).toContain('- father: Fixture Calen, by law.');
+    expect(garen.parts[0].text).toContain('- sibling through the legal father: Fixture Kesh.');
   });
 
   it('get_lineage recites a house named by its house id', async () => {

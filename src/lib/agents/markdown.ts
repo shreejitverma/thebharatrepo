@@ -201,7 +201,7 @@ function familySection(ctx: MarkdownContext, e: Entity, refs: References): strin
     (l.parentage ? `, ${PARENTAGE_LABELS[l.parentage]}` : '') +
     (l.patronymic ? ' (read from a patronymic)' : '') +
     (l.via?.length ? `, through ${l.via.map(person).join(' and ')}` : '') +
-    (l.legal ? ', and of the same father in law' : '') +
+    (l.legal ? ', and of the same legal father' : '') +
     (l.marriage ? `, ${escapeMarkdown(l.marriage)}` : '') +
     (l.contested ? `, ${BOND_STATUS_LABELS.contested}` : '') +
     `. ${told(l.telling)}.` +

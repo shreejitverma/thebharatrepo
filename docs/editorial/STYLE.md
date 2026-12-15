@@ -767,7 +767,7 @@ For each role that is the `birth` parent if there is one; otherwise whoever is o
 - Full siblings have a father and a mother there, and both are the same.
 - Half-siblings share one, and the telling gives each a different parent of the other role.
 - Siblings, with no further word, share one, and the telling is silent on the other parent of either.
-- Siblings in law share only a father in law.
+- Siblings through the legal father share only a father in law (shown as "sibling through the legal father", never as "sibling in law", which reads as a brother- or sister-in-law).
 - Siblings by adoption or fostering share only a household parent.
 - A half-sibling or sibling who also has the same father in law, where he is not the shared begetter, is marked so.
 

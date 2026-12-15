@@ -241,7 +241,7 @@ describe('siblings', () => {
     expect(sibling('wife1', 'uncle')).toEqual({ id: P('uncle'), term: 'sibling', telling: M, via: [P('chief')] });
   });
 
-  it('makes siblings in law of two who share only a father in law', () => {
+  it('makes siblings through the legal father of two who share only a father in law', () => {
     expect(sibling('a1', 'a4')).toEqual({ id: P('a4'), term: 'legal-sibling', telling: M, via: [P('heir')] });
     expect(of('a1').siblings.map((l) => [short(l.id), l.term])).toEqual([['a2', 'half-sibling'], ['a3', 'half-sibling'], ['found', 'half-sibling'], ['a4', 'legal-sibling'], ['a5', 'legal-sibling']]);
   });
@@ -312,7 +312,7 @@ describe('a son in law of one father and begotten by a deity, in one telling', (
     expect(terms('wind', 'children')).toEqual([['son', 'child', 'divine'], ['wind-son', 'child', 'divine']]);
   });
 
-  it('makes him a sibling in law of the husband\'s son and a half-sibling of the god\'s other son', () => {
+  it('makes him a sibling through the legal father of the husband\'s son and a half-sibling of the god\'s other son', () => {
     expect(terms('son', 'siblings')).toEqual([['wind-son', 'half-sibling'], ['own', 'legal-sibling']]);
     expect(terms('wind-son', 'siblings')).toEqual([['son', 'half-sibling']]);
     expect(terms('own', 'siblings')).toEqual([['son', 'legal-sibling']]);

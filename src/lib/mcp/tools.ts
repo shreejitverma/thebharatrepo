@@ -399,7 +399,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     name: 'get_family',
     title: 'Get the family of a person',
     description:
-      'The kinship of one person as the texts tell it: parents (by birth, in law, as begetter, by adoption, fostering, divine parentage, rite, boon or emanation), spouses, full, half and legal siblings, children, co-spouses, in-laws, cousins, ' +
+      'The kinship of one person as the texts tell it: parents (by birth, by law, as begetter, by adoption, fostering, divine parentage, rite, boon or emanation), spouses, full, half and legal siblings, children, co-spouses, in-laws, cousins, ' +
       'and other bonds (kinship a text states outright, such as a maternal uncle, and incarnation, rebirth, pupil, charioteer, ally, sworn friend, devotee, minister, servant, slain by, cursed by, boon from). Every tie names the telling that states it and cites the edition and locator; tellings that disagree are all listed, none as a deviation. ' +
       'A tie a character asserts and the narrator does not is listed apart, under asserted, with its speaker, and a tie the telling denies, states under a condition or only foretells under qualified, with its status; a tie the telling itself contests stays in place and is flagged contested. With telling, the result also gives ancestry: the way up to the root of each recited line of the house, the father in law first and a begetter alongside. ' +
       'Pass telling to read one telling only, and depth 2 or 3 to include the families of the relatives.',
