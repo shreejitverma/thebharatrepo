@@ -13,7 +13,7 @@ MR011,22,Lakshmana,child-of,mother,birth,27,Sumitra,3.258.8,,K0182,same,
 MR012,23,Shatrughna,child-of,mother,birth,27,Sumitra,3.258.8,,K0209,same,
 MR013,10,Sita,child-of,father,birth,29,Janaka,3.258.9,,K0395,differs,Called his own daughter (ātmajā); the critical text has Janaka find her in the furrow and records the tie as adoptive.
 MR014,10,Sita,spouse-of,,,9,Rama,3.258.9,,K0398,same,Tvashtr made her to be Rama's queen (mahiṣī).
-MR015,12,Ravana,kin-of,grandparent,,31,Brahma,3.258.11,,,absent-in-ce,"The verse calls Prajapati Ravana's pitāmaha; Brahma is also the Grandsire by title, so the kin reading is the literal one."
+MR015,12,Ravana,kin-of,great-grandparent (called pitāmaha),,31,Brahma,3.258.11,,,absent-in-ce,"The verse calls Prajapati Ravana's pitāmaha, but the telling's own line (3.258.12-14: Pulastya his mind-born son, Vishravas made from half of Pulastya, Ravana Vishravas's son) makes Brahma Ravana's great-grandfather, and 3.259.28 calls him prapitāmaha. Review: role was grandparent; pitāmaha here is the Grandsire's title as much as a kin word."
 MR016,33,Pulastya,child-of,father,emanation,31,Brahma,3.258.12,,K0560,same,Mind-born (mānasa) son.
 MR017,34,Kubera,child-of,father,birth,33,Pulastya,3.258.12,,K0013,differs,Born of a cow (gavi). In the critical text Kubera is Vishravas's son.
 MR018,35,Vishravas,child-of,father,emanation,33,Pulastya,3.258.13-14,,K0232,same,Pulastya in anger makes himself anew from half of his own body.
@@ -81,7 +81,7 @@ MR079,129,Mandodari,spouse-of,,,12,Ravana,3.265.16,Ravana,K0818,same,
 MR080,34,Kubera,sibling-of,,,12,Ravana,3.265.23,Sita,K0014,same,"Kubera as rājarāja and dhaneśvara, Ravana as you."
 MR081,34,Kubera,friend-of,,,36,Shiva,3.265.23,Sita,K0015,same,maheśvarasakha; Kubera as rājarāja and dhaneśvara.
 MR082,101,Vali,slain-by,,,9,Rama,3.266.7,Rama,K0112,same,
-MR083,134,Angada (vanara),child-of,father,birth,101,Vali,3.266.27,,K0734,same,"vāliputra, in the vanaras' message to Sugriva, quoted by the narrator."
+MR083,134,Angada (vanara),child-of,father,birth,101,Vali,3.266.27,,K0734,same,"vāliputra, in the message of the vanaras who come to Sugriva (3.266.25-27), so the statement is theirs, not the narrator's; speaker left empty only because the unnamed group has no row (kinship.csv would write it as a group, as it does for the rakshasa women)."
 MR084,104,Hanuman,child-of,father,divine,111,Vayu,3.266.36,,K0688,same,anilātmaja; neither name stands alone.
 MR085,87,Sampati (vulture),sibling-of,,,13,Jatayu,3.266.47-48,Sampati (vulture),K0614,same,In Hanuman's report: Sampati calls himself Jatayu's elder brother.
 MR086,104,Hanuman,child-of,father,divine,111,Vayu,3.266.60,Hanuman,K0688,same,mārutātmaja; neither name stands alone. At 3.266.57 he leaps by entering his father.
