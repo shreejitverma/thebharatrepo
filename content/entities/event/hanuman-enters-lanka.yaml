@@ -1,0 +1,70 @@
+id: event.hanuman-enters-lanka
+type: event
+kind: dharma
+names:
+  en: "Hanuman enters Lanka by night"
+  iast: "Laṅkāpraveśa"
+  native: "लङ्काप्रवेश"
+summary: >-
+  In the Valmiki Ramayana, Hanuman lands on the far shore, surveys the fortified city and waits for
+  nightfall. Shrinking to the size of a cat, he enters Lanka in the dark and makes his way through
+  its guarded streets to Ravana's palace.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Hanuman waits for sunset, makes himself the size of a cat, and enters the city at nightfall.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.2.45-47" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.3.1-2" }
+  - text: >-
+      In the constituted text of the critical edition Hanuman passes through the city's guard posts
+      to Ravana's palace without any encounter at the gate.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.3.1-37" }
+  - text: >-
+      The vulgate tells that Lanka, the presiding goddess of the city, bars Hanuman's way; he
+      strikes her down and she lets him pass, recalling a warning from Brahma that the rakshasas
+      would face ruin when a vanara overcame her.
+    grade: D
+    sources:
+      - src.pansikar-1930-ramayana-of-valmiki
+    telling: valmiki-vulgate
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.2-3" }
+sequence: { corpus: ramayana, book: 5, order: 2 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

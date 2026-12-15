@@ -1,0 +1,68 @@
+id: event.ravana-threatens-sita
+type: event
+kind: dharma
+names:
+  en: "Ravana threatens Sita; Trijata's dream"
+  iast: "Rāvaṇatarjana-Trijaṭāsvapna"
+  native: "रावणतर्जन-त्रिजटास्वप्न"
+summary: >-
+  In the Valmiki Ramayana, Hanuman, hidden in the Ashoka grove, watches Ravana come before dawn to
+  court Sita. She answers him with a blade of grass placed between them, and he gives her two months
+  before he will have her cooked for his meal. When the rakshasis then threaten her, the old
+  rakshasi Trijata tells them of a dream that foretells Rama's victory and Ravana's ruin.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sita replies to Ravana with a blade of grass placed between them, and Ravana sets a limit of
+      two months, after which she is to be cooked for his morning meal if she still refuses him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.19.3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.20.8-9" }
+  - text: >-
+      Trijata tells the rakshasis she has dreamed of Ravana fallen from the Pushpaka, shaven and
+      dragged south by a dark woman, and of Ravana, Indrajit and Kumbhakarna riding a boar, a
+      porpoise and a camel toward the south, the direction of death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.25.4-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.25.18-21" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.trijata }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.16-25" }
+sequence: { corpus: ramayana, book: 5, order: 16 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
