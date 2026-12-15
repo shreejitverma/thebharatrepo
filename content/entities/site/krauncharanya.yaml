@@ -42,10 +42,16 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.65.4-7" }
   - text: >-
-      Lamenting Lakshmana in the war, Rama names the Krauncha forest as the place where Viradha was killed.
+      In his final duel with Ravana, Rama recalls the arrows that killed Maricha, Khara and Dushana, Viradha
+      in the Krauncha forest and Kabandha in the Dandaka forest. The narrative itself has the exiles meet
+      Viradha soon after they enter the Dandaka forest, and Kabandha just after the brothers enter the
+      Krauncha forest, so this verse swaps the places of the two killings.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.96.26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.96.25-27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.1.1" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.2.4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.66.1" }
 relations:
   - { kind: related-to, target: site.janasthana }
   - { kind: related-to, target: event.jatayu-dies }

@@ -10,8 +10,8 @@ names:
   qualifier: eighty thousand rakshasas sent against Hanuman
 summary: >-
   The Kinkaras are a host of eighty thousand rakshasas, as strong as Ravana himself, whom he sends to seize Hanuman
-  after the wrecking of the Ashoka grove. Hanuman kills them all with an iron beam from the gateway, and the few
-  survivors carry the news to Ravana.
+  after the wrecking of the Ashoka grove. Hanuman kills them all with an iron beam from the gateway, and a few
+  rakshasas who escaped the fight tell Ravana that every Kinkara is dead.
 datings:
   - method: traditional-puranic
     range:
@@ -33,10 +33,11 @@ datings:
 claims:
   - text: >-
       Ravana orders the Kinkaras to capture Hanuman; eighty thousand of them attack him at the gate with maces and
-      clubs, and Hanuman, seizing an iron beam, kills them all.
+      clubs, and Hanuman, seizing an iron beam, kills them all. A few rakshasas who escaped the fight report to
+      Ravana that all the Kinkaras are dead.
     grade: D
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.40.23-34" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.40.23-35" }
 corpus:
   - ramayana
 attested:

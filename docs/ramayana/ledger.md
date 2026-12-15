@@ -63,7 +63,7 @@ The archive writes original prose about the text and quotes no verse from the el
 ### Speakers
 
 A statement made by a character is not the narrator's statement.
-`speaker` names the character who makes it (609 of the 1,023 statements), and is empty when the narrator states it.
+`speaker` names the character who makes it (627 of the 1,032 statements), and is empty when the narrator states it.
 Qualifiers, such as a statement quoted inside another character's narration or made in a simile, are recorded in `notes` as `speaker note:`.
 
 ### Verdicts
@@ -105,6 +105,9 @@ To reproduce the checks:
    It exits non-zero on a missing or malformed locator.
    Star passages and Appendix I passages are not in the electronic text and need a check against the printed edition.
 4. Version 3, checked on 2026-12-15: all 1,547 first locators and all 1,023 statement locators exist in the index.
+5. Check the ids: every `entity_or_node` of `ledger.csv` that is not a `node:` must resolve to a record (`content/entities/<type>/<slug>.yaml`, a lineage under `content/lineages/`, or a house in `content/houses.yaml`), and `status` should agree with whether it does.
+   The desk's `check-ledger-ids.mjs` does this against an archive checkout given with `--repo`; it exits non-zero when an id does not resolve, and reports rows whose `status` disagrees.
+   Like the other tools it is not committed to this repository; it lives in the desk's working directory.
 
 The ledger is rebuilt from its inputs by two scripts: one applies the review files to the swept ledger (version 2), and the other applies the print corrections (version 3).
 Each fails loudly when a correction does not match the value it replaces, and rerunning either gives the same output.
