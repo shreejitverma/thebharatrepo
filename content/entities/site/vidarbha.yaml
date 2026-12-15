@@ -54,6 +54,7 @@ claims:
 relations:
   - { kind: related-to, target: person.keshini }
   - { kind: related-to, target: person.sagara }
+  - { kind: related-to, target: person.shveta-vaidarbha }
 corpus:
   - ramayana
 attested:

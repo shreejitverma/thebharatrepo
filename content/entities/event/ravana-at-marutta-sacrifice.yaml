@@ -66,6 +66,8 @@ relations:
   - { kind: related-to, target: person.kubera }
   - { kind: related-to, target: event.vedavati-curses-ravana, note: "The episode follows Vedavati's entry into the fire (7.18.1)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.marutta }
+  - { kind: related-to, target: person.samvarta }
 corpus:
   - ramayana
 attested:

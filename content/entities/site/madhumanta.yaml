@@ -52,6 +52,7 @@ claims:
 relations:
   - { kind: related-to, target: site.dandakaranya }
   - { kind: related-to, target: site.vindhya }
+  - { kind: related-to, target: person.danda-ikshvaku }
 corpus:
   - ramayana
 attested:

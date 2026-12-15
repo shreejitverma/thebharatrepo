@@ -68,6 +68,7 @@ relations:
   - { kind: related-to, target: person.vishnu, note: "Divides himself to aid Indra (7.76.6-7)" }
   - { kind: related-to, target: artifact.vajra, note: "Indra strikes Vritra with it (7.76.13)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.vritra }
 corpus:
   - ramayana
 attested:

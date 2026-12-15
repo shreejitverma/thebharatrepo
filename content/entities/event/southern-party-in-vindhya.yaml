@@ -63,6 +63,7 @@ relations:
   - { kind: related-to, target: person.gandhamadana }
   - { kind: related-to, target: person.sugriva }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.kandu, note: "The seer who cursed the forest (4.47.10)" }
 corpus:
   - ramayana
 attested:

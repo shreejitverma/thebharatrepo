@@ -44,6 +44,7 @@ claims:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.2-5" }
 relations:
   - { kind: related-to, target: polity.vatsa, note: "The archive's record of the historical Vatsa kingdom, whose capital was a Kaushambi; the text says nothing that ties its founding story to it." }
+  - { kind: related-to, target: person.kushamba }
 corpus:
   - ramayana
 attested:

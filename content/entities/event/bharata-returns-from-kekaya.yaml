@@ -67,6 +67,8 @@ relations:
   - { kind: related-to, target: person.shatrughna }
   - { kind: related-to, target: event.bharatas-dream }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.yudhajit }
+  - { kind: related-to, target: person.ashvapati }
 corpus:
   - ramayana
 attested:

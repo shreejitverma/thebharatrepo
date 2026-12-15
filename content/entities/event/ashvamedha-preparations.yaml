@@ -71,6 +71,7 @@ relations:
   - { kind: related-to, target: person.lomapada }
   - { kind: related-to, target: event.dasharatha-ashvamedha }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.suyajna }
 corpus:
   - ramayana
 attested:

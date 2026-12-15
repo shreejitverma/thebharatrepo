@@ -78,6 +78,7 @@ relations:
   - { kind: related-to, target: person.gandhamadana }
   - { kind: related-to, target: person.nala }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.gaja }
 corpus:
   - ramayana
 attested:

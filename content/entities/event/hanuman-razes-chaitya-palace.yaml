@@ -57,6 +57,7 @@ relations:
   - { kind: related-to, target: person.rama }
   - { kind: related-to, target: person.sugriva }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: site.chaitya-palace }
 corpus:
   - ramayana
 attested:

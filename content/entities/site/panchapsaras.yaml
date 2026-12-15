@@ -53,5 +53,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.11" }
+relations:
+  - { kind: related-to, target: person.mandakarni }
 tags: [ramayana, lake]
 review: { status: draft, author: claude-opus-5-5 }

@@ -68,6 +68,8 @@ relations:
   - { kind: related-to, target: person.sita }
   - { kind: located-at, target: site.ayodhya }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.suyajna }
+  - { kind: related-to, target: person.trijata-gargya }
 corpus:
   - ramayana
 attested:

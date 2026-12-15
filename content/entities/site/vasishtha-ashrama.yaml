@@ -56,6 +56,7 @@ claims:
 relations:
   - { kind: related-to, target: person.vasishtha }
   - { kind: related-to, target: event.vishvamitra-shabala }
+  - { kind: related-to, target: person.durvasas }
 corpus:
   - ramayana
 attested:

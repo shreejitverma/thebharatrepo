@@ -58,6 +58,8 @@ relations:
   - { kind: related-to, target: person.dasharatha }
   - { kind: related-to, target: event.dasharatha-plans-rama-consecration }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.yudhajit, note: "Comes to fetch Bharata (2.1.2)" }
+  - { kind: related-to, target: person.ashvapati }
 corpus:
   - ramayana
 attested:

@@ -65,6 +65,7 @@ relations:
   - { kind: related-to, target: event.manthara-incites-kaikeyi }
   - { kind: related-to, target: event.kaikeyi-claims-boons }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.shambara }
 corpus:
   - ramayana
 attested:

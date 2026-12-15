@@ -56,6 +56,9 @@ relations:
   - { kind: related-to, target: person.indra }
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.matali }
+  - { kind: related-to, target: artifact.indras-chariot }
+  - { kind: related-to, target: person.budha, note: "The planet, standing on Rohini as an omen (6.90.27)" }
 corpus:
   - ramayana
 attested:

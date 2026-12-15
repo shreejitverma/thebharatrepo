@@ -89,6 +89,12 @@ relations:
   - { kind: related-to, target: person.chyavana, note: "Summoned by Budha (7.81.5)" }
   - { kind: related-to, target: person.pulastya, note: "Comes with Kardama (7.81.9)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.ila }
+  - { kind: related-to, target: person.kardama }
+  - { kind: related-to, target: person.budha }
+  - { kind: related-to, target: person.pururavas }
+  - { kind: related-to, target: person.samvarta }
+  - { kind: related-to, target: person.marutta }
 corpus:
   - ramayana
 attested:

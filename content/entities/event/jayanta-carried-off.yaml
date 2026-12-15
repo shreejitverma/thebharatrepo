@@ -64,6 +64,9 @@ relations:
   - { kind: related-to, target: person.kumbhakarna }
   - { kind: related-to, target: event.indrajit-captures-indra, note: "The battle continues to Indra's capture (7.29)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.jayanta }
+  - { kind: related-to, target: person.puloman }
+  - { kind: related-to, target: person.matali }
 corpus:
   - ramayana
 attested:

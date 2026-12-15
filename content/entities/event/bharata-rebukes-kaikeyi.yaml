@@ -81,6 +81,7 @@ relations:
   - { kind: related-to, target: person.indra }
   - { kind: located-at, target: site.ayodhya }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.surabhi, note: "In the story Bharata recalls (2.68.15-25)" }
 corpus:
   - ramayana
 attested:

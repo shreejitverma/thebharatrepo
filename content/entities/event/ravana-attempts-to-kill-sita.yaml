@@ -66,6 +66,7 @@ relations:
   - { kind: related-to, target: person.indrajit }
   - { kind: related-to, target: person.lakshmana }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.suparshva-counsellor }
 corpus:
   - ramayana
 attested:

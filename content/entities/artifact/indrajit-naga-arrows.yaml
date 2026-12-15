@@ -59,6 +59,7 @@ relations:
   - { kind: related-to, target: person.indrajit, note: "Looses the arrows (6.34.30)" }
   - { kind: related-to, target: person.garuda, note: "Frees the brothers from them (6.40.48-52)" }
   - { kind: related-to, target: event.indrajit-serpent-binding, note: "The binding they make (6.34-40)" }
+  - { kind: related-to, target: person.kadru }
 corpus:
   - ramayana
 attested:

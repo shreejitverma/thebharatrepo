@@ -56,6 +56,7 @@ relations:
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: person.sita }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.kinkaras }
 corpus:
   - ramayana
 attested:

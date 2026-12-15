@@ -60,6 +60,14 @@ bonds:
     speaker: person.rama
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.80.23" }
+  - bond: child-of
+    target: person.budha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.80.23-24" }
 tags:
   - ramayana
 review:

@@ -60,6 +60,11 @@ relations:
   - { kind: related-to, target: person.hanuman }
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.virupaksha-general }
+  - { kind: related-to, target: person.yupaksha-general }
+  - { kind: related-to, target: person.durdhara }
+  - { kind: related-to, target: person.praghasa-rakshasa }
+  - { kind: related-to, target: person.bhasakarna }
 corpus:
   - ramayana
 attested:

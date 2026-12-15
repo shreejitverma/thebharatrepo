@@ -66,6 +66,7 @@ relations:
   - { kind: related-to, target: person.vasishtha, note: "Curses the king (7.57.27-32)" }
   - { kind: related-to, target: site.valmiki-ashrama, note: "Shatrughna lodges there (7.57.2)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.kalmashapada }
 corpus:
   - ramayana
 attested:

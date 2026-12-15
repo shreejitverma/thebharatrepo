@@ -65,6 +65,7 @@ relations:
   - { kind: related-to, target: person.sumantra }
   - { kind: related-to, target: person.vasishtha }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sanatkumara, note: "The end of the story Sumantra tells is Sanatkumara's" }
 corpus:
   - ramayana
 attested:

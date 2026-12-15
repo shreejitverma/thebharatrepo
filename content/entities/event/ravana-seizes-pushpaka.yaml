@@ -84,6 +84,7 @@ relations:
   - { kind: related-to, target: artifact.pushpaka, note: "Ravana takes it from Kubera (7.15.29)" }
   - { kind: related-to, target: event.ravana-lifts-kailasa, note: "On his way back from this victory he shakes Kailasa (7.16)" }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.manibhadra }
 corpus:
   - ramayana
 attested:

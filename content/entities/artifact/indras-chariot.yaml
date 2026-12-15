@@ -60,6 +60,7 @@ relations:
   - { kind: related-to, target: person.indra, note: "Sends it to Rama (6.90.9)" }
   - { kind: related-to, target: person.rama, note: "Fights Ravana from it (6.90.12)" }
   - { kind: related-to, target: event.ravana-falls-in-lanka, note: "The duel fought from it (6.90-97)" }
+  - { kind: related-to, target: person.matali }
 corpus:
   - ramayana
 attested:

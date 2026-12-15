@@ -50,6 +50,14 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.4.18" }
+bonds:
+  - bond: child-of
+    target: person.simhika-mother-of-rahu
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.33" }
 tags:
   - ramayana
   - deity
