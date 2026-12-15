@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, metaDescription } from '@/lib/seo/text';
+import { entityKindOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { preconnect } from 'react-dom';
@@ -11,7 +14,10 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import RelationGraph from '@/components/RelationGraph';
 import SourceCitation from '@/components/SourceCitation';
-import { getGraph, getIndex, issueUrl, SITE_URL, translatedLocales } from '@/lib/content/site';
+import JsonLd from '@/components/JsonLd';
+import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
+import { breadcrumbJsonLd, entityJsonLd } from '@/lib/agents/jsonld';
+import { markdownAlternate } from '@/lib/agents/pages';
 import { entityHref, primaryAnchor, toKcItem } from '@/lib/content/kaalchakra';
 import { debateHref, debatesForEntity } from '@/lib/content/debates';
 import { learnHref, pathsForEntity } from '@/lib/content/learning';
@@ -47,12 +53,23 @@ function find(locale: Locale, type: string, slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { type, slug } = await params;
-  const { locale } = await metadataI18n(params);
+  const { locale, t, tf } = await metadataI18n(params);
   const e = find(locale, type, slug);
   if (!e) return {};
   // An entry shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(e.id);
-  return { title: e.names.en, description: e.summary, openGraph: { title: e.names.en, description: e.summary }, alternates: alternates(locale, entityHref(e.id), translated) };
+  const alt = alternates(locale, entityHref(e.id), translated);
+  // Names repeat across the archive (a person and a work about them), so the title adds what the record is and when.
+  const dating = summarizeDatings(e.datings, tf);
+  const name = e.names.en;
+  const title = fitTitle([fmt(t.entity.metaTitle, { name, type: t.entity.type[e.type], dating }), fmt(t.entity.metaTitleDated, { name, dating }), name], t.common.site.name);
+  const description = metaDescription(e.summary);
+  return {
+    title,
+    description,
+    alternates: { ...alt, ...markdownAlternate(locale, entityHref(e.id)) },
+    ...socialMetadata({ locale, title: coreTitle(title), description, image: entityKindOg(locale, e.kind), canonical: alt.canonical as string }),
+  };
 }
 
 function coordinate(value: number, positive: string, negative: string): string {
@@ -106,17 +123,6 @@ export default async function EntityPage({ params }: { params: Params }) {
     const s = g.sources.get(citationId(ref));
     return s ? <SourceCitation source={s} locator={typeof ref === 'string' ? undefined : ref.locator} record i18n={i18n} /> : citationId(ref);
   };
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': e.type === 'person' ? 'Person' : e.type === 'site' ? 'Place' : e.type === 'text' ? 'CreativeWork' : 'Thing',
-    name: e.names.en,
-    alternateName: [e.names.iast, e.names.native].filter(Boolean),
-    description: e.summary,
-    inLanguage: g.lang(e.id),
-    url: `${SITE_URL}${href(entityHref(e.id))}`,
-    sameAs: e.wikidata ? [`https://www.wikidata.org/wiki/${e.wikidata}`] : undefined,
-  };
-
   return (
     <div className="main-content" data-pagefind-body>
       <SearchIndexMeta
@@ -130,7 +136,8 @@ export default async function EntityPage({ params }: { params: Params }) {
           lens: e.datings.map((d) => (isTraditional(d.method) ? 'tradition' : 'scholarship')),
         }}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={entityJsonLd(g, e)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.archive, path: '/archive' }, { name: t.labels.kind[e.kind], path: `/archive#${e.kind}` }, { name: e.names.en, path: entityHref(e.id) }])} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/archive')} prefetch={false}>{t.common.nav.archive}</Link> / <Link href={href(`/archive#${e.kind}`)} prefetch={false}>{t.labels.kind[e.kind]}</Link>
       </nav>

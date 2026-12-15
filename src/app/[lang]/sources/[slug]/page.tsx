@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, templateDescription } from '@/lib/seo/text';
+import { DESCRIPTION_RANGE, length } from '@/lib/seo/audit';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import GradeBadge from '@/components/GradeBadge';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd, sourcePageJsonLd } from '@/lib/agents/jsonld';
+import { markdownAlternate } from '@/lib/agents/pages';
 import { getCitationIndex, getGraph } from '@/lib/content/site';
 import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
 import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
@@ -38,7 +45,34 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const { locale, t } = await metadataI18n(params);
   const s = find(locale, slug);
-  return s ? { title: s.title, description: fmt(t.sources.record.description, { citation: formatSource(s) }), alternates: alternates(locale, sourceHref(s.id)) } : {};
+  if (!s) return {};
+  // The full sentence when it fits; else the short one with the whole citation, when that reaches 120 characters; else the
+  // full sentence with the citation cut. Either way the words in the page's language are kept whole.
+  const citation = formatSource(s);
+  const [min, max] = DESCRIPTION_RANGE;
+  const full = templateDescription(t.sources.record.description, 'citation', citation, Infinity);
+  const short = templateDescription(t.sources.record.descriptionShort, 'citation', citation);
+  const description = length(full) <= max ? full : length(short) >= min ? short : templateDescription(t.sources.record.description, 'citation', citation);
+  const alt = alternates(locale, sourceHref(s.id));
+  // Works share titles with records and with each other (two books called "Vinaya Texts"); the kind of work and its
+  // year tell them apart, in the page's language, so the English and Hindi pages do not repeat one title either.
+  const type = t.common.sourceType[s.type];
+  const title = fitTitle(
+    s.year !== undefined
+      ? [fmt(t.sources.record.metaTitle, { title: s.title, type, detail: String(s.year) })]
+      : [
+          // An undated work (a web page) is told apart by its publisher, in full or its first part.
+          ...[...new Set(s.publisher ? [s.publisher, s.publisher.split(',')[0]] : [])].map((detail) => fmt(t.sources.record.metaTitle, { title: s.title, type, detail })),
+          fmt(t.sources.record.metaTitleUndated, { title: s.title, type }),
+        ],
+    t.common.site.name,
+  );
+  return {
+    title,
+    description,
+    alternates: { ...alt, ...markdownAlternate(locale, sourceHref(s.id)) },
+    ...socialMetadata({ locale, title: coreTitle(title), description, image: sitePageOg(locale, 'sources'), canonical: alt.canonical as string }),
+  };
 }
 
 function capitalize(text: string): string {
@@ -144,6 +178,8 @@ export default async function SourcePage({ params }: { params: Params }) {
 
   return (
     <div className="main-content" data-pagefind-body>
+      <JsonLd data={sourcePageJsonLd(locale, s)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: x.bibliography, path: '/sources' }, { name: s.title, path: sourceHref(s.id) }])} />
       <SearchIndexMeta title={s.title} kind="source" when={s.year ? String(s.year) : undefined} filters={{ kind: ['source'] }} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/sources')} prefetch={false}>{x.bibliography}</Link>

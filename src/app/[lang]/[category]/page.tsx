@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { categoryOg } from '@/lib/seo/og';
+import { ATOM_TYPE, feedPath, feedTitle, hasCategoryFeed } from '@/lib/agents/feed';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { CATEGORIES } from '@/lib/content/schema';
+import { fmt } from '@/i18n/format';
 import { getGraph } from '@/lib/content/site';
 import { primaryDating, summarizeDatings } from '@/lib/content/lens';
 import { articleRef, langAttr } from '@/lib/content/translations';
@@ -24,7 +30,13 @@ function isCategory(category: string): category is Cat {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category } = await params;
   const { locale, t } = await metadataI18n(params);
-  return isCategory(category) ? { title: t.labels.category[category], description: t.common.categoryDescription[category], alternates: alternates(locale, `/${category}`) } : {};
+  if (!isCategory(category)) return {};
+  const title = fmt(t.article.categoryMetaTitle, { category: t.labels.category[category] });
+  const description = t.common.categoryDescription[category];
+  const alt = alternates(locale, `/${category}`);
+  // The category's own Atom feed, where it has articles in this language (the site-wide feed is linked from every page).
+  const feed = hasCategoryFeed(getGraph(), locale, category) ? { types: { [ATOM_TYPE]: [{ url: feedPath(locale, category), title: feedTitle(locale, category) }] } } : {};
+  return { title, description, alternates: { ...alt, ...feed }, ...socialMetadata({ locale, title, description, image: categoryOg(locale, category), canonical: alt.canonical as string }) };
 }
 
 export default async function CategoryPage({ params }: { params: Params }) {
@@ -37,6 +49,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
     .sort((a, b) => primaryDating(a.datings).range.earliest - primaryDating(b.datings).range.earliest);
   return (
     <div className="main-content">
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.labels.category[category], path: `/${category}` }])} />
       <p className="eyebrow">{t.article.eyebrow}</p>
       <h1>{t.labels.category[category]}</h1>
       <p className="lede" style={{ marginTop: 0 }}>{t.common.categoryDescription[category]}</p>

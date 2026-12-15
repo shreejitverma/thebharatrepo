@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
 import { getGraph } from '@/lib/content/site';
@@ -16,6 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: t.debates.metaDescription,
     // The index is interface text in every language; the debates it lists are English (see the debate page).
     alternates: alternates(locale, '/debates'),
+    ...socialMetadata({ locale, title: t.debates.metaTitle, description: t.debates.metaDescription, image: sitePageOg(locale, 'debates'), canonical: alternates(locale, '/debates').canonical as string }),
     // An empty index is not worth a search result; it is indexed once the owner approves the first debate.
     // Drafts listed by a preview build do not count: a preview of drafts alone stays noindex.
     robots: publishedDebates(getGraph().debates).length ? undefined : { index: false, follow: true },

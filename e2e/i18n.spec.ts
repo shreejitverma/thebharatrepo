@@ -1,16 +1,18 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { onBasemap } from '../src/components/kaalchakra/mapState';
+import { FIXTURE_ENTITY, NO_UNTRANSLATED_ARTICLE, untranslatedArticle, untranslatedEntity } from './i18n-samples';
+import { expectUrl } from './url';
 
 /**
  * Languages: Hindi under /hi beside English at the unprefixed URLs (src/i18n/locales.ts, docs/i18n.md).
  * These tests use records the repository translates as its end-to-end sample (content/i18n/hi/) and
- * records it does not, which must show the English original, marked as such.
+ * records it does not, which must show the English original, marked as such. The translated samples are
+ * reviewed translations that stay; the untranslated ones are picked from the build under test, because the
+ * translation keeps growing (e2e/i18n-samples.ts).
  */
 const TRANSLATED_ENTITY = '/archive/person/ashoka';
-const UNTRANSLATED_ENTITY = '/archive/person/chandragupta-maurya';
 const TRANSLATED_ARTICLE = '/science/plastic-surgery';
-const UNTRANSLATED_ARTICLE = '/history/maurya-empire';
 /** A translated entity with an extent and routes, and the source both cite. */
 const ROUTES_ENTITY = '/archive/polity/maurya-empire';
 const ROUTES_SOURCE = '/sources/schwartzberg-1978-historical-atlas-south-asia';
@@ -40,15 +42,15 @@ function collectErrors(page: Page): string[] {
  * route, so in Hindi it covers the routes marked `dark`: those that show what only another language has (the
  * translation notice, text tagged as English inside a Hindi page, Devanagari headings and reading text).
  */
-const HINDI_ROUTES: { name: string; path: string; ready?: string; dark?: true }[] = [
+const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext) => Promise<string | null>); ready?: string; dark?: true }[] = [
   { name: 'home', path: '/hi', dark: true },
   { name: 'kaalchakra wheel', path: '/hi/kaalchakra', ready: '.kc-wheel', dark: true },
   { name: 'kaalchakra list', path: '/hi/kaalchakra?view=list', ready: '.kc-list' },
   { name: 'kaalchakra selection', path: '/hi/kaalchakra?view=list&id=person.ashoka', ready: '.kc-panel .dating', dark: true },
   { name: 'translated entity', path: `/hi${TRANSLATED_ENTITY}`, ready: '.dating', dark: true },
-  { name: 'entity in the English fallback', path: `/hi${UNTRANSLATED_ENTITY}`, ready: '.dating', dark: true },
+  { name: 'entity in the English fallback', path: async (request) => `/hi${(await untranslatedEntity(request)).path}`, ready: '.dating', dark: true },
   { name: 'translated article', path: `/hi${TRANSLATED_ARTICLE}`, ready: '.article-content', dark: true },
-  { name: 'article in the English fallback', path: `/hi${UNTRANSLATED_ARTICLE}`, ready: '.article-content' },
+  { name: 'article in the English fallback', path: async (request) => { const a = await untranslatedArticle(request); return a && `/hi${a.path}`; }, ready: '.article-content' },
   { name: 'category', path: '/hi/science', ready: 'a.card' },
   { name: 'archive', path: '/hi/archive', ready: 'a.card' },
   { name: 'sources', path: '/hi/sources' },
@@ -68,12 +70,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme}: Hindi pages render, are accessible and fit the viewport`, () => {
     test.use({ colorScheme });
     for (const r of HINDI_ROUTES.filter((route) => colorScheme === 'light' || route.dark)) {
-      test(r.name, async ({ page }) => {
+      test(r.name, async ({ page, request }) => {
         // A full-page axe scan scales with DOM size: the index pages list the whole corpus, and in Hindi most of their
         // entries carry a lang attribute for axe to check as well. Firefox needs the most time, more so while recording a trace.
         test.setTimeout(180_000);
+        const path = typeof r.path === 'string' ? r.path : await r.path(request);
+        test.skip(path === null, NO_UNTRANSLATED_ARTICLE);
         const errors = collectErrors(page);
-        const res = await page.goto(r.path);
+        const res = await page.goto(path!);
         expect(res?.status()).toBe(200);
         await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
         await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
@@ -114,7 +118,7 @@ test.describe('English URLs are unchanged', () => {
   });
 
   test('static files are served as before, not rewritten into a language', async ({ request }) => {
-    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/kaalchakra.hi.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
+    for (const path of ['/fonts/v1/noto-sans-normal-devanagari.woff2', '/data/kaalchakra.json', '/data/hi/kaalchakra-names.json', '/data/hi/kaalchakra-search.json', '/data/hi/kaalchakra/person.ashoka.json', '/pagefind/pagefind.js', '/data/manifest.json']) {
       expect((await request.get(path)).status(), path).toBe(200);
     }
   });
@@ -162,6 +166,20 @@ test.describe('interface language', () => {
     }
     expect(fonts.filter((f) => !f.startsWith('/fonts/v1/'))).toEqual([]);
   });
+
+  test('an English page fetches no Devanagari font for Devanagari in its reading text', async ({ page }) => {
+    // Search excerpts quote names in their own script, untagged. On an English page they are set in a system face:
+    // fetching Noto Serif Devanagari (50 KB) for them held back the first result's paint (src/app/globals.css).
+    const fonts: string[] = [];
+    page.on('response', (r) => r.url().includes('/fonts/') && fonts.push(new URL(r.url()).pathname));
+    await page.goto('/search?q=Harappa');
+    const excerpts = page.locator('.search-result__excerpt');
+    await expect(excerpts.first()).toBeVisible({ timeout: 20_000 });
+    // The results quote Devanagari, so the page does have the text that used to fetch the font.
+    expect((await excerpts.allTextContents()).join(' ')).toMatch(/[ऀ-ॿ]/);
+    await page.evaluate(() => document.fonts.ready);
+    expect(fonts.filter((f) => /-devanagari\.woff2$/.test(f))).toEqual([]);
+  });
 });
 
 test.describe('language switcher', () => {
@@ -174,11 +192,11 @@ test.describe('language switcher', () => {
     await page.goto(TRANSLATED_ENTITY);
     await expect(page.locator('.lang-switch summary')).toContainText('English');
     await switchTo(page, 'हिन्दी');
-    await expect(page).toHaveURL(new RegExp(`/hi${TRANSLATED_ENTITY}$`));
+    await expectUrl(page, new RegExp(`/hi${TRANSLATED_ENTITY}$`));
     await expect(page.locator('h1')).toHaveText('अशोक');
     await expect(page.locator('.lang-switch li a[aria-current="true"]')).toHaveText('हिन्दी');
     await switchTo(page, 'English');
-    await expect(page).toHaveURL(new RegExp(`${TRANSLATED_ENTITY}$`));
+    await expectUrl(page, new RegExp(`${TRANSLATED_ENTITY}$`));
     await expect(page.locator('h1')).toHaveText('Ashoka');
   });
 
@@ -186,7 +204,7 @@ test.describe('language switcher', () => {
     await page.goto('/kaalchakra?view=list&id=person.ashoka');
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible({ timeout: 20_000 });
     await switchTo(page, 'हिन्दी');
-    await expect(page).toHaveURL(/\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
     // The interactive Kaalchakra replaces its server placeholder once its code and items have loaded.
     await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
   });
@@ -213,6 +231,21 @@ test.describe('language switcher', () => {
       const switcher = await page.locator('.lang-switch summary').boundingBox();
       expect(last!.x + last!.width, path).toBeLessThan(switcher!.x);
     }
+  });
+
+  test('names Hindi on an English page without fetching a Devanagari font', async ({ page }) => {
+    const fonts: string[] = [];
+    page.on('response', (r) => r.url().includes('/fonts/') && fonts.push(new URL(r.url()).pathname));
+    // The home page has no Devanagari of its own, so any Devanagari font it fetches is the switcher's.
+    await page.goto('/');
+    await page.locator('.lang-switch summary').click();
+    const hindi = page.locator('.lang-switch li a[lang="hi"]');
+    await expect(hindi).toBeVisible();
+    await expect(hindi).toHaveText('हिन्दी');
+    await page.evaluate(() => document.fonts.ready);
+    // A system face: the page's own stacks would fetch the Devanagari reading font for this one word.
+    expect(await hindi.evaluate((a) => getComputedStyle(a).fontFamily)).not.toContain('Devanagari');
+    expect(fonts.filter((f) => /-devanagari\.woff2$/.test(f))).toEqual([]);
   });
 
   test('opens and closes with the keyboard', async ({ page }) => {
@@ -281,17 +314,32 @@ test.describe('translated and untranslated content', () => {
     await expect(page.getByRole('link', { name: 'मानचित्र पर देखें', exact: true })).toHaveCount(0);
   });
 
-  test('an untranslated entity shows the English original, says so, and tags it as English', async ({ page }) => {
-    await page.goto(`/hi${UNTRANSLATED_ENTITY}`);
+  test('an untranslated entity shows the English original, says so, and tags it as English', async ({ page, request }) => {
+    const untranslated = await untranslatedEntity(request);
+    await page.goto(`/hi${untranslated.path}`);
     const notice = page.locator('.translation-notice');
     await expect(notice).toHaveAttribute('data-translation', 'fallback');
     await expect(notice).toContainText('हिन्दी अनुवाद अभी नहीं हुआ है');
-    await expect(notice.locator('a')).toHaveAttribute('href', UNTRANSLATED_ENTITY);
-    await expect(page.locator('h1')).toHaveText('Chandragupta Maurya');
+    await expect(notice.locator('a')).toHaveAttribute('href', untranslated.path);
+    await expect(page.locator('h1')).toHaveText(untranslated.name);
     await expect(page.locator('h1')).toHaveAttribute('lang', 'en');
     await expect(page.locator('.entity-lede [lang="en"]').first()).toBeVisible();
     // The interface around it is still Hindi.
     await expect(page.locator('.breadcrumbs a').first()).toHaveText('अभिलेखागार');
+  });
+
+  test('the e2e fixture entity, the fallback subject once every real entity is translated, is built and shown in the English fallback', async ({ page, request }) => {
+    // Proven now, so the fallback tests still have a working subject the day the last real entity is translated.
+    const res = await page.goto(`/hi${FIXTURE_ENTITY.path}`);
+    expect(res?.status(), 'build with `npm run build:e2e`, which adds e2e/fixtures/content to the content roots').toBe(200);
+    await expect(page.locator('.translation-notice')).toHaveAttribute('data-translation', 'fallback');
+    await expect(page.locator('h1')).toHaveText(FIXTURE_ENTITY.name);
+    await expect(page.locator('h1')).toHaveAttribute('lang', 'en');
+    expect((await request.get(`/data/kaalchakra/${FIXTURE_ENTITY.id}.json`)).status()).toBe(200);
+    expect((await request.get(`/data/hi/kaalchakra/${FIXTURE_ENTITY.id}.json`)).status()).toBe(404);
+    // The open data export is the real content alone, so even this build never exports the fixture.
+    const archive = (await (await request.get('/data/archive.json')).json()) as { entities: { id: string }[] };
+    expect(archive.entities.map((e) => e.id)).not.toContain(FIXTURE_ENTITY.id);
   });
 
   test('a translated article keeps every citation of the English article', async ({ page }) => {
@@ -304,8 +352,10 @@ test.describe('translated and untranslated content', () => {
     expect(hindi.cites).toBeGreaterThan(3);
   });
 
-  test('an untranslated article shows the English original, marked', async ({ page }) => {
-    await page.goto(`/hi${UNTRANSLATED_ARTICLE}`);
+  test('an untranslated article shows the English original, marked', async ({ page, request }) => {
+    const untranslated = await untranslatedArticle(request);
+    test.skip(!untranslated, NO_UNTRANSLATED_ARTICLE);
+    await page.goto(`/hi${untranslated!.path}`);
     await expect(page.locator('.translation-notice')).toHaveAttribute('data-translation', 'fallback');
     await expect(page.locator('.article-content')).toHaveAttribute('lang', 'en');
     // Links inside the English text still lead to Hindi pages.
@@ -313,12 +363,13 @@ test.describe('translated and untranslated content', () => {
     expect(internal.filter((h) => !h?.startsWith('/hi/'))).toEqual([]);
   });
 
-  test('lists mix translated and untranslated entries, each tagged with its own language', async ({ page }) => {
+  test('lists mix translated and untranslated entries, each tagged with its own language', async ({ page, request }) => {
+    const untranslated = await untranslatedEntity(request);
     await page.goto('/hi/archive');
-    const translated = page.locator('a.card[href="/hi/archive/person/ashoka"] h3');
+    const translated = page.locator(`a.card[href="/hi${TRANSLATED_ENTITY}"] h3`);
     await expect(translated).toHaveText('अशोक');
     await expect(translated).not.toHaveAttribute('lang');
-    await expect(page.locator(`a.card[href="/hi${UNTRANSLATED_ENTITY}"] h3`)).toHaveAttribute('lang', 'en');
+    await expect(page.locator(`a.card[href="/hi${untranslated.path}"] h3`)).toHaveAttribute('lang', 'en');
   });
 });
 
@@ -334,12 +385,13 @@ test.describe('search engines', () => {
     }
   });
 
-  test('a page shown in the English fallback is not offered as a Hindi page', async ({ page }) => {
-    await page.goto(`/hi${UNTRANSLATED_ENTITY}`);
-    expect(await alternates(page)).toEqual({ en: UNTRANSLATED_ENTITY, 'x-default': UNTRANSLATED_ENTITY });
-    expect(await canonical(page)).toBe(UNTRANSLATED_ENTITY);
-    await page.goto(UNTRANSLATED_ENTITY);
-    expect(await alternates(page)).toEqual({ en: UNTRANSLATED_ENTITY, 'x-default': UNTRANSLATED_ENTITY });
+  test('a page shown in the English fallback is not offered as a Hindi page', async ({ page, request }) => {
+    const { path } = await untranslatedEntity(request);
+    await page.goto(`/hi${path}`);
+    expect(await alternates(page)).toEqual({ en: path, 'x-default': path });
+    expect(await canonical(page)).toBe(path);
+    await page.goto(path);
+    expect(await alternates(page)).toEqual({ en: path, 'x-default': path });
   });
 
   test('interface pages name both languages', async ({ page }) => {
@@ -380,7 +432,7 @@ test.describe('search in each language', () => {
     await page.goto('/hi/methodology');
     await page.locator('#site-search').fill('Maurya');
     await page.locator('#site-search').press('Enter');
-    await expect(page).toHaveURL(/\/hi\/search\?q=Maurya$/);
+    await expectUrl(page, /\/hi\/search\?q=Maurya$/);
     await expect(page.locator('.search-result').first()).toBeVisible();
   });
 });
@@ -396,8 +448,93 @@ test.describe('Kaalchakra in Hindi', () => {
     await expect(page.locator('.kc-page [lang="en"] .kc-toolbar')).toBeVisible();
     // Changing the view rewrites the address in place, still under /hi.
     await page.locator('.kc-toolbar button', { hasText: 'River' }).click();
-    await expect(page).toHaveURL(/\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
     expect(errors).toEqual([]);
+  });
+
+  /** The Kaalchakra data files a page asks for, by path. */
+  function dataRequests(page: Page): string[] {
+    const data: string[] = [];
+    page.on('request', (r) => {
+      const { pathname } = new URL(r.url());
+      if (pathname.startsWith('/data/')) data.push(pathname);
+    });
+    return data;
+  }
+
+  test('the first paint loads the shared core and the Hindi names; text loads when it is used, in Hindi where it is translated', async ({ page }) => {
+    const errors = collectErrors(page);
+    const data = dataRequests(page);
+    await page.goto('/hi/kaalchakra?view=list');
+    await page.locator('.kc-list:not([aria-busy])').waitFor({ timeout: 30_000 });
+    // The preload hints and the fetches may each show as a request.
+    expect([...new Set(data)].sort()).toEqual(['/data/hi/kaalchakra-names.json', '/data/kaalchakra.json']);
+
+    // A translated entry is listed under its Hindi name, tagged as Hindi inside the English interface, and reads the Hindi text file.
+    const ashoka = page.locator('.kc-list button', { has: page.locator('span[lang="hi"]', { hasText: /^अशोक$/ }) });
+    await ashoka.click();
+    await expect(page.locator('.kc-panel h2')).toHaveText('अशोक');
+    await expect(page.locator('.kc-panel h2')).toHaveAttribute('lang', 'hi');
+    await expect(page.locator('.kc-panel__summary')).toHaveAttribute('lang', 'hi');
+    await expect(page.locator('.kc-panel__summary')).toContainText('मौर्य सम्राट');
+    expect(data).toContain('/data/hi/kaalchakra/person.ashoka.json');
+    expect(data).not.toContain('/data/kaalchakra/person.ashoka.json');
+    expect(data).not.toContain('/data/hi/kaalchakra-search.json');
+
+    // The filter reads the Hindi search file, and finds a translated entry by its Hindi name and by its English one.
+    const toggle = page.locator('.kc-filters-toggle');
+    if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+    const filter = page.getByLabel('Filter entries');
+    await filter.focus();
+    await expect.poll(() => data.includes('/data/hi/kaalchakra-search.json')).toBe(true);
+    expect(data).not.toContain('/data/kaalchakra-search.json');
+    for (const word of ['अशोक', 'Ashoka']) {
+      await filter.fill(word);
+      await expect(ashoka).toBeVisible();
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('an entry without a translation shows the English text, tagged as English, and links to its Hindi page', async ({ page, request }) => {
+    const errors = collectErrors(page);
+    const data = dataRequests(page);
+    const untranslated = await untranslatedEntity(request);
+    const english = await (await request.get(`/data/kaalchakra/${untranslated.id}.json`)).json();
+    expect((await request.get(`/data/hi/kaalchakra/${untranslated.id}.json`)).status()).toBe(404);
+    await page.goto(`/hi/kaalchakra?view=list&id=${untranslated.id}`);
+    await expect(page.locator('.kc-panel__summary')).toHaveText(english.summary, { timeout: 30_000 });
+    // Nothing in the panel claims to be Hindi: its English text takes the language of the interface around it.
+    await expect(page.locator('.kc-panel h2')).not.toHaveAttribute('lang', /.*/);
+    await expect(page.locator('.kc-panel__summary')).not.toHaveAttribute('lang', /.*/);
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.closest('[lang]')?.getAttribute('lang'))).toBe('en');
+    await expect(page.locator('.kc-panel a.btn--primary')).toHaveAttribute('href', `/hi${untranslated.path}`);
+    expect(data).toContain(`/data/kaalchakra/${untranslated.id}.json`);
+    // Its text is never asked for in Hindi. The text of its Earlier and Later neighbours is requested in advance, in
+    // Hindi where they are translated, so only this entry's own file is checked.
+    expect(data).not.toContain(`/data/hi/kaalchakra/${untranslated.id}.json`);
+    expect(errors).toEqual([]);
+  });
+
+  test('a link to a translated entry paints its panel complete in Hindi, with no loading state', async ({ page, request }) => {
+    const text = await (await request.get('/data/hi/kaalchakra/person.ashoka.json')).json();
+    const core = await (await request.get('/data/kaalchakra.json')).json();
+    const names = await (await request.get('/data/hi/kaalchakra-names.json')).json();
+    const search = await (await request.get('/data/hi/kaalchakra-search.json')).json();
+    // One build wrote them all: text from another build is not shown beside the core.
+    expect([names.version, text.version, search.version]).toEqual([core.version, core.version, core.version]);
+    await page.goto('/hi/kaalchakra?view=list&id=person.ashoka');
+    await expect(page.locator('.kc-toolbar:not(.kc-skeleton)')).toBeVisible({ timeout: 30_000 });
+    // Read at once, without waiting: the panel arrives in the same commit as the live toolbar.
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text.summary);
+    expect(await page.locator('.kc-panel h2').evaluate((el) => el.textContent)).toBe(names.names['person.ashoka'].name);
+  });
+
+  test('the Map view draws a translated entry with its Hindi route and place names', async ({ page }) => {
+    const names = await (await page.request.get('/data/hi/kaalchakra-names.json')).json();
+    const maurya = names.names['polity.maurya-empire'];
+    await page.goto('/hi/kaalchakra?view=map&id=polity.maurya-empire');
+    await expect(page.locator('.kc-panel h2')).toHaveText(maurya.name, { timeout: 30_000 });
+    await expect(page.locator(`.kc-map [aria-label*="${maurya.routes[0]}"]`).first()).toBeAttached();
   });
 
   test('a merged entity keeps its Hindi deep link', async ({ request }) => {

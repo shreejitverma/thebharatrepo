@@ -27,9 +27,17 @@
  * The Hindi site (/hi, docs/i18n.md) is held to the same budgets on its home page, Kaalchakra, a translated entity,
  * a translated article and search: it preloads other font subsets and renders Devanagari, so it is measured, not assumed.
  *
+ * Lighthouse is 13.7.0 (an override in package.json; @lhci/cli 0.16.1 pins 13.6.0). 13.6.0 took a text LCP painted in the
+ * first frame for a later one whenever Chrome wrote the FCP trace timestamp 1 us early, which it does in some runs
+ * (crbug.com/583885865), and then simulated every script and font as on the LCP path: /learn/how-we-date-ashoka measured
+ * 0.9 s or 1.8 to 4.1 s at random. 13.7.0 treats timestamps within 10 us as one frame.
+ *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
+ * The same budgets on the Cloudflare build (docs/deploy/cloudflare.md): after `npm run build:cloudflare`,
+ * `E2E_TARGET=cloudflare npm run test:lighthouse` serves it through the Worker in workerd instead of `next start`.
  */
 const PORT = Number(process.env.LHCI_PORT ?? 3118);
+const CLOUDFLARE = process.env.E2E_TARGET === 'cloudflare';
 const base = `http://localhost:${PORT}`;
 const KB = 1024;
 
@@ -70,8 +78,10 @@ module.exports = {
     collect: {
       url: Object.values(pages),
       numberOfRuns: 3,
-      startServerCommand: `npx next start -p ${PORT}`,
+      startServerCommand: CLOUDFLARE ? `npx tsx scripts/cloudflare-serve.ts --port ${PORT}` : `npx next start -p ${PORT}`,
+      // Both print a line with "Ready" once they answer. The Cloudflare server first reads the routing files of every asset.
       startServerReadyPattern: 'Ready',
+      startServerReadyTimeout: CLOUDFLARE ? 180000 : 10000,
       settings: {
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
         formFactor: 'mobile',

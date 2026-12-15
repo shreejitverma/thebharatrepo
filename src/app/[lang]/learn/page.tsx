@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { ProgressSummary } from '@/components/learn/Progress';
 import { getGraph } from '@/lib/content/site';
@@ -12,7 +14,13 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.learn.index.metaTitle, description: t.learn.index.metaDescription, alternates: alternates(locale, '/learn') };
+  const alt = alternates(locale, '/learn');
+  return {
+    title: t.learn.index.metaTitle,
+    description: t.learn.index.metaDescription,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.learn.index.metaTitle, description: t.learn.index.metaDescription, image: sitePageOg(locale, 'learn'), canonical: alt.canonical as string }),
+  };
 }
 
 export default async function LearnPage({ params }: { params: Params }) {

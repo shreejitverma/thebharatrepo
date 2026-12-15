@@ -14,6 +14,9 @@
  * Usage: tsx scripts/content-verify-sources.ts [--refresh] [--offline]
  *   --offline   never touch the network; fail on any identifier without a matching cached success
  *               (this is the build gate)
+ *
+ * Environment: WEB_BOT_AUTH_PRIVATE_KEY (a private Ed25519 JWK) signs every request with Web Bot Auth; without it
+ * requests go out unsigned (docs/web-bot-auth.md).
  * Exit code 1 when any identifier fails verification.
  */
 
@@ -24,9 +27,20 @@ import { loadContentUncached, CONTENT_DIR } from '../src/lib/content/load';
 import { checkArguments, scopedContent } from './content-check';
 import type { Entity, Source } from '../src/lib/content/schema';
 import { cachedTitleMatches, registryRecord, sameName, sameTitle, urlMatchKind } from '../src/lib/content/similarity';
+import { botFetchFromEnv } from '../src/lib/webbotauth/keys';
+import type { BotFetch } from '../src/lib/webbotauth/fetch';
 
 const CACHE_FILE = process.env.VERIFY_CACHE ? path.resolve(process.env.VERIFY_CACHE) : path.join(CONTENT_DIR, 'verification.json');
-const UA = 'TheBharatRepo-SourceVerifier/1.0 (+https://www.thebharatrepo.com)';
+
+/**
+ * Requests name the bot in their User-Agent and, with WEB_BOT_AUTH_PRIVATE_KEY set, carry Web Bot Auth signatures
+ * (src/lib/webbotauth, docs/web-bot-auth.md). Created on the first network request, so --offline never needs a key.
+ */
+let botFetch: Promise<BotFetch> | undefined;
+function bot(): Promise<BotFetch> {
+  botFetch ??= botFetchFromEnv(process.env, (line) => console.log(line));
+  return botFetch;
+}
 
 interface CacheEntry {
   ok: boolean;
@@ -65,7 +79,7 @@ const now = () => new Date().toISOString();
 async function get(url: string, accept: string, attempt = 0): Promise<{ status: number; text: string | null }> {
   let res: Response;
   try {
-    res = await fetch(url, { headers: { 'User-Agent': UA, Accept: accept }, redirect: 'follow', signal: AbortSignal.timeout(45_000) });
+    res = await (await bot())(url, { headers: { Accept: accept }, signal: AbortSignal.timeout(45_000) });
   } catch (e) {
     if (attempt < 2) {
       await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));

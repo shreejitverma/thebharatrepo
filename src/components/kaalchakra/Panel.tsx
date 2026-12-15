@@ -1,22 +1,25 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DraftNotice from '@/components/DraftNotice';
 import EntityNames from '@/components/EntityNames';
 import GradeBadge, { LensTag } from '@/components/GradeBadge';
 import { KIND_LABELS, METHOD_LABELS } from '@/lib/content/labels';
-import type { KcItem } from '@/lib/content/kaalchakra';
+import type { KcCoreItem, KcEntryText } from '@/lib/content/kaalchakra';
 import type { Lens } from '@/lib/content/lens';
 import type { CalendarSystem } from '@/lib/time';
+import { loadEntryText, useEntryTextResult } from './data';
 import PanelIntro from './PanelIntro';
 import { useLocale } from '@/i18n/LocaleContext';
-import { localePath } from '@/i18n/locales';
+import { localePath, type Locale } from '@/i18n/locales';
 import enShared from '@/i18n/messages/en/shared.json';
 import { formatDatingRange, summaryFor, visibleDatings, type Level, type View } from './shared';
 
 export interface PanelProps {
-  item: KcItem | undefined;
+  item: KcCoreItem | undefined;
+  /** Version of the core the item comes from; text written by another build is not shown beside it. */
+  version: string;
   lens: Lens;
   cal: CalendarSystem;
   level: Level;
@@ -33,13 +36,39 @@ export interface PanelProps {
   shareUrl: () => string;
 }
 
-export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
+/** `lang`: the language of the text when it is a translation; the English text of an untranslated entry has none. */
+type TextState = { status: 'loading' } | { status: 'ready'; text: KcEntryText; lang?: string } | { status: 'failed'; error: string; retry?: () => void };
+
+/**
+ * The selected entry's text (summaries, names, dating notes), which loads separately from the core. A link to an entry
+ * has it before the first paint (see KaalchakraMount); a selection made afterwards shows the drawn part of the panel at
+ * once and the text when it arrives, usually within one round trip since the neighbours' text is requested in advance.
+ */
+function useEntryText(id: string | undefined, version: string, locale: Locale): TextState {
+  const result = useEntryTextResult(id, locale);
+  useEffect(() => {
+    if (id) void loadEntryText(id, locale);
+  }, [id, locale]);
+  if (!id || !result) return { status: 'loading' };
+  if (!result.ok) return { status: 'failed', error: result.error, retry: () => void loadEntryText(id, locale, { retry: true }) };
+  // Written by another build (the site was deployed while this page was open), so its datings may not line up.
+  if (result.version !== version) return { status: 'failed', error: 'the archive was updated after this page loaded' };
+  return { status: 'ready', text: result.text, lang: result.lang };
+}
+
+export default function Panel({ item, version, lens, cal, level, onLevel, onPrev, onNext, total, view, filteredOut, filteredNote, shareUrl }: PanelProps) {
   const [copied, setCopied] = useState(false);
-  const methodology = localePath(useLocale(), '/methodology');
+  const locale = useLocale();
+  const methodology = localePath(locale, '/methodology');
+  const text = useEntryText(item?.id, version, locale);
 
   if (!item) return <PanelIntro view={view} total={total} methodologyHref={methodology} />;
 
-  const ds = visibleDatings(item, lens);
+  const t = text.status === 'ready' ? text.text : undefined;
+  // The panel sits in the interface's language (English for now), so translated text names its own language.
+  const textLang = text.status === 'ready' ? text.lang : undefined;
+  // The label and note of each dating are in the text file, in the core's order; ranking for the lens comes after.
+  const ds = visibleDatings({ datings: item.datings.map((d, i) => ({ ...d, ...t?.datings[i] })) }, lens);
   const hidden = item.datings.length - ds.length;
 
   const copy = async () => {
@@ -55,13 +84,13 @@ export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext,
   return (
     <aside className="kc-panel" aria-label={`Details: ${item.name}`}>
       <p className="eyebrow">{KIND_LABELS[item.kind]}</p>
-      <h2>{item.name}</h2>
+      <h2 lang={item.lang}>{item.name}</h2>
       {filteredOut ? (
         <p className="muted" style={{ fontSize: '0.9rem' }}>
           {filteredNote ?? 'Hidden by the current filters or lens, so it is not drawn in the view.'}
         </p>
       ) : null}
-      <EntityNames native={item.native} iast={item.iast} nativeLang={item.nativeLang} iastLang={item.iastLang} />
+      {t ? <EntityNames native={t.native} iast={t.iast} nativeLang={t.nativeLang} iastLang={t.iastLang} /> : null}
       <div className="segmented level-tabs" role="group" aria-label="Reading level">
         {(['adult', 'teen', 'kids'] as Level[]).map((l) => (
           <button key={l} type="button" aria-pressed={level === l} onClick={() => onLevel(l)}>
@@ -69,7 +98,28 @@ export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext,
           </button>
         ))}
       </div>
-      <p className="kc-panel__summary">{summaryFor(item, level)}</p>
+      {t ? (
+        <p className="kc-panel__summary" lang={textLang}>
+          {summaryFor(t, level)}
+        </p>
+      ) : text.status === 'failed' ? (
+        <p className="kc-panel__summary" role="alert">
+          The summary could not be loaded ({text.error}).{' '}
+          {text.retry ? (
+            <button type="button" className="btn" onClick={text.retry}>
+              Try again
+            </button>
+          ) : (
+            <button type="button" className="btn" onClick={() => window.location.reload()}>
+              Reload the page
+            </button>
+          )}
+        </p>
+      ) : (
+        <p className="kc-panel__summary muted" aria-busy="true">
+          Loading the summary.
+        </p>
+      )}
       <h3 style={{ fontSize: '1rem', margin: '0 0 8px' }}>When, and how we know</h3>
       <div className="datings">
         {ds.map((d, i) => (
@@ -83,9 +133,13 @@ export default function Panel({ item, lens, cal, level, onLevel, onPrev, onNext,
             </div>
             <div className="dating__method" style={{ marginTop: 6 }}>
               {METHOD_LABELS[d.method]}
-              {d.label ? `: ${d.label}` : ''}
+              {d.label ? (
+                <>
+                  : <span lang={textLang}>{d.label}</span>
+                </>
+              ) : null}
             </div>
-            {d.note ? <p>{d.note}</p> : null}
+            {d.note ? <p lang={textLang}>{d.note}</p> : null}
           </div>
         ))}
       </div>

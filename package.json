@@ -8,6 +8,11 @@
     "dev:debates-preview": "DEBATES_PREVIEW=1 next dev",
     "build": "npm run content:validate && tsx scripts/content-verify-sources.ts --offline && npm run content:build && npm run data:verify-export && next build && tsx scripts/build-search.ts",
     "build:e2e": "CONTENT_ROOTS=content:e2e/fixtures/content npm run build",
+    "build:cloudflare": "DEPLOY_TARGET=cloudflare npm run build:cloudflare:steps",
+    "build:cloudflare:e2e": "BUILD_TARGET=cloudflare CONTENT_ROOTS=content:e2e/fixtures/content npm run build:cloudflare:steps",
+    "build:cloudflare:steps": "npm run build && tsx scripts/build-cloudflare.ts",
+    "preview:cloudflare": "tsx scripts/cloudflare-serve.ts",
+    "deploy:cloudflare": "tsx scripts/cloudflare-deploy.ts",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
@@ -15,7 +20,10 @@
     "content:validate": "tsx scripts/content-validate.ts",
     "content:report": "tsx scripts/content-validate.ts --report",
     "content:verify-sources": "tsx scripts/content-verify-sources.ts",
-    "content:build": "tsx scripts/build-content.ts && npm run data:export",
+    "content:build": "tsx scripts/build-content.ts && npm run data:export && npm run agents:build && npm run og:build",
+    "agents:build": "tsx scripts/build-agent-files.ts",
+    "og:build": "tsx scripts/build-og-images.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts",
     "search:build": "tsx scripts/build-search.ts",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
@@ -30,6 +38,7 @@
     "i18n:scaffold": "tsx scripts/i18n.ts scaffold"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.3.1",
     "gray-matter": "^4.0.3",
     "next": "16.4.5",
     "react": "19.2.3",
@@ -44,6 +53,7 @@
     "@axe-core/playwright": "^4.14.0",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
     "@types/react": "^19",
@@ -52,11 +62,17 @@
     "csv-stringify": "^6.9.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
+    "harfbuzzjs": "^1.6.4",
     "isomorphic-git": "^1.44.18",
     "pagefind": "^1.6.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "wawoff2": "^2.0.1",
+    "wrangler": "4.171.0"
+  },
+  "overrides": {
+    "lighthouse": "13.7.0"
   }
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import EntityNames from '@/components/EntityNames';
 import { getGraph, getIndex } from '@/lib/content/site';
@@ -12,7 +14,13 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.archive.metaTitle, description: t.archive.metaDescription, alternates: alternates(locale, '/archive') };
+  const alt = alternates(locale, '/archive');
+  return {
+    title: t.archive.metaTitle,
+    description: t.archive.metaDescription,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.archive.metaTitle, description: t.archive.metaDescription, image: sitePageOg(locale, 'archive'), canonical: alt.canonical as string }),
+  };
 }
 
 export default async function ArchivePage({ params }: { params: Params }) {

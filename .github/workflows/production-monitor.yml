@@ -1,0 +1,36 @@
+# Checks the live site every 30 minutes, the way a browser and an AI agent use it (scripts/verify-production.sh).
+# A failing run makes GitHub notify the repository owner. It changes nothing: a bad deploy is rolled back by the
+# deploy job itself (ci.yml), and a failure here means something outside the code changed (a zone setting, DNS,
+# the Worker route, a cache rule) and needs a person.
+name: Production monitor
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Live site works for browsers and agents
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/verify-production.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check https://www.thebharatrepo.com
+        run: |
+          if bash scripts/verify-production.sh https://www.thebharatrepo.com; then exit 0; fi
+          sleep 60
+          bash scripts/verify-production.sh https://www.thebharatrepo.com

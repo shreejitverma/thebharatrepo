@@ -51,6 +51,16 @@ export const DEFAULT_LOCALE: Locale = 'en';
 
 export const LOCALE_CODES = Object.keys(LOCALES) as Locale[];
 
+/**
+ * Whether a page in `page` sets text in `script` in its web fonts: its own script, and Latin, which every language
+ * preloads (preloadFonts) and src/app/globals.css names in every stack. Any other script there has no web face of
+ * its own, so text in it (another language's name in the language switcher) is set in a system face instead of
+ * fetching that script's subset for a word.
+ */
+export function pageHasFontsFor(page: Locale, script: string): boolean {
+  return script === 'Latn' || script === LOCALES[page].script;
+}
+
 export function isLocale(value: string): value is Locale {
   return Object.prototype.hasOwnProperty.call(LOCALES, value);
 }

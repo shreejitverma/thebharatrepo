@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
 import { assertPreviewNotDeployed } from "./src/lib/content/debates";
-import { contentRoots, loadContentUncached } from "./src/lib/content/load";
+import { assertFixturesNotDeployed, contentRoots, loadContentUncached } from "./src/lib/content/load";
 import { aliasRedirects, sourceAliasRedirects } from "./src/lib/content/redirects";
+import { discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from "./src/lib/agents/negotiation";
 import { DEFAULT_LOCALE, LOCALE_CODES, localePath } from "./src/i18n/locales";
-
-/** Pagefind names its index, filter and fragment chunks by content hash, and fonts sit in versioned directories, so a URL never changes meaning. */
-const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+import { IMMUTABLE, IMMUTABLE_DIRECTORIES } from "./src/lib/hosting/cloudflare";
+import { cloudflareBuild } from "./src/lib/hosting/target";
 
 /**
  * Unpublished debate drafts (owner rule, see src/lib/content/debates.ts). Every page is prerendered, but the
@@ -29,12 +29,31 @@ function unpublishedDebateFiles(): string[] {
 }
 
 assertPreviewNotDeployed();
+assertFixturesNotDeployed();
 
-const nextConfig: NextConfig = {
+/** Shared by both hosts. */
+/** Whether a rewrite or header rule matches on the Accept header (in `has` or `missing`). */
+function dependsOnAccept(rule: { has?: { type: string; key?: string }[]; missing?: { type: string; key?: string }[] }): boolean {
+  return [...(rule.has ?? []), ...(rule.missing ?? [])].some((c) => c.type === "header" && c.key?.toLowerCase() === "accept");
+}
+
+const base: NextConfig = {
   reactCompiler: true,
   // The root layout is under app/[lang], so no layout sits above an unmatched address: src/app/global-not-found.tsx
   // is the site's 404 page, served as one static document.
   experimental: { globalNotFound: true },
+};
+
+/**
+ * Cloudflare Workers static assets (docs/deploy/cloudflare.md): a static export in out/, which
+ * scripts/build-cloudflare.ts then lays out for Cloudflare. An export has no server, so the redirects, rewrites and
+ * headers below do not exist in it; that script and the Worker (src/lib/hosting/) replace each one from the same sources.
+ */
+const cloudflareConfig: NextConfig = { ...base, output: "export" };
+
+/** Vercel, and `next start` locally: every page prerendered, routed by the rules below. */
+const serverConfig: NextConfig = {
+  ...base,
   async redirects() {
     const g = loadContentUncached();
     // Old URLs of merged entities and renamed sources, generated from each surviving record's `aliases`, in every language.
@@ -47,24 +66,52 @@ const nextConfig: NextConfig = {
     ];
   },
   /**
-   * Every route lives under app/[lang] (src/i18n/locales.ts). The default language keeps its unprefixed public
-   * URLs: a path that does not start with a language code is served from /en/<path>, so no existing URL changed
-   * when other languages were added, and no request is redirected. These run after public files and before the
-   * dynamic [lang] route (the array form of rewrites), so /fonts, /pagefind and /data are still served as files.
+   * Two kinds of rewrite, in this order:
+   *
+   * 1. beforeFiles: an English content page requested with `Accept: text/markdown` is served its Markdown rendition
+   *    (src/lib/agents/negotiation.ts), a static file in public/, so Vercel serves it with no function. These run
+   *    before the filesystem and before the language rewrites, and only match unprefixed English paths, so a
+   *    /hi/... page is never rewritten to Markdown (English is the only language with renditions).
+   * 2. afterFiles: every route lives under app/[lang] (src/i18n/locales.ts). The default language keeps its
+   *    unprefixed public URLs: a path that does not start with a language code is served from /en/<path>, so no
+   *    existing URL changed when other languages were added, and no request is redirected. These run after public
+   *    files and before the dynamic [lang] route, so /fonts, /pagefind, /data and the .md files are still served
+   *    as files.
    */
   async rewrites() {
     const codes = LOCALE_CODES.join("|");
-    return [
-      { source: "/", destination: `/${DEFAULT_LOCALE}` },
-      // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
-      { source: `/:first((?!(?:${codes})(?:[/]|$))[^/]+)/:rest*`, destination: `/${DEFAULT_LOCALE}/:first/:rest*` },
-    ];
+    return {
+      // Not on Vercel: its edge cache does not vary on Accept, so a Markdown response cached for one agent was served
+      // to every browser as plain text (6 Dec 2026). The Cloudflare Worker negotiates instead, sending Vary: Accept
+      // with no HTML caching; on Vercel the renditions stay reachable at <page>.md and through rel="alternate" links.
+      beforeFiles: process.env.VERCEL ? [] : [...markdownRewrites(), homeMarkdownRewrite()],
+      afterFiles: [
+        { source: "/", destination: `/${DEFAULT_LOCALE}` },
+        // The first segment is anything but a language code ("hi" alone or followed by "/"; "history" is not one).
+        { source: `/:first((?!(?:${codes})(?:[/]|$))[^/]+)/:rest*`, destination: `/${DEFAULT_LOCALE}/:first/:rest*` },
+      ],
+      fallback: [],
+    };
   },
   async headers() {
-    // Font files live in a versioned directory (public/fonts/v1) and are never edited in place.
-    return ["/pagefind/fragment/:file*", "/pagefind/index/:file*", "/pagefind/filter/:file*", "/fonts/:version/:file*"].map((source) => ({ source, headers: immutable }));
+    return [
+      ...IMMUTABLE_DIRECTORIES.map((dir) => ({ source: `${dir}/:file*`, headers: [{ key: "Cache-Control", value: IMMUTABLE }] })),
+      // On Vercel, drop every rule that depends on the Accept header: its edge cache keys neither rewrites nor
+      // headers on Accept, so a Content-Type: text/markdown set for one agent was cached with the HTML page and sent
+      // to browsers, which then showed the home page as plain text (6 Dec 2026).
+      ...[...markdownHeaders(), ...discoveryHeaders()].flatMap((rule) =>
+        !process.env.VERCEL || !dependsOnAccept(rule)
+          ? [rule]
+          : // The home page's discovery Link header only excludes Markdown requests; with no negotiation on Vercel it
+            // can apply to every request.
+            rule.source === "/" && rule.missing && !rule.has
+            ? [{ source: rule.source, headers: rule.headers }]
+            : [],
+      ),
+    ];
   },
-  outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**"] },
+  // out/ and build/ are the Cloudflare export of an earlier build in the same checkout (never present on Vercel).
+  outputFileTracingExcludes: { "*": [...unpublishedDebateFiles(), "src/lib/content/__fixtures__/**", "e2e/**", "out/**", "build/**"] },
 };
 
-export default nextConfig;
+export default cloudflareBuild() ? cloudflareConfig : serverConfig;

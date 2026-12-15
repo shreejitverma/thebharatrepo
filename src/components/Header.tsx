@@ -5,7 +5,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { getGraph } from '@/lib/content/site';
 import { visibleDebates } from '@/lib/content/debates';
 import { CATEGORIES } from '@/lib/content/labels';
-import { LOCALES, LOCALE_CODES, localePath, type Locale } from '@/i18n/locales';
+import { LOCALES, LOCALE_CODES, localePath, pageHasFontsFor, type Locale } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
 
 export function BrandMark({ className }: { className?: string }) {
@@ -29,9 +29,10 @@ export default function Header({ locale, switchTo }: { locale: Locale; /** Where
    * `path` is the locale-free route, which NavLinks compares with the current page. Every page shows these links,
    * so a prefetched one is downloaded on every visit, which a phone on 4G pays for. /kaalchakra is not prefetched:
    * its RSC payload is small (about 6.5 KB compressed), but prefetching it also fetches its two client chunks
-   * (about 30 KB) and, through the page's preload hint, the language's items file /data/kaalchakra.json (about
-   * 610 KB, growing with the archive). /archive is not prefetched because its payload lists every entry (about
-   * 205 KB compressed). Measured on a production build, 2026-12-05.
+   * (about 30 KB) and, through the page's preload hints, the Kaalchakra core /data/kaalchakra.json (about 108 KB at
+   * 2,116 entries, growing with the archive; measured 2026-12-06) and, in another language, its names file.
+   * /archive is not prefetched because its payload lists every entry (about 205 KB compressed). Measured on a
+   * production build, 2026-12-05.
    */
   const links: NavLink[] = [
     { path: '/kaalchakra', label: t.common.nav.kaalchakra, primary: true, prefetch: false },
@@ -49,7 +50,7 @@ export default function Header({ locale, switchTo }: { locale: Locale; /** Where
         </Link>
         <NavLinks locale={locale} links={links} label={t.common.nav.label} />
         <SearchBar action={localePath(locale, '/search')} t={t.common.searchBar} />
-        <LanguageSwitcher locale={locale} label={t.common.language.label} to={switchTo} languages={LOCALE_CODES.map((code) => ({ code, name: LOCALES[code].name, htmlLang: LOCALES[code].htmlLang }))} />
+        <LanguageSwitcher locale={locale} label={t.common.language.label} to={switchTo} languages={LOCALE_CODES.map((code) => ({ code, name: LOCALES[code].name, htmlLang: LOCALES[code].htmlLang, systemFace: !pageHasFontsFor(locale, LOCALES[code].script) }))} />
       </div>
     </header>
   );

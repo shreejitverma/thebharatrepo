@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { containsPoint } from '../src/lib/geo/projection';
 import { onBasemap, regionBounds } from '../src/components/kaalchakra/mapState';
+import { expectUrl } from './url';
 
 interface ArchiveEntity {
   id: string;
@@ -188,7 +189,7 @@ test.describe('Map view', () => {
     const placed = (await entities(request)).find((e) => e.location && onBasemap(e.location))!;
     await openEntity(page, placed.id);
     await page.getByRole('link', { name: 'Show on the map' }).click();
-    await expect(page).toHaveURL(/view=map/);
+    await expectUrl(page, /view=map/);
     await expect(page.locator(`.kc-map-svg .kc-mark[data-active="true"][data-id="${placed.id}"]`)).toHaveCount(1);
   });
 
@@ -204,7 +205,7 @@ test.describe('Map view', () => {
     await slider.focus();
     await page.keyboard.press('ArrowLeft');
     await expect(status(page).locator('strong')).not.toHaveText('All time');
-    await expect(page).toHaveURL(/[?&]t=-?\d+/);
+    await expectUrl(page, /[?&]t=-?\d+/);
     const first = await status(page).locator('strong').textContent();
     expect(await mapCount(page)).toBeLessThan(all);
     await page.keyboard.press('ArrowLeft');
@@ -221,12 +222,12 @@ test.describe('Map view', () => {
     // A wider window shows at least as much as a narrower one around the same moment.
     const narrow = await mapCount(page);
     await page.getByLabel('Window').selectOption('era');
-    await expect(page).toHaveURL(/zoom=era/);
+    await expectUrl(page, /zoom=era/);
     expect(await mapCount(page)).toBeGreaterThanOrEqual(narrow);
 
     await scrubberButton(page, 'All time').click();
     await expect(status(page).locator('strong')).toHaveText('All time');
-    await expect(page).not.toHaveURL(/[?&]t=/);
+    await expectUrl(page, /[?&]t=/, { isNot: true });
     expect(await mapCount(page)).toBe(all);
   });
 
@@ -234,12 +235,12 @@ test.describe('Map view', () => {
     await page.goto('/kaalchakra?view=map');
     const both = await mapCount(page);
     await page.getByRole('group', { name: 'Lens' }).getByRole('button', { name: 'Tradition' }).click();
-    await expect(page).toHaveURL(/lens=tradition/);
+    await expectUrl(page, /lens=tradition/);
     const tradition = await mapCount(page);
     expect(tradition).toBeGreaterThan(0);
     expect(tradition).toBeLessThan(both);
     await page.getByRole('group', { name: 'Lens' }).getByRole('button', { name: 'Scholarship' }).click();
-    await expect(page).toHaveURL(/lens=scholarship/);
+    await expectUrl(page, /lens=scholarship/);
     const scholarship = await mapCount(page);
     expect(scholarship).toBeGreaterThan(tradition);
     expect(scholarship).toBeLessThanOrEqual(both);
@@ -257,7 +258,7 @@ test.describe('Map view', () => {
     const row = rows.first();
     await row.click();
     await expect(row).toHaveAttribute('aria-current', 'true');
-    await expect(page).toHaveURL(/[?&]id=/);
+    await expectUrl(page, /[?&]id=/);
     const id = new URL(page.url()).searchParams.get('id')!;
     await expect(page.locator(`.kc-map-svg .kc-mark[data-active="true"][data-id="${id}"]`)).toHaveCount(1);
     await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', hrefOf(id));
@@ -345,7 +346,7 @@ test.describe('Map view', () => {
     await expect(page.locator('.kc-map-svg')).toBeVisible();
     await page.locator('.kc-canvas').focus();
     await page.keyboard.press('+');
-    await expect(page).toHaveURL(/region=[\d.]+%2C[\d.]+%2C[\d.]+/);
+    await expectUrl(page, /region=[\d.]+%2C[\d.]+%2C[\d.]+/);
     const zoomed = new URL(page.url()).searchParams.get('region');
     await page.keyboard.press('Shift+ArrowRight');
     await expect.poll(() => new URL(page.url()).searchParams.get('region')).not.toBe(zoomed);
@@ -365,7 +366,7 @@ test.describe('Map view', () => {
 
     // The zoom buttons are reachable and reversible.
     await page.getByLabel('Region').selectOption('south');
-    await expect(page).toHaveURL(/region=south/);
+    await expectUrl(page, /region=south/);
     await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
     await expect(page.getByLabel('Region')).toHaveValue('custom');
   });
@@ -403,7 +404,7 @@ test.describe('Map view', () => {
     await marker.focus();
     await expect(page.locator('.kc-tooltip')).toContainText(label!.split(',')[0]);
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(new RegExp(`id=${id!.replace('.', '\\.')}`));
+    await expectUrl(page, new RegExp(`id=${id!.replace('.', '\\.')}`));
     await expect(page.locator('.kc-panel h2')).not.toHaveText('Places in time');
     expect((await focused()).key).toBe(id);
     await page.keyboard.press('ArrowRight');
@@ -573,7 +574,7 @@ test.describe('Map view', () => {
     expect(page.url()).not.toMatch(/region=/);
     // Two fingers do.
     await drag(2, 60, 60);
-    await expect(page).toHaveURL(/region=/);
+    await expectUrl(page, /region=/);
   });
 
   test('on a touch screen one finger scrolls the page and two fingers move the map', async ({ page, isMobile, context, browserName }) => {
@@ -620,7 +621,7 @@ test.describe('Map view', () => {
     const still = await page.evaluate(() => window.scrollY);
     [x, y] = await centre();
     await drag([[x - 40, y], [x + 40, y]], 60, 60);
-    await expect(page).toHaveURL(/region=/);
+    await expectUrl(page, /region=/);
     expect(await page.evaluate(() => window.scrollY)).toBe(still);
     const panned = new URL(page.url()).searchParams.get('region')!;
     await touch('touchStart', [[x - 30, y], [x + 30, y]]);
@@ -723,7 +724,7 @@ test.describe('Map view', () => {
         }
         return null;
       });
-    const selected = (id: string) => expect(page).toHaveURL(new RegExp(`id=${id.replace('.', '\\.')}`));
+    const selected = (id: string) => expectUrl(page, new RegExp(`id=${id.replace('.', '\\.')}`));
 
     // One finger lands on the map, slides sideways off its left edge and lifts there, outside the map.
     const b = (await svg.boundingBox())!;
@@ -777,7 +778,7 @@ test.describe('Map view', () => {
       return null;
     });
     expect(id).not.toBeNull();
-    await expect(page).toHaveURL(new RegExp(`id=${id!.replace('.', '\\.')}`));
+    await expectUrl(page, new RegExp(`id=${id!.replace('.', '\\.')}`));
   });
 
   test('on a portrait phone the wide view and the widest zoom show only the basemap, never past its edges', async ({ page, isMobile }) => {
@@ -860,7 +861,7 @@ test.describe('Map view', () => {
     await route.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.kc-panel h2')).toHaveText(e.names.en);
-    await expect(page).toHaveURL(new RegExp(`[?&]id=${e.id.replace('.', '\\.')}`));
+    await expectUrl(page, new RegExp(`[?&]id=${e.id.replace('.', '\\.')}`));
     // The entry page lists each route with its grade and sources.
     await openEntity(page, e.id);
     const section = page.locator('section[aria-labelledby="routes"]');
@@ -896,14 +897,14 @@ test.describe('Map view', () => {
     const onMap = await mapCount(page);
     expect(onMap).toBeGreaterThan(0);
     await page.getByRole('group', { name: 'View' }).getByRole('button', { name: 'List' }).click();
-    await expect(page.locator('.kc-canvas > .kc-list')).toBeVisible();
-    await expect(page).toHaveURL(/view=list/);
-    await expect(page).toHaveURL(/lens=scholarship/);
-    await expect(page).toHaveURL(/kinds=site/);
+    await page.locator('.kc-canvas > .kc-list').waitFor();
+    await expectUrl(page, /view=list/);
+    await expectUrl(page, /lens=scholarship/);
+    await expectUrl(page, /kinds=site/);
     // Map-only parameters leave the URL with the Map view and come back with it.
-    await expect(page).not.toHaveURL(/[?&]t=/);
+    await expectUrl(page, /[?&]t=/, { isNot: true });
     await page.getByRole('group', { name: 'View' }).getByRole('button', { name: 'Map' }).click();
-    await expect(page).toHaveURL(/t=-2500/);
+    await expectUrl(page, /t=-2500/);
     expect(await mapCount(page)).toBe(onMap);
   });
 });
@@ -941,7 +942,7 @@ test.describe('Relation graph', () => {
     // Following an edge reaches a page whose graph links back.
     const target = subject.relations[0].target;
     await graph.locator(`.relgraph__nodes a[href="${hrefOf(target)}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`${hrefOf(target)}$`));
+    await expectUrl(page, new RegExp(`${hrefOf(target)}$`));
     // Two entities may be linked by more than one relation kind, so the back-link appears once per kind.
     await expect(page.locator(`.relgraph__nodes a[href="${hrefOf(subject.id)}"]`).first()).toBeVisible();
     await fitsViewport(page, '.relgraph__tree');

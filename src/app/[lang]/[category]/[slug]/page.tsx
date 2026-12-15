@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, metaDescription } from '@/lib/seo/text';
+import { articleOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SocialShare from '@/components/SocialShare';
@@ -7,8 +10,12 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import ArticleReferences from '@/components/ArticleReferences';
 import EvidenceSummary from '@/components/EvidenceSummary';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
+import JsonLd from '@/components/JsonLd';
+import { articleJsonLd, breadcrumbJsonLd } from '@/lib/agents/jsonld';
+import { articleHref, markdownAlternate } from '@/lib/agents/pages';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
 import { renderArticle } from '@/lib/content/render';
+import { relatedArticles } from '@/lib/content/related';
 import { articleGradeSummary, toCitationUse } from '@/lib/content/references';
 import { entityHref } from '@/lib/content/kaalchakra';
 import { isTraditional, reviewStatusText } from '@/lib/content/labels';
@@ -34,12 +41,32 @@ function find(locale: Locale, category: string, slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category, slug } = await params;
-  const { locale } = await metadataI18n(params);
+  const { locale, t, tf } = await metadataI18n(params);
   const a = find(locale, category, slug);
   if (!a) return {};
   // An article shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(articleRef(a));
-  return { title: a.title, description: a.summary, openGraph: { title: a.title, description: a.summary, type: 'article' }, alternates: alternates(locale, `/${a.category}/${a.slug}`, translated) };
+  const alt = alternates(locale, articleHref(a), translated);
+  // An article often shares its subject's name with an archive record, so its title also says what it is and when.
+  const dating = summarizeDatings(a.datings, tf);
+  const title = fitTitle(
+    [fmt(t.article.metaTitle, { title: a.title, category: t.labels.category[a.category], dating }), fmt(t.article.metaTitleDated, { title: a.title, dating }), a.title],
+    t.common.site.name,
+  );
+  const description = metaDescription(a.summary);
+  return {
+    title,
+    description,
+    alternates: { ...alt, ...markdownAlternate(locale, articleHref(a)) },
+    ...socialMetadata({
+      locale,
+      title: coreTitle(title),
+      description,
+      image: articleOg(getGraph, locale, a),
+      canonical: alt.canonical as string,
+      article: { publishedTime: a.date, modifiedTime: a.updated ?? a.date, section: t.labels.category[a.category], tags: a.tags },
+    }),
+  };
 }
 
 export default async function ArticlePage({ params }: { params: Params }) {
@@ -64,6 +91,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const u = yearToUnit(primary.range.best ?? (primary.range.earliest + primary.range.latest) / 2);
   const focus = `/kaalchakra?view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`;
   const linked = a.entities.map((id) => g.entities.get(id)).filter((e) => e !== undefined);
+  const related = relatedArticles(g, a);
 
   return (
     <div className="main-content">
@@ -71,6 +99,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
         <Link href={href(`/${a.category}`)}>{t.labels.category[a.category]}</Link>
       </nav>
       <TranslationNotice state={g.state(ref)} path={`/${a.category}/${a.slug}`} i18n={i18n} />
+      <JsonLd data={articleJsonLd(g, a, articleOg(getGraph, locale, a))} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.labels.category[a.category], path: `/${a.category}` }, { name: a.title, path: articleHref(a) }])} />
       <article className="article-layout" data-pagefind-body>
         <SearchIndexMeta
           title={a.title}
@@ -108,6 +138,21 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   <Link href={href(entityHref(e.id))}>
                     <span lang={langAttr(g, e.id)}>{e.names.en}</span>
                     <span>{summarizeDatings(e.datings, tf)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {related.length ? (
+          <section className="prose-wrap" aria-labelledby="related-reading" data-pagefind-ignore>
+            <h2 id="related-reading">{t.article.relatedReading}</h2>
+            <ul className="relations">
+              {related.map((r) => (
+                <li key={articleRef(r)}>
+                  <Link href={href(articleHref(r))}>
+                    <span lang={langAttr(g, articleRef(r))}>{r.title}</span>
+                    <span>{t.labels.category[r.category]}, {summarizeDatings(r.datings, tf)}</span>
                   </Link>
                 </li>
               ))}

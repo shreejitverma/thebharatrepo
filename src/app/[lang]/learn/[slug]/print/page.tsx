@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { learningOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EntityNames from '@/components/EntityNames';
@@ -40,6 +42,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: p.summary,
     robots: { index: false, follow: true },
     alternates: alternates(locale, `${learnHref(p)}/print`, translated),
+    ...socialMetadata({ locale, title: fmt(t.learn.print.metaTitle, { title: p.title }), description: p.summary, image: learningOg(getGraph, locale, p) }),
   };
 }
 

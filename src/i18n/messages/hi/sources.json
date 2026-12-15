@@ -1,7 +1,7 @@
 {
   "index": {
     "title": "ग्रंथसूची",
-    "description": "The Bharat Repo की ग्रंथसूची की हर कृति, जिसकी हर पहचान-संख्या मशीन से सत्यापित है।",
+    "description": "The Bharat Repo द्वारा उद्धृत हर कृति, अभिलेखों और उत्खनन रिपोर्टों से लेकर शोध-पत्रों तक, जिसकी हर DOI, ISBN और OCLC संख्या मशीन से सत्यापित है।",
     "eyebrow": "ग्रंथसूची",
     "heading": "स्रोत",
     "count": {
@@ -17,10 +17,12 @@
     "recordLabel": {
       "one": "स्रोत का विवरण, {count} जगह उद्धृत: {title}",
       "other": "स्रोत का विवरण, {count} जगह उद्धृत: {title}"
-    }
+    },
+    "metaTitle": "सत्यापित स्रोतों की ग्रंथसूची"
   },
   "record": {
     "description": "{citation}। The Bharat Repo की हर प्रविष्टि, लेख, सुधार, प्रश्नोत्तरी और विमर्श जो इस स्रोत को उद्धृत करता है।",
+    "descriptionShort": "{citation}। The Bharat Repo की हर प्रविष्टि जो इसे उद्धृत करती है।",
     "breadcrumb": "पथ",
     "bibliography": "ग्रंथसूची",
     "authors": "लेखक",
@@ -102,6 +104,8 @@
     "commonGroundLabel": "जिसे हर पक्ष स्वीकार करता है",
     "citedAt": "उद्धृत स्थल {locator}",
     "correctionCitedAt": "उद्धृत स्थल: {locator}।",
-    "level": "{level} स्तर"
+    "level": "{level} स्तर",
+    "metaTitle": "{title} ({type}, {detail})",
+    "metaTitleUndated": "{title} ({type})"
   }
 }

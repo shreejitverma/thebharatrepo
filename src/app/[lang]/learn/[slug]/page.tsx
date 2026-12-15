@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { coreTitle, fitTitle, metaDescription } from '@/lib/seo/text';
+import { learningOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EntityNames from '@/components/EntityNames';
@@ -7,6 +10,9 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import TranslationNotice from '@/components/TranslationNotice';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd, learningJsonLd } from '@/lib/agents/jsonld';
+import { markdownAlternate } from '@/lib/agents/pages';
 import Quiz, { type QuizQuestionView } from '@/components/learn/Quiz';
 import { PathProgress, StepCard } from '@/components/learn/Progress';
 import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/site';
@@ -36,12 +42,21 @@ function find(locale: Locale, slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const { locale } = await metadataI18n(params);
+  const { locale, t } = await metadataI18n(params);
   const p = find(locale, slug);
   if (!p) return {};
   // A path shown in the English fallback is not a translation: its canonical URL is the English page.
   const translated = translatedLocales(p.id);
-  return { title: p.title, description: p.summary, openGraph: { title: p.title, description: p.summary }, alternates: alternates(locale, learnHref(p), translated) };
+  const alt = alternates(locale, learnHref(p), translated);
+  // One path is written for several reading levels under one title, so the title names the level.
+  const title = fitTitle([fmt(t.learn.path.metaTitle, { title: p.title, level: t.labels.readingLevel[p.level] })], t.common.site.name);
+  const description = metaDescription(p.summary);
+  return {
+    title,
+    description,
+    alternates: { ...alt, ...markdownAlternate(locale, learnHref(p)) },
+    ...socialMetadata({ locale, title: coreTitle(title), description, image: learningOg(getGraph, locale, p), canonical: alt.canonical as string }),
+  };
 }
 
 /**
@@ -136,6 +151,8 @@ export default async function LearningPathPage({ params }: { params: Params }) {
 
   return (
     <div className="main-content" data-pagefind-body>
+      <JsonLd data={learningJsonLd(g, p)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.learn, path: '/learn' }, { name: p.title, path: learnHref(p) }])} />
       <SearchIndexMeta title={p.title} kind="learning-path" when={place ? placementLabel(place, tf) : undefined} filters={{ kind: ['learning-path'] }} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
         <Link href={href('/learn')}>{t.common.nav.learn}</Link>

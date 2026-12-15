@@ -1,6 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env.E2E_PORT ?? 3107);
+/**
+ * E2E_TARGET=cloudflare runs the public suite against the Cloudflare build (`npm run build:cloudflare:e2e`), served
+ * locally by the Worker and its static assets (scripts/cloudflare-serve.ts), instead of `next start`. The debates
+ * preview projects need a dev server, not a host, so they are left out of that run.
+ */
+const CLOUDFLARE = process.env.E2E_TARGET === 'cloudflare';
+const PORT = Number(process.env.E2E_PORT ?? (CLOUDFLARE ? 8787 : 3107));
 const CI = !!process.env.CI;
 /** A dev server with DEBATES_PREVIEW=1, the owner's preview, which renders unpublished debate drafts: here the e2e fixture draft. */
 const PREVIEW_PORT = Number(process.env.E2E_PREVIEW_PORT ?? PORT + 20);
@@ -25,21 +31,35 @@ export default defineConfig({
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 900 } }, testIgnore: PREVIEW },
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testIgnore: PREVIEW },
     { name: 'iphone', use: { ...devices['iPhone 14'] }, testIgnore: PREVIEW },
-    { name: 'preview-desktop', use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${PREVIEW_PORT}` }, testMatch: PREVIEW },
-    { name: 'preview-mobile', use: { ...devices['Pixel 7'], baseURL: `http://localhost:${PREVIEW_PORT}` }, testMatch: PREVIEW },
+    ...(CLOUDFLARE
+      ? []
+      : [
+          { name: 'preview-desktop', use: { ...devices['Desktop Chrome'], baseURL: `http://localhost:${PREVIEW_PORT}` }, testMatch: PREVIEW },
+          { name: 'preview-mobile', use: { ...devices['Pixel 7'], baseURL: `http://localhost:${PREVIEW_PORT}` }, testMatch: PREVIEW },
+        ]),
   ],
-  webServer: [
-    {
-      command: `npx next start -p ${PORT}`,
-      url: `http://localhost:${PORT}`,
-      reuseExistingServer: !CI,
-      timeout: 60_000,
-    },
-    {
-      command: `DEBATES_PREVIEW=1 CONTENT_ROOTS=content:e2e/fixtures/content npx next dev -p ${PREVIEW_PORT}`,
-      url: `http://localhost:${PREVIEW_PORT}/debates`,
-      reuseExistingServer: !CI,
-      timeout: 120_000,
-    },
-  ],
+  webServer: CLOUDFLARE
+    ? [
+        {
+          // Reading the routing files of tens of thousands of assets takes a while before the server answers.
+          command: `npx tsx scripts/cloudflare-serve.ts --port ${PORT}`,
+          url: `http://localhost:${PORT}/robots.txt`,
+          reuseExistingServer: !CI,
+          timeout: 180_000,
+        },
+      ]
+    : [
+        {
+          command: `npx next start -p ${PORT}`,
+          url: `http://localhost:${PORT}`,
+          reuseExistingServer: !CI,
+          timeout: 60_000,
+        },
+        {
+          command: `DEBATES_PREVIEW=1 CONTENT_ROOTS=content:e2e/fixtures/content npx next dev -p ${PREVIEW_PORT}`,
+          url: `http://localhost:${PREVIEW_PORT}/debates`,
+          reuseExistingServer: !CI,
+          timeout: 120_000,
+        },
+      ],
 });

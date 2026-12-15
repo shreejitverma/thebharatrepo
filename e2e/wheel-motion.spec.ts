@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { expectUrl } from './url';
 
 /*
  * The wheel's motion: every way of choosing a moment spins it until the selection rests under the fixed
@@ -85,7 +86,7 @@ test.describe('wheel motion', () => {
     await expectAtIndicator(page);
     const mark = page.locator('.kc-canvas .kc-mark circle[fill="transparent"]').nth(40);
     const angles = await recordSpin(page, () => mark.click({ force: true }));
-    await expect(page).not.toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
     await expectAtIndicator(page);
     // It animated through intermediate angles and turned less than half a circle. A jump shows only the start
     // and end angles; how many frames fall in between depends on the engine's frame rate under load.
@@ -97,7 +98,7 @@ test.describe('wheel motion', () => {
     await openWheel(page);
     const era = page.locator('.kc-wheel__era[data-era="classical"]');
     await era.click({ position: await eraPoint(page, 'classical'), force: true });
-    await expect(page).toHaveURL(/[?&]id=/);
+    await expectUrl(page, /[?&]id=/);
     await expectAtIndicator(page);
   });
 
@@ -108,7 +109,7 @@ test.describe('wheel motion', () => {
     const step = await recordSpin(page, () => page.keyboard.press('ArrowRight'));
     expect(step.length).toBeGreaterThan(2);
     await expectAtIndicator(page);
-    await expect(page).not.toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
 
     await page.keyboard.press('End');
     await expectAtIndicator(page);
@@ -137,7 +138,7 @@ test.describe('wheel motion', () => {
     await page.mouse.down();
     for (let d = -60; d <= 20; d += 8) await page.mouse.move(...at(d), { steps: 2 });
     await page.mouse.up();
-    await expect(page).not.toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
     await expectAtIndicator(page);
   });
 
@@ -158,13 +159,13 @@ test.describe('wheel motion', () => {
     for (let d = -30; d >= -60; d -= 6) await page.mouse.move(...at(d), { steps: 2 });
     await page.waitForTimeout(200);
     await page.mouse.up();
-    await expect(page).toHaveURL(new RegExp(`id=${DHABA}`));
+    await expectUrl(page, new RegExp(`id=${DHABA}`));
     await expectAtIndicator(page);
 
     if (isMobile) return;
     await page.locator('.kc-canvas').focus();
     const step = await recordSpin(page, () => page.keyboard.press('ArrowRight'));
-    await expect(page).toHaveURL(new RegExp(`id=${JWALAPURAM}`));
+    await expectUrl(page, new RegExp(`id=${JWALAPURAM}`));
     await expectAtIndicator(page);
     expect(Math.abs(step[step.length - 1] - step[0])).toBeLessThanOrEqual(180.5);
   });
@@ -185,7 +186,7 @@ test.describe('wheel motion', () => {
     const cx = box.x + box.width / 2;
     const top = box.y + box.height * 0.2;
     await swipe(cx - box.width * 0.2, top, cx + box.width * 0.2, top);
-    await expect(page).not.toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
     await expectAtIndicator(page);
 
     // Below the wheel, the scale note: a vertical swipe there scrolls the page.
@@ -218,7 +219,7 @@ test.describe('wheel motion', () => {
     const now = await page.locator('.kc-wheel').boundingBox();
     await page.mouse.move(now!.x + now!.width / 2, now!.y + now!.height * 0.3);
     await page.mouse.wheel(0, 120);
-    await expect(page).not.toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
     expect(await page.evaluate(() => window.scrollY)).toBe(y1);
     await expectAtIndicator(page);
   });
@@ -228,12 +229,12 @@ test.describe('wheel motion', () => {
     await openWheel(page, `?id=${ASHOKA}`);
     await page.locator('.kc-canvas').focus();
     await page.keyboard.press('End');
-    await expect(page).not.toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
     const later = selectedId(page);
     await settled(page);
 
     const back = await recordSpin(page, () => page.goBack());
-    await expect(page).toHaveURL(new RegExp(`id=${ASHOKA}`));
+    await expectUrl(page, new RegExp(`id=${ASHOKA}`));
     // An animation, not a jump (a jump shows at most the start and end angles); headless engines vary in frame rate.
     expect(back.length).toBeGreaterThan(2);
     await expectAtIndicator(page);
@@ -249,7 +250,7 @@ test.describe('wheel motion', () => {
     await openWheel(page, '?t=-267');
     await expect(page.locator('.kc-panel h2')).not.toHaveText('One wheel, two lenses');
     await expectAtIndicator(page);
-    await expect(page).toHaveURL(/[?&]id=/);
+    await expectUrl(page, /[?&]id=/);
   });
 
   test('the selection is announced once, when the spin ends', async ({ page, isMobile }) => {
@@ -342,9 +343,7 @@ test.describe('wheel motion', () => {
       const entries = await page.evaluate(() => window.history.length);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Kaalchakra' }).click();
       // The link opens /kaalchakra; its canonical form for this reader names the List view, in place, written after
-      // the router's own entry. The URL is read with expect.poll rather than toHaveURL: on every failed check
-      // toHaveURL takes an accessibility snapshot of the whole page in the page's own thread, and with the whole
-      // corpus listed that held Firefox for about a second a time, delaying the very write it was waiting for.
+      // the router's own entry.
       await expectUrl(page, /\/kaalchakra\?view=list$/);
       await page.waitForTimeout(400);
       expect(await page.evaluate(() => window.history.length)).toBe(entries + 1);
@@ -362,11 +361,6 @@ test.describe('wheel motion', () => {
     });
   });
 });
-
-/** Waits for the page's URL to match, without toHaveURL's whole-page accessibility snapshot on each miss. */
-async function expectUrl(page: Page, pattern: RegExp) {
-  await expect.poll(() => page.url()).toMatch(pattern);
-}
 
 /** Scrolls the wheel to the middle of the viewport, clear of the sticky header. */
 async function centreWheel(page: Page) {

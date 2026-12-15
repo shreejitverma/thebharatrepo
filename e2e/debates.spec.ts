@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { rscFile } from './target';
+import { expectUrl } from './url';
 
 const FIXTURE_ID = 'debate.e2e-unpublished-fixture';
 const FIXTURE = '/debates/e2e-unpublished-fixture';
@@ -76,7 +78,7 @@ test.describe('the unpublished fixture draft never reaches the public build', ()
   test('its page is not built', async ({ page, request }) => {
     const res = await page.goto(FIXTURE);
     expect(res?.status()).toBe(404);
-    expect((await request.get(`${FIXTURE}.rsc`)).status()).toBe(404);
+    expect((await request.get(rscFile(FIXTURE))).status()).toBe(404);
   });
 
   test('no page links it: not the index, not its related entity, which links the published debate', async ({ page }) => {
@@ -103,6 +105,20 @@ test.describe('the unpublished fixture draft never reaches the public build', ()
     expect(manifest.counts.debates).toBe(BUILD.published.length);
     await page.goto('/data');
     await expect(page.locator('.data-counts div').filter({ hasText: /^debates/ }).locator('dd')).toHaveText(String(BUILD.published.length));
+  });
+
+  test('the files for crawlers and agents list every published debate and not the draft', async ({ request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const llms = await (await request.get('/llms.txt')).text();
+    for (const href of PUBLISHED) {
+      expect(sitemap).toContain(`<loc>https://www.thebharatrepo.com${href}</loc>`);
+      expect(llms).toContain(`https://www.thebharatrepo.com${href}.md`);
+      expect((await request.get(`${href}.md`)).status()).toBe(200);
+    }
+    expect(sitemap).not.toContain('e2e-unpublished-fixture');
+    expect(llms).not.toContain('e2e-unpublished-fixture');
+    expect((await request.get(`${FIXTURE}.md`)).status()).toBe(404);
+    expect((await request.get(FIXTURE, { headers: { Accept: 'text/markdown' } })).status()).toBe(404);
   });
 });
 
@@ -141,7 +157,7 @@ test.describe('search finds published debates', () => {
     const toggle = page.locator('.search-filters-toggle');
     if (await toggle.isVisible()) await toggle.click();
     await page.getByRole('group', { name: 'Kind' }).getByLabel(/^Debates/).check();
-    await expect(page).toHaveURL(/kind=debate/);
+    await expectUrl(page, /kind=debate/);
     await expect(status(page)).toHaveText(/results? for “date” with 1 filter\./);
     const hrefs = await results(page).evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThan(1);

@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Checks a deployed site the way a browser and an AI agent use it, and exits non-zero on any failure.
+#
+#   bash scripts/verify-production.sh https://www.thebharatrepo.com
+#
+# Run by CI after every production deploy (a failure rolls the Worker back) and on a schedule by
+# .github/workflows/production-monitor.yml. Guards against the 6 Dec 2026 outage: a cache that ignored Accept served
+# the Markdown renditions to browsers, so every page showed as plain text. The Markdown probes therefore run first,
+# and every page must then still come back to a browser as a styled HTML document.
+set -u
+BASE="${1:?usage: verify-production.sh <base-url>}"
+BROWSER='text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+fail=0
+
+get() { curl -s --retry 2 --retry-delay 3 --max-time 30 "${@:2}" "$BASE$1"; }
+bad() { echo "FAIL $*"; fail=1; }
+
+# A page for a browser: 200, text/html, a full document with a stylesheet.
+html() {
+  local headers code ct css start
+  headers="$(get "$1" -H "Accept: $BROWSER" -D - -o "$TMP/page" -w '\n%{http_code}')"
+  code="$(printf '%s' "$headers" | tail -n 1)"
+  ct="$(printf '%s' "$headers" | grep -i '^content-type:' | head -n 1 | tr -d '\r')"
+  css="$(grep -c 'rel="stylesheet"' "$TMP/page")"
+  start="$(head -c 15 "$TMP/page")"
+  if [ "$code" = 200 ] && printf '%s' "$ct" | grep -qi 'text/html' && [ "$css" -ge 1 ] && [ "$start" = '<!DOCTYPE html>' ]; then
+    echo "ok   $1"
+  else
+    bad "$1 (browser) status=$code [$ct] stylesheets=$css starts=[$start]"
+  fi
+}
+
+# A file: 200 and, when given, a media type.
+file() {
+  local out code ct
+  out="$(get "$1" -o /dev/null -w '%{http_code} %{content_type}')"
+  code="${out%% *}"
+  ct="${out#* }"
+  if [ "$code" = 200 ] && { [ -z "${2:-}" ] || printf '%s' "$ct" | grep -qi "$2"; }; then
+    echo "ok   $1"
+  else
+    bad "$1 status=$code [$ct] expected ${2:-200}"
+  fi
+}
+
+# A page asked for as Markdown (content negotiation): text/markdown with Vary: Accept.
+markdown() {
+  local headers
+  headers="$(get "$1" -H 'Accept: text/markdown' -D - -o /dev/null)"
+  if printf '%s' "$headers" | grep -qi '^content-type: text/markdown' && printf '%s' "$headers" | grep -qi '^vary:.*accept'; then
+    echo "ok   $1 (markdown)"
+  else
+    bad "$1 (markdown) $(printf '%s' "$headers" | grep -iE '^(http|content-type|vary)' | tr -d '\r' | tr '\n' ' ')"
+  fi
+}
+
+# Ask for Markdown first, twice, so that a cache keyed without Accept would hold the Markdown when the browser asks.
+for p in / /hi /archive/person/ashoka /hi/archive/person/ashoka /history/maurya-empire /kaalchakra; do
+  get "$p" -H 'Accept: text/markdown' -o /dev/null
+  get "$p" -H 'Accept: text/markdown' -o /dev/null
+done
+
+for p in / /hi /kaalchakra '/kaalchakra?view=map' /hi/kaalchakra /archive /hi/archive /archive/person/ashoka \
+  /hi/archive/person/ashoka /archive/polity/maurya-empire /history /hi/history /history/maurya-empire \
+  /hi/science/plastic-surgery /science /philosophy /literature /art-and-culture /music /language /search \
+  '/search?q=ashoka' /hi/search /sources /sources/thapar-2012-asoka-decline-mauryas /data /learn \
+  /learn/how-we-date-ashoka /debates /debates/date-of-the-buddha /methodology /corrections; do
+  html "$p"
+done
+
+for p in / /archive/person/ashoka /history/maurya-empire; do markdown "$p"; done
+
+file /data/manifest.json json
+file /data/archive.json json
+file /data/kaalchakra.json json
+file /pagefind/pagefind.js javascript
+file /robots.txt text/plain
+file /sitemap.xml xml
+file /llms.txt text
+file /home.md text/markdown
+file /archive/person/ashoka.md text/markdown
+file /auth.md text/markdown
+file /favicon.ico
+file /.well-known/api-catalog application/linkset+json
+file /.well-known/ai-catalog.json json
+file /.well-known/mcp/server-card.json application/mcp-server-card+json
+file /mcp/server-card application/mcp-server-card+json
+file /.well-known/agent-skills/index.json json
+file /.well-known/agent-card.json json
+file /.well-known/oauth-authorization-server json
+file /.well-known/oauth-protected-resource json
+file /.well-known/jwks.json json
+
+# The MCP server answers a JSON-RPC initialize.
+mcp="$(get /mcp -X POST -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"verify-production","version":"1"}}}')"
+if printf '%s' "$mcp" | grep -q '"serverInfo"'; then echo "ok   /mcp initialize"; else bad "/mcp initialize: $(printf '%s' "$mcp" | head -c 200)"; fi
+
+# The home page advertises the discovery files.
+link="$(get / -H "Accept: $BROWSER" -D - -o /dev/null | grep -i '^link:')"
+for rel in 'rel="alternate"' 'rel="api-catalog"' 'rel="describedby"' 'rel="service-desc"'; do
+  printf '%s' "$link" | grep -q "$rel" || bad "home Link header lacks $rel"
+done
+
+entities="$(get /data/manifest.json | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>{try{console.log(JSON.parse(s).counts.entities)}catch{console.log(0)}})')"
+echo "entities=$entities"
+[ "${entities:-0}" -ge 2000 ] || bad "only ${entities:-0} entities in /data/manifest.json"
+
+if [ "$fail" = 0 ]; then echo "RESULT PASS"; else echo "RESULT FAIL"; fi
+exit "$fail"

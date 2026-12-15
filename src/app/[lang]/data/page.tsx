@@ -1,9 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, formatCount, readManifest, type DataFile } from '@/lib/content/open-data';
 import { REPO_URL } from '@/lib/content/site-url';
+import { getGraph } from '@/lib/content/site';
+import JsonLd from '@/components/JsonLd';
+import { datasetJsonLd } from '@/lib/agents/jsonld';
 import { fmt } from '@/i18n/format';
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales';
 import type { Messages } from '@/i18n/messages';
@@ -15,7 +20,13 @@ type Terms = Messages['pages']['data'];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
-  return { title: t.pages.data.title, description: t.pages.data.description, alternates: alternates(locale, '/data') };
+  const alt = alternates(locale, '/data');
+  return {
+    title: t.pages.data.metaTitle,
+    description: t.pages.data.description,
+    alternates: alt,
+    ...socialMetadata({ locale, title: t.pages.data.metaTitle, description: t.pages.data.description, image: sitePageOg(locale, 'data'), canonical: alt.canonical as string }),
+  };
 }
 
 /**
@@ -57,6 +68,14 @@ export default async function DataPage({ params }: { params: Params }) {
 
   return (
     <div className="main-content data-page">
+      <JsonLd
+        data={datasetJsonLd(manifest, {
+          locale,
+          // archive.json carries every usable translation, under translations.<code>.
+          languages: [DEFAULT_LOCALE, ...getGraph().translations.keys()],
+          sizes: Object.fromEntries([...Object.keys(DATA_FILES), 'manifest.json'].map((name) => [name, fs.statSync(path.join(DATA_DIR, name)).size])),
+        })}
+      />
       <div className="prose-wrap">
         <p className="eyebrow">{x.eyebrow}</p>
         <h1>{x.heading}</h1>

@@ -22,7 +22,7 @@ Two subsets with no character anywhere on the site, cyrillic-ext and greek-ext, 
 ## Scripts covered
 
 Latin (with the latin-ext subset for IAST diacritics), Devanagari, Greek, Cyrillic and Vietnamese.
-Devanagari is covered in all three roles, so the Hindi site (`/hi`) needed no new file: Tiro Devanagari Hindi for headings, Noto Sans for interface text, and Noto Serif Devanagari for reading text (`--font-read` in `src/app/globals.css` falls through Noto Serif to it).
+Devanagari is covered in all three roles, so the Hindi site (`/hi`) needed no new file: Tiro Devanagari Hindi for headings, Noto Sans for interface text, and Noto Serif Devanagari for reading text (on a Devanagari page, `--font-read` in `src/app/globals.css` falls through Noto Serif to it; a Latin page does not name it).
 Noto Serif Devanagari is the weight 400 file only, so bold Devanagari reading text is synthesised by the browser.
 Each language preloads the subsets its first screen needs (`preloadFonts` in `src/i18n/locales.ts`); every other subset loads on demand through its `unicode-range`.
 A language in another script needs its Noto family added here in the same way, with its licence text in `licenses/` and a row in the table above.

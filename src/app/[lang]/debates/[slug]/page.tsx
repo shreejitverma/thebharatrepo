@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { socialMetadata } from '@/lib/seo/metadata';
+import { metaDescription } from '@/lib/seo/text';
+import { debateOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import EntityNames from '@/components/EntityNames';
@@ -7,8 +10,11 @@ import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import TranslationNotice from '@/components/TranslationNotice';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/agents/jsonld';
 import { getGraph, getIndex, issueUrl } from '@/lib/content/site';
 import { debateHref, debatePlacement, placementLabel, visibleDebates } from '@/lib/content/debates';
+import { markdownAlternate } from '@/lib/agents/pages';
 import { primaryDating } from '@/components/kaalchakra/shared';
 import { toKcItem } from '@/lib/content/kaalchakra';
 import { withTraditionMark } from '@/lib/content/lens';
@@ -43,11 +49,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!d) return {};
   return {
     title: d.title,
-    description: d.summary,
-    openGraph: { title: d.title, description: d.summary },
+    description: metaDescription(d.summary),
+    ...socialMetadata({ locale, title: d.title, description: metaDescription(d.summary), image: debateOg(locale, d), canonical: alternates(locale, debateHref(d), [DEFAULT_LOCALE]).canonical as string }),
     // Debates are not translated yet: a page in another language shows the English text, so it is not a translation
-    // and its canonical URL is the English page.
-    alternates: alternates(locale, debateHref(d), [DEFAULT_LOCALE]),
+    // and its canonical URL is the English page. A draft has no Markdown rendition: only published debates are written out.
+    alternates: { ...alternates(locale, debateHref(d), [DEFAULT_LOCALE]), ...(d.published ? markdownAlternate(locale, debateHref(d)) : {}) },
     robots: d.published ? undefined : { index: false, follow: false },
   };
 }
@@ -96,6 +102,7 @@ export default async function DebatePage({ params }: { params: Params }) {
     // Only a published debate is marked for the search index; the indexer also lists published debates only.
     <div className="main-content" data-pagefind-body={d.published ? true : undefined}>
       {d.published ? <SearchIndexMeta title={d.title} names={d.alternates} kind="debate" when={place ? placementLabel(place, tf) : undefined} filters={{ kind: ['debate'] }} /> : null}
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.debates, path: '/debates' }, { name: d.title, path: debateHref(d) }])} />
       <nav className="breadcrumbs" aria-label={m.breadcrumb} data-pagefind-ignore>
         <Link href={href('/debates')}>{t.common.nav.debates}</Link>
       </nav>

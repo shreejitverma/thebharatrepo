@@ -428,7 +428,7 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
           ) : null}
           {current && total > 0 ? (
             <>
-              <ol className="search-results" ref={listRef} onKeyDown={onListKeyDown} aria-label={t.results}>
+              <ol className="search-results" ref={listRef} onKeyDown={onListKeyDown} aria-label={t.results} aria-busy={!current.complete}>
                 {current.items.map((d) => (
                   <ResultItem key={d.url} data={d} kindLabels={kindLabels} labels={labels} />
                 ))}

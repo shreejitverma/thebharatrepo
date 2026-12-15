@@ -16,6 +16,7 @@ import {
   PRECISIONS,
   GRADES,
   DATING_METHODS,
+  ENTITY_ID,
   ENTITY_TYPES,
   KINDS,
   RELATION_KINDS,
@@ -29,7 +30,6 @@ import {
 export * from './labels';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const ENTITY_ID = new RegExp(`^(${ENTITY_TYPES.join('|')})\\.[a-z0-9]+(?:-[a-z0-9]+)*$`);
 export const SOURCE_ID = /^src\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 /** Language tag: language, optional script, optional region ("sa-Deva", "hi", "ta-Latn", "zh-Hant"). */
 export const BCP47 = /^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?$/;

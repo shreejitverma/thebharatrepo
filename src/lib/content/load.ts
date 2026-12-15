@@ -25,6 +25,7 @@ import { watchContent, type ContentWatch } from './watch';
 import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
 import type { z } from 'zod';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '../../i18n/locales';
+import { deploymentHost } from '../hosting/target';
 import {
   ArticleTranslationFrontmatterSchema,
   EntityTranslationSchema,
@@ -131,11 +132,28 @@ export const CONTENT_DIR = path.join(ROOT, 'content');
  * Content roots, colon-separated, relative to the repo root. Default "content".
  * Staging batches validate with CONTENT_ROOTS=content:staging/<batch> so they see published content plus their own.
  */
-export function contentRoots(): string[] {
-  return (process.env.CONTENT_ROOTS ?? 'content')
+export function contentRoots(env: Readonly<Record<string, string | undefined>> = process.env): string[] {
+  return (env.CONTENT_ROOTS ?? 'content')
     .split(':')
     .filter(Boolean)
     .map((r) => path.join(ROOT, r));
+}
+
+/**
+ * The end-to-end fixture content, loaded beside the real content by `npm run build:e2e` and the Playwright
+ * preview server. Besides the unpublished debate draft it holds a published entity that is never translated
+ * (e2e/i18n-samples.ts), which would show on every list of a build that loads this root.
+ */
+export const E2E_FIXTURE_ROOT = path.join(ROOT, 'e2e', 'fixtures', 'content');
+
+/** Throws if a deployment build, for Vercel or Cloudflare, would load the e2e fixture content, which would publish its test records. */
+export function assertFixturesNotDeployed(env: Readonly<Record<string, string | undefined>> = process.env): void {
+  const host = deploymentHost(env);
+  if (!host) return;
+  if (contentRoots(env).some((root) => path.resolve(root) === E2E_FIXTURE_ROOT)) {
+    const build = host === 'Vercel' ? 'npm run build' : 'npm run build:cloudflare';
+    throw new Error(`CONTENT_ROOTS names e2e/fixtures/content, whose test records must never be deployed: unset CONTENT_ROOTS for a ${host} build (\`${build}\`), and use \`npm run build:e2e\` or \`npm run build:cloudflare:e2e\` only for the end-to-end tests.`);
+  }
 }
 
 /** Articles root. ARTICLES_ROOT="" skips articles (used by entity-only staging batches). */

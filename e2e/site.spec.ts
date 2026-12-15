@@ -2,6 +2,9 @@ import { createHash } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
+import { untranslatedEntity } from './i18n-samples';
+import { CLOUDFLARE, rscPayload } from './target';
+import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
 const ENTITY = '/archive/artifact/ashoka-major-rock-edict-xiii';
@@ -70,7 +73,7 @@ async function listCount(page: Page): Promise<number> {
 
 /** The address bar follows the state after a short debounce. */
 async function settledUrl(page: Page, pattern: RegExp): Promise<URL> {
-  await expect(page).toHaveURL(pattern);
+  await expectUrl(page, pattern);
   return new URL(page.url());
 }
 
@@ -214,7 +217,7 @@ test.describe('content pages', () => {
     await page.goto('/');
     await page.getByRole('searchbox', { name: 'Search the archive' }).fill('Ashoka');
     await page.getByRole('searchbox', { name: 'Search the archive' }).press('Enter');
-    await expect(page).toHaveURL(/\/search\?q=Ashoka/);
+    await expectUrl(page, /\/search\?q=Ashoka/);
     await expect(page.locator('.search-result').first()).toBeVisible();
   });
 });
@@ -226,17 +229,17 @@ test.describe('navigation', () => {
     const nav = page.getByRole('navigation', { name: 'Main' });
 
     await nav.getByRole('link', { name: 'Kaalchakra' }).click();
-    await expect(page).toHaveURL(/\/kaalchakra$/);
+    await expectUrl(page, /\/kaalchakra$/);
     await expect(page.locator('h1')).toHaveText('The wheel of time');
     await expect(page.locator('.kc-toolbar:not(.kc-skeleton)')).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Kaalchakra' })).toHaveAttribute('aria-current', 'page');
 
     await nav.getByRole('link', { name: 'Archive' }).click();
-    await expect(page).toHaveURL(/\/archive$/);
+    await expectUrl(page, /\/archive$/);
     await expect(nav.getByRole('link', { name: 'Archive' })).toHaveAttribute('aria-current', 'page');
 
     await nav.getByRole('link', { name: 'History' }).click();
-    await expect(page).toHaveURL(/\/history$/);
+    await expectUrl(page, /\/history$/);
     const article = page.locator('a.card').first();
     const title = (await article.locator('h2, h3').first().textContent())!.trim();
     await article.click();
@@ -245,9 +248,9 @@ test.describe('navigation', () => {
     await expect(nav.getByRole('link', { name: 'History' })).toHaveAttribute('aria-current', 'page');
 
     await page.goBack();
-    await expect(page).toHaveURL(/\/history$/);
+    await expectUrl(page, /\/history$/);
     await page.getByRole('link', { name: 'The Bharat Repo, home' }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await expectUrl(page, /\/$/);
     expect(errors).toEqual([]);
   });
 
@@ -276,7 +279,7 @@ test.describe('navigation', () => {
       ['Corrections log', '/corrections'],
     ] as const) {
       await footer.getByRole('link', { name }).click();
-      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expectUrl(page, new RegExp(`${path}$`));
       await expect(page.locator('h1')).toBeVisible();
     }
   });
@@ -287,7 +290,7 @@ test.describe('navigation', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#main$/);
+    await expectUrl(page, /#main$/);
   });
 
   test('an entity page opens the Kaalchakra focused on it', async ({ page }) => {
@@ -305,9 +308,7 @@ test.describe('navigation', () => {
     await page.locator('.kc-list button').first().click();
     const name = (await page.locator('.kc-panel h2').textContent())!.trim();
     await page.locator('.kc-panel .btn--primary').click();
-    // Poll the URL instead of toHaveURL: each failed toHaveURL retry snapshots the whole page's accessibility tree,
-    // which on the full List view blocks the very navigation being waited for (see e2e/wheel-motion.spec.ts).
-    await expect.poll(() => page.url()).toMatch(/\/archive\//);
+    await expectUrl(page, /\/archive\//);
     await expect(page.locator('h1')).toHaveText(name);
   });
 });
@@ -383,9 +384,12 @@ test.describe('Kaalchakra server placeholder', () => {
     // A soft navigation to /kaalchakra downloads this payload before the router commits the URL. It holds the
     // placeholder (about 37 KB), which does not grow with the archive; when the placeholder drew every mark it was
     // 944 KB. The items load on the client from KC_ITEMS_URL.
-    const res = await request.get('/kaalchakra', { headers: { RSC: '1' } });
-    expect(res.headers()['content-type']).toContain('text/x-component');
+    const res = await rscPayload(request, '/kaalchakra');
+    expect(res.status()).toBe(200);
+    // A static export serves the payload as a plain text file; the router accepts either type.
+    expect(res.headers()['content-type']).toContain(CLOUDFLARE ? 'text/plain' : 'text/x-component');
     const body = await res.body();
+    expect(body.toString('utf8')).toContain('kc-skeleton');
     expect(body.toString('utf8')).not.toContain('kc-mark');
     expect(body.length).toBeLessThan(64 * 1024);
   });
@@ -399,7 +403,7 @@ test.describe('Kaalchakra', () => {
     await mark.click({ force: true });
     const heading = page.locator('.kc-panel h2');
     await expect(heading).not.toHaveText('One wheel, two lenses');
-    await expect(page).toHaveURL(/[?&]id=/);
+    await expectUrl(page, /[?&]id=/);
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible();
   });
 
@@ -480,7 +484,7 @@ test.describe('Kaalchakra', () => {
     await openKaalchakra(page, '?view=list');
     await showFilters(page);
     await page.getByLabel('Filter entries').fill('zzzzqqqq');
-    await expect(page.getByText('0 entries match these filters.')).toBeVisible();
+    await page.getByText('0 entries match these filters.').waitFor();
   });
 
   test('kind filters narrow every view and are reflected in the URL', async ({ page }) => {
@@ -542,7 +546,7 @@ test.describe('Kaalchakra', () => {
       await page.getByRole('button', { name: 'Zoom out' }).click();
       await expect(range).toHaveText(whole);
       // The whole axis is the default, so it leaves the URL.
-      await expect(page).not.toHaveURL(/win=/);
+      await expectUrl(page, /win=/, { isNot: true });
     });
 
     test('the keyboard zooms and pans the river', async ({ page }) => {
@@ -566,7 +570,7 @@ test.describe('Kaalchakra', () => {
       await expect(page.locator('.kc-river')).toBeVisible();
       await expect(viewButton(page, 'River')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.kc-river-controls span')).toContainText('BCE');
-      await expect(page).toHaveURL(/view=river/);
+      await expectUrl(page, /view=river/);
     });
   });
 
@@ -577,13 +581,13 @@ test.describe('Kaalchakra', () => {
 
       await lensButton(page, 'Tradition').click();
       await expect(lensButton(page, 'Tradition')).toHaveAttribute('aria-pressed', 'true');
-      await expect(page).toHaveURL(/lens=tradition/);
+      await expectUrl(page, /lens=tradition/);
       await expect.poll(() => listCount(page)).toBeLessThan(all);
       const trad = await listCount(page);
       expect(trad).toBeGreaterThan(0);
 
       await lensButton(page, 'Scholarship').click();
-      await expect(page).toHaveURL(/lens=scholarship/);
+      await expectUrl(page, /lens=scholarship/);
       await expect.poll(() => listCount(page)).toBeLessThan(all);
       const schol = await listCount(page);
       expect(schol).toBeGreaterThan(trad);
@@ -592,7 +596,7 @@ test.describe('Kaalchakra', () => {
 
       await lensButton(page, 'Both lenses').click();
       await expect.poll(() => listCount(page)).toBe(all);
-      await expect(page).not.toHaveURL(/lens=/);
+      await expectUrl(page, /lens=/, { isNot: true });
     });
 
     test('the selected record shows only the datings of the current lens', async ({ page }) => {
@@ -651,7 +655,7 @@ test.describe('Kaalchakra', () => {
       const href = await firstEntityHref(page);
       const [, , type, slug] = href.split('/');
       await openKaalchakra(page, `?view=list&id=${type}.${slug}`);
-      await expect(page.locator('.kc-list')).toBeVisible();
+      await page.locator('.kc-list').waitFor();
       await expect(page.locator('.kc-list button[aria-current="true"]')).toHaveCount(1);
       await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', href);
     });
@@ -659,12 +663,12 @@ test.describe('Kaalchakra', () => {
     test('Back and Forward restore earlier states', async ({ page }) => {
       await openKaalchakra(page, '?view=list&lens=tradition');
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
-      await expect(page).toHaveURL(/\/archive$/);
+      await expectUrl(page, /\/archive$/);
       await page.goBack();
-      await expect(page.locator('.kc-list')).toBeVisible();
+      await page.locator('.kc-list').waitFor();
       await expect(lensButton(page, 'Tradition')).toHaveAttribute('aria-pressed', 'true');
       await page.goForward();
-      await expect(page).toHaveURL(/\/archive$/);
+      await expectUrl(page, /\/archive$/);
     });
 
     test('malformed parameters fall back to the defaults without errors', async ({ page }) => {
@@ -693,7 +697,7 @@ test.describe('Kaalchakra', () => {
       await openKaalchakra(page, '?view=list');
       const total = Number((await page.locator('.kc-intro').textContent())!.match(/^(\d+) entries/)![1]);
       const list = page.locator('.kc-canvas > .kc-list');
-      await expect(list).toBeVisible();
+      await list.waitFor();
       const first = await list.boundingBox();
       await listComplete(page);
       await expect(list.locator('li')).toHaveCount(total);
@@ -730,7 +734,7 @@ test.describe('Kaalchakra', () => {
 
       test('the list is the default view, and links say so', async ({ page }) => {
         await openKaalchakra(page);
-        await expect(page.locator('.kc-list')).toBeVisible();
+        await page.locator('.kc-list').waitFor();
         await expect(viewButton(page, 'List')).toHaveAttribute('aria-pressed', 'true');
         await expect(page.locator('.kc-canvas .kc-wheel')).toHaveCount(0);
         // A shared link must open the list for everyone, not only for readers who prefer reduced motion.
@@ -748,6 +752,57 @@ test.describe('Kaalchakra', () => {
   });
 });
 
+test.describe('Kaalchakra data files', () => {
+  const ASHOKA = 'artifact.ashoka-major-rock-edict-xiii';
+
+  test('the first paint loads only the core; an entry and the filter load their text when used', async ({ page }) => {
+    const data: string[] = [];
+    page.on('request', (r) => {
+      const { pathname } = new URL(r.url());
+      if (pathname.startsWith('/data/')) data.push(pathname);
+    });
+    await openKaalchakra(page, '?view=list');
+    await listComplete(page);
+    // The preload hint and the fetch may each show as a request for the core.
+    expect([...new Set(data)]).toEqual(['/data/kaalchakra.json']);
+
+    await page.locator('.kc-list button').first().click();
+    await expect(page.locator('.kc-panel h2')).not.toHaveText('One wheel, two lenses');
+    await expect(page.locator('.kc-panel__summary')).not.toHaveText('Loading the summary.');
+    expect(data.some((p) => p.startsWith('/data/kaalchakra/'))).toBe(true);
+    expect(data).not.toContain('/data/kaalchakra-search.json');
+
+    await showFilters(page);
+    await page.getByLabel('Filter entries').focus();
+    await expect.poll(() => data.includes('/data/kaalchakra-search.json')).toBe(true);
+  });
+
+  test('a link to an entry paints its panel complete, with no loading state', async ({ page, request }) => {
+    const text = await (await request.get(`/data/kaalchakra/${ASHOKA}.json`)).json();
+    await openKaalchakra(page, `?view=list&id=${ASHOKA}`);
+    // Read at once, without waiting: the panel arrives in the same commit as the live toolbar.
+    expect(await page.locator('.kc-panel__summary').evaluate((el) => el.textContent)).toBe(text.summary);
+    expect(await page.locator('.kc-panel .name-iast').evaluate((el) => el.textContent)).toBe(text.iast);
+  });
+
+  test('a filter link matches summaries, not only names, from its first paint', async ({ page, request }) => {
+    const core = await (await request.get('/data/kaalchakra.json')).json();
+    const search = await (await request.get('/data/kaalchakra-search.json')).json();
+    expect(search.version).toBe(core.version);
+    const items = core.items as { id: string; name: string; datings: unknown[] }[];
+    const hay = (i: { id: string; name: string }) => `${i.name} ${search.text[i.id]}`.toLowerCase();
+    // A word that appears in some summaries but in no entry's name, so only the search text can match it.
+    const names = items.map((i) => i.name.toLowerCase()).join(' ');
+    const counts = new Map<string, number>();
+    for (const i of items) for (const w of new Set(String(search.text[i.id]).toLowerCase().match(/[a-z]{8,}/g))) counts.set(w, (counts.get(w) ?? 0) + 1);
+    const word = [...counts].find(([w, n]) => n >= 3 && n <= 12 && !names.includes(w))![0];
+    const expected = items.filter((i) => i.datings.length > 0 && hay(i).includes(word)).length;
+
+    await openKaalchakra(page, `?view=list&q=${word}`);
+    expect(await listCount(page)).toBe(expected);
+  });
+});
+
 test.describe('merged entities keep their old URLs', () => {
   const OLD = '/archive/concept/rigvedic-sarasvati';
   const NEW = '/archive/concept/ghaggar-hakra-sarasvati-debate';
@@ -757,7 +812,7 @@ test.describe('merged entities keep their old URLs', () => {
     expect(res.status()).toBe(308);
     expect(new URL(res.headers()['location'], 'http://x').pathname).toBe(NEW);
     await page.goto(OLD);
-    await expect(page).toHaveURL(NEW);
+    await expectUrl(page, NEW);
     await expect(page.locator('h1')).toHaveText('Ghaggar-Hakra Palaeochannel and the Sarasvati Identification');
   });
 
@@ -770,7 +825,7 @@ test.describe('merged entities keep their old URLs', () => {
     await page.goto('/kaalchakra?view=list&id=event.dholavira-unesco-inscription');
     await expect(page.locator('.kc-list button[aria-current="true"]')).toHaveCount(1);
     await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', '/archive/site/dholavira');
-    await expect(page).toHaveURL(/[?&]id=site\.dholavira(&|$)/);
+    await expectUrl(page, /[?&]id=site\.dholavira(&|$)/);
   });
 });
 
@@ -784,10 +839,154 @@ test.describe('renamed sources keep their old URLs', () => {
       expect(res.status()).toBe(308);
       expect(new URL(res.headers()['location'], 'http://x').pathname).toBe(now);
       await page.goto(old);
-      await expect(page).toHaveURL(now);
+      await expectUrl(page, now);
       await expect(page.locator('h1')).toHaveText(title);
     });
   }
+});
+
+test.describe('files for search engines and AI agents', () => {
+  const SITE = 'https://www.thebharatrepo.com';
+
+  test('robots.txt allows every crawler, states the content signals and names the sitemap', async ({ request }) => {
+    const res = await request.get('/robots.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^text\/plain/);
+    const text = await res.text();
+    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n');
+    expect(text).not.toMatch(/^Disallow:/m);
+    expect(text).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  });
+
+  test('sitemap.xml lists the site pages and content pages, and no search or printable page', async ({ request }) => {
+    const res = await request.get('/sitemap.xml');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^(application|text)\/xml/);
+    const xml = await res.text();
+    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9" xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml">/);
+    for (const path of ['/', '/kaalchakra', '/methodology', '/data', ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka']) {
+      expect(xml).toContain(`<loc>${SITE}${path === '/' ? '/' : path}</loc>`);
+    }
+    expect(xml).not.toContain('/search');
+    expect(xml).not.toContain('/print<');
+  });
+
+  test('sitemap.xml lists the Hindi pages that exist in Hindi, with their alternates, and never a page in the English fallback', async ({ request }) => {
+    test.slow();
+    const xml = await (await request.get('/sitemap.xml')).text();
+    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({ loc: m[1].match(/<loc>(.*?)<\/loc>/)![1], body: m[1] }));
+    const ashoka = urls.find((u) => u.loc === `${SITE}/hi/archive/person/ashoka`);
+    expect(ashoka).toBeDefined();
+    for (const [lang, href] of [['en', `${SITE}/archive/person/ashoka`], ['hi', `${SITE}/hi/archive/person/ashoka`], ['x-default', `${SITE}/archive/person/ashoka`]]) {
+      expect(ashoka!.body).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
+    }
+    for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources/thapar-2012-asoka-decline-mauryas']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
+    // An entity with no Hindi translation, chosen from the build because translation keeps growing (e2e/i18n-samples.ts),
+    // and a debate (debates are not translated): English only, with no alternates.
+    for (const path of [(await untranslatedEntity(request)).path, '/debates/date-of-the-buddha']) {
+      expect(urls.map((u) => u.loc)).not.toContain(`${SITE}/hi${path}`);
+      expect(urls.find((u) => u.loc === `${SITE}${path}`)!.body).not.toContain('xhtml:link');
+    }
+    // Every Hindi URL listed is a page of its own: served, and canonical to itself.
+    const hindi = urls.filter((u) => u.loc.startsWith(`${SITE}/hi/archive/`) || u.loc.startsWith(`${SITE}/hi/learn/`) || u.loc.startsWith(`${SITE}/hi/science/`));
+    expect(hindi.length).toBeGreaterThan(0);
+    for (const { loc } of hindi) {
+      const res = await request.get(loc.slice(SITE.length));
+      expect(res.status(), loc).toBe(200);
+      expect(await res.text(), loc).toContain(`<link rel="canonical" href="${loc}"/>`);
+    }
+  });
+
+  test('llms.txt is the reading guide, linking Markdown pages and the open data', async ({ request }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toMatch(/^text\/plain/);
+    const text = await res.text();
+    expect(text.split('\n')[0]).toBe('# The Bharat Repo');
+    expect(text).toContain(`(${SITE}${ARTICLE_WITH_TABLE}.md)`);
+    expect(text).toContain(`(${SITE}/data/archive.json)`);
+  });
+
+  for (const path of [ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka', '/debates/date-of-the-buddha']) {
+    test(`${path} has a Markdown version, advertised by the page and served for Accept: text/markdown`, async ({ request, page }) => {
+      // Three requests and a full page load; a loaded Firefox runner took 22 s for the set.
+      test.slow();
+      const md = await request.get(`${path}.md`);
+      expect(md.status()).toBe(200);
+      expect(md.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(md.headers().link).toBe(`<${SITE}${path}>; rel="canonical"`);
+      const text = await md.text();
+      expect(text).toMatch(new RegExp(`^---\\ntitle: .+\\nurl: ${SITE}${path}\\n`));
+      expect(text).toContain(`- Canonical page: ${SITE}${path}`);
+
+      const negotiated = await request.get(path, { headers: { Accept: 'text/markdown, text/html;q=0.8' } });
+      expect(negotiated.status()).toBe(200);
+      expect(negotiated.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+      expect(await negotiated.text()).toBe(text);
+
+      const html = await page.goto(path);
+      expect(html?.headers()['content-type']).toMatch(/^text\/html/);
+      expect(html?.headers().link).toContain(`<${path}.md>; rel="alternate"; type="text/markdown"`);
+      await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', `${SITE}${path}.md`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${path}`);
+    });
+  }
+
+  test('a Hindi page is HTML in Hindi, with Hindi structured data and no Markdown alternate', async ({ request }) => {
+    const path = '/archive/person/ashoka';
+    // Markdown negotiation is for the English URLs only: the Hindi URL stays HTML whatever the Accept header.
+    for (const accept of ['text/html', 'text/markdown']) {
+      const res = await request.get(`/hi${path}`, { headers: { Accept: accept } });
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toMatch(/^text\/html/);
+      expect(res.headers().link ?? '').not.toContain('text/markdown');
+      const html = await res.text();
+      expect(html).toMatch(/<html lang="hi"/);
+      expect(html).not.toContain('type="text/markdown"');
+      const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const webPage = data.flatMap((b) => b['@graph'] ?? [b]).find((n: { '@type': string }) => n['@type'] === 'WebPage');
+      expect(webPage).toMatchObject({ '@id': `${SITE}/hi${path}`, url: `${SITE}/hi${path}`, inLanguage: 'hi' });
+    }
+  });
+
+  test('pages carry schema.org structured data', async ({ request }) => {
+    // Read from the served HTML, as a crawler does, without rendering seven pages in the browser.
+    const types = async (path: string) => {
+      const html = await (await request.get(path)).text();
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      return blocks.flatMap((b) => (b['@graph'] ?? [b]).map((n: { '@type': string }) => n['@type']));
+    };
+    expect(await types('/')).toEqual(['WebSite', 'Organization']);
+    // Every content page also carries its breadcrumb trail.
+    expect(await types(ENTITY)).toEqual(['WebPage', 'CreativeWork', 'BreadcrumbList']);
+    expect(await types('/archive/person/ashoka')).toEqual(['WebPage', 'Person', 'BreadcrumbList']);
+    expect(await types(ARTICLE_WITH_TABLE)).toEqual(['Article', 'BreadcrumbList']);
+    expect(await types('/sources/thapar-2012-asoka-decline-mauryas')).toEqual(['Book', 'BreadcrumbList']);
+    expect(await types('/learn/how-we-date-ashoka')).toEqual(['Course', 'BreadcrumbList']);
+    expect(await types('/history')).toEqual(['BreadcrumbList']);
+    expect(await types('/data')).toEqual(['Dataset']);
+  });
+
+  test('pages name a large social image that is served, and the language\'s Atom feed', async ({ request }) => {
+    for (const path of ['/', ARTICLE_WITH_TABLE, '/archive/person/ashoka', '/hi/history/maurya-empire']) {
+      const html = await (await request.get(path)).text();
+      expect(html, path).toContain('<meta name="twitter:card" content="summary_large_image"/>');
+      const image = /<meta property="og:image" content="([^"]*)"/.exec(html)?.[1];
+      expect(image, path).toMatch(new RegExp(`^${SITE}/og/(en|hi)/.+\\.png$`));
+      expect(html, path).toMatch(/<meta property="og:image:alt" content="[^"]+"/);
+      const png = await request.get(image!.slice(SITE.length));
+      expect(png.status(), image).toBe(200);
+      expect(png.headers()['content-type']).toBe('image/png');
+      expect((await png.body()).length).toBeLessThan(80 * 1024);
+      const feed = path.startsWith('/hi') ? '/hi/feed.xml' : '/feed.xml';
+      expect(html, path).toMatch(new RegExp(`<link rel="alternate" type="application/atom\\+xml" title="[^"]+" href="${feed.replace(/[.]/g, '\\.')}"/>`));
+    }
+    for (const feed of ['/feed.xml', '/hi/feed.xml', '/history/feed.xml']) {
+      const response = await request.get(feed);
+      expect(response.status(), feed).toBe(200);
+      expect(await response.text()).toMatch(/^<\?xml version="1\.0" encoding="utf-8"\?>\n<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);
+    }
+  });
 });
 
 test('open data page links every export file, each matching its manifest checksum', async ({ page, request }) => {
