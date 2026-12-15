@@ -1,0 +1,74 @@
+id: artifact.brahmastra
+type: artifact
+kind: dharma
+names:
+  en: "Brahma weapon"
+  iast: "Brahmāstra"
+  native: "ब्रह्मास्त्र"
+  alternates:
+    - "Brahmastra"
+summary: >-
+  In the Valmiki Ramayana, the divine weapon of Brahma, which Vishvamitra names among the weapons he
+  gives Rama. Vishvamitra had once loosed it at Vasishtha, whose staff swallowed it; Rama sends it after
+  the crow that wounded Sita, Indrajit binds Hanuman with it, and Lakshmana kills Atikaya with it.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra gives Rama the Brahma weapon among his divine weapons; earlier, in his contest with
+      Vasishtha, he had launched the brahmastra, the three worlds took fright, and Vasishtha swallowed
+      it with his staff of brahmanic power.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.26.6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.14-16" }
+  - text: >-
+      Sita reminds Rama, through Hanuman, that he once charged a blade of grass with the Brahma weapon
+      against a crow that had harmed her, and since the weapon could not be made vain it took the crow's
+      right eye.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.26-33" }
+  - text: >-
+      Indrajit binds Hanuman with the Grandsire's weapon, and Hanuman submits to it in honour of
+      Brahma's boon; in the war Lakshmana, advised by Vayu, kills the armoured Atikaya with an arrow
+      charged with it, and Rama forbids him to use it to destroy every rakshasa for the sake of one.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.46.34-40" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.97-104" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.67.36-38" }
+relations:
+  - { kind: related-to, target: artifact.krishashva-weapons, note: "Named among the weapons Vishvamitra gives Rama (1.26.6)" }
+  - { kind: related-to, target: event.vishvamitra-shabala, note: "Vasishtha swallows it with his staff (1.55.14-16)" }
+  - { kind: related-to, target: event.indrajit-binds-hanuman, note: "Indrajit binds Hanuman with it (5.46.34-38)" }
+  - { kind: related-to, target: event.atikaya-slain, note: "Lakshmana kills Atikaya with it (6.59.98-104)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.26.6" }
+tags: [ramayana, weapon, astra, brahma]
+review: { status: draft, author: claude-opus-5-5 }

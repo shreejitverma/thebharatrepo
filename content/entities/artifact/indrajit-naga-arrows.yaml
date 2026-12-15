@@ -1,0 +1,67 @@
+id: artifact.indrajit-naga-arrows
+type: artifact
+kind: dharma
+names:
+  en: "Indrajit's serpent arrows"
+  iast: "Nāgamaya śara"
+  native: "नागमय शर"
+  qualifier: "the arrows that bind Rama and Lakshmana"
+summary: >-
+  In the Valmiki Ramayana, the arrows made of serpents that Indrajit, invisible by sorcery, looses at
+  Rama and Lakshmana until both lie bound in a mesh of shafts. Garuda, who frees them, says the arrows
+  are the serpent sons of Kadru, turned into shafts by rakshasa magic.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Having lost his chariot to Angada, Indrajit vanishes and pierces Rama and Lakshmana all over with
+      terrible arrows made of serpents.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.28-30" }
+  - text: >-
+      The brothers' bodies are covered without a gap by serpents that have become arrows, and they bleed
+      like flowering kimshuka trees.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.35.7-9" }
+  - text: >-
+      Garuda says that no god or asura could undo this bond of arrows made by Indrajit's sorcery, that
+      the arrows are Kadru's fanged serpent sons, and that he has come out of friendship to free the
+      brothers.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.47-52" }
+relations:
+  - { kind: related-to, target: person.indrajit, note: "Looses the arrows (6.34.30)" }
+  - { kind: related-to, target: person.garuda, note: "Frees the brothers from them (6.40.48-52)" }
+  - { kind: related-to, target: event.indrajit-serpent-binding, note: "The binding they make (6.34-40)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.34.30" }
+tags: [ramayana, weapon, arrow, indrajit]
+review: { status: draft, author: claude-opus-5-5 }

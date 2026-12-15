@@ -1,0 +1,62 @@
+id: artifact.sita-ornaments
+type: artifact
+kind: dharma
+names:
+  en: "Sita's upper garment and ornaments"
+  iast: "Sītāyā uttarīyam ābharaṇāni ca"
+  native: "सीताया उत्तरीयम् आभरणानि च"
+  qualifier: "dropped by Sita among the vanaras during her abduction"
+summary: >-
+  In the Valmiki Ramayana, the gold-coloured silk upper garment and the jewels that Sita drops among
+  five vanaras on a mountain top as Ravana carries her off, hoping they will tell Rama. Sugriva keeps
+  them in a cave and later shows them to Rama, who knows them at once and is overcome by grief.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Carried through the air, Sita sees five vanara chiefs on a peak and lets fall among them her
+      golden silk upper garment and her ornaments, in the hope that they will tell Rama; Ravana, in his
+      haste, does not notice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.52.1-3" }
+  - text: >-
+      Sugriva tells Rama that he and his companions saw a woman crying out Rama's name and picked up the
+      garment and jewels she dropped; he brings them from a mountain cave, and Rama, weeping, presses
+      them to his heart and asks where she was taken.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.6.8-20" }
+relations:
+  - { kind: related-to, target: person.sita, note: "Drops them during the abduction (3.52.2)" }
+  - { kind: related-to, target: person.sugriva, note: "Keeps them and shows them to Rama (4.6.9-13)" }
+  - { kind: related-to, target: event.rama-sugriva-alliance, note: "Shown to Rama when the alliance is made (4.6.13)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.52.2" }
+tags: [ramayana, jewel, token, sita]
+review: { status: draft, author: claude-opus-5-5 }

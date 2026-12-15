@@ -1,0 +1,63 @@
+id: artifact.golden-sita
+type: artifact
+kind: dharma
+names:
+  en: "Golden image of Sita"
+  iast: "Kāñcanī Sītā"
+  native: "काञ्चनी सीता"
+  alternates:
+    - "Golden Sita"
+summary: >-
+  In the Uttarakanda of the Valmiki Ramayana, the golden likeness of his wife that Rama orders Bharata
+  to bring at the head of the procession to his horse sacrifice, to stand for Sita in the rite. After
+  Sita has returned to the earth Rama takes no other wife, and at every sacrifice a golden Janaki takes
+  the wife's place.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Planning the horse sacrifice, Rama orders that Bharata go ahead of the procession with his golden
+      wife, fit to be consecrated for the rite.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.82.17-19" }
+  - text: >-
+      After the sacrifice, grieving for Vaidehi, Rama chooses no other wife; at each of his sacrifices a
+      golden Janaki serves as the wife.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.89.1-4" }
+relations:
+  - { kind: related-to, target: person.rama, note: "Has the image made the wife of his rites (7.82.19, 7.89.4)" }
+  - { kind: related-to, target: person.sita, note: "The image stands in her place (7.89.4)" }
+  - { kind: related-to, target: event.rama-ashvamedha, note: "Carried to the horse sacrifice (7.82.19)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.82.19" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.82.19" }
+tags: [ramayana, image, sita, ashvamedha]
+review: { status: draft, author: claude-opus-5-5 }
