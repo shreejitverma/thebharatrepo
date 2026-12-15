@@ -1,0 +1,234 @@
+id: learn.ramayana-seven-books-adult
+title: The Ramayana in seven books
+level: adult
+audience: Adult readers, for self-study or a reading group
+summary: >-
+  The Valmiki Ramayana tells the story of Rama in seven books, or kandas. This path walks through them in the
+  poem's own order, one episode or figure at a time, using the archive's records of the critical edition: the
+  family of Dasharatha, the exile from Ayodhya to Lanka and back, the war, and the last book, which scholarship
+  reads as a later layer of the poem. The story's order is not a date, and no step places these events in
+  historical time.
+# The steps are episodes told only in traditional reckoning; the path sits where scholarship dates the poem itself.
+focus: { earliest: "750 BCE", latest: 300, precision: century, circa: true }
+goals:
+  - Follow the story of Rama through the seven kandas of the Valmiki Ramayana in the poem's own order.
+  - Find the place a statement is made in the critical edition from a locator such as 2.104.20-23.
+  - Use a family panel and the family tree to see how Dasharatha's four sons are related.
+  - Trace the route of the exile from Ayodhya to Lanka and back.
+  - Explain why scholars treat the Uttarakanda, with much of the Balakanda, as a later stratum of the poem.
+steps:
+  - entity: event.narada-tells-valmiki
+    title: Book 1, Bala, how the poem opens
+    note: >-
+      The poem begins before the story does. Valmiki asks Narada whether any man now living has every virtue,
+      and Narada answers with Rama of the Ikshvaku line and runs through his whole story in outline. Notice the
+      numbers in the sources: 1.1.1-8 means book 1, sarga 1, verses 1 to 8 of the critical edition, and every
+      step that follows is cited the same way.
+  - entity: person.dasharatha
+    title: The house of Ikshvaku and four sons
+    note: >-
+      Dasharatha, king of Ayodhya, shares the payasa that rises from his sacrifice among his queens, and four
+      sons are born: Rama to Kausalya, Bharata to Kaikeyi, and Lakshmana and Shatrughna to Sumitra. Open his
+      record and read its Family panel, then follow the link to the family tree, where the house of Ikshvaku
+      is drawn with every parent link and the verse where it is stated.
+  - entity: event.rama-lifts-shiva-bow
+    title: Book 1, the bow at Mithila
+    note: >-
+      After guarding Vishvamitra's sacrifice and releasing Ahalya from her curse, Rama comes with the sage to
+      Mithila, where King Janaka has promised Sita to whoever can meet the trial of Shiva's bow. Rama breaks it
+      as he draws it. The book ends with the weddings of all four brothers and with Parashurama meeting them on
+      the road home.
+  - entity: event.kaikeyi-claims-boons
+    title: Book 2, Ayodhya, the two boons
+    note: >-
+      Dasharatha resolves to make Rama his heir, and the servant Manthara turns Kaikeyi against the plan. Read
+      what Kaikeyi asks for and why the king cannot refuse her: she holds him to an old promise, and she answers
+      his pleading by calling truth the highest dharma. The whole exile follows from this scene.
+  - entity: event.rama-gives-padukas
+    title: Book 2, from Ayodhya to Chitrakuta
+    note: >-
+      Leaving Ayodhya, Rama, Sita and Lakshmana cross the Ganga with Guha's help at Shringaverapura, stay with
+      Bharadvaja at Prayaga and settle at Chitrakuta. Dasharatha dies of grief, and Bharata, refusing the
+      throne, comes to the hill to bring Rama back. Notice the reason Rama gives for staying, and what Bharata
+      carries home in his place.
+  - entity: site.dandakaranya
+    title: Book 3, Aranya, into the Dandaka forest
+    note: >-
+      From Chitrakuta the exiles move on to Atri's hermitage and into the Dandaka forest, the wilderness named
+      in Kaikeyi's second boon. They visit the hermitages of Sharabhanga, Sutikshna and Agastya, and Agastya
+      sends them to Panchavati by the Godavari. Notice that the record gives the Uttarakanda's account of the
+      forest's name as a claim of its own, beside the scholarly note that marks that book as later.
+  - entity: event.ravana-abducts-sita
+    title: Book 3, the abduction
+    note: >-
+      At Panchavati, after Shurpanakha is disfigured and Khara's army destroyed, Ravana sends Maricha as a
+      golden deer to draw Rama away. Sita, hearing a cry in Rama's voice, sends Lakshmana after him, and Ravana
+      comes to her as a mendicant and carries her off. Jatayu tries to stop him and is mortally wounded. Near
+      the end of the book the brothers reach Shabari's hermitage by Lake Pampa.
+  - entity: event.rama-sugriva-alliance
+    title: Book 4, Kishkindha, friendship before the fire
+    note: >-
+      Hanuman brings Rama and Sugriva together, and they swear friendship by walking round a fire. Rama
+      promises to kill Sugriva's brother Vali, and shoots him from among the trees during their duel; the
+      poem gives Vali's reproach and Rama's answer, and that episode's own record sets them out with the
+      commentators' readings. After the rains Sugriva sends search parties to the four quarters, and Sampati
+      directs the southern party to Lanka.
+  - entity: event.hanuman-reaches-ashoka-grove
+    title: Book 5, Sundara, Hanuman finds Sita
+    note: >-
+      Roused by Jambavan, Hanuman leaps the ocean from Mount Mahendra, enters Lanka by night and finds Sita in
+      the Ashoka grove, where he gives her Rama's ring. She gives him her crest jewel to carry back. Before he
+      leaves he kills Ravana's son Aksha, is bound by Indrajit and brought before Ravana, and sets the city on
+      fire with his own burning tail.
+  - entity: event.ravana-falls-in-lanka
+    title: Book 6, Yuddha, the war in Lanka
+    note: >-
+      Vibhishana takes refuge with Rama, the vanaras build the Setu under Nala, and the war is fought before
+      Lanka: Kumbhakarna and Indrajit fall, and Hanuman twice brings the mountain of herbs. Rama kills Ravana
+      in a final duel and asks Vibhishana to perform the funeral rites. Compare the record's two claims: one
+      from the poem, one from a later text quoted by Al-Biruni that places the event in a Treta age.
+  - entity: event.rama-returns-in-pushpaka
+    title: Book 6, the exile route seen from the air
+    note: >-
+      After Sita enters the fire and Agni returns her unharmed, Rama sets out for Ayodhya in the flying chariot
+      Pushpaka and shows Sita, from the air, Lanka and the places of their journey. Read it as the poem's own
+      map of the exile, and compare it with the stops on the way out: Shringaverapura, Prayaga, Chitrakuta,
+      Panchavati, Kishkindha. The book closes with Rama's consecration in Ayodhya.
+  - entity: event.sita-abandoned
+    title: Book 7, Uttara, the last book
+    note: >-
+      The Uttarakanda goes back to Ravana's origins and forward past the coronation. Rama hears that the
+      citizens question Sita's return and has her left, pregnant, near Valmiki's hermitage; there she bears
+      Kusha and Lava, who later sing the poem at Rama's horse sacrifice, and she passes into the earth. The
+      record tells the episode as the text does and cites the Goldmans' survey of how it has been read.
+  - entity: text.valmiki-ramayana
+    title: How scholarship reads the seven books
+    note: >-
+      Philological study of the critical edition finds Books 2 to 6 to be an older, consistent core, while much
+      of Book 1 and Book 7 belongs to a later stratum. Notice what this dates: the growth of the poem over
+      several centuries, in the Scholarship lens, and not Rama, whom tradition places in the Treta Yuga, shown
+      in the Tradition lens.
+quiz:
+  - id: locator
+    question: A claim on these records cites the critical edition at 2.104.20-23. What does that locator point to?
+    choices:
+      - text: Page 2,104 of the 1960 printing, lines 20 to 23
+        explanation: >-
+          The critical edition is cited by its own divisions, kanda, sarga and verse, so that a statement can be
+          found in any printing or translation that follows its numbering.
+      - text: Book 2 (the Ayodhyakanda), sarga 104, verses 20 to 23
+        correct: true
+        explanation: >-
+          Locators for the Valmiki Ramayana read kanda.sarga.verse. Here Bharata asks Rama to step onto the
+          sandals and carries them back to stand for Rama's rule.
+      - text: A passage from the edition's apparatus, outside the constituted text
+        explanation: >-
+          A passage of the apparatus is cited with a star, as 2.n*, and the archive describes it as outside the
+          constituted text. This locator has no star.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.20-23" }
+  - id: boons
+    question: What does Kaikeyi ask of Dasharatha with her two boons?
+    choices:
+      - text: That Bharata be consecrated with the rites prepared for Rama, and that Rama live for fourteen years in the Dandaka forest
+        correct: true
+        explanation: >-
+          Both requests are made together, and Dasharatha, bound by his promise, cannot refuse them however
+          he pleads.
+      - text: That she herself rule Ayodhya until Bharata comes of age
+        explanation: >-
+          Kaikeyi asks nothing for herself; both boons concern her son Bharata and Rama.
+      - text: That Rama be sent to Lanka to fight Ravana
+        explanation: >-
+          The exile is to the Dandaka forest. Ravana enters the story only later, in the Aranyakanda.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.26-29" }
+  - id: padukas
+    question: Why does Rama refuse to go back to Ayodhya when Bharata comes to Chitrakuta?
+    choices:
+      - text: He fears that Kaikeyi will have him harmed if he returns
+        explanation: >-
+          Rama gives no such reason, and he tells Bharata not to hold their mother's act against her.
+      - text: He wants to reach the southern forests before the rains
+        explanation: >-
+          The record gives no such reason. The season of rains comes much later, in the Kishkindhakanda.
+      - text: He will not break the promise his father made
+        correct: true
+        explanation: >-
+          Rama holds to Dasharatha's word to Kaikeyi, and Bharata takes back a pair of sandals Rama has stepped
+          on to stand for his rule.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.12-19" }
+  - id: twins
+    question: Which of Dasharatha's queens bears twins in the Valmiki Ramayana?
+    choices:
+      - text: Kausalya
+        explanation: >-
+          Kausalya bears one son, Rama.
+      - text: Sumitra
+        correct: true
+        explanation: >-
+          Sumitra bears Lakshmana and Shatrughna, so the family panel shows those two as full brothers and as
+          half-brothers of Rama and Bharata.
+      - text: Kaikeyi
+        explanation: >-
+          Kaikeyi bears one son, Bharata.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6-10" }
+  - id: route
+    question: Where does the poem itself go back over the route of the exile?
+    choices:
+      - text: In Narada's outline of the story in the first sarga
+        explanation: >-
+          Narada's outline runs through the whole story, but the place where Rama shows Sita the places of
+          their journey one by one is the flight home.
+      - text: In Bharata's message to Rama at Chitrakuta
+        explanation: >-
+          At Chitrakuta the exile has barely begun; most of the route still lies ahead.
+      - text: On the flight home in the Pushpaka, when Rama shows Sita the places of their journey from the air
+        correct: true
+        explanation: >-
+          From the air Rama points out Lanka, the places they passed and finally Ayodhya, so the passage works
+          as the poem's own map of the exile.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.2-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.29-31" }
+  - id: uttara
+    question: How does philological study of the critical edition treat the Uttarakanda?
+    choices:
+      - text: As part of a later stratum, with much of the Balakanda, than the core of Books 2 to 6
+        correct: true
+        explanation: >-
+          Goldman and Brockington find the language, metre and narrative of Books 2 to 6 the older core, so the
+          episodes of Book 7 are read as additions to the older poem.
+      - text: As the oldest part of the poem, composed before the books of the exile and the war
+        explanation: >-
+          The finding runs the other way: the framing books are judged later than the core.
+      - text: As a separate work by a different poet, named in the manuscripts
+        explanation: >-
+          The judgement rests on the text's language, metre and narrative, not on a different author named in
+          the manuscripts.
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+  - id: dates
+    question: The Valmiki Ramayana's record gives a scholarly range of about 750 BCE to 300 CE. What does that range date?
+    choices:
+      - text: The years of Rama's reign in Ayodhya
+        explanation: >-
+          Scholarship dates the poem, not Rama. The traditional placement of Rama in the Treta Yuga is shown
+          separately, in the Tradition lens.
+      - text: The growth of the poem in stages, from an oral core to the framing books
+        correct: true
+        explanation: >-
+          The range covers Goldman's earlier estimate for the core and Brockington's later one, with the framing
+          books of the last centuries BCE to the early centuries CE.
+      - text: The age of the oldest surviving manuscript of the poem
+        explanation: >-
+          The range comes from textual-critical study of language and content, not from the date of a
+          manuscript.
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.brockington-1998-sanskrit-epics
+tags: [ramayana, itihasa, valmiki]
+review: { status: draft, author: "claude-opus-5-5" }

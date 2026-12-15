@@ -1,0 +1,181 @@
+id: learn.ramayana-families-adult
+title: Families of the Ramayana
+level: adult
+audience: Adult readers, for self-study or a reading group
+summary: >-
+  The archive records the kinship of the Ramayana as statements: each tie names the telling and the verse where
+  it is made, says in what sense a parent is a parent, and says who is speaking. This path reads the family
+  panels and the family tree with that in mind, from Dasharatha's sons to Hanuman's two fathers, and ends with
+  ties that the critical text itself tells in two ways, such as the parentage of Mayavi and of Shanta.
+goals:
+  - Read a family panel, its groups and parentage terms, and find the verse where each tie is stated.
+  - Tell birth, legal, divine and adoptive parentage apart, with an example of each from the Ramayana.
+  - Tell a tie the narrator states from one a character asserts, and explain why only the first enters derived kinship.
+  - Describe how the archive records a tie that the critical text tells in two ways, without choosing between them.
+steps:
+  - entity: person.rama
+    title: Reading a family panel
+    note: >-
+      Start with the Family panel on Rama's record. Each line is a statement with a citation marker that opens
+      the telling and the verse: Dasharatha and Kausalya as parents by birth, Sita as wife, and brothers derived
+      from the shared father. Below it the line of descent climbs through Vasishtha's recitation of the house,
+      and a link leads to the family tree.
+  - entity: person.dasharatha
+    title: Four sons, three mothers
+    note: >-
+      Dasharatha's sons have one father and three mothers, so Rama and Bharata are half-brothers of each other
+      and of Sumitra's twins, Lakshmana and Shatrughna, who are full brothers. Aja is named as Dasharatha's
+      father only by Vasishtha, in his two recitations of the line at Mithila and at Chitrakuta, which do not
+      agree on every name; the Lineages page keeps both as told.
+  - entity: person.sita
+    title: Parentage by adoption
+    note: >-
+      Janaka finds Sita in a furrow as he ploughs and raises her as his daughter, so every tie to him is typed as
+      adoptive, and her origin is given as from the earth. The narrator's tie is read from the epithet
+      "Janaka's daughter"; Janaka and Sita each state it in their own words, at other verses. Brahma's words
+      that she is Lakshmi are listed among what characters say.
+  - entity: person.hanuman
+    title: Two fathers, typed by the text
+    note: >-
+      Jambavan calls Hanuman the kshetraja son of Kesari, born in Kesari's field, and the aurasa son of the wind
+      god. The archive follows the text's own terms: Kesari is his father by law, Vayu his father by divine
+      parentage, and Anjana his mother by birth. Compare how often each tie is stated by the narrator and how
+      often by Jambavan or by Hanuman himself.
+  - entity: person.sugriva
+    title: Brothers through Riksharajas
+    note: >-
+      Sugriva and Vali are both sons of the vanara king Riksharajas, and sons of gods as well, Sugriva of Surya
+      and Vali of Indra. A divine father beside a birth father is a share in the birth and derives no kinship, so
+      the two are brothers through Riksharajas. Notice that Kabandha's speech makes Riksharajas Sugriva's father
+      by law, and that it is shown apart, as his statement.
+  - entity: person.urmila
+    title: What a character says
+    note: >-
+      Urmila's few ties show the difference between voices. The narrator tells of her marriage to Lakshmana;
+      that she is Janaka's daughter is said by Janaka at the betrothal and by Sita to Anasuya, and only Sita
+      calls her a younger sister. A tie a character asserts is shown apart, with the speaker's name, and enters
+      no derived kinship.
+  - entity: person.khara
+    title: Brother or cousin
+    note: >-
+      The narrator calls Shurpanakha Khara's sister. Ravana, Rama and Mandodari each call Khara Ravana's
+      brother, while in the Uttarakanda Ravana calls him the son of their mother's sister. Each of these is a
+      character's statement, kept with its speaker and verse, and none is resolved into another.
+  - entity: person.mayavi
+    title: Two accounts in one text
+    note: >-
+      Telling Rama of the feud, Sugriva calls Mayavi a son of Dundubhi; in the Uttarakanda Maya names Mayavi his
+      first son and Dundubhi the next, which makes the two brothers. Both are characters' words, and the archive
+      records each at its verse, with a note on how the Kishkindha verse can be read, rather than choosing one.
+  - entity: person.shanta
+    title: Whose daughter is Shanta?
+    note: >-
+      In the critical text Shanta is the daughter of Lomapada, king of Anga, who gives her to the seer
+      Rishyashringa, and Dasharatha, who calls himself childless, asks Lomapada to send them to Ayodhya. The
+      tradition that she was Dasharatha's own daughter is not in the critical text. Notice that the tie to
+      Lomapada is stated in Dasharatha's words, within an old prophecy that Sumantra recounts.
+quiz:
+  - id: kesari
+    question: How does the archive type Hanuman's tie to Kesari, and why?
+    choices:
+      - text: By birth, because Kesari is Anjana's husband
+        explanation: >-
+          Kesari is Anjana's husband, but the text says the wind god begot Hanuman, so Kesari is not his begetter.
+      - text: By law, because the text calls Hanuman the kshetraja son of Kesari, born in his field to another begetter
+        correct: true
+        explanation: >-
+          The archive follows the text's own terms: kshetraja makes Kesari the father in law, and aurasa makes
+          Vayu the father by divine parentage.
+      - text: By adoption, because Kesari finds the child and raises him
+        explanation: >-
+          The records tell of no finding or adoption; Anjana is Hanuman's mother by birth.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.27-28" }
+  - id: sita-adoptive
+    question: Why is Sita's tie to Janaka typed as adoptive?
+    choices:
+      - text: Janaka tells that she rose from a furrow as he ploughed, and that he raised her as his own daughter
+        correct: true
+        explanation: >-
+          She is not born of a womb, so Janaka is her father by adoption, and her origin is recorded as from the
+          earth.
+      - text: Brahma declares that she is Lakshmi
+        explanation: >-
+          That is a different bond, an incarnation, and it is Brahma's statement; it does not make Janaka an
+          adoptive father.
+      - text: Janaka gives her to Rama in marriage
+        explanation: >-
+          Giving a daughter in marriage says nothing about how she became his daughter.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.14-15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.27-31" }
+  - id: brothers
+    question: Vali's father among the gods is Indra and Sugriva's is Surya. Why does the archive show them as brothers?
+    choices:
+      - text: Both are said to be sons of Indra
+        explanation: >-
+          Only Vali is Indra's son; Sugriva is the son of Surya.
+      - text: They share a mother whom the narrator names
+        explanation: >-
+          The records name no mother for either of them.
+      - text: Both are sons of Riksharajas by birth, and a divine father beside a birth father derives no kinship
+        correct: true
+        explanation: >-
+          The narrator makes Riksharajas the father of both, and the gods' share in each birth is shown without
+          making anyone a sibling through it.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "7.36.35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+  - id: spoken
+    question: That Urmila is Janaka's daughter is said by Janaka and by Sita, and not in the narrator's own voice. How does her family panel show it?
+    choices:
+      - text: Among what characters say, with each speaker named, and nothing is derived from it
+        correct: true
+        explanation: >-
+          A spoken tie is that character's statement. It is shown apart from the narrator's kinship and enters no
+          derived link, such as sisterhood through a shared parent.
+      - text: As the narrator's statement, since two characters agree on it
+        explanation: >-
+          Agreement between speakers does not turn their words into the narrator's; each statement keeps its
+          speaker.
+      - text: It is left out, because the narrator never states it
+        explanation: >-
+          Spoken ties are recorded and shown, with the speaker and the verse.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.21-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.51" }
+  - id: mayavi
+    question: What does the critical text say about Mayavi's father?
+    choices:
+      - text: Nothing; he appears without a father in every passage
+        explanation: >-
+          Two passages name a father for him, and they disagree.
+      - text: It gives two accounts, Dundubhi's son in Sugriva's words and Maya's first son, Dundubhi's elder brother, in Maya's
+        correct: true
+        explanation: >-
+          The archive records both, each at its verse and with its speaker, and does not choose between them.
+      - text: That Ravana adopts him as a son
+        explanation: >-
+          No record makes Ravana Mayavi's father in any sense.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+  - id: shanta
+    question: In the critical text, whose daughter is Shanta?
+    choices:
+      - text: Dasharatha's, given in adoption to his friend Lomapada
+        explanation: >-
+          That tradition is not in the critical text, where Dasharatha calls himself childless before the rite
+          for sons.
+      - text: King Janaka's of Mithila
+        explanation: >-
+          Janaka's daughters in the text are Sita and Urmila.
+      - text: Lomapada's, the king of Anga, who gives her to Rishyashringa
+        correct: true
+        explanation: >-
+          The tie is stated in Dasharatha's words to Lomapada, within the old prophecy that Sumantra recounts.
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.10.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.31-32" }
+tags: [ramayana, kinship, families]
+review: { status: draft, author: "claude-opus-5-5" }
