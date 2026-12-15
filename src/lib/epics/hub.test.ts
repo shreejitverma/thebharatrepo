@@ -32,6 +32,21 @@ describe('the hub', () => {
     expect(primaryTellingOf(reordered, { corpus: undefined })).toBe('other');
   });
 
+  it("shows first a corpus's own default telling, even when the registry lists it later", () => {
+    // The second fixture telling becomes the ramayana corpus's default; the family cites it, so it leads.
+    const withDefault = (id: string) => ({
+      ...g,
+      entities: new Map(g.entities),
+      tellings: new Map([...g.tellings].map(([tid, row]) => [tid, tid === id ? { ...row, corpus: 'ramayana', default: true as const } : row])),
+    });
+    expect(primaryTelling(withDefault(SECOND_TELLING), 'ramayana')).toBe(SECOND_TELLING);
+    expect(corpusTellings(withDefault(SECOND_TELLING), 'ramayana')).toEqual([SECOND_TELLING, FIRST_TELLING]);
+    expect(primaryTellingOf(withDefault(SECOND_TELLING), { corpus: ['ramayana'] })).toBe(SECOND_TELLING);
+    // A default the corpus never cites has nothing to show: registry order decides.
+    const uncited = { ...withDefault('other'), tellings: new Map([...g.tellings, ['other', { id: 'other', label: 'Other', family: 'folk' as const, editions: ['src.x'], corpus: 'ramayana', default: true as const }]]) };
+    expect(primaryTelling(uncited, 'ramayana')).toBe(FIRST_TELLING);
+  });
+
   it('registers the hub, its trees and its lineages in publicPages', () => {
     const paths = publicPages(g).map((x) => x.path);
     const d = hubData(g, RAMAYANA);

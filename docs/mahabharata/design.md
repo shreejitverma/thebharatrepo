@@ -183,7 +183,9 @@ Each of these keeps a record of the Ramayana desk valid, or follows a rule that 
 - A cluster row keeps `summary` and `kind`, and `rule` is optional.
 - A bond's sources, an origin's and a formation's must each carry a locator.
 - Search does not yet show qualifiers, or index shared names or name-only nodes; that is Phase 2.
-- `content/mahabharata/order-of-battle.yaml`, JSON-LD, the sitemap, OG images and `llms.txt` are unchanged in this phase.
+- JSON-LD's schema.org `parent` and `children` now take every household parentage (HOUSEHOLD_PARENTAGES), so a father in law (`legal`), a `ritual` parent or an `unstated` parent is a schema.org parent.
+- The sitemap lists a house's comparison page only when the house has two or more recitations; a catalogue is no column of it.
+- `content/mahabharata/order-of-battle.yaml`, OG images and `llms.txt` are unchanged in this phase.
 
 ## Phases
 

@@ -30,6 +30,10 @@ interface Entry {
   derived?: string;
   /** Who says it or what the telling does with it, after the person: for what characters say and what is denied, conditional or foretold. */
   said?: string;
+  /** What the link itself carries: contested in the telling, read from a patronymic, of the same legal father. */
+  marks?: string;
+  /** How a marriage is made, as the authored bond words it (English). */
+  marriage?: string;
 }
 
 /**
@@ -55,17 +59,18 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   const derived = (l: KinLink) => (l.via?.length ? fmt(t.epic.telling.derivedVia, { names: names(l.via) }) : t.epic.telling.derived);
 
   const entries = new Map<Group, Entry[]>(GROUPS.map((group) => [group, []]));
-  const push = (group: Group, entry: Entry) => entries.get(group)!.push(entry);
-  family.parents.forEach((l, i) =>
-    push('parents', { key: `p${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: fmt(x.parentTerm, { role: labels.kin[l.term], parentage: labels.parentage[l.parentage!] }) }),
-  );
-  family.spouses.forEach((l, i) => push('spouses', { key: `s${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: '' }));
-  family.siblings.forEach((l, i) => push('siblings', { key: `b${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
-  family.children.forEach((l, i) => push('children', { key: `c${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: l.parentage === 'birth' ? '' : labels.parentage[l.parentage!] }));
-  family.coSpouses.forEach((l, i) => push('coSpouses', { key: `w${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
-  family.inLaws.forEach((l, i) => push('inLaws', { key: `l${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
-  family.siblingsInLaw.forEach((l, i) => push('siblingsInLaw', { key: `n${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
-  family.cousins.forEach((l, i) => push('cousins', { key: `u${i}`, person: person(l.id), telling: l.telling, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  const marks = (l: KinLink | TieLink) =>
+    [...('patronymic' in l && l.patronymic ? [x.patronymic] : []), ...('legal' in l && l.legal ? [x.sameLegalFather] : []), ...(l.contested ? [labels.bondStatus.contested] : [])].join(', ') || undefined;
+  const push = (group: Group, l: KinLink | TieLink, entry: Omit<Entry, 'person' | 'telling' | 'marks' | 'marriage'>) =>
+    entries.get(group)!.push({ ...entry, person: person(l.id), telling: l.telling, marks: marks(l), marriage: 'marriage' in l ? l.marriage : undefined });
+  family.parents.forEach((l, i) => push('parents', l, { key: `p${i}`, statements: stated(l), term: fmt(x.parentTerm, { role: labels.kin[l.term], parentage: labels.parentage[l.parentage!] }) }));
+  family.spouses.forEach((l, i) => push('spouses', l, { key: `s${i}`, statements: stated(l), term: '' }));
+  family.siblings.forEach((l, i) => push('siblings', l, { key: `b${i}`, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.children.forEach((l, i) => push('children', l, { key: `c${i}`, statements: stated(l), term: l.parentage === 'birth' ? '' : labels.parentage[l.parentage!] }));
+  family.coSpouses.forEach((l, i) => push('coSpouses', l, { key: `w${i}`, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.inLaws.forEach((l, i) => push('inLaws', l, { key: `l${i}`, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.siblingsInLaw.forEach((l, i) => push('siblingsInLaw', l, { key: `n${i}`, statements: [], derived: derived(l), term: labels.kin[l.term] }));
+  family.cousins.forEach((l, i) => push('cousins', l, { key: `u${i}`, statements: [], derived: derived(l), term: labels.kin[l.term] }));
   const phrase = (l: TieLink) =>
     l.bond === 'kin-of' && l.relation
       ? l.direction === 'outbound'
@@ -74,13 +79,11 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
       : l.direction === 'outbound'
         ? labels.bond[l.bond]
         : labels.bondInbound[l.bond];
-  family.ties.forEach((l, i) => push(l.bond === 'kin-of' ? 'kin' : 'ties', { key: `t${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: phrase(l) }));
+  family.ties.forEach((l, i) => push(l.bond === 'kin-of' ? 'kin' : 'ties', l, { key: `t${i}`, statements: stated(l), term: phrase(l) }));
   const setApartTerm = (l: AssertedLink | QualifiedLink) => (l.parentage ? `${phrase(l)} (${labels.parentage[l.parentage]})` : phrase(l));
   const saidBy = (speaker: string) => fmt(x.saidBy, { name: person(speaker).name });
-  family.asserted.forEach((l, i) => push('asserted', { key: `a${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: setApartTerm(l), said: saidBy(l.speaker) }));
-  family.qualified.forEach((l, i) =>
-    push('qualified', { key: `q${i}`, person: person(l.id), telling: l.telling, statements: stated(l), term: setApartTerm(l), said: [labels.bondStatus[l.status], ...(l.speaker ? [saidBy(l.speaker)] : [])].join(', ') }),
-  );
+  family.asserted.forEach((l, i) => push('asserted', l, { key: `a${i}`, statements: stated(l), term: setApartTerm(l), said: saidBy(l.speaker) }));
+  family.qualified.forEach((l, i) => push('qualified', l, { key: `q${i}`, statements: stated(l), term: setApartTerm(l), said: [labels.bondStatus[l.status], ...(l.speaker ? [saidBy(l.speaker)] : [])].join(', ') }));
 
   const primaryFamily = familyInTelling(family, primary);
   const hub = hubOf(e);
@@ -117,6 +120,12 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
                         <PersonLink person={entry.person} />
                         {entry.term && !PHRASED.has(group) ? <span className="kin__term">{entry.term}</span> : null}
                         {entry.said ? <span className="kin__term">{entry.said}</span> : null}
+                        {entry.marriage ? (
+                          <span className="kin__term" lang={i18n.locale === 'en' ? undefined : 'en'}>
+                            {entry.marriage}
+                          </span>
+                        ) : null}
+                        {entry.marks ? <span className="kin__term kin__flag">{entry.marks}</span> : null}
                         {entry.telling !== primary ? (
                           <span className="kin__telling">{rich(t.epic.telling.asToldIn, { telling: <span lang={telling(entry.telling).lang}>{telling(entry.telling).label}</span> })}</span>
                         ) : null}
