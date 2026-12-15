@@ -119,6 +119,12 @@ describe('the tree drawing', () => {
     const out = render('en', { ...graph, entities }, model);
     const titles = [...out.matchAll(/<path class="tree__edge-hit"[^>]*><title>([^<]*)<\/title>/g)].map((m) => unescape(m[1]));
     expect(titles.find((t) => t.startsWith('Fixture Kesh, child of Fixture Elin'))).toContain(`Fixture Elin, contested in ${THIRD}`);
+    const list = /<section class="tree__list"[\s\S]*$/.exec(out)![0].replace(/<details[\s\S]*?<\/details>/g, '');
+    const keshItem = /<li data-id="person.fixture-kesh">([\s\S]*?)<\/ul>/.exec(list)![1];
+    expect(reads(keshItem)).toContain(`Fixture Elin (contested in ${THIRD})`);
+    // On a Hindi page the English telling label keeps its language, as the line's "as told in" note does.
+    const hi = /<section class="tree__list"[\s\S]*$/.exec(render('hi', { ...graph, entities }, model))![0];
+    expect(hi).toContain(`(<span lang="en">${THIRD}</span> में विवादित)`);
   });
 
   it('is translated', () => {

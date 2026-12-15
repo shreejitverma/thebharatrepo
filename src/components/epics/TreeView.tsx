@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
@@ -174,28 +175,33 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
 }
 
 /**
- * Whether the telling contests the bonds a line draws to one person: "contested in the telling" when every bond to them
- * on the line is contested, "contested in <telling>" when only some tellings of the line contest it, else nothing.
+ * Which tellings contest the bonds a line draws to one person: 'all' when every bond to them on the line is contested,
+ * the ids of the contesting tellings when only some tellings of the line contest it, else null.
  */
-function contestNote(bonds: TreeBond[], i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string | null {
+function contestOf(bonds: TreeBond[]): 'all' | string[] | null {
   const contested = bonds.filter((b) => b.contested);
   if (!contested.length) return null;
-  if (contested.length === bonds.length) return i18n.t.labels.bondStatus.contested;
-  const tellings = [...new Set(contested.map((b) => b.telling))].map((tid) => telling(tid).label).join(', ');
-  return fmt(i18n.t.epic.tree.contestedIn, { telling: tellings });
+  return contested.length === bonds.length ? 'all' : [...new Set(contested.map((b) => b.telling))];
 }
 
-/** How a line holds for one person on it, when it is not simply by birth and stated: "as begetter", "contested in the telling". */
-function holdNotes(e: TreeEdge, pid: string, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string[] {
-  const bonds = e.bonds.filter((b) => (e.kind === 'marriage' ? b.from === pid || b.to === pid : b.to === pid));
-  const parentage = e.kind === 'descent' ? bonds[0]?.parentage : undefined;
-  const contest = contestNote(bonds, i18n, telling);
-  return [...(parentage && parentage !== 'birth' ? [i18n.t.labels.parentage[parentage]] : []), ...(contest ? [contest] : [])];
+/** A contest as text: "contested in the telling", or "contested in <telling>" for the tellings that contest it. */
+function contestText(contest: 'all' | string[] | null, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string | null {
+  if (!contest) return null;
+  if (contest === 'all') return i18n.t.labels.bondStatus.contested;
+  return fmt(i18n.t.epic.tree.contestedIn, { telling: contest.map((tid) => telling(tid).label).join(', ') });
+}
+
+/** How a line holds for one parent on it, when it is not simply by birth and stated: "as begetter", a contest. */
+function parentHold(e: TreeEdge, pid: string, i18n: PageI18n): { term: string | null; contest: 'all' | string[] | null } {
+  const bonds = e.bonds.filter((b) => b.to === pid);
+  const parentage = bonds[0]?.parentage;
+  return { term: parentage && parentage !== 'birth' ? i18n.t.labels.parentage[parentage] : null, contest: contestOf(bonds) };
 }
 
 /** A parent's name with how the bond holds, when it is not simply by birth and stated: "Fixture Hesh, as begetter". */
 function parentName(e: TreeEdge, pid: string, person: (id: string) => { name: string }, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string {
-  return [person(pid).name, ...holdNotes(e, pid, i18n, telling)].join(', ');
+  const { term, contest } = parentHold(e, pid, i18n);
+  return [person(pid).name, term, contestText(contest, i18n, telling)].filter(Boolean).join(', ');
 }
 
 /** The accessible name of a line: who it joins, how and, for a line of another telling, in which telling. */
@@ -203,7 +209,7 @@ function edgeTitle(e: TreeEdge, person: (id: string) => { name: string }, i18n: 
   const x = i18n.t.epic.tree;
   const told = e.variant ? `; ${fmt(i18n.t.epic.telling.asToldIn, { telling: e.tellings.map((tid) => telling(tid).label).join(', ') })}` : '';
   if (e.kind === 'marriage') {
-    const contest = contestNote(e.bonds, i18n, telling);
+    const contest = contestText(contestOf(e.bonds), i18n, telling);
     return `${person(e.spouses![0]).name}, ${fmt(x.married, { name: person(e.spouses![1]).name })}${contest ? `, ${contest}` : ''}${told}`;
   }
   const parents = e.parents!.map((p) => parentName(e, p, person, i18n, telling));
@@ -330,6 +336,27 @@ function TreeList({
         })}
       </span>
     ) : null;
+  const holdNote = (term: string | null, contest: 'all' | string[] | null) =>
+    term || contest ? (
+      <span className="kin__term">
+        {' ('}
+        {term}
+        {term && contest ? ', ' : null}
+        {contest === 'all'
+          ? i18n.t.labels.bondStatus.contested
+          : contest
+            ? rich(i18n.t.epic.tree.contestedIn, {
+                telling: contest.map((tid, i) => (
+                  <Fragment key={tid}>
+                    {i ? ', ' : null}
+                    <span lang={telling(tid).lang}>{telling(tid).label}</span>
+                  </Fragment>
+                )),
+              })
+            : null}
+        {')'}
+      </span>
+    ) : null;
   const items = (ids: readonly string[]): React.ReactNode[] =>
     ids.flatMap((id) => [id, ...(after.get(id) ?? []).sort(order)]).map((id) => {
       const p = person(id);
@@ -347,12 +374,12 @@ function TreeList({
                   {/* One item of the line's flex row, so a comma never wraps away from the name before it. */}
                   <span>
                     {e.parents!.map((pid, i) => {
-                      const notes = holdNotes(e, pid, i18n, telling);
+                      const { term, contest } = parentHold(e, pid, i18n);
                       return (
                         <span key={pid}>
                           {i ? ', ' : null}
                           {person(pid).name}
-                          {notes.length ? <span className="kin__term"> ({notes.join(', ')})</span> : null}
+                          {holdNote(term, contest)}
                         </span>
                       );
                     })}
@@ -362,11 +389,10 @@ function TreeList({
               ))}
               {asSpouse.map((e) => {
                 const other = e.spouses!.find((s) => s !== id)!;
-                const contest = contestNote(e.bonds, i18n, telling);
                 return (
                   <li key={e.id} data-t={e.tellings.join(' ')}>
                     <span className="kin__term">{x.spouses}:</span> {person(other).name}
-                    {contest ? <span className="kin__term"> ({contest})</span> : null} {variantNote(e)}{' '}
+                    {holdNote(null, contestOf(e.bonds))} {variantNote(e)}{' '}
                     {cite(e, e.spouses![0] === id)}
                   </li>
                 );
