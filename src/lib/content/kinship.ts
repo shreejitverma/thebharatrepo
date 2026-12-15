@@ -232,6 +232,9 @@ export function checkBonds(all: Iterable<CheckedEntity>, tellings: ReadonlySet<s
       const [telling, role] = slot.split(' ');
       // A child born as two halves of two mothers: its origin, in its own telling, accounts for a second mother on the birth line, and for nothing else.
       const halves = role === 'mother' && e.origin?.mode === 'joined-halves' && e.origin.telling === telling;
+      /** How many parents of the role the birth line holds: one, or the two halves. */
+      const room = halves ? 2 : 1;
+      const many = halves ? 'more than two' : 'two';
       /** Files a pair of parents that cannot both stand: an error at one place, a recorded contradiction at two. */
       const conflict = (other: AuthoredBond, b: AuthoredBond, what: string, advice: string) => {
         if (other.target === b.target) return;
@@ -243,14 +246,14 @@ export function checkBonds(all: Iterable<CheckedEntity>, tellings: ReadonlySet<s
         );
       };
       const birth = bonds.filter((b) => b.parentage === 'birth');
-      if (!halves) for (const b of birth.slice(1)) conflict(birth[0], b, `two birth ${role}s`, 'a second parent is adoptive, foster, divine, boon or emanation, or belongs to another telling or another passage');
+      for (const b of birth.slice(room)) conflict(birth[0], b, `${many} birth ${role}s`, 'a second parent is adoptive, foster, divine, boon or emanation, or belongs to another telling or another passage');
       if (birth.length) {
         // `birth` says the begetter and the parent in law are one person, so neither line has room for a second.
-        if (!halves) for (const b of bonds.filter((x) => x.parentage === 'begetter' || x.parentage === 'ritual')) conflict(birth[0], b, `a birth ${role} and a second ${role} on the birth line (${b.parentage})`, `parentage birth already makes ${birth[0].target} the begetter; where another begot the child, the parent in law is parentage legal`);
+        for (const b of bonds.filter((x) => x.parentage === 'begetter' || x.parentage === 'ritual').slice(Math.max(0, room - birth.length))) conflict(birth[0], b, `a birth ${role} and a second ${role} on the birth line (${b.parentage})`, `parentage birth already makes ${birth[0].target} the begetter; where another begot the child, the parent in law is parentage legal`);
         for (const b of bonds.filter((x) => x.parentage === 'legal')) conflict(birth[0], b, `a birth ${role} and a second ${role} in law`, `parentage birth already makes ${birth[0].target} the parent in law; where another is the parent in law, ${birth[0].target} is parentage begetter or divine`);
       } else {
         const line = bonds.filter((b) => onBirthLine(b.parentage));
-        if (!halves) for (const b of line.slice(1)) conflict(line[0], b, `two ${role}s on the birth line (${line[0].parentage}, ${b.parentage})`, 'a person comes from one, unless an origin of joined-halves gives two mothers in its telling; a parent in law only is parentage legal, and one who raises the child is adoptive or foster');
+        for (const b of line.slice(room)) conflict(line[0], b, `${many} ${role}s on the birth line (${line[0].parentage}, ${b.parentage})`, 'a person comes from one, unless an origin of joined-halves gives two mothers in its telling; a parent in law only is parentage legal, and one who raises the child is adoptive or foster');
         const legal = bonds.filter((b) => b.parentage === 'legal');
         for (const b of legal.slice(1)) conflict(legal[0], b, `two ${role}s in law`, 'a person has one parent in law of each role; a second is begetter, divine, adoptive or foster');
       }

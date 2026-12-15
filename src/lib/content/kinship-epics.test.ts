@@ -466,6 +466,17 @@ describe('parent counts per telling', () => {
       'telling main gives person.a two mothers in law, person.b and person.c, at the same place (src.fixture-edition 1); a person has one parent in law of each role; a second is begetter, divine, adoptive or foster',
     ]);
     expect(check([...two, child('d', 'mother', 'legal')], halves)).toHaveLength(1);
+    // The halves are two: a third mother on the birth line is an error as for anyone.
+    expect(check([...two, child('d', 'mother', 'birth')], halves)).toEqual([
+      'telling main gives person.a more than two birth mothers, person.b and person.d, at the same place (src.fixture-edition 1); a second parent is adoptive, foster, divine, boon or emanation, or belongs to another telling or another passage',
+    ]);
+    expect(check([child('b', 'mother', 'birth'), child('c', 'mother', 'ritual')], halves)).toEqual([]);
+    expect(check([...two, child('d', 'mother', 'ritual')], halves)).toEqual([
+      'telling main gives person.a a birth mother and a second mother on the birth line (ritual), person.b and person.d, at the same place (src.fixture-edition 1); parentage birth already makes person.b the begetter; where another begot the child, the parent in law is parentage legal',
+    ]);
+    expect(check([child('b', 'mother', 'ritual'), child('c', 'mother', 'begetter'), child('d', 'mother', 'ritual')], halves)).toEqual([
+      'telling main gives person.a more than two mothers on the birth line (ritual, ritual), person.b and person.d, at the same place (src.fixture-edition 1); a person comes from one, unless an origin of joined-halves gives two mothers in its telling; a parent in law only is parentage legal, and one who raises the child is adoptive or foster',
+    ]);
   });
 
   it('descent does not loop on the birth line, whatever the parentage', () => {
@@ -1112,11 +1123,13 @@ describe('dating profiles', () => {
       fs.writeFileSync(path.join(root, 'entities', 'event', 'fixture-bad-grade.yaml'), withDating('fixture-bad-grade', '{ method: archaeological-radiocarbon, range: { earliest: "3000 BCE", latest: "2500 BCE", precision: century, circa: true }, grade: Z, sources: [src.fixture-epic-edition] }'));
       // Line 1 cites a source nobody registered: the citation problem names line 1 too.
       fs.writeFileSync(path.join(root, 'entities', 'event', 'fixture-bad-source.yaml'), withDating('fixture-bad-source', '{ method: archaeological-radiocarbon, range: { earliest: "3000 BCE", latest: "2500 BCE", precision: century, circa: true }, grade: B, sources: [src.nobody-1900-nothing] }'));
+      // Line 1 still carries a scaffold marker: the unfinished field names line 1 too.
+      fs.writeFileSync(path.join(root, 'entities', 'event', 'fixture-unfinished.yaml'), withDating('fixture-unfinished', '{ method: archaeological-radiocarbon, range: { earliest: "3000 BCE", latest: "2500 BCE", precision: century, circa: true }, grade: B, sources: [src.fixture-epic-edition], note: "TODO(scaffold): say what the dating rests on" }'));
       const { records, errors } = readContentRecords([root], null);
-      const datingProblems = (list: { message: string }[]) => list.map((e) => e.message).filter((m) => /^datings[.[]\d/.test(m));
+      const datingProblems = (list: { message: string }[]) => list.map((e) => e.message).filter((m) => /^datings[.[]\d/.test(m)).sort();
       expect(datingProblems(errors)).toEqual([expect.stringMatching(/^datings\.1\.grade: /)]);
-      expect(records.entities.map((e) => [e.data.id, e.datingIndex])).toEqual([['event.fixture-bad-source', [0, 0, 1]]]);
-      expect(datingProblems(assembleContent(records, []).errors)).toEqual(['datings[1]: unknown source src.nobody-1900-nothing']);
+      expect(records.entities.map((e) => [e.data.id, e.datingIndex]).sort()).toEqual([['event.fixture-bad-source', [0, 0, 1]], ['event.fixture-unfinished', [0, 0, 1]]]);
+      expect(datingProblems(assembleContent(records, []).errors)).toEqual(['datings[1].note: say what the dating rests on', 'datings[1]: unknown source src.nobody-1900-nothing']);
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

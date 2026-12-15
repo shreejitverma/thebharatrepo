@@ -660,7 +660,9 @@ export function assembleContent<T extends ArticleMetadata>(
 
   for (const { file, data: entity, datingIndex } of records.entities) {
     if (datingIndex) datingIndexes.set(entity.id, datingIndex);
-    for (const message of unfinishedFields(entity)) errors.push({ file, message });
+    const { datings, ...rest } = entity;
+    const unfinished = [...unfinishedFields(rest), ...datings.flatMap((d, i) => unfinishedFields(d, `datings[${datingIndex?.[i] ?? i}]`))];
+    for (const message of unfinished) errors.push({ file, message });
     const text = [entity.summary, entity.summaries?.kids, entity.summaries?.teen, ...entity.claims.map((c) => c.text)].join(' ');
     // A dating profile's datings are computed from its reckonings, not typed, so the typing-slip checks pass them by:
     // a phase one year after an epoch would otherwise read as that epoch written one year out.
