@@ -56,6 +56,11 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.4-7" }
     note: >-
       He calls her "my mother" without naming her.
+  - bond: purohita-of
+    target: person.janaka
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.1" }
 tags:
   - ramayana
   - rishi
