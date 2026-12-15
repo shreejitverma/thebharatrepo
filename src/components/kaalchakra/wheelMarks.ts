@@ -49,7 +49,15 @@ export interface MarkShape {
 export interface WheelMark {
   id: string;
   shapes: MarkShape[];
+  /**
+   * A wheel cluster's count, drawn on the badge at its anchor: where the badge sits on the unrotated wheel (angle and
+   * radius), so a turning wheel can keep the number upright, and the text.
+   */
+  badge?: { a: number; r: number; text: string };
 }
+
+/** Radius of a cluster's count badge, in viewBox units: large enough for three digits at the badge's font size. */
+export const BADGE_R = 13;
 
 /** The lens the static wheel (home page) shows. */
 export const STATIC_WHEEL_LENS: Lens = 'both';
@@ -59,6 +67,7 @@ export const STATIC_WHEEL_LENS: Lens = 'both';
  * which only an interactive wheel needs.
  */
 function markShapes(item: PlacedItem, r: number, ringW: number, lens: Lens, hit: boolean): MarkShape[] {
+  if (item.members) return clusterShapes(item, r, lens);
   const ds = visibleDatings(item, lens);
   const color = kindColor(item.kind);
   const shapes: MarkShape[] = [];
@@ -119,6 +128,27 @@ function markShapes(item: PlacedItem, r: number, ringW: number, lens: Lens, hit:
   return shapes;
 }
 
+/**
+ * A wheel cluster: a soft band along its span, so it reads as many entries rather than one, and a gerua badge at its
+ * anchor that carries the count (WheelMark.badge) and is its touch target. The band is only drawn where the span is
+ * long enough to show beyond the badge.
+ */
+function clusterShapes(item: PlacedItem, r: number, lens: Lens): MarkShape[] {
+  const anchor = anchorIn(item, lens);
+  if (anchor === null) return [];
+  const shapes: MarkShape[] = [];
+  for (const [k, d] of visibleDatings(item, lens).entries()) {
+    const a0 = angleOf(yearToUnit(d.earliest));
+    const a1 = angleOf(yearToUnit(d.latest));
+    if ((a1 - a0) * r > BADGE_R * 2) {
+      shapes.push({ tag: 'path', key: `band${k}`, attrs: { d: arcPath(r, a0, a1), fill: 'none', stroke: 'var(--lens-tradition)', strokeWidth: 10, strokeLinecap: 'round', opacity: 0.3 } });
+    }
+  }
+  const [x, y] = polar(r, angleOf(yearToUnit(anchor)));
+  shapes.push({ tag: 'circle', key: 'badge', attrs: { cx: x, cy: y, r: BADGE_R, fill: 'var(--wheel-tag-bg)', stroke: 'var(--wheel-tag-edge)', strokeWidth: 1.5 } });
+  return shapes;
+}
+
 /** Every entry's mark, in the order given: each kind has its own ring, and an entry sits in one of three lanes of it. */
 export function wheelMarks(items: readonly PlacedItem[], kinds: readonly Kind[], lens: Lens, { hit = true }: { hit?: boolean } = {}): WheelMark[] {
   const ringW = (R_OUTER - R_INNER) / Math.max(kinds.length, 1);
@@ -126,9 +156,13 @@ export function wheelMarks(items: readonly PlacedItem[], kinds: readonly Kind[],
   return items.flatMap((item) => {
     const ri = ringIndex.get(item.kind);
     if (ri === undefined || visibleDatings(item, lens).length === 0) return [];
-    const lane = (hash(item.id) % 3) - 1;
+    // A cluster's badge sits in the middle of its ring, clear of the lanes' edges.
+    const lane = item.members ? 0 : (hash(item.id) % 3) - 1;
     const r = R_INNER + (ri + 0.5) * ringW + lane * ringW * 0.27;
-    return [{ id: item.id, shapes: markShapes(item, r, ringW, lens, hit) }];
+    const shapes = markShapes(item, r, ringW, lens, hit);
+    const anchor = item.members ? anchorIn(item, lens) : null;
+    const badge = anchor !== null && item.members ? { a: angleOf(yearToUnit(anchor)), r, text: String(item.members.length) } : undefined;
+    return [badge ? { id: item.id, shapes, badge } : { id: item.id, shapes }];
   });
 }
 
@@ -137,6 +171,14 @@ export const WHEEL_MARKS_ID = 'marks';
 
 function escapeAttr(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+}
+
+/** Font size of a cluster's count; three digits still fit the badge. */
+export const BADGE_FONT = 12;
+
+function badgeTextMarkup(badge: NonNullable<WheelMark['badge']>): string {
+  const [x, y] = polar(badge.r, badge.a);
+  return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${BADGE_FONT}" font-weight="700" fill="var(--wheel-tag-ink)">${escapeAttr(badge.text)}</text>`;
 }
 
 function shapeMarkup({ tag, attrs }: MarkShape): string {
@@ -153,8 +195,9 @@ function shapeMarkup({ tag, attrs }: MarkShape): string {
  */
 export function wheelMarksDocument(items: readonly PlacedItem[], kinds: readonly Kind[], lens: Lens): string {
   // One shape per line, in paint order; the per-entry groups of the interactive wheel only carry its handlers.
+  // A static wheel does not turn, so a cluster's count is drawn in place, upright, over its badge.
   const body = wheelMarks(items, kinds, lens, { hit: false })
-    .flatMap((m) => m.shapes.map(shapeMarkup))
+    .flatMap((m) => [...m.shapes.map(shapeMarkup), ...(m.badge ? [badgeTextMarkup(m.badge)] : [])])
     .join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VB} ${VB}"><g id="${WHEEL_MARKS_ID}">\n${body}\n</g></svg>\n`;
 }

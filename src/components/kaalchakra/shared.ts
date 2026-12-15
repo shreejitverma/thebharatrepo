@@ -42,6 +42,8 @@ export interface PlacedItem<D extends PlacedDating = PlacedDating> {
   kind: Kind;
   datings: D[];
   anchor: KcCoreItem['anchor'];
+  /** On a wheel cluster's item: its members, whose count the mark shows. */
+  members?: readonly string[];
 }
 
 /** Trimmed projection for static renders that never show names, summaries or notes. */
@@ -51,6 +53,7 @@ export function toPlacedItem(item: KcCoreItem): PlacedItem {
     kind: item.kind,
     anchor: item.anchor,
     datings: item.datings.map((d) => ({ lens: d.lens, grade: d.grade, earliest: d.earliest, latest: d.latest, best: d.best })),
+    ...(item.members ? { members: item.members } : {}),
   };
 }
 

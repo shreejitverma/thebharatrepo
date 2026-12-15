@@ -5,7 +5,7 @@ import { PRESENT_YEAR, formatYear } from '@/lib/time';
 import { SEGMENT_STARTS } from '@/lib/time/scale';
 import { BOUNDARY_LABELS, SEGMENTS, SHORT_SEGMENT_LABELS, anchorIn, wrapText, yearToUnit, type PlacedItem } from './shared';
 import { C, INDICATOR, R_INNER, R_OUTER, VB, angleOf, polarXY, radialLabel, shortestDelta, tangentLabel } from './wheelGeometry';
-import { f, polar, wheelMarks, type MarkShape } from './wheelMarks';
+import { BADGE_FONT, f, polar, wheelMarks, type MarkShape } from './wheelMarks';
 
 /*
  * Pure wheel renderer shared by the interactive client Wheel and static server renders (home page,
@@ -45,7 +45,7 @@ const RADIAL_R = R_INNER + 18;
  * A label in the overlay: where it sits on the unrotated wheel and how it turns.
  * `year` labels are set along the rim like era names, just inside them, and give way to the indicator.
  */
-type LabelMode = 'tangent' | 'year' | 'radial';
+type LabelMode = 'tangent' | 'year' | 'radial' | 'upright';
 
 /** 0 when a label sits under the indicator, rising to 1 once it is clear of it. */
 function clearOfIndicator(at: number): number {
@@ -62,6 +62,11 @@ type Anchor = 'start' | 'middle' | 'end';
 
 function labelAttrs(mode: LabelMode, a: number, r: number, side: number, rotation: number, speed: number): { x: string; y: string; transform?: string; anchor: Anchor; opacity: string } {
   const at = a + rotation;
+  if (mode === 'upright') {
+    // A cluster's count: it turns with its badge but always reads upright.
+    const { x, y } = polarXY(r, at);
+    return { x: f(x), y: f(y), anchor: 'middle', opacity: '1' };
+  }
   if (mode === 'tangent' || mode === 'year') {
     const { x, y } = polarXY(r, at);
     const { deg, opacity } = tangentLabel(at, speed);
@@ -275,12 +280,13 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
         {marksHref ? <use href={marksHref} /> : null}
 
         <g>
-          {marks.map(({ id, shapes }) => (
+          {marks.map(({ id, shapes, badge }) => (
             <g
               key={id}
               className="kc-mark"
               data-id={id}
               data-active={id === selectedId}
+              data-cluster={badge ? '' : undefined}
               onClick={onSelect ? () => onSelect(id) : undefined}
               onPointerEnter={onHover ? (e) => onHover(id, e.clientX, e.clientY) : undefined}
               onPointerLeave={onHover ? (e) => onHover(null, e.clientX, e.clientY) : undefined}
@@ -306,6 +312,13 @@ export default function WheelSvg({ items, kinds, lens, selectedId, core, title, 
             {SHORT_SEGMENT_LABELS[seg.id]}
           </OverlayLabel>
         ))}
+        {marks.map(({ id, badge }) =>
+          badge ? (
+            <OverlayLabel key={`badge-${id}`} mode="upright" a={badge.a} r={badge.r} rotation={rotation} fontSize={BADGE_FONT} fontWeight={700} fill="var(--wheel-tag-ink)" className="kc-wheel__badge">
+              {badge.text}
+            </OverlayLabel>
+          ) : null,
+        )}
         <OverlayLabel mode="radial" a={TODAY_A} r={RADIAL_R} side={1} rotation={rotation} fontSize={15} fontWeight={700} fill="var(--accent)">
           Today
         </OverlayLabel>
