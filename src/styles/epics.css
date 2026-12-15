@@ -383,14 +383,14 @@
   font-size: 0.85rem;
 }
 
-/* Without script the drawing scrolls; the island (data-live) takes over panning and zooming. */
+/* Without script the whole drawing is fitted in the frame and the list below is complete; the island (data-live)
+   adds panning and zooming. */
 .tree__frame {
   position: relative;
   /* As tall as the drawing needs (--tree-h, set from its height), at most most of the screen. */
   height: min(72vh, 680px, var(--tree-h, 680px));
   min-height: 300px;
-  overflow: auto;
-  contain: inline-size;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
@@ -404,7 +404,6 @@
 }
 
 .tree__frame[data-live] {
-  overflow: hidden;
   cursor: grab;
 }
 
@@ -412,7 +411,9 @@
   cursor: grabbing;
 }
 
-.tree__frame[data-live] .tree__svg {
+/* The drawing fills the frame from the first paint, the whole tree fitted in it; the island only moves the viewBox,
+   so hydrating it shifts no layout. */
+.tree__svg {
   display: block;
   width: 100%;
   height: 100%;
@@ -841,10 +842,10 @@
 }
 
 .lineage-compare {
+  /* Positioned, so the visually hidden text of its gap cells is clipped with the table instead of widening the page. */
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
-  /* A scroll box must not lend its table's width to the page (main is a flex item), or the page scrolls sideways. */
-  contain: inline-size;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg-elev);

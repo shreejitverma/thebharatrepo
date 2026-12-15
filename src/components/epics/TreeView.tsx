@@ -47,7 +47,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
         height={model.height}
         labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys }}
       >
-        <svg className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} width={model.width} height={model.height} role="group" aria-label={x.canvas}>
+        <svg className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={x.canvas}>
           <g className="tree__edges">
             {model.edges.map((e) => {
               const cls = ['tree__edge', `tree__edge--${e.kind === 'marriage' ? 'marriage' : e.style}`, e.variant ? 'is-variant' : '', e.joinsHouses ? 'is-joining' : ''].filter(Boolean).join(' ');
