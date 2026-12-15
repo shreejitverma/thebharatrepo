@@ -1,0 +1,71 @@
+id: event.nalakubara-curses-ravana
+type: event
+kind: dharma
+names:
+  en: "Nalakubara's curse on Ravana"
+  iast: "Nalakūbaraśāpa"
+  native: "नलकूबरशाप"
+summary: >-
+  In the Uttarakanda, on his march against Indra's heaven, Ravana forces himself on the apsaras
+  Rambha, who tells him she is the wife of Nalakubara, son of his brother Kubera. Nalakubara curses
+  Ravana that his head will split into seven pieces if he ever again forces an unwilling woman.
+region: "Epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rambha tells Ravana that as the wife of Nalakubara, his brother Kubera's son, she is his
+      daughter-in-law, but he forces her.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.20-24" }
+  - text: >-
+      Nalakubara curses Ravana that his head will split in seven if he forces an unwilling woman
+      again, and Ravana thereafter refrains from such women.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.26.40-47" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.nalakubara }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.26" }
+sequence: { corpus: ramayana, book: 7, order: 26 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

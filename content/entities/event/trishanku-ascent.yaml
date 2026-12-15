@@ -1,0 +1,83 @@
+id: event.trishanku-ascent
+type: event
+kind: dharma
+names:
+  en: "Trishanku's bodily ascent to heaven"
+  iast: "Triśaṅkusvarga"
+  native: "त्रिशङ्कुस्वर्ग"
+summary: >-
+  In the Valmiki Ramayana, King Trishanku wants to reach heaven in his own body. Refused by Vasishtha and
+  cursed by his sons, he turns to Vishvamitra, who sends him up by his own power and, when Indra casts him
+  down, makes new stars where he hangs head downward.
+summaries:
+  kids: >-
+    In a story from the Ramayana, King Trishanku wants to go to heaven without dying. The sage Vishvamitra
+    sends him up, but the god Indra pushes him back. Vishvamitra then makes a new set of stars where
+    Trishanku stays, upside down, between earth and heaven.
+  teen: >-
+    The tale shows Vishvamitra's power growing to rival the gods. He creates a second group of seven sages
+    and other stars in the southern sky, and the gods agree to a compromise that leaves Trishanku
+    suspended there.
+region: "Northern India in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Trishanku asks Vasishtha to send him to heaven in his own body and is refused; when he turns to
+      Vasishtha's hundred sons they curse him to become a chandala.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.56.10-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.57.1-9" }
+  - text: >-
+      Vishvamitra takes pity on him and begins a sacrifice; when the gods will not come for their
+      shares, he sends Trishanku bodily to heaven by the power of his own austerity, and Indra orders
+      him to fall headlong back to earth.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.57.10-13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.59.10-18" }
+  - text: >-
+      In anger Vishvamitra creates other seven sages and stars in the southern sky and threatens to make
+      another Indra; the gods agree that his stars will stand and that Trishanku will remain among them,
+      head downward.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.59.19-31" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.trishanku }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.56-59" }
+sequence: { corpus: ramayana, book: 1, order: 56 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

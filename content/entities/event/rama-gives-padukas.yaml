@@ -1,0 +1,78 @@
+id: event.rama-gives-padukas
+type: event
+kind: dharma
+names:
+  en: "Rama gives Bharata his sandals"
+  iast: "Pādukāpradāna"
+  native: "पादुकाप्रदान"
+summary: >-
+  In the Valmiki Ramayana, Bharata pleads with Rama at Chitrakuta to return and rule, but Rama will not
+  break his father's promise. Bharata asks Rama to step into a pair of gold-adorned sandals, which he takes
+  back to stand for Rama's rule.
+summaries:
+  kids: >-
+    In the Ramayana, Bharata begs Rama to come home and be king, but Rama says he must keep their father's
+    promise. So Bharata takes Rama's sandals home and treats them as the true king until Rama returns.
+  teen: >-
+    Neither brother will take what the other offers. Rama holds to his father's word and tells Bharata not
+    to resent Kaikeyi; Bharata carries the sandals away on the royal elephant, a sign that he will govern
+    only as Rama's deputy.
+region: "Chitrakuta in epic geography"
+location: { name: "Chitrakoot (Kamadgiri) (traditional site)", lat: 25.1800, lon: 80.8700 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama recalls that Dasharatha had promised the kingdom as Kaikeyi's bride-price when he married
+      her, besides the boon given in the war of gods and asuras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.99.1-4" }
+  - text: >-
+      When Bharata falls at his feet and begs him to rule, Rama replies that he will not break his
+      father's promise and tells Bharata not to hold their mother's act against her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.12-19" }
+  - text: >-
+      Bharata asks Rama to step onto a pair of gold-adorned sandals; Rama steps on them and gives them
+      back, and Bharata circles him and places them on the head of the royal elephant.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.20-23" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: event.bharata-rules-nandigram }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.104" }
+sequence: { corpus: ramayana, book: 2, order: 104 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

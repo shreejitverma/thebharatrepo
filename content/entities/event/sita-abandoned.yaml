@@ -1,0 +1,95 @@
+id: event.sita-abandoned
+type: event
+kind: dharma
+names:
+  en: "Sita abandoned"
+  iast: "Sītāparityāga"
+  native: "सीतापरित्याग"
+summary: >-
+  In the Uttarakanda, Rama learns from his companion Bhadra that the people question how he could
+  take back a wife who had lived in Ravana's power. Though he says the gods declared Sita pure and
+  that he knows her innocence, Rama orders Lakshmana to leave the pregnant Sita near Valmiki's
+  hermitage across the Ganga, and Valmiki receives her into the care of the ascetic women.
+summaries:
+  kids: >-
+    In the Ramayana's last book, people in Ayodhya gossip about Sita because she was held captive by
+    Ravana. Rama, as king, decides to send her away, even though he says she is innocent. Lakshmana
+    takes her to the forest, where the sage Valmiki welcomes her and cares for her.
+  teen: >-
+    This is one of the hardest episodes in the epic. The text has Rama affirm Sita's purity and his
+    own grief, yet put the talk of his subjects first. Sita's lament asks what wrong she has done.
+    Readers, poets and scholars have answered very differently, and the archive presents the text
+    and those responses without a verdict.
+region: "Ayodhya and the Ganga in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bhadra reports that the citizens ask how Rama can take pleasure in Sita after Ravana held her;
+      Rama tells his brothers that Agni, Vayu, the Sun and the Moon declared her sinless and that he
+      knows her to be pure, yet orders Lakshmana to leave her near Valmiki's hermitage.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.42.15-20" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.44.5-17" }
+  - text: >-
+      Told on the far bank of the Ganga, Sita asks what sin she has committed to be abandoned though
+      pure, and Valmiki, declaring that he knows her innocence by his ascetic insight, places her
+      with the ascetic women.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.47.1-4" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.48.10-11" }
+  - text: >-
+      In the introduction to their translation of the critical Uttarakanda, Robert and Sally
+      Sutherland Goldman discuss the abandonment of Sita and the killing of Shambuka as the most
+      contested episodes of the book and survey how later poets and modern readers have responded to
+      them.
+    grade: B
+    sources:
+      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction, pp. 14-15, 82-113" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.valmiki }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.42-48" }
+sequence: { corpus: ramayana, book: 7, order: 42 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

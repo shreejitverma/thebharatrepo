@@ -1,0 +1,87 @@
+id: site.chitrakuta
+type: site
+kind: site
+names:
+  en: Chitrakuta
+  iast: Citrakūṭa
+  native: चित्रकूट
+  alternates:
+    - Chitrakoot
+    - Chitrakut
+summary: >-
+  In the Valmiki Ramayana, Chitrakuta is the wooded hill, with the Mandakini river on its north side, where
+  Rama, Sita and Lakshmana make their first forest home and where Bharata comes to ask Rama to return.
+  Pilgrimage tradition identifies it with Chitrakoot on the border of Uttar Pradesh and Madhya Pradesh.
+summaries:
+  kids: >-
+    Chitrakuta is a beautiful hill where Rama, Sita and Lakshmana build a hut of leaves. Rama's brother
+    Bharata comes here to beg him to come home, but Rama keeps his promise.
+  teen: >-
+    Bharadvaja recommends the hill as a holy, pleasant retreat; Lakshmana builds a leaf hut there. After
+    Bharata's visit Rama leaves, because the place keeps reminding him of his family and the army has
+    trampled it.
+region: "South of the Yamuna, in epic geography"
+location: { name: "Kamadgiri, Chitrakoot (traditional site)", lat: 25.18, lon: 80.87 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Bharadvaja describes the hill ten krośas from his hermitage, haunted by langurs, monkeys and bears and
+      known as Chitrakuta; sages have lived there for a hundred years and risen to heaven by austerity.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.25-28" }
+  - text: >-
+      Rama chooses the hill as a dwelling and Lakshmana builds a leaf hut there; when Bharadvaja later directs
+      Bharata, he places the Mandakini along the hill's north side and the leaf hut beside them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.50.11-14, 2.86.10-12" }
+  - text: >-
+      After Bharata and the people of Ayodhya leave, Rama no longer wants to stay, because the place recalls
+      them and their camp has trampled it, and he moves on to Atri's hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.109.1-5" }
+  - text: >-
+      Pilgrimage tradition identifies the epic hill with Kamadgiri at Chitrakoot, one of the Ramayana places
+      on the land of India.
+    grade: D
+    sources:
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Chitrakut" }
+relations:
+  - { kind: related-to, target: event.chitrakoot-kamadgiri-patronage, note: "The circuit around the hill that tradition identifies with Chitrakuta." }
+  - { kind: related-to, target: person.bharata, note: "Bharata comes here to ask Rama to return." }
+debate: >-
+  The text places Chitrakuta only by its distance from Bharadvaja's hermitage at the river
+  confluence: ten krośas at 2.48.25, and two and a half yojanas when Bharadvaja directs Bharata at 2.86.10.
+  The identification with Chitrakoot comes from pilgrimage tradition, not from the text.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.48.26" }
+tags: [ramayana, sacred-geography, pilgrimage]
+review: { status: draft, author: claude-opus-5-5 }

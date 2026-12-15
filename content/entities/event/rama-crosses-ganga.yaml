@@ -1,0 +1,76 @@
+id: event.rama-crosses-ganga
+type: event
+kind: dharma
+names:
+  en: "Rama, Sita and Lakshmana cross the Ganga"
+  iast: "Gaṅgātaraṇa"
+  native: "गङ्गातरण"
+summary: >-
+  In the Valmiki Ramayana, Rama sends the charioteer Sumantra back to Ayodhya, and he and Lakshmana mat
+  their hair with banyan sap as ascetics. Guha provides a boat, and in midstream Sita prays to the Ganga for
+  a safe return.
+summaries:
+  kids: >-
+    In the Ramayana, Rama, Sita and Lakshmana leave their chariot at the Ganga. Their friend Guha gives
+    them a boat to cross the river, and Sita prays to the river goddess to bring them all home safely one
+    day.
+  teen: >-
+    The crossing marks the point of no return. Rama sends the royal chariot home and takes on the
+    ascetic's matted hair, and Sita's vow of offerings to the Ganga looks ahead to the end of the fourteen
+    years.
+region: "Shringaverapura on the Ganga in epic geography"
+location: { name: "Shringverpur, near Prayagraj (traditional site)", lat: 25.5873, lon: 81.6418 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama asks Guha for banyan sap and with it mats his own and Lakshmana's hair, and the two brothers
+      take up the way of forest ascetics.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.46.55-58" }
+  - text: >-
+      In the boat Sita asks the Ganga to protect Rama through his fourteen years and vows offerings to
+      the river when they return; they reach the southern bank and go on on foot.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.46.68-75" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.guha }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: event.guha-receives-rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.46" }
+sequence: { corpus: ramayana, book: 2, order: 46 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

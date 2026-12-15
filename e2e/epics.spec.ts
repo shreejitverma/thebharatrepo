@@ -234,7 +234,7 @@ test.describe('hub', () => {
   test('gathers the corpus in English and Hindi', async ({ page }) => {
     await page.goto('/ramayana');
     await expect(page.locator('h1')).toHaveText('The Ramayana');
-    await expect(page.locator('.hub__books li')).toHaveCount(7);
+    await expect(page.locator('.hub__books > li')).toHaveCount(7);
     await expect(page.locator('#story ~ .hub__note')).toContainText('not historical time');
     await expect(page.locator('.hub__house h3', { hasText: 'Test fixture: the first house' })).toHaveCount(1);
     await expect(page.locator('a[href="/debates/date-of-the-ramayana"]')).toBeVisible();

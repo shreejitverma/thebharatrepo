@@ -1,0 +1,84 @@
+id: event.dasharatha-ashvamedha
+type: event
+kind: dharma
+names:
+  en: "Dasharatha's horse sacrifice on the Sarayu"
+  iast: "Daśarathāśvamedha"
+  native: "दशरथाश्वमेध"
+summary: >-
+  In the Valmiki Ramayana, the childless Dasharatha resolves to win sons by a horse sacrifice. He brings the
+  sage Rishyashringa to Ayodhya, and after a year the rite is performed on the north bank of the Sarayu with
+  Rishyashringa at its head.
+summaries:
+  kids: >-
+    In the Ramayana, King Dasharatha has no children and longs for a son. He holds a great horse sacrifice
+    beside the river Sarayu, led by the sage Rishyashringa, who promises that the king will have four
+    sons.
+  teen: >-
+    The Balakanda opens its main story with a king's need for an heir. Dasharatha's horse sacrifice,
+    guided by Rishyashringa, closes with the sage's promise of four sons, setting up the rite for sons and
+    the birth of Rama and his brothers.
+region: "Kosala in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Without a son to carry on his line, Dasharatha decides to sacrifice a horse for the sake of sons,
+      and his minister Sumantra recalls a prophecy of Sanatkumara that the sage Rishyashringa, son of
+      Vibhandaka, would bring this about.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.1-7" }
+  - text: >-
+      When the horse's year is complete the sacrifice is held on the north bank of the Sarayu with
+      Rishyashringa leading the priests; the king offers the earth itself as the fee, and the priests
+      return it for a ransom of cattle, gold and silver.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.13.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.13.36-41" }
+  - text: >-
+      At the end of the rite Rishyashringa assures Dasharatha that four sons will be born to continue
+      his house.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.13.45-46" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.rishyashringa }
+  - { kind: related-to, target: person.shanta }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: polity.kosala }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.13" }
+sequence: { corpus: ramayana, book: 1, order: 13 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

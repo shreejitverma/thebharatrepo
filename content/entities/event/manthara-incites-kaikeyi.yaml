@@ -1,0 +1,84 @@
+id: event.manthara-incites-kaikeyi
+type: event
+kind: dharma
+names:
+  en: "Manthara turns Kaikeyi against Rama's consecration"
+  iast: "Mantharāvākya"
+  native: "मन्थरावाक्य"
+summary: >-
+  In the Valmiki Ramayana, Manthara, a servant of Kaikeyi's family who has always lived with her, sees the
+  city decorated for Rama's consecration and alarms her mistress. Kaikeyi is at first delighted for Rama,
+  but Manthara reminds her of two boons Dasharatha owes her.
+summaries:
+  kids: >-
+    In the Ramayana, Queen Kaikeyi's maid Manthara sees Ayodhya decorated for Rama. She persuades Kaikeyi
+    that this is bad for her son Bharata, and reminds her of two wishes the king once promised to grant
+    her.
+  teen: >-
+    Kaikeyi's first response to the news is joy and a gift for the messenger. Manthara's argument works
+    step by step on her fear for Bharata, and ends with a plan: claim the old boons and enter the chamber
+    of anger.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Manthara, a family servant who had lived with Kaikeyi from the first, sees Ayodhya adorned for
+      Rama's consecration from the palace roof.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.7.1-3" }
+  - text: >-
+      Kaikeyi rejoices at the news and offers Manthara a gift, saying she sees no difference between
+      Rama and Bharata; Manthara throws the ornament aside and rebukes her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.7.30-31" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.8.1-3" }
+  - text: >-
+      Manthara recalls that Kaikeyi saved the wounded Dasharatha in the gods' war against the asura
+      Shambara and won two boons, and tells her to use them to demand Bharata's consecration and Rama's
+      exile for fourteen years; Kaikeyi enters the chamber of anger.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.9-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.42-44" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.manthara }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.7-9" }
+sequence: { corpus: ramayana, book: 2, order: 7 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

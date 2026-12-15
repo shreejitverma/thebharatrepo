@@ -1,0 +1,85 @@
+id: event.sugriva-sends-search-parties
+type: event
+kind: dharma
+names:
+  en: "Sugriva sends the search parties to the four quarters"
+  iast: "Sītānveṣaṇa"
+  native: "सीतान्वेषण"
+summary: >-
+  In the Valmiki Ramayana, when the vanara and bear chiefs have gathered with their hosts, Sugriva
+  sends search parties east, south, west and north, describing the lands each must cross and
+  allowing them one month. He places special trust in Hanuman, to whom Rama gives his ring as a
+  token for Sita.
+summaries:
+  kids: >-
+    In the Ramayana, huge armies of vanaras and bears arrive. King Sugriva sends four groups to
+    search for Sita in every direction and gives them one month. Rama gives Hanuman his ring with
+    his name on it, so that Sita will know Hanuman comes from him.
+  teen: >-
+    Sugriva's long instructions to the four parties form a map of the epic's world, naming rivers,
+    mountains and peoples in every direction. The southern party, led by Angada with Hanuman and
+    Jambavan, is the one that matters, and Rama's ring, engraved with his name, is the token meant
+    to win Sita's trust.
+region: "Kishkindha in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Shatabali goes north, Vinata east, Hanuman with Tara and Angada south, and Sushena west, while
+      Rama waits on Prasravana for the month set for the search.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.44.2-6" }
+  - text: >-
+      The southern party includes Nila, Hanuman and Jambavan.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.1-2" }
+  - text: >-
+      Rama gives Hanuman a ring engraved with his own name as a token by which Sita will recognise
+      him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.43.11-12" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: person.shatabali }
+  - { kind: related-to, target: person.vinata-vanara }
+  - { kind: related-to, target: person.sushena }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.38-44" }
+sequence: { corpus: ramayana, book: 4, order: 38 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

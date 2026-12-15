@@ -1,0 +1,65 @@
+id: event.rama-on-prasravana
+type: event
+kind: dharma
+names:
+  en: "Rama waits out the rains on Prasravana"
+  iast: "Prasravaṇavāsa"
+  native: "प्रस्रवणवास"
+summary: >-
+  In the Valmiki Ramayana, after Sugriva is consecrated, Rama declines to enter Kishkindha during
+  his exile and spends the four rainy months with Lakshmana in a cave on Mount Prasravana. He
+  grieves for Sita through the monsoon, and Lakshmana urges him to recover his resolve.
+region: "Kishkindha in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama tells Sugriva that the rainy months are no time for a campaign, that he will stay on the
+      mountain with Lakshmana, and that Sugriva should begin the effort against Ravana when the
+      month of Kartika comes.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.12-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.26.1-5" }
+  - text: >-
+      Lakshmana rouses Rama from his grief, and Rama describes the coming of the rains.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.26.13-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.27.1-2" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.26-27" }
+sequence: { corpus: ramayana, book: 4, order: 26 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

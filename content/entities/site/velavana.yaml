@@ -1,0 +1,89 @@
+id: site.velavana
+type: site
+kind: site
+names:
+  en: Velavana, the shore of the crossing
+  iast: Velāvana
+  native: वेलावन
+  qualifier: "the seashore camp from which Nala's bridge is built"
+summary: >-
+  In the Valmiki Ramayana, the army camps in the shore forest (velāvana) of the southern ocean, where
+  Vibhishana comes over to Rama and from which Nala's bridge is built. The text gives the shore no other
+  name. Tradition places the crossing at Rameswaram island and Dhanushkodi, facing the shoals known as Ram
+  Setu or Adam's Bridge.
+summaries:
+  kids: >-
+    When Rama's army reaches the sea, it camps in the forest along the shore. From here the vanaras build a
+    bridge of trees and rocks across the water to Lanka.
+  teen: >-
+    The shore is where the campaign pauses: the army camps, Vibhishana defects to Rama, and Nala's causeway
+    is begun. The text calls it only the shore forest; the pilgrimage tradition of Rameswaram supplies the
+    place names.
+region: "Shore of the southern ocean, in epic geography"
+location: { name: "Dhanushkodi, Rameswaram island (traditional site)", lat: 9.152, lon: 79.444 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Coming down from Mahendra, Rama goes to the shore forest; at his word Sugriva and Lakshmana camp the
+      army on the wooded shore, where the vanaras settle, longing for the far side of the ocean.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.4.66, 6.4.71-75" }
+  - text: >-
+      On the flight home Rama shows Sita the bridge Nala built across the ocean and the place where Vibhishana
+      came to him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.10, 6.111.13" }
+  - text: >-
+      Community tradition along the coast identifies the chain of shoals between Dhanushkodi on Rameswaram
+      island and Talaimannar on Mannar island with Rama's bridge.
+    grade: D
+    sources:
+      - { id: src.jayarajan-2026-geomythology-ram-setu, locator: "Abstract" }
+      - { id: src.dandabathula-2024-adams-bridge-bathymetry, locator: "Abstract; Introduction" }
+  - text: >-
+      Pilgrimage tradition makes Rameswaram one of the principal Ramayana places of India, linked with Rama's
+      crossing to Lanka.
+    grade: D
+    sources:
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Rameshvara" }
+relations:
+  - { kind: related-to, target: event.rama-setu-built }
+  - { kind: related-to, target: event.vibhishana-seeks-refuge }
+  - { kind: related-to, target: event.rameswaram-outer-corridor-built, note: "The temple at Rameswaram, the place tradition links with the crossing." }
+debate: >-
+  The text names no town at the crossing. The identification with Rameswaram and Dhanushkodi comes from
+  pilgrimage and coastal tradition. How the shoals called Ram Setu formed, and how tradition understands
+  them, is the subject of the published debate "Ram Setu (Adam's Bridge): geology and tradition"; where
+  Lanka itself lay is discussed on the Lanka record.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.4.66" }
+tags: [ramayana, ram-setu, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

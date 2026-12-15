@@ -1,0 +1,80 @@
+id: site.pampa
+type: site
+kind: site
+names:
+  en: Pampa lake
+  iast: Pampā-saras
+  native: पम्पा
+  qualifier: "lotus lake near Rishyamuka in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Pampa is the lotus lake near Matanga's forest and Mount Rishyamuka, where Shabari
+  lives on the western shore and where Rama, grieving for Sita, comes in spring before he meets Hanuman and
+  Sugriva. Tradition places it in the Hampi area of Karnataka.
+summaries:
+  kids: >-
+    Pampa is a lake full of lotuses. Rama comes here, sad and missing Sita, and soon after meets Hanuman and
+    Sugriva, who become his friends and helpers.
+  teen: >-
+    Kabandha sends Rama to Pampa, where the devoted ascetic Shabari has waited for him. The lake's spring
+    beauty only sharpens Rama's grief, and from here the brothers go on to Rishyamuka and the vanaras.
+region: "Near Rishyamuka, in epic geography"
+location: { name: "Pampa Sarovar, near Hampi, Karnataka (traditional site)", lat: 15.37, lon: 76.49 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      After Shabari's departure, Rama leaves Matanga's hermitage, bathes in the pool called Matangasaras, and
+      comes to Pampa, a lake covered with lotuses in a great flowering forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.71.10-14" }
+  - text: >-
+      On the flight home Rama shows Sita the lake of Pampa, where he lamented without her, and recalls meeting
+      Shabari on its shore and killing Kabandha nearby.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.17-18" }
+  - text: >-
+      Local and pilgrimage tradition at Hampi identifies places in the landscape around the Vijayanagara
+      ruins, including a Pampa lake, with the Kishkindha episodes of the Ramayana.
+    grade: D
+    sources:
+      - { id: src.fritz-michell-2014-hampi-vijayanagara, locator: "pp. 14-15" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Kishkindha" }
+relations:
+  - { kind: related-to, target: event.shabari-receives-rama }
+  - { kind: related-to, target: site.hampi, note: "Tradition places the epic Pampa near Hampi." }
+debate: >-
+  The text calls Pampa a lotus lake (puṣkariṇī) in the Aranya and Kishkindha books, but the ascetics of the
+  Dandaka forest speak of those who live by the Pampa river (pampānadī) at 3.5.16. The Hampi identification
+  belongs to local and pilgrimage tradition; the text locates Pampa only by its neighbours, Matanga's forest
+  and Rishyamuka.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.5.16" }
+tags: [ramayana, lake, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

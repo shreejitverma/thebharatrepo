@@ -1,0 +1,91 @@
+id: event.ravana-boon-from-brahma
+type: event
+kind: dharma
+names:
+  en: "Ravana's birth and Brahma's boons"
+  iast: "Rāvaṇavaraprāpti"
+  native: "रावणवरप्राप्ति"
+summary: >-
+  In the Uttarakanda, Kaikasi bears Vishravas four children: Dashagriva, Kumbhakarna, Shurpanakha
+  and Vibhishana. The brothers practise austerities; Dashagriva offers nine of his ten heads into
+  the fire and wins from Brahma invulnerability to gods and many kinds of beings, scorning to ask
+  protection from men, while Kumbhakarna, his speech turned by Sarasvati, asks for sleep.
+summaries:
+  kids: >-
+    In the last book of the Ramayana, Ravana and his brothers pray for thousands of years. Brahma
+    grants Ravana that no god or demon can kill him, but Ravana does not bother to ask for
+    protection from humans. Kumbhakarna meant to ask for something else but asks for sleep instead.
+  teen: >-
+    The boons explain the war that was fought earlier in the poem. Ravana's contempt for humans
+    leaves the gap through which Rama, a man, can kill him. Brahma grants Vibhishana steadiness in
+    dharma and immortality, and the gods arrange that Kumbhakarna's request comes out as a wish for
+    sleep.
+region: "Epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Kaikasi bears Dashagriva, then Kumbhakarna, Shurpanakha and, last, Vibhishana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.25-27" }
+  - text: >-
+      After offering nine heads into the fire, Dashagriva asks Brahma to be unkillable by gods and
+      other superhuman beings, dismissing men as no threat; Brahma grants it and restores his heads.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.10-22" }
+  - text: >-
+      Brahma grants Vibhishana immortality, and at the gods' request has Sarasvati enter
+      Kumbhakarna's speech, so that he asks to sleep for many years.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.30-40" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.kumbhakarna }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: person.kaikasi }
+  - { kind: related-to, target: person.vishravas }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.9-10" }
+sequence: { corpus: ramayana, book: 7, order: 9 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,87 @@
+id: site.rishyamuka
+type: site
+kind: site
+names:
+  en: Rishyamuka
+  iast: Ṛśyamūka
+  native: ऋश्यमूक
+  alternates:
+    - Rishyamukha
+summary: >-
+  In the Valmiki Ramayana, Rishyamuka is the mountain beyond Pampa where Sugriva lives in hiding from Vali,
+  who cannot enter it because of the sage Matanga's curse. Rama and Sugriva make their pact there. Local
+  tradition places it in the hills around Hampi.
+summaries:
+  kids: >-
+    Rishyamuka is a mountain where Sugriva hides from his angry brother Vali. Vali cannot climb it because of
+    a sage's curse. Here Rama and Sugriva become friends.
+  teen: >-
+    A sage's curse keeps Vali off Rishyamuka, so the exiled Sugriva shelters there with Hanuman and his other
+    ministers. When Rama arrives, Sugriva first fears he is Vali's agent; the meeting ends in an alliance.
+region: "Near Pampa, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Kabandha describes Rishyamuka, made by Brahma long ago and standing beyond Pampa, as hard to climb and
+      guarded by young elephants; a man who sleeps on its summit wins on waking the wealth he dreamed of,
+      while rakshasas strike down an evildoer who sleeps there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.69.24-26" }
+  - text: >-
+      Sugriva tells Rama that blood from Vali's fight with Dundubhi fell on Matanga's hermitage, that Matanga
+      cursed Vali to die if he entered the place, and that Vali therefore will not enter or even look at
+      Rishyamuka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.41-45" }
+  - text: >-
+      On the flight home Rama shows Sita Rishyamuka and recalls the pact made there with Sugriva for Vali's
+      death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.15-16" }
+  - text: >-
+      Local and pilgrimage tradition at Hampi identifies hills of the landscape around the Vijayanagara ruins
+      with Rishyamuka and the other places of the Kishkindha episodes.
+    grade: D
+    sources:
+      - { id: src.fritz-michell-2014-hampi-vijayanagara, locator: "pp. 14-15" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Kishkindha" }
+relations:
+  - { kind: related-to, target: person.sugriva, note: "Sugriva's refuge from Vali." }
+  - { kind: related-to, target: person.matanga, note: "Matanga's curse bars Vali from the mountain." }
+  - { kind: related-to, target: site.pampa }
+debate: >-
+  The text places Rishyamuka only beside Pampa; the identification with a hill near Hampi is local tradition,
+  and the text gives no bearings that could test it.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.68.12" }
+tags: [ramayana, mountain, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,89 @@
+id: site.ayodhya
+type: site
+kind: site
+names:
+  en: Ayodhya
+  iast: Ayodhyā
+  native: अयोध्या
+  qualifier: "Dasharatha's capital in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Ayodhya is the capital of Kosala on the Sarayu, Dasharatha's city, where Rama is
+  born, which he leaves for fourteen years of exile and to which he returns to be consecrated. Tradition
+  identifies it with the town of Ayodhya on the Sarayu in Uttar Pradesh.
+summaries:
+  kids: >-
+    Ayodhya is the city where Rama grows up in the Ramayana. He leaves it for the forest and comes back
+    years later to be crowned. A town on the Sarayu River in India carries the name today.
+  teen: >-
+    The poem opens and closes in Ayodhya: the capital of Kosala that Rama leaves when Kaikeyi's boons send
+    him to the forest, and the city he returns to after Lanka. Pilgrimage tradition places it at the town of
+    Ayodhya on the Sarayu.
+region: "Kosala on the Sarayu, in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      The Balakanda sets Ayodhya in Kosala, a rich country on the bank of the Sarayu, and says Manu himself
+      built the city, twelve yojanas long and three wide, laid out with broad royal roads.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.5.5-8" }
+  - text: >-
+      Flying home in the Pushpaka at the end of the war, Rama shows Ayodhya to Sita as his father's royal
+      seat and asks her to bow to it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.29" }
+  - text: >-
+      Pilgrimage tradition identifies the epic city with the town of Ayodhya on the Sarayu, one of the
+      places where the story is mapped onto the land.
+    grade: D
+    sources:
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Ayodhya" }
+  - text: >-
+      B. B. Lal reported that excavation at the Ayodhya mound on the Sarayu reached a first settlement in
+      the early Northern Black Polished Ware phase, which he placed around 700 BCE, and held that the
+      excavated evidence does not by itself answer whether the story is historical.
+    grade: B
+    sources:
+      - { id: src.ramayana-sites-lal, locator: "Results of the Excavations" }
+relations:
+  - { kind: related-to, target: polity.kosala, note: "The epic's kingdom of Kosala; the archive's polity record is the historical mahajanapada of that name." }
+  - { kind: ruled-by, target: person.dasharatha }
+  - { kind: related-to, target: event.rama-abhisheka }
+  - { kind: related-to, target: event.ramayana-sites-project, note: "Lal's project excavated at Ayodhya." }
+debate: >-
+  The text describes Ayodhya and the tradition places it at the present town; neither settles whether the
+  story preserves memory of a historical city. The published debate "The date of the Ramayana" sets B. B.
+  Lal's excavation results beside the textual dating of the poem, and this record does not restate or decide
+  it.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.5.6" }
+tags: [ramayana, kosala, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

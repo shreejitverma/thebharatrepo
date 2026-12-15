@@ -1,0 +1,74 @@
+id: event.death-of-dasharatha
+type: event
+kind: dharma
+names:
+  en: "Death of Dasharatha"
+  iast: "Daśarathamaraṇa"
+  native: "दशरथमरण"
+summary: >-
+  In the Valmiki Ramayana, Dasharatha dies at midnight on the sixth night after Rama's departure, lamenting
+  for his son as the ascetic's curse foretold. At dawn the women of the palace find him dead and Kausalya
+  and Sumitra fall to the ground in grief.
+summaries:
+  kids: >-
+    In the Ramayana, King Dasharatha is so sad about Rama leaving that he dies only six nights later,
+    calling Rama's name. In the morning the queens find him and the whole palace weeps.
+  teen: >-
+    The king dies of the grief the old curse promised, calling for Rama and saying that those who see Rama
+    return in the fifteenth year will be fortunate. With Bharata and Shatrughna still in Kekaya, the
+    kingdom is left without a ruler.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Recalling the curse, Dasharatha says he will now give up his life in grief for his son, laments
+      that he cannot see Rama, and dies after midnight.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.47-57" }
+  - text: >-
+      In the morning the bards and attendants come to wake the king, and the queens find that he has
+      died; Kausalya and Sumitra cry out and fall to the ground.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.59.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.59.10-14" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.sumitra }
+  - { kind: related-to, target: event.dasharatha-slays-ascetic-boy }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.58-59" }
+sequence: { corpus: ramayana, book: 2, order: 58 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

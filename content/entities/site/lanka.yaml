@@ -1,0 +1,102 @@
+id: site.lanka
+type: site
+kind: site
+names:
+  en: Lanka
+  iast: Laṅkā
+  native: लङ्का
+  qualifier: "Ravana's city across the sea in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Lanka is Ravana's fortified city on the summit of Mount Trikuta, a hundred yojanas
+  across the southern ocean, where Sita is held captive and the war is fought. Tradition identifies it with
+  the island of Sri Lanka; the Surya Siddhanta uses Lanka as a point on the equator, and some scholars have
+  argued for a location in central India.
+summaries:
+  kids: >-
+    Lanka is the golden city of the rakshasa king Ravana, far across the sea. Ravana keeps Sita there, and
+    Rama's army crosses the ocean on a bridge to free her.
+  teen: >-
+    The Uttarakanda says Vishvakarma built Lanka for the rakshasas; Kubera lived there until Ravana took it.
+    Where the poem's Lanka lies is answered differently by pilgrimage tradition, by Sanskrit astronomy and by
+    some modern scholars.
+region: "Across the southern ocean, in epic geography"
+location: { name: "Sri Lanka (traditional identification)", lat: 7.8731, lon: 80.7718 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Ravana tells Sita that his city, Lanka, lies on the far shore of the ocean and is full of rakshasas like
+      Indra's Amaravati; Hanuman, after crossing the sea of a hundred yojanas, sees it standing on the summit
+      of Trikuta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.46.10, 5.2.1-4" }
+  - text: >-
+      In the Uttarakanda, Vishvakarma tells the rakshasas that at Indra's command he built Lanka, thirty
+      yojanas wide with golden walls and gates, on a peak of Trikuta by the southern ocean; later Kubera lives
+      there until his father sends him to Kailasa, and Ravana enters the empty city with his brothers.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.21-25, 7.3.27, 7.11.34-39" }
+  - text: >-
+      In the epic and in general Hindu understanding Lanka is the island of Sri Lanka, while the astronomical
+      geography of the Surya Siddhanta makes Lanka a city on the equator on the prime meridian that runs
+      through Ujjayini; Burgess notes that how far the astronomers equated the two cannot easily be decided.
+    grade: D
+    sources:
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.62 and note, pp. 184-185; 12.39" }
+  - text: >-
+      The archaeologist H. D. Sankalia argued that the Lanka of the original Ramayana story was not the
+      island of Sri Lanka but lay in eastern Madhya Pradesh, in central India.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "Chapter 9, Location of Lanka, pp. 141-164" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: ruled-by, target: person.ravana }
+  - { kind: related-to, target: person.kubera, note: "Kubera lives in Lanka before Ravana takes it." }
+  - { kind: related-to, target: event.ravana-falls-in-lanka }
+debate: >-
+  Three answers stand side by side. Pilgrimage tradition and general Hindu understanding identify the
+  poem's Lanka with Sri Lanka, and the shoals between Rameswaram and Mannar with Rama's bridge (see the
+  published debate "Ram Setu (Adam's Bridge): geology and tradition"). The Surya Siddhanta treats Lanka as a
+  reference point on the equator, a usage of astronomical geography. H. D. Sankalia argued from the text and
+  from archaeology that the poem's Lanka lay in central India. The text itself gives a sea crossing of a
+  hundred yojanas and a city on Mount Trikuta, and the archive settles none of these readings. The date of
+  the story is a separate published debate, "The date of the Ramayana".
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.30.3" }
+tags: [ramayana, rakshasa, sacred-geography]
+review: { status: draft, author: claude-opus-5-5 }

@@ -57,5 +57,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.41-43" }
+sequence: { corpus: ramayana, book: 1, order: 41 }
 tags: [itihasa, ramayana, ganga]
 review: { status: draft, author: "codex-gpt-6" }

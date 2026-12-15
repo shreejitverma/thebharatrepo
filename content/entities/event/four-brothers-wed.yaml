@@ -1,0 +1,83 @@
+id: event.four-brothers-wed
+type: event
+kind: dharma
+names:
+  en: "The weddings of the four brothers at Mithila"
+  iast: "Daśarathaputravivāha"
+  native: "दशरथपुत्रविवाह"
+  alternates:
+    - "Wedding of Rama and Sita"
+summary: >-
+  In the Valmiki Ramayana, the four sons of Dasharatha marry at Mithila on one day. Janaka gives Sita to
+  Rama and Urmila to Lakshmana, and his brother Kushadhvaja's daughters Mandavi and Shrutakirti marry
+  Bharata and Shatrughna.
+summaries:
+  kids: >-
+    In the Ramayana, after Rama breaks the great bow, there is a grand wedding at Mithila. Rama marries
+    Sita, and his three brothers marry Urmila, Mandavi and Shrutakirti on the same day.
+  teen: >-
+    The single wedding of the bow contest becomes four. At Vishvamitra's and Vasishtha's prompting the two
+    royal houses of Ayodhya and Videha are joined through all four brothers, and the brides are given at
+    one altar.
+region: "Mithila in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra and Vasishtha propose that Janaka's brother Kushadhvaja give his two daughters to
+      Bharata and Shatrughna, alongside Sita for Rama and Urmila for Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.71.2-6" }
+  - text: >-
+      At the altar Janaka gives Sita to Rama, Urmila to Lakshmana, Mandavi to Bharata and Shrutakirti to
+      Shatrughna; the four take their brides' hands and circle the fire.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.72.16-23" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.urmila }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.mandavi }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.shrutakirti }
+  - { kind: related-to, target: person.janaka }
+  - { kind: related-to, target: person.kushadhvaja }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: polity.videha }
+  - { kind: related-to, target: event.rama-lifts-shiva-bow }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.72" }
+sequence: { corpus: ramayana, book: 1, order: 72 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

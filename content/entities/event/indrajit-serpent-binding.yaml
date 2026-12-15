@@ -1,0 +1,82 @@
+id: event.indrajit-serpent-binding
+type: event
+kind: dharma
+names:
+  en: "Indrajit's serpent arrows and Garuda"
+  iast: "Nāgāstrabandhana"
+  native: "नागास्त्रबन्धन"
+summary: >-
+  In the Valmiki Ramayana, during the night battle Indrajit makes himself invisible and pierces Rama
+  and Lakshmana with arrows that are serpents, leaving them bound and senseless. Sita is flown over
+  the field in the Pushpaka to see them, and the vanaras despair until Garuda arrives, the serpents
+  flee, and his touch heals the brothers.
+summaries:
+  kids: >-
+    In the Ramayana, Indrajit makes himself invisible and shoots arrows that turn into snakes, tying
+    up Rama and Lakshmana. Everyone thinks they are dying. Then the great eagle Garuda flies in, the
+    snakes run away, and Garuda's touch makes the brothers well and strong again.
+  teen: >-
+    Indrajit's invisibility and the serpent arrows make him the most dangerous of Ravana's warriors.
+    Ravana even has Sita shown the fallen brothers to break her hope. Garuda, the enemy of serpents,
+    undoes the binding and tells Rama that no god or demon could have freed them.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      After Angada kills his charioteer and horses, Indrajit vanishes and pierces Rama and Lakshmana
+      with serpent arrows until both fall.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.27-30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.35.18-22" }
+  - text: >-
+      At Ravana's order Sita is taken up in the Pushpaka with Trijata to see the fallen brothers.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.37.5-14" }
+  - text: >-
+      Garuda arrives, the serpents flee, and at his touch the brothers' wounds close; he explains
+      that the arrows were serpents, sons of Kadru, made so by Indrajit's sorcery.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.33-49" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.indrajit }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.garuda }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.trijata }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.34-40" }
+sequence: { corpus: ramayana, book: 6, order: 34 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

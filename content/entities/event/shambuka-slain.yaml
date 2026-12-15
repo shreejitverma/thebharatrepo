@@ -1,0 +1,93 @@
+id: event.shambuka-slain
+type: event
+kind: dharma
+names:
+  en: "Shambuka slain"
+  iast: "Śambūkavadha"
+  native: "शम्बूकवध"
+summary: >-
+  In the Uttarakanda, a brahmin brings his dead son to Rama's gate, blaming a wrong in the kingdom.
+  Narada explains that a shudra practising austerities is the cause; Rama searches the land in the
+  Pushpaka, finds the ascetic Shambuka hanging head down by a lake north of the Shaivala mountain,
+  and when Shambuka states his birth beheads him, and the child returns to life.
+summaries:
+  kids: >-
+    In the Ramayana's last book, a boy dies young and the sage Narada says the cause is a wrong in
+    Rama's kingdom. Rama finds an ascetic named Shambuka and kills him, and the boy lives again.
+    This story has been questioned and debated by many readers, poets and scholars.
+  teen: >-
+    Shambuka's killing is among the most debated passages in the epic. The text explains it through
+    Narada's teaching that each age assigns austerity to particular classes, and presents Rama as a
+    king restoring order. Later poets reworked the scene, and modern readers and scholars have
+    questioned it sharply; the archive reports these positions without a verdict.
+region: "Epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Narada tells Rama that austerity by a shudra is out of place in the present age and is the
+      cause of the child's death; Rama finds Shambuka, who says he is a shudra seeking to reach the
+      gods' world in his body, beheads him, and the child revives.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.65.20-26" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.66.10-17" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.67.1-5" }
+  - text: >-
+      In Bhavabhuti's Uttararamacarita, Rama strikes Shambuka reluctantly, and Shambuka at once
+      appears in a divine form and thanks Rama for the death that brings him to a heavenly world.
+    grade: D
+    sources:
+      - { id: src.belvalkar-1915-ramas-later-history, locator: "Act II, verses 10-13; translation pp. 31-40" }
+    telling: bhavabhuti-uttararamacarita
+  - text: >-
+      In the introduction to their translation of the critical Uttarakanda, Robert and Sally
+      Sutherland Goldman discuss the abandonment of Sita and the killing of Shambuka as the most
+      contested episodes of the book and survey how later poets and modern readers have responded to
+      them.
+    grade: B
+    sources:
+      - { id: src.goldman-2017-ramayana-uttarakanda, locator: "Introduction, pp. 14-15, 82-113" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.64-67" }
+sequence: { corpus: ramayana, book: 7, order: 64 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

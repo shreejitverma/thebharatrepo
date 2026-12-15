@@ -1,0 +1,87 @@
+id: event.sagara-sons-burnt
+type: event
+kind: dharma
+names:
+  en: "Sagara's sixty thousand sons are burnt to ashes"
+  iast: "Sagaraputravadha"
+  native: "सगरपुत्रवध"
+summary: >-
+  In the Valmiki Ramayana, Vishvamitra tells of King Sagara of Ayodhya, whose sixty thousand sons dig
+  through the earth in search of his stolen sacrificial horse. Finding it near Kapila, a form of Vasudeva,
+  they attack him and are burnt to ashes.
+summaries:
+  kids: >-
+    In a story told to Rama, King Sagara has sixty thousand sons. When his special horse is stolen, they
+    dig deep into the earth to find it. They rudely attack the sage Kapila and are burnt to ashes.
+  teen: >-
+    The tale explains why the Ganga had to come down to earth. Sagara's sons, born from a gourd, blame the
+    wrong being for the theft; only the Ganga's water can carry their ashes to heaven, a task that falls
+    to Sagara's descendants.
+region: "Northern India in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      By the boon of Bhrigu, Sagara's queen Keshini bears one son, Asamanja, and his queen Sumati bears
+      a gourd from which sixty thousand sons emerge.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.37.2-17" }
+  - text: >-
+      Indra, in a rakshasa's form, steals the horse of Sagara's sacrifice; the sons dig through the
+      earth in search of it and find it near Kapila, whom the text identifies with Vasudeva, and when
+      they attack him he burns them to ashes.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.38.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.38.13-15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.39.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.39.24-28" }
+  - text: >-
+      Sagara's grandson Amshuman finds the ashes, and Garuda tells him that only the water of the Ganga
+      can carry the sixty thousand to heaven.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.40.17-20" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sagara }
+  - { kind: related-to, target: person.keshini }
+  - { kind: related-to, target: person.sumati-wife-of-sagara }
+  - { kind: related-to, target: person.asamanja }
+  - { kind: related-to, target: person.bhrigu }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.amshuman }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: event.bhagiratha-brings-ganga }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.37-39" }
+sequence: { corpus: ramayana, book: 1, order: 37 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
