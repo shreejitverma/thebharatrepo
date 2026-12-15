@@ -43,6 +43,12 @@
     "listSeparator": ", ",
     "note": "टिप्पणी",
     "citedIn": "अभिलेखागार में उद्धरण",
+    "records": {
+      "heading": "इस स्रोत को उद्धृत करने वाली अभिलेखागार प्रविष्टियाँ",
+      "profile": "{type}। {identifiers}।",
+      "profileBare": "{type}।",
+      "identifierSeparator": "; "
+    },
     "none": "इस स्रोत को 0 प्रविष्टियाँ उद्धृत करती हैं।",
     "summary": "इसे उद्धृत करने वाले: {list} और {last}।",
     "counts": {

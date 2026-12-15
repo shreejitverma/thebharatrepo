@@ -3,8 +3,10 @@ import { socialMetadata } from '@/lib/seo/metadata';
 import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import EntityNames from '@/components/EntityNames';
+import { listedTypes } from '@/components/TypeListing';
 import { getGraph, getIndex } from '@/lib/content/site';
 import { KINDS } from '@/lib/content/labels';
+import { typeListingHref } from '@/lib/content/listing';
 import { datingSummary, primaryAnchor, primaryDating } from '@/lib/content/lens';
 import { langAttr } from '@/lib/content/translations';
 import { fmt } from '@/i18n/format';
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ArchivePage({ params }: { params: Params }) {
-  const { locale, t, tf } = await pageI18n(params);
+  const { locale, t, tf, href } = await pageI18n(params);
   const a = t.archive;
   const g = getGraph(locale);
   const items = getIndex(locale);
@@ -35,12 +37,28 @@ export default async function ArchivePage({ params }: { params: Params }) {
       <p className="lede" style={{ marginTop: 0 }}>
         {fmt(a.lede, { count: items.length })}
       </p>
-      <nav className="tag-list" aria-label={a.kinds} style={{ margin: '16px 0 8px' }}>
-        {KINDS.filter((k) => items.some((i) => i.kind === k)).map((k) => (
-          <a key={k} href={`#${k}`}>
-            {fmt(a.kindCount, { kind: t.labels.kind[k], count: items.filter((i) => i.kind === k).length })}
-          </a>
-        ))}
+      {/* Two ways in, each named on the page: every type's A to Z listing, and the kinds this page is grouped by. */}
+      <nav className="archive-ways" aria-labelledby="archive-types">
+        <p id="archive-types" className="archive-ways__label">{a.byType}</p>
+        <ul className="tag-list">
+          {listedTypes().map((type) => (
+            <li key={type}>
+              <Link href={href(typeListingHref(type))} prefetch={false}>
+                {fmt(a.kindCount, { kind: a.types[type], count: items.filter((i) => i.type === type).length })}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav className="archive-ways" aria-labelledby="archive-kinds">
+        <p id="archive-kinds" className="archive-ways__label">{a.kinds}</p>
+        <div className="tag-list">
+          {KINDS.filter((k) => items.some((i) => i.kind === k)).map((k) => (
+            <a key={k} href={`#${k}`}>
+              {fmt(a.kindCount, { kind: t.labels.kind[k], count: items.filter((i) => i.kind === k).length })}
+            </a>
+          ))}
+        </div>
       </nav>
       {KINDS.map((k) => {
         const list = items.filter((i) => i.kind === k).sort((x, y) => (primaryAnchor(x, 'both') ?? 0) - (primaryAnchor(y, 'both') ?? 0));

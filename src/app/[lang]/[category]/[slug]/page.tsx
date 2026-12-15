@@ -18,6 +18,7 @@ import { renderArticle } from '@/lib/content/render';
 import { relatedArticles } from '@/lib/content/related';
 import { articleGradeSummary, toCitationUse } from '@/lib/content/references';
 import { entityHref } from '@/lib/content/kaalchakra';
+import { kaalchakraFocusHref } from '@/lib/content/hrefs';
 import { isTraditional, reviewStatusText } from '@/lib/content/labels';
 import { rankDatings, summarizeDatings } from '@/lib/content/lens';
 import { yearToUnit } from '@/lib/time/scale';
@@ -89,7 +90,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   );
   const summary = articleGradeSummary(a, g.entities);
   const u = yearToUnit(primary.range.best ?? (primary.range.earliest + primary.range.latest) / 2);
-  const focus = `/kaalchakra?view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`;
+  const focus = kaalchakraFocusHref(u);
   const linked = a.entities.map((id) => g.entities.get(id)).filter((e) => e !== undefined);
   const related = relatedArticles(g, a);
 

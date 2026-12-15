@@ -33,6 +33,7 @@ import { publicPages, type PageKind } from '../src/lib/agents/pages';
 import { E2E_FIXTURE_ROOT, ROOT, loadContentUncached } from '../src/lib/content/load';
 import { aliasPagePaths } from '../src/lib/hosting/cloudflare';
 import { feedPath, feeds } from '../src/lib/agents/feed';
+import { SITEMAP_CHUNK_DIR } from '../src/lib/agents/sitemap';
 import { OG_DIR } from '../src/lib/seo/og';
 
 interface Probe {
@@ -254,6 +255,8 @@ function buildProbes(size: number): Probe[] {
 
   // Files: crawler files, the open data, the search index, fonts.
   for (const p of ['/robots.txt', '/llms.txt', '/sitemap.xml', '/favicon.ico', '/icon.svg']) add('crawler and site file', p);
+  // The children of the sitemap index, as scripts/build-agent-files.ts wrote them.
+  for (const f of listFiles(path.join(ROOT, 'public', SITEMAP_CHUNK_DIR))) add('crawler and site file', `/${SITEMAP_CHUNK_DIR}/${f}`);
   // Every Atom feed (src/lib/agents/feed.ts), and the Open Graph images: every one that is not an entity kind's, and those.
   for (const f of feeds(g)) add('atom feed', feedPath(f.locale, f.category));
   for (const locale of others) add('not found', `/${locale}/no-such-category/feed.xml`);

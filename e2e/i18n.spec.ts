@@ -53,6 +53,7 @@ const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext)
   { name: 'article in the English fallback', path: `/hi${FIXTURE_ARTICLE.path}`, ready: '.article-content' },
   { name: 'category', path: '/hi/science', ready: 'a.card' },
   { name: 'archive', path: '/hi/archive', ready: 'a.card' },
+  { name: 'archive listing', path: '/hi/archive/person', ready: '.az-list a', dark: true },
   { name: 'sources', path: '/hi/sources' },
   { name: 'source record', path: '/hi/sources/babur-1921-memoirs' },
   { name: 'learn', path: '/hi/learn', ready: 'a[href^="/hi/learn/"]' },
@@ -132,8 +133,14 @@ test.describe('interface language', () => {
     const hrefs = await nav.evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThan(8);
     expect(hrefs.filter((h) => !h?.startsWith('/hi/'))).toEqual([]);
-    const footer = await page.locator('footer.site-footer a[href^="/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+    // Every footer link stays in Hindi but the row that names another language's A to Z listings in that language,
+    // marked by hreflang as the language switcher's links are.
+    const footer = await page.locator('footer.site-footer a[href^="/"]:not([hreflang])').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(footer.filter((h) => !h?.startsWith('/hi/'))).toEqual([]);
+    const elsewhere = page.locator('footer.site-footer .site-footer__elsewhere');
+    await expect(elsewhere.locator('ul')).toHaveAttribute('lang', 'en');
+    await expect(elsewhere.locator('a')).toHaveCount(9);
+    expect(await elsewhere.locator('a').evaluateAll((links) => links.filter((a) => a.getAttribute('hreflang') !== 'en' || !/^\/archive\/[a-z]+$/.test(a.getAttribute('href') ?? '')).length)).toBe(0);
     await expect(page.locator('.search-bar')).toHaveAttribute('action', '/hi/search');
   });
 
@@ -200,10 +207,10 @@ test.describe('language switcher', () => {
   });
 
   test('keeps the query string, so a Kaalchakra view survives the switch', async ({ page }) => {
-    await page.goto('/kaalchakra?view=list&id=person.ashoka');
+    await page.goto('/kaalchakra?id=person.ashoka&view=list');
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible({ timeout: 20_000 });
     await switchTo(page, 'हिन्दी');
-    await expectUrl(page, /\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?id=person\.ashoka&view=list$/);
     // The interactive Kaalchakra replaces its server placeholder once its code and items have loaded.
     await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
   });
@@ -398,6 +405,37 @@ test.describe('search engines', () => {
     expect(await alternates(page)).toEqual({ en: path, 'x-default': path });
   });
 
+  test('a source page is indexable in English only, and only when cited at least twice; no source page names another language', async ({ page, request }) => {
+    const robots = page.locator('meta[name="robots"]');
+    const records = page.locator('section.source-records');
+    // Cited by many records: the English page is indexable and lists them with their dating and summary.
+    await page.goto(ROUTES_SOURCE);
+    await expect(robots).toHaveCount(0);
+    expect(await alternates(page)).toEqual({});
+    expect(await canonical(page)).toBe(ROUTES_SOURCE);
+    await expect(records.locator('h2')).toHaveText('Archive records that cite this source');
+    const first = records.locator('.source-records__list > li').first();
+    await expect(first.locator('a')).toHaveAttribute('href', /^\/archive\/[a-z]+\/[a-z0-9-]+$/);
+    await expect(first.locator('.source-records__summary')).toHaveText(/\S{3,}/);
+    // The same data under Hindi labels: noindex, still followed, with no records block and no English alternate.
+    await page.goto(`/hi${ROUTES_SOURCE}`);
+    await expect(robots).toHaveAttribute('content', 'noindex, follow');
+    expect(await alternates(page)).toEqual({});
+    expect(await canonical(page)).toBe(`/hi${ROUTES_SOURCE}`);
+    await expect(records).toHaveCount(0);
+    await expect(page.locator('#cited-by')).toBeVisible();
+    // A work cited once, taken from the bibliography, which still links it: noindex, unchanged, and still served as Markdown.
+    const thin = (await (await request.get('/sources')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
+    expect(thin).toBeDefined();
+    await page.goto(thin!);
+    await expect(robots).toHaveAttribute('content', 'noindex, follow');
+    expect(await alternates(page)).toEqual({});
+    expect(await canonical(page)).toBe(thin);
+    await expect(records).toHaveCount(0);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', new RegExp(`${thin}\\.md$`));
+    expect((await request.get(`${thin}.md`)).status()).toBe(200);
+  });
+
   test('interface pages name both languages', async ({ page }) => {
     for (const path of ['/', '/archive', '/kaalchakra', '/learn', '/methodology', '/search']) {
       await page.goto(`/hi${path === '/' ? '' : path}`);
@@ -452,7 +490,7 @@ test.describe('Kaalchakra in Hindi', () => {
     await expect(page.locator('.kc-page [lang="en"] .kc-toolbar')).toBeVisible();
     // Changing the view rewrites the address in place, still under /hi.
     await page.locator('.kc-toolbar button', { hasText: 'River' }).click();
-    await expectUrl(page, /\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?id=person\.ashoka&view=river$/);
     expect(errors).toEqual([]);
   });
 

@@ -8,6 +8,7 @@ import { fmt, plural } from '@/i18n/format';
 import { useLocale } from '@/i18n/LocaleContext';
 import { localePath } from '@/i18n/locales';
 import type { Messages } from '@/i18n/messages';
+import { kaalchakraHref } from '@/lib/content/hrefs';
 import { GRADES, type Grade } from '@/lib/content/labels';
 import {
   FACETS,
@@ -409,7 +410,7 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
           </p>
           {error ? (
             <p className="muted">
-              {rich(t.unavailableHelp, { archive: link('/archive', t.archiveLink), bibliography: link('/sources', t.bibliographyLink), kaalchakra: link('/kaalchakra?view=list', t.kaalchakraListLink) })}
+              {rich(t.unavailableHelp, { archive: link('/archive', t.archiveLink), bibliography: link('/sources', t.bibliographyLink), kaalchakra: link(kaalchakraHref({ view: 'list' }), t.kaalchakraListLink) })}
             </p>
           ) : null}
           {current && total === 0 ? (
@@ -423,7 +424,7 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
                     ),
                   })
                 : t.emptyHelp}{' '}
-              {rich(t.browseAlso, { archive: link('/archive', t.archiveLink), kaalchakra: link('/kaalchakra?view=list', t.kaalchakraLink) })}
+              {rich(t.browseAlso, { archive: link('/archive', t.archiveLink), kaalchakra: link(kaalchakraHref({ view: 'list' }), t.kaalchakraLink) })}
             </p>
           ) : null}
           {current && total > 0 ? (

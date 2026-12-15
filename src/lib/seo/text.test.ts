@@ -132,6 +132,19 @@ describe('page audit', () => {
     expect(r.titleShort.map((p) => p.url)).toEqual([en, hi, 'https://s/b']);
   });
 
+  it('requires a printable page to be noindex with no canonical URL', () => {
+    const print = 'https://s/learn/a/print';
+    const opts = { expectLang: () => 'en', contentPage: () => false, noCanonical: (u: string) => u.endsWith('/print') };
+    const good = readHead(print, html({ ...ok, title: 'P', robots: 'noindex, follow' }));
+    expect(audit([good], opts).errors).toEqual([]);
+    const withCanonical = readHead(print, html({ ...ok, title: 'P', canonical: print, robots: 'noindex, follow' }));
+    expect(audit([withCanonical], opts).errors).toEqual([{ url: print, problem: 'a canonical URL on a page that must have none' }]);
+    const indexable = readHead(print, html({ ...ok, title: 'P' }));
+    expect(audit([indexable], opts).errors).toEqual([{ url: print, problem: 'indexable, but must be noindex' }]);
+    // Every other page still needs its canonical.
+    expect(audit([readHead(en, html({ ...ok, title: 'T' }))], opts).errors).toEqual([{ url: en, problem: 'no canonical URL' }]);
+  });
+
   it('reads the links of a page and reports the internal links the caller requires', () => {
     const page = readHead(en, html({ ...ok, title: 'T', canonical: en }).replace('<h1>H</h1>', '<h1>H</h1><a href="/kaalchakra?id=x">K</a><a class="x" href="/archive#person">P</a>'));
     expect(page.links).toEqual(['/kaalchakra?id=x', '/archive#person']);

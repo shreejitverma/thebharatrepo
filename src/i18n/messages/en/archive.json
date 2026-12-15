@@ -4,6 +4,37 @@
   "eyebrow": "Archive",
   "title": "Everything in the archive",
   "lede": "{count} entries, grouped by kind and ordered in time. Each one carries its datings, evidence grades and sources.",
-  "kinds": "Kinds",
-  "kindCount": "{kind} ({count})"
+  "kinds": "On this page, by kind",
+  "kindCount": "{kind} ({count})",
+  "byType": "A to Z by type",
+  "types": {
+    "event": "Events",
+    "person": "People",
+    "text": "Texts",
+    "site": "Sites",
+    "polity": "Dynasties and states",
+    "artifact": "Artifacts",
+    "tradition": "Traditions",
+    "concept": "Concepts",
+    "cosmology": "Cosmology"
+  },
+  "listing": {
+    "metaTitle": "{type} in the archive from A to Z",
+    "metaTitlePage": "{type} in the archive from A to Z, page {page} of {pages}",
+    "metaDescription": {
+      "one": "{type} in The Bharat Repo from A to Z: {count} record, linking to a page with its datings, evidence grades and sources.",
+      "other": "{type} in The Bharat Repo from A to Z: {count} records, each linking to a page with its datings, evidence grades and sources."
+    },
+    "title": "{type}, A to Z",
+    "lede": {
+      "one": "{count} record in alphabetical order, with its primary dating.",
+      "other": "{count} records in alphabetical order, each with its primary dating."
+    },
+    "pageOf": "Page {page} of {pages}.",
+    "pages": "Pages",
+    "pageRange": "Page {page}: {first} to {last}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "allTypes": "Record types"
+  }
 }

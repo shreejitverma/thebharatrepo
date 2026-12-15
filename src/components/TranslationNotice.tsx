@@ -1,6 +1,7 @@
 import { fmt } from '@/i18n/format';
 import { DEFAULT_LOCALE, LOCALES, localePath } from '@/i18n/locales';
 import type { PageI18n } from '@/i18n/server';
+import { linkRel } from '@/lib/content/hrefs';
 import type { TranslationState } from '@/lib/content/translations';
 
 /**
@@ -16,7 +17,7 @@ export default function TranslationNotice({ state, path, i18n }: { state: Transl
   return (
     <p className="translation-notice" data-translation={state} data-pagefind-ignore>
       {fmt(state === 'stale' ? t.stale : t.fallback, { language })}{' '}
-      <a href={localePath(DEFAULT_LOCALE, path)} hrefLang={english.htmlLang}>
+      <a href={localePath(DEFAULT_LOCALE, path)} hrefLang={english.htmlLang} rel={linkRel(path)}>
         {t.readEnglish}
       </a>
     </p>

@@ -36,7 +36,7 @@ import { relationGroups } from '../content/relations';
 import { FAMILY_GROUPS, kinshipOf, type Family, type KinLink } from '../content/kinship';
 import { debateHref, debatePlacement, placementLabel, publishedDebates } from '../content/debates';
 import { learnHref, pathPlacement, pathsForEntity, resolveSteps } from '../content/learning';
-import { entityHref, sourceHref } from '../content/hrefs';
+import { entityHref, kaalchakraHref, sourceHref } from '../content/hrefs';
 import { formatSource } from '../content/kaalchakra';
 import { sourceIdentifiers, verifiedImage } from '../content/verification';
 import { DATA_LICENSE, DATA_LICENSE_URL } from '../content/open-data';
@@ -230,7 +230,7 @@ export function entityMarkdown(ctx: MarkdownContext, e: Entity): string {
     ...(e.region ? [`- Region: ${escapeMarkdown(e.region)}`] : []),
     ...(e.location ? [`- Place: ${escapeMarkdown(e.location.name)} (latitude ${e.location.lat}, longitude ${e.location.lon})`] : []),
     ...(e.wikidata ? [`- Wikidata: [${e.wikidata}](https://www.wikidata.org/wiki/${e.wikidata})`] : []),
-    `- On the Kaalchakra: ${ctx.site ?? SITE_URL}/kaalchakra?id=${e.id}`,
+    `- On the Kaalchakra: ${ctx.site ?? SITE_URL}${kaalchakraHref({ id: e.id })}`,
   ];
   const img = e.image ? verifiedImage(e.image.commons) : null;
   if (img && e.image) facts.push(`- Image: [${escapeMarkdown(e.image.alt)}](${img.pageUrl}), Wikimedia Commons, ${escapeMarkdown(img.license)}${img.artist ? `, ${escapeMarkdown(img.artist)}` : ''}`);

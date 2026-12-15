@@ -78,6 +78,11 @@ file /data/kaalchakra.json json
 file /pagefind/pagefind.js javascript
 file /robots.txt text/plain
 file /sitemap.xml xml
+file /sitemaps/archive-en.xml xml
+file /sitemaps/archive-hi.xml xml
+file /sitemaps/articles-en.xml xml
+file /sitemaps/articles-hi.xml xml
+file /sitemaps/sources-en.xml xml
 file /llms.txt text
 file /home.md text/markdown
 file /archive/person/ashoka.md text/markdown

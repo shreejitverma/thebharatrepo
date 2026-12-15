@@ -52,7 +52,7 @@ function usableSearchText(result: SearchTextResult | undefined, version: string)
 interface Mount {
   /** Search params last seen from the router. */
   seen: string;
-  /** Query string this component last wrote to history, if any since the last outside change. */
+  /** Query string this component last wrote to history (in URLSearchParams encoding), if any since the last outside change. */
   written: string | null;
   /** Bumped by every outside change: Back and Forward, or a link to /kaalchakra. */
   epoch: number;
@@ -182,11 +182,14 @@ function KaalchakraInner({
     const write = () => {
       pendingWrite.current = null;
       if (!splitLocale(window.location.pathname).path.startsWith('/kaalchakra')) return;
-      if (query === new URLSearchParams(window.location.search).toString()) {
+      // Compared as written, not re-encoded: a link already in canonical form is left exactly as it is, so loading one
+      // never changes the address (a crawler would record the change as a redirect).
+      if (query === window.location.search.slice(1)) {
         committed.current = s;
         return;
       }
-      onWrite(query);
+      // The router reports search params in URLSearchParams encoding, so the write is recorded in that form.
+      onWrite(new URLSearchParams(query).toString());
       const href = hrefFor(window.location.pathname, query);
       const now = performance.now();
       if (navigation && now - lastPush.current > 700) {

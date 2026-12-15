@@ -10,15 +10,23 @@
  * (alternates() in src/i18n/server.ts) say: interface pages and source pages in every language; an entity, article or
  * learning path in English and each language with a usable translation of it; a debate in English only. A page shown
  * in the English fallback is canonical to the English page, so it is not listed. The Markdown renditions are English.
+ *
+ * Published is not the same as indexable. A source page is published in every language, but only its English page may
+ * be indexed, and only when enough of the archive cites the work (src/lib/seo/indexing.ts); `indexable` names the
+ * languages whose page a search engine may index. The sitemap and hreflang follow `indexable`; the Markdown
+ * renditions, llms.txt, the MCP index and the feeds follow `locales`, so a noindex page stays on every agent surface.
  */
 
 import type { ContentGraph } from '../content/load';
 import type { TranslationSet } from '../content/translations';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../../i18n/locales';
-import { CATEGORIES, type Category } from '../content/labels';
+import { CATEGORIES, ENTITY_TYPES, type Category } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
 import { entityHref, sourceHref } from '../content/hrefs';
+import { LISTING_PAGE_SIZE, typeListingHref } from '../content/listing';
+import { buildCitationIndex, type CitedBy } from '../content/references';
+import { sourceIndexable } from '../seo/indexing';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
 
 /** File name of an Atom feed (src/lib/agents/feed.ts), here because the feeds are among the files this list owns. */
@@ -72,8 +80,18 @@ export interface PublicPage {
   markdown: boolean;
   /** The languages the page is published in, the default language first. */
   locales: Locale[];
+  /**
+   * The languages whose page a search engine may index, a subset of `locales` in the same order: the ones the sitemap
+   * lists and hreflang pairs. Empty for a page that is `noindex` in every language.
+   */
+  indexable: Locale[];
   /** Per language other than the default: the translation files its version is also built from, for its last-modified date. */
   translationFiles?: Partial<Record<Locale, string[]>>;
+  /**
+   * The date the record itself gives for its last change (YYYY-MM-DD), where it has one: an article's `updated`, else
+   * its `date`, which is also the `dateModified` of the article page's own JSON-LD.
+   */
+  contentDate?: string;
 }
 
 export function entityFile(id: string): string {
@@ -105,17 +123,21 @@ export function markdownAlternate(locale: Locale, path: string): { types?: { 'te
   return locale === DEFAULT_LOCALE ? { types: { 'text/markdown': markdownPath(path) } } : {};
 }
 
-type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
+type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'corrections' | 'debates' | 'learningPaths' | 'translations'>;
 
 type Translated = Exclude<keyof TranslationSet, 'sources'>;
 
-/** Every public page in a stable order: site pages first, then each content type sorted by path. */
-export function publicPages(g: Graph): PublicPage[] {
+/**
+ * Every public page in a stable order: site pages first, then each content type sorted by path. `citedBy` is the
+ * graph's citation index (buildCitationIndex), for a caller that already has it.
+ */
+export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = buildCitationIndex(g)): PublicPage[] {
   const byPath = (a: PublicPage, b: PublicPage) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   const debates = publishedDebates(g.debates);
   const others = LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE);
   const sets = others.map((l) => [l, g.translations.get(l)] as const);
-  const every = { locales: [DEFAULT_LOCALE, ...others] };
+  const all = [DEFAULT_LOCALE, ...others];
+  const every = { locales: all, indexable: all };
   /** A page of every language, built in each from the translation files of one kind (all of them, or those of the given records). */
   const everyWith = (kind: keyof TranslationSet, keys?: readonly string[]) => ({
     ...every,
@@ -132,12 +154,20 @@ export function publicPages(g: Graph): PublicPage[] {
       const t = set?.[kind].get(key);
       return t ? [[l, t.file] as const] : [];
     });
-    return { locales: [DEFAULT_LOCALE, ...found.map(([l]) => l)], translationFiles: Object.fromEntries(found.map(([l, file]) => [l, [file]])) };
+    const locales = [DEFAULT_LOCALE, ...found.map(([l]) => l)];
+    return { locales, indexable: locales, translationFiles: Object.fromEntries(found.map(([l, file]) => [l, [file]])) };
   };
   const site: PublicPage[] = [
     { path: '/', kind: 'home', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/kaalchakra', kind: 'index', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/archive', kind: 'index', files: [...g.entities.keys()].map(entityFile), markdown: false, ...everyWith('entities') },
+    // Each record type's A to Z listing (src/lib/content/listing.ts), every page of it, in every language: each page
+    // lists every record of the type, translated or not, so it is dated by all of them.
+    ...ENTITY_TYPES.flatMap((type) => {
+      const ids = [...g.entities.values()].filter((e) => e.type === type).map((e) => e.id);
+      const pages = Math.ceil(ids.length / LISTING_PAGE_SIZE);
+      return Array.from({ length: pages }, (_, i) => ({ path: typeListingHref(type, i + 1), kind: 'index' as const, files: ids.map(entityFile), markdown: false, ...everyWith('entities', ids) }));
+    }),
     { path: '/sources', kind: 'index', files: [...g.sources.keys()].map(sourceFile), markdown: false, ...everyWith('sources') },
     { path: '/learn', kind: 'index', files: g.learningPaths.map((p) => p.file), markdown: false, ...everyWith('learningPaths') },
     ...(debates.length ? [{ path: '/debates', kind: 'index' as const, files: debates.map((d) => d.file), markdown: false, ...every }] : []),
@@ -151,11 +181,18 @@ export function publicPages(g: Graph): PublicPage[] {
   ];
   const content: PublicPage[] = [
     ...[...g.entities.keys()].map((id) => ({ path: entityHref(id), kind: 'entity' as const, files: [entityFile(id)], markdown: true, ...record('entities', id) })),
-    ...g.articles.map((a) => ({ path: articleHref(a), kind: 'article' as const, files: [a.file], markdown: true, ...record('articles', `${a.category}/${a.slug}`) })),
-    ...[...g.sources.keys()].map((id) => ({ path: sourceHref(id), kind: 'source' as const, files: [sourceFile(id)], markdown: true, ...everyWith('sources', [id]) })),
+    ...g.articles.map((a) => ({ path: articleHref(a), kind: 'article' as const, files: [a.file], markdown: true, contentDate: a.updated ?? a.date, ...record('articles', `${a.category}/${a.slug}`) })),
+    ...[...g.sources.keys()].map((id) => ({
+      path: sourceHref(id),
+      kind: 'source' as const,
+      files: [sourceFile(id)],
+      markdown: true,
+      ...everyWith('sources', [id]),
+      indexable: all.filter((l) => sourceIndexable(l, citedBy.get(id))),
+    })),
     ...g.learningPaths.map((p) => ({ path: learnHref(p), kind: 'learning' as const, files: [p.file], markdown: true, ...record('learningPaths', p.id) })),
     // Debates are not translated: every other language shows the English text, canonical to the English page.
-    ...debates.map((d) => ({ path: debateHref(d), kind: 'debate' as const, files: [d.file], markdown: true, locales: [DEFAULT_LOCALE] })),
+    ...debates.map((d) => ({ path: debateHref(d), kind: 'debate' as const, files: [d.file], markdown: true, locales: [DEFAULT_LOCALE], indexable: [DEFAULT_LOCALE] })),
   ].sort(byPath);
   return [...site, ...content];
 }
@@ -173,6 +210,26 @@ export function pageLastModified(page: PublicPage, fileDates: ReadonlyMap<string
   for (const file of [...page.files, ...(page.translationFiles?.[locale] ?? [])]) {
     const date = fileDates.get(file);
     if (date && (latest === null || date > latest)) latest = date;
+  }
+  return latest;
+}
+
+/**
+ * The <lastmod> of a page's language version in the sitemap: when its content last changed, never when it was built.
+ *
+ * - A record that states its own date (PublicPage.contentDate, an article's `updated` or `date`): that date, so the
+ *   sitemap agrees with the `dateModified` the page itself declares. Its version in another language changed on the
+ *   later of that date and the day of the last commit to its translation files.
+ * - Any other page: pageLastModified, the last commit that changed its content files.
+ *
+ * Null when neither is known, so the sitemap leaves the date out rather than guess.
+ */
+export function sitemapLastModified(page: PublicPage, fileDates: ReadonlyMap<string, string>, archiveDate: string | null, locale: Locale = DEFAULT_LOCALE): string | null {
+  if (!page.contentDate) return pageLastModified(page, fileDates, archiveDate, locale);
+  let latest = page.contentDate;
+  for (const file of locale === DEFAULT_LOCALE ? [] : (page.translationFiles?.[locale] ?? [])) {
+    const day = fileDates.get(file)?.slice(0, 10);
+    if (day && day > latest) latest = day;
   }
   return latest;
 }
