@@ -1,0 +1,52 @@
+id: person.heti
+type: person
+kind: person
+names:
+  en: Heti
+  iast: Heti
+  native: हेति
+  qualifier: first rakshasa lord, father of Vidyutkesha
+summary: >-
+  Heti is one of the first rakshasas in Agastya's account of the origin of the race in the Uttara Kanda. With his
+  brother Praheti he is among the beings who undertook to guard the waters; Praheti stays unmarried, while Heti
+  marries Bhaya, the sister of Kala, and fathers Vidyutkesha, from whom Sukesha and the rakshasas of Lanka descend.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Of the two rakshasa brothers Heti and Praheti, Praheti chooses a life of dharma without a wife, while Heti
+      marries the dreadful Bhaya, sister of Kala, and has by her a son, Vidyutkesha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.14-17" }
+  - text: >-
+      When Vidyutkesha comes of age, Heti asks Sandhya for her daughter as his son's bride.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.19-21" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.4.14" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

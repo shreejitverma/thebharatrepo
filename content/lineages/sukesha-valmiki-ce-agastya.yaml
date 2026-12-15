@@ -13,17 +13,15 @@ context: >-
   Patala by Vishnu, with the children born to each of them.
 source: { id: src.shah-1975-uttarakanda, locator: "7.4-5" }
 members:
-  - node: heti
-    name: { en: Heti, iast: Heti }
+  - entity: person.heti
     locator: "7.4.14"
-  - node: vidyutkesha
-    name: { en: Vidyutkesha, iast: Vidyutkeśa }
+  - entity: person.vidyutkesha
     link: child
     mother: { name: { en: Bhaya, iast: Bhayā } }
     locator: "7.4.16-17"
   - entity: person.sukesha
     link: child
-    mother: { name: { en: Salakatankata, iast: Sālakaṭaṅkaṭā } }
+    mother: { entity: person.salakatankata }
     locator: "7.4.23-26"
   - entity: person.malyavan
     link: child
@@ -39,8 +37,7 @@ members:
     parent: person.sukesha
     mother: { name: { en: Devavati, iast: Devavatī } }
     locator: "7.5.5"
-  - node: vajramushti
-    name: { en: Vajramushti, iast: Vajramuṣṭi }
+  - entity: person.vajramushti
     link: child
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
@@ -57,14 +54,12 @@ members:
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
     locator: "7.5.32"
-  - node: suptaghna
-    name: { en: Suptaghna, iast: Suptaghna }
+  - entity: person.suptaghna
     link: child
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
     locator: "7.5.32"
-  - node: yajnakopa
-    name: { en: Yajnakopa, iast: Yajñakopa }
+  - entity: person.yajnakopa
     link: child
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
@@ -138,8 +133,7 @@ members:
     parent: person.sumali
     mother: { name: { en: Ketumati, iast: Ketumatī } }
     locator: "7.5.36"
-  - node: bhasakarna
-    name: { en: Bhasakarna, iast: Bhāsakarṇa }
+  - entity: person.bhasakarna
     link: child
     parent: person.sumali
     mother: { name: { en: Ketumati, iast: Ketumatī } }
@@ -166,8 +160,7 @@ members:
     parent: person.sumali
     mother: { name: { en: Ketumati, iast: Ketumatī } }
     locator: "7.5.36"
-  - node: anala-son-of-mali
-    name: { en: Anala, iast: Anala }
+  - entity: person.anala-minister
     link: child
     parent: person.mali
     mother: { name: { en: Vasuda, iast: Vasudā } }

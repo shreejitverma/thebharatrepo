@@ -1,0 +1,52 @@
+id: person.salakatankata
+type: person
+kind: person
+names:
+  en: Salakatankata
+  iast: Sālakaṭaṅkaṭā
+  native: सालकटङ्कटा
+  qualifier: daughter of Sandhya, mother of Sukesha
+summary: >-
+  Salakatankata, the daughter of Sandhya, is the wife of the rakshasa Vidyutkesha in the Uttara Kanda. She gives birth
+  to Sukesha on Mount Mandara and leaves the newborn there to go back to her husband; Agastya later names the rakshasa
+  line of Sumali after her.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Having conceived by Vidyutkesha, she goes to Mount Mandara to give birth, abandons the child and, forgetting her
+      own son, returns to her pleasure with her husband.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.23-26" }
+  - text: >-
+      Agastya says the rakshasas who gathered round Sumali stood in the line called after Salakatankata.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.8.22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.4.23" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

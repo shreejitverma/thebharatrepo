@@ -1,0 +1,60 @@
+id: person.vidyutkesha
+type: person
+kind: person
+names:
+  en: Vidyutkesha
+  iast: Vidyutkeśa
+  native: विद्युत्केश
+  qualifier: son of Heti, father of Sukesha
+summary: >-
+  Vidyutkesha is the son of the rakshasa Heti and Bhaya in the Uttara Kanda. He marries Sandhya's daughter
+  Salakatankata, who bears him Sukesha on Mount Mandara and abandons the child to return to her pleasure with him.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Heti fathers Vidyutkesha on Bhaya, and the boy grows bright as a blazing fire; Heti wins Sandhya's daughter for
+      him as a wife.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.16-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.4.17" }
+bonds:
+  - bond: child-of
+    target: person.heti
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.17" }
+  - bond: spouse-of
+    target: person.salakatankata
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.21-22" }
+    marriage: given by her mother Sandhya at Heti's request
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

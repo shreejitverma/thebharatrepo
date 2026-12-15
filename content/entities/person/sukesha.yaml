@@ -47,6 +47,22 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.4.31" }
 bonds:
+  - bond: child-of
+    target: person.vidyutkesha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.23-26" }
+  - bond: child-of
+    target: person.salakatankata
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.4.23-26" }
+    note: >-
+      She abandons him on Mount Mandara as soon as he is born.
   - bond: boon-from
     target: person.shiva
     telling: valmiki-ce
