@@ -84,7 +84,9 @@ Flags in the row notes mark a `contradiction` (the text gives incompatible facts
 ### Where the print governs
 
 The printed edition governs wherever it differs from the electronic text.
-Version 3 applies the 11 corrections the print checks make to ledger cells (for example row 893, Sharari, not Sharira, at 4.40.3), and records the 56 corrected readings in `print_reading`: 65 rows and 37 statements carry one.
+Version 3 applies the 11 corrections the print checks make to ledger cells (for example row 893, Sharari, not Sharira, at 4.40.3), and records the corrected readings in `print_reading` wherever a row or statement cites the verse as its locator or names it in its notes: 68 rows and 38 statements carry one.
+Those cells hold 51 of the 56 corrected readings (50 of the 54 corrected items).
+The other four (1.54.4, 6.78.23, 7.9.34 and 7.26.40) are at verses no row or statement cites or names, and are recorded only in `print-checks.md`.
 The electronic text is not changed, so a mechanical check against it still sees the old reading at those verses: after the corrections, rows 893 (śarāri, 4.40.3) and 974 (sārvabhauma, 4.42.34) no longer match their verse by name, and that is expected.
 
 ## Reproducing the checks
