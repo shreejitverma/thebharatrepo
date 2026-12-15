@@ -2498,6 +2498,71 @@ a:hover {
   }
 }
 
+/* A wheel cluster in the List view: one row that selects it, a disclosure, and its members indented under a gerua rule. */
+.kc-list__group {
+  border-bottom: 1px solid var(--line);
+}
+
+.kc-list__group > button:first-child {
+  border-bottom: 0;
+}
+
+.kc-list__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: 0 0 8px calc(9.5em + 24px);
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kc-list__toggle:hover {
+  border-color: var(--ink-faint);
+  color: var(--ink);
+}
+
+.kc-list__toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+
+.kc-list__toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-list__toggle svg {
+    transition: none;
+  }
+}
+
+.kc-list ol.kc-list__members {
+  margin: 0 0 8px 12px;
+  border-left: 3px solid var(--lens-tradition);
+}
+
+.kc-list__members li:last-child button {
+  border-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .kc-list__toggle {
+    margin-left: 12px;
+  }
+}
+
 .kc-panel {
   background: var(--bg-elev);
   border: 1px solid var(--line);
@@ -2545,6 +2610,72 @@ a:hover {
   justify-content: space-between;
   gap: 8px;
   margin-top: 14px;
+}
+
+/* A wheel cluster's panel: its members, each a link to its page with a button that shows it in the view. */
+.kc-panel__members {
+  margin: 0 0 16px;
+}
+
+.kc-panel__members h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.kc-panel__members ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.kc-panel__members li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kc-panel__member {
+  display: grid;
+  min-width: 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.kc-panel__member .muted {
+  font-size: 0.78rem;
+}
+
+.kc-panel .kc-panel__show {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+}
+
+.kc-panel__cluster-of {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.kc-panel__link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.kc-panel__link-btn:hover {
+  text-decoration-thickness: 2px;
 }
 
 .kc-legend {
