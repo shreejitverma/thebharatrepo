@@ -41,7 +41,7 @@ claims:
       site described in Balarama's journey.
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "9.43-45" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "9.43-45" }
       - src.kropman-2019-consecration-of-kumara
 relations:
   - { kind: related-to, target: text.mahabharata }
