@@ -1,0 +1,195 @@
+# Vasishtha recites the line of the Ikshvakus. Every tie up to Aja is his statement, not the narrator's, so the
+# figures who have pages are name-only members aligned to them (alignKey); Dasharatha and his sons, whose
+# descent the narrator states (1.17.6-10), are entity members. The two recitations differ (Kukshi, Asita's
+# exile, Yayati, Suvrata) and each is recorded as it stands.
+id: lineage.ikshvaku-valmiki-ce-vasishtha-at-chitrakuta
+house: house.ikshvaku
+telling: valmiki-ce
+context: >-
+  At Chitrakuta, urging Rama to return and take the kingdom as the eldest son, Vasishtha recites the line of
+  the Ikshvakus from Brahma to Dasharatha and Rama.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.4-29" }
+members:
+  - node: brahma-recited
+    name: { en: Brahma, iast: Brahmā }
+    alignKey: person.brahma
+  - node: marichi-recited
+    name: { en: Marichi, iast: Marīci }
+    link: child
+    alignKey: person.marichi
+    locator: "2.102.4"
+  - node: kashyapa-recited
+    name: { en: Kashyapa, iast: Kaśyapa }
+    link: child
+    alignKey: person.kashyapa
+    locator: "2.102.4"
+  - node: vivasvat-recited
+    name: { en: Vivasvat, iast: Vivasvat }
+    link: child
+    alignKey: person.surya
+    locator: "2.102.5"
+  - node: manu-recited
+    name: { en: Manu, iast: Manu }
+    link: child
+    alignKey: person.vaivasvata-manu
+    locator: "2.102.5"
+  - node: ikshvaku-recited
+    name: { en: Ikshvaku, iast: Ikṣvāku }
+    link: child
+    alignKey: person.ikshvaku
+    locator: "2.102.5"
+  - node: kukshi
+    name: { en: Kukshi, iast: Kukṣi }
+    link: child
+    locator: "2.102.7"
+  - node: vikukshi
+    name: { en: Vikukshi, iast: Vikukṣi }
+    link: child
+    locator: "2.102.7"
+  - node: bana-ikshvaku
+    name: { en: Bana, iast: Bāṇa }
+    link: child
+    locator: "2.102.8"
+  - node: anaranya-recited
+    name: { en: Anaranya, iast: Anaraṇya }
+    link: child
+    alignKey: person.anaranya
+    locator: "2.102.8"
+  - node: prithu-ikshvaku
+    name: { en: Prithu, iast: Pṛthu }
+    link: child
+    locator: "2.102.10"
+  - node: trishanku-recited
+    name: { en: Trishanku, iast: Triśaṅku }
+    link: child
+    alignKey: person.trishanku
+    locator: "2.102.10"
+  - node: dhundhumara
+    name: { en: Dhundhumara, iast: Dhundhumāra }
+    link: child
+    locator: "2.102.11"
+  - node: yuvanashva
+    name: { en: Yuvanashva, iast: Yuvanāśva }
+    link: child
+    locator: "2.102.11"
+  - node: mandhata-recited
+    name: { en: Mandhata, iast: Māndhātṛ }
+    link: child
+    alignKey: person.mandhata
+    locator: "2.102.12"
+  - node: susandhi
+    name: { en: Susandhi, iast: Susaṃdhi }
+    link: child
+    locator: "2.102.12"
+  - node: dhruvasandhi
+    name: { en: Dhruvasandhi, iast: Dhruvasaṃdhi }
+    link: child
+    locator: "2.102.13"
+  - node: prasenajit-ikshvaku
+    name: { en: Prasenajit, iast: Prasenajit }
+    link: child
+    parent: susandhi
+    locator: "2.102.13"
+  - node: bharata-son-of-dhruvasandhi
+    name: { en: Bharata, iast: Bharata }
+    link: child
+    parent: dhruvasandhi
+    locator: "2.102.13"
+  - node: asita
+    name: { en: Asita, iast: Asita }
+    link: child
+    locator: "2.102.14"
+  - node: sagara-recited
+    name: { en: Sagara, iast: Sagara }
+    link: child
+    mother: { name: { en: Kalindi, iast: Kālindī } }
+    alignKey: person.sagara
+    locator: "2.102.16-18"
+  - node: asamanja-recited
+    name: { en: Asamanja, iast: Asamañja }
+    link: child
+    alignKey: person.asamanja
+    locator: "2.102.20"
+  - node: amshuman-recited
+    name: { en: Amshuman, iast: Aṃśumat }
+    link: child
+    alignKey: person.amshuman
+    locator: "2.102.21"
+  - node: dilipa-recited
+    name: { en: Dilipa, iast: Dilīpa }
+    link: child
+    alignKey: person.dilipa
+    locator: "2.102.21"
+  - node: bhagiratha-recited
+    name: { en: Bhagiratha, iast: Bhagīratha }
+    link: child
+    alignKey: person.bhagiratha
+    locator: "2.102.21"
+  - node: kakutstha-recited
+    name: { en: Kakutstha, iast: Kakutstha }
+    link: child
+    alignKey: person.kakutstha
+    locator: "2.102.22"
+  - node: raghu-recited
+    name: { en: Raghu, iast: Raghu }
+    link: child
+    alignKey: person.raghu
+    locator: "2.102.22"
+  - node: kalmashapada
+    name: { en: Kalmashapada, iast: Kalmāṣapāda }
+    link: child
+    locator: "2.102.23"
+  - node: shankhana
+    name: { en: Shankhana, iast: Śaṅkhaṇa }
+    link: child
+    locator: "2.102.24"
+  - node: sudarshana-ikshvaku
+    name: { en: Sudarshana, iast: Sudarśana }
+    link: child
+    locator: "2.102.25"
+  - node: agnivarna
+    name: { en: Agnivarna, iast: Agnivarṇa }
+    link: child
+    locator: "2.102.25"
+  - node: shighraga
+    name: { en: Shighraga, iast: Śīghraga }
+    link: child
+    locator: "2.102.25"
+  - node: maru-ikshvaku
+    name: { en: Maru, iast: Maru }
+    link: child
+    locator: "2.102.26"
+  - node: prashushruka
+    name: { en: Prashushruka, iast: Praśuśruka }
+    link: child
+    locator: "2.102.26"
+  - node: ambarisha-ikshvaku
+    name: { en: Ambarisha, iast: Ambarīṣa }
+    link: child
+    locator: "2.102.26"
+  - node: nahusha-ikshvaku
+    name: { en: Nahusha, iast: Nahuṣa }
+    link: child
+    locator: "2.102.27"
+  - node: nabhaga
+    name: { en: Nabhaga, iast: Nābhāga }
+    link: child
+    locator: "2.102.27"
+  - node: aja-recited
+    name: { en: Aja, iast: Aja }
+    link: child
+    alignKey: person.aja
+    locator: "2.102.28"
+  - node: suvrata
+    name: { en: Suvrata, iast: Suvrata }
+    link: child
+    parent: nabhaga
+    locator: "2.102.28"
+  - entity: person.dasharatha
+    link: child
+    parent: aja-recited
+    locator: "2.102.28"
+  - entity: person.rama
+    link: child
+    locator: "2.102.29"
+review: { status: draft, author: claude-opus-5-5 }

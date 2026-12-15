@@ -1,0 +1,193 @@
+# Vasishtha recites the line of the Ikshvakus. Every tie up to Aja is his statement, not the narrator's, so the
+# figures who have pages are name-only members aligned to them (alignKey); Dasharatha and his sons, whose
+# descent the narrator states (1.17.6-10), are entity members. The two recitations differ (Kukshi, Asita's
+# exile, Yayati, Suvrata) and each is recorded as it stands.
+id: lineage.ikshvaku-valmiki-ce-vasishtha-at-mithila
+house: house.ikshvaku
+telling: valmiki-ce
+context: >-
+  At Mithila, asking King Janaka for his daughters as brides for Rama and Lakshmana, Vasishtha recites the
+  line of the Ikshvakus from Brahma through Marichi, Kashyapa, Vivasvat and Manu to Dasharatha and his two
+  sons.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.17-30" }
+members:
+  - node: brahma-recited
+    name: { en: Brahma, iast: Brahmā }
+    alignKey: person.brahma
+  - node: marichi-recited
+    name: { en: Marichi, iast: Marīci }
+    link: child
+    alignKey: person.marichi
+    locator: "1.69.17"
+  - node: kashyapa-recited
+    name: { en: Kashyapa, iast: Kaśyapa }
+    link: child
+    alignKey: person.kashyapa
+    locator: "1.69.17"
+  - node: vivasvat-recited
+    name: { en: Vivasvat, iast: Vivasvat }
+    link: child
+    alignKey: person.surya
+    locator: "1.69.18"
+  - node: manu-recited
+    name: { en: Manu, iast: Manu }
+    link: child
+    alignKey: person.vaivasvata-manu
+    locator: "1.69.18"
+  - node: ikshvaku-recited
+    name: { en: Ikshvaku, iast: Ikṣvāku }
+    link: child
+    alignKey: person.ikshvaku
+    locator: "1.69.18"
+  - node: vikukshi
+    name: { en: Vikukshi, iast: Vikukṣi }
+    link: child
+    locator: "1.69.19"
+  - node: bana-ikshvaku
+    name: { en: Bana, iast: Bāṇa }
+    link: child
+    locator: "1.69.20"
+  - node: anaranya-recited
+    name: { en: Anaranya, iast: Anaraṇya }
+    link: child
+    alignKey: person.anaranya
+    locator: "1.69.20"
+  - node: prithu-ikshvaku
+    name: { en: Prithu, iast: Pṛthu }
+    link: child
+    locator: "1.69.21"
+  - node: trishanku-recited
+    name: { en: Trishanku, iast: Triśaṅku }
+    link: child
+    alignKey: person.trishanku
+    locator: "1.69.21"
+  - node: dhundhumara
+    name: { en: Dhundhumara, iast: Dhundhumāra }
+    link: child
+    locator: "1.69.21"
+  - node: yuvanashva
+    name: { en: Yuvanashva, iast: Yuvanāśva }
+    link: child
+    locator: "1.69.22"
+  - node: mandhata-recited
+    name: { en: Mandhata, iast: Māndhātṛ }
+    link: child
+    alignKey: person.mandhata
+    locator: "1.69.22"
+  - node: susandhi
+    name: { en: Susandhi, iast: Susaṃdhi }
+    link: child
+    locator: "1.69.23"
+  - node: dhruvasandhi
+    name: { en: Dhruvasandhi, iast: Dhruvasaṃdhi }
+    link: child
+    locator: "1.69.23"
+  - node: prasenajit-ikshvaku
+    name: { en: Prasenajit, iast: Prasenajit }
+    link: child
+    parent: susandhi
+    locator: "1.69.23"
+  - node: bharata-son-of-dhruvasandhi
+    name: { en: Bharata, iast: Bharata }
+    link: child
+    parent: dhruvasandhi
+    locator: "1.69.24"
+  - node: asita
+    name: { en: Asita, iast: Asita }
+    link: child
+    locator: "1.69.24"
+  - node: sagara-recited
+    name: { en: Sagara, iast: Sagara }
+    link: child
+    alignKey: person.sagara
+    locator: "1.69.25"
+  - node: asamanja-recited
+    name: { en: Asamanja, iast: Asamañja }
+    link: child
+    alignKey: person.asamanja
+    locator: "1.69.25"
+  - node: amshuman-recited
+    name: { en: Amshuman, iast: Aṃśumat }
+    link: child
+    alignKey: person.amshuman
+    locator: "1.69.25"
+  - node: dilipa-recited
+    name: { en: Dilipa, iast: Dilīpa }
+    link: child
+    alignKey: person.dilipa
+    locator: "1.69.26"
+  - node: bhagiratha-recited
+    name: { en: Bhagiratha, iast: Bhagīratha }
+    link: child
+    alignKey: person.bhagiratha
+    locator: "1.69.26"
+  - node: kakutstha-recited
+    name: { en: Kakutstha, iast: Kakutstha }
+    link: child
+    alignKey: person.kakutstha
+    locator: "1.69.26"
+  - node: raghu-recited
+    name: { en: Raghu, iast: Raghu }
+    link: child
+    alignKey: person.raghu
+    locator: "1.69.26"
+  - node: kalmashapada
+    name: { en: Kalmashapada, iast: Kalmāṣapāda }
+    link: child
+    locator: "1.69.27"
+  - node: shankhana
+    name: { en: Shankhana, iast: Śaṅkhaṇa }
+    link: child
+    locator: "1.69.27"
+  - node: sudarshana-ikshvaku
+    name: { en: Sudarshana, iast: Sudarśana }
+    link: child
+    locator: "1.69.28"
+  - node: agnivarna
+    name: { en: Agnivarna, iast: Agnivarṇa }
+    link: child
+    locator: "1.69.28"
+  - node: shighraga
+    name: { en: Shighraga, iast: Śīghraga }
+    link: child
+    locator: "1.69.28"
+  - node: maru-ikshvaku
+    name: { en: Maru, iast: Maru }
+    link: child
+    locator: "1.69.28"
+  - node: prashushruka
+    name: { en: Prashushruka, iast: Praśuśruka }
+    link: child
+    locator: "1.69.29"
+  - node: ambarisha-ikshvaku
+    name: { en: Ambarisha, iast: Ambarīṣa }
+    link: child
+    locator: "1.69.29"
+  - node: nahusha-ikshvaku
+    name: { en: Nahusha, iast: Nahuṣa }
+    link: child
+    locator: "1.69.29"
+  - node: yayati-ikshvaku
+    name: { en: Yayati, iast: Yayāti }
+    link: child
+    locator: "1.69.30"
+  - node: nabhaga
+    name: { en: Nabhaga, iast: Nābhāga }
+    link: child
+    locator: "1.69.30"
+  - node: aja-recited
+    name: { en: Aja, iast: Aja }
+    link: child
+    alignKey: person.aja
+    locator: "1.69.30"
+  - entity: person.dasharatha
+    link: child
+    locator: "1.69.30"
+  - entity: person.rama
+    link: child
+    locator: "1.69.30"
+  - entity: person.lakshmana
+    link: child
+    parent: person.dasharatha
+    locator: "1.69.30"
+review: { status: draft, author: claude-opus-5-5 }

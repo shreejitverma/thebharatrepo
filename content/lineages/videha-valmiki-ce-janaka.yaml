@@ -1,0 +1,119 @@
+# Janaka recites his own line at Mithila before giving his daughters in marriage. Every tie up to Hrasvaroman is
+# his statement, so the figures who have pages there are name-only members aligned to them. Janaka, Kushadhvaja
+# and Sita are entity members; the child link to Sita rests on the narrator's epithet (1.76.17), while Urmila's
+# descent is stated only by Janaka and Sita, so she is a name-only member aligned to her page.
+id: lineage.videha-valmiki-ce-janaka
+house: house.videha
+telling: valmiki-ce
+context: >-
+  Before giving Sita and Urmila to Rama and Lakshmana, Janaka recites his family line from Nimi and Mithi,
+  after whom the first Janaka is named, to his father Hrasvaroman, himself and his younger brother
+  Kushadhvaja, and then gives his two daughters.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.70.3-22" }
+members:
+  - node: nimi
+    name: { en: Nimi, iast: Nimi }
+  - node: mithi
+    name: { en: Mithi, iast: Mithi }
+    link: child
+    locator: "1.70.4"
+  - node: janaka-son-of-mithi
+    name: { en: Janaka, iast: Janaka }
+    link: child
+    locator: "1.70.4"
+  - node: udavasu
+    name: { en: Udavasu, iast: Udāvasu }
+    link: child
+    locator: "1.70.4"
+  - node: nandivardhana-videha
+    name: { en: Nandivardhana, iast: Nandivardhana }
+    link: child
+    locator: "1.70.5"
+  - node: suketu-videha
+    name: { en: Suketu, iast: Suketu }
+    link: child
+    locator: "1.70.5"
+  - node: devarata-recited
+    name: { en: Devarata, iast: Devarāta }
+    link: child
+    alignKey: person.devarata
+    locator: "1.70.6"
+  - node: brihadratha-videha
+    name: { en: Brihadratha, iast: Bṛhadratha }
+    link: child
+    locator: "1.70.6"
+  - node: mahavira-videha
+    name: { en: Mahavira, iast: Mahāvīra }
+    link: child
+    locator: "1.70.7"
+  - node: sudhriti
+    name: { en: Sudhriti, iast: Sudhṛti }
+    link: child
+    locator: "1.70.7"
+  - node: dhrishtaketu-videha
+    name: { en: Dhrishtaketu, iast: Dhṛṣṭaketu }
+    link: child
+    locator: "1.70.8"
+  - node: haryashva-videha
+    name: { en: Haryashva, iast: Haryaśva }
+    link: child
+    locator: "1.70.8"
+  - node: maru-videha
+    name: { en: Maru, iast: Maru }
+    link: child
+    locator: "1.70.9"
+  - node: pratindhaka
+    name: { en: Pratindhaka, iast: Pratīndhaka }
+    link: child
+    locator: "1.70.9"
+  - node: kirtiratha
+    name: { en: Kirtiratha, iast: Kīrtiratha }
+    link: child
+    locator: "1.70.9"
+  - node: devamidha
+    name: { en: Devamidha, iast: Devamīḍha }
+    link: child
+    locator: "1.70.10"
+  - node: vibudha
+    name: { en: Vibudha, iast: Vibudha }
+    link: child
+    locator: "1.70.10"
+  - node: mahidhraka
+    name: { en: Mahidhraka, iast: Mahīdhraka }
+    link: child
+    locator: "1.70.10"
+  - node: kirtirata
+    name: { en: Kirtirata, iast: Kīrtirāta }
+    link: child
+    locator: "1.70.11"
+  - node: maharoman
+    name: { en: Maharoman, iast: Mahāroman }
+    link: child
+    locator: "1.70.11"
+  - node: svarnaroman
+    name: { en: Svarnaroman, iast: Svarṇaroman }
+    link: child
+    locator: "1.70.12"
+  - node: hrasvaroman-recited
+    name: { en: Hrasvaroman, iast: Hrasvaroman }
+    link: child
+    alignKey: person.hrasvaroman
+    locator: "1.70.12"
+  - entity: person.janaka
+    link: child
+    locator: "1.70.13"
+  - entity: person.kushadhvaja
+    link: child
+    parent: hrasvaroman-recited
+    locator: "1.70.13"
+  - entity: person.sita
+    link: child
+    parent: person.janaka
+    locator: "1.70.21"
+  - node: urmila-recited
+    name: { en: Urmila, iast: Ūrmilā }
+    link: child
+    parent: person.janaka
+    alignKey: person.urmila
+    locator: "1.70.22"
+review: { status: draft, author: claude-opus-5-5 }
