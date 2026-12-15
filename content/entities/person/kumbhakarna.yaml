@@ -108,6 +108,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.death-of-kumbhakarna
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.123" }
 tags:

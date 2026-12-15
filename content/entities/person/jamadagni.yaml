@@ -53,6 +53,15 @@ bonds:
     speaker: person.parashurama
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.74.21-22" }
+  - bond: slain-by
+    target: person.kartavirya-arjuna
+    telling: valmiki-ce
+    speaker: person.parashurama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.74.23" }
+    note: >-
+      Parashurama tells Rama that Arjuna killed his father after he had laid down his weapons; the verse names
+      the killer only as Arjuna.
 tags:
   - ramayana
   - rishi

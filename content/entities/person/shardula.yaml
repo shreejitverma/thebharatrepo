@@ -1,0 +1,53 @@
+id: person.shardula
+type: person
+kind: person
+names:
+  en: Shardula
+  iast: Śārdūla
+  native: शार्दूल
+  qualifier: Ravana's spy at Lanka
+summary: >-
+  Shardula is the chief of the spies Ravana sends to watch Rama on Mount Suvela. Caught and beaten in the
+  vanara camp and let go by Rama, he tells Ravana that the army cannot be spied on, urges him to return Sita
+  or give battle, and names the vanara chiefs and the gods said to have fathered them.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Shardula tells Ravana that the vanaras seized and beat him as soon as he entered their camp, that Rama
+      spared his life, and that Ravana must either give Sita back or fight at once.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.4-13" }
+  - text: >-
+      Asked whose sons the vanara chiefs are, Shardula ascribes them to gods: Nila to Agni, Gaja, Gavaksha,
+      Gavaya, Sharabha and Gandhamadana to Yama, and Nala to Vishvakarman, among others.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.19-29" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.21.2" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

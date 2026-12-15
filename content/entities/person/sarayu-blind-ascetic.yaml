@@ -1,0 +1,50 @@
+id: person.sarayu-blind-ascetic
+type: person
+kind: person
+names:
+  en: Blind ascetic of the Sarayu
+  qualifier: father of the boy Dasharatha killed
+summary: >-
+  The Valmiki Ramayana does not name the old, blind ascetic whose only son the young Dasharatha shot by
+  mistake at the Sarayu. In Dasharatha's account to Kausalya the king leads the ascetic and his wife, also
+  blind, to their dead son, and the father curses him to die grieving for a son.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Dasharatha tells Kausalya that he found the boy's parents old, blind and helpless in their hermitage,
+      and led them to their son's body.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.1-25" }
+  - text: >-
+      After the water rites the father curses Dasharatha to die grieving for a son as he now grieves, and
+      Dasharatha says on the night of his death that the curse has come upon him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.58.43-47" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.58.5" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

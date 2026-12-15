@@ -1,0 +1,61 @@
+id: person.shuka
+type: person
+kind: person
+names:
+  en: Shuka
+  iast: Śuka
+  native: शुक
+  qualifier: minister of Ravana, brother of Sarana
+summary: >-
+  Shuka is one of Ravana's ministers. With his brother Sarana he is sent in vanara form to count the army that
+  has crossed to Lanka; Vibhishana catches the two and Rama lets them go with a challenge for Ravana. Shuka
+  then points out the vanara chiefs to Ravana, who dismisses both ministers for praising the enemy.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana sends his ministers Shuka and Sarana in vanara form to count the army; Vibhishana seizes them,
+      and Rama releases them with a message that he will destroy Lanka the next day.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.16.1-22" }
+  - text: >-
+      Shuka names the vanara chiefs for Ravana, among them Hanuman, the eldest son of Kesari, and Sugriva, to
+      whom Rama gave Tara and the vanara kingdom after killing Vali.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.1-33" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.19" }
+bonds:
+  - bond: minister-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.16.1" }
+    note: >-
+      Ravana calls Shuka and Sarana his ministers when he sends them to count the vanara army.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

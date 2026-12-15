@@ -1,0 +1,68 @@
+id: person.chyavana
+type: person
+kind: person
+names:
+  en: Chyavana
+  iast: Cyavana
+  native: च्यवन
+  alternates:
+    - Chyavan
+  qualifier: seer of the Bhrigu line
+summary: >-
+  Chyavana, a seer of Bhrigu's line, is the sage to whom the queen Kalindi bows before bearing Sagara, in
+  Vasishtha's account of the Ikshvakus. In the Uttara Kanda he leads the seers of the Yamuna to Rama to ask
+  for protection from the rakshasa Lavana, and on the eve of the fight he tells Shatrughna how Lavana killed
+  King Mandhata.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Leading the seers who live by the Yamuna, Chyavana tells Rama of the spear that Rudra gave the asura
+      Madhu and of Madhu's son Lavana, who now holds it and preys on ascetics.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.52.2" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.2-20" }
+  - text: >-
+      Chyavana tells Shatrughna that Lavana burnt King Mandhata and his army with the spear, and promises him
+      victory if he strikes before Lavana takes it up.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.59.1-23" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.102.16" }
+bonds:
+  - bond: child-of
+    target: person.bhrigu
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.81.5" }
+    note: >-
+      Rama names him among the sages Budha summons, in the story of Ila he tells his brothers.
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

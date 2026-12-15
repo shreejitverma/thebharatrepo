@@ -51,6 +51,7 @@ bonds:
   - bond: slain-by
     target: person.lavana
     telling: valmiki-ce
+    speaker: person.chyavana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.59.20-22" }
 tags:

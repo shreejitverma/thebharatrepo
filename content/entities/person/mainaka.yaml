@@ -1,0 +1,66 @@
+id: person.mainaka
+type: person
+kind: person
+names:
+  en: Mainaka
+  iast: Maināka
+  native: मैनाक
+  alternates:
+    - Hiranyanabha
+  qualifier: golden mountain in the ocean, friend of the wind god
+summary: >-
+  Mainaka is a golden mountain hidden in the ocean. As Hanuman leaps for Lanka, the Ocean asks him to rise and
+  give the vanara a place to rest, and Mainaka offers it gladly, because Vayu, Hanuman's father, once swept
+  him into the sea when Indra was cutting off the wings of the mountains. Hanuman touches him and flies on.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      At the Ocean's request Mainaka rises from the water in Hanuman's path and offers him rest and food;
+      Hanuman touches the mountain, says he cannot stop, and flies on.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.79-118" }
+  - text: >-
+      Mainaka tells Hanuman that when Indra cut off the wings of the mountains in the Krita age, Vayu cast him
+      into the ocean with his wings intact, and that he honours Vayu's son for that reason.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.106-113" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.1.79" }
+bonds:
+  - bond: friend-of
+    target: person.vayu
+    telling: valmiki-ce
+    speaker: person.mainaka
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.111-113" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.13" }
+    note: >-
+      Mainaka says Vayu swept him into the ocean out of reach of Indra's thunderbolt, and Hanuman later
+      reports him calling himself Vayu's friend.
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

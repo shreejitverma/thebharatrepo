@@ -99,9 +99,13 @@ bonds:
   - bond: slain-by
     target: person.ravana
     telling: valmiki-ce
+    event: event.jatayu-dies
     sources:
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.24.19-20" }
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.11.10-11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.49.36-37" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.50.2" }
+    note: >-
+      Ravana cuts off his wings in the fight over Sita; he dies after telling Rama of her abduction
+      (3.64.15-18).
   - bond: friend-of
     target: person.dasharatha
     telling: valmiki-ce
@@ -109,6 +113,53 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.3" }
     note: Jatayu introduces himself to Rama as his father's friend.
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.jatayu
+    event: event.jatayu-dies
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.63.18" }
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.sampati
+    event: event.jatayu-dies
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.55.12" }
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.sita
+    event: event.jatayu-dies
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.24.19-20" }
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.vibhishana
+    event: event.jatayu-dies
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.11.10-11" }
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    speaker: person.hanuman
+    event: event.jatayu-dies
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.114.22" }
+  - bond: friend-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    speaker: person.angada
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.56.9" }
+  - bond: friend-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.114.27" }
 tags:
   - ramayana
   - bird

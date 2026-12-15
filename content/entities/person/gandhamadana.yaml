@@ -44,6 +44,17 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25.32" }
+bonds:
+  - bond: child-of
+    target: person.yama
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.shardula
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.26" }
+    note: >-
+      Shardula names five sons of Vaivasvata (Yama) in the vanara host.
 tags:
   - ramayana
   - vanara

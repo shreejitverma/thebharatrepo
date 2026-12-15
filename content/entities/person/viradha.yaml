@@ -68,6 +68,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.viradha-slain
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.3.25-27" }
     note: >-

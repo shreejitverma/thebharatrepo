@@ -63,6 +63,8 @@ claims:
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.ahalya }
+  - { kind: related-to, target: person.gautama-rishi }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: text.ramcharitmanas }
 corpus:

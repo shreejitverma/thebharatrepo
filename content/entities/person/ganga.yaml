@@ -99,6 +99,14 @@ bonds:
     note: >-
       Brahma tells Bhagiratha that the Ganga will be his eldest daughter and be known as Bhagirathi; the words are
       quoted in Vishvamitra's narration.
+  - bond: spouse-of
+    target: person.samudra
+    telling: valmiki-ce
+    speaker: person.sita
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.46.71" }
+    note: >-
+      Sita, praying to the river on the crossing, hails her as the wife of the lord of the ocean.
 tags:
   - ramayana
   - deity

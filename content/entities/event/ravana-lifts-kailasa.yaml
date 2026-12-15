@@ -72,6 +72,7 @@ relations:
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: person.shiva }
   - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.nandi }
   - { kind: related-to, target: cosmology.treta-yuga }
 corpus:
   - ramayana

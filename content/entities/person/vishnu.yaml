@@ -84,6 +84,16 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.9" }
     note: >-
       Born of Aditi in the form of the dwarf Vamana.
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.kala
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.94.10" }
+    note: >-
+      Time relays Brahma's message to Rama, recalling his birth of Aditi as Vishnu.
 tags:
   - ramayana
   - deity

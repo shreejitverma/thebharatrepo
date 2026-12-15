@@ -49,6 +49,7 @@ bonds:
   - bond: slain-by
     target: person.rama
     telling: valmiki-ce
+    event: event.vishvamitra-sacrifice-defended
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.19" }
 tags:

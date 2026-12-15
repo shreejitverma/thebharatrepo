@@ -51,6 +51,26 @@ bonds:
     speaker: person.vishvamitra
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.45.1" }
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.10-11" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.11" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: valmiki-ce
+    speaker: person.prahasta
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.11.13" }
 tags:
   - ramayana
   - deity

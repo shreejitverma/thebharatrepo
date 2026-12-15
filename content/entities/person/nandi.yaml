@@ -1,0 +1,62 @@
+id: person.nandi
+type: person
+kind: person
+names:
+  en: Nandin
+  iast: Nandin
+  native: नन्दिन्
+  alternates:
+    - Nandi
+    - Nandishvara
+  qualifier: attendant of Shiva on his mountain
+summary: >-
+  Nandin, also called Nandishvara, is Shiva's attendant. When Ravana's Pushpaka halts over the mountain where
+  Shiva is at play, Nandin tells him to turn back; Ravana laughs at his monkey-like face, and Nandin declares
+  that vanaras of his own form and strength will be born to destroy Ravana's line.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Nandishvara, Shiva's attendant, tells Ravana to turn back, since the mountain where Shiva plays is
+      closed to every kind of being.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.16.7-9" }
+  - text: >-
+      Angered when Ravana laughs at his monkey face, Nandin says that vanaras of his form and power will arise
+      to destroy Ravana's race.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.16.12-15" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.15.39" }
+bonds:
+  - bond: servant-of
+    target: person.shiva
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.16.7" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

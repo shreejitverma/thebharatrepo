@@ -1,0 +1,60 @@
+id: person.vedavati
+type: person
+kind: person
+names:
+  en: Vedavati
+  iast: Vedavatī
+  native: वेदवती
+  qualifier: ascetic maiden reborn as Sita
+summary: >-
+  Vedavati is a maiden practising austerities in the Himalayan forest, who tells Ravana that her father, the
+  brahmarshi Kushadhvaja, meant her for Vishnu alone. When Ravana seizes her by the hair, she enters a fire,
+  vowing to be born again for his death, and Agastya tells Rama that she was born again as Sita.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vedavati tells Ravana that she was born of her father Kushadhvaja's Vedic recitation, and that he
+      refused every suitor because he wanted Vishnu for his son-in-law.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.7-12" }
+  - text: >-
+      Touched by Ravana, she enters a fire, vowing to be born again for his death; Agastya says she was born
+      again from a furrow as Sita.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.22-31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.17.8" }
+bonds:
+  - bond: reborn-as
+    target: person.sita
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.30-31" }
+    note: >-
+      She enters the fire vowing to be born again, without a womb, for Ravana's death.
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

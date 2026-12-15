@@ -1,0 +1,66 @@
+id: person.kartavirya-arjuna
+type: person
+kind: person
+names:
+  en: Kartavirya Arjuna
+  iast: Kārtavīrya Arjuna
+  native: कार्तवीर्य अर्जुन
+  alternates:
+    - Kartaviryarjuna
+    - Arjuna Kartavirya
+  qualifier: thousand-armed Haihaya king of Mahishmati
+summary: >-
+  Kartavirya Arjuna is the thousand-armed Haihaya king of Mahishmati. Parashurama names an Arjuna as the
+  killer of his father Jamadagni. In the Uttara Kanda, Arjuna holds back the Narmada with his arms while at
+  play, defeats Ravana and carries him bound into his city, and frees him at Pulastya's request, making
+  friendship with him before a fire.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Holding back the Narmada with his thousand arms while at play, the Haihaya king Arjuna sends a flood
+      that sweeps away Ravana's offerings; in the fight that follows he seizes Ravana and carries him bound
+      into Mahishmati.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.32.2-7" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.32.62-71" }
+  - text: >-
+      At the request of Pulastya, Ravana's grandfather, Arjuna frees Ravana and makes a friendship with him
+      before a fire.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.33.13-21" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.74.23" }
+bonds:
+  - bond: sworn-friend-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.33.18" }
+    note: >-
+      Arjuna releases Ravana at Pulastya's request and makes a friendship with him before fire.
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

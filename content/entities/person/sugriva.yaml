@@ -129,6 +129,24 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.59.9" }
     note: Dadhimukha, guardian of the Madhuvana, is called Sugriva's maternal uncle; his mother is not named.
+  - bond: child-of
+    target: person.riksharajas
+    role: father
+    parentage: legal
+    telling: valmiki-ce
+    speaker: person.kabandha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.16" }
+    note: >-
+      Kabandha calls Sugriva the son of Riksharajas and, in the same verse, the begotten son of the sun.
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.kabandha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.68.16" }
 tags:
   - ramayana
   - vanara

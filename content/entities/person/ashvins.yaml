@@ -46,6 +46,17 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.21.7" }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.14-15" }
+    note: >-
+      Jatayu counts the Ashvins among the thirty-three gods born of Aditi.
 tags:
   - ramayana
   - deity
