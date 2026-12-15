@@ -68,7 +68,7 @@ The e-text names the painter of the gallery Arjuna; Belvalkar's text leaves him 
 
 The play was read act by act in the e-text (IAST), prose and stanzas in order, and every name, place, object and kinship statement was noted with its place.
 Each place was then found in Belvalkar's translation, its number fixed by the mapping above, and the name read there; where Belvalkar names a figure differently, his reading was kept.
-Rows link to [`../ledger.csv`](../ledger.csv) where the same figure, place, object or episode is in the critical text (108 of 138 rows), with the reason in the notes where the identification rests on a role or an epithet (the Nishada chief as Guha, the middle mother as Kaikeyi, the headless Danu as Kabandha, the Shabara ascetic Shramana as Shabari).
+Rows link to [`../ledger.csv`](../ledger.csv) where the same figure, place, object or episode is in the critical text (110 of 138 rows), with the reason in the notes where the identification rests on a role or an epithet (the Nishada chief as Guha, the middle mother as Kaikeyi, the headless Danu as Kabandha, the Shabara ascetic Shramana as Shabari).
 Statements link to [`../kinship.csv`](../kinship.csv) by `ce_stmt`; `relation_to_ce` records only whether the two texts state the same thing.
 A play has no narrator: every statement is a character's, and `speaker` names the character who makes it (Sutradhara for the stage-manager), except two announced from behind the curtain, which have no speaker.
 
@@ -82,19 +82,20 @@ A play has no narrator: every statement is a character's, and `speaker` names th
 | event | 8 | 6 | 0 | 14 |
 | total | 32 | 51 | 55 | 138 |
 
-71 rows name an archive entity that exists, and 67 propose one.
+88 rows name an archive entity that exists, and 50 propose one.
 
 Statements: 30 `child-of`, 6 `spouse-of`, 6 `friend-of`, 5 `pupil-of`, 5 `slain-by`, 3 `kin-of`, 1 `charioteer-of`.
-Against the critical text: 26 `same`, 6 `differs`, 24 `absent-in-ce`.
-The differences are Shanta given to Lomapada as an adopted child (the critical text makes her his own daughter), Janaka named Sita's father without saying how (adoptive in the critical text, twice), Sugriva called Rama's friend (an alliance there), and two patronymics (Valmiki's and Parashurama's).
+Against the critical text: 31 `same`, 1 `differs`, 24 `absent-in-ce`.
+The one difference is Shanta given to Lomapada as an adopted child (the critical text makes her his own daughter).
+Janaka named Sita's father without saying how, Sugriva called Rama's friend, and the patronymics of Valmiki and Parashurama state what the critical text states, so they are `same`.
 Most of the statements absent from the critical text belong to this telling's own story: the Earth as Sita's mother, Valmiki as foster father and teacher of the twins, Urmila as Chandraketu's mother, Sumantra as Chandraketu's charioteer, and the friendships of Janaka, Kausalya, Vasanti and Trijata.
 
 ## Check results
 
 `node tools/uttararamacarita.mjs check`, run on 2026-12-15:
 
-- rows: 138 locators, 138 exist, 0 missing; the name occurs in the cited place for 129 rows, and the 9 others are named there by a derivative or inside a compound (paulastya, prācetasa, jāmadagnya, maitrāvaruṇi, kuśalavau, mahārājarāma), by an epithet (Sita as Janaki), or by Belvalkar's reading where the e-text differs (Rishyamuka, Bhandayana); each is noted in its row;
-- statements: 56 locators, 56 exist, 0 missing; 7 name neither figure in the e-text's words at that place (a patronymic, or a figure named by a relation such as "your father"), each explained in its notes.
+- rows: 138 locators, 138 exist, 0 missing; of the 124 rows that are not episodes, the name occurs in the cited place for 109, and the 15 others are named there by a derivative or inside a compound (paulastya, prācetasa, jāmadagnya, maitrāvaruṇi, kuśalavau, mahārājarāma, Ikshvaku with a joiner in the e-text), by an epithet (Sita as Janaki, Parashurama as Bhargava, Manu as Vaivasvata split across a line), by the e-text's spelling (romapāda, ṛṣyaśrṛṅga), or by Belvalkar's reading where the e-text differs (Chitrakunja, Rishyamuka, Bhandayana); each is noted in its row;
+- statements: 56 locators, 56 exist, 0 missing; 10 name neither figure in the e-text's words at that place (a patronymic, a figure named by a relation such as "your father", or, for U0013 and U0015, prose that the e-text index files with the next stanza), each explained in its notes.
 
 The same locators were checked a second time against Belvalkar's translation (its OCR, `tools/telling-aids/belcheck.py`): every row was found at its place; the 22 rows and 9 statements whose English name did not match there were read on the scan and are named by an epithet or a gloss (the Sun, the Fire, the son of the Wind, the Nether regions, the king of the Nishadas).
 
@@ -105,3 +106,30 @@ The same locators were checked a second time against Belvalkar's translation (it
 - Names used only in similes or as abstractions (Indra's bow, the dawn, Narayana in a simile of act 6, the god of love), and the weapons named only by their deity in act 6 (the fire, water and wind weapons).
 - Kin the parent links already give: the twins' grandfather Janaka and uncle Lakshmana named by Valmiki at 7.19p, and Shanta as Sita's sister-in-law (1.10p).
 - Chandraketu's three other fathers (5.25), Rama, Bharata and Shatrughna, whom the text does not name there.
+
+## Review
+
+An independent review (2026-12-15) read every statement at its place in the e-text, compared each with kinship.csv and the critical text, checked the ledger link, identity and first place of every row (all 32 tier 1, 51 tier 2 and 55 tier 3 rows: each name was searched in the e-text and in Belvalkar's translation for an earlier occurrence), and reran both checks.
+The counts above are the corrected ones.
+
+Statements (56 read):
+
+| Verdict | Count | Statements |
+|---|---|---|
+| correct | 45 | |
+| wrong relation_to_ce | 5 | U0006, U0026 (Janaka as father, manner unstated), U0009 (Sugriva as friend), U0016, U0038 (patronymics): the critical text states the same, so `same`, not `differs` |
+| wrong-locator | 4 | U0012-U0015: the fostering and teaching are in the prose before stanza 2.4, so 2.3p |
+| wrong speaker | 2 | U0049, U0050: both goddesses speak |
+
+Rows:
+
+| Error | Count | Rows |
+|---|---|---|
+| missing ledger link | 3 | 20 Mitra (1239), 82 the Ramayana poem (1525), 124 Mathura (1491) |
+| wrong ledger link | 1 | 96 the river goddess Tamasa was linked to the river's row |
+| wrong first_locator | 1 | 33 Ayodhya: 1.2p, not 1.19 |
+| status `new` with an existing record | 17 | from the ledger's stale statuses |
+
+The check results printed in the note before review (129 rows and 7 statements) did not match the tool; they are restated above from a rerun.
+A limit of the tool: for a stanza spread over several lines, the e-text index sometimes files the end of the preceding prose under the stanza, so a `p` locator can resolve to less than Belvalkar prints there.
+Numbering comparisons reopened on the scan and the translation's OCR: 3.46 (leaf n149, e-text 3.45), 5.27-28 (leaf n170, the Boar blessing unnumbered in the e-text, Belvalkar 28 = e-text 27) and 7.14 (leaf n190, e-text 7.15); all three agree with the mapping.
