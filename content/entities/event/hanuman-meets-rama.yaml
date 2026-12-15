@@ -1,0 +1,77 @@
+id: event.hanuman-meets-rama
+type: event
+kind: dharma
+names:
+  en: "Hanuman meets Rama and Lakshmana"
+  iast: "Hanumadrāmasamāgama"
+  native: "हनुमद्रामसमागम"
+summary: >-
+  In the Kishkindhakanda of the Valmiki Ramayana, Sugriva, hiding on Mount Rishyamuka, fears that
+  two armed strangers are agents of his brother Vali and sends Hanuman to question them. Hanuman
+  approaches Rama and Lakshmana in the guise of a mendicant, learns their purpose and brings them to
+  Sugriva.
+summaries:
+  kids: >-
+    In the Ramayana, Sugriva sees two strangers with bows and is afraid. He sends Hanuman to find
+    out who they are. Hanuman dresses as a wandering monk, talks with Rama and Lakshmana, and leads
+    them to Sugriva.
+  teen: >-
+    This is the first meeting of Rama and Hanuman, the partnership much of the epic depends on.
+    Hanuman's courteous speech wins Rama's trust, and his report turns Sugriva's fear into the start
+    of an alliance against Vali and Ravana.
+region: "Rishyamuka and Pampa in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Seeing Rama and Lakshmana armed near Rishyamuka, Sugriva suspects that they have come for
+      Vali, and Hanuman goes to them in the form of a mendicant to learn who they are.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.2.1-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.3.1-4" }
+  - text: >-
+      After Lakshmana tells him who they are and why they have come, Hanuman promises Sugriva's help
+      in the search for Sita and leads the brothers to him; the critical text says only that he went
+      taking them with him, without describing how he carried them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.4.5-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.4.20-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.2-4" }
+sequence: { corpus: ramayana, book: 4, order: 2 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
