@@ -1,0 +1,85 @@
+id: event.maricha-counsels-ravana
+type: event
+kind: dharma
+names:
+  en: "Maricha warns Ravana against Rama"
+  iast: "Mārīcopadeśa"
+  native: "मारीचोपदेश"
+summary: >-
+  In the Valmiki Ramayana, Ravana asks Maricha to become a golden deer so that he can carry off Sita.
+  Maricha warns him at length, recalling how Rama twice defeated him; Ravana rejects the advice and
+  orders him on pain of death, and Maricha foretells that Rama will kill them both.
+region: "Maricha's hermitage by the ocean in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana tells Maricha that Rama, a prince cast out by his father, has destroyed Janasthana and
+      disfigured Shurpanakha, and asks him to become a golden deer with silver spots near Rama's
+      hermitage, so that Sita sends the brothers after it and is left to be carried off.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.34.8-13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.34.17-19" }
+  - text: >-
+      Maricha answers that Rama is no outcast but went to the forest to keep his father's word, and
+      recalls that as a boy at Vishvamitra's sacrifice Rama hurled him a hundred yojanas into the sea, and
+      that later in the Dandaka forest, when he attacked Rama in deer form with two companions, Rama's
+      three arrows killed the companions and he barely escaped.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.35.8-11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.36.3-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.36.10-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.37.2-14" }
+  - text: >-
+      Ravana answers that a counsellor should speak only when asked and orders Maricha to play the deer on
+      pain of death; Maricha retorts that ministers who do not restrain such a king deserve death, and
+      that Rama will kill him and then Ravana with all his kin.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.38.8-11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.38.15-21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.39.6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.39.17-18" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.maricha }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: event.ravana-visits-maricha }
+  - { kind: related-to, target: event.golden-deer }
+  - { kind: related-to, target: event.vishvamitra-sacrifice-defended }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.34-39" }
+sequence: { corpus: ramayana, book: 3, order: 34 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

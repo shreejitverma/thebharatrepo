@@ -1,0 +1,71 @@
+id: event.ravana-visits-maricha
+type: event
+kind: dharma
+names:
+  en: "Ravana's journey to Maricha's hermitage"
+  iast: "Rāvaṇamārīcābhigamana"
+  native: "रावणमारीचाभिगमन"
+summary: >-
+  In the Valmiki Ramayana, Ravana weighs Shurpanakha's words, leaves his ministers and sets out
+  secretly in his chariot along the seashore. He passes the great banyan whose branch Garuda once
+  broke, and finds Maricha living as an ascetic in a hermitage on the far shore of the ocean.
+region: "The western seashore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Having weighed the matter, Ravana dismisses his ministers, has his charioteer yoke in secret his
+      golden chariot drawn by asses with goblin faces, and sets out toward the ocean.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.33.1-7" }
+  - text: >-
+      Along the coast he sees the banyan called Subhadra, whose hundred-yojana branch Garuda once broke
+      when he landed on it with an elephant and a tortoise; Garuda carried the branch away to save the
+      sages hanging from it, and then went on to seize the amrita from Indra's palace.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.33.27-35" }
+  - text: >-
+      On the far shore of the ocean, in a secluded hermitage, Ravana finds Maricha wearing matted hair,
+      bark and a black antelope skin and keeping a restricted diet.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.33.36-38" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.maricha }
+  - { kind: related-to, target: person.garuda }
+  - { kind: related-to, target: event.shurpanakha-incites-ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.33" }
+sequence: { corpus: ramayana, book: 3, order: 33 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
