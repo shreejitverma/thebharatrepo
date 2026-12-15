@@ -11,9 +11,9 @@ names:
 summary: >-
   In the Uttarakanda of the Valmiki Ramayana, Madhupura is the city of the rakshasa Madhu, in whose forest,
   Madhuvana, his son Lavana lives by preying on all creatures. After killing Lavana, Shatrughna asks the
-  gods that the city become his seat as the lovely Madhura, and his son Subahu later rules it.
+  gods that Madhu's city become his seat; the text later calls it Madhura, and his son Subahu receives it.
 region: "On the Yamuna, in epic geography"
-location: { name: "Mathura (identification)", lat: 27.49, lon: 77.67 }
+location: { name: "Mathura (Sankalia's identification)", lat: 27.49, lon: 77.67 }
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
@@ -51,18 +51,18 @@ claims:
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.54.3-4" }
   - text: >-
-      When Lavana is dead the gods offer Shatrughna a boon, and he asks that the lovely Madhupuri, built by
-      the gods, become his city of Madhura; the gods say it will be the lovely Shurasena city, and he begins
-      to settle it.
+      When Lavana is dead the gods offer Shatrughna a boon, and he asks to settle soon in the lovely
+      Madhupuri, built by the gods; the gods say it will be the lovely Shurasena city, and he begins to
+      settle it.
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.62.1-8" }
   - text: >-
-      H. D. Sankalia reads the Lavana episode as the conquest of Madhupuri or Mathura and its gift to
-      Shatrughna's son Subahu.
+      H. D. Sankalia reads the Lavana episode as the conquest of Madhupuri or Mathura, and counts Mathura
+      among the Uttarakanda's cities that are well identified though not properly excavated.
     grade: C
     sources:
-      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 131-132" }
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 131, 136" }
 relations:
   - { kind: related-to, target: person.madhu-rakshasa }
   - { kind: related-to, target: person.lavana }
