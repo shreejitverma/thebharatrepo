@@ -234,7 +234,7 @@ export type Portion = (typeof PORTIONS)[number];
 export const PORTION_LABELS: Record<Portion, string> = en.portion;
 
 /** How a figure came into the world, for the entity field `origin`. `womb` is the ordinary case and is rarely written. */
-export const ORIGIN_MODES = ['womb', 'pot', 'reeds', 'fire-altar', 'joined-halves', 'other'] as const;
+export const ORIGIN_MODES = ['womb', 'pot', 'reeds', 'fire-altar', 'joined-halves', 'earth', 'other'] as const;
 export type OriginMode = (typeof ORIGIN_MODES)[number];
 export const ORIGIN_MODE_LABELS: Record<OriginMode, string> = en.originMode;
 

@@ -104,6 +104,18 @@ export function checkLineages(lineages: readonly LineageLike[], entities: Readon
     if (!tellings.has(l.telling)) problem(`unknown telling ${l.telling}; tellings are registered in content/tellings.yaml`);
     l.members.forEach((m, i) => {
       const at = `members[${i}]`;
+      /** The person a member's mother or begetter names, when it names an existing person entity. */
+      const named = (field: 'mother' | 'begetter') => {
+        const ref = m[field];
+        if (!ref || !('entity' in ref)) return undefined;
+        const p = entities.get(ref.entity);
+        if (!p) problem(`${at}: ${field}: unknown entity ${ref.entity}`);
+        else if (p.type !== 'person') problem(`${at}: ${field}: ${ref.entity} is a ${p.type}; a ${field} is a person`);
+        else return p.id;
+        return undefined;
+      };
+      const mother = named('mother');
+      const begetter = named('begetter');
       if ('node' in m) {
         const taken = slugs.get(m.node);
         if (taken) problem(`${at}: node ${m.node} has the slug of ${taken.join(', ')}; name the entity instead (entity: ${taken[0]}), so one figure is never both a page and a name-only node`);
@@ -117,20 +129,9 @@ export function checkLineages(lineages: readonly LineageLike[], entities: Readon
       if (e.type !== 'person') problem(`${at}: ${m.entity} is a ${e.type}; the members of a lineage are persons`);
       const narrated = (e.bonds ?? []).filter((b) => b.bond === 'child-of' && b.telling === l.telling && b.speaker === undefined && holdsInTelling(b.status));
       const childOf = (parent: string, role?: string) => narrated.some((b) => b.target === parent && (role === undefined || b.role === role));
-      if (m.mother && 'entity' in m.mother) {
-        const mother = entities.get(m.mother.entity);
-        if (!mother) problem(`${at}: mother: unknown entity ${m.mother.entity}`);
-        else if (mother.type !== 'person') problem(`${at}: mother: ${m.mother.entity} is a ${mother.type}; a mother is a person`);
-        else if (!childOf(mother.id, 'mother')) problem(`${at}: the lineage names ${mother.id} as the mother of ${m.entity}, but ${m.entity} has no child-of bond to ${mother.id} as mother in telling ${l.telling}; a lineage never creates a bond, so author the bond on the entity`);
-      }
-      if (m.begetter && 'entity' in m.begetter) {
-        const begetter = entities.get(m.begetter.entity);
-        const id = m.begetter.entity;
-        if (!begetter) problem(`${at}: begetter: unknown entity ${id}`);
-        else if (begetter.type !== 'person') problem(`${at}: begetter: ${id} is a ${begetter.type}; a begetter is a person`);
-        else if (!narrated.some((b) => b.target === id && (b.parentage === 'begetter' || b.parentage === 'divine'))) {
-          problem(`${at}: the lineage names ${id} as the begetter of ${m.entity}, but ${m.entity} has no child-of bond to ${id} of parentage begetter or divine in telling ${l.telling}; a lineage never creates a bond, so author the bond on the entity`);
-        }
+      if (mother !== undefined && !childOf(mother, 'mother')) problem(`${at}: the lineage names ${mother} as the mother of ${m.entity}, but ${m.entity} has no child-of bond to ${mother} as mother in telling ${l.telling}; a lineage never creates a bond, so author the bond on the entity`);
+      if (begetter !== undefined && !narrated.some((b) => b.target === begetter && (b.parentage === 'begetter' || b.parentage === 'divine'))) {
+        problem(`${at}: the lineage names ${begetter} as the begetter of ${m.entity}, but ${m.entity} has no child-of bond to ${begetter} of parentage begetter or divine in telling ${l.telling}; a lineage never creates a bond, so author the bond on the entity`);
       }
       const follows = parentKey(l, i);
       // An unknown predecessor is reported on its own line; the child link cannot be judged against it.

@@ -663,7 +663,8 @@ It counts only what the narrator simply states: a bond with a `speaker`, a bond 
 - Beside a `birth` parent, a `legal` parent of the same role is a conflict: `birth` already makes that parent the parent in law.
 - Without a `birth` parent, a person has at most one parent of a role on the birth line, and at most one `legal` parent of a role.
 - `adoptive` and `foster` parents are never counted.
-- A person whose `origin` is `joined-halves` (18.6) is exempt from every count.
+- A person whose `origin` is `joined-halves` (18.6) is exempt from one count only: the birth-line count of mothers, in the telling the origin names.
+  Fathers, the parents in law, and every other telling are counted as for anyone.
 
 A conflict is an error when the two bonds are cited to the same place, and a warning when they are cited to different places.
 A text sometimes contradicts itself: one verse makes a figure another's elder brother, a later one his son.
@@ -727,18 +728,19 @@ A person who comes into the world other than by an ordinary birth says so with `
 
 ```yaml
 origin:
-  mode: fire-altar          # womb, pot, reeds, fire-altar, joined-halves or other
+  mode: fire-altar          # womb, pot, reeds, fire-altar, joined-halves, earth or other
   telling: <telling id>
   sources:
     - { id: src.<a registered edition>, locator: "<place>" }
   note: <what the telling says of the birth, in a sentence>
 ```
 
-- `mode` is `womb` (the ordinary case, rarely written), `pot`, `reeds`, `fire-altar`, `joined-halves` or `other`.
-  Use `other` with a `note` for a birth the list does not name, such as a child found in a furrow.
+- `mode` is `womb` (the ordinary case, rarely written), `pot`, `reeds`, `fire-altar`, `joined-halves`, `earth` or `other`.
+- `earth` is a figure who comes from the earth, not from a womb, such as a child found in a furrow.
+  Use `other` with a `note` for a birth the list does not name.
 - An origin names its telling and cites at least one source with a locator, like a bond.
 - An entity has one origin, and only a person has one.
-- `joined-halves` is the account of a child born as two halves to two mothers; it is what allows two `birth` mothers in one telling.
+- `joined-halves` is the account of a child born as two halves to two mothers; it is what allows a second mother on the birth line, in the origin's own telling only (18.2).
 - The note is translatable.
 
 ### 18.7 What the build derives

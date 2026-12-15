@@ -104,7 +104,7 @@ describe('schema version 4 of the open data export', () => {
     expect(Object.keys(bond)).toEqual(expect.arrayContaining(['speaker', 'event', 'portion', 'marriage']));
     expect(bond.bond.enum).toEqual(expect.arrayContaining(['reborn-as', 'pupil-of', 'charioteer-of', 'sworn-friend-of', 'boon-from']));
     expect(bond.parentage.enum).toEqual(expect.arrayContaining(['legal', 'begetter', 'ritual']));
-    expect(entity.origin.properties.mode.enum).toEqual(['womb', 'pot', 'reeds', 'fire-altar', 'joined-halves', 'other']);
+    expect(entity.origin.properties.mode.enum).toEqual(['womb', 'pot', 'reeds', 'fire-altar', 'joined-halves', 'earth', 'other']);
     const lineage = schema.properties.lineages.items.properties;
     expect(Object.keys(lineage)).toEqual(expect.arrayContaining(['kind', 'sharedBonds']));
     expect(schema.properties.lineages.items.required).not.toContain('kind');

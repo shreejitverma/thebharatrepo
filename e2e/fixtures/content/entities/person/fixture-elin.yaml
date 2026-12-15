@@ -9,7 +9,7 @@ kind: person
 names:
   en: "Fixture Elin"
 summary: >-
-  Test fixture, not content. First queen of Fixture Calen in the invented Fixture Lunar house and mother of two of his sons in law.
+  Test fixture, not content. First queen of Fixture Calen in the invented Fixture Lunar house and mother of two of his sons in law, found in a ploughed field: the case of an origin from the earth.
 region: Nowhere (test fixture)
 corpus: [fixture-epic]
 attested:
@@ -17,5 +17,10 @@ attested:
 sequence: { corpus: fixture-epic, book: 1, order: 6 }
 datings:
   - { profile: fixture-war, phase: before-war }
+origin:
+  mode: earth
+  telling: fixture-main
+  sources: [{ id: src.fixture-epic-edition, locator: "1.1.90" }]
+  note: "A king turning the soil for a rite finds her in the furrow."
 tags: ["test-fixture"]
 review: { status: draft, author: test-fixture }

@@ -231,9 +231,9 @@ export const SharedBondSchema = z
 export type SharedBond = z.infer<typeof SharedBondSchema>;
 
 /**
- * How a figure comes into the world when a telling says it is not by an ordinary birth: from a furrow, a pot, a
- * fire altar, as two halves that are joined. One origin per entity; `joined-halves` also explains a child with two
- * mothers by birth (kinship.ts).
+ * How a figure comes into the world when a telling says it is not by an ordinary birth: from the earth, a pot, a
+ * fire altar, as two halves that are joined. One origin per entity; `joined-halves` also explains a second mother
+ * by birth, in the origin's own telling (kinship.ts).
  */
 export const OriginSchema = z.strictObject({
   mode: z.enum(ORIGIN_MODES),
@@ -906,7 +906,8 @@ export const LineageSchema = z
     if (!catalogue && l.members.length < 2) ctx.addIssue({ code: 'custom', path: ['members'], message: 'a lineage has at least two members' });
     if (!catalogue && l.sharedBonds) ctx.addIssue({ code: 'custom', path: ['sharedBonds'], message: 'sharedBonds belong to a catalogue; in a recitation each member says how it follows' });
     const seen = new Set<string>();
-    const aligns = new Set<string>();
+    /** Alignment key (alignKey, else the member's own key) -> the member that first took it. */
+    const aligns = new Map<string, string>();
     l.members.forEach((m, i) => {
       const key = lineageMemberKey(m);
       if (catalogue) {
@@ -920,12 +921,13 @@ export const LineageSchema = z
           ctx.addIssue({ code: 'custom', path: ['members', i, 'parent'], message: m.parent === key ? `member ${key} is not its own parent` : `parent ${m.parent} is not a member listed before ${key}` });
         }
       }
-      if (seen.has(key)) ctx.addIssue({ code: 'custom', path: ['members', i], message: `${'entity' in m ? 'entity' : 'node'} ${key} appears twice; a lineage names each figure once` });
+      const twice = seen.has(key);
+      if (twice) ctx.addIssue({ code: 'custom', path: ['members', i], message: `${'entity' in m ? 'entity' : 'node'} ${key} appears twice; a lineage names each figure once` });
       seen.add(key);
-      if (m.alignKey) {
-        if (aligns.has(m.alignKey)) ctx.addIssue({ code: 'custom', path: ['members', i, 'alignKey'], message: `alignKey ${m.alignKey} is used twice in this lineage` });
-        aligns.add(m.alignKey);
-      }
+      const align = m.alignKey ?? key;
+      const holder = aligns.get(align);
+      if (holder === undefined) aligns.set(align, key);
+      else if (!twice) ctx.addIssue({ code: 'custom', path: ['members', i, ...(m.alignKey ? ['alignKey'] : [])], message: `member ${key} aligns as ${align}, as member ${holder} does; two members of one lineage never share an alignment row` });
       if (m.mother && 'node' in m.mother && m.mother.node === key) ctx.addIssue({ code: 'custom', path: ['members', i, 'mother'], message: `member ${key} is not its own mother` });
       if (m.begetter && 'node' in m.begetter && m.begetter.node === key) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `member ${key} is not its own begetter` });
       if (m.begetter && catalogue) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `a begetter stands beside the member a recitation member follows; ${key} is in a catalogue, whose members share their bonds` });

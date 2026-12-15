@@ -70,7 +70,7 @@ A son begotten for a husband by another is `child-of` the husband `legal` and of
 `status` is `stated` (the default), `contested`, `denied`, `conditional` or `foretold`.
 Kinship is derived from the narrator's stated and contested bonds only.
 
-The entity field `origin: { mode, telling, sources, note? }` records a birth outside a womb; `mode` is `womb`, `pot`, `reeds`, `fire-altar`, `joined-halves` or `other`.
+The entity field `origin: { mode, telling, sources, note? }` records a birth outside a womb; `mode` is `womb`, `pot`, `reeds`, `fire-altar`, `joined-halves`, `earth` (born from the earth, not a womb) or `other`.
 
 ### Derived kinship
 
@@ -90,7 +90,7 @@ Beyond the Ramayana desk's rules the validator rejects:
 
 - a `speaker` that is not an existing person, and an `event` that is not an existing event;
 - a field on the wrong kind of bond (`portion`, `event`, `marriage`, `patronymic`);
-- per child, telling and role, a second parent on the birth line or a second parent in law, cited to the same place, unless the child's `origin` is `joined-halves`;
+- per child, telling and role, a second parent on the birth line or a second parent in law, cited to the same place; the one exemption is a second mother on the birth line, in the telling an `origin` of `joined-halves` names (fathers, parents in law and other tellings are still counted);
 - a loop of descent on the birth line, within a telling or across them;
 - a `taught` or `student-of` relation between two persons of a story corpus;
 - an unregistered corpus, house, dating profile or locator shape;
@@ -162,7 +162,7 @@ Every id begins `fixture-`, and every name, source and locator is invented.
 
 - Two houses, `house.fixture-lunar` and `house.fixture-rival`, in the corpus `fixture-epic`, with the tellings `fixture-main` (the corpus default) and `fixture-variant`.
 - One source, `src.fixture-epic-edition`, cited in the form of a named locator scheme and checked against the shape `locator-shapes/fixture-epic.json`, which lists no star passages and no appendices.
-- Persons that between them hold every parentage, every origin mode and every bond kind: a father in law beside a human begetter and beside a divine one, a foster father, an adoption, twins born of a rite, a child of a boon, a mind-born son, a child born as two halves to two mothers, a wife of three brothers, a rebirth, a bond a character asserts, a contested, a denied, a conditional and a foretold bond, a patronymic and a stated twin.
+- Persons that between them hold every parentage, every origin mode and every bond kind: a father in law beside a human begetter and beside a divine one, a foster father, an adoption, twins born of a rite, a child of a boon, a mind-born son, a child born as two halves to two mothers, a queen found in a furrow, a wife of three brothers, a rebirth, a bond a character asserts, a contested, a denied, a conditional and a foretold bond, a patronymic and a stated twin.
 - Two recitations of one house that disagree, one of which branches, names mothers, a begetter and a member's own locator, and joins the other through an `alignKey`; and one catalogue of sons with shared bonds.
 - The dating profile `fixture-war` with two reckonings and three phases, a war event and one battle day with commanders and formations.
 - A wheel cluster for the corpus.

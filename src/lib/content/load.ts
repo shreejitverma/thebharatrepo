@@ -124,8 +124,13 @@ export interface ContentRecord<T> {
   data: T;
 }
 
+/** An entity record. Where the entity's datings expand a profile line, `datingIndex` gives, for each loaded dating, the index of the line the author wrote, so a problem names that line. */
+export interface EntityRecord extends ContentRecord<Entity> {
+  datingIndex?: readonly number[];
+}
+
 export interface ContentRecords<T extends ArticleMetadata = Article> {
-  entities: ContentRecord<Entity>[];
+  entities: EntityRecord[];
   sources: ContentRecord<Source>[];
   articles: T[];
   corrections: ContentRecord<Correction>[];
@@ -485,8 +490,13 @@ function rel(p: string): string {
   return path.relative(ROOT, p);
 }
 
-function formatZod(err: z.ZodError): string[] {
-  return err.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`);
+/** `datingIndex` maps an index into an entity's expanded datings back to the line the author wrote (EntityRecord). */
+function formatZod(err: z.ZodError, datingIndex?: readonly number[]): string[] {
+  return err.issues.map((i) => {
+    const [field, at, ...rest] = i.path;
+    const path = datingIndex && field === 'datings' && typeof at === 'number' ? [field, datingIndex[at] ?? at, ...rest] : i.path;
+    return `${path.join('.') || '(root)'}: ${i.message}`;
+  });
 }
 
 function readYaml(file: string, errors: ContentProblem[]): unknown {
@@ -531,10 +541,10 @@ export function readContentRecords(
       for (const message of expanded.problems) errors.push({ file: rel(file), message });
       continue;
     }
-    const raw = expanded.raw;
+    const { raw, datingIndex } = expanded;
     const parsed = EntitySchema.safeParse(raw);
-    if (parsed.success) records.entities.push({ file: rel(file), data: parsed.data });
-    else for (const message of formatZod(parsed.error)) errors.push({ file: rel(file), message });
+    if (parsed.success) records.entities.push({ file: rel(file), data: parsed.data, ...(datingIndex ? { datingIndex } : {}) });
+    else for (const message of formatZod(parsed.error, datingIndex)) errors.push({ file: rel(file), message });
   }
 
   // The e2e fixture root carries its own articles, read with the real ones whenever that root is loaded.
@@ -645,12 +655,16 @@ export function assembleContent<T extends ArticleMetadata>(
     }
   }
 
-  for (const { file, data: entity } of records.entities) {
+  /** Entity id -> its EntityRecord datingIndex, so a problem names a dating by the line the author wrote. */
+  const datingIndexes = new Map<string, readonly number[]>();
+
+  for (const { file, data: entity, datingIndex } of records.entities) {
+    if (datingIndex) datingIndexes.set(entity.id, datingIndex);
     for (const message of unfinishedFields(entity)) errors.push({ file, message });
     const text = [entity.summary, entity.summaries?.kids, entity.summaries?.teen, ...entity.claims.map((c) => c.text)].join(' ');
     // A dating profile's datings are computed from its reckonings, not typed, so the typing-slip checks pass them by:
     // a phase one year after an epoch would otherwise read as that epoch written one year out.
-    checkDatingYears(file, entity.datings, text, entity.datingProfile ? (d) => isTraditional(d.method) : undefined);
+    checkDatingYears(file, entity.datings, text, entity.datingProfile ? (d) => isTraditional(d.method) : undefined, datingIndex);
     const expected = `${path.basename(path.dirname(file))}.${path.basename(file, '.yaml')}`;
     if (entity.id !== expected) errors.push({ file, message: `id ${entity.id} must match path (${expected})` });
     const previous = entityFile.get(entity.id);
@@ -659,18 +673,19 @@ export function assembleContent<T extends ArticleMetadata>(
     entityFile.set(entity.id, file);
   }
 
-  function checkDatingYears(file: string, datings: Entity['datings'], text: string, skip?: (d: Entity['datings'][number]) => boolean) {
+  function checkDatingYears(file: string, datings: Entity['datings'], text: string, skip?: (d: Entity['datings'][number]) => boolean, index?: readonly number[]) {
     datings.forEach((d, i) => {
       if (skip?.(d)) return;
+      const at = `datings[${index?.[i] ?? i}]`;
       const context = `${text} ${d.label ?? ''} ${d.note ?? ''}`;
       for (const n of bceOffByOne(d.range, context)) {
-        errors.push({ file, message: `datings[${i}]: endpoint is written as "${n + 1} BCE" but the text says "${n} BCE"; check which is meant` });
+        errors.push({ file, message: `${at}: endpoint is written as "${n + 1} BCE" but the text says "${n} BCE"; check which is meant` });
       }
       for (const n of ceOffByOne(d, context)) {
-        errors.push({ file, message: `datings[${i}]: latest is written as "${n - 1} CE" but the text gives ${n} CE (or the century ending then); a CE year needs no BCE-style shift` });
+        errors.push({ file, message: `${at}: latest is written as "${n - 1} CE" but the text gives ${n} CE (or the century ending then); a CE year needs no BCE-style shift` });
       }
       const mismatch = labelRangeMismatch(d);
-      if (mismatch) errors.push({ file, message: `datings[${i}]: ${mismatch}` });
+      if (mismatch) errors.push({ file, message: `${at}: ${mismatch}` });
     });
   }
 
@@ -775,7 +790,7 @@ export function assembleContent<T extends ArticleMetadata>(
   const inbound = new Map<string, { from: string; kind: string }[]>();
   for (const e of entities.values()) {
     const file = entityFile.get(e.id) ?? e.id;
-    e.datings.forEach((d, i) => d.sources.forEach((s) => cite(file, `datings[${i}]`, s)));
+    e.datings.forEach((d, i) => d.sources.forEach((s) => cite(file, `datings[${datingIndexes.get(e.id)?.[i] ?? i}]`, s)));
     e.claims.forEach((c, i) => {
       c.sources.forEach((s) => cite(file, `claims[${i}]`, s));
       if (c.telling) checkTelling(file, `claims[${i}]`, c.telling);
@@ -988,7 +1003,7 @@ function loadRegistry<T>(roots: string[], name: string, parse: (raw: unknown) =>
  * profile line at most. Returns the problems instead when the line cannot be expanded; the entity is then not
  * loaded, since its datings are unknown.
  */
-export function expandProfileLines(authored: unknown, profiles: ReadonlyMap<string, DatingProfile>): { raw: unknown } | { problems: string[] } {
+export function expandProfileLines(authored: unknown, profiles: ReadonlyMap<string, DatingProfile>): { raw: unknown; datingIndex?: number[] } | { problems: string[] } {
   if (typeof authored !== 'object' || authored === null || Array.isArray(authored)) return { raw: authored };
   const entity = authored as { datings?: unknown; datingProfile?: unknown };
   if (entity.datingProfile !== undefined) {
@@ -1004,7 +1019,10 @@ export function expandProfileLines(authored: unknown, profiles: ReadonlyMap<stri
   if (!profile) return { problems: [`datings[${index}]: unknown dating profile ${line.data.profile}; profiles are registered in content/dating-profiles.yaml`] };
   const datings = expandDatingProfile(profile, line.data.phase);
   if (!datings) return { problems: [`datings[${index}]: dating profile ${profile.id} has no phase ${line.data.phase}; its phases are ${profile.phases.map((p) => p.id).join(', ')}`] };
-  return { raw: { ...entity, datings: entity.datings.flatMap((d) => (isProfileLine(d) ? datings : [d])), datingProfile: line.data } };
+  return {
+    raw: { ...entity, datings: entity.datings.flatMap((d) => (isProfileLine(d) ? datings : [d])), datingProfile: line.data },
+    datingIndex: entity.datings.flatMap((d, i) => (isProfileLine(d) ? datings.map(() => i) : [i])),
+  };
 }
 
 /** Reads <root>/locator-shapes/<id>.json for every root. */

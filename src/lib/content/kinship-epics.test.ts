@@ -6,8 +6,11 @@
  * fictional Fixture epic of e2e/fixtures/content (__fixtures__/fixture-epic.ts).
  */
 
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { assembleContent, expandProfileLines, type ContentRecords } from './load';
+import { E2E_FIXTURE_ROOT, assembleContent, expandProfileLines, readContentRecords, type ContentRecords } from './load';
 import {
   ancestryPaths, catalogueDisagreements, catalogueHolders, checkBonds, deriveKinship, familyInTelling, kinshipOf, nodeRef, parseNodeRef,
   type AncestryPath, type AuthoredBond, type BondHolder, type Family, type KinLink,
@@ -99,13 +102,13 @@ const PEOPLE = [
   person('bride', [1, 2, 3, 4, 5].map((n) => bond('spouse-of', `a${n}`, { marriage: 'won at a contest' }))),
   person('second'),
   person('rival'),
-  person('twinA', [child('rival', 'father', 'ritual')], { mode: 'fire-altar' }),
-  person('twinB', [child('rival', 'father', 'ritual')], { mode: 'fire-altar' }),
+  person('twinA', [child('rival', 'father', 'ritual')], { mode: 'fire-altar', telling: M }),
+  person('twinB', [child('rival', 'father', 'ritual')], { mode: 'fire-altar', telling: M }),
   person('wronged', [bond('reborn-as', 'twinB')]),
   person('jking', [bond('spouse-of', 'm1'), bond('spouse-of', 'm2')]),
   person('m1'),
   person('m2'),
-  person('joined', [child('jking', 'father', 'birth'), child('m1', 'mother', 'birth'), child('m2', 'mother', 'birth')], { mode: 'joined-halves' }),
+  person('joined', [child('jking', 'father', 'birth'), child('m1', 'mother', 'birth'), child('m2', 'mother', 'birth')], { mode: 'joined-halves', telling: M }),
   person('jsib', [child('jking', 'father', 'birth'), child('m1', 'mother', 'birth')]),
   person('teacher', [bond('incarnation-of', 'god3', { portion: 'partial' }), bond('ally-of', 'rival')]),
 ];
@@ -427,7 +430,7 @@ describe('parent counts per telling', () => {
 
   it('rejects two parents of one role on the birth line, and two in law', () => {
     expect(check([child('b', 'father', 'begetter'), child('c', 'father', 'divine')])).toEqual([
-      'telling main gives person.a two fathers on the birth line (begetter, divine), person.b and person.c, at the same place (src.fixture-edition 1); a person comes from one, unless origin (joined-halves) explains it; a parent in law only is parentage legal, and one who raises the child is adoptive or foster',
+      'telling main gives person.a two fathers on the birth line (begetter, divine), person.b and person.c, at the same place (src.fixture-edition 1); a person comes from one, unless an origin of joined-halves gives two mothers in its telling; a parent in law only is parentage legal, and one who raises the child is adoptive or foster',
     ]);
     expect(check([child('b', 'father', 'birth'), child('c', 'father', 'begetter')])).toEqual([
       'telling main gives person.a a birth father and a second father on the birth line (begetter), person.b and person.c, at the same place (src.fixture-edition 1); parentage birth already makes person.b the begetter; where another begot the child, the parent in law is parentage legal',
@@ -445,9 +448,24 @@ describe('parent counts per telling', () => {
 
   it('an origin of joined halves explains two mothers by birth, and nothing else does', () => {
     const two = [child('b', 'mother', 'birth'), child('c', 'mother', 'birth')];
+    const halves = { mode: 'joined-halves', telling: M };
     expect(check(two)).toHaveLength(1);
-    expect(check(two, { mode: 'fire-altar' })).toHaveLength(1);
-    expect(check(two, { mode: 'joined-halves' })).toEqual([]);
+    expect(check(two, { mode: 'fire-altar', telling: M })).toHaveLength(1);
+    expect(check(two, halves)).toEqual([]);
+    expect(check([child('b', 'mother', 'birth'), child('c', 'mother', 'divine')], halves)).toEqual([]);
+    // Only in the telling the origin names.
+    expect(check(two.map((b) => ({ ...b, telling: V })), halves)).toEqual([
+      'telling variant gives person.a two birth mothers, person.b and person.c, at the same place (src.fixture-edition 1); a second parent is adoptive, foster, divine, boon or emanation, or belongs to another telling or another passage',
+    ]);
+    // Only the mothers on the birth line: fathers and the parents in law are counted as for anyone.
+    expect(check([child('b', 'father', 'birth'), child('c', 'father', 'birth')], halves)).toEqual([
+      'telling main gives person.a two birth fathers, person.b and person.c, at the same place (src.fixture-edition 1); a second parent is adoptive, foster, divine, boon or emanation, or belongs to another telling or another passage',
+    ]);
+    expect(check([child('b', 'father', 'legal'), child('c', 'father', 'legal')], halves)).toHaveLength(1);
+    expect(check([child('b', 'mother', 'legal'), child('c', 'mother', 'legal')], halves)).toEqual([
+      'telling main gives person.a two mothers in law, person.b and person.c, at the same place (src.fixture-edition 1); a person has one parent in law of each role; a second is begetter, divine, adoptive or foster',
+    ]);
+    expect(check([...two, child('d', 'mother', 'legal')], halves)).toHaveLength(1);
   });
 
   it('descent does not loop on the birth line, whatever the parentage', () => {
@@ -740,6 +758,12 @@ describe('branching recitations', () => {
     expect(checkLineages([wrong], entities, new Set([M]), new Set(['house.fixture'])).map((x) => x.message)).toEqual([
       'members[1]: the lineage names person.queen1 as the mother of person.king, but person.king has no child-of bond to person.queen1 as mother in telling main; a lineage never creates a bond, so author the bond on the entity',
     ]);
+    // A name-only member has no bonds to hold its mother or begetter to, but an entity it names must still be a person of the archive.
+    const named = (ref: object) => lineage({ id: 'lineage.named', context: 'A line whose name-only member names its parents.', members: [{ entity: P('king') }, node('nx', { link: 'child', mother: ref, begetter: ref })] });
+    const check = (ref: object, more: [string, string][] = []) => checkLineages([named(ref)], new Map([...entities, ...more.map(([id, type]) => [id, { id, type }] as const)]), new Set([M]), new Set(['house.fixture'])).map((x) => x.message);
+    expect(check({ entity: P('queen1') })).toEqual([]);
+    expect(check({ entity: P('nobody') })).toEqual(['members[1]: mother: unknown entity person.nobody', 'members[1]: begetter: unknown entity person.nobody']);
+    expect(check({ entity: P('place') }, [[P('place'), 'place']])).toEqual(['members[1]: mother: person.place is a place; a mother is a person', 'members[1]: begetter: person.place is a place; a begetter is a person']);
   });
 
   it('a begetter the passage names beside the line is an entity with a begetter or divine bond, a member, or a bare name', () => {
@@ -779,7 +803,12 @@ describe('branching recitations', () => {
     // With the key on both, the entity and the bare name share one row, which links the entity.
     const joined = alignLineages('house.fixture', [second, third]);
     expect(joined.rows.map((r) => [r.key, r.entity, r.cells.map((c) => c?.position ?? null)])).toEqual([['a', false, [1, 1]], ['b', false, [2, null]], [P('king'), true, [3, 2]]]);
-    expect(issues(LineageSchema.safeParse({ ...base, members: [node('a', { alignKey: 'x' }), node('b', { link: 'child', alignKey: 'x' })] }))).toEqual(['alignKey x is used twice in this lineage']);
+    expect(issues(LineageSchema.safeParse({ ...base, members: [node('a', { alignKey: 'x' }), node('b', { link: 'child', alignKey: 'x' })] }))).toEqual(['member b aligns as x, as member a does; two members of one lineage never share an alignment row']);
+    // An alignKey may not take the key of another member, in either order: the two would share one row and one cell.
+    expect(issues(LineageSchema.safeParse({ ...base, members: [node('besh'), node('beshan', { link: 'child', alignKey: 'besh' })] }))).toEqual(['member beshan aligns as besh, as member besh does; two members of one lineage never share an alignment row']);
+    expect(issues(LineageSchema.safeParse({ ...base, members: [node('beshan', { alignKey: 'besh' }), node('besh', { link: 'child' })] }))).toEqual(['member besh aligns as besh, as member beshan does; two members of one lineage never share an alignment row']);
+    // A figure named twice is reported once, as named twice.
+    expect(issues(LineageSchema.safeParse({ ...base, members: [node('a'), node('a', { link: 'child' })] }))).toEqual(['node a appears twice; a lineage names each figure once']);
   });
 });
 
@@ -869,6 +898,14 @@ describe('origin, sequence and battle', () => {
     expect(issues(EntitySchema.safeParse({ ...raw('event.fixture-war'), origin }))).toEqual(['origin says how a person comes into the world, and event.fixture-war is a event']);
     // The fixture holds every mode.
     expect([...new Set([...g.entities.values()].flatMap((e) => (e.origin ? [e.origin.mode] : [])))].sort()).toEqual([...ORIGIN_MODES].sort());
+  });
+
+  it('a figure found in a furrow comes from the earth, a mode of its own', () => {
+    expect(ORIGIN_MODES).toContain('earth');
+    expect(en.originMode.earth).toBe('born from the earth');
+    expect(hi.originMode.earth).toBe('धरती से जन्म');
+    expect(g.entities.get(f('elin'))!.origin).toMatchObject({ mode: 'earth', telling: MAIN, sources: [{ id: EDITION, locator: '1.1.90' }] });
+    expect(OriginSchema.safeParse({ mode: 'earth', telling: MAIN, sources: [{ id: EDITION, locator: '1.1.90' }] }).success).toBe(true);
   });
 
   it('the telling and sources of an origin are checked like a bond', () => {
@@ -1058,6 +1095,31 @@ describe('dating profiles', () => {
     expect(line([{ profile: 'fixture-war', phase: 'no-such' }])).toEqual({ problems: ['datings[0]: dating profile fixture-war has no phase no-such; its phases are before-war, war, after-war'] });
     expect(line([{ profile: 'fixture-war', phase: 'war' }, { profile: 'fixture-war', phase: 'after-war' }])).toEqual({ problems: ['datings: 2 dating profile lines; an entity takes its traditional datings from one profile and one phase'] });
     expect(line([{ profile: 'fixture-war', phase: 'war' }], { datingProfile: { profile: 'fixture-war', phase: 'war' } })).toEqual({ problems: ['datingProfile is written by the loader; among the datings write the line { profile: <id>, phase: <id> } instead'] });
+    // Each loaded dating remembers the line the author wrote: the profile's two datings come from line 1.
+    expect(line([{ method: 'radiocarbon' }, { profile: 'fixture-war', phase: 'war' }, { method: 'luminescence' }])).toMatchObject({ datingIndex: [0, 1, 1, 2] });
+  });
+
+  it('names a dating by the line the author wrote, not its place among the expanded datings', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-profile-lines-'));
+    try {
+      fs.copyFileSync(path.join(E2E_FIXTURE_ROOT, 'dating-profiles.yaml'), path.join(root, 'dating-profiles.yaml'));
+      fs.mkdirSync(path.join(root, 'sources'));
+      fs.copyFileSync(path.join(E2E_FIXTURE_ROOT, 'sources', 'fixture-epic-edition.yaml'), path.join(root, 'sources', 'fixture-epic-edition.yaml'));
+      fs.mkdirSync(path.join(root, 'entities', 'event'), { recursive: true });
+      const war = fs.readFileSync(path.join(E2E_FIXTURE_ROOT, 'entities', 'event', 'fixture-war.yaml'), 'utf8');
+      const withDating = (id: string, dating: string) => war.replace('id: event.fixture-war', `id: event.${id}`).replace('  - { profile: fixture-war, phase: war }\n', `  - { profile: fixture-war, phase: war }\n  - ${dating}\n`);
+      // Line 1 is written by hand with a grade that does not exist: the schema problem names line 1, not the third dating.
+      fs.writeFileSync(path.join(root, 'entities', 'event', 'fixture-bad-grade.yaml'), withDating('fixture-bad-grade', '{ method: archaeological-radiocarbon, range: { earliest: "3000 BCE", latest: "2500 BCE", precision: century, circa: true }, grade: Z, sources: [src.fixture-epic-edition] }'));
+      // Line 1 cites a source nobody registered: the citation problem names line 1 too.
+      fs.writeFileSync(path.join(root, 'entities', 'event', 'fixture-bad-source.yaml'), withDating('fixture-bad-source', '{ method: archaeological-radiocarbon, range: { earliest: "3000 BCE", latest: "2500 BCE", precision: century, circa: true }, grade: B, sources: [src.nobody-1900-nothing] }'));
+      const { records, errors } = readContentRecords([root], null);
+      const datingProblems = (list: { message: string }[]) => list.map((e) => e.message).filter((m) => /^datings[.[]\d/.test(m));
+      expect(datingProblems(errors)).toEqual([expect.stringMatching(/^datings\.1\.grade: /)]);
+      expect(records.entities.map((e) => [e.data.id, e.datingIndex])).toEqual([['event.fixture-bad-source', [0, 0, 1]]]);
+      expect(datingProblems(assembleContent(records, []).errors)).toEqual(['datings[1]: unknown source src.nobody-1900-nothing']);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('rejects a traditional dating written by hand where the corpus has a profile', () => {
