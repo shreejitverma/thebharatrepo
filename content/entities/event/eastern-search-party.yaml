@@ -1,0 +1,74 @@
+id: event.eastern-search-party
+type: event
+kind: dharma
+names:
+  en: "Vinata's party sent to the east"
+  iast: "Pūrvadiśāpreṣaṇa"
+  native: "पूर्वदिशाप्रेषण"
+summary: >-
+  In the Valmiki Ramayana, after Rama leaves the plan of the search to him, Sugriva sends the
+  chief Vinata east with a hundred thousand vanaras. He names the rivers and peoples they must
+  search, Yavadvipa and the islands of the sea, the oceans of red water and of milk, and the
+  golden Udaya mountain of sunrise beyond which no one can go, and orders them back within a
+  month.
+region: "Prasravana in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama asks Sugriva to direct the search, and Sugriva sends Vinata with a hundred thousand
+      vanaras to the eastern quarter.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.10-17" }
+  - text: >-
+      The route names the Bhagirathi, Sarayu, Kaushiki, Yamuna, Sarasvati, Sindhu and Shona,
+      the lands of Videha, Malava, Kashi, Kosala, Magadha, Pundra and Vanga, and Yavadvipa
+      with its seven kingdoms.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.19-21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.28-29" }
+  - text: >-
+      Beyond the oceans the party is to reach the golden Udaya mountain; past it the east is
+      sunless and unknown, and anyone who stays out longer than a month is to be put to death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.48" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.58-62" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.vinata-vanara }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.39" }
+sequence: { corpus: ramayana, book: 4, order: 39 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

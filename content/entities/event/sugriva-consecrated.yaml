@@ -1,0 +1,93 @@
+id: event.sugriva-consecrated
+type: event
+kind: dharma
+names:
+  en: "Sugriva consecrated king of Kishkindha"
+  iast: "Sugrīvābhiṣeka"
+  native: "सुग्रीवाभिषेक"
+summary: >-
+  In the Valmiki Ramayana, Hanuman invites Rama into Kishkindha, but Rama declines to enter any
+  town during his fourteen years of exile and stays on the mountain for the rains. Sugriva enters
+  the city and is anointed king by the vanara chiefs with water from rivers, sacred fords and
+  seas, and at Rama's word he consecrates Angada as heir apparent and regains his wife Ruma.
+summaries:
+  kids: >-
+    After Vali's death the vanaras ask Rama to come into their city, but Rama has promised not
+    to enter a town while in exile. So Sugriva goes in alone and is crowned king. He makes young
+    Angada the crown prince, as Rama asked, and gets back his wife Ruma.
+  teen: >-
+    The coronation follows royal ritual closely: a white parasol and yak-tail fans, offerings to
+    brahmins, a fire oblation, and water gathered from rivers and seas. Rama keeps his vow by
+    staying outside, and he fixes the timetable: the rains have begun, and the campaign against
+    Ravana must wait until the month of Kartika.
+region: "Kishkindha in epic geography"
+location: { name: "Kishkindha (traditional site, Hampi)", lat: 15.335, lon: 76.46 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama tells Hanuman that, obeying his father, he will enter no village or town for
+      fourteen years, asks that Sugriva be consecrated and Angada made heir apparent, and sets
+      the start of the search for the month of Kartika after the rains.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.8-15" }
+  - text: >-
+      Gaja, Gavaksha, Gavaya, Sharabha, Gandhamadana, Mainda, Dvivida, Hanuman, Jambavan and
+      Nala anoint Sugriva with fragrant water, as the Vasus anointed Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.29-33" }
+  - text: >-
+      At Rama's word Sugriva embraces Angada and consecrates him as heir apparent, and the
+      king regains his wife Ruma.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.25.38" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.gavaksha }
+  - { kind: related-to, target: person.gavaya }
+  - { kind: related-to, target: person.sharabha }
+  - { kind: related-to, target: person.gandhamadana }
+  - { kind: related-to, target: person.mainda }
+  - { kind: related-to, target: person.dvivida }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.nala }
+  - { kind: related-to, target: person.ruma }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.25" }
+sequence: { corpus: ramayana, book: 4, order: 25 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

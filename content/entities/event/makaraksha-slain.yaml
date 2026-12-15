@@ -1,0 +1,71 @@
+id: event.makaraksha-slain
+type: event
+kind: dharma
+names:
+  en: "Makaraksha slain"
+  iast: "Makarākṣavadha"
+  native: "मकराक्षवध"
+summary: >-
+  In the Valmiki Ramayana, after the deaths of Kumbha and Nikumbha, Ravana sends Makaraksha, son of
+  Khara, against Rama and Lakshmana. Makaraksha challenges Rama to single combat to avenge the
+  father Rama killed in the Dandaka forest; Rama breaks his bow and chariot, cuts his spear apart in
+  the air and kills him with the fire weapon.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Inflamed by the deaths of Kumbha and Nikumbha, Ravana orders Makaraksha, the son of Khara, to
+      go out and kill Rama and Lakshmana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.65.1-4" }
+  - text: >-
+      Makaraksha calls Rama to single combat, saying that his anger burns at the memory of Rama
+      killing his father in the Dandaka forest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.66.10-12" }
+  - text: >-
+      Rama cuts his bow, kills his charioteer and horses, cuts his flaming spear apart with three
+      arrows, and kills him with the fire weapon as he charges with his fist raised.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.66.28-36" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.makaraksha }
+  - { kind: related-to, target: person.khara }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.65-66" }
+sequence: { corpus: ramayana, book: 6, order: 65 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,87 @@
+id: event.sugriva-tells-vali-feud
+type: event
+kind: dharma
+names:
+  en: "Sugriva tells Rama of his feud with Vali"
+  iast: "Vālisugrīvavaira"
+  native: "वालिसुग्रीववैर"
+summary: >-
+  In the Valmiki Ramayana, Rama asks Sugriva why he and Vali are enemies. Sugriva tells how the
+  asura Mayavi challenged Vali at night, how the brothers chased him into a cave, and how he
+  waited a year at its mouth, sealed it believing Vali dead and was made king. Vali came back,
+  accused him of usurping the throne, drove him out and took his wife.
+summaries:
+  kids: >-
+    Rama asks Sugriva why his brother Vali hates him. Sugriva explains that Vali went into a
+    cave to fight a demon and did not come out for a year. Thinking Vali was dead, Sugriva
+    closed the cave and became king, but Vali returned, chased him away and took his wife.
+  teen: >-
+    Sugriva's story is a tragedy of misreading. He waits loyally at the cave, sees blood flow
+    out and hears cries he takes for his brother's, and seals the entrance. The ministers make
+    him king. Vali, who has in fact killed the asura, finds the cave blocked and his brother on
+    the throne, and treats it as betrayal. Rama, hearing that Vali has also taken Sugriva's
+    wife, promises to kill him.
+region: "Rishyamuka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sugriva says that Mayavi challenged Vali at Kishkindha by night over an old quarrel
+      about a woman, that the brothers pursued him into a great hole in the earth, and that
+      Vali made him swear to wait at its mouth.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.4-14" }
+  - text: >-
+      After more than a year Sugriva saw blood pour from the cave and heard cries he took for
+      his brother's; he blocked the mouth with a rock, returned to Kishkindha and was
+      consecrated by the ministers, and when Vali came back he offered him the kingdom, but
+      Vali banished him with one garment and took his wife.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.9.15-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.21-22" }
+  - text: >-
+      Hearing the account, Rama promises that his arrows will fall on Vali as soon as he sees
+      the one who took Sugriva's wife.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.27-28" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.vali }
+  - { kind: related-to, target: person.mayavi }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.8-10" }
+sequence: { corpus: ramayana, book: 4, order: 8 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

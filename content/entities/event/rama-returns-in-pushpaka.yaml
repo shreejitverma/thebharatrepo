@@ -59,6 +59,18 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.2-3" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.29-31" }
+  - text: >-
+      Rama names the stations in reverse order of the outward journey: the battlefield, the bridge,
+      Kishkindha, Rishyamuka, Pampa, Janasthana, the Godavari and Agastya's hermitage, Chitrakuta,
+      the Yamuna with Bharadvaja's hermitage, the Ganga at Shringaverapura, and Ayodhya. In this
+      account of the flight Kishkindha is only pointed out from the air and Rama installs no linga
+      at the bridge, though Hanuman later tells Bharata that the Pushpaka came to Kishkindha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.4-29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.111.14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.114.44" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rama }

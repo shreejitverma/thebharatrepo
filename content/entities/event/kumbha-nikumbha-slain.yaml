@@ -1,0 +1,79 @@
+id: event.kumbha-nikumbha-slain
+type: event
+kind: dharma
+names:
+  en: "Kumbha and Nikumbha slain"
+  iast: "Kumbhanikumbhavadha"
+  native: "कुम्भनिकुम्भवध"
+summary: >-
+  In the Valmiki Ramayana, in the battle that follows the night burning of Lanka, Angada kills
+  Kampana, and Kumbhakarna's elder son Kumbha wounds Dvivida, Mainda and Angada before Sugriva
+  breaks his bow and kills him with his fist. His brother Nikumbha then lifts Hanuman bodily, but
+  Hanuman breaks free and tears off his head.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Angada, struck by Kampana's mace, recovers and kills him with a mountain peak.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.1-3" }
+  - text: >-
+      Kumbha wounds Dvivida and Mainda, Angada's maternal uncles, and then Angada himself; Sugriva
+      breaks Kumbha's bow and kills him with a blow of his fist to the chest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.7-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.50-51" }
+  - text: >-
+      Nikumbha seizes and carries off Hanuman, who strikes himself free, throws Nikumbha down and
+      wrenches off his head. Nikumbha is alive here and at 6.62.37 although 6.33.34 can be read as
+      Nila beheading him as well as his charioteer.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.64.18-23" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.62.37" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.34" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kumbha }
+  - { kind: related-to, target: person.nikumbha }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.dvivida }
+  - { kind: related-to, target: person.mainda }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.63-64" }
+sequence: { corpus: ramayana, book: 6, order: 63 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

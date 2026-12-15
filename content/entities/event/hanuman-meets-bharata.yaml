@@ -1,0 +1,85 @@
+id: event.hanuman-meets-bharata
+type: event
+kind: dharma
+names:
+  en: "Hanuman brings Rama's news to Guha and Bharata"
+  iast: "Hanumadbharatasamāgama"
+  native: "हनुमद्भरतसमागम"
+summary: >-
+  In the Valmiki Ramayana, as the Pushpaka nears Ayodhya, Rama sends Hanuman ahead to Guha and to
+  Bharata, and asks him to watch Bharata's face, since one long used to the kingdom might wish to
+  keep it. Hanuman finds Bharata near Nandigrama living as an ascetic and ruling with Rama's sandals;
+  Bharata faints for joy at the news and asks to hear the whole story, which Hanuman tells.
+summaries:
+  kids: >-
+    In the Ramayana, as Rama nears home, he sends Hanuman ahead with the good news. Hanuman finds
+    Bharata living like a hermit and ruling with Rama's sandals on the throne. When he hears that Rama
+    is coming back, Bharata faints with joy and then asks Hanuman to tell him everything that happened.
+  teen: >-
+    Rama's instructions carry a note of doubt: Hanuman is to watch Bharata's face, since years of power
+    might change a man, and if Bharata wants the throne he may keep it. What Hanuman finds is a brother
+    living as an ascetic and governing in Rama's name, who faints for joy at the news.
+region: "Nandigram, Kosala in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama sends Hanuman ahead to greet Guha at Shringaverapura and to tell Bharata of his success, and
+      tells him to read Bharata's face and manner, since a man may come to want a rich ancestral kingdom;
+      if Bharata wishes to rule, he may rule.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.113.3-17" }
+  - text: >-
+      Hanuman finds Bharata a krosha from Ayodhya near Nandigrama, gaunt, in bark and matted hair,
+      governing with Rama's sandals before him; told that Rama is coming, Bharata faints with joy, then
+      embraces Hanuman and offers him rich gifts.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.113.25-29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.113.33-41" }
+  - text: >-
+      At Bharata's request Hanuman tells him the whole story of Rama's years in the forest, from the
+      meeting with Viradha to the boons of the gods, and says Bharata will see Rama the next day.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.114.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.114.10-45" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.guha }
+  - { kind: related-to, target: event.bharata-rules-nandigram }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.113-114" }
+sequence: { corpus: ramayana, book: 6, order: 113 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

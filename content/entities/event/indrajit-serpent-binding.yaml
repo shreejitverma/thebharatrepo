@@ -47,6 +47,13 @@ datings:
       scheme to this episode in the same narrative.
 claims:
   - text: >-
+      When the fighting goes on into the night, Rama wounds six rakshasa chiefs with six arrows,
+      Yajnashatru, Mahaparshva, Mahodara, Vajradamshtra, Shuka and Sarana, who withdraw from the
+      battle still alive.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.15-20" }
+  - text: >-
       After Angada kills his charioteer and horses, Indrajit vanishes and pierces Rama and Lakshmana
       with serpent arrows until both fall.
     grade: D

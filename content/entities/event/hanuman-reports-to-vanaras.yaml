@@ -1,0 +1,76 @@
+id: event.hanuman-reports-to-vanaras
+type: event
+kind: dharma
+names:
+  en: "Hanuman reports to the vanaras on Mahendra"
+  iast: "Hanumadvṛttāntakathana"
+  native: "हनुमद्वृत्तान्तकथन"
+summary: >-
+  In the Valmiki Ramayana, at Jambavan's request Hanuman tells the vanaras on Mount Mahendra the
+  whole story of his journey to Lanka, his search, his meeting with Sita and his fight with the
+  rakshasas. He then praises Sita's virtue, saying that her own ascetic power could burn Ravana and
+  that Rama will be only the occasion of his death.
+region: "The southern shore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Jambavan asks Hanuman how he found Sita and how Ravana treats her, and Hanuman recounts his
+      whole mission at length.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.2-6" }
+  - text: >-
+      In this retelling Ravana raises his fist to kill Sita and is held back by his wife Mandodari,
+      whereas in the scene as first narrated it is the rakshasi Dhanyamalini who embraces him and
+      draws him away.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.56.64-67" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.20.37-39" }
+  - text: >-
+      Hanuman declares that Sita's austerity could sustain or burn the worlds, that Ravana must be
+      mighty indeed to have touched her without being destroyed by it, and that Rama will be no more
+      than the occasion of his death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.57.2-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.57.16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.mandodari }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.56-57" }
+sequence: { corpus: ramayana, book: 5, order: 56 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
