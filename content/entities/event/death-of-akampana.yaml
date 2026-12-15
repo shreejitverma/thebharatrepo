@@ -53,12 +53,14 @@ claims:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.44.26-30" }
   - text: >-
       After this death the critical text has Vibhishana point out Akampana riding an elephant in
-      Ravana's first sortie. The vulgate's sortie of Vajradamshtra before this episode is not in the
-      critical text, where Vajradamshtra is still among the living after the night battle.
+      Ravana's first sortie. In this text Akampana's sortie follows directly on Dhumraksha's death,
+      and Vajradamshtra, whom Rama's arrows wound and drive from the field in the night battle, has
+      no sortie of his own.
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.14" }
-      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.43.1" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.18-20" }
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.akampana }
