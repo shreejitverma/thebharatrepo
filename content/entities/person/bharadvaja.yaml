@@ -1,0 +1,75 @@
+id: person.bharadvaja
+type: person
+kind: person
+names:
+  en: Bharadvaja
+  iast: Bharadvāja
+  native: भरद्वाज
+  qualifier: sage of Prayaga
+summary: >-
+  Bharadvaja is the seer whose hermitage stands where the Ganga meets the Yamuna in the Valmiki Ramayana. He
+  receives the exiles and sends them to Chitrakuta, feasts Bharata's whole army by calling on the gods, and
+  welcomes Rama again on his return. In the Uttara Kanda he gives his daughter in marriage to Vishrava, the
+  mother of Kubera.
+summaries:
+  kids: >-
+    Bharadvaja is a wise sage who lives where two great rivers, the Ganga and the Yamuna, meet. He tells Rama,
+    Sita and Lakshmana where to live in the forest, and later throws a magical feast for Bharata's army.
+  teen: >-
+    Bharadvaja's hermitage at the confluence is a waypoint of the story. He directs Rama to Chitrakuta,
+    entertains Bharata's host with food summoned through the gods, and, when Rama returns after fourteen years,
+    makes the trees along his road bear fruit out of season. He is distinct from Valmiki's disciple of the same
+    name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Rama, Lakshmana and Sita reach Bharadvaja's hermitage at the meeting of the Ganga and Yamuna, and the sage
+      tells them of Chitrakuta, a hill about ten krośas away.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.7-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.25-26" }
+  - text: >-
+      To host Bharata's army, Bharadvaja calls on Vishvakarman and the rivers of earth and sky.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.85.10-12" }
+  - text: >-
+      Rama halts at Bharadvaja's hermitage at the end of the fourteenth year, and the sage grants that the trees
+      on his road to Ayodhya bear fruit and honey out of season.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.112.1" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.112.17-18" }
+  - text: >-
+      In the Uttara Kanda Bharadvaja gives his daughter Devavarnini as wife to the sage Vishrava.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.3-4" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.48.7" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,67 @@
+id: person.kushanabha
+type: person
+kind: person
+names:
+  en: Kushanabha
+  iast: Kuśanābha
+  native: कुशनाभ
+  qualifier: son of Kusha, father of Gadhi
+summary: >-
+  Kushanabha, son of Kusha, founds the city of Mahodaya. Vayu deforms his hundred daughters when they refuse
+  him, and Kushanabha praises their forbearance; his son Gadhi is the father of Vishvamitra.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Kushanabha founds the city of Mahodaya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.4" }
+  - text: >-
+      When his hundred daughters tell him how Vayu broke their bodies for refusing him, Kushanabha praises their
+      patience.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.1-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1" }
+bonds:
+  - bond: child-of
+    target: person.kusha-son-of-brahma
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1" }
+  - bond: child-of
+    target: person.kusha-son-of-brahma
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.18" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

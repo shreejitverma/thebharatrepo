@@ -1,0 +1,68 @@
+id: person.narada
+type: person
+kind: person
+names:
+  en: Narada
+  iast: Nārada
+  native: नारद
+  shared:
+    - Devarshi
+  qualifier: the divine seer
+summary: >-
+  Narada, the divine seer, opens the Valmiki Ramayana: Valmiki asks him whether any man of the age has every
+  virtue, and Narada answers with the story of Rama in brief before leaving for the world of the gods. In the
+  Uttara Kanda he meets Ravana in the clouds as Ravana sets out to conquer Yama, and wonders how anyone could
+  defeat death.
+summaries:
+  kids: >-
+    Narada is a wandering sage who travels between heaven and earth. In the Ramayana he is the one who first
+    tells the story of Rama to the poet Valmiki. Later he meets Ravana in the sky and wonders how Ravana could
+    ever defeat the god of death.
+  teen: >-
+    Narada's question and answer is the first sarga of the poem: a summary of Rama's whole career, which Valmiki
+    then expands. In the Uttara Kanda, Narada praises Ravana's conquests, points out that his road leads to
+    Yama's city, and is left wondering how Ravana could conquer death itself.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Valmiki questions Narada about the ideal man, and Narada replies with a summary of Rama's life.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1-2" }
+  - text: >-
+      Honoured by Valmiki, Narada takes his leave and departs through the sky.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.1-2" }
+  - text: >-
+      In the Uttara Kanda Narada meets Ravana from a cloud and addresses him as the son of Vishrava.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.20.1-4" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,83 @@
+id: person.kashyapa
+type: person
+kind: person
+names:
+  en: Kashyapa
+  iast: Kaśyapa
+  native: कश्यप
+  alternates:
+    - Kashyap
+  shared:
+    - Prajapati
+    - Marica Kashyapa
+  qualifier: the Prajapati, son of Marichi
+summary: >-
+  Kashyapa, a son of Marichi and the last of the Prajapatis in Jatayu's list, is the father of beings in the
+  Valmiki Ramayana. He takes eight of Daksha's daughters as wives, among them Aditi, mother of the gods, and
+  Diti, mother of the daityas. In Vasishtha's genealogy he is the father of Vivasvat and so an ancestor of the
+  Ikshvakus.
+summaries:
+  kids: >-
+    Kashyapa is an ancient sage who, the story says, was the father of the gods, the demons and many creatures.
+    His wife Aditi was the mother of the gods, and her sister Diti was the mother of the daityas.
+  teen: >-
+    Kashyapa joins the epic's family trees. Jatayu tells Rama how he married eight daughters of Daksha, from
+    whom gods, daityas, birds and beasts descend, and Vasishtha places him between Marichi and Vivasvat in the
+    line of Rama's ancestors. Other Kashyapas in the poem, such as Dasharatha's priest, are different men.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu tells Rama that Kashyapa, last of the Prajapatis, took eight of Daksha's sixty daughters as wives and
+      promised them sons like himself.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.9-13" }
+  - text: >-
+      In Vasishtha's genealogy Kashyapa is the son of Marichi and the father of Vivasvat.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.17-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.4-5" }
+  - text: >-
+      Diti, her sons slain, asks her husband Kashyapa for a son who will kill Indra, and he grants it on condition
+      of a thousand years of purity.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.45.1-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.7" }
+bonds:
+  - bond: child-of
+    target: person.marichi
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.4" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

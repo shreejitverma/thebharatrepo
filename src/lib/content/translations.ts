@@ -355,6 +355,11 @@ export interface LocalizedGraph<T extends ArticleMetadata = Article> extends Con
   lang(key: string): string;
   /** The review record of the translation shown for a record, when one is shown. */
   translationReview(key: string): z.infer<typeof ReviewSchema> | undefined;
+  /**
+   * The entities as authored, in English. What the archive derives without a translation of its own reads these, so
+   * it is the same in every language: a wheel cluster's mark takes its place from them (kaalchakra.ts).
+   */
+  sourceEntities: ContentGraph<T>['entities'];
 }
 
 const unique = (list: (string | undefined)[]) => [...new Set(list.filter((x): x is string => Boolean(x)))];
@@ -399,7 +404,7 @@ export function applyLearningPathTranslation<P extends LearningPath>(p: P, t: Le
 export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, locale: Locale): LocalizedGraph<T> {
   const tag = LOCALES[locale].htmlLang;
   if (locale === DEFAULT_LOCALE) {
-    return { ...g, locale, state: () => 'source', lang: () => tag, translationReview: () => undefined };
+    return { ...g, locale, state: () => 'source', lang: () => tag, translationReview: () => undefined, sourceEntities: g.entities };
   }
   const set = g.translations.get(locale) ?? emptySet();
   const used = new Map<string, Checked<{ review: z.infer<typeof ReviewSchema> }>>();
@@ -449,6 +454,7 @@ export function localizeGraph<T extends ArticleMetadata>(g: ContentGraph<T>, loc
     },
     lang: (key) => (used.has(key) || neutral.has(key) ? tag : LOCALES[DEFAULT_LOCALE].htmlLang),
     translationReview: (key) => used.get(key)?.data.review,
+    sourceEntities: g.entities,
   };
 }
 

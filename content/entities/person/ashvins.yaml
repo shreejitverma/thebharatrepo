@@ -1,0 +1,54 @@
+id: person.ashvins
+type: person
+kind: person
+names:
+  en: Ashvins
+  iast: Aśvinau
+  native: अश्विनौ
+  alternates:
+    - Ashvini Kumaras
+    - Nasatyas
+  qualifier: the twin gods
+summary: >-
+  The Ashvins are the twin gods of the Vedic pantheon, counted among the children of Aditi in Jatayu's account
+  and named as the divine fathers of the vanaras Mainda and Dvivida. Brahma calls them Rama's ears in his hymn
+  after the fire ordeal.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu counts the two Ashvins among the thirty-three gods born of Aditi.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.14-15" }
+  - text: >-
+      In his hymn to Rama, Brahma says the Ashvins are his ears.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.7" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.21.7" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

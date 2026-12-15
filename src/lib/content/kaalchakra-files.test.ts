@@ -20,6 +20,8 @@ function coreOf(i: KcItem): KcCoreItem {
       href: i.href,
       datings: i.datings.map((d) => ({ ...d, label: undefined, note: undefined })),
       anchor: i.anchor,
+      cluster: i.cluster,
+      members: i.members,
     }),
   );
 }

@@ -1,0 +1,52 @@
+id: person.varuna
+type: person
+kind: person
+names:
+  en: Varuna
+  iast: Varuṇa
+  native: वरुण
+  alternates:
+    - Pashahasta
+  qualifier: god of the waters, guardian of the west
+summary: >-
+  Varuna, lord of the waters and guardian of the west, gave Janaka the bow of Sita's svayamvara according to
+  Sita's account, and receives from Rama the bow of Vishnu after the encounter with Rama Jamadagnya.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sita tells Anasuya that Varuna gave Janaka a great bow and two inexhaustible quivers at a sacrifice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.38" }
+  - text: >-
+      After Rama Jamadagnya departs, Rama gives the bow of Vishnu into the hands of Varuna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.76.1" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.35.24" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

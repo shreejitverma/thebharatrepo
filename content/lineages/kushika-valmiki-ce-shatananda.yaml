@@ -1,0 +1,30 @@
+# Shatananda's short recitation of Vishvamitra's descent at Janaka's court (1.50.18-19). As in Vishvamitra's own
+# recitation, the ties are a character's statement, so the figures with pages are aligned name-only members.
+id: lineage.kushika-valmiki-ce-shatananda
+house: house.kushika
+telling: valmiki-ce
+context: >-
+  Shatananda, Janaka's purohita, opens his account of Vishvamitra for Rama with Vishvamitra's ancestry, from Kusha,
+  son of Prajapati, to Gadhi's son Vishvamitra.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.18-19" }
+members:
+  - node: brahma-recited
+    name: { en: Prajapati, iast: Prajāpati }
+    alignKey: person.brahma
+  - node: kusha-recited
+    name: { en: Kusha, iast: Kuśa }
+    link: child
+    alignKey: person.kusha-son-of-brahma
+  - node: kushanabha-recited
+    name: { en: Kushanabha, iast: Kuśanābha }
+    link: child
+    alignKey: person.kushanabha
+  - node: gadhi-recited
+    name: { en: Gadhi, iast: Gādhi }
+    link: child
+    alignKey: person.gadhi
+  - node: vishvamitra-recited
+    name: { en: Vishvamitra, iast: Viśvāmitra }
+    link: child
+    alignKey: person.vishvamitra
+review: { status: draft, author: claude-opus-5-5 }

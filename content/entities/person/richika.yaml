@@ -1,0 +1,55 @@
+id: person.richika
+type: person
+kind: person
+names:
+  en: Richika
+  iast: Ṛcīka
+  native: ऋचीक
+  shared:
+    - Bhargava
+  qualifier: seer of the Bhrigu line, father of Jamadagni
+summary: >-
+  Richika, a seer of the Bhrigu line, is the husband of Vishvamitra's sister Satyavati. When King Ambarisha
+  seeks a son of his as a sacrificial victim, Richika keeps his eldest and his wife the youngest, and the
+  middle son Shunahshepa goes with the king. Richika also receives from Vishnu the bow he passes to his son
+  Jamadagni.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      King Ambarisha finds Richika with his wife and sons on Bhrigutunga and offers a hundred thousand cows for
+      one of his sons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.60.11-13" }
+  - text: >-
+      Vishnu gives his bow to Richika, who passes it to his son Jamadagni.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.74.21-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.33.7" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

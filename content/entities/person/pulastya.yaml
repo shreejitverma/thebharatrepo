@@ -1,0 +1,78 @@
+id: person.pulastya
+type: person
+kind: person
+names:
+  en: Pulastya
+  iast: Pulastya
+  native: पुलस्त्य
+  qualifier: Prajapati, grandfather of Ravana and Kubera
+summary: >-
+  Pulastya is a seer and Prajapati, a son of Brahma, from whom the rakshasas of Lanka take the name Paulastya.
+  In the Uttara Kanda he practises austerity at the hermitage of Trinabindu, whose daughter becomes his wife
+  and the mother of Vishrava, father of Kubera and Ravana.
+summaries:
+  kids: >-
+    Pulastya is a great sage, a son of the creator Brahma. He is the grandfather of Ravana, the demon king of
+    Lanka, and of Kubera, the god of wealth. That is why Ravana and his family are sometimes called Paulastyas.
+  teen: >-
+    Pulastya stands at the head of Ravana's line. Jatayu lists him among the Prajapatis, and the Uttara Kanda
+    tells how the daughter of the royal seer Trinabindu came to him and bore Vishrava, named for the Veda she
+    heard him recite. Ravana's patronymic Paulastya runs through the war books.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu names Pulastya among the Prajapatis of former times.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.6-9" }
+  - text: >-
+      Agastya describes Pulastya as a brahmarshi and son of Prajapati, equal to Brahma himself.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.4-5" }
+  - text: >-
+      Disturbed in his austerities by visiting maidens, Pulastya declares that any who comes into his sight will
+      conceive; the daughter of Trinabindu, not having heard, comes and becomes pregnant.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.10-14" }
+  - text: >-
+      Pulastya names his son Vishrava because his mother heard the Veda recited, and she bears him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.26-28" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.8" }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.4" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

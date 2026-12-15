@@ -221,6 +221,8 @@ Choices made while building, each within the decisions above:
   The member panel, the collapsible list group and the single River and Map mark are phase 2.
 - `content/clusters.yaml` held no row in phase 1; the Mahabharata desk added the `mahabharata` row with its hub page.
   The `ramayana` row is added with its first members and its hub page.
+- `content/clusters.yaml` was empty in phase 1.
+  The `ramayana` row was added in content wave 1, whose deities and rishis, `person.rama` and the 17 story events are its first members; its hub is `/ramayana`.
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
 - Source pages do not yet list the bonds that cite a source.
 

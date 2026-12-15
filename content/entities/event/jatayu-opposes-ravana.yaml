@@ -53,5 +53,9 @@ relations:
   - { kind: related-to, target: person.rama }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: event.ravana-abducts-sita }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.48-49" }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }

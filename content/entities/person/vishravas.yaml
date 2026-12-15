@@ -1,0 +1,95 @@
+id: person.vishravas
+type: person
+kind: person
+names:
+  en: Vishravas
+  iast: Viśravas
+  native: विश्रवस्
+  alternates:
+    - Vishrava
+  shared:
+    - Paulastya
+  qualifier: son of Pulastya, father of Kubera and Ravana
+summary: >-
+  Vishravas, or Vishrava, son of the seer Pulastya, is the father of Kubera and of Ravana, Kumbhakarna,
+  Shurpanakha and Vibhishana in the Valmiki Ramayana. The Uttara Kanda tells how Bharadvaja gave him his
+  daughter, who bore Kubera, and how the rakshasi Kaikasi approached him at the hour of the evening rite and
+  bore Ravana and his siblings.
+summaries:
+  kids: >-
+    Vishravas was a sage, the son of Pulastya. He was the father of Kubera, the god of wealth, and also of
+    Ravana and his brothers and sister. Their mother Kaikasi came to him at a fearsome hour, so her sons became
+    fearsome too.
+  teen: >-
+    Ravana is a sage's son: Vishvamitra, Jatayu and the narrator all name Vishravas as his father. The Uttara
+    Kanda fills in the household, with Kubera born first to Bharadvaja's daughter and Ravana, Kumbhakarna,
+    Shurpanakha and the righteous Vibhishana to Kaikasi.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vishvamitra names Ravana as the son of the sage Vishravas when telling Dasharatha who threatens his
+      sacrifice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.19.17" }
+  - text: >-
+      Vishrava, son of Pulastya, devotes himself to austerity like his father, and Bharadvaja gives him his
+      daughter as wife.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.1-4" }
+  - text: >-
+      The son Vishrava begets on Bharadvaja's daughter is named Vaishravana, that is, Kubera.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.5-7" }
+  - text: >-
+      Sent by her father, Kaikasi approaches Vishrava while he tends the fire at dusk, and bears Dashagriva,
+      Kumbhakarna, Shurpanakha and Vibhishana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.8-12" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.9.20-27" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.19.17" }
+bonds:
+  - bond: child-of
+    target: person.pulastya
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.pulastya
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.2.26-27" }
+  - bond: child-of
+    target: person.pulastya
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.3.1" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

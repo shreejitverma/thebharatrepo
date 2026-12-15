@@ -1,0 +1,78 @@
+id: person.valmiki
+type: person
+kind: person
+names:
+  en: Valmiki
+  iast: Vālmīki
+  native: वाल्मीकि
+  alternates:
+    - Prachetasa
+  qualifier: the poet of the Ramayana
+summary: >-
+  Valmiki is the sage whom tradition and the poem itself name as the author of the Ramayana. In the opening
+  frame he asks Narada about the ideal man, turns his grief at the killing of a krauncha bird into the first
+  shloka, and is told by Brahma to compose. In the Uttara Kanda he shelters the exiled Sita, teaches her twin
+  sons the poem, and vouches for her innocence.
+summaries:
+  kids: >-
+    Valmiki is the sage who, the story says, first told the Ramayana in verse. He was so sad when a hunter shot
+    a bird that his words came out as a poem. Later he looks after Sita and her twin sons in his forest home.
+  teen: >-
+    The poem frames itself through Valmiki: Narada tells him Rama's story, the krauncha episode gives him the
+    shloka metre, and Brahma commissions the work. In the Uttara Kanda he becomes part of the story, protecting
+    Sita and sending Kusha and Lava to sing the Ramayana before Rama.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The poem opens with Valmiki asking Narada whether any man of the time has every virtue, to which Narada
+      answers with Rama's story.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1-2" }
+  - text: >-
+      At the Tamasa river Valmiki's grief at the killing of a mating krauncha bird takes the form of a verse, and
+      Brahma tells him to recount Rama's deeds in that form.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.3-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.29-31" }
+  - text: >-
+      In the Uttara Kanda Valmiki brings Sita before Rama's assembly, says that Kusha and Lava are Rama's sons,
+      calls himself the tenth son of Pracetas, and swears to her innocence.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.87.14-20" }
+  - text: >-
+      Philological study of the critical edition treats Books 1 and 7, which hold the frame story of Valmiki's
+      composition and his part in Sita's exile, as later additions to the older core of Books 2 to 6.
+    grade: B
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.brockington-1998-sanskrit-epics
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.1.1" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

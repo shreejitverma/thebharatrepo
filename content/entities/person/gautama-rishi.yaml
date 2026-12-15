@@ -1,0 +1,70 @@
+id: person.gautama-rishi
+type: person
+kind: person
+names:
+  en: Gautama
+  iast: Gautama
+  native: गौतम
+  qualifier: sage, husband of Ahalya
+summary: >-
+  Gautama is the seer whose hermitage near Mithila is the scene of Ahalya's story in the Valmiki Ramayana.
+  Returning to find Indra leaving in his own form, he curses both Indra and his wife Ahalya. His eldest son
+  Shatananda is Janaka's family priest. He is listed in the Uttara Kanda among the seven great seers.
+summaries:
+  kids: >-
+    Gautama was a wise sage who lived in a hermitage near Mithila with his wife Ahalya. When the god Indra
+    tricked them, Gautama cursed both Indra and Ahalya. His son Shatananda became the priest of King Janaka.
+  teen: >-
+    Gautama's anger drives the Ahalya episode: he curses Indra to lose his manhood and Ahalya to an invisible
+    penance that only Rama's visit will end. The Uttara Kanda retells it, with Brahma as narrator, and there
+    Gautama's curse also falls on Indra's rule.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Gautama practised austerities with Ahalya at a divine hermitage near Mithila.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.15-16" }
+  - text: >-
+      Seeing Indra leave his hut in his own form, Gautama curses him and then curses Ahalya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.23-28" }
+  - text: >-
+      Shatananda, the purohita of Janaka, is Gautama's eldest son.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.1-2" }
+  - text: >-
+      In the Uttara Kanda Brahma tells Indra that Gautama cursed him to fall into his enemy's hands in battle for
+      his outrage on Ahalya.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.27-29" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.47.15" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

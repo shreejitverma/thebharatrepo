@@ -1,3 +1,8 @@
 # Houses: the lines of descent a corpus tells of. A house is not a polity entity.
 # Format and rules: docs/editorial/STYLE.md, section 23.
-[]
+- id: house.kashyapa
+  label: Descendants of Kashyapa and the daughters of Daksha
+  corpus: ramayana
+- id: house.kushika
+  label: Kushika line of Vishvamitra
+  corpus: ramayana

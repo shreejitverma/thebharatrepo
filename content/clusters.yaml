@@ -10,3 +10,13 @@
   hub: /mahabharata
   corpus: mahabharata
   kind: person
+- id: ramayana
+  label: Ramayana
+  summary: >-
+    The figures and episodes of the Ramayana, placed by epic and Puranic tradition in the Treta Yuga. Their dates are
+    traditional reckoning, so the Kaalchakra draws them as one mark; texts, festivals and retellings that scholarship
+    dates keep their own marks.
+  hub: /ramayana
+  corpus: ramayana
+  kind: person
+  rule: traditional-only

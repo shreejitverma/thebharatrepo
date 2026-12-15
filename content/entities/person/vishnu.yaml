@@ -1,0 +1,92 @@
+id: person.vishnu
+type: person
+kind: person
+names:
+  en: Vishnu
+  iast: Viṣṇu
+  native: विष्णु
+  alternates:
+    - Narayana
+    - Hari
+    - Keshava
+    - Janardana
+    - Madhusudana
+    - Trivikrama
+  qualifier: the god who takes human birth as Rama
+summary: >-
+  Vishnu, also called Narayana, is the god whom the other gods ask to be born as the four sons of Dasharatha
+  so that Ravana can be killed by a man. The Valmiki Ramayana tells of his birth from Aditi as the dwarf
+  Vamana, his bow that passes to Rama, and, in the Uttara Kanda, his war against the first rakshasas of Lanka.
+summaries:
+  kids: >-
+    Vishnu is the great god who protects the world. In the Ramayana the other gods ask him to be born as a human
+    prince, Rama, to defeat Ravana. Long before, he became a dwarf and won back the three worlds in three steps.
+  teen: >-
+    In the Bala Kanda the gods appoint Vishnu to take human birth as Dasharatha's sons, because Ravana's boon
+    left him open only to men. Brahma later calls Rama Narayana himself. Earlier tales in the poem tell of
+    Vishnu as Vamana and of his bow, which Agastya gives to Rama.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The gods, gathered with Brahma, ask Vishnu to divide himself and be born as sons of Dasharatha by his three
+      queens, to kill Ravana as a man.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.14.16-19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.1-3" }
+  - text: >-
+      Vishvamitra tells Rama that Vishnu was born of Aditi in the form of a dwarf, went to Bali's sacrifice, and
+      took back the worlds in three strides.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.9-10" }
+  - text: >-
+      Agastya gives Rama a bow made by Vishvakarman and belonging to Vishnu, with which Vishnu had once defeated
+      the asuras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.11.29-34" }
+  - text: >-
+      In the Uttara Kanda, Agastya tells Rama that Vishnu routed the rakshasas Mali, Sumali and Malyavan so that
+      they abandoned Lanka for the underworld, and that Rama is that same Narayana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.8.20-25" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.14.16" }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.9" }
+    note: >-
+      Born of Aditi in the form of the dwarf Vamana.
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

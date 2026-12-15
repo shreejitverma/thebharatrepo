@@ -1,0 +1,62 @@
+id: person.kusha-son-of-brahma
+type: person
+kind: person
+names:
+  en: Kusha (son of Brahma)
+  iast: Kuśa Brahmasuta
+  native: कुश
+  qualifier: son of Brahma, founder of the Kushika line
+summary: >-
+  Kusha, a son of Brahma and a great ascetic, is the founder of the line of Vishvamitra. By Vaidarbhi he has
+  four sons, Kushamba, Kushanabha, Adhurtarajasa and Vasu, who found cities. He is not Rama's son Kusha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that Kusha, born of Brahma, had four sons by Vaidarbhi and told them to rule, and
+      each founded a city.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1" }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.33.2" }
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.18" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5
