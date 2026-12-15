@@ -77,6 +77,11 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.46" }
     note: Garuda tells Rama he is his friend, dear as his own breath walking outside him.
+  - bond: servant-of
+    target: person.vishnu
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.7.34-35" }
 tags:
   - ramayana
   - bird

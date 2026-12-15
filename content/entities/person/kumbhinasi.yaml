@@ -75,6 +75,11 @@ bonds:
     marriage: carried off from Ravana's palace by Madhu
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.25.41" }
+  - bond: spouse-of
+    target: person.madhu-rakshasa
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.16" }
 tags:
   - ramayana
   - rakshasa

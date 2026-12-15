@@ -96,6 +96,19 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.2" }
     note: Sampati calls Jatayu his younger brother.
+  - bond: slain-by
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.24.19-20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.11.10-11" }
+  - bond: friend-of
+    target: person.dasharatha
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.3" }
+    note: Jatayu introduces himself to Rama as his father's friend.
 tags:
   - ramayana
   - bird

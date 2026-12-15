@@ -79,6 +79,25 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.10.15-17" }
     note: Vali's words, as Sugriva reports them.
+  - bond: child-of
+    target: person.maya-danava
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+    note: >-
+      Maya names Mayavi his first son and Dundubhi the next, which makes the two brothers; the Kishkindha Kanda
+      calls Mayavi the son of Dundubhi.
+  - bond: child-of
+    target: person.hema
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
 tags:
   - ramayana
   - asura

@@ -56,6 +56,18 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.12.3" }
+  - bond: spouse-of
+    target: person.hema
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.6" }
+  - bond: slain-by
+    target: person.indra
+    telling: valmiki-ce
+    speaker: person.svayamprabha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.14" }
 tags:
   - ramayana
   - asura

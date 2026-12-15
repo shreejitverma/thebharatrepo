@@ -79,6 +79,12 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.30" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.28" }
+  - bond: ally-of
+    target: person.valmiki
+    telling: valmiki-ce
+    speaker: person.lakshmana
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.46.16" }
 tags:
   - ramayana
   - ikshvaku

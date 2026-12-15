@@ -138,6 +138,11 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.97.17" }
+  - bond: cursed-by
+    target: person.anaranya
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.19.24" }
 tags:
   - ramayana
   - rakshasa

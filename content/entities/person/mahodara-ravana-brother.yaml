@@ -54,6 +54,23 @@ bonds:
     note: >-
       Ravana sends his two brothers Mahodara and Mahaparshva to protect the princes; Atikaya calls the
       two his paternal uncles at 6.59.2. Their parents are not named.
+  - bond: kin-of
+    target: person.kumbhakarna
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.56.4" }
+  - bond: kin-of
+    target: person.mahaparshva-ravana-brother
+    relation: sibling
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.2" }
+  - bond: slain-by
+    target: person.nila
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.27-28" }
 tags:
   - ramayana
   - rakshasa

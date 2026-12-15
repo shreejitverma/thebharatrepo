@@ -89,6 +89,14 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.99.1-2" }
       - { id: src.shah-1975-uttarakanda, locator: "7.12.16-17" }
+  - bond: child-of
+    target: person.hema
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.16" }
 tags:
   - ramayana
   - rakshasa

@@ -52,6 +52,11 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.62.37" }
+  - bond: slain-by
+    target: person.sugriva
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.63.51" }
 tags:
   - ramayana
   - rakshasa

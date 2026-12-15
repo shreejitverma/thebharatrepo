@@ -58,6 +58,25 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.54.19" }
     note: >-
       Rama calls Lavana the son of Madhu when he charges Shatrughna to kill him.
+  - bond: child-of
+    target: person.madhu-rakshasa
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.16-17" }
+  - bond: child-of
+    target: person.kumbhinasi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.53.16-17" }
+  - bond: slain-by
+    target: person.shatrughna
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.61.34-37" }
 tags:
   - ramayana
   - rakshasa

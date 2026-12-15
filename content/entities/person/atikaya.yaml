@@ -62,6 +62,11 @@ bonds:
     speaker: person.vibhishana
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.34" }
+  - bond: slain-by
+    target: person.lakshmana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.104" }
 tags:
   - ramayana
   - rakshasa

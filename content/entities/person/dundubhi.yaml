@@ -55,6 +55,22 @@ bonds:
     speaker: person.sugriva
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.11.38-39" }
+  - bond: child-of
+    target: person.maya-danava
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
+  - bond: child-of
+    target: person.hema
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.maya-danava
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.12" }
 tags:
   - ramayana
   - asura

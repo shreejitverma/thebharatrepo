@@ -88,6 +88,11 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.12.26" }
+  - bond: slain-by
+    target: person.lakshmana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.78.33" }
 tags:
   - ramayana
   - rakshasa
