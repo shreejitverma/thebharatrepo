@@ -1,0 +1,82 @@
+id: event.sita-gives-chudamani
+type: event
+kind: dharma
+names:
+  en: "Sita gives Hanuman her crest jewel"
+  iast: "Cūḍāmaṇipradāna"
+  native: "चूडामणिप्रदान"
+summary: >-
+  In the Valmiki Ramayana, after Hanuman has shown her Rama's ring, Sita declines his offer to carry
+  her back across the ocean, wishing Rama himself to rescue her. As tokens for Rama she recalls an
+  incident with a crow at Chitrakuta known only to the two of them and gives Hanuman the jewel she
+  wore in her hair.
+summaries:
+  kids: >-
+    In the Ramayana, Hanuman offers to carry Sita home on his back, but she says Rama should come
+    and rescue her himself. She gives Hanuman a special jewel from her hair to take to Rama, and
+    tells him a secret story that only Rama would know.
+  teen: >-
+    The exchange of tokens seals the trust between Sita and Hanuman. She refuses an easy escape,
+    saying she will not willingly touch any man but Rama and that the rescue is his to make. When
+    Hanuman delivers the crest jewel, Rama weeps and recalls that it came to Sita from her father at
+    their wedding.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Hanuman shows Sita a ring engraved with Rama's name, and when she declines to be carried away,
+      he accepts her reasons, among them that she will not willingly touch anyone but Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.34.2-3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.4-9" }
+  - text: >-
+      As a token Sita recalls how Rama punished a crow that attacked her at Chitrakuta, and gives
+      Hanuman her crest jewel for Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.12-33" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.36.52-54" }
+  - text: >-
+      When Hanuman returns, Rama weeps over the jewel and says it was given to Sita by her father at
+      their wedding.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.64.1-4" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.35-38" }
+sequence: { corpus: ramayana, book: 5, order: 35 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
