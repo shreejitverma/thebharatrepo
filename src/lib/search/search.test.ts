@@ -183,6 +183,15 @@ describe('the exact filter written at index time', () => {
     expect(exactFilterValues(' . ', ['Ashoka'])).toEqual([aliasValue(exactHash('ashoka'))]);
   });
 
+  it('writes a source title as an alternate name, so the record titled with that name pins before the book', () => {
+    // A bibliography entry is titled with the name of the work it records; the archive record of the work is what
+    // a reader who types the name means, so the source joins the pinned hits only as an alternate-name match.
+    const html = renderToStaticMarkup(createElement(SearchIndexMeta, { title: 'The Mahabharata', titleIsAlias: true, kind: 'source', filters: { kind: ['source'] } }));
+    expect(valuesIn(html)).toEqual([aliasValue(exactHash('mahabharata'))]);
+    expect(exactFilterValues('The Mahabharata', [], { titleIsAlias: true })).toEqual([aliasValue(exactHash('mahabharata'))]);
+    expect(exactFilterValues('Mahabharata')).toEqual([exactHash('mahabharata')]);
+  });
+
   it('gives a debate titled "The ..." the key a reader types without "the"', () => {
     const html = renderToStaticMarkup(createElement(SearchIndexMeta, { title: 'The date of the Buddha', kind: 'debate', filters: { kind: ['debate'] } }));
     expect(valuesIn(html)).toEqual([exactHash(exactKey('date of the buddha'))]);
