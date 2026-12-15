@@ -39,11 +39,17 @@ async function entityPages(request: APIRequestContext): Promise<string[]> {
   return (sample = [...[...ids].sort(byKey).map(entityPath), ...FIXTURE_LADDERS]);
 }
 
-/** Loads a page and waits until React has hydrated it: the header search box, on every page in every language, has its props. */
+/**
+ * Loads a page and waits until React has hydrated it: the header search box, on every page in every language, has its props.
+ * A page hydrates in about 150 ms, but a busy machine can stall a renderer for seconds, which the default 5 s poll
+ * turned into a failure somewhere in a loop of hundreds of loads; the budget is the 20 s other specs give a page to be ready.
+ */
 async function loadHydrated(page: Page, path: string, errors: string[]): Promise<void> {
   const res = await page.goto(path);
   expect(res?.status(), path).toBe(200);
-  await expect.poll(() => page.locator('#site-search').evaluate((el) => Object.keys(el).some((k) => k.startsWith('__reactProps$'))), { message: path }).toBe(true);
+  await expect
+    .poll(() => page.locator('#site-search').evaluate((el) => Object.keys(el).some((k) => k.startsWith('__reactProps$'))), { message: path, timeout: 20_000 })
+    .toBe(true);
   // A recoverable hydration error is reported after the commit that ends hydration: give it a task to arrive.
   await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 0)));
   expect(errors, path).toEqual([]);
