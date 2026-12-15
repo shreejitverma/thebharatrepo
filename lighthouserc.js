@@ -36,6 +36,11 @@
  * (crbug.com/583885865), and then simulated every script and font as on the LCP path: /learn/how-we-date-ashoka measured
  * 0.9 s or 1.8 to 4.1 s at random. 13.7.0 treats timestamps within 10 us as one frame.
  *
+ * Warm-up: the first URL is the home page with ?lhci=warmup, measured and never asserted. The first runs against a freshly
+ * started server and browser carry one-off start-up work: CI measured the home page's Total Blocking Time at 1163, 670
+ * and 79 ms, then 1514, 233 and 37 ms, so the median of three failed the 200 ms budget on runs that were otherwise far
+ * inside it. The warm-up absorbs that start-up cost before any asserted page is measured.
+ *
  * Run locally after `npm run build`: `npm run test:lighthouse` (port 3118 unless LHCI_PORT is set).
  * The same budgets on the Cloudflare build (docs/deploy/cloudflare.md): after `npm run build:cloudflare`,
  * `E2E_TARGET=cloudflare npm run test:lighthouse` serves it through the Worker in workerd instead of `next start`.
@@ -44,6 +49,11 @@ const PORT = Number(process.env.LHCI_PORT ?? 3118);
 const CLOUDFLARE = process.env.E2E_TARGET === 'cloudflare';
 const base = `http://localhost:${PORT}`;
 const KB = 1024;
+
+/** Measured first to absorb start-up work, and matched by no assertion (see WARMUP in assertMatrix). */
+const warmup = `${base}/?lhci=warmup`;
+/** Excludes the warm-up URL from an assertion pattern. */
+const WARMUP = '(?!.*[?&]lhci=warmup)';
 
 const pages = {
   home: `${base}/`,
@@ -82,7 +92,7 @@ const everyPage = {
 module.exports = {
   ci: {
     collect: {
-      url: Object.values(pages),
+      url: [warmup, ...Object.values(pages)],
       numberOfRuns: 3,
       startServerCommand: CLOUDFLARE ? `npx tsx scripts/cloudflare-serve.ts --port ${PORT}` : `npx next start -p ${PORT}`,
       // Both print a line with "Ready" once they answer. The Cloudflare server first reads the routing files of every asset.
@@ -100,7 +110,7 @@ module.exports = {
     },
     assert: {
       assertMatrix: [
-        { matchingUrlPattern: '^(?!.*[?&]q=)', assertions: everyPage },
+        { matchingUrlPattern: `^${WARMUP}(?!.*[?&]q=)`, assertions: everyPage },
         {
           matchingUrlPattern: '[?&]q=',
           assertions: {
@@ -118,7 +128,7 @@ module.exports = {
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 164 * KB, aggregationMethod: 'median' }] },
         },
         {
-          matchingUrlPattern: `^${base}/${LANG}(?!kaalchakra|search|hi/)`,
+          matchingUrlPattern: `^${WARMUP}${base}/${LANG}(?!kaalchakra|search|hi/)`,
           assertions: { 'resource-summary:script:size': ['error', { maxNumericValue: 150 * KB, aggregationMethod: 'median' }] },
         },
       ],
