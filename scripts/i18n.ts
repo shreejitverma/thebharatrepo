@@ -108,7 +108,7 @@ function scaffold(args: string[]) {
   if (g.errors.length) fail(`${g.errors.length} content problem(s); run npm run content:validate`, 1);
 
   const review = { status: 'draft', author: '<model or person>' };
-  const dir = path.join(ROOT, out, 'i18n', locale);
+  const dir = path.resolve(ROOT, out, 'i18n', locale);
   const written: string[] = [];
   for (const id of ids) {
     let file: string;
