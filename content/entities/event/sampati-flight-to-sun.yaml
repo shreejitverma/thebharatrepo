@@ -1,0 +1,90 @@
+id: event.sampati-flight-to-sun
+type: event
+kind: dharma
+names:
+  en: "Sampati's flight toward the sun and Nishakara's prophecy"
+  iast: "Saṃpātisūryānugamana"
+  native: "सम्पातिसूर्यानुगमन"
+summary: >-
+  In the Valmiki Ramayana, Sampati tells the vanaras how, in their youth, he and his younger
+  brother Jatayu raced after the sun on a wager made on Kailasa. When Jatayu faltered, Sampati
+  shielded him with his wings, which burned, and he fell on the Vindhya. The sage Nishakara
+  foretold that his wings would grow again once he had told Rama's messengers where Sita was, and
+  they regrow as he speaks.
+summaries:
+  kids: >-
+    Sampati tells a story from long ago. He and his brother Jatayu tried to fly all the way to
+    the sun. When Jatayu got too hot, Sampati covered him with his wings, and his own wings
+    burned away. A wise sage promised that his wings would grow back when he helped Rama's
+    friends, and they do.
+  teen: >-
+    Sampati's tale explains both his helplessness and his hope. A sibling contest ends with an
+    act of protection that costs him flight. Nishakara's prophecy, delivered long before Rama is
+    born, ties Sampati's healing to the search for Sita and even foretells that Indra will send
+    her divine food in captivity. When his wings return, the vanaras take it as a sign of
+    success.
+region: "Vindhya and the southern shore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sampati says that he and Jatayu, after a wager made before the sages on Kailasa, flew
+      after the sun until Jatayu began to fall, and that he spread his wings over his brother,
+      had them burned and fell on the Vindhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.4-7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.60.3-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.60.12-15" }
+  - text: >-
+      The sage Nishakara foretold the story of Rama, Ravana's theft of Sita and Indra's gift
+      of divine food to her, and told Sampati to wait for Rama's vanara messengers and give
+      them the news, when his wings would return.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.61.2-12" }
+  - text: >-
+      Having told the vanaras where Sita is, Sampati grows new wings, credits Nishakara's
+      power, and flies off.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.62.8-13" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sampati }
+  - { kind: related-to, target: person.jatayu }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.59-62" }
+sequence: { corpus: ramayana, book: 4, order: 59 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
