@@ -51,6 +51,12 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.17-20" }
+  - text: >-
+      Anasuya asks Sita to tell in full how Rama won her at her svayamvara, and Sita begins the account with her
+      father Janaka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.22-26" }
 corpus:
   - ramayana
 attested:

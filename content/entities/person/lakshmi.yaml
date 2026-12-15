@@ -51,6 +51,12 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25" }
+  - text: >-
+      When Rama sets out on his last journey toward the Sarayu, the lotus-bearing Shri walks at his left side, Hri
+      at his right.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.99.6" }
 corpus:
   - ramayana
 attested:
