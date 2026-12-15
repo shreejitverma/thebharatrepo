@@ -90,7 +90,7 @@ Beyond the Ramayana desk's rules the validator rejects:
 
 - a `speaker` that is not an existing person, and an `event` that is not an existing event;
 - a field on the wrong kind of bond (`portion`, `event`, `marriage`, `patronymic`);
-- per child, telling and role, a second parent on the birth line or a second parent in law, cited to the same place; the one exemption is a second mother on the birth line, in the telling an `origin` of `joined-halves` names (fathers, parents in law and other tellings are still counted);
+- per child, telling and role, a second parent on the birth line or a second parent in law, cited to the same place; the one exemption is exactly two mothers on the birth line (a third is an error), in the telling an `origin` of `joined-halves` names (fathers, parents in law and other tellings are still counted);
 - a loop of descent on the birth line, within a telling or across them;
 - a `taught` or `student-of` relation between two persons of a story corpus;
 - an unregistered corpus, house, dating profile or locator shape;

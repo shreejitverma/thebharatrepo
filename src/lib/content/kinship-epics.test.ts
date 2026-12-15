@@ -821,6 +821,39 @@ describe('branching recitations', () => {
     // A figure named twice is reported once, as named twice.
     expect(issues(LineageSchema.safeParse({ ...base, members: [node('a'), node('a', { link: 'child' })] }))).toEqual(['node a appears twice; a lineage names each figure once']);
   });
+
+  it('joins a name-only member to the entity another recitation names, through an alignKey that is the entity id', () => {
+    const entities = new Map(PEOPLE.map((p) => [p.id, { ...p, type: 'person' }]));
+    const houses = new Set(['house.fixture']);
+    const check = (...ls: LineageLike[]) => checkLineages(ls, entities, new Set([M]), houses).map((x) => x.message);
+    const named = lineage({ id: 'lineage.named', context: 'A line that names the king.', members: [node('a'), { entity: P('king'), link: 'descendant' }] });
+    const bare = lineage({ id: 'lineage.bare', context: 'A line that only gives his name.', members: [node('a'), node('the-king', { link: 'descendant', alignKey: P('king') })] });
+    expect(check(named, bare)).toEqual([]);
+    // One row for the king, linked to his page, with a cell in each recitation.
+    expect(alignLineages('house.fixture', [named, bare]).rows.map((r) => [r.key, r.entity, r.cells.map((c) => c?.position ?? null)])).toEqual([['a', false, [1, 1]], [P('king'), true, [2, 2]]]);
+    // Even where no recitation names him as a member, the row links him.
+    expect(alignLineages('house.fixture', [bare]).rows[1]).toMatchObject({ key: P('king'), entity: true });
+  });
+
+  it('keeps one row per entity across the recitations of a house', () => {
+    const entities = new Map(PEOPLE.map((p) => [p.id, { ...p, type: 'person' }]));
+    const check = (...ls: LineageLike[]) => checkLineages(ls, entities, new Set([M]), new Set(['house.fixture'])).map((x) => x.message);
+    const plain = lineage({ id: 'lineage.plain', context: 'A line that names the king.', members: [node('a'), { entity: P('king'), link: 'descendant' }] });
+    // The same entity under another key in a second recitation would be two rows.
+    const rekeyed = lineage({ id: 'lineage.rekeyed', context: 'A line that keys the king anew.', members: [node('a'), { entity: P('king'), link: 'descendant', alignKey: 'k' }] });
+    expect(check(plain, rekeyed)).toEqual([`members[1]: ${P('king')} aligns as k here and as ${P('king')} in lineage.plain; an entity has one alignment key in every recitation of house house.fixture`]);
+    // One key for two entities would put the second under the first's name.
+    const other = lineage({ id: 'lineage.other', context: 'A line that keys the heir as k.', members: [node('a'), { entity: P('heir'), link: 'descendant', alignKey: 'k' }] });
+    expect(check(rekeyed, other)).toEqual([`members[1]: alignment key k stands for ${P('heir')} here and for ${P('king')} in lineage.rekeyed; one alignment key stands for one entity in house house.fixture`]);
+    // A name pointed at the king while the king is keyed k elsewhere would also split him.
+    const pointed = lineage({ id: 'lineage.pointed', context: 'A line that only gives his name.', members: [node('a'), node('the-king', { link: 'descendant', alignKey: P('king') })] });
+    expect(check(rekeyed, pointed)).toEqual([`members[1]: ${P('king')} aligns as ${P('king')} here and as k in lineage.rekeyed; an entity has one alignment key in every recitation of house house.fixture`]);
+    // Another house is another comparison.
+    expect(check(plain, { ...rekeyed, house: 'house.fixture-other' }).filter((m) => m.includes('alignment key'))).toEqual([]);
+    // The entity an alignKey names exists and is a person; an entity member aligns by its own id.
+    expect(check(lineage({ id: 'lineage.ghost', context: 'A line that points at nobody.', members: [node('a'), node('b', { link: 'descendant', alignKey: P('nobody') })] }))).toEqual([`members[1]: alignKey: unknown entity ${P('nobody')}`]);
+    expect(issues(LineageSchema.safeParse({ ...base, members: [node('a'), { entity: P('king'), link: 'descendant', alignKey: P('heir') }] }))).toEqual([`entity ${P('king')} aligns by its own id; an alignKey on an entity member is a node key`]);
+  });
 });
 
 describe('ancestry', () => {

@@ -854,8 +854,11 @@ const LineageMemberBase = {
   begetter: MotherRefSchema.optional(),
   /** Where in the lineage's source this member is named, when it is not the lineage's own locator. */
   locator: z.string().min(1).optional(),
-  /** A key shared with the same figure in another recitation of the house, when one names an entity and the other only a name, or the two spell the name differently. */
-  alignKey: NodeKey.optional(),
+  /**
+   * The key the same figure has in another recitation of the house: on a name-only member, the id of the entity
+   * another recitation names, or the node key of another spelling; on an entity member, a node key only.
+   */
+  alignKey: z.union([z.string().regex(ENTITY_ID), NodeKey], { message: 'an alignKey is an entity id or a node key' }).optional(),
 };
 
 /**
@@ -928,6 +931,7 @@ export const LineageSchema = z
       const holder = aligns.get(align);
       if (holder === undefined) aligns.set(align, key);
       else if (!twice) ctx.addIssue({ code: 'custom', path: ['members', i, ...(m.alignKey ? ['alignKey'] : [])], message: `member ${key} aligns as ${align}, as member ${holder} does; two members of one lineage never share an alignment row` });
+      if ('entity' in m && m.alignKey !== undefined && ENTITY_ID.test(m.alignKey)) ctx.addIssue({ code: 'custom', path: ['members', i, 'alignKey'], message: `entity ${key} aligns by its own id; an alignKey on an entity member is a node key` });
       if (m.mother && 'node' in m.mother && m.mother.node === key) ctx.addIssue({ code: 'custom', path: ['members', i, 'mother'], message: `member ${key} is not its own mother` });
       if (m.begetter && 'node' in m.begetter && m.begetter.node === key) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `member ${key} is not its own begetter` });
       if (m.begetter && catalogue) ctx.addIssue({ code: 'custom', path: ['members', i, 'begetter'], message: `a begetter stands beside the member a recitation member follows; ${key} is in a catalogue, whose members share their bonds` });

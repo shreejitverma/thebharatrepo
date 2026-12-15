@@ -14,7 +14,7 @@
  */
 
 import { catalogueDisagreements, type AuthoredBond, type BondCitation } from './kinship';
-import { holdsInTelling, isChildLink, type LineageKind, type LineageLink } from './labels';
+import { ENTITY_ID, holdsInTelling, isChildLink, type LineageKind, type LineageLink } from './labels';
 
 export interface LineageName {
   en: string;
@@ -62,6 +62,11 @@ export function memberKey(m: LineageMemberLike): string {
 /** The key a member is aligned by across the recitations of a house: its `alignKey`, else its own key. */
 export function alignmentKey(m: LineageMemberLike): string {
   return m.alignKey ?? memberKey(m);
+}
+
+/** The entity a member stands for: its own, or for a name-only member the entity its `alignKey` names. */
+function alignedEntity(m: LineageMemberLike): string | undefined {
+  return 'entity' in m ? m.entity : m.alignKey !== undefined && ENTITY_ID.test(m.alignKey) ? m.alignKey : undefined;
 }
 
 /** The key of the member a recitation member follows: its `parent`, or the member listed before it. Undefined for the first member and in a catalogue. */
@@ -116,6 +121,11 @@ export function checkLineages(lineages: readonly LineageLike[], entities: Readon
       };
       const mother = named('mother');
       const begetter = named('begetter');
+      if ('node' in m && m.alignKey !== undefined && ENTITY_ID.test(m.alignKey)) {
+        const aligned = entities.get(m.alignKey);
+        if (!aligned) problem(`${at}: alignKey: unknown entity ${m.alignKey}`);
+        else if (aligned.type !== 'person') problem(`${at}: alignKey: ${m.alignKey} is a ${aligned.type}; the members of a lineage are persons`);
+      }
       if ('node' in m) {
         const taken = slugs.get(m.node);
         if (taken) problem(`${at}: node ${m.node} has the slug of ${taken.join(', ')}; name the entity instead (entity: ${taken[0]}), so one figure is never both a page and a name-only node`);
@@ -146,6 +156,25 @@ export function checkLineages(lineages: readonly LineageLike[], entities: Readon
       }
     });
     for (const d of catalogueDisagreements(l, entities)) problem(`${d.entity}: ${d.message}`);
+  }
+  // Across the recitations of a house, a figure is one row: an entity has one alignment key, and a key one entity.
+  const byHouse = new Map<string, { keyOf: Map<string, { key: string; lineage: string }>; entityOf: Map<string, { entity: string; lineage: string }> }>();
+  for (const l of lineages) {
+    if (l.kind === 'catalogue') continue;
+    let house = byHouse.get(l.house);
+    if (!house) byHouse.set(l.house, (house = { keyOf: new Map(), entityOf: new Map() }));
+    l.members.forEach((m, i) => {
+      const entity = alignedEntity(m);
+      if (entity === undefined) return;
+      const key = alignmentKey(m);
+      const at = `members[${i}]`;
+      const keyed = house.keyOf.get(entity);
+      if (keyed && keyed.key !== key) problems.push({ id: l.id, message: `${at}: ${entity} aligns as ${key} here and as ${keyed.key} in ${keyed.lineage}; an entity has one alignment key in every recitation of house ${l.house}` });
+      else if (!keyed) house.keyOf.set(entity, { key, lineage: l.id });
+      const held = house.entityOf.get(key);
+      if (held && held.entity !== entity) problems.push({ id: l.id, message: `${at}: alignment key ${key} stands for ${entity} here and for ${held.entity} in ${held.lineage}; one alignment key stands for one entity in house ${l.house}` });
+      else if (!held) house.entityOf.set(key, { entity, lineage: l.id });
+    });
   }
   return problems;
 }
@@ -199,7 +228,8 @@ function commonOrder(a: readonly string[], b: readonly string[]): [number, numbe
 /**
  * Aligns the recitations of one house, in the order given (the caller puts the default telling first); catalogues
  * are left out, since a list of names has no order of descent. A figure is matched across recitations by its
- * `alignKey` where it has one, else by its entity id or node key, and gets one row. Rows follow the first recitation; a
+ * `alignKey` where it has one, else by its entity id or node key, and gets one row (checkLineages keeps one row per
+ * entity: one alignment key per entity, one entity per alignment key). Rows follow the first recitation; a
  * figure only a later recitation names is placed after the nearest figure before it that both share. Where two
  * recitations order shared figures differently, the row keeps the earlier recitation's order and the later one's
  * cell is marked `displaced`.
@@ -225,9 +255,14 @@ export function alignLineages(house: string, all: readonly LineageLike[]): Linea
     order = next;
   }
   const rowOf = new Map(order.map((key, i) => [key, i]));
-  /** Alignment key -> the entity a recitation names under it, so a row that joins an entity and a bare name links the entity. */
+  /** Alignment key -> the entity a recitation names under it, or a bare name's alignKey names, so a row that joins an entity and a bare name links the entity. */
   const entityOf = new Map<string, string>();
-  for (const l of lineages) for (const m of l.members) if ('entity' in m && !entityOf.has(alignmentKey(m))) entityOf.set(alignmentKey(m), m.entity);
+  for (const l of lineages) {
+    for (const m of l.members) {
+      const entity = alignedEntity(m);
+      if (entity !== undefined && !entityOf.has(alignmentKey(m))) entityOf.set(alignmentKey(m), entity);
+    }
+  }
   const rows: AlignedRow[] = order.map((key) => ({ key: entityOf.get(key) ?? key, entity: entityOf.has(key), cells: lineages.map(() => null) }));
   lineages.forEach((l, column) => {
     let highest = -1;

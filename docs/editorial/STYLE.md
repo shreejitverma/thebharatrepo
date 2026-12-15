@@ -663,7 +663,7 @@ It counts only what the narrator simply states: a bond with a `speaker`, a bond 
 - Beside a `birth` parent, a `legal` parent of the same role is a conflict: `birth` already makes that parent the parent in law.
 - Without a `birth` parent, a person has at most one parent of a role on the birth line, and at most one `legal` parent of a role.
 - `adoptive` and `foster` parents are never counted.
-- A person whose `origin` is `joined-halves` (18.6) is exempt from one count only: the birth-line count of mothers, in the telling the origin names.
+- A person whose `origin` is `joined-halves` (18.6) may have exactly two mothers on the birth line, in the telling the origin names; a third is an error.
   Fathers, the parents in law, and every other telling are counted as for anyone.
 
 A conflict is an error when the two bonds are cited to the same place, and a warning when they are cited to different places.
@@ -740,7 +740,7 @@ origin:
   Use `other` with a `note` for a birth the list does not name.
 - An origin names its telling and cites at least one source with a locator, like a bond.
 - An entity has one origin, and only a person has one.
-- `joined-halves` is the account of a child born as two halves to two mothers; it is what allows a second mother on the birth line, in the origin's own telling only (18.2).
+- `joined-halves` is the account of a child born as two halves to two mothers; it is what allows exactly two mothers on the birth line, in the origin's own telling only; a third is an error (18.2).
 - The note is translatable.
 
 ### 18.7 What the build derives
@@ -810,7 +810,7 @@ members:
   - node: <another key>
     name: { en: <Name> }
     link: descendant
-    alignKey: <the key another recitation uses for this figure>
+    alignKey: <the entity id or node key another recitation uses for this figure>
 review: { status: draft, author: <model or person> }
 ```
 
@@ -825,7 +825,10 @@ review: { status: draft, author: <model or person> }
   A node has a key and a name and no page of its own.
 - A node key may not be the slug of an existing entity: name the entity instead, so one figure is never both a page and a node.
 - Use the same node key for the same figure in every recitation of a house.
-  Where one recitation names an entity and another only a name, or the two spell the name differently, give the member an `alignKey` that equals the other's key or `alignKey`.
+  Where one recitation names an entity and another only a name, give the name-only member `alignKey: <the entity id>`.
+  Where two recitations spell a name differently, give one node an `alignKey` equal to the other's node key.
+  An entity member's `alignKey`, if it has one, is a node key, and it must be the same in every recitation of the house.
+  Across the recitations of a house an entity has one alignment key, and one alignment key stands for one entity, so each figure is one row of the comparison.
   No two members of a lineage share an alignment key: a member's `alignKey`, or its own key where it has none.
 - `mother` names the mother the passage gives for the member, and `begetter` the begetter it gives when he is not the member that is followed.
   Each is `{ entity: person.<id> }`, `{ node: <key of a member of this lineage> }` or `{ name: { en: <Name> } }`.

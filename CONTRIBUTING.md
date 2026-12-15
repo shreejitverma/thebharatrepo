@@ -169,7 +169,8 @@ Work in this order, because each step is checked against the one before it.
    Where the text contradicts itself, author both statements, each with its own locator.
 5. Add a lineage under `content/lineages/` for a line a text recites, one file per recitation.
    Name its house, a row of `content/houses.yaml`, as `house.<slug>`.
-   Use an `entity` member for a figure that has a page and a name-only `node` for one the text only lists, with the same node key, or an `alignKey`, in every recitation of the house.
+   Use an `entity` member for a figure that has a page and a name-only `node` for one the text only lists, with the same node key in every recitation of the house.
+   Where another recitation names the figure as an entity, give the node `alignKey: <the entity id>`; where it spells a node's name differently, `alignKey: <that node key>` (STYLE.md section 19).
    Give a member `parent` where it does not follow the member before it, and `mother` or `begetter` where the passage names one.
    For a list of names a passage gives together, write a catalogue (`kind: catalogue`) with the `sharedBonds` its members have.
 6. Validate:
