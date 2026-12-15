@@ -43,6 +43,14 @@ claims:
     grade: A
     sources:
       - { id: src.gretil-bhagavata-purana-4, locator: "4.4-7" }
+  - text: >-
+      In the Valmiki Ramayana, Janaka recalls the episode briefly: at the destruction of Daksha's sacrifice
+      Rudra drew his bow and threatened to cut off the gods' heads because they had not set aside his
+      share, and the dejected gods appeased him until he was pleased with them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.9-12" }
+    telling: valmiki-ce
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: text.bhagavata-purana }

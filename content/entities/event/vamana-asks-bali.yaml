@@ -46,6 +46,15 @@ claims:
     grade: A
     sources:
       - { id: src.gretil-bhagavata-purana-8, locator: "8.18-23" }
+  - text: >-
+      In the Valmiki Ramayana, Vishvamitra tells Rama at Siddhashrama that while Bali, son of Virochana,
+      who had conquered the gods, was holding a sacrifice at which he gave every suppliant what was asked,
+      the gods came to Vishnu at that hermitage; Vishnu was born of Aditi as a dwarf, begged three strides
+      from Bali, crossed the worlds and returned them to Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.2-11" }
+    telling: valmiki-ce
 relations:
   - { kind: related-to, target: text.rigveda }
   - { kind: related-to, target: text.shatapatha-brahmana }

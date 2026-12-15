@@ -1,0 +1,95 @@
+id: event.rama-accepts-exile
+type: event
+kind: dharma
+names:
+  en: "Rama learns of his exile and accepts it"
+  iast: "Rāmavanavāsasvīkāra"
+  native: "रामवनवासस्वीकार"
+summary: >-
+  In the Valmiki Ramayana, on the morning set for his consecration Rama is summoned to his father and
+  finds him speechless with grief beside Kaikeyi. Kaikeyi tells him of the two boons and the fourteen
+  years of forest exile, and Rama agrees at once, without anger, to go.
+summaries:
+  kids: >-
+    In the Ramayana, Rama goes to see his father on the morning he is to be crowned. Queen Kaikeyi tells
+    him that he must instead live in the forest for fourteen years. Rama calmly says yes, because he
+    wants his father's promise to be kept.
+  teen: >-
+    The Ayodhya Kanda builds up the crowning day with priests, water from sacred rivers and cheering
+    crowds, then turns it around in one conversation. Seeing his father unable to speak, Rama asks
+    Kaikeyi what is wrong; when she names the exile he accepts it at once, and says his only pain is
+    that the king did not tell him himself.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      At sunrise on the day of Pushya the priests, ministers and leading citizens assemble with everything
+      prepared for the consecration, including golden water jars filled from the confluence of the Ganga
+      and Yamuna and from other rivers, the white parasol and the state elephant, and the king sends
+      Sumantra to bring Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.13.3-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.13.20-21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.14.10-11" }
+  - text: >-
+      Rama finds Dasharatha seated with Kaikeyi, pale and unable to look at him or speak; when Rama asks
+      what is wrong, Kaikeyi tells him of the two boons and says that he must live fourteen years in the
+      Dandaka forest wearing bark and matted hair while Bharata rules.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.10-11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.21-26" }
+  - text: >-
+      Rama answers without distress that he will go, asks only that messengers be sent for Bharata, and
+      says that no dharma is greater than obeying one's father; he then honours his father and Kaikeyi and
+      leaves for his mother's rooms without any change in his bearing.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.27-28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.36" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.48" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.16.54-60" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: event.kaikeyi-claims-boons }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.13-16" }
+sequence: { corpus: ramayana, book: 2, order: 13 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

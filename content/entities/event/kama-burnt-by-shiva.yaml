@@ -1,0 +1,70 @@
+id: event.kama-burnt-by-shiva
+type: event
+kind: dharma
+names:
+  en: "Vishvamitra tells how Shiva burnt Kama"
+  iast: "Kāmadahanakathā"
+  native: "कामदहनकथा"
+summary: >-
+  In the Valmiki Ramayana, at the confluence of the Sarayu and the Ganga, Vishvamitra tells the
+  princes that Kama once assailed Shiva while he practised austerity there. Shiva's angry eye burnt
+  him so that he became bodiless, Ananga, and the land where he lost his body is called Anga.
+region: "The confluence of the Sarayu and the Ganga in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Setting out at dawn, Vishvamitra and the princes reach the meeting of the Sarayu with the Ganga,
+      where a hermitage of seers has practised austerity for many thousands of years.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.1-6" }
+  - text: >-
+      Vishvamitra says that Kama, then embodied, assailed Shiva (Sthanu) while he was practising austerity
+      here after his marriage, and that Shiva's eye burnt him so that his limbs fell from his body.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.10-12" }
+  - text: >-
+      Made bodiless, Kama has since been known as Ananga, and the land where he gave up his body (anga) is
+      Anga; the travellers spend the night at the hermitage between the two rivers.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.13-19" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.22" }
+sequence: { corpus: ramayana, book: 1, order: 22 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

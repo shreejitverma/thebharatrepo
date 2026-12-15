@@ -1,0 +1,89 @@
+id: event.bharata-pleads-with-rama
+type: event
+kind: dharma
+names:
+  en: "Bharata pleads with Rama to return"
+  iast: "Bharatayācanā"
+  native: "भरतयाचना"
+summary: >-
+  In the Valmiki Ramayana, Bharata begs Rama at Chitrakuta to return and be consecrated, offering him the
+  kingdom their father left to Bharata. Rama refuses: Dasharatha divided the realm and the forest between
+  them, the kingdom was Kaikeyi's bride-price, and a son must free his father from his word.
+summaries:
+  kids: >-
+    In the Ramayana, Bharata asks Rama again and again to come home and be king. Rama gently says no,
+    because their father promised the kingdom to Bharata, and a good son helps his father keep his word.
+  teen: >-
+    Over two days at Chitrakuta Bharata pleads, argues and finally offers to go into exile with Rama.
+    Rama answers with a meditation on how every life ends, and with the facts of his father's promises:
+    the kingdom was pledged to Kaikeyi's father at her wedding, so Bharata must rule and Rama keep the
+    forest.
+region: "Chitrakuta in epic geography"
+location: { name: "Chitrakoot (Kamadgiri) (traditional site)", lat: 25.1800, lon: 80.8700 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bharata asks Rama to be consecrated at once and lays his head at Rama's feet; Rama replies that he sees
+      no fault in Bharata, that Bharata must not blame his mother, and that their father assigned the
+      kingdom to Bharata and fourteen years in the Dandaka forest to himself.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.97.5-23" }
+  - text: >-
+      The next morning Bharata offers Rama the kingdom given to him and asks him to undo their father's
+      error; Rama answers that no one is master of his own fate, that every union ends in parting and every
+      life in death, and that each of them must carry out what their father ordered.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.98.4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.98.15-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.98.37-39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.98.52-54" }
+  - text: >-
+      Rama recalls that Dasharatha promised the kingdom to Kaikeyi's father as her bride-price when he married
+      her, and cites a verse sung by Gaya: a son is called putra because he saves his father from the hell
+      named put, so Bharata should save their father by becoming king.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.99.3" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.99.10-14" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: located-at, target: site.chitrakuta }
+  - { kind: related-to, target: event.rama-gives-padukas }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.97-99" }
+sequence: { corpus: ramayana, book: 2, order: 97 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

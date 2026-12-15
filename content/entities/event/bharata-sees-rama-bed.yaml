@@ -1,0 +1,64 @@
+id: event.bharata-sees-rama-bed
+type: event
+kind: dharma
+names:
+  en: "Bharata at Rama's bed beneath the ingudi tree"
+  iast: "Iṅgudīmūladarśana"
+  native: "इङ्गुदीमूलदर्शन"
+summary: >-
+  In the Valmiki Ramayana, Guha shows Bharata the place beneath an ingudi tree where Rama and Sita slept on
+  the ground. Grieving at the sight, Bharata vows to sleep on the ground, live on fruit and roots, and wear
+  matted hair and bark from that day on.
+region: "Guha's country on the Ganga in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bharata goes with his ministers to the foot of the ingudi tree and shows the queens the flattened grass
+      where Rama slept, noticing flecks of gold and silk threads left there by Sita's ornaments and garment.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.82.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.82.12-14" }
+  - text: >-
+      He vows that from then on he will sleep on the ground or on grass, eat only fruit and roots, and wear
+      matted hair and bark, and offers to live out the rest of the term in the forest in Rama's stead with
+      Shatrughna while Rama and Lakshmana rule Ayodhya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.82.23-26" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: event.guha-meets-bharata }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.82" }
+sequence: { corpus: ramayana, book: 2, order: 82 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

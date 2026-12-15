@@ -1,0 +1,78 @@
+id: event.sita-in-lanka-ultimatum
+type: event
+kind: dharma
+names:
+  en: "Ravana gives Sita twelve months"
+  iast: "Sītāpratyākhyāna"
+  native: "सीताप्रत्याख्यान"
+summary: >-
+  In the Valmiki Ramayana, Ravana shows Sita his palace in Lanka and begs her to become his chief
+  queen. She refuses, telling him Rama will kill him; Ravana gives her twelve months to yield and has
+  her kept under guard in the Ashoka grove.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana leads Sita through his palace and offers her his kingdom, his life and mastery over his many
+      wives if she will be his wife, saying that no one can reach Lanka in its ring of sea and that the
+      exiled Rama is powerless; he bows his heads to her feet.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.53.6-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.53.16-23" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.53.32-34" }
+  - text: >-
+      Placing a blade of grass between herself and him, Sita answers that her husband Rama, son of
+      Dasharatha, will take his life as he took Khara's, and that he may bind or kill her but she will not
+      bring disgrace on herself.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.54.1-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.54.19" }
+  - text: >-
+      Ravana gives her twelve months, after which, he says, his cooks will cut her up for his morning
+      meal, and he orders rakshasis to take her to the Ashoka grove and bend her will there by threats and
+      coaxing.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.54.22-29" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.rama }
+  - { kind: located-at, target: site.lanka }
+  - { kind: located-at, target: site.ashoka-vanika }
+  - { kind: related-to, target: event.ravana-flies-to-lanka }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.53-54" }
+sequence: { corpus: ramayana, book: 3, order: 53 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
