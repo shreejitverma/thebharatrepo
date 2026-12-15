@@ -7,7 +7,7 @@ K0005,9,Manu,child-of,father,birth,56,Surya,2.102.5,Vasishtha,speaker-asserted,,
 K0006,11,Dasharatha,child-of,father,birth,382,Aja,1.69.30,Vasishtha,speaker-asserted,,
 K0007,11,Dasharatha,child-of,father,birth,382,Aja,2.102.28,Vasishtha,speaker-asserted,,
 K0008,11,Dasharatha,cursed-by,,,507,Blind ascetic of the Sarayu,2.58.46,the blind ascetic,speaker-asserted,speaker note: within Dasharatha's account,
-K0009,11,Dasharatha,child-of,father,birth,382,Aja,6.40.43,,correct,,6.40.43 print hṛdayaṃ (e-text hṛṣayaṃ)
+K0009,11,Dasharatha,child-of,father,birth,382,Aja,6.40.43,Rama,speaker-asserted,wave 2 fix: the verse is Rama's speech to Garuda (6.40.41 rāmaś cainam uvāca) naming Dasharatha his father and Aja his grandfather (pitāmaha); not the narrator.,6.40.43 print hṛdayaṃ (e-text hṛṣayaṃ)
 K0010,12,Indra,child-of,mother,birth,69,Aditi,1.17.7,,correct,,
 K0011,12,Indra,cursed-by,,,301,Gautama (husband of Ahalya),1.47.27-28,Vishvamitra,speaker-asserted,,
 K0012,12,Indra,cursed-by,,,301,Gautama (husband of Ahalya),7.30.25-29,Brahma,speaker-asserted,,
@@ -330,7 +330,7 @@ K0328,286,Maruts,child-of,mother,birth,274,Diti,1.46.1-4,Diti,speaker-asserted,s
 K0329,286,Maruts,child-of,father,birth,32,Kashyapa (Prajapati),1.45.4-6,Vishvamitra,speaker-asserted,,
 K0330,288,Ikshvaku,child-of,father,birth,9,Manu,1.69.18,Vasishtha,speaker-asserted,,1.69.18 print vaivasvataḥ (e-text vaivaisvataḥ)
 K0331,288,Ikshvaku,child-of,father,birth,9,Manu,2.102.5,Vasishtha,speaker-asserted,,
-K0332,288,Ikshvaku,child-of,father,birth,9,Manu,7.70.5,,correct,,
+K0332,288,Ikshvaku,child-of,father,birth,9,Manu,7.70.5,Agastya,speaker-asserted,wave 2 fix: 7.70.5 is Agastya's answer to Rama (7.70.1 śrutvāgastyasya; purā kṛtayuge rāma); not the narrator.,
 K0333,289,Vishala (king),child-of,father,birth,288,Ikshvaku,1.46.11,Vishvamitra,speaker-asserted,,
 K0334,289,Vishala (king),child-of,mother,birth,287,Alambusha (mother of Vishala),1.46.11,Vishvamitra,speaker-asserted,,
 K0335,291,Hemachandra,child-of,father,birth,289,Vishala (king),1.46.13,Vishvamitra,speaker-asserted,,
