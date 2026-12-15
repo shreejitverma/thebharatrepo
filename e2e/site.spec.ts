@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
@@ -894,32 +894,68 @@ test.describe('files for search engines and AI agents', () => {
     expect(text).toContain(`Sitemap: ${SITE}/sitemap.xml`);
   });
 
-  test('sitemap.xml lists the site pages and content pages, and no search or printable page', async ({ request }) => {
+  /** The sitemap index and the text of each child it names, by file name (archive-en, articles-hi and so on). */
+  async function sitemaps(request: APIRequestContext): Promise<Record<string, string>> {
+    const index = await (await request.get('/sitemap.xml')).text();
+    const children = [...index.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+    const texts: Record<string, string> = {};
+    for (const loc of children) {
+      expect(loc.startsWith(`${SITE}/sitemaps/`), loc).toBe(true);
+      const res = await request.get(loc.slice(SITE.length));
+      expect(res.status(), loc).toBe(200);
+      expect(res.headers()['content-type'], loc).toMatch(/^(application|text)\/xml/);
+      texts[loc.slice(`${SITE}/sitemaps/`.length, -'.xml'.length)] = await res.text();
+    }
+    return texts;
+  }
+  const listed = (xml: string) => [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({ loc: m[1].match(/<loc>(.*?)<\/loc>/)![1], body: m[1] }));
+
+  test('sitemap.xml is an index of one sitemap per section and language, listing the site pages and content pages, and no search or printable page', async ({ request }) => {
     const res = await request.get('/sitemap.xml');
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toMatch(/^(application|text)\/xml/);
-    const xml = await res.text();
-    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9" xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml">/);
-    for (const path of ['/', '/kaalchakra', '/methodology', '/data', ENTITY, ARTICLE_WITH_TABLE, '/sources/thapar-2012-asoka-decline-mauryas', '/learn/how-we-date-ashoka']) {
-      expect(xml).toContain(`<loc>${SITE}${path === '/' ? '/' : path}</loc>`);
-    }
-    expect(xml).not.toContain('/search');
-    expect(xml).not.toContain('/print<');
+    expect(await res.text()).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<sitemapindex xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">\n {2}<sitemap>\n {4}<loc>https:\/\/www\.thebharatrepo\.com\/sitemaps\/archive-en\.xml<\/loc>/);
+    const files = await sitemaps(request);
+    expect(Object.keys(files)).toEqual(['archive-en', 'archive-hi', 'articles-en', 'articles-hi', 'sources-en']);
+    for (const [name, xml] of Object.entries(files)) expect(xml, name).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/);
+    const inFile = (name: string) => listed(files[name]).map((u) => u.loc.slice(SITE.length));
+    for (const path of ['/', '/kaalchakra', '/methodology', '/data', '/sources', ARTICLE_WITH_TABLE, '/learn/how-we-date-ashoka']) expect(inFile('articles-en'), path).toContain(path);
+    for (const path of ['/archive', ENTITY]) expect(inFile('archive-en'), path).toContain(path);
+    expect(inFile('sources-en')).toContain('/sources/thapar-2012-asoka-decline-mauryas');
+    // Each file holds its own section and language only.
+    expect(inFile('archive-en').filter((p) => !/^\/archive(\/|$)/.test(p))).toEqual([]);
+    expect(inFile('archive-hi').filter((p) => !/^\/hi\/archive(\/|$)/.test(p))).toEqual([]);
+    expect(inFile('sources-en').filter((p) => !/^\/sources\/[a-z0-9-]+$/.test(p))).toEqual([]);
+    expect(inFile('articles-hi').filter((p) => !/^\/hi(\/|$)/.test(p) || /^\/hi\/(archive|sources\/)/.test(p))).toEqual([]);
+    expect(inFile('articles-en').filter((p) => /^\/(hi|archive)(\/|$)|^\/sources\//.test(p))).toEqual([]);
+    // Canonical, indexable pages only: no search page, printable pack, Markdown rendition or address with a query string.
+    const all = Object.keys(files).flatMap(inFile);
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.filter((p) => /\/search$|\/print$|\.md$|[?#]/.test(p))).toEqual([]);
+    // A last-modified date is a content date (an article's own, or its last commit), in W3C form.
+    const lastmods = Object.values(files).flatMap((xml) => [...xml.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]));
+    expect(lastmods.filter((d) => !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/.test(d))).toEqual([]);
   });
 
-  test('sitemap.xml lists the Hindi pages that exist in Hindi, with their alternates, and never a page in the English fallback', async ({ request }) => {
+  test('the sitemaps list the Hindi pages that exist in Hindi, with their alternates, and never a page in the English fallback or a noindex source page', async ({ request }) => {
     test.slow();
-    const xml = await (await request.get('/sitemap.xml')).text();
-    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({ loc: m[1].match(/<loc>(.*?)<\/loc>/)![1], body: m[1] }));
-    const ashoka = urls.find((u) => u.loc === `${SITE}/hi/archive/person/ashoka`);
+    const files = await sitemaps(request);
+    const urls = Object.values(files).flatMap(listed);
+    const ashoka = listed(files['archive-hi']).find((u) => u.loc === `${SITE}/hi/archive/person/ashoka`);
     expect(ashoka).toBeDefined();
-    for (const [lang, href] of [['en', `${SITE}/archive/person/ashoka`], ['hi', `${SITE}/hi/archive/person/ashoka`], ['x-default', `${SITE}/archive/person/ashoka`]]) {
-      expect(ashoka!.body).toContain(`<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
-    }
+    const alternates = [['en', `${SITE}/archive/person/ashoka`], ['hi', `${SITE}/hi/archive/person/ashoka`], ['x-default', `${SITE}/archive/person/ashoka`]].map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
+    for (const link of alternates) expect(ashoka!.body).toContain(link);
+    // Reciprocal: the English page, in the English file, carries the same three.
+    const english = listed(files['archive-en']).find((u) => u.loc === `${SITE}/archive/person/ashoka`)!;
+    for (const link of alternates) expect(english.body).toContain(link);
     for (const path of ['/hi', '/hi/archive', '/hi/methodology', '/hi/sources']) expect(urls.map((u) => u.loc)).toContain(`${SITE}${path}`);
     // A source page is indexable in English only (src/lib/seo/indexing.ts): no Hindi source page is listed, and the English one names no alternate.
     expect(urls.filter((u) => u.loc.startsWith(`${SITE}/hi/sources/`))).toEqual([]);
-    expect(urls.find((u) => u.loc === `${SITE}/sources/thapar-2012-asoka-decline-mauryas`)!.body).not.toContain('xhtml:link');
+    expect(files['sources-en']).not.toContain('xhtml:link');
+    // A work cited once, taken from the bibliography: its page is noindex, so no sitemap lists it.
+    const thin = (await (await request.get('/sources')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
+    expect(thin).toBeDefined();
+    expect(urls.map((u) => u.loc)).not.toContain(`${SITE}${thin}`);
     // An entity with no Hindi translation, chosen from the build because translation keeps growing (e2e/i18n-samples.ts),
     // and a debate (debates are not translated): English only, with no alternates.
     for (const path of [(await untranslatedEntity(request)).path, '/debates/date-of-the-buddha']) {

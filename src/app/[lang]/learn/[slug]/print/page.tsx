@@ -8,7 +8,7 @@ import GradeBadge from '@/components/GradeBadge';
 import SourceCitation from '@/components/SourceCitation';
 import TranslationNotice from '@/components/TranslationNotice';
 import { PrintButton } from '@/components/learn/Progress';
-import { SITE_URL, getGraph, translatedLocales } from '@/lib/content/site';
+import { SITE_URL, getGraph } from '@/lib/content/site';
 import { learnHref, resolveSteps, summaryAtLevel } from '@/lib/content/learning';
 import { datingSummary, primaryDating, summarizeDatings } from '@/lib/content/lens';
 import { toKcItem } from '@/lib/content/kaalchakra';
@@ -16,7 +16,7 @@ import { citationId, reviewStatusText, type CitationRef } from '@/lib/content/sc
 import { articleRef, langAttr } from '@/lib/content/translations';
 import { fmt } from '@/i18n/format';
 import { type Locale } from '@/i18n/locales';
-import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
+import { metadataI18n, pageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string; slug: string }>;
 
@@ -35,13 +35,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, t } = await metadataI18n(params);
   const p = find(locale, slug);
   if (!p) return {};
-  // A pack shown in the English fallback is not a translation: its canonical URL is the English page.
-  const translated = translatedLocales(p.id);
+  // A printable pack is never indexed, so it names no canonical URL and no hreflang alternate: either would point a
+  // search engine at a noindex page (scripts/seo-verify.ts fails the build on that).
   return {
     title: fmt(t.learn.print.metaTitle, { title: p.title }),
     description: p.summary,
     robots: { index: false, follow: true },
-    alternates: alternates(locale, `${learnHref(p)}/print`, translated),
     ...socialMetadata({ locale, title: fmt(t.learn.print.metaTitle, { title: p.title }), description: p.summary, image: learningOg(getGraph, locale, p) }),
   };
 }

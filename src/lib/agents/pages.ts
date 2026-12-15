@@ -86,6 +86,11 @@ export interface PublicPage {
   indexable: Locale[];
   /** Per language other than the default: the translation files its version is also built from, for its last-modified date. */
   translationFiles?: Partial<Record<Locale, string[]>>;
+  /**
+   * The date the record itself gives for its last change (YYYY-MM-DD), where it has one: an article's `updated`, else
+   * its `date`, which is also the `dateModified` of the article page's own JSON-LD.
+   */
+  contentDate?: string;
 }
 
 export function entityFile(id: string): string {
@@ -168,7 +173,7 @@ export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = bu
   ];
   const content: PublicPage[] = [
     ...[...g.entities.keys()].map((id) => ({ path: entityHref(id), kind: 'entity' as const, files: [entityFile(id)], markdown: true, ...record('entities', id) })),
-    ...g.articles.map((a) => ({ path: articleHref(a), kind: 'article' as const, files: [a.file], markdown: true, ...record('articles', `${a.category}/${a.slug}`) })),
+    ...g.articles.map((a) => ({ path: articleHref(a), kind: 'article' as const, files: [a.file], markdown: true, contentDate: a.updated ?? a.date, ...record('articles', `${a.category}/${a.slug}`) })),
     ...[...g.sources.keys()].map((id) => ({
       path: sourceHref(id),
       kind: 'source' as const,
@@ -197,6 +202,26 @@ export function pageLastModified(page: PublicPage, fileDates: ReadonlyMap<string
   for (const file of [...page.files, ...(page.translationFiles?.[locale] ?? [])]) {
     const date = fileDates.get(file);
     if (date && (latest === null || date > latest)) latest = date;
+  }
+  return latest;
+}
+
+/**
+ * The <lastmod> of a page's language version in the sitemap: when its content last changed, never when it was built.
+ *
+ * - A record that states its own date (PublicPage.contentDate, an article's `updated` or `date`): that date, so the
+ *   sitemap agrees with the `dateModified` the page itself declares. Its version in another language changed on the
+ *   later of that date and the day of the last commit to its translation files.
+ * - Any other page: pageLastModified, the last commit that changed its content files.
+ *
+ * Null when neither is known, so the sitemap leaves the date out rather than guess.
+ */
+export function sitemapLastModified(page: PublicPage, fileDates: ReadonlyMap<string, string>, archiveDate: string | null, locale: Locale = DEFAULT_LOCALE): string | null {
+  if (!page.contentDate) return pageLastModified(page, fileDates, archiveDate, locale);
+  let latest = page.contentDate;
+  for (const file of locale === DEFAULT_LOCALE ? [] : (page.translationFiles?.[locale] ?? [])) {
+    const day = fileDates.get(file)?.slice(0, 10);
+    if (day && day > latest) latest = day;
   }
   return latest;
 }

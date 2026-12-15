@@ -108,7 +108,9 @@ test.describe('the unpublished fixture draft never reaches the public build', ()
   });
 
   test('the files for crawlers and agents list every published debate and not the draft', async ({ request }) => {
-    const sitemap = await (await request.get('/sitemap.xml')).text();
+    // Debates are site pages: the English "articles" child of the sitemap index lists them (src/lib/agents/sitemap.ts).
+    expect(await (await request.get('/sitemap.xml')).text()).toContain('<loc>https://www.thebharatrepo.com/sitemaps/articles-en.xml</loc>');
+    const sitemap = await (await request.get('/sitemaps/articles-en.xml')).text();
     const llms = await (await request.get('/llms.txt')).text();
     for (const href of PUBLISHED) {
       expect(sitemap).toContain(`<loc>https://www.thebharatrepo.com${href}</loc>`);

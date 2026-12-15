@@ -15,7 +15,9 @@
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: the file count and the largest file are checked against Cloudflare's limits and reported with the
  *    room left.
- * 6. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
+ * 6. Indexing: the sitemaps, canonical URLs and hreflang alternates of the laid-out export are checked together
+ *    (scripts/seo-verify.ts, src/lib/seo/verify.ts); any problem fails the build before it is stamped.
+ * 7. Stamp: build/cloudflare/build.json records whether this output may be deployed. Only a build made with
  *    DEPLOY_TARGET=cloudflare may: that is the build next.config.ts guarded against the e2e fixture content and
  *    the debates preview, and scripts/cloudflare-deploy.ts refuses any other. As a second check the output itself
  *    must hold no page of an e2e fixture record or of an unpublished debate.
@@ -33,6 +35,7 @@ import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
 import { LIMITS, agentData, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
+import { reportLines, verifyExport } from './seo-verify';
 
 export const OUT_DIR = path.join(ROOT, 'out');
 export const BUILD_DIR = path.join(ROOT, 'build', 'cloudflare');
@@ -181,7 +184,12 @@ function main() {
   if (largest.size > LIMITS.fileBytes) fail(`${largest.file} is ${mib(largest.size)}; Cloudflare allows ${mib(LIMITS.fileBytes)} a file`);
   if (files > LIMITS.files) fail(`the export has ${files} files; Cloudflare allows ${LIMITS.files} per Worker version on Workers Paid (docs/deploy/cloudflare.md, "File count")`);
 
-  // 6. The stamp.
+  // 6. Indexing: what the sitemaps, canonical URLs and hreflang of the export say together.
+  const indexing = verifyExport();
+  for (const line of reportLines(indexing)) console.log(line);
+  if (indexing.problems.length) fail(`the export has ${indexing.problems.length} indexing problem(s), listed above (src/lib/seo/verify.ts says what each rule is for)`);
+
+  // 7. The stamp.
   const host = deploymentHost();
   let reason: string | null = host === 'Cloudflare' ? null : 'built without DEPLOY_TARGET=cloudflare, so the deploy guards did not run (an end-to-end or local build)';
   if (!reason && debatesPreview()) reason = 'built with DEBATES_PREVIEW=1';

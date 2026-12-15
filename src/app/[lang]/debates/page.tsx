@@ -13,15 +13,18 @@ type Params = Promise<{ lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, t } = await metadataI18n(params);
+  const alt = alternates(locale, '/debates');
+  // An empty index is not worth a search result; it is indexed once the owner approves the first debate.
+  // Drafts listed by a preview build do not count: a preview of drafts alone stays noindex.
+  const indexable = publishedDebates(getGraph().debates).length > 0;
   return {
     title: t.debates.metaTitle,
     description: t.debates.metaDescription,
     // The index is interface text in every language; the debates it lists are English (see the debate page).
-    alternates: alternates(locale, '/debates'),
-    ...socialMetadata({ locale, title: t.debates.metaTitle, description: t.debates.metaDescription, image: sitePageOg(locale, 'debates'), canonical: alternates(locale, '/debates').canonical as string }),
-    // An empty index is not worth a search result; it is indexed once the owner approves the first debate.
-    // Drafts listed by a preview build do not count: a preview of drafts alone stays noindex.
-    robots: publishedDebates(getGraph().debates).length ? undefined : { index: false, follow: true },
+    // While it is noindex it names no hreflang alternate: each would point at a noindex page.
+    alternates: indexable ? alt : { canonical: alt.canonical },
+    ...socialMetadata({ locale, title: t.debates.metaTitle, description: t.debates.metaDescription, image: sitePageOg(locale, 'debates'), canonical: alt.canonical as string }),
+    robots: indexable ? undefined : { index: false, follow: true },
   };
 }
 

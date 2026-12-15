@@ -1,8 +1,9 @@
 /**
  * Files for search engines and AI agents, written into public/ as static files (no server code runs for them):
  *   public/robots.txt                 crawl rules and Content Signals (src/lib/agents/robots.ts)
- *   public/sitemap.xml                every public page with its last change (src/lib/agents/sitemap.ts), and
- *   public/sitemaps/<n>.xml           its parts once the site outgrows one sitemap file
+ *   public/sitemap.xml                the index of the sitemaps (src/lib/agents/sitemap.ts), and
+ *   public/sitemaps/<section>-<code>.xml
+ *                                     every indexable page with its last change, per section and language
  *   public/llms.txt                   the reading guide for AI agents (src/lib/agents/llms.ts)
  *   public/.well-known/http-message-signatures-directory
  *                                     the Web Bot Auth key directory of the outbound bot (src/lib/webbotauth), when
@@ -29,10 +30,10 @@ import { performance } from 'node:perf_hooks';
 import { ROOT, loadContentUncached } from '../src/lib/content/load';
 import { buildCitationIndex } from '../src/lib/content/references';
 import { DATA_DIR, DATA_FILES, readManifest, type DataFile } from '../src/lib/content/open-data';
-import { AGENT_FILE_ROOTS, agentFileRoot, markdownPath, pageLastModified, publicPages } from '../src/lib/agents/pages';
+import { AGENT_FILE_ROOTS, agentFileRoot, markdownPath, publicPages, sitemapLastModified } from '../src/lib/agents/pages';
 import { atomFeed, feedEntries, feedPath, feeds } from '../src/lib/agents/feed';
 import { localizeGraph } from '../src/lib/content/translations';
-import { LOCALES, buildSitemaps } from '../src/lib/agents/sitemap';
+import { LOCALES, SITEMAP_INDEX, buildSitemaps, sitemapCounts } from '../src/lib/agents/sitemap';
 import { renderMarkdownPages } from '../src/lib/agents/markdown';
 import { llmsTxt } from '../src/lib/agents/llms';
 import { robotsTxt } from '../src/lib/agents/robots';
@@ -62,9 +63,13 @@ async function main() {
   // Only the pages a search engine may index, in the languages it may index them in (PublicPage.indexable).
   const listed = pages.filter((p) => p.indexable.length);
   const sitemaps = buildSitemaps(
-    listed.map((p) => ({ path: p.path, versions: p.indexable.map((code) => ({ locale: localeOf.get(code)!, lastModified: pageLastModified(p, dates, archiveDate, code) })) })),
+    listed.map((p) => ({ path: p.path, versions: p.indexable.map((code) => ({ locale: localeOf.get(code)!, lastModified: sitemapLastModified(p, dates, archiveDate, code) })) })),
   );
+  const { [SITEMAP_INDEX]: children, ...perChild } = sitemapCounts(sitemaps);
   const urls = listed.reduce((n, p) => n + p.indexable.length, 0);
+  const listedUrls = Object.values(perChild).reduce((a, b) => a + b, 0);
+  if (listedUrls !== urls) throw new Error(`the sitemaps list ${listedUrls} URLs, but ${urls} indexable page versions exist`);
+  const undated = listed.reduce((n, p) => n + p.indexable.filter((code) => !sitemapLastModified(p, dates, archiveDate, code)).length, 0);
   const sources = pages.filter((p) => p.kind === 'source');
   const indexableSources = sources.filter((p) => p.indexable.length).length;
 
@@ -135,9 +140,9 @@ async function main() {
     fs.rmSync(staging, { recursive: true, force: true });
   }
 
-  const dated = listed.filter((p) => pageLastModified(p, dates, archiveDate)).length;
   console.log(
-    `build-agent-files: robots.txt, llms.txt, ${Object.keys(sitemaps).length === 1 ? 'sitemap.xml' : `sitemap.xml and ${Object.keys(sitemaps).length - 1} parts`} (${listed.length} of ${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${dated} pages with a last-modified date; ` +
+    `build-agent-files: robots.txt, llms.txt, sitemap.xml indexing ${children} sitemaps (${Object.entries(perChild).map(([name, n]) => `${name.slice(name.indexOf('/') + 1)} ${n}`).join(', ')}; ` +
+      `${listed.length} of ${pages.length} pages, ${urls} URLs in ${LOCALES.length} languages, ${undated} without a last-modified date; ` +
       `${indexableSources} of ${sources.length} source pages indexable in English, cited at least ${MIN_SOURCE_CITATIONS} times, the other ${sources.length - indexableSources} and every source page in another language noindex), ` +
       `${markdown.size} Markdown pages (${(markdownBytes / 1024 / 1024).toFixed(1)} MB), MCP index of ${agentIndex.records.length} pages, ${atom.length} Atom feeds, in ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );

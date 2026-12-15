@@ -6,11 +6,11 @@ import { getPathMatch } from 'next/dist/shared/lib/router/utils/path-match';
 import { CATEGORIES } from '../content/labels';
 import type { Manifest } from '../content/open-data';
 import { robotsTxt } from './robots';
-import { buildSitemaps, LOCALES, type SitemapEntry } from './sitemap';
+import { buildSitemaps, LOCALES, SITEMAP_SECTIONS, sitemapChildName, sitemapCounts, sitemapSection, type SitemapEntry } from './sitemap';
 import { LOCALES as LANGUAGES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { buildCitationIndex } from '../content/references';
 import { MIN_SOURCE_CITATIONS, sourceCitationTotal } from '../seo/indexing';
-import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, type PublicPage } from './pages';
+import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, sitemapLastModified, type PublicPage } from './pages';
 import { llmsTxt } from './llms';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from './negotiation';
 import { apiCatalog, authMd, homeMarkdown } from './discovery';
@@ -161,19 +161,50 @@ describe('sitemap.xml', () => {
   });
 
   const [en, hi] = LOCALES;
+  const HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n';
   const englishOnly = (path: string, lastModified: string | null): SitemapEntry => ({ path, versions: [{ locale: en, lastModified }] });
-  const entries: SitemapEntry[] = [englishOnly('/', '2026-12-01T10:00:00.000Z'), englishOnly('/archive/person/ashoka', null), englishOnly('/search?q=a&b', '2026-11-01T00:00:00.000Z')];
+  const both = (path: string): SitemapEntry => ({ path, versions: [{ locale: en, lastModified: '2026-11-01T00:00:00.000Z' }, { locale: hi, lastModified: '2026-11-02T00:00:00.000Z' }] });
+  const locs = (xml: string) => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
 
-  it('writes one urlset with absolute URLs, escaped, and a last-modified date only where known', () => {
-    const files = buildSitemaps(entries);
-    expect(Object.keys(files)).toEqual(['sitemap.xml']);
+  it('writes an index of one child per section and language, with absolute URLs, escaped, and a last-modified date only where known', () => {
+    const files = buildSitemaps([englishOnly('/', '2026-12-01T10:00:00.000Z'), englishOnly('/archive/person/ashoka', null), englishOnly('/history/a&b', '2026-11-01'), englishOnly('/sources/doe-2001-a-book', null)]);
+    expect(Object.keys(files)).toEqual(['sitemap.xml', 'sitemaps/archive-en.xml', 'sitemaps/articles-en.xml', 'sitemaps/sources-en.xml']);
+    // A child's date in the index is the latest among its URLs, and is left out when none is dated.
     expect(files['sitemap.xml']).toBe(
-      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      `${HEAD}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+        `  <sitemap>\n    <loc>${SITE}/sitemaps/archive-en.xml</loc>\n  </sitemap>\n` +
+        `  <sitemap>\n    <loc>${SITE}/sitemaps/articles-en.xml</loc>\n    <lastmod>2026-12-01T10:00:00Z</lastmod>\n  </sitemap>\n` +
+        `  <sitemap>\n    <loc>${SITE}/sitemaps/sources-en.xml</loc>\n  </sitemap>\n` +
+        '</sitemapindex>\n',
+    );
+    expect(files['sitemaps/archive-en.xml']).toBe(`${HEAD}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE}/archive/person/ashoka</loc>\n  </url>\n</urlset>\n`);
+    // A date-time loses its milliseconds; a date alone (an article's own `updated`) is written as it is.
+    expect(files['sitemaps/articles-en.xml']).toBe(
+      `${HEAD}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
         `  <url>\n    <loc>${SITE}/</loc>\n    <lastmod>2026-12-01T10:00:00Z</lastmod>\n  </url>\n` +
-        `  <url>\n    <loc>${SITE}/archive/person/ashoka</loc>\n  </url>\n` +
-        `  <url>\n    <loc>${SITE}/search?q=a&amp;b</loc>\n    <lastmod>2026-11-01T00:00:00Z</lastmod>\n  </url>\n` +
+        `  <url>\n    <loc>${SITE}/history/a&amp;b</loc>\n    <lastmod>2026-11-01</lastmod>\n  </url>\n` +
         '</urlset>\n',
     );
+  });
+
+  it('puts the archive, the source records and everything else in their own sections', () => {
+    // By path, so any page under /archive that publicPages lists (a record, a listing page of one type) is picked up.
+    for (const path of ['/archive', '/archive/person/ashoka', '/archive/person', '/archive/person/page/2']) expect(sitemapSection(path), path).toBe('archive');
+    expect(sitemapSection('/sources/doe-2001-a-book')).toBe('sources');
+    // The bibliography index is a site page, in every language; only the records are the sources section.
+    for (const path of ['/', '/kaalchakra', '/sources', '/history', '/history/maurya-empire', '/learn', '/learn/a-path', '/debates/a-question', '/methodology', '/corrections', '/data', '/archives']) {
+      expect(sitemapSection(path), path).toBe('articles');
+    }
+    expect(SITEMAP_SECTIONS).toEqual(['archive', 'articles', 'sources']);
+    expect(sitemapChildName('archive', 'hi')).toBe('sitemaps/archive-hi.xml');
+    expect(sitemapChildName('archive', 'hi', 3)).toBe('sitemaps/archive-hi-3.xml');
+  });
+
+  it('refuses a URL that cannot be canonical: a query string, a fragment, no language or a language twice', () => {
+    expect(() => buildSitemaps([englishOnly('/kaalchakra?id=person.ashoka&view=list', null)])).toThrow('query string');
+    expect(() => buildSitemaps([englishOnly('/archive#person', null)])).toThrow('query string or a fragment');
+    expect(() => buildSitemaps([{ path: '/x', versions: [] }])).toThrow('no language version');
+    expect(() => buildSitemaps([{ path: '/x', versions: [{ locale: en, lastModified: null }, { locale: en, lastModified: null }] }])).toThrow('twice');
   });
 
   it('takes its languages from the site\'s, the default first', () => {
@@ -183,15 +214,15 @@ describe('sitemap.xml', () => {
     ]);
   });
 
-  it('splits into a sitemap index past the URL or byte limit, never splitting a page', () => {
+  it('continues a child in numbered parts past the URL or byte limit', () => {
     const many = Array.from({ length: 5 }, (_, i) => englishOnly(`/archive/person/p${i}`, `2026-11-0${i + 1}T00:00:00.000Z`));
     const files = buildSitemaps(many, { limits: { maxUrls: 2, maxBytes: 1e6 } });
-    expect(Object.keys(files)).toEqual(['sitemap.xml', 'sitemaps/1.xml', 'sitemaps/2.xml', 'sitemaps/3.xml']);
+    expect(Object.keys(files)).toEqual(['sitemap.xml', 'sitemaps/archive-en.xml', 'sitemaps/archive-en-2.xml', 'sitemaps/archive-en-3.xml']);
     expect(files['sitemap.xml']).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
-    expect(files['sitemap.xml']).toContain(`<loc>${SITE}/sitemaps/2.xml</loc>\n    <lastmod>2026-11-04T00:00:00Z</lastmod>`);
-    expect(files['sitemaps/3.xml'].match(/<url>/g)).toHaveLength(1);
-    const all = Object.entries(files).filter(([name]) => name !== 'sitemap.xml').flatMap(([, xml]) => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]));
-    expect(all).toEqual(many.map((e) => `${SITE}${e.path}`));
+    expect(files['sitemap.xml']).toContain(`<loc>${SITE}/sitemaps/archive-en-2.xml</loc>\n    <lastmod>2026-11-04T00:00:00Z</lastmod>`);
+    expect(files['sitemaps/archive-en-3.xml'].match(/<url>/g)).toHaveLength(1);
+    expect(Object.entries(files).filter(([name]) => name !== 'sitemap.xml').flatMap(([, xml]) => locs(xml))).toEqual(many.map((e) => `${SITE}${e.path}`));
+    expect(sitemapCounts(files)).toEqual({ 'sitemap.xml': 3, 'sitemaps/archive-en.xml': 2, 'sitemaps/archive-en-2.xml': 2, 'sitemaps/archive-en-3.xml': 1 });
     // The byte limit splits the same way.
     const bySize = buildSitemaps(many, { limits: { maxUrls: 50_000, maxBytes: 400 } });
     expect(Object.keys(bySize).length).toBeGreaterThan(2);
@@ -199,24 +230,41 @@ describe('sitemap.xml', () => {
     expect(() => buildSitemaps(many, { limits: { maxUrls: 50_000, maxBytes: 150 } })).toThrow('alone exceeds');
   });
 
-  it('writes every language version of a page with its alternates and x-default, and none for a page in one language', () => {
-    const both = (path: string): SitemapEntry => ({ path, versions: [{ locale: en, lastModified: '2026-11-01T00:00:00.000Z' }, { locale: hi, lastModified: '2026-11-02T00:00:00.000Z' }] });
-    const xml = buildSitemaps([both('/'), both('/archive/person/ashoka'), englishOnly('/debates/a-question', null)])['sitemap.xml'];
-    expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
-    expect([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])).toEqual([`${SITE}/`, `${SITE}/hi`, `${SITE}/archive/person/ashoka`, `${SITE}/hi/archive/person/ashoka`, `${SITE}/debates/a-question`]);
-    const ashoka = xml.slice(xml.indexOf(`<loc>${SITE}/hi/archive/person/ashoka</loc>`), xml.indexOf('</url>', xml.indexOf(`<loc>${SITE}/hi/archive/person/ashoka</loc>`)));
-    expect(ashoka).toContain(`<xhtml:link rel="alternate" hreflang="en" href="${SITE}/archive/person/ashoka"/>`);
-    expect(ashoka).toContain(`<xhtml:link rel="alternate" hreflang="hi" href="${SITE}/hi/archive/person/ashoka"/>`);
-    expect(ashoka).toContain(`<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/archive/person/ashoka"/>`);
-    // Each version carries its own last change.
-    expect(ashoka).toContain('<lastmod>2026-11-02T00:00:00Z</lastmod>');
-    const debate = xml.slice(xml.indexOf(`<loc>${SITE}/debates/a-question</loc>`));
-    expect(debate).not.toContain('xhtml:link');
-    // A page split across sitemap files would lose its alternates: a chunk always holds every version of a page.
-    const parts = buildSitemaps([both('/a'), both('/b'), both('/c')], { limits: { maxUrls: 3, maxBytes: 1e6 } });
-    expect(Object.keys(parts)).toEqual(['sitemap.xml', 'sitemaps/1.xml', 'sitemaps/2.xml', 'sitemaps/3.xml']);
-    for (const [name, part] of Object.entries(parts)) if (name !== 'sitemap.xml') expect(part.match(/<url>/g)).toHaveLength(2);
-    expect(parts['sitemap.xml']).toContain(`<loc>${SITE}/sitemaps/1.xml</loc>\n    <lastmod>2026-11-02T00:00:00Z</lastmod>`);
+  it('writes each language version in its own language\'s child, with reciprocal alternates and x-default, and none for a page in one language', () => {
+    const files = buildSitemaps([both('/'), both('/archive/person/ashoka'), englishOnly('/archive/person/untranslated', null), englishOnly('/debates/a-question', null), englishOnly('/sources/doe-2001-a-book', null)]);
+    expect(Object.keys(files)).toEqual(['sitemap.xml', 'sitemaps/archive-en.xml', 'sitemaps/archive-hi.xml', 'sitemaps/articles-en.xml', 'sitemaps/articles-hi.xml', 'sitemaps/sources-en.xml']);
+    expect(locs(files['sitemaps/archive-en.xml'])).toEqual([`${SITE}/archive/person/ashoka`, `${SITE}/archive/person/untranslated`]);
+    expect(locs(files['sitemaps/archive-hi.xml'])).toEqual([`${SITE}/hi/archive/person/ashoka`]);
+    expect(locs(files['sitemaps/articles-en.xml'])).toEqual([`${SITE}/`, `${SITE}/debates/a-question`]);
+    expect(locs(files['sitemaps/articles-hi.xml'])).toEqual([`${SITE}/hi`]);
+    // Both versions of a page carry the same three alternates, whichever file each is in.
+    const alternates = ['en', 'hi', 'x-default'].map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${lang === 'hi' ? '/hi' : ''}/archive/person/ashoka"/>\n`).join('');
+    expect(files['sitemaps/archive-hi.xml']).toBe(
+      `${HEAD}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+        // Each version carries its own last change.
+        `  <url>\n    <loc>${SITE}/hi/archive/person/ashoka</loc>\n${alternates}    <lastmod>2026-11-02T00:00:00Z</lastmod>\n  </url>\n</urlset>\n`,
+    );
+    expect(files['sitemaps/archive-en.xml']).toContain(`  <url>\n    <loc>${SITE}/archive/person/ashoka</loc>\n${alternates}    <lastmod>2026-11-01T00:00:00Z</lastmod>\n  </url>\n`);
+    expect(files['sitemaps/archive-en.xml']).toContain(`  <url>\n    <loc>${SITE}/archive/person/untranslated</loc>\n  </url>\n`);
+    // A file with no alternate declares no xhtml namespace: a source page is indexable in English only.
+    expect(files['sitemaps/sources-en.xml']).not.toContain('xhtml');
+    expect(files['sitemap.xml']).toContain(`<loc>${SITE}/sitemaps/archive-hi.xml</loc>\n    <lastmod>2026-11-02T00:00:00Z</lastmod>`);
+  });
+
+  it('dates an article by the date it states, and its translation by the later of that and the translation\'s last commit', () => {
+    const page = (contentDate?: string): PublicPage => ({ path: '/history/x', kind: 'article', files: ['_content/history/x.md'], markdown: true, locales: ['en', 'hi'], indexable: ['en', 'hi'], translationFiles: { hi: ['content/i18n/hi/x.md'] }, contentDate });
+    const dates = new Map([
+      ['_content/history/x.md', '2026-12-06T09:00:00.000Z'],
+      ['content/i18n/hi/x.md', '2026-11-25T09:00:00.000Z'],
+    ]);
+    // The record's own date wins over the commit date of its file (a commit may be a mechanical sweep).
+    expect(sitemapLastModified(page('2026-11-21'), dates, null)).toBe('2026-11-21');
+    expect(sitemapLastModified(page('2026-11-21'), dates, null, 'hi')).toBe('2026-11-25');
+    expect(sitemapLastModified(page('2026-11-30'), dates, null, 'hi')).toBe('2026-11-30');
+    expect(sitemapLastModified(page('2026-11-21'), new Map(), null, 'hi')).toBe('2026-11-21');
+    // A page that states no date is dated by git, and has no date at all when git cannot say.
+    expect(sitemapLastModified(page(), dates, null)).toBe('2026-12-06T09:00:00.000Z');
+    expect(sitemapLastModified(page(), new Map(), '2026-12-01T00:00:00.000Z')).toBeNull();
   });
 
   it('holds every page the build prerenders from the real content, and nothing it does not', async () => {
@@ -257,10 +305,23 @@ describe('sitemap.xml', () => {
     expect([...paths].filter((p) => /^\/search|\/print$/.test(p))).toEqual([]);
     // Markdown renditions exist for exactly the content pages.
     expect(pages.filter((p) => p.markdown).length).toBe(g.entities.size + g.articles.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
-    const sitemap = buildSitemaps(
+    const sitemaps = buildSitemaps(
       pages.filter((p) => p.indexable.length).map((p) => ({ path: p.path, versions: p.indexable.map((code) => ({ locale: LOCALES.find((l) => l.code === code)!, lastModified: null })) })),
-    )['sitemap.xml'];
-    expect(Buffer.byteLength(sitemap)).toBeLessThan(50 * 1024 * 1024);
+    );
+    // The real site: the index and the five children, each far inside the protocol's limits.
+    expect(Object.keys(sitemaps)).toEqual(['sitemap.xml', 'sitemaps/archive-en.xml', 'sitemaps/archive-hi.xml', 'sitemaps/articles-en.xml', 'sitemaps/articles-hi.xml', 'sitemaps/sources-en.xml']);
+    const { 'sitemap.xml': children, ...counts } = sitemapCounts(sitemaps);
+    expect(children).toBe(5);
+    expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(pages.reduce((n, p) => n + p.indexable.length, 0));
+    for (const [name, xml] of Object.entries(sitemaps)) {
+      expect(Buffer.byteLength(xml), name).toBeLessThan(50 * 1024 * 1024);
+      expect(xml, name).not.toMatch(/<loc>[^<]*(\?|\/print<|\.md<|\/search)/);
+    }
+    expect(sitemaps['sitemaps/sources-en.xml']).not.toContain('xhtml:link');
+    expect(Object.keys(sitemaps).join(' ')).not.toContain('sources-hi');
+    // Every article states its date, so its English URL carries that date whatever git says.
+    const anArticle = pages.find((p) => p.kind === 'article')!;
+    expect(sitemapLastModified(anArticle, new Map(), null)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 
     // A page is listed in a language exactly when that language's page names itself as canonical (its hreflang set):
     // the sitemap never lists a page that is a fallback copy of the English one. Checked against the pages' own metadata.

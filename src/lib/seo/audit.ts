@@ -5,7 +5,8 @@
  *
  * What counts:
  * - Every page needs a <title>, a meta description, exactly one <h1>, a canonical URL and an <html lang>; a page in
- *   another language than English needs that language in <html lang>.
+ *   another language than English needs that language in <html lang>. A noindex page needs no canonical URL (a
+ *   printable pack has none; src/lib/seo/verify.ts holds the canonical and hreflang rules that fail a build).
  * - Titles of 50 to 65 characters and descriptions of 120 to 160 are what search results show whole; outside that
  *   range is reported, not failed.
  * - Uniqueness counts only indexable pages that are their own canonical: a Hindi page shown in the English fallback is
@@ -144,7 +145,7 @@ export function audit(
     if (!h.title) err('no <title>');
     if (!h.description) err('no meta description');
     if (h.h1 !== 1) err(`${h.h1} <h1> elements`);
-    if (!h.canonical) err('no canonical URL');
+    if (!h.canonical && !h.noindex) err('no canonical URL');
     if (h.lang !== expectLang(h.url)) err(`<html lang="${h.lang}">, expected "${expectLang(h.url)}"`);
     if (!h.ogImage) err('no og:image');
     if (contentPage(h.url) && !h.jsonLdTypes.includes('BreadcrumbList')) err('no BreadcrumbList');
