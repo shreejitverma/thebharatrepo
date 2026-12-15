@@ -230,6 +230,7 @@ describe('aliases of merged entities', () => {
     const { sourceAliases } = loadContentUncached();
     expect(Object.fromEntries(sourceAliases)).toEqual({
       'src.asi-1906-annual-report-1904-05': 'src.asi-1908-annual-report-1904-05',
+      'src.bhandarkar-1999-mahabharata-critical-edition': 'src.smith-1999-mahabharata-electronic-text',
       'src.steinkellner-1999-tabo-renovation': 'src.petech-luczanits-1999-tabo-inscriptions',
     });
     // Loads the whole real corpus, which can pass vitest's 5 s default on a loaded machine.

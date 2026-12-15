@@ -104,7 +104,9 @@ describe('tellings registry', () => {
     expect(errors).toEqual([]);
     const registered = new Set(records.sources.map((s) => s.data.id));
     expect(records.tellings!.map((t) => t.data.id)).toContain('valmiki-ce');
-    expect(records.tellings!.filter((t) => t.data.default).map((t) => t.data.id)).toEqual(['valmiki-ce']);
+    // valmiki-ce names no corpus, so it is the registry's own default; mbh-ce is the default of the mahabharata corpus.
+    expect(records.tellings!.filter((t) => t.data.default).map((t) => t.data.id)).toEqual(['valmiki-ce', 'mbh-ce']);
+    expect(records.tellings!.find((t) => t.data.id === 'mbh-ce')!.data.corpus).toBe('mahabharata');
     for (const { data } of records.tellings!) for (const edition of data.editions) expect(registered.has(edition), `${data.id}: ${edition}`).toBe(true);
   });
 

@@ -23,7 +23,7 @@ datings:
     grade: D
     label: "Treta and Dvapara junction in the Mahabharata"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "1.2" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "1.2" }
       - src.gonzalezreimann-2021-ramayana-and-yugas
       - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
     note: >-
@@ -46,7 +46,7 @@ claims:
       Jamadagni while his son is away, prompting Parashurama's reprisal.
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan, Jamadagnya episode" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan, Jamadagnya episode" }
       - { id: src.balkaran-2023-visions-revisions, locator: "Chapter 2, Adam Bowles" }
   - text: >-
       González-Reimann notes that the Mahabharata's opening summary locates Parashurama's campaigns
@@ -54,7 +54,7 @@ claims:
     grade: B
     sources:
       - src.gonzalezreimann-2021-ramayana-and-yugas
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "1.2 and 12.326.77-78" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "1.2 and 12.326.77-78" }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: text.skanda-purana }

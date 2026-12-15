@@ -22,7 +22,7 @@ datings:
     grade: D
     label: "Vaivasvata genealogical setting before the Pandavas"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.277-283" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan 3.277-283" }
       - { id: src.taylor-2021-visnu-purana, locator: "4.1 and 4.4" }
       - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-23" }
     note: >-
@@ -35,7 +35,7 @@ claims:
       follows Yama and receives a succession of boons culminating in Satyavan's return to life.
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Aranyaka Parvan 3.277-283" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Aranyaka Parvan 3.277-283" }
 relations:
   - { kind: related-to, target: text.mahabharata }
 tags: ["itihasa", "mahabharata"]

@@ -23,8 +23,8 @@ datings:
     grade: D
     label: "Puranic reckoning from Krishna's departure"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mausala Parvan 16.1" }
       - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -38,10 +38,10 @@ datings:
     grade: D
     label: "Reckoning from the Aihole inscription"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mahaprasthanika Parvan 17.1" }
       - src.kielhorn-1900-aihole-inscription
       - src.plofker-2009-mathematics-in-india
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mausala Parvan 16.1" }
     note: >-
       The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
       the Mausala Parvan's reckoning. The Aihole reckoning places the Bharata war around 3102 BCE.
@@ -52,10 +52,10 @@ datings:
     grade: D
     label: "Varahamihira's Yudhishthira reckoning"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mahaprasthanika Parvan 17.1" }
       - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
       - src.pingree-1981-jyotihsastra
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mausala Parvan 16.1" }
     note: >-
       The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
       the Mausala Parvan's reckoning. The Yudhishthira era quoted by Kalhana places the Kuru
@@ -68,7 +68,7 @@ claims:
       dog continue when the people of the city turn back.
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mahaprasthanika Parvan 17.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mahaprasthanika Parvan 17.1" }
       - { id: src.doniger-2022-after-the-war, locator: "Book Seventeen" }
 relations:
   - { kind: related-to, target: text.mahabharata }

@@ -2921,3 +2921,10 @@
   reason: The Nyayalilavati is the Vaisheshika treatise of Vallabha (Vallabhacarya), not of Udayana; Vardhamana's commentary on it is the Nyayalilavatiprakasha. Found while translating the record into Hindi.
   sources:
     - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha
+- date: 2026-12-15
+  target: /sources/smith-1999-mahabharata-electronic-text
+  before: John D. Smith's electronic text of the Pune critical edition was cited as src.bhandarkar-1999-mahabharata-critical-edition, titled "The Mahābhārata" with no editor, an id that named it as if it were the Institute's printed critical edition.
+  after: The electronic text is cited as src.smith-1999-mahabharata-electronic-text, titled "The Mahābhārata (Electronic Text of the Critical Edition)" with John D. Smith as editor and a note that it is a finding aid; its old address redirects there. The printed edition is its own record, src.sukthankar-1933-mahabharata-critical-edition.
+  reason: The text's own general-information file (MBh00.txt) is headed "Electronic text (C) Bhandarkar Oriental Research Institute, Pune, India, 1999" and signed by John D. Smith, who describes its derivation from Muneo Tokunaga's keyed text of the critical edition (BORI, 1933-66). It is an electronic text of the edition, not the printed edition, and source ids name the first author or editor.
+  sources:
+    - src.smith-1999-mahabharata-electronic-text

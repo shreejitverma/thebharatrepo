@@ -85,3 +85,50 @@
   family: southeast-asian
   editions:
     - src.jacob-1986-reamker
+- id: mbh-ce
+  label: Mahabharata, critical edition
+  text: text.mahabharata
+  family: critical
+  corpus: mahabharata
+  editions:
+    - src.sukthankar-1933-mahabharata-critical-edition
+  default: true
+- id: mbh-ce-apparatus
+  label: Mahabharata, critical edition, star passages and appendices
+  text: text.mahabharata
+  family: critical
+  corpus: mahabharata
+  editions:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- id: mbh-vulgate-nilakantha
+  label: Mahabharata, vulgate with Nilakantha's commentary
+  text: text.mahabharata
+  family: vulgate
+  corpus: mahabharata
+  editions:
+    - src.kinjawadekar-mahabharatam-nilakantha
+- id: harivamsha-ce
+  label: Harivamsha, critical edition
+  text: text.harivamsha
+  family: epic-supplement
+  corpus: mahabharata
+  editions:
+    - src.vaidya-1969-harivamsa-critical-edition
+- id: jinasena-harivamshapurana
+  label: Harivamshapurana of Jinasena
+  family: jain
+  corpus: mahabharata
+  editions:
+    - src.jinasena-1962-harivamsa-purana
+- id: oj-bharatayuddha
+  label: Old Javanese Bharatayuddha of Mpu Sedah and Mpu Panuluh
+  family: southeast-asian
+  corpus: mahabharata
+  editions:
+    - src.supomo-1993-bharatayuddha
+- id: oj-arjunawiwaha
+  label: Old Javanese Arjunawiwaha of Mpu Kanwa
+  family: southeast-asian
+  corpus: mahabharata
+  editions:
+    - src.robson-2008-arjunawiwaha

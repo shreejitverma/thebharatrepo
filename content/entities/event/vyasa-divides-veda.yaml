@@ -34,7 +34,7 @@ claims:
       to Jaimini and the Atharvaveda to Sumantu.
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, account of Vyasa and his pupils" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Adi Parvan, account of Vyasa and his pupils" }
       - { id: src.taylor-2021-visnu-purana, locator: "3.4.7-9" }
 relations:
   - { kind: related-to, target: text.mahabharata }

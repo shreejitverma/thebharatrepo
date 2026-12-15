@@ -16,7 +16,7 @@ datings:
     grade: D
     label: "Traditional epic placement of the Naimisha sattra"
     sources:
-      - src.bhandarkar-1999-mahabharata-critical-edition
+      - src.smith-1999-mahabharata-electronic-text
       - src.hiltebeitel-1998-naimisa-forest
       - src.wilson-1840-vishnu-purana
     note: "In the epic frame the Naimisha recitation follows Vaishampayana's telling at Janamejaya's snake sacrifice, in the generation after Parikshit, whom tradition places just after the Kali epoch of 3102 BCE. No separate year is given for the forest sacrifice."
@@ -24,7 +24,7 @@ claims:
   - text: "The Mahabharata sets the recitation of the epic at a sattra in the Naimisha forest, with Shaunaka among the listening seers."
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Adi Parvan, outer frame" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Adi Parvan, outer frame" }
   - text: "Hiltebeitel argues that Naimisha functions in the epic as a conventional forest of sacrifice and storytelling, with its own narrative rules, rather than as a simple geographical notice."
     grade: B
     sources:

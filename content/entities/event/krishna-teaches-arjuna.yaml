@@ -24,8 +24,8 @@ datings:
     grade: D
     label: "Puranic reckoning from Krishna's departure"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Mausala Parvan 16.1" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Bhishma Parvan 6.23-40" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mausala Parvan 16.1" }
       - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -37,7 +37,7 @@ datings:
     grade: D
     label: "Reckoning from the Aihole inscription"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Bhishma Parvan 6.23-40" }
       - src.kielhorn-1900-aihole-inscription
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -50,7 +50,7 @@ datings:
     grade: D
     label: "Varahamihira's Yudhishthira reckoning"
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Bhishma Parvan 6.23-40" }
       - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
       - src.pingree-1981-jyotihsastra
     note: >-
@@ -64,7 +64,7 @@ claims:
       within Sanjaya's account of the battlefield.
     grade: A
     sources:
-      - { id: src.bhandarkar-1999-mahabharata-critical-edition, locator: "Bhishma Parvan 6.23-40" }
+      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Bhishma Parvan 6.23-40" }
   - text: >-
       Malinar reads the Gita's discussion of action and detachment in the context of the debates
       about war and peace that precede it in the epic.
