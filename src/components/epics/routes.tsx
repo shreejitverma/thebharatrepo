@@ -63,8 +63,14 @@ function meta(i18n: PageI18n, hub: Hub, path: string, title: string, description
   return { title, description, alternates: alt, ...socialMetadata({ locale: i18n.locale, title, description, image: hubOg(i18n.locale, hub), canonical: alt.canonical as string }) };
 }
 
-/** A page that has nothing to show yet stays out of search engines (it is not in the sitemap either; see publicPages). */
-const EMPTY: Metadata = { robots: { index: false, follow: true } };
+/**
+ * A page that has nothing to show yet stays out of search engines (it is not in the sitemap either; see publicPages).
+ * Like a noindex source page it keeps its own canonical but names no other language: hreflang between noindex pages
+ * sends search engines to pages they must not index (src/lib/seo/verify.ts).
+ */
+function unindexed(m: Metadata): Metadata {
+  return { ...m, alternates: { canonical: m.alternates?.canonical }, robots: { index: false, follow: true } };
+}
 
 function Breadcrumbs({ i18n, hub, trail }: { i18n: PageI18n; hub: Hub; trail: { name: string; path?: string }[] }) {
   const s = strings(i18n, hub);
@@ -354,7 +360,8 @@ export function treeRoute(hub: Hub) {
     const x = i18n.t.epic.tree;
     const g = getGraph(i18n.locale);
     const title = found.house ? fmt(x.metaHouse, { house: houseName(g, i18n, found.d, found.house) }) : fmt(x.metaTitle, { hub: s.name });
-    return { ...meta(i18n, hub, treeHref(hub, found.house), title, fmt(x.metaDescription, { hub: s.name })), ...(found.model.nodes.length ? {} : EMPTY) };
+    const m = meta(i18n, hub, treeHref(hub, found.house), title, fmt(x.metaDescription, { hub: s.name }));
+    return found.model.nodes.length ? m : unindexed(m);
   }
 
   async function Page({ params }: { params: TreeParams }) {
@@ -439,7 +446,10 @@ export function lineagesRoute(hub: Hub) {
     const x = i18n.t.epic.lineage;
     const g = getGraph(i18n.locale);
     const description = fmt(x.metaDescription, { hub: s.name });
-    if (found.view === 'index') return { ...meta(i18n, hub, lineageHref(hub), fmt(x.metaTitle, { hub: s.name }), description), ...(found.d.lineages.length ? {} : EMPTY) };
+    if (found.view === 'index') {
+      const m = meta(i18n, hub, lineageHref(hub), fmt(x.metaTitle, { hub: s.name }), description);
+      return found.d.lineages.length ? m : unindexed(m);
+    }
     if (found.view === 'compare') return meta(i18n, hub, compareHref(hub, found.house), fmt(x.compareTitle, { house: houseName(g, i18n, found.d, found.house) }), description);
     const l = found.lineage;
     return meta(i18n, hub, lineageHref(hub, l.id), fmt(x.metaRecitation, { house: houseName(g, i18n, found.d, l.house), telling: tellingLabeller(g)(l.telling).label }), l.context);
