@@ -74,5 +74,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.25.35" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.25.35" }
 tags: [ramayana, city]
 review: { status: draft, author: claude-opus-5-5 }

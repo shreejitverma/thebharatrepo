@@ -62,5 +62,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.91.9" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.91.9" }
 tags: [ramayana, city, gandhara]
 review: { status: draft, author: claude-opus-5-5 }
