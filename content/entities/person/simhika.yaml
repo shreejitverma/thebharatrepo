@@ -1,0 +1,61 @@
+id: person.simhika
+type: person
+kind: person
+names:
+  en: Simhika
+  iast: Siṃhikā
+  native: सिंहिका
+  qualifier: shadow-seizing rakshasi of the ocean, killed by Hanuman
+summary: >-
+  Simhika is a rakshasi in the southern ocean who catches creatures by seizing their shadows. Sugriva warns the
+  southern search party of her under the name Angaraka, and when Hanuman leaps to Lanka she grips his shadow and opens
+  her mouth to swallow him. He shrinks, enters her mouth, tears her vitals with his nails and flies out, and she falls
+  dead.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sugriva tells the vanaras that in the middle of the southern ocean lives a rakshasi named Angaraka who catches
+      her prey by its shadow.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.26" }
+  - text: >-
+      When Simhika seizes his shadow in mid-ocean, Hanuman recognises the creature Sugriva described, enlarges
+      himself, then shrinks into her gaping mouth, tears out her vitals and escapes, while the beings of the sky
+      praise the deed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.166-179" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.40.26" }
+bonds:
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.177-178" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

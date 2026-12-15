@@ -1,0 +1,67 @@
+id: person.vatapi
+type: person
+kind: person
+names:
+  en: Vatapi
+  iast: Vātāpi
+  native: वातापि
+  qualifier: asura brother of Ilvala, digested by Agastya
+summary: >-
+  Vatapi is an asura who, in the shape of a ram, was served by his brother Ilvala to brahmin guests and then tore his
+  way out of them at his brother's call. Agastya ate him and digested him, so that he could not come out again. Rama
+  tells the story to Lakshmana near Agastya's brother's hermitage and recalls it again when he warns of Maricha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      When Agastya, at the gods' request, ate the ram at Ilvala's feast and Ilvala called his brother out, the sage
+      laughed that Vatapi had already gone to Yama's realm.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.59-62" }
+  - text: >-
+      Rama, suspecting the golden deer, tells Lakshmana that Vatapi killed brahmins from inside their bellies until he
+      met Agastya and was digested, and that a rakshasa who scorns Rama will end the same way.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.41.39-44" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.53" }
+bonds:
+  - bond: kin-of
+    target: person.ilvala
+    relation: sibling
+    speaker: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.53" }
+  - bond: slain-by
+    target: person.agastya
+    speaker: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.59" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,49 @@
+id: person.kalakeya
+type: person
+kind: person
+names:
+  en: Kalakeyas
+  iast: Kālakeya
+  native: कालकेय
+  alternates:
+    - Kalakeya
+  qualifier: clan of danavas whom Ravana fought
+summary: >-
+  The Kalakeyas are a clan of mighty danavas in the Uttara Kanda, which also calls them daityas. Ravana gives his
+  sister Shurpanakha in marriage to the Kalakeya lord Vidyujjihva, and later kills the Kalakeyas in battle, her
+  husband among them, which leaves her a widow.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Shurpanakha reproaches Ravana that he has killed the Kalakeyas in battle and with them her own husband, whom he
+      should have protected as a kinsman.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.20-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.12.2" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

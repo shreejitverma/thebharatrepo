@@ -1,0 +1,59 @@
+id: person.mahabali
+type: person
+kind: person
+names:
+  en: Mahabali
+  iast: Mahābali
+  native: महाबलि
+  alternates:
+    - Bali Vairocani
+    - Bali Vairochana
+  qualifier: asura king bound by Vishnu as Vamana; not the vanara Vali
+summary: >-
+  Bali, son of Virocana, is the asura king who conquered the gods and ruled the three worlds until Vishnu, born as the
+  dwarf Vamana, begged three strides of him and restored the worlds to Indra. Vishvamitra tells the story at Vamana's
+  old hermitage, and the epic later recalls the binding of Bali in comparisons. He is a different figure from the
+  vanara king Vali.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that Bali Vairocani, having defeated Indra and the gods, ruled the three worlds; while
+      Bali was performing a sacrifice the gods asked Vishnu for help, and Vishnu, born to Aditi as Vamana, begged
+      three strides, crossed the worlds, held Bali in check and gave the three worlds back to Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.2-11" }
+  - text: >-
+      The Uttara Kanda makes Kumbhakarna's wife Vajrajvala the daughter's daughter of Vairocana, and Mrityu, urging
+      Yama to let him kill Ravana, names Bali among the mighty he has seen fall.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.21" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.22.22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.28.3" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

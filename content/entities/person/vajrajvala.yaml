@@ -1,0 +1,62 @@
+id: person.vajrajvala
+type: person
+kind: person
+names:
+  en: Vajrajvala
+  iast: Vajrajvālā
+  native: वज्रज्वाला
+  qualifier: wife of Kumbhakarna, granddaughter of Bali
+summary: >-
+  Vajrajvala is the wife Ravana obtains for his brother Kumbhakarna after the brothers settle in Lanka. The Uttara
+  Kanda calls her the daughter's daughter of Vairocana, that is Bali, the son of Virocana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana brings Vajrajvala, the daughter's daughter of Vairocana, to be Kumbhakarna's wife, and Vibhishana marries
+      Sarama, the daughter of the gandharva king Shailusha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.21-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.12.21" }
+bonds:
+  - bond: spouse-of
+    target: person.kumbhakarna
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.21" }
+    marriage: arranged by Ravana
+  - bond: kin-of
+    target: person.mahabali
+    relation: grandparent
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.21" }
+    note: >-
+      The verse calls her the daughter's daughter (dauhitri) of Vairocana, the patronymic of Bali; her mother is not
+      named.
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

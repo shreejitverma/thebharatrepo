@@ -1,0 +1,66 @@
+id: person.vidyujjihva-kalakeya
+type: person
+kind: person
+names:
+  en: Vidyujjihva (Kalakeya)
+  native: विद्युज्जिह्व
+  qualifier: Kalakeya danava lord, husband of Shurpanakha
+summary: >-
+  Vidyujjihva is the Kalakeya danava lord to whom Ravana gives his sister Shurpanakha after he becomes king of Lanka.
+  Ravana later kills him without knowing him in his war with the Kalakeyas, and to console the widowed Shurpanakha
+  sends her to live with Khara, whom he posts to guard the Dandaka forest. He is a different figure from Ravana's
+  sorcerer of the same name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana answers Shurpanakha's grief by saying that, intent on victory and shooting wildly, he could not tell his
+      own from the enemy and so killed her husband; he then sends her to live with Khara.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.25-28" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.12.2" }
+bonds:
+  - bond: spouse-of
+    target: person.shurpanakha
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.2" }
+    marriage: given by Ravana, her brother
+  - bond: slain-by
+    target: person.ravana
+    speaker: person.shurpanakha
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.20-22" }
+  - bond: slain-by
+    target: person.ravana
+    speaker: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.24.27" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

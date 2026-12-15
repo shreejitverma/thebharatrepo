@@ -1,0 +1,46 @@
+id: person.shambhu-daitya
+type: person
+kind: person
+names:
+  en: Shambhu (daitya king)
+  native: शम्भु
+  qualifier: daitya king who killed Vedavati's father; not Shiva
+summary: >-
+  Shambhu is a king of the daityas in Vedavati's story in the Uttara Kanda. Angered that her father meant to give her
+  only to Vishnu, he killed the sage in his sleep, and her mother entered the fire with the body. He is not Shiva, who
+  also bears the name Shambhu.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vedavati tells Ravana that her father would give her to no one but Vishnu, and that Shambhu, king of the
+      daityas, enraged at this, killed her father by night as he slept.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.10-13" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.17.12" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5
