@@ -1,0 +1,53 @@
+id: person.savitri
+type: person
+kind: person
+names:
+  en: Savitri
+  iast: Sāvitrī
+  native: सावित्री
+  qualifier: wife of Satyavan
+summary: >-
+  Savitri, the devoted wife of Satyavan, son of Dyumatsena, is the model Sita invokes in the Valmiki Ramayana.
+  Sita compares herself to Savitri when she insists on following Rama into exile, and in her reply to Anasuya
+  she names Savitri as one honoured in heaven for serving her husband.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Pleading to go with Rama to the forest, Sita asks him to see her as one devoted to him, like Savitri
+      to Satyavan, son of Dyumatsena.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.27.6" }
+  - text: >-
+      Answering Anasuya, Sita says that Savitri, by serving her husband, is honoured in heaven.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.10" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.27.6" }
+relations:
+  - { kind: related-to, target: event.savitri-reclaims-satyavan }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

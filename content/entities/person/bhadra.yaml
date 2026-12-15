@@ -1,0 +1,55 @@
+id: person.bhadra
+type: person
+kind: person
+names:
+  en: Bhadra
+  iast: Bhadra
+  native: भद्र
+  qualifier: companion of Rama who reported the rumour
+summary: >-
+  Bhadra is one of the witty companions who entertain Rama with stories. When Rama asks what the citizens say
+  of him and his family, Bhadra reports that they praise the bridge and the victory over Ravana but fault Rama
+  for taking back Sita after she lived in Ravana's power, fearing that their own wives will be judged by the
+  king's example. The other companions confirm the report.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Bhadra is named among the companions who amuse Rama with stories, and Rama asks him what is said in
+      the city.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.42.1-5" }
+  - text: >-
+      Bhadra tells Rama that the citizens marvel at the bridge and the killing of Ravana but ask how Rama
+      can take pleasure in Sita after Ravana carried her off, saying they will have to bear the same in
+      their own wives; the others confirm that this is so.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.42.7" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.42.14-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.42.2" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

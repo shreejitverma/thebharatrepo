@@ -1,0 +1,60 @@
+id: person.kandu
+type: person
+kind: person
+names:
+  en: Kandu
+  iast: Kaṇḍu
+  native: कण्डु
+  qualifier: "seer, son of Kanva"
+summary: >-
+  Kandu is a seer cited three times in the Valmiki Ramayana. Rama recalls that Kandu killed a cow at his
+  father's word, as a precedent for obeying a father; the vanaras search a southern forest that Kandu cursed
+  to barrenness after losing his ten-year-old son there; and Rama quotes a verse of Kandu, son of Kanva,
+  against killing an enemy who seeks refuge. The archive follows the ledger in taking the three to be one
+  seer.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Rama tells Kausalya that the wise seer Kandu, keeping his vow, killed a cow at his father's command.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.18.27" }
+  - text: >-
+      The vanaras search a forest that the stern ascetic Kandu cursed, after his ten-year-old son was lost
+      there, to become barren and empty of beasts and birds.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.47.10-12" }
+  - text: >-
+      Rama cites a verse sung long ago by the seer Kandu, son of Kanva, that one must not kill even an
+      enemy who comes with joined hands seeking refuge.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.12.13-14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.18.27" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

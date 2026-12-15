@@ -1,0 +1,63 @@
+id: person.agastya-brother
+type: person
+kind: person
+names:
+  en: Brother of Agastya
+  iast: Agastyabhrātṛ
+  native: अगस्त्यभ्राता
+  qualifier: younger brother of Agastya
+summary: >-
+  Agastya's brother, who is not named in the critical text, keeps a hermitage four yojanas south of
+  Sutikshna's, in a forest of pippali trees. Rama, Sita and Lakshmana spend a night with him and go on to
+  Agastya, whom Rama calls his host's elder brother.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sutikshna directs Rama to the hermitage of Agastya's brother, four yojanas to the south in a pippali
+      forest with lotus pools.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.36-38" }
+  - text: >-
+      Received by the sage, Rama spends one night there and in the morning takes leave to see his host's
+      elder brother.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.67-71" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.36" }
+bonds:
+  - bond: kin-of
+    target: person.agastya
+    relation: sibling
+    telling: valmiki-ce
+    speaker: person.sutikshna
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.36" }
+    note: >-
+      Rama calls Agastya this sage's elder brother (agraja) at 3.10.70.
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

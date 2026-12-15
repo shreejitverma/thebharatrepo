@@ -1,0 +1,57 @@
+id: person.valakhilyas
+type: person
+kind: person
+names:
+  en: Valakhilyas
+  iast: Vālakhilyāḥ
+  native: वालखिल्याः
+  alternates:
+    - Valakhilya
+  qualifier: a class of ascetic seers
+summary: >-
+  The Valakhilyas are a class of ascetic seers who appear in several places of the Valmiki Ramayana: among the
+  sages at Vasishtha's hermitage, among the ascetics of the forest who come to Rama, as the great seers Garuda
+  spares when he carries off a vast branch, and as sun-bright sages the vanaras are told to look for in the
+  east and the north.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Garuda carries off a branch a hundred yojanas long on which the Valakhilyas and other great seers
+      had gathered, to spare them, and rejoices at having freed them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.33.30-32" }
+  - text: >-
+      Sugriva tells the search party sent east that the Valakhilya sages, bright as the sun, are seen
+      there, and the party sent north is told of Valakhilyas at a hermitage of the siddhas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.39.54" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.42.31" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.50.27" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

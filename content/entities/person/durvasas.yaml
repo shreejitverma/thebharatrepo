@@ -1,0 +1,65 @@
+id: person.durvasas
+type: person
+kind: person
+names:
+  en: Durvasas
+  iast: Durvāsas
+  native: दुर्वासस्
+  alternates:
+    - Durvasa
+  qualifier: "seer, son of Atri"
+summary: >-
+  Durvasas, son of Atri, is a seer of great power. Sumantra tells Lakshmana how Durvasas, staying at
+  Vasishtha's hermitage, foretold to Dasharatha that Rama would one day give up Sita. Later Durvasas comes to
+  Rama's door while Rama is in private talk with Time, threatens to curse the city unless he is announced at
+  once, and on being admitted asks only for food at the end of a thousand-year fast.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sumantra tells Lakshmana that Durvasas, son of Atri, spending the rainy season at Vasishtha's
+      hermitage, foretold to Dasharatha that Rama would rule long and that in time he would abandon Sita.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.50.1-12" }
+  - text: >-
+      Durvasas demands to see Rama at once and threatens to curse Rama, the city and Lakshmana if he is
+      kept waiting; when Rama comes out, the seer asks for food to end his thousand-year fast, eats and
+      returns to his hermitage.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.95.1-15" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.49.12" }
+bonds:
+  - bond: child-of
+    target: person.atri
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.50.2" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

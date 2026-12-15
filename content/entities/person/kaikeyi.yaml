@@ -74,6 +74,30 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.25-27" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.10.3" }
+  - bond: child-of
+    target: person.ashvapati
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.manthara
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.16" }
+  - bond: child-of
+    target: person.ashvapati
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.28.4" }
+  - bond: child-of
+    target: person.ashvapati
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.bharata
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.68.9" }
 tags:
   - ramayana
   - ikshvaku

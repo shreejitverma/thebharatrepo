@@ -45,6 +45,13 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.56.10" }
+bonds:
+  - bond: cursed-by
+    target: person.vasishtha-sons
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.57.8" }
 tags:
   - ramayana
   - ikshvaku

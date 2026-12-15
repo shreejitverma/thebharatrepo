@@ -1,0 +1,45 @@
+id: person.sudhanvan-teacher
+type: person
+kind: person
+names:
+  en: Sudhanvan (teacher of archery)
+  iast: Sudhanvan Upādhyāya
+  native: सुधन्वन्
+  qualifier: teacher of archery and statecraft
+summary: >-
+  Sudhanvan is a teacher, master of the finest arrows and missiles and learned in the science of polity, about
+  whom Rama asks Bharata at Chitrakuta, wanting to know that Bharata honours him.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Among his questions on the conduct of the kingdom, Rama asks Bharata whether he respects the teacher
+      Sudhanvan, skilled in arms and in the science of polity.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.94.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.94.9" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

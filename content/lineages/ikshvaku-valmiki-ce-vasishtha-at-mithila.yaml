@@ -131,9 +131,10 @@ members:
     link: child
     alignKey: person.raghu
     locator: "1.69.26"
-  - node: kalmashapada
+  - node: kalmashapada-recited
     name: { en: Kalmashapada, iast: Kalmāṣapāda }
     link: child
+    alignKey: person.kalmashapada
     locator: "1.69.27"
   - node: shankhana
     name: { en: Shankhana, iast: Śaṅkhaṇa }
@@ -162,10 +163,12 @@ members:
   - node: ambarisha-ikshvaku
     name: { en: Ambarisha, iast: Ambarīṣa }
     link: child
+    alignKey: person.ambarisha
     locator: "1.69.29"
   - node: nahusha-ikshvaku
     name: { en: Nahusha, iast: Nahuṣa }
     link: child
+    alignKey: person.nahusha
     locator: "1.69.29"
   - node: yayati-ikshvaku
     name: { en: Yayati, iast: Yayāti }
