@@ -65,6 +65,9 @@ Exactly one row is `default: true`.
 The planned ids are `valmiki-ce` (the default), `valmiki-vulgate` (passages excised from the critical text), `valmiki-uttara` (the Uttara Kanda, treated by scholarship as later), `mbh-ramopakhyana`, `purana-<name>`, `adhyatma`, `ananda`, `adbhuta`, `raghuvamsha`, `bhavabhuti-uttararamacarita`, `kamban`, `krittivasa`, `tulsidas`, `ezhuthachan`, `molla`, further regional tellings, `paumacariya`, `ravishena-padmapurana`, `dasaratha-jataka`, `kakawin`, `ramakien`, `reamker`, `hikayat-seri-rama` and `folk-performance`.
 A row is added only when its edition is registered or registrable.
 Phase 1 seeds `valmiki-ce` alone, with the two Baroda source records the archive already holds.
+Phase 3 adds a row for every telling whose edition could be verified: `valmiki-uttara`, `valmiki-vulgate`, `mbh-ramopakhyana`, `adhyatma`, `raghuvamsha`, `bhavabhuti-uttararamacarita`, `tulsidas`, `krittivasa`, `paumacariya`, `ravishena-padmapurana`, `dasaratha-jataka` and `reamker`.
+The vulgate is read in the Nirnaya Sagar Press edition (Bombay, 1930), because no record of the Gita Press Gorakhpur edition could be verified (decision 10).
+Kamban, the Kakawin, the Ramakien, the Hikayat Seri Rama, the Ananda and Adbhuta Ramayanas and the other planned ids wait for a verifiable edition.
 
 ### Source locator schemes
 

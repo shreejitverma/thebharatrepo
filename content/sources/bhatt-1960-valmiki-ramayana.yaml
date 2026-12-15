@@ -6,4 +6,5 @@ publisher: Oriental Institute, Baroda
 url: https://openlibrary.org/books/OL16212386M/The_Valmiki-Ramayana.
 editors:
   - G. H. Bhatt
-note: The bibliographic record covers the seven-volume critical edition. The opening volume is the Balakanda.
+locatorScheme: kanda.sarga.verse|kanda.sarga|kanda.n*|kanda.App.I.n
+note: "The bibliographic record covers the seven-volume critical edition (Baroda, 1960-1975). Volumes and editors: I Balakanda, G. H. Bhatt, 1960; II Ayodhyakanda, P. L. Vaidya, 1962; III Aranyakanda, P. C. Divanji, 1963; IV Kishkindhakanda, D. R. Mankad, 1965; V Sundarakanda, G. C. Jhala, 1966; VI Yuddhakanda, P. L. Vaidya, 1971; VII Uttarakanda, U. P. Shah, 1975 (src.shah-1975-uttarakanda). Scans of volumes I to VI, used to check readings and not linked because their rights are unclear, are archive.org items RmyaaCriticalEdition1EDGHBhatt1960, RmyaaCriticalEdition2EDPLVaidya1962, RmyaaCriticalEdition3EDPCDivanji1963, RmyaaCriticalEdition4EDDRMankad1965, RmyaaCriticalEdition5EDGCJhala1966 and RmyaaCriticalEdition6EDPLVaidya1971. Cite the constituted text by kanda.sarga.verse, a star passage of the apparatus as kanda.n*, and a passage of a kanda's Appendix I as kanda.App.I.n; both lie outside the constituted text."

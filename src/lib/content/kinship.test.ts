@@ -700,10 +700,14 @@ describe('bond notes in translations', () => {
 
 describe('the fixture root beside the real content', () => {
   it('validates as the end-to-end build loads it, and changes nothing of the real records', () => {
+    const real = readContentRecords([CONTENT_DIR], path.join(CONTENT_DIR, '..', '_content'));
+    const realTellings = [...assembleContent(real.records, real.errors).tellings.keys()];
     const { records, errors } = readContentRecords([CONTENT_DIR, E2E_FIXTURE_ROOT], path.join(CONTENT_DIR, '..', '_content'));
     const g = assembleContent(records, errors);
     expect(g.errors).toEqual([]);
-    expect([...g.tellings.keys()]).toEqual(['valmiki-ce', FIRST_TELLING, SECOND_TELLING]);
+    // The fixture tellings follow the real registry, whose default telling stays first.
+    expect(realTellings[0]).toBe('valmiki-ce');
+    expect([...g.tellings.keys()]).toEqual([...realTellings, FIRST_TELLING, SECOND_TELLING]);
     expect(g.clusters.map((c) => c.id)).toEqual(['e2e-fixture-epic']);
     // Phase 1 adds no kinship to the published archive: every bond, lineage and cluster member is a fixture.
     for (const e of g.entities.values()) if (e.bonds || e.corpus || e.attested) expect(e.id).toMatch(/^person\.e2e-fixture-/);
