@@ -1,0 +1,93 @@
+id: event.shuka-sarana-catalogue
+type: event
+kind: dharma
+names:
+  en: "Shuka and Sarana spy on the army and name its chiefs"
+  iast: "Śukasāraṇacāra"
+  native: "शुकसारणचार"
+summary: >-
+  In the Valmiki Ramayana, after the army has crossed the sea, Ravana sends his ministers Shuka and
+  Sarana in vanara form to count it. Vibhishana catches them, but Rama sets them free with a
+  challenge for Ravana. From the roof of his palace Ravana has the two point out the vanara and bear
+  chiefs one by one, and then, angered by their praise of the enemy, dismisses them.
+region: "Lanka campaign in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Disguised as vanaras, Shuka and Sarana cannot count the army; Vibhishana recognises and seizes
+      them, and Rama lets them go, telling them to warn Ravana that he will see Lanka and its army
+      destroyed the next day.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.16.9-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.16.13-21" }
+  - text: >-
+      Back in Lanka the spies say that Rama, Lakshmana, Vibhishana and Sugriva could overturn the
+      city by themselves and advise peace and the return of Sita, which Ravana refuses.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.16.22-29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.17.1-3" }
+  - text: >-
+      Viewing the army from his palace, Ravana hears Sarana and then Shuka name its leaders, among
+      them Nila, Kumuda, Sharabha, Panasa, Gavaya, Jambavan, Kesari, Shatabali, Hanuman, Rama,
+      Lakshmana, Vibhishana and Sugriva; he then berates the two for praising the enemy and sends
+      them away.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.17.4-40" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.34" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.16-26" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.19.32-33" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.20.3-13" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shuka }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: person.kumuda }
+  - { kind: related-to, target: person.sharabha }
+  - { kind: related-to, target: person.panasa }
+  - { kind: related-to, target: person.gavaya }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.kesari }
+  - { kind: related-to, target: person.shatabali }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.16-20" }
+sequence: { corpus: ramayana, book: 6, order: 16 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

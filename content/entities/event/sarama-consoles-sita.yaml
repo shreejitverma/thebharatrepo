@@ -1,0 +1,74 @@
+id: event.sarama-consoles-sita
+type: event
+kind: dharma
+names:
+  en: "Sarama consoles Sita"
+  iast: "Saramāsāntvana"
+  native: "सरमासान्त्वन"
+summary: >-
+  In the Valmiki Ramayana, the rakshasi Sarama, who has befriended Sita, tells her that the head was
+  an illusion and that Rama cannot be killed in his sleep. At Sita's request Sarama secretly listens
+  to Ravana's council and reports that his mother and the old minister Aviddha urged him to return
+  Sita, but that he will not give her up unless he is defeated.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sarama, a rakshasi who has become Sita's friend, tells her that Rama cannot be killed by a
+      night attack and that what she saw was an illusion worked by Ravana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.7-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.12" }
+  - text: >-
+      At Sita's request Sarama goes to overhear Ravana and his ministers and comes back with their
+      decision.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.25.11-19" }
+  - text: >-
+      Sarama reports that Ravana's mother and the aged minister Aviddha urged him to give Sita back,
+      citing Janasthana, the leap across the sea and the slaughter of the rakshasas, but that Ravana
+      will not release her unless he is beaten in battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.25.20-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sarama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.24-25" }
+sequence: { corpus: ramayana, book: 6, order: 24 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

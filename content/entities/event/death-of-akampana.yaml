@@ -1,0 +1,76 @@
+id: event.death-of-akampana
+type: event
+kind: dharma
+names:
+  en: "Akampana's sortie and death"
+  iast: "Akampanavadha"
+  native: "अकम्पनवध"
+summary: >-
+  In the Valmiki Ramayana, after Dhumraksha's death Ravana sends out Akampana, a rakshasa said to be
+  unshakeable even by the gods. Akampana's arrows split the peak Hanuman hurls at him and pierce
+  Hanuman with fourteen shafts, but Hanuman uproots a tree and kills him with a blow to the head.
+  Akampana is nevertheless pointed out alive later in the critical text.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana orders his commander to send out the rakshasas under Akampana, a master of every weapon
+      whom even the gods cannot shake.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.43.1-5" }
+  - text: >-
+      Akampana shatters a mountain peak Hanuman throws and wounds him with fourteen arrows; Hanuman
+      then strikes him on the head with an uprooted tree and kills him, and the rakshasas flee into
+      Lanka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.44.18-19" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.44.26-30" }
+  - text: >-
+      After this death the critical text has Vibhishana point out Akampana riding an elephant in
+      Ravana's first sortie. The vulgate's sortie of Vajradamshtra before this episode is not in the
+      critical text, where Vajradamshtra is still among the living after the night battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.47.14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.34.19" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.akampana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.vajradamshtra }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.43-44" }
+sequence: { corpus: ramayana, book: 6, order: 43 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
