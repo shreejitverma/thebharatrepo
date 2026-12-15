@@ -1,0 +1,82 @@
+id: person.shiva
+type: person
+kind: person
+names:
+  en: Shiva
+  iast: Śiva
+  native: शिव
+  alternates:
+    - Rudra
+    - Mahadeva
+    - Hara
+    - Shankara
+    - Maheshvara
+    - Pashupati
+  qualifier: the great god, husband of Uma
+summary: >-
+  Shiva, also Rudra and Mahadeva, is the husband of Uma in the Valmiki Ramayana. Vishvamitra's tales make him
+  the god who burned Kama, who caught the falling Ganga in his hair, and whose bow, kept in Janaka's house,
+  Rama breaks to win Sita. In the Uttara Kanda he pins Ravana's arms under the mountain Ravana tries to lift,
+  and gives him his name.
+summaries:
+  kids: >-
+    Shiva is a great god who lives on the mountains with Uma. In the Ramayana he catches the river Ganga in his
+    hair when she falls from the sky, and his mighty bow is the one Rama breaks to marry Sita.
+  teen: >-
+    Shiva is woven into the Bala Kanda's stories: he burns Kama with a glance, softens the Ganga's fall for
+    Bhagiratha, and leaves behind the bow that tests Sita's suitors. In the Uttara Kanda, Ravana tries to lift
+    the mountain where Shiva sits; Shiva presses it down with his toe and, pleased by Ravana's roar, names him
+    Ravana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vishvamitra tells how Kama attacked Shiva while he practised austerity and was burnt bodiless by the god's
+      angry eye, so that he is called Ananga.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.11-14" }
+  - text: >-
+      Pleased by Bhagiratha's austerity, Shiva agrees to bear the falling Ganga on his head; she wanders in his
+      matted hair for years before he releases her toward the earth.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.42.2-7" }
+  - text: >-
+      Janaka says the bow in his keeping is the one Rudra raised against the gods when Daksha's sacrifice was
+      destroyed, later entrusted to his ancestor Devarata.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.65.8-12" }
+  - text: >-
+      In the Uttara Kanda Shiva, pleased by Ravana's might after Ravana tries to move the mountain where he sits,
+      frees his arms and names him Ravana from the roar that terrified the worlds.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.16.25-27" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.21.8" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

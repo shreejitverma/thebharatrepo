@@ -557,7 +557,7 @@ K0555,653,Brother of Agastya,sibling-of,,,103,Agastya,3.10.36,Sutikshna,speaker-
 K0556,656,Ilvala,slain-by,,,103,Agastya,3.10.60-64,Rama,speaker-asserted,speaker note: to Lakshmana,
 K0557,657,Vatapi,sibling-of,,,656,Ilvala,3.10.53,Rama,speaker-asserted,speaker note: to Lakshmana,
 K0558,657,Vatapi,slain-by,,,103,Agastya,3.10.59,Rama,wrong-locator,speaker note: to Lakshmana | r2: 3.10.57-58 describe the earlier killings of brahmins; Agastya eats Vatapi at 3.10.59 (confirmed 3.10.62).,
-K0559,661,Arundhati,spouse-of,,,29,Vasishtha,5.31.7,,correct,,
+K0559,661,Arundhati,spouse-of,,,29,Vasishtha,5.31.7,,correct,"wave 1 (claude-opus-5-5): 5.31.7 is inside Hanuman's address to Sita, which opens at 5.31.1, so the statement is Hanuman's (speaker Hanuman); not authored until person.hanuman exists.",
 K0560,675,Pulastya,child-of,father,emanation,54,Brahma,5.21.6,Ekajata,speaker-asserted,"mānasa (mind-born) | r3: Speaker: the rakshasi Ekajata reciting Ravana's descent to Sita (5.21.5-8). mānaso brahmaṇaḥ putraḥ, fourth of six Prajapatis: parentage is emanation, not birth.",
 K0561,675,Pulastya,child-of,father,birth,54,Brahma,7.2.4,,correct,,
 K0562,677,Danu,child-of,father,birth,82,Daksha,3.13.10-11,Jatayu,speaker-asserted,,

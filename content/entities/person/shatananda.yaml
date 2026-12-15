@@ -1,0 +1,64 @@
+id: person.shatananda
+type: person
+kind: person
+names:
+  en: Shatananda
+  iast: Śatānanda
+  native: शतानन्द
+  qualifier: purohita of Janaka, son of Gautama and Ahalya
+summary: >-
+  Shatananda, eldest son of Gautama and Ahalya, is the purohita of King Janaka. Overjoyed that Rama has freed
+  his mother, he tells Rama the long history of Vishvamitra.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Shatananda, Gautama's eldest son, asks Vishvamitra whether his mother has been shown to Rama and has
+      honoured him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.49.6" }
+bonds:
+  - bond: child-of
+    target: person.gautama-rishi
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.1-2" }
+  - bond: child-of
+    target: person.ahalya
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.4-7" }
+    note: >-
+      He calls her "my mother" without naming her.
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

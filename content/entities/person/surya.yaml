@@ -1,0 +1,84 @@
+id: person.surya
+type: person
+kind: person
+names:
+  en: Surya
+  iast: Sūrya
+  native: सूर्य
+  alternates:
+    - Vivasvat
+    - Vivasvan
+    - Aditya
+    - Bhaskara
+    - Ravi
+    - Divakara
+  qualifier: the sun god, father of Sugriva
+summary: >-
+  Surya, the sun, is the father of the vanara king Sugriva in the Valmiki Ramayana. Under the name Vivasvat he
+  is the son of Kashyapa and father of Manu in Vasishtha's genealogy of the Ikshvakus, so the solar line of
+  Rama descends from him. The infant Hanuman leaps at the rising sun, taking it for a fruit.
+summaries:
+  kids: >-
+    Surya is the sun god. In the Ramayana he is the father of Sugriva, the monkey king who becomes Rama's
+    friend. Baby Hanuman once jumped toward the rising sun because he thought it was a fruit to eat.
+  teen: >-
+    As Vivasvat, the sun stands near the top of Rama's own family tree: Vasishtha recites Brahma, Marichi,
+    Kashyapa, Vivasvat and Manu before Ikshvaku. As Surya he is Sugriva's father. The Aditya Hridaya hymn to the
+    sun is not part of the critical text.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      The narrator calls Sugriva the son of Surya when the vanara chiefs are born to help Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.16.19" }
+  - text: >-
+      In Vasishtha's genealogy of the Ikshvakus, Vivasvat is born of Kashyapa and is the father of Manu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.5" }
+  - text: >-
+      In the Uttara Kanda the infant Hanuman sees the rising sun and springs into the sky to seize it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.23-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.14.10" }
+bonds:
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.5" }
+    note: >-
+      Named Vivasvat in the genealogy.
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

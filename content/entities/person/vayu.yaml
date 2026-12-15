@@ -1,0 +1,90 @@
+id: person.vayu
+type: person
+kind: person
+names:
+  en: Vayu
+  iast: Vāyu
+  native: वायु
+  alternates:
+    - Vata
+    - Pavana
+    - Maruta
+    - Anila
+    - Prabhanjana
+  qualifier: the wind god, father of Hanuman
+summary: >-
+  Vayu, the wind god, is the father of Hanuman in the Valmiki Ramayana. Jambavan tells how Vayu embraced
+  Anjana and promised her a son, and how he stopped the wind of the three worlds when Indra struck the infant
+  Hanuman. Earlier, Vishvamitra tells how Vayu twisted the bodies of Kushanabha's hundred daughters when they
+  refused him.
+summaries:
+  kids: >-
+    Vayu is the god of the wind. In the Ramayana he is the father of Hanuman. When Indra hurt baby Hanuman, Vayu
+    was so angry that he stopped the wind from blowing anywhere.
+  teen: >-
+    The Kishkindha Kanda gives Hanuman's origin through Jambavan: the wind god embraced the apsaras Anjana in
+    spirit and promised her a mighty son. When Indra's thunderbolt broke the child's jaw, Vayu held back the
+    wind, a story told again in the Uttara Kanda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jambavan tells Hanuman that Vayu, enchanted by Anjana, embraced her and promised her a strong and wise son,
+      saying that he had joined her in mind.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.12-18" }
+  - text: >-
+      When Indra's vajra breaks the infant Hanuman's jaw, the angry wind god stops blowing through the three
+      worlds.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.65.21-23" }
+  - text: >-
+      Vishvamitra tells how Vayu desired the hundred daughters of Kushanabha and, when they refused him, broke
+      their bodies.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.13-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.2-4" }
+  - text: >-
+      The mountain Mainaka tells Hanuman that Vayu once hurled him into the ocean and so saved his wings from
+      Indra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.1.111-112" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.13" }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.63" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

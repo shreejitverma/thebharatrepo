@@ -1,0 +1,105 @@
+id: person.ahalya
+type: person
+kind: person
+names:
+  en: Ahalya
+  iast: Ahalyā
+  native: अहल्या
+  qualifier: wife of Gautama, mother of Shatananda
+summary: >-
+  Ahalya is the wife of the sage Gautama. In the Bala Kanda, Indra lies with her in her husband's form;
+  Gautama curses her to live unseen in his hermitage, fasting and lying in ashes, until Rama's visit restores
+  her. The critical text does not turn her to stone; that image belongs to later tellings. The Uttara Kanda
+  gives another account, in which Brahma fashions her.
+summaries:
+  kids: >-
+    Ahalya was the wife of the sage Gautama. After the god Indra tricked her, Gautama cursed her to live unseen
+    for thousands of years. When Rama came to the hermitage, the curse ended and she welcomed him as a guest.
+  teen: >-
+    In Valmiki's Bala Kanda, Ahalya recognizes Indra in disguise and still agrees, and she is cursed to
+    invisible penance, not to stone. Rama's arrival frees her and the gods praise her purified state. Later
+    tellings such as Tulsidas's Ramcharitmanas tell of a stone woman revived by Rama's touch.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Indra comes to Ahalya in the guise of Gautama, and she, knowing who he is, consents out of curiosity about
+      the king of the gods.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.17-21" }
+  - text: >-
+      Gautama curses her to live for thousands of years in the hermitage unseen by all beings, eating nothing and
+      lying in ashes, until Rama arrives and purifies her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.28-31" }
+  - text: >-
+      When Rama and Lakshmana touch her feet she receives them as guests, and the gods praise her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.48.12-20" }
+  - text: >-
+      In the Uttara Kanda Brahma tells Indra that he fashioned Ahalya himself, gave her to Gautama, and that
+      Gautama's curse deprived her of her unmatched beauty.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.19-25" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.34-35" }
+  - text: >-
+      In Tulsidas's Ramcharitmanas Ahalya has taken the form of a stone under Gautama's curse and is freed by the
+      touch of Rama's feet.
+    grade: D
+    sources:
+      - src.lutgendorf-2016-epic-of-ram
+    telling: tulsidas
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.47.16" }
+bonds:
+  - bond: spouse-of
+    target: person.gautama-rishi
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.27-28" }
+  - bond: spouse-of
+    target: person.gautama-rishi
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.23-25" }
+  - bond: cursed-by
+    target: person.gautama-rishi
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.27-28" }
+  - bond: cursed-by
+    target: person.gautama-rishi
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.34-35" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

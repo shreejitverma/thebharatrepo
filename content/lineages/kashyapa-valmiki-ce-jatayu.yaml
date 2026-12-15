@@ -1,0 +1,249 @@
+# Jatayu's account of the descent of beings (3.13.10-33), spoken to Rama on the way to Panchavati. Every tie is
+# Jatayu's statement, so the figures who have pages are name-only members aligned to them (alignKey); a lineage
+# never creates a bond. Node keys that are ledger ids of entities not yet written (vinata, kadru, surasa, surabhi,
+# airavata, garuda, aruna, sampati, jatayu) become entity or aligned members when those records are added.
+# Kashyapa takes eight of Daksha's daughters and promises them sons like himself (3.13.11-13), so he is named as the
+# begetter of their first children. Classes of beings the passage derives (birds, beasts, humans, trees) are not members.
+id: lineage.kashyapa-valmiki-ce-jatayu
+house: house.kashyapa
+telling: valmiki-ce
+context: >-
+  The vulture Jatayu, asked by Rama who he is, recounts the origin of all beings: the Prajapatis, the sixty daughters of
+  Daksha, the eight who married Kashyapa and the gods, daityas, birds, beasts and serpents born of them, down to
+  Aruna and his sons Sampati and Jatayu.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.10-33" }
+members:
+  - entity: person.daksha
+  - node: aditi-recited
+    name: { en: Aditi, iast: Aditi }
+    link: child
+    alignKey: person.aditi
+    locator: "3.13.11"
+  - node: diti-recited
+    name: { en: Diti, iast: Diti }
+    link: child
+    parent: person.daksha
+    alignKey: person.diti
+    locator: "3.13.11"
+  - node: danu
+    name: { en: Danu, iast: Danu }
+    link: child
+    parent: person.daksha
+    locator: "3.13.11"
+  - node: kalaka-daughter-of-daksha
+    name: { en: Kalaka, iast: Kālakā }
+    link: child
+    parent: person.daksha
+    locator: "3.13.11"
+  - node: tamra
+    name: { en: Tamra, iast: Tāmrā }
+    link: child
+    parent: person.daksha
+    locator: "3.13.12"
+  - node: krodhavasha
+    name: { en: Krodhavasha, iast: Krodhavaśā }
+    link: child
+    parent: person.daksha
+    locator: "3.13.12"
+  - node: manu-daughter-of-daksha
+    name: { en: Manu, iast: Manu }
+    link: child
+    parent: person.daksha
+    locator: "3.13.12"
+  - node: anala-mother-of-trees
+    name: { en: Anala, iast: Analā }
+    link: child
+    parent: person.daksha
+    locator: "3.13.12"
+  - node: adityas
+    name: { en: Adityas, iast: Ādityāḥ }
+    link: child
+    parent: aditi-recited
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.14-15"
+  - node: vasus
+    name: { en: Vasus, iast: Vasavaḥ }
+    link: child
+    parent: aditi-recited
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.15"
+  - node: rudras
+    name: { en: Rudras, iast: Rudrāḥ }
+    link: child
+    parent: aditi-recited
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.15"
+  - node: ashvins-recited
+    name: { en: Ashvins, iast: Aśvinau }
+    link: child
+    parent: aditi-recited
+    begetter: { entity: person.kashyapa }
+    alignKey: person.ashvins
+    locator: "3.13.15"
+  - node: daityas
+    name: { en: Daityas, iast: Daityāḥ }
+    link: child
+    parent: diti-recited
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.15"
+  - node: ashvagriva
+    name: { en: Ashvagriva, iast: Aśvagrīva }
+    link: child
+    parent: danu
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.16"
+  - node: naraka
+    name: { en: Naraka, iast: Naraka }
+    link: child
+    parent: kalaka-daughter-of-daksha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: kalaka-son
+    name: { en: Kalaka, iast: Kālaka }
+    link: child
+    parent: kalaka-daughter-of-daksha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: kraunchi
+    name: { en: Kraunchi, iast: Krauñcī }
+    link: child
+    parent: tamra
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: bhasi
+    name: { en: Bhasi, iast: Bhāsī }
+    link: child
+    parent: tamra
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: shyeni
+    name: { en: Shyeni, iast: Śyenī }
+    link: child
+    parent: tamra
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: dhritarashtri
+    name: { en: Dhritarashtri, iast: Dhṛtarāṣṭrī }
+    link: child
+    parent: tamra
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: shuki
+    name: { en: Shuki, iast: Śukī }
+    link: child
+    parent: tamra
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.17"
+  - node: nata
+    name: { en: Nata, iast: Natā }
+    link: child
+    parent: shuki
+    locator: "3.13.20"
+  - node: vinata
+    name: { en: Vinata, iast: Vinatā }
+    link: child
+    parent: nata
+    locator: "3.13.20"
+  - node: mrigi
+    name: { en: Mrigi, iast: Mṛgī }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.21"
+  - node: mrigamanda
+    name: { en: Mrigamanda, iast: Mṛgamandā }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.21"
+  - node: hari
+    name: { en: Hari, iast: Harī }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.21"
+  - node: bhadramada
+    name: { en: Bhadramada, iast: Bhadramadā }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.21"
+  - node: matangi
+    name: { en: Matangi, iast: Mātaṅgī }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.22"
+  - node: sharduli
+    name: { en: Sharduli, iast: Śārdūlī }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.22"
+  - node: shveta
+    name: { en: Shveta, iast: Śvetā }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.22"
+  - node: surabhi
+    name: { en: Surabhi, iast: Surabhī }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.22"
+  - node: surasa
+    name: { en: Surasa, iast: Surasā }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.22"
+  - node: kadru
+    name: { en: Kadru, iast: Kadrū }
+    link: child
+    parent: krodhavasha
+    begetter: { entity: person.kashyapa }
+    locator: "3.13.22"
+  - node: iravati
+    name: { en: Iravati, iast: Irāvatī }
+    link: child
+    parent: bhadramada
+    locator: "3.13.24"
+  - node: airavata
+    name: { en: Airavata, iast: Airāvata }
+    link: child
+    parent: iravati
+    locator: "3.13.24"
+  - node: rohini-daughter-of-surabhi
+    name: { en: Rohini, iast: Rohiṇī }
+    link: child
+    parent: surabhi
+    locator: "3.13.27"
+  - node: gandharvi
+    name: { en: Gandharvi, iast: Gandharvī }
+    link: child
+    parent: surabhi
+    locator: "3.13.27"
+  - node: garuda
+    name: { en: Garuda, iast: Garuḍa }
+    link: child
+    parent: vinata
+    locator: "3.13.32"
+  - node: aruna
+    name: { en: Aruna, iast: Aruṇa }
+    link: child
+    parent: vinata
+    locator: "3.13.32"
+  - node: sampati
+    name: { en: Sampati, iast: Saṃpāti }
+    link: child
+    parent: aruna
+    locator: "3.13.33"
+  # Jatayu calls himself the son of Shyeni; the verse gives no mother for his elder brother.
+  - node: jatayu
+    name: { en: Jatayu, iast: Jaṭāyu }
+    link: child
+    parent: aruna
+    mother: { node: shyeni }
+    locator: "3.13.33"
+review: { status: draft, author: claude-opus-5-5 }

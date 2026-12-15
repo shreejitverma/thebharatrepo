@@ -1,0 +1,74 @@
+id: person.agastya
+type: person
+kind: person
+names:
+  en: Agastya
+  iast: Agastya
+  native: अगस्त्य
+  alternates:
+    - Kumbhayoni
+  qualifier: sage of the south
+summary: >-
+  Agastya is the great seer of the south in the Valmiki Ramayana. He cursed Tataka and Maricha to be
+  rakshasas, destroyed the demons Vatapi and Ilvala, and gives Rama Vishnu's bow, Indra's quivers and a sword
+  in the Dandaka forest. In the Uttara Kanda he tells Rama the origins of the rakshasas and of Ravana.
+summaries:
+  kids: >-
+    Agastya is a powerful sage who made the southern forests safe. He once ate a demon who had disguised himself
+    as food. When Rama visits him in the forest, Agastya gives him a great bow and arrows.
+  teen: >-
+    Agastya marks the frontier of the epic's world: the south is his quarter, made safe by his victory over
+    Vatapi and Ilvala. He arms Rama for the forest years and, in the Uttara Kanda, narrates the history of
+    Lanka's rakshasas. In the critical text he does not teach Rama the Aditya Hridaya hymn.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Vishvamitra tells Rama that Agastya cursed Maricha to become a rakshasa and Tataka to take a hideous
+      man-eating form.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.9-11" }
+  - text: >-
+      Rama recalls how Agastya ate the demon Vatapi, disguised as a ram, and then destroyed his brother Ilvala.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.59-62" }
+  - text: >-
+      Agastya gives Rama Vishnu's bow, an arrow given by Brahma, two inexhaustible quivers from Indra and a golden
+      sword.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.11.29-34" }
+  - text: >-
+      In the Uttara Kanda Agastya comes with the seers of the south to greet Rama after his return and tells him
+      the history of the rakshasas.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.1.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.24.9" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

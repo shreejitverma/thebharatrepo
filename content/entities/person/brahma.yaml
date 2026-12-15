@@ -1,0 +1,81 @@
+id: person.brahma
+type: person
+kind: person
+names:
+  en: Brahma
+  iast: Brahmā
+  native: ब्रह्मा
+  alternates:
+    - Pitamaha
+    - Svayambhu
+    - Chaturmukha
+  shared:
+    - Prajapati
+  qualifier: the creator god, grandfather of the worlds
+summary: >-
+  Brahma, the four-faced creator and grandfather of the worlds, sets the Valmiki Ramayana in motion twice: he
+  grants Ravana the boon that leaves him open only to men, and he charges Valmiki to tell Rama's story in
+  verse. In Vasishtha's genealogy of the Ikshvakus he stands at the root of the line.
+summaries:
+  kids: >-
+    Brahma is the creator god with four faces. In the Ramayana he gives the demon king Ravana a boon that only a
+    human can defeat, and he asks the sage Valmiki to tell the story of Rama in poetry.
+  teen: >-
+    Brahma's boon explains the plot: Ravana asked to be safe from gods and demons but scorned to mention men, so
+    a god must be born human to end him. Brahma also appears to Valmiki after the first shloka is spoken and
+    tells him to compose the poem.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Ravana's austerities win him a boon from Brahma that protects him from many kinds of beings but not from
+      humans, whom he did not think worth naming; the gods learn from Brahma that a man must therefore kill him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.14.12-15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.15.4-6" }
+  - text: >-
+      After Valmiki's grief at the killing of a krauncha bird comes out as a shloka, Brahma visits him, says the
+      verse arose by his will, and tells him to recount the whole of Rama's deeds as he heard them from Narada.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.22-31" }
+  - text: >-
+      In the genealogy Vasishtha recites at Janaka's court, Brahma is the first of the Ikshvaku line, followed by
+      Marichi and Kashyapa.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.17" }
+  - text: >-
+      After Sita's ordeal by fire, Brahma tells Rama that he is the god Narayana and that Sita is Lakshmi, taken
+      human form to kill Ravana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.11-13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25-26" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.14.5" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,70 @@
+id: person.shabari
+type: person
+kind: person
+names:
+  en: Shabari
+  iast: Śabarī
+  native: शबरी
+  alternates:
+    - Sabari
+  qualifier: ascetic of the Pampa, servant of Matanga's disciples
+summary: >-
+  Shabari is a long-lived ascetic woman who served the disciples of the seer Matanga near Lake Pampa. Kabandha
+  tells Rama she awaits him, and when Rama and Lakshmana reach her hermitage she honours them, offers the
+  forest food she has gathered, and with Rama's leave enters the fire and goes to heaven. The critical text
+  has no episode of tasted berries.
+summaries:
+  kids: >-
+    Shabari was a holy woman who waited many years in the forest to meet Rama. When Rama finally came, she
+    welcomed him with fruits and roots she had gathered. Then she went to join her teachers in heaven.
+  teen: >-
+    Shabari is one of the forest ascetics who receive Rama in the Aranya Kanda. Kabandha calls her a shramani
+    and promises that seeing Rama will take her to heaven; she shows Rama the places of Matanga's disciples and
+    then gives herself to the fire. The tasting of berries belongs to later tellings.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Kabandha tells Rama that the ascetic Shabari, servant of Matanga's disciples, still lives by Pampa and will
+      go to heaven once she has seen him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.69.16-20" }
+  - text: >-
+      Shabari rises and clasps the feet of Rama and Lakshmana, and says she has gathered forest food from the
+      banks of the Pampa for Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.70.5-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.70.13" }
+  - text: >-
+      With Rama's leave she offers herself into the fire and, shining like flame, goes to the world where her
+      teachers dwell.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.70.24-27" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.69.19" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,100 @@
+id: person.indra
+type: person
+kind: person
+names:
+  en: Indra
+  iast: Indra
+  native: इन्द्र
+  alternates:
+    - Shakra
+    - Vasava
+    - Purandara
+    - Sahasraksha
+    - Shatakratu
+  qualifier: king of the gods
+summary: >-
+  Indra, also Shakra and Vasava, is the king of the gods and the commonest image of royal power in the Valmiki
+  Ramayana. He seduces Ahalya in her husband's form and is cursed by Gautama, visits the sage Sharabhanga, and
+  in the last battle sends his charioteer Matali with his chariot to Rama.
+summaries:
+  kids: >-
+    Indra is the king of the gods, who rides a chariot and holds the thunderbolt. In the Ramayana he sends his
+    own chariot and driver to help Rama fight Ravana. An old story tells how a sage cursed him for tricking
+    Ahalya.
+  teen: >-
+    The poem shows Indra in two lights. Vishvamitra tells how he deceived Ahalya by taking Gautama's form and
+    was cursed for it, while in the war Indra supports Rama by sending Matali with his chariot, bow and armour.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Disguised as the sage Gautama, Indra lies with Ahalya; caught by the returning Gautama, he is cursed and
+      loses his testicles.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.17-27" }
+  - text: >-
+      After slaying Vritra, Indra is seized by the sin of killing a brahmin, and the gods and seers bathe him to
+      cleanse it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.17-18" }
+  - text: >-
+      Rama sees Indra in his chariot at the hermitage of the sage Sharabhanga.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.4.4-8" }
+  - text: >-
+      In the final battle Matali brings Rama Indra's chariot, bow, armour and spear so that he can fight Ravana on
+      equal terms.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.90.8-11" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.5.15" }
+bonds:
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.17.7" }
+    note: >-
+      Stated in a simile: Kausalya with Rama shone as Aditi with her son, the wielder of the vajra.
+  - bond: cursed-by
+    target: person.gautama-rishi
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.27-28" }
+  - bond: cursed-by
+    target: person.gautama-rishi
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.30.25-29" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

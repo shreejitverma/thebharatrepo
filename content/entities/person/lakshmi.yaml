@@ -1,0 +1,72 @@
+id: person.lakshmi
+type: person
+kind: person
+names:
+  en: Lakshmi
+  iast: Lakṣmī
+  native: लक्ष्मी
+  alternates:
+    - Shri
+    - Padma
+  qualifier: goddess of fortune, consort of Vishnu
+summary: >-
+  Lakshmi, called Shri, is the goddess of fortune and splendour. In the Valmiki Ramayana she appears mostly as
+  the measure of beauty and royal glory, and Anasuya pairs her with Vishnu when she blesses Sita. After the
+  fire ordeal Brahma declares that Sita is Lakshmi.
+summaries:
+  kids: >-
+    Lakshmi, also called Shri, is the goddess of good fortune. In the Ramayana the wise woman Anasuya says Sita
+    will make Rama shine as Shri makes Vishnu shine, and the god Brahma later says Sita is Lakshmi herself.
+  teen: >-
+    The poem uses Shri, Lakshmi's other name, as the image of radiance and sovereignty. Two passages tie her to
+    the story's people: Anasuya's blessing, which likens Sita and Rama to Shri and Vishnu, and Brahma's hymn
+    after the ordeal by fire, which names Sita as Lakshmi.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Giving Sita garlands, garments and unguent, Anasuya says that with them Sita will grace her husband as Shri
+      graces Vishnu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.17-20" }
+  - text: >-
+      In his hymn to Rama after the fire ordeal, Brahma says that Sita is Lakshmi and Rama is Vishnu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.76.17" }
+bonds:
+  - bond: spouse-of
+    target: person.vishnu
+    telling: valmiki-ce
+    speaker: person.anasuya
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.19" }
+    note: >-
+      Said in a simile: Shri adorning Vishnu.
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5
