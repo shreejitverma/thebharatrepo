@@ -1,0 +1,60 @@
+id: site.kamashrama
+type: site
+kind: site
+names:
+  en: "Kama's hermitage"
+  iast: "Kāmāśrama"
+  native: कामाश्रम
+summary: >-
+  In the Valmiki Ramayana, Kama's hermitage stands where the Sarayu meets the Ganga. Vishvamitra tells Rama
+  that Kama was burnt to ashes there by Shiva's anger and lost his body, and the three spend the night with
+  the sages of the place.
+region: "At the Sarayu-Ganga confluence, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Vishvamitra relates that Kama assailed Shiva, the lord of the gods, while he practised austerities
+      here, and was burnt by his eye, so that he became bodiless, Ananga; the hermitage and its sages,
+      Shiva's disciples, date from then.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.10-15" }
+  - text: >-
+      The sages receive Rama and Lakshmana with water and hospitality, and the party spends the night at the
+      hermitage before crossing the river next day.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.22.16-19" }
+relations:
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: person.vishvamitra }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.22.19" }
+tags: [ramayana, ashrama]
+review: { status: draft, author: claude-opus-5-5 }
