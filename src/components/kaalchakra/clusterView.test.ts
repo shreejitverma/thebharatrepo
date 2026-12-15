@@ -46,7 +46,7 @@ describe('listRows and listOrder', () => {
     expect(rows.filter((r) => !r.members).map((r) => r.item.id)).toEqual([HOUSE]);
     const order = listOrder(rows).map((i) => i.id);
     expect(order).toHaveLength(13);
-    expect(order.indexOf(CLUSTER)).toBe(order.indexOf(group.members[0].id) - 1);
+    expect(order.indexOf(CLUSTER)).toBe(order.indexOf(group.members![0].id) - 1);
   });
 
   it('leaves out a cluster none of whose members passes the filters', () => {

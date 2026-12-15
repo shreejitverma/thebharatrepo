@@ -264,12 +264,12 @@ export default function River({ items, kinds, lens, selectedId, win, onWindow, o
             const titleEnd = LANE_TITLE_X + KIND_LABELS[k].length * LANE_TITLE_W_PER_CHAR;
             const names = new Map(list.map((m) => [m.key, m.item]));
             for (const l of laneLabels(
-              list.map((m) => ({ key: m.key, name: riverName(m.item), x0: m.x0, x1: m.x1, trad: m.trad })),
+              list.map((m) => ({ key: m.key, name: m.item.name, x0: m.x0, x1: m.x1, trad: m.trad })),
               titleEnd,
               width,
             )) {
               const item = names.get(l.key)!;
-              labels.push({ key: l.key, x: l.x, y: y + LABEL_BASELINE, text: riverName(item), active: item.id === selectedId });
+              labels.push({ key: l.key, x: l.x, y: y + LABEL_BASELINE, text: item.name, active: item.id === selectedId });
             }
             return (
               <g key={k}>
@@ -292,7 +292,7 @@ export default function River({ items, kinds, lens, selectedId, win, onWindow, o
                       onPointerEnter={(e) => onHover(item.id, e.clientX, e.clientY)}
                       onPointerLeave={(e) => onHover(null, e.clientX, e.clientY)}
                     >
-                      {/* A wheel cluster is one mark for many entries: a ring around its shape says so, and its label counts them. */}
+                      {/* A wheel cluster is one mark for many entries: a ring around its shape says so, and its tooltip and panel count them (traditional marks carry no lane label). */}
                       {item.members ? <circle cx={isPoint ? cx : (left + right) / 2} cy={y} r={active ? 11 : 9.5} fill="none" stroke={color} strokeWidth={1.4} opacity={0.6} /> : null}
                       {isPoint ? (
                         <circle className="kc-river__shape" cx={cx} cy={y} r={active ? 7 : 5.5} fill={trad ? 'var(--bg-elev)' : color} stroke={trad ? color : 'var(--bg-elev)'} strokeWidth={trad ? 2.2 : 1.2} />
@@ -354,9 +354,4 @@ export default function River({ items, kinds, lens, selectedId, win, onWindow, o
       </svg>
     </div>
   );
-}
-
-/** The label of a River mark: an entry's name, or a cluster's with the number of entries it stands for. */
-function riverName(item: Pick<KcCoreItem, 'name' | 'members'>): string {
-  return item.members ? `${item.name} (${item.members.length})` : item.name;
 }

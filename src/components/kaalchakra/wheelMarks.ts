@@ -57,7 +57,7 @@ export interface WheelMark {
 }
 
 /** Radius of a cluster's count badge, in viewBox units: large enough for three digits at the badge's font size. */
-export const BADGE_R = 13;
+export const BADGE_R = 16;
 
 /** The lens the static wheel (home page) shows. */
 export const STATIC_WHEEL_LENS: Lens = 'both';
@@ -174,7 +174,7 @@ function escapeAttr(value: string): string {
 }
 
 /** Font size of a cluster's count; three digits still fit the badge. */
-export const BADGE_FONT = 12;
+export const BADGE_FONT = 15;
 
 function badgeTextMarkup(badge: NonNullable<WheelMark['badge']>): string {
   const [x, y] = polar(badge.r, badge.a);

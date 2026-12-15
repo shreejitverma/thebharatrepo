@@ -2507,13 +2507,15 @@ a:hover {
   border-bottom: 0;
 }
 
-.kc-list__toggle {
+/* Over the row button rule above: a pill under the cluster's name column, not a full-width row. */
+.kc-list li .kc-list__toggle {
   display: inline-flex;
+  width: auto;
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  margin: 0 0 8px calc(9.5em + 24px);
-  padding: 4px 10px;
+  margin: 0 0 10px calc(9.5rem + 24px);
+  padding: 4px 12px 4px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--bg-elev);
@@ -2524,8 +2526,9 @@ a:hover {
   cursor: pointer;
 }
 
-.kc-list__toggle:hover {
+.kc-list li .kc-list__toggle:hover {
   border-color: var(--ink-faint);
+  background: var(--bg-elev);
   color: var(--ink);
 }
 
@@ -2558,7 +2561,7 @@ a:hover {
 }
 
 @media (max-width: 560px) {
-  .kc-list__toggle {
+  .kc-list li .kc-list__toggle {
     margin-left: 12px;
   }
 }

@@ -105,13 +105,16 @@ export default function Panel({ item, byId, onSelect, version, lens, cal, level,
         </p>
       ) : null}
       {t ? <EntityNames native={t.native} iast={t.iast} nativeLang={t.nativeLang} iastLang={t.iastLang} /> : null}
-      <div className="segmented level-tabs" role="group" aria-label="Reading level">
-        {(['adult', 'teen', 'kids'] as Level[]).map((l) => (
-          <button key={l} type="button" aria-pressed={level === l} onClick={() => onLevel(l)}>
-            {l === 'adult' ? 'Full' : l === 'teen' ? 'Teen' : 'Kids'}
-          </button>
-        ))}
-      </div>
+      {/* A cluster has one summary; its members carry the reading levels. */}
+      {item.members ? null : (
+        <div className="segmented level-tabs" role="group" aria-label="Reading level">
+          {(['adult', 'teen', 'kids'] as Level[]).map((l) => (
+            <button key={l} type="button" aria-pressed={level === l} onClick={() => onLevel(l)}>
+              {l === 'adult' ? 'Full' : l === 'teen' ? 'Teen' : 'Kids'}
+            </button>
+          ))}
+        </div>
+      )}
       {t ? (
         <p className="kc-panel__summary" lang={textLang}>
           {summaryFor(t, level)}
