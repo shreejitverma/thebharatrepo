@@ -5,7 +5,9 @@
  *
  * What counts:
  * - Every page needs a <title>, a meta description, exactly one <h1>, a canonical URL and an <html lang>; a page in
- *   another language than English needs that language in <html lang>.
+ *   another language than English needs that language in <html lang>. A page the caller names as having no canonical
+ *   (a noindex printable page) must carry none and be noindex; src/lib/seo/verify.ts holds the canonical and hreflang
+ *   rules that fail a build.
  * - Titles of 50 to 65 characters and descriptions of 120 to 160 are what search results show whole; outside that
  *   range is reported, not failed.
  * - Uniqueness counts only indexable pages that are their own canonical: a Hindi page shown in the English fallback is
@@ -13,7 +15,7 @@
  * - hreflang: every alternate a page names must name it back, with the same set of languages (Google ignores
  *   one-sided pairs).
  * - Internal links: the caller says which links a kind of page must carry (scripts/seo-audit.ts: a record page links
- *   its kind in the archive, the Kaalchakra and another record; an article links other articles).
+ *   its type's A to Z listing, the Kaalchakra and another record; an article links other articles).
  */
 
 export const TITLE_RANGE = [50, 65] as const;
@@ -129,10 +131,13 @@ export function audit(
   {
     expectLang,
     contentPage,
+    noCanonical = () => false,
     linkProblems = () => [],
   }: {
     expectLang: (url: string) => string;
     contentPage: (url: string) => boolean;
+    /** Pages that must be noindex and name no canonical URL (printable pages); none by default. */
+    noCanonical?: (url: string) => boolean;
     /** Internal links a page must have (its hub, the Kaalchakra, related pages), as problems; none by default. */
     linkProblems?: (head: PageHead) => string[];
   },
@@ -144,7 +149,10 @@ export function audit(
     if (!h.title) err('no <title>');
     if (!h.description) err('no meta description');
     if (h.h1 !== 1) err(`${h.h1} <h1> elements`);
-    if (!h.canonical) err('no canonical URL');
+    if (noCanonical(h.url)) {
+      if (h.canonical) err('a canonical URL on a page that must have none');
+      if (!h.noindex) err('indexable, but must be noindex');
+    } else if (!h.canonical) err('no canonical URL');
     if (h.lang !== expectLang(h.url)) err(`<html lang="${h.lang}">, expected "${expectLang(h.url)}"`);
     if (!h.ogImage) err('no og:image');
     if (contentPage(h.url) && !h.jsonLdTypes.includes('BreadcrumbList')) err('no BreadcrumbList');

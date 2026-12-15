@@ -112,7 +112,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
           `English, at the unprefixed URLs, is the source of every record. The site is also published in ${languages.length === 1 ? 'one other language' : `${languages.length} other languages`}, each under its language code:`,
           '',
           ...languages,
-          '- A page whose content is not translated yet shows the English text, marked as English, and names the English page as its canonical URL. Each page lists its versions in `<link rel="alternate" hreflang>`, and sitemap.xml lists every language version with its alternates.',
+          '- A page whose content is not translated yet shows the English text, marked as English, and names the English page as its canonical URL. Each page lists its versions in `<link rel="alternate" hreflang>`, and the sitemaps indexed by sitemap.xml list every indexable language version with its alternates.',
           '- The Markdown versions, this file and the open data are English; archive.json also carries every translation, under `translations.<code>`.',
           '',
         ]
@@ -161,7 +161,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '',
     '## Optional',
     '',
-    `- [Sitemap](${site}/sitemap.xml): every public page, with its last change`,
+    `- [Sitemap](${site}/sitemap.xml): an index of sitemaps listing every indexable page, with its last change`,
     ...feeds(g)
       .filter((f) => !f.category)
       .map((f) => `- [${f.locale === DEFAULT_LOCALE ? 'Atom feed' : `Atom feed in ${new Intl.DisplayNames(['en'], { type: 'language' }).of(LOCALES[f.locale].htmlLang)}`}](${site}${feedPath(f.locale)}): the ${FEED_LIMIT} newest added or changed records and articles${f.locale === DEFAULT_LOCALE ? `; each article category has its own, such as ${site}${feedPath(f.locale, 'history')}` : ''}`),

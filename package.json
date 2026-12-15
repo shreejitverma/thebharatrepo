@@ -24,6 +24,7 @@
     "agents:build": "tsx scripts/build-agent-files.ts",
     "og:build": "tsx scripts/build-og-images.ts",
     "seo:audit": "tsx scripts/seo-audit.ts",
+    "seo:verify": "tsx scripts/seo-verify.ts",
     "search:build": "tsx scripts/build-search.ts",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",

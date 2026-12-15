@@ -254,6 +254,25 @@ test.describe('printable pack', () => {
     expect(errors).toEqual([]);
   });
 
+  test('is noindex, follow with no canonical URL, and every link to it is nofollow', async ({ page }) => {
+    for (const prefix of ['', '/hi']) {
+      const print = `${prefix}${PATH}/print`;
+      await page.goto(`${prefix}${PATH}`);
+      const links = page.locator(`a[href="${print}"]`);
+      expect(await links.count(), prefix).toBeGreaterThan(0);
+      for (const rel of await links.evaluateAll((as) => as.map((a) => a.getAttribute('rel')))) expect(rel, prefix).toBe('nofollow');
+
+      await page.goto(print);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
+      // Its own links to printable pages (the language switcher, a translation notice) are nofollow too.
+      const own = await page.locator('a[href$="/print"]').evaluateAll((as) => as.map((a) => [a.getAttribute('href'), a.getAttribute('rel')]));
+      expect(own.length, prefix).toBeGreaterThan(0);
+      for (const [href, rel] of own) expect(rel, href!).toBe('nofollow');
+    }
+  });
+
   test('prints in light colours even in dark mode', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark', media: 'print' });
     await page.goto(`${PATH}/print`);

@@ -17,6 +17,7 @@ import { debateHref, debatePlacement, placementLabel, visibleDebates } from '@/l
 import { markdownAlternate } from '@/lib/agents/pages';
 import { primaryDating } from '@/components/kaalchakra/shared';
 import { toKcItem } from '@/lib/content/kaalchakra';
+import { kaalchakraFocusHref } from '@/lib/content/hrefs';
 import { withTraditionMark } from '@/lib/content/lens';
 import { citationId, reviewStatusText, type CitationRef } from '@/lib/content/schema';
 import { articleRef, langAttr, type LocalizedGraph } from '@/lib/content/translations';
@@ -164,7 +165,7 @@ export default async function DebatePage({ params }: { params: Params }) {
             items={getIndex(locale)}
             dating={place}
             selfId={null}
-            focusHref={`/kaalchakra?id=${encodeURIComponent(d.relatedEntities[0])}&view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`}
+            focusHref={kaalchakraFocusHref(u, d.relatedEntities[0])}
             i18n={i18n}
             lang={(id) => langAttr(g, id)}
           />

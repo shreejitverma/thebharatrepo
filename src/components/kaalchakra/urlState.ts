@@ -15,9 +15,12 @@
  *   region  Map viewport: a named region, or "lon,lat,span" after panning or zooming
  *
  * Defaults are omitted so the shortest URL is the canonical one. Parsing never throws: an unknown or
- * malformed value falls back to its default.
+ * malformed value falls back to its default. Parsing accepts the parameters in any order and encoding; serialising
+ * writes them through kaalchakraQuery (src/lib/content/hrefs.ts), the serializer the server's deep links use too, so a
+ * canonical link is never rewritten on load.
  */
 
+import { formatWindow, kaalchakraQuery, roundWindowEdge, type KaalchakraQuery } from '@/lib/content/hrefs';
 import { KINDS, type Kind } from '@/lib/content/labels';
 import type { KcCoreItem } from '@/lib/content/kaalchakra';
 import { LENSES, type Lens } from '@/lib/content/lens';
@@ -129,7 +132,8 @@ export function parseState(search: string, items: ReadonlyMap<string, StateItem>
   if (live && items.has(live)) s.sel = live;
   const w = p.get('win');
   if (w) {
-    const [a, b] = w.split(',').map(Number);
+    // Rounded as kaalchakraQuery writes it, so the state read from a link serialises back to that link.
+    const [a, b] = w.split(',').map((x) => roundWindowEdge(Number(x)));
     if (Number.isFinite(a) && Number.isFinite(b) && a >= 0 && b <= 1 && b - a > 0.0004) s.win = { start: a, end: b };
   }
   const lv = p.get('level');
@@ -145,29 +149,44 @@ export function parseState(search: string, items: ReadonlyMap<string, StateItem>
   return s;
 }
 
-/** Query string for a state, without the leading "?", in URLSearchParams encoding. `items` is the map parseState reads. */
+/**
+ * Query string for a state, without the leading "?", in the canonical order and encoding of kaalchakraQuery.
+ * `items` is the map parseState reads.
+ */
 export function serialise(s: State, items: ReadonlyMap<string, StateItem>): string {
-  const p = new URLSearchParams();
+  const q: KaalchakraQuery = {};
+  if (s.sel) q.id = s.sel;
   // Reduced motion changes the default view, so its readers always get an explicit view: their links then open the same view for everyone.
-  if (s.view !== DEFAULT.view || prefersReducedMotion()) p.set('view', s.view);
-  if (s.lens !== DEFAULT.lens) p.set('lens', s.lens);
-  if (s.cal !== DEFAULT.cal) p.set('cal', s.cal);
-  if (s.kinds.length !== KINDS.length) p.set('kinds', s.kinds.join(','));
-  if (s.q) p.set('q', s.q);
-  if (s.sel) p.set('id', s.sel);
-  if (s.view === 'river' && (s.win.start > 0 || s.win.end < 1)) p.set('win', `${s.win.start.toFixed(5)},${s.win.end.toFixed(5)}`);
-  if (s.level !== 'adult') p.set('level', s.level);
+  if (s.view !== DEFAULT.view || prefersReducedMotion()) q.view = s.view;
+  const win = { start: roundWindowEdge(s.win.start), end: roundWindowEdge(s.win.end) };
+  if (s.view === 'river' && (win.start > 0 || win.end < 1)) q.win = formatWindow(win);
+  if (s.lens !== DEFAULT.lens) q.lens = s.lens;
+  if (s.cal !== DEFAULT.cal) q.cal = s.cal;
+  if (s.kinds.length !== KINDS.length) q.kinds = s.kinds.join(',');
+  if (s.q) q.q = s.q;
+  if (s.level !== 'adult') q.level = s.level;
   // Like `win`, the map parameters are written only while their view is open.
   if (s.view === 'map') {
     if (s.t !== null) {
-      p.set('t', String(s.t));
-      if (s.zoom !== DEFAULT_TIME_ZOOM) p.set('zoom', s.zoom);
+      q.t = String(s.t);
+      if (s.zoom !== DEFAULT_TIME_ZOOM) q.zoom = s.zoom;
     }
     // The region is left out only when parsing would infer the same one, so a link always reopens the view it was made from.
     const region = serialiseRegion(s.region);
-    if (region !== serialiseRegion(inferredRegion(s.sel, items))) p.set('region', region);
+    if (region !== serialiseRegion(inferredRegion(s.sel, items))) q.region = region;
   }
-  return p.toString();
+  return kaalchakraQuery(q);
+}
+
+/**
+ * Whether a query string (without "?") is exactly what serialise writes for the state it opens, so following a link
+ * with it never makes the Kaalchakra rewrite the address on load. Its `id` is taken to name an entry (whether it does
+ * is checked elsewhere); a selection's inferred region is the same on both sides, so no entry data is needed.
+ */
+export function isCanonicalQuery(search: string): boolean {
+  const id = new URLSearchParams(search).get('id');
+  const items = new Map<string, StateItem>(id ? [[id, {}]] : []);
+  return serialise(parseState(search, items), items) === search;
 }
 
 export function hrefFor(pathname: string, query: string): string {

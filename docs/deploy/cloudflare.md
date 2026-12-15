@@ -213,6 +213,8 @@ Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_A
 A deploy uploads only the files whose content changed since the last version.
 Vercel keeps deploying from its own Git integration; the two are independent.
 The deploy build checks out the whole history, so the sitemap dates every page by its last commit (Vercel's shallow clone dates only recent changes).
+The sitemap index and its children (`/sitemap.xml`, `/sitemaps/<section>-<code>.xml`) are plain files of the export: the asset layer serves them as `application/xml` with no rule of their own in `_headers`, `_redirects` or `run_worker_first`, and they count as six files against the file limit.
+Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers") and the click-depth check of `scripts/check-click-depth.ts` (every indexable record within three static links of a home page; `README.md`, "Titles and descriptions"); any problem fails the build, so it cannot be deployed.
 
 `wrangler.jsonc` names no route or custom domain.
 A deploy therefore changes only what the Worker serves, never which hostnames reach it: Wrangler 4.171.0 publishes routes and custom domains only when the configuration lists some (`triggersDeploy` in its source), so the ones attached in the dashboard are left alone.

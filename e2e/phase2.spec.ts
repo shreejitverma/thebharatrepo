@@ -346,7 +346,7 @@ test.describe('Map view', () => {
     await expect(page.locator('.kc-map-svg')).toBeVisible();
     await page.locator('.kc-canvas').focus();
     await page.keyboard.press('+');
-    await expectUrl(page, /region=[\d.]+%2C[\d.]+%2C[\d.]+/);
+    await expectUrl(page, /region=[\d.]+,[\d.]+,[\d.]+/);
     const zoomed = new URL(page.url()).searchParams.get('region');
     await page.keyboard.press('Shift+ArrowRight');
     await expect.poll(() => new URL(page.url()).searchParams.get('region')).not.toBe(zoomed);

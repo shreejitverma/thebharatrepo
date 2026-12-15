@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { localePath, splitLocale, type Locale } from '@/i18n/locales';
+import { linkRel } from '@/lib/content/hrefs';
 
 export interface SwitcherLanguage {
   code: Locale;
@@ -83,6 +84,7 @@ export default function LanguageSwitcher({
                   className={l.systemFace ? 'lang-switch__system-face' : undefined}
                   lang={l.htmlLang}
                   hrefLang={l.htmlLang}
+                  rel={linkRel(path)}
                   aria-current={l.code === locale ? 'true' : undefined}
                   onClick={(e) => {
                     e.currentTarget.href = `${href}${window.location.search}${window.location.hash}`;

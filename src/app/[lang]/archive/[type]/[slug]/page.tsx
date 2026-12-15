@@ -20,12 +20,15 @@ import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/s
 import { breadcrumbJsonLd, entityJsonLd } from '@/lib/agents/jsonld';
 import { markdownAlternate } from '@/lib/agents/pages';
 import { entityHref, primaryAnchor, toKcItem } from '@/lib/content/kaalchakra';
+import { kaalchakraFocusHref, kaalchakraHref } from '@/lib/content/hrefs';
 import { debateHref, debatesForEntity } from '@/lib/content/debates';
 import { learnHref, pathsForEntity } from '@/lib/content/learning';
 import { rankDatings, summarizeDatings } from '@/lib/content/lens';
 import { relationGroups } from '@/lib/content/relations';
 import { familyIsEmpty, kinshipOf } from '@/lib/content/kinship';
 import { primaryTellingOf } from '@/lib/epics/corpus';
+import { relatedRecords } from '@/lib/content/related-records';
+import { typeListingHref } from '@/lib/content/listing';
 import { isTraditional, citationId, reviewStatusText, type ReadingLevel } from '@/lib/content/schema';
 import { langAttr } from '@/lib/content/translations';
 import { verifiedImage } from '@/lib/content/verification';
@@ -34,7 +37,7 @@ import { yearToUnit } from '@/lib/time/scale';
 import { basemapExtentText, onBasemap } from '@/components/kaalchakra/mapState';
 import TranslationNotice from '@/components/TranslationNotice';
 import { fmt, plural } from '@/i18n/format';
-import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/locales';
 import { rich } from '@/i18n/rich';
 import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
 
@@ -96,7 +99,6 @@ export default async function EntityPage({ params }: { params: Params }) {
   const primary = ordered[0];
   const anchor = primary.range.best ?? (primary.range.earliest + primary.range.latest) / 2;
   const u = yearToUnit(anchor);
-  const focus = `/kaalchakra?id=${encodeURIComponent(e.id)}`;
   const index = new Map(getIndex(locale).map((i) => [i.id, i]));
   // Entities inside a relation group run in time order, so successions read left to right.
   const when = (id: string) => {
@@ -122,6 +124,9 @@ export default async function EntityPage({ params }: { params: Params }) {
   const family = kinshipOf(g).get(e.id);
   const firstTelling = primaryTellingOf(g, e);
   const levels: ReadingLevel[] = ['adult', ...(e.summaries?.teen ? (['teen'] as const) : []), ...(e.summaries?.kids ? (['kids'] as const) : [])];
+  // Ids, relations, sources and datings are the same in every language, so the English graph decides, and every language lists the same records.
+  const source = getGraph();
+  const related = relatedRecords(source.entities, source.inbound, e.id).map((r) => relationNode(r.id)).filter((n) => n !== undefined);
   const debates = debatesForEntity(g, e.id);
   const paths = pathsForEntity(g, e.id);
   const src = (ref: Parameters<typeof citationId>[0]) => {
@@ -142,9 +147,9 @@ export default async function EntityPage({ params }: { params: Params }) {
         }}
       />
       <JsonLd data={entityJsonLd(g, e)} />
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.archive, path: '/archive' }, { name: t.labels.kind[e.kind], path: `/archive#${e.kind}` }, { name: e.names.en, path: entityHref(e.id) }])} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: t.common.nav.archive, path: '/archive' }, { name: t.archive.types[e.type], path: typeListingHref(e.type) }, { name: e.names.en, path: entityHref(e.id) }])} />
       <nav className="breadcrumbs" aria-label={x.breadcrumb} data-pagefind-ignore>
-        <Link href={href('/archive')} prefetch={false}>{t.common.nav.archive}</Link> / <Link href={href(`/archive#${e.kind}`)} prefetch={false}>{t.labels.kind[e.kind]}</Link>
+        <Link href={href('/archive')} prefetch={false}>{t.common.nav.archive}</Link> / <Link href={href(typeListingHref(e.type))} prefetch={false}>{t.archive.types[e.type]}</Link>
       </nav>
       <TranslationNotice state={g.state(e.id)} path={entityHref(e.id)} i18n={i18n} />
       <div className="entity-head">
@@ -158,7 +163,7 @@ export default async function EntityPage({ params }: { params: Params }) {
             <p className="muted">
               {fmt(x.place, { name: e.location.name, lat: coordinate(e.location.lat, x.compass.N, x.compass.S), lon: coordinate(e.location.lon, x.compass.E, x.compass.W) })}{' '}
               {onBasemap(e.location) ? (
-                <Link href={href(`${focus}&view=map`)} prefetch={false}>{x.showOnMap}</Link>
+                <Link href={href(kaalchakraHref({ id: e.id, view: 'map' }))} prefetch={false}>{x.showOnMap}</Link>
               ) : (
                 <span data-testid="place-beyond-map">{fmt(x.beyondMap, { extent: basemapExtentText(t.map.basemap) })}</span>
               )}
@@ -180,7 +185,7 @@ export default async function EntityPage({ params }: { params: Params }) {
       </div>
 
       <div data-pagefind-ignore>
-        <KaalchakraStrip items={getIndex(locale)} dating={primary} selfId={e.id} focusHref={`${focus}&view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`} i18n={i18n} lang={(id) => langAttr(g, id)} />
+        <KaalchakraStrip items={getIndex(locale)} dating={primary} selfId={e.id} focusHref={kaalchakraFocusHref(u, e.id)} i18n={i18n} lang={(id) => langAttr(g, id)} />
       </div>
 
       <h2 data-pagefind-ignore>{x.when}</h2>
@@ -261,6 +266,23 @@ export default async function EntityPage({ params }: { params: Params }) {
       {family && firstTelling && !familyIsEmpty(family) ? <FamilyPanel g={g} e={e} family={family} primary={firstTelling} i18n={i18n} /> : null}
 
       <RelationGraph name={e.names.en} groups={groups} node={relationNode} i18n={i18n} lang={lang} />
+
+      {related.length ? (
+        <section aria-labelledby="related" data-pagefind-ignore>
+          <h2 id="related">{x.related}</h2>
+          <p className="muted" style={{ marginTop: 0, maxWidth: 860 }}>{x.relatedNote}</p>
+          <ul className="relations">
+            {related.map((r) => (
+              <li key={r.href}>
+                {/* An untranslated name is tagged as English on the link; its date, written in the page's language, is not. */}
+                <Link href={r.href} prefetch={false} lang={r.lang}>
+                  {r.name} <span lang={r.lang ? LOCALES[locale].htmlLang : undefined}>{r.when}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {debates.length ? (
         <div data-pagefind-ignore>

@@ -206,6 +206,7 @@ Identifiers are linked only when verified: DOI, ISBN and OCLC always, a URL only
   Both are published in the e2e build only: `npm run build` names no content root, the open data export reads `content/` and `_content/` alone, and `next.config.ts` refuses `CONTENT_ROOTS` with the fixture root in a Vercel or Cloudflare deployment build; `src/lib/content/phase3.test.ts` checks all three.
   On Cloudflare a second guard stands behind that one: `scripts/cloudflare-deploy.ts` uploads only a build stamped as made for deployment, and never the e2e export ([Deployment](#deployment)).
 - Learning paths (`/learn`) have ordered steps, a quiz scored in the browser, per-viewer progress in `localStorage`, and a printable pack at `/learn/<slug>/print` with the answer key on its own page.
+  A pack is `noindex, follow` and names no canonical URL or `hreflang` alternates, and every link to one is `rel="nofollow"` (`linkRel` in `src/lib/content/hrefs.ts`), so crawlers spend nothing on pages kept out of the index.
   Choices show in the order written; `content:validate` rejects a quiz of three or more questions whose correct answers all share one position.
 - The reading level (Full, Teen, Kids) is chosen with the switcher on entity pages and in the Kaalchakra panel; it is read from `?level=` first, then `localStorage`, and applied before paint by an inline script in the root layout (`src/lib/reading-level.ts`).
 - Native-script names carry `lang` tags derived from their script (`src/lib/content/script.ts`); `content:validate` prints a warning with the count of entities missing `names.iast` or `names.native`.
@@ -228,6 +229,11 @@ The Kaalchakra axis is piecewise: logarithmic for deep time, linear for history,
 
 All four views share one URL, so any moment is a link.
 Defaults are omitted; parsing and serialising live in `src/components/kaalchakra/urlState.ts`.
+Every Kaalchakra URL, the client's own history writes and the server's deep links from archive, article, debate and learning pages alike, is written by one serializer, `kaalchakraQuery` in `src/lib/content/hrefs.ts`, so a state has exactly one URL.
+Its canonical parameter order is `id`, `view`, `win`, `lens`, `cal`, `kinds`, `q`, `level`, `t`, `zoom`, `region`: `id`, `view`, `win` first, the order the server's links have always used, so links already indexed keep their URL.
+Commas stay literal, and `win` always has five decimals (`WIN_DECIMALS`), rounded the same way on parse and on write.
+The Kaalchakra therefore leaves a canonical link exactly as it is on load; a link in another order or encoding is still read, then rewritten in place to its canonical form.
+`npm run seo:audit` reports any built page whose Kaalchakra link is not canonical, and robots.txt keeps these state URLs out of the crawl ([For agents and crawlers](#for-agents-and-crawlers)).
 
 | Parameter | Meaning |
 |---|---|
@@ -240,12 +246,12 @@ Defaults are omitted; parsing and serialising live in `src/components/kaalchakra
 | `zoom` | Map time window around `t`: `era`, `millennium`, `century` (default) or `decade` |
 | `region` | Map viewport: `subcontinent` (default), `wide`, `northwest`, `ganga`, `west`, `deccan`, `south`, `east`, or `lon,lat,span` after panning or zooming |
 
-Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,event&region=ganga`.
+Example: `/kaalchakra?view=map&lens=scholarship&kinds=site,event&t=-268&zoom=decade&region=ganga`.
 
 ## Map view
 
 - Shows every entity that has a `location`, clustered when markers would overlap, with an accessible list of the same entries below the map.
-- A deep link to an entry (`?view=map&id=`) with no `region` opens on the default region when it holds the place, else on the wide region, else (a place in the far west or east of the basemap, such as western Europe or China) on a view centred on the place and kept clear of the basemap's edge; that view is left out of the URL like a named one.
+- A deep link to an entry (`?id=&view=map`) with no `region` opens on the default region when it holds the place, else on the wide region, else (a place in the far west or east of the basemap, such as western Europe or China) on a view centred on the place and kept clear of the basemap's edge; that view is left out of the URL like a named one.
 - A place beyond the basemap (`onBasemap` in `mapState.ts`: outside `MAP_LIMITS`, or within half a degree of its cut edge), such as London or Chicago, is never drawn, not even at the edge.
   Its entry stays in the list and in the counts, where it is counted apart from entries a pan would bring into view; selecting it keeps the region and says, under the status line, that the place lies beyond the map; and its entity page says so instead of offering "Show on the map".
 - Every marker, numbered cluster, extent and route is a button with an accessible name and a focus ring: Tab reaches them in time order, Enter or Space opens one, and a cluster hands focus to its members as it splits.
@@ -276,6 +282,7 @@ Every entity page draws its relations as a tree, merging both declarations of on
 
 - `archive.json` includes schema version 3, tellings, lineages, wheel clusters, the kinship `bonds` of each entity, entities, sources, article frontmatter and inline citation metadata, corrections, learning paths, published debates, and under `translations.<locale>` every usable translation (entities, source notes and learning paths in full; articles as title and summary, without the body, as for English).
   Version 2 added `translations`; every field of version 1 is unchanged.
+  Version 3 added the kinship fields (`tellings`, `lineages`, `clusters`, and on records `bonds`, `attested`, `corpus`, a claim's `telling` and a source's `locatorScheme`); every field of version 2 is unchanged.
   A debate with `published: false` is never exported: the archive schema rejects it, so neither the export nor a re-import can carry a draft.
   `npm run content:review-queue` still lists every unpublished debate, marked as awaiting owner approval.
 - `entities.csv` covers core entity fields plus `primaryDate`, the entity's primary dating as the site writes it.
@@ -333,14 +340,15 @@ Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compr
 
 ## For agents and crawlers
 
-Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read the whole site; robots.txt blocks and discourages no one.
+Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read every page of the site; robots.txt blocks and discourages no crawler.
+The only URLs it keeps out of the crawl are the Kaalchakra's state URLs, `/kaalchakra?...` and `/hi/kaalchakra?...`: the bare Kaalchakra and every entry's own page stay open.
 Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudflare, not in this repository.
 `scripts/build-agent-files.ts` (`npm run agents:build`, run by `content:build`) writes these as static files into `public/`, so no function serves them; the builders are pure functions in `src/lib/agents/`.
 
 | URL | What |
 |---|---|
-| `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
-| `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack, in every language it is published in (below). `lastmod` is the last first-parent commit that changed the page's content files, and for a language version also its translation files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`; the versions of one page always share a file. |
+| `/robots.txt` | One `User-agent: *` group with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, `Disallow: /kaalchakra?` and `Disallow: /hi/kaalchakra?` (one per language, `KAALCHAKRA_STATE_DISALLOW` in `src/lib/agents/robots.ts`), `Allow: /`, and the `Sitemap` line. The Kaalchakra's state parameters make a near-endless set of URLs that all canonicalize to the bare page, and crawling them spent the crawl budget the archive records need; `/kaalchakra` itself stays allowed. Nothing else is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
+| `/sitemap.xml`, `/sitemaps/<section>-<code>.xml` | A sitemap index and its children, one per section and language: `archive-en.xml`, `archive-hi.xml` (the archive index, every record type's A to Z listing and every record), `articles-en.xml`, `articles-hi.xml` (the home page, the Kaalchakra, the categories and their articles, learning paths, published debates and the other site pages) and `sources-en.xml` (the indexable source pages). They list every canonical, indexable page (below) and nothing else: never a `noindex` page, a draft debate, `/search`, a printable pack, a Markdown rendition, a redirect source or an address with a query string. `lastmod` is a content date, never the build time: an article's own `updated` (else `date`), as its page's `dateModified` says; for every other page the last first-parent commit that changed its content files, and for a language version also its translation files (`contentFileDates` in `scripts/content-commit-date.ts`, one pass over the history). A shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. A child past 50,000 URLs or 50 MB continues in `<section>-<code>-2.xml`. |
 | `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, the other languages and how much is translated into each, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
 | `/feed.xml`, `/hi/feed.xml`, `/<category>/feed.xml`, `/hi/<category>/feed.xml` | Atom feeds (RFC 4287, `src/lib/agents/feed.ts`) of the 100 newest added or changed entities and articles in each language, and of each article category's articles, dated by git exactly as the sitemap's `lastmod` (a page the build cannot date is left out). A Hindi feed lists only pages with a Hindi translation, in Hindi; a category feed is written, and named by its category page, only where the category has an article in that language. Every page names its language's feed in `<link rel="alternate" type="application/atom+xml">`; `llms.txt`, `auth.md` and the API catalog name the feeds too. |
 | `/.well-known/agent-skills/index.json` | An [Agent Skills](https://agentskills.io) index with one skill, `research-the-bharat-repo`: how to find, weigh and cite the archive's evidence-graded pages. |
@@ -368,7 +376,16 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
 - Languages: the structured data of a page is built from the graph the page renders, so it carries the page's text, and its URLs are the page's language's (`/hi/...`).
   `inLanguage` is the language the record's text is in: `hi` on a translated Hindi page, `en` on a Hindi page that shows the English fallback.
   Each language edition is its own `WebSite` (`https://www.thebharatrepo.com/#website`, `.../hi#website`) with its own `SearchAction`; the `Dataset` is one, and lists every language `archive.json` carries.
-- The sitemap lists a page in a language only where it is a page of its own there, as its `hreflang` alternates say (`docs/i18n.md`): interface pages and source pages in every language; an entity, article or learning path in English and each language with a usable translation of it; a debate in English only.
+- The sitemaps list a page in a language only where it is a page of its own there and may be indexed (`PublicPage.indexable` in `src/lib/agents/pages.ts`), as its `hreflang` alternates say (`docs/i18n.md`): interface pages in every language; an entity, article or learning path in English and each language with a usable translation of it; a debate in English only; a source page in English only, and only when it is indexable.
+- Source pages are thin by nature, so most are kept out of the index (`src/lib/seo/indexing.ts`): every `/hi/sources/*` page is `noindex, follow`, since it repeats the English bibliographic data under translated labels, and an English source page is `noindex, follow` when fewer than `MIN_SOURCE_CITATIONS` (2) articles, archive records and corrections cite the work.
+  No source page carries `hreflang`, in its head or in the sitemap, because at most one language version is indexable.
+  An indexable source page adds a block built from the archive's own data: the records that cite the work, each with its dating and summary, under the work's type and identifiers.
+  This is indexing only: every source page is still built and linked from the bibliography and from the records that cite it, and its Markdown rendition, the open data, the MCP and A2A endpoints, search and `llms.txt` are unchanged.
+  `npm run agents:build` prints how many source pages fall on each side, and how many URLs each sitemap lists.
+- `hreflang` in the sitemaps pairs only versions that are both indexable: every version of a page carries the same `xhtml:link` set, with `x-default` naming the English URL, each version in its own language's file.
+- The Cloudflare build checks all of this on the export before it may be deployed (`scripts/seo-verify.ts`, rules in `src/lib/seo/verify.ts`, run by `scripts/build-cloudflare.ts`; `npm run seo:verify` runs it again on a finished `out/`).
+  It fails the build when a sitemap URL is `noindex`, has a query string, is a printable pack or a redirect source, or is not a built page that is its own canonical URL; when a page has more than one canonical URL, an indexable page has none, or a canonical URL names another page that is `noindex`; and when `hreflang` is one-sided, names a `noindex` page, sits on a `noindex` page, or has an `x-default` that is not the English URL.
+  A `noindex` page may have no canonical URL (a printable pack has none) or name itself (a thin source page).
   A Hindi URL that shows the English fallback is canonical to the English page, so it is never listed; a page in several languages lists each version with `xhtml:link` alternates for all of them and `x-default` (the English URL).
   The languages come from `src/i18n/locales.ts` (`LOCALES` in `src/lib/agents/sitemap.ts` is derived from it); `src/lib/agents/crawl.test.ts` checks every content page's listed languages against its own `generateMetadata` canonical URL.
 - Markdown alternates are on English pages only: a rendition is English, so on a Hindi page a `type="text/markdown"` alternate would name another text as the same page in another format.
@@ -392,7 +409,7 @@ WebMCP: in a browser that exposes `document.modelContext`, every page registers 
 
 DNS-AID: `npx tsx scripts/dns-aid.ts` prints the SVCB and TXT records to publish under `_agents.thebharatrepo.com`; nothing in the repository changes DNS.
 
-Sizes at 2,116 entities (measured 2026-12-06): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped as one stream), `sitemap.xml` 2.6 MB (114 KB gzipped) for 6,455 URLs, 4,337 English and 2,118 Hindi (633 KB for the 4,337 English URLs alone; each page in two languages carries three `xhtml:link` alternates per version), `llms.txt` 46 KB and `robots.txt` 1.5 KB, together 18.1 MB more in `public/`.
+Sizes at 2,116 entities (measured 2026-12-15): 4,321 Markdown files, 15.5 MB raw (about 3.6 KB each, 6.6 MB gzipped file by file, 3.4 MB as one stream), the `sitemap.xml` index under 1 KB and its five children 1.5 MB together (94 KB gzipped, each file alone) for 4,450 URLs, 3,245 English and 1,205 Hindi (the largest, `archive-en.xml`, is 709 KB for 2,136 URLs; a record in both languages carries three `xhtml:link` alternates per version, a source page none), `llms.txt` 48 KB and `robots.txt` 1.7 KB, together 17.1 MB more in `public/`.
 The step itself took 6 to 22 s on a heavily loaded laptop.
 The JSON-LD adds about 1 KB compressed to an entity page and 1.5 KB to an article (it is in both the HTML and the RSC payload), well inside the Lighthouse transfer budget.
 
@@ -415,9 +432,10 @@ A page that sets `openGraph` replaces the root layout's whole block, because Nex
 
 ### Titles and descriptions
 
-`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, a record or article page without a `BreadcrumbList`, an entity page without links to its kind in the archive, the Kaalchakra and another record, or an article without a link to another article.
+`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, a record or article page without a `BreadcrumbList`, an entity page without links to its type's A to Z listing, the Kaalchakra and another record, an article without a link to another article, or a Kaalchakra link not in the canonical form the Kaalchakra writes itself.
 `--strict` exits 1 on any error, `--json <file>` writes the whole report.
 Uniqueness counts only indexable pages that are their own canonical, since a Hindi page in the English fallback repeats the English page by design.
+A printable pack is the exception to the canonical rule: it is an error for one to carry a canonical URL or to lack `noindex`.
 
 The templates that make titles and descriptions (`src/lib/seo/text.ts`):
 
@@ -439,7 +457,19 @@ Measured on the full build of 2026-12-06 (8,708 pages, 6,857 indexable and their
 The titles still over 65 characters are names and bibliographic titles that are long in themselves (1,173 English source titles and 174 entity names), written whole without the site name; those under 50 are short names whose fuller forms would pass 65.
 The descriptions under 120 are summaries that are short in themselves, which are not padded.
 
-Internal links, checked by the same audit: every entity page links its kind in the archive (the breadcrumb), the Kaalchakra at its place ("Open in Kaalchakra" and, for a mapped place, "Show on the map"), its neighbours in time (the strip) and its related records (the relation tree); every article lists up to four other articles under "Related reading" (`src/lib/content/related.ts`), ranked by the records both are about, then by records related to its records, then by its category, nearest in time first, and never an unrelated one.
+Internal links, checked by the same audit: every entity page links its type's A to Z listing (the breadcrumb), the Kaalchakra at its place ("Open in Kaalchakra" and, for a mapped place, "Show on the map"), its neighbours in time (the strip), its connections (the relation tree) and up to eight related records; every article lists up to four other articles under "Related reading" (`src/lib/content/related.ts`), ranked by the records both are about, then by records related to its records, then by its category, nearest in time first, and never an unrelated one.
+
+Record type listings: `/archive/<type>` and `/archive/<type>/page/<n>` (and `/hi/...`) list every record of one type A to Z in the page's language, 150 to a page (`LISTING_PAGE_SIZE`, `src/lib/content/listing.ts`), as plain server-rendered links.
+The footer of every page links each type's first page, in the page's language and, named in its own language, in every other, and every page of a type links every other, so from the home page `/` and from a language's home page every record is at most three static links away (footer, listing page, record) without the whole-archive page `/archive`, which also links them all.
+The listings are public, indexable pages in every language (`publicPages` in `src/lib/agents/pages.ts`), so `archive-en.xml` and `archive-hi.xml` list them with the records.
+A leading English article does not decide where a name files ("The Battle of Plassey" is under B).
+No record slug may be `page`, the listing's page directory (`src/lib/content/listing.test.ts`).
+
+Related records (`src/lib/content/related-records.ts`): up to eight records the page does not already link as connections, ranked by a polity both are connected to, then any other record both are connected to, then shared sources weighted by how specific each source is, with an overlapping period and then the nearest date breaking ties; records of the same type and period fill a short list.
+They are worked out from the English graph, so every language lists the same records.
+
+`scripts/check-click-depth.ts`, run by `scripts/build-cloudflare.ts` before it stamps the build as deployable, reads the static export and fails the build when an indexable record (not noindex, its own canonical) is more than three clicks from the home page `/` or from its language's home page, over every page and again with `/archive` left out.
+On the build of 2026-12-15 (3,188 indexable records, English and Hindi, each measured from `/` and from its language's home page): at most three clicks over every page (3,014 at two, 174 at three) and without `/archive` (1,800 at two, 1,388 at three).
 
 ## Deployment
 

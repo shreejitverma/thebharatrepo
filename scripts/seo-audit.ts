@@ -1,15 +1,18 @@
 /**
  * Audits the titles and meta of every built page (src/lib/seo/audit.ts): a unique <title> of 50 to 65 characters, a
- * unique meta description of 120 to 160, one <h1>, a canonical URL, reciprocal hreflang, <html lang> in the page's
- * language, an og:image, a BreadcrumbList on record and article pages, and the internal links of a record page (its kind
- * in the archive, the Kaalchakra, another record) and of an article (other articles).
+ * unique meta description of 120 to 160, one <h1>, a canonical URL (none on a noindex printable page), reciprocal
+ * hreflang, <html lang> in the page's language, an og:image, a BreadcrumbList on record and article pages, and the
+ * internal links of a record page (its type's A to Z listing, the Kaalchakra, another record) and of an article (other
+ * articles). Every Kaalchakra deep link on any page must be in the canonical form the Kaalchakra writes itself
+ * (src/lib/content/hrefs.ts kaalchakraQuery).
  *
  *   npx tsx scripts/seo-audit.ts                 the build in .next (npm run build)
  *   npx tsx scripts/seo-audit.ts --out            the Cloudflare export in out/ (npm run build:cloudflare)
  *   npx tsx scripts/seo-audit.ts --json report.json [--strict]
  *
  * Prints counts and the first offenders of each kind. Exit code 1 with --strict when any page has an error (a missing
- * title, description, canonical, og:image or breadcrumb, h1 count other than 1, wrong lang, one-sided hreflang);
+ * title, description, canonical, og:image or breadcrumb, a canonical or no noindex on a printable page, h1 count other
+ * than 1, wrong lang, one-sided hreflang, a missing internal link, a Kaalchakra link not in canonical form);
  * duplicates and lengths are reported only, since a few short titles (an index page named "Archive") are right.
  */
 
@@ -17,9 +20,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../src/lib/content/load';
 import { SITE_URL } from '../src/lib/content/site-url';
-import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES } from '../src/i18n/locales';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath } from '../src/i18n/locales';
+import { isCanonicalQuery } from '../src/components/kaalchakra/urlState';
 import { audit, readHead, type AuditProblem, type PageHead } from '../src/lib/seo/audit';
 import { CATEGORIES } from '../src/lib/content/labels';
+import { isPrintPath } from '../src/lib/content/hrefs';
 
 const args = process.argv.slice(2);
 const fromExport = args.includes('--out');
@@ -75,9 +80,11 @@ function main() {
     const l = localeOf(u);
     return l === DEFAULT_LOCALE ? p : p.slice(l.length + 1) || '/';
   };
+  const KAALCHAKRA_PATHS = new Set(LOCALE_CODES.map((l) => localePath(l, '/kaalchakra')));
   const ARTICLE = new RegExp(`^/(${CATEGORIES.join('|')})/[^/#?]+$`);
   const report = audit(heads, {
     expectLang: (u) => LOCALES[localeOf(u)].htmlLang,
+    noCanonical: (u) => isPrintPath(localPath(u)),
     contentPage: (u) => {
       const p = localPath(u);
       return /^\/(archive\/[^/]+\/[^/]+|sources\/[^/]+|learn\/[^/]+|debates\/[^/]+|[a-z-]+\/[^/]+)$/.test(p) && !p.endsWith('/print');
@@ -86,12 +93,21 @@ function main() {
       const path = h.url.slice(SITE_URL.length);
       const prefix = path.slice(0, path.length - localPath(h.url).length);
       const problems: string[] = [];
-      if (/^\/archive\/[^/]+\/[^/]+$/.test(localPath(h.url))) {
-        if (!h.links.some((l) => l.startsWith(`${prefix}/archive#`))) problems.push('no link to its kind in the archive');
+      const record = /^\/archive\/([^/]+)\/[^/]+$/.exec(localPath(h.url));
+      if (record) {
+        if (!h.links.includes(`${prefix}/archive/${record[1]}`)) problems.push("no link to its type's A to Z listing");
         if (!h.links.some((l) => l.startsWith(`${prefix}/kaalchakra`))) problems.push('no link to the Kaalchakra');
         if (!h.links.some((l) => l !== path && /\/archive\/[^/]+\/[^/#?]+$/.test(l))) problems.push('no link to another record');
       }
       if (ARTICLE.test(localPath(h.url)) && !h.links.some((l) => l !== path && ARTICLE.test(l.slice(prefix.length)))) problems.push('no related reading');
+      // A Kaalchakra deep link must be in the form the Kaalchakra itself writes, or loading it rewrites the address,
+      // which a crawler records as a redirect.
+      for (const l of h.links) {
+        const at = l.indexOf('?');
+        if (at < 0 || !KAALCHAKRA_PATHS.has(l.slice(0, at))) continue;
+        const query = l.slice(at + 1).split('#')[0];
+        if (!isCanonicalQuery(query)) problems.push(`Kaalchakra link not in canonical form: ${l}`);
+      }
       return problems;
     },
   });

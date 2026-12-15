@@ -43,6 +43,12 @@
     "listSeparator": ", ",
     "note": "Note",
     "citedIn": "Cited in the archive",
+    "records": {
+      "heading": "Archive records that cite this source",
+      "profile": "{type}. {identifiers}.",
+      "profileBare": "{type}.",
+      "identifierSeparator": "; "
+    },
     "none": "0 records cite this source.",
     "summary": "Cited by {list} and {last}.",
     "counts": {

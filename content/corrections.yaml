@@ -2914,3 +2914,10 @@
   reason: The Harvard Library catalogue record for ISBN 9788186685365 (OCLC 55032850) gives New Delhi, Wisdom Tree, 2004; 2009 came from a bookseller listing.
   sources:
     - src.shivaji-2004-mohiniyattam
+- date: 2026-12-15
+  target: /archive/event/vardhamana-comments-on-gangesha
+  before: The record credited all three works Vardhamana commented on, including the Nyayalilavati, to Udayana.
+  after: The record credits the Nyayakusumanjali and Kiranavali to Udayana and the Nyayalilavati to Vallabha.
+  reason: The Nyayalilavati is the Vaisheshika treatise of Vallabha (Vallabhacarya), not of Udayana; Vardhamana's commentary on it is the Nyayalilavatiprakasha. Found while translating the record into Hindi.
+  sources:
+    - src.potter-1992-nyaya-vaisesika-gangesa-raghunatha

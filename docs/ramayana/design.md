@@ -82,7 +82,7 @@ The grammar is in STYLE.md section 17 and `src/lib/content/locators.ts`.
 
 `bonds: [{ bond, target, role?, parentage?, telling, sources, note? }]`.
 
-Derived when the site is built, and never authored: parents, children, full siblings (both birth parents shared within a telling), half-siblings (one shared birth parent), co-wives and in-laws.
+Derived when the site is built, and never authored: parents, children, full siblings (both birth parents shared within a telling), half-siblings (one shared birth parent, and a different one recorded for each on the other side), siblings (one shared, and the telling silent on the other parent), co-wives and in-laws.
 Inverse labels come from the message catalogue, as `relationInbound` does for relations.
 
 The validator rejects:
@@ -178,6 +178,7 @@ Choices made while building, each within the decisions above:
 
 - `corpus` is a field holding a list (`corpus: [ramayana]`), not a tag and not a single value.
   A figure can belong to more than one corpus, and reading the existing `ramayana` tag as the marker would have required `attested` on records phase 1 may not touch.
+  A figure in more than one clustered corpus is gathered by the cluster of the corpus it lists first, so the order of the list chooses its mark on the wheel.
 - A bond's `sources` are citations that must each carry a locator.
   Decision 3 makes the locator part of what a bond states, so a bare source id is rejected.
 - A cluster row is `{ id, label, summary, hub, corpus, kind }`.

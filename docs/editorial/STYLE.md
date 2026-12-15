@@ -545,7 +545,7 @@ Record both statements in the same telling, each as its own bond with its own lo
 The validator accepts them: the same statement twice (same target, kind, role or relation, and telling) is the only duplicate, and two birth fathers or two birth mothers in one telling are a warning when they are cited to different places and an error only when cited to the same place.
 
 Never author what the build derives.
-From the bonds of one telling it derives the parents and children, full siblings (both birth parents shared), half-siblings (one shared), siblings by adoption or fostering, co-wives, and parents-in-law and children-in-law.
+From the bonds of one telling it derives the parents and children, full siblings (both birth parents shared), half-siblings (one shared, and a different one recorded for each on the other side), siblings (one shared, and the telling silent on the other parent of either), siblings by adoption or fostering, co-wives, and parents-in-law and children-in-law.
 Divine, boon and emanation parentage is shown and derives nothing: two figures fathered by the same deity are not thereby siblings.
 The site words a bond as "As told in <telling> <locator>".
 
@@ -616,5 +616,6 @@ These rules hold for the Ramayana and, with the corpus name changed, for any sto
 - The date of the events is the subject of an existing debate page; a corpus entity carries the traditional reckoning as grade D and does not restate that debate.
 - A wheel cluster (`content/clusters.yaml`) gathers the members of the corpus that carry only traditional datings into one mark on the Kaalchakra, with a count.
   An entity of the corpus that scholarship dates (a text, a festival, a modern dispute, a retelling) is never clustered and keeps its own mark at its scholarly date.
+  An entity in more than one clustered corpus is gathered by the cluster of the corpus it lists first in `corpus`, so list its home corpus first.
   Members keep their pages and their datings.
 - New records are `review.status: draft` with the drafting model or person as `author`, and every drafted batch is reviewed by a different model or person before it is merged.

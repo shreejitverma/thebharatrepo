@@ -337,8 +337,8 @@ test.describe('wheel motion', () => {
     });
 
     test('the Kaalchakra link adds one history entry, so Back and Forward each take one press', async ({ page }) => {
-      const ashoka = new RegExp(`/kaalchakra\\?view=list&id=${ASHOKA.replace('.', '\\.')}$`);
-      await page.goto(`/kaalchakra?view=list&id=${ASHOKA}`);
+      const ashoka = new RegExp(`/kaalchakra\\?id=${ASHOKA.replace('.', '\\.')}&view=list$`);
+      await page.goto(`/kaalchakra?id=${ASHOKA}&view=list`);
       await expect(page.locator('.kc-panel h2')).toHaveText('Ashoka');
       const entries = await page.evaluate(() => window.history.length);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Kaalchakra' }).click();

@@ -329,7 +329,7 @@ const emptyFamily = (): Family => ({ parents: [], children: [], spouses: [], sib
 /** Parentages that make a household: the ones siblings by adoption and in-laws are derived through. Divine, boon and emanation parents are shown, and derive nothing. */
 const HOUSEHOLD: readonly Parentage[] = ['birth', 'adoptive', 'foster'];
 
-const TERM_ORDER: readonly KinTerm[] = ['father', 'mother', 'spouse', 'full-sibling', 'half-sibling', 'adoptive-sibling', 'child', 'co-wife', 'co-husband', 'co-spouse', 'parent-in-law', 'child-in-law'];
+const TERM_ORDER: readonly KinTerm[] = ['father', 'mother', 'spouse', 'full-sibling', 'half-sibling', 'sibling', 'adoptive-sibling', 'child', 'co-wife', 'co-husband', 'co-spouse', 'parent-in-law', 'child-in-law'];
 
 /**
  * The family of every entity that has one, derived from the authored bonds. `tellingOrder` lists the telling ids
@@ -384,19 +384,28 @@ export function deriveKinship(holders: Iterable<BondHolder>, tellingOrder: reado
     }
   }
 
-  // Siblings, per telling: full when both birth parents are shared, half when one is; a parent shared through an
-  // adoption or a fostering makes siblings by adoption, unless the telling already makes the two siblings by birth.
+  // Siblings, per telling: full when both birth parents are shared, half when one is and the telling gives each a
+  // different birth parent of the other role, and plain siblings when it is silent on that other parent (a missing
+  // mother is not a different mother). A parent shared through an adoption or a fostering makes siblings by
+  // adoption, unless the telling already makes the two siblings by birth.
   for (const [telling, parents] of parentsIn) {
     const children = childrenIn.get(telling)!;
     for (const [x, own] of parents) {
-      const birth = own.filter((p) => p.parentage === 'birth').map((p) => p.parent);
+      const birthEdges = own.filter((p) => p.parentage === 'birth');
+      const birth = birthEdges.map((p) => p.parent);
       const found = new Map<string, { term: KinTerm; via: Set<string> }>();
       for (const edge of own.filter((p) => HOUSEHOLD.includes(p.parentage))) {
         for (const { child: y, parentage } of children.get(edge.parent) ?? []) {
           if (y === x || !HOUSEHOLD.includes(parentage)) continue;
-          const theirs = (parents.get(y) ?? []).filter((p) => p.parentage === 'birth').map((p) => p.parent);
+          const theirEdges = (parents.get(y) ?? []).filter((p) => p.parentage === 'birth');
+          const theirs = theirEdges.map((p) => p.parent);
           const shared = birth.filter((p) => theirs.includes(p));
-          const term: KinTerm = shared.length === 0 ? 'adoptive-sibling' : shared.length === 2 && birth.length === 2 && theirs.length === 2 ? 'full-sibling' : 'half-sibling';
+          const differ = (['father', 'mother'] as const).some((role) => {
+            const a = birthEdges.filter((p) => p.role === role).map((p) => p.parent);
+            const b = theirEdges.filter((p) => p.role === role).map((p) => p.parent);
+            return a.length > 0 && b.length > 0 && !a.some((p) => b.includes(p));
+          });
+          const term: KinTerm = shared.length === 0 ? 'adoptive-sibling' : shared.length === 2 && birth.length === 2 && theirs.length === 2 ? 'full-sibling' : differ ? 'half-sibling' : 'sibling';
           const entry = found.get(y) ?? { term, via: new Set<string>() };
           for (const p of term === 'adoptive-sibling' ? [edge.parent] : shared) entry.via.add(p);
           found.set(y, entry);

@@ -194,8 +194,9 @@ export function sourceNode(s: Source, id?: string): JsonLd {
 
 /**
  * The source record page: the work itself, described by this page. A source page is interface text around
- * bibliographic fields that are never translated, so it is a page of its own in every language (as its hreflang
- * says): the page is in the page's language whatever the language of the work.
+ * bibliographic fields that are never translated, so it is a page of its own in every language (its own canonical
+ * URL; only the English one may be indexed, src/lib/seo/indexing.ts): the page is in the page's language whatever
+ * the language of the work.
  */
 export function sourcePageJsonLd(locale: Locale, s: Source): JsonLd {
   const page = pageUrl(locale, sourceHref(s.id));
