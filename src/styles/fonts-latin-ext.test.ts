@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
  * The latin-ext subsets of Noto Serif and Noto Sans (scripts/fonts-subset-latin-ext.py, public/fonts/README.md).
  * Each face is two @font-face rules: a small subset of the Google file holding the transliteration characters the site
  * uses, and the unmodified Google file for the rest of Google's latin-ext range. A page whose latin-ext characters all
- * fall in the subset downloads 13 to 17 KB instead of 160 to 230 KB; search results did so before their first result
+ * fall in the subset downloads 11 to 15 KB instead of 160 to 230 KB; search results did so before their first result
  * painted. These tests fail when content uses a latin-ext character the subset does not hold, which would quietly
  * bring the large file back onto that page, and when the two ranges stop covering Google's range exactly.
  */

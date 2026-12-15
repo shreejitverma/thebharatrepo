@@ -11,8 +11,7 @@ IAST character (a, i, u with macron, r, s, n, t, d, m, h with dot below, s acute
 one in their first result, so that download sat on their LCP path. For each face in FACES this script writes:
 
   * a subset of the Google file holding only the latin-ext code points the site needs: every one that occurs in
-    content/, _content/ or src/ (text files, test files excluded), plus the full IAST, ISO 15919 and Perso-Arabic
-    transliteration set (INDOLOGICAL), so a new article in the usual schemes needs no new subset;
+    content/, _content/ or src/ (text files, test files excluded);
   * the @font-face rules for the face in src/styles/fonts.css, between its BEGIN and END markers: the subset with
     exactly the code points it holds as its unicode-range, and the unmodified Google file with the rest of Google's
     latin-ext range. The two ranges are disjoint and together are Google's range, so a character outside the subset
@@ -55,12 +54,6 @@ LATIN_EXT_RANGE = (
 LATIN_RANGE = (
     "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, "
     "U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-)
-
-# Indological transliteration, upper and lower case: IAST and ISO 15919 (Sanskrit and the Dravidian letters), the dot
-# above of Bengali and Odia, Perso-Arabic names in the usual schemes, and the breve of short vowels.
-INDOLOGICAL = (
-    "ĀāĪīŪūĒēŌōŚśṚṛṜṝḶḷḸḹṄṅṬṭḌḍṆṇṢṣṂṃṀṁḤḥṞṟṈṉḺḻḴḵẎẏẒẓŻżṮṯḎḏḪḫḲḳĠġẔẕẖʾʿĂăĔĕĬĭŎŏŬŭ"
 )
 
 
@@ -158,9 +151,7 @@ def font_face(face: Face, file_name: str, unicode_range: str) -> str:
 
 def main() -> int:
     latin_ext = parse_ranges(LATIN_EXT_RANGE)
-    wanted = (used_code_points() | {ord(ch) for ch in INDOLOGICAL}) & (
-        latin_ext - parse_ranges(LATIN_RANGE)
-    )
+    wanted = used_code_points() & (latin_ext - parse_ranges(LATIN_RANGE))
     css = FONTS_CSS.read_text(encoding="utf-8")
 
     for face in FACES:

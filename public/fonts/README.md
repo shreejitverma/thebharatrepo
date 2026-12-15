@@ -23,8 +23,8 @@ Two subsets with no character anywhere on the site, cyrillic-ext and greek-ext, 
 
 Google's latin-ext files of Noto Serif (both styles) and Noto Sans are 160 to 230 KB, and a page fetched one for a single IAST character (ā, ṣ, ś, ṇ and the like).
 Search results set such a character in their first excerpt, so that download sat on their LCP path.
-`scripts/fonts-subset-latin-ext.py` cuts each of those three files down to the latin-ext characters the site uses: every one in a text file under `content/`, `_content/` or `src/` (tests excluded), plus the full IAST, ISO 15919 and Perso-Arabic transliteration set, so a new article in the usual schemes needs no new subset.
-The result is `v1/<family>-<style>-latin-ext-iast-<hash>.woff2`, 13 to 17 KB, with the same outlines, metrics, variable weight axis, OpenType layout and name records (copyright and licence included) as the file it is cut from.
+`scripts/fonts-subset-latin-ext.py` cuts each of those three files down to the latin-ext characters the site uses: every one in a text file under `content/`, `_content/` or `src/` (tests excluded).
+The result is `v1/<family>-<style>-latin-ext-iast-<hash>.woff2`, 11 to 15 KB, with the same outlines, metrics, variable weight axis, OpenType layout and name records (copyright and licence included) as the file it is cut from.
 It is a Modified Version under the SIL Open Font License; Noto declares no Reserved Font Name, so the family name is kept, and the licence above covers it.
 
 Each of those faces has two `@font-face` rules in `src/styles/fonts.css`, written by the script between its `BEGIN` and `END` markers: the subset with exactly the characters it holds as its `unicode-range`, and the unmodified Google file with the rest of Google's latin-ext range.
