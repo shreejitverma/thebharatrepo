@@ -1,0 +1,63 @@
+id: site.ashoka-vanika-ayodhya
+type: site
+kind: site
+names:
+  en: "Ashoka garden of Ayodhya"
+  iast: "Ayodhyā-aśokavanikā"
+  native: अयोध्या अशोकवनिका
+  qualifier: "Rama's palace garden"
+summary: >-
+  In the Uttarakanda of the Valmiki Ramayana, the Ashoka garden is Rama's palace garden in Ayodhya, fragrant
+  with sandal, aloe and flowering trees, where he spends his afternoons with Sita. There Sita, pregnant,
+  tells him she wishes to visit the hermitages on the Ganga. It is distinct from Ravana's Ashoka grove in
+  Lanka.
+region: "Ayodhya, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Having sent the Pushpaka away, Rama enters the Ashoka garden, set with sandal, aloe, mango, deodar and
+      many flowering trees.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.41.1-4" }
+  - text: >-
+      Seeing that Sita is with child, Rama asks what she wishes, and she says she longs to visit the holy
+      hermitages of the seers on the Ganga's bank and stay even one night among them.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.41.20-25" }
+relations:
+  - { kind: related-to, target: site.ayodhya }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: event.sita-abandoned }
+  - { kind: related-to, target: site.ashoka-vanika, note: "Ravana's grove in Lanka, a different place." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.41.1" }
+tags: [ramayana, garden]
+review: { status: draft, author: claude-opus-5-5 }

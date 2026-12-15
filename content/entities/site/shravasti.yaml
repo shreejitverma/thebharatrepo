@@ -1,0 +1,61 @@
+id: site.shravasti
+type: site
+kind: site
+names:
+  en: "Shravasti"
+  iast: "Śrāvatī"
+  native: श्रावती
+  alternates:
+    - "Shravati"
+  qualifier: "Lava's city in the Ramayana"
+summary: >-
+  In the Uttarakanda of the Valmiki Ramayana, Shravati is the lovely city Rama founds for his son Lava when
+  he divides the kingdom. H. D. Sankalia identifies it with Shravasti, the ruined city at Sahet-Mahet.
+location: { name: "Sahet-Mahet, Shravasti (identification)", lat: 27.52, lon: 82.05 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      The messengers tell Shatrughna that Rama has made the lovely city called Shravati for Lava and
+      Kushavati for Kusha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.98.4-5" }
+  - text: >-
+      H. D. Sankalia takes Lava's capital Shravati to be Shravasti, identified as Sahet-Mahet, the capital
+      of Kosala in the Buddha's time, which excavation shows to be at least as old as the Painted Grey Ware.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "p. 137" }
+relations:
+  - { kind: related-to, target: person.lava }
+  - { kind: related-to, target: polity.kosala, note: "The historical Kosala, whose capital Shravasti was in the Buddha's time." }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.98.5" }
+tags: [ramayana, city]
+review: { status: draft, author: claude-opus-5-5 }
