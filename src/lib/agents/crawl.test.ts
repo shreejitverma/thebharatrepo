@@ -314,12 +314,13 @@ describe('sitemap.xml', () => {
     const drafts = g.debates.filter((d) => !d.published);
     expect(drafts.map((d) => d.slug)).toContain('e2e-unpublished-fixture');
     for (const d of drafts) expect(paths).not.toContain(`/debates/${d.slug}`);
-    expect([...paths].filter((p) => /^\/search|\/print$/.test(p))).toEqual([]);
+    expect([...paths].filter((p) => /^(?:\/[a-z]{2})?\/search$|\/print$/.test(p))).toEqual([]);
     // Markdown renditions exist for exactly the content pages.
     expect(pages.filter((p) => p.markdown).length).toBe(g.entities.size + g.articles.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
     const sitemaps = buildSitemaps(
       pages.filter((p) => p.indexable.length).map((p) => ({ path: p.path, versions: p.indexable.map((code) => ({ locale: LOCALES.find((l) => l.code === code)!, lastModified: null })) })),
     );
+    // The search page itself is never listed; a record whose slug merely contains "search" may be.
     // The real site: the index and the five children, each far inside the protocol's limits.
     expect(Object.keys(sitemaps)).toEqual(['sitemap.xml', 'sitemaps/archive-en.xml', 'sitemaps/archive-hi.xml', 'sitemaps/articles-en.xml', 'sitemaps/articles-hi.xml', 'sitemaps/sources-en.xml']);
     const { 'sitemap.xml': children, ...counts } = sitemapCounts(sitemaps);
@@ -327,7 +328,7 @@ describe('sitemap.xml', () => {
     expect(Object.values(counts).reduce((a, b) => a + b, 0)).toBe(pages.reduce((n, p) => n + p.indexable.length, 0));
     for (const [name, xml] of Object.entries(sitemaps)) {
       expect(Buffer.byteLength(xml), name).toBeLessThan(50 * 1024 * 1024);
-      expect(xml, name).not.toMatch(/<loc>[^<]*(\?|\/print<|\.md<|\/search)/);
+      expect(xml, name).not.toMatch(/<loc>[^<]*(\?|\/print<|\.md<|\/search<)/);
     }
     expect(sitemaps['sitemaps/sources-en.xml']).not.toContain('xhtml:link');
     expect(Object.keys(sitemaps).join(' ')).not.toContain('sources-hi');
