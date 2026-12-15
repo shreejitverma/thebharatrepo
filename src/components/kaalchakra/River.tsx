@@ -287,10 +287,13 @@ export default function River({ items, kinds, lens, selectedId, win, onWindow, o
                       key={key}
                       className="kc-mark"
                       data-active={active}
+                      data-cluster={item.members ? '' : undefined}
                       onClick={() => click(item.id)}
                       onPointerEnter={(e) => onHover(item.id, e.clientX, e.clientY)}
                       onPointerLeave={(e) => onHover(null, e.clientX, e.clientY)}
                     >
+                      {/* A wheel cluster is one mark for many entries: a ring around its shape says so, and its tooltip and panel count them (traditional marks carry no lane label). */}
+                      {item.members ? <circle cx={isPoint ? cx : (left + right) / 2} cy={y} r={active ? 11 : 9.5} fill="none" stroke={color} strokeWidth={1.4} opacity={0.6} /> : null}
                       {isPoint ? (
                         <circle className="kc-river__shape" cx={cx} cy={y} r={active ? 7 : 5.5} fill={trad ? 'var(--bg-elev)' : color} stroke={trad ? color : 'var(--bg-elev)'} strokeWidth={trad ? 2.2 : 1.2} />
                       ) : (
