@@ -84,7 +84,7 @@ relations:
   - { kind: related-to, target: person.nila }
   - { kind: related-to, target: person.akampana }
   - { kind: related-to, target: cosmology.treta-yuga }
-  - { kind: related-to, target: artifact.ravana-shakti }
+  - { kind: related-to, target: artifact.svayambhu-spear }
 corpus:
   - ramayana
 attested:
