@@ -1,0 +1,189 @@
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+/**
+ * The epic surfaces over the fictional two-house family of e2e/fixtures/content: the family panel on person pages,
+ * the family trees, the lineages and the /ramayana hub. Needs the end-to-end build, which loads the fixture root and
+ * puts the fixture persons in the ramayana corpus: `npm run build:e2e` (or `npm run build:cloudflare:e2e` with
+ * E2E_TARGET=cloudflare).
+ *
+ * Every landmark here is matched by its tag and attributes, never by a named role query (docs/testing/firefox-axe-crash.md).
+ */
+
+const p = (name: string) => `person.e2e-fixture-${name}`;
+const FIRST = 'e2e-fixture-first-telling';
+const SECOND = 'e2e-fixture-second-telling';
+
+async function axeClean(page: Page, include: string) {
+  const results = await new AxeBuilder({ page }).include(include).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length} nodes) e.g. ${v.nodes[0]?.target.join(' ')}`)).toEqual([]);
+}
+
+const node = (page: Page, id: string) => page.locator(`.tree__node[data-id="${id}"]`);
+
+test.describe('family panel', () => {
+  test('lists the family with where each link is stated, and links into the tree', async ({ page }) => {
+    await page.goto('/archive/person/e2e-fixture-heir');
+    const panel = page.locator('section.family');
+    await expect(panel.locator('h2')).toHaveText('Family');
+    const parents = panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Parents' }) });
+    await expect(parents.locator('.kin')).toHaveCount(3);
+    await expect(parents.locator('.kin', { hasText: 'the sky deity' })).toContainText('by divine parentage');
+    await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Siblings' }) }).locator('.kin')).toHaveText([/the twin prince\s*full sibling/, /the younger prince\s*half-sibling/]);
+    // A slaying reads as a phrase before the other person.
+    await expect(panel.locator('.family__group', { has: page.locator('dt', { hasText: 'Other bonds' }) }).locator('.kin')).toContainText(/slew\s*Test fixture: the rival lord/);
+    // Tap a locator: the telling, the place and the source open below it.
+    const cite = parents.locator('.kin', { hasText: 'the elder king' }).locator('details.cite');
+    await expect(cite.locator('summary')).toContainText('1.4.1');
+    await cite.locator('summary').click();
+    await expect(cite.locator('.cite__pop')).toBeVisible();
+    await expect(cite.locator('.cite__told')).toHaveText('As told in Test fixture: first telling');
+    await expect(cite.locator('.cite__pop')).toContainText('the first recension of a fictional epic');
+    await expect(panel.locator('figure.family-mini svg')).toBeVisible();
+    await expect(panel.locator('.family__tree a')).toHaveAttribute('href', `/ramayana/tree/e2e-fixture-first-house#focus=${p('heir')}`);
+    await axeClean(page, 'section.family');
+  });
+
+  test('shows the first telling and labels another when it is chosen', async ({ page }) => {
+    await page.goto('/archive/person/e2e-fixture-found-princess');
+    const panel = page.locator('section.family');
+    await expect(panel.locator(`input[value="${FIRST}"]`)).toBeChecked();
+    const rival = panel.locator('.kin', { hasText: 'the rival lord' });
+    const adoptive = panel.locator('.kin', { hasText: 'the neighbour king' }).first();
+    await expect(rival).toBeHidden();
+    await expect(adoptive).toBeVisible();
+    await panel.locator('label', { hasText: 'second telling' }).click();
+    await expect(rival).toBeVisible();
+    await expect(rival.locator('.kin__telling')).toHaveText('As told in Test fixture: second telling');
+    await expect(adoptive).toBeHidden();
+    await panel.locator('label', { hasText: 'All tellings' }).click();
+    await expect(rival).toBeVisible();
+    await expect(adoptive).toBeVisible();
+  });
+
+  test('gives schema.org kinship from the first telling only', async ({ page }) => {
+    await page.goto('/archive/person/e2e-fixture-heir');
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const record = blocks.map((b) => JSON.parse(b)).flatMap((d) => d['@graph'] ?? []).find((n: { '@type': string }) => n['@type'] === 'Person');
+    expect(record.parent.map((x: { name: string }) => x.name).sort()).toEqual(['Test fixture: the elder king', 'Test fixture: the first queen']);
+    expect(record.spouse.map((x: { name: string }) => x.name)).toEqual(['Test fixture: the found princess']);
+    expect(record.sibling.map((x: { name: string }) => x.name).sort()).toEqual(['Test fixture: the twin prince', 'Test fixture: the younger prince']);
+    const found = JSON.stringify(record);
+    expect(found).not.toContain('sky deity');
+  });
+});
+
+test.describe('family tree', () => {
+  test('draws every person and line, and lists them all', async ({ page }) => {
+    await page.goto('/ramayana/tree');
+    await expect(page.locator('h1')).toHaveText('All houses together');
+    await expect(page.locator('.tree__node')).toHaveCount(11);
+    await expect(page.locator('.tree-list li[data-id]')).toHaveCount(11);
+    // Every line of the drawing has its citation in the list, which the popover reads.
+    const edges = await page.locator('.tree__edges [data-e]').evaluateAll((els) => els.map((e) => e.getAttribute('data-e')));
+    expect(edges.length).toBeGreaterThan(8);
+    for (const e of edges) await expect(page.locator(`#cite-${e}`)).toHaveCount(1);
+    // The marriage that joins the two houses is marked.
+    await expect(page.locator('.tree__edges .tree__edge--marriage.is-joining')).toHaveCount(1);
+    await axeClean(page, '.tree');
+  });
+
+  test('pans, zooms, collapses and switches telling', async ({ page }) => {
+    await page.goto('/ramayana/tree');
+    const frame = page.locator('.tree__frame[data-live]');
+    await expect(frame).toBeVisible();
+    const svg = page.locator('.tree__svg');
+    const viewBox = () => svg.getAttribute('viewBox');
+    const start = await viewBox();
+    const box = (await frame.boundingBox())!;
+    await page.mouse.move(box.x + 40, box.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 140, box.y + 90, { steps: 5 });
+    await page.mouse.up();
+    const panned = await viewBox();
+    expect(panned).not.toBe(start);
+    await page.locator('.tree__tool').first().click();
+    const zoomed = (await viewBox())!.split(' ').map(Number);
+    expect(zoomed[2]).toBeLessThan(panned!.split(' ').map(Number)[2]);
+    await page.getByRole('button', { name: 'Fit' }).click();
+
+    // Collapse the elder king: his sons go, the found princess (of the other house) stays.
+    await node(page, p('elder-king')).locator('[data-toggle]').click();
+    await expect(node(page, p('heir'))).toBeHidden();
+    await expect(node(page, p('found-princess'))).toBeVisible();
+    await expect(node(page, p('elder-king')).locator('[data-toggle]')).toHaveAttribute('aria-expanded', 'false');
+    await node(page, p('elder-king')).locator('[data-toggle]').click();
+    await expect(node(page, p('heir'))).toBeVisible();
+
+    // The second telling: the rival lord's fatherhood appears, the first telling's lines go.
+    await expect(node(page, p('rival-lord'))).toBeHidden();
+    await page.locator('.tree .telling-filter label', { hasText: 'second telling' }).click();
+    await expect(node(page, p('rival-lord'))).toBeVisible();
+    await expect(node(page, p('elder-king'))).toBeHidden();
+    await expect(page.locator(`.tree__edge.is-variant[data-t~="${SECOND}"]`)).toHaveCount(1);
+  });
+
+  test('opens where a line is stated', async ({ page }) => {
+    await page.goto('/ramayana/tree');
+    await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
+    const edge = page.locator('.tree__edge--divine .tree__edge-hit');
+    await edge.dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
+    const pop = page.locator('.tree__pop');
+    await expect(pop).toBeVisible();
+    await expect(pop).toContainText('As told in Test fixture: first telling');
+    await expect(pop).toContainText('1.4.3-5');
+    await page.keyboard.press('Escape');
+    await expect(pop).toBeHidden();
+  });
+
+  test('follows a #focus= link to a person', async ({ page }) => {
+    await page.goto(`/ramayana/tree/e2e-fixture-first-house#focus=${p('heir')}`);
+    await expect(node(page, p('heir'))).toHaveAttribute('data-focus', 'true');
+    await page.evaluate(() => (window.location.hash = '#focus=person.e2e-fixture-twin-prince'));
+    await expect(node(page, p('twin-prince'))).toHaveAttribute('data-focus', 'true');
+    await expect(node(page, p('heir'))).not.toHaveAttribute('data-focus', 'true');
+  });
+
+  test('is a list when motion is reduced', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/ramayana/tree');
+    await expect(page.locator('.tree__drawing')).toBeHidden();
+    await expect(page.locator('.tree-list')).toBeVisible();
+    await page.locator('.tree__motion-note label').click();
+    await expect(page.locator('.tree__drawing')).toBeVisible();
+  });
+});
+
+test.describe('lineages', () => {
+  test('shows each recitation and compares them with the gaps', async ({ page }) => {
+    await page.goto('/ramayana/lineages/e2e-fixture-second-recitation');
+    await expect(page.locator('.lineage-members li')).toHaveCount(5);
+    await expect(page.locator('.lineage-members')).toContainText('Fixture Added Ancestor');
+    await page.locator('a', { hasText: 'Compare the recitations' }).click();
+    await expect(page).toHaveURL(/\/ramayana\/lineages\/compare\/e2e-fixture-first-house$/);
+    const rows = page.locator('.lineage-compare tbody tr');
+    await expect(rows).toHaveCount(7);
+    await expect(page.locator('.lineage-compare td.is-gap')).toHaveCount(4);
+    await expect(rows.filter({ hasText: 'Fixture Third Ancestor' })).toContainText('Fixture Third Forebear');
+    await axeClean(page, 'main');
+  });
+});
+
+test.describe('hub', () => {
+  test('gathers the corpus in English and Hindi', async ({ page }) => {
+    await page.goto('/ramayana');
+    await expect(page.locator('h1')).toHaveText('The Ramayana');
+    await expect(page.locator('.hub__books li')).toHaveCount(7);
+    await expect(page.locator('#story ~ .hub__note')).toContainText('not historical time');
+    await expect(page.locator('.hub__house h3').first()).toContainText('Test fixture: the first house');
+    await expect(page.locator('a[href="/debates/date-of-the-ramayana"]')).toBeVisible();
+    await expect(page.locator('a[href="/debates/ram-setu"]')).toBeVisible();
+    await expect(page.locator('a[href="/ramayana/tree"]')).toBeVisible();
+    await expect(page.locator('a[href="/kaalchakra?id=cluster.e2e-fixture-epic"]')).toBeVisible();
+    await axeClean(page, 'main');
+    await page.goto('/hi/ramayana');
+    await expect(page.locator('h1')).toHaveText('रामायण');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+    await expect(page.locator('a[href="/hi/ramayana/tree"]')).toBeVisible();
+  });
+});
