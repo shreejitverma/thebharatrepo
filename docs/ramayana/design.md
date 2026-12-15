@@ -246,9 +246,9 @@ The Mahabharata adds a row and a directory.
 
 Choices made while building:
 
-- The registry has one default telling, `valmiki-ce`.
-  A corpus that cites it shows it first; a corpus that does not shows first the earliest telling in registry order that it cites, so no epic shows another's default.
-  The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`), and only it changes when the registry gives each corpus a default.
+- A corpus shows first the telling `content/tellings.yaml` marks `default: true` for that corpus, when its records cite it; otherwise the earliest telling in registry order that it cites, so no epic shows another's default.
+  The registry's own default, `valmiki-ce`, names no corpus and leads the registry, so the Ramayana shows it first.
+  The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`).
 - A named house is a lineage's `house`, named by its row of `content/houses.yaml` (else the entity an older lineage names); its members are the entities its recitations name and everyone whose household father (else mother) is a member.
   Household parentage is `HOUSEHOLD_PARENTAGES` (STYLE.md section 18.2); divine, boon, emanation and begetter parents make nobody a member.
   A house whose lineages name no entity (a catalogue of names alone) has no members and no tree.

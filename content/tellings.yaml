@@ -1,6 +1,6 @@
 # Registry of tellings: the named versions of a story that bonds, attestations, claims and lineages cite.
 # A row is added only when one of its editions is a registered source in content/sources/ (docs/editorial/STYLE.md,
-# "Tellings and attestation"). Exactly one row is the default, the telling a page shows first.
+# "Tellings and attestation"). `default: true` marks the telling a page shows first; STYLE.md section 16 has the rules.
 - id: valmiki-ce
   label: Valmiki Ramayana, critical edition
   text: text.valmiki-ramayana
