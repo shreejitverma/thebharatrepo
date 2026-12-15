@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadContentUncached } from '../src/lib/content/load';
-import { buildKaalchakraIndex, type KcItem } from '../src/lib/content/kaalchakra';
+import { buildKaalchakraIndex, drawnItems, type KcItem } from '../src/lib/content/kaalchakra';
 import { encodeCore, encodeEntryText, encodeNames, encodeSearch } from '../src/lib/content/kaalchakra-files';
 import { KC_ITEMS_URL, KC_WHEEL_MARKS_URL, kcEntryDir, kcEntryTextUrl, kcNamesUrl, kcSearchUrl } from '../src/lib/content/public-data';
 import { localizeGraph } from '../src/lib/content/translations';
@@ -73,7 +73,7 @@ for (const locale of LOCALE_CODES) {
 
 writeEntries(DEFAULT_LOCALE, items);
 fs.writeFileSync(file(kcSearchUrl()), JSON.stringify(encodeSearch(items, version)));
-fs.writeFileSync(file(KC_WHEEL_MARKS_URL), wheelMarksDocument(orderedItems(items, STATIC_WHEEL_LENS).map(toPlacedItem), KINDS, STATIC_WHEEL_LENS));
+fs.writeFileSync(file(KC_WHEEL_MARKS_URL), wheelMarksDocument(orderedItems(drawnItems(items), STATIC_WHEEL_LENS).map(toPlacedItem), KINDS, STATIC_WHEEL_LENS));
 fs.writeFileSync(file(KC_ITEMS_URL), JSON.stringify(encodeCore(items, version)));
 
 console.log(`build-content: ${KC_ITEMS_URL.slice(1)}, ${kcSearchUrl().slice(1)}, ${KC_WHEEL_MARKS_URL.slice(1)} and ${items.length} files in ${kcEntryDir().slice(1)}/ (version ${version})`);

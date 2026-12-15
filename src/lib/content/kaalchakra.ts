@@ -11,6 +11,7 @@ import type { ContentGraph } from './load';
 import { lensAnchors, placingDating, primaryAnchor, type Lens } from './lens';
 import { nativeLang, romanisedLang } from './script';
 import { entityHref } from './hrefs';
+import { clusterItemId, clusterMembership, drawnItems, entryItems, type ClusterLike } from './clusters';
 
 export { formatSource } from './citation';
 export { primaryAnchor };
@@ -88,6 +89,13 @@ export interface KcCoreItem {
   datings: KcCoreDating[];
   /** Placement anchor per lens (astronomical year), null when the entity has no dating in that lens. */
   anchor: { scholarship: number | null; tradition: number | null };
+  /**
+   * On a member of a wheel cluster (content/clusters.yaml): the id of the cluster's item. The views draw the cluster
+   * and not its members (drawnItems), so a corpus told at one traditional date is one mark, not dozens.
+   */
+  cluster?: string;
+  /** On a cluster's own item: the ids of the entries it stands for, in time order. Its `href` is the cluster's hub. */
+  members?: string[];
 }
 
 /** The text of one entry that only the panel and the text filter read, loaded by the browser when they need it. */
@@ -105,7 +113,8 @@ export interface KcEntryText {
 }
 
 export interface KcItem extends KcCoreItem, Omit<KcEntryText, 'datings'> {
-  type: Entity['type'];
+  /** The entity's type; a cluster's item is no entity and has none. */
+  type?: Entity['type'];
   region?: string;
   datings: KcDating[];
 }
@@ -155,11 +164,55 @@ export function nameLangs(e: Pick<Entity, 'names'>, anchorYear: number | null): 
   return { native: native ?? 'und', iast: romanisedLang(native) };
 }
 
-export function buildKaalchakraIndex(g: Pick<ContentGraph, 'entities'>, href?: (path: string) => string): KcItem[] {
-  return [...g.entities.values()]
-    .map((e) => toKcItem(e, href))
-    .sort((a, b) => (primaryAnchor(a, 'both') ?? 0) - (primaryAnchor(b, 'both') ?? 0));
+/** The most frequent value of a list, the earliest listed winning a tie, so the result does not depend on a sort. */
+function mostFrequent<T>(values: readonly T[]): T {
+  const counts = new Map<T, number>();
+  for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
+  return [...counts].reduce((best, entry) => (entry[1] > best[1] ? entry : best))[0];
 }
+
+/**
+ * A cluster's synthetic item: one traditional dating that spans its members' datings, the cluster's label and
+ * summary as its text, and its hub as its link. `members` are the cluster's items in index order, at least one.
+ */
+function clusterItem(cluster: ClusterLike, members: readonly KcItem[], href: (path: string) => string): KcItem {
+  const all = members.flatMap((m) => m.datings);
+  const datings: KcDating[] = [
+    {
+      method: mostFrequent(all.map((d) => d.method)),
+      grade: 'D',
+      lens: 'tradition',
+      earliest: Math.min(...all.map((d) => d.earliest)),
+      latest: Math.max(...all.map((d) => d.latest)),
+      precision: mostFrequent(all.map((d) => d.precision)),
+      circa: true,
+    },
+  ];
+  return { id: clusterItemId(cluster), kind: cluster.kind, name: cluster.label, summary: cluster.summary, href: href(cluster.hub), datings, anchor: lensAnchors(datings), members: members.map((m) => m.id) };
+}
+
+/**
+ * The whole index in time order: every entity, and one synthetic item per wheel cluster that has members. A member
+ * carries `cluster`, the cluster's item carries `members`; a view takes the part it shows with drawnItems (the
+ * marks) or entryItems (the entities). Without clusters the index is the entities alone.
+ */
+export function buildKaalchakraIndex(g: Pick<ContentGraph, 'entities'> & { clusters?: readonly ClusterLike[] }, href: (path: string) => string = (path) => path): KcItem[] {
+  const byAnchor = (a: KcItem, b: KcItem) => (primaryAnchor(a, 'both') ?? 0) - (primaryAnchor(b, 'both') ?? 0);
+  const membership = clusterMembership(g.entities.values(), g.clusters ?? []);
+  const items = [...g.entities.values()]
+    .map((e) => {
+      const cluster = membership.get(e.id);
+      return cluster ? { ...toKcItem(e, href), cluster: clusterItemId(cluster) } : toKcItem(e, href);
+    })
+    .sort(byAnchor);
+  const groups = (g.clusters ?? []).flatMap((cluster) => {
+    const members = items.filter((i) => i.cluster === clusterItemId(cluster));
+    return members.length ? [clusterItem(cluster, members, href)] : [];
+  });
+  return groups.length ? [...items, ...groups].sort(byAnchor) : items;
+}
+
+export { drawnItems, entryItems };
 
 export interface Neighbours {
   /** Entries that end before the range starts, nearest last. */

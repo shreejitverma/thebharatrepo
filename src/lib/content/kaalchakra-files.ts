@@ -49,6 +49,11 @@ export interface WireCoreItem {
   place?: KcCoreItem['place'];
   extents?: WireExtent[];
   routes?: WireRoute[];
+  /** On a member of a wheel cluster: the id of the cluster's item. */
+  cluster?: string;
+  /** On a cluster's item: the ids of its members, and `hub`, the site path it links to (an entry's link follows from its id). */
+  members?: string[];
+  hub?: string;
 }
 
 export interface KcCoreFile {
@@ -106,6 +111,9 @@ export function encodeCore(items: readonly KcItem[], version: string): KcCoreFil
         place: i.place,
         extents: i.extents?.map((x) => defined({ label: x.label, from: x.from, to: x.to, polygon: x.polygon, grade: x.grade })),
         routes: i.routes?.map((r) => defined({ label: r.label, kind: r.kind, from: r.from, to: r.to, path: r.path, grade: r.grade })),
+        cluster: i.cluster,
+        members: i.members,
+        hub: i.members ? i.href : undefined,
       }),
     ),
   };
@@ -205,9 +213,11 @@ export function decodeCore(file: KcCoreFile): KcCoreItem[] {
       ...(w.place ? { place: w.place } : {}),
       ...(w.extents ? { extents: w.extents.map((x) => ({ ...x, lens: lensOfGrade(x.grade) })) } : {}),
       ...(w.routes ? { routes: w.routes.map((r) => ({ ...r, lens: lensOfGrade(r.grade) })) } : {}),
-      href: entityHref(w.id),
+      href: w.hub ?? entityHref(w.id),
       datings,
       anchor: lensAnchors(datings),
+      ...(w.cluster ? { cluster: w.cluster } : {}),
+      ...(w.members ? { members: w.members } : {}),
     };
   });
 }

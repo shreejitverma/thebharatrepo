@@ -4,6 +4,7 @@ import { Suspense, use, useCallback, useEffect, useId, useMemo, useRef, useState
 import { useSearchParams } from 'next/navigation';
 import { ENTITY_ID, KINDS, type Kind } from '@/lib/content/labels';
 import type { KcCoreItem } from '@/lib/content/kaalchakra';
+import { drawnItems } from '@/lib/content/clusters';
 import type { Lens } from '@/lib/content/lens';
 import type { Size } from '@/lib/geo/projection';
 import { panWindow, zoomWindow, type UnitWindow } from '@/lib/time/scale';
@@ -236,7 +237,8 @@ function KaalchakraInner({
   const words = useMemo(() => s.q.toLowerCase().split(/\s+/).filter(Boolean), [s.q]);
 
   const kindSet = useMemo(() => new Set(s.kinds), [s.kinds]);
-  const visible = useMemo(() => orderedItems(items.filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)), s.lens), [items, kindSet, haystacks, words, s.lens]);
+  // A wheel cluster is drawn as one item; its members are in `items` for deep links and the panel, and draw no mark of their own.
+  const visible = useMemo(() => orderedItems(drawnItems(items).filter((i) => kindSet.has(i.kind) && matches(haystacks.get(i.id)!, words)), s.lens), [items, kindSet, haystacks, words, s.lens]);
   const ringKinds = useMemo(() => KINDS.filter((k) => kindSet.has(k)), [kindSet]);
   const selected = s.sel ? byId.get(s.sel) : undefined;
 
