@@ -150,14 +150,14 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 149,Vishnu,Hari,being,deity,10.5,57,person.vishnu,1,exists,Sought by the gods (10.5-49); his radiance in the payasa (10.51-55); born as the four sons (10.66-74); called Rama by name (13.1); returns to his own body at the end (15.103). Named here as hari.
 150,Shesha,Bhogin,being,naga,10.7,886,person.shesha,3,new,Vishnu reclines on his coils (10.7); the bridge likened to him (12.70).
 151,Lakshmi,Śrī,being,deity,10.8,566,person.lakshmi,3,exists,Seated with Vishnu's feet in her lap (10.8); fans the queens in their dreams (10.63). Named here as śriyaḥ.
-152,Kaustubha,Kaustubha,object,jewel,10.10,283,node:kaustubha,3,new,"Vishnu's jewel (10.10, 10.63); outshone by Sushena's stone (6.49). Named here as kautsubha (e-text spelling)."
+152,Kaustubha,Kaustubha,object,jewel,6.49,283,node:kaustubha,3,new,"Vishnu's jewel, first as the Kaustubha on Krishna's breast that Sushena's stone outshines (6.49); on Vishnu (10.10, 10.63, e-text spelling kautsubha at 10.10)."
 153,Bhrigu,Bhṛgu,being,rishi,10.14,106,person.bhrigu,3,exists,Among the seers attending the waking Vishnu (10.14).
 154,Pushpaka,Puṣpaka,object,vimana,10.47,356,artifact.pushpaka,2,exists,"Ravana's car (10.47); Rama returns in it (12.104, 13.1-79); sent back to Kubera (14.20); Rama later calls it to his aid (15.45)."
 155,"The payasa, the queens' dreams and the birth of the four sons",,event,episode,10.50-87,66,event.four-brothers-born,1,exists,"A being rises from the fire with payasa; Dasharatha gives it to Kausalya and Kaikeyi, who share it with Sumitra; the queens dream of Vishnu; Rama, Bharata, Lakshmana and Shatrughna are born (10.50-87)."
 156,Kausalya,Kausalyā,being,human,10.56,52,person.kausalya,1,exists,"Dasharatha's honoured queen (10.56); the chief queen who bears Rama (10.67), named at 10.56 but not at the birth."
 157,Kaikeyi,Kaikeyī,being,human,10.56,60,person.kaikeyi,1,exists,"Dasharatha's favourite, of the Kekaya house (10.56); mother of Bharata (10.71); her two boons exile Rama (12.2-6). Named here as kekayavaṃśajā."
 158,Sumitra,Sumitrā,being,human,10.56,61,person.sumitra,1,exists,Receives half of each co-wife's portion (10.56-58); bears the twins Lakshmana and Shatrughna (10.72).
-159,Rama,Rāma,being,human,10.68,68,person.rama,1,exists,"Son of Dasharatha by the chief queen, named by the guru (10.67-68); Vishnu himself (13.1, 15.103). Kills Tataka, wins Sita, humbles Parashurama (canto 11); exile, war and return (12-13); abandons Sita (14); his sons, his end in the Sarayu (15)."
+159,Rama,Rāma,being,human,8.29,68,person.rama,1,exists,"First as daśakaṇṭhāri, Ravana's foe, in his father's epithet daśakaṇṭhāriguru (8.29); named rāma at 10.68. Son of Dasharatha by the chief queen, named by the guru (10.67-68); Vishnu himself (13.1, 15.103). Kills Tataka, wins Sita, humbles Parashurama (canto 11); exile, war and return (12-13); abandons Sita (14); his sons, his end in the Sarayu (15). Named here as daśakaṇṭhāri."
 160,Bharata,Bharata,being,human,10.71,70,person.bharata,1,exists,"Kaikeyi's son (10.71); refuses the throne and rules from Nandigrama with Rama's sandals (12.12-19); welcomes Rama (13.64-78); wins the Sindhu country, father of Taksha and Pushkala (15.87-89)."
 161,Lakshmana,Lakṣmaṇa,being,human,10.72,71,person.lakshmana,1,exists,"Twin with Shatrughna, son of Sumitra (10.72); with Rama throughout; kills Meghanada (12.79, 14.83); leaves Sita at Valmiki's (14.44-68); sons Angada and Chandraketu (15.90); dies at the Sarayu after breaking Kala's condition (15.92-95)."
 162,Shatrughna,Śatrughna,being,human,10.72,72,person.shatrughna,1,exists,Twin with Lakshmana (10.72); prepares Rama's camp (13.79); kills Lavana and founds Mathura (15.6-38); sons Shatrughatin and Subahu (15.36).
@@ -217,7 +217,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 216,Sampati,Saṃpāti,being,bird,12.60,709,person.sampati,2,exists,His sighting gives the news of Sita (12.60).
 217,Vayu,Maruta,being,deity,12.60,228,person.vayu,3,exists,"The wind god as Hanuman's father, through the patronymics māruti (12.60) and pavanatanaya (15.103); the wind itself is constant in the poem. Named here as māruti."
 218,Hanuman,Māruti,being,vanara,12.60,781,person.hanuman,1,exists,"Son of the wind (12.60, 15.103); crosses the sea and finds Sita (12.60-64); brings the great herb (12.78); left on earth at Rama's end (15.103). Named here as māruti; hanūmat at 13.64."
-219,Lanka,Laṅkā,place,city,12.61,741,site.lanka,1,exists,"Where Hanuman finds Sita, which he burns and Rama besieges (12.61-72); Vibhishana's realm (15.103)."
+219,Lanka,Laṅkā,place,city,6.40,741,site.lanka,1,exists,"First in laṅkeśvara, the lord of Lanka kept in Kartavirya's prison (6.40); where Hanuman finds Sita, which he burns and Rama besieges (12.61-72); Vibhishana's realm (15.103). Named here as laṅkeśvara."
 220,Rama's ring,Aṅgulīya,object,jewel,12.62,978,artifact.rama-signet-ring,1,exists,Hanuman gives Sita her husband's token ring (12.62).
 221,Aksha,Akṣa,being,rakshasa,12.63,1102,person.aksha,2,exists,Killed by Hanuman (12.63).
 222,Sita's jewel,Pratyabhijñānaratna,object,jewel,12.64,1090,artifact.sita-chudamani,2,exists,The token jewel Hanuman brings to Rama (12.64-65).
@@ -243,7 +243,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 242,Sutikshna,Sutīkṣṇa,being,rishi,13.41,640,person.sutikshna,2,exists,Practising the five-fires austerity (13.41-44).
 243,Sharabhanga,Śarabhaṅga,being,rishi,13.45,637,person.sharabhanga,2,exists,"His grove, where he offered his body to the fire (13.45-46)."
 244,Mandakini,Mandākinī,place,river,13.48,594,site.mandakini,2,new,By Chitrakuta (13.48).
-245,Atri,Atri,being,rishi,13.50,627,person.atri,2,exists,His penance forest (13.50).
+245,Atri,Atri,being,rishi,2.75,627,person.atri,2,exists,First in a simile: the sky bearing the light born of Atri's eye (2.75); his penance forest (13.50).
 246,Shyama banyan,Śyāma vaṭa,place,tree,13.53,,node:shyama-vata,3,new,The banyan to which Sita had prayed (13.53). Named here as vaṭaḥ.
 247,Confluence of Ganga and Yamuna,Gaṅgāyamunāsaṃgama,place,region,13.57,492,site.prayaga,2,exists,Described at length; bathing there frees from rebirth (13.54-58). Not named Prayaga in the text.
 248,City of the Nishada chief,Niṣādādhipateḥ pura,place,city,13.59,485,site.shringaverapura,2,exists,Where Rama put off his crest jewel and Sumantra wept (13.59). The ledger's Shringaverapura (row 485). Named here as niṣādādhipateḥ.
@@ -275,7 +275,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 274,Shatrughatin,Śatrughātin,being,human,15.36,1557,person.shatrughati,2,exists,"Shatrughna's son, set at Mathura (15.36)."
 275,Subahu (son of Shatrughna),Subāhu,being,human,15.36,1558,person.subahu-son-of-shatrughna,2,exists,"Shatrughna's son, set at Vidisha (15.36)."
 276,A brahmin's son dies; Shambuka beheaded,,event,episode,15.42-57,1495,event.shambuka-slain,1,exists,A brahmin lays his dead son at the gate; a voice says a wrong is abroad; Rama finds the shudra Shambuka at penance and beheads him; Agastya gives Rama the ocean's ornament; the child lives (15.42-57).
-277,Yama,Vaivasvata,being,deity,15.45,320,person.yama,3,exists,"Rama sets out to conquer him (15.45, 15.57); a simile (12.95). Named here as vaivasvata."
+277,Yama,Vaivasvata,being,deity,12.95,320,person.yama,3,exists,"First in a simile, Yama's thorny silk-cotton tree (12.95); Rama sets out to conquer him (15.45, 15.57). Named here as vaivasvata."
 278,Shambuka,Śambuka,being,human,15.50,1497,person.shambuka,2,new,"A shudra practising penance head down; beheaded by Rama, he reaches the world of the good (15.49-53)."
 279,Agastya's ornament,Alaṃkāra,object,jewel,15.55,,node:agastya-ornament,2,new,"The ocean's gift to Agastya, given to Rama (15.55-56), passed to Kusha and lost in the Sarayu (16.72-84)."
 280,Rama's horse sacrifice; the twins sing; Sita returns to Earth,,event,episode,15.58-86,1527,event.sita-enters-earth,1,exists,Allies and sages come; the golden Sita; Kusha and Lava sing Valmiki's poem; Valmiki presents Sita; at her oath Earth takes her (15.58-86).
