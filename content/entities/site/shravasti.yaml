@@ -2,16 +2,14 @@ id: site.shravasti
 type: site
 kind: site
 names:
-  en: "Shravasti"
+  en: "Shravati"
   iast: "Śrāvatī"
   native: श्रावती
-  alternates:
-    - "Shravati"
   qualifier: "Lava's city in the Ramayana"
 summary: >-
   In the Uttarakanda of the Valmiki Ramayana, Shravati is the lovely city Rama founds for his son Lava when
   he divides the kingdom. H. D. Sankalia identifies it with Shravasti, the ruined city at Sahet-Mahet.
-location: { name: "Sahet-Mahet, Shravasti (identification)", lat: 27.52, lon: 82.05 }
+location: { name: "Sahet-Mahet, Shravasti (Sankalia's identification)", lat: 27.52, lon: 82.05 }
 datings:
   - method: traditional-puranic
     range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
