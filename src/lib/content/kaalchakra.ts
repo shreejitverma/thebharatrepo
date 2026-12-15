@@ -188,7 +188,21 @@ function clusterItem(cluster: ClusterLike, members: readonly KcItem[], href: (pa
       circa: true,
     },
   ];
-  return { id: clusterItemId(cluster), kind: cluster.kind, name: cluster.label, summary: cluster.summary, href: href(cluster.hub), datings, anchor: lensAnchors(datings), members: members.map((m) => m.id) };
+  const place = clusterPlace(members);
+  return { id: clusterItemId(cluster), kind: cluster.kind, name: cluster.label, summary: cluster.summary, href: href(cluster.hub), ...(place ? { place } : {}), datings, anchor: lensAnchors(datings), members: members.map((m) => m.id) };
+}
+
+/**
+ * Where the Map view draws a cluster's one mark: the place its members name most often, the earliest member's place
+ * winning a tie (members are in time order). A centroid of scattered places would be nowhere in the story, so a
+ * named member place is used or none. Undefined when no member has a place: the cluster is then not on the map.
+ */
+export function clusterPlace(members: readonly Pick<KcCoreItem, 'place'>[]): KcPlace | undefined {
+  const placed = members.flatMap((m) => (m.place ? [m.place] : []));
+  if (!placed.length) return undefined;
+  const key = (p: KcPlace) => `${p.name}|${p.lat}|${p.lon}`;
+  const best = mostFrequent(placed.map(key));
+  return placed.find((p) => key(p) === best);
 }
 
 /**
