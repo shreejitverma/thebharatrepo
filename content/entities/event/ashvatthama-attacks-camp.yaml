@@ -24,8 +24,8 @@ datings:
     grade: D
     label: "Puranic reckoning from Krishna's departure"
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Sauptika Parvan 10.1-8" }
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Mausala Parvan 16.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.1.1-10" }
       - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -37,7 +37,7 @@ datings:
     grade: D
     label: "Reckoning from the Aihole inscription"
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Sauptika Parvan 10.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.1-8" }
       - src.kielhorn-1900-aihole-inscription
       - src.plofker-2009-mathematics-in-india
     note: >-
@@ -50,7 +50,7 @@ datings:
     grade: D
     label: "Varahamihira's Yudhishthira reckoning"
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Sauptika Parvan 10.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.1-8" }
       - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
       - src.pingree-1981-jyotihsastra
     note: >-
@@ -64,7 +64,7 @@ claims:
       how Kripa and Kritavarma accompany him to the camp.
     grade: A
     sources:
-      - { id: src.smith-1999-mahabharata-electronic-text, locator: "Sauptika Parvan 10.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.3-5; 10.8.5" }
   - text: >-
       The Harivamsha has Brahma associate the slaughter of the sleeping warriors with the end of
       Dvapara.
