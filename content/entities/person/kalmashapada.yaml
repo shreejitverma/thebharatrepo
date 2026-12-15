@@ -67,6 +67,7 @@ bonds:
   - bond: cursed-by
     target: person.vasishtha
     telling: valmiki-ce
+    speaker: person.valmiki
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.57.26-28" }
 tags:

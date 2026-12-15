@@ -44,6 +44,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.5.33" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.5.33" }
 bonds:
   - bond: spouse-of
     target: person.sumali

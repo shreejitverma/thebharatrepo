@@ -39,6 +39,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.14.22" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.14.22" }
 bonds:
   - bond: slain-by
     target: person.ravana

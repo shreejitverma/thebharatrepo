@@ -46,6 +46,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.71.8" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.71.8" }
 bonds:
   - bond: child-of
     target: person.shukra

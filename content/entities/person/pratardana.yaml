@@ -39,6 +39,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.37.1" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.37.1" }
 bonds:
   - bond: friend-of
     target: person.rama

@@ -49,6 +49,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.49.12" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.49.12" }
 bonds:
   - bond: child-of
     target: person.atri

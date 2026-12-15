@@ -46,6 +46,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.88.10" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.88.10" }
 relations:
   - { kind: related-to, target: event.sita-enters-earth }
 tags:

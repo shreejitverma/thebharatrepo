@@ -16,7 +16,7 @@ It is a working document for editors, not content: nothing under `docs/` is buil
 The files are version 3 of the ledger: version 2 (the swept ledger after the four independent reviews, described in `ledger-stats.md`) with the print corrections applied.
 The content waves that author entities from the ledger then set `status` to `exists` and correct statements in place, each correction with a note naming its wave in the row's `notes` (for example `wave 2 fix:`), so the counts in `ledger-stats.md` are those of version 2.
 A row whose figure, place or episode a wave records under another id takes that id, which may be a lineage (`lineage.<slug>`) for a recited genealogy or a house (`house.<slug>`); a row a wave leaves without a record keeps its proposed id and gets a `wave N:` note saying why.
-The desk's `check-ledger-ids.mjs` checks that every id that is not a `node:` resolves to a record and that `status` agrees.
+The desk's `check-ledger-ids.mjs`, kept with the desk's other tools outside this repository (see [Reproducing the checks](#reproducing-the-checks)), checks that every id that is not a `node:` resolves to a record and that `status` agrees.
 
 ### `ledger.csv` columns
 

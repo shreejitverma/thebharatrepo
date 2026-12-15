@@ -76,7 +76,7 @@ relations:
   - { kind: related-to, target: person.bharata }
   - { kind: related-to, target: site.rajagriha-kekaya, note: "The Kekaya capital where Bharata stays." }
   - { kind: related-to, target: person.yudhajit, note: "Son of the Kekaya king (2.1.2)" }
-  - { kind: related-to, target: person.ashvapati, note: "Named as its king at 7.90.4" }
+  - { kind: related-to, target: person.ashvapati, note: "Kaikeyi's father, the Kekaya king (2.9.16, 2.64.19)" }
 corpus:
   - ramayana
 attested:

@@ -84,7 +84,7 @@ relations:
   - { kind: related-to, target: person.taksha, note: "Settled in Takshashila (7.91.9)" }
   - { kind: related-to, target: person.pushkala, note: "Settled in Pushkaravati (7.90.16, 7.91.9)" }
   - { kind: related-to, target: person.kala, note: "Bharata uses the weapon of Kala (7.91.6)" }
-  - { kind: related-to, target: site.taxila, note: "The text has Bharata found Takshashila for Taksha (7.91.9)" }
+  - { kind: related-to, target: site.taxila, note: "The text has Bharata found Takshashila for Taksha (7.91.9); the link to this site rests on the name alone." }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: person.yudhajit }
   - { kind: related-to, target: person.gargya }
