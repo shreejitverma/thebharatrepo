@@ -219,8 +219,8 @@ Choices made while building, each within the decisions above:
 - The Kaalchakra index keeps a cluster's members beside the synthetic item, each marked with `cluster`, and the item lists its `members`.
   The views draw the item and not its members (`drawnItems`); lists of entries hold the members and not the item (`entryItems`).
   The member panel, the collapsible list group and the single River and Map mark are phase 2.
-- `content/clusters.yaml` is empty.
-  The `ramayana` row is added with its first members and its hub page.
+- `content/clusters.yaml` was empty in phase 1.
+  The `ramayana` row was added in content wave 1, whose deities and rishis, `person.rama` and the 17 story events are its first members; its hub is `/ramayana`.
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
 - Source pages do not yet list the bonds that cite a source.
 
