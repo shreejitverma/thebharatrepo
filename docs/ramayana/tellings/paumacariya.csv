@@ -23,17 +23,17 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 22,Shrenika's doubts about the story of Ravana,,event,episode,2.97-119,,event.shrenika-doubts-ravana-story,1,new,"That night Shrenika wonders how the Rakshasas could be flesh-eaters, Kumbhakarna sleep six months and Indra be bound by Ravana, as other poets tell it, and resolves to ask the Jina's disciple."
 23,Ravana,rāvaṇa,being,vidyadhara,2.107,55,person.ravana,1,exists,"First named in Shrenika's doubts (2.107-115). In this telling he is a vidyadhara of the Rakshasa house, not a flesh-eating demon (3.15); son of Ratnashravas and Kekasi, named Dahamuha when nine faces show in the gems of Bhima's necklace (7.89-96). Identified with Ravana by name, house, rule of Lanka and the abduction of Sita."
 24,Kumbhakarna,kumbhayaṇṇa,being,vidyadhara,2.108,715,person.kumbhakarna,1,exists,Ravana's brother; first named in Shrenika's doubt about a six-month sleep (2.108-112). Born to Kekasi and named Bhanukarna (7.97).
-25,Lanka,laṅkā,place,city,2.113,741,site.lanka,1,exists,Named first in Shrenika's doubt (2.113). TODO-narrative.
+25,Lanka,laṅkā,place,city,2.113,741,site.lanka,1,exists,Named first in Shrenika's doubt (2.113); in the narrative the city on Trikuta in the Rakshasa island that Bhima gives Meghavahana (5.126-135). Identified with Lanka as Ravana's city.
 26,Ramayana (poem),rāmāyaṇa,object,text,2.116,1525,text.ramayana,2,new,Shrenika thinks the Ramayana others have composed tells impossible things (2.116); Gautama answers that those poets are wrong (3.15). Recorded as the telling's own statement about other tellings.
 27,Shrenika asks Gautama for the true story of Padma,,event,episode,3.1-16,,event.shrenika-asks-gautama,1,new,"He lists the doubts again (Ravana defeated by vanaras, the golden deer, Vali killed for Sugriva's sake, Indra bound, Kumbhakarna's sleep, the bridge) and Gautama answers that Ravana is no rakshasa and no eater of flesh (3.15)."
 28,Rama,pauma|rāma,being,human,3.10,68,person.rama,1,exists,"Called Pauma (Padma) above all, and Rama, Raghava and Balaeva; the eighth Baladeva of the Jain universal history. First named in Shrenika's doubts (3.10, and the title paumacariya at 2.105). Born to Aparajita and named Pauma for his lotus eyes (25.1-8)."
-29,Sugriva,sugīva,being,vidyadhara,3.10,64,person.sugriva,1,exists,First named in Shrenika's doubts (3.10); in the narrative a vidyadhara of the Vanara house. TODO.
+29,Sugriva,sugīva,being,vidyadhara,3.10,64,person.sugriva,1,exists,"First named in Shrenika's doubts (3.10); in the narrative a vidyadhara of the Vanara house, younger son of Adityaraja (9.5); king of Kishkindha when Vali renounces (9.46)."
 30,Sutara,sutārā,being,vidyadhara,3.10,793,person.tara,2,exists,"Sugriva's wife, first named in Shrenika's doubts (3.10). Identified with Tara as the wife over whom the Vanara kings quarrel; in the critical text Tara is Vali's queen."
-31,Vali,vāli,being,vidyadhara,3.10,65,person.vali,1,exists,"First named in Shrenika's doubts (3.10, OCR vārī). TODO-renunciation."
+31,Vali,vāli,being,vidyadhara,3.10,65,person.vali,1,exists,"First named in Shrenika's doubts (3.10, OCR vārī). In the narrative Adityaraja's son and king of Kishkindha, who renounces rather than bow to Ravana (9.42-46) and presses down Ashtapada (9.76); he reaches release (9.105) and is not killed by Rama."
 32,Golden deer,kaṇayadeha,being,animal,3.10,749,node:golden-deer,3,new,Only in Shrenika's doubts (3.10): the deer with a golden body Rama is said to have shot.
 33,Gautama describes the world and the ages,,event,episode,3.17-49,,event.gautama-describes-the-world,2,new,"The three worlds, Jambudvipa, its lands and mountains, the islands of the Rakshasas and others, the rising and falling ages, and the wish-granting trees."
 34,Lavana ocean,lavaṇasamudda,place,ocean,3.22,,site.lavana-samudra,2,new,"The salt ocean round Jambudvipa (3.22, 3.30)."
-35,Rakshasa island,rakkhasadīva,place,island,3.31,,site.rakshasa-dvipa,1,new,"One of four islands in the Lavana ocean, south of Bharata (3.31). TODO-Lanka."
+35,Rakshasa island,rakkhasadīva,place,island,3.31,,site.rakshasa-dvipa,1,new,"One of four islands in the Lavana ocean, south of Bharata (3.31); Lanka stands on Trikuta in its midst (5.126-129)."
 36,Gandharva island,gandhavvadīva,place,island,3.31,,site.gandharva-dvipa,3,new,West of Videha.
 37,Videha (the land),videha,place,region,3.31,,site.mahavideha,3,new,The land of Jambudvipa where Jinas are always present (3.31-32; Purvavideha 3.32). Not Janaka's Videha.
 38,Kinnara island,kinnaradīva,place,island,3.32,,site.kinnara-dvipa,3,new,North of Airavata.
@@ -64,7 +64,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 63,Rishabha's reign and renunciation,,event,episode,3.111-143,,event.rishabha-renounces,2,new,"He founds villages and cities, teaches the crafts and the classes, the first age (kayajuga) begins; seeing a dancer die he renounces with four thousand followers, who fall away and become forest ascetics."
 64,Sumangala,sumaṅgalā,being,human,3.119,,person.sumangala,3,new,One of Rishabha's two wives.
 65,Nanda (wife of Rishabha),nandā,being,human,3.119,,person.sunanda,3,new,Rishabha's second wife.
-66,Bharata (son of Rishabha),bharaha,being,human,3.119,,person.bharata-chakravartin,2,new,"Eldest of Rishabha's hundred sons, the first Chakravartin. TODO. Not Bharata son of Dasharatha."
+66,Bharata (son of Rishabha),bharaha,being,human,3.119,,person.bharata-chakravartin,2,new,"Eldest of Rishabha's hundred sons, the first Chakravartin (4.36-63). Not Bharata son of Dasharatha."
 67,Brahmi,bambhī,being,human,3.120,,person.brahmi-daughter-of-rishabha,3,new,Daughter of Rishabha.
 68,Sundari,sundarī,being,human,3.120,,person.sundari-daughter-of-rishabha,3,new,Daughter of Rishabha.
 69,Nami,nami,being,vidyadhara,3.144,,person.nami-vidyadhara,2,new,"With Vinami asks Rishabha for a share of the kingdom; Dharanendra gives them the vidyas, and Nami founds fifty cities on the southern row of Vaitadhya, Rathanupura-Chakravala first (3.152). Origin of the vidyadharas."
@@ -212,7 +212,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 211,Vegavati (mother of Shrimala),vegavaī,being,vidyadhara,6.158,,node:vegavati-mother-of-shrimala,3,new,
 212,Shrimala,sirimālā,being,vidyadhara,6.158,,node:shrimala,2,new,"Chooses Kishkindhi at her svayamvara (6.159-174); mother of Adityaraja, Riksharaja and Suryakamala (6.214-215)."
 213,Andhaka,andhaya,being,vidyadhara,6.185,,node:andhaka-vanara,3,new,Kishkindhi's brother (6.185); killed by Ashanivega (6.193).
-214,Sahasrara,sahassāra,being,vidyadhara,6.205,,person.sahasrara,2,new,Ashanivega makes him king of Rathanupura (6.205). TODO-indra.
+214,Sahasrara,sahassāra,being,vidyadhara,6.205,,person.sahasrara,2,new,Ashanivega makes him king of Rathanupura (6.205); father of the vidyadhara Indra (7.1-8).
 215,Nirghata,nigghāya,being,vidyadhara,6.206,,node:nirghata,3,new,"A danava (vidyadhara) Ashanivega sets over Lanka (6.206, 6.224); killed by Mali (6.233)."
 216,Madhu hill,mahupavvaya,place,mountain,6.208,,site.madhu-hill,3,new,On the southern shore; Kishkindhi builds his new city there (6.208-212).
 217,Kishkindhipura,kikkindhipura,place,city,6.212,790,site.kishkindha,1,exists,"Kishkindhi's city on Madhu hill, named after himself (6.212); the Vanara capital of the story. Identified with Kishkindha as the Vanara capital."
@@ -589,162 +589,163 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 588,Lakshmana defeats Simhodara; peace with Vajrakarna,,event,episode,33.1-148,,event.vajrakarna-and-simhodara,1,new,"Rama sends Lakshmana, who routs Simhodara's army with an elephant post and brings him bound to Rama (33.95-122); Rama makes them divide the kingdom; the kings offer Lakshmana their daughters, and he defers marriage until his return (33.138-142); the brothers go on to Kupavata (33.148)."
 589,Chitrakuta,cittakūḍa,place,mountain,33.4,495,site.chitrakuta,2,exists,The three pass it on their way south (33.4-10). Identified with Chitrakuta by name; Rama does not settle there.
 590,Avanti,avanti,place,region,33.11,903,polity.avanti,3,exists,They reach the empty land of Avanti (33.11-17).
-591,Simhodara,sīhoyara,being,human,33.25,,node:simhodara,2,new,King of Ujjayini who besieges his vassal Vajrakarna for bowing to no one but the Jina; defeated and brought to Rama by Lakshmana (33.25-136).
-592,Ujjayini,ujjeṇī,place,city,33.25,,site.ujjayini,2,new,Simhodara's city.
-593,Vajrakarna,vajjakaṇṇa,being,human,33.25,,node:vajrakarna,2,new,"Lord of Dashapura, Simhodara's vassal, who wears a ring with a Jina image so as to bow only to the Jina (33.25-58); Rama makes peace and he shares the kingdom (33.129-136)."
-594,Dashapura,dasaura,place,city,33.25,,site.dashapura,2,new,Vajrakarna's city.
-595,Pritivardhana,pīivaddhaṇa,being,human,33.50,,node:pritivardhana,3,new,The muni who converts Vajrakarna when he goes hunting (33.30-54).
-596,Vidyudanga,vijjuyaṃga,being,human,33.65,,node:vidyudanga,3,new,A merchant's son of Kundanagara who warns Vajrakarna of Simhodara's march (33.61-75); his story of the courtesan and Queen Shridhara's earring.
-597,Shridhara (queen of Simhodara),siriharā,being,human,33.71,,node:shridhara-queen,3,new,
-598,Kupavata,kūvavaḍa,place,city,33.148,,site.kupavata,3,new,Where they halt at the end of the uddesa.
-599,Kalyanamala and the freeing of Valikhilya,,event,episode,34.1-60,,event.kalyanamala-and-valikhilya,2,new,Lakshmana at the lake; Kalyanamala reveals herself; the three cross the Narmada into the Vindhya forest; the Mleccha host is scattered by Lakshmana's bow and its chief submits.
-600,Kalyanamala,kallāṇamālā|kallāṇamāliṇī,being,human,34.2,,node:kalyanamala,2,new,"Daughter of Valikhilya of Kupavata, brought up as a prince and ruling in a man's guise while her father is a Mleccha captive (34.2-31); Lakshmana promises to free him."
-601,Valikhilya,vālikhilla,being,human,34.18,,node:valikhilya,2,new,"King of Kupavata, held by the Mlecchas; freed by Rama's word (34.58)."
-602,Subuddhi,subuddhi,being,human,34.21,,node:subuddhi-minister,3,new,The minister who announces the child as a son (34.21).
-603,Vaishvanara (brahmin),vesāṇara,being,human,34.45,,node:vaishvanara-brahmin,3,new,"Raudrabhuti's father, of Kaushambi."
-604,Raudrabhuti,ruddabhūi,being,human,34.46,,node:raudrabhuti,2,new,"Brahmin's son of Kaushambi turned Mleccha chief of Kagonanda, who submits to Rama and frees Valikhilya (34.39-59)."
-605,Tapi,tāvī,place,river,35.1,,site.tapi,3,new,They cross the Vindhya and the Tapi.
-606,Kapila and Ramapuri,,event,episode,35.1-81,,event.kapila-and-ramapuri,2,new,"Rama restrains Lakshmana from striking the brahmin; in the rains a yaksha raises Ramapuri; Kapila, admitted as a layman, is given wealth and then renounces."
-607,Arunagrama,aruṇaggāma,place,village,35.5,,site.arunagrama,3,new,Kapila's village.
-608,Kapila,kavila,being,human,35.6,,node:kapila-brahmin,2,new,"A harsh brahmin who drives Sita, Rama and Lakshmana from his house (35.6-16); later, finding Ramapuri, learns the Jina's dharma, is honoured by Rama and renounces (35.27-80)."
-609,Ramapuri,rāmapurī,place,city,35.32,,site.ramapuri,2,new,The city a yaksha builds for Rama in the forest during the rains (35.26-46).
-610,Sushamma,susammā,being,human,35.48,,node:sushamma,3,new,"Kapila's wife, who gives Sita water."
-611,Nandajata,nandajaya,being,human,35.79,,node:nandajata,3,new,The muni under whom Kapila renounces.
-612,The yaksha's parting gifts,,event,episode,36.1-6,,event.yaksha-gifts-at-ramapuri,3,new,"At the end of the rains the yaksha lord gives Rama the necklace Svayamprabha, Lakshmana ear-rings and Sita a jewel and a lute, and the magic city vanishes."
-613,Svayamprabha necklace,sayaṃpabha,object,ornament,36.5,,artifact.svayamprabha-necklace,3,new,
-614,Vijayapura,vijayapura,place,city,36.7,,site.vijayapura,3,new,Mahidhara's city.
-615,Vanamala saved by Lakshmana,,event,episode,36.7-42,,event.vanamala-saved-by-lakshmana,1,new,
-616,Mahidhara,mahīhara,being,human,36.9,,node:mahidhara,2,new,"King of Vijayapura, father of Vanamala; joins Rama against Ativirya (36.9-37.33)."
-617,Indrani (queen of Mahidhara),indāṇī,being,human,36.9,,node:indrani-queen-of-mahidhara,3,new,
-618,Vanamala,vaṇamālā,being,human,36.9,,person.vanamala,1,new,"Mahidhara's daughter, devoted to Lakshmana; tries to hang herself from a banyan when promised to another and is saved by Lakshmana (36.10-24); becomes his wife. Not in the critical text."
-619,Ativirya humbled and his renunciation,,event,episode,37.1-70,,event.ativirya-humbled,1,new,Ativirya summons his allies (37.5-13); Shatrughna has his envoy thrown out (37.20-24); Rama goes with Mahidhara's sons and in a dancer's guise takes Ativirya at his own court; Ativirya installs his son and becomes a monk.
-620,Nandyavarta,nandāvatta,place,city,37.3,,site.nandyavarta,3,new,Ativirya's city.
-621,Ativirya,aivīriya,being,human,37.3,,node:ativirya,2,new,"King of Nandyavarta who challenges Bharata (37.3-26); Rama and Lakshmana, disguised as dancers by a goddess, seize him (37.43-60); he renounces (37.65-70)."
-622,Vijayaratha,vijayaraha,being,human,37.68,,node:vijayaratha,3,new,"Ativirya's son, made king."
-623,Ratimala,raimālā,being,human,38.1,,node:ratimala,3,new,"Vijayaratha's sister, given to Lakshmana (38.1)."
-624,Lakshmana wins Jitapadma,,event,episode,38.1-57,,event.lakshmana-wins-jitapadma,2,new,Bharata marries Vijayasundari and honours the monk Ativirya; Lakshmana leaves Vanamala with a vow; at Kshemanjali he takes Shatrudamana's spears.
-625,Vijayasundari,vijayasundarī,being,human,38.7,,node:vijayasundari,3,new,"Ratimala's younger sister, married to Bharata (38.7-8)."
-626,Kshemanjali,khemaṃjali,place,city,38.22,,site.kshemanjali,3,new,Shatrudamana's city.
-627,Shatrudamana,sattudamaṇa,being,human,38.25,,node:shatrudamana,2,new,King of Kshemanjali who gives his daughter to whoever bears five blows of his spear (38.25-47).
-628,Kanakabha (queen of Shatrudamana),kaṇayābhā,being,human,38.27,,node:kanakabha-queen,3,new,
-629,Jitapadma,jiyapaumā,being,human,38.27,,node:jitapadma,2,new,"Shatrudamana's daughter, won by Lakshmana when he takes the five spears in his hands, armpits and teeth (38.34-44)."
-630,Rama and Lakshmana defend the munis on Vamsha hill,,event,episode,39.1-133,,event.munis-of-vamsha-hill,1,new,"Serpents and goblins assail the meditating munis; Rama plays the vina and Sita dances; the brothers twang their bows and the god flees; the kevalins tell the former births of the brothers and of Analaprabha (39.37-127); the Garuda lord Mahalocana, their former father, promises Rama help (39.129-131)."
-631,Vamshasthala,vaṃsatthala,place,city,39.4,,site.vamshasthala,3,new,Its people flee each night from the noises on the hill.
-632,Vamsha hill,vaṃsagiri,place,mountain,39.12,,site.vamsha-hill,2,new,Where the munis meditate and Rama sets up a Jina shrine (39.60).
-633,Deshabhushana,desabhūsaṇa,being,human,39.14,,node:deshabhushana,2,new,"Muni on Vamsha hill, assailed by the god Analaprabha; reaches omniscience when Rama and Lakshmana drive the god off (39.14-33)."
-634,Kulabhushana,kulabhūsaṇa,being,human,39.14,,node:kulabhushana,2,new,His brother and fellow muni.
-635,Analaprabha,aṇalappaha,being,deity,39.31,,node:analaprabha,3,new,"A Jyotishka god, former enemy of the munis (39.120)."
-636,Udita and Mudita,udiya|mudiya,being,human,39.40,,node:udita-mudita,3,new,"Former births of the two munis, sons of the messenger Amritasvara."
-637,Vasubhuti,vasubhūi,being,human,39.41,,node:vasubhuti,3,new,Brahmin who kills Amritasvara and is killed by Udita; Analaprabha's former birth.
-638,Kshemankara (father of the munis),khemaṃkara,being,human,39.86,,node:kshemankara-of-siddhartha,3,new,King of Siddharthapura; reborn as the Garuda lord Mahalocana (39.98-99).
-639,Vimala (queen of Kshemankara),vimalā,being,human,39.86,,node:vimala-queen,3,new,
-640,Kamalotsava,kamalussavā,being,human,39.94,,node:kamalotsava,3,new,"The munis' sister, whom they desired unknowing, which turns them from the world (39.91-97)."
-641,Mahalocana,mahāloyaṇa,being,deity,39.99,,node:mahalocana,2,new,"The Garuda lord, formerly Kshemankara; offers Rama a boon, which Rama asks to receive in need (39.129-131)."
-642,Rama builds the temples of Ramagiri,,event,episode,40.1-16,,event.ramagiri,2,new,Then Rama resolves to go to the Dandaka forest by the sea (40.12-15).
-643,Suraprabha,surappabha,being,human,40.2,,node:suraprabha,3,new,"Lord of Vamshasthala, who serves Rama on the hill."
-644,Dandaka forest,daṇḍāraṇṇa,place,forest,40.13,437,site.dandakaranya,1,exists,"Where Rama settles (40.13, 41.1); its origin in King Dandaka's sin (41.19-36)."
-645,Ramagiri,rāmagiri,place,mountain,40.16,,site.ramagiri,2,new,"Vamsha hill, named Ramagiri after the Jina temples Rama builds there (40.9-16)."
-646,Jatayu takes the vows,,event,episode,41.1-78,,event.jatayu-takes-the-vows,1,new,"The munis' alms, the rain of jewels, the vulture's conversion and his naming."
-647,Karnarava river,kaṇṇaravā,place,river,41.2,,site.karnarava,2,new,The river of the Dandaka forest by which they live (41.2-4).
-648,Jatayu,jaḍāgī,being,bird,41.12,708,person.jatayu,1,exists,"A vulture who remembers his former birth at the munis' alms (41.12-15), takes the lay vows (41.69) and, his body turned jewel-bright, is named Jadagi for the jewelled crests on his head (41.75); Sita cares for him. Identified with Jatayu as the vulture companion of Rama and Sita in the Dandaka forest."
-649,Sugupti,sugutti,being,human,41.18,,node:sugupti,2,new,One of two flying munis to whom Sita gives food (41.5-11); he tells the vulture's former life and his own (41.18-68).
-650,Dandaka (king),daṇḍaga,being,human,41.18,1504,person.danda-ikshvaku,2,new,The vulture's former birth: a king who had all the Jain monks crushed in presses at a heretic's instigation; a monk's anger burned his land into the Dandaka forest (41.18-37). Identified with Danda son of Ikshvaku of the critical text as the king whose sin turns his land into the Dandaka forest.
-651,Origin of the Dandaka forest,,event,episode,41.18-37,1503,event.origin-of-dandaka-forest,2,new,Matched to the critical text's story of Danda and the origin of the Dandaka forest; the sin and the curse differ.
-652,Kundala (city of Dandaka),kaṇṇakuṇḍala,place,city,41.19,,site.karnakundala-dandaka,3,new,King Dandaka's city. Not Mrigaridamana's Karnakundala of 6.218.
-653,Mashkari,maccharī,being,human,41.20,,node:mashkari-queen,3,new,"Dandaka's chief queen, a devotee of the Jina."
-654,Acala of Varanasi,ayala,being,human,41.40,,node:acala-of-varanasi,3,new,"King of Varanasi, father of the muni Sugupti in the story Sugupti tells of himself (41.40-63)."
-655,Life in the Dandaka forest,,event,episode,42.1-36,,event.life-in-dandaka,2,new,"A chariot of the rain of jewels; the trees, beasts and the Krauncharava river; Rama would send for the family to live there; the rains."
-656,Dandaka (naga),daṇḍaya,being,naga,42.14,,node:dandaka-naga,3,new,"The great serpent of the Dandaka mountain, after whom the forest is named (42.14)."
-657,Dandaka mountain,daṇḍagagiri,place,mountain,42.14,,site.dandaka-mountain,3,new,"Also 43.11, where the passage to Patalalankarapura opens."
-658,Krauncharava river,koñcaravā,place,river,42.15,,site.krauncharava,3,new,"A great river of the forest, by which Shambuka sits (43.21)."
-659,Death of Shambuka,,event,episode,43.1-31,,event.death-of-shambuka-paumacariya,1,new,"Gautama first recalls Lanka's origin; Shambuka's austerity; Lakshmana finds the sword, tests it on the bamboo thicket and kills him unseen; Candranakha finds her son's head (43.29-35)."
-660,Sunda,sunda,being,vidyadhara,43.18,,node:sunda,2,new,Kharadushana's younger son.
-661,Shambuka,saṃbuka,being,vidyadhara,43.18,,node:shambuka-son-of-kharadushana,1,new,"Elder son of Kharadushana and Candranakha, who sits twelve years in a bamboo thicket by the Krauncharava to win the sword Suryahasa; Lakshmana, taking up the sword, cuts the thicket and his head (43.19-27). Not identified with the critical text's Shambuka, an ascetic of low birth whom Rama slays in the Uttara Kanda: the name and the austerity are shared, the person, house and death are not."
-662,Suryahasa,sūrahāsa,object,weapon,43.19,,artifact.suryahasa,1,new,The divine sword Shambuka seeks and Lakshmana takes (43.19-26).
-663,Candranakha's advances,,event,episode,43.36-48,713,event.candranakha-advances,1,new,"Grieving and searching, she sees the brothers, desires them, comes in a girl's form with a false tale and asks Rama to marry her; both decline in silence and she goes back. Matched to the critical text's episode of Shurpanakha's advances; there is no mutilation here."
-664,Kharadushana's war in the Dandaka forest,,event,episode,44.1-28,719,event.kharadushana-attacks,1,new,"Candranakha tells her husband a false tale (44.1-10); he comes with fourteen thousand and sends word to Ravana; Lakshmana goes out to fight, asking Rama to come only at his lion-roar (44.21-28). Matched to the critical text's battle of Janasthana."
-665,Chitraprabha (minister of Kharadushana),cittappabha,being,vidyadhara,44.12,,node:chitraprabha-minister,3,new,Advises sending word to Ravana.
-666,Ravana's false lion-roar,,event,episode,44.29-38,750,event.ravana-false-lion-roar,1,new,"Coming to avenge Shambuka, Ravana sees Sita and desires her; he imitates Lakshmana's agreed lion-roar and Rama goes to the battle leaving Sita with Jatayu. Matched to the critical text's episode in which Maricha's cry draws Lakshmana away; here Ravana makes the cry and Rama goes."
-667,Avalokini,avaloyaṇī,object,vidya,44.32,,node:avalokini-vidya,3,new,"The vidya by which Ravana learns who Rama, Lakshmana and Sita are."
-668,Ravana carries off Sita,,event,episode,44.39-46,751,event.ravana-carries-off-sita,1,new,He lifts her into Pushpaka; mindful of his vow he resolves to win her consent and not force her (44.43-46). Matched to the critical text's abduction of Sita.
-669,Jatayu fights Ravana,,event,episode,44.40-42,758,event.jatayu-fights-ravana,1,new,Jatayu tears Ravana's chest with his nails and is struck down.
-670,Rama's lament for Sita,,event,episode,44.47-67,,event.rama-laments-sita,1,new,"Lakshmana sends Rama back; Sita is gone; Rama searches, asks the elephant and the tree, and returns despairing."
-671,Death of Jatayu,,event,episode,44.54-55,766,event.death-of-jatayu,1,new,Rama finds him dying and gives him the namokara; he is reborn a god.
-672,Death of Kharadushana,,event,episode,45.1-22,,event.death-of-kharadushana,1,new,"Viradhita, son of the exiled Candrodara, joins Lakshmana as his servant (45.1-5); Lakshmana cuts off Kharadushana's head with Suryahasa (45.12-14) and Viradhita routs his army."
-673,Ratnajati,rayaṇajaḍi,being,vidyadhara,45.28,,person.ratnajati,2,new,"Son of Arkajati; hears Sita's cry over the sea and challenges Ravana, who cuts off his vidya; he falls on Kambu island (45.28-32)."
-674,Arkajati,akkajaḍi,being,vidyadhara,45.28,,node:arkajati,3,new,Father of Ratnajati.
-675,Ratnajati challenges Ravana,,event,episode,45.28-32,,event.ratnajati-challenges-ravana,2,new,
-676,Kambu island,kambudīva,place,island,45.32,,site.kambu-dvipa,3,new,Where Ratnajati falls; with Mount Kambu.
-677,Rama and Viradhita take Patalalankarapura,,event,episode,45.33-45,,event.rama-takes-patalalankarapura,2,new,"The searchers return without news; Viradhita advises taking his father's city; they defeat Sunda, who flees to Lanka with his mother (45.42-44), and Rama worships in the Jina temple there."
-678,Ravana courts Sita on the way to Lanka,,event,episode,46.1-16,,event.ravana-courts-sita,1,new,Sita spurns him; she vows to take no food until she has news of Rama (46.14); Ravana keeps her in the Devaramana garden.
-679,Devaramana garden,devaramaṇa,place,garden,46.15,,site.devaramana,2,new,Where Sita is first kept.
-680,Ravana tells Mandodari of his vow; Mandodari pleads with Sita,,event,episode,46.17-50,,event.mandodari-pleads-with-sita,1,new,"Candranakha mourns her husband and son; Ravana, lovesick, tells Mandodari he will not take Sita by force because of his vow (46.30-34); Mandodari goes with the women to urge Sita and is rebuffed (46.36-47)."
-681,Ravana's night of terrors and Vibhishana's counsel,,event,episode,46.51-63,,event.vibhishana-counsels-ravana,1,new,Ravana has Sita frightened all night by beasts and demons; in the morning Vibhishana learns who she is and urges Ravana to give her back (46.56-62).
-682,Pushpagiri,pupphagiri,place,mountain,46.66,,site.pushpagiri,2,new,The hill of Lanka with the seven gardens (46.66-73).
-683,Padma garden,paumujjāṇa,place,garden,46.68,763,site.ashoka-grove-lanka,1,new,"Seventh of the gardens on Pushpagiri, with the Ashokamalini pond; Sita is kept under a great ashoka there (46.73-79). Identified with the critical text's Ashoka grove as the garden of Ravana where Sita is kept under an ashoka."
-684,Ashokamalini,asogamālinī,place,pond,46.76,,site.ashokamalini,3,new,
-685,Vibhishana raises the magic rampart,,event,episode,46.86-98,,event.magic-rampart,2,new,"While Ravana pines, Vibhishana in council fears Rama's new allies and has a magic wall and engines set round Lanka (46.96-97)."
-686,Panchavadana (minister),paṃcavayaṇa,being,vidyadhara,46.90,,node:panchavadana,3,new,A minister of Ravana in council.
-687,Alliance of Rama and Sugriva,,event,episode,47.1-33,784,event.alliance-of-rama-and-sugriva,1,new,"Sugriva, having heard of Kharadushana's death, comes to Rama at Patalalankarapura and vows to bring news of Sita within seven days or enter the fire (47.30-31)."
-688,Jambavan,jambūṇaya|jambavanta,being,vidyadhara,47.8,818,person.jambavan,2,exists,"Jambunada, Sugriva's minister, who tells Rama of the false Sugriva (47.8-25); called Jambavanta at 48.61. Identified with Jambavan of the critical text as Sugriva's elder counsellor; the name is Jambunada and he is a vidyadhara, not a bear."
-689,The false Sugriva,,event,episode,47.9-29,787,event.false-sugriva,1,new,"Sahasagati, by his shape-changing vidya, takes Sugriva's form and place in Kishkindha; Sutara knows him false; the ministers split the army; Hanuman cannot tell the two apart. Matched to the critical text's account of the feud of Vali and Sugriva; here the usurper is Sahasagati."
-690,Chandrarashmi,candarassi,being,vidyadhara,47.23,,node:chandrarashmi,3,new,"Vali's son, who guards Sutara's palace against the false Sugriva (47.23)."
-691,Rama slays Sahasagati,,event,episode,47.34-50,804,event.rama-slays-sahasagati,1,new,"At the second fight the vidya Vetali leaves Sahasagati when he sees Rama, and Rama's arrows kill him (47.43-47); Sugriva has Sutara again. Matched to the critical text's shooting of Vali; here the slain is the impostor and Vali is a monk."
-692,Vetali,veyālī,object,vidya,47.43,,node:vetali-vidya,3,new,The shape-changing vidya that deserts Sahasagati.
-693,Thirteen daughters of Sugriva,,being,vidyadhara,47.52,,node:daughters-of-sugriva,3,new,Offered to Rama as wives and refused for Sita's sake (47.52-57); their names (47.53-55) are not entered one by one.
-694,Lakshmana rebukes Sugriva; the search begins,,event,episode,48.1-38,826,event.lakshmana-rebukes-sugriva,1,new,"Rama pines; Lakshmana storms into Sugriva's palace and threatens him (48.7-10); Sugriva recalls his vow with a parable (Yakshadatta, 48.11-31) and sends the vidyadharas out; a messenger informs Bhamandala. Matched to the critical text's episode of Lakshmana's wrath at Kishkindha."
-695,Yakshadatta,jakkhadatta,being,human,48.13,,node:yakshadatta,3,new,Hero of the parable of a son who did not know his mother.
-696,Ratnajati brings news of Sita,,event,episode,48.39-60,,event.ratnajati-brings-news,1,new,"Sugriva finds Ratnajati on Kambu island and brings him to Rama; he tells of Ravana; the vidyadharas describe Lanka, its islands and Ravana's kin and urge Rama to give up (48.47-58)."
-697,Lakshmana lifts the Koti rock,,event,episode,48.61-110,792,event.lakshmana-lifts-koti-rock,1,new,"Jambavan counsels Rama to give up Sita with parables (48.61-96); Lakshmana answers, then lifts the Koti rock at night before the vidyadharas, who now believe he will kill Ravana. Matched to the critical text's piercing of the seven sala trees as the proof of strength that convinces the allies."
-698,The Koti rock,koḍisilā,object,rock,48.99,,site.koti-shila,1,new,The rock of which the kevalin Anantavirya foretold that whoever lifts it will kill Ravana (48.99); Lakshmana lifts it (48.103-109).
-699,Hanuman is summoned,,event,episode,48.111-125,,event.hanuman-summoned,2,new,"The elders advise sending an envoy to Vibhishana, who keeps the vows; a messenger is sent to fetch Hanuman (48.124-125)."
-700,Mahodadhi (vidyadhara),mahoyahi,being,vidyadhara,48.121,,node:mahodadhi-vidyadhara,3,new,Says no one but Hanuman can go to Lanka and return (48.121-123).
-701,Shribhuti,siribhūi,being,vidyadhara,49.1,,node:shribhuti,3,new,The messenger who brings Hanuman the news (49.1-10).
-702,Hanuman joins Rama,,event,episode,49.1-38,780,event.hanuman-joins-rama,1,new,"Anangakusuma grieves for her father and brother (49.5-8); Hanuman goes to Kishkindha and is welcomed by Rama among Sugriva, Angada, Jambavan, Nala, Nila, Kumuda and Viradhita (49.18-22); he offers to bring Sita. Matched to the critical text's meeting of Hanuman and Rama."
-703,Kumuda,kumuya,being,vidyadhara,49.22,,node:kumuda-vanara,3,new,Among Sugriva's chiefs.
-704,Rama sends his ring by Hanuman,,event,episode,49.28-38,977,event.rama-gives-ring-to-hanuman,1,new,Rama gives his message of comfort and the ring as a token and asks for Sita's crest-jewel (49.31-35). Matched to the critical text's gift of the ring.
-705,Rama's signet ring,aṃgulīyaya,object,ring,49.35,978,artifact.rama-signet-ring,1,exists,The token Hanuman carries (49.35).
-706,Hanuman and Mahendra,,event,episode,50.1-22,,event.hanuman-and-mahendra,2,new,"Passing Mahendranagara, Hanuman remembers how Mahendra turned away Anjana, defeats and captures Prasannakirti and overcomes Mahendra (50.9-13), then begs pardon; Mahendra and Prasannakirti go to serve Rama (50.17-19)."
-707,Dadhimukha island and city,dahimuha,place,island,51.1,,site.dadhimukha,3,new,On Hanuman's way to Lanka.
-708,Hanuman saves the Gandharva maidens,,event,episode,51.1-27,,event.gandharva-maidens,2,new,
-709,Gandharva (king of Dadhimukha),gandhavva,being,vidyadhara,51.12,,node:gandharva-king-of-dadhimukha,3,new,Father of the three maidens; brings them to Rama (51.25).
-710,"Chandralekha, Vidyutprabha and Tarangamala",,being,vidyadhara,51.13,,node:daughters-of-gandharva,3,new,"The three maidens doing austerities for the Managamini vidya, whom Hanuman saves from a forest fire (51.5-22); given to Rama (51.25-26), who still thinks only of Sita."
-711,Angaraka,aṃgāraya,being,vidyadhara,51.15,,node:angaraka,3,new,A suitor whose anger set the fire.
-712,Hanuman breaks the wall of Lanka,,event,episode,52.1-11,,event.hanuman-breaks-lankas-wall,1,new,Hanuman smashes the engine-wall and the vidya Ashali and kills its keeper Vajramukha (52.5-11).
-713,Vajramukha,vajjamuha,being,vidyadhara,52.8,,node:vajramukha,2,new,"Keeper of the magic wall, killed by Hanuman (52.8-11)."
-714,Lankasundari,laṃkāsundarī,being,vidyadhara,52.12,,node:lankasundari,2,new,"Vajramukha's daughter, who fights Hanuman to avenge her father, falls in love with him and becomes his wife (52.12-25)."
-715,Hanuman and Lankasundari,,event,episode,52.12-29,,event.hanuman-and-lankasundari,2,new,
-716,Hanuman speaks with Vibhishana,,event,episode,53.1-8,,event.hanuman-meets-vibhishana,2,new,Vibhishana says he has urged Ravana in vain.
-717,Hanuman finds Sita and gives the ring,,event,episode,53.9-40,1055,event.hanuman-finds-sita,1,new,"He drops the ring in her lap in the Padma garden; Sita rejoices; Mandodari comes; Hanuman tells Sita all that has passed (53.17-36). Matched to the critical text's finding of Sita and the gift of the ring (rows 1055, 1080)."
-718,Mandodari and Hanuman; Sita breaks her fast,,event,episode,53.41-59,,event.mandodari-and-hanuman,2,new,Mandodari reproaches Hanuman for serving men of the earth (53.41-48); Sita answers; the women threaten Sita and are driven off; Sita eats after eleven days (53.56-59).
-719,Sita's tokens and crest-jewel,,event,episode,53.60-74,1087,event.sita-gives-crest-jewel,1,new,Sita will not be carried off on another man's shoulder (53.61-62); she gives Hanuman tokens from their life in the forest and the crest-jewel (53.64-74). Matched to the critical text's episode of the crow and the crest-jewel; the tokens differ.
-720,Crest-jewel of Sita,cūḍāmaṇi,object,ornament,53.72,,artifact.sita-chudamani,1,exists,
-721,Hanuman wrecks the garden and is bound by Indrajit,,event,episode,53.75-119,1104,event.indrajit-binds-hanuman,1,exists,He uproots the garden and routs Ravana's servants; Indrajit and Meghavahana come out; Indrajit binds him with serpent nooses (53.118). Matched to the critical text's binding of Hanuman.
-722,Hanuman before Ravana; he breaks Ravana's palace and returns,,event,episode,53.120-149,1110,event.hanuman-breaks-ravanas-palace,1,new,"His deeds are listed; Ravana reviles him and orders him paraded in chains (53.128-142); Hanuman bursts the bonds, smashes Ravana's palace with his feet and flies off (53.143-148). Matched to the critical text's burning of Lanka; here there is no fire."
-723,Hanuman's report and the march to Lanka,,event,episode,54.1-38,844,event.march-to-lanka,1,new,"Hanuman gives Rama the crest-jewel and Sita's message (54.3-11); the vanara chiefs are named (54.20-24, not entered one by one); the host sets out by air on the fifth of the bright half of Margashirsha with good omens and banners (54.28-38). Matched to the critical text's muster of the chiefs."
-724,Simhanada,sīhanāya,being,vidyadhara,54.17,,node:simhanada,3,new,A vanara chief who fears Ravana's wrath; answered by Chandrarashmi.
-725,Velandhara,veladhara,place,city,54.39,,site.velandhara,3,new,"City on the way, ruled by Samudra."
-726,Samudra (king of Velandhara),samudda,being,vidyadhara,54.39,,node:samudra-of-velandhara,2,new,Defeated by Nala and made Rama's man; gives four daughters to Lakshmana (54.40-42). Not the god of the ocean.
-727,Daughters of Samudra,rayaṇasirī|kamalasirī|rayaṇalayā|guṇamālā,being,vidyadhara,54.42,,node:daughters-of-samudra,3,new,"Ratnashri, Kamalashri, Ratnalata and Gunamala, given to Lakshmana."
-728,Suvela (city),suvela,place,city,54.43,,site.suvela,2,new,The host halts there.
-729,Hamsa island,haṃsadīva,place,island,54.45,,site.hamsa-dvipa,2,new,Near Lanka; its king is defeated and the host camps there (54.45-55.49).
-730,Ravana's council; Vibhishana leaves Lanka,,event,episode,55.1-24,,event.vibhishana-leaves-lanka,1,new,Vibhishana urges Ravana to give Sita back (55.4-7); Indrajit reviles him (55.8-11); Ravana tears up a pillar to strike him (55.18-20) and banishes him; Vibhishana goes to Hamsa island with thirty akshauhinis.
-731,Vibhishana received by Rama,,event,episode,55.25-49,1150,event.vibhishana-received,1,new,His envoy comes; the minister Matisagara warns of a ruse with two parables of brothers (55.30-44); Rama receives Vibhishana and Bhamandala arrives with his vidyas (55.46-48). Matched to the critical text's refuge of Vibhishana; no consecration here.
-732,Matisagara,maisāyara,being,vidyadhara,55.30,,node:matisagara,3,new,Rama's counsellor.
-733,Ravana's allies and the two hosts,,event,episode,55.50-60,,event.the-two-hosts,2,new,"The vidyadhara cities that send Ravana warriors (55.52-55, not entered one by one); four thousand akshauhinis against Rama's one thousand (55.57-58)."
-734,Measure of the akshauhini,,event,episode,56.1-11,,event.measure-of-the-akshauhini,3,new,"Gautama gives the eight units and the numbers of chariots, elephants, foot and horse."
-735,Ravana's host goes out,,event,episode,56.12-47,,event.ravanas-host-goes-out,1,new,"The warriors take leave of their wives (56.13-26); the Rakshasa chiefs set out (56.27-39: Hasta, Prahasta, Marici, Shuka, Sarana, Malyavan, Dhumraksha and many more, not entered one by one); Indrajit and Meghavahana, Bhanukarna with his trident on the vimana Jyotiprabha (56.42), and Ravana amid evil omens (56.43-46)."
-736,Jyotiprabha,joippaha,object,vimana,56.42,,node:jyotiprabha-vimana,3,new,Kumbhakarna's vimana.
-737,First battle: Hasta and Prahasta slain,,event,episode,57.1-36,1212,event.death-of-hasta-and-prahasta,1,new,"The vanara host goes out (its chiefs, 57.2-19, are not entered one by one); the battle; when the Rakshasas give way Hasta and Prahasta lead them, and Nala kills Hasta and Nila kills Prahasta (57.34). Matched to the critical text's sortie and death of Prahasta."
-738,"Former births of Nala, Nila, Hasta and Prahasta",,event,episode,58.1-19,,event.former-births-of-nala-and-nila,2,new,"The farmer brothers Indhana and Pallava of Kushasthala, killed by two brahmins, are reborn as Nala and Nila; the killers, after many births, as Hasta and Prahasta."
-739,Indhana and Pallava,indhaṇa|pallava,being,human,58.4,,node:indhana-and-pallava,3,new,Former births of Nala and Nila.
-740,Kushasthala,kusatthala,place,city,58.4,,site.kushasthala,3,new,
-741,Ashvini (mother of Hasta and Prahasta),assiṇī,being,vidyadhara,58.12,,node:ashvini,3,new,
-742,Vahnikumara,vaṇhikumāra,being,vidyadhara,58.13,,node:vahnikumara,3,new,Father of Hasta and Prahasta in Arinjayapura (58.12-13).
-743,Single combats of the second and third days,,event,episode,59.1-34,,event.second-day-combats,2,new,"Rakshasa and vanara champions fall on both sides (59.2-15, the names not entered one by one); Hanuman kills Vajrodara (59.21) and fights Jambumali and Mahodara."
-744,Vajrodara,vajjoyara,being,vidyadhara,59.12,,node:vajrodara,3,new,Rakshasa champion killed by Hanuman (59.20-21).
-745,Jambumali,jambumāli,being,vidyadhara,59.22,1028,person.jambumali,2,new,"A son of Ravana who fights Hanuman (59.22-26). Identified with Jambumali of the critical text, a Rakshasa champion who fights Hanuman; there he is Prahasta's son."
-746,Mahodara (Rakshasa champion),mahoyara,being,vidyadhara,59.27,,node:mahodara-champion,3,new,Fights Hanuman (59.27-28). Not identified with the several Mahodaras of the critical text.
-747,Kumbhakarna's sleep-vidya and Sugriva's waking-vidya,,event,episode,59.35-44,,event.kumbhakarna-sleep-vidya,1,new,Kumbhakarna puts the vanaras to sleep with the vidya Darshanavarani (59.40-41); Sugriva wakes them with the waking vidya (59.42). The telling turns the sleeper into the one who brings sleep.
-748,Darshanavarani,darisaṇāvaraṇī,object,vidya,59.40,,node:darshanavarani-vidya,3,new,
-749,Indrajit and Meghavahana bind Sugriva and Bhamandala; Kumbhakarna seizes Hanuman,,event,episode,59.45-88,1196,event.sugriva-and-bhamandala-bound,1,new,"Indrajit overcomes Sugriva and Meghavahana Bhamandala with weapon-missiles, darkness and serpent nooses (59.58-68); Kumbhakarna takes Hanuman (59.71); Vibhishana urges Rama and Lakshmana to free the kings, and Angada and Lakshmana go out. Matched to the critical text's binding of Rama and Lakshmana with serpent arrows; here the bound are Sugriva and Bhamandala."
+591,Shrigupta,sirigutta,being,human,33.24,,node:shrigupta,3,new,The traveller who tells Rama of Vajrakarna and Simhodara (33.24-90).
+592,Simhodara,sīhodara,being,human,33.25,,node:simhodara,2,new,King of Ujjayini who besieges his vassal Vajrakarna for bowing to no one but the Jina; defeated and brought to Rama by Lakshmana (33.25-136).
+593,Ujjayini,ujjeṇī,place,city,33.25,,site.ujjayini,2,new,Simhodara's city.
+594,Vajrakarna,vajjayaṇṇa,being,human,33.25,,node:vajrakarna,2,new,"Lord of Dashapura, Simhodara's vassal, who wears a ring with a Jina image so as to bow only to the Jina (33.25-58); Rama makes peace and he shares the kingdom (33.129-136)."
+595,Dashapura,dasaura,place,city,33.25,,site.dashapura,2,new,Vajrakarna's city.
+596,Pritivardhana,pīivaddhaṇa,being,human,33.50,,node:pritivardhana,3,new,The muni who converts Vajrakarna when he goes hunting (33.30-54).
+597,Vidyudanga,vijjuyaṃga,being,human,33.65,,node:vidyudanga,3,new,A merchant's son of Kundanagara who warns Vajrakarna of Simhodara's march (33.61-75); his story of the courtesan and Queen Shridhara's earring.
+598,Shridhara (queen of Simhodara),siriharā,being,human,33.71,,node:shridhara-queen,3,new,
+599,Kupavata,kūvavaḍa,place,city,33.148,,site.kupavata,3,new,Where they halt at the end of the uddesa.
+600,Kalyanamala and the freeing of Valikhilya,,event,episode,34.1-60,,event.kalyanamala-and-valikhilya,2,new,Lakshmana at the lake; Kalyanamala reveals herself; the three cross the Narmada into the Vindhya forest; the Mleccha host is scattered by Lakshmana's bow and its chief submits.
+601,Kalyanamala,kallāṇamālā|kallāṇamāliṇī,being,human,34.2,,node:kalyanamala,2,new,"Daughter of Valikhilya of Kupavata, brought up as a prince and ruling in a man's guise while her father is a Mleccha captive (34.2-31); Lakshmana promises to free him."
+602,Valikhilya,vālikhilla,being,human,34.18,,node:valikhilya,2,new,"King of Kupavata, held by the Mlecchas; freed by Rama's word (34.58)."
+603,Subuddhi,subuddhi,being,human,34.21,,node:subuddhi-minister,3,new,The minister who announces the child as a son (34.21).
+604,Vaishvanara (brahmin),vesāṇara,being,human,34.45,,node:vaishvanara-brahmin,3,new,"Raudrabhuti's father, of Kaushambi."
+605,Raudrabhuti,ruddabhūi,being,human,34.46,,node:raudrabhuti,2,new,"Brahmin's son of Kaushambi turned Mleccha chief of Kagonanda, who submits to Rama and frees Valikhilya (34.39-59)."
+606,Tapi,tāvī,place,river,35.1,,site.tapi,3,new,They cross the Vindhya and the Tapi.
+607,Kapila and Ramapuri,,event,episode,35.1-81,,event.kapila-and-ramapuri,2,new,"Rama restrains Lakshmana from striking the brahmin; in the rains a yaksha raises Ramapuri; Kapila, admitted as a layman, is given wealth and then renounces."
+608,Arunagrama,aruṇaggāma,place,village,35.5,,site.arunagrama,3,new,Kapila's village.
+609,Kapila,kavila,being,human,35.6,,node:kapila-brahmin,2,new,"A harsh brahmin who drives Sita, Rama and Lakshmana from his house (35.6-16); later, finding Ramapuri, learns the Jina's dharma, is honoured by Rama and renounces (35.27-80)."
+610,Ramapuri,rāmapurī,place,city,35.32,,site.ramapuri,2,new,The city a yaksha builds for Rama in the forest during the rains (35.26-46).
+611,Sushamma,susammā,being,human,35.48,,node:sushamma,3,new,"Kapila's wife, who gives Sita water."
+612,Nandajata,nandajaya,being,human,35.79,,node:nandajata,3,new,The muni under whom Kapila renounces.
+613,The yaksha's parting gifts,,event,episode,36.1-6,,event.yaksha-gifts-at-ramapuri,3,new,"At the end of the rains the yaksha lord gives Rama the necklace Svayamprabha, Lakshmana ear-rings and Sita a jewel and a lute, and the magic city vanishes."
+614,Svayamprabha necklace,sayaṃpabha,object,ornament,36.5,,artifact.svayamprabha-necklace,3,new,
+615,Vijayapura,vijayapura,place,city,36.7,,site.vijayapura,3,new,Mahidhara's city.
+616,Vanamala saved by Lakshmana,,event,episode,36.7-42,,event.vanamala-saved-by-lakshmana,1,new,
+617,Mahidhara,mahīhara,being,human,36.9,,node:mahidhara,2,new,"King of Vijayapura, father of Vanamala; joins Rama against Ativirya (36.9-37.33)."
+618,Indrani (queen of Mahidhara),indāṇī,being,human,36.9,,node:indrani-queen-of-mahidhara,3,new,
+619,Vanamala,vaṇamālā,being,human,36.9,,person.vanamala,1,new,"Mahidhara's daughter, devoted to Lakshmana; tries to hang herself from a banyan when promised to another and is saved by Lakshmana (36.10-24); becomes his wife. Not in the critical text."
+620,Ativirya humbled and his renunciation,,event,episode,37.1-70,,event.ativirya-humbled,1,new,Ativirya summons his allies (37.5-13); Shatrughna has his envoy thrown out (37.20-24); Rama goes with Mahidhara's sons and in a dancer's guise takes Ativirya at his own court; Ativirya installs his son and becomes a monk.
+621,Nandyavarta,nandāvatta,place,city,37.3,,site.nandyavarta,3,new,Ativirya's city.
+622,Ativirya,aivīriya,being,human,37.3,,node:ativirya,2,new,"King of Nandyavarta who challenges Bharata (37.3-26); Rama and Lakshmana, disguised as dancers by a goddess, seize him (37.43-60); he renounces (37.65-70)."
+623,Vijayaratha,vijayaraha,being,human,37.68,,node:vijayaratha,3,new,"Ativirya's son, made king."
+624,Ratimala,raimālā,being,human,38.1,,node:ratimala,3,new,"Vijayaratha's sister, given to Lakshmana (38.1)."
+625,Lakshmana wins Jitapadma,,event,episode,38.1-57,,event.lakshmana-wins-jitapadma,2,new,Bharata marries Vijayasundari and honours the monk Ativirya; Lakshmana leaves Vanamala with a vow; at Kshemanjali he takes Shatrudamana's spears.
+626,Vijayasundari,vijayasundarī,being,human,38.7,,node:vijayasundari,3,new,"Ratimala's younger sister, married to Bharata (38.7-8)."
+627,Kshemanjali,khemaṃjali,place,city,38.22,,site.kshemanjali,3,new,Shatrudamana's city.
+628,Shatrudamana,sattudamaṇa,being,human,38.25,,node:shatrudamana,2,new,King of Kshemanjali who gives his daughter to whoever bears five blows of his spear (38.25-47).
+629,Kanakabha (queen of Shatrudamana),kaṇayābhā,being,human,38.27,,node:kanakabha-queen,3,new,
+630,Jitapadma,jiyapaumā,being,human,38.27,,node:jitapadma,2,new,"Shatrudamana's daughter, won by Lakshmana when he takes the five spears in his hands, armpits and teeth (38.34-44)."
+631,Rama and Lakshmana defend the munis on Vamsha hill,,event,episode,39.1-133,,event.munis-of-vamsha-hill,1,new,"Serpents and goblins assail the meditating munis; Rama plays the vina and Sita dances; the brothers twang their bows and the god flees; the kevalins tell the former births of the brothers and of Analaprabha (39.37-127); the Garuda lord Mahalocana, their former father, promises Rama help (39.129-131)."
+632,Vamshasthala,vaṃsatthala,place,city,39.4,,site.vamshasthala,3,new,Its people flee each night from the noises on the hill.
+633,Vamsha hill,vaṃsagiri,place,mountain,39.12,,site.vamsha-hill,2,new,Where the munis meditate and Rama sets up a Jina shrine (39.60).
+634,Deshabhushana,desabhūsaṇa,being,human,39.14,,node:deshabhushana,2,new,"Muni on Vamsha hill, assailed by the god Analaprabha; reaches omniscience when Rama and Lakshmana drive the god off (39.14-33)."
+635,Kulabhushana,kulabhūsaṇa,being,human,39.14,,node:kulabhushana,2,new,His brother and fellow muni.
+636,Analaprabha,aṇalappaha,being,deity,39.31,,node:analaprabha,3,new,"A Jyotishka god, former enemy of the munis (39.120)."
+637,Udita and Mudita,udiya|mudiya,being,human,39.40,,node:udita-mudita,3,new,"Former births of the two munis, sons of the messenger Amritasvara."
+638,Vasubhuti,vasubhūi,being,human,39.41,,node:vasubhuti,3,new,Brahmin who kills Amritasvara and is killed by Udita; Analaprabha's former birth.
+639,Kshemankara (father of the munis),khemaṃkara,being,human,39.86,,node:kshemankara-of-siddhartha,3,new,King of Siddharthapura; reborn as the Garuda lord Mahalocana (39.98-99).
+640,Vimala (queen of Kshemankara),vimalā,being,human,39.86,,node:vimala-queen,3,new,
+641,Kamalotsava,kamalussavā,being,human,39.94,,node:kamalotsava,3,new,"The munis' sister, whom they desired unknowing, which turns them from the world (39.91-97)."
+642,Mahalocana,mahāloyaṇa,being,deity,39.99,,node:mahalocana,2,new,"The Garuda lord, formerly Kshemankara; offers Rama a boon, which Rama asks to receive in need (39.129-131)."
+643,Rama builds the temples of Ramagiri,,event,episode,40.1-16,,event.ramagiri,2,new,Then Rama resolves to go to the Dandaka forest by the sea (40.12-15).
+644,Suraprabha,surappabha,being,human,40.2,,node:suraprabha,3,new,"Lord of Vamshasthala, who serves Rama on the hill."
+645,Dandaka forest,daṇḍāraṇṇa,place,forest,40.13,437,site.dandakaranya,1,exists,"Where Rama settles (40.13, 41.1); its origin in King Dandaka's sin (41.19-36)."
+646,Ramagiri,rāmagiri,place,mountain,40.16,,site.ramagiri,2,new,"Vamsha hill, named Ramagiri after the Jina temples Rama builds there (40.9-16)."
+647,Jatayu takes the vows,,event,episode,41.1-78,,event.jatayu-takes-the-vows,1,new,"The munis' alms, the rain of jewels, the vulture's conversion and his naming."
+648,Karnarava river,kaṇṇaravā,place,river,41.2,,site.karnarava,2,new,The river of the Dandaka forest by which they live (41.2-4).
+649,Jatayu,jaḍāgī|jaḍāī,being,bird,41.12,708,person.jatayu,1,exists,"A vulture who remembers his former birth at the munis' alms (41.12-15), takes the lay vows (41.69) and, his body turned jewel-bright, is named Jadagi for the jewelled crests on his head (41.75); Sita cares for him. Identified with Jatayu as the vulture companion of Rama and Sita in the Dandaka forest."
+650,Sugupti,sugutti,being,human,41.18,,node:sugupti,2,new,One of two flying munis to whom Sita gives food (41.5-11); he tells the vulture's former life and his own (41.18-68).
+651,Dandaka (king),daṇḍaga,being,human,41.18,1504,person.danda-ikshvaku,2,new,The vulture's former birth: a king who had all the Jain monks crushed in presses at a heretic's instigation; a monk's anger burned his land into the Dandaka forest (41.18-37). Identified with Danda son of Ikshvaku of the critical text as the king whose sin turns his land into the Dandaka forest.
+652,Origin of the Dandaka forest,,event,episode,41.18-37,1503,event.origin-of-dandaka-forest,2,new,Matched to the critical text's story of Danda and the origin of the Dandaka forest; the sin and the curse differ.
+653,Kundala (city of Dandaka),kaṇṇakuṇḍala,place,city,41.19,,site.karnakundala-dandaka,3,new,King Dandaka's city. Not Mrigaridamana's Karnakundala of 6.218.
+654,Mashkari,maccharī,being,human,41.20,,node:mashkari-queen,3,new,"Dandaka's chief queen, a devotee of the Jina."
+655,Acala of Varanasi,ayala,being,human,41.40,,node:acala-of-varanasi,3,new,"King of Varanasi, father of the muni Sugupti in the story Sugupti tells of himself (41.40-63)."
+656,Life in the Dandaka forest,,event,episode,42.1-36,,event.life-in-dandaka,2,new,"A chariot of the rain of jewels; the trees, beasts and the Krauncharava river; Rama would send for the family to live there; the rains."
+657,Dandaka (naga),daṇḍaya,being,naga,42.14,,node:dandaka-naga,3,new,"The great serpent of the Dandaka mountain, after whom the forest is named (42.14)."
+658,Dandaka mountain,daṇḍagagiri,place,mountain,42.14,,site.dandaka-mountain,3,new,"Also 43.11, where the passage to Patalalankarapura opens."
+659,Krauncharava river,koñcaravā,place,river,42.15,,site.krauncharava,3,new,"A great river of the forest, by which Shambuka sits (43.21)."
+660,Death of Shambuka,,event,episode,43.1-31,,event.death-of-shambuka-paumacariya,1,new,"Gautama first recalls Lanka's origin; Shambuka's austerity; Lakshmana finds the sword, tests it on the bamboo thicket and kills him unseen; Candranakha finds her son's head (43.29-35)."
+661,Sunda,sunda,being,vidyadhara,43.18,,node:sunda,2,new,Kharadushana's younger son.
+662,Shambuka,saṃbuka,being,vidyadhara,43.18,,node:shambuka-son-of-kharadushana,1,new,"Elder son of Kharadushana and Candranakha, who sits twelve years in a bamboo thicket by the Krauncharava to win the sword Suryahasa; Lakshmana, taking up the sword, cuts the thicket and his head (43.19-27). Not identified with the critical text's Shambuka, an ascetic of low birth whom Rama slays in the Uttara Kanda: the name and the austerity are shared, the person, house and death are not."
+663,Suryahasa,sūrahāsa,object,weapon,43.19,,artifact.suryahasa,1,new,The divine sword Shambuka seeks and Lakshmana takes (43.19-26).
+664,Candranakha's advances,,event,episode,43.36-48,713,event.candranakha-advances,1,new,"Grieving and searching, she sees the brothers, desires them, comes in a girl's form with a false tale and asks Rama to marry her; both decline in silence and she goes back. Matched to the critical text's episode of Shurpanakha's advances; there is no mutilation here."
+665,Kharadushana's war in the Dandaka forest,,event,episode,44.1-28,719,event.kharadushana-attacks,1,new,"Candranakha tells her husband a false tale (44.1-10); he comes with fourteen thousand and sends word to Ravana; Lakshmana goes out to fight, asking Rama to come only at his lion-roar (44.21-28). Matched to the critical text's battle of Janasthana."
+666,Chitraprabha (minister of Kharadushana),cittappabha,being,vidyadhara,44.12,,node:chitraprabha-minister,3,new,Advises sending word to Ravana.
+667,Ravana's false lion-roar,,event,episode,44.29-38,750,event.ravana-false-lion-roar,1,new,"Coming to avenge Shambuka, Ravana sees Sita and desires her; he imitates Lakshmana's agreed lion-roar and Rama goes to the battle leaving Sita with Jatayu. Matched to the critical text's episode in which Maricha's cry draws Lakshmana away; here Ravana makes the cry and Rama goes."
+668,Avalokini,avaloyaṇī,object,vidya,44.32,,node:avalokini-vidya,3,new,"The vidya by which Ravana learns who Rama, Lakshmana and Sita are."
+669,Ravana carries off Sita,,event,episode,44.39-46,751,event.ravana-carries-off-sita,1,new,He lifts her into Pushpaka; mindful of his vow he resolves to win her consent and not force her (44.43-46). Matched to the critical text's abduction of Sita.
+670,Jatayu fights Ravana,,event,episode,44.40-42,758,event.jatayu-fights-ravana,1,new,Jatayu tears Ravana's chest with his nails and is struck down.
+671,Rama's lament for Sita,,event,episode,44.47-67,,event.rama-laments-sita,1,new,"Lakshmana sends Rama back; Sita is gone; Rama searches, asks the elephant and the tree, and returns despairing."
+672,Death of Jatayu,,event,episode,44.54-55,766,event.death-of-jatayu,1,new,Rama finds him dying and gives him the namokara; he is reborn a god.
+673,Death of Kharadushana,,event,episode,45.1-22,,event.death-of-kharadushana,1,new,"Viradhita, son of the exiled Candrodara, joins Lakshmana as his servant (45.1-5); Lakshmana cuts off Kharadushana's head with Suryahasa (45.12-14) and Viradhita routs his army."
+674,Ratnajati,rayaṇajaḍi,being,vidyadhara,45.28,,person.ratnajati,2,new,"Son of Arkajati; hears Sita's cry over the sea and challenges Ravana, who cuts off his vidya; he falls on Kambu island (45.28-32)."
+675,Arkajati,akkajaḍi,being,vidyadhara,45.28,,node:arkajati,3,new,Father of Ratnajati.
+676,Ratnajati challenges Ravana,,event,episode,45.28-32,,event.ratnajati-challenges-ravana,2,new,
+677,Kambu island,kambudīva,place,island,45.32,,site.kambu-dvipa,3,new,Where Ratnajati falls; with Mount Kambu.
+678,Rama and Viradhita take Patalalankarapura,,event,episode,45.33-45,,event.rama-takes-patalalankarapura,2,new,"The searchers return without news; Viradhita advises taking his father's city; they defeat Sunda, who flees to Lanka with his mother (45.42-44), and Rama worships in the Jina temple there."
+679,Ravana courts Sita on the way to Lanka,,event,episode,46.1-16,,event.ravana-courts-sita,1,new,Sita spurns him; she vows to take no food until she has news of Rama (46.14); Ravana keeps her in the Devaramana garden.
+680,Devaramana garden,devaramaṇa,place,garden,46.15,,site.devaramana,2,new,Where Sita is first kept.
+681,Ravana tells Mandodari of his vow; Mandodari pleads with Sita,,event,episode,46.17-50,,event.mandodari-pleads-with-sita,1,new,"Candranakha mourns her husband and son; Ravana, lovesick, tells Mandodari he will not take Sita by force because of his vow (46.30-34); Mandodari goes with the women to urge Sita and is rebuffed (46.36-47)."
+682,Ravana's night of terrors and Vibhishana's counsel,,event,episode,46.51-63,,event.vibhishana-counsels-ravana,1,new,Ravana has Sita frightened all night by beasts and demons; in the morning Vibhishana learns who she is and urges Ravana to give her back (46.56-62).
+683,Pushpagiri,pupphagiri,place,mountain,46.66,,site.pushpagiri,2,new,The hill of Lanka with the seven gardens (46.66-73).
+684,Padma garden,paumujjāṇa,place,garden,46.68,763,site.ashoka-grove-lanka,1,new,"Seventh of the gardens on Pushpagiri, with the Ashokamalini pond; Sita is kept under a great ashoka there (46.73-79). Identified with the critical text's Ashoka grove as the garden of Ravana where Sita is kept under an ashoka."
+685,Ashokamalini,asogamālinī,place,pond,46.76,,site.ashokamalini,3,new,
+686,Vibhishana raises the magic rampart,,event,episode,46.86-98,,event.magic-rampart,2,new,"While Ravana pines, Vibhishana in council fears Rama's new allies and has a magic wall and engines set round Lanka (46.96-97)."
+687,Panchavadana (minister),paṃcavayaṇa,being,vidyadhara,46.90,,node:panchavadana,3,new,A minister of Ravana in council.
+688,Alliance of Rama and Sugriva,,event,episode,47.1-33,784,event.alliance-of-rama-and-sugriva,1,new,"Sugriva, having heard of Kharadushana's death, comes to Rama at Patalalankarapura and vows to bring news of Sita within seven days or enter the fire (47.30-31)."
+689,Jambavan,jambūṇaya|jambavanta,being,vidyadhara,47.8,818,person.jambavan,2,exists,"Jambunada, Sugriva's minister, who tells Rama of the false Sugriva (47.8-25); called Jambavanta at 48.61. Identified with Jambavan of the critical text as Sugriva's elder counsellor; the name is Jambunada and he is a vidyadhara, not a bear."
+690,The false Sugriva,,event,episode,47.9-29,787,event.false-sugriva,1,new,"Sahasagati, by his shape-changing vidya, takes Sugriva's form and place in Kishkindha; Sutara knows him false; the ministers split the army; Hanuman cannot tell the two apart. Matched to the critical text's account of the feud of Vali and Sugriva; here the usurper is Sahasagati."
+691,Chandrarashmi,candarassi,being,vidyadhara,47.23,,node:chandrarashmi,3,new,"Vali's son, who guards Sutara's palace against the false Sugriva (47.23)."
+692,Rama slays Sahasagati,,event,episode,47.34-50,804,event.rama-slays-sahasagati,1,new,"At the second fight the vidya Vetali leaves Sahasagati when he sees Rama, and Rama's arrows kill him (47.43-47); Sugriva has Sutara again. Matched to the critical text's shooting of Vali; here the slain is the impostor and Vali is a monk."
+693,Vetali,veyālī,object,vidya,47.43,,node:vetali-vidya,3,new,The shape-changing vidya that deserts Sahasagati.
+694,Thirteen daughters of Sugriva,,being,vidyadhara,47.52,,node:daughters-of-sugriva,3,new,Offered to Rama as wives and refused for Sita's sake (47.52-57); their names (47.53-55) are not entered one by one.
+695,Lakshmana rebukes Sugriva; the search begins,,event,episode,48.1-38,826,event.lakshmana-rebukes-sugriva,1,new,"Rama pines; Lakshmana storms into Sugriva's palace and threatens him (48.7-10); Sugriva recalls his vow with a parable (Yakshadatta, 48.11-31) and sends the vidyadharas out; a messenger informs Bhamandala. Matched to the critical text's episode of Lakshmana's wrath at Kishkindha."
+696,Yakshadatta,jakkhadatta,being,human,48.13,,node:yakshadatta,3,new,Hero of the parable of a son who did not know his mother.
+697,Ratnajati brings news of Sita,,event,episode,48.39-60,,event.ratnajati-brings-news,1,new,"Sugriva finds Ratnajati on Kambu island and brings him to Rama; he tells of Ravana; the vidyadharas describe Lanka, its islands and Ravana's kin and urge Rama to give up (48.47-58)."
+698,Lakshmana lifts the Koti rock,,event,episode,48.61-110,792,event.lakshmana-lifts-koti-rock,1,new,"Jambavan counsels Rama to give up Sita with parables (48.61-96); Lakshmana answers, then lifts the Koti rock at night before the vidyadharas, who now believe he will kill Ravana. Matched to the critical text's piercing of the seven sala trees as the proof of strength that convinces the allies."
+699,The Koti rock,koḍisilā,object,rock,48.99,,site.koti-shila,1,new,The rock of which the kevalin Anantavirya foretold that whoever lifts it will kill Ravana (48.99); Lakshmana lifts it (48.103-109).
+700,Hanuman is summoned,,event,episode,48.111-125,,event.hanuman-summoned,2,new,"The elders advise sending an envoy to Vibhishana, who keeps the vows; a messenger is sent to fetch Hanuman (48.124-125)."
+701,Mahodadhi (vidyadhara),mahoyahi,being,vidyadhara,48.121,,node:mahodadhi-vidyadhara,3,new,Says no one but Hanuman can go to Lanka and return (48.121-123).
+702,Shribhuti,siribhūi,being,vidyadhara,49.1,,node:shribhuti,3,new,The messenger who brings Hanuman the news (49.1-10).
+703,Hanuman joins Rama,,event,episode,49.1-38,780,event.hanuman-joins-rama,1,new,"Anangakusuma grieves for her father and brother (49.5-8); Hanuman goes to Kishkindha and is welcomed by Rama among Sugriva, Angada, Jambavan, Nala, Nila, Kumuda and Viradhita (49.18-22); he offers to bring Sita. Matched to the critical text's meeting of Hanuman and Rama."
+704,Kumuda,kumuya,being,vidyadhara,49.22,,node:kumuda-vanara,3,new,Among Sugriva's chiefs.
+705,Rama sends his ring by Hanuman,,event,episode,49.28-38,977,event.rama-gives-ring-to-hanuman,1,new,Rama gives his message of comfort and the ring as a token and asks for Sita's crest-jewel (49.31-35). Matched to the critical text's gift of the ring.
+706,Rama's signet ring,aṃgulīyaya,object,ring,49.35,978,artifact.rama-signet-ring,1,exists,The token Hanuman carries (49.35).
+707,Hanuman and Mahendra,,event,episode,50.1-22,,event.hanuman-and-mahendra,2,new,"Passing Mahendranagara, Hanuman remembers how Mahendra turned away Anjana, defeats and captures Prasannakirti and overcomes Mahendra (50.9-13), then begs pardon; Mahendra and Prasannakirti go to serve Rama (50.17-19)."
+708,Dadhimukha island and city,dahimuha,place,island,51.1,,site.dadhimukha,3,new,On Hanuman's way to Lanka.
+709,Hanuman saves the Gandharva maidens,,event,episode,51.1-27,,event.gandharva-maidens,2,new,
+710,Gandharva (king of Dadhimukha),gandhavva,being,vidyadhara,51.12,,node:gandharva-king-of-dadhimukha,3,new,Father of the three maidens; brings them to Rama (51.25).
+711,"Chandralekha, Vidyutprabha and Tarangamala",,being,vidyadhara,51.13,,node:daughters-of-gandharva,3,new,"The three maidens doing austerities for the Managamini vidya, whom Hanuman saves from a forest fire (51.5-22); given to Rama (51.25-26), who still thinks only of Sita."
+712,Angaraka,aṃgāraya,being,vidyadhara,51.15,,node:angaraka,3,new,A suitor whose anger set the fire.
+713,Hanuman breaks the wall of Lanka,,event,episode,52.1-11,,event.hanuman-breaks-lankas-wall,1,new,Hanuman smashes the engine-wall and the vidya Ashali and kills its keeper Vajramukha (52.5-11).
+714,Vajramukha,vajjamuha,being,vidyadhara,52.8,,node:vajramukha,2,new,"Keeper of the magic wall, killed by Hanuman (52.8-11)."
+715,Lankasundari,laṃkāsundarī,being,vidyadhara,52.12,,node:lankasundari,2,new,"Vajramukha's daughter, who fights Hanuman to avenge her father, falls in love with him and becomes his wife (52.12-25)."
+716,Hanuman and Lankasundari,,event,episode,52.12-29,,event.hanuman-and-lankasundari,2,new,
+717,Hanuman speaks with Vibhishana,,event,episode,53.1-8,,event.hanuman-meets-vibhishana,2,new,Vibhishana says he has urged Ravana in vain.
+718,Hanuman finds Sita and gives the ring,,event,episode,53.9-40,1055,event.hanuman-finds-sita,1,new,"He drops the ring in her lap in the Padma garden; Sita rejoices; Mandodari comes; Hanuman tells Sita all that has passed (53.17-36). Matched to the critical text's finding of Sita and the gift of the ring (rows 1055, 1080)."
+719,Mandodari and Hanuman; Sita breaks her fast,,event,episode,53.41-59,,event.mandodari-and-hanuman,2,new,Mandodari reproaches Hanuman for serving men of the earth (53.41-48); Sita answers; the women threaten Sita and are driven off; Sita eats after eleven days (53.56-59).
+720,Sita's tokens and crest-jewel,,event,episode,53.60-74,1087,event.sita-gives-crest-jewel,1,new,Sita will not be carried off on another man's shoulder (53.61-62); she gives Hanuman tokens from their life in the forest and the crest-jewel (53.64-74). Matched to the critical text's episode of the crow and the crest-jewel; the tokens differ.
+721,Crest-jewel of Sita,cūḍāmaṇi,object,ornament,53.72,,artifact.sita-chudamani,1,exists,
+722,Hanuman wrecks the garden and is bound by Indrajit,,event,episode,53.75-119,1104,event.indrajit-binds-hanuman,1,exists,He uproots the garden and routs Ravana's servants; Indrajit and Meghavahana come out; Indrajit binds him with serpent nooses (53.118). Matched to the critical text's binding of Hanuman.
+723,Hanuman before Ravana; he breaks Ravana's palace and returns,,event,episode,53.120-149,1110,event.hanuman-breaks-ravanas-palace,1,new,"His deeds are listed; Ravana reviles him and orders him paraded in chains (53.128-142); Hanuman bursts the bonds, smashes Ravana's palace with his feet and flies off (53.143-148). Matched to the critical text's burning of Lanka; here there is no fire."
+724,Hanuman's report and the march to Lanka,,event,episode,54.1-38,844,event.march-to-lanka,1,new,"Hanuman gives Rama the crest-jewel and Sita's message (54.3-11); the vanara chiefs are named (54.20-24, not entered one by one); the host sets out by air on the fifth of the bright half of Margashirsha with good omens and banners (54.28-38). Matched to the critical text's muster of the chiefs."
+725,Simhanada,sīhanāya,being,vidyadhara,54.17,,node:simhanada,3,new,A vanara chief who fears Ravana's wrath; answered by Chandrarashmi.
+726,Velandhara,veladhara,place,city,54.39,,site.velandhara,3,new,"City on the way, ruled by Samudra."
+727,Samudra (king of Velandhara),samudda,being,vidyadhara,54.39,,node:samudra-of-velandhara,2,new,Defeated by Nala and made Rama's man; gives four daughters to Lakshmana (54.40-42). Not the god of the ocean.
+728,Daughters of Samudra,rayaṇasirī|kamalasirī|rayaṇalayā|guṇamālā,being,vidyadhara,54.42,,node:daughters-of-samudra,3,new,"Ratnashri, Kamalashri, Ratnalata and Gunamala, given to Lakshmana."
+729,Suvela (city),suvela,place,city,54.43,,site.suvela,2,new,The host halts there.
+730,Hamsa island,haṃsadīva,place,island,54.45,,site.hamsa-dvipa,2,new,Near Lanka; its king is defeated and the host camps there (54.45-55.49).
+731,Ravana's council; Vibhishana leaves Lanka,,event,episode,55.1-24,,event.vibhishana-leaves-lanka,1,new,Vibhishana urges Ravana to give Sita back (55.4-7); Indrajit reviles him (55.8-11); Ravana tears up a pillar to strike him (55.18-20) and banishes him; Vibhishana goes to Hamsa island with thirty akshauhinis.
+732,Vibhishana received by Rama,,event,episode,55.25-49,1150,event.vibhishana-received,1,new,His envoy comes; the minister Matisagara warns of a ruse with two parables of brothers (55.30-44); Rama receives Vibhishana and Bhamandala arrives with his vidyas (55.46-48). Matched to the critical text's refuge of Vibhishana; no consecration here.
+733,Matisagara,maisāyara,being,vidyadhara,55.30,,node:matisagara,3,new,Rama's counsellor.
+734,Ravana's allies and the two hosts,,event,episode,55.50-60,,event.the-two-hosts,2,new,"The vidyadhara cities that send Ravana warriors (55.52-55, not entered one by one); four thousand akshauhinis against Rama's one thousand (55.57-58)."
+735,Measure of the akshauhini,,event,episode,56.1-11,,event.measure-of-the-akshauhini,3,new,"Gautama gives the eight units and the numbers of chariots, elephants, foot and horse."
+736,Ravana's host goes out,,event,episode,56.12-47,,event.ravanas-host-goes-out,1,new,"The warriors take leave of their wives (56.13-26); the Rakshasa chiefs set out (56.27-39: Hasta, Prahasta, Marici, Shuka, Sarana, Malyavan, Dhumraksha and many more, not entered one by one); Indrajit and Meghavahana, Bhanukarna with his trident on the vimana Jyotiprabha (56.42), and Ravana amid evil omens (56.43-46)."
+737,Jyotiprabha,joippaha,object,vimana,56.42,,node:jyotiprabha-vimana,3,new,Kumbhakarna's vimana.
+738,First battle: Hasta and Prahasta slain,,event,episode,57.1-36,1212,event.death-of-hasta-and-prahasta,1,new,"The vanara host goes out (its chiefs, 57.2-19, are not entered one by one); the battle; when the Rakshasas give way Hasta and Prahasta lead them, and Nala kills Hasta and Nila kills Prahasta (57.34). Matched to the critical text's sortie and death of Prahasta."
+739,"Former births of Nala, Nila, Hasta and Prahasta",,event,episode,58.1-19,,event.former-births-of-nala-and-nila,2,new,"The farmer brothers Indhana and Pallava of Kushasthala, killed by two brahmins, are reborn as Nala and Nila; the killers, after many births, as Hasta and Prahasta."
+740,Indhana and Pallava,indhaṇa|pallava,being,human,58.4,,node:indhana-and-pallava,3,new,Former births of Nala and Nila.
+741,Kushasthala,kusatthala,place,city,58.4,,site.kushasthala,3,new,
+742,Ashvini (mother of Hasta and Prahasta),assiṇī,being,vidyadhara,58.12,,node:ashvini,3,new,
+743,Vahnikumara,vaṇhikumāra,being,vidyadhara,58.13,,node:vahnikumara,3,new,Father of Hasta and Prahasta in Arinjayapura (58.12-13).
+744,Single combats of the second and third days,,event,episode,59.1-34,,event.second-day-combats,2,new,"Rakshasa and vanara champions fall on both sides (59.2-15, the names not entered one by one); Hanuman kills Vajrodara (59.21) and fights Jambumali and Mahodara."
+745,Vajrodara,vajjoyara,being,vidyadhara,59.12,,node:vajrodara,3,new,Rakshasa champion killed by Hanuman (59.20-21).
+746,Jambumali,jambumāli,being,vidyadhara,59.22,1028,person.jambumali,2,new,"A son of Ravana who fights Hanuman (59.22-26). Identified with Jambumali of the critical text, a Rakshasa champion who fights Hanuman; there he is Prahasta's son."
+747,Mahodara (Rakshasa champion),mahoyara,being,vidyadhara,59.27,,node:mahodara-champion,3,new,Fights Hanuman (59.27-28). Not identified with the several Mahodaras of the critical text.
+748,Kumbhakarna's sleep-vidya and Sugriva's waking-vidya,,event,episode,59.35-44,,event.kumbhakarna-sleep-vidya,1,new,Kumbhakarna puts the vanaras to sleep with the vidya Darshanavarani (59.40-41); Sugriva wakes them with the waking vidya (59.42). The telling turns the sleeper into the one who brings sleep.
+749,Darshanavarani,darisaṇāvaraṇī,object,vidya,59.40,,node:darshanavarani-vidya,3,new,
+750,Indrajit and Meghavahana bind Sugriva and Bhamandala; Kumbhakarna seizes Hanuman,,event,episode,59.45-88,1196,event.sugriva-and-bhamandala-bound,1,new,"Indrajit overcomes Sugriva and Meghavahana Bhamandala with weapon-missiles, darkness and serpent nooses (59.58-68); Kumbhakarna takes Hanuman (59.71); Vibhishana urges Rama and Lakshmana to free the kings, and Angada and Lakshmana go out. Matched to the critical text's binding of Rama and Lakshmana with serpent arrows; here the bound are Sugriva and Bhamandala."
