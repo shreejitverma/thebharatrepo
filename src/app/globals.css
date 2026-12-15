@@ -656,6 +656,24 @@ a:hover {
   color: var(--ink-soft);
 }
 
+/* Another language's A to Z listings: one row across the footer, its links wrapping. */
+.site-footer__elsewhere {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.site-footer .site-footer__elsewhere ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+/* Another language's A to Z listings in a script the page has no web font for: a system face, as in .lang-switch. */
+.site-footer .site-footer__system-face {
+  font-family: system-ui, sans-serif;
+}
+
 /* ---------- Layout ---------- */
 
 .main-content {
@@ -1139,6 +1157,126 @@ a:hover {
   border-radius: 999px;
   color: var(--ink-soft);
   text-decoration: none;
+}
+
+.tag-list .tag-list__current {
+  color: var(--ink);
+  background: var(--bg-sunk);
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+
+/* ---------- A to Z listings (/archive/<type>) ---------- */
+
+.archive-ways {
+  margin: 20px 0 8px;
+}
+
+.archive-ways__label {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 8px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 20px 0 8px;
+  font-size: 0.9rem;
+}
+
+.pager__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pager__page {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.pager__page:hover {
+  border-color: var(--line-strong);
+}
+
+.pager__page[aria-current='page'] {
+  background: var(--bg-sunk);
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+
+.pager__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.pager__range {
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.pager__step {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.az-group__letter {
+  font-size: 1.3rem;
+  margin: 1.2em 0 0.4em;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.az-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 10px 28px;
+}
+
+.az-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.az-list a {
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.az-list a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.az-list__when {
+  color: var(--ink-faint);
+  font-size: 0.82rem;
 }
 
 /* ---------- Entity ---------- */
@@ -3371,6 +3509,9 @@ a.source-record {
   .segmented button,
   .chip,
   .tag-list a,
+  .tag-list .tag-list__current,
+  .pager__page,
+  .pager__step,
   .kc-strip__head a,
   .kc-strip__nb a {
     display: inline-flex;

@@ -75,6 +75,8 @@ describe('public pages', () => {
       '/',
       '/kaalchakra',
       '/archive',
+      '/archive/event',
+      '/archive/person',
       '/sources',
       '/learn',
       '/debates',
@@ -286,7 +288,16 @@ describe('sitemap.xml', () => {
     const source = await import('../../app/[lang]/sources/[slug]/page');
     const learning = await import('../../app/[lang]/learn/[slug]/page');
     const debate = await import('../../app/[lang]/debates/[slug]/page');
+    const listing = await import('../../app/[lang]/archive/[type]/page');
+    const listingNext = await import('../../app/[lang]/archive/[type]/page/[n]/page');
+    const listings = [
+      ...listing.generateStaticParams().map((p) => `/archive/${p.type}`),
+      ...listingNext.generateStaticParams().map((p) => `/archive/${p.type}/page/${p.n}`),
+    ];
+    // The record type listings are public pages, exactly the ones the routes build (src/lib/content/listing.ts).
+    expect(pages.filter((p) => /^\/archive\/[a-z]+(?:\/page\/\d+)?$/.test(p.path) && !g.entities.has(p.path.split('/').slice(2).join('.'))).map((p) => p.path).sort()).toEqual([...listings].sort());
     const built = [
+      ...listings,
       ...entity.generateStaticParams().map((p) => `/archive/${p.type}/${p.slug}`),
       ...article.generateStaticParams().map((p) => `/${p.category}/${p.slug}`),
       ...category.generateStaticParams().map((p) => `/${p.category}`),
@@ -296,7 +307,7 @@ describe('sitemap.xml', () => {
     ];
     const missing = built.filter((p) => !paths.has(p));
     expect(missing).toEqual([]);
-    expect(built.length).toBe(g.entities.size + g.articles.length + CATEGORIES.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
+    expect(built.length).toBe(listings.length + g.entities.size + g.articles.length + CATEGORIES.length + g.sources.size + g.learningPaths.length + g.debates.filter((d) => d.published).length);
     // The site's static pages, and nothing that is noindex or a draft.
     for (const p of ['/', '/kaalchakra', '/archive', '/sources', '/learn', '/debates', '/methodology', '/data', '/corrections']) expect(paths).toContain(p);
     const drafts = g.debates.filter((d) => !d.published);
@@ -347,6 +358,19 @@ describe('sitemap.xml', () => {
         const named = Object.keys(meta.alternates?.languages ?? {}).filter((l) => l !== 'x-default');
         expect(named.filter((l) => !page.indexable.some((code) => LANGUAGES[code].htmlLang === l)), `hreflang of ${lang} ${page.path}`).toEqual([]);
         if (noindex) checked.noindex += 1;
+      }
+    }
+    // A listing page is its own page in every language, indexable in each, with every language named as its alternate.
+    for (const path of listings) {
+      const m = /^\/archive\/([a-z]+)(?:\/page\/(\d+))?$/.exec(path)!;
+      const page = pages.find((p) => p.path === path)!;
+      expect(page.indexable, path).toEqual(LOCALE_CODES);
+      for (const lang of LOCALE_CODES) {
+        const params = { lang, type: m[1] };
+        const meta = m[2] ? await listingNext.generateMetadata({ params: Promise.resolve({ ...params, n: m[2] }) }) : await listing.generateMetadata({ params: Promise.resolve(params) });
+        expect(meta.alternates?.canonical, `${lang} ${path}`).toBe(localePath(lang as Locale, path));
+        expect(meta.robots, `${lang} ${path}`).toBeUndefined();
+        expect(Object.keys(meta.alternates?.languages ?? {}).sort(), `${lang} ${path}`).toEqual([...LOCALE_CODES.map((l) => LANGUAGES[l].htmlLang), 'x-default'].sort());
       }
     }
     // Source pages: every one in Hindi and the thinly cited ones in English are noindex, and some English ones are not.

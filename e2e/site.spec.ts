@@ -89,6 +89,7 @@ const ROUTES: { name: string; path: string; ready?: string }[] = [
   { name: 'article with a table', path: ARTICLE_WITH_TABLE, ready: '.article-content table' },
   { name: 'category', path: '/history', ready: 'a.card' },
   { name: 'archive', path: '/archive', ready: 'a.card' },
+  { name: 'archive listing', path: '/archive/event/page/2', ready: '.az-list a' },
   { name: 'sources', path: '/sources' },
   { name: 'corrections', path: '/corrections' },
   { name: 'methodology', path: '/methodology' },
@@ -123,6 +124,48 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 test.describe('content pages', () => {
+  test('every record type has a static A to Z listing, reached from the footer, that links its records', async ({ page, request }) => {
+    // Plain HTML first, as a crawler reads it: the records are <a href> links in the served page, not added by a script.
+    const html = await (await request.get('/archive/event')).text();
+    const records = new Set([...html.matchAll(/<a [^>]*href="(\/archive\/event\/[a-z0-9-]+)"/g)].map((m) => m[1]));
+    expect(records.size).toBeGreaterThan(100);
+    expect(html).toContain('href="/archive/event/page/2"');
+    expect(html).toContain('<link rel="canonical" href="https://www.thebharatrepo.com/archive/event"/>');
+    // The footer links every language's listings, so a Hindi record is three clicks from / as well as from /hi.
+    expect(await (await request.get('/')).text()).toMatch(/<a href="\/hi\/archive\/event" hrefLang="hi">/i);
+
+    const errors = collectErrors(page);
+    await page.goto('/');
+    await page.locator('.site-footer').getByRole('link', { name: 'Events' }).click();
+    await expectUrl(page, /\/archive\/event$/);
+    await expect(page.locator('h1')).toHaveText('Events, A to Z');
+    await expect(page.getByRole('navigation', { name: 'Record types' }).locator('[aria-current="page"]')).toContainText('Events');
+    const pager = page.getByRole('navigation', { name: 'Pages' }).first();
+    await expect(pager.locator('[aria-current="page"] .pager__num')).toHaveText('1');
+    await pager.locator('a.pager__page').first().click();
+    await expectUrl(page, /\/archive\/event\/page\/2$/);
+    await expect(page.getByRole('navigation', { name: 'Pages' }).first().locator('[aria-current="page"] .pager__num')).toHaveText('2');
+    const first = page.locator('.az-list a').first();
+    const name = (await first.textContent())!.trim();
+    await first.click();
+    await expectUrl(page, /\/archive\/event\/[a-z0-9-]+$/);
+    await expect(page.locator('h1')).toHaveText(name);
+    // The record's breadcrumb leads back to its type's listing.
+    await expect(page.locator('.breadcrumbs a').nth(1)).toHaveAttribute('href', '/archive/event');
+    expect(errors).toEqual([]);
+  });
+
+  test('a record page links related records beyond its own connections', async ({ page }) => {
+    await page.goto('/archive/person/ashoka');
+    const related = page.locator('section[aria-labelledby="related"]');
+    await expect(related.getByRole('heading', { name: 'Related records' })).toBeVisible();
+    const links = related.locator('a[href^="/archive/"]');
+    await expect(links).toHaveCount(8);
+    const hrefs = await links.evaluateAll((list) => list.map((a) => a.getAttribute('href')));
+    const connections = await page.locator('.relgraph a[href^="/archive/"]').evaluateAll((list) => list.map((a) => a.getAttribute('href')));
+    expect(hrefs.filter((h) => connections.includes(h) || h === '/archive/person/ashoka')).toEqual([]);
+  });
+
   test('entity page shows datings with grades and sources, and its place in time', async ({ page }) => {
     const href = await firstEntityHref(page);
     await page.goto(href);

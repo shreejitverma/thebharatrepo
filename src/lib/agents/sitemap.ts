@@ -48,7 +48,7 @@ export function localizedPath(locale: Pick<Locale, 'prefix'>, path: string): str
 
 /**
  * The sections, in the order the index lists them:
- * - archive: the archive index and every record page;
+ * - archive: the archive index, the A to Z listing pages of each record type and every record page;
  * - articles: the home page, the Kaalchakra, every category and its articles, the learning paths, the debates and the
  *   other site pages (methodology, corrections, the open data page, the bibliography index);
  * - sources: the source record pages.

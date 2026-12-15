@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { REPO_URL } from '@/lib/content/site-url';
 import { getGraph } from '@/lib/content/site';
 import { visibleDebates } from '@/lib/content/debates';
-import { localePath, type Locale } from '@/i18n/locales';
+import { typeListingHref } from '@/lib/content/listing';
+import { listedTypes } from './TypeListing';
+import { LOCALES, LOCALE_CODES, localePath, pageHasFontsFor, type Locale } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
 
 // The archive-wide index routes are not prefetched; see Header.
 export default function Footer({ locale }: { locale: Locale }) {
-  const { common: t } = getMessages(locale);
+  const { common: t, archive } = getMessages(locale);
   const f = t.footer;
   const href = (path: string) => localePath(locale, path);
   // The debates index is linked only once it lists something: owner approval publishes the first debate.
@@ -29,6 +31,20 @@ export default function Footer({ locale }: { locale: Locale }) {
             <li><Link href={href('/search')}>{f.search}</Link></li>
           </ul>
         </div>
+        {/*
+          Every record type's A to Z listing, so from any page every record is at most three static links away
+          (src/lib/content/listing.ts). The listings of the other languages are linked too, in a full-width row per
+          language below the columns, each named in its own language, so a record page in any language is three clicks from the home page (/) as well as from its
+          language's home page (scripts/check-click-depth.ts).
+        */}
+        <div>
+          <h2>{f.browse}</h2>
+          <ul>
+            {listedTypes().map((type) => (
+              <li key={type}><Link href={href(typeListingHref(type))} prefetch={false}>{archive.types[type]}</Link></li>
+            ))}
+          </ul>
+        </div>
         <div>
           <h2>{f.howWeKnow}</h2>
           <ul>
@@ -46,6 +62,29 @@ export default function Footer({ locale }: { locale: Locale }) {
             <li>{f.license}</li>
           </ul>
         </div>
+        {LOCALE_CODES.filter((other) => other !== locale).map((other) => {
+          const { name, htmlLang, script } = LOCALES[other];
+          const types = getMessages(other).archive.types;
+          // A script the page has no web font for is set in a system face, as in the language switcher.
+          const face = pageHasFontsFor(locale, script) ? undefined : 'site-footer__system-face';
+          const [before, after = ''] = f.browseIn.split('{language}');
+          return (
+            <div key={other} className="site-footer__elsewhere">
+              <h2>
+                {before}
+                <span lang={htmlLang} className={face}>{name}</span>
+                {after}
+              </h2>
+              <ul lang={htmlLang} className={face}>
+                {listedTypes().map((type) => (
+                  <li key={type}>
+                    <a href={localePath(other, typeListingHref(type))} hrefLang={htmlLang}>{types[type]}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </footer>
   );

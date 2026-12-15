@@ -20,10 +20,11 @@
 import type { ContentGraph } from '../content/load';
 import type { TranslationSet } from '../content/translations';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../../i18n/locales';
-import { CATEGORIES, type Category } from '../content/labels';
+import { CATEGORIES, ENTITY_TYPES, type Category } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
 import { entityHref, sourceHref } from '../content/hrefs';
+import { LISTING_PAGE_SIZE, typeListingHref } from '../content/listing';
 import { buildCitationIndex, type CitedBy } from '../content/references';
 import { sourceIndexable } from '../seo/indexing';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
@@ -160,6 +161,13 @@ export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = bu
     { path: '/', kind: 'home', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/kaalchakra', kind: 'index', files: [], wholeArchive: true, markdown: false, ...every },
     { path: '/archive', kind: 'index', files: [...g.entities.keys()].map(entityFile), markdown: false, ...everyWith('entities') },
+    // Each record type's A to Z listing (src/lib/content/listing.ts), every page of it, in every language: each page
+    // lists every record of the type, translated or not, so it is dated by all of them.
+    ...ENTITY_TYPES.flatMap((type) => {
+      const ids = [...g.entities.values()].filter((e) => e.type === type).map((e) => e.id);
+      const pages = Math.ceil(ids.length / LISTING_PAGE_SIZE);
+      return Array.from({ length: pages }, (_, i) => ({ path: typeListingHref(type, i + 1), kind: 'index' as const, files: ids.map(entityFile), markdown: false, ...everyWith('entities', ids) }));
+    }),
     { path: '/sources', kind: 'index', files: [...g.sources.keys()].map(sourceFile), markdown: false, ...everyWith('sources') },
     { path: '/learn', kind: 'index', files: g.learningPaths.map((p) => p.file), markdown: false, ...everyWith('learningPaths') },
     ...(debates.length ? [{ path: '/debates', kind: 'index' as const, files: debates.map((d) => d.file), markdown: false, ...every }] : []),

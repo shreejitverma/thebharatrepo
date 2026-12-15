@@ -53,6 +53,7 @@ const HINDI_ROUTES: { name: string; path: string | ((request: APIRequestContext)
   { name: 'article in the English fallback', path: `/hi${FIXTURE_ARTICLE.path}`, ready: '.article-content' },
   { name: 'category', path: '/hi/science', ready: 'a.card' },
   { name: 'archive', path: '/hi/archive', ready: 'a.card' },
+  { name: 'archive listing', path: '/hi/archive/person', ready: '.az-list a', dark: true },
   { name: 'sources', path: '/hi/sources' },
   { name: 'source record', path: '/hi/sources/babur-1921-memoirs' },
   { name: 'learn', path: '/hi/learn', ready: 'a[href^="/hi/learn/"]' },
@@ -132,8 +133,14 @@ test.describe('interface language', () => {
     const hrefs = await nav.evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThan(8);
     expect(hrefs.filter((h) => !h?.startsWith('/hi/'))).toEqual([]);
-    const footer = await page.locator('footer.site-footer a[href^="/"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+    // Every footer link stays in Hindi but the row that names another language's A to Z listings in that language,
+    // marked by hreflang as the language switcher's links are.
+    const footer = await page.locator('footer.site-footer a[href^="/"]:not([hreflang])').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(footer.filter((h) => !h?.startsWith('/hi/'))).toEqual([]);
+    const elsewhere = page.locator('footer.site-footer .site-footer__elsewhere');
+    await expect(elsewhere.locator('ul')).toHaveAttribute('lang', 'en');
+    await expect(elsewhere.locator('a')).toHaveCount(9);
+    expect(await elsewhere.locator('a').evaluateAll((links) => links.filter((a) => a.getAttribute('hreflang') !== 'en' || !/^\/archive\/[a-z]+$/.test(a.getAttribute('href') ?? '')).length)).toBe(0);
     await expect(page.locator('.search-bar')).toHaveAttribute('action', '/hi/search');
   });
 

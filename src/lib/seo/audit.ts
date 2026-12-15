@@ -14,7 +14,7 @@
  * - hreflang: every alternate a page names must name it back, with the same set of languages (Google ignores
  *   one-sided pairs).
  * - Internal links: the caller says which links a kind of page must carry (scripts/seo-audit.ts: a record page links
- *   its kind in the archive, the Kaalchakra and another record; an article links other articles).
+ *   its type's A to Z listing, the Kaalchakra and another record; an article links other articles).
  */
 
 export const TITLE_RANGE = [50, 65] as const;

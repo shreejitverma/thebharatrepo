@@ -1,8 +1,8 @@
 /**
  * Audits the titles and meta of every built page (src/lib/seo/audit.ts): a unique <title> of 50 to 65 characters, a
  * unique meta description of 120 to 160, one <h1>, a canonical URL, reciprocal hreflang, <html lang> in the page's
- * language, an og:image, a BreadcrumbList on record and article pages, and the internal links of a record page (its kind
- * in the archive, the Kaalchakra, another record) and of an article (other articles). Every Kaalchakra deep link on any
+ * language, an og:image, a BreadcrumbList on record and article pages, and the internal links of a record page (its type's
+ * A to Z listing, the Kaalchakra, another record) and of an article (other articles). Every Kaalchakra deep link on any
  * page must be in the canonical form the Kaalchakra writes itself (src/lib/content/hrefs.ts kaalchakraQuery).
  *
  *   npx tsx scripts/seo-audit.ts                 the build in .next (npm run build)
@@ -89,8 +89,9 @@ function main() {
       const path = h.url.slice(SITE_URL.length);
       const prefix = path.slice(0, path.length - localPath(h.url).length);
       const problems: string[] = [];
-      if (/^\/archive\/[^/]+\/[^/]+$/.test(localPath(h.url))) {
-        if (!h.links.some((l) => l.startsWith(`${prefix}/archive#`))) problems.push('no link to its kind in the archive');
+      const record = /^\/archive\/([^/]+)\/[^/]+$/.exec(localPath(h.url));
+      if (record) {
+        if (!h.links.includes(`${prefix}/archive/${record[1]}`)) problems.push("no link to its type's A to Z listing");
         if (!h.links.some((l) => l.startsWith(`${prefix}/kaalchakra`))) problems.push('no link to the Kaalchakra');
         if (!h.links.some((l) => l !== path && /\/archive\/[^/]+\/[^/#?]+$/.test(l))) problems.push('no link to another record');
       }
