@@ -100,8 +100,8 @@ test.describe('family tree', () => {
     const edges = await page.locator('.tree__edges [data-e]').evaluateAll((els) => els.map((e) => e.getAttribute('data-e')));
     expect(edges.length).toBeGreaterThan(8);
     for (const e of edges) await expect(page.locator(`#cite-${e}`)).toHaveCount(1);
-    // The marriage that joins the two houses is marked.
-    await expect(page.locator('.tree__edges .tree__edge--marriage.is-joining')).toHaveCount(1);
+    // The fixture marriage that joins its two houses is marked (the archive's own families have joining marriages too).
+    await expect(page.locator(`.tree__edges .tree__edge--marriage.is-joining[data-t~="${FIRST}"]`)).toHaveCount(1);
     await axeClean(page, '.tree');
   });
 
@@ -159,7 +159,8 @@ test.describe('family tree', () => {
   test('opens where a line is stated', async ({ page }) => {
     await page.goto('/ramayana/tree');
     await expect(page.locator('.tree__frame[data-live]')).toBeVisible();
-    const edge = page.locator('.tree__edge--divine .tree__edge-hit');
+    // The fixture's one divine line; the archive's own families (Hanuman and Vayu, among others) draw divine lines too.
+    const edge = page.locator(`.tree__edge--divine[data-t~="${FIRST}"] .tree__edge-hit`);
     await edge.dispatchEvent('click', { clientX: 10, clientY: 10, bubbles: true });
     const pop = page.locator('.tree__pop');
     await expect(pop).toBeVisible();
