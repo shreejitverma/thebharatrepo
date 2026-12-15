@@ -1,0 +1,72 @@
+id: event.rama-visits-bharadvaja
+type: event
+kind: dharma
+names:
+  en: "Rama at Bharadvaja's hermitage at Prayaga"
+  iast: "Bharadvājāśramagamana"
+  native: "भरद्वाजाश्रमगमन"
+summary: >-
+  In the Valmiki Ramayana, the exiles reach the hermitage of the sage Bharadvaja where the Ganga and Yamuna
+  meet. Bharadvaja receives them and directs them to Chitrakuta, a holy hill some ten krosha away.
+summaries:
+  kids: >-
+    In the Ramayana, Rama, Sita and Lakshmana visit the wise sage Bharadvaja where two great rivers meet.
+    He welcomes them and tells them about a beautiful hill called Chitrakuta where they can live.
+  teen: >-
+    Bharadvaja offers to let Rama stay at his hermitage, but it lies too near Ayodhya for Rama's purpose.
+    The sage instead recommends Chitrakuta, whose sanctity he describes, and the exiles head there.
+region: "Prayaga in epic geography"
+location: { name: "Prayagraj, confluence of the Ganga and Yamuna (traditional site)", lat: 25.4500, lon: 81.8500 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Towards evening the brothers and Sita reach Bharadvaja's hermitage at the meeting of the Ganga and
+      Yamuna, and Rama introduces himself and Lakshmana as the sons of Dasharatha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.8-12" }
+  - text: >-
+      Bharadvaja tells Rama of Chitrakuta, a hill ten krosha away frequented by sages, monkeys and
+      bears, and advises him to live there.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.48.24-28" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.bharadvaja }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.48" }
+sequence: { corpus: ramayana, book: 2, order: 48 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
