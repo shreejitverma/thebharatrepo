@@ -6,11 +6,11 @@ V0004,Nishadas,niṣāda,being,human,1.1,487,node:nishadas,3,new,Named in a vulg
 V0005,Lakshmana,lakṣmaṇa,being,human,1.1,71,person.lakshmana,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.30
 V0006,Sita,sītā,being,human,1.1,347,person.sita,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.30
 V0007,Bharata,bharata,being,human,1.1,70,person.bharata,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.39
-V0008,Dandaka forest,daṇḍaka,place,forest,1.1,437,site.dandakaranya,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.45
+V0008,Dandaka forest,daṇḍaka,place,forest,1.1,437,site.dandakaranya,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.45
 V0009,Sugriva,sugrīva,being,vanara,1.1,64,person.sugriva,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.60
 V0010,Tara (queen),tārā,being,vanara,1.1,793,person.tara,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.69
-V0011,Ayodhya,ayodhyā,place,city,1.1,10,site.ayodhya,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.86
-V0012,Pushpaka,puṣpaka,object,vimana,1.1,356,artifact.pushpaka,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.86
+V0011,Ayodhya,ayodhyā,place,city,1.1,10,site.ayodhya,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.86
+V0012,Pushpaka,puṣpaka,object,vimana,1.1,356,artifact.pushpaka,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.86
 V0013,Bharadvaja,bharadvāja,being,rishi,1.1,493,person.bharadvaja,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.87
 V0014,Brahma,brahman,being,deity,1.2,54,person.brahma,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.2.27
 V0015,Raghu,raghu,being,human,1.2,373,person.raghu,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.2.43
@@ -21,13 +21,13 @@ V0019,Sharabhanga,śarabhaṅga,being,rishi,1.3,637,person.sharabhanga,2,exists,
 V0020,Sutikshna,sutīkṣṇa,being,rishi,3.7,640,person.sutikshna,2,exists,"Named in a vulgate-only half-verse (3.7.24b); the critical text has the same figure (ledger row). Not at 1.3.18, where sutikshnena samagamam is the critical text's 1.3.10b.",3.7.24
 V0021,Agastya,agastya,being,rishi,1.3,103,person.agastya,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.19
 V0022,Hanuman,hanumat,being,vanara,1.1,781,person.hanuman,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.1.87
-V0023,Pampa,pampā,place,lake,1.3,644,site.pampa,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.22
+V0023,Pampa,pampā,place,lake,1.3,644,site.pampa,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.22
 V0024,Shabari,śabarī,being,human,1.3,774,person.shabari,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.22
 V0025,Mainaka,maināka,being,mountain,1.3,1003,person.mainaka,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.27
 V0026,Samudra (the Ocean),samudra,being,deity,1.3,448,person.samudra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.27
-V0027,Lanka,laṅkā,place,city,1.3,741,site.lanka,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.28
-V0028,Malaya (southern range),malaya,place,mountain,1.3,585,site.malaya,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.28
-V0029,Simhika (shadow-seizer of the ocean),siṃhikā,being,rakshasa,1.3,1007,person.simhika,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.28
+V0027,Lanka,laṅkā,place,city,1.3,741,site.lanka,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.28
+V0028,Malaya (southern range),malaya,place,mountain,1.3,585,site.malaya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.28
+V0029,Simhika (shadow-seizer of the ocean),siṃhikā,being,rakshasa,1.3,1007,person.simhika,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.28
 V0030,Vayu,vāyu,being,deity,1.3,228,person.vayu,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.3.38
 V0031,Akopa (minister of Dasharatha),akopa,being,human,1.7,,node:akopa-minister,3,new,Vulgate list of the eight ministers (see Surashtra).,1.7.3
 V0032,Dharmapala (minister of Dasharatha),dharmapāla,being,human,1.7,,node:dharmapala-minister,3,new,Vulgate list of the eight ministers (see Surashtra).,1.7.3
@@ -42,17 +42,17 @@ V0040,Jabali,jābāli,being,rishi,1.7,41,person.jabali,2,exists,Named in a vulga
 V0041,Kashyapa (priest of Dasharatha),kāśyapa,being,rishi,1.7,42,node:kashyapa-priest,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.7.5
 V0042,Katyayana (court sage),kātyāyana,being,rishi,1.7,351,node:katyayana,3,new,Among Dasharatha's priests in a vulgate-only verse.,1.7.5
 V0043,Markandeya,mārkaṇḍeya,being,rishi,1.7,352,person.markandeya,2,exists,Named among Dasharatha's priests with the epithet dirghayus in a vulgate-only verse; the critical text first names him at 1.68.4.,1.7.5
-V0044,Suyajna,suyajña,being,rishi,1.7,43,person.suyajna,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.7.5
+V0044,Suyajna,suyajña,being,rishi,1.7,43,person.suyajna,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.7.5
 V0045,Vamadeva,vāmadeva,being,rishi,1.8,28,person.vamadeva,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.8.6
 V0046,Vasishtha,vasiṣṭha,being,rishi,1.8,29,person.vasishtha,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.8.6
-V0047,Sarayu,sarayū,place,river,1.8,8,site.sarayu,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.8.12
+V0047,Sarayu,sarayū,place,river,1.8,8,site.sarayu,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.8.12
 V0048,Vibhandaka,vibhāṇḍaka,being,rishi,1.9,34,person.vibhandaka,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.9.13
 V0049,Bhanumat (king of Kosala),bhānumat,being,human,1.13,,node:bhanumat-king-of-kosala,3,new,"A king of Kosala invited to the horse sacrifice, distinct from Dasharatha; not named in the critical text.",1.13.26
 V0050,Kosala,kosala,place,region,1.13,7,polity.kosala,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.13.26
 V0051,Magadha,māgadha,place,region,1.13,225,polity.magadha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.13.26
 V0052,Ikshvaku,ikṣvāku,being,human,1.14,288,person.ikshvaku,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.14.46
 V0053,Garuda,garuḍa,being,bird,1.15,253,person.garuda,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.15.17
-V0054,Nandana (Indra's garden),nandana,place,garden,1.15,586,site.nandana,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.15.24
+V0054,Nandana (Indra's garden),nandana,place,garden,1.15,586,site.nandana,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.15.24
 V0055,Vishnu,viṣṇu,being,deity,1.15,57,person.vishnu,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.15.26
 V0056,Ravana,rāvaṇa,being,rakshasa,1.15,55,person.ravana,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.15.28
 V0057,Rudras,rudra,being,deity,1.15,683,node:rudras,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.15.32
@@ -85,11 +85,11 @@ V0083,Tataka,tāṭakā,being,yakshi,1.26,100,person.tataka,2,exists,Named in a 
 V0084,Gadhi,gādhi,being,human,1.26,74,person.gadhi,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.26.21
 V0085,Kashyapa asks Vishnu to be born as his and Aditi's son,kaśyapastuti,event,episode,1.29,,event.kashyapa-asks-vishnu-to-be-born,2,new,"At Siddhashrama Kashyapa ends a thousand-year vow, praises Vishnu and asks him to be born of Aditi and himself as Indra's younger brother; the critical text tells the Vamana story without this hymn and request.",1.29.10-17
 V0086,Kashyapa (Prajapati),kaśyapa,being,rishi,1.29,32,person.kashyapa,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.29.10
-V0087,Vamana (form of Vishnu),vāmana,being,deity,1.29,202,person.vamana,2,new,Vishnu is asked to be born as Aditi and Kashyapa's son in a vulgate-only verse (the Vamana story; the name is not in the verse).,1.29.16
+V0087,Vamana (form of Vishnu),vāmana,being,deity,1.29,202,person.vamana,2,exists,Vishnu is asked to be born as Aditi and Kashyapa's son in a vulgate-only verse (the Vamana story; the name is not in the verse).,1.29.16
 V0088,Kushanabha,kuśanābha,being,human,1.33,216,person.kushanabha,2,exists,"Named in a vulgate-only half-verse (1.33.26, third line); the critical text has the same figure (ledger row). Not at 1.32.20, a reading of the critical text's 1.31.17.",1.33.26
-V0089,Kaushiki (river),kauśikī,place,river,1.34,236,site.kaushiki,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.34.21
-V0090,Kartikeya,kārtikeya,being,deity,1.37,244,person.kartikeya,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.37.32
-V0091,Earth goddess,dharaṇī,being,deity,1.40,1532,person.bhumi,2,new,The earth called the queen of Madhava in a vulgate-only verse.,1.40.2
+V0089,Kaushiki (river),kauśikī,place,river,1.34,236,person.satyavati-sister-of-vishvamitra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.34.21
+V0090,Kartikeya,kārtikeya,being,deity,1.37,244,person.kartikeya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.37.32
+V0091,Earth goddess,dharaṇī,being,deity,1.40,1532,person.bhumi,2,exists,The earth called the queen of Madhava in a vulgate-only verse.,1.40.2
 V0092,Ganga (goddess),gaṅgā,being,deity,1.42,241,person.ganga,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.42.12
 V0093,Bhagiratha,bhagīratha,being,human,1.43,267,person.bhagiratha,2,exists,"Named in a vulgate-only half-verse (1.43.14a, the seventh stream follows his chariot); the critical text has the same figure (ledger row). Not at 1.42.16, a reading of the critical text's 1.41.15.",1.43.14
 V0094,The seven streams of the Ganga,gaṅgāyāḥ saptasrotāṃsi,event,episode,1.43,,event.seven-streams-of-ganga,3,new,"Ganga means to sweep Shiva into the underworld; he hides her in his locks, Bhagiratha's further austerity wins her release, and she divides into seven streams.",1.43.5-18
@@ -98,12 +98,12 @@ V0096,Shiva,śiva,being,deity,1.43,87,person.shiva,1,exists,Named in a vulgate-o
 V0097,Hladini (stream of the Ganga),hlādinī,place,river,1.43,,node:hladini,3,new,"One of the seven streams the Ganga divides into on leaving Shiva's locks: three go east (Hladini, Pavani, Nalini), three west (Sucakshus, Sita, Sindhu), the seventh follows Bhagiratha.",1.43.12
 V0098,Nalini (stream of the Ganga),nalinī,place,river,1.43,,node:nalini,3,new,Eastern stream of the Ganga (see Hladini).,1.43.12
 V0099,Pavani (stream of the Ganga),pāvanī,place,river,1.43,,node:pavani,3,new,Eastern stream of the Ganga (see Hladini).,1.43.12
-V0100,Sindhu,sindhu,place,river,1.43,862,site.sindhu,3,new,A western stream of the Ganga in this passage; the critical text first names the river at 4.39.20.,1.43.13
+V0100,Sindhu,sindhu,place,river,1.43,862,site.sindhu,3,exists,A western stream of the Ganga in this passage; the critical text first names the river at 4.39.20.,1.43.13
 V0101,Sita (stream of the Ganga),sītā,place,river,1.43,,node:sita-river,3,new,"Western stream of the Ganga, a river named Sita, not the heroine (see Hladini).",1.43.13
 V0102,Sucakshus (stream of the Ganga),sucakṣus,place,river,1.43,,node:sucakshus,3,new,Western stream of the Ganga (see Hladini).,1.43.13
 V0103,Jahnu,jahnu,being,rishi,1.43,,person.jahnu,2,new,The sage whose sacrificial ground the Ganga floods; the critical text has only the name Jahnavi.,1.43.33
 V0104,Jahnu drinks the Ganga and releases her,jahnoḥ gaṅgāpāna,event,episode,1.43,,event.jahnu-drinks-ganga,2,new,"Angered at the flood, Jahnu drinks all the Ganga; the gods and sages make her his daughter and he lets her out through his ears, hence the name Jahnavi. Listed in ledger-stats.md as not in the critical text.",1.43.33-37
-V0105,Rasatala,rasātala,place,region,1.43,256,site.rasatala,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.43.39
+V0105,Rasatala,rasātala,place,region,1.43,256,site.rasatala,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.43.39
 V0106,Shiva takes the halahala poison,hālāhalagrahaṇa,event,episode,1.45,,event.shiva-takes-halahala,2,new,"The gods seek Shiva's protection; Vishnu tells him the first fruit of the churning is his due, and Shiva takes the poison as if it were nectar.",1.45.19-26
 V0107,Halahala,hālāhala,object,poison,1.45,,artifact.halahala,2,new,"The deadly poison the serpent's heads spew in the churning, which burns the three worlds.",1.45.20
 V0108,Vishnu bears the churning mountain as a tortoise,kūrmarūpa,event,episode,1.45,,event.vishnu-as-tortoise,2,new,"When the mountain sinks to the underworld, Vishnu takes the form of a tortoise (kamatha), bears it on his back and holds its peak with his hand.",1.45.27-31
@@ -111,15 +111,15 @@ V0109,Vishnu as Mohini takes the amrita,mohinīrūpa,event,episode,1.45,,event.v
 V0110,Amrita,amṛta,object,elixir,1.45,282,node:amrita,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.45.42
 V0111,Diti,diti,being,deity,1.46,274,person.diti,2,exists,"Speaks the vulgate-only 1.46.15 (Indra's father's boon); her name stands in 1.46.16, whose first half is a reading of the critical text's 1.45.15. The critical text has the same figure (ledger row).",1.46.15
 V0112,Vaikhanasas,vaikhānasa,being,rishi,1.51,643,node:vaikhanasas,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.51.28
-V0113,Shabala,śabalā,being,animal,1.53,311,person.shabala,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.53.21
+V0113,Shabala,śabalā,being,animal,1.53,311,person.shabala,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.53.21
 V0114,Yavanas,yavana,being,people,1.54,314,node:yavanas,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.54.23
-V0115,Brahmadanda,brahmadaṇḍa,object,weapon,1.56,321,artifact.brahmadanda,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.56.2
-V0116,Shunahshepa,śunaḥśepa,being,human,1.62,337,person.shunahshepa,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.62.3
-V0117,Rambha (apsaras),rambhā,being,apsaras,6.60,341,person.rambha,2,new,"Named among those whose curses Ravana recalls in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 1.64.1, which the critical text has (1.63.1).",6.60.11
+V0115,Brahmadanda,brahmadaṇḍa,object,weapon,1.56,321,artifact.brahmadanda,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.56.2
+V0116,Shunahshepa,śunaḥśepa,being,human,1.62,337,person.shunahshepa,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.62.3
+V0117,Rambha (apsaras),rambhā,being,apsaras,6.60,341,person.rambha,2,exists,"Named among those whose curses Ravana recalls in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 1.64.1, which the critical text has (1.63.1).",6.60.11
 V0118,Indra as a brahmin begs Vishvamitra's food,indrasya brāhmaṇaveśa,event,episode,1.65,,event.indra-begs-vishvamitras-food,3,new,"Vishvamitra vows silence and breathlessness for a thousand years (1.64.17-20); when he is about to eat, Indra comes as a brahmin and asks for the food, and the sage gives it all without a word and resumes his vow.",1.65.5-8
 V0119,Shatananda,śatānanda,being,rishi,1.70,305,person.shatananda,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.70.5
 V0120,Kushadhvaja,kuśadhvaja,being,human,1.70,353,person.kushadhvaja,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.70.7
-V0121,Sankashya,sāṃkāśyā,place,city,1.70,355,site.sankashya,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.70.7
+V0121,Sankashya,sāṃkāśyā,place,city,1.70,355,site.sankashya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.70.7
 V0122,Kukshi (king),kukṣi,being,human,1.70,608,node:kukshi-being,3,new,Son of Ikshvaku in the vulgate's recitation at Janaka's court.,1.70.22
 V0123,Haihayas,haihaya,being,people,1.70,609,node:haihayas,3,new,"Enemies of King Asita, in the vulgate's version of the Ikshvaku line at Janaka's court; the critical text names them at 2.102.14.",1.70.28
 V0124,Shashabindus,śaśabindu,being,people,1.70,610,node:shashabindus,3,new,As Haihayas.,1.70.28
@@ -133,12 +133,12 @@ V0131,Videha,videha,place,region,1.73,350,polity.videha,2,exists,Named in a vulg
 V0132,Jamadagni,jamadagni,being,rishi,1.74,422,person.jamadagni,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.74.17
 V0133,Parashurama,jāmadagnya,being,human,1.76,416,person.parashurama,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.76.22
 V0134,Kaikeyi,kaikeyī,being,human,2.7,60,person.kaikeyi,1,exists,"Named in a vulgate-only half-verse (2.7.32a); the critical text has the same figure (ledger row). Not at 1.77.16: 1.77.15b-23 is the critical text's 2.1.1-9, placed at the end of the vulgate's Bala Kanda.",2.7.32
-V0135,Kekaya,kekaya,place,region,2.1,47,polity.kekaya,1,new,"Named in a vulgate-only half-verse (2.1.46b, kekayarajanam); the critical text has the same figure (ledger row). Not at 1.77.16, the critical text's 2.1.2.",2.1.46
-V0136,Yudhajit,yudhājit,being,human,2.81,412,person.yudhajit,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 1.77.17: the vulgate's 1.77.15b-23 is the critical text's 2.1.1-9.,2.81.13
+V0135,Kekaya,kekaya,place,region,2.1,47,site.kekaya,1,exists,"Named in a vulgate-only half-verse (2.1.46b, kekayarajanam); the critical text has the same figure (ledger row). Not at 1.77.16, the critical text's 2.1.2.",2.1.46
+V0136,Yudhajit,yudhājit,being,human,2.81,412,person.yudhajit,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 1.77.17: the vulgate's 1.77.15b-23 is the critical text's 2.1.1-9.,2.81.13
 V0137,Shatrughna,śatrughna,being,human,2.8,72,person.shatrughna,1,exists,"Named in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 1.77.18, the critical text's 2.1.3-4.",2.8.6
 V0138,Kausalya,kausalyā,being,human,2.1,52,person.kausalya,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.1.8
 V0139,Manthara,mantharā,being,human,2.9,434,person.manthara,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.9.43
-V0140,Shambara,śambara,being,asura,2.9,436,person.shambara,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.9.45
+V0140,Shambara,śambara,being,asura,2.9,436,person.shambara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.9.45
 V0141,Yama,yama,being,deity,2.9,320,person.yama,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.9.63
 V0142,Anga,aṅga,place,region,2.10,36,polity.anga,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
 V0143,Dakshinapatha,dakṣiṇāpatha,place,region,2.10,,node:dakshinapatha,3,new,"The southern lands, in Dasharatha's list of lands offered to Kaikeyi.",2.10.37
@@ -147,23 +147,23 @@ V0145,Matsya,matsya,place,region,2.10,,node:matsya,3,new,In Dasharatha's list of
 V0146,Saurashtra,saurāṣṭreya,place,region,2.10,48,node:saurashtra,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
 V0147,Sindhu-Sauvira,sindhusauvīra,place,region,2.10,49,node:sindhu-sauvira,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
 V0148,Vanga,vaṅga,place,region,2.10,866,node:vanga,3,new,"In Dasharatha's list of the rich lands he offers Kaikeyi (with Anga, Magadha, Matsya, Kashi and Kosala); the critical text names Vanga at 4.39.21.",2.10.37
-V0149,Alarka,alarka,being,human,2.12,443,node:alarka,3,exists,"Kaikeyi cites Alarka, who gave his eyes, in the same vulgate-only verse; the critical text names him at 2.12.5.",2.12.43
-V0150,Shibi,śaibya,being,human,2.12,442,node:shibi,3,exists,"Kaikeyi cites Shaibya, who gave his own flesh in the hawk and dove story, in a vulgate-only verse; the critical text names him at 2.12.4.",2.12.43
+V0149,Alarka,alarka,being,human,2.12,443,node:alarka,3,new,"Kaikeyi cites Alarka, who gave his eyes, in the same vulgate-only verse; the critical text names him at 2.12.5.",2.12.43
+V0150,Shibi,śaibya,being,human,2.12,442,node:shibi,3,new,"Kaikeyi cites Shaibya, who gave his own flesh in the hawk and dove story, in a vulgate-only verse; the critical text names him at 2.12.4.",2.12.43
 V0151,Sumitra,sumitrā,being,human,2.12,61,person.sumitra,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.12.72
-V0152,Matali,mātali,being,deity,2.14,475,person.matali,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.14.48
-V0153,Shatrunjaya (Rama's elephant),śatruṃjaya,being,animal,2.15,467,person.shatrunjaya,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.15.47
-V0154,Ashvapati,aśvapati,being,human,2.16,439,person.ashvapati,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.16.17
+V0152,Matali,mātali,being,deity,2.14,475,person.matali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.14.48
+V0153,Shatrunjaya (Rama's elephant),śatruṃjaya,being,animal,2.15,467,person.shatrunjaya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.15.47
+V0154,Ashvapati,aśvapati,being,human,2.16,439,person.ashvapati,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.16.17
 V0155,Yayati,yayāti,being,human,2.21,384,node:yayati-ikshvaku,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.21.46
-V0156,Trijata (brahmin),trijaṭa,being,human,2.32,471,person.trijata-gargya,2,new,The poor brahmin who throws his staff across the Sarayu for cows; named in a vulgate-only verse.,2.32.33
+V0156,Trijata (brahmin),trijaṭa,being,human,2.32,471,person.trijata-gargya,2,exists,The poor brahmin who throws his staff across the Sarayu for cows; named in a vulgate-only verse.,2.32.33
 V0157,Sumantra rebukes Kaikeyi with the story of her mother,sumantrakaikeyīnindā,event,episode,2.35,,event.sumantra-rebukes-kaikeyi,2,new,"Sumantra reproaches Kaikeyi: her father had a boon to understand all creatures' speech, laughed at the cry of a jrimbha bird, and when her mother insisted on the reason, the boon-giver told him to let her die and he banished her; Kaikeyi has her mother's nature. A whole vulgate sarga with no counterpart in the critical text.",2.35.1-37
 V0158,Mother of Kaikeyi,kaikeyyāḥ mātā,being,human,2.35,,person.mother-of-kaikeyi,2,new,"Unnamed queen of the Kekaya king; Sumantra tells how she demanded to know why her husband laughed, though telling would cost him his life, and how he cast her out. Not in the critical text.",2.35.17
-V0159,Bharadvaja's ashrama,bharadvājāśrama,place,ashrama,2.54,494,site.bharadvaja-ashrama,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.54.35
-V0160,Chitrakuta,citrakūṭa,place,mountain,2.54,495,site.chitrakuta,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.54.40
-V0161,Yamuna,yamunā,place,river,2.55,445,site.yamuna,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.55.4
-V0162,Shyama banyan,nyagrodha,place,landmark,2.55,498,site.shyama-vata,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.55.24
+V0159,Bharadvaja's ashrama,bharadvājāśrama,place,ashrama,2.54,494,site.prayaga,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.54.35
+V0160,Chitrakuta,citrakūṭa,place,mountain,2.54,495,site.chitrakuta,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.54.40
+V0161,Yamuna,yamunā,place,river,2.55,445,site.yamuna,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.55.4
+V0162,Shyama banyan,nyagrodha,place,landmark,2.55,498,site.shyama-vata,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.55.24
 V0163,"Rama, Sita and Lakshmana visit Valmiki at Chitrakuta",vālmīkyāśramābhigamana,event,episode,2.56,,event.rama-visits-valmiki-at-chitrakuta,2,new,"At Chitrakuta the three go to Valmiki's hermitage, salute him and are welcomed; the critical text has Valmiki in the frame and the Uttara Kanda but no meeting at Chitrakuta (ledger row 1468, first narrative locator 7.44.16).",2.56.16-18
 V0164,Valmiki,vālmīki,being,rishi,2.56,1468,person.valmiki,1,exists,"Receives Rama, Sita and Lakshmana at his hermitage near Chitrakuta in vulgate-only verses.",2.56.16
-V0165,Prayaga,prayāga,place,region,2.57,492,site.prayaga,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.57.2
+V0165,Prayaga,prayāga,place,region,2.57,492,site.prayaga,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.57.2
 V0166,The ascetic's son ascends to heaven with Indra,ṛṣiputrasvargārohaṇa,event,episode,2.64,,event.ascetic-son-ascends-to-heaven,3,new,"After the funeral rites the slain boy rises to heaven with Shakra, speaks to his parents, and the father pronounces the curse; the boy remains unnamed (no Shravana).",2.64.48-58
 V0167,Aparatala,aparatāla,place,mountain,2.68,,node:aparatala,3,new,"On the envoys' road to Kekaya: they pass the end of Aparatala, north of Pralamba, and follow the Malini.",2.68.12
 V0168,Malini (river),mālinī,place,river,2.68,,node:malini-river,3,new,On the envoys' road to Kekaya (see Aparatala).,2.68.12
@@ -177,15 +177,15 @@ V0175,Amshudhana,aṃśudhāna,place,city,2.71,,node:amshudhana,3,new,Where Bhar
 V0176,Pragvata,prāgvaṭa,place,city,2.71,,node:pragvata,3,new,The famous town where Bharata crosses the Ganga.,2.71.9
 V0177,Dharmavardhana,dharmavardhana,place,city,2.71,,node:dharmavardhana,3,new,Place Bharata reaches after the Kutikoshthika.,2.71.10
 V0178,Kutikoshthika,kuṭikoṣṭhikā,place,river,2.71,,node:kutikoshthika,3,new,River Bharata crosses after Pragvata.,2.71.10
-V0179,Surabhi,surabhi,being,deity,2.74,561,person.surabhi,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.74.19
-V0180,Shringaverapura,śṛṅgaverapura,place,city,2.83,485,site.shringaverapura,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.83.19
-V0181,The crow (son of Indra),kāka,being,bird,2.95,1088,person.crow-son-of-indra,2,new,"After 2.95, interpolated sarga 1 of 1 (scan leaves 335-336): the crow that wounds Sita at Chitrakuta, called kaka in this sarga; the vulgate's Sundara Kanda tells the same story (5.38).",
+V0179,Surabhi,surabhi,being,deity,2.74,561,person.surabhi,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.74.19
+V0180,Shringaverapura,śṛṅgaverapura,place,city,2.83,485,site.shringaverapura,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.83.19
+V0181,The crow (son of Indra),kāka,being,bird,2.95,1088,person.crow-son-of-indra,2,exists,"After 2.95, interpolated sarga 1 of 1 (scan leaves 335-336): the crow that wounds Sita at Chitrakuta, called kaka in this sarga; the vulgate's Sundara Kanda tells the same story (5.38).",
 V0182,The crow at Chitrakuta (interpolated sarga after 2.95),kākakathā,event,episode,2.95,,event.crow-at-chitrakuta,2,new,"After 2.95, interpolated sarga 1 of 1 (unnumbered, 57 verses, scan leaves 335-336; not in the e-text). At Chitrakuta Rama marks Sita's brow with red arsenic and they wander among the ashoka trees; while Lakshmana is away a crow, lusting after the meat Sita guards, tears at her; Rama looses a charmed blade of grass at it, the crow flees through the three worlds, finds no refuge and returns, and gives up one eye. The edition's index calls it Indra's crow; the verses read name no father. The critical text has the crow only in Sita's message in the Sundara Kanda.",
-V0183,Mandakini (at Chitrakuta),mandākinī,place,river,2.106,594,site.mandakini,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.106.1
-V0184,Jabali's argument,jābāli,event,episode,2.109,606,event.jabali-argues-with-rama,2,new,Jabali's argument continues in vulgate-only verses: Rama's rebuke naming the Buddha and Jabali's retraction.,2.109.30-39
+V0183,Mandakini (at Chitrakuta),mandākinī,place,river,2.106,594,site.mandakini,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.106.1
+V0184,Jabali's argument,jābāli,event,episode,2.109,606,event.jabali-argues-with-rama,2,exists,Jabali's argument continues in vulgate-only verses: Rama's rebuke naming the Buddha and Jabali's retraction.,2.109.30-39
 V0185,Buddha,buddha,being,human,2.109,,person.buddha,2,new,"Rama, rebuking Jabali, says that as a thief is, so is the Buddha, and calls the tathagata an unbeliever (nastika); the verse is not in the critical text. Jabali then says he spoke as an unbeliever only to turn Rama back (2.109.38-39). Not the Buddha of the Buddhist tellings, which are their own tradition.",2.109.34
 V0186,Bharata's vow to enter the fire,bharatapratijñā,event,episode,2.112,,event.bharata-vows-to-enter-fire,2,new,"Bharata vows to live outside the city in bark and matted hair for fourteen years, ruling through the sandals, and to enter the fire if Rama has not come on the day the fourteenth year ends; Rama asks him to protect Kaikeyi. Not in the critical text.",2.112.23-28
-V0187,Sandals of Rama,pādukā,object,regalia,2.112,618,artifact.rama-padukas,1,new,Named in Bharata's vow in a vulgate-only verse.,2.112.23
+V0187,Sandals of Rama,pādukā,object,regalia,2.112,618,artifact.rama-padukas,1,exists,Named in Bharata's vow in a vulgate-only verse.,2.112.23
 V0188,The shrines of the gods at Agastya's hermitage (vulgate additions),agastyāśramasthānāni,event,episode,3.12,,event.shrines-at-agastyas-hermitage,3,new,"The vulgate adds to the critical text's list of shrines at Agastya's hermitage those of Varuna, Gayatri, the Vasus, the king of serpents, Garuda, Kartikeya and Dharma.",3.12.19-21
 V0189,Gayatri,gāyatrī,being,deity,3.12,,person.gayatri,3,new,"A shrine of Gayatri at Agastya's hermitage, in a vulgate-only verse.",3.12.20
 V0190,Dushana,dūṣaṇa,being,rakshasa,3.22,716,person.dushana,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.22.16
@@ -193,14 +193,14 @@ V0191,Khara,khara,being,rakshasa,3.22,624,person.khara,1,exists,Named in a vulga
 V0192,Gandharva weapon,gāndharva,object,weapon,3.25,138,node:gandharva-astra,3,new,Rama looses the gandharva weapon on Khara's army in a vulgate-only verse.,3.25.37
 V0193,Akampana (survivor of Janasthana),akampana,being,rakshasa,3.31,,person.akampana-janasthana,2,new,"The rakshasa who escapes the fall of Janasthana, reports it to Ravana and counsels him to carry off Sita. Possibly the Akampana of the Yuddha Kanda (ledger row 1211), but the text does not say so; the critical text has no Akampana in the Aranya Kanda.",3.31.1
 V0194,Akampana's report and Ravana's first visit to Maricha,akampanavākya,event,episode,3.31,,event.akampana-reports-to-ravana,2,new,"A whole vulgate sarga: Akampana tells Ravana of Rama's destruction of Janasthana and advises him to take Sita; Ravana drives to Maricha, Tataka's son, who dissuades him, and Ravana returns to Lanka. The critical text has Shurpanakha's report and a single persuasion of Maricha.",3.31.1-50
-V0195,Janasthana,janasthāna,place,region,3.31,625,site.janasthana,1,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.31.1
+V0195,Janasthana,janasthāna,place,region,3.31,625,site.janasthana,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.31.1
 V0196,Maricha,mārīca,being,rakshasa,3.31,75,person.maricha,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.31.36
 V0197,Shurpanakha,śūrpaṇakhā,being,rakshasa,3.39,714,person.shurpanakha,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.39.24
 V0198,Jatayu,jaṭāyu,being,bird,3.49,708,person.jatayu,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.49.38
-V0199,Godavari,godāvarī,place,river,3.63,663,site.godavari,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.63.13
-V0200,Krauncha forest,krauñcāraṇya,place,forest,3.69,768,site.krauncharanya,2,new,"Passed before the meeting with Ayomukhi, in a vulgate-only verse.",3.69.8
+V0199,Godavari,godāvarī,place,river,3.63,663,site.godavari,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.63.13
+V0200,Krauncha forest,krauñcāraṇya,place,forest,3.69,768,site.krauncharanya,2,exists,"Passed before the meeting with Ayomukhi, in a vulgate-only verse.",3.69.8
 V0201,Lakshmana mutilates Ayomukhi,ayomukhīvirūpaṇa,event,episode,3.69,,event.lakshmana-mutilates-ayomukhi,2,new,"Beyond the Krauncha forest, between it and Matanga's hermitage, the brothers meet Ayomukhi by a dark cave; the episode is not in the critical text.",3.69.8-19
-V0202,Matanga's ashrama and forest,mātaṅgāśrama,place,ashrama,3.69,775,site.matangavana,2,new,The Ayomukhi episode takes place on the way to it.,3.69.8
+V0202,Matanga's ashrama and forest,mātaṅgāśrama,place,ashrama,3.69,775,site.matangavana,2,exists,The Ayomukhi episode takes place on the way to it.,3.69.8
 V0203,Ayomukhi,ayomukhī,being,rakshasi,3.69,,person.ayomukhi,2,new,"A rakshasi near the Krauncha forest who seizes Lakshmana and asks him to be her husband; he cuts off her ears, nose and breasts and she flees. Not in the critical text.",3.69.15
 V0204,Kabandha,kabandha,being,danava,3.69,769,person.kabandha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,3.69.34
 V0205,Hanuman carries Rama and Lakshmana on his back,hanumatpṛṣṭhāropaṇa,event,episode,4.4,,event.hanuman-carries-the-brothers,2,new,"Hanuman puts off the mendicant's form he had taken (4.3.2), resumes his vanara shape and carries the two brothers on his back to Sugriva. Listed in ledger-stats.md as not in the critical text, which has only that he went taking them with him.",4.4.34
@@ -210,10 +210,10 @@ V0208,Vali kills the gandharva Golabha,golabhavadha,event,episode,4.22,,event.va
 V0209,Golabha,golabha,being,gandharva,4.22,,person.golabha,3,new,"A gandharva Vali fought for fifteen years, day and night, and killed in the sixteenth, as the vanaras lament; not in the critical text.",4.22.29
 V0210,Sugriva's remorse and Tara's plea to Rama,sugrīvānutāpa tārāvilāpa,event,episode,4.24,,event.sugriva-remorse-tara-plea,2,new,"A whole vulgate sarga: Sugriva, stricken, asks Rama's leave to enter the fire; Tara asks Rama to kill her with the same arrow so she may join Vali, and Rama consoles her that all is ordained and her son will be heir. The critical text's 4.24 is Rama's instruction for the funeral.",4.24.1-44
 V0211,Ruma,rumā,being,vanara,4.31,807,person.ruma,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,4.31.36
-V0212,Gaja,gaja,being,vanara,4.39,814,person.gaja,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,4.39.26
+V0212,Gaja,gaja,being,vanara,4.39,814,person.gaja,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,4.39.26
 V0213,Rumana,rumaṇa,being,vanara,4.39,,person.rumana,3,new,A vanara chief who comes to Sugriva with a hundred crore vanaras; not in the critical text's ledger.,4.39.28
 V0214,Dadhimukha,dadhimukha,being,vanara,4.39,1120,person.dadhimukha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,4.39.37
-V0215,Shona (eastern river),śoṇa,place,river,4.40,210,site.shona,3,new,"A swift river of red water, called Shona, on the way to the farther shore of the eastern ocean; the ledger's Shona (row 210) is the river of the Bala Kanda, and the identity is not stated.",4.40.33
+V0215,Shona (eastern river),śoṇa,place,river,4.40,210,site.shona,3,exists,"A swift river of red water, called Shona, on the way to the farther shore of the eastern ocean; the ledger's Shona (row 210) is the river of the Bala Kanda, and the identity is not stated.",4.40.33
 V0216,Archishmat,arciṣmat,being,vanara,4.42,,person.archishmat,3,new,"A great vanara, son of a maharshi (Marichi), sent west with Sushena.",4.42.3
 V0217,Marichas,mārīca,being,vanara,4.42,,node:marichas,3,new,"The sons of Marichi, called Archirmalyas, sent west with Sushena; not the rakshasa Maricha.",4.42.4
 V0218,Vajra (mountain),vajra,place,mountain,4.42,,node:vajra-mountain,3,new,"A western mountain of the colour of beryl, a hundred yojanas, whose caves are to be searched.",4.42.25
@@ -222,7 +222,7 @@ V0220,Rikshabila,ṛkṣabila,place,cave,4.50,,node:rikshabila,2,new,"The cave g
 V0221,Sampati (vulture),saṃpāti,being,bird,5.31,709,person.sampati,1,exists,"Named in a vulgate-only verse (Hanuman: I leapt at Sampati's word); the critical text has the same figure (ledger row). Not at 4.60.20, a reading of the critical text's 4.59.20.",5.31.14
 V0222,Anjana bears Hanuman in a cave,guhāyāṃ hanumajjanma,event,episode,4.66,,event.hanuman-born-in-a-cave,3,new,"Jambavan's account: Vayu tells Anjana her son will equal him in leaping, and she bears Hanuman in a cave; the critical text has the birth without the cave.",4.66.19-20
 V0223,Anjana (mother of Hanuman),añjanā,being,vanara,4.66,998,person.anjana,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,4.66.20
-V0224,Surasa,surasā,being,deity,5.1,702,person.surasa,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.1.158
+V0224,Surasa,surasā,being,deity,5.1,702,person.surasa,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.1.158
 V0225,Hanuman overcomes Lanka at the gate,laṅkāvijaya,event,episode,5.3,,event.hanuman-overcomes-lanka,2,new,"Lanka blocks Hanuman and strikes him; he fells her with his left fist, holding back because she is a woman; she tells him of Brahma's word that when a vanara overcomes her the rakshasas' ruin is near, and lets him in. Hanuman recalls it in his report (5.58.47-50). The archive's event.hanuman-enters-lanka already cites this passage (5.3.20-51).",5.3.20-51
 V0226,Lanka (the city personified),laṅkā,being,deity,5.3,,person.lanka-city-goddess,2,new,"The city of Lanka in her own form, a fearsome woman who guards the gate for Ravana; she is called Lanka in the text, not Lankini, the name later tradition gives her. Ledger-stats.md lists Lankini as not in the critical text.",5.3.21
 V0227,Kumbhakarna,kumbhakarṇa,being,rakshasa,5.27,715,person.kumbhakarna,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.27.29
@@ -233,7 +233,7 @@ V0231,Prahasta,prahasta,being,rakshasa,5.54,1019,person.prahasta,2,exists,Named 
 V0232,Indrajit,indrajit,being,rakshasa,5.54,1025,person.indrajit,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.10
 V0233,Shuka,śuka,being,rakshasa,5.54,1027,person.shuka,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.10
 V0234,Vajradamshtra,vajradaṃṣṭra,being,rakshasa,5.54,1021,person.vajradamshtra,2,exists,His house is among those Hanuman burns (5.54.10); killed by Angada in the vulgate's 6.54.,5.54.10
-V0235,Jambumali,jambumāli,being,rakshasa,5.54,1028,person.jambumali,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.11
+V0235,Jambumali,jambumāli,being,rakshasa,5.54,1028,person.jambumali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.11
 V0236,Sumali,sumāli,being,rakshasa,5.54,1030,person.sumali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.11
 V0237,Romasha,romaśa,being,rakshasa,5.54,,node:romasha,3,new,"His house is among those Hanuman burns; not named in the critical text, whose list of houses stands at 5.5.20-24.",5.54.12
 V0238,Dhumraksha,dhūmrākṣa,being,rakshasa,5.54,1033,person.dhumraksha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.13
@@ -248,8 +248,8 @@ V0246,Mahaparshva urges force; Ravana tells of the curse over Punjikasthala,puñ
 V0247,Punjikasthala (apsaras),puñjikasthalā,being,apsaras,6.13,,person.punjikasthala,2,new,"The apsaras Ravana violated on her way to Brahma; the critical text names Punjikasthala only as Anjana's former name (ledger row 998, 4.65.8), and the vulgate does not say the two are one.",6.13.11
 V0248,Atikaya,atikāya,being,rakshasa,6.14,1148,person.atikaya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.14.5
 V0249,Devantaka,devāntaka,being,rakshasa,6.14,1232,person.devantaka,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.14.16
-V0250,Airavata,airāvata,being,animal,6.15,703,person.airavata,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.15.6
-V0251,Manibhadra,maṇibhadra,being,yaksha,6.19,1394,person.manibhadra,2,new,"The yaksha Prahasta defeated at Kailasa, as Vibhishana tells Rama in a vulgate-only verse; the critical text names him in the Uttara Kanda (7.15.14).",6.19.11
+V0250,Airavata,airāvata,being,animal,6.15,703,person.airavata,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.15.6
+V0251,Manibhadra,maṇibhadra,being,yaksha,6.19,1394,person.manibhadra,2,exists,"The yaksha Prahasta defeated at Kailasa, as Vibhishana tells Rama in a vulgate-only verse; the critical text names him in the Uttara Kanda (7.15.14).",6.19.11
 V0252,Mahodara (brother of Ravana),mahodara,being,rakshasa,6.14,1143,person.mahodara-ravana-brother,2,exists,"Named in Vibhishana's council speech in a vulgate-only verse, with Mahaparshva; the critical text has the same figure (ledger row).",6.14.5
 V0253,Shardula,śārdūla,being,rakshasa,6.20,1170,person.shardula,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.20.1
 V0254,Riksharajas,ṛkṣarajas,being,vanara,6.20,772,person.riksharajas,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.20.10
@@ -260,12 +260,12 @@ V0258,Abhiras,ābhīra,being,people,6.22,934,node:abhira,3,new,"The robbers of D
 V0259,Marukantara,marukāntāra,place,region,6.22,,node:marukantara,3,new,The desert made where Rama's arrow fell at Drumakulya.,6.22.35
 V0260,Vrana (well),vraṇa,place,well,6.22,,node:vrana-well,3,new,"The well that rose where Rama's arrow struck the earth at Drumakulya, whose water is seen rising like the sea's.",6.22.37
 V0261,Rishabha (vanara),ṛṣabha,being,vanara,6.24,891,person.rishabha-vanara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.24.15
-V0262,Ashoka grove (Lanka),aśokavanikā,place,grove,6.72,763,site.ashoka-vanika,1,new,"Named in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 6.31.10, a reading of the critical text's 6.22.10.",6.72.12
-V0263,Durmukha (vanara),durmukha,being,vanara,6.38,854,person.durmukha-vanara,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.38.12
+V0262,Ashoka grove (Lanka),aśokavanikā,place,grove,6.72,763,site.ashoka-vanika,1,exists,"Named in a vulgate-only verse; the critical text has the same figure (ledger row). Not at 6.31.10, a reading of the critical text's 6.22.10.",6.72.12
+V0263,Durmukha (vanara),durmukha,being,vanara,6.38,854,person.durmukha-vanara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.38.12
 V0264,Sugriva wrestles Ravana on the gate tower,sugrīvarāvaṇaniyuddha,event,episode,6.40,,event.sugriva-wrestles-ravana,2,new,"A whole vulgate sarga: from Mount Suvela Sugriva sees Ravana on a gate tower of Lanka, leaps across, knocks down his crown, and wrestles him by every hold until Ravana turns to magic, when Sugriva leaps back to Rama; Rama rebukes his rashness (6.41.1-10). Not in the critical text, which has no such duel.",6.40.1-30
 V0265,Panasa,panasa,being,vanara,6.42,850,person.panasa,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.42.24
 V0266,Praghasa (vanara),praghasa,being,vanara,6.42,1568,node:praghasa-vanara,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.42.24
-V0267,Pratapana,pratapana,being,rakshasa,6.43,1195,person.pratapana,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.43.23
+V0267,Pratapana,pratapana,being,rakshasa,6.43,1195,person.pratapana,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.43.23
 V0268,Vajradamshtra's sortie and death,vajradaṃṣṭravadha,event,episode,6.53-54,,event.vajradamshtra-slain-by-angada,2,new,Vajradamshtra leads a sortie by the southern gate and is beheaded by Angada with a sword after a long fight. Ledger-stats.md records that in the critical text he survives among the wounded (6.34.19).,6.53.2-6.54.36
 V0269,Anaranya,anaraṇya,being,human,6.60,361,person.anaranya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.60.8
 V0270,Ravana recalls the curses on him,rāvaṇaśāpasmaraṇa,event,episode,6.60,,event.ravana-recalls-the-curses,2,new,"After his defeat by Rama Ravana recalls the curses of Anaranya, Vedavati (reborn as Sita), Uma, Nandishvara, Rambha and the daughter of Varuna, and wakes Kumbhakarna.",6.60.8-12
@@ -273,34 +273,34 @@ V0271,Vedavati,vedavatī,being,human,6.60,1400,person.vedavati,2,exists,Named in
 V0272,Daughter of Varuna,varuṇakanyakā,being,deity,6.60,,node:daughter-of-varuna,3,new,Named by Ravana among those whose curses on him have come true; not otherwise identified.,6.60.11
 V0273,Uma,umā,being,deity,6.60,242,person.uma,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.60.11
 V0274,Trishiras (son of Ravana),triśiras,being,rakshasa,6.70,1218,person.trishiras-son-of-ravana,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.70.35
-V0275,Prajangha (rakshasa),prajaṅgha,being,rakshasa,6.75,1189,person.prajangha,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.75.48
-V0276,Yupaksha,yūpākṣa,being,rakshasa,6.75,1101,person.yupaksha-general,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.75.48
-V0277,Ashaniprabha,aśaniprabha,being,rakshasa,6.90,1193,person.ashaniprabha,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
+V0275,Prajangha (rakshasa),prajaṅgha,being,rakshasa,6.75,1189,person.prajangha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.75.48
+V0276,Yupaksha,yūpākṣa,being,rakshasa,6.75,1101,person.yupaksha-general,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.75.48
+V0277,Ashaniprabha,aśaniprabha,being,rakshasa,6.90,1193,person.ashaniprabha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
 V0278,Mahamalin,mahāmālin,being,rakshasa,6.90,728,node:mahamalin,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
-V0279,Suptaghna,suptaghna,being,rakshasa,6.90,1145,person.suptaghna,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
+V0279,Suptaghna,suptaghna,being,rakshasa,6.90,1145,person.suptaghna,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
 V0280,Tikshnavega,tīkṣṇavega,being,rakshasa,6.90,,node:tikshnavega,3,new,In the vulgate list of the rakshasa champions with Indrajit before his last fight; not in the critical text.,6.90.11
-V0281,Yajnakopa,yajñakopa,being,rakshasa,6.90,1146,person.yajnakopa,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
+V0281,Yajnakopa,yajñakopa,being,rakshasa,6.90,1146,person.yajnakopa,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.11
 V0282,Arighna,arighna,being,rakshasa,6.90,,node:arighna,3,new,In the same list; not in the critical text.,6.90.12
 V0283,Dama,dama,being,rakshasa,6.90,,node:dama,3,new,In the same list; not in the critical text.,6.90.12
 V0284,Jangha,jaṅgha,being,rakshasa,6.90,,node:jangha,3,new,"In the same list, beside Prajangha; not in the critical text.",6.90.12
 V0285,Samhradi,saṃhrādin,being,rakshasa,6.90,1228,node:samhradi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.12
 V0286,Vikata (rakshasa),vikaṭa,being,rakshasa,6.90,1044,node:vikata,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.12
-V0287,Agniketu,agniketu,being,rakshasa,6.90,1147,person.agniketu,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.13
+V0287,Agniketu,agniketu,being,rakshasa,6.90,1147,person.agniketu,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.13
 V0288,Dvijihva,dvijihva,being,rakshasa,6.90,1227,node:dvijihva,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.13
 V0289,Mandodari,mandodarī,being,rakshasa,6.90,1054,person.mandodari,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.90.43
-V0290,Agneya weapon,āgneya,object,weapon,6.91,126,artifact.agneya-astra,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.91.58
+V0290,Agneya weapon,āgneya,object,weapon,6.91,126,artifact.agneya-astra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.91.58
 V0293,Aditya Hridaya,ādityahṛdaya,event,episode,6.107,,event.aditya-hridaya,1,new,"Before the last duel Agastya comes with the gods and teaches Rama the hymn to the Sun, the Aditya Hridaya. A whole vulgate sarga, verified on the scan of the edition at 6.107.2-8 (leaf 950); listed in ledger-stats.md as not in the critical text.",6.107.1-30
 V0294,Vibhishana laments Ravana; Rama consoles him,vibhīṣaṇavilāpa,event,episode,6.112,,event.vibhishana-laments-ravana,2,new,"A whole vulgate sarga: Vibhishana mourns his fallen brother, Rama tells him a kshatriya slain in battle is not to be mourned, and Vibhishana asks leave to perform the rites; the critical text has no such sarga.",6.112.1-24
 V0295,Maya,maya,being,asura,6.114,761,person.maya-danava,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.114.39
-V0296,Nivatakavachas,nivātakavaca,being,daitya,6.114,1415,person.nivatakavacha,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.114.52
+V0296,Nivatakavachas,nivātakavaca,being,daitya,6.114,1415,person.nivatakavacha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.114.52
 V0297,Ravana's funeral with Malyavan,rāvaṇasaṃskāra,event,episode,6.114,,event.ravanas-funeral,2,new,"The vulgate details the funeral: Vibhishana brings Ravana's sacred fires, with Malyavan he carries the body on a golden litter to a sandalwood pyre, and the rites of the agnihotrin follow; the critical text tells the cremation briefly.",6.114.103-123
 V0298,Malyavan (rakshasa),mālyavat,being,rakshasa,6.114,1180,person.malyavan,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.114.107
-V0299,Vidyunmali (rakshasa),vidyunmāli,being,rakshasa,6.126,1023,person.vidyunmali,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.126.7
+V0299,Vidyunmali (rakshasa),vidyunmāli,being,rakshasa,6.126,1023,person.vidyunmali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.126.7
 V0300,"Setubandha, a holy place",setubandhatīrtha,event,episode,6.126,,event.setubandha-holy-place,3,new,"From the Pushpaka Rama shows Sita the bridge: here Mahadeva once showed his grace, and the place called Setubandha, honoured by the three worlds, destroys great sins. No linga is named. Not in the critical text, which only points out the bridge (6.111).",6.126.19-21
 V0301,The return halts at Kishkindha for Tara and the vanara women,kiṣkindhāvatāra,event,episode,6.126,,event.pushpaka-halts-at-kishkindha,2,new,"Seeing Kishkindha from the Pushpaka, Sita asks Rama to bring Tara and the other wives of the vanaras to Ayodhya; Rama halts, Sugriva tells Tara, and the women board. Ledger-stats.md records that in the critical text Kishkindha is only pointed out (6.111.14).",6.126.23-33
 V0302,Crown made by Brahma,brahmanirmitaṃ kirīṭam,object,regalia,6.131,,artifact.crown-of-the-ikshvakus,3,new,"The jewelled crown Brahma made of old, with which Manu was consecrated and the kings of his line after him, set on Rama by Vasishtha.",6.131.64
-V0303,Ananta (Shesha),ananta,being,naga,6.131,886,person.shesha,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.131.121
-V0304,Suvela,suvela,place,mountain,6.22,1169,site.suvela,2,new,Named in a vulgate-only verse (the bridge reaches Suvela on the fifth day); the critical text has the same figure (ledger row).,6.22.70
+V0303,Ananta (Shesha),ananta,being,naga,6.131,886,person.shesha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.131.121
+V0304,Suvela,suvela,place,mountain,6.22,1169,site.suvela,2,exists,Named in a vulgate-only verse (the bridge reaches Suvela on the fifth day); the critical text has the same figure (ledger row).,6.22.70
 V0305,Narmada (gandharvi),narmadā,being,gandharva,7.5,1358,node:narmada-gandharvi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.5.31
 V0306,Kalanemi (asura),kālanemi,being,asura,7.6,,node:kalanemi-asura,3,new,"An asura in a list of the gods' enemies slain by Vishnu; not the rakshasa who waylays Hanuman in later tellings, who is not in the vulgate.",7.6.34
 V0307,Namuci (asura),namuci,being,asura,7.6,1412,node:namuci-asura,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.6.34
@@ -312,19 +312,19 @@ V0312,Nishumbha,niśumbha,being,asura,7.6,,node:nishumbha,3,new,In the same list
 V0313,Radheya,rādheya,being,asura,7.6,,node:radheya,3,new,"In the same list; the name is that of Karna in the Mahabharata, which the verse does not say.",7.6.35
 V0314,Shumbha,śumbha,being,asura,7.6,,node:shumbha,3,new,"In the same list, with Nishumbha.",7.6.35
 V0315,Yamalarjunas,yamalārjuna,being,asura,7.6,,node:yamalarjunas,3,new,In the same list.,7.6.35
-V0316,Sharnga,śārṅga,object,bow,7.6,1376,artifact.sharnga,2,new,Named among Vishnu's weapons in a vulgate-only verse; the critical text has the same figure (ledger row). At 7.7.7 the name is in the critical text too.,7.6.64
+V0316,Sharnga,śārṅga,object,bow,7.6,1376,artifact.sharnga,2,exists,Named among Vishnu's weapons in a vulgate-only verse; the critical text has the same figure (ledger row). At 7.7.7 the name is in the critical text too.,7.6.64
 V0317,Pulastya,pulastya,being,rishi,7.2,675,person.pulastya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.2.11
 V0318,Kaikasi,kaikasī,being,rakshasa,7.9,1367,person.kaikasi,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.9.25
 V0320,Manichara,māṇicāra,being,yaksha,7.15,1393,node:manichara,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.15.1
 V0321,Chandrahasa,candrahāsa,object,weapon,7.16,,artifact.chandrahasa,2,new,"The shining sword Shiva gives Ravana with his name and a span of life, after Ravana shakes Kailasa. Listed in ledger-stats.md as not in the critical text.",7.16.45
 V0322,Vedavati reborn from a lotus and found in Janaka's field,vedavatīpunarjanma,event,episode,7.17,,event.vedavati-reborn-from-lotus,2,new,"Agastya tells that Vedavati rose again in a lotus, was carried off by Ravana, shown to a minister who read in her marks Ravana's death, thrown into the sea, and came to earth in the midst of a sacrificial ground, where the king's plough raised her as Janaka's daughter, Rama's wife; the critical text has her vow and rebirth as Sita without the lotus.",7.17.36-44
-V0323,Bali (Mahabali),bali,being,asura,7.22,204,person.mahabali,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
+V0323,Bali (Mahabali),bali,being,asura,7.22,204,person.mahabali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
 V0324,Dhumaketu (rakshasa),dhūmaketu,being,rakshasa,7.22,1428,node:dhumaketu-rakshasa,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
 V0325,Hiranyakashipu,hiraṇyakaśipu,being,asura,7.22,1061,node:hiranyakashipu,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
 V0326,Visandhi,visandhi,being,asura,7.22,,node:visandhi,3,new,In Mrityu's list of the mighty he has destroyed; not in the critical text.,7.22.25
 V0327,Dambhu,dambhu,being,daitya,7.22,,node:dambhu,3,new,A great king of the daityas in the same list.,7.22.26
-V0328,Vritra,vṛtra,being,asura,7.22,99,person.vritra,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.26
-V0329,Kalakeyas,kālakeya,being,danava,7.23,1383,person.kalakeya,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.23.17
+V0328,Vritra,vṛtra,being,asura,7.22,99,person.vritra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.26
+V0329,Kalakeyas,kālakeya,being,danava,7.23,1383,person.kalakeya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.23.17
 V0330,Ashmanagara,aśmanagara,place,city,7.23,1416,node:ashmanagara,3,new,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1040): the danava city where Ravana finds Bali.",
 V0331,Dandin (doorkeeper of the Sun),daṇḍin,being,deity,7.23,,node:dandin-doorkeeper,3,new,"After 7.23, interpolated sarga 2 of 5 (scan leaf 1042).",
 V0332,Galava,gālava,being,rishi,7.23,,node:galava,3,new,"After 7.23, interpolated sarga 3 of 5 (scan leaf 1044): with Pulastya he stops the fight; not in the critical text's ledger.",
@@ -339,21 +339,21 @@ V0340,Ravana at the world of the Sun,sūryalokagamana,event,episode,7.23,,event.
 V0341,Ravana fights Mandhata,māndhātṛyuddha,event,episode,7.23,,event.ravana-fights-mandhata,2,new,"After 7.23, interpolated sarga 3 of 5 (56 verses, scan leaves 1043-1044): on the way to the Moon's world the sage Parvata points out the righteous travellers and names Mandhata, son of Yuvanashva, lord of the seven continents and king of Ayodhya; Ravana and his ministers fight him, Mandhata readies the Pashupata, and Pulastya and Galava part them.",
 V0342,Ravana in the paths of the wind and at the Moon,candralokagamana,event,episode,7.23,,event.ravana-at-the-moon,2,new,"After 7.23, interpolated sarga 4 of 5 (50 verses, scan leaves 1044-1045): Ravana rises through the paths of the wind (the heavenly Ganga, the abode of Garuda, the sages) to the Moon, whose cold numbs him; Brahma intervenes and gives him a hymn of the hundred and eight names of Mahadeva to recite.",
 V0343,Ravana visits Bali in the netherworld,balidarśana,event,episode,7.23,,event.ravana-visits-bali,2,new,"After 7.23, interpolated sarga 1 of 5 (88 verses, scan leaves 1040-1042; not in the e-text). Ravana reaches Ashmanagara, finds Bali bound, offers to free him, and cannot lift the earring of Hiranyakashipu, Bali's ancestor, slain by Narasimha; Bali tells him the dark man at the door is Vishnu, who has bound all the great asuras (Vritra, Danu, Shumbha, Nishumbha, Kalanemi, Prahrada, Kamsa, Kaitabha, Madhu and others), and Vishnu vanishes.",
-V0344,Vasuki,vāsuki,being,naga,7.23,,person.vasuki,3,new,"After 7.23, interpolated sarga 5 of 5 (scan leaf 1046): among the nagas in the fiery man's body (with Shesha, Iravata, Kambala, Ashvatara, Karkotaka, Dhananjaya and Takshaka).",
+V0344,Vasuki,vāsuki,being,naga,7.23,,person.vasuki,3,exists,"After 7.23, interpolated sarga 5 of 5 (scan leaf 1046): among the nagas in the fiery man's body (with Shesha, Iravata, Kambala, Ashvatara, Karkotaka, Dhananjaya and Takshaka).",
 V0345,Nalakubara,nalakūbara,being,yaksha,7.26,1425,person.nalakubara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.26.61
 V0350,Ahalya,ahalyā,being,human,7.30,302,person.ahalya,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.30.25
 V0351,Hanuman's learning and his destiny to be Brahma,hanumadbrahmatva,event,episode,7.36,,event.hanuman-destined-to-be-brahma,3,new,"Agastya adds that Hanuman mastered grammar and every science, rivalling the gods' preceptor, and by Rama's grace will become Brahma; not in the critical text.",7.36.47-48
-V0352,Varanasi,vārāṇasī,place,city,7.38,1451,site.varanasi,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.38.20
+V0352,Varanasi,vārāṇasī,place,city,7.38,1451,site.varanasi,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.38.20
 V0353,Vinata (vanara),vinata,being,vanara,7.39,857,person.vinata-vanara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.39.21
 V0354,Darimukha,darīmukha,being,vanara,7.39,851,node:darimukha,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.39.22
 V0355,Arundhati,arundhatī,being,human,7.42,661,person.arundhati,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.42.24
 V0356,Bhrigu's curse on Vishnu,bhṛguśāpa,event,episode,7.51,,event.bhrigu-curses-vishnu,2,new,"Durvasas' prophecy as Sumantra reports it: in a war of gods and daityas Vishnu beheaded Bhrigu's wife, who sheltered the daityas, and Bhrigu cursed him to be born a man and suffer long separation from his wife; Rama is that Vishnu, and his two sons by Sita will be crowned. Not in the critical text.",7.51.12-25
-V0357,Durvasas,durvāsas,being,rishi,7.51,1473,person.durvasas,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.51.12
+V0357,Durvasas,durvāsas,being,rishi,7.51,1473,person.durvasas,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.51.12
 V0358,Wife of Bhrigu,bhṛgupatnī,being,human,7.51,,node:wife-of-bhrigu,3,new,Slain by Vishnu's discus for sheltering the daityas.,7.51.12
 V0359,Bhrigu,bhṛgu,being,rishi,7.51,106,person.bhrigu,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.51.14
 V0360,Nrga,nṛga,being,human,7.53,,person.nrga,2,new,"A just king who gave away crores of cows; one strayed cow given twice set two brahmins quarrelling, and kept waiting at his door they cursed him to become a lizard. Not in the critical text.",7.53.7
 V0361,Nrga is cursed to become a lizard,nṛgaśāpa,event,episode,7.53-54,,event.nrga-cursed,2,new,"Rama's story to Lakshmana on why a king must see petitioners daily: Nrga's curse, the prophecy that Vasudeva will free him, and his retreat into a comfortable pit after crowning his son Vasu. Two whole vulgate sargas.",7.53.7-7.54.19
-V0362,Pushkara,puṣkara,place,lake,7.53,333,site.pushkara,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.53.8
+V0362,Pushkara,puṣkara,place,lake,7.53,333,site.pushkara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.53.8
 V0363,Kanakhala,kanakhala,place,region,7.53,,node:kanakhala,3,new,Where the brahmin finds his lost cow.,7.53.11
 V0364,Shabala (the brahmin's cow),śabalā,being,animal,7.53,,node:shabala-cow-of-nrga,3,new,The strayed cow that answers to her name; not Vasishtha's Shabala (ledger row 311).,7.53.12
 V0365,Vasudeva (Vishnu among the Yadus),vāsudeva,being,deity,7.53,,person.vasudeva-krishna,2,new,"The brahmins foretell that Vishnu will be born in human form as Vasudeva, glory of the Yadus, and free Nrga, and that Nara and Narayana will be born to lighten the earth's burden; the ledger's Vasudeva (row 259) is Kapila.",7.53.20
@@ -363,32 +363,32 @@ V0368,Nimi,nimi,being,human,7.55,346,person.nimi,2,new,Named in a vulgate-only v
 V0369,Nimi and Vasishtha curse each other,nimivasiṣṭhaśāpa,event,episode,7.55,,event.nimi-and-vasishtha-curse,2,new,"Nimi, twelfth son of Ikshvaku, founds Vaijayanta near Gautama's hermitage and begins a long sacrifice with Gautama while Vasishtha is engaged by Indra; the two curse each other to lose their bodies. Not in the critical text.",7.55.4-21
 V0370,Vaijayanta (city of Nimi),vaijayanta,place,city,7.55,,node:vaijayanta-nimi,3,new,"The city Nimi built; not the Vaijayanta of Shambara or of Ayodhya's gate (ledger rows 438, 559).",7.55.6
 V0371,Manu,manu,being,human,7.55,9,person.vaivasvata-manu,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.55.8
-V0372,Angiras,aṅgiras,being,rishi,7.55,671,person.angiras,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.55.9
+V0372,Angiras,aṅgiras,being,rishi,7.55,671,person.angiras,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.55.9
 V0373,Vasishtha and Agastya born of Mitra and Varuna; Urvashi cursed,mitrāvaruṇajanma,event,episode,7.56-57,,event.vasishtha-reborn-from-the-pot,2,new,"Bodiless Vasishtha, by Brahma's word, enters the seed of Mitra and Varuna; Varuna, desiring Urvashi, sheds his seed in a pot; Mitra curses Urvashi to live among men as wife of Pururavas, son of Budha; from the pot Agastya is born first and then Vasishtha, whom Ikshvaku makes his priest. Not in the critical text.",7.56.4-7.57.8
 V0374,Mitra,mitra,being,deity,7.56,1239,node:mitra,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.12
 V0375,Urvashi,urvaśī,being,apsaras,7.56,755,node:urvashi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.13
-V0376,Budha,budha,being,deity,7.56,476,person.budha,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.25
-V0377,Pururavas,purūravas,being,human,7.56,754,person.pururavas,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.25
+V0376,Budha,budha,being,deity,7.56,476,person.budha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.25
+V0377,Pururavas,purūravas,being,human,7.56,754,person.pururavas,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.25
 V0378,Ayu,āyu,being,human,7.56,,person.ayu,3,new,"Son of Pururavas and Urvashi, father of Nahusha.",7.56.27
-V0379,Nahusha,nahuṣa,being,human,7.56,380,person.nahusha,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.27
+V0379,Nahusha,nahuṣa,being,human,7.56,380,person.nahusha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.27
 V0380,Nimi becomes the blink; Mithi churned from his body,nimimithijanma,event,episode,7.57,,event.mithi-born-from-nimi,2,new,"The gods let Nimi's spirit dwell in the eyes of all beings, so that they blink; the sages churn his body like a fire-stick and a son is born, called Mithi, Janaka and Vaideha, the first of the kings of Videha. Not in the critical text.",7.57.10-20
 V0381,Mithi,mithi,being,human,7.57,389,node:mithi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.57.19
 V0382,Yayati and his sons Puru and Yadu,yayātikathā,event,episode,7.58-59,,event.yayati-and-his-sons,2,new,"Yayati, son of Nahusha, has two wives, Sharmishtha, daughter of the daitya Vrishaparvan, mother of Puru, and Devayani, daughter of Ushanas, mother of Yadu; Ushanas curses Yayati with old age, Puru takes it on, Yadu refuses and is cursed to beget yatudhanas; Puru rules at Pratishthana. Not in the critical text.",7.58.6-7.59.21
 V0383,Sharmishtha,śarmiṣṭhā,being,daitya,7.58,,person.sharmishtha,2,new,"Yayati's favoured wife, daughter of Vrishaparvan, mother of Puru.",7.58.8
 V0384,Vrishaparvan,vṛṣaparvan,being,daitya,7.58,,node:vrishaparvan,3,new,Father of Sharmishtha.,7.58.8
 V0385,Devayani,devayānī,being,human,7.58,,person.devayani,2,new,"Daughter of Ushanas (Shukra), Yayati's less loved wife, mother of Yadu.",7.58.9
-V0386,Shukra (Ushanas),uśanas,being,deity,7.58,510,person.shukra,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.58.9
+V0386,Shukra (Ushanas),uśanas,being,deity,7.58,510,person.shukra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.58.9
 V0387,Puru,pūru,being,human,7.58,,person.puru,2,new,"Son of Yayati and Sharmishtha, who takes on his father's old age and is crowned.",7.58.10
 V0388,Yadu,yadu,being,human,7.58,,person.yadu,2,new,"Son of Yayati and Devayani, cursed by his father to beget yatudhanas; lives in Kraunchavana.",7.58.10
-V0389,Pratishthana (city of Puru),pratiṣṭhāna,place,city,7.59,1520,site.pratishthana-prayag,2,new,"Where Puru rules, in the kingdom of Kashi.",7.59.19
+V0389,Pratishthana (city of Puru),pratiṣṭhāna,place,city,7.59,1520,site.pratishthana-prayag,2,exists,"Where Puru rules, in the kingdom of Kashi.",7.59.19
 V0390,Kraunchavana,krauñcavana,place,forest,7.59,,node:kraunchavana,3,new,"The fastness where Yadu begets the yatudhanas, outside the royal line.",7.59.20
 V0391,Kaitabha,kaiṭabha,being,asura,7.63,1346,node:kaitabha,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.63.23
 V0392,Saudasa's feet are stained,kalmāṣapādatva,event,episode,7.65,,event.kalmashapada-named,3,new,"About to curse Vasishtha, Saudasa is checked by his wife and pours the angry water on his own feet, which become spotted; hence the name Kalmashapada. The critical text has Saudasa's story without this.",7.65.29-32
-V0393,Kalmashapada,kalmāṣapāda,being,human,7.65,374,person.kalmashapada,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.65.32
+V0393,Kalmashapada,kalmāṣapāda,being,human,7.65,374,person.kalmashapada,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.65.32
 V0394,Mandhata,māndhātṛ,being,human,7.23,365,person.mandhata,2,exists,"After 7.23, interpolated sarga 3 of 5 (scan leaf 1043): Parvata names King Mandhata, son of Yuvanashva; the critical text has the same figure (ledger row). The first e-text occurrence is 7.67.25.",
-V0395,Valmiki's ashrama,vālmīkyāśrama,place,ashrama,7.71,1469,site.valmiki-ashrama,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.71.3
+V0395,Valmiki's ashrama,vālmīkyāśrama,place,ashrama,7.71,1469,site.valmiki-ashrama,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.71.3
 V0396,Kshupa,kṣupa,being,human,7.76,,node:kshupa,3,new,"The first king, made by Brahma from the portions of the world-guardians at the people's request, in Agastya's account; not in the critical text.",7.76.42
-V0397,Araja,arajā,being,human,7.81,1506,person.araja,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.81.16
+V0397,Araja,arajā,being,human,7.81,1506,person.araja,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.81.16
 V0399,Rama's anger at the Earth; Brahma consoles him,rāmakopa bhūmiṃ prati,event,episode,7.98,,event.rama-threatens-the-earth,2,new,"A whole vulgate sarga: after Sita enters the earth Rama, grieving, calls the Earth his mother-in-law and threatens to destroy her unless she gives Sita back; Brahma reminds him of his Vaishnava birth, tells him Sita has gone to the naga world and he will meet her in heaven, and bids him hear the rest of the poem, the Uttara, from Valmiki. Not in the critical text.",7.98.1-27
 V0401,Jagannatha (deity of the Ikshvakus),jagannātha,being,deity,7.108,,node:jagannatha-ikshvaku-deity,3,new,"Rama bids Vibhishana always worship Jagannatha, the family deity of the Ikshvaku line; the deity is not further named.",7.108.31
 V0403,Sugriva enters the disk of the Sun,sūryamaṇḍalapraveśa,event,episode,7.110,,event.sugriva-enters-the-sun,3,new,"At Rama's ascent Sugriva enters the disk of the Sun, his father, as the others return to their divine origins; a vulgate-only verse.",7.110.22

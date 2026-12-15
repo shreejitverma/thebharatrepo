@@ -76,10 +76,10 @@ Scan files, URLs, times and hashes are kept with the desk's corpus (`corpus/dasa
 | Kind | Rows | Tier 1 | Tier 2 | Tier 3 | Matched to a ledger row | Archive entity exists |
 |---|---|---|---|---|---|---|
 | being | 14 | 6 | 7 | 1 | 6 | 7 |
-| place | 5 | 1 | 1 | 3 | 1 | 0 |
+| place | 5 | 1 | 1 | 3 | 1 | 3 |
 | object | 1 | 1 | 0 | 0 | 1 | 1 |
-| event | 10 | 7 | 3 | 0 | 7 | 5 |
-| total | 30 | 15 | 11 | 4 | 15 | 13 |
+| event | 10 | 7 | 3 | 0 | 7 | 7 |
+| total | 30 | 15 | 11 | 4 | 15 | 18 |
 
 18 statements: 8 child-of, 3 spouse-of, 6 reborn-as and 1 boon-from; 6 are the Teacher's.
 Against the critical text: 6 `same`, 3 `differs`, 9 `absent-in-ce`.
