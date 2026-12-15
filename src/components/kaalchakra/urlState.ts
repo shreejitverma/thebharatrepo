@@ -79,8 +79,8 @@ function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** What parseState reads of an item: its place frames a deep-linked selection, its anchors resolve a `t=` link. */
-export type StateItem = Pick<KcCoreItem, 'place'> & Partial<Pick<KcCoreItem, 'anchor'>>;
+/** What parseState reads of an item: its place and routes frame a deep-linked selection, its anchors resolve a `t=` link. */
+export type StateItem = Pick<KcCoreItem, 'place'> & Partial<Pick<KcCoreItem, 'anchor' | 'routes'>>;
 
 /** Entry nearest a year (astronomical numbering) in a lens, for a `t=` link that names a moment rather than an entry. */
 function nearestTo(items: ReadonlyMap<string, StateItem>, year: number, lens: Lens): string | null {
@@ -99,9 +99,10 @@ function nearestTo(items: ReadonlyMap<string, StateItem>, year: number, lens: Le
   return best;
 }
 
-/** The region a link without `region` opens on: one that shows the selected place, if the map can show it (see regionFor). */
+/** The region a link without `region` opens on: one that shows the selected place and routes, as far as the map can (see regionFor). */
 function inferredRegion(sel: string | null, items: ReadonlyMap<string, StateItem>): MapRegion {
-  return regionFor(sel ? items.get(sel)?.place : undefined);
+  const item = sel ? items.get(sel) : undefined;
+  return regionFor(item?.place, item?.routes);
 }
 
 const NO_ALIASES: Readonly<Record<string, string>> = {};

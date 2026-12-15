@@ -10,6 +10,14 @@ const items = new Map([
   ['text.rigveda', {}],
   ['event.paramartha-in-china', { place: { name: 'Guangzhou', lat: 23.13, lon: 113.26 } }],
   ['event.round-table-conferences', { place: { name: 'London', lat: 51.51, lon: -0.13 } }],
+  // Placed in the default region, with a route that runs west out of it to Hattusa.
+  [
+    'event.west-road',
+    {
+      place: { name: 'Delhi', lat: 28.6, lon: 77.2 },
+      routes: [{ label: 'west road', kind: 'trade' as const, path: [[77.2, 28.6], [51.39, 35.69], [34.62, 40.02]] as [number, number][], grade: 'C' as const, lens: 'scholarship' as const }],
+    },
+  ],
 ]);
 
 const parse = (q: string) => parseState(q, items);
@@ -57,6 +65,11 @@ describe('parseState', () => {
   it('frames a place east of the wide region on a view centred on it, and a place beyond the map on the default region', () => {
     expect(parse('view=map&id=event.paramartha-in-china').region).toEqual({ lon: 113.26, lat: 23.13, span: 84 });
     expect(parse('view=map&id=event.round-table-conferences').region).toEqual({ preset: 'subcontinent' });
+  });
+  it('frames the route of a deep-linked selection, not only its place, and leaves that region out of the link', () => {
+    expect(parse('view=map&id=event.west-road').region).toEqual({ preset: 'wide' });
+    expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.west-road', region: { preset: 'wide' } })).get('region')).toBeNull();
+    expect(new URLSearchParams(serialise({ ...DEFAULT, view: 'map', sel: 'event.west-road' })).get('region')).toBe('subcontinent');
   });
   it('reads the River window and the selection', () => {
     expect(parse('view=river&win=0.25000,0.50000&id=text.rigveda')).toMatchObject({ win: { start: 0.25, end: 0.5 }, sel: 'text.rigveda' });

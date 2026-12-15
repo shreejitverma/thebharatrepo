@@ -477,6 +477,7 @@ function KaalchakraInner({
                 lens={s.lens}
                 cal={s.cal}
                 selectedId={markSel}
+                selectedEntry={s.sel}
                 t={s.t}
                 zoom={s.zoom}
                 region={s.region}

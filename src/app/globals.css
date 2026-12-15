@@ -2185,6 +2185,10 @@ a.pager__page:hover {
   color: var(--ink-soft);
 }
 
+.kc-map-chosen .kc-map-legend__swatch {
+  vertical-align: middle;
+}
+
 .kc-map-hint {
   flex: 1 1 220px;
 }
@@ -2389,7 +2393,8 @@ a.pager__page:hover {
   cursor: pointer;
 }
 
-.kc-map-route path {
+.kc-map-route path,
+.kc-map-route-top path {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -2427,7 +2432,8 @@ a.pager__page:hover {
   stroke-dasharray: none;
 }
 
-.kc-map-route text {
+.kc-map-route text,
+.kc-map-route-top text {
   fill: var(--ink);
   font-size: 11.5px;
   font-style: italic;
@@ -2437,6 +2443,63 @@ a.pager__page:hover {
   stroke-linejoin: round;
   paint-order: stroke;
   pointer-events: none;
+}
+
+/* While the selected entry has a route in view, a copy of it is drawn above the other lines, heavier and in the accent
+   of the wheel's selection (not ink, the colour of the clusters it passes), and every other route and outline steps
+   back. Each keeps its line style, so the key holds. */
+.kc-map-route,
+.kc-map-extent {
+  transition: opacity 0.2s ease;
+}
+
+.kc-map-route[data-emphasis='muted'],
+.kc-map-extent[data-emphasis='muted'] {
+  opacity: 0.35;
+}
+
+.kc-map-route[data-emphasis='muted']:is(:hover, :focus-visible),
+.kc-map-extent[data-emphasis='muted']:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-map-route,
+  .kc-map-extent {
+    transition: none;
+  }
+}
+
+.kc-map-route-top {
+  pointer-events: none;
+}
+
+.kc-map-route-top > .kc-map-route__casing {
+  stroke-width: 9;
+}
+
+.kc-map-route-top .kc-map-route__line {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.kc-map-route-top[data-route='pilgrimage'] .kc-map-route__line {
+  stroke-width: 5;
+  stroke-dasharray: 0.1 9;
+}
+
+.kc-map-route-top[data-route='journey'] .kc-map-route__line {
+  stroke-dasharray: 11 8;
+}
+
+/* The copy covers its original, so the original's focus is shown on the copy. */
+.kc-map-route[data-emphasis='selected']:focus-visible ~ .kc-map-route-top > .kc-map-route__line {
+  stroke: var(--focus);
+  stroke-dasharray: none;
+}
+
+.kc-map-route-top text {
+  font-weight: 700;
 }
 
 /* The key reads as one paragraph: each swatch stays with its words, and the closing sentence flows after them. */

@@ -12,6 +12,7 @@
   "beyond": "{name} is placed at {place}, beyond the edge of this map, which covers {extent}. It is not drawn on the map and stays in the list below.",
   "skip": "Skip past the {count} markers on the map",
   "routeName": "{entry}: {route}, approximate {kind}",
+  "selectedRoute": "The heavier line is the route of the selected entry: {route}.",
   "beyondInList": {
     "one": "{count} is placed beyond the edge of the map and is only in the list",
     "other": "{count} are placed beyond the edge of the map and are only in the list"

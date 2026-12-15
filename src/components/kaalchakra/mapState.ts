@@ -8,7 +8,7 @@ import type { Lens } from '@/lib/content/lens';
 import { fmt } from '@/i18n/format';
 import { PRESENT_YEAR } from '@/lib/time';
 import { AXIS_START, SEGMENTS, SEGMENT_STARTS, segmentOf, unitToYear, yearToUnit } from '@/lib/time/scale';
-import { clampView, containsPoint, fitBounds, maxSpanWithin, mercatorY, panView, viewBounds, zoomView, type Bounds, type MapView, type Size } from '@/lib/geo/projection';
+import { boundsOf, clampView, containsPoint, fitBounds, maxSpanWithin, mercatorY, panView, viewBounds, zoomView, type Bounds, type MapView, type Size } from '@/lib/geo/projection';
 
 /* ---------- Time ---------- */
 
@@ -265,13 +265,25 @@ export function revealPlace(r: MapRegion, size: Size, place: KcPlace): MapRegion
 const WIDE_SPAN = regionBounds('wide').east - regionBounds('wide').west;
 
 /**
- * The region a deep link to a place opens on: the default when it holds the place, else the wide one, else (a place in
- * the far west or east of the basemap, such as western Europe or Japan) a view centred on the place at the wide region's
- * zoom, closer where the place lies near the basemap's edge, so its marker is clear of the edge on any canvas.
- * A place beyond the basemap cannot be shown, so its link opens on the default region.
+ * A canvas wider for its height than any the Map view draws (about 1.7:1 at most, on a one-column page 1000 pixels
+ * wide), with an EDGE_SHARE margin: a route framed on it at a given span fits any narrower canvas at that span too.
  */
-export function regionFor(place: KcPlace | undefined): MapRegion {
-  if (!place || !onBasemap(place) || containsPoint(regionBounds(DEFAULT_REGION), place.lon, place.lat)) return { preset: DEFAULT_REGION };
-  if (containsPoint(regionBounds('wide'), place.lon, place.lat)) return { preset: 'wide' };
-  return { lon: place.lon, lat: place.lat, span: Math.min(WIDE_SPAN, comfortableSpan(place)) };
+const FRAME_CANVAS: Size = { width: 1160, height: 580 };
+
+const holds = (outer: Bounds, b: Bounds) => b.west >= outer.west && b.east <= outer.east && b.south >= outer.south && b.north <= outer.north;
+
+/**
+ * The region a deep link to an entry opens on, framing its place and every stop of its routes that the basemap holds:
+ * the default when it holds them all, else the wide one, else (the far west or east of the basemap, such as western
+ * Europe or Japan) a view of them alone. A lone place is centred at the wide region's zoom, closer where it lies near
+ * the basemap's edge, so its marker is clear of the edge on any canvas; a route is fitted to that canvas.
+ * Nothing beyond the basemap can be shown, so an entry with nothing on it opens on the default region.
+ */
+export function regionFor(place: KcPlace | undefined, routes: readonly Pick<KcRoute, 'path'>[] = []): MapRegion {
+  const points = [...(place ? [place] : []), ...routes.flatMap((r) => r.path.map(([lon, lat]) => ({ name: '', lon, lat })))].filter(onBasemap);
+  const b = boundsOf(points);
+  if (!b || holds(regionBounds(DEFAULT_REGION), b)) return { preset: DEFAULT_REGION };
+  if (holds(regionBounds('wide'), b)) return { preset: 'wide' };
+  if (b.west === b.east && b.south === b.north) return { lon: b.west, lat: b.south, span: Math.min(WIDE_SPAN, comfortableSpan(points[0])) };
+  return fitBounds(b, FRAME_CANVAS, FRAME_CANVAS.width * EDGE_SHARE);
 }
