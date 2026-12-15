@@ -61,7 +61,7 @@ The archive writes original prose about the text and quotes no verse from the el
 ### Speakers
 
 A statement made by a character is not the narrator's statement.
-`speaker` names the character who makes it (583 of the 1,023 statements), and is empty when the narrator states it.
+`speaker` names the character who makes it (609 of the 1,023 statements), and is empty when the narrator states it.
 Qualifiers, such as a statement quoted inside another character's narration or made in a simile, are recorded in `notes` as `speaker note:`.
 
 ### Verdicts

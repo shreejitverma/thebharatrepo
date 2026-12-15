@@ -151,6 +151,8 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
   A nested `<ul>` fallback is always server-rendered: it is the accessible form and the reduced-motion view.
   The tree must work at 360, 768 and 1440 pixels wide, in light and dark.
 - Hub `/ramayana` (and `/hi/ramayana`): the story by kanda (narrative order, labelled as not historical time), characters by house, trees, lineage comparisons, the exile route map, tellings and their comparison, debates (linking the existing date-of-the-ramayana and ram-setu pages; never publishing or altering a debate), and learning paths.
+  The route section links the record of each entity of the corpus that carries a `journey` route and the Map view with it selected (`/kaalchakra?id=<id>&view=map`), which draws the route; until one exists it says the route is being mapped.
+- Reach: the home page has a card for each hub, with its count of characters and episodes, and the footer's Explore column links it, once its corpus has an entity and the hub page has content (`linkedHubs`, `src/lib/epics/summary.ts`), so no link leads to a page kept out of search engines.
 - Machine reach: `archive.json` adds bonds, lineages, tellings and clusters with a schema version bump, and `schema.json` follows; Markdown pages gain a Family section; the MCP server gains `get_family(focus, telling, depth)` and `get_lineage`; A2A skills; `llms.txt`; the sitemap; search, including name-only nodes; and OG images.
 
 ## Phases

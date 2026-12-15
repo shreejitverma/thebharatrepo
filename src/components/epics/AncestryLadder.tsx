@@ -126,7 +126,9 @@ function Rung({ g, step, first, root, i18n }: { g: LocalizedGraph; step: Ancestr
   return (
     <li className={first ? 'ladder__step is-self' : root ? 'ladder__step is-root' : 'ladder__step'}>
       {via ? (
-        <p className="ladder__via">
+        // A <div>, not a <p>: the citation is a <details> with a <div> and a <ul> in it, which HTML does not allow in a <p>.
+        // The browser's parser closes the <p> before the <details>, so the page it builds is not the tree React hydrates.
+        <div className="ladder__via">
           {via.kind === 'bond' ? (
             <>
               <span className="kin__term">{fmt(x.via, { link: t.labels.lineageLink.child })}</span>{' '}
@@ -139,7 +141,7 @@ function Rung({ g, step, first, root, i18n }: { g: LocalizedGraph; step: Ancestr
               {via.locator ? <span className="muted"> {via.locator}</span> : null}
             </>
           )}
-        </p>
+        </div>
       ) : null}
       <span className="ladder__rung">
         <PersonLink person={p} className="ladder__name" />

@@ -10,9 +10,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { i18n } from '@/i18n/server';
-import type { Locale } from '@/i18n/locales';
-import { kinshipOf } from '@/lib/content/kinship';
-import type { ContentGraph } from '@/lib/content/load';
+import { LOCALE_CODES, type Locale } from '@/i18n/locales';
+import { familyIsEmpty, kinshipOf } from '@/lib/content/kinship';
+import { loadContentUncached, type ContentGraph } from '@/lib/content/load';
+import { primaryTellingOf } from '@/lib/epics/corpus';
 import { localizeGraph, type EntityTranslation } from '@/lib/content/translations';
 import { MAIN, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
 import FamilyPanel from './FamilyPanel';
@@ -127,5 +128,83 @@ describe('the line of descent', () => {
 
   it('is translated', () => {
     expect(ladders('calen', 'hi').section).toContain('वंश-रेखा');
+  });
+});
+
+/**
+ * Start tags that make the HTML parser close an open <p> (HTML Living Standard, "in body" insertion mode). React
+ * writes whatever nesting it is given, so a <details> inside a <p> reaches the browser as a closed <p> followed by
+ * the <details>, a tree React then fails to hydrate (React error #418, as on /archive/person/hanuman).
+ */
+const CLOSES_P = new Set(
+  'address article aside blockquote center details dialog dir div dl dd dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr li listing main menu nav ol p plaintext pre search section summary table ul xmp'.split(' '),
+);
+/** Elements that bound the button scope the parser searches for an open <p>. */
+const P_SCOPE = new Set('applet button caption html marquee object table td template th'.split(' '));
+const VOID = new Set('area base br col embed hr img input link meta source track wbr'.split(' '));
+
+/** Each place in static markup where the parser would close a <p> that React still has open, as "<p> > <tag>". */
+function closedParagraphs(html: string): string[] {
+  const out: string[] = [];
+  const open: string[] = [];
+  for (const [, end, name] of html.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*>/g)) {
+    const tag = name.toLowerCase();
+    if (end) {
+      const at = open.lastIndexOf(tag);
+      if (at >= 0) open.length = at;
+      continue;
+    }
+    if (CLOSES_P.has(tag)) {
+      for (let i = open.length - 1; i >= 0 && !P_SCOPE.has(open[i]); i--) {
+        if (open[i] === 'p') {
+          out.push(`<p> > <${tag}>`);
+          break;
+        }
+      }
+    }
+    if (!VOID.has(tag)) open.push(tag);
+  }
+  return out;
+}
+
+describe('the family panel markup', () => {
+  it('finds a block element inside a paragraph', () => {
+    expect(closedParagraphs('<p>a <details><summary>b</summary><div>c</div></details></p>')).toEqual(['<p> > <details>', '<p> > <summary>', '<p> > <div>']);
+    expect(closedParagraphs('<div><p>a <span>b</span></p><ul><li>c</li></ul></div>')).toEqual([]);
+    expect(closedParagraphs('<p><button><div>a</div></button></p>')).toEqual([]);
+  });
+
+  /** The people of a graph whose pages show the panel, as the entity page decides (src/app/[lang]/archive/[type]/[slug]/page.tsx). */
+  function panels(graph: ContentGraph, locale: Locale): { id: string; html: string }[] {
+    const g = localizeGraph(graph, locale);
+    const kinship = kinshipOf(g);
+    return [...g.entities.values()].flatMap((e) => {
+      const family = kinship.get(e.id);
+      const primary = primaryTellingOf(g, e);
+      if (!family || !primary || familyIsEmpty(family)) return [];
+      return [{ id: e.id, html: renderToStaticMarkup(createElement(FamilyPanel, { g, e, family, primary, i18n: i18n(locale) })) }];
+    });
+  }
+
+  /** Every misnested element of every panel, by person; empty when the browser parses each panel as React wrote it. */
+  function misnested(graph: ContentGraph, locale: Locale): Record<string, string[]> {
+    return Object.fromEntries(
+      panels(graph, locale)
+        .map(({ id, html }) => [id, closedParagraphs(html)] as const)
+        .filter(([, found]) => found.length),
+    );
+  }
+
+  it('nests only phrasing content in a paragraph, for every fixture person and language', () => {
+    // Fixture Osha's line of descent climbs by parent links, each rung citing its bond (a <details>) in the link line.
+    for (const locale of LOCALE_CODES) {
+      expect(panels(epicGraph(), locale).some((p) => p.id === f('osha') && p.html.includes('ladder__via'))).toBe(true);
+      expect(misnested(epicGraph(), locale), locale).toEqual({});
+    }
+  });
+
+  it('nests only phrasing content in a paragraph, for every person of the archive and language', () => {
+    const graph = loadContentUncached();
+    for (const locale of LOCALE_CODES) expect(misnested(graph, locale), locale).toEqual({});
   });
 });

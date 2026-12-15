@@ -36,6 +36,8 @@ export interface TreeBond {
   telling: string;
   sources: BondCitation[];
   note?: string;
+  /** The telling itself contests this bond (status: contested). */
+  contested?: true;
 }
 
 export interface TreeEdge {
@@ -185,6 +187,7 @@ export function buildTree(input: TreeInput): TreeModel {
     telling: l.telling,
     sources: l.sources ?? [],
     ...(l.note ? { note: l.note } : {}),
+    ...(l.contested ? { contested: true as const } : {}),
   });
   for (const child of persons) {
     const links = parentLinks(child);
@@ -217,7 +220,7 @@ export function buildTree(input: TreeInput): TreeModel {
   for (const [jid, { a, b }] of [...marriagePairs].sort(([x], [y]) => compare(x, y))) {
     const bonds = spouseLinks(a)
       .filter((l) => l.id === b)
-      .map((l): TreeBond => ({ bond: 'spouse-of', from: l.authored?.on ?? a, to: l.authored?.on === b ? a : b, telling: l.telling, sources: l.sources ?? [], ...(l.note ? { note: l.note } : {}) }));
+      .map((l): TreeBond => ({ bond: 'spouse-of', from: l.authored?.on ?? a, to: l.authored?.on === b ? a : b, telling: l.telling, sources: l.sources ?? [], ...(l.note ? { note: l.note } : {}), ...(l.contested ? { contested: true as const } : {}) }));
     const ha = input.houseOf?.get(a);
     const hb = input.houseOf?.get(b);
     add(`m ${jid}`, () => ({ id: '', kind: 'marriage', style: 'birth', variant: false, spouses: [a, b], tellings: [], bonds: [], d: '', hiddenBy: [], ...(ha && hb && ha !== hb ? { joinsHouses: true } : {}) }), bonds);

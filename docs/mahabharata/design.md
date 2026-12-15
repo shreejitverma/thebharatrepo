@@ -209,6 +209,7 @@ Choices made while building:
   The lookup table `PARENTAGE_STYLE` names a style for every parentage; an unknown one draws as a secondary curve.
 - A line of a telling other than the one shown first is dashed and grey, and carries a badge with the number of every telling that tells it ("2,3"); the key lists each number beside its telling.
   The badge is hidden from assistive technology: each line's accessible name says the telling, and names every parent with how the bond holds ("child of Fixture Hesh, as begetter").
+  A parent or spouse whose bond is contested reads "contested in the telling" there and in the tree's list when every bond to them on the line is contested, and "contested in <telling>" when only some of the line's tellings contest it; the line's stroke does not change.
 - The line of descent is `ancestryPaths` for each telling the family is told in; tellings that give the same paths share one set, so a member of a recitation has one.
   Each recitation is a column from the person down to its root, side by side, and on a narrow screen the columns scroll sideways inside the panel.
   A begetter or mother that a recitation names beside a member, and the other parents the bonds give where the line runs through a father in law, stand beside the step they belong to.

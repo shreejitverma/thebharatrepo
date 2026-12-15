@@ -827,6 +827,55 @@ test.describe('Map view', () => {
     });
   }
 
+  test('the route of a selected entry is drawn above the others, heavier and named, until the selection is cleared', async ({ page, request }) => {
+    // As the Ramayana hub links it: a clustered member's journey, at all time in both lenses, where dozens of extent
+    // outlines are dashed too. The cluster's mark stands for the selection, but the emphasis is the member's own.
+    type CoreItem = { id: string; cluster?: string; routes?: { kind: string; label: string }[] };
+    const core = (await (await request.get('/data/kaalchakra.json')).json()) as { items: CoreItem[] };
+    const member = core.items.find((i) => i.cluster !== undefined && i.routes?.some((r) => r.kind === 'journey'));
+    expect(member, 'the archive has a clustered entry with a journey').toBeDefined();
+    const { id, routes } = member!;
+    const svg = page.locator('.kc-map-svg');
+    const own = svg.locator(`.kc-map-route[data-id="${id}"]`);
+    const top = svg.locator('.kc-map-route-top');
+    const note = page.getByTestId('map-selected-route');
+
+    await page.goto(`/kaalchakra?id=${id}&view=map`);
+    await expect(own).toHaveCount(routes!.length);
+    // Each of the entry's routes stays in place as the selected, named button, and is drawn again on top.
+    for (const route of await own.all()) {
+      await expect(route).toHaveAttribute('data-emphasis', 'selected');
+      await expect(route).toHaveAttribute('aria-current', 'true');
+      await expect(route).toHaveAttribute('aria-label', /, selected$/);
+    }
+    await expect(top).toHaveCount(routes!.length);
+    await expect(top.first()).toHaveAttribute('aria-hidden', 'true');
+    await expect(top.first()).toHaveAttribute('data-route', routes![0].kind);
+    await expect(note).toContainText(routes![0].label);
+    // Every other route and outline steps back; the extents at all time are many.
+    const others = svg.locator(`.kc-map-route:not([data-id="${id}"])`);
+    await expect(svg.locator('.kc-map-route[data-emphasis="muted"]')).toHaveCount(await others.count());
+    const extents = svg.locator('.kc-map-extent');
+    expect(await extents.count()).toBeGreaterThan(1);
+    await expect(svg.locator(`.kc-map-extent:not([data-emphasis="muted"]):not([data-id="${id}"])`)).toHaveCount(0);
+    await expect(extents.first()).toHaveCSS('opacity', '0.35');
+    // The copy is heavier than an ordinary route and keeps its kind's dashes, so the key still holds.
+    const line = top.first().locator('.kc-map-route__line');
+    const width = async (loc: typeof line) => parseFloat(await loc.evaluate((el) => getComputedStyle(el).strokeWidth));
+    expect(await width(line)).toBeGreaterThan(await width(own.first().locator('.kc-map-route__line')));
+    if (routes![0].kind === 'journey') await expect(line).toHaveCSS('stroke-dasharray', '11px, 8px');
+
+    // Escape clears the selection, and the emphasis with it.
+    await own.first().focus();
+    await page.keyboard.press('Escape');
+    await expectUrl(page, /[?&]id=/, { isNot: true });
+    await expect(svg.locator('[data-emphasis]')).toHaveCount(0);
+    await expect(top).toHaveCount(0);
+    await expect(note).toHaveCount(0);
+    // A cluster's members draw no routes of their own once none of them is selected.
+    await expect(own).toHaveCount(0);
+  });
+
   test('routes are drawn from sourced data, keyed, filtered by time and lens, and open from the keyboard', async ({ page, request }) => {
     const routed = (await entities(request)).filter((e) => e.routes?.some((r) => r.grade !== 'D' && r.from === undefined));
     expect(routed.length, 'the archive carries at least one route').toBeGreaterThan(0);

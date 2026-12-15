@@ -29,7 +29,7 @@ claims:
     grade: B
     sources:
       - src.singh-2008-ancient-early-medieval-india
-      - src.smith-1999-mahabharata-electronic-text
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.128.12-18" }
   - text: "Filippi and Marcolongo's field study argues that the mounds at Kampil preserve the city remembered as Kampilya."
     grade: C
     sources:

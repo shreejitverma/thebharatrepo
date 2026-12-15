@@ -16,6 +16,23 @@
     "E": "Speculative reconstructions, shown and labelled."
   },
   "traditionNote": "{label} is shown beside scholarship, never hidden and never passed off as dated history.",
+  "epics": "The epics",
+  "epic": {
+    "ramayana": "The story of Rama, book by book: its characters, their families and its tellings.",
+    "mahabharata": "The story of the Bharatas, parvan by parvan, with the Harivamsha and the Bhagavad Gita."
+  },
+  "characters": {
+    "one": "{count} character",
+    "other": "{count} characters"
+  },
+  "episodes": {
+    "one": "{count} episode",
+    "other": "{count} episodes"
+  },
+  "records": {
+    "one": "{count} record",
+    "other": "{count} records"
+  },
   "read": "Read",
   "articles": {
     "one": "{count} article",
