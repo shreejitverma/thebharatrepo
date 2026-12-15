@@ -10,7 +10,7 @@ These files are working documents for editors and are not built into the site.
 | File | What it holds |
 |------|---------------|
 | [`dasaratha-jataka.csv`](dasaratha-jataka.csv) | One row per named being, place, object and episode (30 rows), in narrative order. |
-| [`dasaratha-jataka-kinship.csv`](dasaratha-jataka-kinship.csv) | One row per kinship or bond statement (17 statements). |
+| [`dasaratha-jataka-kinship.csv`](dasaratha-jataka-kinship.csv) | One row per kinship or bond statement (18 statements; DJ018 was added in review). |
 
 Columns are those of [`mbh-ramopakhyana.md`](mbh-ramopakhyana.md); `ledger_row` and `ce_stmt` point into [`../ledger.csv`](../ledger.csv) and [`../kinship.csv`](../kinship.csv).
 
@@ -81,10 +81,10 @@ Scan files, URLs, times and hashes are kept with the desk's corpus (`corpus/dasa
 | event | 10 | 7 | 3 | 0 | 7 | 5 |
 | total | 30 | 15 | 11 | 4 | 15 | 13 |
 
-17 statements: 8 child-of, 3 spouse-of and 6 reborn-as; 6 are the Teacher's.
-Against the critical text: 6 `same`, 3 `differs`, 8 `absent-in-ce`.
+18 statements: 8 child-of, 3 spouse-of, 6 reborn-as and 1 boon-from; 6 are the Teacher's.
+Against the critical text: 6 `same`, 3 `differs`, 9 `absent-in-ce`.
 The three that differ are the telling's account of the family: Rama and Lakkhana born of the same mother (DJ003, DJ005), and Sita born a daughter of Dasaratha, sister of the two (DJ006), who becomes Rama's chief queen at the end (DJ011, the same as the critical text's marriage).
-Absent from the critical text are the first queen's marriage and motherhood of Sita, and the six identifications of the births.
+Absent from the critical text are the first queen's marriage and motherhood of Sita, the second queen's boon (kinship.csv records no boon-from), and the six identifications of the births.
 
 ## Check results
 
@@ -92,7 +92,7 @@ Run on 2026-12-15 with `node tools/jataka461.mjs check` (desk tool; name column 
 
 - `dasaratha-jataka.csv`: 30 of 30 locators are pages of the story, 0 missing or malformed (exit 0).
   Of the 20 named rows, 19 names are found on their page of the e-text; the Sucandaka palace is not, because the e-text reads candaka there, and its note says so.
-- `dasaratha-jataka-kinship.csv`: 17 of 17 locators are pages of the story, and a name of the subject, target or speaker is found on each page (exit 0).
+- `dasaratha-jataka-kinship.csv`: 18 of 18 locators (17 at the sweep) are pages of the story, and a name of the subject, target or speaker is found on each page (exit 0).
 - Because the e-text is another recension, each row's name was also read on the scan of Fausbøll's page it cites.
 
 ## What was left out, and why
@@ -102,3 +102,20 @@ Run on 2026-12-15 with `node tools/jataka461.mjs check` (desk tool; name column 
 - Rahula, who is present only in the name "Rahula's mother".
 - The Buddha's assembly (buddhaparisā) of the identification, a group.
 - Rouse's translation, which is not needed to read the Pali and has its own pagination; a later pass may add its pages beside Fausbøll's.
+
+## Review
+
+An independent review (2026-12-15) read every statement and every row on its page of the e-text and, for 4.124, 4.125 and 4.130, on the scan of Fausbøll's page, and compared each `ce_stmt` with `kinship.csv`.
+
+Statements: all 17 of the sweep are correct (17 correct; 0 wrong-bond, wrong-target, wrong-locator, not-stated or speaker-asserted).
+`relation_to_ce` and `ce_stmt`: all 17 agree with the rule and with `kinship.csv`.
+DJ003 and DJ005 are `differs` only because the first queen is not identified with Kausalya; that refusal is argued in the method and kept.
+Omission: the king's offer of a boon to the second queen (4.124), the hinge of the story, was not recorded; added as DJ018.
+
+Rows: all 30 were read (15 tier 1, 11 tier 2, 4 tier 3), with their ledger mappings.
+No locator, tier or mapping was wrong.
+One note was: row 11 cited devī as the second queen's name on 4.124, but on that page devī is Sita's title (Sītā devī), and the queen is first called devī on 4.125; the note is corrected and the checker's match on 4.124 should be read as a false hit.
+
+Numbering verification: three comparisons were reopened on the page images: n135 (p. 124 opens with the second half of pacchāsamaṇaṃ, and reads dhūmakāle where the e-text has maraṇakāle), n136 (p. 125 opens with vassāni pavattissati) and n141 (p. 130 opens with the second half of aññamaññaṃ, prints Sucandakapāsāda, the verse numbered 13 and 93, and the identification of the births). All three agree as recorded.
+
+Mechanical check, rerun with `node tools/jataka461.mjs check`: rows 30 of 30 on the story's pages, the one name not found being Sucandaka as before; statements 18 of 18, a name found on each page; both exit 0.
