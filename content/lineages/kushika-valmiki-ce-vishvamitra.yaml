@@ -9,7 +9,9 @@ context: >-
   son of Brahma, his four sons by Vaidarbhi and their cities, and the birth of Gadhi to Kushanabha.
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31-33" }
 members:
-  - entity: person.brahma
+  - node: brahma-recited
+    name: { en: Brahma, iast: Brahmā }
+    alignKey: person.brahma
   - node: kusha-recited
     name: { en: Kusha, iast: Kuśa }
     link: child

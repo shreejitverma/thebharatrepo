@@ -8,7 +8,9 @@ context: >-
   son of Prajapati, to Gadhi's son Vishvamitra.
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.50.18-19" }
 members:
-  - entity: person.brahma
+  - node: brahma-recited
+    name: { en: Prajapati, iast: Prajāpati }
+    alignKey: person.brahma
   - node: kusha-recited
     name: { en: Kusha, iast: Kuśa }
     link: child

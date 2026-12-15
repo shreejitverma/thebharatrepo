@@ -13,7 +13,9 @@ context: >-
   Aruna and his sons Sampati and Jatayu.
 source: { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.10-33" }
 members:
-  - entity: person.daksha
+  - node: daksha-recited
+    name: { en: Daksha, iast: Dakṣa }
+    alignKey: person.daksha
   - node: aditi-recited
     name: { en: Aditi, iast: Aditi }
     link: child
@@ -22,38 +24,38 @@ members:
   - node: diti-recited
     name: { en: Diti, iast: Diti }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     alignKey: person.diti
     locator: "3.13.11"
   - node: danu
     name: { en: Danu, iast: Danu }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     locator: "3.13.11"
   - node: kalaka-daughter-of-daksha
     name: { en: Kalaka, iast: Kālakā }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     locator: "3.13.11"
   - node: tamra
     name: { en: Tamra, iast: Tāmrā }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     locator: "3.13.12"
   - node: krodhavasha
     name: { en: Krodhavasha, iast: Krodhavaśā }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     locator: "3.13.12"
   - node: manu-daughter-of-daksha
     name: { en: Manu, iast: Manu }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     locator: "3.13.12"
   - node: anala-mother-of-trees
     name: { en: Anala, iast: Analā }
     link: child
-    parent: person.daksha
+    parent: daksha-recited
     locator: "3.13.12"
   - node: adityas
     name: { en: Adityas, iast: Ādityāḥ }
