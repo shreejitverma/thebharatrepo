@@ -19,6 +19,7 @@ import { getGraph, getIndex, issueUrl, translatedLocales } from '@/lib/content/s
 import { breadcrumbJsonLd, entityJsonLd } from '@/lib/agents/jsonld';
 import { markdownAlternate } from '@/lib/agents/pages';
 import { entityHref, primaryAnchor, toKcItem } from '@/lib/content/kaalchakra';
+import { kaalchakraFocusHref, kaalchakraHref } from '@/lib/content/hrefs';
 import { debateHref, debatesForEntity } from '@/lib/content/debates';
 import { learnHref, pathsForEntity } from '@/lib/content/learning';
 import { rankDatings, summarizeDatings } from '@/lib/content/lens';
@@ -93,7 +94,6 @@ export default async function EntityPage({ params }: { params: Params }) {
   const primary = ordered[0];
   const anchor = primary.range.best ?? (primary.range.earliest + primary.range.latest) / 2;
   const u = yearToUnit(anchor);
-  const focus = `/kaalchakra?id=${encodeURIComponent(e.id)}`;
   const index = new Map(getIndex(locale).map((i) => [i.id, i]));
   // Entities inside a relation group run in time order, so successions read left to right.
   const when = (id: string) => {
@@ -153,7 +153,7 @@ export default async function EntityPage({ params }: { params: Params }) {
             <p className="muted">
               {fmt(x.place, { name: e.location.name, lat: coordinate(e.location.lat, x.compass.N, x.compass.S), lon: coordinate(e.location.lon, x.compass.E, x.compass.W) })}{' '}
               {onBasemap(e.location) ? (
-                <Link href={href(`${focus}&view=map`)} prefetch={false}>{x.showOnMap}</Link>
+                <Link href={href(kaalchakraHref({ id: e.id, view: 'map' }))} prefetch={false}>{x.showOnMap}</Link>
               ) : (
                 <span data-testid="place-beyond-map">{fmt(x.beyondMap, { extent: basemapExtentText(t.map.basemap) })}</span>
               )}
@@ -175,7 +175,7 @@ export default async function EntityPage({ params }: { params: Params }) {
       </div>
 
       <div data-pagefind-ignore>
-        <KaalchakraStrip items={getIndex(locale)} dating={primary} selfId={e.id} focusHref={`${focus}&view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`} i18n={i18n} lang={(id) => langAttr(g, id)} />
+        <KaalchakraStrip items={getIndex(locale)} dating={primary} selfId={e.id} focusHref={kaalchakraFocusHref(u, e.id)} i18n={i18n} lang={(id) => langAttr(g, id)} />
       </div>
 
       <h2 data-pagefind-ignore>{x.when}</h2>

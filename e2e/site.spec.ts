@@ -660,6 +660,42 @@ test.describe('Kaalchakra', () => {
       await expect(page.locator('.kc-panel .btn--primary')).toHaveAttribute('href', href);
     });
 
+    // Search Console counted the Kaalchakra links of archive pages as redirects: the client rewrote them on load into
+    // another parameter order. Every link a record page renders is now the exact URL the Kaalchakra writes itself.
+    test('a deep link from an archive page is canonical: loading it never changes the address', async ({ page }) => {
+      // Every history write that names a URL, so a rewrite is caught however briefly it lasts. The router's own
+      // replaceState on hydration passes the current URL and is ignored below.
+      await page.addInitScript(() => {
+        const writes: string[] = [];
+        (window as unknown as { __writes: string[] }).__writes = writes;
+        for (const method of ['pushState', 'replaceState'] as const) {
+          const original = history[method].bind(history);
+          history[method] = (data: unknown, unused: string, url?: string | URL | null) => {
+            if (url != null) writes.push(new URL(url, location.href).href);
+            original(data, unused, url);
+          };
+        }
+      });
+      for (const record of [ENTITY, '/hi/archive/person/ashoka']) {
+        await page.goto(record);
+        const hrefs = [...new Set(await page.locator('a[href*="/kaalchakra?"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!)))];
+        // The strip's River link and the map link, at least.
+        expect(hrefs.filter((h) => /[?&]view=river&win=/.test(h)).length, record).toBeGreaterThan(0);
+        for (const href of hrefs) {
+          const expected = new URL(href, page.url()).href;
+          await page.goto(href);
+          await expect(page.locator('.kc-toolbar:not(.kc-skeleton)')).toBeVisible({ timeout: 20_000 });
+          // A rewrite lands at once (a new view or selection) or after a 250 ms debounce: watch well past both.
+          for (let i = 0; i < 10; i++) {
+            expect(page.url(), href).toBe(expected);
+            await page.waitForTimeout(250);
+          }
+          const writes = await page.evaluate(() => (window as unknown as { __writes: string[] }).__writes);
+          expect(writes.filter((w) => w !== expected), href).toEqual([]);
+        }
+      }
+    });
+
     test('Back and Forward restore earlier states', async ({ page }) => {
       await openKaalchakra(page, '?view=list&lens=tradition');
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Archive' }).click();
@@ -848,13 +884,13 @@ test.describe('renamed sources keep their old URLs', () => {
 test.describe('files for search engines and AI agents', () => {
   const SITE = 'https://www.thebharatrepo.com';
 
-  test('robots.txt allows every crawler, states the content signals and names the sitemap', async ({ request }) => {
+  test('robots.txt allows every crawler, keeps Kaalchakra state URLs out, states the content signals and names the sitemap', async ({ request }) => {
     const res = await request.get('/robots.txt');
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toMatch(/^text\/plain/);
     const text = await res.text();
-    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n');
-    expect(text).not.toMatch(/^Disallow:/m);
+    expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nDisallow: /kaalchakra?\nDisallow: /hi/kaalchakra?\nAllow: /\n');
+    expect(text.match(/^Disallow:.*$/gm)).toEqual(['Disallow: /kaalchakra?', 'Disallow: /hi/kaalchakra?']);
     expect(text).toContain(`Sitemap: ${SITE}/sitemap.xml`);
   });
 

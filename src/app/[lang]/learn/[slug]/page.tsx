@@ -20,6 +20,7 @@ import { placementLabel } from '@/lib/content/debates';
 import { citationViews, learnHref, pathPlacement, resolveSteps, summaryAtLevel, type ResolvedStep } from '@/lib/content/learning';
 import { primaryDating } from '@/lib/content/lens';
 import { toKcItem } from '@/lib/content/kaalchakra';
+import { kaalchakraFocusHref } from '@/lib/content/hrefs';
 import { citationId, isTraditional, reviewStatusText } from '@/lib/content/schema';
 import { articleRef, langAttr, type LocalizedGraph } from '@/lib/content/translations';
 import { formatRange } from '@/lib/time';
@@ -194,7 +195,7 @@ export default async function LearningPathPage({ params }: { params: Params }) {
           items={getIndex(locale)}
           dating={place}
           selfId={null}
-          focusHref={`/kaalchakra?view=river&win=${Math.max(0, u - 0.02).toFixed(5)},${Math.min(1, u + 0.02).toFixed(5)}`}
+          focusHref={kaalchakraFocusHref(u)}
           i18n={i18n}
           lang={(id) => langAttr(g, id)}
         />

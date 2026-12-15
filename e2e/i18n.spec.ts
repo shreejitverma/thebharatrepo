@@ -200,10 +200,10 @@ test.describe('language switcher', () => {
   });
 
   test('keeps the query string, so a Kaalchakra view survives the switch', async ({ page }) => {
-    await page.goto('/kaalchakra?view=list&id=person.ashoka');
+    await page.goto('/kaalchakra?id=person.ashoka&view=list');
     await expect(page.locator('.kc-panel .dating').first()).toBeVisible({ timeout: 20_000 });
     await switchTo(page, 'हिन्दी');
-    await expectUrl(page, /\/hi\/kaalchakra\?view=list&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?id=person\.ashoka&view=list$/);
     // The interactive Kaalchakra replaces its server placeholder once its code and items have loaded.
     await expect(page.locator('.kc-panel h2').first()).toHaveText('अशोक', { timeout: 20_000 });
   });
@@ -452,7 +452,7 @@ test.describe('Kaalchakra in Hindi', () => {
     await expect(page.locator('.kc-page [lang="en"] .kc-toolbar')).toBeVisible();
     // Changing the view rewrites the address in place, still under /hi.
     await page.locator('.kc-toolbar button', { hasText: 'River' }).click();
-    await expectUrl(page, /\/hi\/kaalchakra\?view=river&id=person\.ashoka$/);
+    await expectUrl(page, /\/hi\/kaalchakra\?id=person\.ashoka&view=river$/);
     expect(errors).toEqual([]);
   });
 

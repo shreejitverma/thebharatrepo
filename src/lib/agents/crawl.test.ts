@@ -25,7 +25,8 @@ describe('robots.txt', () => {
   it('allows every crawler, blocks and discourages no one and points at the sitemap', () => {
     expect(robots).toContain('\nUser-agent: *\n');
     expect(robots).toContain('\nAllow: /\n');
-    expect(robots).not.toMatch(/^Disallow:/m);
+    // The only rules that disallow anything are the Kaalchakra's state URLs (below).
+    expect(robots.match(/^Disallow:.*$/gm)).toEqual(['Disallow: /kaalchakra?', 'Disallow: /hi/kaalchakra?']);
     // Exactly one group: no crawler is singled out, training crawlers included.
     expect(robots.match(/^User-agent:/gm)).toHaveLength(1);
     expect(robots).not.toMatch(/block/i);
@@ -35,7 +36,7 @@ describe('robots.txt', () => {
 
   it('states the Content Signals inside the group they apply to, with the standard policy text', () => {
     const group = robots.slice(robots.indexOf('User-agent: *')).split('\n\n')[0].split('\n');
-    expect(group).toEqual(['User-agent: *', 'Content-Signal: search=yes, ai-input=yes, ai-train=yes', 'Allow: /']);
+    expect(group).toEqual(['User-agent: *', 'Content-Signal: search=yes, ai-input=yes, ai-train=yes', 'Disallow: /kaalchakra?', 'Disallow: /hi/kaalchakra?', 'Allow: /']);
     expect(robots.startsWith('# As a condition of accessing this website, you agree to\n# abide by the following content signals:\n')).toBe(true);
     for (const line of [
       '# search: building a search index and providing search',
@@ -46,7 +47,22 @@ describe('robots.txt', () => {
       expect(robots).toContain(`\n${line}\n`);
     }
     // Every non-directive line is a comment, so no parser reads the policy as a rule.
-    for (const line of robots.split('\n').filter(Boolean)) expect(line).toMatch(/^(#|User-agent: |Content-Signal: |Allow: |Sitemap: )/);
+    for (const line of robots.split('\n').filter(Boolean)) expect(line).toMatch(/^(#|User-agent: |Content-Signal: |Disallow: |Allow: |Sitemap: )/);
+  });
+
+  it("keeps the Kaalchakra's state URLs out of the crawl and the Kaalchakra itself in it", () => {
+    // Google's matching (RFC 9309): the longest rule whose path prefixes the URL wins, and Allow wins a tie.
+    const rules = [...robots.matchAll(/^(Allow|Disallow): (.*)$/gm)].map(([, kind, path]) => ({ allow: kind === 'Allow', path }));
+    const allowed = (url: string) => {
+      const hits = rules.filter((r) => url.startsWith(r.path)).sort((a, b) => b.path.length - a.path.length || Number(b.allow) - Number(a.allow));
+      return hits.length === 0 || hits[0].allow;
+    };
+    for (const url of ['/kaalchakra', '/hi/kaalchakra', '/kaalchakra.md', '/archive/person/ashoka', '/hi/archive/person/ashoka', '/search?q=ashoka', '/']) expect(allowed(url), url).toBe(true);
+    for (const url of ['/kaalchakra?id=person.ashoka', '/kaalchakra?id=person.ashoka&view=river&win=0.81000,0.85000', '/hi/kaalchakra?view=list', '/kaalchakra?']) {
+      expect(allowed(url), url).toBe(false);
+    }
+    // A parser that takes the first matching rule reads the same answer.
+    expect(robots.indexOf('\nDisallow: /kaalchakra?')).toBeLessThan(robots.indexOf('\nAllow: /'));
   });
 });
 

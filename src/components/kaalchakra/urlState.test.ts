@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { KINDS } from '@/lib/content/labels';
 import { PRESENT_YEAR } from '@/lib/time';
-import { DEFAULT, hrefFor, parseState, serialise as serialiseWith, type State } from './urlState';
+import { kaalchakraFocusHref, kaalchakraHref } from '@/lib/content/hrefs';
+import { DEFAULT, hrefFor, isCanonicalQuery, parseState, serialise as serialiseWith, type State } from './urlState';
 
 const items = new Map([
   ['site.sanchi', { place: { name: 'Sanchi', lat: 23.48, lon: 77.74 } }],
@@ -82,7 +83,7 @@ describe('serialise', () => {
   it('writes the River window only in the River view', () => {
     const s: State = { ...DEFAULT, win: { start: 0.25, end: 0.5 } };
     expect(serialise(s)).toBe('');
-    expect(serialise({ ...s, view: 'river' })).toBe('view=river&win=0.25000%2C0.50000');
+    expect(serialise({ ...s, view: 'river' })).toBe('view=river&win=0.25000,0.50000');
   });
   it('round-trips every field', () => {
     const states: State[] = [
@@ -115,7 +116,58 @@ describe('serialise', () => {
     for (const s of states) expect(parse(serialise(s))).toEqual(s);
   });
   it('is stable: serialising a parsed query gives the same query', () => {
-    const q = 'view=map&lens=scholarship&kinds=site%2Cevent&t=-268&region=ganga';
+    const q = 'view=map&lens=scholarship&kinds=site,event&t=-268&region=ganga';
     expect(serialise(parse(q))).toBe(q);
+  });
+  it('writes every parameter in the one canonical order, with literal commas', () => {
+    const s: State = { ...DEFAULT, view: 'map', lens: 'tradition', cal: 'kali', kinds: ['site', 'event'], q: 'ashoka edict', sel: 'site.sanchi', level: 'kids', t: -268, zoom: 'millennium', region: { lon: 78.5, lat: 22, span: 40 } };
+    expect(serialise(s)).toBe('id=site.sanchi&view=map&lens=tradition&cal=kali&kinds=site,event&q=ashoka+edict&level=kids&t=-268&zoom=millennium&region=78.50,22.00,40.0');
+    expect(serialise({ ...DEFAULT, view: 'river', sel: 'text.rigveda', win: { start: 0.25, end: 0.5 }, lens: 'scholarship' })).toBe('id=text.rigveda&view=river&win=0.25000,0.50000&lens=scholarship');
+  });
+});
+
+describe('canonical URLs', () => {
+  it('reads a link in any parameter order or encoding as the same state, and writes it back in canonical form', () => {
+    const canonical = 'id=text.rigveda&view=river&win=0.25000,0.50000&lens=scholarship';
+    for (const legacy of [
+      'view=river&lens=scholarship&id=text.rigveda&win=0.25000%2C0.50000',
+      'win=0.25,0.5&lens=scholarship&view=river&id=text.rigveda',
+      'lens=scholarship&win=0.250000001,0.4999999999&id=text.rigveda&view=river',
+    ]) {
+      expect(parse(legacy)).toEqual(parse(canonical));
+      expect(serialise(parse(legacy)), legacy).toBe(canonical);
+      expect(isCanonicalQuery(legacy), legacy).toBe(false);
+    }
+    expect(isCanonicalQuery(canonical)).toBe(true);
+    expect(serialise(parse('view=list&id=text.rigveda'))).toBe('id=text.rigveda&view=list');
+  });
+  it('rounds the River window to the decimals it is written with, so a parsed window serialises to its own link', () => {
+    expect(parse('view=river&win=0.1234567,0.5').win).toEqual({ start: 0.12346, end: 0.5 });
+    expect(parse('view=river&win=-0.000001,0.5').win).toEqual({ start: 0, end: 0.5 });
+    expect(Object.is(parse('view=river&win=-0.000001,0.5').win.start, 0)).toBe(true);
+    expect(serialise({ ...DEFAULT, view: 'river', win: { start: 1 / 3, end: 2 / 3 } })).toBe('view=river&win=0.33333,0.66667');
+    expect(serialise({ ...DEFAULT, view: 'river', win: { start: -0, end: 0.5 } })).toBe('view=river&win=0.00000,0.50000');
+  });
+  it('treats a server deep link as canonical: the Kaalchakra leaves it as it is on load', () => {
+    // The links the archive, article, debate and learning pages render (hrefs.ts), across the whole axis and its edges.
+    const us = [0, 1e-7, 0.00001, 0.019999, 0.02, 0.5, 0.123456789, 0.98, 0.99999, 1, ...Array.from({ length: 500 }, (_, i) => (i * 7919) % 1000 / 1000 + i / 1e7)];
+    for (const u of us) {
+      for (const id of [undefined, 'text.rigveda']) {
+        const href = kaalchakraFocusHref(u, id);
+        const query = href.slice('/kaalchakra?'.length);
+        expect(isCanonicalQuery(query), href).toBe(true);
+        expect(serialise(parse(query)), href).toBe(query);
+      }
+    }
+    for (const href of [kaalchakraHref({ id: 'site.sanchi' }), kaalchakraHref({ id: 'site.sanchi', view: 'map' }), kaalchakraHref({ id: 'event.mitanni-treaty', view: 'map' }), kaalchakraHref({ view: 'list' })]) {
+      const query = href.slice('/kaalchakra?'.length);
+      expect(isCanonicalQuery(query), href).toBe(true);
+      expect(serialise(parse(query)), href).toBe(query);
+    }
+  });
+  it('treats a link the client would rewrite as not canonical', () => {
+    for (const q of ['view=wheel', 'id=text.rigveda&view=river&win=0.25,0.5', 'id=text.rigveda&view=list&t=-268', 'view=map&zoom=century', 'id=x&view=list&lens=both']) {
+      expect(isCanonicalQuery(q), q).toBe(false);
+    }
   });
 });

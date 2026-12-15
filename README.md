@@ -225,6 +225,11 @@ The Kaalchakra axis is piecewise: logarithmic for deep time, linear for history,
 
 All four views share one URL, so any moment is a link.
 Defaults are omitted; parsing and serialising live in `src/components/kaalchakra/urlState.ts`.
+Every Kaalchakra URL, the client's own history writes and the server's deep links from archive, article, debate and learning pages alike, is written by one serializer, `kaalchakraQuery` in `src/lib/content/hrefs.ts`, so a state has exactly one URL.
+Its canonical parameter order is `id`, `view`, `win`, `lens`, `cal`, `kinds`, `q`, `level`, `t`, `zoom`, `region`: `id`, `view`, `win` first, the order the server's links have always used, so links already indexed keep their URL.
+Commas stay literal, and `win` always has five decimals (`WIN_DECIMALS`), rounded the same way on parse and on write.
+The Kaalchakra therefore leaves a canonical link exactly as it is on load; a link in another order or encoding is still read, then rewritten in place to its canonical form.
+`npm run seo:audit` reports any built page whose Kaalchakra link is not canonical, and robots.txt keeps these state URLs out of the crawl ([For agents and crawlers](#for-agents-and-crawlers)).
 
 | Parameter | Meaning |
 |---|---|
@@ -237,7 +242,7 @@ Defaults are omitted; parsing and serialising live in `src/components/kaalchakra
 | `zoom` | Map time window around `t`: `era`, `millennium`, `century` (default) or `decade` |
 | `region` | Map viewport: `subcontinent` (default), `wide`, `northwest`, `ganga`, `west`, `deccan`, `south`, `east`, or `lon,lat,span` after panning or zooming |
 
-Example: `/kaalchakra?view=map&t=-268&zoom=century&lens=scholarship&kinds=site,event&region=ganga`.
+Example: `/kaalchakra?view=map&lens=scholarship&kinds=site,event&t=-268&zoom=decade&region=ganga`.
 
 ## Map view
 
@@ -330,13 +335,14 @@ Sizes for Hindi with 824 of 2,116 entries translated (measured 2026-12-09, compr
 
 ## For agents and crawlers
 
-Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read the whole site; robots.txt blocks and discourages no one.
+Search engines, AI assistants fetching a page for a person, and AI training crawlers may all read every page of the site; robots.txt blocks and discourages no crawler.
+The only URLs it keeps out of the crawl are the Kaalchakra's state URLs, `/kaalchakra?...` and `/hi/kaalchakra?...`: the bare Kaalchakra and every entry's own page stay open.
 Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudflare, not in this repository.
 `scripts/build-agent-files.ts` (`npm run agents:build`, run by `content:build`) writes these as static files into `public/`, so no function serves them; the builders are pure functions in `src/lib/agents/`.
 
 | URL | What |
 |---|---|
-| `/robots.txt` | One `User-agent: *` group that allows everything, with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, and the `Sitemap` line. Nothing is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
+| `/robots.txt` | One `User-agent: *` group with `Content-Signal: search=yes, ai-input=yes, ai-train=yes` and the Content Signals Policy text, `Disallow: /kaalchakra?` and `Disallow: /hi/kaalchakra?` (one per language, `KAALCHAKRA_STATE_DISALLOW` in `src/lib/agents/robots.ts`), `Allow: /`, and the `Sitemap` line. The Kaalchakra's state parameters make a near-endless set of URLs that all canonicalize to the bare page, and crawling them spent the crawl budget the archive records need; `/kaalchakra` itself stays allowed. Nothing else is disallowed: `/_next/` holds what a crawler needs to render pages. Cloudflare's Bot Preference Sync prepends its managed bot rules above this file, so the served robots.txt starts with them. |
 | `/sitemap.xml` | Every public page (site pages, category pages, every entity, article, source, learning path and published debate), never a draft debate, `/search` or a printable pack, in every language it is published in (below). `lastmod` is the last first-parent commit that changed the page's content files, and for a language version also its translation files (`contentFileDates` in `scripts/content-commit-date.ts`); a shallow clone, as on Vercel, dates only the files changed within its history and leaves the rest without `lastmod`. Past 50,000 URLs or 50 MB it becomes an index of `/sitemaps/<n>.xml`; the versions of one page always share a file. |
 | `/llms.txt` | The [llmstxt.org](https://llmstxt.org) reading guide: what the archive is, the evidence grades and lenses, how to get Markdown, the other languages and how much is translated into each, every article, learning path and debate (linked as Markdown), the open data files with their sizes, and licence and citation guidance. There is no `llms-full.txt`: the Markdown of every page together is about 15 MB, so llms.txt points to `archive.json` for bulk use. |
 | `/feed.xml`, `/hi/feed.xml`, `/<category>/feed.xml`, `/hi/<category>/feed.xml` | Atom feeds (RFC 4287, `src/lib/agents/feed.ts`) of the 100 newest added or changed entities and articles in each language, and of each article category's articles, dated by git exactly as the sitemap's `lastmod` (a page the build cannot date is left out). A Hindi feed lists only pages with a Hindi translation, in Hindi; a category feed is written, and named by its category page, only where the category has an article in that language. Every page names its language's feed in `<link rel="alternate" type="application/atom+xml">`; `llms.txt`, `auth.md` and the API catalog name the feeds too. |
@@ -412,7 +418,7 @@ A page that sets `openGraph` replaces the root layout's whole block, because Nex
 
 ### Titles and descriptions
 
-`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, a record or article page without a `BreadcrumbList`, an entity page without links to its kind in the archive, the Kaalchakra and another record, or an article without a link to another article.
+`npm run seo:audit` (`scripts/seo-audit.ts`, checks in `src/lib/seo/audit.ts`) reads every built page in `.next` (or the Cloudflare export with `--out`) and reports duplicate titles and descriptions, titles outside 50 to 65 characters and descriptions outside 120 to 160, and, as errors, a page without a title, description, canonical URL or og:image, with other than one `<h1>`, with the wrong `<html lang>`, with one-sided `hreflang`, a record or article page without a `BreadcrumbList`, an entity page without links to its kind in the archive, the Kaalchakra and another record, an article without a link to another article, or a Kaalchakra link not in the canonical form the Kaalchakra writes itself.
 `--strict` exits 1 on any error, `--json <file>` writes the whole report.
 Uniqueness counts only indexable pages that are their own canonical, since a Hindi page in the English fallback repeats the English page by design.
 
