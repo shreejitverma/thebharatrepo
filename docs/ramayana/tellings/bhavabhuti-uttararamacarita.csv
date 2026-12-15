@@ -1,7 +1,7 @@
 row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
 1,Rama,rāma,being,human,1.2p,68,person.rama,1,exists,King of Ayodhya; the play opens just after his coronation; first named inside the compound mahārājarāma.
 2,Pulastya,pulastya,being,rishi,1.2p,675,person.pulastya,3,exists,"Named only in the derivative paulastya, in an epithet of Rama as the fire that consumed the race of Pulastya (Ravana's line)."
-3,Lanka,laṅkā,place,city,1.2p,741,site.lanka,2,new,Named for the war fought there; Vibhishana is its lord (1.47p).
+3,Lanka,laṅkā,place,city,1.2p,741,site.lanka,2,exists,Named for the war fought there; Vibhishana is its lord (1.47p).
 4,Vasishtha,vasiṣṭha,being,rishi,1.3,29,person.vasishtha,1,exists,Family priest; away at Rishyashringa's twelve-year sacrifice with the queen mothers; sends Rama a message (1.11).
 5,Arundhati,arundhatī,being,human,1.3,661,person.arundhati,1,exists,"Vasishtha's wife; a principal of acts 4 and 7, where she presents Sita to the people."
 6,Dasharatha,daśaratha,being,human,1.4,11,person.dasharatha,1,exists,"Dead before the play opens; remembered by Janaka, Kausalya and Rama."
@@ -16,24 +16,24 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 15,Earth goddess,viśvambharā,being,deity,1.9,1532,person.bhumi,1,new,"Sita's mother, who bore her (1.9); also vasundharā, pṛthivī, bhūtadhātrī; rises from the Ganga with Sita in act 7."
 16,Surya,savitṛ,being,deity,1.9,56,person.surya,2,exists,Named as the head (guru) of the line of the Raghu kings; invoked again as lord of the gotra at 5.27.
 17,Lakshmana,lakṣmaṇa,being,human,1.12p,71,person.lakshmana,1,exists,Shows Sita the paintings; carries out the abandonment; presides at the play of act 7.
-18,Sons of Krishashva (the divine weapons),jṛmbhakāstra,object,weapon,1.14p,81,artifact.krishashva-weapons,1,new,"The jrimbhaka weapons, passed from Krishashva to Kaushika and to Rama; Rama tells Sita they will come to her offspring, and they come to Kusha and Lava by birth (2.3p, 6.15p)."
+18,Sons of Krishashva (the divine weapons),jṛmbhakāstra,object,weapon,1.14p,81,artifact.krishashva-weapons,1,exists,"The jrimbhaka weapons, passed from Krishashva to Kaushika and to Rama; Rama tells Sita they will come to her offspring, and they come to Kusha and Lava by birth (2.3p, 6.15p)."
 19,Krishashva,kṛśāśva,being,human,1.14p,80,person.krishashva,2,new,"First holder of the jrimbhaka weapons, who taught them to Kaushika (6.15p)."
-20,Mitra,mitra,being,deity,1.11p,,person.mitra,3,new,Named only in Vasishtha's patronymic maitrāvaruṇi.
+20,Mitra,mitra,being,deity,1.11p,1239,node:mitra,3,new,Named only in Vasishtha's patronymic maitrāvaruṇi; the ledger's Mitra (row 1239).
 21,Varuna,varuṇa,being,deity,1.11p,279,person.varuna,3,exists,Named only in Vasishtha's patronymic maitrāvaruṇi; Belvalkar also renders Valmiki's patronymic as son of Varuna.
 22,Vishvamitra,kauśika,being,rishi,1.14p,73,person.vishvamitra,2,exists,"Named as Kaushika, giver of the weapons to Rama, and as son of Kushika (1.17)."
 23,Tataka,tāṭakā,being,yakshi,1.14p,100,person.tataka,2,exists,Named for her slaying; at 5.35 Lava calls her Sunda's woman.
 24,Brahma,brahman,being,deity,1.15,54,person.brahma,2,exists,Among the ancients who first saw the weapons; as the lotus-born he commissions Valmiki's poem (2.5p).
-25,Mithila,mithilā,place,city,1.15p,45,site.mithila,2,new,Scene of the wedding paintings.
-26,Bow of Shiva (the svayamvara bow),śaṃkaraśarāsana,object,weapon,1.15p,208,artifact.shiva-bow,2,new,Shown broken in the wedding painting.
+25,Mithila,mithilā,place,city,1.15p,45,site.mithila,2,exists,Scene of the wedding paintings.
+26,Bow of Shiva (the svayamvara bow),śaṃkaraśarāsana,object,weapon,1.15p,208,artifact.shiva-bow,2,exists,Shown broken in the wedding painting.
 27,Shatananda,śatānanda,being,rishi,1.16,305,person.shatananda,2,exists,"Son of Gautama and priest of the Janakas, shown in the wedding painting."
 28,Gautama (husband of Ahalya),gautama,being,rishi,1.16,301,person.gautama-rishi,3,exists,Named only as Shatananda's father.
 29,Mandavi,māṇḍavī,being,human,1.18p,413,person.mandavi,3,exists,Named in the wedding painting.
 30,Shrutakirti,śrutakīrti,being,human,1.18p,414,person.shrutakirti,3,exists,Named in the wedding painting.
 31,Urmila,ūrmilā,being,human,1.18p,409,person.urmila,2,exists,"Named in the wedding painting, where Lakshmana shies from pointing her out; mother of Chandraketu (4.22p)."
 32,Parashurama,bhārgava,being,human,1.18p,416,person.parashurama,2,exists,Shown in a painting as Bhargava; Jamadagnya at 5.32-34; the e-text misprints mārgava.
-33,Ayodhya,ayodhyā,place,city,1.19,10,site.ayodhya,1,new,The capital and scene of act 1.
+33,Ayodhya,ayodhyā,place,city,1.2p,10,site.ayodhya,1,exists,"The capital and scene of act 1. First named by the stage-manager, who becomes an inhabitant of Ayodhya (Belvalkar's reading; the e-text's sentence lacks the name); next at 1.18p."
 34,Manthara,mantharā,being,human,1.20p,434,person.manthara,3,exists,Her episode is named and passed over by Rama.
-35,Shringaverapura,śṛṅgaberapura,place,city,1.21,485,site.shringaverapura,2,new,Where the exiles met the Nishada chief under an ingudi tree.
+35,Shringaverapura,śṛṅgaberapura,place,city,1.21,485,site.shringaverapura,2,exists,Where the exiles met the Nishada chief under an ingudi tree.
 36,Guha,niṣādapati,being,human,1.21,486,person.guha,3,exists,"Named only by title, as the friendly lord of the Nishadas at Shringaverapura; identified with the ledger's Guha by place and role."
 37,Kaikeyi,madhyamāmbā,being,human,1.21p,60,person.kaikeyi,3,exists,"Named only as the middle mother, whose episode Rama passes over; the identification is by the episode."
 38,Ikshvaku house,ikṣvāku,being,house,1.22,634,polity.ikshvaku-dynasty,2,new,"The old Ikshvaku kings who took the forest vow; Rama's line (1.44, 5.6p)."
@@ -44,24 +44,24 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 43,Kapila,kapila,being,deity,1.23,259,person.kapila,3,exists,Burns Sagara's sons by his anger.
 44,Bhagiratha,bhagīratha,being,human,1.23,267,person.bhagiratha,2,exists,Brings the Ganga down for his ancestors; his line is named at 7.6p.
 45,Bharadvaja,bharadvāja,being,rishi,1.23p,493,person.bharadvaja,3,exists,Named as the sage who told the exiles of the Shyama banyan.
-46,Chitrakuta,citrakūṭa,place,mountain,1.23p,495,site.chitrakuta,2,new,On the road the exiles took; the Mandakini there is recalled at 6.35p.
+46,Chitrakuta,citrakūṭa,place,mountain,1.23p,495,site.chitrakuta,2,exists,On the road the exiles took; the Mandakini there is recalled at 6.35p.
 47,Yamuna,kālindī,place,river,1.23p,445,site.yamuna,2,new,Named as Kalindi for the Shyama banyan on its bank; the sages of its banks seek help against Lavana (1.50).
 48,Shyama banyan,śyāma,place,landmark,1.23p,498,site.shyama-vata,3,new,"The banyan by the Yamuna on the road to Chitrakuta, shown in a painting."
 49,Vindhya,vindhya,place,mountain,1.24p,17,site.vindhya,3,new,"Named in the Vindhya forest, where Viradha was met."
 50,Viradha,virādha,being,rakshasa,1.24p,633,person.viradha,3,exists,"Named for his encounter, which Sita does not wish to see."
 51,Prasravana (near Janasthana),prasravaṇa,place,mountain,1.25p,757,site.prasravana-janasthana,2,new,Mountain in the middle of Janasthana by the mouth of the Godavari; seen again in act 2.
 52,Godavari,godāvarī,place,river,1.25p,663,site.godavari,1,new,River of Panchavati; its goddess is asked to revive Rama in act 3.
-53,Janasthana,janasthāna,place,region,1.25p,625,site.janasthana,1,new,Scene of acts 2 and 3.
-54,Panchavati,pañcavaṭī,place,forest,1.27p,662,site.panchavati,1,new,The exiles' home; scene of acts 2 and 3.
+53,Janasthana,janasthāna,place,region,1.25p,625,site.janasthana,1,exists,Scene of acts 2 and 3.
+54,Panchavati,pañcavaṭī,place,forest,1.27p,662,site.panchavati,1,exists,The exiles' home; scene of acts 2 and 3.
 55,Shurpanakha,śūrpaṇakhā,being,rakshasa,1.27p,714,person.shurpanakha,3,exists,"Named for her quarrel at Panchavati, shown in a painting."
 56,Jatayu,jaṭāyu,being,bird,1.30p,708,person.jatayu,2,exists,Called father by Rama and Sita and king of the birds; his fight with Ravana is shown at 3.44.
 57,Chitrakunja,citrakuñja,place,mountain,1.30p,,site.chitrakunja,3,new,A part of the Dandaka west of Janasthana once haunted by Danu; Belvalkar's reading; the e-text reads a mountain named kuñjavat.
 58,Kabandha,danu,being,danava,1.30p,769,person.kabandha,3,exists,"Named only as the headless Danu who haunted the forest; identified with the ledger's Kabandha, called Danu in the critical text."
-59,Dandaka forest,daṇḍaka,place,forest,1.30p,437,site.dandakaranya,1,new,The forest of acts 2 and 3.
-60,Rishyamuka,ṛṣyamūka,place,mountain,1.30p,771,site.rishyamuka,3,new,Mountain of Matanga's hermitage in Belvalkar's text; the e-text does not name it.
+59,Dandaka forest,daṇḍaka,place,forest,1.30p,437,site.dandakaranya,1,exists,The forest of acts 2 and 3.
+60,Rishyamuka,ṛṣyamūka,place,mountain,1.30p,771,site.rishyamuka,3,exists,Mountain of Matanga's hermitage in Belvalkar's text; the e-text does not name it.
 61,Matanga's ashrama and forest,mataṅgāśrama,place,ashrama,1.30p,775,site.matangavana,3,new,Named in a painting.
 62,Shabari,śramaṇā,being,human,1.30p,774,person.shabari,2,exists,"Named Shramana, a saintly woman of the Shabaras at Matanga's hermitage; the critical text calls Shabari a śramaṇī."
-63,Pampa,pampā,place,lake,1.30p,644,site.pampa,2,new,The lotus lake where Rama wept.
+63,Pampa,pampā,place,lake,1.30p,644,site.pampa,2,exists,The lotus lake where Rama wept.
 64,Hanuman,hanūmat,being,vanara,1.31p,781,person.hanuman,1,exists,Shown in a painting; son of Anjana (1.32) and of the Wind (3.46).
 65,Anjana (mother of Hanuman),añjanā,being,vanara,1.32,998,person.anjana,3,exists,Named only as Hanuman's mother.
 66,Malyavat (near Kishkindha),mālyavat,place,mountain,1.33,823,site.malyavat,3,new,"The mountain where Rama swooned in the rains, shown in a painting; the e-text gives the stanza without its number."
@@ -80,13 +80,13 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 79,Kusha (son of Rama),kuśa,being,human,2.3p,1486,person.kusha,1,exists,"Elder twin, named with Lava (in the dual kuśalavau) by a deity; returns from Bharata's hermitage in act 6."
 80,Lava,lava,being,human,2.3p,1487,person.lava,1,exists,"Younger twin, first named in the dual kuśalavau; challenges the guards of the sacrificial horse and fights Chandraketu (acts 4 and 5)."
 81,Tamasa,tamasā,place,river,2.4p,479,site.tamasa,2,new,"River where Valmiki saw the krauncha slain; personified in acts 3 and 7 (see Tamasa, river goddess)."
-82,Valmiki Ramayana,rāmāyaṇa,object,text,2.5p,,text.valmiki-ramayana,1,exists,"Valmiki's poem, composed after the first shloka; the twins recite two of its verses (6.31-32)."
+82,Valmiki Ramayana,rāmāyaṇa,object,text,2.5p,1525,text.valmiki-ramayana,1,exists,"Valmiki's poem, composed after the first shloka; the twins recite two of its verses (6.31-32)."
 83,Vasanti,vāsantī,being,deity,2.5p,,person.vasanti,2,new,Forest goddess of Janasthana and Sita's dear friend; reproaches Rama in act 3.
 84,Golden image of Sita,hiraṇmayī sītāpratikṛti,object,image,2.6p,1523,artifact.golden-sita,2,new,Stands as Rama's wife at the horse sacrifice; Arundhati sets the living Sita in its place (7.19).
 85,Vamadeva,vāmadeva,being,rishi,2.7p,28,person.vamadeva,3,exists,Consecrates the sacrificial horse.
 86,Chandraketu,candraketu,being,human,2.7p,1544,person.chandraketu,1,exists,Son of Lakshmana and Urmila; guards the horse and fights Lava (act 5).
 87,Shambuka,śambūka,being,human,2.8,1497,person.shambuka,1,new,"A shudra ascetic in Janasthana, beheaded by Rama; returns as a divine being and guides him through the Dandaka."
-88,Pushpaka,puṣpaka,object,vimana,2.8p,356,artifact.pushpaka,2,new,"Rama's aerial car in acts 2, 3 and 6."
+88,Pushpaka,puṣpaka,object,vimana,2.8p,356,artifact.pushpaka,2,exists,"Rama's aerial car in acts 2, 3 and 6."
 89,Vairaja worlds,vairāja,place,loka,2.12,,site.vairaja-lokas,3,new,The bright worlds Rama grants Shambuka.
 90,Khara,khara,being,rakshasa,2.15,624,person.khara,2,exists,Named among the fourteen thousand slain in Janasthana; Janasthana is his former home (2.17).
 91,Dushana,dūṣaṇa,being,rakshasa,2.15,716,person.dushana,3,exists,Named among the slain of Janasthana.
@@ -94,7 +94,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 93,Lopamudra,lopāmudrā,being,human,2.28p,,person.lopamudra,2,exists,"Agastya's wife, who waits to welcome Rama and fears for him at Panchavati (3.0p)."
 94,Kraunchavata,krauñcavata,place,mountain,2.28p,,site.kraunchavata,3,new,"A mountain of the Dandaka shown by Shambuka; Belvalkar's reading, the e-text has krauñca; the ledger's Krauncha forest (768) and mountain (969) may be other places."
 95,Murala,muralā,being,deity,3.0p,,person.murala,2,new,A river goddess sent by Lopamudra to the Godavari.
-96,Tamasa (river goddess),tamasā,being,deity,3.0p,479,person.tamasa,2,new,"The river personified, Sita's companion in act 3; the ledger has only the river."
+96,Tamasa (river goddess),tamasā,being,deity,3.0p,,person.tamasa,2,new,"The river personified, Sita's companion in act 3; the ledger has only the river (row 479, mapped by row 81), so no ledger row."
 97,Rasatala,rasātala,place,region,3.2p,256,site.rasatala,2,new,Where Earth and the Ganga take Sita and the newborn twins.
 98,Sarayu,sarayū,place,river,3.3p,8,site.sarayu,3,new,The Ganga hears of Rama's journey from the Sarayu.
 99,Jatayu's peak,jaṭāyuśikhara,place,mountain,3.15p,,site.jatayu-shikhara,3,new,A peak at Panchavati named after Jatayu.
@@ -106,7 +106,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 105,Vishvakarman,viśvakarman,being,deity,3.46,420,person.vishvakarman,3,exists,Named only as Nala's father.
 106,Saudhataki,saudhātaki,being,human,4.0p,,person.saudhataki,3,new,A pupil at Valmiki's hermitage in the interlude.
 107,Bhandayana,bhāṇḍāyana,being,human,4.1p,,person.bhandayana,3,new,"A pupil at Valmiki's hermitage in the interlude, called again at 6.15p; Belvalkar's reading, the e-text has daṇḍāyana."
-108,Valmiki's ashrama,vālmīkerāśrama,place,ashrama,4.0p,1469,site.valmiki-ashrama,2,new,Scene of act 4.
+108,Valmiki's ashrama,vālmīkerāśrama,place,ashrama,4.0p,1469,site.valmiki-ashrama,2,exists,Scene of act 4.
 109,Kausalya,kausalyā,being,human,4.1p,52,person.kausalya,1,exists,"Rama's mother, Dasharatha's wife; meets Janaka and takes Lava on her lap."
 110,Chandradvipa,candradvīpa,place,region,4.1p,,site.chandradvipa,3,new,Where Janaka practised austerities after Sita's abandonment.
 111,Grishti,gṛṣṭi,being,human,4.5p,,person.grishti,3,new,Kausalya's chamberlain.
@@ -122,18 +122,18 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 121,Indra,indra,being,deity,5.35,12,person.indra,3,exists,Named as Vali's father; Indra's bow in a simile at 5.11.
 122,Manu,vaivasvata manu,being,human,6.18,9,person.vaivasvata-manu,3,exists,"Named as the head of the solar kings, from whom Kusha's boast of the Adityas runs."
 123,Angiras,aṅgiras,being,rishi,7.14,671,person.angiras,3,new,Named with Vasishtha as a priestly model.
-124,Mathura,mathurā,place,city,7.19p,,site.mathura,3,new,Shatrughna returns as its lord after uprooting Lavana.
+124,Mathura,mathurā,place,city,7.19p,1491,site.mathura,3,new,"Shatrughna returns as its lord after uprooting Lavana; the ledger's Madhura (row 1491), Shatrughna's city."
 125,Prologue: the coronation feast ends and the elders leave for Rishyashringa's sacrifice,,event,episode,1.1-7,,event.urc-prologue,2,new,Frame of act 1; not in the critical text.
 126,Ashtavakra brings Vasishtha's charge to keep the people content,,event,episode,1.8-12,,event.urc-vasishtha-message,2,new,Rama vows to give up even Sita for the people; not in the critical text.
 127,The picture gallery of Rama's earlier life,,event,episode,1.13-37,,event.urc-picture-gallery,1,new,Lakshmana shows the paintings from the weapons to Malyavat; Sita longs to see the Ganga; not in the critical text.
 128,Durmukha reports the slander and Rama resolves to abandon Sita,,event,episode,1.38-51,1467,event.rama-resolves-to-abandon-sita,1,new,"Corresponds to the critical text's decision (7.43-44); here a spy named Durmukha reports, and Rama leaves the sleeping Sita."
-129,Rama's horse sacrifice with a golden image of Sita,,event,episode,2.6p,1521,event.rama-ashvamedha,2,new,Reported by Atreyi; the horse is guarded by Chandraketu.
+129,Rama's horse sacrifice with a golden image of Sita,,event,episode,2.6p,1521,event.rama-ashvamedha,2,exists,Reported by Atreyi; the horse is guarded by Chandraketu.
 130,"Atreyi tells Vasanti of the twins, the first shloka and Rama's grief",,event,episode,2.1-9,,event.urc-atreyi-and-vasanti,2,new,Interlude of act 2; it retells the origin of the shloka (ledger row 2) from Atreyi's side.
-131,"Rama beheads Shambuka, who returns as a divine being",,event,episode,2.10-13,1495,event.shambuka-slain,1,new,Corresponds to the critical text's episode (7.66-67); here the slain Shambuka thanks Rama and guides him through the Dandaka.
+131,"Rama beheads Shambuka, who returns as a divine being",,event,episode,2.10-13,1495,event.shambuka-slain,1,exists,Corresponds to the critical text's episode (7.66-67); here the slain Shambuka thanks Rama and guides him through the Dandaka.
 132,Rama revisits Janasthana and Panchavati,,event,episode,2.14-30,,event.urc-rama-revisits-panchavati,2,new,Not in the critical text.
 133,"The shadow: Sita, unseen, revives Rama at Panchavati",,event,episode,3.1-49,,event.urc-shadow,1,new,"Sita, invisible by the Ganga's grace, touches the fainting Rama while Vasanti reproaches him; not in the critical text."
 134,Janaka and Kausalya meet at Valmiki's hermitage and see Lava,,event,episode,4.1-25,,event.urc-janaka-meets-kausalya,2,new,Not in the critical text.
 135,Lava challenges the guards of the sacrificial horse,,event,episode,4.26-29,,event.urc-lava-seizes-horse,1,new,"Not in the critical text, where the twins sing the Ramayana at the sacrifice."
 136,Lava fights Chandraketu's army and stuns it with the jrimbhaka weapon,,event,episode,5.1-36,,event.urc-lava-fights-chandraketu,1,new,Not in the critical text.
 137,Rama stops the fight and comes to recognise Kusha and Lava,,event,episode,6.7-42,,event.urc-recognition-of-twins,1,new,Not in the critical text.
-138,Valmiki's play; the Ganga and Earth restore Sita and Rama accepts her and the twins,,event,episode,7.1-20,1527,event.sita-enters-earth,1,new,"Corresponds to the critical text's final assembly (7.87-88), where Sita enters the earth; here she is restored to Rama."
+138,Valmiki's play; the Ganga and Earth restore Sita and Rama accepts her and the twins,,event,episode,7.1-20,1527,event.sita-enters-earth,1,exists,"Corresponds to the critical text's final assembly (7.87-88), where Sita enters the earth; here she is restored to Rama."
