@@ -1,0 +1,6 @@
+# Story corpora: the bodies of tellings an entity can belong to (entity field `corpus`).
+# Format and rules: docs/editorial/STYLE.md, section 23.
+- id: mahabharata
+  label: Mahabharata
+- id: ramayana
+  label: Ramayana
