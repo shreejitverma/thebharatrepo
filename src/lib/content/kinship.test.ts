@@ -629,6 +629,20 @@ describe('wheel clusters', () => {
     expect(index.find((i) => i.id === HOUSE)).not.toHaveProperty('cluster');
   });
 
+  it("takes a cluster's place from its members as authored, so the mark reads the same in every language", () => {
+    const placed = new Map([...g.entities].map(([id, e]) => [id, id === p('heir') ? { ...e, location: { name: 'Fixture town', lat: 1, lon: 2 } } : e]));
+    const translated = new Map([...placed].map(([id, e]) => [id, e.location ? { ...e, location: { ...e.location, name: 'Translated town' } } : e]));
+    const group = (index: ReturnType<typeof buildKaalchakraIndex>) => index.find((i) => i.members)!;
+    const english = buildKaalchakraIndex({ entities: placed, clusters: g.clusters });
+    expect(group(english).place).toEqual({ name: 'Fixture town', lat: 1, lon: 2 });
+    // A translated graph names its members' places in its own language, but the cluster's item has no translation.
+    const other = buildKaalchakraIndex({ entities: translated, clusters: g.clusters, sourceEntities: placed });
+    expect(other.find((i) => i.id === p('heir'))!.place!.name).toBe('Translated town');
+    expect(group(other).place).toEqual(group(english).place);
+    // Without the authored entities the translated name would leak into the untranslated item.
+    expect(group(buildKaalchakraIndex({ entities: translated, clusters: g.clusters })).place!.name).toBe('Translated town');
+  });
+
   it('a scholarly dated entity of the corpus is never clustered', () => {
     const records = structuredClone(familyRecords());
     const heir = entityOf(records, p('heir'));
@@ -703,17 +717,30 @@ describe('bond notes in translations', () => {
 describe('the fixture root beside the real content', () => {
   it('validates as the end-to-end build loads it, and changes nothing of the real records', () => {
     const real = readContentRecords([CONTENT_DIR], path.join(CONTENT_DIR, '..', '_content'));
-    const realTellings = [...assembleContent(real.records, real.errors).tellings.keys()];
+    const realGraph = assembleContent(real.records, real.errors);
+    const realTellings = [...realGraph.tellings.keys()];
     const { records, errors } = readContentRecords([CONTENT_DIR, E2E_FIXTURE_ROOT], path.join(CONTENT_DIR, '..', '_content'));
     const g = assembleContent(records, errors);
     expect(g.errors).toEqual([]);
     // The fixture tellings follow the real registry, whose default telling stays first.
     expect(realTellings[0]).toBe('valmiki-ce');
     expect([...g.tellings.keys()]).toEqual([...realTellings, FIRST_TELLING, SECOND_TELLING, 'fixture-main', 'fixture-variant']);
-    expect(g.clusters.map((c) => c.id)).toEqual(['e2e-fixture-epic', 'fixture-epic']);
-    // Phase 1 adds no kinship to the published archive: every bond, lineage and cluster member is a fixture.
-    for (const e of g.entities.values()) if (e.bonds || e.corpus || e.attested || e.origin || e.battle) expect(e.id).toMatch(/^(person|event)\.(e2e-)?fixture-/);
-    expect(g.lineages.every((l) => /^lineage\.(e2e-)?fixture-/.test(l.id))).toBe(true);
+    // The fixture clusters follow the real ones.
+    const realClusters = realGraph.clusters.map((c) => c.id);
+    expect(g.clusters.map((c) => c.id)).toEqual([...realClusters, 'e2e-fixture-epic', 'fixture-epic']);
+    // The fixture root changes nothing of the real records: every real entity and lineage is as the real root alone
+    // loads it, and every record the fixture root adds is a fixture.
+    for (const e of g.entities.values()) {
+      const own = realGraph.entities.get(e.id);
+      if (own) expect(e, e.id).toEqual(own);
+      else expect(e.id).toMatch(/^[a-z]+\.(e2e-|fixture-)/);
+    }
+    const realLineages = new Map(realGraph.lineages.map((l) => [l.id, l]));
+    for (const l of g.lineages) {
+      if (realLineages.has(l.id)) expect(l, l.id).toEqual(realLineages.get(l.id));
+      else expect(l.id).toMatch(/^lineage\.(e2e-)?fixture-/);
+    }
+    expect(g.lineages.filter((l) => realLineages.has(l.id))).toHaveLength(realLineages.size);
     expect(g.entities.get('person.rama')!.relations).toContainEqual(expect.objectContaining({ kind: 'related-to', target: 'person.vaivasvata-manu' }));
   }, 120_000);
 });

@@ -93,8 +93,9 @@ test.describe('family tree', () => {
   test('draws every person and line, and lists them all', async ({ page }) => {
     await page.goto('/ramayana/tree');
     await expect(page.locator('h1')).toHaveText('All houses together');
-    await expect(page.locator('.tree__node')).toHaveCount(11);
-    await expect(page.locator('.tree-list li[data-id]')).toHaveCount(11);
+    // The combined view also draws the archive's own Ramayana families; the fixture family is eleven of its people.
+    await expect(page.locator('.tree__node[data-id^="person.e2e-fixture-"]')).toHaveCount(11);
+    await expect(page.locator('.tree-list li[data-id^="person.e2e-fixture-"]')).toHaveCount(11);
     // Every line of the drawing has its citation in the list, which the popover reads.
     const edges = await page.locator('.tree__edges [data-e]').evaluateAll((els) => els.map((e) => e.getAttribute('data-e')));
     expect(edges.length).toBeGreaterThan(8);
@@ -108,6 +109,8 @@ test.describe('family tree', () => {
     await page.goto('/ramayana/tree');
     const frame = page.locator('.tree__frame[data-live]');
     await expect(frame).toBeVisible();
+    // The corpus's own telling (the Valmiki critical edition) is shown first; the fixture family is in its first telling.
+    await page.locator('.tree .telling-filter label', { hasText: 'Test fixture: first telling' }).click();
     const svg = page.locator('.tree__svg');
     const viewBox = () => svg.getAttribute('viewBox');
     const start = await viewBox();
@@ -133,12 +136,16 @@ test.describe('family tree', () => {
     expect(zoomed[2]).toBeLessThan(panned!.split(' ').map(Number)[2]);
     await page.getByRole('button', { name: 'Fit' }).click();
 
-    // Collapse the elder king: his sons go, the found princess (of the other house) stays.
-    await node(page, p('elder-king')).locator('[data-toggle]').click();
+    // Collapse the elder king: his sons go, the found princess (of the other house) stays. The combined tree (the archive's
+    // own families beside the fixture) is wider than a fitted frame, so a #focus= link brings the king into view first.
+    await page.evaluate((id) => (window.location.hash = `#focus=${id}`), p('elder-king'));
+    await expect(node(page, p('elder-king'))).toHaveAttribute('data-focus', 'true');
+    const toggle = node(page, p('elder-king')).locator('[data-toggle]');
+    await toggle.click();
     await expect(node(page, p('heir'))).toBeHidden();
     await expect(node(page, p('found-princess'))).toBeVisible();
-    await expect(node(page, p('elder-king')).locator('[data-toggle]')).toHaveAttribute('aria-expanded', 'false');
-    await node(page, p('elder-king')).locator('[data-toggle]').click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
     await expect(node(page, p('heir'))).toBeVisible();
 
     // The second telling: the rival lord's fatherhood appears, the first telling's lines go.
@@ -226,11 +233,12 @@ test.describe('hub', () => {
     await expect(page.locator('h1')).toHaveText('The Ramayana');
     await expect(page.locator('.hub__books li')).toHaveCount(7);
     await expect(page.locator('#story ~ .hub__note')).toContainText('not historical time');
-    await expect(page.locator('.hub__house h3').first()).toContainText('Test fixture: the first house');
+    await expect(page.locator('.hub__house h3', { hasText: 'Test fixture: the first house' })).toHaveCount(1);
     await expect(page.locator('a[href="/debates/date-of-the-ramayana"]')).toBeVisible();
     await expect(page.locator('a[href="/debates/ram-setu"]')).toBeVisible();
     await expect(page.locator('a[href="/ramayana/tree"]')).toBeVisible();
-    await expect(page.locator('a[href="/kaalchakra?id=cluster.e2e-fixture-epic"]')).toBeVisible();
+    // The hub links the wheel cluster of its corpus: the archive's Ramayana cluster, beside which the fixture epic is its own.
+    await expect(page.locator('a[href="/kaalchakra?id=cluster.ramayana"]')).toBeVisible();
     await axeClean(page, 'main');
     await page.goto('/hi/ramayana');
     await expect(page.locator('h1')).toHaveText('रामायण');

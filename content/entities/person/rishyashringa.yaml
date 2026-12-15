@@ -1,0 +1,80 @@
+id: person.rishyashringa
+type: person
+kind: person
+names:
+  en: Rishyashringa
+  iast: Ṛśyaśṛṅga
+  native: ऋश्यशृङ्ग
+  alternates:
+    - Rishyasringa
+    - Rishyashrnga
+  qualifier: son of Vibhandaka, husband of Shanta
+summary: >-
+  Rishyashringa is the forest-raised son of the seer Vibhandaka. In the Valmiki Ramayana he is brought to the
+  drought-stricken kingdom of Anga, where rain falls as he arrives, and he marries Shanta. He then leads
+  Dasharatha's horse sacrifice and performs the rite for sons from which Rama and his brothers are born.
+summaries:
+  kids: >-
+    Rishyashringa grew up in the forest and had never seen a town. When he was brought to the kingdom of Anga,
+    the rain that had stopped for years began to fall. Later he led the special ritual that helped King
+    Dasharatha have four sons.
+  teen: >-
+    Sumantra tells Dasharatha the old prophecy that a seer's son named Rishyashringa would end Anga's drought
+    and win Shanta as wife. Brought to Ayodhya, he directs the horse sacrifice and the putriya ishti, and from
+    that rite the gods arrange Vishnu's birth as Dasharatha's sons.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      As the young seer is brought to Anga, the god sends rain at once, and the king gives him his daughter
+      Shanta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.28-32" }
+  - text: >-
+      The brahmins perform Dasharatha's horse sacrifice on the Sarayu with Rishyashringa at their head.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.13.1-2" }
+  - text: >-
+      Rishyashringa undertakes the rite for sons with mantras of the Atharvashiras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.14.2-3" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.7" }
+bonds:
+  - bond: child-of
+    target: person.vibhandaka
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rishyashringa
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.14" }
+    note: >-
+      He calls himself Vibhandaka's son born of his body, within Sumantra's account.
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

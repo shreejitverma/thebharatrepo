@@ -53,5 +53,9 @@ image:
   alt: "The open-air relief at Mamallapuram known as the Descent of the Ganga or Arjuna's Penance"
   credit: "Ondřej Žváček"
   license: "CC BY 2.5"
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.41-43" }
 tags: [itihasa, ramayana, ganga]
 review: { status: draft, author: "codex-gpt-6" }

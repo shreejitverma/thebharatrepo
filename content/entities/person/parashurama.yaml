@@ -1,0 +1,97 @@
+id: person.parashurama
+type: person
+kind: person
+names:
+  en: Parashurama
+  iast: Rāma Jāmadagnya
+  native: परशुराम
+  alternates:
+    - Rama Jamadagnya
+    - Jamadagnya
+  shared:
+    - Bhargava
+  qualifier: son of Jamadagni, of the Bhrigu line
+summary: >-
+  Parashurama, called in the critical text Rama Jamadagnya or Bhargava, is the axe-bearing son of Jamadagni
+  who long ago destroyed the kshatriyas to avenge his father. Meeting Rama Dasharathi on the road home from
+  Mithila, he challenges him with Vishnu's bow; Rama strings it, and Parashurama recognizes him as Vishnu and
+  withdraws to Mount Mahendra.
+summaries:
+  kids: >-
+    Parashurama is a fierce sage who carries an axe. After Rama breaks Shiva's bow, Parashurama stops him and
+    dares him to string an even stronger bow. Rama does it easily, and Parashurama goes away to the mountains.
+  teen: >-
+    The Bala Kanda ends with a meeting of two Ramas. Rama Jamadagnya, still angry at kings since his father was
+    killed by one, challenges the young prince; Rama Dasharathi takes the bow of Vishnu from him and strings it,
+    and the elder Rama yields. The name Parashurama is not used in the critical text.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Rama Jamadagnya appears with an axe on his shoulder and a bow in hand as Dasharatha's party returns from
+      Mithila, and the seers fear he will again destroy the kshatriyas to avenge his father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.73.18-22" }
+  - text: >-
+      He tells Rama that Vishnu gave his bow to Richika, Richika gave it to Jamadagni, and Jamadagni was killed by
+      Arjuna when he had laid down his weapons.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.74.21-23" }
+  - text: >-
+      When Rama takes the bow and strings it, Rama Jamadagnya calls him the imperishable slayer of Madhu, lord of
+      the gods, and departs for Mount Mahendra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.75.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.75.17-20" }
+  - text: >-
+      In the Ayodhya Kanda Rama recalls that Rama Jamadagnya cut down his mother Renuka with his axe at his
+      father's command.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.18.29" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.73.22" }
+bonds:
+  - bond: child-of
+    target: person.jamadagni
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.parashurama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.74.22" }
+  - bond: child-of
+    target: person.jamadagni
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.rama
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.18.29" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

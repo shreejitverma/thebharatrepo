@@ -1,0 +1,77 @@
+id: person.agni
+type: person
+kind: person
+names:
+  en: Agni
+  iast: Agni
+  native: अग्नि
+  alternates:
+    - Pavaka
+    - Hutashana
+    - Vahni
+    - Vibhavasu
+  qualifier: the fire god
+summary: >-
+  Agni, the fire god, is witness, carrier and judge in the Valmiki Ramayana. He carries Shiva's seed into the
+  Ganga at the birth of Kartikeya, the fire he witnesses seals the friendship of Rama and Sugriva, and after
+  Ravana's death he rises from the pyre with Sita and declares her blameless.
+summaries:
+  kids: >-
+    Agni is the god of fire. In the Ramayana, Rama and Sugriva become friends by walking around a fire, and when
+    Sita steps into a fire to prove her truth, Agni lifts her out unharmed and says she is pure.
+  teen: >-
+    Agni appears where fire is a witness or a test. He is the sacred fire before which Rama and Sugriva swear
+    friendship, the fire that does not burn Hanuman's tail after Sita prays to it, and the god who returns Sita
+    to Rama from the pyre and declares her innocent.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      In Vishvamitra's account of the birth of the gods' general, Agni places Shiva's seed in the Ganga, and at
+      his word she lays the embryo on the slope of the Himalaya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.15-17" }
+  - text: >-
+      Hanuman kindles a fire between Rama and Sugriva, and the two circle it to seal their friendship.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.5.14-16" }
+  - text: >-
+      When the rakshasas set Hanuman's tail alight, Sita prays to the fire to be cool to him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.51.22-26" }
+  - text: >-
+      After Sita enters the pyre, Agni rises holding her, gives her back to Rama, and testifies that she never
+      wronged him in word, mind or sight.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.106.1-6" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.28.4" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

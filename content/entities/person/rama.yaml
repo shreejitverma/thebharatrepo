@@ -79,6 +79,10 @@ image:
   alt: Malwa painting of the mid-17th century in the National Museum, New Delhi, showing Rama, Sita and Lakshmana returning to Ayodhya
   credit: Unknown artist, Malwa
   license: Public domain
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.17.6" }
 tags:
   - rama
   - ramayana

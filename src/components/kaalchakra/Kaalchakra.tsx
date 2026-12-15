@@ -266,6 +266,19 @@ function KaalchakraInner({
   const isMap = s.view === 'map';
   /** The entries the current view draws, in time order: what the arrow keys and Earlier and Later step through. */
   const shown = isMap ? mapItems : s.view === 'list' ? listed : visible;
+  /**
+   * How many entries the current view shows, never counting a cluster itself. The List view lists a cluster's matching
+   * members as rows of their own. A mark stands for its matching members, or, when the cluster matches the filter text
+   * itself, for every member of a kind that is shown.
+   */
+  const shownEntries = useMemo(() => {
+    const ids = new Set<string>();
+    for (const i of shown) {
+      if (!i.members) ids.add(i.id);
+      else if (s.view !== 'list') for (const m of i.members) if (matched.has(m) || (matched.has(i.id) && kindSet.has(byId.get(m)!.kind))) ids.add(m);
+    }
+    return ids.size;
+  }, [shown, s.view, matched, kindSet, byId]);
   const shownSel = s.view === 'list' ? (selected?.id ?? null) : markSel;
   const selIdx = shownSel ? shown.findIndex((i) => i.id === shownSel) : -1;
 
@@ -485,7 +498,7 @@ function KaalchakraInner({
           }}
           onPrev={selIdx > 0 ? () => step(-1) : undefined}
           onNext={selIdx >= 0 && selIdx < shown.length - 1 ? () => step(1) : undefined}
-          total={shown.length}
+          total={shownEntries}
           view={s.view}
           filteredOut={selected !== undefined && selIdx < 0}
           filteredNote={isMap && selected && !selected.place ? 'This entry has no recorded place, so it is not on the map.' : isMap ? 'Not on the map for the current filters, lens or moment.' : undefined}

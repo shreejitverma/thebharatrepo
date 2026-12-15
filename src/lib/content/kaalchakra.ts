@@ -119,6 +119,10 @@ export interface KcItem extends KcCoreItem, Omit<KcEntryText, 'datings'> {
   datings: KcDating[];
 }
 
+function kcPlace(location: Entity['location']): KcPlace | undefined {
+  return location ? { name: location.name, lat: location.lat, lon: location.lon } : undefined;
+}
+
 /** `href` turns the entity's site path into the URL of the language the item is built for; the default is English. */
 export function toKcItem(e: Entity, href: (path: string) => string = (path) => path): KcItem {
   const datings: KcDating[] = e.datings.map((d) => ({
@@ -148,7 +152,7 @@ export function toKcItem(e: Entity, href: (path: string) => string = (path) => p
     kids: e.summaries?.kids,
     teen: e.summaries?.teen,
     region: e.region,
-    place: e.location ? { name: e.location.name, lat: e.location.lat, lon: e.location.lon } : undefined,
+    place: kcPlace(e.location),
     // Grade D is reserved for traditional reckoning, so it decides the lens of an extent or route as it does for datings.
     extents: e.extents?.map((x) => ({ label: x.label, from: x.from, to: x.to, polygon: x.polygon, grade: x.grade, lens: x.grade === 'D' ? 'tradition' : 'scholarship', note: x.note })),
     routes: e.routes?.map((r) => ({ label: r.label, kind: r.kind, from: r.from, to: r.to, path: r.path, grade: r.grade, lens: r.grade === 'D' ? 'tradition' : 'scholarship', note: r.note })),
@@ -175,7 +179,7 @@ function mostFrequent<T>(values: readonly T[]): T {
  * A cluster's synthetic item: one traditional dating that spans its members' datings, the cluster's label and
  * summary as its text, and its hub as its link. `members` are the cluster's items in index order, at least one.
  */
-function clusterItem(cluster: ClusterLike, members: readonly KcItem[], href: (path: string) => string): KcItem {
+function clusterItem(cluster: ClusterLike, members: readonly KcItem[], href: (path: string) => string, place: KcPlace | undefined): KcItem {
   const all = members.flatMap((m) => m.datings);
   const datings: KcDating[] = [
     {
@@ -188,7 +192,6 @@ function clusterItem(cluster: ClusterLike, members: readonly KcItem[], href: (pa
       circa: true,
     },
   ];
-  const place = clusterPlace(members);
   return { id: clusterItemId(cluster), kind: cluster.kind, name: cluster.label, summary: cluster.summary, href: href(cluster.hub), ...(place ? { place } : {}), datings, anchor: lensAnchors(datings), members: members.map((m) => m.id) };
 }
 
@@ -209,8 +212,14 @@ export function clusterPlace(members: readonly Pick<KcCoreItem, 'place'>[]): KcP
  * The whole index in time order: every entity, and one synthetic item per wheel cluster that has members. A member
  * carries `cluster`, the cluster's item carries `members`; a view takes the part it shows with drawnItems (the
  * marks) or entryItems (the entities). Without clusters the index is the entities alone.
+ *
+ * A cluster's item has no translation, so it reads the same in every language: given a translated graph, its place
+ * comes from the members as authored (`sourceEntities`), never from their translated place names.
  */
-export function buildKaalchakraIndex(g: Pick<ContentGraph, 'entities'> & { clusters?: readonly ClusterLike[] }, href: (path: string) => string = (path) => path): KcItem[] {
+export function buildKaalchakraIndex(
+  g: Pick<ContentGraph, 'entities'> & { clusters?: readonly ClusterLike[]; sourceEntities?: ContentGraph['entities'] },
+  href: (path: string) => string = (path) => path,
+): KcItem[] {
   const byAnchor = (a: KcItem, b: KcItem) => (primaryAnchor(a, 'both') ?? 0) - (primaryAnchor(b, 'both') ?? 0);
   const membership = clusterMembership(g.entities.values(), g.clusters ?? []);
   const items = [...g.entities.values()]
@@ -221,7 +230,12 @@ export function buildKaalchakraIndex(g: Pick<ContentGraph, 'entities'> & { clust
     .sort(byAnchor);
   const groups = (g.clusters ?? []).flatMap((cluster) => {
     const members = items.filter((i) => i.cluster === clusterItemId(cluster));
-    return members.length ? [clusterItem(cluster, members, href)] : [];
+    if (!members.length) return [];
+    const authored = (m: KcItem): Pick<KcCoreItem, 'place'> => {
+      const e = g.sourceEntities?.get(m.id);
+      return e ? { place: kcPlace(e.location) } : m;
+    };
+    return [clusterItem(cluster, members, href, clusterPlace(members.map(authored)))];
   });
   return groups.length ? [...items, ...groups].sort(byAnchor) : items;
 }

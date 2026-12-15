@@ -1,0 +1,74 @@
+id: person.anasuya
+type: person
+kind: person
+names:
+  en: Anasuya
+  iast: Anasūyā
+  native: अनसूया
+  alternates:
+    - Anusuya
+  qualifier: ascetic wife of Atri
+summary: >-
+  Anasuya is the aged ascetic wife of the seer Atri. When Rama, Sita and Lakshmana visit Atri's hermitage,
+  Atri tells how her austerities once made roots and fruit grow and the Ganga flow through a ten-year drought.
+  She counsels Sita on a wife's duty and gives her a garland, garments and unguent that will never fade.
+summaries:
+  kids: >-
+    Anasuya is a wise and kind woman who lives in the forest with her husband, the sage Atri. Her prayers once
+    brought water and food during a long drought. She gives Sita beautiful clothes and jewels as a gift.
+  teen: >-
+    Anasuya's meeting with Sita is a meeting of two exemplary wives. Atri praises her powers, she teaches Sita
+    about devotion to a husband, and she asks Sita to tell how she was found in a field and married. She
+    promises that her gifts will never fade.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Atri tells Rama that through Anasuya's austerity, in a ten-year drought, roots and fruit appeared and the
+      Jahnavi flowed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.109.8-12" }
+  - text: >-
+      Anasuya gives Sita a divine garland, garments, ornaments and unguent, which Sita accepts as a gift of
+      affection.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.17-20" }
+  - text: >-
+      Anasuya asks Sita to tell in full how Rama won her at her svayamvara, and Sita begins the account with her
+      father Janaka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.22-26" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.109.8" }
+bonds:
+  - bond: spouse-of
+    target: person.atri
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.109.17" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

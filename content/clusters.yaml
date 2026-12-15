@@ -1,4 +1,12 @@
 # Registry of wheel clusters: a story corpus whose traditionally dated entries the Kaalchakra draws as one mark
 # (docs/editorial/STYLE.md, "Ramayana corpus rules"). Each row: id, label, summary, hub, corpus, kind.
-# A row is added with the first entities of its corpus and the hub page it links to; none exists yet.
-[]
+- id: ramayana
+  label: Ramayana
+  summary: >-
+    The figures and episodes of the Ramayana, placed by epic and Puranic tradition in the Treta Yuga. Their dates are
+    traditional reckoning, so the Kaalchakra draws them as one mark; texts, festivals and retellings that scholarship
+    dates keep their own marks.
+  hub: /ramayana
+  corpus: ramayana
+  kind: person
+  rule: traditional-only

@@ -1,0 +1,51 @@
+id: person.aditi
+type: person
+kind: person
+names:
+  en: Aditi
+  iast: Aditi
+  native: अदिति
+  qualifier: mother of the gods, wife of Kashyapa
+summary: >-
+  Aditi, a daughter of Daksha and wife of Kashyapa, is the mother of the gods in the Valmiki Ramayana: of the
+  thirty-three devas in Jatayu's account, of Indra and Vayu, and of Vishnu in his birth as the dwarf Vamana.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Jatayu tells Rama that Aditi bore the thirty-three gods: the Adityas, the Vasus, the Rudras and the two
+      Ashvins.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.14-15" }
+  - text: >-
+      Vishvamitra tells how Vishnu was born of Aditi as the dwarf Vamana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.28.9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.17.7" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

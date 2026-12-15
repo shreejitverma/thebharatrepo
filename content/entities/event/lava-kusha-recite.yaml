@@ -62,5 +62,9 @@ relations:
   - { kind: related-to, target: tradition.shrauta-ritual }
   - { kind: related-to, target: event.valmiki-composes-in-tradition }
   - { kind: related-to, target: event.rama-abhisheka }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.84-85" }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "codex-gpt-6" }

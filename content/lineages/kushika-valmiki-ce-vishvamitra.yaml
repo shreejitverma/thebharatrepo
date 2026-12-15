@@ -1,0 +1,56 @@
+# Vishvamitra recites his own descent to Rama (1.31-1.33). Every tie here is his statement, not the narrator's, so
+# the figures who have pages are name-only members aligned to them (alignKey): a lineage never creates a bond, and
+# the bonds themselves sit on the entities with speaker: person.vishvamitra.
+id: lineage.kushika-valmiki-ce-vishvamitra
+house: house.kushika
+telling: valmiki-ce
+context: >-
+  Vishvamitra, camped by the river Shona with Rama and Lakshmana, tells them the history of his own family: Kusha,
+  son of Brahma, his four sons by Vaidarbhi and their cities, and the birth of Gadhi to Kushanabha.
+source: { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31-33" }
+members:
+  - node: brahma-recited
+    name: { en: Brahma, iast: Brahmā }
+    alignKey: person.brahma
+  - node: kusha-recited
+    name: { en: Kusha, iast: Kuśa }
+    link: child
+    alignKey: person.kusha-son-of-brahma
+    locator: "1.31.1"
+  - node: kushamba
+    name: { en: Kushamba, iast: Kuśāmba }
+    link: child
+    parent: kusha-recited
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    locator: "1.31.1"
+  - node: kushanabha-recited
+    name: { en: Kushanabha, iast: Kuśanābha }
+    link: child
+    parent: kusha-recited
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    alignKey: person.kushanabha
+    locator: "1.31.1"
+  - node: adhurtarajasa
+    name: { en: Adhurtarajasa, iast: Ādhūrtarajasa }
+    link: child
+    parent: kusha-recited
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    locator: "1.31.1"
+  - node: vasu-son-of-kusha
+    name: { en: Vasu, iast: Vasu }
+    link: child
+    parent: kusha-recited
+    mother: { name: { en: Vaidarbhi, iast: Vaidarbhī } }
+    locator: "1.31.1"
+  - node: gadhi-recited
+    name: { en: Gadhi, iast: Gādhi }
+    link: child
+    parent: kushanabha-recited
+    alignKey: person.gadhi
+    locator: "1.33.5"
+  - node: vishvamitra-recited
+    name: { en: Vishvamitra, iast: Viśvāmitra }
+    link: child
+    alignKey: person.vishvamitra
+    locator: "1.33.6"
+review: { status: draft, author: claude-opus-5-5 }

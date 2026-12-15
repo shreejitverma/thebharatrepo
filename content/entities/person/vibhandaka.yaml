@@ -1,0 +1,46 @@
+id: person.vibhandaka
+type: person
+kind: person
+names:
+  en: Vibhandaka
+  iast: Vibhāṇḍaka
+  native: विभाण्डक
+  qualifier: seer, father of Rishyashringa
+summary: >-
+  Vibhandaka, a seer called the son of Kashyapa, raises his son Rishyashringa in the forest, away from the
+  world.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sumantra repeats Sanatkumara's prophecy that Vibhandaka, son of Kashyapa, will have a son named
+      Rishyashringa who grows up in the forest knowing only his father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.8.6-8" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.7" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5
