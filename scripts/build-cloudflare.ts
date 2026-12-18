@@ -10,11 +10,13 @@
  *    through a rewrite. Other languages stay under their code (out/hi.html, out/hi/). The React Server Component
  *    payloads (.txt) move with their pages: the browser asks for them at the page's public URL.
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
- *    /_not-found route is removed so that it is not a page.
+ *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
+ *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies.
  * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
- * 5. Limits: the file count and the largest file are checked against Cloudflare's limits and reported with the
- *    room left.
+ * 5. Limits: the largest file is checked against Cloudflare's limit, and the file count against the build's budget,
+ *    90% of Cloudflare's (fileCountCheck in src/lib/hosting/cloudflare.ts). Every build prints the count and the
+ *    room left; in GitHub Actions it is also an annotation on the run, a warning above 80% and an error above 90%.
  * 6. Indexing: the sitemaps, canonical URLs and hreflang alternates of the laid-out export are checked together
  *    (scripts/seo-verify.ts, src/lib/seo/verify.ts); any problem fails the build before it is stamped.
  * 7. Click depth: every indexable archive record must be within MAX_RECORD_DEPTH static-link clicks of the home pages
@@ -35,7 +37,7 @@ import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
-import { LIMITS, agentData, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
+import { LIMITS, agentData, fileCountCheck, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
 import { checkClickDepth } from './check-click-depth';
@@ -119,6 +121,39 @@ function fixturePages(): string[] {
   return pages;
 }
 
+/** The file name the export gives a page's "/_full" segment. */
+export const FULL_PAGE_SEGMENT = '__next._full.txt';
+
+/**
+ * Removes the export's `__next._full.txt` files, one beside every page's segment payloads, and returns how many.
+ *
+ * Next.js writes each page's whole RSC payload as the "/_full" segment (next/dist/server/app-render/collect-segment-data.js)
+ * and the export copies it to `<page>/__next._full.txt`, byte for byte the same file as `<page>.txt`. The router in
+ * the browser never asks for it: it prefetches a route's `__next._tree.txt` and per-segment files and navigates with
+ * `<page>.txt` (next/dist/client/components/segment-cache/cache.js, router-reducer/fetch-server-response.js). The only
+ * code that names the segment is Next.js's instant-navigation test bootstrap, which sends it as a request header to a
+ * server, and an export has none. Checked in a browser on the Cloudflare build (soft navigations and prefetching in both
+ * languages, docs/deploy/cloudflare.md, "File count and limits"), and in every run of the e2e suite against it.
+ *
+ * Should a later Next.js client name the segment, the shipped client code says so, and the build fails here rather
+ * than deploy a site whose browsers would get 404s.
+ */
+export function removeUnrequestedPayloadCopies(outDir: string): number {
+  const clientCode = path.join(outDir, '_next', 'static');
+  walk(clientCode, (file) => {
+    if (file.endsWith('.js') && /\b_full\b/.test(fs.readFileSync(file, 'utf8'))) {
+      fail(`${path.relative(outDir, file)} names the "_full" RSC segment, so the browser may now ask for ${FULL_PAGE_SEGMENT}; stop removing those files (removeUnrequestedPayloadCopies in scripts/build-cloudflare.ts)`);
+    }
+  });
+  let removed = 0;
+  walk(outDir, (file) => {
+    if (path.basename(file) !== FULL_PAGE_SEGMENT) return;
+    fs.rmSync(file);
+    removed += 1;
+  });
+  return removed;
+}
+
 function mib(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 }
@@ -162,6 +197,7 @@ function main() {
 
   // 3. The export's internal not-found route; 404.html is the page the asset layer serves.
   for (const name of ['_not-found.html', '_not-found.txt', '_not-found']) fs.rmSync(path.join(OUT_DIR, name), { recursive: true, force: true });
+  const unrequested = removeUnrequestedPayloadCopies(OUT_DIR);
 
   for (const file of ['index.html', 'index.txt', '404.html', ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).map((l) => `${l}.html`)]) {
     if (!fs.existsSync(path.join(OUT_DIR, file))) fail(`out/${file} is missing from the export`);
@@ -188,7 +224,12 @@ function main() {
     kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
   });
   if (largest.size > LIMITS.fileBytes) fail(`${largest.file} is ${mib(largest.size)}; Cloudflare allows ${mib(LIMITS.fileBytes)} a file`);
-  if (files > LIMITS.files) fail(`the export has ${files} files; Cloudflare allows ${LIMITS.files} per Worker version on Workers Paid (docs/deploy/cloudflare.md, "File count")`);
+  const fileCount = fileCountCheck(files);
+  console.log(`build-cloudflare: ${fileCount.message}`);
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.log(`::${fileCount.level === 'ok' ? 'notice' : fileCount.level} title=Cloudflare static asset files::${fileCount.message}`);
+  }
+  if (fileCount.level === 'error') fail(fileCount.message);
 
   // 6. Indexing: what the sitemaps, canonical URLs and hreflang of the export say together.
   const indexing = verifyExport();
@@ -229,10 +270,8 @@ function main() {
   const rules = redirects.split('\n').filter((l) => l && !l.startsWith('#')).length;
   console.log(
     `build-cloudflare: out/ has ${files} files, ${mib(bytes)} (${top}); largest ${largest.file} ${mib(largest.size)} of ${mib(LIMITS.fileBytes)}; ` +
-      `${((files / LIMITS.files) * 100).toFixed(1)}% of the ${LIMITS.files} files a Worker version may hold, ${LIMITS.files - files} to spare; ` +
-      `${rules} redirects; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} removed; ${rules} redirects; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
-  if (files > LIMITS.files * 0.9) console.log('warning: the export is within 10% of the file limit; see "File count" in docs/deploy/cloudflare.md for what to trim.');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename)) {

@@ -3,7 +3,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
-import { CLOUDFLARE, rscPayload } from './target';
+import { CLOUDFLARE, cancelledPrefetch, rscPayload } from './target';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -296,6 +296,66 @@ test.describe('navigation', () => {
     await page.getByRole('link', { name: 'The Bharat Repo, home' }).click();
     await expectUrl(page, /\/$/);
     expect(errors).toEqual([]);
+  });
+
+  /**
+   * Prefetching and soft navigation fetch RSC payload files that the Cloudflare build lays out and trims
+   * (scripts/build-cloudflare.ts removes the `__next._full.txt` copies no browser asks for). A file the router wants
+   * and the host lacks is a 404 here, and a soft navigation that fell back to a full page load loses the marker.
+   */
+  test('soft navigation and link prefetching ask only for files the host serves', async ({ page, baseURL }) => {
+    const errors = collectErrors(page);
+    const failed: string[] = [];
+    const payloads: string[] = [];
+    page.on('response', (r) => {
+      const url = new URL(r.url());
+      if (url.origin !== new URL(baseURL!).origin) return;
+      if (r.status() >= 400) failed.push(`${r.status()} ${r.request().method()} ${url.pathname}`);
+      if (url.pathname.endsWith('.txt')) payloads.push(decodeURIComponent(url.pathname));
+    });
+    // Prefetches that a navigation made needless are cancelled, which WebKit logs as errors (cancelledPrefetch in
+    // ./target); every response the host gave, and so every missing file, is in `failed`.
+    const hostErrors = () => errors.filter((e) => !cancelledPrefetch(e));
+    const settle = async () => {
+      // Links prefetch as they scroll into view.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForLoadState('networkidle');
+    };
+    const softNavigated = () => page.evaluate(() => (window as unknown as { __softNav?: boolean }).__softNav === true);
+
+    for (const [home, history] of [
+      ['/', '/history'],
+      ['/hi', '/hi/history'],
+    ] as const) {
+      await page.goto(home);
+      await page.evaluate(() => ((window as unknown as { __softNav?: boolean }).__softNav = true));
+      await settle();
+      await page.locator(`header a[href="${history}"]`).first().click();
+      await expectUrl(page, new RegExp(`${history}$`));
+      await settle();
+      const article = page.locator(`main a.card[href^="${history}/"]`).first();
+      const title = (await article.locator('h2, h3').first().textContent())!.trim();
+      await article.click();
+      await expect(page.locator('h1')).toHaveText(title);
+      await settle();
+      const prefix = home === '/' ? '' : home;
+      await page.locator(`main a[href^="${prefix}/archive/"]`).first().click();
+      await expectUrl(page, new RegExp(`${prefix}/archive/[a-z-]+/[a-z0-9-]+$`));
+      await settle();
+      await page.goBack();
+      await expectUrl(page, new RegExp(`${history}/[a-z0-9-]+$`));
+      expect(await softNavigated(), `${home}: every navigation stayed in the page`).toBe(true);
+    }
+
+    await page.waitForLoadState('networkidle');
+    expect(failed).toEqual([]);
+    expect(hostErrors()).toEqual([]);
+    if (CLOUDFLARE) {
+      // The export's router fetches the route tree and segment files to prefetch, never the whole-page copy.
+      expect(payloads.some((p) => p.endsWith('/__next._tree.txt'))).toBe(true);
+      expect(payloads.some((p) => p.endsWith('.__PAGE__.txt'))).toBe(true);
+      expect(payloads.filter((p) => p.endsWith('/__next._full.txt'))).toEqual([]);
+    }
   });
 
   test('every main navigation link is shown whole, on one row from a 768 px tablet up', async ({ page }) => {
