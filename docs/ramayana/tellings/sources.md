@@ -8,7 +8,7 @@ E-texts, scans and indexes are kept in the desk's working directory (`corpus/<te
 |---|---|---|---|---|
 | `adhyatma` | Baij Nath 1913 (English) | sanskritdocuments.org, Sanskrit | sweepable with a mapping | yes: [`adhyatma.md`](adhyatma.md) |
 | `bhavabhuti-uttararamacarita` | Belvalkar 1915 (English) | Sanskrit Wikisource | sweepable with a mapping | yes: [`bhavabhuti-uttararamacarita.md`](bhavabhuti-uttararamacarita.md) |
-| `paumacariya` | Jacobi and Punyavijaya 1962, part I | the edition's own scan OCR | swept from the OCR; Part II needs a source record | Part I, reviewed: [`paumacariya.md`](paumacariya.md) |
+| `paumacariya` | Jacobi and Punyavijaya 1962, part I (part II, 1968, registered 2026-12-17) | the edition's own scan OCR | swept from the OCR; Part II registered, not swept | Part I, reviewed: [`paumacariya.md`](paumacariya.md) |
 | `ravishena-padmapurana` | Pannalal Jain 1958, volume 1 | the edition's own scan OCR | sweepable now, from the OCR, with difficulty | no |
 | `tulsidas` | Lutgendorf 2016 | sanskritdocuments.org (Gita Press numbering) | blocked: the edition's numbering cannot be checked | no |
 | `krittivasa` | Chattopadhyay 1946 (Bengali) | the edition's own scan OCR | blocked: the edition numbers no verses; needs a page scheme | no |
@@ -32,11 +32,11 @@ E-texts, scans and indexes are kept in the desk's working directory (`corpus/<te
 ## paumacariya
 
 - Searched: GRETIL (it has Svayambhu's Apabhramsha Paumacariu, a different text, but not Vimalasuri's Prakrit Paumacariya), the Indology list (a 2017 request for a searchable text went unanswered in what could be found), jainqq.org (page images of the same Prakrit Text Society volumes with page OCR), archive.org.
-- Found: no independent e-text. The registered edition's own scan (archive.org `in.ernet.dli.2015.327807`, Part I, 1962) is open, and its OCR side file (`_djvu.txt`, 3.3 MB) carries the Prakrit gathas with their verse numbers and running heads (uddesa.verse) and the Hindi translation with its verse numbers. Part I runs to uddesa 59 (the index finds exactly 59 colophons, the last on leaf 428); Part II (1968) is not registered.
+- Found: no independent e-text. The registered edition's own scan (archive.org `in.ernet.dli.2015.327807`, Part I, 1962) is open, and its OCR side file (`_djvu.txt`, 3.3 MB) carries the Prakrit gathas with their verse numbers and running heads (uddesa.verse) and the Hindi translation with its verse numbers. Part I runs to uddesa 59 (the index finds exactly 59 colophons, the last on leaf 428); Part II (1968) was not registered at the time of this search (see "Not swept" below).
 - Verification: the OCR is of the registered edition, so its numbering is the edition's by construction; the readings are noisy (sample of uddesa 44: the gathas and their numbers are readable, many aksharas are wrong), so every reading would have to be confirmed on the page image or against the Hindi translation of the same page.
 - Verdict: sweepable from the OCR, with the page images to settle readings; the mechanical check is built on uddesa.verse from the OCR's verse numbers.
 - Swept and reviewed: Part I (uddesas 1-59), from the OCR index (`tools/paumacariya.mjs`) with the Hindi translation and the page images, then checked by an independent review; see [`paumacariya.md`](paumacariya.md).
-- Not swept: Part II (uddesas 60-118, Prakrit Text Society Series 12, 1968). It needs a registered source record of its own (`content/sources/`, with the `uddesa.verse|uddesa` locator scheme) before it can be swept, and then a scan or e-text of that volume.
+- Not swept: Part II (uddesas 60-118, Prakrit Text Society Series 12, 1968). It was registered on 2026-12-17 as `src.jacobi-1968-paumacariyam-part-2`, with the `uddesa.verse|uddesa` locator scheme; its scan (archive.org `dli.ernet.445115`) is open and has an OCR side file (`_djvu.txt`, 2.8 MB), so it can be swept as Part I was.
 
 ## ravishena-padmapurana
 
@@ -68,7 +68,7 @@ E-texts, scans and indexes are kept in the desk's working directory (`corpus/<te
 
 ## Remaining
 
-Three tellings are swept (Adhyatma, Uttararamacarita, and Part I of the Paumacariya; Part II of the Paumacariya waits for a registered source record).
+Three tellings are swept (Adhyatma, Uttararamacarita, and Part I of the Paumacariya; Part II of the Paumacariya is registered and waits for its sweep).
 One can be swept now from the scan of its own edition, with an OCR-based index and page images to settle readings: Ravishena's Padmapurana.
 Three are blocked: the Ramcharitmanas until Lutgendorf's numbering can be seen, the Krittivasi Ramayana until a page-based locator scheme is decided, and the Reamker until the text or the translation is available.
 

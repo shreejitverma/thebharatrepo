@@ -74,8 +74,10 @@ The planned ids are `valmiki-ce` (the default), `valmiki-vulgate` (passages exci
 A row is added only when its edition is registered or registrable.
 Phase 1 seeds `valmiki-ce` alone, with the two Baroda source records the archive already holds.
 Phase 3 adds a row for every telling whose edition could be verified: `valmiki-uttara`, `valmiki-vulgate`, `mbh-ramopakhyana`, `adhyatma`, `raghuvamsha`, `bhavabhuti-uttararamacarita`, `tulsidas`, `krittivasa`, `paumacariya`, `ravishena-padmapurana`, `dasaratha-jataka` and `reamker`.
-The vulgate is read in the Nirnaya Sagar Press edition (Bombay, 1930), because no record of the Gita Press Gorakhpur edition could be verified (decision 10).
-Kamban, the Kakawin, the Ramakien, the Hikayat Seri Rama, the Ananda and Adbhuta Ramayanas and the other planned ids wait for a verifiable edition.
+The vulgate is read in the Nirnaya Sagar Press edition (Bombay, 1930), because no record of the Gita Press Gorakhpur edition could be verified when the vulgate was swept (decision 10).
+A retry on 2026-12-17, when Open Library answered, registered the editions the catalogues had not returned: rows for `ananda`, `adbhuta`, `kamban`, `kakawin`, `ramakien` and `hikayat-seri-rama`; the Gita Press edition (2006) as a second edition of `valmiki-vulgate`, whose passages stay cited to the Nirnaya Sagar Press edition; Part II of the Paumacariya (1968) under `paumacariya`; and Brockington's *Righteous Rama* (1984) as scholarship.
+Jacobi's first edition of the Paumacariya (Bhavnagar, 1914) is still not in a registry the source checker reads, so it is not registered.
+The other planned ids wait for a verifiable edition.
 
 ### Source locator schemes
 

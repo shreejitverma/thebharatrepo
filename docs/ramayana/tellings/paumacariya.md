@@ -114,7 +114,8 @@ A name that does not match is usually garbled by the OCR, or the figure is prese
 
 ## Not done
 
-Part II (uddesas 60-118) is not registered and was not swept; it needs a source record of its own first.
+Part II (uddesas 60-118) was not swept.
+It was registered after this sweep as `src.jacobi-1968-paumacariyam-part-2` (2026-12-17), with the `uddesa.verse|uddesa` scheme; its scan is archive.org `dli.ernet.445115`, open, with an OCR side file.
 The OCR's verse numbering is checked at the places above and on the 29 leaves read in the review, not verse by verse; a locator near a lost or misread marker should be read on the page image before a content wave cites it.
 The rows and statements were written by `tools/tellings/paumacariya.py` from the desk's data modules; the review corrected the CSV files directly (its change log is the desk's `ledger/review/paumacariya-telling-review.tsv`), so a rerun of the generator would undo it unless the data modules are brought in line first.
 
