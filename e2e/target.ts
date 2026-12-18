@@ -20,3 +20,14 @@ export function rscPayload(request: APIRequestContext, path: string): Promise<AP
 export function rscFile(path: string): string {
   return CLOUDFLARE ? `${path}.txt` : `${path}.rsc`;
 }
+
+/**
+ * WebKit reports every prefetch that a navigation cancels as a failed load "due to access control checks", in the
+ * console and as a rejected fetch: the browser describing its own cancellation, not an error on the page. A prefetch
+ * is either an RSC payload, whose URL carries the _rsc hash (URL-safe, so '-' as well as word characters), or, in a
+ * static export only, the HEAD request with which the router first checks that a linked page exists, sent to the page's
+ * own URL with no query (fetchRouteOnCacheMiss in next/dist/client/components/segment-cache/cache.js).
+ */
+export function cancelledPrefetch(text: string): boolean {
+  return /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text) || (CLOUDFLARE && /^[^\s?]+ due to access control checks\.?\s*$/.test(text));
+}

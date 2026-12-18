@@ -3,7 +3,7 @@ import { expect, test, type APIRequestContext, type Page } from '@playwright/tes
 import AxeBuilder from '@axe-core/playwright';
 import { formatCount } from '../src/lib/content/open-data';
 import { untranslatedEntity } from './i18n-samples';
-import { CLOUDFLARE, rscPayload } from './target';
+import { CLOUDFLARE, cancelledPrefetch, rscPayload } from './target';
 import { expectUrl } from './url';
 
 /** Stable pages, also measured by Lighthouse CI (lighthouserc.js). */
@@ -302,7 +302,7 @@ test.describe('navigation', () => {
    * (scripts/build-cloudflare.ts removes the `__next._full.txt` copies no browser asks for). A file the router wants
    * and the host lacks is a 404 here, and a soft navigation that fell back to a full page load loses the marker.
    */
-  test('soft navigation and link prefetching ask only for files the host serves', async ({ page, baseURL, browserName }) => {
+  test('soft navigation and link prefetching ask only for files the host serves', async ({ page, baseURL }) => {
     const errors = collectErrors(page);
     const failed: string[] = [];
     const payloads: string[] = [];
@@ -312,9 +312,9 @@ test.describe('navigation', () => {
       if (r.status() >= 400) failed.push(`${r.status()} ${r.request().method()} ${url.pathname}`);
       if (url.pathname.endsWith('.txt')) payloads.push(decodeURIComponent(url.pathname));
     });
-    // The router cancels prefetches that a navigation made needless, and WebKit logs each cancelled fetch as an error
-    // ending "due to access control checks." Every response the host gave, and so every missing file, is in `failed`.
-    const hostErrors = () => errors.filter((e) => browserName !== 'webkit' || !e.endsWith(' due to access control checks.'));
+    // Prefetches that a navigation made needless are cancelled, which WebKit logs as errors (cancelledPrefetch in
+    // ./target); every response the host gave, and so every missing file, is in `failed`.
+    const hostErrors = () => errors.filter((e) => !cancelledPrefetch(e));
     const settle = async () => {
       // Links prefetch as they scroll into view.
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

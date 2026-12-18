@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { cancelledPrefetch } from './target';
 
 /**
  * Entity pages load without an uncaught error or a console error, above all React's hydration mismatch (error #418),
@@ -69,11 +70,11 @@ test.describe('entity pages hydrate without a mismatch', () => {
       test.slow();
       const errors: string[] = [];
       // WebKit reports each prefetch that the next navigation cancels as a load failed "due to access control checks"
-      // (as e2e/learning.spec.ts notes): the browser describing its own cancellation, not an error on the page.
+      // (cancelledPrefetch in ./target): the browser describing its own cancellation, not an error on the page.
       // Firefox likewise logs each image or font download that the next navigation cuts short: an image as "corrupt or
       // truncated" (the same image decodes when its page is left to load), a font as failed with NS_BINDING_ABORTED.
       const cancelledLoad = (text: string) =>
-        /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text) ||
+        cancelledPrefetch(text) ||
         /^\[JavaScript Error: "Image corrupt or truncated\." \{file: "https?:/.test(text) ||
         /downloadable font: download failed .*status=2152398850\b/.test(text);
       page.on('pageerror', (e) => !cancelledLoad(e.message) && errors.push(e.message));
