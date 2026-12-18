@@ -17,7 +17,8 @@ Both files have the columns the phase 3 brief sets, and one more at the end, `et
 
 The telling is read in the edition registered as `src.pansikar-1930-ramayana-of-valmiki`: The Ramayana of Valmiki, with the Tilaka of Rama, edited by Wasudev Laxman Shastri Pansikar, fourth revised edition, Nirnaya Sagar Press, Bombay, 1930.
 The scan used is archive.org `dli.ernet.536324`, one volume of 1,170 leaves with all seven kandas and a subject index (vishayasuci) on leaves 1164 to 1166.
-Design decision 10 explains why this edition stands for the vulgate: no record of the Gita Press Gorakhpur edition could be verified.
+Design decision 10 explains why this edition stands for the vulgate: no record of the Gita Press Gorakhpur edition could be verified when the sweep was made.
+The Gita Press edition was registered later (`src.gitapress-2006-srimad-valmiki-ramayana`, 2026-12-17) as a second edition of the telling; the rows and statements of this sweep stay cited to the Nirnaya Sagar Press edition.
 
 ## E-text basis and licences
 

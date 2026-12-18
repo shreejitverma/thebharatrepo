@@ -30,6 +30,7 @@
   family: valmiki
   editions:
     - src.pansikar-1930-ramayana-of-valmiki
+    - src.gitapress-2006-srimad-valmiki-ramayana
 - id: mbh-ramopakhyana
   label: Ramopakhyana of the Mahabharata
   text: text.mahabharata
@@ -44,6 +45,16 @@
   family: sanskrit-later
   editions:
     - src.baijnath-1913-adhyatma-ramayana
+- id: ananda
+  label: Ananda Ramayana
+  family: sanskrit-later
+  editions:
+    - src.nagar-2006-ananda-ramayana
+- id: adbhuta
+  label: Adbhuta Ramayana
+  family: sanskrit-later
+  editions:
+    - src.chhawchharia-2010-adbhuta-ramayana
 - id: raghuvamsha
   label: Raghuvamsha of Kalidasa
   family: sanskrit-later
@@ -54,6 +65,13 @@
   family: sanskrit-later
   editions:
     - src.belvalkar-1915-ramas-later-history
+- id: kamban
+  label: Kamba Ramayanam of Kampan
+  text: text.kamba-ramayanam
+  family: regional
+  editions:
+    - src.gnanasambandan-2012-kampa-ramayanam
+    - src.sundaram-1992-kamba-ramayanam
 - id: tulsidas
   label: Ramcharitmanas of Tulsidas
   text: text.ramcharitmanas
@@ -71,6 +89,7 @@
   family: jain
   editions:
     - src.jacobi-1962-paumacariyam-part-1
+    - src.jacobi-1968-paumacariyam-part-2
 - id: ravishena-padmapurana
   label: Padmapurana of Ravishena
   family: jain
@@ -88,6 +107,22 @@
   family: southeast-asian
   editions:
     - src.jacob-1986-reamker
+- id: kakawin
+  label: Old Javanese Kakawin Ramayana
+  family: southeast-asian
+  editions:
+    - src.kern-1900-ramayana
+    - src.santoso-1980-ramayana-kakawin
+- id: ramakien
+  label: Ramakien
+  family: southeast-asian
+  editions:
+    - src.olsson-1968-ramakien
+- id: hikayat-seri-rama
+  label: Hikayat Seri Rama
+  family: southeast-asian
+  editions:
+    - src.shellabear-1964-hikayat-seri-rama
 - id: mbh-ce
   label: Mahabharata, critical edition
   text: text.mahabharata
