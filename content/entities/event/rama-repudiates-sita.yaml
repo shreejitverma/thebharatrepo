@@ -1,0 +1,88 @@
+id: event.rama-repudiates-sita
+type: event
+kind: dharma
+names:
+  en: "Sita brought before Rama; his repudiation"
+  iast: "Sītāpratyākhyāna"
+  native: "सीताप्रत्याख्यान"
+summary: >-
+  In the Valmiki Ramayana, after the victory Rama has Sita bathed, adorned and brought before him in
+  the presence of the vanaras and rakshasas. In anger he tells her that he fought to wipe out the
+  insult to himself and his house, not for her sake, that her stay in another man's house has put her
+  conduct in doubt, and that she is free to go where she likes. Sita weeps; her answer and her entry
+  into the fire follow.
+summaries:
+  kids: >-
+    In the Ramayana, after the war Rama sends for Sita. In front of everyone he speaks to her harshly,
+    saying he fought to protect his family's honour and that she may go wherever she wishes. Sita is
+    deeply hurt and weeps. What happens next is told in the story of the fire.
+  teen: >-
+    This is one of the hard episodes of the epic, and the archive tells it as the text does. Before an assembly, an angry Rama says the war
+    restored his honour, casts doubt on Sita's time in Ravana's house and releases her. Even his allies
+    are troubled by his manner. The text gives his words in full and leaves the reply to Sita, who
+    answers him in the next sarga before entering the fire.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama tells Vibhishana to bring Sita, bathed and adorned; he stops the clearing of the crowd, saying
+      there is no fault in a woman being seen in war or hardship, and Lakshmana, Sugriva and Hanuman,
+      reading his manner, sense that he is displeased with her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.102.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.102.23-32" }
+  - text: >-
+      Rama tells Sita that he has done what a man must to avenge an insult, and that the war was fought
+      to guard his good name and his house, not for her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.103.13-16" }
+  - text: >-
+      Saying that her conduct has come into doubt because she lived in Ravana's house, Rama releases her
+      to go wherever she wishes and tells her she may set her mind on Lakshmana, Bharata, Sugriva or
+      Vibhishana as she pleases; Sita weeps at his words.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.103.17-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: event.sita-enters-fire }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.102-103" }
+sequence: { corpus: ramayana, book: 6, order: 102 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

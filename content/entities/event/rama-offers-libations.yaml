@@ -1,0 +1,91 @@
+id: event.rama-offers-libations
+type: event
+kind: dharma
+names:
+  en: "Rama offers water and food to his dead father"
+  iast: "Daśarathodakakriyā"
+  native: "दशरथोदकक्रिया"
+summary: >-
+  In the Valmiki Ramayana, Bharata tells Rama at Chitrakuta that Dasharatha has died, and Rama falls senseless.
+  He then goes down to the Mandakini with his brothers and Sita, offers water to his father facing south, and
+  lays out a paste of ingudi fruit on darbha grass. The army hears their mourning and hurries to the
+  hermitage, and Vasishtha brings the queens.
+summaries:
+  kids: >-
+    In the Ramayana, Rama learns from Bharata that their father has died, and he faints with grief. He goes
+    to the river to offer water for his father and gives him the simple forest food he eats himself. Then
+    the queens and the whole army come to find him.
+  teen: >-
+    The news of Dasharatha's death reaches Rama only at Chitrakuta. A forest prince, he performs the rites
+    with what the forest gives: river water and a cake of ingudi fruit, saying that a man's gods eat what
+    he eats. Kausalya, seeing the humble offering, is more grieved than by anything else.
+region: "Chitrakuta in epic geography"
+location: { name: "Chitrakoot (Kamadgiri) (traditional site)", lat: 25.1800, lon: 80.8700 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bharata tells Rama that the king went to heaven while he was in Kekaya and Rama in the forest, and asks
+      him to offer water to their father; Rama falls to the ground like a tree cut down by an axe, and on
+      waking grieves that he could not perform his father's funeral rites.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.95.5-14" }
+  - text: >-
+      At a ford of the Mandakini Rama offers a handful of water facing south, then sets ingudi paste mixed
+      with jujube on darbha grass, telling his father that what a man eats is what his gods eat.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.95.24-31" }
+  - text: >-
+      Vasishtha brings the queens; Kausalya sees the ingudi offering left on the ground and grieves that a
+      king who ruled the earth should be given such food, and Rama clasps the feet of his mothers and of
+      Vasishtha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.96.1-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.96.15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.96.24-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: located-at, target: site.chitrakuta }
+  - { kind: related-to, target: event.death-of-dasharatha }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.95-96" }
+sequence: { corpus: ramayana, book: 2, order: 95 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

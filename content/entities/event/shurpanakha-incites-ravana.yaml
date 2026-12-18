@@ -1,0 +1,82 @@
+id: event.shurpanakha-incites-ravana
+type: event
+kind: dharma
+names:
+  en: "Shurpanakha rouses Ravana against Rama"
+  iast: "Śūrpaṇakhārāvaṇasaṃvāda"
+  native: "शूर्पणखारावणसंवाद"
+summary: >-
+  In the Valmiki Ramayana, after Rama destroys the rakshasas of Janasthana, the disfigured Shurpanakha
+  goes to Lanka and rebukes Ravana before his ministers for not knowing what has happened. She
+  describes Rama, Lakshmana and Sita and urges him to kill the brothers and take Sita as his wife.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Seeing the fourteen thousand rakshasas with Khara, Dushana and Trishiras killed by Rama alone,
+      Shurpanakha goes to Lanka, where the text describes Ravana among his ministers: ten-headed and
+      twenty-armed, scarred by the gods' weapons, the taker of Kubera's Pushpaka, and safe in battle from
+      every being except man.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.1-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.7-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.18" }
+  - text: >-
+      Before the ministers she calls him a careless king without spies, lost in pleasure, who has not even
+      learned that Janasthana has been laid waste.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.31.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.31.10-13" }
+  - text: >-
+      When Ravana asks who Rama is, she describes the brothers' prowess and Sita's beauty, says Sita would
+      be a fitting wife for him, and urges him to kill Rama and Lakshmana and take her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.32.1-5" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.32.12-22" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.khara }
+  - { kind: located-at, target: site.lanka }
+  - { kind: related-to, target: event.battle-of-janasthana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.30-32" }
+sequence: { corpus: ramayana, book: 3, order: 30 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

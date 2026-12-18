@@ -1,0 +1,55 @@
+id: person.sumati-of-vishala
+type: person
+kind: person
+names:
+  en: Sumati (king of Vishala)
+  iast: Sumati Vaiśālika
+  native: सुमति
+  qualifier: "king of Vishala, son of Kakutstha"
+summary: >-
+  Sumati is the reigning king of Vishala when Vishvamitra brings Rama and Lakshmana there on the way to
+  Mithila. Vishvamitra traces the kings of Vishala from Vishala, a son of Ikshvaku, down to Sumati; the king
+  comes out to greet the sage, honours the two princes as guests and lodges the party for a night.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vishvamitra recites the kings of Vishala, founded by Ikshvaku's son Vishala, down to Kakutstha,
+      whose son Sumati now rules the city.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.46.11-12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.46.16-17" }
+  - text: >-
+      Hearing that Vishvamitra has come, Sumati goes out to meet him, asks who the two youths are, and on
+      learning that they are Dasharatha's sons receives them with full honour; they stay one night and go
+      on to Mithila.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.46.20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.1-9" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.46.17" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

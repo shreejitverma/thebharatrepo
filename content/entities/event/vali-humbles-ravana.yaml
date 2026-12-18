@@ -1,0 +1,94 @@
+id: event.vali-humbles-ravana
+type: event
+kind: dharma
+names:
+  en: "Vali carries Ravana across the four oceans"
+  iast: "Vālinā rāvaṇadharṣaṇam"
+  native: "वालिना रावणधर्षणम्"
+summary: >-
+  In the Uttarakanda, Ravana comes to Kishkindha to challenge Vali and finds him at his twilight
+  worship by the southern ocean. Vali catches the creeping Ravana under his arm and carries him
+  through the sky to the western, northern and eastern oceans, worshipping at each, then drops him at
+  Kishkindha; amazed, Ravana asks for his friendship, and they become brothers before fire.
+summaries:
+  kids: >-
+    Ravana tries to sneak up on Vali, the mighty monkey king, while he is praying by the sea. Vali
+    grabs Ravana, tucks him under his arm and flies to all four oceans to say his prayers, before
+    letting him go. Ravana is so amazed by Vali's strength that he asks to be his friend.
+  teen: >-
+    This story, told by Agastya, shows Ravana humbled by a vanara long before Rama meets Vali. Vali
+    barely notices the attack, finishes his rites at four oceans with Ravana dangling from his side,
+    and then laughs at him. Agastya tells the story to Rama long after Rama's own encounter with
+    Vali in the Kishkindhakanda, and it ends in a brotherhood sworn before fire.
+region: "Kishkindha and the four oceans in epic geography"
+location: { name: "Kishkindha (traditional site, Hampi)", lat: 15.335, lon: 76.46 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      At Kishkindha, Vali's minister Tara, father of Tara, tells Ravana that Vali has gone to
+      perform his twilight worship at the four oceans, and warns him by the heaps of bones of those
+      who challenged Vali.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.3-9" }
+  - text: >-
+      Ravana flies to the southern ocean and creeps up to seize Vali, who catches him under his
+      arm and carries him to the western, northern and eastern oceans, performing his rites at
+      each, and lets him go in a grove at Kishkindha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.10-32" }
+  - text: >-
+      Astonished at Vali's strength and speed, Ravana asks for a lasting friendship in which all
+      they have is shared, and the two kindle a fire and become brothers; Ravana stays a month at
+      Kishkindha.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.34.33-43" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.vali }
+  - { kind: related-to, target: person.tara-vanara }
+  - { kind: related-to, target: site.kishkindha, note: "Vali's city, where the episode begins and ends (7.34.3, 7.34.41)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.34" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.34" }
+sequence: { corpus: ramayana, book: 7, order: 34 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

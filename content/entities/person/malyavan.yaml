@@ -59,6 +59,13 @@ bonds:
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.5.5" }
     note: His mother is Devavati, daughter of the gandharva Gramani.
+  - bond: child-of
+    target: person.devavati
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.5" }
 tags:
   - ramayana
   - rakshasa

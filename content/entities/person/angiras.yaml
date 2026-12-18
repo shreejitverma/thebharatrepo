@@ -1,0 +1,52 @@
+id: person.angiras
+type: person
+kind: person
+names:
+  en: Angiras
+  iast: Aṅgiras
+  native: अङ्गिरस्
+  qualifier: "Prajapati, father of Gargya"
+summary: >-
+  Angiras is one of the Prajapatis of old in Jatayu's account of creation. In the Uttara Kanda he is the
+  father of the brahmarshi Gargya, and seers of the lines of Bhrigu and Angiras are the ones who curse the
+  young Hanuman.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Jatayu lists Angiras among the Prajapatis of former times.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.6-8" }
+  - text: >-
+      Angered by the boy Hanuman, the great seers born in the lines of Bhrigu and Angiras curse him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.36.32" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.8" }
+tags:
+  - ramayana
+  - rishi
+  - prajapati
+review:
+  status: draft
+  author: claude-opus-5-5

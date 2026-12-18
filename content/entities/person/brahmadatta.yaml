@@ -1,0 +1,61 @@
+id: person.brahmadatta
+type: person
+kind: person
+names:
+  en: Brahmadatta
+  iast: Brahmadatta
+  native: ब्रह्मदत्त
+  qualifier: "king of Kampilya, son of Chuli"
+summary: >-
+  Brahmadatta, king of Kampilya, is the mind-born son that the celibate sage Chuli grants to the unmarried
+  gandharvi Somada in return for her service. King Kushanabha gives him his hundred daughters, and as he takes
+  the hand of each she is freed from the deformity the wind god had inflicted.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Pleased with the service of the gandharvi Somada, who asks for a son though she has no husband, the
+      celibate sage Chuli gives her a son born of his mind, Brahmadatta, who rules at Kampilya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.11-19" }
+  - text: >-
+      Kushanabha gives his hundred daughters to Brahmadatta; as he takes their hands in turn they are no
+      longer bent, and Kushanabha rejoices to see them released from Vayu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.20-24" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.32.18" }
+bonds:
+  - bond: child-of
+    target: person.somada
+    role: mother
+    parentage: boon
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.32.16-18" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

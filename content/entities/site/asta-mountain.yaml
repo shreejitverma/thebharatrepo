@@ -1,0 +1,61 @@
+id: site.asta-mountain
+type: site
+kind: site
+names:
+  en: "Asta mountain"
+  iast: "Astaparvata"
+  native: अस्तपर्वत
+  qualifier: "the sunset mountain at the western limit"
+summary: >-
+  In the Valmiki Ramayana, Asta is the mountain of sunset at the western edge of the world. The Sun reaches
+  it in half a muhurta after leaving Meru, and on its peak stands Varuna's palace, built by Vishvakarman. It
+  is the limit of the western search.
+region: "The western limit, in epic cosmography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      After being worshipped at Meru at evening, the Sun passes unseen to the Asta mountain, covering ten
+      thousand yojanas in half a muhurta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.36-37" }
+  - text: >-
+      On its peak stands a great palace built by Vishvakarman, the home of Varuna who holds the noose;
+      Sugriva tells the western party to return within the month after reaching Asta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.38-39" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.41.46" }
+relations:
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.vishvakarman }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.41.36" }
+tags: [ramayana, mountain, cosmography]
+review: { status: draft, author: claude-opus-5-5 }

@@ -162,6 +162,8 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 3. Sources and the ledger, `docs/ramayana/ledger.csv`.
    The ledger is swept kanda by kanda from the critical text, then the vulgate-only passages, then each retelling, and every locator is mechanically checked against the e-text index.
    The sweep of the critical text is done: [`ledger.md`](ledger.md) describes the method and the columns as built, and [`kinship.csv`](kinship.csv) holds the kinship statements.
+   The vulgate-only passages and six retellings are swept too, each independently reviewed: [`ledger.md`](ledger.md), "Telling sweeps", lists them.
+   The Ramcharitmanas, the Krittivasi Ramayana, Ravishena's Padmapurana, the Reamker and Part II of the Paumacariya are not swept yet; [`tellings/sources.md`](tellings/sources.md) says what each needs.
 4. Houses, one pull request each: Ikshvaku and Videha; Pulastya and Lanka; vanaras, rikshas and birds; rishis and devas.
 5. Events, places, the route, objects and ideas.
 6. Tellings and their comparison.

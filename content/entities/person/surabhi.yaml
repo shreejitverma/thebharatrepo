@@ -1,0 +1,58 @@
+id: person.surabhi
+type: person
+kind: person
+names:
+  en: Surabhi
+  iast: Surabhi
+  native: सुरभि
+  shared:
+    - Kamadhenu
+    - Kamadhuk
+  qualifier: "divine cow, mother of cattle"
+summary: >-
+  Surabhi is the divine cow honoured by the gods. Bharata tells Kaikeyi how Surabhi wept when she saw two of her
+  sons, oxen exhausted under the plough, and argues that if the mother of thousands grieves so for two, Kausalya
+  cannot live without her only son. Jatayu makes her a daughter of Krodhavasha and the mother of Rohini, from
+  whom cattle come.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Bharata tells Kaikeyi that Surabhi's tears fell on Indra when she saw two of her sons toiling under the
+      plough, and that her grief for two among thousands shows what Kausalya suffers for her only son.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.68.15-25" }
+  - text: >-
+      In Jatayu's account of the creatures, Surabhi is a daughter of Krodhavasha and bears Rohini, mother of
+      cattle, and Gandharvi, mother of horses.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.21-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.27-28" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.68.15" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

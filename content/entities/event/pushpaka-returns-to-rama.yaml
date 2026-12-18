@@ -1,0 +1,74 @@
+id: event.pushpaka-returns-to-rama
+type: event
+kind: dharma
+names:
+  en: "The Pushpaka returns to Rama"
+  iast: "Puṣpakapratyāgamana"
+  native: "पुष्पकप्रत्यागमन"
+summary: >-
+  In the Uttarakanda, after the allies leave, the Pushpaka speaks to Rama from the sky: Kubera has
+  told the chariot that Rama won it by defeating Ravana and has sent it back to carry him. Rama
+  honours it and lets it go, to return whenever he calls it to mind, and Bharata describes the
+  wonders of Rama's reign.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The Pushpaka tells Rama that it went to Kubera at Rama's command, and that Kubera declared it
+      won by Rama through Ravana's defeat and ordered it to serve him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.40.2-9" }
+  - text: >-
+      Rama worships the chariot with parched grain, flowers and perfumes and sends it away, telling
+      it to come back whenever he thinks of it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.40.10-11" }
+  - text: >-
+      Bharata tells Rama that under his rule more than a month has passed with no mortal falling ill, even the
+      old do not die, women bear sons and the rain falls in season, and that the people pray he may
+      reign long.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.40.12-17" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: artifact.pushpaka, note: "The chariot returns to serve Rama (7.40.3-11)" }
+  - { kind: related-to, target: person.kubera, note: "Sends the Pushpaka back to Rama (7.40.4-8)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.40" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.40" }
+sequence: { corpus: ramayana, book: 7, order: 40 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,57 @@
+id: person.adhurtarajasa
+type: person
+kind: person
+names:
+  en: Adhurtarajasa
+  iast: Ādhūrtarajasa
+  native: आधूर्तरजस
+  alternates:
+    - Asurtarajasa
+  qualifier: "son of Kusha, founder of Dharmaranya"
+summary: >-
+  Adhurtarajasa is one of the four sons of Kusha by Vaidarbhi in Vishvamitra's account of his family, and the
+  founder of the city of Dharmaranya.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In Vishvamitra's account, Kusha's four sons each found a city at their father's bidding, and King
+      Adhurtarajasa builds Dharmaranya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1-5" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1" }
+bonds:
+  - bond: child-of
+    target: person.kusha-son-of-brahma
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.31.1" }
+tags:
+  - ramayana
+  - kushika
+review:
+  status: draft
+  author: claude-opus-5-5

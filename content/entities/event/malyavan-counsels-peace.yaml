@@ -1,0 +1,75 @@
+id: event.malyavan-counsels-peace
+type: event
+kind: dharma
+names:
+  en: "Malyavan's counsel and the defence of Lanka"
+  iast: "Mālyavadvākya"
+  native: "माल्यवद्वाक्य"
+summary: >-
+  In the Valmiki Ramayana, hearing the drums of Rama's approaching army, Ravana consults his
+  ministers. The aged rakshasa Malyavan advises a treaty with Rama and the return of Sita, arguing
+  that dharma is the side of the gods and adharma that of the rakshasas. Ravana rejects him in
+  anger, Malyavan withdraws, and Ravana posts his commanders at Lanka's four gates.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Malyavan tells Ravana that a king should make peace when he is weaker or equal and urges a
+      treaty with Rama and the return of Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.26.5-10" }
+  - text: >-
+      Ravana rejects the advice angrily, and Malyavan, abashed, blesses the king and goes home.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.27.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.27.14-15" }
+  - text: >-
+      Ravana places Prahasta at the eastern gate, Mahaparshva and Mahodara at the southern, Indrajit
+      at the western, Shuka and Sarana at the northern, where he himself will stand, and Virupaksha
+      in the centre.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.27.17-20" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.malyavan }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.prahasta }
+  - { kind: related-to, target: person.indrajit }
+  - { kind: related-to, target: person.shuka }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.sarana, note: "Posted with Shuka at the northern gate (6.27.17-20)" }
+  - { kind: related-to, target: person.virupaksha-general, note: "Posted in the centre (6.27.17-20)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.26-27" }
+sequence: { corpus: ramayana, book: 6, order: 26 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

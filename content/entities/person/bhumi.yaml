@@ -1,0 +1,57 @@
+id: person.bhumi
+type: person
+kind: person
+names:
+  en: Bhumi
+  iast: Bhūmi
+  native: भूमि
+  alternates:
+    - Dharani
+    - Bhudevi
+    - Earth goddess
+  shared:
+    - Madhavi
+  qualifier: "the earth goddess, who receives Sita"
+summary: >-
+  The earth goddess, called Dharani in the text, receives Sita at the end of the Uttara Kanda. When Sita swears
+  before the assembly that, as she has never thought of any man but Rama, the goddess Madhavi should open a way
+  for her, a divine throne borne on the heads of nagas rises from the ground; the goddess takes Sita in her
+  arms, seats her on it, and Sita passes into Rasatala under a rain of flowers.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sita calls on the goddess to open the earth for her if she has been true to Rama; a throne carried by
+      nagas rises, the goddess Dharani welcomes Sita and seats her on it, and Sita enters Rasatala.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.88.9-14" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.88.10" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.88.10" }
+relations:
+  - { kind: related-to, target: event.sita-enters-earth }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,58 @@
+id: person.durdhara
+type: person
+kind: person
+names:
+  en: Durdhara
+  iast: Durdhara
+  native: दुर्धर
+  qualifier: one of Ravana's five generals, killed by Hanuman
+summary: >-
+  Durdhara is one of the five generals Ravana sends against Hanuman. He wounds Hanuman in the head with five arrows,
+  and Hanuman lands on his chariot and wrecks it, killing him. Yet the text names a Durdhara among the counsellors
+  seated around Ravana when the captured Hanuman is brought in, and does not reconcile the two.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Hanuman drops on Durdhara's chariot from the sky, smashing its eight horses and axle, and Durdhara falls
+      lifeless to the ground.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.20-26" }
+  - text: >-
+      When Hanuman is brought before Ravana, Durdhara is named first among the counsellors seated with the king.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.47.11" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.44.2" }
+bonds:
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.24-26" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

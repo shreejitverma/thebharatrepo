@@ -1,0 +1,71 @@
+id: artifact.kaladanda
+type: artifact
+kind: dharma
+names:
+  en: "Kaladanda"
+  iast: "Kāladaṇḍa"
+  native: "कालदण्ड"
+  alternates:
+    - "Yama's staff"
+  qualifier: "the staff of Time wielded by Yama"
+summary: >-
+  In the Valmiki Ramayana, the staff of Time that Yama wields, made by Brahma for the death of
+  creatures. In the Uttarakanda Yama raises it against Ravana, but Brahma stops him, since the staff
+  never fails and its blow would falsify the boon he gave Ravana, and Yama leaves the field.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The epic compares arrows and maces to it in battle; in Yama's realm the Kaladanda stands in bodily
+      form beside Yama on his chariot.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.85" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.14.12" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.22.5" }
+  - text: >-
+      After seven nights of battle Yama lifts the unfailing staff, ringed with the nooses of Time, to
+      strike Ravana, and all beings flee the field.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.22.26-31" }
+  - text: >-
+      Brahma tells Yama that he made the staff long ago and that it never fails to kill, so its blow
+      would make his boon to Ravana false either way; Yama turns it aside and vanishes with his chariot.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.22.32-41" }
+relations:
+  - { kind: related-to, target: person.yama, note: "Wields the staff (7.22.27)" }
+  - { kind: related-to, target: person.brahma, note: "Made it and stops its use (7.22.35)" }
+  - { kind: related-to, target: person.ravana, note: "Spared from it by Brahma's word (7.22.36-38)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.59.85" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.14.12" }
+tags: [ramayana, weapon, yama]
+review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,71 @@
+id: artifact.brahmadanda
+type: artifact
+kind: dharma
+names:
+  en: "Brahmadanda"
+  iast: "Brahmadaṇḍa"
+  native: "ब्रह्मदण्ड"
+  alternates:
+    - "Vasishtha's staff"
+  qualifier: "Vasishtha's staff of brahmanic power"
+summary: >-
+  In the Valmiki Ramayana, the staff of Vasishtha, charged with brahmanic power, with which he swallows
+  every weapon Vishvamitra hurls at him, the Brahma weapon included. Its victory persuades Vishvamitra
+  that a brahmin's power exceeds a warrior's, and he turns to austerity.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      When Vishvamitra attacks his hermitage, Vasishtha raises his staff, blazing like the fire of time;
+      it quenches the Agneya weapon and swallows the long list of weapons Vishvamitra had won from
+      Shiva.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.54.28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.4-13" }
+  - text: >-
+      Vishvamitra then looses the Brahma weapon, and Vasishtha swallows it too with the staff, which
+      flares in his raised hand while flames stream from his pores, until the sages beg him to restrain
+      his power.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.14-22" }
+  - text: >-
+      Defeated, Vishvamitra declares that one staff of brahmanic power has undone all his weapons and
+      resolves on the austerity that makes a brahmin.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.23-24" }
+relations:
+  - { kind: related-to, target: person.vasishtha, note: "Wields the staff (1.55.5)" }
+  - { kind: related-to, target: person.vishvamitra, note: "His weapons are swallowed by it (1.55.23)" }
+  - { kind: related-to, target: event.vishvamitra-shabala, note: "The contest in which it is used (1.55.5-19)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.55.5" }
+tags: [ramayana, weapon, vasishtha, vishvamitra]
+review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,47 @@
+id: person.simhika-mother-of-rahu
+type: person
+kind: person
+names:
+  en: Simhika (mother of Rahu)
+  native: सिंहिका
+  qualifier: mother of Rahu; not the shadow-seizing rakshasi
+summary: >-
+  Simhika is named in the Uttara Kanda only as the mother of Rahu, who is called Simhika's son when he goes angrily to
+  Indra's palace after the infant Hanuman leaps at the sun. Nothing in the text identifies her with the shadow-seizing
+  rakshasi of the ocean whom Hanuman kills.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      In Agastya's account of Hanuman's childhood, Rahu, called the son of Simhika, goes in anger to Indra's palace to
+      complain that the sun he was to seize has been taken by another.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.35.33" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.35.33" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.35.33" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

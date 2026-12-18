@@ -1,0 +1,52 @@
+id: person.durmukha-vanara
+type: person
+kind: person
+names:
+  en: Durmukha (vanara)
+  iast: Durmukha (vānara)
+  native: दुर्मुख
+  qualifier: "vanara chief, slayer of Samunnata"
+summary: >-
+  Durmukha is a vanara troop leader, not the rakshasa of the same name. He comes to Sugriva's muster with two
+  koti of followers; the spy Shardula counts him with Sumukha and Vegadarshin as Death made in vanara form; and
+  in battle he crushes Samunnata, one of Prahasta's counsellors, with an uprooted tree.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Durmukha arrives at Sugriva's muster surrounded by two koti of vanaras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.38.29" }
+  - text: >-
+      Uprooting a great tree, Durmukha strikes down Samunnata, a counsellor of Prahasta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.17" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.38.29" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

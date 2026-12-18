@@ -58,6 +58,13 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.24.1" }
+  - bond: child-of
+    target: person.shailusha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.22" }
 tags:
   - ramayana
   - rakshasa

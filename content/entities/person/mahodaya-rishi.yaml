@@ -1,0 +1,57 @@
+id: person.mahodaya-rishi
+type: person
+kind: person
+names:
+  en: Mahodaya (sage)
+  iast: Mahodaya Ṛṣi
+  native: महोदय ऋषि
+  qualifier: sage cursed by Vishvamitra
+summary: >-
+  Mahodaya is a sage who, with the sons of Vasishtha, refuses Vishvamitra's summons to the sacrifice for
+  Trishanku and speaks scornfully of it. Vishvamitra curses him to become a Nishada, despised in all the
+  worlds. He is not the city of the same name.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      The brahmins come from every land to Vishvamitra's sacrifice for Trishanku except Mahodaya, who
+      joins the sons of Vasishtha in scorning it, and Vishvamitra curses him to fall to the state of a
+      Nishada.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.58.12" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.58.16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.58.21" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.58.12" }
+bonds:
+  - bond: cursed-by
+    target: person.vishvamitra
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.58.21" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

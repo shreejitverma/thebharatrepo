@@ -1,0 +1,63 @@
+id: person.yupaksha-general
+type: person
+kind: person
+names:
+  en: Yupaksha
+  iast: Yūpākṣa
+  native: यूपाक्ष
+  qualifier: general and minister of Ravana
+summary: >-
+  Yupaksha is one of the five generals Ravana sends against Hanuman, who kills him together with Virupaksha. In the
+  Yuddha Kanda, however, Yupaksha appears as Ravana's minister and tells the newly woken Kumbhakarna of the danger
+  Rama has brought on Lanka; the text does not reconcile the two.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      After Durdhara's death Yupaksha and Virupaksha strike Hanuman with maces, and he kills both with a sala tree.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.27-30" }
+  - text: >-
+      Yupaksha, the king's minister, tells Kumbhakarna that a vanara has burned Lanka and killed Aksha, and that Rama
+      has spared Ravana in battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.48.61-66" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.44.2" }
+bonds:
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.27-30" }
+  - bond: minister-of
+    target: person.ravana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.48.61" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

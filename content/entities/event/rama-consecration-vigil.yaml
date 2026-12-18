@@ -1,0 +1,80 @@
+id: event.rama-consecration-vigil
+type: event
+kind: dharma
+names:
+  en: "Rama's vigil on the eve of the consecration"
+  iast: "Rāmābhiṣekopavāsa"
+  native: "रामाभिषेकोपवास"
+summary: >-
+  In the Valmiki Ramayana, Dasharatha, troubled by ill dreams and portents, tells Rama he will be
+  consecrated the very next day while Bharata is away. Rama and Sita fast and keep vigil in the shrine
+  of Vishnu, and Ayodhya decorates itself for the rite.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Dasharatha calls Rama back and tells him he will be consecrated as heir the next day under the
+      asterism Pushya: the king has seen dreadful dreams and falling meteors and wants the rite done
+      before his resolve can waver, and he judges the time right while Bharata is away from the city.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.4.16-22" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.4.25-27" }
+  - text: >-
+      At the king's bidding Vasishtha has Rama and Sita undertake a fast; Rama offers oblations to
+      Narayana and spends the night in silence with Sita on a bed of kusha grass in the shrine of Vishnu.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.5.1-2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.5.8-10" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.6.1-4" }
+  - text: >-
+      Hearing of the fast, the citizens adorn Ayodhya's shrines, crossroads and streets with banners,
+      flowers and rows of lamps, and people from the countryside crowd into the city to see the
+      consecration.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.6.9-13" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.6.17-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.6.25-26" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.4-6" }
+sequence: { corpus: ramayana, book: 2, order: 4 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

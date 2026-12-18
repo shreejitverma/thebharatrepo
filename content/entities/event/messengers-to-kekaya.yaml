@@ -1,0 +1,71 @@
+id: event.messengers-to-kekaya
+type: event
+kind: dharma
+names:
+  en: "Messengers are sent to fetch Bharata from Kekaya"
+  iast: "Kekayadūtapreṣaṇa"
+  native: "केकयदूतप्रेषण"
+summary: >-
+  In the Valmiki Ramayana, Vasishtha sends swift messengers to Rajagriha in Kekaya to bring Bharata
+  and Shatrughna home, ordering them to say nothing of Rama's exile or the king's death. Their route
+  runs west past Hastinapura through Panchala and Kurujangala and across the rivers of the north-west
+  to Girivraja.
+region: "From Ayodhya to the Kekaya country in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vasishtha sends Siddhartha, Vijaya, Jayanta, Ashoka and Nandana on swift horses to Rajagriha, the
+      Kekaya city where Bharata and Shatrughna are staying, with fine garments and ornaments for the king
+      and for Bharata, to say only that the priest and ministers call Bharata home on urgent business.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.62.2-9" }
+  - text: >-
+      He orders them not to tell Bharata that Rama has gone into exile or that his father is dead.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.62.8" }
+  - text: >-
+      The messengers cross the Ganga at Hastinapura and go west through Panchala and Kurujangala, pass the
+      river Sharadanda and enter the city of Kulinga, cross the Bahlika country by Mount Sudaman, see
+      Vishnu's footprint, the Vipasha and the Shalmali, and reach Girivraja.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.62.10-14" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.62" }
+sequence: { corpus: ramayana, book: 2, order: 62 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,99 @@
+id: event.sages-visit-rama-after-coronation
+type: event
+kind: dharma
+names:
+  en: "Sages visit Rama after his coronation"
+  iast: "Ṛṣīṇām āgamanam"
+  native: "ऋषीणाम् आगमनम्"
+summary: >-
+  In the Uttarakanda, once Rama has regained his kingdom, sages of the east, south and west, Agastya
+  among them, and the seven great seers come to his palace to congratulate him. They praise the
+  killing of Indrajit above that of Ravana and Kumbhakarna, and Rama's question why opens Agastya's
+  long account of the rakshasas that fills the first part of the book.
+summaries:
+  kids: >-
+    After Rama becomes king, many wise sages come to his palace to congratulate him on defeating
+    Ravana. They say that beating Ravana's son Indrajit was the most amazing deed of all. Rama is
+    curious why, and the sage Agastya begins to tell him the whole story of the rakshasas.
+  teen: >-
+    This scene is the frame of the Uttarakanda's first long section. The sages single out Indrajit,
+    a warrior no being could kill and a master of illusion, and Rama asks how he could surpass his
+    father and even defeat Indra. Agastya's answer, the history of Ravana's family, birth and boons,
+    runs through dozens of sargas before the story returns to Rama's court.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      The sages come from the east, the south and the west, with Agastya among those of the south and Vasishtha,
+      Kashyapa, Atri, Vishvamitra, Gautama, Jamadagni and Bharadvaja as the seven great seers;
+      Rama rises, greets them and seats them on golden seats.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.1.1-11" }
+  - text: >-
+      They rejoice at the deaths of Ravana, Kumbhakarna and Ravana's generals, but say their
+      greatest wonder is the news that Indrajit, whom no being could kill and who commanded great
+      illusion, has been slain.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.1.13-21" }
+  - text: >-
+      Rama asks what made Ravana's son greater than Ravana and Kumbhakarna, how he conquered Indra
+      and won his boon, and Agastya undertakes to tell him of Ravana's family, birth and boons.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.1.24-27, 7.2.1-3" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.kashyapa }
+  - { kind: related-to, target: person.atri }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.gautama-rishi }
+  - { kind: related-to, target: person.jamadagni }
+  - { kind: related-to, target: person.bharadvaja }
+  - { kind: related-to, target: person.indrajit, note: "The sages praise his killing above all (7.1.19-21)" }
+  - { kind: related-to, target: event.origin-of-rakshasas, note: "Agastya's account that Rama's question sets going (7.2.1-3)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.1" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.1" }
+sequence: { corpus: ramayana, book: 7, order: 1 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

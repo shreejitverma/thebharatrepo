@@ -1,0 +1,57 @@
+id: person.samunnata
+type: person
+kind: person
+names:
+  en: Samunnata
+  iast: Samunnata
+  native: समुन्नत
+  qualifier: minister of Prahasta, killed by the vanara Durmukha
+summary: >-
+  Samunnata is one of the four ministers who go out with Prahasta in his sortie and kill many vanaras. The vanara
+  Durmukha uproots a great tree and crushes him with it.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      The vanara Durmukha tears up a large tree and with it strikes down Prahasta's minister Samunnata.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.17" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15" }
+bonds:
+  - bond: minister-of
+    target: person.prahasta
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.15" }
+  - bond: slain-by
+    target: person.durmukha-vanara
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.46.17" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

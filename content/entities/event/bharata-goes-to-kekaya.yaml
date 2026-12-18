@@ -1,0 +1,69 @@
+id: event.bharata-goes-to-kekaya
+type: event
+kind: dharma
+names:
+  en: "Bharata and Shatrughna go to Kekaya"
+  iast: "Bharatakekayagamana"
+  native: "भरतकेकयगमन"
+summary: >-
+  In the Valmiki Ramayana, the Ayodhya Kanda opens as Bharata, fetched by his maternal uncle Yudhajit,
+  leaves for the Kekaya kingdom with Shatrughna. The brothers are honoured there while Dasharatha
+  misses them at home, and in their absence the plan to consecrate Rama takes shape.
+region: "Ayodhya and the Kekaya country in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Dasharatha tells Bharata that his maternal uncle Yudhajit, son of the Kekaya king, has come to take
+      him away; Bharata takes leave of his father, of Rama and of his mothers, and sets out with
+      Shatrughna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.1.1-4" }
+  - text: >-
+      Yudhajit brings the brothers to his own city, where they live in honour and are cherished like sons
+      by an uncle the verse names Ashvapati, the name the text elsewhere gives Kaikeyi's father; the
+      brothers and the king think of one another while they are apart.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.1.5-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.9.16" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.dasharatha }
+  - { kind: related-to, target: event.dasharatha-plans-rama-consecration }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.yudhajit, note: "Comes to fetch Bharata (2.1.2)" }
+  - { kind: related-to, target: person.ashvapati, note: "2.1.6 gives this name to the brothers' maternal uncle; this record is Kaikeyi's father, the Kekaya king" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.1" }
+sequence: { corpus: ramayana, book: 2, order: 0.5 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

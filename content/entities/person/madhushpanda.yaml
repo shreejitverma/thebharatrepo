@@ -1,0 +1,72 @@
+id: person.madhushpanda
+type: person
+kind: person
+names:
+  en: Madhushpanda
+  iast: Madhuṣpanda
+  native: मधुष्पन्द
+  alternates:
+    - Madhushyanda
+  qualifier: son of Vishvamitra
+summary: >-
+  Madhushpanda is one of the sons born to Vishvamitra during his austerities in the south. When his father
+  asks his sons to take the place of the boy Shunahshepa as the victim at Ambarisha's sacrifice, Madhushpanda
+  and his brothers mock the request, and Vishvamitra curses them to live a thousand years on earth eating dog
+  meat, like the sons of Vasishtha.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      While Vishvamitra practises austerities in the south with his queen, sons are born to him, among
+      them Havishpanda, Madhushpanda, Dridhanetra and Maharatha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.56.2-3" }
+  - text: >-
+      Asked to give themselves as the victim in place of Shunahshepa, Madhushpanda (spelled Madhushyanda
+      here) and his brothers retort that their father is saving another's son at the cost of his own, and
+      Vishvamitra curses them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.61.8-16" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.56.3" }
+bonds:
+  - bond: child-of
+    target: person.vishvamitra
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.56.2-3" }
+  - bond: cursed-by
+    target: person.vishvamitra
+    telling: valmiki-ce
+    speaker: person.shatananda
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.61.12-16" }
+tags:
+  - ramayana
+  - kushika
+review:
+  status: draft
+  author: claude-opus-5-5

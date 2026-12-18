@@ -1,0 +1,69 @@
+id: artifact.vayavya-astra
+type: artifact
+kind: dharma
+names:
+  en: "Vayavya weapon"
+  iast: "Vāyavya astra"
+  native: "वायव्यास्त्र"
+  alternates:
+    - "Vayavyastra"
+summary: >-
+  In the Valmiki Ramayana, the wind weapon of Vayu, which Vishvamitra gives Rama under the name
+  Prathama. Rama kills the remaining rakshasas at the sage's sacrifice with it, and in the war he cuts
+  off Kumbhakarna's arm, mace and all, with the same weapon.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra gives Rama the wind weapon named Prathama, and at the sacrifice Rama destroys the
+      rakshasas left after Subahu's fall with the Vayavya.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.26.11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.29.20" }
+  - text: >-
+      Angada names the Vayavya among Indrajit's weapons that he boasts he would scatter; Lakshmana meets
+      Atikaya's weapon of Yama with it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.58.6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.59.90-91" }
+  - text: >-
+      Rama looses the Vayavya at Kumbhakarna and severs the rakshasa's arm together with the mace it
+      holds.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.111" }
+relations:
+  - { kind: related-to, target: artifact.krishashva-weapons, note: "Named among the weapons Vishvamitra gives Rama (1.26.11)" }
+  - { kind: related-to, target: event.vishvamitra-sacrifice-defended, note: "Rama kills the remaining rakshasas with it (1.29.20)" }
+  - { kind: related-to, target: event.death-of-kumbhakarna, note: "Rama cuts off Kumbhakarna's arm with it (6.55.111)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.26.11" }
+tags: [ramayana, weapon, astra, vayu]
+review: { status: draft, author: claude-opus-5-5 }

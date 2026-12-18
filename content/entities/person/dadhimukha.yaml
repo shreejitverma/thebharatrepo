@@ -47,6 +47,15 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.59.9" }
+bonds:
+  - bond: child-of
+    target: person.soma
+    role: father
+    parentage: divine
+    telling: valmiki-ce
+    speaker: person.shardula
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.21.22" }
 tags:
   - ramayana
   - vanara

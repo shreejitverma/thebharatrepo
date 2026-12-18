@@ -1,0 +1,53 @@
+id: person.agniketu
+type: person
+kind: person
+names:
+  en: Agniketu
+  iast: Agniketu
+  native: अग्निकेतु
+  qualifier: rakshasa beheaded by Rama
+summary: >-
+  Agniketu is one of the rakshasa champions who take up arms in Ravana's council. In the first day's fighting he
+  attacks Rama with Rashmiketu, Suptaghna and Yajnakopa, and Rama beheads all four.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Agniketu, Rashmiketu, Suptaghna and Yajnakopa engage Rama and wound him with arrows, and Rama in anger cuts off
+      their four heads.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.26-27" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.9.2" }
+bonds:
+  - bond: slain-by
+    target: person.rama
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.26-27" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

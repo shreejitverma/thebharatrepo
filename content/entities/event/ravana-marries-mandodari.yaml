@@ -1,0 +1,101 @@
+id: event.ravana-marries-mandodari
+type: event
+kind: dharma
+names:
+  en: "Ravana marries Mandodari"
+  iast: "Mandodarīvivāhaḥ"
+  native: "मन्दोदरीविवाहः"
+summary: >-
+  In the Uttarakanda, the newly consecrated Dashagriva gives his sister Shurpanakha to the Kalakeya
+  danava Vidyujjihva. Hunting, he meets Maya, son of Diti, who gives him Mandodari, his daughter by
+  the apsaras Hema, with an unfailing spear; Kumbhakarna and Vibhishana also marry, and Mandodari
+  bears Meghanada, named for the thunderous cry he gave at birth.
+summaries:
+  kids: >-
+    Ravana, now king of Lanka, meets Maya, a great builder of the demons, who is looking for a
+    husband for his daughter Mandodari. Ravana marries her beside a sacred fire. His brothers marry
+    too, and Mandodari has a son whose first cry sounds like thunder, so he is named Meghanada.
+  teen: >-
+    This sarga settles the households of Lanka. Maya, telling of his love for the apsaras Hema,
+    gives Mandodari to Ravana and adds a spear won by austerity, the one that later fells Lakshmana.
+    Kumbhakarna weds Vajrajvala, granddaughter of Bali (Vairocana), Vibhishana weds Sarama, a gandharva
+    king's daughter, and the birth of Meghanada, the future Indrajit, closes the account.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Dashagriva gives Shurpanakha to Vidyujjihva, lord of the Kalakeya danavas, and then meets
+      Maya, who tells him of the apsaras Hema, the golden city he built for her, and their
+      daughter, for whom he seeks a husband.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.1-13" }
+  - text: >-
+      Learning that Dashagriva is the son of the seer Vishravas, Maya gives him Mandodari, and
+      they marry before a kindled fire; Maya also gives him an unfailing spear, which the narrator
+      says later struck Lakshmana.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.14-19" }
+  - text: >-
+      Kumbhakarna marries Vajrajvala, Vibhishana marries Sarama, daughter of the gandharva
+      Shailusha, and Mandodari bears a son whose first cry stuns Lanka, so his father names him
+      Meghanada.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.12.21-28" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.shurpanakha }
+  - { kind: related-to, target: person.maya-danava }
+  - { kind: related-to, target: person.hema }
+  - { kind: related-to, target: person.mandodari }
+  - { kind: related-to, target: person.kumbhakarna }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.sarama }
+  - { kind: related-to, target: person.indrajit, note: "Born to Mandodari and named Meghanada (7.12.26-28)" }
+  - { kind: related-to, target: artifact.ashtaghanta-spear, note: "Maya gives Ravana the unfailing spear (7.12.19)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.vidyujjihva-kalakeya }
+  - { kind: related-to, target: person.vajrajvala }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.12" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.12" }
+sequence: { corpus: ramayana, book: 7, order: 12 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

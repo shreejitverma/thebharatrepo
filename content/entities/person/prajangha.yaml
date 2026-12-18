@@ -1,0 +1,52 @@
+id: person.prajangha
+type: person
+kind: person
+names:
+  en: Prajangha (rakshasa)
+  native: प्रजङ्घ
+  qualifier: rakshasa killed by the vanara Sampati
+summary: >-
+  Prajangha is a rakshasa who in the first day's fighting before Lanka duels the vanara Sampati. He wounds Sampati
+  with three arrows, and Sampati kills him with an ashvakarna tree.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Struck by three of Prajangha's arrows, the vanara Sampati kills him with an ashvakarna tree in the forefront of
+      the battle.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.20" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.33.7" }
+bonds:
+  - bond: slain-by
+    target: person.sampati-vanara
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.20" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,73 @@
+id: artifact.agastya-ornament
+type: artifact
+kind: dharma
+names:
+  en: "The ornament Agastya gives Rama"
+  iast: "Divyam ābharaṇam"
+  native: "दिव्यम् आभरणम्"
+  qualifier: "made by Vishvakarman, received from the royal sage Shveta"
+summary: >-
+  In the Uttarakanda of the Valmiki Ramayana, a divine ornament made by Vishvakarman and shining with
+  its own light, which Agastya gives Rama when Rama visits him after killing Shambuka. Agastya had
+  received it from Shveta, a royal sage of Vidarbha who, though he had reached heaven, had to feed on
+  his own body, and who was freed when Agastya accepted the gift.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Welcoming Rama, Agastya offers him an ornament made by Vishvakarman, saying that a gift given
+      again bears great merit; Rama accepts it and asks how the sage came by it.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.67.8-16" }
+  - text: >-
+      Agastya tells how, in a deserted forest, he saw a heavenly being come down in a swan-drawn vimana
+      and eat a well-kept corpse lying in a lake; the being said he was Shveta, son of King Sudeva of
+      Vidarbha, and that Brahma had told him, hungry in heaven, to feed on his own body, since he had
+      nourished it with austerities and never given alms, until Agastya should come to free him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.68.1-14" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.69.1-19" }
+  - text: >-
+      Shveta gave Agastya the ornament to secure his release; when Agastya accepted it the human body
+      vanished and Shveta, satisfied, returned to heaven.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.69.22-27" }
+relations:
+  - { kind: related-to, target: person.agastya, note: "Gives the ornament to Rama (7.67.12)" }
+  - { kind: related-to, target: person.rama, note: "Receives it (7.67.14)" }
+  - { kind: related-to, target: person.vishvakarman, note: "Made it (7.67.12)" }
+  - { kind: related-to, target: event.shambuka-slain, note: "Given on Rama's visit after this episode (7.67.10-14)" }
+  - { kind: related-to, target: person.shveta-vaidarbha }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.67.12" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.67.12" }
+tags: [ramayana, jewel, agastya]
+review: { status: draft, author: claude-opus-5-5 }

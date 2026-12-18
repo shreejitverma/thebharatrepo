@@ -1,0 +1,64 @@
+id: person.kushadhvaja-brahmarshi
+type: person
+kind: person
+names:
+  en: Kushadhvaja (son of Brihaspati)
+  iast: Kuśadhvaja Bṛhaspatisuta
+  native: कुशध्वज
+  qualifier: "brahmarshi, father of Vedavati"
+summary: >-
+  Kushadhvaja, a brahmarshi and son of Brihaspati, is the father of Vedavati. In her own account to Ravana, he
+  wished to give her only to Vishnu and refused the gods and other suitors, so the daitya king Shambhu killed
+  him as he slept. He is not Kushadhvaja, Janaka's brother.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vedavati tells Ravana that her father, the brahmarshi Kushadhvaja, son of Brihaspati, wanted Vishnu
+      as his son-in-law and refused every other suitor, and that the daitya Shambhu, enraged, killed him
+      in his sleep.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.7-12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.17.7" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.17.7" }
+bonds:
+  - bond: child-of
+    target: person.brihaspati
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vedavati
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.7" }
+  - bond: slain-by
+    target: person.shambhu-daitya
+    telling: valmiki-ce
+    speaker: person.vedavati
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.17.12" }
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

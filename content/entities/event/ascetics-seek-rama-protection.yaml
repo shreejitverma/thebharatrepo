@@ -1,0 +1,72 @@
+id: event.ascetics-seek-rama-protection
+type: event
+kind: dharma
+names:
+  en: "The forest ascetics ask Rama for protection"
+  iast: "Tāpasaśaraṇāgati"
+  native: "तापसशरणागति"
+summary: >-
+  In the Valmiki Ramayana, after Sharabhanga has gone to Brahma's world, ascetics of many kinds of
+  observance gather around Rama. They tell him that rakshasas are killing the sages of the forest and
+  ask for his protection, and Rama promises to destroy the rakshasas.
+region: "The Dandaka forest in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      After Sharabhanga's departure, crowds of ascetics who live by many kinds of austerity, some on water
+      or air alone, come to Rama at the hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.5.1-6" }
+  - text: >-
+      They argue that a king who takes a sixth part of the harvest and does not protect his subjects
+      commits a grave wrong, while a protecting king earns a quarter of an ascetic's merit, and they ask
+      Rama to see the bodies of sages killed by rakshasas near the Pampa, the Mandakini and Chitrakuta.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.5.10-16" }
+  - text: >-
+      Rama answers that they need not plead with him, since he is theirs to command, and that he means to
+      kill the rakshasas who harass them; he then goes on with Lakshmana and the ascetics to Sutikshna.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.5.19-21" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sharabhanga }
+  - { kind: related-to, target: person.sutikshna }
+  - { kind: related-to, target: event.sharabhanga-ascends }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.5" }
+sequence: { corpus: ramayana, book: 3, order: 5 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

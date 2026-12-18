@@ -1,0 +1,19 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+DJ001,7,First chief queen of Dasaratha,spouse-of,,,5,Dasaratha,4.124,,,absent-in-ce,Eldest of his sixteen thousand wives and chief queen (aggamahesī).
+DJ002,8,Rama,child-of,father,birth,5,Dasaratha,4.124,,K0122,same,Eldest son (jeṭṭhaputta).
+DJ003,8,Rama,child-of,mother,birth,7,First chief queen of Dasaratha,4.124,,K0121,differs,
+DJ004,9,Lakkhana,child-of,father,birth,5,Dasaratha,4.124,,K0190,same,
+DJ005,9,Lakkhana,child-of,mother,birth,7,First chief queen of Dasaratha,4.124,,K0182,differs,Rama's full brother here; in the critical text Sumitra is his mother.
+DJ006,10,Sita,child-of,father,birth,5,Dasaratha,4.124,,K0395,differs,Dasaratha's daughter (dhītā) and sister of Rama and Lakkhana.
+DJ007,10,Sita,child-of,mother,birth,7,First chief queen of Dasaratha,4.124,,,absent-in-ce,
+DJ008,11,Second chief queen of Dasaratha (mother of Bharata),spouse-of,,,5,Dasaratha,4.124,,K0073,same,Set in the chief queen's place after the first queen's death.
+DJ009,12,Bharata,child-of,mother,birth,11,Second chief queen of Dasaratha (mother of Bharata),4.124,,K0166,same,
+DJ010,12,Bharata,child-of,father,birth,5,Dasaratha,4.124,,K0169,same,The king's love for this son leads him to grant her a boon.
+DJ011,10,Sita,spouse-of,,,8,Rama,4.130,,K0398,same,"The princes consecrate both, making Sita Rama's chief queen (aggamahesī)."
+DJ012,5,Dasaratha,reborn-as,,,24,Suddhodana,4.130,The Teacher (the Buddha),,absent-in-ce,
+DJ013,7,First chief queen of Dasaratha,reborn-as,,,25,Mahamaya,4.130,The Teacher (the Buddha),,absent-in-ce,The list says only that the mother was Mahamaya.
+DJ014,10,Sita,reborn-as,,,26,Rahulamata,4.130,The Teacher (the Buddha),,absent-in-ce,
+DJ015,12,Bharata,reborn-as,,,27,Ananda,4.130,The Teacher (the Buddha),,absent-in-ce,
+DJ016,9,Lakkhana,reborn-as,,,28,Sariputta,4.130,The Teacher (the Buddha),,absent-in-ce,
+DJ017,8,Rama,reborn-as,,,1,The Teacher (the Buddha),4.130,The Teacher (the Buddha),,absent-in-ce,The Teacher says he himself was Rama the wise.
+DJ018,11,Second chief queen of Dasaratha (mother of Bharata),boon-from,,,5,Dasaratha,4.124,,,absent-in-ce,"Added in review. Out of love for the newborn son the king offers her a boon (varaṃ te dammi); she keeps it and later claims it as the kingdom for Bharata. kinship.csv records no boon-from, hence absent-in-ce."

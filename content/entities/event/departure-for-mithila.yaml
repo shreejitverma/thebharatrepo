@@ -1,0 +1,75 @@
+id: event.departure-for-mithila
+type: event
+kind: dharma
+names:
+  en: "Vishvamitra sets out for Mithila"
+  iast: "Mithilāprasthāna"
+  native: "मिथिलाप्रस्थान"
+summary: >-
+  In the Valmiki Ramayana, after the sacrifice at Siddhashrama the seers propose going to Janaka's
+  sacrifice at Mithila, where Rama can see a great bow that no one has been able to string.
+  Vishvamitra leaves Siddhashrama with the princes and a train of brahmins and camps on the bank of
+  the Shona.
+region: "Siddhashrama and the Shona in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      When the princes offer their service the next morning, the seers propose going to the sacrifice of
+      Janaka of Mithila, where Rama can see a marvellous bow that no god, gandharva, asura, rakshasa or
+      man has been able to string.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.30.2-10" }
+  - text: >-
+      The seers say that the gods gave the bow at a sacrifice, as the fruit a king of Mithila had asked of them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.30.8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.30.12" }
+  - text: >-
+      Vishvamitra takes leave of the forest deities and sets out north with a hundred carts of brahmins,
+      followed by the beasts and birds of Siddhashrama; at sunset they camp on the bank of the Shona, and
+      Rama asks him about the land.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.30.13-23" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.janaka }
+  - { kind: located-at, target: site.siddhashrama }
+  - { kind: related-to, target: event.vishvamitra-sacrifice-defended }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.30" }
+sequence: { corpus: ramayana, book: 1, order: 30 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

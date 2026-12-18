@@ -1,0 +1,71 @@
+id: person.anala-minister
+type: person
+kind: person
+names:
+  en: Anala (minister of Vibhishana)
+  iast: Anala
+  native: अनल
+  qualifier: minister of Vibhishana, son of Mali
+summary: >-
+  Anala is one of Vibhishana's ministers. With Sharabha, Sampati and Praghasa he enters Lanka in the form of a bird to
+  spy out Ravana's dispositions, and Vibhishana reports what they saw to Rama. The Uttara Kanda makes the four sons of
+  Mali, Anala among them, Vibhishana's ministers.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vibhishana tells Rama that his ministers Anala, Sharabha, Sampati and Praghasa went into Lanka as birds, saw how
+      Ravana had arranged his defence and came back.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.28.6-9" }
+  - text: >-
+      Agastya names Anala, Anila, Hara and Sampati as the sons of Mali by Vasuda and as Vibhishana's ministers.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.37-39" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.28.7" }
+bonds:
+  - bond: child-of
+    target: person.mali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.38-39" }
+  - bond: minister-of
+    target: person.vibhishana
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.39" }
+  - bond: minister-of
+    target: person.vibhishana
+    speaker: person.vibhishana
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.28.6-7" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,53 @@
+id: person.airavata
+type: person
+kind: person
+names:
+  en: Airavata
+  iast: Airāvata
+  native: ऐरावत
+  qualifier: "Indra's elephant"
+summary: >-
+  Airavata is Indra's elephant, a mighty lord of elephants born, in Jatayu's account, of Iravati, daughter of
+  Bhadramada. The tips of his tusks have scarred Ravana in the wars of gods and demons, Kumbhakarna once pulled
+  out one of them to strike Indra, and in the Uttara Kanda the infant Hanuman runs at him as if he were a fruit.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Ravana's chest bears the scars of Airavata's tusk tips from the battles of the gods and asuras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.8.14" }
+  - text: >-
+      Vibhishana tells Rama that Kumbhakarna once wrenched a tusk from Airavata and struck Indra on the chest
+      with it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.17" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.24" }
+tags:
+  - ramayana
+  - animal
+review:
+  status: draft
+  author: claude-opus-5-5

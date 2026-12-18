@@ -1,0 +1,87 @@
+id: event.sortie-of-ravanas-sons
+type: event
+kind: dharma
+names:
+  en: "Sortie of Ravana's sons and brothers"
+  iast: "Rāvaṇaputraniryāṇa"
+  native: "रावणपुत्रनिर्याण"
+summary: >-
+  In the Valmiki Ramayana, roused by Trishiras after Kumbhakarna's death, Ravana sends four sons,
+  Trishiras, Devantaka, Narantaka and Atikaya, into battle with his brothers Mahodara and
+  Mahaparshva to guard them. Angada kills Narantaka, Hanuman kills Devantaka and Trishiras, Nila
+  kills Mahodara and Rishabha kills Mahaparshva; Atikaya's fight goes on in the next sarga.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Trishiras tells the grieving Ravana that he will go out himself; Ravana sends his sons with
+      his brothers Mahodara and Mahaparshva to protect them, and the six ride out.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.1-9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.15-18" }
+  - text: >-
+      Angada, unarmed, kills Narantaka's horse and then Narantaka himself with a blow of his fist to
+      the chest.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.57.79-88" }
+  - text: >-
+      Hanuman kills Devantaka with a blow of his fist to the head, and then kills Trishiras by
+      cutting off his three heads with Trishiras's own sword.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.22-24" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.34-41" }
+  - text: >-
+      Nila crushes Mahodara and his elephant under a mountain top, and Rishabha, struck by
+      Mahaparshva's mace, seizes it and kills him with it, after which the rakshasa host flees.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.27-28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.58.48-54" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.trishiras-son-of-ravana }
+  - { kind: related-to, target: person.devantaka }
+  - { kind: related-to, target: person.narantaka }
+  - { kind: related-to, target: person.atikaya }
+  - { kind: related-to, target: person.mahodara-ravana-brother }
+  - { kind: related-to, target: person.mahaparshva-ravana-brother }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: person.rishabha-vanara }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.57-58" }
+sequence: { corpus: ramayana, book: 6, order: 57 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

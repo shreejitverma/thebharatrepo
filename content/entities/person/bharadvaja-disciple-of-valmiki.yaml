@@ -1,0 +1,63 @@
+id: person.bharadvaja-disciple-of-valmiki
+type: person
+kind: person
+names:
+  en: Bharadvaja (disciple of Valmiki)
+  iast: Bharadvāja Vālmīkiśiṣya
+  native: भरद्वाज
+  qualifier: disciple of Valmiki
+summary: >-
+  Bharadvaja is the pupil who attends Valmiki at the river Tamasa in the opening of the Valmiki Ramayana. He
+  hands his teacher the bark garment for bathing, takes up the first shloka that Valmiki's grief at the
+  killing of a krauncha bird gives rise to, and follows him home carrying the water pot. The text does not say
+  whether he is the seer Bharadvaja of Prayaga.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      At a clear ford of the Tamasa, Valmiki asks his pupil Bharadvaja to set down the water pot and give
+      him his bark garment, and Bharadvaja hands it over.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.4-7" }
+  - text: >-
+      When Valmiki declares that the words his grief has shaped are a metrical verse, the pupil gladly
+      takes the verse up, and later follows his teacher back from the river with the full pot.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.16-20" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.2.5" }
+bonds:
+  - bond: pupil-of
+    target: person.valmiki
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.2.20" }
+    note: >-
+      The narrator calls him Valmiki's pupil (śiṣya) and Valmiki his teacher (guru).
+tags:
+  - ramayana
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

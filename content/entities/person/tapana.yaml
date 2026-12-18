@@ -1,0 +1,53 @@
+id: person.tapana
+type: person
+kind: person
+names:
+  en: Tapana
+  iast: Tapana
+  native: तपन
+  qualifier: rakshasa killed by the vanara Gaja
+summary: >-
+  Tapana is a rakshasa who in the first day's fighting before Lanka duels the vanara Gaja. He wounds Gaja with sharp
+  arrows, and Gaja strikes him dead.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Gaja, his body torn by Tapana's arrows, strikes the rakshasa down; the verse names a mountain peak and his fist,
+      which may also be read as one fist likened to a mountain peak.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.23" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.33.9" }
+bonds:
+  - bond: slain-by
+    target: person.gaja
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.23" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

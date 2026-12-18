@@ -1,0 +1,60 @@
+id: person.shukra
+type: person
+kind: person
+names:
+  en: Shukra
+  iast: "Śukra"
+  native: शुक्र
+  alternates:
+    - Ushanas
+  shared:
+    - Bhargava
+  qualifier: "preceptor of the asuras, the planet Venus"
+summary: >-
+  Shukra, also Ushanas, is the preceptor of the asuras and the planet Venus. The Ayodhya Kanda uses the planet
+  in similes; in the Uttara Kanda he officiates at Meghanada's sacrifices, and in the tale of Danda he is the
+  king's family priest, whose daughter Araja the king violates, so that the sage's curse buries Danda's realm
+  under a rain of dust and turns it into the Dandaka forest.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      When Ravana comes upon his son Meghanada at a sacrifice in the Nikumbhila grove, it is Ushanas, the
+      teacher who conducts the rites, who tells him that Meghanada has completed seven great sacrifices.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.25.5-7" }
+  - text: >-
+      King Danda takes Ushanas as his family priest and later forces himself on the sage's daughter Araja;
+      Ushanas curses him, and Danda's kingdom is destroyed by a rain of dust within seven nights.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.70.18" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.71.7-15" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.72.1-12" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.58.54" }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

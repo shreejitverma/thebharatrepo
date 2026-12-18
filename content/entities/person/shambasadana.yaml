@@ -1,0 +1,56 @@
+id: person.shambasadana
+type: person
+kind: person
+names:
+  en: Shambasadana
+  iast: Śambasādana
+  native: शम्बसादन
+  qualifier: asura killed by Kesari, Hanuman's father
+summary: >-
+  Shambasadana is an asura whom Hanuman's father, the vanara Kesari, killed at a sacred ford of the ocean at the
+  bidding of the great seers. Hanuman tells Sita the story when he explains who he is, before he names himself as the
+  son born to Kesari's wife by the Wind.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Hanuman tells Sita that Kesari, urged on by the divine seers, struck down the asura Shambasadana at a holy ford
+      of the ocean, and that he himself was born of the Wind in Kesari's field.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.73-75" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.80" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.33.74" }
+bonds:
+  - bond: slain-by
+    target: person.kesari
+    speaker: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.74" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.33.80" }
+tags:
+  - ramayana
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5

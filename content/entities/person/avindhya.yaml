@@ -1,0 +1,47 @@
+id: person.avindhya
+type: person
+kind: person
+names:
+  en: Avindhya
+  iast: Avindhya
+  native: अविन्ध्य
+  qualifier: aged rakshasa counsellor who urged Sita's release
+summary: >-
+  Avindhya is a wise and aged rakshasa, held in high regard by Ravana, who warned him that Rama would destroy the
+  rakshasas and urged him to give Sita back. Sita tells Hanuman of his advice, which Ravana ignored. The Yuddha
+  Kanda's aged minister Aviddha plays the same part, and the two names may be readings of one counsellor.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sita tells Hanuman that the learned elder Avindhya pressed Ravana to return her, foreseeing the ruin of the
+      rakshasas at Rama's hands, but that Ravana would not listen.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.35.12-13" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.35.12" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

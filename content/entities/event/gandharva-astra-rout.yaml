@@ -1,0 +1,71 @@
+id: event.gandharva-astra-rout
+type: event
+kind: dharma
+names:
+  en: "Rama routs the rakshasa army with the Gandharva weapon"
+  iast: "Gāndharvāstraprayoga"
+  native: "गान्धर्वास्त्रप्रयोग"
+summary: >-
+  In the Valmiki Ramayana, Ravana sends his whole remaining army of chariots, elephants, horse and
+  foot to surround and kill Rama alone. Rama bewilders them with the Gandharva weapon, so that they
+  see a thousand Ramas and strike one another, and within an eighth part of the day he destroys the
+  host; the survivors flee to Lanka.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana orders all his commanders to go out with every elephant, horse and chariot, surround
+      Rama alone and kill him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.81.1-6" }
+  - text: >-
+      Confused by Rama's Gandharva weapon, the rakshasas take one another for Rama and kill each
+      other, seeing now a thousand Ramas and now only one.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.81.22-24" }
+  - text: >-
+      In an eighth part of the day Rama alone destroys ten thousand chariots, eighteen thousand
+      elephants, fourteen thousand horsemen and two hundred thousand foot soldiers, and the rest
+      flee into Lanka.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.81.28-31" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.81" }
+sequence: { corpus: ramayana, book: 6, order: 81 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

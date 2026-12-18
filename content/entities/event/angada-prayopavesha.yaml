@@ -1,0 +1,92 @@
+id: event.angada-prayopavesha
+type: event
+kind: dharma
+names:
+  en: "Angada resolves to fast to death"
+  iast: "Aṅgadaprāyopaveśana"
+  native: "अङ्गदप्रायोपवेशन"
+summary: >-
+  In the Valmiki Ramayana, out of the cave on the southern shore with the month gone, Angada
+  resolves to fast to death rather than face Sugriva. The chief Tara proposes that they all live
+  in the cave; Hanuman wins the vanaras away from that plan and warns Angada that Lakshmana's
+  arrows could pierce any refuge. Angada still distrusts Sugriva, sends greetings home and lies
+  down on darbha grass to die, and the vanaras sit down with him.
+summaries:
+  kids: >-
+    The vanaras have run out of time and have not found Sita. Angada is afraid his uncle Sugriva
+    will punish him, so he decides to stop eating until he dies. Hanuman tries to talk him out
+    of it, but Angada lies down on the grass by the sea, and his friends sit down beside him.
+  teen: >-
+    The scene is a crisis of loyalty. One chief suggests rebellion by hiding in the magic cave;
+    Hanuman breaks up that plan by sowing division among the vanaras and threatening Angada with
+    Lakshmana's arrows. Angada answers with a bitter indictment of Sugriva, who took his elder
+    brother's queen and sealed the cave, and chooses death over return, a despair that Sampati's
+    arrival will break.
+region: "The southern shore in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Angada says that Sugriva, harsh by nature, will kill them for overstaying, and resolves
+      to fast to death on the seashore; the chief Tara answers that they should instead live
+      in the cave, where neither Indra, Rama nor Sugriva could harm them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.52.20-27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.52.31-32" }
+  - text: >-
+      Hanuman wins the vanaras away from Angada by sowing dissension, then warns Angada that
+      Lakshmana's arrows could split the cave and that Sugriva would make him king in due
+      course.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.53.5-7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.53.13-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.53.19-21" }
+  - text: >-
+      Angada replies that he cannot trust a king who took his elder brother's wife and sealed
+      the cave, sends greetings to Sugriva, Ruma and Tara, and lies down on darbha grass, and
+      the vanaras sit down to fast with him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.54.3-4" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.54.11-19" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.tara-vanara }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.tara }
+  - { kind: related-to, target: person.ruma }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.52-54" }
+sequence: { corpus: ramayana, book: 4, order: 52 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

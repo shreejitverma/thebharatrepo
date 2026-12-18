@@ -1,0 +1,93 @@
+id: event.ravana-attacks-svarga
+type: event
+kind: dharma
+names:
+  en: "Ravana attacks Indra's heaven"
+  iast: "Svargākramaṇam"
+  native: "स्वर्गाक्रमणम्"
+summary: >-
+  In the Uttarakanda, Ravana crosses Kailasa and assails Indra's world. Indra, afraid, turns to
+  Vishnu, who says he will not fight Ravana now because of Brahma's boon but promises to bring about
+  his death, with his sons, when the time comes. In the battle Ravana's grandfather Sumali scatters
+  the gods until Savitra, eighth of the Vasus, reduces him to ash with a mace.
+summaries:
+  kids: >-
+    Ravana attacks heaven, the home of the gods. Indra asks Vishnu for help, and Vishnu promises
+    that he himself will one day cause Ravana's death. In the battle, Ravana's grandfather Sumali
+    drives the gods back, until the god Savitra strikes him down with a mace.
+  teen: >-
+    Vishnu's reply is the hinge of the Uttarakanda's account of Ravana: the boon makes Ravana
+    unbeatable by gods now, so Vishnu will not fight him here, but vows to be the cause of his death
+    and his sons'. Readers know the vow is kept when Vishnu is born as Rama. The battle itself costs
+    Ravana his grandfather Sumali.
+region: "Indra's heaven in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      As Ravana's army approaches, Indra calls the Adityas, Vasus, Rudras, Sadhyas and Maruts to
+      arms, then goes in distress to Vishnu for counsel.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.27.1-12" }
+  - text: >-
+      Vishnu tells him that Ravana, strong by Brahma's boon, cannot be slain by gods or danavas
+      now, and that he will not fight him, but promises to be the cause of the death of Ravana and
+      his sons when the time is ripe.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.27.13-19" }
+  - text: >-
+      Sumali, at the head of Ravana's counsellors, routs the gods until Savitra, eighth of the
+      Vasus, destroys his serpent-drawn chariot and strikes him on the head with a mace, leaving
+      neither bone nor flesh, and the rakshasas flee.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.27.20-42" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.vishnu }
+  - { kind: related-to, target: person.sumali }
+  - { kind: related-to, target: person.savitra-vasu }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.27" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.27" }
+sequence: { corpus: ramayana, book: 7, order: 27 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

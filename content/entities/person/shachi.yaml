@@ -61,6 +61,27 @@ bonds:
     speaker: person.vishvamitra
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.47.17" }
+  - bond: child-of
+    target: person.puloman
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.28.17-18" }
+    note: >-
+      Puloman is named at 7.28.17; the next verse calls him the maternal grandfather of Shachi's son Jayanta, through
+      whom Shachi is called Paulomi.
+  - bond: child-of
+    target: person.puloman
+    role: father
+    parentage: birth
+    patronymic: true
+    telling: valmiki-ce
+    speaker: person.sita
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.35.17" }
+    note: >-
+      Sita calls her Pulomaja, daughter of Puloman.
 tags:
   - ramayana
   - deity

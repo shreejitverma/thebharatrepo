@@ -1,0 +1,78 @@
+id: person.kalmashapada
+type: person
+kind: person
+names:
+  en: Kalmashapada
+  iast: Kalmāṣapāda
+  native: कल्माषपाद
+  alternates:
+    - Saudasa
+    - Mitrasaha
+    - Pravriddha
+  qualifier: "Ikshvaku king, eater of men"
+summary: >-
+  Kalmashapada is an Ikshvaku king remembered as an eater of men. Both of Vasishtha's genealogies make him
+  Raghu's son, the Ayodhya Kanda list also calling him Saudasa, while in the Uttara Kanda Valmiki tells
+  Shatrughna how Mitrasaha, son of Sudasa, served human flesh to Vasishtha, tricked by a rakshasa, and was
+  cursed to eat it himself for twelve years. The text records both parentages.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vasishtha's genealogies name Raghu's son as Pravriddha, an eater of men, who became Kalmashapada and
+      was the father of Shankhana; the Ayodhya Kanda list adds that he was known as Saudasa.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.23-24" }
+  - text: >-
+      In the Uttara Kanda, a rakshasa in the cook's guise serves human flesh at the table of King
+      Mitrasaha, son of Sudasa, and Vasishtha curses the king to have such food himself; the seer limits
+      the curse to twelve years, after which the king regains his kingdom, and his place of sacrifice
+      stands near Valmiki's hermitage.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.57.10" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.57.24-34" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.27" }
+bonds:
+  - bond: child-of
+    target: person.raghu
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.vasishtha
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.23" }
+  - bond: cursed-by
+    target: person.vasishtha
+    telling: valmiki-ce
+    speaker: person.valmiki
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.57.26-28" }
+tags:
+  - ramayana
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,79 @@
+id: event.rama-finds-hermitage-empty
+type: event
+kind: dharma
+names:
+  en: "Rama finds the hermitage empty"
+  iast: "Śūnyāśramadarśana"
+  native: "शून्याश्रमदर्शन"
+summary: >-
+  In the Valmiki Ramayana, returning after killing Maricha, Rama sees ill omens and meets Lakshmana on
+  the way. He reproaches him for leaving Sita alone, finds the leaf hut empty, and searches the forest
+  in grief, asking the trees and animals whether they have seen her.
+region: "Panchavati in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Aranyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      After killing Maricha, Rama hurries back, alarmed by a jackal's cry and other ill omens and by the
+      fear that Maricha's call in his voice has drawn Lakshmana away; meeting Lakshmana on the road, he
+      takes his hand and reproaches him for leaving Sita alone.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.55.1-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.55.11-16" }
+  - text: >-
+      Lakshmana explains that Sita, hearing the cry, drove him out with cruel words; Rama answers that he
+      should not have left her and disobeyed his order because of an angry woman's harsh speech.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.57.6-8" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.57.14-22" }
+  - text: >-
+      Finding the leaf hut empty and its skins and grass mats scattered, Rama runs from tree to tree and
+      river to river, asking the kadamba, the bilva, the arjuna and other trees, and the deer, whether
+      they have seen Sita.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.58.3-7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.58.10-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.58.20" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.maricha }
+  - { kind: located-at, target: site.panchavati }
+  - { kind: related-to, target: event.golden-deer }
+  - { kind: related-to, target: event.sita-sends-lakshmana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.55-59" }
+sequence: { corpus: ramayana, book: 3, order: 55 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

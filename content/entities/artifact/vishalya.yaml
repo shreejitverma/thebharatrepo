@@ -1,0 +1,72 @@
+id: artifact.vishalya
+type: artifact
+kind: dharma
+names:
+  en: "Vishalyakarani"
+  iast: "Viśalyakaraṇī"
+  native: "विशल्यकरणी"
+  alternates:
+    - "Vishalya herb"
+  qualifier: "the herb that draws out arrows"
+summary: >-
+  In the Valmiki Ramayana, a herb that removes arrows and heals their wounds. Kausalya binds it on Rama
+  as a protective charm when he leaves for exile; Sushena and Jambavan name it among the great herbs, and when Ravana's spear fells Lakshmana, Hanuman brings the mountain peak on
+  which it grows; Sushena gives it to Lakshmana to smell, and he rises free of the arrows and their
+  pain.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Blessing Rama before he leaves for the forest, Kausalya makes a protective charm of the
+      auspicious arrow-removing herb, Vishalyakarani, and recites spells over it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.15" }
+  - text: >-
+      Sushena names Vishalya, made by the gods, beside the reviving herb on the milk-ocean mountains,
+      and Jambavan lists Vishalyakarani among the four herbs of the Himalayan herb mountain.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.61.33" }
+  - text: >-
+      For the fallen Lakshmana, Sushena sends Hanuman to the southern peak of the herb mountain for
+      Vishalyakarani; not knowing the herbs, Hanuman brings the whole summit, and Sushena crushes the
+      herb and gives it to Lakshmana through the nose, who stands up healed.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.89.13-24" }
+relations:
+  - { kind: related-to, target: person.sushena, note: "Prescribes it for Lakshmana (6.89.15)" }
+  - { kind: related-to, target: person.lakshmana, note: "Healed by it (6.89.24)" }
+  - { kind: related-to, target: person.hanuman, note: "Brings the peak on which it grows (6.89.20-21)" }
+  - { kind: related-to, target: artifact.mritasanjivani, note: "Named together with it (6.40.30, 6.61.33)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.22.15" }
+tags: [ramayana, herb, hanuman, lakshmana]
+review: { status: draft, author: claude-opus-5-5 }

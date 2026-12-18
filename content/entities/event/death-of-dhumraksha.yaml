@@ -1,0 +1,68 @@
+id: event.death-of-dhumraksha
+type: event
+kind: dharma
+names:
+  en: "Dhumraksha's sortie and death"
+  iast: "Dhūmrākṣavadha"
+  native: "धूम्राक्षवध"
+summary: >-
+  In the Valmiki Ramayana, after Rama and Lakshmana are freed from Indrajit's serpent arrows, Ravana
+  sends Dhumraksha out at the head of a rakshasa force. Evil omens attend his departure toward the
+  western gate, which Hanuman holds. Dhumraksha scatters the vanaras with his arrows until Hanuman
+  smashes his chariot with a rock and, taking a blow from his mace, crushes his head with a mountain
+  peak.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Ravana sends Dhumraksha out, and as he drives toward the western gate held by Hanuman,
+      vultures settle on his chariot, a headless trunk falls before him, blood rains and the earth
+      shakes.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.41.18-20" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.41.29-34" }
+  - text: >-
+      Hanuman shatters Dhumraksha's chariot with a rock, and when Dhumraksha strikes him on the head
+      with his spiked mace, he brings a mountain peak down on Dhumraksha's head and kills him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.42.25-28" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.42.31-36" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.dhumraksha }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.41-42" }
+sequence: { corpus: ramayana, book: 6, order: 41 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

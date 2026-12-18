@@ -1,0 +1,87 @@
+id: event.bharata-meets-rama
+type: event
+kind: dharma
+names:
+  en: "Bharata finds Rama at Chitrakuta"
+  iast: "Bharatarāmasamāgama"
+  native: "भरतरामसमागम"
+summary: >-
+  In the Valmiki Ramayana, Bharata leaves his army and goes on foot through the woods of Chitrakuta, guided
+  by the smoke of Rama's sacred fire. He finds Rama in a leaf hut, wearing matted hair and a black antelope
+  skin, and breaks down weeping before him; Rama embraces him and Shatrughna.
+summaries:
+  kids: >-
+    In the Ramayana, Bharata walks through the forest looking for his brother. He follows the smoke of
+    Rama's fire to a little hut of leaves. When he sees Rama dressed like a hermit, he cries and falls down,
+    and Rama hugs him and Shatrughna.
+  teen: >-
+    Bharata reaches Chitrakuta blaming himself for Rama's exile. Seeing the prince who should sit among
+    courtiers dressed in bark and deerskin, he can only cry out "noble one" and collapse; Rama, also in
+    tears, takes both his brothers in his arms.
+region: "Chitrakuta in epic geography"
+location: { name: "Chitrakoot (Kamadgiri) (traditional site)", lat: 25.1800, lon: 80.8700 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bharata sets his army down and enters the forest on foot, vowing he will have no peace until he sees
+      Rama consecrated; by a flowering sal he sees the smoke rising from the fire of Rama's hermitage.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.92.1-13" }
+  - text: >-
+      At the hut, hung with bows, quivers, swords and shields, Bharata sees Rama seated on the ground with
+      Sita and Lakshmana, wearing matted hair, bark and a black antelope skin, and laments that the hardship
+      is his fault.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.93.17-27" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.93.35" }
+  - text: >-
+      Weeping, Bharata falls before he can reach Rama's feet and can say nothing but "noble one"; Shatrughna
+      too clasps Rama's feet in tears, and Rama embraces them both, weeping, before Sumantra and Guha join
+      them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.93.36-40" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: related-to, target: person.guha }
+  - { kind: located-at, target: site.chitrakuta }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.92-93" }
+sequence: { corpus: ramayana, book: 2, order: 92 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

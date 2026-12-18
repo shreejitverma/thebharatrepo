@@ -1,0 +1,71 @@
+id: event.ravana-heads-regrow
+type: event
+kind: dharma
+names:
+  en: "Omens and the final duel; Ravana's heads regrow"
+  iast: "Rāvaṇaśiraśchedana"
+  native: "रावणशिरश्छेदन"
+summary: >-
+  In the Valmiki Ramayana, as Ravana's chariot charges Rama for the last time, ill omens gather
+  around Ravana and auspicious signs around Rama. In the duel Rama cuts off Ravana's head again and
+  again, a hundred times, and each time an identical head rises in its place, and the fight goes on
+  through the night.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      As Ravana's chariot advances, vultures circle above it and jackals howl, omens of his destruction,
+      while Rama sees signs foretelling his own victory.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.94.16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.94.21" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.94.27-29" }
+  - text: >-
+      Rama cuts off Ravana's head with a razor-headed arrow, but an identical head rises in its place; a
+      hundred heads are cut off and replaced, and Rama wonders why the arrows that killed Maricha, Khara,
+      Viradha and Kabandha now fail.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.96.20-27" }
+  - text: >-
+      The duel continues through the whole night before the watching gods, danavas, yakshas and others.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.96.30" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.94-96" }
+sequence: { corpus: ramayana, book: 6, order: 94 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

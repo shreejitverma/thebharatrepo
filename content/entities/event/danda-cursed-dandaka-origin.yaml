@@ -1,0 +1,101 @@
+id: event.danda-cursed-dandaka-origin
+type: event
+kind: dharma
+names:
+  en: "Danda and the origin of the Dandaka forest"
+  iast: "Daṇḍakotpatti"
+  native: "दण्डकोत्पत्ति"
+summary: >-
+  In the Uttarakanda, Agastya tells Rama why that forest is empty. Danda, the youngest and least
+  disciplined of Ikshvaku's hundred sons, ruled between the Vindhya and Shaivala mountains with the
+  Bhargava Ushanas as his priest; he forced himself on Ushanas' daughter Araja, and Ushanas cursed
+  his kingdom to perish in seven days under a rain of dust, after which the land was called the
+  Dandaka forest.
+summaries:
+  kids: >-
+    The sage Agastya tells Rama an old story about why the Dandaka forest is wild and empty. A
+    prince named Danda did a terrible wrong to the daughter of his own teacher. Her father, the sage
+    Ushanas, cursed the kingdom, a storm of dust buried it, and ever since it has been called the
+    Dandaka forest.
+  teen: >-
+    The tale explains a name that runs through the whole epic: the Dandaka forest of Rama's exile.
+    Danda, youngest of Ikshvaku's hundred sons, was given a kingdom between the Vindhya and Shaivala
+    mountains. When he assaulted Araja, daughter of his priest Ushanas, the sage cursed the realm to
+    destruction; he sent the hermitage dwellers beyond its borders, and the creatures that stayed
+    near Araja by her lake were spared.
+region: "Between the Vindhya and Shaivala mountains in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Manu charges Ikshvaku to protect his people with the rod of punishment and never to use it
+      without cause; of Ikshvaku's hundred sons the youngest, dull and untaught, he names Danda and
+      gives a kingdom between the Vindhya and the Shaivala, where Danda builds the city of
+      Madhumanta and chooses Ushanas as his priest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.70.5-18" }
+  - text: >-
+      Danda meets Araja, daughter of the Bhargava, near the hermitage; she tells him that her father
+      is his teacher and asks him to seek her from her father, but he seizes her by force and
+      returns to his city.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.71.3-16" }
+  - text: >-
+      Ushanas curses Danda to perish within seven nights with his servants and army, and his realm,
+      a hundred yojanas around, to be buried by a rain of dust; he leaves Araja by the lake, where
+      those who stay near her will be spared, and from then on the land is called the Dandaka
+      forest.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.72.3-18" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.agastya, note: "Tells the story (7.70.4)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.ikshvaku, note: "Danda's father (7.70.12-15)" }
+  - { kind: related-to, target: site.dandakaranya, note: "The forest is named after Danda (7.72.18)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.danda-ikshvaku }
+  - { kind: related-to, target: person.araja }
+  - { kind: related-to, target: person.shukra, note: "As Ushanas, Danda's priest" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.70-72" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.70-72" }
+sequence: { corpus: ramayana, book: 7, order: 70 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

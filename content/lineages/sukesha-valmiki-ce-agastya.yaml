@@ -13,34 +13,31 @@ context: >-
   Patala by Vishnu, with the children born to each of them.
 source: { id: src.shah-1975-uttarakanda, locator: "7.4-5" }
 members:
-  - node: heti
-    name: { en: Heti, iast: Heti }
+  - entity: person.heti
     locator: "7.4.14"
-  - node: vidyutkesha
-    name: { en: Vidyutkesha, iast: Vidyutkeśa }
+  - entity: person.vidyutkesha
     link: child
     mother: { name: { en: Bhaya, iast: Bhayā } }
     locator: "7.4.16-17"
   - entity: person.sukesha
     link: child
-    mother: { name: { en: Salakatankata, iast: Sālakaṭaṅkaṭā } }
+    mother: { entity: person.salakatankata }
     locator: "7.4.23-26"
   - entity: person.malyavan
     link: child
-    mother: { name: { en: Devavati, iast: Devavatī } }
+    mother: { entity: person.devavati }
     locator: "7.5.5"
   - entity: person.sumali
     link: child
     parent: person.sukesha
-    mother: { name: { en: Devavati, iast: Devavatī } }
+    mother: { entity: person.devavati }
     locator: "7.5.5"
   - entity: person.mali
     link: child
     parent: person.sukesha
-    mother: { name: { en: Devavati, iast: Devavatī } }
+    mother: { entity: person.devavati }
     locator: "7.5.5"
-  - node: vajramushti
-    name: { en: Vajramushti, iast: Vajramuṣṭi }
+  - entity: person.vajramushti
     link: child
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
@@ -57,14 +54,12 @@ members:
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
     locator: "7.5.32"
-  - node: suptaghna
-    name: { en: Suptaghna, iast: Suptaghna }
+  - entity: person.suptaghna
     link: child
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
     locator: "7.5.32"
-  - node: yajnakopa
-    name: { en: Yajnakopa, iast: Yajñakopa }
+  - entity: person.yajnakopa
     link: child
     parent: person.malyavan
     mother: { name: { en: Sundari, iast: Sundarī } }
@@ -90,84 +85,82 @@ members:
   - entity: person.prahasta
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - entity: person.akampana
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: vikata
     name: { en: Vikata, iast: Vikaṭa }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: kalakarmuka
     name: { en: Kalakarmuka, iast: Kālakārmuka }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - entity: person.dhumraksha
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: danda-son-of-sumali
     name: { en: Danda, iast: Daṇḍa }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: suparshva-son-of-sumali
     name: { en: Suparshva, iast: Supārśva }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.35"
   - node: samhradi
     name: { en: Samhradi, iast: Saṃhrādi }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
   - node: praghasa-son-of-sumali
     name: { en: Praghasa, iast: Praghasa }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
-  - node: bhasakarna
-    name: { en: Bhasakarna, iast: Bhāsakarṇa }
+  - entity: person.bhasakarna
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
   - node: raka
     name: { en: Raka, iast: Rākā }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
   - node: pushpotkata
     name: { en: Pushpotkata, iast: Puṣpotkaṭā }
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
   - entity: person.kaikasi
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
   - entity: person.kumbhinasi
     link: child
     parent: person.sumali
-    mother: { name: { en: Ketumati, iast: Ketumatī } }
+    mother: { entity: person.ketumati }
     locator: "7.5.36"
-  - node: anala-son-of-mali
-    name: { en: Anala, iast: Anala }
+  - entity: person.anala-minister
     link: child
     parent: person.mali
     mother: { name: { en: Vasuda, iast: Vasudā } }

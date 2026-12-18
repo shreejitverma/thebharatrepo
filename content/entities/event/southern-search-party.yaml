@@ -1,0 +1,85 @@
+id: event.southern-search-party
+type: event
+kind: dharma
+names:
+  en: "Angada's party sent to the south"
+  iast: "Dakṣiṇadiśāpreṣaṇa"
+  native: "दक्षिणदिशाप्रेषण"
+summary: >-
+  In the Valmiki Ramayana, Sugriva sends his strongest chiefs south under Angada, among them Nila,
+  Hanuman and Jambavan. He leads them in words past the Vindhya, the Narmada and the Godavari, the
+  Kaveri and Agastya on Mount Malaya, the Tamraparni and the golden gate of the Pandyas, to
+  Mahendra on the sea and the island a hundred yojanas long on its far side, which he calls
+  Ravana's dwelling.
+summaries:
+  kids: >-
+    Sugriva sends his best team to the south, led by young Angada with Hanuman, Nila and old
+    Jambavan. He describes rivers, mountains and kingdoms all the way down to the sea, and tells
+    them to look hard at a great island across the ocean, because that is where Ravana lives.
+  teen: >-
+    The southern instructions are the most important of the four, because they point at the
+    right place. After a long list of peoples and rivers, Sugriva names an island a hundred
+    yojanas long on the far side of the sea beyond Mahendra as the home of Ravana and tells the
+    party to search it above all, and promises the one who comes back within the month saying he
+    has seen Sita wealth and pleasures equal to his own.
+region: "The southern quarter in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Kishkindhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Sugriva sends south Nila, Hanuman, Jambavan and other chiefs, with Angada at their head.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.1-6" }
+  - text: >-
+      The route runs from the Vindhya, the Narmada and the Godavari through the lands of the
+      Andhras, Cholas, Pandyas and Keralas to the Kaveri, Agastya on Malaya, the Tamraparni
+      and the golden gate of the Pandyas.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.8-19" }
+  - text: >-
+      Past Mahendra on the sea lies an island a hundred yojanas long, which Sugriva names as
+      the seat of Ravana and where Sita must above all be sought.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.40.20-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.nila }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.40" }
+sequence: { corpus: ramayana, book: 4, order: 40 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

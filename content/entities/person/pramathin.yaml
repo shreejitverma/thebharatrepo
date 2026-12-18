@@ -1,0 +1,54 @@
+id: person.pramathin
+type: person
+kind: person
+names:
+  en: Pramathin
+  iast: Pramāthin
+  native: प्रमाथिन्
+  alternates:
+    - Pramathi
+  qualifier: vanara chief of Mount Ushirabija
+summary: >-
+  Pramathin is a vanara troop leader whom Sarana points out to Ravana as the lord of a vast host, living on
+  Mount Ushirabija. He guards the western gate of Lanka with Hanuman, and in Lakshmana's fight with Indrajit he
+  and three other chiefs bring down Indrajit's horses.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      Sarana describes Pramathin to Ravana as a formidable troop leader who lives on Mount Ushirabija.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.18.27-28" }
+  - text: >-
+      Pramathin joins Hanuman at Lanka's western gate, and later helps kill Indrajit's horses.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.31.30" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.77.33-36" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.18.28" }
+tags:
+  - ramayana
+  - vanara
+review:
+  status: draft
+  author: claude-opus-5-5

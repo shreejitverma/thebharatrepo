@@ -1,0 +1,80 @@
+id: event.illusory-sita-slain
+type: event
+kind: dharma
+names:
+  en: "Indrajit slays an illusory Sita"
+  iast: "Māyāsītāvadha"
+  native: "मायासीतावध"
+summary: >-
+  In the Valmiki Ramayana, Indrajit rides out with a Sita made by sorcery in his chariot and, before
+  Hanuman and the vanaras, cuts her down with his sword. Hanuman brings the news to Rama, who falls
+  senseless, while Indrajit goes to Nikumbhila for his fire rite. Lakshmana raises Rama with a
+  speech that doubts the power of dharma and praises wealth and power.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Indrajit places an illusory Sita in his chariot and, telling Hanuman that what harms an enemy
+      must be done even if women are not to be killed, kills her with his sword in front of the
+      vanaras.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.68.4-6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.68.25-31" }
+  - text: >-
+      Hanuman leads the vanaras back and reports the killing to Rama, who falls to the ground like
+      an uprooted tree; meanwhile Indrajit goes to Nikumbhila and makes his fire offering.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.69.20-24" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.70.7-10" }
+  - text: >-
+      Lakshmana, holding Rama, argues that dharma has not shielded him from misfortune, praises
+      wealth as the root from which every undertaking flows, and vows to undo the harm Indrajit has
+      done.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.70.13-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.70.30-41" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.indrajit }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.lakshmana }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.maya-sita }
+  - { kind: related-to, target: site.nikumbhila, note: "Indrajit goes there for his fire rite" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.68-70" }
+sequence: { corpus: ramayana, book: 6, order: 68 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

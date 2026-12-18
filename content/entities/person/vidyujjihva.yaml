@@ -1,0 +1,53 @@
+id: person.vidyujjihva
+type: person
+kind: person
+names:
+  en: Vidyujjihva (sorcerer of Ravana)
+  iast: Vidyujjihva
+  native: विद्युज्जिह्व
+  qualifier: rakshasa sorcerer who made Rama's illusory head
+summary: >-
+  Vidyujjihva is a rakshasa skilled in illusion whose house Hanuman passes in Lanka. When the vanara army has crossed
+  the ocean, Ravana has him fashion a lifelike head of Rama and a bow by magic, to convince Sita that Rama is dead; at
+  Ravana's command he lays the head before her and vanishes. He is a different figure from the Kalakeya Vidyujjihva,
+  Shurpanakha's husband.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Ravana summons the sorcerer Vidyujjihva and tells him to bring an illusory head of Rama and his great bow, and
+      rewards him with an ornament when he agrees.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.22.6-9" }
+  - text: >-
+      At Ravana's call he places the head and bow before Sita and disappears.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.22.36-40" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.5.18" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -66,9 +66,10 @@ async function listComplete(page: Page) {
   await page.locator('.kc-list:not([aria-busy])').waitFor();
 }
 
+/** Entries the list shows: a wheel cluster's own row is a group around its members, not an entry. */
 async function listCount(page: Page): Promise<number> {
   await listComplete(page);
-  return page.locator('.kc-list li').count();
+  return page.locator('.kc-list li:not(.kc-list__group)').count();
 }
 
 /** The address bar follows the state after a short debounce. */
@@ -936,7 +937,8 @@ test.describe('Kaalchakra data files', () => {
     const counts = new Map<string, number>();
     for (const i of items) for (const w of new Set(String(search.text[i.id]).toLowerCase().match(/[a-z]{8,}/g))) counts.set(w, (counts.get(w) ?? 0) + 1);
     const word = [...counts].find(([w, n]) => n >= 3 && n <= 12 && !names.includes(w))![0];
-    const expected = items.filter((i) => i.datings.length > 0 && hay(i).includes(word)).length;
+    // Entries only: a cluster's synthetic item (cluster.<id>) is shown as a group row, which listCount leaves out.
+    const expected = items.filter((i) => !i.id.startsWith('cluster.') && i.datings.length > 0 && hay(i).includes(word)).length;
 
     await openKaalchakra(page, `?view=list&q=${word}`);
     expect(await listCount(page)).toBe(expected);

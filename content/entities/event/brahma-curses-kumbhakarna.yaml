@@ -1,0 +1,78 @@
+id: event.brahma-curses-kumbhakarna
+type: event
+kind: dharma
+names:
+  en: "Brahma's curse on Kumbhakarna"
+  iast: "Kumbhakarṇaśāpa"
+  native: "कुम्भकर्णशाप"
+summary: >-
+  In the Valmiki Ramayana, when the giant Kumbhakarna strides out of Lanka, Rama asks Vibhishana who
+  he is. Vibhishana tells how Kumbhakarna devoured creatures from the day of his birth, struck Indra
+  with a tusk torn from Airavata, and was cursed by Brahma to sleep as if dead, waking, at Ravana's
+  plea, for one day in six months.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vibhishana tells Rama that Kumbhakarna, hungry from birth, ate thousands of creatures, and
+      that when Indra struck him with the thunderbolt he wrenched a tusk from Airavata and struck
+      Indra in the chest with it.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.9" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.13-17" }
+  - text: >-
+      Brahma, seeing him, declares that he was made for the destruction of the worlds and curses him
+      to lie as if dead; when Ravana pleads for his brother, Brahma fixes that he will sleep for six
+      months and wake for a single day.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.21-26" }
+  - text: >-
+      In this account the sleep is Brahma's curse. The story that the goddess Sarasvati entered
+      Kumbhakarna's speech so that he asked for sleep as his boon is told in the Uttarakanda, not
+      here.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.49.23" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.10.35-40" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.kumbhakarna }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.49" }
+sequence: { corpus: ramayana, book: 6, order: 49 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

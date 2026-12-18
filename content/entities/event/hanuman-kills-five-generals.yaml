@@ -1,0 +1,74 @@
+id: event.hanuman-kills-five-generals
+type: event
+kind: dharma
+names:
+  en: "Hanuman kills Ravana's five generals"
+  iast: "Pañcasenāgravadha"
+  native: "पञ्चसेनाग्रवध"
+summary: >-
+  In the Valmiki Ramayana, Ravana next sends five leaders of his army, Virupaksha, Yupaksha,
+  Durdhara, Praghasa and Bhasakarna, with horses, chariots and elephants. Hanuman crushes Durdhara
+  by landing on his chariot, kills Virupaksha and Yupaksha with a sala tree and Praghasa and
+  Bhasakarna with a mountain peak, and destroys the rest of their force.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Sundarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Durdhara's arrows strike Hanuman's head, and Hanuman drops onto his chariot and smashes it,
+      killing him; Virupaksha and Yupaksha then fall to a sala tree, and Praghasa and Bhasakarna to a
+      mountain peak.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.20-35" }
+  - text: >-
+      Several of these generals appear again later in the critical text, an inconsistency within the
+      text: Durdhara sits among Ravana's counsellors when Hanuman is brought before him, Praghasa and
+      Virupaksha are killed in the first assault on Lanka, and Yupaksha speaks as Ravana's minister
+      when Kumbhakarna is woken.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.47.11" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.33.24-25" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.48.61" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.virupaksha-general }
+  - { kind: related-to, target: person.yupaksha-general }
+  - { kind: related-to, target: person.durdhara }
+  - { kind: related-to, target: person.praghasa-rakshasa }
+  - { kind: related-to, target: person.bhasakarna }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.44" }
+sequence: { corpus: ramayana, book: 5, order: 44 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

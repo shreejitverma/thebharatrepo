@@ -1,0 +1,91 @@
+id: site.vindhya
+type: site
+kind: site
+names:
+  en: "Vindhya"
+  iast: "Vindhya"
+  native: विन्ध्य
+  alternates:
+    - "Vindhya mountains"
+  qualifier: "the mountain range in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, the Vindhya is the great mountain that faces the Himalaya across the land of
+  sacrifice, that stopped growing at Agastya's word, and on whose slopes the southern search party wanders
+  and meets the vulture Sampati. Where the poem's Vindhya lies is debated by scholars.
+summaries:
+  kids: >-
+    The Vindhya is a long range of mountains in the middle of India. In the Ramayana, the monkeys searching
+    for Sita get lost on it and meet an old vulture there who tells them where Sita is.
+  teen: >-
+    The Vindhya marks the edge of the southern wilds in the poem. It once sought to block the sun's path,
+    and at Agastya's word grows no higher; much later the vanaras searching for Sita cross it and meet Sampati, who
+    fell on its peak when the sun burnt his wings.
+region: "Between the Ganga plain and the south, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Vishvamitra places Sagara's sacrifice in the land between the Himalaya and the Vindhya, two mountains
+      that look at each other across a country fit for sacrifice.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.38.4-5" }
+  - text: >-
+      Among Agastya's deeds the text recalls that the Vindhya, which had sought to block the sun's path,
+      obeys his command and grows no higher.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.83" }
+  - text: >-
+      Sampati tells the vanaras that he fell, his wings burnt by the sun, on a peak of this very Vindhya,
+      where he has lived ever since.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.57.7" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.59.4" }
+  - text: >-
+      H. D. Sankalia, drawing on U. P. Shah's introduction to the critical Uttarakanda, argued that the
+      poem's Vindhya, Kishkindha, Dandaka, Godavari and Lanka all lay in central India, and noted that F. E.
+      Pargiter's proposal of a second Vindhya had found no support.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 146-147" }
+relations:
+  - { kind: related-to, target: site.dandakaranya }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.sampati }
+  - { kind: related-to, target: event.sampati-meets-vanaras }
+debate: >-
+  The text names the Vindhya often but gives no bearings that fix every mention to one range. Sankalia,
+  after U. P. Shah, read the southern geography of the poem as central Indian; the usual reading takes the
+  Vindhya as the range of central India and the later books' Lanka as lying far to the south. The archive
+  records no map location for the poem's Vindhya.
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.6.21" }
+tags: [ramayana, mountain]
+review: { status: draft, author: claude-opus-5-5 }

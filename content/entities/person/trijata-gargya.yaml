@@ -1,0 +1,48 @@
+id: person.trijata-gargya
+type: person
+kind: person
+names:
+  en: Trijata Gargya
+  iast: Trijaṭa Gārgya
+  native: त्रिजट
+  qualifier: brahmin who won cows with his staff
+summary: >-
+  Trijata, a poor brahmin of the Garga clan with many sons, lives by gleaning in the forest. As Rama gives
+  away his wealth before the exile, he promises Trijata in jest as many cows as his flung staff can reach;
+  Trijata hurls it with all his strength, wins a great herd, and blesses Rama. He is not the rakshasi Trijata.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Trijata, a tawny brahmin of the Garga line, tells Rama he is poor, has many sons and lives by
+      gleaning; Rama says he will have as many cows as the ground his staff covers, Trijata throws it with
+      all his might, and Rama, explaining that he was joking, gives him the herd, for which Trijata and
+      his wife bless him.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.29.22-27" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.29.22" }
+tags:
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-5

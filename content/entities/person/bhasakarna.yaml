@@ -1,0 +1,71 @@
+id: person.bhasakarna
+type: person
+kind: person
+names:
+  en: Bhasakarna
+  iast: Bhāsakarṇa
+  native: भासकर्ण
+  qualifier: one of Ravana's five generals, killed by Hanuman
+summary: >-
+  Bhasakarna is one of the five generals Ravana sends against Hanuman after the ministers' sons are killed. He and
+  Praghasa wound Hanuman with spear and lance, and Hanuman kills both with a mountain peak. The Uttara Kanda names a
+  Bhasakarna among the sons of Sumali; the archive treats them as one figure, an
+  identification that rests on the name alone.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Bhasakarna with a spear and Praghasa with a lance attack Hanuman together, and Hanuman crushes both with a
+      mountain peak.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.31-35" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.44.2" }
+bonds:
+  - bond: slain-by
+    target: person.hanuman
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.44.31-35" }
+  - bond: child-of
+    target: person.sumali
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.34-36" }
+    note: >-
+      Named among the children of Sumali and Ketumati; the link to the general of the Sundara Kanda rests on the name
+      alone.
+  - bond: child-of
+    target: person.ketumati
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.5.34-36" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

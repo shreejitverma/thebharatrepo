@@ -1,0 +1,78 @@
+id: event.ravana-at-marutta-sacrifice
+type: event
+kind: dharma
+names:
+  en: "Ravana at Marutta's sacrifice"
+  iast: "Maruttayajñaḥ"
+  native: "मरुत्तयज्ञः"
+summary: >-
+  In the Uttarakanda, Ravana comes upon King Marutta sacrificing at Ushirabija with the seer Samvarta,
+  Brihaspati's brother, as his priest; the gods present take the forms of animals and birds. Samvarta
+  keeps the consecrated king from fighting, Ravana claims victory and devours the sages, and when he
+  has gone Indra, Yama, Varuna and Kubera reward the peacock, crow, swan and chameleon.
+region: "Ushirabija in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      After Vedavati enters the fire, Ravana finds Marutta at sacrifice with the gods; fearing
+      Ravana's boon, Indra becomes a peacock, Yama a crow, Kubera a chameleon and Varuna a swan.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.1-5" }
+  - text: >-
+      Marutta takes up his bow, but Samvarta tells him that a king consecrated for a rite to
+      Maheshvara may not fight; he lays down his weapons, Shuka proclaims Ravana the victor, and
+      Ravana eats the seers who had come to the sacrifice.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.6-18" }
+  - text: >-
+      Indra gives the peacock the thousand eyes of its tail, Yama frees the crow from disease and
+      from death except at men's hands, Varuna gives the swan its white colour, and Kubera gives
+      the chameleon a golden one.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.18.19-33" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.ravana }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.yama }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: event.vedavati-curses-ravana, note: "The episode follows Vedavati's entry into the fire (7.18.1)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.marutta }
+  - { kind: related-to, target: person.samvarta }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.18" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.18" }
+sequence: { corpus: ramayana, book: 7, order: 18 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

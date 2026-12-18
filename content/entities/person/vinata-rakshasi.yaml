@@ -1,0 +1,46 @@
+id: person.vinata-rakshasi
+type: person
+kind: person
+names:
+  en: Vinata (rakshasi)
+  native: विनता
+  qualifier: rakshasi guard of Sita; not the mother of Garuda
+summary: >-
+  Vinata is one of the rakshasis who guard Sita in the Ashoka grove. She allows that Sita has shown devotion enough to
+  her husband, urges her to take Ravana instead, and ends by threatening that the guards will eat her. She is a
+  different figure from Vinata, the mother of Garuda.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Vinata tells Sita she has shown enough devotion to a mortal husband, urges her to turn to Ravana, and threatens
+      that if she refuses the rakshasis will devour her at once.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.22.15-22" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.22.15" }
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

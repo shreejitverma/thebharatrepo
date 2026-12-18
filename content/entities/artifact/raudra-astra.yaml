@@ -1,0 +1,71 @@
+id: artifact.raudra-astra
+type: artifact
+kind: dharma
+names:
+  en: "Raudra weapon"
+  iast: "Raudra astra"
+  native: "रौद्रास्त्र"
+  alternates:
+    - "Raudrastra"
+summary: >-
+  In the Valmiki Ramayana, the weapon of Rudra. Vishvamitra hurls it at Vasishtha; Sita, a captive in
+  Lanka, hopes Rama will kill Ravana with it; in the war Rama uses it against Kumbhakarna and Ravana,
+  and Indrajit looses it against Lakshmana.
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Balakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vishvamitra hurls the Raudra, with the Varuna, Aindra and Pashupata weapons, at Vasishtha, whose
+      staff swallows them.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.55.13" }
+  - text: >-
+      In Lanka Sita wonders whether she will soon see Ravana and his kin slain by Rama with the Raudra
+      weapon.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.34.26" }
+  - text: >-
+      Rama charges his arrows with the Raudra against Kumbhakarna's heart and later against Ravana,
+      whose armour turns them; Indrajit meets Lakshmana's Varuna weapon with the Raudra.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.55.78" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.87.33-35" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.78.20" }
+relations:
+  - { kind: related-to, target: person.vishvamitra, note: "Hurls it at Vasishtha (1.55.6)" }
+  - { kind: related-to, target: person.sita, note: "Hopes Rama will use it on Ravana (5.34.26)" }
+  - { kind: related-to, target: event.death-of-kumbhakarna, note: "Rama uses it on Kumbhakarna (6.55.78)" }
+  - { kind: related-to, target: person.indrajit, note: "Looses it against Lakshmana (6.78.20)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.55.6" }
+tags: [ramayana, weapon, astra, rudra]
+review: { status: draft, author: claude-opus-5-5 }

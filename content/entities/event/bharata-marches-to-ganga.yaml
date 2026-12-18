@@ -1,0 +1,72 @@
+id: event.bharata-marches-to-ganga
+type: event
+kind: dharma
+names:
+  en: "Bharata's march from Ayodhya to the Ganga"
+  iast: "Bharataprayāṇa"
+  native: "भरतप्रयाण"
+summary: >-
+  In the Valmiki Ramayana, Bharata sets out from Ayodhya to bring Rama back, with a great army, the three
+  queens, the priests and ministers, and townspeople of every trade. On reaching the Ganga he has the host
+  camp on the bank for the night.
+region: "The road from Ayodhya to the Ganga in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Bharata leaves at dawn with the ministers and priests going ahead, followed by nine thousand elephants,
+      sixty thousand chariots and a hundred thousand horsemen.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.77.1-5" }
+  - text: >-
+      Kaikeyi, Sumitra and Kausalya ride in a shining carriage, and the citizens, the guilds and craftsmen of
+      every kind, from jewellers and potters to washermen and actors, and thousands of brahmins go with him
+      to see Rama.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.77.6" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.77.11-16" }
+  - text: >-
+      Reaching the Ganga, Bharata has the army encamped along the bank, meaning to cross the next day and
+      first to offer water for his dead father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.77.19-23" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.sumitra }
+  - { kind: related-to, target: person.kausalya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.77" }
+sequence: { corpus: ramayana, book: 2, order: 77 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

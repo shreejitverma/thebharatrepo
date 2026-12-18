@@ -1,0 +1,85 @@
+id: site.kekaya
+type: site
+kind: site
+names:
+  en: "Kekaya"
+  iast: "Kekaya"
+  native: केकय
+  qualifier: "kingdom of Kaikeyi's father in the Ramayana"
+summary: >-
+  In the Valmiki Ramayana, Kekaya is the kingdom of Kaikeyi's father, where Bharata and Shatrughna are
+  staying when Dasharatha dies. Its prince Yudhajit is Bharata's maternal uncle, and in the Uttarakanda he
+  asks Rama to conquer the Gandharva country on the Sindhu.
+summaries:
+  kids: >-
+    Kekaya is a kingdom far to the north-west of Ayodhya. Queen Kaikeyi grew up there, and her son Bharata
+    is visiting his grandfather in Kekaya when King Dasharatha dies.
+  teen: >-
+    Bharata's absence in Kekaya shapes the crisis in Ayodhya: Yudhajit takes him there before the
+    consecration is planned, and messengers ride for days across the northern rivers to bring him home after
+    his father's death.
+region: "North-west, beyond the Vipasha, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      Dasharatha asks for the aged, righteous king of Kekaya, his father-in-law, to be brought to the
+      sacrifice together with his son.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.12.21" }
+  - text: >-
+      Dasharatha tells Bharata that the Kekaya king's son Yudhajit, Bharata's maternal uncle, has come to
+      take him away; Bharata and Shatrughna stay in Kekaya at their grandfather's home in Rajagriha.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.1.2" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.61.6" }
+  - text: >-
+      In the Uttarakanda Yudhajit, now king of Kekaya, sends the seer Gargya with gifts and asks Rama to win
+      the Gandharva country on both banks of the Sindhu.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.90.1-3" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.90.9-12" }
+  - text: >-
+      H. D. Sankalia places Kekaya in the extreme north-west of India and notes that the name appears in the
+      Shatapatha Brahmana and the Chandogya Upanishad as the epithet of Ashvapati.
+    grade: C
+    sources:
+      - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "pp. 30, 33" }
+relations:
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: site.rajagriha-kekaya, note: "The Kekaya capital where Bharata stays." }
+  - { kind: related-to, target: person.yudhajit, note: "Son of the Kekaya king (2.1.2)" }
+  - { kind: related-to, target: person.ashvapati, note: "Kaikeyi's father, the Kekaya king (2.9.16, 2.64.19)" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.12.21" }
+tags: [ramayana, region, kingdom]
+review: { status: draft, author: claude-opus-5-5 }

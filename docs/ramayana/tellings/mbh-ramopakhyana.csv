@@ -1,0 +1,233 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Janamejaya,janamejaya,being,human,3.257.1,,person.janamejaya,3,new,"Frame listener; named only in the speaker line before 3.257.1, where he asks Vaishampayana what the Pandavas did after Draupadi's rescue."
+2,Draupadi,kṛṣṇā,being,human,3.257.1,,person.draupadi,2,new,Frame: her abduction by Jayadratha and rescue occasion the telling; named Krishna (3.257.1) and Draupadi (3.257.6); recalled at 3.276.9.
+3,Pandavas,pāṇḍava,being,group,3.257.1,,node:pandavas,3,new,Frame: the five brothers as a group (3.257.1).
+4,Yudhishthira asks Markandeya whether any man was more unfortunate,,event,episode,3.257.1-10,,event.yudhishthira-asks-markandeya,2,new,"Frame. The edition's running heads place 3.257 in the Draupadiharana sub-parvan, before the Ramopakhyana proper."
+5,Vaishampayana,vaiśaṃpāyana,being,human,3.257.2,,person.vaishampayana,3,new,Frame narrator; named only in the speaker lines before 3.257.2 and 3.276.13.
+6,Jayadratha,jayadratha,being,human,3.257.2,,person.jayadratha,2,new,"Frame: abductor of Draupadi, defeated (3.257.2, 3.257.7); called Saindhava (3.257.8, 3.276.8)."
+7,Yudhishthira,yudhiṣṭhira,being,human,3.257.2,,person.yudhishthira,1,new,"Frame listener: asks Markandeya whether any man was ever more unfortunate (3.257.10) and about Rama's line (3.258.4); epithets dharmarāja, pāṇḍunandana; addressed as pārtha."
+8,Markandeya,mārkaṇḍeya,being,rishi,3.257.3,,person.markandeya,1,exists,Narrator of the whole telling (speaker lines from 3.258.1) and consoler of Yudhishthira (3.276.1-12).
+9,Rama,rāma,being,human,3.258.1,68,person.rama,1,exists,"Hero; epithets rāghava, kākutstha, dāśarathi, raghunandana, ikṣvākunandana, kosalendra (3.268.10)."
+10,Sita,sītā,being,human,3.258.1,347,person.sita,1,exists,"First as Janaki (3.258.1), so the checker finds no sītā there; named Sita at 3.258.9; also vaidehī, maithilī, janakātmajā. Here Janaka's own daughter, made by Tvashtr to be Rama's queen (3.258.9)."
+11,Markandeya's summary of Rama's loss and recovery of Sita,,event,episode,3.258.1-3,,event.markandeya-summary-of-rama,3,new,"A three-verse summary by Markandeya to Yudhishthira. Not matched to ledger row 1 (Narada's summary to Valmiki): another narrator, listener and frame; the two are alike only in form. Review: ledger_row 1 removed."
+12,Ravana,rāvaṇa,being,rakshasa,3.258.2,55,person.ravana,1,exists,"Also daśagrīva, daśānana, paulastya; the name is explained by his making the worlds cry out (3.259.40). Son of Vishravas by Pushpotkata (3.259.7)."
+13,Jatayu,jaṭāyus,being,bird,3.258.2,708,person.jatayu,1,exists,"Vulture king, son of Aruna and friend of Dasharatha (3.263.1); slain by Ravana's sword (3.263.5-6)."
+14,Sugriva,sugrīva,being,vanara,3.258.3,64,person.sugriva,1,exists,Rama consecrates him king of the vanaras before Vali is killed (3.264.13).
+15,Setu (Nala's bridge),setu,place,bridge,3.258.3,1123,site.rama-setu,1,exists,Named in the summary (3.258.3); built by Nala ten by a hundred yojanas and called Nalasetu (3.267.43-45).
+16,Lanka,laṅkā,place,city,3.258.3,741,site.lanka,1,exists,"Given by Brahma to Vaishravana (3.258.16), taken by Ravana (3.259.32), given to Vibhishana (3.275.5). It lies beyond the ocean on Trikuta (3.266.55)."
+17,Samudra (the Ocean),samudra,being,deity,3.258.3,448,person.samudra,2,exists,"The sea to be bridged (3.258.3); appears to Rama in a dream as Sagara, lord of rivers, and names Nala (3.267.33-42); called varuṇālaya (3.266.43, 3.267.38) and makarālaya (3.275.51)."
+18,Aja,aja,being,human,3.258.6,382,person.aja,2,exists,"Ikshvaku king, father of Dasharatha (3.258.6, nominative ajo, which the checker does not match); no further line is recited."
+19,Ikshvaku house,ikṣvāku,being,house,3.258.6,634,house.ikshvaku,2,exists,Aja is born in the Ikshvaku line (3.258.6); Rama tells the Ocean he is an Ikshvaku and its kinsman (3.267.35).
+20,Dasharatha,daśaratha,being,human,3.258.6,11,person.dasharatha,1,exists,"Dies when Rama leaves (3.261.29); appears from heaven in a vimana to bless Rama (3.275.19, 3.275.35-37)."
+21,Rama's line and the births of the four brothers and of Sita,,event,episode,3.258.6-10,66,event.four-brothers-born,2,exists,"Told as a genealogy: Aja, Dasharatha, four sons and their mothers; Sita made by Tvashtr. No sacrifice or payasa."
+22,Lakshmana,lakṣmaṇa,being,human,3.258.7,71,person.lakshmana,1,exists,Here he kills Kumbhakarna with the Brahma weapon (3.271.16) and Indrajit (3.273.21-24); saumitri.
+23,Shatrughna,śatrughna,being,human,3.258.7,72,person.shatrughna,2,exists,Goes with Bharata to Chitrakuta (3.261.35) and meets Rama at Nandigrama (3.275.62).
+24,Bharata,bharata,being,human,3.258.7,70,person.bharata,1,exists,"Rebukes Kaikeyi (3.261.32-33), rules from Nandigrama before the sandals (3.261.38), returns the kingdom (3.275.64)."
+25,Kausalya,kausalyā,being,human,3.258.8,52,person.kausalya,1,exists,"Rama's mother (3.258.8); the Ocean and Brahma address Rama as Kausalya's son (3.267.34, 3.275.40)."
+26,Kaikeyi,kaikeyī,being,human,3.258.8,60,person.kaikeyi,1,exists,Bharata's mother (3.258.8); claims the boon Dasharatha owes her (3.261.21-25).
+27,Sumitra,sumitrā,being,human,3.258.8,61,person.sumitra,2,exists,Mother of Lakshmana and Shatrughna (3.258.8).
+28,Videha,videha,place,region,3.258.9,350,polity.videha,2,exists,Janaka is king of Videha (3.258.9).
+29,Janaka,janaka,being,human,3.258.9,44,person.janaka,1,exists,"Sita is called his own daughter (ātmajā, 3.258.9); the telling has no furrow birth."
+30,Tvashtr,tvaṣṭṛ,being,deity,3.258.9,575,node:tvashtri,2,new,"Fashions Sita to be Rama's beloved queen (3.258.9). The Ocean calls Nala the son of the god Tvashtr Vishvakarman (3.267.41), joining the two names; see Vishvakarman."
+31,Brahma,brahman,being,deity,3.258.11,54,person.brahma,1,exists,"First as prajāpati, svayaṃbhū and pitāmaha of Ravana (3.258.11), named brahman at 3.259.15; grants the boons (3.259.21-31), sends Vishnu (3.260.4-5), attests Sita (3.275.29-34)."
+32,Origin of Vaishravana and of Vishravas,,event,episode,3.258.11-16,1338,event.vishrava-born,2,exists,"Vaishravana is Pulastya's son by a cow; he turns to Brahma, and Pulastya in anger makes Vishravas from half of himself. The critical text has Vishravas born of Pulastya and Kubera born of Vishravas (7.2-3)."
+33,Pulastya,pulastya,being,rishi,3.258.12,675,person.pulastya,2,exists,"Mind-born son of Brahma; father of Vaishravana by a cow, and creates Vishravas from half of himself in anger (3.258.12-14)."
+34,Kubera,vaiśravaṇa,being,deity,3.258.12,14,person.kubera,1,exists,"Here named Vaishravana as a personal name (3.258.12), Pulastya's son born of a cow, not Vishravas's son; kubera at 3.259.2; also rājarāja, naravāhana, dhaneśvara, yakṣādhipa. Leaves Lanka for Gandhamadana (3.259.33); sends the eye-water (3.273.9-10); receives back Pushpaka (3.275.68)."
+35,Vishravas,viśravas,being,rishi,3.258.14,77,person.vishravas,2,exists,"Born from half of Pulastya's body (3.258.14, 3.259.1); father of Ravana and his siblings by the three rakshasis (3.259.6-8)."
+36,Shiva,īśāna,being,deity,3.258.16,87,person.shiva,2,exists,"Friend of Vaishravana by Brahma's gift (3.258.16); Gokarna is his seat (śūlapāṇi, 3.261.54); maheśvara (3.265.23); Rudra in a simile (3.262.19)."
+37,Nalakubara,nalakūbara,being,yaksha,3.258.16,1425,person.nalakubara,2,exists,"Given to Vaishravana as a son by Brahma (3.258.16); his curse protects Sita (3.264.58-59, 3.275.32-33)."
+38,Birth of Ravana and his siblings to Vishravas's three attendants,,event,episode,3.259.1-14,1377,event.ravana-boon-from-brahma,1,exists,Kubera gives his angry father three rakshasis; each bears sons as boons.
+39,Pushpotkata,puṣpotkaṭā,being,rakshasa,3.259.5,1369,node:pushpotkata,2,new,"One of three rakshasis Kubera gives his father as attendants; mother of Ravana and Kumbhakarna (3.259.7). The critical text knows a Pushpotkata only as Sumali's daughter, and names Kaikasi as Ravana's mother."
+40,Raka,rākā,being,rakshasa,3.259.5,1370,node:raka,2,new,Attendant of Vishravas; mother of the twins Khara and Shurpanakha (3.259.8). The critical text's Raka is a daughter of Sumali.
+41,Malini,mālinī,being,rakshasa,3.259.5,,node:malini-mother-of-vibhishana,2,new,Attendant of Vishravas; mother of Vibhishana (3.259.8). Not in the critical text.
+42,Kumbhakarna,kumbhakarṇa,being,rakshasa,3.259.7,715,person.kumbhakarna,1,exists,Chooses long sleep as his boon (3.259.28); woken (3.270.20-21); killed by Lakshmana (3.271.16-17).
+43,Vibhishana,vibhīṣaṇa,being,rakshasa,3.259.8,717,person.vibhishana,1,exists,Brahma grants him immortality (3.259.31); he follows Kubera and is made general of the yaksha and rakshasa armies (3.259.36-37); joins Rama with four ministers (3.267.46); kills Prahasta (3.270.3-4).
+44,Khara,khara,being,rakshasa,3.259.8,624,person.khara,1,exists,Twin of Shurpanakha by Raka (3.259.8); killed with Dushana at Janasthana (3.261.41-43).
+45,Shurpanakha,śūrpaṇakhā,being,rakshasa,3.259.8,714,person.shurpanakha,1,exists,Goes to Lanka with nose and lips cut (3.261.44); the telling does not say who cut them.
+46,Gandhamadana (mountain),gandhamādana,place,mountain,3.259.13,496,node:gandhamadana,2,new,Vishravas and his children live there (3.259.13); Kubera withdraws there from Lanka (3.259.33).
+47,Austerities of the brothers and Brahma's boons,,event,episode,3.259.15-31,1378,event.ravana-boon-from-brahma,1,exists,Ravana is immune to all but men; Kumbhakarna chooses sleep; Vibhishana asks for righteousness and the Brahma weapon and is given immortality.
+48,Ravana takes Lanka and Pushpaka; Kubera's curse,,event,episode,3.259.32-35,1392,event.ravana-seizes-pushpaka,1,exists,Kubera curses that Pushpaka will carry only Ravana's slayer. Also covers ledger row 1380.
+49,Pushpaka,puṣpaka,object,vimana,3.259.34,356,artifact.pushpaka,1,exists,"Ravana takes it from Kubera, who curses that it will carry only Ravana's slayer (3.259.34-35); Rama returns in it and gives it back to Vaishravana (3.275.52, 3.275.68)."
+50,Vibhishana follows Kubera; Ravana consecrated and named,,event,episode,3.259.36-40,,event.vibhishana-follows-kubera,2,new,Vibhishana goes with Kubera and becomes his general before ever joining Rama; not in the critical text.
+51,Agni,agni,being,deity,3.260.1,205,person.agni,2,exists,First as havyavāha leading the seers to Brahma (3.260.1); speaks for them (speaker line before 3.260.2) and attests Sita (3.275.27).
+52,The gods appeal to Brahma; Vishnu descends; the vanaras begotten; Dundubhi becomes Manthara,,event,episode,3.260.1-15,53,event.putrakameshti-payasa,1,exists,Also covers ledger row 62 (vanara hosts).
+53,Vishnu,viṣṇu,being,deity,3.260.5,57,person.vishnu,1,exists,Brahma says the four-armed Vishnu has descended at his command to kill Ravana (3.260.5).
+54,Dundubhi (gandharvi),dundubhī,being,gandharva,3.260.9,,node:dundubhi-gandharvi,2,new,Gandharvi whom Brahma sends to be born as the hunchback Manthara (3.260.9-10); not the asura Dundubhi of the critical text.
+55,Manthara,mantharā,being,human,3.260.10,434,person.manthara,1,exists,Dundubhi born as a hunchback to stir up enmity (3.260.10-15); tells Kaikeyi of the consecration (3.261.16-18).
+56,Indra,śakra,being,deity,3.260.11,12,person.indra,1,exists,"Leads the gods who father the vanaras (3.260.11); defeated by Indrajit (3.272.3); sends Matali with his chariot (3.274.12-13); also vāsava, sahasrākṣa, śacīpati, maghavan, śatakratu, vajrapāṇi, mahendra."
+57,Dasharatha resolves to consecrate Rama,,event,episode,3.261.3-15,426,event.dasharatha-plans-rama-consecration,2,exists,
+58,Brihaspati,bṛhaspati,being,deity,3.261.10,427,person.brihaspati,3,exists,"Simile for Rama's wisdom (3.261.10); Rama's battle array is called Brihaspati's (bārhaspatya, 3.269.6)."
+59,"Manthara rouses Kaikeyi, who claims her boon",,event,episode,3.261.16-26,441,event.kaikeyi-claims-boons,1,exists,One boon: Bharata to have the consecration and Rama to go to the forest. Also covers ledger row 433.
+60,Rama goes to the forest with Lakshmana and Sita,,event,episode,3.261.27-28,474,event.rama-goes-into-exile,1,exists,
+61,Death of Dasharatha,,event,episode,3.261.29,506,event.death-of-dasharatha,1,exists,One verse.
+62,Bharata rebukes Kaikeyi,,event,episode,3.261.30-33,560,event.bharata-rebukes-kaikeyi,2,exists,
+63,Bharata at Chitrakuta; he rules from Nandigrama before the sandals,,event,episode,3.261.34-38,599,event.bharata-meets-rama,1,exists,Also covers ledger rows 617 and 621.
+64,Vasishtha,vasiṣṭha,being,rishi,3.261.36,29,person.vasishtha,2,exists,Goes with Bharata (3.261.36); consecrates Rama with Vamadeva (3.275.65).
+65,Vamadeva,vāmadeva,being,rishi,3.261.36,28,person.vamadeva,2,exists,"With Vasishtha (3.261.36, 3.275.65)."
+66,Chitrakuta,citrakūṭa,place,mountain,3.261.37,495,site.chitrakuta,1,exists,Where Bharata finds Rama (3.261.37); scene of the crow and the reed (3.266.67).
+67,Sandals of Rama,pādukā,object,regalia,3.261.38,618,artifact.rama-padukas,1,exists,Bharata rules at Nandigrama before them (3.261.38) and still has them when Rama returns (3.275.61).
+68,Nandigrama,nandigrāma,place,city,3.261.38,622,site.nandigrama,2,exists,"Bharata's seat (3.261.38, 3.275.60)."
+69,Sharabhanga,śarabhaṅga,being,rishi,3.261.39,637,person.sharabhanga,2,exists,Rama goes to his hermitage and honours him (3.261.39-40).
+70,"Rama goes to Sharabhanga and the Dandaka forest, by the Godavari",,event,episode,3.261.39-40,631,event.rama-enters-dandaka,2,exists,"No Viradha, Atri, Sutikshna or Agastya."
+71,Dandaka forest,daṇḍaka,place,forest,3.261.40,437,site.dandakaranya,1,exists,"Daṇḍakāraṇya (3.261.40, 3.263.23)."
+72,Godavari,godāvarī,place,river,3.261.40,663,site.godavari,2,exists,Rama lives by it (3.261.40); Panchavati is not named.
+73,Janasthana,janasthāna,place,region,3.261.41,625,site.janasthana,1,exists,Khara lives there (3.261.41).
+74,Enmity with Khara; fourteen thousand rakshasas slain,,event,episode,3.261.41-43,719,event.battle-of-janasthana,1,exists,Shurpanakha's mutilation is not narrated; it is shown only in its result (3.261.44).
+75,Dushana,dūṣaṇa,being,rakshasa,3.261.43,716,person.dushana,2,exists,Killed with Khara (3.261.43); his younger brothers Vajravega and Pramathin fight at Lanka (3.270.27-29).
+76,Shurpanakha goes to Ravana,,event,episode,3.261.44-51,740,event.shurpanakha-incites-ravana,1,exists,
+77,Ravana's journey to Maricha at Gokarna,,event,episode,3.261.52-55,745,event.ravana-visits-maricha,2,exists,
+78,Trikuta,trikūṭa,place,mountain,3.261.53,1010,site.trikuta,2,exists,Ravana crosses it on his way to Maricha (3.261.53); Lanka lies in a glen of Trikuta (3.266.55).
+79,Kala mountain (Ramopakhyana),kālaparvata,place,mountain,3.261.53,,node:kala-parvata-ramopakhyana,3,new,"Crossed by Ravana with Trikuta (3.261.53). The critical text's Kala mountain (ledger row 966) is in the northern search list, so the two are not identified."
+80,Gokarna,gokarṇa,place,region,3.261.54,268,site.gokarna,2,exists,"Shiva's seat beyond the ocean, where Ravana finds Maricha (3.261.54-55)."
+81,Maricha,mārīca,being,rakshasa,3.261.55,75,person.maricha,1,exists,"Ravana's former minister turned ascetic out of fear of Rama (3.261.55, 3.262.7); becomes a jewelled deer (3.262.11, 3.262.16)."
+82,Maricha's counsel and consent,,event,episode,3.262.1-14,748,event.maricha-counsels-ravana,2,exists,
+83,The jewelled deer; Maricha slain,,event,episode,3.262.15-22,749,event.golden-deer,1,exists,"The deer has jewelled horns (3.262.11); dying, Maricha cries out in Rama's voice."
+84,Sita sends Lakshmana away,,event,episode,3.262.23-29,750,event.sita-sends-lakshmana,1,exists,Lakshmana stops his ears and follows Rama's track; no line is drawn.
+85,Ravana as an ascetic; Sita's refusal; the abduction,,event,episode,3.262.30-41,751,event.ravana-abducts-sita,1,exists,Ravana seizes her by the hair (3.262.40).
+86,Aruna,aruṇa,being,bird,3.263.1,707,person.aruna,2,exists,"Father of Jatayu (aruṇātmaja, 3.263.1)."
+87,Sampati (vulture),saṃpāti,being,bird,3.263.1,709,person.sampati,1,exists,"Jatayu's full brother (3.263.1) and, in his own words, the elder (3.266.48); tells the vanaras where Lanka is (3.266.54-55)."
+88,Jatayu fights Ravana and is slain,,event,episode,3.263.1-6,758,event.jatayu-opposes-ravana,1,exists,
+89,Sita's ornaments and garment,bhūṣaṇa,object,jewel,3.263.7,786,artifact.sita-ornaments,2,exists,"She drops ornaments wherever she sees a hermitage, lake or river, and a yellow garment among five vanaras (3.263.7-9); shown to Rama (3.264.12)."
+90,Sita drops her ornaments and her garment among five vanaras,,event,episode,3.263.7-9,759,event.ravana-flies-to-lanka,2,exists,
+91,Rama finds Lakshmana and learns what Sita said,,event,episode,3.263.10-14,764,event.rama-finds-hermitage-empty,2,exists,
+92,Death and funeral of Jatayu,,event,episode,3.263.15-23,766,event.jatayu-dies,1,exists,
+93,Kabandha slain; Vishvavasu released points the way to Sugriva,,event,episode,3.263.24-43,767,event.kabandha-freed,1,exists,No Shabari follows.
+94,Kabandha,kabandha,being,rakshasa,3.263.25,769,person.kabandha,2,exists,"A rakshasa form that seizes Lakshmana (3.263.25-26); his arms are cut off by Rama and Lakshmana and he dies (3.263.33-35). Released, he is the gandharva Vishvavasu (3.263.38). The word also occurs as a common noun at 3.273.24."
+95,Kosala,kosala,place,region,3.263.29,7,polity.kosala,2,exists,Lakshmana fears he will not see Rama back in Kosala (3.263.29); Rama is kosalendra (3.268.10).
+96,Soma (the Moon),soma,being,deity,3.263.30,59,person.soma,3,exists,"Similes only: Rama's face like the moon (3.263.30); candra with the sun (3.267.17, 3.272.26); Tara's face like the lord of stars (3.264.18, 3.264.38)."
+97,Surya,sūrya,being,deity,3.263.36,56,person.surya,3,exists,"Simile first (3.263.36); the sun's assembly that Sampati and Jatayu flew toward (ādityasaṃsad, 3.266.48)."
+98,Vishvavasu,viśvāvasu,being,gandharva,3.263.38,578,person.vishvavasu,2,exists,The gandharva who had a rakshasa birth as Kabandha by Brahma's curse (3.263.38); directs Rama to Sugriva at Pampa (3.263.39-42). The critical text names Kabandha a son of Danu cursed by Sthulashiras; its Vishvavasu is a gandharva at Bharadvaja's feast.
+99,Pampa,pampā,place,lake,3.263.40,644,site.pampa,1,exists,"A lake near Rishyamuka (3.263.40, 3.264.1)."
+100,Rishyamuka,ṛśyamūka,place,mountain,3.263.40,771,site.rishyamuka,1,exists,"Sugriva's mountain (3.263.40, 3.264.9)."
+101,Vali,vālin,being,vanara,3.263.41,65,person.vali,1,exists,"Sugriva's brother and king of the vanaras, wearing a gold garland (3.263.41); shot by Rama (3.264.35-39)."
+102,Rama's lament at Pampa; Lakshmana's counsel,,event,episode,3.264.1-8,779,event.rama-laments-at-pampa,2,exists,
+103,"Hanuman's embassy; alliance with Sugriva, who is consecrated",,event,episode,3.264.9-15,784,event.rama-sugriva-alliance,1,exists,"Sugriva is consecrated before Vali's death (3.264.13). Also covers ledger rows 780, 785 and 812."
+104,Hanuman,hanūmat,being,vanara,3.264.10,781,person.hanuman,1,exists,"Sugriva's minister (3.264.10); son of the Wind (anilātmaja, mārutātmaja, pavanātmaja, vāyuputra)."
+105,Himavat (the Himalaya),himavat,place,mountain,3.264.10,571,site.himalaya,3,exists,"Similes only (3.264.10, 3.270.2)."
+106,Kishkindha,kiṣkindhā,place,city,3.264.15,790,site.kishkindha,1,exists,Vali's city (3.264.15-16); Rama returns there with Sugriva (3.275.55-57).
+107,Tara (queen),tārā,being,vanara,3.264.16,793,person.tara,1,exists,"Vali's wife, who knows the cries of all creatures (3.264.19); warns him (3.264.20-24); taken by Sugriva (3.264.39)."
+108,Tara's warning; the duel; Rama shoots Vali,,event,episode,3.264.16-39,804,event.rama-shoots-vali,1,exists,One duel only; Hanuman's garland marks Sugriva. Also covers ledger rows 806 and 809.
+109,Mainda,mainda,being,vanara,3.264.23,819,person.mainda,2,exists,Named by Tara among Sugriva's ministers (3.264.23).
+110,Dvivida,dvivida,being,vanara,3.264.23,813,person.dvivida,2,exists,Named by Tara among Sugriva's ministers (3.264.23).
+111,Vayu,vāyu,being,deity,3.264.23,228,person.vayu,2,exists,"First as anila in Hanuman's epithet anilātmaja (3.264.23); named vāyu and mātariśvan when he attests Sita (3.275.23, 3.275.26)."
+112,Jambavan,jāmbavat,being,riksha,3.264.23,818,person.jambavan,1,exists,"King of the rikshas, named by Tara among Sugriva's ministers (3.264.23); leads a hundred thousand crore rikshas (3.267.8)."
+113,Malyavat (near Kishkindha),mālyavat,place,mountain,3.264.26,823,site.prasravana,2,exists,"Sugriva stands near it (3.264.26); Rama spends four months on its back (3.264.40, 3.266.1)."
+114,Sugriva's garland,mālā,object,garland,3.264.33,797,node:gajapushpi-garland,3,new,Hanuman hangs a garland on Sugriva's neck as a mark in the duel (3.264.33-35). In the critical text Lakshmana places a flowering creeper (gajapuṣpī) on him.
+115,Malaya (southern range),malaya,place,mountain,3.264.34,585,site.malaya,2,exists,Simile (3.264.34); the vanaras climb it to see the ocean (3.266.42-43).
+116,Rama spends the rains on Malyavat,,event,episode,3.264.40,821,event.rama-on-prasravana,2,exists,Four months on Malyavat; Prasravana is not named.
+117,Ashoka grove (Lanka),aśokavanikā,place,grove,3.264.41,763,site.ashoka-vanika,1,exists,Sita is kept in a house near it (3.264.41).
+118,Nandana (Indra's garden),nandana,place,garden,3.264.41,586,site.nandana,3,exists,Simile for Sita's prison house (3.264.41).
+119,Sita in the Ashoka grove; the rakshasis threaten her,,event,episode,3.264.41-52,1063,event.ravana-threatens-sita,2,exists,
+120,Trijata,trijaṭā,being,rakshasa,3.264.53,1075,person.trijata,1,exists,Consoles Sita and tells her dream (3.264.53-71); rewarded at the end (3.275.39). The same word at 3.264.44 stands in a list of the guards' deformities and is not read as her name.
+121,Trijata's comfort and dream; Avindhya's message,,event,episode,3.264.53-73,1074,event.ravana-threatens-sita,1,exists,
+122,Avindhya,avindhya,being,rakshasa,3.264.55,1086,person.avindhya,2,exists,"Old rakshasa well-wisher of Rama: sends word to Sita (3.264.55-57), stops Ravana from killing her (3.273.28-32), brings her to Rama (3.275.6-7) and is rewarded (3.275.39)."
+123,Rambha (apsaras),rambhā,being,apsaras,3.264.59,341,person.rambha,2,exists,Ravana's assault on her earned Nalakubara's curse (3.264.58-59); the verse calls her a vadhū without naming whose.
+124,Ravana courts Sita in the Ashoka grove and is refused,,event,episode,3.265.1-30,1059,event.ravana-threatens-sita,1,exists,No time limit is set.
+125,Kama,kandarpa,being,deity,3.265.3,92,person.kama,3,exists,"Ravana is driven by Kandarpa (3.265.3), puṣpaketu (3.265.7) and makaradhvaja (3.265.27)."
+126,Vasanta,vasanta,being,deity,3.265.4,,node:vasanta,3,new,"Spring in person, a simile for Ravana (3.265.4)."
+127,Rohini (the asterism),rohiṇī,being,deity,3.265.6,620,node:rohini,3,new,Simile: Ravana near Sita like Saturn near Rohini (3.265.6).
+128,Shanaishchara,śanaiścara,being,deity,3.265.6,752,node:shanaishchara,3,new,Saturn in the same simile (3.265.6).
+129,Mandodari,mandodarī,being,rakshasa,3.265.16,1054,person.mandodari,2,exists,"Named only by Ravana, who offers Sita her place (3.265.16)."
+130,Rama sends Lakshmana to Sugriva in the autumn,,event,episode,3.266.1-21,825,event.lakshmana-wrath-kishkindha,2,exists,Also covers ledger row 826.
+131,The search parties; three return empty-handed,,event,episode,3.266.17-24,981,event.three-parties-return,2,exists,"The dispatch of the four parties (ledger rows 856, 890, 933, 952) is told in one verse (3.266.17)."
+132,The southern party raids Madhuvana and returns,,event,episode,3.266.25-35,1118,event.vanaras-raid-madhuvana,2,exists,
+133,Madhuvana (Sugriva's grove),madhuvana,place,forest,3.266.26,1119,site.madhuvana,2,exists,Guarded by Vali and by Sugriva; the returning party raids it (3.266.26-28).
+134,Angada (vanara),aṅgada,being,vanara,3.266.27,805,person.angada,1,exists,"Vali's son (3.266.27, 3.272.14); envoy to Ravana (3.267.54, 3.268.7-22); made heir apparent at Kishkindha (3.275.57)."
+135,Ayodhya,ayodhyā,place,city,3.266.34,10,site.ayodhya,1,exists,First named in Rama's speech (3.266.34); Dasharatha sends him back to it (3.275.36-37); reached at 3.275.59.
+136,Hanuman's report: the cave of Maya and Prabhavati,,event,episode,3.266.36-41,985,event.svayamprabha-cave,2,exists,
+137,Maya,maya,being,asura,3.266.40,761,person.maya-danava,2,exists,The daitya whose house stands in the cave (3.266.40).
+138,Prabhavati,prabhāvatī,being,human,3.266.40,988,person.svayamprabha,2,exists,Ascetic woman in Maya's house who feeds the vanaras and shows them the way out (3.266.40-41). Identified with the critical text's Svayamprabha by her role; the names differ.
+139,Sahya,sahya,place,mountain,3.266.42,1130,site.sahya,2,exists,Seen near the salt sea (3.266.42).
+140,Dardura,dardura,place,mountain,3.266.42,584,node:durdura,3,new,Named with Sahya and Malaya (3.266.42); the critical text spells it durdura.
+141,Hanuman's report: the vow to fast and Sampati's tidings,,event,episode,3.266.42-56,990,event.sampati-meets-vanaras,2,exists,"Also covers ledger rows 989, 991 and 993."
+142,Garuda,vainateya,being,bird,3.266.46,253,person.garuda,3,exists,Simile: Sampati looks like a second Vainateya (3.266.46).
+143,"Hanuman's report: the leap, Sita, the jewel and the burning of Lanka",,event,episode,3.266.57-68,1121,event.hanuman-reports-to-rama,1,exists,"Told in Hanuman's words only: he enters his father the Wind to leap, kills a water rakshasi, meets Sita, who knows him from Avindhya, and burns the city. Also covers ledger rows 1001, 1087 and 1110."
+144,Sita's jewel,maṇi,object,jewel,3.266.66,1090,artifact.sita-chudamani,2,exists,Sita gives Hanuman a jewel that has sustained her (3.266.66); the telling does not call it a cūḍāmaṇi.
+145,Muster of the vanara and riksha hosts,,event,episode,3.267.1-13,844,event.sugriva-sends-search-parties,2,exists,
+146,Sushena (father of Tara),suṣeṇa,being,vanara,3.267.2,810,person.sushena,2,exists,Called Vali's father-in-law (3.267.2); here Tara's father is not named. Leads a thousand crore vanaras; at the brothers' side (3.273.4).
+147,Gaja,gaja,being,vanara,3.267.3,814,person.gaja,2,exists,Vanara chief (3.267.3).
+148,Gavaya,gavaya,being,vanara,3.267.3,817,person.gavaya,2,exists,Vanara chief (3.267.3).
+149,Gavaksha,gavākṣa,being,vanara,3.267.4,816,person.gavaksha,2,exists,Golangula chief (3.267.4); eaten by Kumbhakarna (3.271.4).
+150,Gandhamadana (vanara),gandhamādana,being,vanara,3.267.5,815,person.gandhamadana,2,exists,Vanara chief who lives on the mountain of that name (3.267.5).
+151,Panasa,panasa,being,vanara,3.267.6,850,person.panasa,2,exists,Vanara chief (3.267.6); fights Patusha (3.269.8); eaten by Kumbhakarna (3.271.4).
+152,Dadhimukha,dadhimukha,being,vanara,3.267.7,1120,person.dadhimukha,2,exists,Aged vanara chief (3.267.7).
+153,March to the sea,,event,episode,3.267.14-22,1124,event.march-to-the-sea,2,exists,
+154,Nala,nala,being,vanara,3.267.19,799,person.nala,1,exists,In the compound list of the march (3.267.19); son of Tvashtr Vishvakarman by the Ocean's account (3.267.41); builds the bridge (3.267.43-45).
+155,Nila,nīla,being,vanara,3.267.19,800,person.nila,2,exists,"First inside the compound nalanīlāṅgada (3.267.19), so the checker cannot match the name there; kills Pramathin (3.271.25)."
+156,Kratha,krātha,being,vanara,3.267.19,,node:kratha-vanara,3,new,Inside the same compound (3.267.19). Not identified with the critical text's Krathana (ledger row 1160).
+157,Rama and the Ocean,,event,episode,3.267.23-42,1152,event.rama-confronts-the-ocean,1,exists,The Ocean appears in a dream and names Nala.
+158,Vishvakarman,viśvakarman,being,deity,3.267.41,420,person.vishvakarman,2,exists,The Ocean calls Nala son of the god Tvashtr Vishvakarman (3.267.41); see Tvashtr.
+159,Nala builds the bridge,,event,episode,3.267.43-45,1153,event.rama-setu-built,1,exists,
+160,Vibhishana comes to Rama and is consecrated,,event,episode,3.267.46-49,1150,event.vibhishana-seeks-refuge,1,exists,He comes to the bridgehead with four ministers; Sugriva suspects a spy.
+161,The crossing; Shuka and Sarana caught and released,,event,episode,3.267.50-53,1154,event.shuka-sarana-catalogue,2,exists,No catalogue of the vanara chiefs follows.
+162,Shuka,śuka,being,rakshasa,3.267.52,1027,person.shuka,2,exists,"Ravana's minister and spy in vanara form, caught by Vibhishana and released (3.267.52-53)."
+163,Sarana,sāraṇa,being,rakshasa,3.267.52,1026,person.sarana,2,exists,Shuka's fellow minister and spy (3.267.52-53).
+164,Angada's embassy,,event,episode,3.267.54; 3.268.7-22,1186,event.angada-embassy,2,exists,
+165,Lanka's defences,,event,episode,3.268.2-6,1179,event.malyavan-counsels-peace,3,exists,Only the defences; no Malyavan.
+166,First assault on Lanka's wall,,event,episode,3.268.23-40,1187,event.first-assault-on-lanka,2,exists,
+167,Invisible pishacas slain through Vibhishana's knowledge,,event,episode,3.269.1-4,,event.invisible-pishacas-slain,3,new,Not in the critical text.
+168,Parvana,parvaṇa,being,rakshasa,3.269.2,,node:parvana,3,new,One of the invisible pishaca and rakshasa band killed through Vibhishana's knowledge (3.269.2-4).
+169,Putana,pūtana,being,rakshasa,3.269.2,,node:putana,3,new,Same band (3.269.2).
+170,Jambha (rakshasa),jambha,being,rakshasa,3.269.2,,node:jambha-rakshasa,3,new,Same band (3.269.2); not the asura or vanara Jambha of the critical text.
+171,Khara (pishaca),khara,being,rakshasa,3.269.2,,node:khara-pishaca,3,new,"Same band (3.269.2); not Shurpanakha's twin, who is already dead (3.261.43)."
+172,Krodhavasha,krodhavaśa,being,rakshasa,3.269.2,,node:krodhavasha-rakshasa,3,new,"Same band (3.269.2); not the critical text's Krodhavasha, a mother of beings."
+173,Hari (rakshasa),hari,being,rakshasa,3.269.2,,node:hari-rakshasa,3,new,"Same band (3.269.2); hari is also the common word for a monkey, but here it stands in the list of rakshasa names."
+174,Praruja,praruja,being,rakshasa,3.269.2,,node:praruja,3,new,Same band (3.269.2).
+175,Aruja,aruja,being,rakshasa,3.269.2,,node:aruja,3,new,Same band (3.269.2).
+176,Praghasa (rakshasa),praghasa,being,rakshasa,3.269.2,,node:praghasa-pishaca,3,new,"Same band (3.269.2); several Praghasas in the critical text (ledger rows 1070, 1100, 1183, 1368, 1568) and none is identified with him."
+177,Shukra (Ushanas),uśanas,being,deity,3.269.5,510,person.shukra,3,exists,"Named only in auśanasa, the battle array of Ushanas that Ravana forms (3.269.5)."
+178,Battle arrays and single combats,,event,episode,3.269.5-14,1187,event.first-assault-on-lanka,2,exists,The pairings differ from the critical text's.
+179,Indrajit,indrajit,being,rakshasa,3.269.7,1025,person.indrajit,1,exists,"Ravana's son (3.272.2); conqueror of Indra (3.272.3); binds Rama and Lakshmana with arrows (3.272.21-3.273.2); killed by Lakshmana (3.273.21-24); rāvaṇi, rāvaṇātmaja."
+180,Virupaksha (rakshasa commander),virūpākṣa,being,rakshasa,3.269.8,1024,person.virupaksha-general,3,exists,Fights Sugriva (3.269.8); identity with the critical text's general is by name and role only.
+181,Tara (vanara chief),tāra,being,vanara,3.269.8,801,person.tara-vanara,2,exists,Male vanara who fights Nikharvata (3.269.8) and cries out at Kumbhakarna (3.271.5-6).
+182,Nikharvata,nikharvaṭa,being,rakshasa,3.269.8,,node:nikharvata,3,new,Fights Tara (3.269.8).
+183,Tunda,tuṇḍa,being,rakshasa,3.269.8,,node:tunda,3,new,Fights Nala (3.269.8).
+184,Patusha,paṭuśa,being,rakshasa,3.269.8,,node:patusha,3,new,Fights Panasa (3.269.8).
+185,Prahasta,prahasta,being,rakshasa,3.269.13,1019,person.prahasta,2,exists,Duels Vibhishana (3.269.13) and is killed by his spear (3.270.1-4); in the critical text Nila kills him.
+186,Prahasta slain by Vibhishana,,event,episode,3.270.1-4,1212,event.death-of-prahasta,2,exists,In the critical text Nila kills him.
+187,Dhumraksha,dhūmrākṣa,being,rakshasa,3.270.5,1033,person.dhumraksha,2,exists,Killed by Hanuman (3.270.14).
+188,Dhumraksha slain by Hanuman,,event,episode,3.270.5-17,1209,event.death-of-dhumraksha,2,exists,
+189,Prahlada,prahlāda,being,asura,3.270.12,,node:prahlada,3,new,"Similes of Indra fighting Prahlada (3.270.12, 3.273.18)."
+190,Kumbhakarna awakened,,event,episode,3.270.18-29,1223,event.death-of-kumbhakarna,2,exists,
+191,Vajravega,vajravega,being,rakshasa,3.270.27,,node:vajravega,3,new,Younger brother of Dushana; goes out with Kumbhakarna (3.270.27-29); killed by Hanuman (3.271.24).
+192,Pramathin (rakshasa),pramāthin,being,rakshasa,3.270.27,733,node:pramathin-rakshasa,3,new,Younger brother of Dushana (3.270.27-29); killed by Nila (3.271.25). The critical text's Pramathin is Dushana's rear guard at Janasthana.
+193,Kumbhakarna's battle and death by Lakshmana's Brahma weapon,,event,episode,3.271.1-18,1230,event.death-of-kumbhakarna,1,exists,In the critical text Rama kills him.
+194,Vajrabahu,vajrabāhu,being,vanara,3.271.4,,node:vajrabahu,3,new,Vanara eaten by Kumbhakarna with Panasa and Gavaksha (3.271.4).
+195,Brahma weapon,brahmāstra,object,weapon,3.259.30,115,artifact.brahmastra,1,exists,First named when Vibhishana asks Brahma that the Brahma weapon come to him unlearned (3.259.30); Lakshmana burns Kumbhakarna with it (3.271.16); Rama charges his last arrow with it and kills Ravana (3.274.24-31). Review: first_locator was 3.271.16; the row keeps its number.
+196,Vritra,vṛtra,being,asura,3.271.18,99,person.vritra,3,exists,Simile for the fallen Kumbhakarna (3.271.18); killed by Indra with the Maruts (3.276.4).
+197,Vajravega and Pramathin slain,,event,episode,3.271.19-27,,event.vajravega-pramathin-slain,3,new,Not in the critical text.
+198,Indrajit's invisible attack; Rama and Lakshmana fall bound by arrows,,event,episode,3.272.1-26; 3.273.1-3,1196,event.indrajit-serpent-binding,1,exists,"The arrows are boon-given, not serpents."
+199,Shachi,śacī,being,deity,3.272.3,303,person.shachi,3,exists,Only in Indra's epithet śacīpati (3.272.3) and as Pauloma in a simile for Rama and Sita reunited (3.275.38).
+200,Kumuda,kumuda,being,vanara,3.273.4,835,person.kumuda,2,exists,At the fallen brothers' side (3.273.4).
+201,Vibhishana and Sugriva revive the brothers; Kubera's eye-water,,event,episode,3.273.4-14,1204,event.indrajit-serpent-binding,2,exists,Revived by Vibhishana's prajñāstra and the Vishalya herb; no Garuda.
+202,Vishalyakarani (herb),viśalyā,object,herb,3.273.6,1206,artifact.vishalya,2,exists,Sugriva frees the brothers of arrows with it and a divine spell (3.273.6).
+203,Kubera's eye-water,ambhas,object,water,3.273.9-10,,artifact.kubera-eye-water,2,new,"Water Kubera sends by a guhyaka from the Shveta mountain, which lets the eyes see the invisible (3.273.9-14)."
+204,Shveta mountain (Kubera's),śveta,place,mountain,3.273.9,,node:shveta-parvata-kubera,3,new,The guhyaka comes from Shveta (3.273.9). The white mountain of Trijata's dream (3.264.66-67) is an image and is not identified with it; nor is the critical text's Shveta mountain (ledger row 246).
+205,Indrajit slain by Lakshmana,,event,episode,3.273.15-25,1274,event.indrajit-slain,1,exists,No Nikumbhila rite.
+206,Ravana tries to kill Sita; Avindhya restrains him,,event,episode,3.273.26-33,1278,event.ravana-attempts-to-kill-sita,2,exists,In the critical text Suparshva restrains him.
+207,Ravana's sortie and illusions,,event,episode,3.274.1-11,1282,event.ravana-sortie-ministers-slain,2,exists,Rakshasas issue from his body; phantoms of Rama and Lakshmana.
+208,Matali,mātali,being,deity,3.274.12,475,person.matali,2,exists,"Indra's charioteer, brings Indra's chariot (3.274.12-14) and praises Rama (3.275.46-49)."
+209,Indra's chariot,ratha,object,chariot,3.274.12,1291,artifact.indras-chariot,2,exists,Drawn by bay horses (3.274.12-13); Rama suspects an illusion until Vibhishana reassures him (3.274.15-16).
+210,Matali brings Indra's chariot,,event,episode,3.274.12-17,1290,event.matali-brings-indras-chariot,1,exists,
+211,Ravana slain with the Brahma weapon,,event,episode,3.274.18-31,1298,event.ravana-falls-in-lanka,1,exists,Ravana's body is burnt to nothing; no funeral and no lament of the wives follow.
+212,Brahmadanda,brahmadaṇḍa,object,weapon,3.274.19,321,artifact.brahmadanda,3,exists,"Simile for Ravana's spear and Rama's arrow (3.274.19, 3.274.27)."
+213,The gods praise Rama; Lanka given to Vibhishana,,event,episode,3.275.1-5,1300,event.vibhishana-consecrated,2,exists,
+214,Avindhya brings Sita; Rama refuses her,,event,episode,3.275.6-16,1302,event.rama-repudiates-sita,1,exists,
+215,"Sita's oath; Vayu, Agni, Varuna and Brahma attest her",,event,episode,3.275.17-34,1303,event.sita-enters-fire,1,exists,Sita does not enter a fire: she swears by the elements and the gods speak for her.
+216,Yama,yama,being,deity,3.275.18,320,person.yama,3,exists,Among the gods who come to Rama (3.275.18).
+217,Varuna,varuṇa,being,deity,3.266.43,279,person.varuna,2,exists,"First inside varuṇālaya, the Ocean as Varuna's abode (3.266.43, again 3.267.38), counted as Vayu's anilātmaja and Shachi's śacīpati are; among the gods (3.275.18); attests Sita (3.275.28). Review: first_locator was 3.275.18; the row keeps its number."
+218,Saptarshis,saptarṣi,being,rishi,3.275.18,51,node:saptarshis,3,new,The seven seers come with the gods (3.275.18).
+219,Dasharatha appears and sends Rama to Ayodhya,,event,episode,3.275.35-38,1307,event.dasharatha-appears,2,exists,
+220,"The boons: Avindhya, Trijata, the revived vanaras and Hanuman",,event,episode,3.275.39-45,1309,event.indra-revives-vanaras,2,exists,"Brahma, not Indra, grants the vanaras' revival; Sita's boon to Hanuman corresponds to ledger row 1452."
+221,Return over the bridge to Kishkindha; Angada made heir apparent,,event,episode,3.275.46-58,1310,event.rama-returns-in-pushpaka,2,exists,They recross by the bridge and also ride Pushpaka (3.275.51-52).
+222,Hanuman sent to Bharata; reunion at Nandigrama,,event,episode,3.275.59-64,1317,event.rama-bharata-reunion,1,exists,Also covers ledger row 1313.
+223,Rama's consecration; the allies dismissed; Pushpaka returned,,event,episode,3.275.65-68,1318,event.rama-abhisheka,1,exists,
+224,Gomati,gomatī,place,river,3.275.69,482,site.gomati,2,exists,Rama performs ten horse sacrifices along it (3.275.69).
+225,Ten horse sacrifices on the Gomati,,event,episode,3.275.69,,event.rama-ten-ashvamedhas,2,new,Not mapped: the critical text's sacrifices on the Gomati are in the Uttara Kanda and are not ten in one place.
+226,Markandeya consoles Yudhishthira,,event,episode,3.276.1-13,,event.markandeya-consoles-yudhishthira,2,new,Frame: Rama won back Sita with animals for allies; Yudhishthira has his brothers.
+227,Namuci,namuci,being,asura,3.276.4,736,node:namuchi,3,new,"Frame: killed by Indra, in Markandeya's consolation (3.276.4)."
+228,Dirghajihva,dīrghajihvā,being,rakshasa,3.276.4,,node:dirghajihva,3,new,Frame: a rakshasi killed by Indra (3.276.4).
+229,Maruts,marut,being,deity,3.276.4,286,person.maruts,3,exists,Frame: Indra's companions against Vritra (3.276.4).
+230,Arjuna,dhanaṃjaya,being,human,3.276.5,,person.arjuna,3,new,"Frame: named as Dhananjaya, Yudhishthira's brother (3.276.5)."
+231,Bhima,bhīma,being,human,3.276.6,,person.bhima,3,new,Frame (3.276.6).
+232,Madri,mādravatī,being,human,3.276.6,,person.madri,3,new,"Frame: the twins are called sons of Madravati, without their names (3.276.6)."

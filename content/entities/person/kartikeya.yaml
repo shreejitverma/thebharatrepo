@@ -1,0 +1,96 @@
+id: person.kartikeya
+type: person
+kind: person
+names:
+  en: Kartikeya
+  iast: Kārtikeya
+  native: कार्तिकेय
+  alternates:
+    - Skanda
+    - Shadanana
+    - Mahasena
+  shared:
+    - Kumara
+    - Guha
+  qualifier: general of the gods
+summary: >-
+  Kartikeya, also Skanda, is the general of the gods. Vishvamitra gives two accounts of his birth: Shiva's seed,
+  spilt upon the earth, is entered by Agni and becomes the reed forest where Kartikeya is born, and again the
+  seed is borne by Ganga at the gods' request and set down on the Himalaya. The six Krittikas nurse the child,
+  he takes six faces to drink their milk, and the gods consecrate him their commander.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not the
+      beginning of a deity or seer whom tradition places across many ages.
+claims:
+  - text: >-
+      In the first account Shiva's seed, released at the gods' word, pervades the earth; Agni then enters it,
+      and from it arise the White Mountain and the reed forest in which Kartikeya, born of fire, comes into
+      being. Uma speaks of the child as her son.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.35.15-18" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.35.23" }
+  - text: >-
+      In the second account Agni places the seed in Ganga, who lays it down at the foot of the Himalaya; the
+      Krittikas nurse the newborn and claim him as their common son, the gods name him Kartikeya and Skanda, and
+      after defeating the daitya hosts he is consecrated general of the gods.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.10-17" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.23-30" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.35.18" }
+bonds:
+  - bond: child-of
+    target: person.agni
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.7" }
+    note: >-
+      Brahma foretells the son Agni will beget in Ganga; Vishvamitra then tells how it came about (1.36.10-17).
+  - bond: child-of
+    target: person.ganga
+    role: mother
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.7" }
+  - bond: child-of
+    target: person.krittikas
+    role: mother
+    parentage: adoptive
+    telling: valmiki-ce
+    speaker: person.vishvamitra
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.36.23-25" }
+    note: >-
+      They nurse him on the condition that he be the son of all of them.
+relations:
+  - { kind: related-to, target: event.kartikeya-born }
+tags:
+  - ramayana
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

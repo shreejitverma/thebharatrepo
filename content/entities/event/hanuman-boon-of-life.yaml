@@ -1,0 +1,95 @@
+id: event.hanuman-boon-of-life
+type: event
+kind: dharma
+names:
+  en: "Hanuman's boon to live while Rama's story is told"
+  iast: "Hanumadvarapradāna"
+  native: "हनुमद्वरप्रदान"
+summary: >-
+  In the Uttarakanda, Rama sends Sugriva back to Kishkindha and Vibhishana to Lanka with counsel to
+  rule justly. Hanuman asks to live for as long as the story of Rama is told on earth; Rama grants
+  it, saying his story will go on as long as the worlds endure, and fastens his own necklace on
+  Hanuman's chest before the allies take a tearful leave.
+summaries:
+  kids: >-
+    When the war is over and Rama's friends must go home, Hanuman makes one wish: to stay alive for
+    as long as people tell Rama's story. Rama hugs him, grants the wish and gives him his own
+    necklace.
+  teen: >-
+    The farewell to the allies follows Agastya's long account of Ravana's past. Rama asks Sugriva to care
+    for the vanara heroes and tells Vibhishana to rule Lanka by dharma. Hanuman ties his own life to
+    the telling of Rama's story, and Rama answers that the story will be told as long as the worlds
+    last, sealing the promise with an embrace and the gift of his necklace.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama sends Sugriva to rule Kishkindha, asking him to look kindly on Angada, Hanuman, Jambavan
+      and the other chiefs who risked their lives for him, and tells Vibhishana to govern Lanka by
+      dharma and to remember him.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.39.1-11" }
+  - text: >-
+      Hanuman asks that his life stay in his body for as long as he hears the story of Rama told on
+      earth; Rama rises, embraces him and grants it, saying that his story will travel as long as
+      the worlds stand.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.39.14-19" }
+  - text: >-
+      Rama unties a moon-bright necklace set with beryl from his own neck and ties it on Hanuman,
+      and the vanaras, Sugriva and Vibhishana take their leave in tears.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.39.20-24" }
+  - text: >-
+      Philological study of the critical edition treats the Uttarakanda, with much of the Balakanda,
+      as a later stratum than the core of Books 2 to 6, so its episodes are read as additions to the
+      older poem.
+    grade: B
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction, p. 15" }
+      - { id: src.brockington-1998-sanskrit-epics, locator: "pp. 26-27, 348" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.hanuman, note: "Receives the boon and the necklace (7.39.16-20)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: person.angada }
+  - { kind: related-to, target: person.jambavan }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.39" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.39" }
+sequence: { corpus: ramayana, book: 7, order: 39 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

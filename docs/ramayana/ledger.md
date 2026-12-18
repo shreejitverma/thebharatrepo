@@ -9,12 +9,14 @@ It is a working document for editors, not content: nothing under `docs/` is buil
 | File | What it holds |
 |------|---------------|
 | [`ledger.csv`](ledger.csv) | One row per named figure, place, object or episode (1,547 rows). |
-| [`kinship.csv`](kinship.csv) | One row per kinship or bond statement (1,023 statements). |
+| [`kinship.csv`](kinship.csv) | One row per kinship or bond statement (1,032 statements: the 1,023 of version 3 and 9 added by content wave 3). |
 | [`ledger-stats.md`](ledger-stats.md) | Counts by kind, tier and kanda; every merge, removal, contradiction and identity decision of the reviews. |
 | [`print-checks.md`](print-checks.md) | The 100 readings checked against the printed Baroda edition, with the verdict and the page of each. |
 
 The files are version 3 of the ledger: version 2 (the swept ledger after the four independent reviews, described in `ledger-stats.md`) with the print corrections applied.
 The content waves that author entities from the ledger then set `status` to `exists` and correct statements in place, each correction with a note naming its wave in the row's `notes` (for example `wave 2 fix:`), so the counts in `ledger-stats.md` are those of version 2.
+A row whose figure, place or episode a wave records under another id takes that id, which may be a lineage (`lineage.<slug>`) for a recited genealogy or a house (`house.<slug>`); a row a wave leaves without a record keeps its proposed id and gets a `wave N:` note saying why.
+The desk's `check-ledger-ids.mjs`, kept with the desk's other tools outside this repository (see [Reproducing the checks](#reproducing-the-checks)), checks that every id that is not a `node:` resolves to a record and that `status` agrees.
 
 ### `ledger.csv` columns
 
@@ -35,6 +37,31 @@ The content waves that author entities from the ledger then set `status` to `exi
 
 `stmt`, `subject_row`, `subject`, `bond`, `role`, `parentage`, `target_row`, `target`, `locator`, `speaker`, `verdict`, `notes`, `print_reading`.
 `bond`, `role` and `parentage` use the vocabulary of STYLE.md section 18; `locator` is the verse that states the bond.
+
+## Telling sweeps
+
+After the critical text, phase 3 swept the passages of the vulgate the critical edition excised and six retellings, with the same method: every named figure, place, object and episode, every kinship statement, each mapped to the ledger row of the same figure where there is one, and every locator checked mechanically against an index of an e-text whose numbering was compared with the registered edition's scan.
+Each telling has two files and a method note under [`tellings/`](tellings/): `<telling>.csv` (columns `row, name_en, name_telling, kind, subkind, first_locator, ledger_row, entity_or_node, tier, status, notes`) and `<telling>-kinship.csv` (columns `stmt, subject_row, subject, bond, role, parentage, target_row, target, locator, speaker, ce_stmt, relation_to_ce, notes`).
+The vulgate's two files add a trailing `etext_locator` column, which its method note describes.
+Where `ledger_row` is set, `entity_or_node` is that row's id as the ledger stands after wave 3, so several rows of a telling can share an id where the ledger folds their episodes into one archive event; the Paumacariya's method note gives the matched rows that keep an id of their own, and Bhavabhuti's Ashtavakra, a name-only `node:ashtavakra` in the ledger, has the proposed `person.ashtavakra` because the play gives him a part.
+`status` is `exists` when the archive has the id (`content/entities`, `content/houses.yaml` or `content/lineages`), otherwise `new`.
+`relation_to_ce` says whether the critical text states the same, something different, or nothing on the point; a telling is never a deviation from Valmiki, and Jain, Buddhist and Southeast Asian tellings are their own traditions.
+Every sweep was reviewed by an agent that had not built it, and each method note ends with that review.
+
+| Telling | Edition | Rows | Mapped to the ledger | Statements | Same | Differs | Not in the critical text |
+|---|---|---|---|---|---|---|---|
+| [`valmiki-vulgate`](tellings/valmiki-vulgate.md), the vulgate-only passages | Nirnaya Sagar, 1930 | 394 | 255 | 132 | 78 | 7 | 47 |
+| [`mbh-ramopakhyana`](tellings/mbh-ramopakhyana.md), Mahabharata 3.257-276 | Poona critical edition | 232 | 192 | 130 | 83 | 12 | 35 |
+| [`raghuvamsha`](tellings/raghuvamsha.md), Kalidasa | Johnstone, 1902 | 340 | 215 | 219 | 114 | 19 | 86 |
+| [`adhyatma`](tellings/adhyatma.md) | Baij Nath, 1913 | 603 | 502 | 472 | 365 | 11 | 96 |
+| [`bhavabhuti-uttararamacarita`](tellings/bhavabhuti-uttararamacarita.md) | Belvalkar, 1915 | 138 | 110 | 56 | 31 | 1 | 24 |
+| [`dasaratha-jataka`](tellings/dasaratha-jataka.md), Jataka 461 | Fausboll, vol. 4 | 30 | 15 | 18 | 6 | 3 | 9 |
+| [`paumacariya`](tellings/paumacariya.md), Vimalasuri, uddesas 1-59 | Jacobi, Part I | 751 | 125 | 451 | 37 | 39 | 375 |
+
+The vulgate's locators are at sarga level, because its verse numbers drift from the e-texts' by one in places; six unnumbered interpolated sargas are cited to the sarga before them.
+The Raghuvamsha's verse numbers are those of the standard Sanskrit text, since Johnstone's translation prints none.
+[`tellings/sources.md`](tellings/sources.md) records what was searched for the seven later tellings it covers (the Adhyatma, Bhavabhuti, the Paumacariya, Ravishena's Padmapurana, Tulsidas, Krittivasa and the Reamker), and what the unswept ones need; the search for the vulgate, the Ramopakhyana, the Raghuvamsha and the Dasaratha Jataka is in their own method notes.
+The e-texts, indexes and tools stay in the desk's working directory, outside this repository, for their licences.
 
 ## Text basis
 
@@ -61,7 +88,7 @@ The archive writes original prose about the text and quotes no verse from the el
 ### Speakers
 
 A statement made by a character is not the narrator's statement.
-`speaker` names the character who makes it (609 of the 1,023 statements), and is empty when the narrator states it.
+`speaker` names the character who makes it (627 of the 1,032 statements), and is empty when the narrator states it.
 Qualifiers, such as a statement quoted inside another character's narration or made in a simile, are recorded in `notes` as `speaker note:`.
 
 ### Verdicts
@@ -103,6 +130,9 @@ To reproduce the checks:
    It exits non-zero on a missing or malformed locator.
    Star passages and Appendix I passages are not in the electronic text and need a check against the printed edition.
 4. Version 3, checked on 2026-12-15: all 1,547 first locators and all 1,023 statement locators exist in the index.
+5. Check the ids: every `entity_or_node` of `ledger.csv` that is not a `node:` must resolve to a record (`content/entities/<type>/<slug>.yaml`, a lineage under `content/lineages/`, or a house in `content/houses.yaml`), and `status` should agree with whether it does.
+   The desk's `check-ledger-ids.mjs` does this against an archive checkout given with `--repo`; it exits non-zero when an id does not resolve, and reports rows whose `status` disagrees.
+   Like the other tools it is not committed to this repository; it lives in the desk's working directory.
 
 The ledger is rebuilt from its inputs by two scripts: one applies the review files to the swept ledger (version 2), and the other applies the print corrections (version 3).
 Each fails loudly when a correction does not match the value it replaces, and rerunning either gives the same output.

@@ -1,0 +1,56 @@
+id: person.anala-daughter-of-vibhishana
+type: person
+kind: person
+names:
+  en: Anala (daughter of Vibhishana)
+  native: अनला
+  qualifier: eldest daughter of Vibhishana, who brought Sita news
+summary: >-
+  Anala is the eldest daughter of Vibhishana. Sent by her mother, she tells Sita that Ravana will not hear of giving
+  her back, and Sita passes this on to Hanuman.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "2163102 BCE"
+      latest: "867102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Ramayana's setting in the Treta Yuga (Treta of the current mahayuga)
+    sources:
+      - src.goldman-1984-ramayana-balakanda
+      - src.wilson-1840-vishnu-purana
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - src.plofker-2009-mathematics-in-india
+    note: >-
+      Epic and Puranic tradition sets the Ramayana in a Treta Yuga; this range is the Treta of the present
+      (28th) mahayuga in the standard 4:3:2:1 scheme. It places the figure's part in the story, not a date for
+      the text.
+claims:
+  - text: >-
+      Sita tells Hanuman that Vibhishana's eldest daughter Anala, sent by her own mother, informed her that Ravana
+      refuses to return her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.35.10-11" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "5.35.11" }
+bonds:
+  - bond: child-of
+    target: person.vibhishana
+    role: father
+    parentage: birth
+    speaker: person.sita
+    telling: valmiki-ce
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "5.35.11" }
+    note: >-
+      Her mother, who sends her, is not named here.
+tags:
+  - ramayana
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

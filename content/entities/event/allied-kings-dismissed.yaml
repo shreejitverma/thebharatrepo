@@ -1,0 +1,73 @@
+id: event.allied-kings-dismissed
+type: event
+kind: dharma
+names:
+  en: "Rama dismisses the allied kings"
+  iast: "Rājavisarjana"
+  native: "राजविसर्जन"
+summary: >-
+  In the Uttarakanda, Rama embraces his friend Pratardana, king of Kashi, and sends him home to
+  Varanasi, then thanks the other kings whom Bharata had called to arms when Sita was carried off
+  and gives them leave to go. From their own cities the kings send Rama horses, elephants, jewels,
+  cloth and ornaments, and he hands the gifts on to Sugriva, Vibhishana and the vanara, riksha and
+  rakshasa chiefs.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Rama tells Pratardana of Kashi and the assembled kings that Ravana fell through their might
+      and that he himself was only the instrument; they had gathered because Bharata summoned them
+      on hearing that Janaka's daughter had been carried off.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.37.1-10" }
+  - text: >-
+      On the way home the kings tell one another that they never faced Ravana in battle, that
+      Bharata summoned them too late to any purpose, and that they would surely have slain the
+      rakshasas; from their cities they send Rama rich gifts, which he passes on to
+      Sugriva, Vibhishana and the other allies.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.38.3-4" }
+      - { id: src.shah-1975-uttarakanda, locator: "7.38.7-12" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama, note: "Sends Pratardana and the kings home (7.37.3-10)" }
+  - { kind: related-to, target: person.bharata, note: "Had summoned the kings (7.37.9)" }
+  - { kind: related-to, target: person.sugriva }
+  - { kind: related-to, target: person.vibhishana }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.pratardana }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.37-38" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.37-38" }
+sequence: { corpus: ramayana, book: 7, order: 37 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

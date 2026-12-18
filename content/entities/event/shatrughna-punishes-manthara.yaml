@@ -1,0 +1,73 @@
+id: event.shatrughna-punishes-manthara
+type: event
+kind: dharma
+names:
+  en: "Shatrughna seizes Manthara"
+  iast: "Mantharānigraha"
+  native: "मन्थरानिग्रह"
+summary: >-
+  In the Valmiki Ramayana, as Bharata prepares to go after Rama, the hunchbacked Manthara appears in fine
+  ornaments and is handed to Shatrughna, who drags her across the floor and rounds on Kaikeyi. Bharata
+  restrains him, saying women are not to be killed and that Rama would not forgive it.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      While Shatrughna asks why Lakshmana did not free Rama even by restraining their father, Manthara
+      appears at the eastern gate decked in ornaments, sandal paste and royal clothes; the doorkeeper seizes
+      her and hands her over to Shatrughna as the cause of Rama's exile and the king's death.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.72.1-8" }
+  - text: >-
+      Shatrughna drags her screaming over the ground, so that her ornaments scatter across the palace, and
+      speaks harshly to Kaikeyi; Bharata stops him, saying that women may not be killed and that Rama would
+      not speak to either of them if they killed even Manthara.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.72.15-22" }
+  - text: >-
+      Shatrughna lets her go, and Manthara falls at Kaikeyi's feet, where Kaikeyi comforts her.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.72.23-25" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.shatrughna }
+  - { kind: related-to, target: person.manthara }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.kaikeyi }
+  - { kind: located-at, target: site.ayodhya }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.72" }
+sequence: { corpus: ramayana, book: 2, order: 72 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

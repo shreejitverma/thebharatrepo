@@ -1,0 +1,76 @@
+id: event.rama-reign-after-sita
+type: event
+kind: dharma
+names:
+  en: "Rama's reign after Sita"
+  iast: "Sītāviraharājya"
+  native: "सीताविरहराज्य"
+summary: >-
+  In the Uttarakanda, after Sita enters the earth Rama finds the world empty without her, sends the
+  kings and allies away and returns to Ayodhya. He takes no other wife, has a golden image of Janaki
+  stand as his consort at every sacrifice, performs horse sacrifices and many other rites, and in
+  time Kausalya, Sumitra and Kaikeyi die and join Dasharatha in heaven.
+region: "Ayodhya in epic geography"
+location: { name: "Ayodhya (traditional site)", lat: 26.7992, lon: 82.2044 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Grieving for Sita, Rama dismisses the kings, the rikshas, vanaras and rakshasas, and takes no
+      other wife; at every sacrifice a golden Janaki takes the wife's place.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.89.1-4" }
+  - text: >-
+      Rama performs horse sacrifices for ten thousand years, with Vajapeya, Agnishtoma, Atiratra and
+      Gosava rites, and in his reign the rain comes in season and no one dies before his time.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.89.5-10" }
+  - text: >-
+      After a long time Kausalya dies, followed by Sumitra and Kaikeyi, and all three are united
+      with Dasharatha in heaven; Rama makes great gifts to brahmins and ascetics in their memory.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.89.11-15" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.kausalya, note: "Dies (7.89.11)" }
+  - { kind: related-to, target: person.sumitra, note: "Dies (7.89.12)" }
+  - { kind: related-to, target: person.kaikeyi, note: "Dies (7.89.12)" }
+  - { kind: related-to, target: event.sita-enters-earth, note: "Follows the horse sacrifice at which Sita enters the earth (7.89.1)" }
+  - { kind: related-to, target: artifact.golden-sita, note: "Stands as Rama's consort at every sacrifice (7.89.4)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.89" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.89" }
+sequence: { corpus: ramayana, book: 7, order: 89 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

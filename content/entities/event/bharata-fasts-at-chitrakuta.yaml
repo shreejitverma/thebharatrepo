@@ -1,0 +1,77 @@
+id: event.bharata-fasts-at-chitrakuta
+type: event
+kind: dharma
+names:
+  en: "Bharata's fast and the seers' counsel"
+  iast: "Bharatapratyupaveśana"
+  native: "भरतप्रत्युपवेशन"
+summary: >-
+  In the Valmiki Ramayana, after Vasishtha too fails to move Rama, Bharata lies down before Rama's hut to fast
+  until his brother relents. Rama tells him that this is a brahmin's way of pressing a claim, not a king's;
+  the citizens side with Rama, and unseen seers tell Bharata to accept Rama's word.
+region: "Chitrakuta in epic geography"
+location: { name: "Chitrakoot (Kamadgiri) (traditional site)", lat: 25.1800, lon: 80.8700 }
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Vasishtha reminds Rama that a man has three teachers, his preceptor, father and mother, and that as
+      preceptor of both Rama and his father he asks him to heed Bharata; Rama replies that what his father
+      ordered cannot be made false.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.103.1-11" }
+  - text: >-
+      When Sumantra hesitates, Bharata spreads kusha grass before the hut himself and lies down to fast; Rama
+      says a brahmin may sit on one
+      side to restrain a man, but there is no such rite for an anointed king, and the townsfolk agree that
+      Rama cannot be turned from his father's word.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.103.12-21" }
+  - text: >-
+      Bharata offers to live fourteen years in the forest in Rama's place; Rama refuses, and invisible seers,
+      who wish for Ravana's death, praise the brothers and tell Bharata to accept Rama's word, since they
+      want Rama to stay free of his debt to his father.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.103.26-29" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.104.1-7" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.bharata }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.sumantra }
+  - { kind: located-at, target: site.chitrakuta }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.103-104" }
+sequence: { corpus: ramayana, book: 2, order: 103 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

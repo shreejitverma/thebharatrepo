@@ -1,0 +1,88 @@
+id: event.brahma-reveals-rama-as-narayana
+type: event
+kind: dharma
+names:
+  en: "Brahma reveals Rama as Narayana"
+  iast: "Brahmastuti"
+  native: "ब्रह्मस्तुति"
+summary: >-
+  In the Valmiki Ramayana, while Sita is in the fire, Kubera, Yama, Indra, Varuna, Shiva and Brahma
+  come to Lanka and ask Rama how he can stand by and fail to know himself as the first of the gods.
+  Rama answers that he thinks himself a man, Dasharatha's son, and asks who he is. Brahma replies
+  that he is Narayana, Vishnu, that Sita is Lakshmi, and that he took a human body to kill Ravana.
+summaries:
+  kids: >-
+    In the Ramayana, while Sita is in the fire, the great gods arrive. Rama tells them he thinks of
+    himself as a man, the son of King Dasharatha. Brahma answers that Rama is really the god Vishnu,
+    also called Narayana, that Sita is the goddess Lakshmi, and that he was born as a man to defeat
+    Ravana.
+  teen: >-
+    The scene is part of the critical text. Rama himself claims only to be human, Dasharatha's son, and
+    asks the gods to tell him who he is. It is Brahma who names him Narayana and Vishnu, calls Sita
+    Lakshmi, and says his human birth was for the killing of Ravana.
+region: "Lanka in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Yuddhakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Kubera, Yama, Indra, Varuna, Shiva and Brahma come to Lanka in their aerial cars and ask Rama how
+      he can watch Sita fall into the fire and not know himself as the foremost of the gods.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.1-8" }
+  - text: >-
+      Rama answers that he considers himself a man, Rama son of Dasharatha, and asks to be told who he
+      is.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.9-10" }
+  - text: >-
+      Brahma tells him that he is the god Narayana, Vishnu, that Sita is Lakshmi, and that he entered a
+      human body to kill Ravana.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.11-14" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.105.25-26" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.sita }
+  - { kind: related-to, target: person.vishnu }
+  - { kind: related-to, target: person.lakshmi }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.yama }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: cosmology.treta-yuga }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "6.105" }
+sequence: { corpus: ramayana, book: 6, order: 105 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }

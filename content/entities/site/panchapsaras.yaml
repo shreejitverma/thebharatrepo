@@ -1,0 +1,59 @@
+id: site.panchapsaras
+type: site
+kind: site
+names:
+  en: "Panchapsaras lake"
+  iast: "Pañcāpsaras"
+  native: पञ्चाप्सरस्
+summary: >-
+  In the Valmiki Ramayana, the Panchapsaras is a lake a yojana long, made by the austerities of the sage
+  Mandakarni. Music and singing are heard from its water, because five apsarases sent to break his penance
+  became his wives and live with him in a hidden house beneath it.
+region: "Dandaka forest, in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Ayodhyakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to the setting of this narrative.
+claims:
+  - text: >-
+      At sunset the travellers come upon a lotus lake a yojana long from which music is heard though no one
+      is seen, and the sage Dharmabhrit tells them it is the Panchapsaras, made by the austerities of
+      Mandakarni.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.5-11" }
+  - text: >-
+      Alarmed by Mandakarni's penance, the gods sent five chief apsarases, who became his wives and live in
+      a house hidden in the lake; their music is what the travellers hear.
+    grade: D
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.13-18" }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.11" }
+relations:
+  - { kind: related-to, target: person.mandakarni }
+tags: [ramayana, lake]
+review: { status: draft, author: claude-opus-5-5 }

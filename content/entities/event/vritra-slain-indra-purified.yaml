@@ -1,0 +1,79 @@
+id: event.vritra-slain-indra-purified
+type: event
+kind: dharma
+names:
+  en: "Lakshmana tells of Vritra and Indra's purification"
+  iast: "Vṛtravadha"
+  native: "वृत्रवध"
+summary: >-
+  In the Uttarakanda, Lakshmana urges Rama to perform a horse sacrifice instead and tells how it
+  once cleansed Indra. Vritra, a righteous daitya king, took up austerities that alarmed the gods;
+  Vishnu, bound to Vritra by friendship, would not kill him but divided himself among Indra, the
+  thunderbolt and the earth, and Indra slew Vritra. Struck by the sin of killing a brahmin, Indra
+  lay senseless until the gods performed a horse sacrifice for him.
+region: "Ayodhya in epic geography"
+datings:
+  - method: traditional-puranic
+    range: { earliest: "2163102 BCE", latest: "867102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Treta Yuga in the current mahayuga"
+    sources:
+      - { id: src.goldman-1984-ramayana-balakanda, locator: "Introduction" }
+      - src.gonzalezreimann-2002-mahabharata-yugas
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      This reckoning uses the full Treta of the current mahayuga as the traditional window for
+      Rama's story. The age is converted using the 4:3:2:1 yuga scheme.
+  - method: traditional-puranic
+    range: { earliest: "19443102 BCE", latest: "18147102 BCE", precision: cosmological, circa: true }
+    grade: D
+    label: "Twenty-fourth Treta in the Vishnu-Dharma reckoning"
+    sources:
+      - { id: src.sachau-1910-alberunis-india, locator: "Chapter XLIX" }
+      - { id: src.burgess-1860-surya-siddhanta, locator: "1.15-17" }
+      - { id: src.goldman-2022-ramayana-complete, locator: "Uttarakanda" }
+    note: >-
+      The Vishnu-Dharma passage quoted by Al-Biruni places Rama's defeat of Ravana and Valmiki's
+      composition in the twenty-fourth Treta of the seventh manvantara. The range applies that
+      scheme to this episode in the same narrative.
+claims:
+  - text: >-
+      Lakshmana proposes the horse sacrifice as a purifier of every sin, recalling that Indra was
+      freed by it from the guilt of brahmin-killing; Vritra had ruled the earth by dharma and then
+      turned to austerities, and Indra asked Vishnu to end the threat.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.75.1-18" }
+  - text: >-
+      Vishnu, Vritra's friend, will not kill him but divides himself into three portions, one
+      entering Indra, one the thunderbolt and one the earth; Indra strikes Vritra's head with the
+      thunderbolt, the sin of brahmin-killing seizes him, and Vishnu says that a horse sacrifice
+      offered to him will purify Indra.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.76.3-22" }
+  - text: >-
+      The gods perform the horse sacrifice for Indra, and the sin divides itself into four portions:
+      one in rivers in flood, one in trees, one in young women for three nights, and one in those
+      who kill innocent brahmins; Indra is freed.
+    grade: D
+    sources:
+      - { id: src.shah-1975-uttarakanda, locator: "7.77.6-17" }
+relations:
+  - { kind: related-to, target: text.valmiki-ramayana }
+  - { kind: related-to, target: person.lakshmana, note: "Tells the story (7.75.1-7.77.19)" }
+  - { kind: related-to, target: person.rama }
+  - { kind: related-to, target: person.indra, note: "Slays Vritra and is purified (7.76.13, 7.77.17)" }
+  - { kind: related-to, target: person.vishnu, note: "Divides himself to aid Indra (7.76.6-7)" }
+  - { kind: related-to, target: artifact.vajra, note: "Indra strikes Vritra with it (7.76.13)" }
+  - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.vritra }
+corpus:
+  - ramayana
+attested:
+  - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.75-77" }
+  - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.75-77" }
+sequence: { corpus: ramayana, book: 7, order: 75 }
+tags: ["itihasa", "ramayana", "treta-yuga"]
+review: { status: draft, author: "claude-opus-5-5" }
