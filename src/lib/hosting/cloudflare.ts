@@ -41,7 +41,7 @@ export const LIMITS = {
  * The share of LIMITS.files a build may use. Above it the build fails, in the pull request's production-export job
  * and again in the deploy job before anything is uploaded, so growing content is stopped in review while the live
  * site keeps serving the previous version, instead of a deploy failing at Cloudflare's hard limit. Above
- * FILE_WARNING_SHARE the build passes and says how much room is left. docs/deploy/cloudflare.md, "File count".
+ * FILE_WARNING_SHARE the build passes and says how much room is left. docs/deploy/cloudflare.md, "File count and limits".
  */
 export const FILE_BUDGET_SHARE = 0.9;
 export const FILE_WARNING_SHARE = 0.8;
