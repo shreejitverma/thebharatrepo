@@ -27,10 +27,14 @@ export function rscFile(path: string): string {
  * is either an RSC payload, whose URL carries the _rsc hash (URL-safe, so '-' as well as word characters), or, in a
  * static export only, the HEAD request with which the router first checks that a linked page exists, sent to the page's
  * own URL with no query (fetchRouteOnCacheMiss in next/dist/client/components/segment-cache/cache.js).
+ *
+ * In `console` events the text carries the full `http(s)://...` URL (e.g. "Fetch API cannot load http://... due to
+ * access control checks."); in Playwright WebKit `pageerror` events, splitting on the first `:` turns `http://host/...`
+ * into `error.name = "Fetch API cannot load http"` and `error.message = "/host/... due to access control checks."`.
  */
 export function cancelledPrefetch(text: string): boolean {
   return (
     /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text) ||
-    (CLOUDFLARE && /(?:^|\s)https?:\/\/[^\s?]+ due to access control checks\.?\s*$/.test(text))
+    (CLOUDFLARE && /(?:(?:^|\s)https?:\/\/|^\/)[^\s?]+ due to access control checks\.?\s*$/.test(text))
   );
 }
