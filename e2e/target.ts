@@ -29,5 +29,8 @@ export function rscFile(path: string): string {
  * own URL with no query (fetchRouteOnCacheMiss in next/dist/client/components/segment-cache/cache.js).
  */
 export function cancelledPrefetch(text: string): boolean {
-  return /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text) || (CLOUDFLARE && /^[^\s?]+ due to access control checks\.?\s*$/.test(text));
+  return (
+    /[?&]_rsc=[\w-]+ due to access control checks\.?\s*$/.test(text) ||
+    (CLOUDFLARE && /(?:^|\s)https?:\/\/[^\s?]+ due to access control checks\.?\s*$/.test(text))
+  );
 }
