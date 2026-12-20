@@ -87,8 +87,8 @@ export function facetCounts(counts: FilterCounts): FilterCounts {
 
 /**
  * Puts the exact-name hits first, then the ranked results without them. Hits whose title is the query (`titled`, a
- * subset of `exact`) come before hits that have it only as an alternate name, so "mahavira" pins the Jain teacher
- * titled Mahavira before the mathematician whose IAST name is Mahāvīra. Within each group, hits keep the order the
+ * subset of `exact`) come before hits that have it only as an alternate name, so "elephanta caves" pins the site
+ * titled Elephanta Caves before the bibliography entry of that title. Within each group, hits keep the order the
  * ranked results give them, as the ranked result objects; one the ranked results lack (a name matched only through
  * an alternate spelling) follows those, in the order the lookup returned it. A reader who types a name expects
  * that record first, even when shorter pages that mention the name in their own titles score higher.
