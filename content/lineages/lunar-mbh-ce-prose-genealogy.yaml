@@ -1,14 +1,20 @@
 # The prose genealogy (1.90), which Vaishampayana says he heard from Dvaipayana. It names a wife for almost every
-# king. This record holds the line from Daksha to the three sons of Pratipa (1.90.7-47); the recitation continues
-# through Shantanu's marriages to the Pandavas and Janamejaya's grandson (to 1.90.95), and those members belong
-# with the house of Hastinapura, to be added to this same record rather than to a second one.
+# king. This record holds the line from Daksha through Shantanu's sons, the sons Vyasa begets for Vichitravirya,
+# the Kaurava and Pandava princes and the eleven sons of the Pandavas (1.90.7-89). The recitation goes on to
+# Abhimanyu's son Parikshit, Janamejaya and his descendants (1.90.90-95); those members are to be added to this same
+# record with the house of the frame story, which holds their records.
+# Vyasa is named at 1.90.52 as Satyavati's son by Parashara, outside the line, so he appears only as the begetter
+# of Vichitravirya's three sons. At 1.90.82 the sentence after Draupadi's winning pairs each son with his father
+# and repeats no mother, so those five members carry none; Sahadeva's son is Shrutakarman here, the son other
+# passages call Shrutasena (1.57.103; 1.213.78).
 id: lineage.lunar-mbh-ce-prose-genealogy
 house: house.lunar
 telling: mbh-ce
 context: >-
   Asked by Janamejaya to tell the line again at length, Vaishampayana recites in prose the genealogy he heard from
-  Dvaipayana, from Daksha through Manu, Yayati, Puru, Bharata and Kuru to Pratipa and his sons.
-source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7-47" }
+  Dvaipayana, from Daksha through Manu, Yayati, Puru, Bharata and Kuru to Pratipa and Shantanu, and on through
+  Dhritarashtra and Pandu to the sons of the Pandavas.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7-89" }
 members:
   - entity: person.daksha
     locator: "1.90.7"
@@ -220,4 +226,140 @@ members:
     parent: person.pratipa
     mother: { name: { en: "Sunanda", iast: "Sunandā" } }
     locator: "1.90.46"
+  - entity: person.bhishma
+    link: child
+    parent: person.shantanu
+    mother: { entity: person.ganga }
+    locator: "1.90.50"
+  - entity: person.chitrangada-son-of-shantanu
+    link: child
+    parent: person.shantanu
+    mother: { entity: person.satyavati }
+    locator: "1.90.52"
+  - entity: person.vichitravirya
+    link: child
+    parent: person.shantanu
+    mother: { entity: person.satyavati }
+    locator: "1.90.52"
+  - entity: person.dhritarashtra
+    link: child
+    parent: person.vichitravirya
+    begetter: { entity: person.vyasa }
+    locator: "1.90.59-60"
+  - entity: person.pandu
+    link: child
+    parent: person.vichitravirya
+    begetter: { entity: person.vyasa }
+    locator: "1.90.59-60"
+  - entity: person.vidura
+    link: child
+    parent: person.vichitravirya
+    begetter: { entity: person.vyasa }
+    locator: "1.90.59-60"
+  - entity: person.duryodhana
+    link: child
+    parent: person.dhritarashtra
+    mother: { entity: person.gandhari }
+    locator: "1.90.61-62"
+  - entity: person.duhshasana
+    link: child
+    parent: person.dhritarashtra
+    mother: { entity: person.gandhari }
+    locator: "1.90.61-62"
+  - entity: person.vikarna
+    link: child
+    parent: person.dhritarashtra
+    mother: { entity: person.gandhari }
+    locator: "1.90.61-62"
+  - node: chitrasena-dhritarashtra-son
+    name: { en: "Chitrasena", iast: "Citrasena" }
+    link: child
+    parent: person.dhritarashtra
+    mother: { entity: person.gandhari }
+    locator: "1.90.61-62"
+  - entity: person.yudhishthira
+    link: child
+    parent: person.pandu
+    mother: { entity: person.kunti }
+    begetter: { entity: person.dharma }
+    locator: "1.90.68-69"
+  - entity: person.bhima
+    link: child
+    parent: person.pandu
+    mother: { entity: person.kunti }
+    begetter: { entity: person.vayu }
+    locator: "1.90.68-69"
+  - entity: person.arjuna
+    link: child
+    parent: person.pandu
+    mother: { entity: person.kunti }
+    begetter: { entity: person.indra }
+    locator: "1.90.68-69"
+  - entity: person.nakula
+    link: child
+    parent: person.pandu
+    mother: { entity: person.madri }
+    begetter: { entity: person.ashvins }
+    locator: "1.90.70-72"
+  - entity: person.sahadeva
+    link: child
+    parent: person.pandu
+    mother: { entity: person.madri }
+    begetter: { entity: person.ashvins }
+    locator: "1.90.70-72"
+  - entity: person.prativindhya
+    link: child
+    parent: person.yudhishthira
+    locator: "1.90.82"
+  - entity: person.sutasoma
+    link: child
+    parent: person.bhima
+    locator: "1.90.82"
+  - entity: person.shrutakirti-son-of-arjuna
+    link: child
+    parent: person.arjuna
+    locator: "1.90.82"
+  - entity: person.shatanika-son-of-nakula
+    link: child
+    parent: person.nakula
+    locator: "1.90.82"
+  - node: shrutakarman-sahadeva-son
+    name: { en: "Shrutakarman", iast: "Śrutakarman" }
+    link: child
+    parent: person.sahadeva
+    locator: "1.90.82"
+  - node: yaudheya
+    name: { en: "Yaudheya", iast: "Yaudheya" }
+    link: child
+    parent: person.yudhishthira
+    mother: { name: { en: "Devika", iast: "Devikā" } }
+    locator: "1.90.83"
+  - node: sarvaga
+    name: { en: "Sarvaga", iast: "Sarvaga" }
+    link: child
+    parent: person.bhima
+    mother: { name: { en: "Baladhara", iast: "Baladharā" } }
+    locator: "1.90.84"
+  - entity: person.abhimanyu
+    link: child
+    parent: person.arjuna
+    mother: { entity: person.subhadra }
+    locator: "1.90.85"
+  - node: niramitra
+    name: { en: "Niramitra", iast: "Niramitra" }
+    link: child
+    parent: person.nakula
+    mother: { name: { en: "Karenuvati", iast: "Kareṇuvatī" } }
+    locator: "1.90.86"
+  - node: suhotra-sahadeva-son
+    name: { en: "Suhotra", iast: "Suhotra" }
+    link: child
+    parent: person.sahadeva
+    mother: { name: { en: "Vijaya", iast: "Vijayā" } }
+    locator: "1.90.87"
+  - entity: person.ghatotkacha
+    link: child
+    parent: person.bhima
+    mother: { entity: person.hidimba }
+    locator: "1.90.88"
 review: { status: draft, author: claude-opus-5-5 }

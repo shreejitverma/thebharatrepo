@@ -1,0 +1,41 @@
+# The eldest seer of Shatashringa presents Pandu's sons to the Kurus at Hastinapura, naming the god who begot each
+# (1.117.20-24). Arjuna and the twins are pointed out rather than named (ayam, imau); the members are the sons the
+# seer points to.
+id: lineage.kuru-mbh-ce-seer-recital
+house: house.kuru
+telling: mbh-ce
+context: >-
+  After Pandu's death the seers bring his sons and Kunti to Hastinapura, and the eldest of them tells Bhishma and
+  the assembled Kurus whose sons they are and by which gods they were begotten.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.117.20-24" }
+members:
+  - entity: person.pandu
+    locator: "1.117.20"
+  - entity: person.yudhishthira
+    link: child
+    begetter: { entity: person.dharma }
+    locator: "1.117.21"
+  - entity: person.bhima
+    link: child
+    parent: person.pandu
+    begetter: { entity: person.vayu }
+    locator: "1.117.22"
+  - entity: person.arjuna
+    link: child
+    parent: person.pandu
+    mother: { entity: person.kunti }
+    begetter: { entity: person.indra }
+    locator: "1.117.23"
+  - entity: person.nakula
+    link: child
+    parent: person.pandu
+    mother: { entity: person.madri }
+    begetter: { entity: person.ashvins }
+    locator: "1.117.24"
+  - entity: person.sahadeva
+    link: child
+    parent: person.pandu
+    mother: { entity: person.madri }
+    begetter: { entity: person.ashvins }
+    locator: "1.117.24"
+review: { status: draft, author: claude-opus-5-5 }
