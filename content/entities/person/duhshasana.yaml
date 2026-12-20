@@ -46,14 +46,16 @@ claims:
       repeat now the taunts he once spoke.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.61.3-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.61.2-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.1" }
 origin:
   mode: pot
   telling: mbh-ce
   sources:
     - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
   note: >-
-    Born with his brothers from the embryos Vyasa divided from Gandhari's mass of flesh and kept in pots of ghee.
+    Born with his brothers from the embryos that formed from Gandhari's mass of flesh and were kept by Vyasa in
+    pots of ghee.
 corpus:
   - mahabharata
 attested:
@@ -78,7 +80,8 @@ bonds:
     target: person.bhima
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.61.3-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.61.2-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.1" }
 tags:
   - mahabharata
   - kuru

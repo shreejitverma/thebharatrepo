@@ -37,8 +37,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.80" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.24-33" }
   - text: >-
-      Resolving to kill Bhima and then imprison Yudhishthira and Arjuna so as to rule alone, he has Bhima bound and
-      thrown into the water, bitten by snakes and given poison, all without success.
+      Resolving to kill Bhima and then imprison Yudhishthira and Bhima's younger brother so as to rule alone, he
+      has Bhima bound and thrown into the water, set upon by venomous snakes and given poison, all without success.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.119.25-41" }
@@ -60,8 +60,8 @@ origin:
   sources:
     - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
   note: >-
-    Gandhari's two-year pregnancy ends in a mass of flesh that Vyasa divides into a hundred and one embryos and
-    keeps in pots of ghee; Duryodhana is the first born from them.
+    Gandhari's two-year pregnancy ends in a mass of flesh that, sprinkled at Vyasa's order, separates into a
+    hundred and one embryos, which he keeps in pots of ghee; Duryodhana is the first born from them.
 corpus:
   - mahabharata
 attested:

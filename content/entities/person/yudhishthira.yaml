@@ -12,10 +12,10 @@ names:
     - Kaunteya
   qualifier: eldest Pandava, son of Kunti by the god Dharma
 summary: >-
-  Yudhishthira, the eldest of the five Pandavas, is born to Kunti from the god Dharma and is Pandu's son in law.
-  Famed for his devotion to dharma, he stakes and loses his brothers, himself and Draupadi at dice, which sends
-  the Pandavas into thirteen years of exile. After the war he rules from Hastinapura, and on the last journey he
-  refuses to enter heaven without the dog that has followed him.
+  Yudhishthira, the eldest of the five Pandavas, is born to Kunti from the god Dharma and is Pandu's legal son.
+  Famed for his devotion to dharma, he stakes and loses his brothers, himself and Draupadi at dice, and in a
+  second match loses the Pandavas' kingdom for thirteen years of exile. After the war he rules from Hastinapura,
+  and on the last journey he refuses to enter heaven without the dog that has followed him.
 summaries:
   kids: >-
     Yudhishthira was the eldest Pandava brother, a son of the god Dharma. He always tried to do what was right,
@@ -38,10 +38,13 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-7" }
   - text: >-
       Playing dice against Shakuni, he stakes and loses Nakula, Sahadeva, Arjuna and Bhima, then himself, and at
-      Shakuni's urging stakes Draupadi, while the elders in the hall cry out in protest.
+      Shakuni's urging stakes Draupadi, while the elders in the hall cry out in protest; called back for a second
+      match after Dhritarashtra restores their freedom and wealth, he loses a single stake of twelve years in the
+      forest and a thirteenth unrecognised among people.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.10-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.10-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.8-21" }
   - text: >-
       When a yaksha at a lake offers to revive one of his dead brothers, he chooses Nakula, so that Madri as well as
       Kunti should have a living son; the yaksha reveals himself as Dharma, his father, and restores all four.
