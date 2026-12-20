@@ -1,0 +1,56 @@
+id: person.puloma-wife-of-bhrigu
+type: person
+kind: person
+names:
+  en: Puloma (wife of Bhrigu)
+  native: पुलोमा
+  shared:
+    - Puloma
+    - Pulomā
+  qualifier: wife of Bhrigu, mother of Chyavana
+summary: >-
+  Puloma is the beloved wife of the seer Bhrigu. The rakshasa Puloman claims he chose her first. He carries her
+  off while Bhrigu is away, but burns to ash at the sight of her child Chyavana falling from her womb. Her tears
+  become the river Vadhusara.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      At the sight of the newborn Chyavana, Puloma's abductor releases her and falls in ashes. Puloma walks
+      weeping with the child. Brahma comforts her and names the river that follows her path, fed by her tears,
+      Vadhusara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.1-7" }
+  - text: >-
+      Asked by Bhrigu who betrayed her to the rakshasa, she tells him that it was Agni, and Bhrigu in his anger curses
+      the fire to eat everything.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.9-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.11" }
+bonds:
+  - bond: spouse-of
+    target: person.bhrigu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.11-12" }
+  - bond: spouse-of
+    target: person.puloman-rakshasa
+    telling: mbh-ce
+    speaker: person.puloman-rakshasa
+    status: contested
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.19-21" }
+    note: >-
+      The rakshasa says he chose her first and that her father then gave her to Bhrigu; the narrator calls her
+      Bhrigu's wife.
+tags:
+  - mahabharata
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-5

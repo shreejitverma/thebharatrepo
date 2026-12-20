@@ -35,10 +35,19 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32-33" }
+  - text: >-
+      In the Mahabharata's Astika tale Aruna is the first of Vinata's two sons, born half-formed when she breaks
+      his egg too soon; he curses her to servitude, foretells that his brother will free her, and goes to the
+      sky, where he is seen at dawn going before the sun.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.15-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.27.34" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.21" }
 bonds:
   - bond: child-of
     target: person.vinata
@@ -48,9 +57,18 @@ bonds:
     speaker: person.jatayu
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.32" }
+  - bond: child-of
+    target: person.vinata
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.12-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.27.34" }
 tags:
   - ramayana
   - bird
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

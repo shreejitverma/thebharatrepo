@@ -1,0 +1,40 @@
+id: person.sahasrapat
+type: person
+kind: person
+names:
+  en: Sahasrapat
+  iast: Sahasrapāt
+  native: सहस्रपात्
+  qualifier: seer cursed to live as a harmless dundubha snake
+summary: >-
+  Sahasrapat is a seer who, as a boy, frightened his friend Khagama with a snake made of grass during the fire
+  offering, and was cursed by him to become a snake as powerless as that one, a dundubha. Freed on seeing Ruru,
+  son of Pramati, he teaches Ruru that a brahmin's highest dharma is to harm no living being.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The old dundubha tells Ruru that he was the seer Sahasrapat, cursed by his friend Khagama for a prank with a
+      grass snake, and that Khagama foretold his release on seeing Ruru, son of Pramati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.10.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.1-11" }
+  - text: >-
+      Restored to his own form, he tells Ruru that non-harm, truth and patience are a brahmin's highest dharma, that
+      the rod of punishment belongs to the kshatriya, and that he will hear how Astika saved the serpents from
+      Janamejaya's sacrifice; then he vanishes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.11-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.12.3" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.20" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

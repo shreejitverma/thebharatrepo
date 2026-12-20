@@ -1,0 +1,25 @@
+# The second recital of the Bhrigu line in the Pauloma tale (1.8.1-2), which opens the bard's account of Ruru. It
+# begins with Chyavana and names Sukanya as Pramati's mother; the first recital (1.5.7-8) is its own record.
+id: lineage.bhrigu-mbh-ce-pauloma-second
+house: house.bhrigu
+telling: mbh-ce
+context: >-
+  Before telling the story of Ruru, the bard Ugrashravas gives the line again, from Chyavana, son of Bhrigu, to
+  Shunaka, son of Ruru and Pramadvara.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1-2" }
+members:
+  - entity: person.chyavana
+  - entity: person.pramati
+    link: child
+    mother: { entity: person.sukanya }
+    locator: "1.8.1"
+  - entity: person.ruru
+    link: child
+    mother: { entity: person.ghritachi }
+    locator: "1.8.2"
+  - node: shunaka-son-of-ruru
+    name: { en: Shunaka, iast: Śunaka }
+    link: child
+    mother: { entity: person.pramadvara }
+    locator: "1.8.2"
+review: { status: draft, author: claude-opus-5-5 }

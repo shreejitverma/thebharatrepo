@@ -1,0 +1,119 @@
+# Serpents of the line of the serpent Dhritarashtra who fall into the fire of the snake sacrifice (1.52.13-17). The text names them by
+# family and not by parent, so the catalogue carries no shared bond; the head of the family is not a member, since he
+# is not among the victims. Additions in the apparatus (star passages 451 and 454) are left out.
+id: lineage.nagas-mbh-ce-sacrifice-dhritarashtra-line
+kind: catalogue
+house: house.nagas
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka for the names of the serpents who fell into the fire of Janamejaya's snake sacrifice, the
+  bard names the chief of them family by family; these are the ones he names as born in the line of the serpent
+  Dhritarashtra.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.13-17" }
+members:
+  - node: shankukarna-naga
+    name: { en: "Shankukarna", iast: "Śaṅkukarṇa" }
+    locator: "1.52.14"
+  - node: pingalaka-naga
+    name: { en: "Pingalaka", iast: "Piṅgalaka" }
+    locator: "1.52.14"
+  - node: kutharamukha-naga
+    name: { en: "Kutharamukha", iast: "Kuṭhāramukha" }
+    locator: "1.52.14"
+  - node: mechaka-naga
+    name: { en: "Mechaka", iast: "Mecaka" }
+    locator: "1.52.14"
+  - node: purnangada-naga
+    name: { en: "Purnangada", iast: "Pūrṇāṅgada" }
+    locator: "1.52.14"
+  - node: purnamukha-naga
+    name: { en: "Purnamukha", iast: "Pūrṇamukha" }
+    locator: "1.52.14"
+  - node: prahasa-naga
+    name: { en: "Prahasa", iast: "Prahasa" }
+    locator: "1.52.14"
+  - node: shakuni-naga
+    name: { en: "Shakuni", iast: "Śakuni" }
+    locator: "1.52.14"
+  - node: hari-naga
+    name: { en: "Hari", iast: "Hari" }
+    locator: "1.52.14"
+  - node: amahatha-naga
+    name: { en: "Amahatha", iast: "Āmāhaṭha" }
+    locator: "1.52.15"
+  - node: komathaka-naga
+    name: { en: "Komathaka", iast: "Komaṭhaka" }
+    locator: "1.52.15"
+  - node: shvasana-naga
+    name: { en: "Shvasana", iast: "Śvasana" }
+    locator: "1.52.15"
+  - node: manava-naga
+    name: { en: "Manava", iast: "Mānava" }
+    locator: "1.52.15"
+  - node: vata-naga
+    name: { en: "Vata", iast: "Vaṭa" }
+    locator: "1.52.15"
+  - node: bhairava-naga
+    name: { en: "Bhairava", iast: "Bhairava" }
+    locator: "1.52.15"
+  - node: mundavedanga-naga
+    name: { en: "Mundavedanga", iast: "Muṇḍavedāṅga" }
+    locator: "1.52.15"
+  - node: pishanga-naga
+    name: { en: "Pishanga", iast: "Piśaṅga" }
+    locator: "1.52.15"
+  - node: udraparaga-naga
+    name: { en: "Udraparaga", iast: "Udrapāraga" }
+    locator: "1.52.15"
+  - node: rishabha-naga
+    name: { en: "Rishabha", iast: "Ṛṣabha" }
+    locator: "1.52.16"
+  - node: vegavat-naga
+    name: { en: "Vegavat", iast: "Vegavat" }
+    locator: "1.52.16"
+  - node: pindaraka-naga
+    name: { en: "Pindaraka", iast: "Piṇḍāraka" }
+    locator: "1.52.16"
+  - node: mahahanu-naga
+    name: { en: "Mahahanu", iast: "Mahāhanu" }
+    locator: "1.52.16"
+  - node: raktanga-naga
+    name: { en: "Raktanga", iast: "Raktāṅga" }
+    locator: "1.52.16"
+  - node: sarvasaranga-naga
+    name: { en: "Sarvasaranga", iast: "Sarvasāraṅga" }
+    locator: "1.52.16"
+  - node: samriddha-naga
+    name: { en: "Samriddha", iast: "Samṛddha" }
+    locator: "1.52.16"
+  - node: pata-dhritarashtra-naga
+    name: { en: "Pata", iast: "Pāṭa" }
+    locator: "1.52.16"
+  - node: rakshasa-naga
+    name: { en: "Rakshasa", iast: "Rākṣasa" }
+    locator: "1.52.16"
+  - node: varahaka-naga
+    name: { en: "Varahaka", iast: "Varāhaka" }
+    locator: "1.52.17"
+  - node: varanaka-naga
+    name: { en: "Varanaka", iast: "Vāraṇaka" }
+    locator: "1.52.17"
+  - node: sumitra-naga
+    name: { en: "Sumitra", iast: "Sumitra" }
+    locator: "1.52.17"
+  - node: chitravedika-naga
+    name: { en: "Chitravedika", iast: "Citravedika" }
+    locator: "1.52.17"
+  - node: parashara-naga
+    name: { en: "Parashara", iast: "Parāśara" }
+    locator: "1.52.17"
+  - node: tarunaka-naga
+    name: { en: "Tarunaka", iast: "Taruṇaka" }
+    locator: "1.52.17"
+  - node: maniskandha-naga
+    name: { en: "Maniskandha", iast: "Maṇiskandha" }
+    locator: "1.52.17"
+  - node: aruni-naga
+    name: { en: "Aruni", iast: "Āruṇi" }
+    locator: "1.52.17"
+review: { status: draft, author: claude-opus-5-5 }

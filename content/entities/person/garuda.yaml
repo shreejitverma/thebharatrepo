@@ -49,10 +49,30 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.33-41" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.49" }
+  - text: >-
+      In the Mahabharata's Astika tale Garuda hatches from Vinata's remaining egg after she becomes Kadru's slave.
+      The serpents demand the amrita as the price of Garuda's release. He tells his father he will fetch it to
+      free his mother.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.12-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.20.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.23.8-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.7" }
+  - text: >-
+      He carries off the amrita without tasting it; Vishnu grants him a place above him and immortality without
+      the amrita and takes him as his mount and his banner, and Indra, after striking him in vain with the
+      thunderbolt, makes friends with him and takes the amrita back from the kusha grass where Garuda lays it
+      for the serpents.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.10-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.30.1-17" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.37.14" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.73" }
 bonds:
   - bond: child-of
     target: person.vinata
@@ -82,10 +102,53 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.7.34-35" }
+  - bond: child-of
+    target: person.vinata
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.12-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.27.34" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.7-10" }
+  - bond: boon-from
+    target: person.vishnu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.13-16" }
+    note: >-
+      Vishnu grants him a place above him and immortality without the amrita; offered a boon by Garuda in turn,
+      Vishnu chooses him as his mount and makes him his banner.
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.30.10-13" }
+    note: Indra grants that the serpents be his food.
+  - bond: friend-of
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.garuda
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.30.1" }
+  - bond: friend-of
+    target: person.shesha
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.32.25" }
+    note: Brahma gives Suparna to Ananta as his friend.
 tags:
   - ramayana
   - bird
   - deity
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

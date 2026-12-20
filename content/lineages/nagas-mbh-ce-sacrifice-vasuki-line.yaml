@@ -1,0 +1,59 @@
+# Serpents of the line of the serpent king Vasuki who fall into the fire of the snake sacrifice (1.52.4-6). The text names them by
+# family and not by parent, so the catalogue carries no shared bond; the head of the family is not a member, since he
+# is not among the victims. Additions in the apparatus (star passages 451 and 454) are left out.
+id: lineage.nagas-mbh-ce-sacrifice-vasuki-line
+kind: catalogue
+house: house.nagas
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka for the names of the serpents who fell into the fire of Janamejaya's snake sacrifice, the
+  bard names the chief of them family by family; these are the ones he names as born in the line of the serpent
+  king Vasuki.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.4-6" }
+members:
+  - node: kotika-naga
+    name: { en: "Kotika", iast: "Koṭika" }
+    locator: "1.52.5"
+  - node: manasa-naga
+    name: { en: "Manasa", iast: "Mānasa" }
+    locator: "1.52.5"
+  - node: purna-naga
+    name: { en: "Purna", iast: "Pūrṇa" }
+    locator: "1.52.5"
+  - node: saha-naga
+    name: { en: "Saha", iast: "Saha" }
+    locator: "1.52.5"
+  - node: paila-naga
+    name: { en: "Paila", iast: "Paila" }
+    locator: "1.52.5"
+  - node: halisaka-naga
+    name: { en: "Halisaka", iast: "Halīsaka" }
+    locator: "1.52.5"
+  - node: pichchhila-naga
+    name: { en: "Pichchhila", iast: "Picchila" }
+    locator: "1.52.5"
+  - node: konapa-naga
+    name: { en: "Konapa", iast: "Koṇapa" }
+    locator: "1.52.5"
+  - node: chakra-naga
+    name: { en: "Chakra", iast: "Cakra" }
+    locator: "1.52.5"
+  - node: konavega-naga
+    name: { en: "Konavega", iast: "Koṇavega" }
+    locator: "1.52.5"
+  - node: prakalana-naga
+    name: { en: "Prakalana", iast: "Prakālana" }
+    locator: "1.52.5"
+  - node: hiranyavaha-naga
+    name: { en: "Hiranyavaha", iast: "Hiraṇyavāha" }
+    locator: "1.52.6"
+  - node: sharana-naga
+    name: { en: "Sharana", iast: "Śaraṇa" }
+    locator: "1.52.6"
+  - node: kakshaka-naga
+    name: { en: "Kakshaka", iast: "Kakṣaka" }
+    locator: "1.52.6"
+  - node: kaladantaka-naga
+    name: { en: "Kaladantaka", iast: "Kāladantaka" }
+    locator: "1.52.6"
+review: { status: draft, author: claude-opus-5-5 }

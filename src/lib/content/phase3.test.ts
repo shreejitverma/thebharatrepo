@@ -278,7 +278,9 @@ describe('loader: debates and learning paths', () => {
     const real = (await import('./load')).loadContentUncached();
     expect(real.articles.filter((a) => a.file.startsWith('e2e/'))).toEqual([]);
     expect(real.articles).toHaveLength(g.articles.length - 1);
-  }, 30_000);
+    // It loads the whole corpus several times (with the fixture root, for the static params, for the export and without
+    // the fixture root): about 9 s locally, and several times that on CI runners with every test file in parallel.
+  }, 120_000);
 
   it('never loads the e2e fixture content in a deployment build', async () => {
     const fs = await import('node:fs');

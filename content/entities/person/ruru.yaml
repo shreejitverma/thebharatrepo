@@ -1,0 +1,64 @@
+id: person.ruru
+type: person
+kind: person
+names:
+  en: Ruru
+  iast: Ruru
+  native: रुरु
+  qualifier: son of Pramati, who gives half his life to Pramadvara
+summary: >-
+  Ruru, a Bhargava, son of Pramati and the apsaras Ghritachi, is betrothed to Pramadvara, who dies of a snakebite
+  before the wedding. A messenger of the gods tells him she can live again if he gives her half his own life; he
+  does, and they marry. He then vows to kill every snake he meets, until a harmless dundubha snake, once the seer
+  Sahasrapat, teaches him that a brahmin's highest dharma is to harm no living being.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Grieving in the forest, Ruru calls on the merit of his gifts, austerities and service to his teachers to revive
+      Pramadvara; a messenger of the gods tells him to give her half his lifespan, Dharmaraja agrees, and she rises.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.1-17" }
+  - text: >-
+      Ruru raises his staff against an old dundubha. The snake tells him that other snakes bite people and that he
+      should spare the dundubhas. It is the seer Sahasrapat, freed from a curse on seeing Ruru. He teaches
+      non-harm and contrasts King Janamejaya's killing of serpents with the brahmin Astika's rescue of them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.18-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.10.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.10-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7" }
+bonds:
+  - bond: child-of
+    target: person.pramati
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.2" }
+  - bond: child-of
+    target: person.ghritachi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.2" }
+  - bond: spouse-of
+    target: person.pramadvara
+    telling: mbh-ce
+    marriage: wedding held by both fathers after he gives her half his life
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.16-17" }
+tags:
+  - mahabharata
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,71 @@
+id: person.ugrashravas
+type: person
+kind: person
+names:
+  en: Ugrashravas
+  iast: Ugraśravas
+  native: उग्रश्रवस्
+  alternates:
+    - Sauti
+    - Ugrashrava
+    - Lomaharshani
+  qualifier: son of Lomaharshana, the bard who tells the epic in the Naimisha forest
+summary: >-
+  Ugrashravas, son of Lomaharshana, is the bard (suta) whose telling frames the whole Mahabharata. He comes to
+  the twelve-year sacrificial session of Shaunaka in the Naimisha forest, having heard Vaishampayana recite the epic
+  at Janamejaya's snake sacrifice, and at the seers' request tells them the Bharata and the older tales his father
+  taught him.
+summaries:
+  kids: >-
+    Ugrashravas was a storyteller. He had heard the Mahabharata told at King Janamejaya's great ceremony, and later he
+    told it again to a gathering of sages in the Naimisha forest. That is how the Mahabharata begins: with a
+    storyteller arriving and the sages asking him for a story.
+  teen: >-
+    The Mahabharata has two frames. The outer one belongs to Ugrashravas, a bard and son of the bard Lomaharshana, who
+    tells the epic to Shaunaka's seers in the Naimisha forest. Inside it, he reports Vaishampayana's telling at
+    Janamejaya's sacrifice, so many episodes are heard through two narrators at once.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      The epic opens as the suta Ugrashravas, son of Lomaharshana and a master of old lore, comes to the seers gathered
+      for Shaunaka's twelve-year sacrificial session in the Naimisha forest, and they ask him for stories.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.15-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.4.1-3" }
+  - text: >-
+      He tells the seers that he heard the tales Vyasa composed as Vaishampayana recited them at Janamejaya's snake
+      sacrifice, and that he then visited many sacred places, among them Samantapanchaka, where the war was fought.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.8-12" }
+  - text: >-
+      Asked by Shaunaka for the line of Bhrigu and then for the tale of Astika, he tells both as he learned them from
+      his father, Lomaharshana, a pupil of Vyasa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.6-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1" }
+bonds:
+  - bond: child-of
+    target: person.lomaharshana
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.4.1" }
+tags:
+  - mahabharata
+  - narrator-frame
+  - suta
+review:
+  status: draft
+  author: claude-opus-5-5

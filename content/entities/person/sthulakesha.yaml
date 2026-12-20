@@ -1,0 +1,31 @@
+id: person.sthulakesha
+type: person
+kind: person
+names:
+  en: Sthulakesha
+  iast: Sthūlakeśa
+  native: स्थूलकेश
+  qualifier: seer who raises Pramadvara
+summary: >-
+  Sthulakesha is a great seer, rich in austerity and learning, who finds a newborn girl left by the apsaras Menaka
+  on a riverbank near his hermitage. Moved by pity, he takes her in, raises her and names her Pramadvara, and later
+  gives her in marriage to Ruru at the request of Ruru's father Pramati.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Sthulakesha finds the abandoned girl alone by the river, takes her up out of compassion and raises her in his
+      hermitage, naming her Pramadvara because she surpasses other women.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.4-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.4" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

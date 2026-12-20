@@ -1,0 +1,62 @@
+id: event.parikshit-killed-by-takshaka
+type: event
+kind: event
+names:
+  en: Takshaka kills Parikshit
+  iast: Takṣakeṇa parikṣidvadha
+  native: तक्षकेण परिक्षिद्वध
+summary: >-
+  In the Adi Parvan of the Mahabharata, King Parikshit, son of Abhimanyu, insults a sage under a vow of silence by
+  laying a dead snake on his shoulder, and the sage's son Shringin curses him to die by the serpent Takshaka within
+  seven nights. Takshaka gets past the king's guards hidden in a fruit and kills him, and the citizens make his
+  child Janamejaya king.
+summaries:
+  kids: >-
+    King Parikshit was cursed to die by the snake king Takshaka on the seventh day. Even in a palace surrounded by
+    guards and doctors he could not escape. Takshaka reached him hidden in a gift of fruit. After Parikshit died,
+    his young son Janamejaya became king.
+  teen: >-
+    Janamejaya holds the snake sacrifice to avenge his father Parikshit. A sage's son curses Parikshit in anger.
+    The sage rebukes his son and sends a warning, but Takshaka pays a healer to turn back and reaches the king in
+    a gift of fruit.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Parikshit lays a dead snake on the shoulder of a sage who will not answer him, and the sage's son Shringin
+      curses him to be taken by Takshaka within seven nights; the sage Shamika sends his pupil to warn the king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.14-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.13-19" }
+  - text: >-
+      On the seventh day Takshaka burns a banyan tree with his bite and the healer Kashyapa revives it. Takshaka
+      offers more than Kashyapa hopes to get from the king. Seeing that the king's life is spent, Kashyapa takes
+      the wealth he wanted and turns back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.31-35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.16-19" }
+  - text: >-
+      Serpents disguised as ascetics bring fruit to the king. As sunset approaches, Parikshit finds a tiny
+      copper-coloured worm in a fruit and laughingly puts it on his neck. Takshaka emerges from the fruit, coils
+      round the king and kills him. The citizens make the king's young son Janamejaya his successor.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.23-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.1-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.185-189" }
+relations:
+  - { kind: preceded, target: event.janamejaya-snake-sacrifice }
+tags:
+  - mahabharata
+  - kuru
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-5

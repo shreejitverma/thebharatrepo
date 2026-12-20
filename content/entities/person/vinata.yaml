@@ -42,13 +42,61 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.22.14" }
+  - text: >-
+      In the Mahabharata's Astika tale Vinata asks Kashyapa for two sons stronger than Kadru's. She lays two eggs
+      and breaks one open after five hundred years. The half-formed Aruna curses her to five hundred years of
+      servitude and says her other son will free her if she lets him hatch in his own time.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.8-21" }
+  - text: >-
+      Losing the wager over the horse's tail, Vinata becomes Kadru's slave until Garuda brings the serpents the
+      amrita and they agree that she is free.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.20.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.30.14-17" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.22.14" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6" }
+bonds:
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.27.24" }
+    note: The narrator calls her Dakshayani, daughter of Daksha.
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6" }
+  - bond: boon-from
+    target: person.kashyapa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.8-10" }
+    note: She asks for two sons. The grant says one and a half, though the next verse speaks of two.
+  - bond: cursed-by
+    target: person.aruna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.16" }
+  - bond: servant-of
+    target: person.kadru
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.20.2-3" }
+    note: Bound by the lost wager; freed when Garuda brings the amrita (1.30.16-17).
 tags:
   - ramayana
   - bird
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

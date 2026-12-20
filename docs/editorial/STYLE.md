@@ -948,6 +948,8 @@ The epic hubs group their characters by house, and each named house has a tree (
 - A person a recitation names is of that recitation's house; a person several houses' recitations name is of the first house by id.
 - Everyone else is of their household father's house (birth, legal, adoptive, foster, ritual or unstated parentage), or failing a household father with a house, their household mother's.
   A divine, boon, emanation or begetter parent makes nobody a member of a house.
+  On one epic's hub, a bond stated only in a telling the registry gives another epic's corpus groups nobody into a house or a family; the trees still draw it.
+- A house's recitations are shown on the hub of the house's corpus only, even when they name a figure another epic shares.
 - A rooted house holds its root and every person whose house the rule above traces to the root, even a person the recitation of an older house names.
   Persons above the root stay where the recitations put them, and the rooted house's own recitations still name members of it.
 - Where one root descends from another, the trace stops at the first root it meets, so the nearer root's house holds the persons below it.

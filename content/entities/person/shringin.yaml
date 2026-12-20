@@ -1,0 +1,50 @@
+id: person.shringin
+type: person
+kind: person
+names:
+  en: Shringin
+  iast: Śṛṅgin
+  native: शृङ्गिन्
+  alternates:
+    - Shringi
+  qualifier: son of the sage Shamika, who curses Parikshit
+summary: >-
+  Shringin, the young and quick-tempered son of the sage Shamika, is a regular worshipper of Brahma. When his friend
+  Krisha mocks him because a king has laid a dead snake on his father's shoulder, he touches water and curses the
+  king, Parikshit, to be taken to Yama's house by the serpent Takshaka within seven nights.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Mocked by his friend Krisha, who says his father is carrying a corpse on his shoulder, Shringin in fury curses
+      the king who did it to die within seven nights by Takshaka, then goes to his father and finds him still bearing
+      the dead snake.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.23-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.10-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.21" }
+bonds:
+  - bond: child-of
+    target: person.shamika
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.16-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.15" }
+  - bond: devotee-of
+    target: person.brahma
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.22" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5
