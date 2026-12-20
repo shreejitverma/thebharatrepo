@@ -1,0 +1,74 @@
+id: person.dushyanta
+type: person
+kind: person
+names:
+  en: Dushyanta
+  iast: Duḥṣanta
+  native: दुःषन्त
+  alternates:
+    - Duhshanta
+    - Dusyanta
+  qualifier: Paurava king, husband of Shakuntala
+summary: >-
+  Dushyanta (Duhshanta in the critical edition), a Paurava king, meets Shakuntala at the seer Kanva's hermitage
+  while hunting and marries her by the gandharva rite, promising that her son will be his heir. When she brings
+  the boy to his court he says he does not know her, until a voice from the sky declares the child his; he then
+  accepts them both and makes the son, Bharata, his heir.
+summaries:
+  kids: >-
+    Dushyanta was a king who met Shakuntala in a forest hermitage and married her. Years later, when she came to
+    his court with their son, he pretended not to know her. A voice from the sky told everyone the truth, and he
+    welcomed them both.
+  teen: >-
+    In the Mahabharata Dushyanta's denial of Shakuntala is deliberate: the narrator says he remembered her. Only
+    when a voice from heaven confirms that the boy is his does he accept him, explaining that he wanted the world
+    to hear proof so the child's birth would never be doubted. Kalidasa's later play tells it differently.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He asks Shakuntala to marry him by the gandharva rite, which he holds lawful for a kshatriya; she agrees on
+      condition that her son will be his heir, and he promises without a second thought.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.1-19" }
+  - text: >-
+      Though the narrator says he remembered her, he tells Shakuntala before his court that he does not recall any
+      tie with her, and then disowns the boy and speaks scornfully of her parents.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.18-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.72-80" }
+  - text: >-
+      After a voice from the sky tells him to support his son, he accepts the boy before his priests and ministers,
+      saying he waited so that the people would not doubt the child's purity, names him Bharata and makes him
+      heir.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.28-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.62.3" }
+bonds:
+  - bond: spouse-of
+    target: person.shakuntala
+    telling: mbh-ce
+    marriage: by the gandharva rite, on her condition that her son be his heir
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.30" }
+  - bond: spouse-of
+    target: person.shakuntala
+    telling: mbh-ce
+    speaker: person.dushyanta
+    status: denied
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.18-19" }
+    note: Before his court he says he does not remember any union with her.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

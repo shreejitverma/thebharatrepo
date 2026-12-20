@@ -1,0 +1,81 @@
+id: person.puru
+type: person
+kind: person
+names:
+  en: Puru
+  iast: Pūru
+  native: पूरु
+  qualifier: youngest son of Yayati, founder of the Pauravas
+summary: >-
+  Puru, youngest son of Yayati and Sharmishtha, is the only one of five brothers who agrees to take on his
+  father's old age in exchange for his youth. After a thousand years Yayati restores it and, overruling the
+  objection that Yadu is the eldest, consecrates Puru king. The Pauravas, the line of Bharata and Kuru,
+  descend from him.
+summaries:
+  kids: >-
+    Puru was the youngest son of King Yayati. When his father was cursed to be old, Puru offered to become old in
+    his place. To thank him, Yayati made Puru king, and the great royal families of the Mahabharata come from
+    him.
+  teen: >-
+    Puru's story reverses the rule that the eldest son inherits. Yayati curses the four sons who refuse to take
+    his old age and makes Puru heir; when the people protest, he cites Shukra's boon that the son who obeys shall
+    rule. Bharata, Kuru and the Kuru kings of the war all trace their line to Puru.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Asked by Yayati to take his old age for a thousand years, Puru alone agrees, and his father blesses him that
+      his subjects will prosper in his kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.24-30" }
+  - text: >-
+      After a thousand years Yayati returns his youth and consecrates him king over the protest that Yadu is the
+      eldest; Yayati tells Puru that the Paurava line will be named after him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.80.8-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.44-46" }
+  - text: >-
+      The two genealogies give him different families: the verse genealogy names three sons, Pravira, Ishvara and
+      Raudrashva, by Paushti, while the prose genealogy names his wife Kausalya and their son Janamejaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.172" }
+bonds:
+  - bond: child-of
+    target: person.yayati
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.31-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8-9" }
+  - bond: child-of
+    target: person.sharmishtha
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8-9" }
+  - bond: boon-from
+    target: person.yayati
+    telling: mbh-ce
+    speaker: person.yayati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.30" }
+    note: Yayati, pleased, promises that Puru's subjects will prosper in his kingdom.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

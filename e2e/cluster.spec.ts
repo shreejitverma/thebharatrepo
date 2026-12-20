@@ -98,29 +98,33 @@ test.describe('a wheel cluster', () => {
 
   test('is one mark in the River', async ({ page }) => {
     await openKaalchakra(page, '?view=river&win=0.2885,0.2900');
-    // Two fictional families share this window, each one cluster mark: this epic's and the Fixture epic's. River marks
-    // carry no id, so find this cluster's by its tooltip, which names the cluster and counts its entries.
+    // Other clusters share this window, each one mark: at least the Fixture epic's, and the real Mahabharata's, whose
+    // traditional span grows with its content. River marks carry no id, so find this cluster's by its tooltip, which
+    // names the cluster and counts its entries, and count how many marks name it: exactly one.
     const clusters = page.locator(`.kc-river .kc-mark[data-cluster]`);
-    await expect(clusters).toHaveCount(2);
-    // On a phone the two marks overlap, so a real pointer reaches only the one on top: hover each mark by sending
-    // the pointer event to it directly (React derives onPointerEnter from pointerover), as the click below does.
+    // The two fictional families are always in the window; wait for both before counting the marks.
+    await expect.poll(() => clusters.count()).toBeGreaterThanOrEqual(2);
+    const marks = await clusters.count();
+    // On a phone the marks overlap, so a real pointer reaches only the one on top: hover each mark by sending the
+    // pointer event to it directly (React derives onPointerEnter from pointerover), as the click below does.
     const hover = (i: number) => clusters.nth(i).locator('rect').last().dispatchEvent('pointerover');
     const tooltip = page.locator('.kc-tooltip');
     const tooltipText = async () => ((await tooltip.count()) ? ((await tooltip.textContent()) ?? '') : '');
     // pointerover is a continuous event, so React may render the tooltip a frame after the dispatch returns: wait for
     // the tooltip to show the hovered mark (its text changes from the previous mark's) before reading it.
-    let found = -1;
+    const found: number[] = [];
     let previous = '';
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < marks; i++) {
       await hover(i);
       await expect.poll(tooltipText).not.toBe(previous);
       previous = await tooltipText();
-      if (previous.includes(NAME)) found = i;
+      if (previous.includes(NAME)) found.push(i);
     }
-    expect(found).toBeGreaterThanOrEqual(0);
-    const mark = clusters.nth(found);
+    expect(found).toHaveLength(1);
+    const [index] = found;
+    const mark = clusters.nth(index);
     // Traditional reckonings carry no lane label; the tooltip names the cluster and counts its entries.
-    await hover(found);
+    await hover(index);
     await expect(page.locator('.kc-tooltip')).toContainText(`${NAME}${MEMBERS} entries`);
     await mark.locator('circle').last().dispatchEvent('click');
     await expectMemberPanel(page);

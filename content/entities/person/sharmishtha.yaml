@@ -1,0 +1,73 @@
+id: person.sharmishtha
+type: person
+kind: person
+names:
+  en: Sharmishtha
+  iast: Śarmiṣṭhā
+  native: शर्मिष्ठा
+  alternates:
+    - Sharmistha
+  qualifier: daughter of Vrishaparvan, mother of Puru
+summary: >-
+  Sharmishtha, daughter of the asura king Vrishaparvan, becomes Devayani's servant after throwing her into a
+  well, so that Shukra will not abandon her people. She follows Devayani into Yayati's household, asks the king
+  in private for a son and bears him Druhyu, Anu and Puru, the youngest of whom inherits the kingdom.
+summaries:
+  kids: >-
+    Sharmishtha was a princess of the asuras. After a quarrel she agreed to serve Devayani so that her people
+    would keep their great teacher. In King Yayati's palace she had three sons with the king, and her youngest
+    son, Puru, became king.
+  teen: >-
+    A quarrel over mixed-up clothes ends with Sharmishtha as Devayani's servant, a fate she accepts to keep
+    Shukra with her people. In Yayati's palace she argues that a friend's husband counts as her own and asks him
+    for a son. Her youngest, Puru, takes Yayati's old age and inherits the throne.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When Indra, as the wind, mixes up the bathing girls' clothes, Sharmishtha takes Devayani's garment without
+      knowing it. In the quarrel that follows she taunts Devayani as the daughter of a man who praises and begs
+      from her own father, and throws her into a well.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.3-12" }
+  - text: >-
+      To keep Shukra from leaving the asuras, she agrees to serve Devayani with a thousand maidens, saying she
+      will do it for the good of her kin.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.75.14-23" }
+  - text: >-
+      Grown to womanhood, she asks Yayati in private for a son, arguing that a friend's husband is like one's own
+      and that a wife, a servant and a son own nothing apart from their master. When Devayani questions her about
+      her first son she says a seer fathered him; the three boys later point to Yayati and name Sharmishtha as their
+      mother.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.77.6-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.1-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.31" }
+bonds:
+  - bond: child-of
+    target: person.vrishaparvan
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8" }
+  - bond: servant-of
+    target: person.devayani
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.75.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.5-6" }
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

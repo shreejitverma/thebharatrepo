@@ -2,12 +2,21 @@
  * Houses: how the persons of a hub are grouped into family trees.
  *
  * A named house is the house a recitation names (a lineage's `house`, such as polity.ikshvaku-dynasty). Its seeds are
- * the entities its recitations name; a house none of whose lineages names a person (a catalogue of names alone) has no
- * members and no tree, though its lineages are still the hub's. Every other person of the hub belongs to the house of their household father
- * (HOUSEHOLD_PARENTAGES: birth, legal, adoptive, foster, ritual or unstated, in the corpus's primary telling first), or
- * failing one, of their household mother. Divine, boon, emanation and begetter parents make nobody a member of a
- * house: the Ramayana's divine fathers are not of the Ikshvaku line, and a son a god begets on a queen is of her
- * husband's house, his father in law.
+ * the entities its recitations name, each in the first house (by id) that names it; a house none of whose lineages
+ * names a person (a catalogue of names alone) has no members and no tree, though its lineages are still the hub's.
+ * Every other person of the hub belongs to the house of their household father (HOUSEHOLD_PARENTAGES: birth, legal,
+ * adoptive, foster, ritual or unstated, in the corpus's primary telling first), or failing one with a house, of their
+ * household mother. Divine, boon, emanation and begetter parents make nobody a member of a house: the Ramayana's
+ * divine fathers are not of the Ikshvaku line, and a son a god begets on a queen is of her husband's house, his
+ * father in law.
+ *
+ * A house of the registry may name a `root` (content/houses.yaml), the person a younger line begins with, such as the
+ * Kuru house of Hastinapura from Shantanu within the Lunar line. The root and every person whose house is traced to
+ * the root by the rule above (household father, or failing one with a house, household mother) are of the rooted
+ * house, even when the recitation of an older line names them and would seed them in its house. Persons above the
+ * root stay where the recitations put them, and the rooted house's own recitations still seed it. Where one root
+ * descends from another (nested roots), the trace stops at the first root it meets, so the nearer root's house wins.
+ * A rooted house with members is a named house of the hub even before a recitation of its own is entered.
  *
  * Persons left without a house who are kin to one another by birth, adoption or marriage form a family of their own,
  * named after its eldest root ("the family of Janaka" until Videha's recitation is entered). A person kin only to
@@ -157,29 +166,52 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   for (const e of g.entities.values()) if (e.type === 'person' && inCorpus(e, hub.corpus) && links(kinship.get(e.id)).length) core.add(e.id);
   for (const l of lineages) for (const m of l.members) if ('entity' in m && g.entities.get(m.entity)?.type === 'person') core.add(m.entity);
 
-  const houseOf = new Map<string, string>();
-  for (const [house, ls] of byHouse) for (const l of ls) for (const m of l.members) if ('entity' in m && core.has(m.entity) && !houseOf.has(m.entity)) houseOf.set(m.entity, house);
+  // Seeds: each person a recitation names, in the first house that names them.
+  const seedOf = new Map<string, string>();
+  for (const [house, ls] of byHouse) for (const l of ls) for (const m of l.members) if ('entity' in m && core.has(m.entity) && !seedOf.has(m.entity)) seedOf.set(m.entity, house);
+  // Roots: the person each rooted house of the corpus begins with (registry order decides a root two rows name).
+  const rootOf = new Map<string, string>();
+  for (const h of g.houses.values()) if (h.root && h.corpus === hub.corpus && core.has(h.root) && !rootOf.has(h.root)) rootOf.set(h.root, h.id);
 
   /** Household parents of a person, father first, in telling order. */
   const household = (id: string) =>
     [...(kinship.get(id)?.parents ?? [])]
       .filter((l) => l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage))
       .sort((a, b) => (a.term === b.term ? 0 : a.term === 'father' ? -1 : 1) || rank(a.telling) - rank(b.telling) || compare(a.id, b.id));
+  /** A person's house, and whether it was traced to a root (which outranks a seed) or given by a recitation. */
+  interface Line {
+    house: string;
+    rooted: boolean;
+  }
+  const lines = new Map<string, Line>();
   const resolving = new Set<string>();
-  const resolve = (id: string): string | undefined => {
-    if (houseOf.has(id)) return houseOf.get(id);
+  const resolve = (id: string): Line | undefined => {
+    const known = lines.get(id);
+    if (known) return known;
+    const root = rootOf.get(id);
+    if (root) {
+      const line = { house: root, rooted: true };
+      lines.set(id, line);
+      return line;
+    }
     if (resolving.has(id)) return undefined;
     resolving.add(id);
-    let found: string | undefined;
+    let inherited: Line | undefined;
     for (const p of household(id)) {
-      found = core.has(p.id) ? resolve(p.id) : undefined;
-      if (found) break;
+      inherited = core.has(p.id) ? resolve(p.id) : undefined;
+      if (inherited) break;
     }
     resolving.delete(id);
-    if (found) houseOf.set(id, found);
+    const seed = seedOf.get(id);
+    const found = inherited?.rooted ? inherited : seed ? { house: seed, rooted: false } : inherited;
+    if (found) lines.set(id, found);
     return found;
   };
-  for (const id of [...core].sort(compare)) resolve(id);
+  const houseOf = new Map<string, string>();
+  for (const id of [...core].sort(compare)) {
+    const line = resolve(id);
+    if (line) houseOf.set(id, line.house);
+  }
 
   // Families: kin without a house, joined by any family link to one another.
   const homeless = [...core].filter((id) => !houseOf.has(id)).sort(compare);
@@ -216,11 +248,11 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   };
 
   const houses: House[] = [];
-  for (const [house, ls] of byHouse) {
+  for (const house of [...new Set([...byHouse.keys(), ...rootOf.values()])].sort(compare)) {
     const members = [...core].filter((id) => houseOf.get(id) === house);
     if (!members.length) continue;
     const drawn = drawnFor(members);
-    houses.push({ id: house, named: true, members: byGeneration(members, drawn), drawn, lineages: ls.map((l) => l.id) });
+    houses.push({ id: house, named: true, members: byGeneration(members, drawn), drawn, lineages: (byHouse.get(house) ?? []).map((l) => l.id) });
   }
   for (const members of families) {
     const drawn = drawnFor(members);

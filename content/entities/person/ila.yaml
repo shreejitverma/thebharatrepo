@@ -49,11 +49,20 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.81.15-22" }
+  - text: >-
+      In the Mahabharata's genealogies of the Lunar line Ila is a child of Manu Vaivasvata, counted eighth
+      among his children and named in the feminine, and the verse genealogy says Ila was both mother and
+      father to Pururavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.78.3" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.78.3" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13" }
 bonds:
   - bond: child-of
     target: person.kardama
@@ -63,6 +72,14 @@ bonds:
     speaker: person.rama
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.78.3" }
+  - bond: child-of
+    target: person.vaivasvata-manu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
 tags:
   - ramayana
 review:

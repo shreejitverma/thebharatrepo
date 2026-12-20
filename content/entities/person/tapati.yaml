@@ -1,0 +1,43 @@
+id: person.tapati
+type: person
+kind: person
+names:
+  en: Tapati
+  iast: Tapatī
+  native: तपती
+  qualifier: daughter of the Sun, wife of Samvarana, mother of Kuru
+summary: >-
+  Tapati, daughter of the Sun and younger sister of Savitri, is the wife of King Samvarana and the mother of
+  Kuru in both Adi Parvan genealogies. The gandharva Angaraparna later tells Arjuna how Samvarana won her, and
+  why Arjuna is called a Tapatya after her.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The gandharva Angaraparna tells Arjuna that the Sun, seeking a worthy husband for his peerless daughter
+      Tapati, gives her through Vasishtha to Samvarana, and that Arjuna is called a Tapatya after her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.160.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.163.1-22" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.42" }
+bonds:
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.40" }
+    note: The genealogies call her saurī and vaivasvatī, the Sun's daughter.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

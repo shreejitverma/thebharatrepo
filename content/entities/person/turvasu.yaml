@@ -1,0 +1,62 @@
+id: person.turvasu
+type: person
+kind: person
+names:
+  en: Turvasu
+  iast: Turvasu
+  native: तुर्वसु
+  qualifier: son of Yayati and Devayani
+summary: >-
+  Turvasu, Yayati's second son by Devayani, refuses to take his father's old age. Yayati curses him that his
+  line will be cut off and that he will be king among the mlecchas, peoples the curse describes as of mixed and
+  contrary customs; the closing verses of the tale name the Yavanas as his descendants.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Refusing his father's old age, Turvasu is cursed that his line will be cut off and that he will be king over
+      the mlecchas, whom the curse describes as eaters of flesh with mixed and contrary customs.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.8-14" }
+  - text: >-
+      The closing verses of Yayati's tale name the Yavanas as Turvasu's descendants.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.80.26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.32" }
+bonds:
+  - bond: child-of
+    target: person.yayati
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.31-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8-9" }
+  - bond: child-of
+    target: person.devayani
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8-9" }
+  - bond: cursed-by
+    target: person.yayati
+    telling: mbh-ce
+    speaker: person.yayati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.11-13" }
+    note: His line is to be cut off, and he is to be king among the mlecchas.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

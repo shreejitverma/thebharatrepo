@@ -26,3 +26,11 @@
 - id: house.kishkindha
   label: Vanara royal line of Kishkindha
   corpus: ramayana
+- id: house.lunar
+  label: Lunar line of Pururavas, the house of Puru, Bharata and Kuru
+  corpus: mahabharata
+  polity: polity.kuru-kingdom
+  polityNote: >-
+    The late Vedic Kuru kingdom is a historical polity known from the Vedic texts and modern scholarship; the
+    epic's Kuru kings descend in this line, which is the story's own, and the archive does not identify its
+    members with that kingdom's rulers.

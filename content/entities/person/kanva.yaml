@@ -1,0 +1,44 @@
+id: person.kanva
+type: person
+kind: person
+names:
+  en: Kanva (seer)
+  iast: Kaṇva Kāśyapa
+  native: कण्व
+  alternates:
+    - Kanva Kashyapa
+  shared:
+    - Kanva
+  qualifier: seer of the Malini hermitage, foster father of Shakuntala
+summary: >-
+  Kanva, a seer whom the text also calls Kashyapa after his descent, keeps a hermitage on the Malini river. He
+  finds the infant Shakuntala guarded by birds and raises her as his daughter, approves her gandharva marriage
+  to Dushyanta, performs the birth rites of her son and sends them to the king's court; later he officiates at
+  Bharata's horse sacrifice.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Returning to the hermitage after Dushyanta's visit, Kanva learns by his divine sight of the gandharva union,
+      approves it as lawful for a kshatriya bride, foretells that her son will rule the whole earth and grants her
+      a boon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.23-33" }
+  - text: >-
+      He performs the birth rites for Shakuntala's son, sends mother and son to Dushyanta once the boy is fit to
+      be heir, and later officiates at Bharata's Govitata horse sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.3-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.48" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.64.25" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

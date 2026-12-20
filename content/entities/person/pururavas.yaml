@@ -47,10 +47,18 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.19.5" }
+  - text: >-
+      The Mahabharata's verse genealogy says Pururavas ruled thirteen islands of the ocean, warred on the
+      brahmins and seized their wealth, and perished under the curse of the angry seers; living with Urvashi
+      in the world of the gandharvas, he brought the three sacred fires from there.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.16-21" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.46.18" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.10" }
 bonds:
   - bond: child-of
     target: person.ila
@@ -68,6 +76,23 @@ bonds:
     speaker: person.rama
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.80.23-24" }
+  - bond: child-of
+    target: person.ila
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+  - bond: child-of
+    target: person.ila
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.16" }
+    note: >-
+      The verse genealogy says Ila was both his mother and his father.
 tags:
   - ramayana
 review:

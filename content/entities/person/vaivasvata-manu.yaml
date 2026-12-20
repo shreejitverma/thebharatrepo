@@ -63,6 +63,18 @@ relations:
   - kind: related-to
     target: text.shatapatha-brahmana
 wikidata: Q2563319
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.1" }
+bonds:
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+    note: >-
+      The prose genealogy makes him the son of Vivasvat; the verse genealogy names Martanda, son of Yama, as his father (1.70.10-11).
 tags:
   - manu
   - vaivasvata-manu

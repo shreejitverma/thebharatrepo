@@ -1,0 +1,96 @@
+id: person.bharata-son-of-dushyanta
+type: person
+kind: person
+names:
+  en: Bharata (son of Dushyanta)
+  iast: Bharata Dauḥṣanti
+  native: भरत
+  alternates:
+    - Sarvadamana
+    - Bharata Daushyanti
+  shared:
+    - Bharata
+  qualifier: son of Dushyanta and Shakuntala, from whom the Bharatas are named
+summary: >-
+  Bharata, son of Dushyanta and Shakuntala, grows up in Kanva's hermitage, where his strength in binding and
+  taming wild beasts earns him the name Sarvadamana, the all-tamer. A voice from the sky bids Dushyanta support
+  the boy (bharasva), so he is named Bharata. He becomes a universal king, and the Bharatas take their name from
+  him.
+summaries:
+  kids: >-
+    Bharata was the son of Shakuntala and King Dushyanta. As a little boy in the forest he was so strong that he
+    tied lions and tigers to trees, so people called him the All-Tamer. He grew up to be a great king, and the
+    Bharata family is named after him.
+  teen: >-
+    The epic explains Bharata's name by the voice from heaven that told Dushyanta to support (bharasva) his son.
+    As king he conquers widely and performs horse sacrifices with Kanva as priest. The verse genealogy adds that
+    he rejected his nine sons as unworthy and obtained his heir Bhumanyu from the seer Bharadvaja.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      At six he ties lions, tigers, boars, elephants and buffaloes to the trees around Kanva's hermitage, and the
+      hermits name him Sarvadamana because he tames everything.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.5-8" }
+  - text: >-
+      The voice from the sky tells Dushyanta to support (bharasva) his son, and the boy is named Bharata for that
+      reason; the prose genealogy quotes two of those verses to explain the name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.29-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.30-33" }
+  - text: >-
+      He becomes a universal ruler and performs the Govitata horse sacrifice with Kanva officiating, giving him a
+      thousand padmas; the fame of the Bharatas and the Bharata family are named after him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.44-49" }
+  - text: >-
+      The verse genealogy says he rejected his nine sons by three wives as unlike him and obtained a son,
+      Bhumanyu, from the seer Bharadvaja through great sacrifices; the prose genealogy makes Bhumanyu his son by
+      his wife Sunanda of Kashi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.17-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.44" }
+bonds:
+  - bond: child-of
+    target: person.dushyanta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.30" }
+  - bond: child-of
+    target: person.shakuntala
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.30" }
+  - bond: child-of
+    target: person.dushyanta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dushyanta
+    status: denied
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.72" }
+    note: Before his court Dushyanta says he does not know the boy as his son.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5
