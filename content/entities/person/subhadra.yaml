@@ -1,0 +1,49 @@
+id: person.subhadra
+type: person
+kind: person
+names:
+  en: Subhadra
+  iast: Subhadrā
+  native: सुभद्रा
+  shared:
+    - Bhadra
+  qualifier: sister of Krishna, wife of Arjuna, mother of Abhimanyu
+summary: >-
+  Subhadra is the daughter of Vasudeva and the sister of Krishna. When Arjuna, visiting Dvaraka, falls in love with
+  her, Krishna advises him to carry her off, and he takes her in his chariot from the festival on Mount Raivataka.
+  In Indraprastha she greets Draupadi humbly as her servant, and she bears Arjuna's son Abhimanyu.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna, seeing Arjuna's love for his sister, tells him that a svayamvara is uncertain and that carrying off a
+      bride by force is approved for warriors; Arjuna seizes her as she returns from worshipping on Raivataka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.14-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.212.1-9" }
+  - text: >-
+      Sent ahead by Arjuna dressed as a cowherd woman, she bows to Kunti and to Draupadi, telling Draupadi she is
+      her servant, and Draupadi embraces her; she later bears Abhimanyu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.15-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.58-59" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.103" }
+bonds:
+  - bond: kin-of
+    target: person.krishna
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.85" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.58" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,68 @@
+id: person.vikarna
+type: person
+kind: person
+names:
+  en: Vikarna
+  iast: Vikarṇa
+  native: विकर्ण
+  shared:
+    - Dhartarashtra
+    - Kaurava
+  qualifier: son of Dhritarashtra and Gandhari who spoke for Draupadi
+summary: >-
+  Vikarna, a son of Dhritarashtra and Gandhari and one of the four the prose genealogy calls the chief sons, is
+  the only Kaurava who speaks for Draupadi in the assembly: he argues that she was not lawfully won, and Karna
+  shouts him down. In the war he fights on his brothers' side and is killed by Bhima.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When the elders stay silent on Draupadi's question, Vikarna asks the kings to answer it and gives his own
+      view: Yudhishthira staked her under the passion of dice, when he had already lost himself, she is the common
+      wife of all five, and Shakuni named her as the stake, so she was not won. Karna answers him angrily.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.11-27" }
+  - text: >-
+      In the war Bhima kills him together with six other sons of Dhritarashtra before Karna's eyes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.28-31" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: Born with his brothers from the embryos Vyasa kept in pots of ghee.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.62" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.4" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61-62" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.112.28-31" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-5

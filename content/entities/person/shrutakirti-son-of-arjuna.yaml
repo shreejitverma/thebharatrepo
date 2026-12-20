@@ -1,0 +1,59 @@
+id: person.shrutakirti-son-of-arjuna
+type: person
+kind: person
+names:
+  en: Shrutakirti (son of Arjuna)
+  native: श्रुतकीर्ति
+  shared:
+    - Shrutakirti
+    - Shrutakarman
+    - Draupadeya
+  qualifier: son of Arjuna and Draupadi
+summary: >-
+  Shrutakirti is the son Draupadi bears to Arjuna, so named in the list of births and in the prose genealogy;
+  the account of the births of Draupadi's sons calls Arjuna's son Shrutakarman instead. He is killed by
+  Ashvatthaman in the night raid on the Pandava camp.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The list of births and the prose genealogy name Arjuna's son by Draupadi Shrutakirti, while the account of
+      their births names him Shrutakarman, explaining the name by Arjuna's return from a famous deed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.76" }
+  - text: >-
+      In the night raid Shrutakirti showers Ashvatthaman with arrows, and Ashvatthaman, warding them off with his
+      shield, cuts off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.57-58" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+bonds:
+  - bond: child-of
+    target: person.arjuna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.82" }
+  - bond: child-of
+    target: person.draupadi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.101-102" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

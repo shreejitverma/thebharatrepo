@@ -1,0 +1,61 @@
+id: person.shrutasena-son-of-sahadeva
+type: person
+kind: person
+names:
+  en: Shrutasena (son of Sahadeva)
+  iast: Śrutasena
+  native: श्रुतसेन
+  shared:
+    - Shrutasena
+    - Shrutakarman
+    - Draupadeya
+  qualifier: son of Sahadeva and Draupadi
+summary: >-
+  Shrutasena is the youngest of Draupadi's five sons, her son by Sahadeva, born under the constellation of Agni.
+  The prose genealogy calls Sahadeva's son Shrutakarman, and the account of the night raid, in which all five
+  sons die, names no Shrutasena but a Shrutakarman.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Draupadi bears Sahadeva a son under the constellation whose deity is Agni, and he is called Shrutasena; the
+      list of births gives the same name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.103" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.78" }
+  - text: >-
+      The prose genealogy names Sahadeva's son by Draupadi Shrutakarman, the name the account of the night raid
+      gives the fifth of the brothers Ashvatthaman kills.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.55-56" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.103" }
+bonds:
+  - bond: child-of
+    target: person.sahadeva
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.103" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.73" }
+  - bond: child-of
+    target: person.draupadi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.101-103" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.73" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

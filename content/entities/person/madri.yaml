@@ -1,0 +1,53 @@
+id: person.madri
+type: person
+kind: person
+names:
+  en: Madri
+  iast: Mādrī
+  native: माद्री
+  qualifier: princess of the Madras, second wife of Pandu
+summary: >-
+  Madri, a princess of the Madras, becomes Pandu's second wife when Bhishma buys her from her people with great
+  wealth. Using Kunti's mantra once, she calls the twin Ashvins and bears the twins Nakula and Sahadeva. When
+  Pandu dies in her embrace, fulfilling his curse, she leaves her sons to Kunti's care and follows him onto the
+  funeral pyre.
+summaries:
+  kids: >-
+    Madri was King Pandu's second wife. With Kunti's magic prayer she called the twin gods, the Ashvins, and had
+    twin sons, Nakula and Sahadeva. When Pandu died, she asked Kunti to look after her sons as her own.
+  teen: >-
+    Madri's single use of the mantra brings twins, which makes Kunti refuse to share it again. Her end is one of
+    the epic's starkest scenes: Pandu dies with her, Kunti and Madri argue over who should follow him, and Madri
+    goes onto the pyre, asking Kunti to treat her sons as her own.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bhishma goes to the city of the Madras and obtains Madri for Pandu by paying a great price, and arranges the
+      marriage himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.105.4-5" }
+  - text: >-
+      At Pandu's request Kunti lets her call a god once; she thinks of the Ashvins and bears twins, and Kunti
+      refuses to let her use the mantra again because one call brought her two sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.14-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.22-24" }
+  - text: >-
+      After Pandu dies with her, she claims the right to follow him since he died desiring her, asks Kunti to
+      raise her sons as her own, and enters his funeral fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.22-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

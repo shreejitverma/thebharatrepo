@@ -1,0 +1,87 @@
+id: person.nakula
+type: person
+kind: person
+names:
+  en: Nakula
+  iast: Nakula
+  native: नकुल
+  shared:
+    - Madreya
+  qualifier: fourth Pandava, elder twin son of Madri by the Ashvins
+summary: >-
+  Nakula is the fourth Pandava and the elder of the twins Madri bears to the Ashvins, Pandu's sons in law. After
+  Madri follows Pandu onto the pyre, Kunti raises the twins with her own sons. Nakula is the first brother
+  Yudhishthira stakes and loses at dice, and the brother Yudhishthira asks the yaksha at the lake to revive, so
+  that each of Pandu's wives should keep a living son.
+summaries:
+  kids: >-
+    Nakula was one of the twin sons of Madri and the twin gods called the Ashvins. He was said to be very
+    handsome. He and his twin brother Sahadeva were the youngest of the five Pandavas, and Kunti brought them up
+    with her own sons.
+  teen: >-
+    Nakula's place in the story shows how the Pandavas see themselves as one family with two mothers. When the
+    god Dharma, disguised as a yaksha, offers Yudhishthira the life of one brother, Yudhishthira picks Nakula
+    rather than Bhima or Arjuna, so that Madri's line should survive as well as Kunti's.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Madri calls on the Ashvins with Kunti's mantra and bears twins; the seers of Shatashringa name the elder
+      Nakula and the younger Sahadeva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-21" }
+  - text: >-
+      In the dice game Nakula is the first of the brothers Yudhishthira stakes, and Shakuni wins him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.11-13" }
+  - text: >-
+      Offered the life of one brother by the yaksha at the lake, Yudhishthira chooses Nakula, saying he holds Kunti
+      and Madri equal and wants each mother to have a son alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.66-73" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.144" }
+bonds:
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.96" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.70-72" }
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.98" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-17" }
+  - bond: child-of
+    target: person.madri
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-17" }
+  - bond: incarnation-of
+    target: person.ashvins
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.85" }
+tags:
+  - mahabharata
+  - kuru
+  - pandava
+review:
+  status: draft
+  author: claude-opus-5-5

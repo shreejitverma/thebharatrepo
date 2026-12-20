@@ -1,0 +1,38 @@
+id: person.radha-foster-mother-of-karna
+type: person
+kind: person
+names:
+  en: Radha (foster mother of Karna)
+  iast: Rādhā
+  native: राधा
+  shared:
+    - Radha
+  qualifier: wife of the suta Adhiratha, foster mother of Karna
+summary: >-
+  Radha is the wife of the suta Adhiratha who, with her husband, raises the infant Karna as her own son; Karna is
+  called Radheya after her. Refusing Krishna's offer before the war, Karna says she nursed him and cared for him,
+  and he will not abandon her.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      She and her husband take the child Kunti abandoned as their son and name him Vasushena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14-15" }
+  - text: >-
+      Karna tells Krishna that out of love for him milk came to Radha's breasts at once and that she cleaned him as
+      an infant, so that he could never deny her the offerings due to a mother.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.5-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

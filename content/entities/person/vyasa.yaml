@@ -1,0 +1,84 @@
+id: person.vyasa
+type: person
+kind: person
+names:
+  en: Vyasa
+  iast: Vyāsa
+  native: व्यास
+  alternates:
+    - Krishna Dvaipayana
+    - Dvaipayana
+    - Vedavyasa
+    - Veda Vyasa
+  qualifier: son of Satyavati and Parashara, not Vasudeva Krishna
+summary: >-
+  Vyasa, called Krishna Dvaipayana, is the seer born to Satyavati by Parashara on an island in the Yamuna before
+  her marriage to Shantanu. The epic credits him with dividing the Veda and teaching the Bharata to his pupils.
+  At his mother's request he begets Dhritarashtra, Pandu and Vidura for his dead half-brother Vichitravirya, and
+  he returns again and again to counsel the family whose story he tells.
+summaries:
+  kids: >-
+    Vyasa was a great seer, the son of Satyavati. He was born on an island, so he was called Dvaipayana, the
+    island-born. The Mahabharata says he arranged the Vedas and taught the story of the Mahabharata to his
+    pupils. He was also the grandfather of the Pandavas and the Kauravas.
+  teen: >-
+    Vyasa stands both inside and outside the epic. He is the author the text names, and also a character: the
+    elder half-brother of Vichitravirya who, at Satyavati's request, fathers the next Kuru generation by the rule
+    of niyoga. Later he grants Gandhari a hundred sons and gives Sanjaya the sight to see the war.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Satyavati, ferrying Parashara across the Yamuna, at once bears him a son on an island in the river; the
+      boy turns to austerity and tells his mother he will appear whenever she thinks of him in a time of need. He is called Dvaipayana because he was left on an island.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.69-71" }
+  - text: >-
+      The text says he is called Vyasa because he divided (vi-as) the Vedas, and that he taught them, with the
+      Mahabharata as a fifth, to Sumantu, Jaimini, Paila, his son Shuka and Vaishampayana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.72-75" }
+  - text: >-
+      Summoned by Satyavati after Vichitravirya's death, he lies with the two widows: Ambika closes her eyes at his
+      grim appearance and her son Dhritarashtra is born blind, Ambalika turns pale and her son is named Pandu, and
+      a servant woman whom Ambika sends in her place bears Vidura.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.21-44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.1-30" }
+  - text: >-
+      Before the war he offers Dhritarashtra sight to watch it; when the king declines, he gives Sanjaya divine
+      sight to see and report every part of the battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.2.4-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.9" }
+bonds:
+  - bond: child-of
+    target: person.satyavati
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.69-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.52" }
+    note: Born to her before her marriage, while she was still a maiden.
+  - bond: child-of
+    target: person.parashara
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.69-71" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.52" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,141 @@
+id: person.karna
+type: person
+kind: person
+names:
+  en: Karna
+  iast: Karṇa
+  native: कर्ण
+  alternates:
+    - Vasushena
+    - Radheya
+    - Vaikartana
+  shared:
+    - Sutaputra
+  qualifier: son of Kunti by Surya, raised by Adhiratha and Radha
+summary: >-
+  Karna is the son Kunti bears to the Sun god before her marriage, born wearing armour and earrings and set
+  adrift on the water. Raised by the charioteer Adhiratha and his wife Radha, he becomes a great archer and
+  Duryodhana's closest friend, who makes him king of Anga. He gives his armour and earrings to Indra, refuses
+  Krishna's and Kunti's offers to join the Pandavas, and is killed by Arjuna, his unknown younger brother.
+summaries:
+  kids: >-
+    Karna was the son of Kunti and the Sun god, born with golden armour and earrings. Kunti was afraid and set him
+    adrift on the water, and a charioteer and his wife raised him. He became a great archer and a loyal friend of
+    Duryodhana, and he never refused what a brahmin asked of him.
+  teen: >-
+    Karna is the epic's great outsider: a Pandava by birth, taken for a charioteer's son, he finds honour only in
+    Duryodhana's friendship. When Krishna and then Kunti reveal his birth and offer him the throne, he refuses,
+    out of loyalty to the parents who raised him and to his friend, and fights his brothers to the end.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Born to the maiden Kunti from the Sun with natural armour and earrings, he is set adrift and taken as a son by
+      the husband of Radha, a suta, and his wife, who name him Vasushena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.8-15" }
+  - text: >-
+      Indra, disguised as a brahmin, asks him for his armour and earrings while he worships the sun; Karna cuts them
+      from his body and gives them, and Indra gives him a spear that will kill any one enemy. For this cutting he
+      is called Vaikartana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.17-21" }
+  - text: >-
+      At the princes' tournament, when Kripa asks his lineage before he may fight Arjuna, Duryodhana makes him king
+      of Anga on the spot and asks only for his friendship in return; Karna then bows to his father Adhiratha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.30-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-3" }
+  - text: >-
+      Krishna tells him that by the law of the son born to an unmarried woman he is Pandu's son and could be king;
+      Karna answers that he knows it, but Adhiratha and Radha raised him as their own and he will not betray them
+      or Duryodhana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.6-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.1-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.65" }
+bonds:
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.8-11" }
+  - bond: child-of
+    target: person.kunti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.10-13" }
+    note: Born to her while she was still a maiden.
+  - bond: child-of
+    target: person.adhiratha
+    role: father
+    parentage: foster
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-3" }
+  - bond: child-of
+    target: person.radha-foster-mother-of-karna
+    role: mother
+    parentage: foster
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.8-9" }
+    note: By the rule that the son of an unmarried woman belongs to the man she later marries.
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    speaker: person.karna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.2-4" }
+  - bond: incarnation-of
+    target: person.surya
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.89" }
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.20" }
+    note: A spear that will kill whomever he throws it at, given for his armour and earrings.
+  - bond: friend-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.38-39" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.67.19-26" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

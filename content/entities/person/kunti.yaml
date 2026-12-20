@@ -1,0 +1,89 @@
+id: person.kunti
+type: person
+kind: person
+names:
+  en: Kunti
+  iast: Kuntī
+  native: कुन्ती
+  alternates:
+    - Pritha
+  qualifier: daughter of Shura, raised by Kuntibhoja, mother of Karna and three Pandavas
+summary: >-
+  Kunti, born Pritha, is the daughter of the Yadava Shura, given as a child to his childless cousin Kuntibhoja.
+  A mantra from the seer Durvasas lets her call any god to give her a son: as a girl she calls the Sun and bears
+  Karna, whom she sets adrift, and as Pandu's wife she bears Yudhishthira, Bhima and Arjuna by Dharma, Vayu and
+  Indra. She keeps Karna's birth from her other sons until after his death.
+summaries:
+  kids: >-
+    Kunti was the mother of the Pandavas. A seer gave her a magic prayer that could call any god. When she was a
+    girl she tried it, and the Sun god gave her a son, Karna, whom she was afraid to keep. Later, as Pandu's wife,
+    she called other gods and had three more sons.
+  teen: >-
+    Kunti's secret shapes the war. Her first son, Karna, born of the Sun before her marriage, grows up as a
+    charioteer's son and becomes the Pandavas' fiercest enemy. Before the war she goes to him and asks him to
+    join his brothers; he refuses but promises to spare four of them. Only at his funeral rites does she tell
+    her sons.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Shura of the Yadus, father of Vasudeva, gives his firstborn daughter Pritha to his childless cousin and friend
+      Kuntibhoja, as he had promised; in Kuntibhoja's house she serves the fierce brahmin Durvasas, who gives her
+      a mantra by which any god she calls will give her a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1-7" }
+  - text: >-
+      Out of curiosity she calls the Sun while still a maiden and bears Karna, born with armour and earrings; the
+      Sun restores her maidenhood, and fearing her kin she sets the child adrift on the water.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.8-13" }
+  - text: >-
+      When Pandu, under a curse, asks her to bear sons by others, she tells him of the mantra; at his bidding she
+      calls Dharma, then Vayu, then Indra, and bears Yudhishthira, Bhima and Arjuna, and she lets Madri use the
+      mantra once.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.30-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.14-16" }
+  - text: >-
+      Before the war she asks Karna to join his brothers; he refuses but promises not to kill any of her sons but
+      Arjuna. After the war, at the water rites for the dead, she tells the Pandavas that Karna was their eldest
+      brother, born to her of the Sun.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.18-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.27.6-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.59" }
+bonds:
+  - bond: child-of
+    target: person.kuntibhoja
+    role: father
+    parentage: adoptive
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.2-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.105.1" }
+  - bond: boon-from
+    target: person.durvasas
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.4-7" }
+    note: A mantra by which any god she calls will give her a son.
+  - bond: boon-from
+    target: person.surya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.12" }
+    note: The Sun restores her maidenhood after Karna's birth.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

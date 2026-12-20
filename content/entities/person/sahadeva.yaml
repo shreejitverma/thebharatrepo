@@ -1,0 +1,91 @@
+id: person.sahadeva
+type: person
+kind: person
+names:
+  en: Sahadeva
+  iast: Sahadeva
+  native: सहदेव
+  shared:
+    - Madreya
+  qualifier: fifth Pandava, younger twin son of Madri by the Ashvins
+summary: >-
+  Sahadeva is the youngest Pandava, the younger of the twins Madri bears to the Ashvins and, like his brothers,
+  Pandu's son in law. Yudhishthira describes him as learned and a teacher of dharma when he stakes him at dice.
+  In the war he kills Shakuni, the dice player whose game began the Pandavas' ruin.
+summaries:
+  kids: >-
+    Sahadeva was the youngest of the five Pandava brothers and Nakula's twin. He was known for his learning. In
+    the great war he defeated Shakuni, the trickster whose game of dice had cost the Pandavas their kingdom.
+  teen: >-
+    Sahadeva is the quiet twin. The text pairs him with Nakula from birth, and Yudhishthira calls him wise in
+    dharma. His great deed in the war is to kill Shakuni, the root, the narrator says, of the Kurus' wrongdoing.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Madri bears twins to the Ashvins, and the seers of Shatashringa name the younger Sahadeva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-21" }
+  - text: >-
+      Staking him at dice after Nakula, Yudhishthira says Sahadeva teaches the dharmas and is known in the world as
+      a learned man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.14" }
+  - text: >-
+      On the last day of the war Shakuni attacks him with a lance; Sahadeva cuts the lance and Shakuni's arms with
+      three arrows and then strikes off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.55-60" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.149" }
+bonds:
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.96" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.70-72" }
+  - bond: child-of
+    target: person.ashvins
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.98" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-17" }
+  - bond: child-of
+    target: person.madri
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-17" }
+  - bond: incarnation-of
+    target: person.ashvins
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.85" }
+  - bond: kin-of
+    target: person.nakula
+    relation: twin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.98" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-21" }
+tags:
+  - mahabharata
+  - kuru
+  - pandava
+review:
+  status: draft
+  author: claude-opus-5-5

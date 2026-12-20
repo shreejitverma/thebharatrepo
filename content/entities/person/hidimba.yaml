@@ -1,0 +1,51 @@
+id: person.hidimba
+type: person
+kind: person
+names:
+  en: Hidimba (wife of Bhima)
+  iast: Hiḍimbā
+  native: हिडिम्बा
+  alternates:
+    - Hidimbi
+  shared:
+    - Hidimba
+  qualifier: rakshasi, wife of Bhima and mother of Ghatotkacha
+summary: >-
+  Hidimba is a rakshasi of the forest, sister of the rakshasa Hidimba, whom he sends to find the sleeping
+  Pandavas after their escape from the house of lac. She falls in love with Bhima instead; after Bhima kills her
+  brother, Yudhishthira allows her to be with Bhima by day until a son is born, and she bears Ghatotkacha before
+  going her own way.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Yudhishthira consents that she may spend the days with Bhima and bring him back each night; taking on a
+      beautiful form she roams with him over mountains, forests and lakes, and bears him a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-27" }
+  - text: >-
+      When the agreed time is over she leaves, and their son Ghatotkacha promises to come whenever his fathers need
+      him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.36-37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.84" }
+bonds:
+  - bond: spouse-of
+    target: person.bhima
+    telling: mbh-ce
+    marriage: by Yudhishthira's leave, by day until a son was born
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.88" }
+tags:
+  - mahabharata
+  - kuru
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

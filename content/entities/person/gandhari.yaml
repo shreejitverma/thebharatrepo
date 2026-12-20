@@ -1,0 +1,70 @@
+id: person.gandhari
+type: person
+kind: person
+names:
+  en: Gandhari
+  iast: Gāndhārī
+  native: गान्धारी
+  qualifier: daughter of Subala of Gandhara, wife of Dhritarashtra
+summary: >-
+  Gandhari, daughter of King Subala of Gandhara, is given in marriage to the blind Dhritarashtra and binds her own
+  eyes so as not to surpass her husband. Granted a hundred sons by Shiva and again by Vyasa, she carries a
+  pregnancy for two years and delivers a mass of flesh that Vyasa divides into the embryos of the hundred
+  Kauravas and their sister. After the war she curses Krishna for letting the families destroy each other.
+summaries:
+  kids: >-
+    Gandhari was a princess of Gandhara who married the blind king Dhritarashtra. She tied a cloth over her own
+    eyes so that she would have nothing her husband lacked. She became the mother of a hundred sons, the
+    Kauravas, and of one daughter, Duhshala.
+  teen: >-
+    Gandhari's blindfold is a vow of loyalty, and her story is one of a mother's power and grief. Her long
+    pregnancy and jealousy at Kunti's firstborn lead to the strange birth of the hundred sons. When all of them
+    are dead, she blames Krishna, who could have stopped the war, and curses him and his clan.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma hears that Gandhari had won from Shiva the boon of a hundred sons and asks for her for Dhritarashtra;
+      learning that her husband is blind, she folds a cloth many times and binds her eyes, resolved not to have
+      more than her husband.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9-13" }
+  - text: >-
+      Vyasa grants her a hundred sons; after two years of pregnancy, hearing that Kunti has borne a son, she
+      strikes her womb and delivers a hard mass of flesh, which Vyasa sprinkles with cool water, divides into a
+      hundred and one embryos and places in pots of ghee.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.7-23" }
+  - text: >-
+      Seeing the dead on the battlefield, she tells Krishna that he could have prevented the slaughter and curses
+      him: in the thirty-sixth year his own kinsmen will kill one another and he will die by an ignoble means,
+      alone in the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.25.36-42" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.59" }
+bonds:
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9" }
+    note: A hundred sons, as Bhishma hears from brahmins.
+  - bond: boon-from
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.7-8" }
+    note: A hundred sons like her husband.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

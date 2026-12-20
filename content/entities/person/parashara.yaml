@@ -1,0 +1,38 @@
+id: person.parashara
+type: person
+kind: person
+names:
+  en: Parashara
+  iast: Parāśara
+  native: पराशर
+  qualifier: seer, father of Vyasa by Satyavati
+summary: >-
+  Parashara is the seer who, on pilgrimage, is ferried across the Yamuna by the young Satyavati and desires her.
+  He covers the river in a mist, promises that she will remain a maiden and grants her a lasting fragrance, and
+  she bears him Krishna Dvaipayana, Vyasa, on an island in the river.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Seeing Satyavati ferrying her father's boat, he desires her; when she objects that the seers on the banks
+      would see them, he creates a mist, promises she will remain a maiden and grants her wish for a fragrant body,
+      after which she bears his son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.56-69" }
+  - text: >-
+      Satyavati later tells Bhishma the same story in her own words, adding that she yielded out of fear of a curse
+      and of her father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.6-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.53" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

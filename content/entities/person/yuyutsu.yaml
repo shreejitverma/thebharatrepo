@@ -1,0 +1,52 @@
+id: person.yuyutsu
+type: person
+kind: person
+names:
+  en: Yuyutsu
+  iast: Yuyutsu
+  native: युयुत्सु
+  shared:
+    - Dhartarashtra
+    - Kaurava
+  qualifier: son of Dhritarashtra by a vaishya woman
+summary: >-
+  Yuyutsu is Dhritarashtra's son by a vaishya woman who served the king while Gandhari's pregnancy dragged on,
+  born in the same year as the hundred and called a karana for his mixed birth. As a youth he warns the Pandavas
+  when Bhima is poisoned, and at the start of the war he answers Yudhishthira's call and crosses over to the
+  Pandava side.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      While Gandhari suffers in her long pregnancy, a vaishya woman attends Dhritarashtra, and in that year she bears
+      him Yuyutsu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.35-36" }
+  - text: >-
+      Before battle Yudhishthira calls out that he will accept anyone who chooses his side; Yuyutsu offers to fight
+      for him, Yudhishthira accepts, saying Dhritarashtra's line may continue through him, and Yuyutsu goes over to
+      the Pandava army to the sound of drums.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.89-95" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.99" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.99" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.35-36" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-5

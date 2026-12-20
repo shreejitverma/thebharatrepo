@@ -1,0 +1,41 @@
+id: person.ulupi
+type: person
+kind: person
+names:
+  en: Ulupi
+  iast: Ulūpī
+  native: उलूपी
+  qualifier: naga woman, daughter of Kauravya, wife of Arjuna
+summary: >-
+  Ulupi is a naga woman, daughter of Kauravya of the line of Airavata, who draws Arjuna down into her father's
+  palace under the Ganga during his years of wandering and persuades him to stay the night with her. Years later,
+  at Manipura, she urges Babhruvahana to fight his father, and when Arjuna falls she revives him with a
+  life-restoring gem.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      As Arjuna bathes at Gangadvara she pulls him under the water into the palace of the naga Kauravya, her father,
+      tells him she loves him and pleads that saving her life is his dharma; he spends the night with her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.11-34" }
+  - text: >-
+      At Manipura she tells Babhruvahana she is his mother and urges him to fight Arjuna; after Arjuna falls she
+      restores him with a gem that revives dead serpents, and explains that this was atonement for Bhishma's death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.8-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.81.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.82.5-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.91" }
+tags:
+  - mahabharata
+  - kuru
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-5

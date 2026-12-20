@@ -1,0 +1,126 @@
+id: person.arjuna
+type: person
+kind: person
+names:
+  en: Arjuna
+  iast: Arjuna
+  native: अर्जुन
+  alternates:
+    - Dhananjaya
+    - Phalguna
+    - Savyasachin
+    - Bibhatsu
+    - Kiritin
+  shared:
+    - Partha
+    - Kaunteya
+    - Jishnu
+  qualifier: third Pandava, son of Kunti by Indra
+summary: >-
+  Arjuna, also Dhananjaya, is the third Pandava, born to Kunti from Indra and the foremost archer of the epic.
+  He wins Draupadi at her svayamvara by stringing the bow and hitting the target, and on his travels marries the
+  naga woman Ulupi, Chitrangada of Manalura and Krishna's sister Subhadra, mother of Abhimanyu. Krishna is his
+  charioteer in the war, in which he kills Karna; afterwards his own son Babhruvahana strikes him down, and
+  Ulupi revives him.
+summaries:
+  kids: >-
+    Arjuna was the third Pandava and the greatest archer of his time, a son of the god Indra. He won the princess
+    Draupadi in an archery contest no other prince could manage. His close friend Krishna drove his chariot in
+    the great war.
+  teen: >-
+    Arjuna is the epic's ideal warrior and its most famous pupil: Krishna's teaching to him before the battle is
+    the Bhagavadgita. His story is full of contests, wanderings and marriages, and also of doubt and loss: he
+    kills his unknown elder brother Karna and later falls in battle to his own son, to be revived by Ulupi.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Pandu stands on one foot in austerity for a year to win Indra's favour; Indra promises a son of world-wide
+      fame, Kunti calls him, and at Arjuna's birth a voice from the sky foretells his glory.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.20-30" }
+  - text: >-
+      At Draupadi's svayamvara, after the kings have failed even to string the bow, he strings it in an instant
+      and brings down the target with five arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.178.15-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.14-17" }
+  - text: >-
+      In the war he looses a great weapon-charged arrow at Karna, swearing by his austerities and the teachers he
+      has pleased, and strikes off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.67.19-26" }
+  - text: >-
+      Following the horse of Yudhishthira's horse sacrifice to Manipura, he rebukes his son Babhruvahana for
+      greeting him peacefully; urged on by Ulupi, Babhruvahana fights and fells him with an arrow, and Ulupi
+      revives him with a life-restoring gem.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.1-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.81.1-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
+bonds:
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.96" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.68-69" }
+  - bond: child-of
+    target: person.indra
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.97" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.27" }
+  - bond: child-of
+    target: person.kunti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.27" }
+  - bond: incarnation-of
+    target: person.indra
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.84" }
+  - bond: spouse-of
+    target: person.ulupi
+    telling: mbh-ce
+    marriage: a night in her father's palace under the Ganga, at her plea
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.13-34" }
+  - bond: spouse-of
+    target: person.chitrangada-of-manalura
+    telling: mbh-ce
+    marriage: accepted on her father's condition that her son continue his line
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.207.15-23" }
+  - bond: spouse-of
+    target: person.subhadra
+    telling: mbh-ce
+    marriage: carried off from Raivataka on Krishna's advice
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.85" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.21-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.212.6-8" }
+tags:
+  - mahabharata
+  - kuru
+  - pandava
+review:
+  status: draft
+  author: claude-opus-5-5

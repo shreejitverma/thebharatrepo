@@ -1,0 +1,101 @@
+id: person.bhima
+type: person
+kind: person
+names:
+  en: Bhima
+  iast: Bhīma
+  native: भीम
+  alternates:
+    - Bhimasena
+    - Vrikodara
+  shared:
+    - Partha
+    - Kaunteya
+  qualifier: second Pandava, son of Kunti by the wind god Vayu
+summary: >-
+  Bhima, also Bhimasena and Vrikodara, is the second Pandava, born to Kunti from the wind god Vayu and the
+  strongest of the brothers. Duryodhana's hatred of him starts in childhood, when he tries to drown and poison
+  him. Bhima marries the rakshasi Hidimba, who bears Ghatotkacha, vows revenge when Draupadi is dragged into the
+  assembly, and in the war drinks Duhshasana's blood and breaks Duryodhana's thighs with his mace.
+summaries:
+  kids: >-
+    Bhima was the strongest of the five Pandava brothers, a son of the wind god. As a baby he fell from his
+    mother's lap and broke a rock. He was a mighty fighter with the mace. He protected his family
+    and killed fierce rakshasas in the forest.
+  teen: >-
+    Bhima is the Pandavas' strength and their anger. Poisoned and thrown into the river as a boy, he survives;
+    when Duhshasana drags Draupadi into the hall, he swears a terrible oath, and he keeps it in the war. His vows
+    and their fulfilment make him the brother who carries the family's revenge.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Kunti calls Vayu at Pandu's request for a son of great strength; soon after his birth the infant falls from
+      her lap onto a rock and shatters it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.8-12" }
+  - text: >-
+      Duryodhana, resolved to kill him, ties him with creepers while he sleeps after a feast at Pramanakoti and
+      throws him into the water; Bhima breaks free, and later survives the bites of snakes and a dose of poison
+      that does him no harm.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.119.25-41" }
+  - text: >-
+      When Duhshasana tries to strip Draupadi in the assembly, Bhima swears before the kings that he will tear open
+      Duhshasana's chest in battle and drink his blood; in the war he strikes him down with his mace, cuts open his
+      chest and drinks his blood.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.43-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.61.3-11" }
+  - text: >-
+      In the mace duel at the end of the war he hurls his mace at Duryodhana's thighs as Duryodhana tries to leap
+      aside, and breaks them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
+bonds:
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.96" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.68-69" }
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.97" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.9" }
+  - bond: child-of
+    target: person.kunti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.9" }
+  - bond: incarnation-of
+    target: person.vayu
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.84" }
+tags:
+  - mahabharata
+  - kuru
+  - pandava
+review:
+  status: draft
+  author: claude-opus-5-5
