@@ -1,0 +1,37 @@
+id: person.subala
+type: person
+kind: person
+names:
+  en: Subala
+  iast: Subala
+  native: सुबल
+  qualifier: king of Gandhara, father of Gandhari and Shakuni
+summary: >-
+  Subala is the king of Gandhara and the father of Gandhari and Shakuni. When Bhishma asks for his daughter for the
+  blind Dhritarashtra, Subala hesitates over the prince's blindness but, weighing the family's lineage, fame and
+  conduct, gives her, and his son Shakuni brings her to the Kurus.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The list of births says that the offspring of Subala were born destroyers of dharma through the anger of the
+      gods, and names his children Shakuni and the mother of Duryodhana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.93-94" }
+  - text: >-
+      Bhishma sends to the king of Gandhara for Gandhari; Subala has doubts because Dhritarashtra is blind, but
+      considering the family's standing he gives her in marriage.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.93" }
+tags:
+  - mahabharata
+  - gandhara
+review:
+  status: draft
+  author: claude-opus-5-5

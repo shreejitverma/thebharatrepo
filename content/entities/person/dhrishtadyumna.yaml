@@ -1,0 +1,107 @@
+id: person.dhrishtadyumna
+type: person
+kind: person
+names:
+  en: Dhrishtadyumna
+  iast: Dhṛṣṭadyumna
+  native: धृष्टद्युम्न
+  shared:
+    - Parshata
+    - Panchalya
+  qualifier: son of Drupada born from the fire, slayer of Drona
+summary: >-
+  Dhrishtadyumna rises armed and armoured from the fire of King Drupada's rite, born to kill Drona, and his sister
+  Draupadi rises after him from the altar. Drona himself teaches him arms. He is the supreme commander of the
+  Pandava army, beheads Drona after the teacher lays down his weapons, and is killed in his sleep by Drona's son
+  Ashvatthaman on the night after the war.
+summaries:
+  kids: >-
+    Dhrishtadyumna was born from a sacred fire, already wearing armour and holding a bow. He was the brother of
+    Draupadi and led the whole Pandava army in the great war. In the end he killed Drona, the teacher his birth
+    was meant to defeat.
+  teen: >-
+    Dhrishtadyumna is a son made for one purpose: Drupada asked the fire for a son who would kill Drona. Drona
+    knows it and trains him all the same. As commander of the Pandava host he fulfils that purpose by killing
+    Drona after the teacher has laid down his arms, while the onlookers cry out against it, and Ashvatthaman's
+    revenge falls first on him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Yaja's oblation is offered, a youth the colour of flame rises from the fire wearing a diadem and armour,
+      with sword, bow and arrows, and a voice from the sky says he is born to kill Drona; the brahmins name him
+      Dhrishtadyumna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.37-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.49" }
+  - text: >-
+      Drona takes him into his own house and teaches him arms, judging that what fate has fixed cannot be escaped
+      and acting to guard his own good name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.51-52" }
+  - text: >-
+      Yudhishthira consecrates seven commanders for the Pandava army and appoints Dhrishtadyumna, born from the
+      fire to bring about Drona's end, as commander over all the forces.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.11-12" }
+  - text: >-
+      After Drona lays down his weapons and sits in yoga, Dhrishtadyumna, condemned by all who see it, seizes his
+      head and cuts it off while Arjuna cries out to bring the teacher alive; Sanjaya says Drona's spirit had
+      already left for the highest world. On the night after the war Ashvatthaman tramples him to death,
+      refusing him death by a weapon because teacher-killers have no place in the worlds of the good.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.35-53" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.14-24" }
+origin:
+  mode: fire-altar
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.37-40" }
+  note: He rises from the fire of Drupada's rite, performed by Yaja for a son who would kill Drona.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.143" }
+bonds:
+  - bond: child-of
+    target: person.drupada
+    role: father
+    parentage: ritual
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.37-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.49-50" }
+  - bond: child-of
+    target: person.prishati
+    role: mother
+    parentage: ritual
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.47-48" }
+    note: Drupada's queen asks Yaja that the two children know no mother but her, and he agrees.
+  - bond: incarnation-of
+    target: person.agni
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.87" }
+  - bond: pupil-of
+    target: person.drona
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.51" }
+  - bond: slain-by
+    target: person.ashvatthaman
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.14-24" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-5

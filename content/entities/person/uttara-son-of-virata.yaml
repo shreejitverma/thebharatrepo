@@ -1,0 +1,59 @@
+id: person.uttara-son-of-virata
+type: person
+kind: person
+names:
+  en: Uttara (son of Virata)
+  alternates:
+    - Bhuminjaya
+  shared:
+    - Uttara
+    - Vairati
+  qualifier: Matsya prince, son of Virata
+  native: उत्तर
+summary: >-
+  Uttara, also called Bhuminjaya, is the young son of King Virata. When the Kurus raid the Matsya cattle he rides
+  out boasting with the disguised Arjuna as his charioteer, panics at the sight of the Kaurava host and tries to
+  flee, and then drives Arjuna's chariot while Arjuna routs the Kurus. He is killed by Shalya on the first day of
+  the war.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      With Brihannada, the disguised Arjuna, as his charioteer, he sets out against the Kurus, but on seeing Drona,
+      Bhishma and the other great warriors he begs to turn back and jumps from the chariot to run; Arjuna catches him
+      by the hair and tells him to drive while he fights.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.35.10-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.36.8-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.36.37-46" }
+  - text: >-
+      In the war he charges Shalya on an elephant, which crushes Shalya's horses, and Shalya kills him with a spear;
+      his brother Shankha attacks Shalya in anger at his death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.35-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.9" }
+bonds:
+  - bond: child-of
+    target: person.virata
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.9" }
+  - bond: slain-by
+    target: person.shalya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.38-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43" }
+tags:
+  - mahabharata
+  - matsya
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,98 @@
+id: person.ashvatthaman
+type: person
+kind: person
+names:
+  en: Ashvatthaman
+  iast: Aśvatthāman
+  native: अश्वत्थामा
+  alternates:
+    - Ashvatthama
+    - Ashwatthama
+    - Drauni
+  qualifier: son of Drona and Kripi
+summary: >-
+  Ashvatthaman is the son of Drona and Kripi, named for the horse-like cry he gives at birth. He fights for the
+  Kauravas, and after his father is killed by a deception and Duryodhana is struck down, he attacks the sleeping
+  Pandava camp at night, killing Dhrishtadyumna, Shikhandi and Draupadi's five sons. When he turns a great weapon
+  on the unborn heir of the Kurus, Krishna curses him to wander the earth for three thousand years.
+summaries:
+  kids: >-
+    Ashvatthaman was the son of the teacher Drona. When he was born he neighed like a horse, which gave him his
+    name. After the war he was so angry about his father's death that he attacked the Pandava camp at night, and
+    Krishna punished him with a curse to wander alone for thousands of years.
+  teen: >-
+    Ashvatthaman's story closes the war. Grief at his father's death and the defeat of his king becomes a night
+    raid on sleeping warriors, which Kripa calls against dharma and he defends as payment for the Pandavas' own
+    broken rules.
+    His last act, aiming a weapon at an unborn child, earns him Krishna's curse.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Kripi bears Drona a son who, as soon as he is born, cries out like the horse Uchchaihshravas; a voice from the
+      sky says that because his cry carried like a horse's (ashva) he shall be called Ashvatthaman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.12-14" }
+  - text: >-
+      The list of incarnations says he was born of Mahadeva, Death, Desire and Anger joined in one.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.66-67" }
+  - text: >-
+      Rejecting Kripa's counsel that killing sleepers is against dharma, he argues that the Pandavas killed Karna
+      with his wheel sunk, Bhishma disarmed, Bhurishravas while fasting to death and Duryodhana by a foul blow, and
+      that he will kill his father's killers at night even if he is reborn a worm for it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.5.9-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.5.16-27" }
+  - text: >-
+      In the camp he tramples Dhrishtadyumna to death and kills Draupadi's five sons and Shikhandi; when he later
+      lets loose a weapon at the womb of Virata's daughter, Krishna foretells that the child Parikshit will live
+      and curses Ashvatthaman to roam lonely places for three thousand years, and he gives the Pandavas the jewel he was born with.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.14-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.48-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.19-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.165" }
+bonds:
+  - bond: child-of
+    target: person.drona
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.90" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.12-15" }
+  - bond: child-of
+    target: person.kripi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.90" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.12" }
+  - bond: incarnation-of
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.66-67" }
+    note: He is born of Mahadeva, Death, Desire and Anger made one.
+  - bond: cursed-by
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.8-12" }
+    note: To wander for three thousand years through lonely places, shunned and diseased.
+tags:
+  - mahabharata
+  - teacher
+review:
+  status: draft
+  author: claude-opus-5-5

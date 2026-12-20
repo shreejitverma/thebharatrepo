@@ -1,0 +1,119 @@
+id: person.drona
+type: person
+kind: person
+names:
+  en: Drona
+  iast: Droṇa
+  native: द्रोण
+  alternates:
+    - Dronacharya
+  shared:
+    - Bharadvaja
+  qualifier: son of Bharadvaja, teacher of the Kuru princes
+summary: >-
+  Drona is the son of the seer Bharadvaja, born in a vessel from his father's seed, and a brahmin master of arms
+  taught by Agniveshya and Parashurama. Spurned by his boyhood friend Drupada, he becomes the teacher of the
+  Kaurava and Pandava princes and takes half of Panchala as his fee. He commands the Kaurava army after Bhishma's
+  fall; when he hears that Ashvatthaman is dead he lays down his arms, and Dhrishtadyumna beheads him.
+summaries:
+  kids: >-
+    Drona was a brahmin who knew more about weapons than anyone. He taught archery to the Pandava and Kaurava
+    princes, and Arjuna became his favourite pupil. In the great war he fought for the Kauravas and was very hard
+    to defeat, until he was told that his son had died.
+  teen: >-
+    Drona is the teacher at the centre of the epic's rivalries. A poor brahmin rebuffed by a king, he has his
+    pupils take Drupada captive as his fee and asks Ekalavya for his thumb so that Arjuna stays first among
+    archers. He dies after being told, by a half-truth, that his son Ashvatthaman is dead, and the text gives
+    the arguments of those who urged the lie and of Arjuna, who refused it.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bharadvaja, seeing the apsaras Ghritachi, spills his seed, which he places in a vessel (drona); Drona is born
+      in it and learns the Vedas, and the list of incarnations calls him born of a share of Brihaspati, not of a
+      womb.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.3-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.63" }
+  - text: >-
+      He marries Kripi, who bears him Ashvatthaman; poor, he asks Parashurama for wealth when Rama is giving all
+      away, and having nothing left but his body and his weapons, Rama gives him all his weapons and their secrets.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.11-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.16-22" }
+  - text: >-
+      Bhishma gives him his grandsons as pupils; Drona asks them in private for a wish to be granted when they have
+      learned arms, and only Arjuna promises, for which Drona embraces him. Karna also comes to him to learn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.39-47" }
+  - text: >-
+      Krishna urges the Pandavas to set dharma aside and tell Drona his son is dead; Arjuna
+      refuses, Bhima kills an elephant named Ashvatthaman and announces the death, and Yudhishthira, asked by
+      Drona, says Ashvatthaman is dead and adds indistinctly that it was an elephant. Seers also come to tell him
+      that his time is complete and that such slaughter does not befit a brahmin. Drona lays down his weapons and
+      enters yoga, and Dhrishtadyumna beheads him while Arjuna cries out to spare him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.68-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.86-108" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.35-53" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.4-5" }
+  note: Bharadvaja's seed, spilled at the sight of the apsaras Ghritachi, is kept in a vessel, and Drona is born in it.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.94" }
+bonds:
+  - bond: child-of
+    target: person.bharadvaja
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.89" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.3-5" }
+  - bond: incarnation-of
+    target: person.brihaspati
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.63" }
+  - bond: spouse-of
+    target: person.kripi
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.11" }
+  - bond: pupil-of
+    target: person.agniveshya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.7" }
+  - bond: pupil-of
+    target: person.parashurama
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.21-22" }
+  - bond: friend-of
+    target: person.drupada
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8-9" }
+    note: Boyhood friends at Bharadvaja's hermitage; Drupada later disowns the friendship.
+  - bond: slain-by
+    target: person.dhrishtadyumna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.165.46-53" }
+tags:
+  - mahabharata
+  - teacher
+review:
+  status: draft
+  author: claude-opus-5-5

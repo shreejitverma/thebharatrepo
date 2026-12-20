@@ -1,0 +1,43 @@
+id: person.sharadvat
+type: person
+kind: person
+names:
+  en: Sharadvat
+  iast: Śaradvat
+  native: शरद्वत्
+  alternates:
+    - Sharadvan
+    - Sharadvant
+  shared:
+    - Gautama
+  qualifier: seer, son of Gautama, father of Kripa and Kripi
+summary: >-
+  Sharadvat, a son of the great seer Gautama, is born with arrows and turns from the Vedas to the science of arms,
+  which he masters by austerity. When the apsaras Jalapadi, sent by Indra, distracts him, his seed falls on a clump
+  of reeds, and from it are born the twins Kripa and Kripi, whom he later finds and to whom he reveals their
+  lineage, teaching Kripa all his arts of war.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Born with arrows, Sharadvat masters every weapon by austerity as others master the Vedas, and his practice
+      alarms Indra, who sends the apsaras Jalapadi to break it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.2-7" }
+  - text: >-
+      He finds his twin children at Shantanu's court, tells them their family and lineage, and teaches Kripa the
+      fourfold science of arms and its secrets.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.19-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.90" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

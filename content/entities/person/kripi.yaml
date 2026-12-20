@@ -1,0 +1,63 @@
+id: person.kripi
+type: person
+kind: person
+names:
+  en: Kripi
+  iast: Kṛpī
+  native: कृपी
+  shared:
+    - Gautami
+    - Sharadvati
+  qualifier: twin sister of Kripa, wife of Drona
+summary: >-
+  Kripi is the twin sister of Kripa, born with him from the seed of the seer Sharadvat in a clump of reeds and
+  raised by King Shantanu. She marries Drona and bears him Ashvatthaman, and is called Gautami after her
+  father's line.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Found with her twin and raised at Shantanu's court, she becomes the wife of Drona, who marries for the sake of a
+      son at his ancestors' bidding, and she bears him Ashvatthaman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.13-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.11-12" }
+origin:
+  mode: reeds
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.12-13" }
+  note: Sharadvat's seed falls on a clump of reeds, splits in two, and Kripa and Kripi are born from it.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.11" }
+bonds:
+  - bond: child-of
+    target: person.sharadvat
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.90" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.12-13" }
+  - bond: child-of
+    target: person.shantanu
+    role: father
+    parentage: foster
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.16-18" }
+  - bond: kin-of
+    target: person.kripa
+    relation: twin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.13" }
+tags:
+  - mahabharata
+  - teacher
+review:
+  status: draft
+  author: claude-opus-5-5
