@@ -1,0 +1,44 @@
+# Serpents of the line of the serpent Kauravya who fall into the fire of the snake sacrifice (1.52.11-12). The text names them by
+# family and not by parent, so the catalogue carries no shared bond; the head of the family is not a member, since he
+# is not among the victims. Additions in the apparatus (star passages 451 and 454) are left out.
+id: lineage.nagas-mbh-ce-sacrifice-kauravya-line
+kind: catalogue
+house: house.nagas
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka for the names of the serpents who fell into the fire of Janamejaya's snake sacrifice, the
+  bard names the chief of them family by family; these are the ones he names as born in the line of the serpent
+  Kauravya.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.11-12" }
+members:
+  - node: aindila-naga
+    name: { en: "Aindila", iast: "Aiṇḍila" }
+    locator: "1.52.12"
+  - node: kundala-naga
+    name: { en: "Kundala", iast: "Kuṇḍala" }
+    locator: "1.52.12"
+  - node: munda-naga
+    name: { en: "Munda", iast: "Muṇḍa" }
+    locator: "1.52.12"
+  - node: veniskandha-naga
+    name: { en: "Veniskandha", iast: "Veṇiskandha" }
+    locator: "1.52.12"
+  - node: kumaraka-naga
+    name: { en: "Kumaraka", iast: "Kumāraka" }
+    locator: "1.52.12"
+  - node: bahuka-naga
+    name: { en: "Bahuka", iast: "Bāhuka" }
+    locator: "1.52.12"
+  - node: shringavega-naga
+    name: { en: "Shringavega", iast: "Śṛṅgavega" }
+    locator: "1.52.12"
+  - node: dhurtaka-naga
+    name: { en: "Dhurtaka", iast: "Dhūrtaka" }
+    locator: "1.52.12"
+  - node: pata-naga
+    name: { en: "Pata", iast: "Pāta" }
+    locator: "1.52.12"
+  - node: patara-naga
+    name: { en: "Patara", iast: "Pātara" }
+    locator: "1.52.12"
+review: { status: draft, author: claude-opus-5-5 }

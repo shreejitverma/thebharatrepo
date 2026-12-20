@@ -1,0 +1,58 @@
+id: event.garuda-carries-off-the-amrita
+type: event
+kind: event
+names:
+  en: Garuda carries off the amrita
+  iast: Garuḍena amṛtaharaṇa
+  native: गरुडेनामृतहरण
+summary: >-
+  In the Astika tale of the Mahabharata, Garuda wins his mother Vinata's freedom from Kadru and her serpent sons by
+  bringing them the amrita, the drink of immortality, from the gods. He takes it without drinking it, is given boons
+  by Vishnu and made his mount, becomes Indra's friend, and lays the amrita on kusha grass for the serpents, from
+  where Indra carries it back to heaven.
+summaries:
+  kids: >-
+    Garuda, the great bird, wanted to free his mother, who had become a slave of the snakes. The snakes asked for
+    the nectar of the gods, so he flew to heaven and took it. But he never drank it himself, and once his mother was
+    free, Indra quietly took the nectar back.
+  teen: >-
+    The theft of the amrita is a story of loyalty and of a clever bargain. Garuda brings the serpents the nectar they
+    demand as his mother's ransom, but agrees with Indra beforehand that the gods may take it back. His mother is
+    freed, the serpents only lick the grass it lay on, and the epic explains why snakes have forked tongues.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Asked by Garuda what would free him and his mother from serving them, the serpents tell him to bring the
+      amrita by force.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.23.8-12" }
+  - text: >-
+      Garuda breaks through the device that guards the amrita and flies off with it without drinking it; Vishnu,
+      pleased that he did not drink, grants him a place above him and immortality without the amrita and takes him
+      as his mount, and Indra's thunderbolt costs him only a single feather.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.10-20" }
+  - text: >-
+      Garuda and Indra agree that Garuda will set the amrita down for the serpents and Indra may then take it, and
+      Indra grants that the serpents be Garuda's food; the serpents declare Vinata free and go to bathe, Indra takes
+      the amrita, and the serpents, licking the kusha grass where it lay, have their tongues split in two.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.30.7-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.23.12" }
+relations:
+  - { kind: related-to, target: event.samudra-manthana, note: "The amrita Garuda carries off is the one the gods churned from the ocean (1.15-17)." }
+tags:
+  - mahabharata
+  - garuda
+  - amrita
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -39,10 +39,25 @@ claims:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.21-22" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.28" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.31-32" }
+  - text: >-
+      In the Mahabharata's Astika tale Kadru and her sister Vinata, daughters of a Prajapati, are wives of
+      Kashyapa; offered a boon, Kadru asks for a thousand serpent sons of equal splendour, lays a thousand eggs,
+      and her sons hatch after five hundred years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.5-14" }
+  - text: >-
+      Wagering with Vinata on the colour of the horse Uchchaihshravas's tail, Kadru tells her sons to cling to
+      it as black hairs; when they refuse she curses them to burn in Janamejaya's snake sacrifice, and Brahma
+      and the gods approve the curse because the serpents are many and their venom fierce.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.18.2-11" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.22" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6" }
 bonds:
   - bond: kin-of
     target: person.surasa
@@ -51,9 +66,27 @@ bonds:
     speaker: person.jatayu
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.31" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6" }
+  - bond: kin-of
+    target: person.vinata
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.5-6" }
+  - bond: boon-from
+    target: person.kashyapa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6-10" }
+    note: He grants her the thousand serpent sons she asks for.
 tags:
   - ramayana
   - deity
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

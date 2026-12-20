@@ -43,13 +43,38 @@ claims:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.30.13" }
       - { id: src.shah-1975-uttarakanda, locator: "7.23.4" }
+  - text: >-
+      In the Mahabharata Vasuki, hearing his mother Kadru's curse, calls his brothers to council and, on
+      Elapatra's advice, keeps his sister Jaratkaru for the seer of the same name, to whom he later gives her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.35.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.31-37" }
+  - text: >-
+      He serves as the churning rope when the gods and asuras churn the ocean, and when the snake sacrifice
+      begins he asks his nephew Astika to save the serpents.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.35.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.20-25" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.44.17" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.31" }
+bonds:
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1" }
 tags:
   - ramayana
   - naga
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

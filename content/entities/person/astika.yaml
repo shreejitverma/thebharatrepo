@@ -1,0 +1,93 @@
+id: person.astika
+type: person
+kind: person
+names:
+  en: Astika
+  iast: Āstīka
+  native: आस्तीक
+  qualifier: son of the seer Jaratkaru and Vasuki's sister, who ends the snake sacrifice
+summary: >-
+  Astika is the son of the seer Jaratkaru and of Jaratkaru, sister of the serpent king Vasuki. Raised in Vasuki's
+  house and taught the Veda by a Bhargava, son of Chyavana, he goes as a boy to Janamejaya's snake sacrifice, wins
+  the king's favour with his praise and asks as his boon that the rite stop, which saves Takshaka and the
+  remaining serpents, his mother's kin.
+summaries:
+  kids: >-
+    Astika was a boy whose mother was a naga princess and whose father was a wandering sage. When King Janamejaya
+    held a fire ceremony to destroy the snakes, Astika praised the king so well that he was offered any wish. He
+    wished for the ceremony to stop, and the snakes, his uncles, were saved.
+  teen: >-
+    The Adi Parvan names a whole section after Astika. Brahma had foretold that a son of Jaratkaru and Vasuki's
+    sister would save the serpents from Kadru's curse. At Janamejaya's sacrifice the boy refuses gold and cows and
+    holds the king to his promise, and the serpents in return protect anyone who recites his story.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Vasuki's sister bears the boy in her brother's house; he learns the Veda and its limbs from a Bhargava, son of
+      Chyavana, and is called Astika because his father said of the child in the womb "he is" (asti) as he left.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.44.17-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.38" }
+  - text: >-
+      Sent by his mother at Vasuki's request, Astika promises his uncle to end his fear, goes to the sacrifice and,
+      stopped by the doorkeepers, praises the rite until he is admitted.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.20-28" }
+  - text: >-
+      Offered a boon, Astika asks that the sacrifice end and refuses gold, silver and cows in its place; as Takshaka
+      falls from Indra's hands toward the fire he cries "stop" three times and the serpent hangs in the air until the
+      king grants the boon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.15-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.1-9" }
+  - text: >-
+      The grateful serpents offer him a boon, and he asks that whoever recites his tale at evening or morning have
+      nothing to fear from them; they call him their sister's son and grant it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.17-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.50" }
+bonds:
+  - bond: child-of
+    target: person.jaratkaru-the-seer
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.22" }
+  - bond: child-of
+    target: person.jaratkaru-sister-of-vasuki
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.44.17" }
+  - bond: kin-of
+    target: person.vasuki
+    relation: maternal-uncle
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.17" }
+  - bond: boon-from
+    target: person.janamejaya-son-of-parikshit
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.9" }
+    note: The boon is that the snake sacrifice end.
+tags:
+  - mahabharata
+  - rishi
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-5

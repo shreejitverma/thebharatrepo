@@ -1,0 +1,41 @@
+id: person.elapatra
+type: person
+kind: person
+names:
+  en: Elapatra
+  iast: Elāpatra
+  native: एलापत्र
+  qualifier: serpent who tells the nagas how they will be saved
+summary: >-
+  Elapatra is one of the serpent sons of Kadru. When Vasuki calls the serpents to counsel against their mother's
+  curse, Elapatra tells them what he overheard from his mother's lap: Brahma said that only the cruel serpents
+  would perish and that a son of the seer Jaratkaru by a bride of the same name would stop the sacrifice.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Elapatra tells the council that when the curse was spoken the gods asked Brahma why he allowed it, and Brahma
+      answered that only the cruel and venomous serpents would die, and that Astika, son of Jaratkaru by a namesake
+      bride, would stop the sacrifice; he urges Vasuki to give his sister Jaratkaru to the seer.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.34.1-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.6" }
+bonds:
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.elapatra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.34.5" }
+tags:
+  - mahabharata
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-5

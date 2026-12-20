@@ -1,0 +1,60 @@
+id: person.jaratkaru-the-seer
+type: person
+kind: person
+names:
+  en: Jaratkaru (the seer)
+  iast: Jaratkāru
+  native: जरत्कारु
+  shared:
+    - Jaratkaru
+  qualifier: ascetic of the Yayavara line, father of Astika
+summary: >-
+  Jaratkaru is a celibate ascetic of the Yayavara line who finds his ancestors hanging head down in a pit because
+  he, their last descendant, has no son. He agrees to marry only a bride of his own name, freely given, whom he need
+  not keep; the serpent king Vasuki gives him his sister Jaratkaru, and after she wakes him for the evening rite he
+  leaves her, telling her she carries a son.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Wandering, Jaratkaru finds his forebears, the Yayavaras, hanging head down in a pit from a clump of grass that a
+      rat is gnawing; they tell him that their only remaining descendant, an ascetic named Jaratkaru, will not marry,
+      and he promises to take a wife for their sake.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.11-23" }
+  - text: >-
+      He sets his conditions: a maiden of his own name, offered of her own accord like alms, whom he will not have to
+      maintain; Vasuki offers his sister, says she bears the seer's name and promises to maintain and protect her, and
+      Jaratkaru takes her hand with the proper rite.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.42.6-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.24-37" }
+  - text: >-
+      He makes his wife promise never to displease him; when she wakes him at sunset so that he will not miss the
+      evening rite, he takes it as an insult and leaves, assuring her that she carries a son who will be a seer.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.7-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.15-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.36-38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.9-10" }
+bonds:
+  - bond: spouse-of
+    target: person.jaratkaru-sister-of-vasuki
+    telling: mbh-ce
+    marriage: given by her brother Vasuki as a bride of the seer's own name
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.36-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.4" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

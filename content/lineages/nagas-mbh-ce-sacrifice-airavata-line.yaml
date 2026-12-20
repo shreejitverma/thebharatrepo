@@ -1,0 +1,44 @@
+# Serpents of the line of the serpent Airavata who fall into the fire of the snake sacrifice (1.52.10-11). The text names them by
+# family and not by parent, so the catalogue carries no shared bond; the head of the family is not a member, since he
+# is not among the victims. Additions in the apparatus (star passages 451 and 454) are left out.
+id: lineage.nagas-mbh-ce-sacrifice-airavata-line
+kind: catalogue
+house: house.nagas
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka for the names of the serpents who fell into the fire of Janamejaya's snake sacrifice, the
+  bard names the chief of them family by family; these are the ones he names as born in the line of the serpent
+  Airavata.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.10-11" }
+members:
+  - node: paravata-naga
+    name: { en: "Paravata", iast: "Pārāvata" }
+    locator: "1.52.10"
+  - node: pariyatra-naga
+    name: { en: "Pariyatra", iast: "Pāriyātra" }
+    locator: "1.52.10"
+  - node: pandara-naga
+    name: { en: "Pandara", iast: "Pāṇḍara" }
+    locator: "1.52.10"
+  - node: harina-naga
+    name: { en: "Harina", iast: "Hariṇa" }
+    locator: "1.52.10"
+  - node: krisha-naga
+    name: { en: "Krisha", iast: "Kṛśa" }
+    locator: "1.52.10"
+  - node: vihanga-naga
+    name: { en: "Vihanga", iast: "Vihaṃga" }
+    locator: "1.52.10"
+  - node: sharabha-naga
+    name: { en: "Sharabha", iast: "Śarabha" }
+    locator: "1.52.10"
+  - node: moda-naga
+    name: { en: "Moda", iast: "Moda" }
+    locator: "1.52.10"
+  - node: pramoda-naga
+    name: { en: "Pramoda", iast: "Pramoda" }
+    locator: "1.52.10"
+  - node: samhatangada-naga
+    name: { en: "Samhatangada", iast: "Saṃhatāṅgada" }
+    locator: "1.52.10"
+review: { status: draft, author: claude-opus-5-5 }

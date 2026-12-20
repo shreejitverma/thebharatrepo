@@ -1,0 +1,242 @@
+# The chief serpents as the bard names them in the Astika tale (1.31.5-15). Only the first two are given a birth order
+# (Shesha first, Vasuki next); the rest stand in the order of recital. The passage names no parent, so the catalogue
+# carries no shared bond: the sons of Kadru are named as her sons elsewhere (1.14.8-14, 1.33.1). Airavata, Nahusha,
+# Dhritarashtra and the other serpents who share a name with a different figure are name-only nodes with the suffix
+# -naga. The additions printed as star passages 375 and 376 are apparatus and are left out.
+id: lineage.nagas-mbh-ce-chief-serpents
+kind: catalogue
+house: house.nagas
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka for the names of the serpents whom their mother Kadru cursed, the bard Ugrashravas names the
+  chief of them, Shesha born first and Vasuki next, and says their offspring are too many to count.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.31.5-15" }
+members:
+  - entity: person.shesha
+    locator: "1.31.5"
+  - entity: person.vasuki
+    locator: "1.31.5"
+  - node: airavata-naga
+    name: { en: "Airavata", iast: "Airāvata" }
+    locator: "1.31.5"
+  - entity: person.takshaka
+    locator: "1.31.5"
+  - node: karkotaka-naga
+    name: { en: "Karkotaka", iast: "Karkoṭaka" }
+    locator: "1.31.5"
+  - node: dhananjaya-naga
+    name: { en: "Dhananjaya", iast: "Dhanaṃjaya" }
+    locator: "1.31.5"
+  - node: kaliya-naga
+    name: { en: "Kaliya", iast: "Kāliya" }
+    locator: "1.31.6"
+  - node: maninaga-naga
+    name: { en: "Maninaga", iast: "Maṇināga" }
+    locator: "1.31.6"
+  - node: apurana-naga
+    name: { en: "Apurana", iast: "Āpūraṇa" }
+    locator: "1.31.6"
+  - node: pinjaraka-naga
+    name: { en: "Pinjaraka", iast: "Piñjaraka" }
+    locator: "1.31.6"
+  - entity: person.elapatra
+    locator: "1.31.6"
+  - node: vamana-naga
+    name: { en: "Vamana", iast: "Vāmana" }
+    locator: "1.31.6"
+  - node: nila-naga
+    name: { en: "Nila", iast: "Nīla" }
+    locator: "1.31.7"
+  - node: anila-naga
+    name: { en: "Anila", iast: "Anīla" }
+    locator: "1.31.7"
+  - node: kalmasha-naga
+    name: { en: "Kalmasha", iast: "Kalmāṣa" }
+    locator: "1.31.7"
+  - node: shabala-naga
+    name: { en: "Shabala", iast: "Śabala" }
+    locator: "1.31.7"
+  - node: aryaka-naga
+    name: { en: "Aryaka", iast: "Āryaka" }
+    locator: "1.31.7"
+  - node: adika-naga
+    name: { en: "Adika", iast: "Ādika" }
+    locator: "1.31.7"
+  - node: shalapotaka-naga
+    name: { en: "Shalapotaka", iast: "Śalapotaka" }
+    locator: "1.31.7"
+  - node: sumanomukha-naga
+    name: { en: "Sumanomukha", iast: "Sumanomukha" }
+    locator: "1.31.8"
+  - node: dadhimukha-naga
+    name: { en: "Dadhimukha", iast: "Dadhimukha" }
+    locator: "1.31.8"
+  - node: vimalapindaka-naga
+    name: { en: "Vimalapindaka", iast: "Vimalapiṇḍaka" }
+    locator: "1.31.8"
+  - node: apta-naga
+    name: { en: "Apta", iast: "Āpta" }
+    locator: "1.31.8"
+  - node: kotanaka-naga
+    name: { en: "Kotanaka", iast: "Koṭanaka" }
+    locator: "1.31.8"
+  - node: shankha-naga
+    name: { en: "Shankha", iast: "Śaṅkha" }
+    locator: "1.31.8"
+  - node: valashikha-naga
+    name: { en: "Valashikha", iast: "Vālaśikha" }
+    locator: "1.31.8"
+  - node: nishthyunaka-naga
+    name: { en: "Nishthyunaka", iast: "Niṣṭhyūnaka" }
+    locator: "1.31.9"
+  - node: hemaguha-naga
+    name: { en: "Hemaguha", iast: "Hemaguha" }
+    locator: "1.31.9"
+  - node: nahusha-naga
+    name: { en: "Nahusha", iast: "Nahuṣa" }
+    locator: "1.31.9"
+  - node: pingala-naga
+    name: { en: "Pingala", iast: "Piṅgala" }
+    locator: "1.31.9"
+  - node: bahyakarna-naga
+    name: { en: "Bahyakarna", iast: "Bāhyakarṇa" }
+    locator: "1.31.9"
+  - node: hastipada-naga
+    name: { en: "Hastipada", iast: "Hastipada" }
+    locator: "1.31.9"
+  - node: mudgarapindaka-naga
+    name: { en: "Mudgarapindaka", iast: "Mudgarapiṇḍaka" }
+    locator: "1.31.9"
+  - node: kambala-naga
+    name: { en: "Kambala", iast: "Kambala" }
+    locator: "1.31.10"
+  - node: ashvatara-naga
+    name: { en: "Ashvatara", iast: "Aśvatara" }
+    locator: "1.31.10"
+  - node: kaliyaka-naga
+    name: { en: "Kaliyaka", iast: "Kālīyaka" }
+    locator: "1.31.10"
+  - node: vritta-naga
+    name: { en: "Vritta", iast: "Vṛtta" }
+    locator: "1.31.10"
+  - node: samvartaka-naga
+    name: { en: "Samvartaka", iast: "Saṃvartaka" }
+    locator: "1.31.10"
+  - node: padma-naga-1
+    name: { en: "Padma", iast: "Padma" }
+    locator: "1.31.10"
+  - node: padma-naga-2
+    name: { en: "Padma", iast: "Padma" }
+    locator: "1.31.10"
+  - node: shankhanaka-naga
+    name: { en: "Shankhanaka", iast: "Śaṅkhanaka" }
+    locator: "1.31.11"
+  - node: sphandaka-naga
+    name: { en: "Sphandaka", iast: "Sphaṇḍaka" }
+    locator: "1.31.11"
+  - node: kshemaka-naga
+    name: { en: "Kshemaka", iast: "Kṣemaka" }
+    locator: "1.31.11"
+  - node: pindaraka-naga
+    name: { en: "Pindaraka", iast: "Piṇḍāraka" }
+    locator: "1.31.11"
+  - node: karavira-naga
+    name: { en: "Karavira", iast: "Karavīra" }
+    locator: "1.31.12"
+  - node: pushpadamshtra-naga
+    name: { en: "Pushpadamshtra", iast: "Puṣpadaṃṣṭra" }
+    locator: "1.31.12"
+  - node: elaka-naga
+    name: { en: "Elaka", iast: "Eḷaka" }
+    locator: "1.31.12"
+  - node: bilvapanduka-naga
+    name: { en: "Bilvapanduka", iast: "Bilvapāṇḍuka" }
+    locator: "1.31.12"
+  - node: mushakada-naga
+    name: { en: "Mushakada", iast: "Mūṣakāda" }
+    locator: "1.31.12"
+  - node: shankhashiras-naga
+    name: { en: "Shankhashiras", iast: "Śaṅkhaśiras" }
+    locator: "1.31.12"
+  - node: purnadamshtra-naga
+    name: { en: "Purnadamshtra", iast: "Pūrṇadaṃṣṭra" }
+    locator: "1.31.12"
+  - node: haridraka-naga
+    name: { en: "Haridraka", iast: "Haridraka" }
+    locator: "1.31.12"
+  - node: aparajita-naga
+    name: { en: "Aparajita", iast: "Aparājita" }
+    locator: "1.31.13"
+  - node: jyotika-naga
+    name: { en: "Jyotika", iast: "Jyotika" }
+    locator: "1.31.13"
+  - node: shrivaha-naga
+    name: { en: "Shrivaha", iast: "Śrīvaha" }
+    locator: "1.31.13"
+  - node: kauravya-naga
+    name: { en: "Kauravya", iast: "Kauravya" }
+    locator: "1.31.13"
+  - node: dhritarashtra-naga
+    name: { en: "Dhritarashtra", iast: "Dhṛtarāṣṭra" }
+    locator: "1.31.13"
+  - node: pushkara-naga
+    name: { en: "Pushkara", iast: "Puṣkara" }
+    locator: "1.31.13"
+  - node: shalyaka-naga
+    name: { en: "Shalyaka", iast: "Śalyaka" }
+    locator: "1.31.13"
+  - node: virajas-naga
+    name: { en: "Virajas", iast: "Virajas" }
+    locator: "1.31.14"
+  - node: subahu-naga
+    name: { en: "Subahu", iast: "Subāhu" }
+    locator: "1.31.14"
+  - node: shalipinda-naga
+    name: { en: "Shalipinda", iast: "Śālipiṇḍa" }
+    locator: "1.31.14"
+  - node: hastibhadra-naga
+    name: { en: "Hastibhadra", iast: "Hastibhadra" }
+    locator: "1.31.14"
+  - node: pitharaka-naga
+    name: { en: "Pitharaka", iast: "Piṭharaka" }
+    locator: "1.31.14"
+  - node: mukhara-naga
+    name: { en: "Mukhara", iast: "Mukhara" }
+    locator: "1.31.14"
+  - node: konavasana-naga
+    name: { en: "Konavasana", iast: "Koṇavāsana" }
+    locator: "1.31.14"
+  - node: kunjara-naga
+    name: { en: "Kunjara", iast: "Kuñjara" }
+    locator: "1.31.15"
+  - node: kurara-naga
+    name: { en: "Kurara", iast: "Kurara" }
+    locator: "1.31.15"
+  - node: prabhakara-naga
+    name: { en: "Prabhakara", iast: "Prabhākara" }
+    locator: "1.31.15"
+  - node: kumuda-naga
+    name: { en: "Kumuda", iast: "Kumuda" }
+    locator: "1.31.15"
+  - node: kumudaksha-naga
+    name: { en: "Kumudaksha", iast: "Kumudākṣa" }
+    locator: "1.31.15"
+  - node: tittiri-naga
+    name: { en: "Tittiri", iast: "Tittiri" }
+    locator: "1.31.15"
+  - node: halika-naga
+    name: { en: "Halika", iast: "Halika" }
+    locator: "1.31.15"
+  - node: karkara-naga
+    name: { en: "Karkara", iast: "Karkara" }
+    locator: "1.31.15"
+  - node: akarkara-naga
+    name: { en: "Akarkara", iast: "Akarkara" }
+    locator: "1.31.15"
+  - node: kundodara-naga
+    name: { en: "Kundodara", iast: "Kuṇḍodara" }
+    locator: "1.31.15"
+  - node: mahodara-naga
+    name: { en: "Mahodara", iast: "Mahodara" }
+    locator: "1.31.15"
+review: { status: draft, author: claude-opus-5-5 }
