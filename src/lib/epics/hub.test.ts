@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 import { familyGraph, FIRST_TELLING, HOUSE, SECOND_TELLING, p } from '../content/__fixtures__/family';
 import { LUNAR, epicGraph, f } from '../content/__fixtures__/fixture-epic';
-import { kinshipOf, nodeRef } from '../content/kinship';
+import { deriveKinship, kinshipOf, nodeRef, type BondHolder } from '../content/kinship';
+import type { Parentage } from '../content/labels';
 import type { ContentGraph, LineageDoc } from '../content/load';
 import { localizeGraph } from '../content/translations';
 import { publicPages } from '../agents/pages';
@@ -202,6 +203,105 @@ describe('household parents', () => {
     expect(JSON.stringify(kin(f('xan')).parent ?? [])).not.toContain('Fixture Ulan');
     expect(JSON.stringify(kin(f('ulan')).children ?? [])).not.toContain('Fixture Xan');
     expect(JSON.stringify(kin(f('ulan')).children)).toContain('Fixture Tovan');
+  });
+});
+
+describe("a house's root", () => {
+  // A small saga of its own. The elder line's recitation names the ancestors, the root (Ros), one of the root's sons
+  // (Cal) and a grandson (Gil): by recitation alone they would all be of the elder house, which sorts first.
+  //
+  //   Ama ── Ash ── Ros (root) ═ Que          Ama ── Abe ── Ally (named by the younger house's own recitation)
+  //                  ├── Cal ── Gil                    └── Dov (legal father Abe, divine father Cal) ── Eno
+  //                  └── Cyr (legal father Ros, begetter Sage) ── Gwen ── Eno (father Dov), Fen (no father)
+  const T = 'saga-telling';
+  const ELDER = 'house.saga-elder';
+  const YOUNGER = 'house.saga-younger';
+  const INNER = 'house.saga-inner';
+  const s = (name: string) => `person.saga-${name}`;
+  type Parent = [name: string, role: 'father' | 'mother', parentage: Parentage];
+  const at = { telling: T, sources: [{ id: 'src.saga', locator: '1' }] };
+  const person = (name: string, parents: Parent[] = [], spouse?: string) => ({
+    id: s(name),
+    type: 'person',
+    corpus: ['saga'],
+    claims: [],
+    bonds: [
+      ...parents.map(([target, role, parentage]) => ({ bond: 'child-of', target: s(target), role, parentage, ...at })),
+      ...(spouse ? [{ bond: 'spouse-of', target: s(spouse), ...at }] : []),
+    ],
+  });
+  const persons = [
+    person('ama'),
+    person('ash', [['ama', 'father', 'birth']]),
+    person('abe', [['ama', 'father', 'birth']]),
+    person('ros', [['ash', 'father', 'birth']]),
+    person('que', [], 'ros'),
+    person('sage'),
+    person('cal', [['ros', 'father', 'birth'], ['que', 'mother', 'birth']]),
+    person('cyr', [['ros', 'father', 'legal'], ['sage', 'father', 'begetter'], ['que', 'mother', 'birth']]),
+    person('gil', [['cal', 'father', 'birth']]),
+    person('gwen', [['cyr', 'father', 'birth']]),
+    person('dov', [['abe', 'father', 'legal'], ['cal', 'father', 'divine']]),
+    person('eno', [['dov', 'father', 'birth'], ['gwen', 'mother', 'birth']]),
+    person('fen', [['gwen', 'mother', 'birth']]),
+    person('ally', [['abe', 'father', 'birth']]),
+  ];
+  const recitation = (id: string, house: string, names: string[]) => ({ id, slug: id.slice('lineage.'.length), file: `${id}.yaml`, house, telling: T, members: names.map((n) => ({ entity: s(n) })) });
+  const lineages = [recitation('lineage.saga-elder', ELDER, ['ama', 'ash', 'ros', 'cal', 'gil']), recitation('lineage.saga-younger', YOUNGER, ['ros', 'ally'])];
+  const row = (id: string, root?: string) => [id, { id, label: id, corpus: 'saga', ...(root ? { root: s(root) } : {}) }] as const;
+  const saga = (houses: (readonly [string, { id: string; label: string; corpus: string; root?: string }])[]) => {
+    const g = { entities: new Map(persons.map((e) => [e.id, e])), tellings: new Map([[T, { id: T, label: 'Saga', family: 'folk', editions: ['src.saga'] }]]), lineages, houses: new Map(houses) } as unknown as ContentGraph;
+    return hubHouses(g, deriveKinship(persons as BondHolder[], [T]), { corpus: 'saga' });
+  };
+  /** person -> house, written out by hand from the rule in STYLE.md section 23, and compared whole. */
+  const expectHouses = (houseOf: ReadonlyMap<string, string>, expected: Record<string, string[]>) => {
+    const want = new Map(Object.entries(expected).flatMap(([house, names]) => names.map((n) => [s(n), house] as const)));
+    expect(new Map([...houseOf].sort(([a], [b]) => (a < b ? -1 : 1)))).toEqual(new Map([...want].sort(([a], [b]) => (a < b ? -1 : 1))));
+  };
+
+  it('without a root, the elder recitation holds the root and the line below it', () => {
+    expectHouses(saga([row(ELDER), row(YOUNGER)]).houseOf, {
+      [ELDER]: ['ama', 'ash', 'abe', 'ros', 'cal', 'cyr', 'gil', 'gwen', 'dov', 'eno', 'fen'],
+      [YOUNGER]: ['ally'],
+    });
+  });
+
+  it('gives the rooted house its root and the household descendants, and leaves the ancestors to the elder house', () => {
+    const { houses, houseOf } = saga([row(ELDER), row(YOUNGER, 'ros')]);
+    expectHouses(houseOf, {
+      // Dov's divine father is Cal of the younger house, his legal father Abe of the elder; Eno follows his father Dov.
+      [ELDER]: ['ama', 'ash', 'abe', 'dov', 'eno'],
+      // Cal and Gil are named by the elder recitation; Cyr's father in law is Ros, his begetter Sage; Fen has no
+      // father, so her mother's house; Ally descends from no root, and the younger house's own recitation names him.
+      [YOUNGER]: ['ros', 'cal', 'cyr', 'gil', 'gwen', 'fen', 'ally'],
+    });
+    expect(houses.map((h) => [h.id, h.named, h.lineages])).toEqual([
+      [ELDER, true, ['lineage.saga-elder']],
+      [YOUNGER, true, ['lineage.saga-younger']],
+    ]);
+    // The trees: the elder house draws Ros no longer (he is nobody's parent there), and the younger house draws Ros's
+    // father, his wife and Cyr's begetter beside its members.
+    const drawn = (id: string) => houses.find((h) => h.id === id)!.drawn;
+    expect(drawn(ELDER)).toEqual(['abe', 'ama', 'ash', 'cal', 'dov', 'eno', 'gwen'].map(s));
+    expect(drawn(YOUNGER)).toEqual(['abe', 'ally', 'ash', 'cal', 'cyr', 'fen', 'gil', 'gwen', 'que', 'ros', 'sage'].map(s));
+  });
+
+  it('gives a person under two roots to the nearer one, whatever order the registry lists them in', () => {
+    const rows = [row(ELDER), row(YOUNGER, 'ros'), row(INNER, 'cal')];
+    const expected = {
+      [ELDER]: ['ama', 'ash', 'abe', 'dov', 'eno'],
+      [INNER]: ['cal', 'gil'],
+      [YOUNGER]: ['ros', 'cyr', 'gwen', 'fen', 'ally'],
+    };
+    const forward = saga(rows);
+    expectHouses(forward.houseOf, expected);
+    expectHouses(saga([...rows].reverse()).houseOf, expected);
+    // A rooted house is a named house of the hub before any recitation of its own is entered.
+    expect(forward.houses.map((h) => [h.id, h.named, h.lineages])).toEqual([
+      [ELDER, true, ['lineage.saga-elder']],
+      [INNER, true, []],
+      [YOUNGER, true, ['lineage.saga-younger']],
+    ]);
   });
 });
 

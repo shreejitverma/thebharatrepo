@@ -1,7 +1,8 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) is implemented; later phases are planned here.
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, and Phase 4 has begun with its first house, `house.lunar`; later phases are planned here.
+`house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 27, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
@@ -108,7 +109,7 @@ It counts only what the narrator simply states: a spoken bond, a bond whose stat
 |------|-----|
 | `content/corpora.yaml` | `{ id, label }` |
 | `content/tellings.yaml` | `{ id, label, family, text?, corpus?, editions, default? }` |
-| `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote? }` |
+| `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote?, root? }` |
 | `content/dating-profiles.yaml` | `{ id, label, corpus, anchor, reckonings, phases }` |
 | `content/clusters.yaml` | `{ id, label, summary, hub, corpus, kind, rule? }` |
 | `content/lineages/<slug>.yaml` | `{ id, kind?, house, telling, context, source, sharedBonds?, members, review }` |
@@ -132,7 +133,7 @@ A star passage is checked against its book's highest star number and its anchor 
 
 ### Machine reach
 
-- `archive.json` is schema version 4, described by the generated `schema.json`.
+- `archive.json` is schema version 5, described by the generated `schema.json`.
 - The Family section of a Markdown page shows an origin, the derived groups, the other bonds, and the asserted and qualified bonds under headings of their own.
 - `get_family` returns the same, with `ancestry` when a telling is asked for; `get_lineage` takes a house id and returns catalogues beside recitations.
 
@@ -149,7 +150,7 @@ A star passage is checked against its book's highest star number and its anchor 
 | Cluster rule | `src/lib/content/clusters.ts` |
 | Reading the registries and shapes, expanding profile lines, cross-reference checks | `src/lib/content/load.ts` |
 | Translatable text (qualifier, marriage, origin and battle notes) | `src/lib/content/translations.ts` |
-| Open data export, schema version 4 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 5 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Staging merge of lineages, shapes and registry rows | `scripts/content-merge-staging.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
@@ -225,7 +226,7 @@ Choices made while building:
   It has no day of war yet, so `/mahabharata/war` is `noindex` until the first day is entered.
 - A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
   The hub links its texts and the learning paths that step on its texts or its corpus.
-- The `mahabharata` wheel cluster is registered with the hub; it gathers nothing until the corpus's first entities are entered, so the validator warns, the Kaalchakra draws no mark and the hub links none.
+- The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
 - The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
   The fixture orders its events in its own corpus, so the hub's story shows the empty state there; the story is tested with unit tests.
 

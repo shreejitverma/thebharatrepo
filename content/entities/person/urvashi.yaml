@@ -34,7 +34,10 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.10" }
-    note: Named in a simile, in which King Janamejaya delights in his queen as Pururavas once did on winning Urvashi.
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.21-22" }
+    note: >-
+      The verse genealogy has Pururavas live with her and father six sons (1.70.21-22); she is named again in a
+      simile, in which King Janamejaya delights in his queen as Pururavas once did on winning Urvashi (1.40.10).
 tags:
   - mahabharata
   - apsaras

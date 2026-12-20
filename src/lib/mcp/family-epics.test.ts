@@ -46,10 +46,10 @@ async function call(name: string, args: Record<string, unknown>) {
 type Line = Record<string, unknown> & { id: string; name: string };
 const names = (lines: Line[]) => lines.map((l) => l.name);
 
-describe('schema version 4 of the open data export', () => {
+describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
     expect(ARCHIVE_SCHEMA_VERSION).toBe(DATA_SCHEMA_VERSION);
-    expect(exported.schemaVersion).toBe(4);
+    expect(exported.schemaVersion).toBe(5);
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {
