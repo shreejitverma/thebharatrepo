@@ -41,6 +41,13 @@ claims:
     sources:
       - id: src.narayanarao-2002-classical-telugu-poetry
         locator: Nannaya
+  - text: >-
+      Sukthankar used Nannaya's rendering as a witness to the Telugu version of the Southern recension in
+      the eleventh century, noting that its count of stanzas for the Adiparvan matches the length of the
+      extant southern manuscripts.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxvi-xxvii" }
 relations:
   - kind: related-to
     target: person.nannaya
@@ -48,6 +55,8 @@ relations:
     target: text.mahabharata
   - kind: related-to
     target: polity.eastern-chalukya-dynasty-of-vengi
+  - kind: related-to
+    target: text.mahabharata-southern-recension
 tags:
   - bhakti
   - telugu

@@ -1,0 +1,31 @@
+id: event.belvalkar-succeeds-sukthankar
+type: event
+kind: science
+names:
+  en: S. K. Belvalkar becomes general editor of the Mahabharata critical edition
+summary: >-
+  In April 1943 S. K. Belvalkar took over as general editor of the Pune critical edition of the Mahabharata,
+  whose first general editor, V. S. Sukthankar, had served until January of that year. Belvalkar directed the
+  edition until March 1961.
+region: Pune
+location: { name: "Bhandarkar Oriental Research Institute, Pune", lat: 18.5192, lon: 73.8300 }
+datings:
+  - method: documentary
+    range: { earliest: "1943", latest: "1943", precision: year, circa: false }
+    grade: A
+    label: Statement of responsibility of the edition (April 1943)
+    sources:
+      - src.burrow-1952-mahabharata-critical-edition-review
+      - src.sukthankar-1933-mahabharata-critical-edition
+claims:
+  - text: >-
+      The edition names Sukthankar as general editor from August 1925 to January 1943 and Belvalkar from April
+      1943.
+    grade: A
+    sources:
+      - src.burrow-1952-mahabharata-critical-edition-review
+relations:
+  - { kind: related-to, target: person.shripad-krishna-belvalkar }
+  - { kind: related-to, target: person.vishnu-sitaram-sukthankar }
+tags: [mahabharata, critical-edition, bori]
+review: { status: draft, author: "claude-opus-5-5" }

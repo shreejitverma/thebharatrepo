@@ -1,0 +1,35 @@
+id: event.academies-adopt-mahabharata-critical-edition
+type: event
+kind: science
+names:
+  en: The International Association of Academies adopts the Mahabharata critical edition
+summary: >-
+  Meeting in London in 1904, the International Association of Academies resolved to make a critical edition of
+  the Mahabharata one of its tasks, funded by the academies. The Berlin and Vienna academies set aside money
+  for it, and preliminary work began.
+region: London
+location: { name: "London", lat: 51.5074, lon: -0.1278 }
+datings:
+  - method: documentary
+    range: { earliest: "1904", latest: "1904", precision: year, circa: false }
+    grade: B
+    label: London session of the International Association of Academies
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. i" }
+claims:
+  - text: >-
+      The resolution followed the recommendation of a committee of the Indian section of the 1899 Rome
+      congress, which preferred the Association of Academies to the epic text society Winternitz had proposed.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. i" }
+  - text: >-
+      The project produced little in print before the First World War ended it; Winternitz reported in 1928
+      that nothing but a specimen had been printed under the scheme.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. ii" }
+relations:
+  - { kind: related-to, target: event.winternitz-calls-for-mahabharata-critical-edition }
+tags: [mahabharata, critical-edition, indology, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

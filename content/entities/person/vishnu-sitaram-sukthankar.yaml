@@ -1,0 +1,47 @@
+id: person.vishnu-sitaram-sukthankar
+type: person
+kind: science
+names:
+  en: Vishnu Sitaram Sukthankar
+  native: विष्णु सीताराम सुकथनकर
+  nativeLang: mr
+  alternates:
+    - V. S. Sukthankar
+summary: >-
+  V. S. Sukthankar was the first general editor of the Pune critical edition of the Mahabharata, from August
+  1925 to January 1943. He edited the Adiparvan (1933) and the Aranyakaparvan (1942) and wrote the
+  Prolegomena that set out the method of the edition.
+region: Pune
+location: { name: "Bhandarkar Oriental Research Institute, Pune", lat: 18.5192, lon: 73.8300 }
+datings:
+  - method: documentary
+    range: { earliest: "1925", latest: "1943", precision: year, circa: false }
+    grade: A
+    label: General editor of the critical edition, August 1925 to January 1943
+    sources:
+      - src.burrow-1952-mahabharata-critical-edition-review
+      - src.sukthankar-1933-mahabharata-critical-edition
+    note: This dates his editorship, the period for which the archive has a documentary source; his birth and death dates are not recorded here.
+claims:
+  - text: >-
+      The edition's own statement of responsibility names Sukthankar as general editor from August 1925 to
+      January 1943.
+    grade: A
+    sources:
+      - src.burrow-1952-mahabharata-critical-edition-review
+  - text: >-
+      He edited the Adiparvan, published as volume 1 in 1933, and the Aranyakaparvan, volumes 3 and 4,
+      published in 1942.
+    grade: A
+    sources:
+      - src.sukthankar-1933-mahabharata-critical-edition
+  - text: >-
+      His Prolegomena classified the manuscripts into recensions and versions and argued that the edition
+      should present the epic as a fluctuating tradition, recording its variety in the critical apparatus.
+    grade: A
+    sources:
+      - src.sukthankar-1933-prolegomena
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: General editor from 1925 to 1943 and editor of the Adiparvan and Aranyakaparvan }
+tags: [mahabharata, critical-edition, indology, bori]
+review: { status: draft, author: "claude-opus-5-5" }
