@@ -1,0 +1,53 @@
+id: event.kindama-curses-pandu
+type: event
+kind: event
+names:
+  en: Kindama curses Pandu
+  iast: Kiṃdamaśāpa
+  native: किंदमशाप
+summary: >-
+  In the Adi Parvan of the Mahabharata, King Pandu, hunting in a great forest, shoots a stag and a doe as they mate.
+  The stag is the seer Kindama, who had taken a deer's form to make love unseen; dying, he curses Pandu to die in the
+  same way, in the embrace of a woman he loves, and foretells that she will follow him in death.
+summaries:
+  kids: >-
+    While hunting, King Pandu shot a deer that was really a sage named Kindama in disguise. Before he died, the sage
+    put a curse on Pandu: he would die if he ever held his wife in love. Pandu was heartbroken and went to live as a
+    hermit in the forest.
+  teen: >-
+    The curse explains why Pandu cannot father children and why the Pandavas are born to gods. Kindama's speech
+    accuses the king of cruelty in striking creatures at the moment of love, while granting that the killing of a
+    seer in deer form will not count against him as the murder of a brahmin.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Pandu shoots with five arrows a stag and doe joined in mating; the stag, a seer's son who had taken a deer's
+      form, falls and speaks in a human voice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.5-8" }
+  - text: >-
+      Naming himself the sage Kindama, he tells Pandu that the death will not count as killing a brahmin because the
+      king did not know him, but curses him to die when he lies with a woman he loves, and says that she will follow
+      him into the realm of the dead; then he dies.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.25-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.5" }
+sequence: { corpus: mahabharata, book: 1, order: 109 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.pandu }
+  - { kind: related-to, target: person.kindama }
+  - { kind: preceded, target: event.pandu-dies }
+tags:
+  - mahabharata
+  - kuru
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-5

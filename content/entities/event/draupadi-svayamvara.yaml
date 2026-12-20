@@ -1,0 +1,70 @@
+id: event.draupadi-svayamvara
+type: event
+kind: event
+names:
+  en: Draupadi's svayamvara
+  iast: Draupadīsvayaṃvara
+  native: द्रौपदीस्वयंवर
+summary: >-
+  In the Adi Parvan of the Mahabharata, Drupada of Panchala offers his daughter Draupadi to whoever can string a
+  great bow and shoot a target through an opening. The assembled kings fail one after another; Arjuna, living in
+  disguise as a brahmin, strings the bow in an instant, brings down the target, and receives Draupadi's garland. Whether
+  Karna tried the bow, and how he fared, is told differently in the constituted text and in the manuscripts.
+summaries:
+  kids: >-
+    King Drupada set a contest for his daughter Draupadi: string a huge bow and hit a high target. King after king
+    failed. Then Arjuna, dressed as a poor brahmin, strung the bow at once and hit the target, and Draupadi placed
+    the wedding garland on him.
+  teen: >-
+    The svayamvara brings the hidden Pandavas back into the world. A brahmin succeeding where the kings had failed
+    angers the kings, but the win joins the Pandavas to the house of Panchala. Popular retellings in which Draupadi
+    refuses Karna follow a passage of some manuscripts, not the critical text.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The kings try the bow in turn for Draupadi's sake and none can string it; some are thrown to the ground by its
+      force. Among the watching brahmins, some say that a bow Karna, Shalya and other famous kings could not bend is
+      beyond a mere brahmin.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.178.15-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.1-4" }
+  - text: >-
+      Arjuna rises from among the brahmins, walks round the bow, strings it in the blink of an eye and shoots the
+      target down through the opening with five arrows; flowers fall from the sky, and Draupadi, smiling, brings him
+      a white garland and follows him from the arena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.14-23" }
+  - text: >-
+      Passages that several northern manuscripts insert at this point, Nilakantha's version among them, have Karna
+      string the bow and fit his arrows before Draupadi declares aloud that she will not choose a suta, at which he
+      lays the bow down; passages in southern manuscripts instead have the bow spring back and strike Karna when it is
+      a hair's breadth from strung.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.178.17*1827" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.178.17*1830; 1.178.17*1834" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.176.1" }
+sequence: { corpus: mahabharata, book: 1, order: 176 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.panchala }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.krishna }
+tags:
+  - mahabharata
+  - panchala
+  - svayamvara
+review:
+  status: draft
+  author: claude-opus-5-5

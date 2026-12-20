@@ -1,0 +1,68 @@
+id: event.pandavas-born
+type: event
+kind: event
+names:
+  en: The five Pandavas are born
+  iast: Pāṇḍavajanma
+  native: पाण्डवजन्म
+summary: >-
+  In the Adi Parvan of the Mahabharata, the cursed Pandu asks Kunti to bear sons by another, and she tells him of the
+  mantra Durvasas gave her. At his bidding she calls Dharma, Vayu and Indra and bears Yudhishthira, Bhima and Arjuna;
+  she then shares the mantra with Madri, who calls the twin Ashvins and bears Nakula and Sahadeva. Named by the
+  seers of Mount Shatashringa, the five are legally Pandu's sons and by birth the sons of the gods.
+summaries:
+  kids: >-
+    King Pandu could not have children because of a curse, so Queen Kunti used her secret prayer to call the gods.
+    Dharma, Vayu and Indra gave her Yudhishthira, Bhima and Arjuna. She let Queen Madri use the prayer too, and the
+    twin Ashvin gods gave her the twins Nakula and Sahadeva.
+  teen: >-
+    The text gives each Pandava a divine father whose nature he shares: Dharma for the just Yudhishthira, the wind
+    for the strong Bhima, Indra for the warrior Arjuna. A voice from the sky blesses each birth, and the brothers are
+    counted as Pandu's sons, the heirs of the Kuru line.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Pandu urges Kunti to bear sons by a brahmin of great austerity; she tells him of the mantra that Durvasas gave
+      her in her father's house, and he chooses Dharma as the first god to call, so that the son will be righteous.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.30-42" }
+  - text: >-
+      Kunti bears Yudhishthira by Dharma, Bhima by Vayu and Arjuna by Indra, and at each birth a bodiless voice
+      foretells the child's greatness; the newborn Bhima falls from her lap and shatters the rock beneath him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.27-29" }
+  - text: >-
+      At Pandu's request Kunti lets Madri use the mantra once; Madri thinks of the two Ashvins and bears the twins
+      Nakula and Sahadeva, and Kunti refuses to share it again because Madri had gained two sons from a single call.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.14-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.30" }
+sequence: { corpus: mahabharata, book: 1, order: 113 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.pandu }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.madri }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.dharma }
+  - { kind: related-to, target: person.vayu }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.ashvins }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

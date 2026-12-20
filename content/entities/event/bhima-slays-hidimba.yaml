@@ -1,0 +1,64 @@
+id: event.bhima-slays-hidimba
+type: event
+kind: event
+names:
+  en: Bhima kills the rakshasa Hidimba and marries his sister
+  iast: Hiḍimbavadha
+  native: हिडिम्बवध
+summary: >-
+  In the Adi Parvan of the Mahabharata, the man-eating rakshasa Hidimba smells the sleeping Pandavas in the forest
+  after their escape and sends his sister to fetch them. She falls in love with Bhima, who stands guard, and takes a
+  human form to woo him; Bhima kills her brother when he attacks. With Yudhishthira's consent she lives with
+  Bhima by day and bears him Ghatotkacha.
+summaries:
+  kids: >-
+    In the forest a rakshasa named Hidimba wanted to eat the Pandavas. His sister went to catch them, but she fell in
+    love with Bhima instead. Bhima fought and killed her brother, then married her, and their son Ghatotkacha grew up
+    in no time into a mighty warrior.
+  teen: >-
+    The episode shows the Pandavas in hiding, with Bhima as their protector. Hidimba chooses her husband against her
+    brother's wishes, Yudhishthira sets the terms of the marriage, and their son Ghatotkacha promises to come when the
+    Pandavas need him, which he does in the war.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The rakshasa Hidimba, hungry for human flesh, sends his sister to find out who is sleeping in the forest; seeing
+      Bhima, she decides she wants him for her husband rather than obey her brother, and approaches him in a lovely
+      human form.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.1-17" }
+  - text: >-
+      Bhima drags the rakshasa away so that his brothers may sleep, wrestles him, and kills him by breaking him in
+      the middle, to the joy of the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.141.20-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.142.28-31" }
+  - text: >-
+      Yudhishthira lets Hidimba take Bhima with her by day on condition that she bring him back each night; she bears
+      a son who is grown at once, is named Ghatotkacha for his pot-shaped hairless head, and leaves for the north
+      promising to come when his fathers need him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.16-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.27-37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.1" }
+sequence: { corpus: mahabharata, book: 1, order: 139 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.hidimba }
+  - { kind: related-to, target: person.ghatotkacha }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.yudhishthira }
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

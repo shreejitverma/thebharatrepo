@@ -1,0 +1,75 @@
+id: event.draupadi-weds-pandavas
+type: event
+kind: event
+names:
+  en: Draupadi marries the five Pandavas
+  iast: Draupadīvivāha
+  native: द्रौपदीविवाह
+summary: >-
+  In the Adi Parvan of the Mahabharata, Kunti, not seeing what her sons have brought home, tells them to share it, and
+  Yudhishthira rules that Draupadi will be the wife of all five. Drupada objects that one wife of many men is against
+  custom and the Veda; Yudhishthira answers with the subtlety of dharma and his mother's word, and Vyasa privately
+  tells Drupada of the Pandavas' and Draupadi's former lives. The brothers then take her hand on successive days.
+summaries:
+  kids: >-
+    When Arjuna brought Draupadi home, Kunti told her sons to share what they had won before she saw her. To keep
+    their mother's word and keep the brothers together, Draupadi married all five Pandavas, one after another, after
+    the sage Vyasa explained to her father why it was right.
+  teen: >-
+    The marriage is debated inside the text itself. King Drupada calls it against custom; Yudhishthira appeals to an
+    ancient precedent and to his mother's command; Vyasa tells a story of a boon from Shiva and of earlier lives. The
+    epic gives each argument its voice and leaves the strangeness of the custom visible.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When Arjuna and Bhima announce Draupadi as alms, Kunti, from inside the hut, tells them to enjoy it together,
+      and only then sees the girl and regrets her words; Yudhishthira, seeing that all the brothers desire her and
+      fearing a split among them, declares that Draupadi will be the wife of them all.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.182.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.182.12-15" }
+  - text: >-
+      Drupada objects that many wives for one man are allowed but not many husbands for one woman, and that the
+      practice is against custom and the Veda; Yudhishthira answers that dharma is subtle, cites Jatila Gautami, who
+      is said to have married seven seers, and holds that the word of a mother, the highest of elders, is itself
+      dharma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.187.25-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.188.7-16" }
+  - text: >-
+      Vyasa tells Drupada in private that the Pandavas were once Indras and Draupadi the goddess Shri, and that in an
+      earlier life she asked Shiva five times for a husband and was granted five; Drupada consents, and the brothers
+      take her hand one by one, a day each, the seer saying that she became a maiden again each day.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.189.29-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.189.41-47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.1-14" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.182.1" }
+sequence: { corpus: mahabharata, book: 1, order: 182 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.panchala }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.shiva }
+  - { kind: succeeded, target: event.draupadi-svayamvara }
+tags:
+  - mahabharata
+  - panchala
+  - marriage
+review:
+  status: draft
+  author: claude-opus-5-5

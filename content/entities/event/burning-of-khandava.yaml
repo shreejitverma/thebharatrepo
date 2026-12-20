@@ -1,0 +1,66 @@
+id: event.burning-of-khandava
+type: event
+kind: event
+names:
+  en: The burning of the Khandava forest
+  iast: Khāṇḍavadāha
+  native: खाण्डवदाह
+summary: >-
+  In the Adi Parvan of the Mahabharata, Agni comes to Krishna and Arjuna as a brahmin and asks for the Khandava forest
+  as food; Indra guards it for his friend the serpent Takshaka and quenches every fire with rain. Armed by Agni with
+  the bow Gandiva and the discus, the two circle the burning forest in their chariots and strike down the creatures
+  that flee and the gods who come to its defence. The fire burns for six days; six beings are spared, among them the
+  asura Maya.
+summaries:
+  kids: >-
+    The fire god Agni was hungry and wanted to burn the Khandava forest, but Indra kept putting the fire out with rain.
+    Krishna and Arjuna agreed to help Agni, who gave Arjuna the bow Gandiva. They held off Indra while the forest burned
+    for six days, and they spared a builder named Maya, who later thanked them.
+  teen: >-
+    The burning of Khandava is one of the epic's hardest episodes. The text describes in plain detail the creatures
+    killed as they flee and the parents who die rather than leave their young, and also the gods' defeat and Indra's
+    gifts to the victors, and it tells all of this without passing a verdict of its own.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      A brahmin who reveals himself as Agni asks Krishna and Arjuna to let him consume the Khandava forest, which
+      Indra protects for the sake of the serpent Takshaka who lives there, putting out the fire with rain whenever it
+      is lit; he asks the two, skilled in weapons, to hold back the rain and the creatures.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.215.1-11" }
+  - text: >-
+      The two take up positions on either side of the forest in their chariots and kill the creatures wherever they
+      run; the text tells of beasts burnt and blinded, and of those who would not abandon their children or parents
+      and died with them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.217.1-6" }
+  - text: >-
+      When Krishna raises the discus against the asura Maya fleeing Takshaka's dwelling, Maya calls on Arjuna, who
+      grants him safety; the fire spares six beings in all, Ashvasena, Maya and four Sharngaka birds, and is sated
+      after six days, when Indra grants Arjuna the promise of his weapons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.219.35-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.225.8-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.215.1" }
+sequence: { corpus: mahabharata, book: 1, order: 215 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.agni }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.takshaka }
+  - { kind: preceded, target: event.maya-builds-the-hall }
+tags:
+  - mahabharata
+  - khandava
+review:
+  status: draft
+  author: claude-opus-5-5

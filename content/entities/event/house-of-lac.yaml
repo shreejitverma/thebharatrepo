@@ -1,0 +1,73 @@
+id: event.house-of-lac
+type: event
+kind: event
+names:
+  en: The house of lac at Varanavata
+  iast: Jatugṛha
+  native: जतुगृह
+  alternates:
+    - Lakshagriha
+summary: >-
+  In the Adi Parvan of the Mahabharata, Duryodhana has his minister Purochana build a house of lac, hemp and resin at
+  Varanavata for the Pandavas and Kunti, meaning to burn them in it. Warned by Vidura in veiled words and helped by a
+  digger he sends, the Pandavas live there a year, then set the house alight themselves, killing Purochana, and escape
+  by a tunnel; a Nishada woman and her five sons asleep inside are taken for their bodies.
+summaries:
+  kids: >-
+    Duryodhana had a house built from wax and other things that burn easily, and sent the Pandavas and their mother to
+    live in it, planning to set it on fire. Their uncle Vidura secretly warned them and sent a man to dig a tunnel.
+    The Pandavas lit the fire themselves and escaped through the tunnel.
+  teen: >-
+    The lac house is the first open attempt on the Pandavas' lives. Vidura warns Yudhishthira in a language others
+    cannot follow, and the brothers live on guard for a year. Their escape leaves the world believing them dead,
+    which sends them into hiding in the forest and in disguise.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Duryodhana takes his minister Purochana aside and tells him to go ahead to Varanavata and build a four-sided
+      house plastered with clay mixed with ghee, oil and lac and stocked with hemp, resin and wood, so that the
+      Pandavas, sent there by Dhritarashtra for a festival, can be burnt in it without suspicion.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.1-12" }
+  - text: >-
+      As the Pandavas leave, Vidura warns Yudhishthira in riddling words about a weapon not made of iron and a
+      creature that escapes the forest fire through its burrow; later a digger sent by Vidura tells them that
+      Purochana will set the house on fire on the fourteenth night of the dark fortnight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.133.18-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.135.1-6" }
+  - text: >-
+      After a year, on a night when Kunti feeds the brahmins and a Nishada woman with her five sons falls asleep drunk
+      in the house, Bhima sets fire to the place where Purochana sleeps, and the brothers and their mother escape
+      by the tunnel the digger has made; next morning the townspeople find Purochana and the Nishada woman and her
+      sons burnt, and send word to Dhritarashtra that the Pandavas are dead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.135.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.1-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.132.1" }
+sequence: { corpus: mahabharata, book: 1, order: 132 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.dhritarashtra }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5
