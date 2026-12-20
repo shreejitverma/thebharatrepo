@@ -1056,6 +1056,28 @@ describe('registries: corpora, houses and tellings', () => {
     expect(errors((r) => void (r.lineages![0].house = 'house.no-such-house'))).toEqual([`${root}/lineages/fixture-lunar-prose.yaml: house: unknown house house.no-such-house; houses are registered in content/houses.yaml`]);
   });
 
+  it("a house's root is a person of its corpus, and the root of one house at most", () => {
+    const house = { id: 'house.a-house', label: 'A house', corpus: 'a-saga' };
+    expect(HouseSchema.safeParse({ ...house, root: 'person.a-king' }).success).toBe(true);
+    expect(issues(HouseSchema.safeParse({ ...house, root: 'polity.a-kingdom' }))).toEqual(['a root is a person entity id, such as person.something']);
+    expect(errors((r) => void (r.houses![1].data.root = f('garen')))).toEqual([]);
+    expect(errors((r) => void (r.houses![1].data.root = f('no-such-person')))).toEqual([`${root}/houses.yaml: root: unknown entity ${f('no-such-person')}`]);
+    // Past the schema, as a re-imported record would be: an entity that is not a person.
+    expect(errors((r) => void (r.houses![1].data.root = 'event.fixture-war'))).toEqual([`${root}/houses.yaml: root: event.fixture-war is not a person`]);
+    expect(
+      errors((r) => {
+        r.corpora!.push({ file: `${root}/corpora.yaml`, data: { id: 'another-saga', label: 'Another saga' } });
+        Object.assign(r.houses![1].data, { corpus: 'another-saga', root: f('garen') });
+      }),
+    ).toEqual([`${root}/houses.yaml: root: ${f('garen')} is not of corpus another-saga, the house's corpus`]);
+    expect(
+      errors((r) => {
+        r.houses![0].data.root = f('garen');
+        r.houses![1].data.root = f('garen');
+      }),
+    ).toEqual([`${root}/houses.yaml: root: ${f('garen')} is already the root of ${LUNAR}; a person is the root of one house at most`]);
+  });
+
   it('a corpus has one default telling, and the registry lists its own default first', () => {
     expect(defaultTelling(g.tellings.values(), 'fixture-epic')?.id).toBe(MAIN);
     expect(defaultTelling(g.tellings.values(), 'another')).toBeUndefined();

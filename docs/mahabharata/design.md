@@ -108,7 +108,7 @@ It counts only what the narrator simply states: a spoken bond, a bond whose stat
 |------|-----|
 | `content/corpora.yaml` | `{ id, label }` |
 | `content/tellings.yaml` | `{ id, label, family, text?, corpus?, editions, default? }` |
-| `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote? }` |
+| `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote?, root? }` |
 | `content/dating-profiles.yaml` | `{ id, label, corpus, anchor, reckonings, phases }` |
 | `content/clusters.yaml` | `{ id, label, summary, hub, corpus, kind, rule? }` |
 | `content/lineages/<slug>.yaml` | `{ id, kind?, house, telling, context, source, sharedBonds?, members, review }` |

@@ -57,7 +57,7 @@ export interface ExportEntity {
 }
 
 export interface ExportTelling { id: string; label: string; text?: string; family: string; corpus?: string; editions: string[]; default?: true }
-export interface ExportHouse { id: string; label: string; corpus: string; polity?: string; polityNote?: string }
+export interface ExportHouse { id: string; label: string; corpus: string; polity?: string; polityNote?: string; root?: string }
 
 export interface ExportLineage {
   id: string;
