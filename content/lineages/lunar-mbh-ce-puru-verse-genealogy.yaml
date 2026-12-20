@@ -1,0 +1,479 @@
+# The verse genealogy of the Puru line (1.89), which Vaishampayana recites when Janamejaya asks for the kings who
+# made Puru's line. It runs from Puru to the three sons of Pratipa and gives Pratipa no father: the text passes from
+# the sons of Dhritarashtra, son of Janamejaya, to Pratipa's sons, so Pratipa follows Puru as a descendant. The
+# names Pravasu (prapūrvaṃ vasum, 1.89.15), Muni (munim, 1.89.44) and Jana and Rupin (janarūpiṇau, 1.89.28) are
+# the ledger's readings, which the son counts of those verses support. The prose genealogy of the same house is
+# lineage.lunar-mbh-ce-prose-genealogy; the two disagree in many places and each is recorded as it stands.
+id: lineage.lunar-mbh-ce-puru-verse-genealogy
+house: house.lunar
+telling: mbh-ce
+context: >-
+  After the tale of Yayati, Janamejaya asks Vaishampayana about the kings who continued Puru's line, and
+  Vaishampayana recites it in verse from Puru to Pratipa's sons Devapi, Shantanu and Bahlika.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.4-53" }
+members:
+  - entity: person.puru
+    locator: "1.89.4-5"
+  - node: pravira
+    name: { en: "Pravira", iast: "Pravīra" }
+    link: child
+    mother: { name: { en: "Paushti", iast: "Pauṣṭī" } }
+    locator: "1.89.5"
+  - node: ishvara-puru-son
+    name: { en: "Ishvara", iast: "Īśvara" }
+    link: child
+    parent: person.puru
+    mother: { name: { en: "Paushti", iast: "Pauṣṭī" } }
+    locator: "1.89.5"
+  - node: raudrashva
+    name: { en: "Raudrashva", iast: "Raudrāśva" }
+    link: child
+    parent: person.puru
+    mother: { name: { en: "Paushti", iast: "Pauṣṭī" } }
+    locator: "1.89.5"
+  - node: manasyu
+    name: { en: "Manasyu", iast: "Manasyu" }
+    link: child
+    parent: pravira
+    mother: { name: { en: "Shyeni", iast: "Śyenī" } }
+    locator: "1.89.6"
+  - node: subhru
+    name: { en: "Subhru", iast: "Subhrū" }
+    link: child
+    mother: { name: { en: "Sauviri", iast: "Sauvīrī" } }
+    locator: "1.89.7"
+  - node: samhanana
+    name: { en: "Samhanana", iast: "Saṃhanana" }
+    link: child
+    parent: manasyu
+    mother: { name: { en: "Sauviri", iast: "Sauvīrī" } }
+    locator: "1.89.7"
+  - node: vagmin
+    name: { en: "Vagmin", iast: "Vāgmin" }
+    link: child
+    parent: manasyu
+    mother: { name: { en: "Sauviri", iast: "Sauvīrī" } }
+    locator: "1.89.7"
+  - node: richepu
+    name: { en: "Richepu", iast: "Ṛcepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8-9"
+  - node: kakshepu
+    name: { en: "Kakshepu", iast: "Kakṣepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8-9"
+  - node: krikanepu
+    name: { en: "Krikanepu", iast: "Kṛkaṇepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8-9"
+  - node: sthandilepu
+    name: { en: "Sthandilepu", iast: "Sthaṇḍilepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8-9"
+  - node: vanepu
+    name: { en: "Vanepu", iast: "Vanepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8-9"
+  - node: sthalepu
+    name: { en: "Sthalepu", iast: "Sthalepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8-9"
+  - node: tejepu
+    name: { en: "Tejepu", iast: "Tejepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8; 1.89.10"
+  - node: satyepu
+    name: { en: "Satyepu", iast: "Satyepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8; 1.89.10"
+  - node: dharmepu
+    name: { en: "Dharmepu", iast: "Dharmepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8; 1.89.10"
+  - node: samnatepu
+    name: { en: "Samnatepu", iast: "Saṃnatepu" }
+    link: child
+    parent: raudrashva
+    mother: { name: { en: "an unnamed apsaras" } }
+    locator: "1.89.8; 1.89.10"
+  - node: matinara
+    name: { en: "Matinara", iast: "Matināra" }
+    link: child
+    parent: richepu
+    locator: "1.89.11"
+  - node: tamsu
+    name: { en: "Tamsu", iast: "Taṃsu" }
+    link: child
+    locator: "1.89.11"
+  - node: mahat-matinara-son
+    name: { en: "Mahat", iast: "Mahat" }
+    link: child
+    parent: matinara
+    locator: "1.89.11"
+  - node: atiratha-matinara-son
+    name: { en: "Atiratha", iast: "Atiratha" }
+    link: child
+    parent: matinara
+    locator: "1.89.11"
+  - node: druhyu-matinara-son
+    name: { en: "Druhyu", iast: "Druhyu" }
+    link: child
+    parent: matinara
+    locator: "1.89.11"
+  - node: ilina
+    name: { en: "Ilina", iast: "Ilina" }
+    link: child
+    parent: tamsu
+    locator: "1.89.13"
+  - entity: person.dushyanta
+    link: child
+    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī" } }
+    locator: "1.89.14-15"
+  - node: shura-ilina-son
+    name: { en: "Shura", iast: "Śūra" }
+    link: child
+    parent: ilina
+    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī" } }
+    locator: "1.89.14-15"
+  - node: bhima-ilina-son
+    name: { en: "Bhima", iast: "Bhīma" }
+    link: child
+    parent: ilina
+    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī" } }
+    locator: "1.89.14-15"
+  - node: pravasu
+    name: { en: "Pravasu", iast: "Pravasu" }
+    link: child
+    parent: ilina
+    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī" } }
+    locator: "1.89.14-15"
+  - node: vasu-ilina-son
+    name: { en: "Vasu", iast: "Vasu" }
+    link: child
+    parent: ilina
+    mother: { name: { en: "Rathantari", iast: "Rathaṃtarī" } }
+    locator: "1.89.14-15"
+  - entity: person.bharata-son-of-dushyanta
+    link: child
+    parent: person.dushyanta
+    mother: { entity: person.shakuntala }
+    locator: "1.89.16"
+  - node: bhumanyu
+    name: { en: "Bhumanyu", iast: "Bhumanyu" }
+    link: child
+    locator: "1.89.18"
+  - node: vitatha
+    name: { en: "Vitatha", iast: "Vitatha" }
+    link: child
+    locator: "1.89.20"
+  - node: suhotra-bhumanyu-son
+    name: { en: "Suhotra", iast: "Suhotra" }
+    link: child
+    parent: bhumanyu
+    mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī" } }
+    locator: "1.89.21"
+  - node: suhotri
+    name: { en: "Suhotri", iast: "Suhotṛ" }
+    link: child
+    parent: bhumanyu
+    mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī" } }
+    locator: "1.89.21"
+  - node: suhavis
+    name: { en: "Suhavis", iast: "Suhavis" }
+    link: child
+    parent: bhumanyu
+    mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī" } }
+    locator: "1.89.21"
+  - node: suyajus
+    name: { en: "Suyajus", iast: "Suyajus" }
+    link: child
+    parent: bhumanyu
+    mother: { name: { en: "Pushkarini", iast: "Puṣkariṇī" } }
+    locator: "1.89.21"
+  - node: ajamidha
+    name: { en: "Ajamidha", iast: "Ajamīḍha" }
+    link: child
+    parent: suhotra-bhumanyu-son
+    mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī" } }
+    locator: "1.89.26"
+  - node: sumidha
+    name: { en: "Sumidha", iast: "Sumīḍha" }
+    link: child
+    parent: suhotra-bhumanyu-son
+    mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī" } }
+    locator: "1.89.26"
+  - node: purumidha
+    name: { en: "Purumidha", iast: "Purumīḍha" }
+    link: child
+    parent: suhotra-bhumanyu-son
+    mother: { name: { en: "Aikshvaki", iast: "Aikṣvākī" } }
+    locator: "1.89.26"
+  - node: riksha-ajamidha-son
+    name: { en: "Riksha", iast: "Ṛkṣa" }
+    link: child
+    parent: ajamidha
+    mother: { name: { en: "Dhumini", iast: "Dhūminī" } }
+    locator: "1.89.27-28"
+  - node: dushyanta-ajamidha-son
+    name: { en: "Dushyanta", iast: "Duḥṣanta" }
+    link: child
+    parent: ajamidha
+    mother: { name: { en: "Nili", iast: "Nīlī" } }
+    locator: "1.89.27-28"
+  - node: parameshthin
+    name: { en: "Parameshthin", iast: "Parameṣṭhin" }
+    link: child
+    parent: ajamidha
+    mother: { name: { en: "Nili", iast: "Nīlī" } }
+    locator: "1.89.27-28"
+  - node: jahnu
+    name: { en: "Jahnu", iast: "Jahnu" }
+    link: child
+    parent: ajamidha
+    mother: { name: { en: "Keshini", iast: "Keśinī" } }
+    locator: "1.89.27-28"
+  - node: jana-ajamidha-son
+    name: { en: "Jana", iast: "Jana" }
+    link: child
+    parent: ajamidha
+    mother: { name: { en: "Keshini", iast: "Keśinī" } }
+    locator: "1.89.27-28"
+  - node: rupin
+    name: { en: "Rupin", iast: "Rūpin" }
+    link: child
+    parent: ajamidha
+    mother: { name: { en: "Keshini", iast: "Keśinī" } }
+    locator: "1.89.27-28"
+  - entity: person.samvarana
+    link: child
+    parent: riksha-ajamidha-son
+    locator: "1.89.30"
+  - entity: person.kuru
+    link: child
+    mother: { entity: person.tapati }
+    locator: "1.89.42"
+  - node: ashvavant
+    name: { en: "Ashvavant", iast: "Aśvavant" }
+    link: child
+    mother: { name: { en: "Vahini", iast: "Vāhinī" } }
+    locator: "1.89.44"
+  - node: abhishvant
+    name: { en: "Abhishvant", iast: "Abhiṣvant" }
+    link: child
+    parent: person.kuru
+    mother: { name: { en: "Vahini", iast: "Vāhinī" } }
+    locator: "1.89.44"
+  - node: chitraratha-kuru-son
+    name: { en: "Chitraratha", iast: "Citraratha" }
+    link: child
+    parent: person.kuru
+    mother: { name: { en: "Vahini", iast: "Vāhinī" } }
+    locator: "1.89.44"
+  - node: muni-kuru-son
+    name: { en: "Muni", iast: "Muni" }
+    link: child
+    parent: person.kuru
+    mother: { name: { en: "Vahini", iast: "Vāhinī" } }
+    locator: "1.89.44"
+  - node: janamejaya-kuru-son
+    name: { en: "Janamejaya", iast: "Janamejaya" }
+    link: child
+    parent: person.kuru
+    mother: { name: { en: "Vahini", iast: "Vāhinī" } }
+    locator: "1.89.44"
+  - node: parikshit-kuru-line
+    name: { en: "Parikshit", iast: "Parikṣit" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45"
+  - node: shabalashva
+    name: { en: "Shabalashva", iast: "Śabalāśva" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45"
+  - node: abhiraja
+    name: { en: "Abhiraja", iast: "Abhirāja" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45"
+  - node: viraja-abhishvant-son
+    name: { en: "Viraja", iast: "Virāja" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45"
+  - node: shalmala
+    name: { en: "Shalmala", iast: "Śalmala" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45"
+  - node: uccaihshravas-abhishvant-son
+    name: { en: "Uccaihshravas", iast: "Uccaiḥśravas" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45-46"
+  - node: bhadrakara
+    name: { en: "Bhadrakara", iast: "Bhadrakāra" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45-46"
+  - node: jitari
+    name: { en: "Jitari", iast: "Jitāri" }
+    link: child
+    parent: abhishvant
+    locator: "1.89.45-46"
+  - node: janamejaya-parikshit-kuru-line-son
+    name: { en: "Janamejaya", iast: "Janamejaya" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47"
+  - node: kakshasena
+    name: { en: "Kakshasena", iast: "Kakṣasena" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47-48"
+  - node: ugrasena-parikshit-son
+    name: { en: "Ugrasena", iast: "Ugrasena" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47-48"
+  - node: chitrasena-parikshit-son
+    name: { en: "Chitrasena", iast: "Citrasena" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47-48"
+  - node: indrasena-parikshit-son
+    name: { en: "Indrasena", iast: "Indrasena" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47-48"
+  - node: sushena-parikshit-son
+    name: { en: "Sushena", iast: "Suṣeṇa" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47-48"
+  - node: bhimasena-parikshit-son
+    name: { en: "Bhimasena", iast: "Bhīmasena" }
+    link: child
+    parent: parikshit-kuru-line
+    locator: "1.89.47-48"
+  - node: dhritarashtra-janamejaya-son
+    name: { en: "Dhritarashtra", iast: "Dhṛtarāṣṭra" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49"
+  - node: pandu-janamejaya-son
+    name: { en: "Pandu", iast: "Pāṇḍu" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49"
+  - node: bahlika-janamejaya-son
+    name: { en: "Bahlika", iast: "Bāhlīka" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49"
+  - node: nishadha-janamejaya-son
+    name: { en: "Nishadha", iast: "Niṣadha" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49-50"
+  - node: jambunada
+    name: { en: "Jambunada", iast: "Jāmbūnada" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49-50"
+  - node: kundodara
+    name: { en: "Kundodara", iast: "Kuṇḍodara" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49-50"
+  - node: padati
+    name: { en: "Padati", iast: "Padāti" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49-50"
+  - node: vasati-janamejaya-son
+    name: { en: "Vasati", iast: "Vasāti" }
+    link: child
+    parent: janamejaya-parikshit-kuru-line-son
+    locator: "1.89.49-50"
+  - node: kundika
+    name: { en: "Kundika", iast: "Kuṇḍika" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: hastin-dhritarashtra-son
+    name: { en: "Hastin", iast: "Hastin" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: vitarka
+    name: { en: "Vitarka", iast: "Vitarka" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: kratha-dhritarashtra-son
+    name: { en: "Kratha", iast: "Krātha" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: kundala
+    name: { en: "Kundala", iast: "Kuṇḍala" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: havihshravas
+    name: { en: "Havihshravas", iast: "Haviḥśravas" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: indrabha
+    name: { en: "Indrabha", iast: "Indrābha" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: sumanyu
+    name: { en: "Sumanyu", iast: "Sumanyu" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - node: aparajita-dhritarashtra-son
+    name: { en: "Aparajita", iast: "Aparājita" }
+    link: child
+    parent: dhritarashtra-janamejaya-son
+    locator: "1.89.51"
+  - entity: person.pratipa
+    link: descendant
+    parent: person.puru
+    locator: "1.89.52; 1.89.54"
+  - node: devapi
+    name: { en: "Devapi", iast: "Devāpi" }
+    link: child
+    locator: "1.89.52"
+  - entity: person.shantanu
+    link: child
+    parent: person.pratipa
+    locator: "1.89.52"
+  - node: bahlika-pratipa-son
+    name: { en: "Bahlika", iast: "Bāhlīka" }
+    link: child
+    parent: person.pratipa
+    locator: "1.89.52"
+review: { status: draft, author: claude-opus-5-5 }
