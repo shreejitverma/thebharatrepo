@@ -1,0 +1,30 @@
+id: person.ramachandra-narayan-dandekar
+type: person
+kind: science
+names:
+  en: Ramachandra Narayan Dandekar
+  native: रामचंद्र नारायण दांडेकर
+  nativeLang: mr
+  alternates:
+    - R. N. Dandekar
+summary: >-
+  R. N. Dandekar (17 March 1909 to 11 December 2001) was an Indian Sanskritist and Vedic scholar. For the
+  Pune critical edition of the Mahabharata he edited the Anushasanaparvan, published in 1966, the year the
+  edition was completed.
+region: Pune
+datings:
+  - method: documentary
+    range: { earliest: "1909", latest: "2001", precision: year, circa: false }
+    grade: B
+    label: Lifespan (17 March 1909 to 11 December 2001)
+    sources:
+      - src.deshpande-2002-professor-r-n-dandekar
+claims:
+  - text: Dandekar edited the Anushasanaparvan, volume 17 of the Pune critical edition, published in 1966.
+    grade: A
+    sources:
+      - src.sukthankar-1933-mahabharata-critical-edition
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: Editor of the Anushasanaparvan (1966) }
+tags: [mahabharata, critical-edition, indology, vedic-studies]
+review: { status: draft, author: "claude-opus-5-5" }

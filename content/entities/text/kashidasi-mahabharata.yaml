@@ -1,0 +1,55 @@
+id: text.kashidasi-mahabharata
+type: text
+kind: text
+names:
+  en: Kashidasi Mahabharata
+  iast: Kāśīdāsī Mahābhārata
+  native: কাশীদাসী মহাভারত
+  nativeLang: bn
+  alternates:
+    - Kashiram Das's Mahabharata
+summary: >-
+  The Kashidasi Mahabharata is a Bengali verse retelling also known as Pandavvijay. Sukumar Sen attributes
+  its opening books to Kashiram Das and traces the rest to several poets, including Kashiram's nephew
+  Nandaram.
+summaries:
+  kids: >-
+    Many poets helped tell the story of the Mahabharata in Bengali verse. Readers know this version by
+    the name of the poet who wrote its opening books.
+  teen: >-
+    Sen distinguishes the four books he credits to Kashiram from the later contributions gathered under
+    the same name. The printed poem also reflects choices made by its editor.
+region: Bengal
+datings:
+  - method: textual-internal
+    range: { earliest: "1601 CE", latest: "1610 CE", precision: decade, circa: true }
+    grade: C
+    label: Composition of Kashiram's four books according to Sukumar Sen
+    sources:
+      - { id: src.sen-1960-history-of-bengali-literature, locator: "pp. 132-133" }
+    note: Sen dates Kashiram's contribution to the opening decade of the seventeenth century. He gives no date for the assembly of the whole poem.
+claims:
+  - text: >-
+      Sen calls it the most famous literary work of the seventeenth century in Bengali and second in
+      popularity only to Krittivasa's Ramayana.
+    grade: B
+    sources:
+      - { id: src.sen-1960-history-of-bengali-literature, locator: "pp. 132-133" }
+  - text: >-
+      In Sen's account, Kashiram supplied the opening four books and Nandaram the next two or three.
+      Material from Nityananda Ghosh and other poets completes the compilation.
+    grade: B
+    sources:
+      - { id: src.sen-1960-history-of-bengali-literature, locator: "pp. 132-133" }
+  - text: >-
+      Sen reports that the Serampore Mission Press issued the opening book for Fort William College
+      students in 1802 to 1804. He also records Jayagopal Tarkalankar's edition of the complete poem at
+      Serampore in 1836.
+    grade: B
+    sources:
+      - { id: src.sen-1960-history-of-bengali-literature, locator: "p. 180 and note 1" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Bengali verse retelling }
+  - { kind: related-to, target: event.serampore-prints-kasiram-mahabharata, note: Early printing at Serampore }
+tags: [mahabharata, retelling, bengali, bhakti]
+review: { status: draft, author: "claude-opus-5-5" }

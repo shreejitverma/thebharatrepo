@@ -1,0 +1,24 @@
+id: person.franklin-edgerton
+type: person
+kind: science
+names:
+  en: Franklin Edgerton
+summary: >-
+  Franklin Edgerton (1885 to 1963) was an American Sanskritist and linguist. For the Pune critical edition of
+  the Mahabharata he edited the Sabhaparvan, published in 1944.
+datings:
+  - method: documentary
+    range: { earliest: "1885", latest: "1963", precision: year, circa: false }
+    grade: B
+    label: Lifespan
+    sources:
+      - src.karttunen-2006-edgerton-franklin
+claims:
+  - text: Edgerton edited the Sabhaparvan, volume 2 of the Pune critical edition, published in 1944.
+    grade: A
+    sources:
+      - src.sukthankar-1933-mahabharata-critical-edition
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: Editor of the Sabhaparvan (1944) }
+tags: [mahabharata, critical-edition, indology]
+review: { status: draft, author: "claude-opus-5-5" }

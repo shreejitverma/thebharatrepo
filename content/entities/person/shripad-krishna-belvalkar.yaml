@@ -1,0 +1,47 @@
+id: person.shripad-krishna-belvalkar
+type: person
+kind: science
+names:
+  en: Shripad Krishna Belvalkar
+  native: श्रीपाद कृष्ण बेलवलकर
+  nativeLang: mr
+  alternates:
+    - S. K. Belvalkar
+summary: >-
+  S. K. Belvalkar was a Sanskrit scholar who succeeded V. S. Sukthankar as general editor of the Pune
+  critical edition of the Mahabharata in April 1943 and served until March 1961. He edited the
+  Bhishmaparvan, the Shantiparvan and the last four books himself.
+region: Pune
+datings:
+  - method: documentary
+    range: { earliest: "1915", latest: "1961", precision: year, circa: false }
+    grade: A
+    label: Dated scholarly work, from his 1915 translation to the end of his general editorship in 1961
+    sources:
+      - src.belvalkar-1915-ramas-later-history
+      - src.sukthankar-1933-mahabharata-critical-edition
+    note: This dates his recorded scholarly activity; his birth and death dates are not recorded here.
+claims:
+  - text: >-
+      He was general editor of the critical edition from April 1943 to March 1961, after Sukthankar and before
+      P. L. Vaidya.
+    grade: A
+    sources:
+      - src.burrow-1952-mahabharata-critical-edition-review
+      - src.sukthankar-1933-mahabharata-critical-edition
+  - text: >-
+      He edited the Bhishmaparvan, the four volumes of the Shantiparvan, and the final volume containing the
+      Ashramavasika, Mausala, Mahaprasthanika and Svargarohana books (1959).
+    grade: A
+    sources:
+      - src.sukthankar-1933-mahabharata-critical-edition
+  - text: >-
+      In 1915 he published an English translation of Bhavabhuti's Uttararamacarita in the Harvard Oriental
+      Series.
+    grade: A
+    sources:
+      - src.belvalkar-1915-ramas-later-history
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: "General editor from 1943 to 1961 and editor of the Bhishmaparvan, Shantiparvan and last four books" }
+tags: [mahabharata, critical-edition, indology, bori]
+review: { status: draft, author: "claude-opus-5-5" }

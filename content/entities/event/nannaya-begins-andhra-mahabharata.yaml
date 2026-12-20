@@ -18,18 +18,19 @@ region: Vengi, coastal Andhra Pradesh
 datings:
   - method: textual-internal
     range:
-      earliest: 1022 CE
-      latest: 1061 CE
+      earliest: "1018 CE"
+      latest: "1066 CE"
       precision: century
       circa: true
-    grade: B
-    label: Reign of Rajaraja Narendra
+    grade: C
+    label: Estimates based on Nannaya’s royal patron
     sources:
       - id: src.narayanarao-2002-classical-telugu-poetry
         locator: Nannaya
-      - src.pollock-2006-language-of-the-gods
-    note: The poem names Rajaraja Narendra as patron. The reign supplies the working interval for
-      the undertaking.
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxv-xxvi" }
+    note: >-
+      Narayana Rao and Shulman name Rajaraja Narendra (1018 to 1061). Sukthankar names Vishnuvardhana
+      (1022 to 1066) and places the adaptation around 1025. The range allows for both accounts.
 claims:
   - text: Nannaya completed the opening two books and part of the forest book.
     grade: B
@@ -41,6 +42,13 @@ claims:
     sources:
       - id: src.narayanarao-2002-classical-telugu-poetry
         locator: Nannaya
+  - text: >-
+      Sukthankar uses Nannaya to study the eleventh-century Telugu branch of the Southern recension. The
+      stanza count Nannaya reports for the Adiparvan suggests a source about as long as the surviving
+      southern copies.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxvi-xxvii" }
 relations:
   - kind: related-to
     target: person.nannaya
@@ -48,6 +56,8 @@ relations:
     target: text.mahabharata
   - kind: related-to
     target: polity.eastern-chalukya-dynasty-of-vengi
+  - kind: related-to
+    target: text.mahabharata-southern-recension
 tags:
   - bhakti
   - telugu

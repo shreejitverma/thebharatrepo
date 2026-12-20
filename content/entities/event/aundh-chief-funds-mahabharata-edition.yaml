@@ -1,0 +1,29 @@
+id: event.aundh-chief-funds-mahabharata-edition
+type: event
+kind: science
+names:
+  en: The Chief of Aundh offers to fund a critical Mahabharata at the Bhandarkar Institute
+summary: >-
+  At a general meeting of the Bhandarkar Oriental Research Institute on 6 July 1918, its president-elect,
+  Balasaheb Pant Pratinidhi, Chief of Aundh, urged the preparation of a critical and illustrated edition of
+  the Mahabharata and offered a lakh of rupees in annual grants towards it. The institute accepted.
+region: Pune
+location: { name: "Bhandarkar Oriental Research Institute, Pune", lat: 18.5192, lon: 73.8300 }
+datings:
+  - method: documentary
+    range: { earliest: "1918", latest: "1918", precision: day, circa: false }
+    grade: B
+    label: General meeting of the institute, 6 July 1918
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. ii-iii" }
+claims:
+  - text: >-
+      On the strength of this promise the institute appealed to Indian governments, princes and donors for the
+      much larger sum the edition required.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. iii" }
+relations:
+  - { kind: related-to, target: event.bori-starts-mahabharata-collation, note: The collation began the following April }
+tags: [mahabharata, critical-edition, bori, patronage]
+review: { status: draft, author: "claude-opus-5-5" }

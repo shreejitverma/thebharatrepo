@@ -1,0 +1,47 @@
+id: text.shankara-bhagavad-gita-bhashya
+type: text
+kind: dharma
+names:
+  en: Shankara's Commentary on the Bhagavad Gita
+  iast: Gītābhāṣya (Śaṅkara)
+  native: गीताभाष्य
+  alternates:
+    - Shankara's Gita Bhashya
+summary: >-
+  Shankara reads the Bhagavad Gita as a teacher of Advaita Vedanta. His commentary explores how people can
+  act for the benefit of others while learning to let go of their attachment to results.
+datings:
+  - method: textual-internal
+    range: { earliest: "788 CE", latest: "820 CE", precision: decade, circa: true }
+    grade: C
+    label: Possible composition under the older scholarly chronology
+    sources:
+      - { id: src.dalal-2021-shankara, locator: "section 1" }
+    note: Dalal reports these dates for Shankara. They give only an outer limit for his commentary.
+  - method: textual-internal
+    range: { earliest: "700 CE", latest: "750 CE", precision: decade, circa: true }
+    grade: C
+    label: Possible composition under Nakamura's chronology
+    sources:
+      - { id: src.dalal-2021-shankara, locator: "section 1" }
+    note: >-
+      Nakamura places the author in the first half of the eighth century. Dalal also reports Potter's
+      earlier estimate around the turn of that century. The commentary has no independent date here.
+claims:
+  - text: >-
+      Shankara commented on all three parts of the Advaita canon, the Gita, the principal Upanishads
+      and the Brahmasutras.
+    grade: B
+    sources:
+      - { id: src.dalal-2021-shankara, locator: "section 1" }
+  - text: >-
+      Dalal explains that in Shankara's reading of the Gita, karma yoga involves offering one's actions
+      to God and accepting their results with equanimity.
+    grade: B
+    sources:
+      - { id: src.dalal-2021-shankara, locator: "section 4.1" }
+relations:
+  - { kind: authored-by, target: person.adi-shankara }
+  - { kind: commented-on, target: text.bhagavad-gita }
+tags: [bhagavad-gita, commentary, advaita, vedanta]
+review: { status: draft, author: "claude-opus-5-5" }

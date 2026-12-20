@@ -1,0 +1,35 @@
+id: event.winternitz-calls-for-mahabharata-critical-edition
+type: event
+kind: science
+names:
+  en: Moriz Winternitz calls for a critical edition of the Mahabharata
+summary: >-
+  In Paris in 1897, Moriz Winternitz used South Indian manuscripts to make the case for a critical
+  Mahabharata at the Eleventh International Congress of Orientalists. Sukthankar credits him with bringing
+  the proposal into sharp focus.
+region: Paris
+location: { name: "Paris", lat: 48.8566, lon: 2.3522 }
+datings:
+  - method: documentary
+    range: { earliest: "1897", latest: "1897", precision: year, circa: false }
+    grade: B
+    label: Eleventh International Congress of Orientalists, Paris
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. i" }
+claims:
+  - text: >-
+      Winternitz repeated the call at the next two congresses, proposing a Sanskrit Epic Text Society at Rome
+      in 1899 and pressing the case again at Hamburg in 1902.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. i" }
+  - text: >-
+      Winternitz recalled that many colleagues doubted the project could succeed. They wanted an edition
+      of the southern text and thought the Calcutta and Bombay editions already met the need in the north.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. i" }
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: Winternitz advocated a critical edition }
+tags: [mahabharata, critical-edition, indology, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }
