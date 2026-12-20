@@ -98,6 +98,7 @@ bonds:
     target: person.shura
     relation: grandparent
     telling: harivamsha-ce
+    sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19; HV 24.27" }
     note: His mother Shrutadeva is Shura's daughter.
 tags:

@@ -264,7 +264,7 @@ members:
     link: child
     parent: person.shura
     locator: "HV 24.19"
-  - node: shamika
+  - node: shamika-son-of-shura
     name: { en: "Shamika", iast: "Śamīka" }
     link: child
     parent: person.shura
@@ -391,7 +391,7 @@ members:
   - node: ajatashatru-son-of-shamika
     name: { en: "Ajatashatru", iast: "Ajātaśatru" }
     link: child
-    parent: shamika
+    parent: shamika-son-of-shura
     locator: "HV 24.33"
   - entity: person.balarama
     link: child

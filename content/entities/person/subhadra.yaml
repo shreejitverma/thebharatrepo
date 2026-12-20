@@ -42,13 +42,6 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.103" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.3" }
 bonds:
-  - bond: kin-of
-    target: person.krishna
-    relation: sibling
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.85" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.58" }
   - bond: child-of
     target: person.vasudeva-son-of-shura
     role: father

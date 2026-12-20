@@ -70,12 +70,6 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.100" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.85" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.58-59" }
-  - bond: kin-of
-    target: person.krishna
-    relation: maternal-uncle
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.100" }
   - bond: spouse-of
     target: person.uttara-daughter-of-virata
     telling: mbh-ce
