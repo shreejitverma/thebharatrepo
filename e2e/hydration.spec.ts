@@ -20,8 +20,12 @@ interface Archive {
 /** Fixture persons (e2e/fixtures/content) whose line of descent has a rung reached by a cited parent link. */
 const FIXTURE_LADDERS = ['/archive/person/fixture-osha'];
 
-/** The pages are split over this many tests, so they spread over the workers. */
-const SHARDS = 8;
+/**
+ * The pages are split over this many tests, so they spread over the workers and each stays well inside its timeout.
+ * The page list grows with the content (every image and every bond adds a page, loaded in English and Hindi): at 8 tests
+ * a WebKit sample took about 90 s, its whole slow-test budget, and timed out with no hydration error.
+ */
+const SHARDS = 32;
 
 const entityPath = (id: string) => `/archive/${id.replace('.', '/')}`;
 const byKey = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
