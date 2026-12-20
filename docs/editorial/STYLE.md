@@ -925,12 +925,14 @@ A story corpus is the body of tellings of one story.
 
 A house is a line of descent a corpus tells of.
 
-- The registry of houses is `content/houses.yaml`, one row per house: `id` (written `house.<slug>`), `label`, `corpus` and, optionally, `polity` and `polityNote`.
+- The registry of houses is `content/houses.yaml`, one row per house: `id` (written `house.<slug>`), `label`, `corpus` and, optionally, `polity`, `polityNote` and `root`.
 - A house is not a polity entity.
   Where a historical polity bears the same name, the house may point at it with `polity`, an existing polity entity, and say in `polityNote` how the two stand to each other.
   `polityNote` needs `polity`.
   The polity's record is never rewritten as the story's house.
 - A lineage names its house (section 19).
+- `root` names the person a younger house begins with when the recitations of an older line run on through it, such as the Kuru house of Hastinapura from Shantanu within the Lunar line.
+  It must be an existing person entity of the house's corpus, and a person is the root of one house at most.
 
 ```yaml
 - id: house.<slug>
@@ -938,7 +940,18 @@ A house is a line of descent a corpus tells of.
   corpus: <corpus id>
   polity: polity.<a historical polity of the same name>
   polityNote: <how the house of the story and the polity of history stand to each other>
+  root: person.<the person the house begins with>
 ```
+
+The epic hubs group their characters by house, and each named house has a tree (`src/lib/epics/houses.ts`).
+
+- A person a recitation names is of that recitation's house; a person several houses' recitations name is of the first house by id.
+- Everyone else is of their household father's house (birth, legal, adoptive, foster, ritual or unstated parentage), or failing a household father with a house, their household mother's.
+  A divine, boon, emanation or begetter parent makes nobody a member of a house.
+- A rooted house holds its root and every person whose house the rule above traces to the root, even a person the recitation of an older house names.
+  Persons above the root stay where the recitations put them, and the rooted house's own recitations still name members of it.
+- Where one root descends from another, the trace stops at the first root it meets, so the nearer root's house holds the persons below it.
+- A rooted house with members has a tree even before a recitation of its own is entered.
 
 An entity may say where it stands in its story's own order with `sequence`:
 
