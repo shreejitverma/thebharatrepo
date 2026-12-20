@@ -1,0 +1,36 @@
+id: text.dutt-mahabharata-translation
+type: text
+kind: text
+names:
+  en: Manmatha Nath Dutt's Mahabharata Translation
+  alternates:
+    - A Prose English Translation of the Mahabharata
+summary: >-
+  Manmatha Nath Dutt's "A Prose English Translation of the Mahabharata", described on its title pages as
+  translated literally from the original Sanskrit text, was edited and published by Dutt at Calcutta in
+  numbered volumes, from the Adi Parva in 1895 to the Ashwamedha and Ashramavasika Parvas in 1905.
+datings:
+  - method: documentary
+    range: { earliest: "1895", latest: "1905", precision: year, circa: false }
+    grade: A
+    label: Dated title pages, 1895 (Adi Parva) to 1905 (Ashwamedha and Ashramavasika Parvas)
+    sources:
+      - src.dutt-1895-prose-english-translation-mahabharata-adi
+      - src.dutt-1905-prose-english-translation-mahabharata-anushasana
+claims:
+  - text: >-
+      The Adi Parva volume was printed at the Elysium Press, Calcutta, in 1895, edited and published by Dutt,
+      then rector of Keshub Academy.
+    grade: A
+    sources:
+      - src.dutt-1895-prose-english-translation-mahabharata-adi
+  - text: >-
+      Volume XIV (Ashwamedha Parva) and volume XV (Ashramavasika Parva) carry the date 1905 on their title
+      pages.
+    grade: A
+    sources:
+      - src.dutt-1905-prose-english-translation-mahabharata-anushasana
+relations:
+  - { kind: related-to, target: text.mahabharata, note: English prose translation of the whole epic }
+tags: [mahabharata, translation, english, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

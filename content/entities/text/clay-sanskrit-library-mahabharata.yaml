@@ -1,0 +1,41 @@
+id: text.clay-sanskrit-library-mahabharata
+type: text
+kind: text
+names:
+  en: Clay Sanskrit Library Mahabharata Volumes
+summary: >-
+  The Clay Sanskrit Library, published by New York University Press and the JJC Foundation, issued books of
+  the Mahabharata in volumes that print the Sanskrit text with a facing English translation, each book by
+  its own translator. The volumes registered here appeared from 2005 to 2009.
+region: New York (place of publication)
+datings:
+  - method: documentary
+    range: { earliest: "2005", latest: "2009", precision: year, circa: false }
+    grade: A
+    label: Registered volumes published from 2005 to 2009
+    sources:
+      - src.meiland-2005-mahabharata-book-nine-volume-1
+      - src.wilmot-2006-mahabharata-book-two
+      - src.garbutt-2008-mahabharata-book-five-volume-1
+      - src.crosby-2009-mahabharata-books-ten-eleven
+    note: The range covers the Mahabharata volumes registered in the archive, not necessarily every volume of the series.
+claims:
+  - text: >-
+      The registered volumes include Paul Wilmot's Book Two (2006), Kathleen Garbutt's first volume of Book
+      Five (2008), Justin Meiland's first volume of Book Nine (2005), and Kate Crosby's Books Ten and Eleven
+      (2009).
+    grade: A
+    sources:
+      - src.wilmot-2006-mahabharata-book-two
+      - src.garbutt-2008-mahabharata-book-five-volume-1
+      - src.meiland-2005-mahabharata-book-nine-volume-1
+      - src.crosby-2009-mahabharata-books-ten-eleven
+  - text: Each volume prints the Sanskrit text with an English translation on the facing page.
+    grade: A
+    sources:
+      - src.wilmot-2006-mahabharata-book-two
+      - src.crosby-2009-mahabharata-books-ten-eleven
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Bilingual Sanskrit and English edition of several books }
+tags: [mahabharata, translation, english, bilingual-edition]
+review: { status: draft, author: "claude-opus-5-5" }

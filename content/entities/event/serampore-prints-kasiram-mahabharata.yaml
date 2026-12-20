@@ -25,6 +25,12 @@ claims:
     grade: A
     sources:
       - src.priolkar-1958-printing-press-in-india
+  - text: >-
+      Sukumar Sen dates the Serampore printing of the first book of Kashiram's Mahabharata to 1802 to 1804,
+      made for the students of the College of Fort William and among the first Bengali poems to be printed.
+    grade: B
+    sources:
+      - { id: src.sen-1992-history-of-bengali-literature, locator: "chapter 'Development of Literary Prose'" }
 relations:
   - kind: related-to
     target: text.mahabharata

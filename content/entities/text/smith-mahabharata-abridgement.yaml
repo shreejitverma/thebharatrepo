@@ -1,0 +1,31 @@
+id: text.smith-mahabharata-abridgement
+type: text
+kind: text
+names:
+  en: John D. Smith's Abridged Mahabharata
+summary: >-
+  John D. Smith's abridged English translation of the Mahabharata was published by Penguin in 2009 as a
+  single volume of 833 pages. Smith also prepared the electronic text of the Pune critical edition used by
+  scholars as a finding aid.
+datings:
+  - method: documentary
+    range: { earliest: "2009", latest: "2009", precision: year, circa: false }
+    grade: A
+    label: Abridged translation, Penguin, 2009
+    sources:
+      - src.smith-2009-mahabharata
+claims:
+  - text: The book is an abridged translation by John D. Smith, published by Penguin in 2009.
+    grade: A
+    sources:
+      - src.smith-2009-mahabharata
+  - text: >-
+      With a team at the Bhandarkar Oriental Research Institute, Smith also corrected the electronic text of
+      the Pune critical edition, which derives from Muneo Tokunaga's keyed text of 1994.
+    grade: A
+    sources:
+      - src.smith-1999-mahabharata-electronic-text
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Abridged English translation }
+tags: [mahabharata, translation, english, abridgement]
+review: { status: draft, author: "claude-opus-5-5" }

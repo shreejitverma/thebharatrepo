@@ -1,0 +1,29 @@
+id: text.debroy-mahabharata-translation
+type: text
+kind: text
+names:
+  en: Bibek Debroy's Mahabharata Translation
+summary: >-
+  Bibek Debroy's English translation of the Mahabharata was published by Penguin Books India in ten volumes
+  between 2010 and 2014. Debroy followed it with a translation of the Harivamsha in 2016.
+region: New Delhi (place of publication)
+datings:
+  - method: documentary
+    range: { earliest: "2010", latest: "2014", precision: year, circa: false }
+    grade: A
+    label: Ten volumes published from 2010 to 2014
+    sources:
+      - src.debroy-2010-mahabharata
+claims:
+  - text: Penguin Books India published the translation in ten volumes between 2010 and 2014.
+    grade: A
+    sources:
+      - src.debroy-2010-mahabharata
+  - text: Debroy's translation of the Harivamsha appeared in 2016.
+    grade: A
+    sources:
+      - src.debroy-2016-harivamsha
+relations:
+  - { kind: related-to, target: text.mahabharata, note: English translation in ten volumes }
+tags: [mahabharata, translation, english]
+review: { status: draft, author: "claude-opus-5-5" }

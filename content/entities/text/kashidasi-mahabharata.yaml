@@ -1,0 +1,55 @@
+id: text.kashidasi-mahabharata
+type: text
+kind: text
+names:
+  en: Kashidasi Mahabharata
+  iast: Kāśīdāsī Mahābhārata
+  native: কাশীদাসী মহাভারত
+  nativeLang: bn
+  alternates:
+    - Kashiram Das's Mahabharata
+summary: >-
+  The Bengali verse Mahabharata ascribed to Kashiram Das, also called the Pandavvijay, has been one of the most
+  widely read books in Bengali, second only to Krittivasa's Ramayana. Kashiram wrote its first four books in
+  the first decade of the seventeenth century; the rest of the poem was compiled from his nephew Nandaram and
+  other poets.
+summaries:
+  kids: >-
+    Kashiram Das told the Mahabharata in Bengali verse about four hundred years ago. Other poets finished the
+    story, and it has been one of the best-loved books in Bengali ever since.
+  teen: >-
+    The poem known by Kashiram's name is really a compilation: Kashiram wrote the first four books, his
+    nephew Nandaram the next few, and the rest was taken from other poets' Mahabharatas.
+region: Bengal
+datings:
+  - method: textual-internal
+    range: { earliest: "1601 CE", latest: "1700 CE", precision: century, circa: true }
+    grade: C
+    label: "Kashiram's books in the first decade of the 17th century; the compilation completed from other poets within the century (Sukumar Sen)"
+    sources:
+      - { id: src.sen-1992-history-of-bengali-literature, locator: "chapter 'The Seventeenth Century'" }
+    note: Sen places Kashiram's own part in the first decade of the century and dates the poem of Nityananda Ghosh, from which later books were taken, before the end of the seventeenth century.
+claims:
+  - text: >-
+      Sen calls it the most famous literary work of the seventeenth century in Bengali and second in
+      popularity only to Krittivasa's Ramayana.
+    grade: B
+    sources:
+      - { id: src.sen-1992-history-of-bengali-literature, locator: "chapter 'The Seventeenth Century'" }
+  - text: >-
+      Kashiram wrote only the first four books; two or three more are by his nephew Nandaram, and the rest are
+      taken from Nityananda Ghosh and others.
+    grade: B
+    sources:
+      - { id: src.sen-1992-history-of-bengali-literature, locator: "chapter 'The Seventeenth Century'" }
+  - text: >-
+      The Serampore Mission Press printed its first book in 1802 to 1804 for students of the College of Fort
+      William, among the first Bengali poems ever printed.
+    grade: B
+    sources:
+      - { id: src.sen-1992-history-of-bengali-literature, locator: "chapter 'Development of Literary Prose'" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Bengali verse retelling }
+  - { kind: related-to, target: event.serampore-prints-kasiram-mahabharata, note: Early printing at Serampore }
+tags: [mahabharata, retelling, bengali, bhakti]
+review: { status: draft, author: "claude-opus-5-5" }

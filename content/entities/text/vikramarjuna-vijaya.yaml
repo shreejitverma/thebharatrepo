@@ -1,0 +1,52 @@
+id: text.vikramarjuna-vijaya
+type: text
+kind: text
+names:
+  en: Vikramarjuna Vijaya
+  iast: Vikramārjuna Vijaya
+  native: ವಿಕ್ರಮಾರ್ಜುನ ವಿಜಯ
+  nativeLang: kn
+  alternates:
+    - Pampa Bharata
+summary: >-
+  The Vikramarjuna Vijaya, better known as the Pampa Bharata, is the Kannada poet Pampa's retelling of the
+  Mahabharata, composed in 941 CE at the court of the Chalukya prince Arikesari. It is the earliest extant
+  Kannada version of the epic. Arjuna is its hero throughout, and the poet casts his patron as Arjuna.
+summaries:
+  kids: >-
+    Pampa told the Mahabharata in Kannada more than a thousand years ago. In his poem Arjuna is the main
+    hero, and Pampa compares his own king to Arjuna.
+  teen: >-
+    Pampa's Bharata ends with Arjuna and Subhadra crowned at Hastinapura and leaves out the later books. By
+    making his patron Arikesari the Arjuna of the poem, Pampa turned the epic into praise of a living king.
+region: Karnataka (court of Arikesari)
+datings:
+  - method: textual-internal
+    range: { earliest: "941 CE", latest: "942 CE", precision: year, circa: true }
+    grade: B
+    label: "Composed in 941, with the Adipurana, when Pampa was thirty-nine (E. P. Rice)"
+    sources:
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 30-31" }
+    note: Rice places the composition of both of Pampa's poems in a single year, 941; the range allows for the year's reckoning.
+claims:
+  - text: >-
+      It is the earliest extant Kannada version of the Mahabharata, though Pampa says in his preface that many
+      versions had preceded his.
+    grade: B
+    sources:
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 31" }
+  - text: >-
+      Arjuna is the chief hero throughout; the poem ends with Arjuna and Subhadra crowned at Hastinapura and
+      does not include the later books.
+    grade: B
+    sources:
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 31" }
+  - text: The poet identifies his patron Arikesari with Arjuna, making the king the true hero of the poem.
+    grade: B
+    sources:
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 31" }
+relations:
+  - { kind: authored-by, target: person.adikavi-pampa }
+  - { kind: related-to, target: text.mahabharata, note: Kannada retelling centred on Arjuna }
+tags: [mahabharata, retelling, kannada, champu]
+review: { status: draft, author: "claude-opus-5-5" }
