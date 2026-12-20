@@ -1,5 +1,5 @@
 /**
- * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 4, the
+ * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 5, the
  * same file anyone can download) indexed in memory for lookups, search and timelines, plus the one fact the export
  * does not carry, which identifiers of each source passed the verification gate (build/cloudflare/mcp.json, written
  * by scripts/build-cloudflare.ts from content/verification.json).
@@ -147,7 +147,7 @@ export interface ExportArticleTranslation { ref: string; title: string; summary:
  * The archive.json schema version this module reads: DATA_SCHEMA_VERSION of src/lib/content/open-data.ts, repeated
  * here because that module is not bundled into the Worker. A test holds the two together.
  */
-export const ARCHIVE_SCHEMA_VERSION = 4;
+export const ARCHIVE_SCHEMA_VERSION = 5;
 
 export interface ArchiveExport {
   schemaVersion: number;

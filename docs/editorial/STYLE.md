@@ -1071,7 +1071,7 @@ names:
 
 ## 27. Kinship on the machine surfaces
 
-- The open data export `archive.json` is schema version 4.
+- The open data export `archive.json` is schema version 5.
   It carries each entity's `bonds`, `origin`, `corpus`, `attested`, `sequence`, `battle` and `datingProfile` as authored, with a profile line already expanded into datings, and the lists `tellings`, `lineages`, `clusters`, `corpora`, `houses` and `datingProfiles`.
   It carries nothing derived, and no locator shape.
 - The Markdown rendition of a person's page has a Family section: an Origin line, the derived groups, the other bonds, then "Said by a character" for asserted bonds and "Denied, conditional or foretold" for qualified ones.
