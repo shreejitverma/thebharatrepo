@@ -249,9 +249,10 @@ describe("a house's root", () => {
   const recitation = (id: string, house: string, names: string[]) => ({ id, slug: id.slice('lineage.'.length), file: `${id}.yaml`, house, telling: T, members: names.map((n) => ({ entity: s(n) })) });
   const lineages = [recitation('lineage.saga-elder', ELDER, ['ama', 'ash', 'ros', 'cal', 'gil']), recitation('lineage.saga-younger', YOUNGER, ['ros', 'ally'])];
   const row = (id: string, root?: string) => [id, { id, label: id, corpus: 'saga', ...(root ? { root: s(root) } : {}) }] as const;
-  const saga = (houses: (readonly [string, { id: string; label: string; corpus: string; root?: string }])[]) => {
-    const g = { entities: new Map(persons.map((e) => [e.id, e])), tellings: new Map([[T, { id: T, label: 'Saga', family: 'folk', editions: ['src.saga'] }]]), lineages, houses: new Map(houses) } as unknown as ContentGraph;
-    return hubHouses(g, deriveKinship(persons as BondHolder[], [T]), { corpus: 'saga' });
+  const saga = (houses: (readonly [string, { id: string; label: string; corpus: string; root?: string }])[], extra: typeof persons = []) => {
+    const all = [...persons, ...extra];
+    const g = { entities: new Map(all.map((e) => [e.id, e])), tellings: new Map([[T, { id: T, label: 'Saga', family: 'folk', editions: ['src.saga'] }]]), lineages, houses: new Map(houses) } as unknown as ContentGraph;
+    return hubHouses(g, deriveKinship(all as BondHolder[], [T]), { corpus: 'saga' });
   };
   /** person -> house, written out by hand from the rule in STYLE.md section 23, and compared whole. */
   const expectHouses = (houseOf: ReadonlyMap<string, string>, expected: Record<string, string[]>) => {
@@ -284,6 +285,16 @@ describe("a house's root", () => {
     const drawn = (id: string) => houses.find((h) => h.id === id)!.drawn;
     expect(drawn(ELDER)).toEqual(['abe', 'ama', 'ash', 'cal', 'dov', 'eno', 'gwen'].map(s));
     expect(drawn(YOUNGER)).toEqual(['abe', 'ally', 'ash', 'cal', 'cyr', 'fen', 'gil', 'gwen', 'que', 'ros', 'sage'].map(s));
+  });
+
+  it("follows a birth father before a foster father, even when the foster father's house is rooted", () => {
+    const rows = [row(ELDER), row(YOUNGER, 'ros')];
+    // Kit's foster father Cal is of the rooted younger house and sorts first by id; Kit's birth father Dov is of the elder.
+    const fostered = saga(rows, [person('kit', [['cal', 'father', 'foster'], ['dov', 'father', 'birth']])]);
+    expect(fostered.houseOf.get(s('kit'))).toBe(ELDER);
+    // A foster father still gives his house where no birth or legal father has one.
+    const fosteredOnly = saga(rows, [person('kit', [['cal', 'father', 'foster']])]);
+    expect(fosteredOnly.houseOf.get(s('kit'))).toBe(YOUNGER);
   });
 
   it('gives a person under two roots to the nearer one, whatever order the registry lists them in', () => {

@@ -60,6 +60,7 @@
 - id: house.matsya
   label: Matsya house of Virata
   corpus: mahabharata
+  root: person.virata
   polity: polity.matsya
   polityNote: >-
     Matsya is a historical realm of the region of modern eastern Rajasthan; the epic's house of King Virata is the
@@ -67,6 +68,7 @@
 - id: house.gandhara
   label: Gandhara house of Subala, the house of Gandhari and Shakuni
   corpus: mahabharata
+  root: person.subala
   polity: polity.gandhara
   polityNote: >-
     Gandhara is a historical northwestern realm attested in Achaemenid inscriptions and early Buddhist texts; the
@@ -78,6 +80,7 @@
 - id: house.sindhu
   label: Sindhu house of Vriddhakshatra and Jayadratha
   corpus: mahabharata
+  root: person.vriddhakshatra
 - id: house.bharadvaja
   label: Line of the seer Bharadvaja, the house of Drona and Ashvatthaman
   corpus: mahabharata

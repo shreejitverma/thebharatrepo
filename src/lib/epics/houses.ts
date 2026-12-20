@@ -5,8 +5,9 @@
  * the entities its recitations name, each in the first house (by id) that names it; a house none of whose lineages
  * names a person (a catalogue of names alone) has no members and no tree, though its lineages are still the hub's.
  * Every other person of the hub belongs to the house of their household father (HOUSEHOLD_PARENTAGES: birth, legal,
- * adoptive, foster, ritual or unstated, in the corpus's primary telling first), or failing one with a house, of their
- * household mother. Bonds only a telling of another hub's corpus states (a registry row whose `corpus` another hub
+ * adoptive, foster, ritual or unstated, in the corpus's primary telling first, and within a telling a birth or legal
+ * father before any other, since a house descends on that line), or failing one with a house, of their household
+ * mother. Bonds only a telling of another hub's corpus states (a registry row whose `corpus` another hub
  * gathers) group nobody on this hub, neither into a house nor into a family, though its trees still draw them: the
  * Mahabharata's Daksha, father of Vinata, does not make her of the Lunar line on the Ramayana hub.
  * Divine, boon, emanation and begetter parents make nobody a member of a house: the Ramayana's
@@ -33,7 +34,7 @@
 
 import type { ContentGraph } from '../content/load';
 import type { Family, KinLink } from '../content/kinship';
-import { HOUSEHOLD_PARENTAGES } from '../content/labels';
+import { HOUSEHOLD_PARENTAGES, LEGAL_LINE, type Parentage } from '../content/labels';
 import { lineagesByHouse } from '../content/lineages';
 import { hubForCorpus, type Hub } from './hubs';
 import { corpusTellings, inCorpus } from './corpus';
@@ -191,11 +192,12 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   const rootOf = new Map<string, string>();
   for (const h of g.houses.values()) if (h.root && h.corpus === hub.corpus && core.has(h.root) && !rootOf.has(h.root)) rootOf.set(h.root, h.id);
 
-  /** Household parents of a person, father first, in telling order. */
+  /** Household parents of a person, father first, in telling order, a birth or legal parent before any other. */
+  const legal = (p: Parentage | undefined) => p !== undefined && LEGAL_LINE.includes(p);
   const household = (id: string) =>
     [...(kinship.get(id)?.parents ?? [])]
       .filter((l) => ours(l) && l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage))
-      .sort((a, b) => (a.term === b.term ? 0 : a.term === 'father' ? -1 : 1) || rank(a.telling) - rank(b.telling) || compare(a.id, b.id));
+      .sort((a, b) => (a.term === b.term ? 0 : a.term === 'father' ? -1 : 1) || rank(a.telling) - rank(b.telling) || Number(legal(b.parentage)) - Number(legal(a.parentage)) || compare(a.id, b.id));
   /** A person's house, and whether it was traced to a root (which outranks a seed) or given by a recitation. */
   interface Line {
     house: string;
