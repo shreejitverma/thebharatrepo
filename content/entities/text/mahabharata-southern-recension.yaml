@@ -3,8 +3,6 @@ type: text
 kind: text
 names:
   en: Southern Recension of the Mahabharata
-  alternates:
-    - Southern recension
 summary: >-
   The Southern recension is the form of the Mahabharata handed down in manuscripts written in the southern
   scripts, in three versions: Telugu, Grantha and Malayalam. Sukthankar found it appreciably longer and more
@@ -20,26 +18,26 @@ summaries:
 region: South India (Telugu, Grantha and Malayalam manuscript traditions)
 datings:
   - method: textual-internal
-    range: { earliest: "1025 CE", latest: "1842 CE", precision: century, circa: true }
+    range: { earliest: "150 BCE", latest: "300 CE", precision: century, circa: true }
     grade: C
-    label: "Attested from Nannaya's Telugu rendering (c. 1025) to the latest dated southern manuscript of the Pune Adiparvan apparatus (1842)"
+    label: "Possible divergence of the Southern branch in Hiltebeitel's reconstruction"
     sources:
-      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vi, xxv-xxvii" }
+      - { id: src.hiltebeitel-2011-dharma, locator: "pp. 11, 19" }
     note: >-
-      Sukthankar uses Nannaya's eleventh-century Telugu rendering as evidence for the state of the Telugu
-      version of this recension in his time; the dated southern manuscripts he collated are Malayalam copies
-      of 1838 and 1842. The recension is older than these witnesses, by an interval no source fixes.
+      Hiltebeitel places the southern reworking before the Kalabhra interregnum, beginning around 300 CE.
+      The lower bound is the earliest date in his model for the epic itself, so the interval gives only
+      outer limits for the proposed divergence.
 claims:
   - text: >-
-      Sukthankar judged the source of all southern versions appreciably longer and far more elaborate than
-      that of the northern; the southern Adiparvan edited by P. P. S. Sastri runs to about 9,984 stanzas
-      against 7,984 given for the book in the constituted text of the Parvasamgraha.
+      Sukthankar reconstructs a longer southern Adiparvan. Sastri reports 9,984 stanzas in his edition, a
+      figure Sukthankar thinks inflated. The Parvasamgraha in the Pune text gives 7,984 for the book.
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. xxxiv; 'Pedigree of Adiparvan Versions'" }
   - text: >-
-      Southern manuscripts divide the epic into twenty-four books rather than eighteen, and split the
-      Adiparvan into two or three major books with separately numbered chapters.
+      Sukthankar describes a division into twenty-four books in southern manuscripts. The Adiparvan
+      accounts for two or three of them. The printed southern editions he consulted retain the usual
+      eighteen books.
     grade: A
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. xxxiii" }
@@ -50,12 +48,15 @@ claims:
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxxiv, lxxi" }
   - text: >-
-      Nannaya's Telugu rendering gives 9,984 stanzas for the Adiparvan in its version of the Parvasamgraha,
-      which Sukthankar takes to show that his source was substantially as long as the extant southern
-      manuscripts.
+      Nannaya's Telugu adaptation, dated by Sukthankar to about 1025 CE, reports 9,984 stanzas for the
+      Adiparvan. Sukthankar infers that its source was close in length to the surviving southern texts.
     grade: B
     sources:
-      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxvi-xxvii" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxv-xxvii" }
+  - text: The two dated southern copies listed by Sukthankar for the Adiparvan are Malayalam manuscripts of 1838 and 1842.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vi, ix" }
 relations:
   - { kind: part-of, target: text.mahabharata }
 tags: [mahabharata, recension, manuscripts, textual-transmission]

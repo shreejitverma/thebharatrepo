@@ -9,16 +9,19 @@ summary: >-
 region: New Delhi (place of publication)
 datings:
   - method: documentary
-    range: { earliest: "2010", latest: "2014", precision: year, circa: false }
-    grade: A
-    label: Ten volumes published from 2010 to 2014
+    range: { earliest: "2010", latest: "2014", precision: year, circa: true }
+    grade: C
+    label: Preparation of the ten-volume English translation
     sources:
-      - src.debroy-2010-mahabharata
+      - { id: src.debroy-2010-mahabharata, locator: "Volume 1" }
+      - { id: src.debroy-2014-mahabharata-volume-10, locator: "Volume 10" }
+    note: The dated volumes document work in this period. Translation may have begun earlier.
 claims:
   - text: Penguin Books India published the translation in ten volumes between 2010 and 2014.
     grade: A
     sources:
-      - src.debroy-2010-mahabharata
+      - { id: src.debroy-2010-mahabharata, locator: "Volume 1" }
+      - { id: src.debroy-2014-mahabharata-volume-10, locator: "Volume 10" }
   - text: Debroy's translation of the Harivamsha appeared in 2016.
     grade: A
     sources:

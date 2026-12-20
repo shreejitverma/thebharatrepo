@@ -22,17 +22,17 @@ datings:
   - method: documentary
     range: { earliest: "1933", latest: "1933", precision: year, circa: false }
     grade: A
-    label: Printed with volume 1 (Adiparvan), Poona, 1933
+    label: Sukthankar’s signature date, August 1933
     sources:
-      - src.sukthankar-1933-prolegomena
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. cx" }
       - src.sukthankar-1933-mahabharata-critical-edition
 claims:
   - text: >-
-      Sukthankar sorted the manuscripts into a Northern and a Southern recension by the script they are
-      written in, and each recension into versions that follow the regional scripts.
+      Sukthankar used script as a starting point for classifying the copies. He distinguished northern and
+      southern families and allowed for the possibility that scribes had changed scripts.
     grade: A
     sources:
-      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii-ix" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii-ix, lxiii" }
   - text: >-
       As testimonia he used three eleventh-century epitomes, the Old Javanese adaptation, Nannaya's Telugu
       rendering and Kshemendra's Bharatamanjari, together with the Persian rendering made for Akbar.
@@ -44,7 +44,7 @@ claims:
       apparatus, not the constituted text alone, represents the Mahabharata.
     grade: A
     sources:
-      - { id: src.sukthankar-1933-prolegomena, locator: "'A Problem in Textual Dynamics'" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. cii" }
 relations:
   - { kind: authored-by, target: person.vishnu-sitaram-sukthankar }
   - { kind: part-of, target: text.mahabharata-critical-edition }

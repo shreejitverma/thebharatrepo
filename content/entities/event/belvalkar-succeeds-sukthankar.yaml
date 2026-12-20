@@ -24,6 +24,7 @@ claims:
     grade: A
     sources:
       - src.burrow-1952-mahabharata-critical-edition-review
+      - src.sukthankar-1933-mahabharata-critical-edition
 relations:
   - { kind: related-to, target: person.shripad-krishna-belvalkar }
   - { kind: related-to, target: person.vishnu-sitaram-sukthankar }

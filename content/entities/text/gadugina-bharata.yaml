@@ -10,17 +10,16 @@ names:
     - Kumaravyasa Bharata
     - Karnata Bharata Kathamanjari
 summary: >-
-  The Gadugina Bharata is the Kannada Mahabharata in shatpadi verse begun by Naranappa, known as Kumara
-  Vyasa, in the reign of the Vijayanagara king Praudha Deva Raya (1419 to 1446). He rendered the first ten
-  books; Timmanna added the rest about 1510 under Krishna Raya.
+  Kumaravyasa's Gadugina Bharata retells ten books of the Mahabharata in Kannada shatpadi verse. Rice
+  places it in the reign of Praudha Deva Raya and describes a continuation by Timmanna under Krishna Raya.
 region: Gadag and Vijayanagara (Karnataka)
 datings:
   - method: textual-internal
-    range: { earliest: "1419 CE", latest: "1510 CE", precision: decade, circa: true }
+    range: { earliest: "1419 CE", latest: "1446 CE", precision: decade, circa: true }
     grade: C
-    label: "From Kumara Vyasa under Praudha Deva Raya (1419 to 1446) to Timmanna's completion about 1510 (E. P. Rice)"
+    label: Rice's estimate for Kumaravyasa's poem under Praudha Deva Raya
     sources:
-      - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 78-79" }
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 68, 78" }
     note: Kumara Vyasa's date rests on the report that he was a rival and brother-in-law of Chamarasa, who read his work at Praudha Deva Raya's court.
 claims:
   - text: >-
@@ -30,14 +29,14 @@ claims:
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 78" }
   - text: >-
-      Kumara Vyasa died before finishing; Timmanna added the books from the Shantiparvan onward about 1510 and
-      named his part the Krishna-raya Bharata after his patron.
-    grade: B
+      Rice dates Timmanna's continuation to about 1510. Known as the Krishna-raya Bharata after its
+      patron, it takes up the story at the Shantiparvan.
+    grade: C
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 78-79" }
   - text: >-
-      Rice dates the marked effect of the Vaishnava revival on Kannada literature from this Bharata, in which
-      Krishna, identified with Vishnu, is the great hero.
+      In Rice's account, the prominence of Krishna in the poem reflects the growing influence of Vaishnava
+      devotion on Kannada literature.
     grade: B
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 16, 78" }

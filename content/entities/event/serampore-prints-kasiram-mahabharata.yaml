@@ -3,10 +3,14 @@ type: event
 kind: science
 names:
   en: The Serampore press prints Kashiram Das's Bengali Mahabharata
-summary: A surviving 1802 Serampore imprint presents part of Kashiram Das's Bengali verse rendering of the Mahabharata. It is evidence of the epic's early circulation in Bengali print.
+summary: >-
+  Priolkar lists an 1802 Serampore Mission Press edition of Kashiram Das's Bengali Mahabharata. Sen
+  describes the printing of the opening book for students at Fort William College.
 summaries:
-  kids: Readers could buy printed parts of a Bengali verse retelling of the Mahabharata in Serampore.
-  teen: The Serampore imprint shows how an epic already circulating in Bengali verse entered print. The surviving item is part of a publication issued in separate volumes.
+  kids: The press at Serampore printed a Bengali telling of the Mahabharata for students.
+  teen: >-
+    Priolkar counts four printed volumes. Sen identifies the opening book of the epic as the part
+    printed for the college.
 region: Serampore
 location: { name: "Serampore, West Bengal", lat: 22.7500, lon: 88.3400 }
 datings:
@@ -16,21 +20,21 @@ datings:
       latest: "1802"
       precision: year
       circa: false
-    grade: A
-    label: Surviving Serampore imprint catalogued by Priolkar
+    grade: B
+    label: Serampore printing listed by Priolkar
     sources:
-      - src.priolkar-1958-printing-press-in-india
+      - { id: src.priolkar-1958-printing-press-in-india, locator: "1802, Mahabharata, Bengali" }
 claims:
-  - text: Priolkar records an 1802 Serampore Mission Press imprint under the title The Mahabharat, a Poem.
-    grade: A
-    sources:
-      - src.priolkar-1958-printing-press-in-india
-  - text: >-
-      Sukumar Sen dates the Serampore printing of the first book of Kashiram's Mahabharata to 1802 to 1804,
-      made for the students of the College of Fort William and among the first Bengali poems to be printed.
+  - text: Priolkar lists The Mahabharat, a Poem in four volumes under 1802 at the Serampore Mission Press.
     grade: B
     sources:
-      - { id: src.sen-1992-history-of-bengali-literature, locator: "chapter 'Development of Literary Prose'" }
+      - { id: src.priolkar-1958-printing-press-in-india, locator: "1802, Mahabharata, Bengali" }
+  - text: >-
+      Sen places the printing of the first book between 1802 and 1804. He counts it among the earliest
+      Bengali poems in print and identifies the intended readers as students of Fort William College.
+    grade: B
+    sources:
+      - { id: src.sen-1960-history-of-bengali-literature, locator: "p. 180" }
 relations:
   - kind: related-to
     target: text.mahabharata

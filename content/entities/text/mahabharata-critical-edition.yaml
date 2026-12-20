@@ -23,15 +23,14 @@ region: Pune
 location: { name: "Bhandarkar Oriental Research Institute, Pune", lat: 18.5192, lon: 73.8300 }
 datings:
   - method: documentary
-    range: { earliest: "1927", latest: "1966", precision: year, circa: false }
-    grade: A
-    label: Fascicules and volumes issued at Poona, 1927 to 1966
+    range: { earliest: "1919", latest: "1966", precision: year, circa: false }
+    grade: B
+    label: Preparation of the critical edition at Pune
     sources:
       - src.sukthankar-1933-mahabharata-critical-edition
       - src.bori-publication-department
-    note: >-
-      The set is catalogued as published at Poona from 1927 to 1966; the first volume (Adiparvan) carries the
-      year 1933, and the institute records the release of the completed edition in 1966.
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. iii" }
+    note: The institute dates the work from April 1919 to September 1966.
 claims:
   - text: >-
       Sukthankar set the edition's aim as the oldest form of the text that the surviving manuscripts allow,
@@ -39,13 +38,13 @@ claims:
       both recensions.
     grade: A
     sources:
-      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxxxvi; 'A Problem in Textual Dynamics'" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxxxvi, cii" }
   - text: >-
-      Readings of the constituted text that remain less than certain are marked with a wavy line printed
-      beneath them, and every emendation made without manuscript support is marked with an asterisk.
+      In the Adiparvan, Sukthankar used a wavy underline to flag important uncertain readings. An asterisk
+      identifies a change he made without support from any manuscript.
     grade: A
     sources:
-      - { id: src.sukthankar-1933-prolegomena, locator: "'A Problem in Textual Dynamics'" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xcii, cii" }
   - text: >-
       Sukthankar was general editor from August 1925 to January 1943 and S. K. Belvalkar from April 1943; P. L.
       Vaidya followed from April 1961.
@@ -54,12 +53,19 @@ claims:
       - src.burrow-1952-mahabharata-critical-edition-review
       - src.sukthankar-1933-mahabharata-critical-edition
   - text: >-
-      Each book had its own editor, named on the title page of its volume: among them Sukthankar for the
-      Adiparvan (1933), Franklin Edgerton for the Sabhaparvan (1944), Belvalkar for the Bhishmaparvan and the
-      Shantiparvan, and R. N. Dandekar for the Anushasanaparvan (1966).
+      The volume editors included Sukthankar for the Adiparvan (1933), Franklin Edgerton for the
+      Sabhaparvan (1944), Belvalkar for the Bhishmaparvan and the Shantiparvan, and R. N. Dandekar for
+      the Anushasanaparvan (1966).
     grade: A
     sources:
       - src.sukthankar-1933-mahabharata-critical-edition
+  - text: >-
+      The first instalment of the Adiparvan appeared in 1927. The completed volume bears the date 1933.
+      The institute released the complete nineteen-volume edition in 1966.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "Adiparvan title page and verso" }
+      - src.bori-publication-department
 relations:
   - { kind: related-to, target: text.mahabharata, note: An edition of the Sanskrit text with its critical apparatus }
   - { kind: related-to, target: event.bori-starts-mahabharata-collation, note: The collation that produced the edition began in April 1919 }

@@ -2,9 +2,9 @@ id: event.lueders-prints-mahabharata-specimen
 type: event
 kind: science
 names:
-  en: Heinrich Luders prints a specimen critical edition of the Mahabharata
+  en: Heinrich Lüders prints a specimen critical edition of the Mahabharata
 summary: >-
-  In 1908 Heinrich Luders printed at Leipzig an eighteen-page specimen of a critical edition of the
+  In 1908 Heinrich Lüders printed at Leipzig an eighteen-page specimen of a critical edition of the
   Mahabharata, giving the first 67 stanzas of the Adiparvan with variant readings from 29 manuscripts in
   European libraries. It was laid before the Copenhagen congress of orientalists that year.
 region: Leipzig and Copenhagen
@@ -24,7 +24,8 @@ claims:
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. ii" }
-  - text: Sukthankar ranks it as the first tentative critical edition of the Mahabharata.
+  - text: >-
+      Sukthankar treats the specimen as a pioneering attempt to edit the epic critically.
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. ii" }

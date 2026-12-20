@@ -29,6 +29,7 @@ claims:
     grade: A
     sources:
       - src.burrow-1952-mahabharata-critical-edition-review
+      - src.sukthankar-1933-mahabharata-critical-edition
   - text: >-
       He edited the Adiparvan, published as volume 1 in 1933, and the Aranyakaparvan, volumes 3 and 4,
       published in 1942.
@@ -40,7 +41,7 @@ claims:
       should present the epic as a fluctuating tradition, recording its variety in the critical apparatus.
     grade: A
     sources:
-      - src.sukthankar-1933-prolegomena
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii-ix, cii" }
 relations:
   - { kind: related-to, target: text.mahabharata-critical-edition, note: General editor from 1925 to 1943 and editor of the Adiparvan and Aranyakaparvan }
 tags: [mahabharata, critical-edition, indology, bori]

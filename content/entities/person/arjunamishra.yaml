@@ -7,15 +7,15 @@ names:
   native: अर्जुनमिश्र
   qualifier: commentator on the Mahabharata
 summary: >-
-  Arjunamishra was an eastern Indian commentator on the Mahabharata and the Harivamsha, author of the
-  Bharatarthadipika. He came from a family of professional reciters of the epic and styled himself
-  Bharatacharya. He wrote after Devabodha and before Nilakantha; his exact date is unknown.
-region: Bengal
+  Arjunamishra wrote the Bharatarthadipika on the Mahabharata and its supplement, the Harivamsha.
+  Sukthankar places him in eastern India, after Devabodha and before Nilakantha. His dates remain
+  uncertain.
+region: Eastern India
 datings:
   - method: textual-internal
     range: { earliest: "1201 CE", latest: "1400 CE", precision: century, circa: true }
-    grade: C
-    label: "Adolf Holtzmann: 13th or 14th century"
+    grade: E
+    label: "Holtzmann’s conjecture, 13th or 14th century"
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
     note: >-
@@ -24,14 +24,14 @@ datings:
       dated about 1620 CE.
 claims:
   - text: >-
-      His father Ishana was a reciter of the Mahabharata, called a prince of reciters, and appears to have
-      borne the title Bharatacharya, which Arjunamishra also uses in his colophons.
+      Arjunamishra uses the title Bharatacharya in his colophons. His father Ishana recited the epic and
+      may have used the same title.
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
   - text: >-
-      Sukthankar counts him certainly an Easterner, whose commentary is based on the Bengali text of the
-      epic; he also wrote a commentary on the Purushasukta.
+      Sukthankar connects Arjunamishra with eastern India through his use of the Bengali text. He also
+      notes a reference by Arjunamishra to his own commentary on the Purushasukta.
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxii-lxiii" }

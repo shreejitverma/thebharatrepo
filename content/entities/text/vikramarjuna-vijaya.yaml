@@ -10,8 +10,8 @@ names:
     - Pampa Bharata
 summary: >-
   The Vikramarjuna Vijaya, better known as the Pampa Bharata, is the Kannada poet Pampa's retelling of the
-  Mahabharata, composed in 941 CE at the court of the Chalukya prince Arikesari. It is the earliest extant
-  Kannada version of the epic. Arjuna is its hero throughout, and the poet casts his patron as Arjuna.
+  Mahabharata, composed in 941 CE at the court of the Chalukya prince Arikesari. Rice identifies it as the
+  earliest surviving Kannada version of the epic. Arjuna is its hero throughout, and the poet casts his patron as Arjuna.
 summaries:
   kids: >-
     Pampa told the Mahabharata in Kannada more than a thousand years ago. In his poem Arjuna is the main
@@ -22,26 +22,26 @@ summaries:
 region: Karnataka (court of Arikesari)
 datings:
   - method: textual-internal
-    range: { earliest: "941 CE", latest: "942 CE", precision: year, circa: true }
+    range: { earliest: "941 CE", latest: "941 CE", precision: year, circa: true }
     grade: B
     label: "Composed in 941, with the Adipurana, when Pampa was thirty-nine (E. P. Rice)"
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 30-31" }
-    note: Rice places the composition of both of Pampa's poems in a single year, 941; the range allows for the year's reckoning.
 claims:
   - text: >-
-      It is the earliest extant Kannada version of the Mahabharata, though Pampa says in his preface that many
-      versions had preceded his.
+      Rice identifies it as the earliest surviving Kannada version of the Mahabharata, although Pampa
+      mentions earlier tellings in his preface.
     grade: B
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 31" }
   - text: >-
-      Arjuna is the chief hero throughout; the poem ends with Arjuna and Subhadra crowned at Hastinapura and
-      does not include the later books.
+      Pampa closes his narrative at Hastinapura with the coronation of Arjuna and Subhadra. Arjuna remains
+      the central figure up to that point.
     grade: B
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 31" }
-  - text: The poet identifies his patron Arikesari with Arjuna, making the king the true hero of the poem.
+  - text: >-
+      Arjuna also stands for Arikesari, so that the hero's exploits serve as praise of Pampa's patron.
     grade: B
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 31" }

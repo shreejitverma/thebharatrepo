@@ -13,39 +13,38 @@ summary: >-
   vulgate of the epic, and the commentary long served in India as the standard guide to the poem.
 summaries:
   kids: >-
-    Nilakantha wrote a long explanation of the Mahabharata in Sanskrit. The version of the epic printed with
-    it became the one most readers used for about two hundred years.
+    Nilakantha read many copies of the Mahabharata. Sometimes he tells his readers how the words in one
+    copy differ from those in another.
   teen: >-
-    Before writing, Nilakantha compared many copies of the epic from different regions and he sometimes
-    notes their different readings. The Pune editors found his own text smooth but mixed, and used his notes
-    as evidence for older readings.
+    A reading that Nilakantha mentions as an alternative can be the one Sukthankar chose to print.
+    This makes the commentary useful for comparing versions of the epic.
 region: Varanasi (Benares)
 location: { name: "Varanasi", lat: 25.3176, lon: 82.9739 }
 datings:
   - method: textual-internal
-    range: { earliest: "1675 CE", latest: "1700 CE", precision: decade, circa: true }
+    range: { earliest: "1676 CE", latest: "1700 CE", precision: decade, circa: true }
     grade: B
     label: "Sukthankar: written at Benares in the last quarter of the 17th century"
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. lxv" }
 claims:
   - text: >-
-      Nilakantha says that before writing he compared many manuscripts gathered from different parts of
-      India and consulted older commentaries; in about 125 places he cites readings and passages of other
-      versions.
-    grade: A
+      Nilakantha describes consulting earlier commentaries and comparing copies from across India.
+      Sukthankar counts about 125 places where the commentator draws attention to other readings or extra
+      passages.
+    grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. lxv" }
   - text: >-
       He refers to the earlier commentators Devabodha, Vimalabodha, Arjunamishra, Ratnagarbha and
       Sarvajna-Narayana, and calls Devabodha an ancient authority.
-    grade: A
+    grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. lxvi" }
   - text: >-
-      Sukthankar judged the text Nilakantha used or prepared smooth and eclectic but inferior, an inclusive
-      text with a small southern element, and found most readings of the constituted text among the variants
-      Nilakantha records.
+      Sukthankar found that Nilakantha combined material from several sources, including some southern
+      readings. He often preferred a variant recorded in the commentary to the wording of the accompanying
+      text.
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. lxvi" }

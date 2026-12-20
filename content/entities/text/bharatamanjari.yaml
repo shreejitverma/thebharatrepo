@@ -13,7 +13,7 @@ summary: >-
 region: Kashmir
 datings:
   - method: textual-internal
-    range: { earliest: "1030 CE", latest: "1070 CE", precision: decade, circa: true }
+    range: { earliest: "1050 CE", latest: "1050 CE", precision: decade, circa: true }
     grade: C
     label: "Sukthankar: middle of the 11th century (about 1050)"
     sources:
@@ -26,9 +26,8 @@ claims:
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. xxv" }
   - text: >-
-      Georg Buhler and Johann Kirste found that, against the Bombay text, the epitome both adds and omits;
-      Sukthankar notes that several chapters it lacks, including the Kanikaniti, are missing in many
-      manuscripts as well and are left out of the constituted text.
+      Sukthankar distinguishes chapters absent from both Kshemendra's abridgement and many manuscripts
+      from a further omission he thinks Bühler and Kirste missed, the Kanikaniti.
     grade: B
     sources:
       - { id: src.sukthankar-1933-prolegomena, locator: "p. xxvii" }

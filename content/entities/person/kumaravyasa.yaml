@@ -9,9 +9,8 @@ names:
   alternates:
     - Naranappa
 summary: >-
-  Kumaravyasa, the pen name of Naranappa, a Brahman village officer of Kodivala in the Dharwar district, was
-  the Kannada poet of the Gadugina Bharata. He lived in the reign of the Vijayanagara king Praudha Deva Raya
-  (1419 to 1446) and rendered the first ten books of the Mahabharata in shatpadi verse.
+  Kumaravyasa was the pen name of Naranappa, the Kannada poet who retold the opening ten books of the
+  Mahabharata in shatpadi verse. Rice places him at the time of the Vijayanagara ruler Praudha Deva Raya.
 region: Gadag and Dharwad region (Karnataka)
 location: { name: "Gadag", lat: 15.43, lon: 75.63 }
 datings:
@@ -20,12 +19,12 @@ datings:
     grade: C
     label: "Reign of Praudha Deva Raya (E. P. Rice)"
     sources:
-      - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 78" }
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 68, 78" }
     note: Lingayat writers make him a rival of Chamarasa, whose sister he married; Chamarasa read his own work at Praudha Deva Raya's court, and Rice infers that Kumaravyasa lived in that reign.
 claims:
   - text: >-
-      Rice identifies him as Naranappa, a Brahman gauda or shanabhoga (village headman or accountant) of
-      Kodivala in the Dharwar district, better known by his pen name Kumara Vyasa.
+      Rice connects Naranappa with Kodivala in Dharwar district, where he may have served as village
+      headman or accountant.
     grade: B
     sources:
       - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 78" }

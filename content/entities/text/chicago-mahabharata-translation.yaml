@@ -12,15 +12,15 @@ summary: >-
 region: Chicago (place of publication)
 datings:
   - method: documentary
-    range: { earliest: "1973", latest: "2004", precision: year, circa: false }
-    grade: A
-    label: Registered volumes published from 1973 to 2004
+    range: { earliest: "1973", latest: "2004", precision: year, circa: true }
+    grade: C
+    label: Translation project represented by volumes 1, 2, 3 and 7
     sources:
       - src.van-buitenen-1973-mahabharata-book-of-the-beginning
       - src.vanbuitenen-1975-mahabharata-books-2-3
       - src.vanbuitenen-1978-mahabharata-books-4-5
       - src.fitzgerald-2004-mahabharata-books-11-12
-    note: The range covers the volumes registered in the archive; it does not claim that the series ended in 2004.
+    note: The dated volumes document work in this period. Translation may have begun earlier. The last volume listed here does not establish the end of the project.
 claims:
   - text: >-
       Van Buitenen's three volumes cover the Book of the Beginning (1973), the Books of the Assembly and the
