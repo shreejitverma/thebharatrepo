@@ -1,0 +1,40 @@
+id: person.pratipa
+type: person
+kind: person
+names:
+  en: Pratipa
+  iast: Pratīpa
+  native: प्रतीप
+  qualifier: Kuru king, father of Devapi, Shantanu and Bahlika
+summary: >-
+  Pratipa, a Kuru king, is the father of Devapi, Shantanu and Bahlika; the prose genealogy says he was born
+  Paryashravas. As he recites prayers by the Ganga, the goddess sits on his right thigh and asks for his love;
+  he refuses, since the right thigh is the seat of children and daughters-in-law, and asks her to become the
+  wife of his future son.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When Ganga sits on his right thigh and asks him to love her, Pratipa declines, saying that seat belongs to
+      children and daughters-in-law, and chooses her as wife for the son he has yet to have; she agrees, on terms
+      that his son must never question what she does.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.1-16" }
+  - text: >-
+      After austerities with his wife for a son, he has Shantanu in old age; when the boy is grown he tells him to
+      accept the divine woman who will come to him without asking who she is, consecrates him king and retires to
+      the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.17-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52" }
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

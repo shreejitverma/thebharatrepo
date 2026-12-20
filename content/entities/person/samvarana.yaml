@@ -1,0 +1,47 @@
+id: person.samvarana
+type: person
+kind: person
+names:
+  en: Samvarana
+  iast: Saṃvaraṇa
+  native: संवरण
+  qualifier: Paurava king, husband of Tapati, father of Kuru
+summary: >-
+  Samvarana, a king of the Puru line, is the son of Riksha in the verse genealogy and of Ajamidha in the prose
+  genealogy. Driven from his kingdom by the king of the Panchalas, he lives with the Bharatas in a stronghold by
+  the Indus until the seer Vasishtha becomes their family priest and restores him to sovereignty. By Tapati,
+  daughter of the Sun, he fathers Kuru.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In his reign famine, drought and disease ravage the kingdom and the Panchala king defeats him with ten
+      armies; he flees with his family to the Indus, where the Bharatas live for a thousand years until Vasishtha
+      comes, agrees to be their family priest and consecrates him as overlord of all the kshatriyas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.31-41" }
+  - text: >-
+      In the tale the gandharva Angaraparna tells Arjuna, the Sun gives his daughter Tapati through Vasishtha to
+      Samvarana, who had long worshipped him; the twelve years the king spends with her on a mountain bring drought
+      on his city until Vasishtha brings him home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.160.6-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.163.1-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.30" }
+bonds:
+  - bond: spouse-of
+    target: person.tapati
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.40" }
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

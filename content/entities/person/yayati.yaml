@@ -1,0 +1,111 @@
+id: person.yayati
+type: person
+kind: person
+names:
+  en: Yayati
+  iast: Yayāti
+  native: ययाति
+  qualifier: son of Nahusha, father of Yadu and Puru
+summary: >-
+  Yayati, son of Nahusha, is a king of the Lunar line in the Adi Parvan. He marries Devayani, daughter of the
+  asura preceptor Shukra, and secretly fathers three sons by her servant Sharmishtha, daughter of the asura king;
+  Shukra curses him with old age. Of his five sons only the youngest, Puru, takes the old age on himself, and
+  Yayati makes Puru king over his elder brothers.
+summaries:
+  kids: >-
+    Yayati was a king who married Devayani, the daughter of a powerful teacher. When he broke a promise to her
+    father, he was cursed to grow old at once. His youngest son Puru kindly took the old age in his place, so
+    Yayati made Puru king.
+  teen: >-
+    Yayati's story turns on desire and duty. Cursed with old age by Shukra for his secret sons by Sharmishtha, he
+    is allowed to pass it to a willing son. Four sons refuse and are cursed; Puru accepts. After a thousand
+    years Yayati gives back Puru's youth and crowns him over the protests of his subjects, and the Pauravas
+    descend from Puru.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Hunting, Yayati draws Devayani out of a dry well by her right hand. She later asks him to marry her because
+      he took her hand, and he refuses until her father Shukra himself gives her to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.14-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.16-30" }
+  - text: >-
+      Shukra tells him never to call Sharmishtha to his bed, but when she asks him in private for a son he yields,
+      holding himself bound to give to whoever asks. Learning of her three sons by him, Shukra curses him with
+      immediate old age, then allows him to pass it to a son who consents, who is to be king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.77.11-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.27-41" }
+  - text: >-
+      Yadu, Turvasu, Druhyu and Anu each refuse to take his old age, and he curses each of them; Puru accepts.
+      When his subjects object that Yadu is the eldest, Yayati answers that a son who defies his father is no
+      true son and cites Shukra's boon, and they agree to Puru's consecration.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.1-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.80.12-24" }
+  - text: >-
+      After long austerities in the forest he reaches heaven, but Indra casts him down when he says no one equals
+      him in austerity. Falling, he is met by the royal seers Ashtaka, Pratardana, Vasumanas and Shibi, his
+      daughter's sons, and rises to heaven again with them; the narrator says his daughter's sons saved him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.81.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.83.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.88.12-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.45" }
+bonds:
+  - bond: child-of
+    target: person.nahusha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+  - bond: spouse-of
+    target: person.devayani
+    telling: mbh-ce
+    marriage: given to him by her father Shukra after she chose him
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8" }
+  - bond: spouse-of
+    target: person.sharmishtha
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8" }
+    note: >-
+      The constituted text tells of a private union at her request and names no rite (1.77.24-25); a passage of
+      the Southern recension in the apparatus adds a wedding with priests and fees (1.77.24*807).
+  - bond: cursed-by
+    target: person.shukra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.36" }
+  - bond: boon-from
+    target: person.shukra
+    telling: mbh-ce
+    speaker: person.shukra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.40-41" }
+    note: Shukra lets him transfer his old age to a son who consents, and says that son will be king.
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.83.4-5" }
+    note: Cast out of heaven, he asks to fall among the good, and Indra grants it.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

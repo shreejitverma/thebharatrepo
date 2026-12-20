@@ -1,0 +1,50 @@
+id: person.mahabhisha
+type: person
+kind: person
+names:
+  en: Mahabhisha
+  iast: Mahābhiṣa
+  native: महाभिष
+  qualifier: Ikshvaku king reborn as Shantanu
+summary: >-
+  Mahabhisha, a king born in the Ikshvaku line, wins heaven by a thousand horse sacrifices and a hundred
+  Vajapeya rites. In Brahma's assembly he alone keeps gazing when the wind lifts Ganga's garment, and Brahma
+  condemns him to be born among mortals; he chooses Pratipa as his father and is born as Shantanu.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When the wind lifts Ganga's garment in Brahma's assembly, the gods lower their eyes but Mahabhisha looks on;
+      Brahma condemns him to be born among mortals, promising that he will regain his worlds, and Ganga, who had
+      returned his gaze, goes to bear his sons on earth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.91.3-8" }
+  - text: >-
+      Of all kings he chooses Pratipa as his father, and he is born to Pratipa and his wife in their old age as
+      Shantanu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.91.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.91.1" }
+bonds:
+  - bond: cursed-by
+    target: person.brahma
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.91.6" }
+  - bond: reborn-as
+    target: person.shantanu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.18" }
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

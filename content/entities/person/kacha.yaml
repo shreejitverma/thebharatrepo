@@ -1,0 +1,60 @@
+id: person.kacha
+type: person
+kind: person
+names:
+  en: Kacha
+  iast: Kaca
+  native: कच
+  qualifier: son of Brihaspati, pupil of Shukra
+summary: >-
+  Kacha, eldest son of Brihaspati, is sent by the gods to become Shukra's pupil and win the knowledge of
+  reviving the dead. Killed by the asuras and revived at Devayani's plea, he is killed again, burnt, ground to
+  powder and given to Shukra in wine; he learns the knowledge inside his teacher's belly and revives Shukra after
+  bursting out. He refuses Devayani's love, and the two curse each other.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The gods send Kacha to Shukra because Brihaspati lacks the knowledge of reviving the dead with which Shukra
+      restores the fallen danavas; Kacha becomes Shukra's pupil for a thousand years and wins Devayani's favour.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.71.6-24" }
+  - text: >-
+      Killed a second time and served to Shukra in wine, Kacha speaks from inside his teacher's belly; Shukra teaches
+      him the reviving knowledge, Kacha bursts out and revives him, and Shukra then forbids brahmins ever to drink
+      wine.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.71.33-55" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.71.10" }
+bonds:
+  - bond: child-of
+    target: person.brihaspati
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.71.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.71.15" }
+  - bond: pupil-of
+    target: person.shukra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.71.20" }
+  - bond: cursed-by
+    target: person.devayani
+    telling: mbh-ce
+    speaker: person.kacha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.72.17-18" }
+    note: She curses him that his knowledge will not succeed for him; he says the curse comes from desire, not dharma.
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

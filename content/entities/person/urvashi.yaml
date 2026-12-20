@@ -1,0 +1,43 @@
+id: person.urvashi
+type: person
+kind: person
+names:
+  en: Urvashi
+  iast: Urvaśī
+  native: उर्वशी
+  qualifier: apsaras, mother of Ayu by Pururavas
+summary: >-
+  Urvashi is one of the foremost apsarases and the companion of King Pururavas. The verse genealogy of the
+  Lunar line says that Pururavas, living with her in the world of the gandharvas, brought the three sacred fires
+  from there, and that six sons were born to them, of whom Ayu continues the line.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Living with Urvashi in the world of the gandharvas, Pururavas brings from there the three fires for the
+      rites; six sons are born to them, and five are named: Ayu, Amavasu, Dridhayu, Vanayu and Shrutayu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.21-22" }
+  - text: >-
+      Shakuntala names Urvashi first among the six foremost apsarases, a list that includes her own mother Menaka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.67" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.10" }
+bonds:
+  - bond: spouse-of
+    target: person.pururavas
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.10" }
+    note: Named in a simile, in which King Janamejaya delights in his queen as Pururavas once did on winning Urvashi.
+tags:
+  - mahabharata
+  - apsaras
+review:
+  status: draft
+  author: claude-opus-5-5

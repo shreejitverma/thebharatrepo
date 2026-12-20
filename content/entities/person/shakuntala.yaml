@@ -1,0 +1,105 @@
+id: person.shakuntala
+type: person
+kind: person
+names:
+  en: Shakuntala
+  iast: Śakuntalā
+  native: शकुन्तला
+  alternates:
+    - Sakuntala
+  qualifier: daughter of Vishvamitra and Menaka, mother of Bharata
+summary: >-
+  Shakuntala, daughter of the seer Vishvamitra and the apsaras Menaka, is left at birth by the Malini river,
+  guarded by birds and raised by the seer Kanva, who names her after them. She marries King Dushyanta by the
+  gandharva rite on condition that her son be his heir, and when he denies her at court she defends her claim
+  until a voice from the sky confirms that her son Bharata is his.
+summaries:
+  kids: >-
+    Shakuntala was left as a baby in a forest, where birds kept her safe until the sage Kanva found her and
+    raised her. She married King Dushyanta. When the king pretended not to know her, she spoke up bravely for
+    herself and her son Bharata.
+  teen: >-
+    Shakuntala is one of the epic's strongest speakers. Denied by Dushyanta in his court, she argues at length
+    about the worth of a wife and a son and the weight of truth, and turns to leave with her boy. A voice from
+    heaven proves her right. Kalidasa's famous play later retold her story with a ring the epic does not have.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      By the account she gives Dushyanta, which she heard Kanva tell a visiting seer, Menaka leaves her newborn by
+      the Malini on the Himalaya; birds (shakunta) guard the baby until Kanva finds her, raises her as his
+      daughter and names her for them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.18-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.66.8-17" }
+  - text: >-
+      Before the gandharva marriage she makes Dushyanta promise that her son will be his heir. Kanva, returning,
+      approves the union and grants her a boon, which she uses to ask that the Pauravas stay righteous and never
+      lose their kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.15-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.23-33" }
+  - text: >-
+      Denied at court, she argues that a wife is half of a man and his best friend, that a son is the father born
+      again, and that truth outweighs a thousand horse sacrifices, and then turns to leave, saying her son will
+      rule the earth even without him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.36-65" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.20-28" }
+  - text: >-
+      In Kalidasa's play a lost ring restores Dushyanta's memory of Shakuntala. The critical edition's account has
+      no ring: the narrator says the king remembered her while denying her, and a voice from the sky settles the
+      matter.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.28-33" }
+      - { id: src.miller-1984-theater-of-memory, locator: Sakuntala and the Ring of Recollection }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.66.8" }
+relations:
+  - { kind: related-to, target: event.kalidasa-writes-shakuntala-play }
+bonds:
+  - bond: child-of
+    target: person.vishvamitra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.30" }
+  - bond: child-of
+    target: person.menaka
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.shakuntala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.68-69" }
+  - bond: child-of
+    target: person.kanva
+    role: father
+    parentage: foster
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.23-24" }
+  - bond: boon-from
+    target: person.kanva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.32-33" }
+image:
+  commons: "File:Miniature painting showing Dushyant and Shakuntala( based on the epic Mahabharata), circa 1840, Nalagarh, Himachal Pradesh National Museum, Delhi.jpg"
+  alt: Nalagarh miniature of about 1840 showing Dushyanta and Shakuntala, in the National Museum, New Delhi
+  credit: Photograph by SpeakingArch
+  license: CC BY-SA 4.0
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5
