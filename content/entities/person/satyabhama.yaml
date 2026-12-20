@@ -1,0 +1,74 @@
+id: person.satyabhama
+type: person
+kind: person
+names:
+  en: Satyabhama
+  iast: Satyabhāmā
+  native: सत्यभामा
+  qualifier: daughter of Satrajit, wife of Krishna
+summary: >-
+  Satyabhama, daughter of Satrajit, is a beloved wife of Krishna. In the Mahabharata she comes with Krishna to visit
+  the Pandavas in the forest and asks Draupadi how she keeps her five husbands devoted to her, and after Krishna's
+  death she goes to the forest as an ascetic. In the Harivamsha her father, cleared of suspicion over the Syamantaka
+  jewel, gives her and two sisters to Krishna, and when Shatadhanvan kills him she rides to Krishna at Varanavata to
+  tell him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Visiting the Pandavas in the forest with Krishna, Satyabhama, his dear queen and daughter of Satrajit, asks
+      Draupadi in private by what conduct she keeps the Pandavas obedient and never angry with her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.6-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.222.1-5" }
+  - text: >-
+      In the Harivamsha, Satrajit gives his three daughters, Satyabhama, Vratini and Padmavati, to Krishna as wives;
+      when Shatadhanvan kills Satrajit for the jewel, Satyabhama drives to Varanavata and tells her husband.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.32-34" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.3-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.7" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.34" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.222.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.72" }
+  - bond: child-of
+    target: person.satrajit
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.222.3" }
+    note: Called Satrajiti, the daughter of Satrajit.
+  - bond: child-of
+    target: person.satrajit
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.32-34" }
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    marriage: given by her father
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.34" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.42" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

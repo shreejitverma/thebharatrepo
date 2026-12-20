@@ -1,0 +1,122 @@
+id: person.kamsa
+type: person
+kind: person
+names:
+  en: Kamsa
+  iast: Kaṃsa
+  native: कंस
+  alternates:
+    - Kansa
+  qualifier: son of Ugrasena, Bhoja king of Mathura slain by Krishna
+summary: >-
+  Kamsa, eldest son of Ugrasena, is the Bhoja king of Mathura whom Krishna kills. In the Mahabharata Krishna recalls
+  that Kamsa, married to the two daughters of Jarasandha, oppressed his own kin until Krishna and Balarama killed
+  him and his brother Sunaman. The Harivamsha tells the full story: a demon reborn, he hears from Narada that
+  Devaki's eighth child will kill him, kills her sons, and at last is dragged from his seat and killed by Krishna in
+  the wrestling arena.
+summaries:
+  kids: >-
+    Kamsa was a cruel king of Mathura. In the Harivamsha a sage warns him that the eighth child of Devaki will
+    destroy him, so he tries to kill her babies, but baby Krishna is carried away to safety. When Krishna grows up,
+    he comes to Mathura and defeats Kamsa.
+  teen: >-
+    Kamsa is the tyrant of Krishna's childhood. The Mahabharata mentions him briefly, through Krishna's own account
+    of why the Yadavas left Mathura: Kamsa's marriage to Jarasandha's daughters gave him power over his kin, and
+    killing him made Jarasandha the Yadavas' enemy. The Harivamsha makes him a reborn demon, Kalanemi, and tells of
+    his attempts to kill the child who would kill him.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that Kamsa married Asti and Prapti, the daughters of Jarasandha, and with that
+      strength overpowered his kinsmen; the elders of the Bhojas turned to Krishna, who with Samkarshana killed Kamsa
+      and Sunaman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.29-33" }
+  - text: >-
+      In the Harivamsha, Narada tells Vishnu that the demon Kalanemi has been born as Kamsa, son of Ugrasena of the
+      Bhojas, and later tells Kamsa that the eighth child of Devaki will be his death.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.60-62" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.14-16" }
+  - text: >-
+      In the Harivamsha, Krishna leaps from the arena to Kamsa's seat, seizes him by the hair, drags him across the
+      arena and kills him with his bare hands, while Balarama kills Kamsa's brother Sunaman.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.25-45" }
+  - text: >-
+      A star passage of the Adi Parva's list of the portions makes Kamsa, son of Ugrasena, a portion of the demon
+      Kalanemi; it stands in the critical apparatus, not the constituted text.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.29" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+bonds:
+  - bond: kin-of
+    target: person.jarasandha
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.29-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.45" }
+    note: Kamsa marries Jarasandha's daughters Asti and Prapti.
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.33" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.25-40" }
+  - bond: child-of
+    target: person.ugrasena-son-of-ahuka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.60-62" }
+    note: The eldest of Ugrasena's nine sons.
+  - bond: kin-of
+    target: person.devaki
+    relation: paternal-aunt
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.15" }
+    note: Narada calls Devaki Kamsa's father's sister, though the genealogy makes her the daughter of Ugrasena's brother Devaka.
+  - bond: kin-of
+    target: person.devaki
+    relation: paternal-aunt
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.38" }
+  - bond: child-of
+    target: person.ugrasena-son-of-ahuka
+    role: father
+    parentage: birth
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.61*559" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

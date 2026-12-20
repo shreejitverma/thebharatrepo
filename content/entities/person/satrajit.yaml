@@ -1,0 +1,44 @@
+id: person.satrajit
+type: person
+kind: person
+names:
+  en: Satrajit
+  iast: Satrājit
+  native: सत्राजित्
+  qualifier: Vrishni owner of the Syamantaka jewel, father of Satyabhama
+summary: >-
+  Satrajit is the Vrishni who owns the Syamantaka jewel and the father of Satyabhama. In the Mahabharata, Satyaki
+  reminds Krishna of the story of Satrajit's jewel during the quarrel at Prabhasa. In the Harivamsha he is the son of
+  Nighna and the brother of Prasena; when Prasena is killed wearing the jewel, suspicion falls on Krishna, who
+  recovers it from Jambavat and returns it to Satrajit, and Satrajit gives him his daughters. Shatadhanvan later kills
+  him in the night and takes the jewel.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In the Harivamsha, Krishna, suspected of killing Prasena for the Syamantaka jewel, recovers it and gives it to
+      Satrajit before the assembly of the Satvatas; Satrajit gives his daughters Satyabhama, Vratini and Padmavati to
+      Krishna, and Shatadhanvan later kills him at night and gives the jewel to Akrura.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.11-34" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.3" }
+  - text: >-
+      In the brawl at Prabhasa, Satyaki reminds Krishna of the story of the Syamantaka jewel that had been Satrajit's,
+      and Satyabhama, weeping, goes to Krishna's lap.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.22-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.22" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.11" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

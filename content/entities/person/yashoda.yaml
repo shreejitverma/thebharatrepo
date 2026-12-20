@@ -1,0 +1,40 @@
+id: person.yashoda
+type: person
+kind: person
+names:
+  en: Yashoda
+  iast: Yaśodā
+  native: यशोदा
+  qualifier: wife of Nandagopa, foster mother of Krishna
+summary: >-
+  Yashoda, wife of the cowherd Nandagopa, is Krishna's foster mother in the Harivamsha. She gives birth to a daughter,
+  a form of the goddess Nidra, on the same night that Devaki bears Krishna; while she is unaware, Vasudeva lays Krishna
+  in her house and carries her daughter to Devaki's bed, and she raises Krishna in the cowherd settlement.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In the Harivamsha, Yashoda and Devaki give birth at the same hour in the eighth month; Vasudeva leaves the infant
+      Krishna in Yashoda's house without her knowing and takes her newborn girl to Devaki's bed.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.10-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.33" }
+bonds:
+  - bond: spouse-of
+    target: person.nandagopa
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.33" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.12" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

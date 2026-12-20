@@ -1,0 +1,97 @@
+id: person.rukmini
+type: person
+kind: person
+names:
+  en: Rukmini
+  iast: Rukmiṇī
+  native: रुक्मिणी
+  shared:
+    - Vaidarbhi
+  qualifier: daughter of Bhishmaka of Vidarbha, chief wife of Krishna
+summary: >-
+  Rukmini, daughter of King Bhishmaka of Vidarbha and sister of Rukmin, is Krishna's chief wife and the mother of
+  Pradyumna. The Mahabharata recalls that Vasudeva carried her off, which her brother never forgave, and that
+  Shishupala claimed she had first been his. The Harivamsha tells the abduction, Krishna's defeat of Rukmin, their
+  marriage at Dvaraka and her ten sons and a daughter. After Krishna's death she enters the fire.
+summaries:
+  kids: >-
+    Rukmini was a princess of Vidarbha who loved Krishna. Her brother Rukmin wanted her to marry someone else, so
+    Krishna carried her away in his chariot and married her at Dvaraka. She became his chief queen and the mother
+    of Pradyumna.
+  teen: >-
+    Rukmini's marriage starts a long feud. In the Harivamsha her brother Rukmin refuses Krishna's request for her,
+    and Krishna takes her away from under the eyes of the kings gathered for her wedding to Shishupala; Rukmin
+    chases them and is beaten, and she pleads for his life. In the Mahabharata, Shishupala still taunts Krishna
+    with her years later.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Rukmin, son of Bhishmaka, had never accepted that Vasudeva carried off Rukmini, and had vowed not to return
+      without killing Keshava.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.1-2; 5.155.11-12" }
+  - text: >-
+      In the Harivamsha, Krishna longs for Rukmini, daughter of Bhishmaka, and she for him, but Rukmin refuses her to
+      him; Krishna carries her off, defeats Rukmin by the Narmada, spares him when she falls at his feet, and marries
+      her at Dvaraka, where she becomes his eldest queen and bears ten sons, first among them Pradyumna, and a
+      daughter, Charumati.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.12-16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.1-39" }
+  - text: >-
+      After Krishna's death, Rukmini, with Gandhari, Shaibya, Haimavati and Jambavati, enters the fire, while
+      Satyabhama and other queens go to the forest to live as ascetics.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71-72" }
+  - text: >-
+      A star passage of the Adi Parva makes Rukmini a portion of Shri; it stands in the critical apparatus, while
+      the constituted text gives Shri's portion to Draupadi.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.95*566" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.95" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.18" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.12" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce
+    marriage: carried off by Krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71-72" }
+  - bond: child-of
+    target: person.bhishmaka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.12" }
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    marriage: carried off by Krishna, then married at Dvaraka
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.34-36" }
+  - bond: incarnation-of
+    target: person.lakshmi
+    portion: partial
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.95*566" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

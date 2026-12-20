@@ -1,0 +1,48 @@
+id: person.revati
+type: person
+kind: person
+names:
+  en: Revati
+  iast: Revatī
+  native: रेवती
+  qualifier: daughter of Raivata Kakudmin, wife of Balarama
+summary: >-
+  Revati is the wife of Balarama. The Mahabharata shows her at his side at the Raivataka festival. In the Harivamsha
+  she is the daughter of Raivata Kakudmin, a king of an age long past, who gives her to Baladeva and goes to Mount
+  Meru for austerity; she bears Balarama two sons, Nishatha and Ulmuka.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      At the festival on Mount Raivataka, Balarama, drunk, goes about with Revati, followed by gandharvas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.7" }
+  - text: >-
+      In the Harivamsha, Raivata Kakudmin gives his daughter Revati to Baladeva and goes to Meru to practise
+      austerities; Balarama lives happily with her, and she bears him Nishatha and Ulmuka.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.27-28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4; HV 98.20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.7" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.27" }
+bonds:
+  - bond: spouse-of
+    target: person.balarama
+    telling: harivamsha-ce
+    marriage: given by her father Raivata
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.27-28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.20" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

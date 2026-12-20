@@ -1,0 +1,125 @@
+id: person.pradyumna
+type: person
+kind: person
+names:
+  en: Pradyumna
+  iast: Pradyumna
+  native: प्रद्युम्न
+  shared:
+    - Raukmineya
+  qualifier: son of Krishna and Rukmini, father of Aniruddha
+summary: >-
+  Pradyumna, eldest son of Krishna and Rukmini, is one of the great chariot fighters of the Vrishnis. The
+  Mahabharata names him the portion of Sanatkumara, has him learn archery from Arjuna, and has Krishna recall how he
+  defended Dvaraka against Shalva; he is killed in the drunken brawl at Prabhasa trying to save Satyaki. In the
+  Harivamsha the demon Shambara steals him as an infant, and he grows up in Shambara's house, later kills him, and
+  marries Rukmin's daughter, who bears him Aniruddha.
+summaries:
+  kids: >-
+    Pradyumna was the eldest son of Krishna and Rukmini. The Harivamsha says a demon stole him when he was a
+    newborn baby, but he grew up strong and clever and defeated the demon. He was a great warrior and Arjuna's
+    pupil in archery.
+  teen: >-
+    Pradyumna is the heir of Krishna's household. He learns archery under Arjuna with Samba and Satyaki, and in
+    Krishna's account of the war with Shalva he leads the defence of Dvaraka. His death is part of the clan's
+    end: when Satyaki is beaten down at Prabhasa, he rushes to help and is killed with him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The account of the portions names Pradyumna as the portion of Sanatkumara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.91" }
+  - text: >-
+      Krishna tells how, while he was away, Shalva attacked Dvaraka; Pradyumna led the Vrishnis against him, and when
+      he was struck down his charioteer drove him from the field, but on coming round he rebuked the man for turning
+      from battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.19.1-5" }
+  - text: >-
+      At Prabhasa he joins Satyaki in mocking Kritavarman, and when the Bhojas and Andhakas fall on Satyaki he runs to
+      rescue him and both are killed before Krishna's eyes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.32-34" }
+  - text: >-
+      In the Harivamsha, the demon Kalashambara steals him from the birth chamber on the seventh night and gives him
+      to his childless wife Mayavati to raise; Pradyumna later kills Shambara, and at the svayamvara of Rukmin's
+      daughter, Shubhangi of Vidarbha, she chooses him and bears him Aniruddha.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.1-8" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.1-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.91" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.37" }
+bonds:
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.32-34" }
+  - bond: child-of
+    target: person.rukmini
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.32" }
+    note: Called the son of Rukmini, rukminīnandana.
+  - bond: child-of
+    target: person.rukmini
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.12-13" }
+  - bond: incarnation-of
+    target: person.sanatkumara
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.91" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.28-29" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.vasudeva-son-of-shura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.7.5-6" }
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.37" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.2" }
+  - bond: child-of
+    target: person.rukmini
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.37" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 99.2" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

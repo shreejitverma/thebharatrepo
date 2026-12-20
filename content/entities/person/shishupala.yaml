@@ -1,0 +1,71 @@
+id: person.shishupala
+type: person
+kind: person
+names:
+  en: Shishupala
+  iast: Śiśupāla
+  native: शिशुपाल
+  shared:
+    - Chaidya
+  qualifier: king of Chedi, cousin of Krishna, killed by him at the Rajasuya
+summary: >-
+  Shishupala, king of Chedi, is the son of Krishna's father's sister and Krishna's bitter rival. Bhishma tells how he
+  was born with three eyes and four arms, and how a voice foretold that he would die at the hands of the one in whose
+  lap the extra arms and eye fell away; when that happened in Krishna's lap, his mother won Krishna's promise to
+  pardon a hundred of his offences. At Yudhishthira's Rajasuya he objects to the first honour given to Krishna and
+  insults him, and Krishna cuts off his head with his discus.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The account of the portions says that Diti's son Hiranyakashipu was born among men as Shishupala.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.5" }
+  - text: >-
+      Bhishma tells that the three-eyed, four-armed child's extra arms and eye fell away when his mother, Krishna's
+      father's sister, placed him in Krishna's lap, and that she asked Krishna to forgive her son's offences; Krishna
+      promised to bear a hundred offences worthy of death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.1-22" }
+  - text: >-
+      Taunting Krishna before the kings, among other things with Rukmini, who he says was first promised to him,
+      Shishupala dares him to forgive him or not; Krishna severs his head with the discus, and a radiance rises from
+      the body and enters Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.17-24" }
+  - text: >-
+      In the Harivamsha, Shishupala of Chedi is the son of Shrutashrava, one of the five daughters of Shura, and is
+      named as the reborn Hiranyakashipu; Jarasandha later gathers kings for his intended wedding to Rukmini.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-21" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.41" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20" }
+bonds:
+  - bond: kin-of
+    target: person.krishna
+    relation: cousin
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.14-22" }
+    note: His mother is Krishna's father's sister.
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.21-25" }
+tags:
+  - mahabharata
+  - chedi
+review:
+  status: draft
+  author: claude-opus-5-5

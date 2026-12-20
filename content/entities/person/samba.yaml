@@ -1,0 +1,80 @@
+id: person.samba
+type: person
+kind: person
+names:
+  en: Samba
+  iast: Sāmba
+  native: साम्ब
+  qualifier: son of Krishna and Jambavati
+summary: >-
+  Samba is the son of Krishna and Jambavati. Krishna says he obtained him from Shiva after Jambavati asked for a son
+  like Rukmini's, and Krishna recalls him fighting Shalva's general at Dvaraka. In the Mausala Parvan the young
+  Vrishnis dress Samba as a pregnant woman to mock visiting seers, who curse that he will bear an iron pestle to
+  destroy the clan; the pestle he bears is ground to powder and thrown into the sea, and he dies in the slaughter
+  at Prabhasa.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna tells how, after Pradyumna killed Shambara, Jambavati, seeing Rukmini's sons, asked him for a son as
+      brave as himself, and how for Samba's sake he sought and saw Shiva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.11-14" }
+  - text: >-
+      Vishvamitra, Kanva and Narada come to Dvaraka; young Vrishnis led by Sarana present Samba dressed as a woman and
+      ask what she will bear, and the seers say he will bear an iron pestle for the destruction of the Vrishnis and
+      Andhakas. The next day he does, and the king has it ground to powder and thrown into the sea.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.4-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.16" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.41" }
+bonds:
+  - bond: child-of
+    target: person.jambavati
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.12" }
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.11-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.5" }
+    note: Krishna tells how Jambavati asked him for a son and how Shiva granted him Samba.
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.28-29" }
+  - bond: child-of
+    target: person.jambavati
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.8" }
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.2; HV 98.8" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

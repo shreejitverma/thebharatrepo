@@ -1,0 +1,69 @@
+id: person.rukmin
+type: person
+kind: person
+names:
+  en: Rukmin
+  iast: Rukmin
+  native: रुक्मिन्
+  alternates:
+    - Rukmi
+  qualifier: son of Bhishmaka of Vidarbha, brother of Rukmini
+summary: >-
+  Rukmin, son of King Bhishmaka of Vidarbha and brother of Rukmini, is a great archer who never forgave Krishna for
+  carrying off his sister. Before the war he offers his army to Arjuna and then to Duryodhana, is turned away by
+  both for his boasting, and with Balarama stays out of the war. In the Harivamsha he pursues Krishna and Rukmini
+  and is defeated, founds the city of Bhojakata rather than return home, gives his daughter to Pradyumna, and is
+  killed by Balarama in a quarrel over dice at his granddaughter's wedding.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Rukmin, son of Bhishmaka, learned archery from Druma and won the bow Vijaya; still angry that Vasudeva had
+      carried off Rukmini, he comes with an army offering help to the Pandavas, but Arjuna says he is not afraid and
+      needs no help, Duryodhana rejects him too, and he and Balarama alone stay out of the war.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.30-36" }
+  - text: >-
+      In the Harivamsha, he chases Krishna and Rukmini to the Narmada and is struck down; spared at Rukmini's plea and
+      unable to keep his vow to bring her back, he builds the city of Bhojakata instead of returning to Kundina. Years
+      later, at the wedding of his granddaughter to Aniruddha, he wins at dice against Balarama by a false claim, and
+      Balarama kills him with the gaming board.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.1-32" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.33-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.57" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.40" }
+bonds:
+  - bond: child-of
+    target: person.bhishmaka
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.1-2" }
+  - bond: child-of
+    target: person.bhishmaka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.12" }
+  - bond: slain-by
+    target: person.balarama
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.42-49" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

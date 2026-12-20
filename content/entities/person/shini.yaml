@@ -1,0 +1,43 @@
+id: person.shini
+type: person
+kind: person
+names:
+  en: Shini
+  iast: Śini
+  native: शिनि
+  qualifier: Vrishni chief, grandfather of Satyaki
+summary: >-
+  Shini is a Vrishni chief, the forebear after whom Satyaki is called Shaineya. In the Mahabharata, Sanjaya tells
+  Dhritarashtra that Shini won Devaki for Vasudeva at her svayamvara and humbled Somadatta there, which is why
+  Somadatta prayed for a son who would humble Shini's line. In the Harivamsha he is the son of Anamitra and the
+  father of Satyaka, Satyaki's father.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      At Devaki's svayamvara Shini defeats the kings and carries her off for Vasudeva; Somadatta challenges him, and
+      Shini throws him down, seizes his hair and kicks him before a thousand kings, then lets him go. Somadatta then
+      worships Shiva and asks for a son who will strike down Shini's son in battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.8-19" }
+  - text: >-
+      In the Harivamsha, Shini is born of Anamitra, youngest son of Vrishni's line, and from him comes Satyaka, the
+      father of Yuyudhana Satyaki.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.25-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.27" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

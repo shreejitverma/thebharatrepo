@@ -1,0 +1,60 @@
+id: person.jarasandha
+type: person
+kind: person
+names:
+  en: Jarasandha
+  iast: Jarāsaṃdha
+  native: जरासंध
+  qualifier: king of Magadha, son of Brihadratha, killed by Bhima
+summary: >-
+  Jarasandha, son of Brihadratha, is the king of Magadha who dominates the kings of his time and drives the Yadavas
+  from Mathura. Krishna tells how he was born in two halves to Brihadratha's twin queens and joined into one body by
+  the rakshasi Jara, after whom he is named, and how Kamsa's marriage to his daughters made him the Yadavas' enemy.
+  Krishna, Bhima and Arjuna go to his city, and Bhima kills him in a wrestling match that clears the way for
+  Yudhishthira's Rajasuya.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The account of the portions says that the danava Vipracitti was born as Jarasandha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.4" }
+  - text: >-
+      Krishna tells that the childless Brihadratha of Magadha gave a seer's mango to his two wives, twin daughters of
+      the king of Kashi; each bore half a child, the halves were thrown out, and the rakshasi Jara joined them into a
+      living boy, whom his father named Jarasandha, "joined by Jara".
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.12-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.1-6" }
+  - text: >-
+      At Krishna's urging Bhima whirls Jarasandha round a hundred times and breaks his back, killing him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.1-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.86" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.15" }
+origin:
+  mode: joined-halves
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.16.31-40" }
+  note: >-
+    As Krishna tells it, Brihadratha's two queens each bear half a child after sharing a seer's mango, and the
+    rakshasi Jara joins the halves into one boy.
+bonds:
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.5-10" }
+tags:
+  - mahabharata
+  - magadha
+review:
+  status: draft
+  author: claude-opus-5-5

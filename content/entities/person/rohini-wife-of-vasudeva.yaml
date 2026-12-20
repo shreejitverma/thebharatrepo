@@ -1,0 +1,58 @@
+id: person.rohini-wife-of-vasudeva
+type: person
+kind: person
+names:
+  en: Rohini
+  iast: Rohiṇī
+  native: रोहिणी
+  qualifier: wife of Vasudeva, mother of Balarama and Subhadra
+summary: >-
+  Rohini is the senior wife of Vasudeva and the mother of Balarama, who is named Rauhineya after her. In the
+  Harivamsha she is Pauravi, a daughter of Bahlika, the mother of Balarama and of a daughter called Chitra or
+  Subhadra, and it is into her womb that Devaki's seventh embryo is moved. In the Mahabharata she is one of the four
+  wives who resolve to follow Vasudeva onto his pyre.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      In the Harivamsha, Rohini, called Pauravi and the daughter of Bahlika, is Vasudeva's eldest and beloved wife;
+      she bears Rama as her eldest son, several more sons, and a daughter, Chitra, who is also known as Subhadra.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1-3" }
+  - text: >-
+      After Vasudeva's death she is among the wives, with Devaki, Bhadra and Madira, who resolve to mount his pyre.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.36.10" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1" }
+bonds:
+  - bond: spouse-of
+    target: person.vasudeva-son-of-shura
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.18" }
+  - bond: spouse-of
+    target: person.vasudeva-son-of-shura
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1" }
+  - bond: incarnation-of
+    target: person.surabhi
+    telling: harivamsha-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.33-36" }
+    note: Brahma says that Surabhi goes with Kashyapa's portion to earth and is Vasudeva's wife Rohini.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -1,0 +1,52 @@
+id: person.akrura
+type: person
+kind: person
+names:
+  en: Akrura
+  iast: Akrūra
+  native: अक्रूर
+  qualifier: Vrishni elder, son of Shvaphalka and Gandini
+summary: >-
+  Akrura is a Vrishni elder, named among the Yadava heroes at Draupadi's svayamvara and at the Raivataka festival. In
+  the Harivamsha he is the son of Shvaphalka and the Kashi princess Gandini, and the son-in-law of Ugrasena; he drives
+  Krishna and Balarama from the cowherd settlement to Mathura, and later holds the Syamantaka jewel after Shatadhanvan
+  kills Satrajit for it.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna recalls that, when Kamsa oppressed his kin, the Bhoja elders gave Sutanu, daughter of Ahuka, to Akrura
+      before Krishna and Samkarshana did the work of the kinsmen and killed Kamsa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.31-33" }
+  - text: >-
+      In the Harivamsha, Akrura drives Krishna and Balarama by chariot towards Mathura and stops at the Yamuna to
+      worship the lord of serpents; later Shatadhanvan kills Satrajit for the Syamantaka jewel and gives it to Akrura,
+      who does not come to Shatadhanvan's aid when Krishna pursues him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 70.7-10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.2-4; HV 29.12-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.17" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.8" }
+bonds:
+  - bond: kin-of
+    target: person.ugrasena-son-of-ahuka
+    relation: parent-in-law
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.11" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.42" }
+    note: Akrura has two sons by Ugrasena's daughter, Sugatri.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

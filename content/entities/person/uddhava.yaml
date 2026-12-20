@@ -1,0 +1,41 @@
+id: person.uddhava
+type: person
+kind: person
+names:
+  en: Uddhava
+  iast: Uddhava
+  native: उद्धव
+  qualifier: Vrishni counsellor, son of Devabhaga
+summary: >-
+  Uddhava is a Vrishni warrior and counsellor, named among the Yadavas at Draupadi's svayamvara. In the Mausala Parvan,
+  as the Yadavas settle at Prabhasa for the drinking that will destroy them, Uddhava, knowing what is coming, takes
+  leave and goes away, and Krishna does not stop him. The Harivamsha makes him the son of Devabhaga, Vasudeva's
+  brother, and calls him the foremost of the learned.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When the Yadavas camp by the sea at Prabhasa, Uddhava, skilled in yoga and in affairs, takes leave of them and
+      departs, and Krishna, knowing the Vrishnis' destruction is near, does not hold him back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.9-12" }
+  - text: >-
+      In the Harivamsha, Uddhava is the son of Devabhaga, one of Shura's sons, and is called the greatest of the
+      learned.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.18; HV 24.25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.17" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.25" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

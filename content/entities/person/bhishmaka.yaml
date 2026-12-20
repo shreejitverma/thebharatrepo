@@ -1,0 +1,44 @@
+id: person.bhishmaka
+type: person
+kind: person
+names:
+  en: Bhishmaka
+  iast: Bhīṣmaka
+  native: भीष्मक
+  alternates:
+    - Hiranyaloman
+  qualifier: Bhoja king of Vidarbha, father of Rukmin and Rukmini
+summary: >-
+  Bhishmaka, also called Hiranyaloman, is the Bhoja king of Vidarbha in the south, a friend of Indra, and the father
+  of Rukmin and Rukmini. In the Mahabharata he accepts Sahadeva's authority during the conquests before the Rajasuya.
+  In the Harivamsha he rules from Kundina in the line of Kaishika, and it is his daughter's wedding to Shishupala that
+  Krishna prevents by carrying her off.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bhishmaka, called Hiranyaloman, friend of Indra and lord of the southern lands, is the father of Rukmin; during
+      Sahadeva's southern campaign he and his son accept the Pandavas' rule.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.40-41" }
+  - text: >-
+      In the Harivamsha, Bhishmaka of the line of Kaishika, called Hiranyaloman, rules the south from Kundina; his
+      children are Rukmin and Rukmini.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.11-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.27" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.10" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5
