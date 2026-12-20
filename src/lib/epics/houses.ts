@@ -6,7 +6,10 @@
  * names a person (a catalogue of names alone) has no members and no tree, though its lineages are still the hub's.
  * Every other person of the hub belongs to the house of their household father (HOUSEHOLD_PARENTAGES: birth, legal,
  * adoptive, foster, ritual or unstated, in the corpus's primary telling first), or failing one with a house, of their
- * household mother. Divine, boon, emanation and begetter parents make nobody a member of a house: the Ramayana's
+ * household mother. Bonds only a telling of another hub's corpus states (a registry row whose `corpus` another hub
+ * gathers) group nobody on this hub, neither into a house nor into a family, though its trees still draw them: the
+ * Mahabharata's Daksha, father of Vinata, does not make her of the Lunar line on the Ramayana hub.
+ * Divine, boon, emanation and begetter parents make nobody a member of a house: the Ramayana's
  * divine fathers are not of the Ikshvaku line, and a son a god begets on a queen is of her husband's house, his
  * father in law.
  *
@@ -29,10 +32,10 @@
  */
 
 import type { ContentGraph } from '../content/load';
-import type { Family } from '../content/kinship';
+import type { Family, KinLink } from '../content/kinship';
 import { HOUSEHOLD_PARENTAGES } from '../content/labels';
 import { lineagesByHouse } from '../content/lineages';
-import type { Hub } from './hubs';
+import { hubForCorpus, type Hub } from './hubs';
 import { corpusTellings, inCorpus } from './corpus';
 
 type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses'>;
@@ -70,14 +73,26 @@ function links(f: Family | undefined) {
 
 /**
  * The lineages of a hub: those whose house is a row of the houses registry in its corpus, or that name an entity of its
- * corpus as a member or as the target of a bond the lineage gives every member (a catalogue's sharedBonds).
+ * corpus as a member or as the target of a bond the lineage gives every member (a catalogue's sharedBonds). A lineage
+ * whose house is a registry row of another hub's corpus is that hub's alone, even when it names a figure the corpora
+ * share (the Mahabharata's recitals of the Bhrigu line name the Ramayana's Bhrigu).
  */
 export function hubLineages<L extends Graph['lineages'][number]>(g: { entities: Graph['entities']; houses: ReadonlyMap<string, { corpus: string }>; lineages: readonly L[] }, hub: Pick<Hub, 'corpus'>): L[] {
   const ofCorpus = (id: string) => {
     const e = g.entities.get(id);
     return e !== undefined && inCorpus(e, hub.corpus);
   };
-  return g.lineages.filter((l) => g.houses.get(l.house)?.corpus === hub.corpus || l.members.some((m) => 'entity' in m && ofCorpus(m.entity)) || (l.sharedBonds ?? []).some((b) => ofCorpus(b.target)));
+  return g.lineages.filter((l) => {
+    const corpus = g.houses.get(l.house)?.corpus;
+    if (corpus === hub.corpus) return true;
+    if (ofOtherHub(corpus, hub)) return false;
+    return l.members.some((m) => 'entity' in m && ofCorpus(m.entity)) || (l.sharedBonds ?? []).some((b) => ofCorpus(b.target));
+  });
+}
+
+/** Whether a registry row's corpus is one another hub gathers: a corpus no hub gathers (a test fixture's) is nobody's. */
+function ofOtherHub(corpus: string | undefined, hub: Pick<Hub, 'corpus'>): boolean {
+  return corpus !== undefined && corpus !== hub.corpus && hubForCorpus(corpus) !== undefined;
 }
 
 /**
@@ -160,10 +175,13 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   };
   const lineages = hubLineages(g, hub);
   const byHouse = lineagesByHouse(lineages, order);
+  /** The tellings that group the hub's persons: every telling but those of another hub's corpus. */
+  const ours = (l: KinLink) => !ofOtherHub(g.tellings.get(l.telling)?.corpus, hub);
+  const hubLinks = (id: string) => links(kinship.get(id)).filter(ours);
 
   // The persons of the hub: corpus persons with any family link, and every entity a recitation names.
   const core = new Set<string>();
-  for (const e of g.entities.values()) if (e.type === 'person' && inCorpus(e, hub.corpus) && links(kinship.get(e.id)).length) core.add(e.id);
+  for (const e of g.entities.values()) if (e.type === 'person' && inCorpus(e, hub.corpus) && hubLinks(e.id).length) core.add(e.id);
   for (const l of lineages) for (const m of l.members) if ('entity' in m && g.entities.get(m.entity)?.type === 'person') core.add(m.entity);
 
   // Seeds: each person a recitation names, in the first house that names them.
@@ -176,7 +194,7 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   /** Household parents of a person, father first, in telling order. */
   const household = (id: string) =>
     [...(kinship.get(id)?.parents ?? [])]
-      .filter((l) => l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage))
+      .filter((l) => ours(l) && l.parentage && HOUSEHOLD_PARENTAGES.includes(l.parentage))
       .sort((a, b) => (a.term === b.term ? 0 : a.term === 'father' ? -1 : 1) || rank(a.telling) - rank(b.telling) || compare(a.id, b.id));
   /** A person's house, and whether it was traced to a root (which outranks a seed) or given by a recitation. */
   interface Line {
@@ -226,7 +244,7 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
     while (stack.length) {
       const id = stack.pop()!;
       component.push(id);
-      for (const l of links(kinship.get(id))) {
+      for (const l of hubLinks(id)) {
         if (!homelessSet.has(l.id) || placed.has(l.id)) continue;
         placed.add(l.id);
         stack.push(l.id);

@@ -258,9 +258,11 @@ Choices made while building:
   The family panel, the trees, the hub filter and person JSON-LD all use this one rule (`primaryTelling`).
 - A named house is a lineage's `house`, named by its row of `content/houses.yaml` (else the entity an older lineage names); its members are the entities its recitations name and everyone whose household father (else mother) is a member.
   Household parentage is `HOUSEHOLD_PARENTAGES` (STYLE.md section 18.2); divine, boon, emanation and begetter parents make nobody a member.
+  A bond stated only in a telling the registry gives another hub's corpus groups nobody on this hub, into a house or a family, though the trees still draw it; so a Mahabharata parent never places a Ramayana figure in a Mahabharata house.
   A house whose lineages name no entity (a catalogue of names alone) has no members and no tree.
   Kin left without a house form a family named after its eldest root; a spouse or parent kin only to members of houses is drawn in their trees and has no family of their own.
 - A hub shows a lineage whose house is a registry row of its corpus, or that names an entity of its corpus as a member or as the target of a catalogue's `sharedBonds`.
+  A lineage whose house is a registry row of another hub's corpus is that hub's alone, even when it names a figure both corpora share.
   A name-only member in a family panel or a tree links to its line on that lineage's page, never to an archive page.
 - The layout needs no dependency: generations by birth depth with spouses levelled, marriage units, barycentric sweeps and isotonic placement (pool adjacent violators) that keeps every row's order and gaps.
   `elkjs` was not needed.
