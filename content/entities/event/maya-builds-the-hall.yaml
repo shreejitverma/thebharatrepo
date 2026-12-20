@@ -1,0 +1,57 @@
+id: event.maya-builds-the-hall
+type: event
+kind: event
+names:
+  en: Maya builds the assembly hall for Yudhishthira
+  iast: Mayasabhānirmāṇa
+  native: मयसभानिर्माण
+summary: >-
+  At the opening of the Sabha Parvan of the Mahabharata, the asura Maya, spared at Khandava, offers to repay Arjuna.
+  Arjuna will take nothing for saving a life, so at Krishna's bidding Maya builds Yudhishthira an assembly hall unlike
+  any made by men, finished in fourteen months, with jewelled floors and pools that deceive the eye. He also gives
+  Bhima a mace and Arjuna the conch Devadatta.
+summaries:
+  kids: >-
+    Maya, a great builder whose life Arjuna had saved, wanted to say thank you. Krishna asked him to build a hall for
+    King Yudhishthira. Maya made a dazzling palace full of jewels, with floors that looked like water and water that
+    looked like floor.
+  teen: >-
+    The hall is a gift of gratitude that turns into a cause of envy. Its illusions, which the text says made visiting
+    kings stumble, prepare the scene in which Duryodhana is laughed at, and its splendour is what he cannot bear to see
+    belong to his cousins.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Maya, calling himself the master builder of the danavas, asks Arjuna how he may repay him; Arjuna declines any
+      return for saving his life but asks him to do something for Krishna, and Krishna asks for a hall for
+      Yudhishthira such as no human could copy.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.1.1-12" }
+  - text: >-
+      Maya builds the jewelled hall, gives Bhima a fine mace and Arjuna the conch Devadatta, and after fourteen months
+      reports the hall finished to Yudhishthira; the text adds that kings who came to it did not recognise its
+      crystal surfaces and fell.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.17-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.1.1" }
+sequence: { corpus: mahabharata, book: 2, order: 1 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+tags:
+  - mahabharata
+  - sabha
+review:
+  status: draft
+  author: claude-opus-5-5

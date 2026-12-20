@@ -1,0 +1,71 @@
+id: event.jarasandha-slain
+type: event
+kind: event
+names:
+  en: Bhima kills Jarasandha
+  iast: Jarāsaṃdhavadha
+  native: जरासंधवध
+summary: >-
+  In the Sabha Parvan of the Mahabharata, Krishna tells Yudhishthira that he cannot perform the Rajasuya while
+  Jarasandha of Magadha lives, for Jarasandha holds captive kings at Girivraja to offer to Shiva. Krishna, Bhima and
+  Arjuna enter the city dressed as snataka brahmins and challenge him; Jarasandha chooses to wrestle Bhima, who after
+  a fight of many days breaks his body. The captive kings are freed and Jarasandha's son Sahadeva is made king.
+summaries:
+  kids: >-
+    King Jarasandha had captured many kings and planned to sacrifice them. Krishna, Bhima and Arjuna went to his city
+    dressed as priests and challenged him. Jarasandha chose to wrestle Bhima, and after a long fight Bhima defeated
+    him. The prisoners were set free.
+  teen: >-
+    Jarasandha is the obstacle to Yudhishthira's claim to be emperor. Krishna argues that a king who would sacrifice
+    other kings must be stopped, and plans a single combat rather than a war. Freeing the kings wins their support for
+    the Rajasuya, and Jarasandha's son is left on his throne.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that the Rajasuya cannot be won while Jarasandha lives, since he has defeated the
+      kings and holds them penned at Girivraja; at Girivraja Krishna accuses him of meaning to offer them to Rudra, a
+      thing never seen among men.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.61-64" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.20.8-10" }
+  - text: >-
+      Krishna, Bhima and Arjuna enter Girivraja in the dress of snataka brahmins, unarmed; Jarasandha questions their
+      dress, and Krishna names himself and the two Pandavas and challenges him to fight or free the kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.37-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.20.23-24" }
+  - text: >-
+      Jarasandha chooses Bhima; they wrestle day and night from the first day of Kartika until the fourteenth night,
+      when Bhima, urged on by Krishna, whirls him round and breaks him; the freed kings honour Krishna, and Jarasandha's
+      son Sahadeva is consecrated king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.21.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.21.17-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.3-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.30-41" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.61" }
+sequence: { corpus: mahabharata, book: 2, order: 18 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: located-at, target: site.girivraja, note: "Jarasandha's capital in Magadha in the Sabha Parvan." }
+  - { kind: related-to, target: polity.magadha }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: preceded, target: event.yudhishthira-rajasuya }
+tags:
+  - mahabharata
+  - sabha
+  - magadha
+review:
+  status: draft
+  author: claude-opus-5-5

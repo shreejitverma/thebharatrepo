@@ -1,0 +1,75 @@
+id: event.pandavas-go-into-exile
+type: event
+kind: event
+names:
+  en: The Pandavas leave for the forest
+  iast: Pāṇḍavānāṃ vanagamana
+  native: पाण्डवानां वनगमन
+summary: >-
+  In the Sabha Parvan of the Mahabharata, Yudhishthira loses the second game, whose stake is twelve years in the
+  forest and a thirteenth year unrecognised. As the Pandavas leave the hall, Bhima vows to kill Duryodhana and drink
+  Duhshasana's blood, and his brothers vow death to Karna, Shakuni and the rest. They take leave of the elders, Kunti
+  stays behind, and Vidura describes to Dhritarashtra how each of them walks out of the city.
+summaries:
+  kids: >-
+    After losing a second game of dice, the Pandavas had to live in the forest for twelve years and then hide for a
+    whole year without being recognised. As they left, the brothers made angry promises to defeat those who had
+    insulted Draupadi. Draupadi walked with them, her face hidden by her hair.
+  teen: >-
+    The departure turns the humiliation in the hall into a promise of war. Each brother names his enemy, and Vidura's
+    description of how they go, Yudhishthira covering his face so that his anger will not burn the people, gives the
+    reader the meaning of each gesture.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Recalled for a second game, Yudhishthira accepts the single stake Shakuni names: the losers will live twelve
+      years in the forest clad in skins and the thirteenth year unrecognised among people, and if recognised will go
+      back for twelve more; Shakuni throws and claims the win.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.8-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.20-21" }
+  - text: >-
+      Leaving the hall, Bhima swears to kill Duryodhana with his mace and to drink Duhshasana's blood, Arjuna to kill
+      Karna, Sahadeva to kill Shakuni, and Nakula to send to Yama's realm the sons of Dhritarashtra who spoke harshly
+      to Draupadi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.68.26-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.68.40-45" }
+  - text: >-
+      Asked by Dhritarashtra how the Pandavas are leaving, Vidura says that Yudhishthira covers his face, Bhima spreads
+      his broad arms, Arjuna scatters sand, Sahadeva smears his face, Nakula is covered in dust, Draupadi weeps behind her
+      hair and Dhaumya chants Sama hymns to Yama, and explains that Yudhishthira hides his eyes so that his anger will
+      not burn the people.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.71.1-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.1" }
+sequence: { corpus: mahabharata, book: 2, order: 67 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: succeeded, target: event.pandavas-lose-dice-game }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.karna }
+tags:
+  - mahabharata
+  - sabha
+  - exile
+review:
+  status: draft
+  author: claude-opus-5-5
