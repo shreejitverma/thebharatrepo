@@ -83,21 +83,6 @@ export default async function Home({ params }: { params: Params }) {
         </Link>
       </section>
 
-      {epics.length ? (
-        <section aria-labelledby="epics">
-          <h2 id="epics">{h.epics}</h2>
-          <div className="category-grid">
-            {epics.map((s) => (
-              <Link key={s.hub.id} href={href(s.hub.path)} prefetch={false} className="card">
-                <h3>{t.epic.hubs[s.hub.id as HubId].title}</h3>
-                <p>{h.epic[s.hub.id as HubId]}</p>
-                <p className="card__meta">{epicCounts(locale, h, s)}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
       <section aria-labelledby="how">
         <h2 id="how">{h.gradesTitle}</h2>
         <div className="grade-strip">
@@ -112,6 +97,21 @@ export default async function Home({ params }: { params: Params }) {
           {fmt(h.traditionNote, { label: t.labels.grade.D })}
         </p>
       </section>
+
+      {epics.length ? (
+        <section aria-labelledby="epics">
+          <h2 id="epics">{h.epics}</h2>
+          <div className="category-grid">
+            {epics.map((s) => (
+              <Link key={s.hub.id} href={href(s.hub.path)} prefetch={false} className="card">
+                <h3>{t.epic.hubs[s.hub.id as HubId].title}</h3>
+                <p>{h.epic[s.hub.id as HubId]}</p>
+                <p className="card__meta">{epicCounts(locale, h, s)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section aria-labelledby="read">
         <h2 id="read">{h.read}</h2>
