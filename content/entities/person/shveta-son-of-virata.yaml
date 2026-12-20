@@ -3,6 +3,7 @@ type: person
 kind: person
 names:
   en: Shveta (son of Virata)
+  iast: Śveta Vairāṭi
   native: श्वेत
   shared:
     - Shveta
@@ -18,11 +19,13 @@ claims:
   - text: >-
       An appendix passage of the Bhishma Parvan, which some manuscripts insert where the constituted text has Shankha
       rise in anger at Uttara's death, gives the anger to Shveta instead and tells at length his duel with Bhishma,
-      who kills him with one arrow charged with the brahma weapon while Duhshasana dances for joy.
+      in which he cuts Bhishma's bow into ten pieces and brings down his palm-tree standard before Bhishma kills him
+      with one arrow charged with the brahma weapon while Duhshasana dances for joy.
     grade: D
     telling: mbh-ce-apparatus
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.162-165" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.271-285" }
 corpus:
   - mahabharata

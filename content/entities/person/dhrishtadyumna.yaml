@@ -11,7 +11,7 @@ names:
   qualifier: son of Drupada born from the fire, slayer of Drona
 summary: >-
   Dhrishtadyumna rises armed and armoured from the fire of King Drupada's rite, born to kill Drona, and his sister
-  Draupadi rises after him from the altar. Drona himself teaches him arms. He is the supreme commander of the
+  Draupadi rises after him from the altar. Drona himself teaches him arms. He is the commander of the
   Pandava army, beheads Drona after the teacher lays down his weapons, and is killed in his sleep by Drona's son
   Ashvatthaman on the night after the war.
 summaries:
@@ -46,7 +46,7 @@ claims:
       fire to bring about Drona's end, as commander over all the forces.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-12" }
   - text: >-
       After Drona lays down his weapons and sits in yoga, Dhrishtadyumna, condemned by all who see it, seizes his
       head and cuts it off while Arjuna cries out to bring the teacher alive; Sanjaya says Drona's spirit had
@@ -83,6 +83,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.47-48" }
     note: Drupada's queen asks Yaja that the two children know no mother but her, and he agrees.
+  - bond: kin-of
+    target: person.draupadi
+    relation: twin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.50" }
   - bond: incarnation-of
     target: person.agni
     portion: partial

@@ -7,7 +7,9 @@ names:
   native: अश्वत्थामा
   alternates:
     - Ashvatthama
+    - Asvatthama
     - Ashwatthama
+    - Ashwatthaman
     - Drauni
   qualifier: son of Drona and Kripi
 summary: >-
@@ -49,18 +51,20 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.5.16-27" }
   - text: >-
       In the camp he tramples Dhrishtadyumna to death and kills Draupadi's five sons and Shikhandi; when he later
-      lets loose a weapon at the womb of Virata's daughter, Krishna foretells that the child Parikshit will live
-      and curses Ashvatthaman to roam lonely places for three thousand years, and he gives the Pandavas the jewel he was born with.
+      lets loose a weapon at the womb of Virata's daughter, Krishna foretells that the child Parikshit, though born
+      dead, will live a long life, curses Ashvatthaman to roam lonely places for three thousand years, and takes the
+      jewel he was born with, which Ashvatthaman yields to the Pandavas.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.14-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.48-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.31-33" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.1-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.19-21" }
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.165" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.140" }
 bonds:
   - bond: child-of
     target: person.drona
@@ -83,7 +87,13 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.66-67" }
-    note: He is born of Mahadeva, Death, Desire and Anger made one.
+    note: He is born of Mahadeva, Antaka, Desire and Anger made one.
+  - bond: incarnation-of
+    target: person.yama
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.66-67" }
+    note: The verse pairs Antaka (Death) with Mahadeva, Desire and Anger, made one.
   - bond: cursed-by
     target: person.krishna
     telling: mbh-ce

@@ -46,13 +46,14 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.36-39" }
   - text: >-
-      After Karna has spent Indra's spear on Ghatotkacha, Krishna tells Arjuna that for his sake he arranged the deaths of Jarasandha, the Chedi king
-      and the Nishada Ekalavya, and says that Drona took Ekalavya's thumb by a trick, having made himself his
-      teacher, since with his thumb no god or demon could have beaten him.
+      After Karna has spent Indra's spear on Ghatotkacha, Krishna tells Arjuna that for his sake he brought about the
+      deaths of Jarasandha, the Chedi king and the Nishada Ekalavya, says that Drona took Ekalavya's thumb by a trick,
+      having made himself his teacher, since with his thumb no god or demon could have beaten him, and adds that he
+      himself killed Ekalavya at the forefront of battle for Arjuna's good.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.29" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.17-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.17-21" }
 corpus:
   - mahabharata
 attested:
@@ -78,6 +79,13 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.21" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.71" }
 tags:
   - mahabharata
   - nishada

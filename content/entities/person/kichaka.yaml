@@ -5,21 +5,27 @@ names:
   en: Kichaka
   iast: Kīcaka
   native: कीचक
+  alternates:
+    - Keechaka
   qualifier: commander of Virata's army, killed by Bhima
 summary: >-
-  Kichaka is the commander of King Virata's army, a suta, whom Draupadi calls the king's brother-in-law. During the
-  Pandavas' year in hiding he desires Draupadi, who is serving Queen Sudeshna, and when she refuses him he kicks
-  her before the king's court. Bhima, keeping a tryst in her place in the dancing hall at night, crushes him to
-  death, and the hundred and five Upakichakas, his brothers, are killed when they try to burn Draupadi with him.
+  Kichaka, a suta, is Queen Sudeshna's brother and the commander of King Virata's army. During the Pandavas' year in
+  hiding he desires Draupadi, who is serving Sudeshna, and when she refuses him he kicks her before the king's court.
+  Bhima, keeping a tryst in her place in the dancing hall at night, crushes him to death, and his hundred and five
+  brothers, the Upakichakas, are killed when they try to burn Draupadi with him.
 datings:
   - { profile: mbh-war, phase: exile }
 claims:
   - text: >-
-      Virata's commander sees Draupadi in Sudeshna's apartments, is overcome by desire, and, refused, has the queen
-      send her to him; Draupadi calls him the king's wicked brother-in-law when she asks Bhima to kill him.
+      Virata's commander sees Draupadi in his sister Sudeshna's apartments, is overcome by desire, and, refused, has
+      the queen send her to fetch wine; when Draupadi breaks free and runs to Virata's court, he seizes her by the
+      hair and kicks her before the king, and Draupadi calls him the king's wicked brother-in-law when she asks Bhima
+      to kill him.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.13.3-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.14.5-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.15.6-7" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.17.7" }
   - text: >-
       Bhima waits for him in the dancing hall at night, wrestles him down, and crushes his limbs into his body;
@@ -27,18 +33,24 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.21.55-67" }
+  - text: >-
+      When the Upakichakas bind Draupadi to burn her with their elder brother Kichaka, Bhima uproots a tree and kills
+      a hundred and five of them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.22.5-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.22.18-29" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.48" }
 bonds:
   - bond: kin-of
-    target: person.virata
-    relation: sibling-in-law
+    target: person.sudeshna
+    relation: sibling
     telling: mbh-ce
-    speaker: person.draupadi
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.17.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.14.7" }
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce

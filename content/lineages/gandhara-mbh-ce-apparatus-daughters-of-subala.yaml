@@ -11,6 +11,7 @@ context: >-
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.17*1113" }
 sharedBonds:
   - { bond: child-of, target: person.subala, role: father, parentage: birth }
+  - { bond: spouse-of, target: person.dhritarashtra }
 members:
   - node: satyavrata-daughter-of-subala
     name: { en: "Satyavrata", iast: "Satyavratā" }

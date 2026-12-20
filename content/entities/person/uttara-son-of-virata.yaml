@@ -3,8 +3,10 @@ type: person
 kind: person
 names:
   en: Uttara (son of Virata)
+  iast: Uttara Vairāṭi
   alternates:
     - Bhuminjaya
+    - Bhumimjaya
   shared:
     - Uttara
     - Vairati
@@ -36,7 +38,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.9" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
 bonds:
   - bond: child-of
     target: person.virata
@@ -44,6 +46,7 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.9" }
   - bond: slain-by
     target: person.shalya
