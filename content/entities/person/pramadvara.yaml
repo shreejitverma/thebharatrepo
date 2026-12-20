@@ -1,0 +1,62 @@
+id: person.pramadvara
+type: person
+kind: person
+names:
+  en: Pramadvara
+  iast: Pramadvarā
+  native: प्रमद्वरा
+  qualifier: daughter of Vishvavasu and Menaka, wife of Ruru
+summary: >-
+  Pramadvara is the daughter of the gandharva king Vishvavasu and the apsaras Menaka, who leaves her newborn on a
+  riverbank near the hermitage of the seer Sthulakesha. He raises her and names her Pramadvara, "best of women".
+  Betrothed to Ruru, she is bitten by a sleeping snake she steps on and dies, and rises again with half of Ruru's
+  life.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Days before her wedding, playing with her friends, Pramadvara steps on a snake asleep across her path and dies
+      of its bite; she is restored when Ruru gives her half his lifespan.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.14-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.10-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.8" }
+bonds:
+  - bond: child-of
+    target: person.vishvavasu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.5-7" }
+  - bond: child-of
+    target: person.menaka
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.5-7" }
+  - bond: child-of
+    target: person.sthulakesha
+    role: father
+    parentage: foster
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.13" }
+  - bond: boon-from
+    target: person.ruru
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.9.15" }
+    note: She rises with the half of his life that Ruru gives her.
+tags:
+  - mahabharata
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-5

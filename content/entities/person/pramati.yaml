@@ -1,0 +1,53 @@
+id: person.pramati
+type: person
+kind: person
+names:
+  en: Pramati
+  iast: Pramati
+  native: प्रमति
+  qualifier: son of Chyavana, father of Ruru
+summary: >-
+  Pramati, son of the seer Chyavana and Sukanya, is the father of Ruru by the apsaras Ghritachi. When Ruru falls in
+  love with Pramadvara, Pramati goes to her foster father Sthulakesha, who promises her to Ruru, and it is Pramati
+  who later tells his son the tale of Astika.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      At the request of Ruru's friends, Pramati goes to the seer Sthulakesha, who gives Pramadvara to Ruru and fixes
+      the wedding for a day under the asterism of Bhaga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.12-13" }
+  - text: >-
+      When Ruru, unable to find the vanished seer Sahasrapat, comes home and asks about Astika, his father tells him
+      the whole tale.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.12.4-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7" }
+bonds:
+  - bond: child-of
+    target: person.chyavana
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1" }
+  - bond: child-of
+    target: person.sukanya
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1" }
+tags:
+  - mahabharata
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-5

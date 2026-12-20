@@ -1,0 +1,41 @@
+id: person.puloman-rakshasa
+type: person
+kind: person
+names:
+  en: Puloman (rakshasa)
+  native: पुलोमन्
+  shared:
+    - Puloman
+  qualifier: rakshasa who carries off Bhrigu's wife Puloma
+summary: >-
+  Puloman is the rakshasa of the Pauloma tale who comes to Bhrigu's hermitage while the seer is away and desires
+  his pregnant wife Puloma, saying she had been promised to him before her father gave her to Bhrigu. Told by the
+  fire Agni that she is Bhrigu's wife, he carries her off in the form of a boar, and is burnt to ash when the child
+  Chyavana falls from her womb.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Puloman asks the sacred fire, as the witness of all beings, to say truly whose wife she is; Agni, afraid both of
+      lying and of Bhrigu's curse, answers softly, and the rakshasa takes her away as a boar.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.17-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.1" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.13" }
+bonds:
+  - bond: slain-by
+    target: person.chyavana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.3" }
+    note: Seeing the child fallen from his mother's womb, the rakshasa turns to ash and falls.
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-5

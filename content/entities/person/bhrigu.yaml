@@ -39,13 +39,23 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.24.18" }
+  - text: >-
+      In the Mahabharata's Pauloma tale, while Bhrigu is away the rakshasa Puloman carries off his pregnant wife
+      Puloma after the fire Agni tells him whose wife she is; when Puloma names Agni as her betrayer, Bhrigu
+      curses the fire to devour everything.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.11-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.9-13" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.24.18" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.72" }
 tags:
   - ramayana
   - rishi
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5
