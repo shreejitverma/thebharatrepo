@@ -14,11 +14,16 @@ datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
   - text: >-
-      The list of births says Satyaki and Kritavarman were born of Satyaka and Hridika; the Harivamsha twice names
-      Satyaka as the son of Shini and the father of Yuyudhana.
+      The list of births says that Satyaki and Kritavarman, skilled in weapons and devoted to Narayana, were born of
+      Satyaka and Hridika.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+  - text: >-
+      In the Harivamsha, Satyaka is twice named as the son of Shini and the father of Yuyudhana.
+    grade: D
+    telling: harivamsha-ce
+    sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24; HV 98.26" }
 corpus:
   - mahabharata

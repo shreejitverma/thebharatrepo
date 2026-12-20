@@ -39,7 +39,7 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.57" }
-  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 81.40" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.11" }
 bonds:
   - bond: child-of
     target: person.bhishmaka

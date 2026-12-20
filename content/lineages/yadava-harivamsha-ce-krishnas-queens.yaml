@@ -4,7 +4,8 @@
 # (98.19), Samba's son Suparshva and Aniruddha's line through Vajra (98.24-25). The verse after Samba's birth names
 # Mitravat, Mitravinda, Mitravati, Mitravaha and Sunitha (98.8-9) without naming their mother, so none is entered; in
 # 98.6 carumat is read as an epithet, which keeps Rukmini's sons at the ten of 88.37. The four
-# daughters of Satyabhama (98.7) and Lakshmana's daughter (98.12) are not named. The lines of Gada (98.15-16), of
+# daughters of Satyabhama (98.7) are not named; in 98.12 gatravanty ete is read as Gatravanti + ete, the younger sister
+# born with them. The lines of Gada (98.15-16), of
 # Vanustamba and Upasanga (98.17), of the sons of Yudhishthira's daughter (98.18), of Balarama's sons (98.20), of
 # Vasudeva's sons Paundra, Kapila and Jara (98.21-23) and of Shini (98.25-27) start from figures who are not members of
 # this account and are not entered. The Mahabharata makes Vajra Krishna's grandson (16.8.37), not his great-grandson.
@@ -90,7 +91,7 @@ members:
     mother: { entity: person.satyabhama }
     locator: "HV 98.7"
   - node: bhimaratha-son-of-krishna
-    name: { en: "Bhimaratha", iast: "Bhīmaratha" }
+    name: { en: "Bhimaratha", iast: "Bhimaratha" }
     link: child
     parent: person.krishna
     mother: { entity: person.satyabhama }
@@ -229,6 +230,12 @@ members:
     locator: "HV 98.12"
   - node: gatravinda
     name: { en: "Gatravinda", iast: "Gātravinda" }
+    link: child
+    parent: person.krishna
+    mother: { name: { en: "Lakshmana" } }
+    locator: "HV 98.12"
+  - node: gatravanti
+    name: { en: "Gatravanti", iast: "Gātravantī" }
     link: child
     parent: person.krishna
     mother: { name: { en: "Lakshmana" } }

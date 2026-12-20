@@ -7,6 +7,7 @@ names:
   native: शिशुपाल
   shared:
     - Chaidya
+    - Sunitha
   qualifier: king of Chedi, cousin of Krishna, killed by him at the Rajasuya
 summary: >-
   Shishupala, king of Chedi, is the son of Krishna's father's sister and Krishna's bitter rival. Bhishma tells how he
@@ -47,7 +48,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.41" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.86" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20" }
 bonds:
   - bond: kin-of
@@ -63,9 +64,17 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.21-25" }
+  - bond: kin-of
+    target: person.shura
+    relation: grandparent
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-20" }
+    note: His mother Shrutashrava is Shura's daughter.
 tags:
   - mahabharata
   - chedi
+  - harivamsha
 review:
   status: draft
   author: claude-opus-5-5

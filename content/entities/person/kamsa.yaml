@@ -50,7 +50,7 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.25-45" }
   - text: >-
-      A star passage of the Adi Parva's list of the portions makes Kamsa, son of Ugrasena, a portion of the demon
+      A star passage of the Adi Parva's list of the portions identifies Kamsa, son of Ugrasena, as the demon
       Kalanemi; it stands in the critical apparatus, not the constituted text.
     grade: D
     telling: mbh-ce-apparatus
@@ -89,7 +89,7 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.60-62" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.21" }
     note: The eldest of Ugrasena's nine sons.
   - bond: kin-of
     target: person.devaki

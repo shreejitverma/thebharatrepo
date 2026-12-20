@@ -37,7 +37,7 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.86" }
-  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 22.14" }
 origin:
   mode: joined-halves
   telling: mbh-ce
@@ -55,6 +55,7 @@ bonds:
 tags:
   - mahabharata
   - magadha
+  - harivamsha
 review:
   status: draft
   author: claude-opus-5-5

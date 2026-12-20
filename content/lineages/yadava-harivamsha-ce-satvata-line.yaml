@@ -2,9 +2,9 @@
 # Satvata's four lines of descent: Bhajamana, Devavridha, Andhaka (with the Kukuras, Ahuka, Devaka, Ugrasena and Kamsa,
 # and the Bhojas of Hridika) and Vrishni (HV 26.1-28.6). Satvata's birth (26.26-27) is told obscurely, after Madhu's son
 # Purutvat, without naming the father, so Satvata is entered as Purutvat's descendant. In 27.17 the e-text divides
-# punar vasus, read here as the name Vasu. The Shami of 28.4 is entered as the son of Rajadhideva named just before
-# (28.3); the Shami son of Andhaka (27.16) is the other possible reading. 28.6 closes with the dual damadambhakau, not
-# entered. Devanta's line and the sons given to Asamaujas (28.7-8), whose parentage the verses leave unclear, are not
+# punar vasus and punar vasoh, read here as the name Punarvasu. The Shami of 28.4 is entered as the son of Rajadhideva
+# named just before (28.3); the Shami son of Andhaka (27.16) is the other possible reading. Devanta's line and the sons
+# given to Asamaujas (28.7-8), whose parentage the verses leave unclear, are not
 # entered. Devaki is the first of Devaka's seven daughters, all given to Vasudeva (27.26-27).
 id: lineage.yadava-harivamsha-ce-satvata-line
 house: house.yadava
@@ -349,15 +349,15 @@ members:
     link: child
     parent: kapotaroman
     locator: "HV 27.17"
-  - node: vasu-son-of-taittiri
-    name: { en: "Vasu", iast: "Vasu" }
+  - node: punarvasu-son-of-taittiri
+    name: { en: "Punarvasu", iast: "Punarvasu" }
     link: child
     parent: taittiri
     locator: "HV 27.17"
   - node: abhijit
     name: { en: "Abhijit", iast: "Abhijit" }
     link: child
-    parent: vasu-son-of-taittiri
+    parent: punarvasu-son-of-taittiri
     locator: "HV 27.17"
   - node: ahuka
     name: { en: "Ahuka", iast: "Āhuka" }
@@ -617,6 +617,16 @@ members:
     locator: "HV 28.5-6"
   - node: kinasha
     name: { en: "Kinasha", iast: "Kīnāśa" }
+    link: child
+    parent: person.hridika
+    locator: "HV 28.5-6"
+  - node: dama-son-of-hridika
+    name: { en: "Dama", iast: "Dāma" }
+    link: child
+    parent: person.hridika
+    locator: "HV 28.5-6"
+  - node: dambhaka
+    name: { en: "Dambhaka", iast: "Dambhaka" }
     link: child
     parent: person.hridika
     locator: "HV 28.5-6"

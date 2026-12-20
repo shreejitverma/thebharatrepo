@@ -94,6 +94,12 @@ bonds:
     speaker: person.arjuna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.71" }
+  - bond: kin-of
+    target: person.shura
+    relation: grandparent
+    telling: harivamsha-ce
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19; HV 24.27" }
+    note: His mother Shrutadeva is Shura's daughter.
 tags:
   - mahabharata
   - nishada

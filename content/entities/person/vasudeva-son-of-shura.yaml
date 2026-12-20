@@ -50,6 +50,7 @@ claims:
     grade: D
     telling: harivamsha-ce
     sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.15" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.2; HV 48.18-21" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 49.1-3" }
   - text: >-

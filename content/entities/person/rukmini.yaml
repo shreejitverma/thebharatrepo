@@ -35,13 +35,14 @@ claims:
   - text: >-
       In the Harivamsha, Krishna longs for Rukmini, daughter of Bhishmaka, and she for him, but Rukmin refuses her to
       him; Krishna carries her off, defeats Rukmin by the Narmada, spares him when she falls at his feet, and marries
-      her at Dvaraka, where she becomes his eldest queen and bears ten sons, first among them Pradyumna, and a
-      daughter, Charumati.
+      her at Dvaraka, where she becomes his eldest queen and bears ten sons, among them Pradyumna, whom the later
+      account of his queens' children names as her firstborn, and a daughter, Charumati.
     grade: D
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.12-16" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.1-39" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.5" }
   - text: >-
       After Krishna's death, Rukmini, with Gandhari, Shaibya, Haimavati and Jambavati, enters the fire, while
       Satyabhama and other queens go to the forest to live as ascetics.
@@ -59,8 +60,8 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.18" }
-  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.12" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.2" }
 bonds:
   - bond: spouse-of
     target: person.krishna
