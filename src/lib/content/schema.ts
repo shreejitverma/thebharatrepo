@@ -980,7 +980,8 @@ export type Corpus = z.infer<typeof CorpusSchema>;
 /**
  * A house: a line of descent a corpus tells of. A house is not a polity entity. It may point at a historical polity
  * of the same name, with a note that says how the two stand to each other; the polity's record is never rewritten
- * as the story's house.
+ * as the story's house. It may name a `root`, the person it begins with: the root and the root's household
+ * descendants are of this house whatever house the recitations of an older line put them in (src/lib/epics/houses.ts).
  */
 export const HouseSchema = z
   .strictObject({
@@ -989,6 +990,8 @@ export const HouseSchema = z
     corpus: z.string().regex(slug, 'a corpus is a slug, such as ramayana'),
     polity: z.string().regex(/^polity\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'a polity entity id, such as polity.something').optional(),
     polityNote: z.string().min(10).optional(),
+    /** The person the house begins with, a person entity of its corpus; no two houses share one. */
+    root: z.string().regex(/^person\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'a root is a person entity id, such as person.something').optional(),
   })
   .superRefine((h, ctx) => {
     if (h.polityNote && !h.polity) ctx.addIssue({ code: 'custom', path: ['polityNote'], message: 'polityNote explains the polity the house points at; give polity too' });

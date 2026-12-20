@@ -108,7 +108,7 @@ It counts only what the narrator simply states: a spoken bond, a bond whose stat
 |------|-----|
 | `content/corpora.yaml` | `{ id, label }` |
 | `content/tellings.yaml` | `{ id, label, family, text?, corpus?, editions, default? }` |
-| `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote? }` |
+| `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote?, root? }` |
 | `content/dating-profiles.yaml` | `{ id, label, corpus, anchor, reckonings, phases }` |
 | `content/clusters.yaml` | `{ id, label, summary, hub, corpus, kind, rule? }` |
 | `content/lineages/<slug>.yaml` | `{ id, kind?, house, telling, context, source, sharedBonds?, members, review }` |
@@ -132,7 +132,7 @@ A star passage is checked against its book's highest star number and its anchor 
 
 ### Machine reach
 
-- `archive.json` is schema version 4, described by the generated `schema.json`.
+- `archive.json` is schema version 5, described by the generated `schema.json`.
 - The Family section of a Markdown page shows an origin, the derived groups, the other bonds, and the asserted and qualified bonds under headings of their own.
 - `get_family` returns the same, with `ancestry` when a telling is asked for; `get_lineage` takes a house id and returns catalogues beside recitations.
 
@@ -149,7 +149,7 @@ A star passage is checked against its book's highest star number and its anchor 
 | Cluster rule | `src/lib/content/clusters.ts` |
 | Reading the registries and shapes, expanding profile lines, cross-reference checks | `src/lib/content/load.ts` |
 | Translatable text (qualifier, marriage, origin and battle notes) | `src/lib/content/translations.ts` |
-| Open data export, schema version 4 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 5 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Staging merge of lineages, shapes and registry rows | `scripts/content-merge-staging.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
