@@ -1,8 +1,9 @@
 # Sanjaya's account of the descent of the Yadavas, given to explain the feud between Shini's line and Somadatta's
 # (7.119.4-8): from Atri through Soma, Budha, Pururavas, Ayu, Nahusha and Yayati to Yadu, son of Devayani; in Yadu's line
-# Devamidha, his son Shura and Shura's son Vasudeva; and in the same family King Shini. Devamidha is aligned with the
-# Harivamsha's Devamidhusha. Shini's descent is stated only as 'in that same family' (tatraiva kule), so he is entered
-# as Yadu's descendant.
+# Devamidha, his son Shura and Shura's son Vasudeva; and in the same family King Shini. The record begins at
+# Pururavas: Atri, Soma and Budha are no members of the Yadava house, and Budha's fatherhood of Pururavas at 7.119.4 is
+# kept as Pururavas's bond. Devamidha is aligned with the Harivamsha's Devamidhusha. Shini's descent is stated only as
+# 'in that same family' (tatraiva kule), so he is entered as Yadu's descendant.
 id: lineage.yadava-mbh-ce-descent-of-shini
 house: house.yadava
 telling: mbh-ce
@@ -11,19 +12,7 @@ context: >-
   Shura and Vasudeva, and tells how Shini won Devaki for Vasudeva and humbled Somadatta.
 source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.4-8" }
 members:
-  - entity: person.atri
-    locator: "7.119.4"
-  - entity: person.soma
-    link: child
-    parent: person.atri
-    locator: "7.119.4"
-  - entity: person.budha
-    link: child
-    parent: person.soma
-    locator: "7.119.4"
   - entity: person.pururavas
-    link: child
-    parent: person.budha
     locator: "7.119.4"
   - entity: person.ayu
     link: child
