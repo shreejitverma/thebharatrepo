@@ -49,6 +49,16 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.99" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.35-36" }
+  - bond: pupil-of
+    target: person.kripa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+  - bond: pupil-of
+    target: person.drona
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.39-40" }
 tags:
   - mahabharata
   - kuru

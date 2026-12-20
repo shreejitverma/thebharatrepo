@@ -57,6 +57,14 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.188.7-14" }
     note: That she will kill Bhishma, become a man and remember her former life in another body.
+  - bond: reborn-as
+    target: person.shikhandi
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.188.12-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.60" }
+    note: In Bhishma's account, after entering the fire she is born in Drupada's family as Shikhandi.
 tags:
   - mahabharata
   - kuru
