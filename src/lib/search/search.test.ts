@@ -256,7 +256,7 @@ describe('exact-name pinning', () => {
   });
 
   it('puts hits titled with the query before hits that have it only as an alternate name', () => {
-    // "mahavira": the Jain teacher is titled Mahavira; the mathematician's IAST name is Mahāvīra, and he ranks higher.
+    // A shorter page that mentions the name ranks highest, and the alternate-name hit ranks above the titled one.
     const ranked = [r('src.mahavira-ganita'), r('person.mahavira-mathematician'), r('person.mahavira')];
     const exact = [r('person.mahavira-mathematician', 'exact'), r('person.mahavira', 'exact')];
     const titled = [r('person.mahavira', 'exact')];

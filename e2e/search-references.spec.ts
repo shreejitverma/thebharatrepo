@@ -182,6 +182,7 @@ test.describe('search', () => {
       ['ashoka', 'Ashoka'],
       ['buddha', 'Gautama Buddha'],
       ['aryabhata', 'Aryabhata'],
+      ['mahavira', 'Mahavira'],
       // Two-word exact titles that longer titles containing both words outrank.
       ['maurya empire', 'Maurya Empire'],
       ['Elephanta Caves', 'Elephanta Caves'],
@@ -205,11 +206,12 @@ test.describe('search', () => {
   });
 
   test('a record titled with the query comes before one that has it only as an alternate name', async ({ page }) => {
-    // person.mahavira is titled Mahavira; person.mahavira-mathematician has the IAST name Mahāvīra.
-    await page.goto('/search?q=mahavira');
-    await expect(status(page)).toHaveText(/results? for “mahavira”/);
-    await expect(results(page).nth(0).locator('a[data-result]')).toHaveAttribute('href', '/archive/person/mahavira');
-    await expect(results(page).nth(1).locator('a[data-result]')).toHaveAttribute('href', '/archive/person/mahavira-mathematician');
+    // site.elephanta-caves is titled Elephanta Caves. The bibliography entry src.unesco-1987-elephanta-caves has the
+    // same title, which search files as an alternate name: the entry records a work, not the place the reader named.
+    await page.goto('/search?q=elephanta%20caves');
+    await expect(status(page)).toHaveText(/results? for “elephanta caves”/);
+    await expect(results(page).nth(0).locator('a[data-result]')).toHaveAttribute('href', '/archive/site/elephanta-caves');
+    await expect(results(page).nth(1).locator('a[data-result]')).toHaveAttribute('href', '/sources/unesco-1987-elephanta-caves');
   });
 
   test('the exact-name lookup is not a facet and leaves the facet counts alone', async ({ page }) => {
