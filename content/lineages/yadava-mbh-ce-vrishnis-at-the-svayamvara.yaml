@@ -1,0 +1,47 @@
+# The Vrishnis whom Dhrishtadyumna names among the suitors and guests at Draupadi's svayamvara (1.177.16-18), in the
+# order printed. The passage names Samkarshana (Balarama), Vasudeva (Krishna) and Raukmineya, taken as Pradyumna since
+# Charudeshna is named separately. The list gives no kinship, so the catalogue shares no bond.
+id: lineage.yadava-mbh-ce-vrishnis-at-the-svayamvara
+kind: catalogue
+house: house.yadava
+telling: mbh-ce
+context: >-
+  At Draupadi's svayamvara her brother Dhrishtadyumna tells her the names of the kings and heroes who have come,
+  among them the Vrishni heroes led by Samkarshana and Vasudeva.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.16-18" }
+members:
+  - entity: person.balarama
+  - entity: person.krishna
+  - entity: person.pradyumna
+  - entity: person.samba
+  - node: charudeshna
+    name: { en: "Charudeshna", iast: "Cārudeṣṇa" }
+  - node: sarana-yadava
+    name: { en: "Sarana", iast: "Sāraṇa" }
+  - node: gada-yadava
+    name: { en: "Gada", iast: "Gada" }
+  - entity: person.akrura
+  - entity: person.satyaki
+  - entity: person.uddhava
+  - entity: person.kritavarman
+  - node: prithu-yadava
+    name: { en: "Prithu", iast: "Pṛthu" }
+  - node: viprithu
+    name: { en: "Viprithu", iast: "Vipṛthu" }
+  - node: viduratha-yadava
+    name: { en: "Viduratha", iast: "Viḍūratha" }
+  - node: kanka-yadava
+    name: { en: "Kanka", iast: "Kaṅka" }
+  - node: samika
+    name: { en: "Samika", iast: "Samīka" }
+  - node: saramejaya
+    name: { en: "Saramejaya", iast: "Sāramejaya" }
+  - node: vatapati
+    name: { en: "Vatapati", iast: "Vātapati" }
+  - node: jhilli
+    name: { en: "Jhilli", iast: "Jhillī" }
+  - node: pindaraka
+    name: { en: "Pindaraka", iast: "Piṇḍāraka" }
+  - node: ushinara-yadava
+    name: { en: "Ushinara", iast: "Uśīnara" }
+review: { status: draft, author: claude-opus-5-5 }
