@@ -5,6 +5,9 @@ names:
   en: Bhima kills Jarasandha
   iast: Jarāsaṃdhavadha
   native: जरासंधवध
+  alternates:
+    - Jarasandhavadha
+    - Jarasandha-vadha
 summary: >-
   In the Sabha Parvan of the Mahabharata, Krishna tells Yudhishthira that he cannot perform the Rajasuya while
   Jarasandha of Magadha lives, for Jarasandha holds captive kings at Girivraja to offer to Shiva. Krishna, Bhima and
@@ -32,11 +35,11 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.20.8-10" }
   - text: >-
       Krishna, Bhima and Arjuna enter Girivraja in the dress of snataka brahmins, unarmed; Jarasandha questions their
-      dress, and Krishna names himself and the two Pandavas and challenges him to fight or free the kings.
+      dress, and Krishna names himself, identifies the two Pandavas and challenges him to fight or free the kings.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.21" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.37-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.37-40" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.20.23-24" }
   - text: >-
       Jarasandha chooses Bhima; they wrestle day and night from the first day of Kartika until the fourteenth night,

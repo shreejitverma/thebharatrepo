@@ -7,6 +7,8 @@ names:
   native: जतुगृह
   alternates:
     - Lakshagriha
+    - Jatugriha
+    - House of lac
 summary: >-
   In the Adi Parvan of the Mahabharata, Duryodhana has his minister Purochana build a house of lac, hemp and resin at
   Varanavata for the Pandavas and Kunti, meaning to burn them in it. Warned by Vidura in veiled words and helped by a
@@ -47,8 +49,8 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.135.16" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.1-10" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.1-9" }
 corpus:
   - mahabharata
 attested:
