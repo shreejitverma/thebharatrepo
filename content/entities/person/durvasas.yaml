@@ -50,6 +50,7 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.49.12" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.49.12" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.5" }
 bonds:
   - bond: child-of
     target: person.atri

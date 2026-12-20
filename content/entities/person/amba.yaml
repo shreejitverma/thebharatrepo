@@ -1,0 +1,65 @@
+id: person.amba
+type: person
+kind: person
+names:
+  en: Amba
+  iast: Ambā
+  native: अम्बा
+  qualifier: eldest daughter of the king of Kashi
+summary: >-
+  Amba is the eldest of the three daughters of the king of Kashi whom Bhishma carries off from their svayamvara
+  for his brother Vichitravirya. Because she had already chosen King Shalva, Bhishma lets her go, but Shalva
+  refuses a woman another man has taken. In Bhishma's own account, given before the war, she spends her life
+  seeking his death, wins Shiva's promise that she will kill him in another body, and enters a fire to be born
+  in Drupada's house.
+summaries:
+  kids: >-
+    Amba was a princess of Kashi. Bhishma took her and her sisters away for his brother to marry, but Amba loved
+    another king, Shalva. Bhishma let her go, yet Shalva would not marry her. Amba blamed Bhishma and prayed for
+    the power to defeat him in a future life.
+  teen: >-
+    Amba's story, told by Bhishma himself, is one of the epic's darkest: seized, released and rejected, she is
+    left with no place in the world. Her austerities win Shiva's promise that she will cause Bhishma's death as a
+    man reborn in Drupada's family, which explains why Bhishma will not fight Shikhandi.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      As Bhishma prepares the wedding, the eldest princess tells him that she had already chosen Shalva, lord of
+      Saubha, in her heart, and that he had chosen her; after consulting learned brahmins Bhishma lets her go.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.47-51" }
+  - text: >-
+      In Bhishma's account to Duryodhana, Shalva refuses her, saying he will not take a woman Bhishma seized by
+      force, and she, unable to return to Hastinapura, blames herself, Bhishma and her father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.172.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.173.1-4" }
+  - text: >-
+      In the same account, after Rama Jamadagnya fails to defeat Bhishma on her behalf, she undertakes harsh
+      austerities; Shiva promises she will kill Bhishma, become a man and be born in Drupada's family, and she
+      builds a pyre by the Yamuna and enters the fire for Bhishma's death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.187.30-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.188.1-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.54" }
+bonds:
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.188.7-14" }
+    note: That she will kill Bhishma, become a man and remember her former life in another body.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

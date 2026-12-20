@@ -34,3 +34,12 @@
     The late Vedic Kuru kingdom is a historical polity known from the Vedic texts and modern scholarship; the
     epic's Kuru kings descend in this line, which is the story's own, and the archive does not identify its
     members with that kingdom's rulers.
+- id: house.kuru
+  label: Kuru house of Hastinapura, the Kauravas and the Pandavas
+  corpus: mahabharata
+  root: person.shantanu
+  polity: polity.kuru-kingdom
+  polityNote: >-
+    The late Vedic Kuru kingdom is a historical polity known from the Vedic texts and modern scholarship; the
+    epic's house of Shantanu, Dhritarashtra and Pandu at Hastinapura is the story's own, and the archive does not
+    identify its members with that kingdom's rulers.

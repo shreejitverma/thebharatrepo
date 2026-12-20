@@ -1,0 +1,48 @@
+id: person.babhruvahana
+type: person
+kind: person
+names:
+  en: Babhruvahana
+  iast: Babhruvāhana
+  native: बभ्रुवाहन
+  qualifier: son of Arjuna and Chitrangada, king of Manipura
+summary: >-
+  Babhruvahana is Arjuna's son by Chitrangada, born to continue the line of her father, and king of Manipura. When
+  Arjuna follows Yudhishthira's sacrificial horse to his city, Babhruvahana comes out to greet him peacefully, is
+  rebuked for it and, urged on by Ulupi, fights and fells his father, then revives him with Ulupi's gem.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Rebuked by Arjuna for meeting an armed challenger with gifts instead of battle, he fights at Ulupi's urging,
+      pierces his father's heart with an arrow and faints beside him; at Ulupi's direction he places her gem on
+      Arjuna's chest to revive him, and bows to his father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.1-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.81.1-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.91" }
+bonds:
+  - bond: child-of
+    target: person.arjuna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.24" }
+  - bond: child-of
+    target: person.chitrangada-of-manalura
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.24" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

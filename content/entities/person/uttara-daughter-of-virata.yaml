@@ -1,0 +1,35 @@
+id: person.uttara-daughter-of-virata
+type: person
+kind: person
+names:
+  en: Uttara (daughter of Virata)
+  iast: Uttarā
+  native: उत्तरा
+  shared:
+    - Uttara
+  qualifier: Matsya princess, wife of Abhimanyu
+summary: >-
+  Uttara is the daughter of King Virata of the Matsyas, taught music and dance in the women's quarters by Arjuna
+  during the Pandavas' year in hiding. When Virata offers her to Arjuna, he accepts her instead as the wife of his
+  son Abhimanyu, so that no suspicion should fall on her or on him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Arjuna tells Virata that he lived a year in the women's quarters as her teacher, trusted by her like a father,
+      and so takes her as his daughter-in-law rather than his wife, to keep both of them above suspicion; she is
+      married to Abhimanyu with Krishna present.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.30-35" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.115" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

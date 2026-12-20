@@ -1,0 +1,103 @@
+id: person.yudhishthira
+type: person
+kind: person
+names:
+  en: Yudhishthira
+  iast: Yudhiṣṭhira
+  native: युधिष्ठिर
+  shared:
+    - Dharmaraja
+    - Ajatashatru
+    - Partha
+    - Kaunteya
+  qualifier: eldest Pandava, son of Kunti by the god Dharma
+summary: >-
+  Yudhishthira, the eldest of the five Pandavas, is born to Kunti from the god Dharma and is Pandu's legal son.
+  Famed for his devotion to dharma, he stakes and loses his brothers, himself and Draupadi at dice, and in a
+  second match loses the Pandavas' kingdom for thirteen years of exile. After the war he rules from Hastinapura,
+  and on the last journey he refuses to enter heaven without the dog that has followed him.
+summaries:
+  kids: >-
+    Yudhishthira was the eldest Pandava brother, a son of the god Dharma. He always tried to do what was right,
+    yet he loved the game of dice and once lost everything, even his brothers and his wife. Later, at a magic
+    lake, he answered a spirit's riddles so wisely that it brought his brothers back to life.
+  teen: >-
+    Yudhishthira is the epic's study of a good king's flaws. Called the best upholder of dharma at birth, he
+    gambles away his family; tested by the god Dharma at the lake, he asks for the life of his stepmother's son
+    rather than his own mother's; and at heaven's gate he will not abandon a loyal dog, for which Dharma
+    praises him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Kunti calls Dharma first, at Pandu's wish, and bears a son at an auspicious midday hour; a voice from the sky
+      declares that he will be the best of the righteous, known as Yudhishthira, Pandu's firstborn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.39-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-7" }
+  - text: >-
+      Playing dice against Shakuni, he stakes and loses Nakula, Sahadeva, Arjuna and Bhima, then himself, and at
+      Shakuni's urging stakes Draupadi, while the elders in the hall cry out in protest; called back for a second
+      match after Dhritarashtra restores their freedom and wealth, he loses a single stake of twelve years in the
+      forest and a thirteenth unrecognised among people.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.10-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.8-21" }
+  - text: >-
+      When a yaksha at a lake offers to revive one of his dead brothers, he chooses Nakula, so that Madri as well as
+      Kunti should have a living son; the yaksha reveals himself as Dharma, his father, and restores all four.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.66-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.1-10" }
+  - text: >-
+      At the end of the final journey Indra offers to take him to heaven in his body, but he will not leave behind
+      the dog that has followed him; Dharma then appears in his own form and praises him for this compassion.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.7-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
+bonds:
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.96" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.68-69" }
+  - bond: child-of
+    target: person.dharma
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.97" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-3" }
+  - bond: child-of
+    target: person.kunti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.3-5" }
+  - bond: incarnation-of
+    target: person.dharma
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.84" }
+tags:
+  - mahabharata
+  - kuru
+  - pandava
+review:
+  status: draft
+  author: claude-opus-5-5

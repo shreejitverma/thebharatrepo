@@ -1,0 +1,37 @@
+# The naming of Pandu's five sons by the seers of Shatashringa (1.115.20-21), closed by the summary verse that
+# calls them Pandu's five god-given sons (1.115.25). The passage names the mothers, not the gods who begot them.
+id: lineage.kuru-mbh-ce-sons-of-pandu
+house: house.kuru
+telling: mbh-ce
+context: >-
+  Vaishampayana tells how the seers of Shatashringa named the three sons of Kunti and the twin sons of Madri,
+  whom he then sums up as the five god-given sons of Pandu.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.19-25" }
+members:
+  - entity: person.pandu
+    locator: "1.115.25"
+  - entity: person.yudhishthira
+    link: child
+    mother: { entity: person.kunti }
+    locator: "1.115.20"
+  - entity: person.bhima
+    link: child
+    parent: person.pandu
+    mother: { entity: person.kunti }
+    locator: "1.115.20"
+  - entity: person.arjuna
+    link: child
+    parent: person.pandu
+    mother: { entity: person.kunti }
+    locator: "1.115.20"
+  - entity: person.nakula
+    link: child
+    parent: person.pandu
+    mother: { entity: person.madri }
+    locator: "1.115.21"
+  - entity: person.sahadeva
+    link: child
+    parent: person.pandu
+    mother: { entity: person.madri }
+    locator: "1.115.21"
+review: { status: draft, author: claude-opus-5-5 }

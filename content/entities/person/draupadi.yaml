@@ -1,0 +1,123 @@
+id: person.draupadi
+type: person
+kind: person
+names:
+  en: Draupadi
+  iast: Draupadī
+  native: द्रौपदी
+  alternates:
+    - Panchali
+    - Yajnaseni
+  shared:
+    - Krishnaa
+  qualifier: daughter of Drupada born from the altar, wife of the five Pandavas
+summary: >-
+  Draupadi, called Krishna for her dark complexion, rises from the sacrificial altar of King Drupada of Panchala,
+  with a voice foretelling that she will bring ruin on the kshatriyas. Won by Arjuna at her svayamvara, she
+  becomes the wife of all five Pandavas and bears each a son. Staked and lost by Yudhishthira at dice, she is
+  dragged into the Kuru assembly, where her question whether she was lawfully wagered goes unanswered by the
+  elders.
+summaries:
+  kids: >-
+    Draupadi was a princess of Panchala who rose from the altar of a fire sacrifice. Arjuna won her in an archery contest, and
+    she became the wife of all five Pandava brothers. When she was badly mistreated in the royal hall after a
+    game of dice, she bravely questioned the kings and elders about what was right.
+  teen: >-
+    Draupadi stands at the centre of the Kuru quarrel. She was born from fire with a prophecy of war, married to
+    five brothers by a fate the text traces to a boon in her past life, and humiliated in the assembly. Her sharp
+    question there, whether a man who has already lost himself can stake his wife, is one the elders cannot
+    answer.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      A girl rises from the middle of the altar at Drupada's sacrifice after her brother Dhrishtadyumna; a voice
+      from the sky says she will lead the kshatriyas to destruction, and the brahmins name her Krishna for her
+      dark colour.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.41-50" }
+  - text: >-
+      Vyasa explains her marriage to five brothers: in a former life she was a seer's daughter who asked Shiva five
+      times for a husband with every virtue, and he granted her five. The family priest marries her to each brother
+      in turn on successive days, and the seer adds that she became a maiden again after each day.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.189.41-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.10-14" }
+  - text: >-
+      Told she has been lost at dice, she asks whether Yudhishthira lost himself before he staked her; dragged into
+      the hall, she presses the question, and when Duhshasana pulls at her garment another of the same kind keeps
+      appearing. The constituted text does not say where the garments come from.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.4-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.22-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.43-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40-42" }
+  - text: >-
+      Two well-known scenes stand outside the constituted text, among the passages the edition prints in its
+      apparatus: Draupadi's prayer to Krishna as her garment is pulled, which some manuscripts make the source of
+      the endless garments while one line credits Dharma, and her refusal to choose Karna because he is a
+      charioteer's son.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*543" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*544" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.178.17*1827" }
+origin:
+  mode: fire-altar
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.37-45" }
+  note: She rises from the middle of the altar at Drupada's sacrifice for a son who would kill Drona.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.82" }
+bonds:
+  - bond: incarnation-of
+    target: person.lakshmi
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.95" }
+    note: The text names her a share of Shri.
+  - bond: spouse-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    marriage: won by Arjuna at her svayamvara, wedded to each brother in turn
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.11-13" }
+  - bond: spouse-of
+    target: person.bhima
+    telling: mbh-ce
+    marriage: won by Arjuna at her svayamvara, wedded to each brother in turn
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.13" }
+  - bond: spouse-of
+    target: person.arjuna
+    telling: mbh-ce
+    marriage: won by him at her svayamvara, wedded to each brother in turn
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.22-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.13" }
+  - bond: spouse-of
+    target: person.nakula
+    telling: mbh-ce
+    marriage: won by Arjuna at her svayamvara, wedded to each brother in turn
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.13" }
+  - bond: spouse-of
+    target: person.sahadeva
+    telling: mbh-ce
+    marriage: won by Arjuna at her svayamvara, wedded to each brother in turn
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.13" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

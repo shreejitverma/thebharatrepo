@@ -1,0 +1,39 @@
+id: person.chitrangada-of-manalura
+type: person
+kind: person
+names:
+  en: Chitrangada (princess of Manalura)
+  iast: Citrāṅgadā Caitravāhinī
+  native: चित्राङ्गदा
+  shared:
+    - Chitrangada
+  qualifier: daughter of Chitravahana of Manalura, wife of Arjuna
+summary: >-
+  Chitrangada is the daughter of King Chitravahana of Manalura (Manipura in the later books), in whose line each
+  generation has only one child. Her father gives her to Arjuna on the condition that her son will carry on his
+  own line, and she bears Babhruvahana, who becomes king of Manipura.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Her father tells Arjuna that Shiva granted his ancestor Prabhamkara one child in each generation, that he has
+      made his only daughter an appointed daughter (putrika) whose son will continue his line, and that Arjuna may
+      have her on that condition; Arjuna accepts and stays three years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.207.14-23" }
+  - text: >-
+      Arjuna returns to Manalura after his pilgrimage and begets Babhruvahana on her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.23-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.209" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

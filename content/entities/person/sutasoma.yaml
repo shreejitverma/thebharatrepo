@@ -1,0 +1,62 @@
+id: person.sutasoma
+type: person
+kind: person
+names:
+  en: Sutasoma
+  iast: Sutasoma
+  native: सुतसोम
+  shared:
+    - Draupadeya
+  qualifier: son of Bhima and Draupadi
+summary: >-
+  Sutasoma is the son Draupadi bears to Bhima, the second of her five sons. He fights through the war and is
+  killed by Ashvatthaman in the night raid on the Pandava camp.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Draupadi bears him to Bhima at the time of a thousand soma pressings, and he is named Sutasoma for it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.75" }
+  - text: >-
+      In the night raid he wounds Ashvatthaman with a lance and rushes at him with a sword, but Ashvatthaman cuts off
+      his arm and strikes him through the side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.51-52" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+bonds:
+  - bond: child-of
+    target: person.bhima
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.72" }
+  - bond: child-of
+    target: person.draupadi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.101-102" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-72" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.81" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

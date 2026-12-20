@@ -1,0 +1,44 @@
+id: person.adhiratha
+type: person
+kind: person
+names:
+  en: Adhiratha
+  iast: Adhiratha
+  native: अधिरथ
+  qualifier: suta and charioteer, Radha's husband, foster father of Karna
+summary: >-
+  Adhiratha is the suta, a charioteer, who with his wife Radha takes in the infant Kunti set adrift and raises him
+  as their son Vasushena, later Karna. At the princes' tournament he enters the arena trembling, and the newly
+  crowned king of Anga lays down his bow and bows his head to him.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Radha's husband, a suta, takes the abandoned child as his son together with his wife, and the two name him
+      Vasushena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14-15" }
+  - text: >-
+      When Karna has just been made king of Anga, Adhiratha enters the arena, leaning on a staff and calling out;
+      Karna lays down his bow and bows to him, and the old man calls him son, embraces him and wets with tears
+      the head just anointed for Anga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+bonds:
+  - bond: spouse-of
+    target: person.radha-foster-mother-of-karna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

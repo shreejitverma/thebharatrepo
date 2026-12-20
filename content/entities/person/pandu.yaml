@@ -1,0 +1,107 @@
+id: person.pandu
+type: person
+kind: person
+names:
+  en: Pandu
+  iast: Pāṇḍu
+  native: पाण्डु
+  qualifier: Kuru king, son of Ambalika by Vyasa, father of the Pandavas
+summary: >-
+  Pandu is the son Vyasa begets on Ambalika, named for the pallor that came over her at the seer's approach. He
+  becomes king in place of his blind elder brother, marries Kunti and Madri and extends Kuru power by conquest.
+  Cursed by the seer Kindama, whom he shot while the seer mated in the form of a deer, to die if he lies with a
+  wife, he withdraws to the forest, where Kunti and Madri bear him five sons by gods.
+summaries:
+  kids: >-
+    Pandu was a brave king and a great archer. While hunting he shot a seer who had taken the form of a deer, and
+    the seer cursed him. So Pandu went to live in the forest. There his wives Kunti and Madri had five sons with
+    the help of the gods: the Pandavas.
+  teen: >-
+    Pandu's story turns on a curse. The king who conquered for the Kurus kills a seer disguised as a mating deer
+    and is condemned to die in a wife's embrace. Unable to father sons, he asks Kunti to call on the gods, and the
+    five Pandavas are legally his sons though begotten by Dharma, Vayu, Indra and the Ashvins.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Ambalika turns pale with fear when Vyasa comes to her, and Vyasa says her son will be pale and bear the name
+      Pandu for it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.15-21" }
+  - text: >-
+      Kunti chooses him at her svayamvara, Bhishma buys Madri for him from the king of the Madras, and he then
+      conquers the Dasharnas, Magadha, Videha, Kashi and other lands, bringing their wealth to the Kurus.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.105.1-19" }
+  - text: >-
+      Hunting in the forest, he shoots a deer and its mate in the act of mating; the deer is the seer Kindama, who
+      before dying curses him to die in the same state with a beloved wife. Pandu renounces his kingdom and lives
+      as an ascetic with Kunti and Madri.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.5-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.110.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.110.36-38" }
+  - text: >-
+      In spring, overcome by desire, he takes Madri against her protests and dies in her embrace, as the curse had
+      foretold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.2-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.55" }
+bonds:
+  - bond: child-of
+    target: person.vichitravirya
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.95" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.59-60" }
+    note: Born in Vichitravirya's field after his death.
+  - bond: child-of
+    target: person.vyasa
+    role: father
+    parentage: begetter
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.95" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.15-21" }
+  - bond: child-of
+    target: person.ambalika
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.15-21" }
+  - bond: spouse-of
+    target: person.kunti
+    telling: mbh-ce
+    marriage: chosen by Kunti at her svayamvara
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.63" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.105.1-3" }
+  - bond: spouse-of
+    target: person.madri
+    telling: mbh-ce
+    marriage: bought for him by Bhishma with great wealth
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.63" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.105.4-5" }
+  - bond: cursed-by
+    target: person.kindama
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.25-30" }
+    note: To die in the embrace of a beloved wife, as Kindama died.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

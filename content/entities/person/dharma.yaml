@@ -1,0 +1,47 @@
+id: person.dharma
+type: person
+kind: person
+names:
+  en: Dharma (god)
+  native: धर्म
+  shared:
+    - Dharma
+  qualifier: the god of righteousness, father of Yudhishthira
+summary: >-
+  Dharma is the god of righteousness, whom Kunti calls first with her mantra and who begets Yudhishthira, Pandu's
+  eldest legal son. Cursed by the seer Animandavya for punishing him too harshly, he is also born as a man in
+  Vidura. He tests Yudhishthira as the yaksha at the lake, and praises him again at the end of the final journey.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Pandu asks Kunti to call Dharma first, since a son of his will never delight in wrong; Kunti unites with the
+      god, who comes in an embodied form of yoga, and bears Yudhishthira.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.39-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.1-3" }
+  - text: >-
+      The seer Animandavya, impaled on a stake for a theft he did not commit, learns from Dharma that it was for
+      piercing insects as a child and curses him to be born of a shudra woman; Dharma is born as Vidura.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.101.22-27" }
+  - text: >-
+      As a yaksha at a lake he questions Yudhishthira and then reveals himself as his father; at the end of the
+      final journey, when Yudhishthira refuses to enter heaven without the dog that has followed him, Dharma
+      appears in his own form, recalls the test at the lake and praises him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.6-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.16-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.69" }
+tags:
+  - mahabharata
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-5

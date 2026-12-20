@@ -1,0 +1,64 @@
+id: person.shatanika-son-of-nakula
+type: person
+kind: person
+names:
+  en: Shatanika (son of Nakula)
+  iast: Śatānīka
+  native: शतानीक
+  shared:
+    - Shatanika
+    - Nakuli
+    - Draupadeya
+  qualifier: son of Nakula and Draupadi
+summary: >-
+  Shatanika is the son Draupadi bears to Nakula, named after a royal seer of that name. He is killed by
+  Ashvatthaman in the night raid on the Pandava camp.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Nakula names his son by Draupadi after the royal seer Shatanika.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.77" }
+  - text: >-
+      In the night raid he lifts a chariot wheel and strikes Ashvatthaman on the chest with it; Ashvatthaman strikes
+      back, and when he falls, cuts off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.53-54" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+bonds:
+  - bond: child-of
+    target: person.nakula
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.102" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.72" }
+  - bond: child-of
+    target: person.draupadi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.101-102" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-72" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.81" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

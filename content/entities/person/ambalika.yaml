@@ -1,0 +1,56 @@
+id: person.ambalika
+type: person
+kind: person
+names:
+  en: Ambalika
+  iast: Ambālikā
+  native: अम्बालिका
+  shared:
+    - Kausalya
+  qualifier: Kashi princess, widow of Vichitravirya, mother of Pandu
+summary: >-
+  Ambalika is the youngest of the three Kashi princesses Bhishma carries off, given with Ambika to Vichitravirya.
+  When Vyasa comes to her after her husband's death she turns pale with fear, and her son is born pale and named
+  Pandu. After Pandu's death she goes to the forest with Satyavati and Ambika.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Seeing Vyasa, she grows pale and dejected with fear; Vyasa tells her that because she turned pale her son will
+      be pale and be called Pandu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.14-21" }
+  - text: >-
+      After Pandu's death, Satyavati takes her and Ambika to the forest at Vyasa's urging, where they end their
+      lives in austerities.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.119.5-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.54" }
+bonds:
+  - bond: kin-of
+    target: person.amba
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.47-52" }
+    note: Daughters of the king of Kashi, who is not named here.
+  - bond: kin-of
+    target: person.ambika
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52" }
+    note: Daughters of the king of Kashi, who is not named here.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

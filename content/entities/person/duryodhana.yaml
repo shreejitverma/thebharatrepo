@@ -1,0 +1,99 @@
+id: person.duryodhana
+type: person
+kind: person
+names:
+  en: Duryodhana
+  iast: Duryodhana
+  native: दुर्योधन
+  alternates:
+    - Suyodhana
+  shared:
+    - Dhartarashtra
+    - Kaurava
+  qualifier: eldest son of Dhritarashtra and Gandhari
+summary: >-
+  Duryodhana is the eldest of the hundred sons of Dhritarashtra and Gandhari, the first to emerge from the pots
+  in which Vyasa placed the embryos; the epic calls him a portion of Kali. Jealous of the Pandavas from boyhood,
+  he tries to kill Bhima, makes Karna king of Anga, plots the house of lac and, with Shakuni, wins the Pandavas'
+  kingdom at dice. He leads the Kauravas in the war and falls when Bhima breaks his thighs with a mace.
+summaries:
+  kids: >-
+    Duryodhana was the eldest of the hundred Kaurava brothers. He was jealous of his cousins, the Pandavas, and
+    tried many times to harm them. He refused to give them back their kingdom, and this led to the great war, in
+    which he was defeated by Bhima.
+  teen: >-
+    Duryodhana is the epic's antagonist, but not a simple one. Ill omens greet his birth and the text calls him a
+    portion of Kali, yet he is a loyal friend to Karna and fights to the end. His refusal to share the
+    kingdom, encouraged by Karna and Shakuni and tolerated by his father, drives the story to war.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The first of Gandhari's sons to be born from the pots of ghee, he is greeted by the cries of jackals and other
+      ill omens, and Vidura and the brahmins tell Dhritarashtra to abandon him; the text names him a portion of
+      Kali.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.80" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.24-33" }
+  - text: >-
+      Resolving to kill Bhima and then imprison Yudhishthira and Bhima's younger brother so as to rule alone, he
+      has Bhima bound and thrown into the water, set upon by venomous snakes and given poison, all without success.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.119.25-41" }
+  - text: >-
+      When Kripa questions Karna's birth at the tournament, Duryodhana answers that kingship may come by birth,
+      valour or leadership of an army, and has Karna consecrated king of Anga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.30-38" }
+  - text: >-
+      In his mace duel with Bhima on the last day of the war, Bhima breaks his thighs as he leaps, and he falls amid
+      portents of earthquake, wind and showers of dust and blood.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-48" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: >-
+    Gandhari's two-year pregnancy ends in a mass of flesh that, sprinkled at Vyasa's order, separates into a
+    hundred and one embryos, which he keeps in pots of ghee; Duryodhana is the first born from them.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.65" }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.99" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.94" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61-62" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }
+    note: Bhima breaks his thighs with his mace; he lies dying on the field.
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-5

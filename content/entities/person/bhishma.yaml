@@ -1,0 +1,99 @@
+id: person.bhishma
+type: person
+kind: person
+names:
+  en: Bhishma
+  iast: Bhīṣma
+  native: भीष्म
+  alternates:
+    - Devavrata
+  shared:
+    - Gangeya
+    - Shantanava
+  qualifier: son of Shantanu and Ganga, guardian of the Kuru line
+summary: >-
+  Bhishma, born Devavrata, is the eighth son of King Shantanu and the river goddess Ganga, one of the Vasus born
+  among men under a seer's curse. To win Satyavati for his father he gives up the throne and vows never to
+  marry, which earns him the name Bhishma and his father's gift of death at a time of his own choosing. He holds
+  the Kuru line together for three generations and fights for the Kauravas until he falls to Arjuna's arrows.
+summaries:
+  kids: >-
+    Bhishma was the son of King Shantanu and the river goddess Ganga. He promised never to be king and never to
+    marry, so that his father could marry Satyavati. Because of this hard promise people called him Bhishma, the
+    one of the terrible vow. He looked after the Kuru princes as they grew up.
+  teen: >-
+    Bhishma's vow shapes the whole epic: by giving up the throne and marriage for his father, he leaves the Kuru
+    line to Satyavati's sons, and when they die without heirs he still refuses to break his word. He becomes the
+    elder of the house, arranges the marriages of the next generation, and in the war leads the Kaurava army
+    though he loves the Pandavas.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Ganga tells Shantanu that the eighth son, the Vasu Dyaus, alone of the cursed Vasus will live long among
+      men; she takes the boy away and years later returns him to his father grown, versed in the Vedas from
+      Vasishtha and a master of weapons, and Shantanu makes him heir apparent.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.42-44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.21-38" }
+  - text: >-
+      Devavrata first gives up the kingdom for Satyavati's future son, and when the fisher chief fears that
+      Devavrata's own children might dispute the throne, he vows lifelong celibacy before the assembled kings; the
+      gods and seers call him Bhishma for it, and Shantanu grants him death only when he himself chooses.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.74-94" }
+  - text: >-
+      After Vichitravirya dies childless, Satyavati asks Bhishma to father sons on the two widows and to take the
+      throne; he refuses, saying he would sooner see the elements give up their nature than break his word, and
+      proposes instead that a worthy brahmin be invited to raise sons in his brother's field.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.97.8-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.1-2" }
+  - text: >-
+      In the war he falls from his chariot so pierced by Arjuna's arrows that his body does not touch the ground,
+      and, since the sun is in its southern course, he holds on to life to await its turn to the north.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.80-98" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.53" }
+bonds:
+  - bond: child-of
+    target: person.shantanu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.50" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.44" }
+  - bond: child-of
+    target: person.ganga
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.76" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.50" }
+  - bond: boon-from
+    target: person.shantanu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.94" }
+    note: Shantanu grants him death at a time of his own choosing.
+  - bond: pupil-of
+    target: person.vasishtha
+    telling: mbh-ce
+    speaker: person.ganga
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.32" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

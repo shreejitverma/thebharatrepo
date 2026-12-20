@@ -1,0 +1,71 @@
+id: person.vichitravirya
+type: person
+kind: person
+names:
+  en: Vichitravirya
+  iast: Vicitravīrya
+  native: विचित्रवीर्य
+  qualifier: younger son of Shantanu and Satyavati, legal father of Dhritarashtra and Pandu
+summary: >-
+  Vichitravirya, the younger son of Shantanu and Satyavati, is crowned as a boy after his brother Chitrangada's
+  death and rules under Bhishma's guidance. Bhishma wins him two wives, the Kashi princesses Ambika and Ambalika,
+  but after seven years he dies of consumption without a son, and Vyasa begets Dhritarashtra and Pandu in his
+  field.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bhishma gives him Ambika and Ambalika, two of the three Kashi princesses he carried off; after seven years
+      with them the young king falls ill with consumption and dies, though his friends and physicians try to save
+      him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52-58" }
+  - text: >-
+      Because he died childless, the sons Vyasa begets on his widows, Dhritarashtra and Pandu, are born in his
+      field and counted as his.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.95" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.54" }
+bonds:
+  - bond: child-of
+    target: person.shantanu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.3" }
+  - bond: child-of
+    target: person.satyavati
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.3" }
+  - bond: spouse-of
+    target: person.ambika
+    telling: mbh-ce
+    marriage: carried off for him by Bhishma from her svayamvara at Kashi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52" }
+  - bond: spouse-of
+    target: person.ambalika
+    telling: mbh-ce
+    marriage: carried off for him by Bhishma from her svayamvara at Kashi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.54" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.52" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5
