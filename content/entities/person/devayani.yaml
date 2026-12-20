@@ -45,6 +45,12 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.16-34" }
+  - text: >-
+      She bears Yayati two sons, Yadu and Turvasu; learning in a grove that Sharmishtha has borne him three sons,
+      Druhyu, Anu and Puru, she goes weeping to Shukra, who curses Yayati with old age.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.9-36" }
 corpus:
   - mahabharata
 attested:
@@ -56,7 +62,7 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.27-28" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8" }
   - bond: cursed-by
     target: person.kacha

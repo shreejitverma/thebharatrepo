@@ -11,13 +11,13 @@ names:
     - Draupadeya
   qualifier: son of Nakula and Draupadi
 summary: >-
-  Shatanika is the son Draupadi bears to Nakula, named after an earlier royal seer of the Kurus. He is killed by
+  Shatanika is the son Draupadi bears to Nakula, named after a royal seer of that name. He is killed by
   Ashvatthaman in the night raid on the Pandava camp.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      Nakula names his son by Draupadi after the royal seer Shatanika of the Kurus.
+      Nakula names his son by Draupadi after the royal seer Shatanika.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.72" }
@@ -50,6 +50,12 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.101-102" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-72" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.81" }
 tags:
   - mahabharata
   - kuru

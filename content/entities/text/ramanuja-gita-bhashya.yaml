@@ -1,0 +1,52 @@
+id: text.ramanuja-gita-bhashya
+type: text
+kind: dharma
+names:
+  en: Ramanuja's Commentary on the Bhagavad Gita
+  iast: Gītābhāṣya (Rāmānuja)
+  alternates:
+    - Ramanuja's Gita Bhashya
+summary: >-
+  Ramanuja's Gita Bhashya is a commentary in the Vishishtadvaita school of Vedanta. Ramanuja asks how
+  Krishna's call to seek refuge in him can be reconciled with the duty to act.
+datings:
+  - method: textual-internal
+    range: { earliest: "1077 CE", latest: "1157 CE", precision: decade, circa: true }
+    grade: C
+    label: Possible composition under the scholarly chronology reported by Ranganathan
+    sources:
+      - { id: src.ranganathan-ramanuja, locator: "section 1" }
+    note: >-
+      These dates bound the author's life in one reconstruction. They give no more precise date
+      for the commentary.
+  - method: traditional-sampradaya
+    range: { earliest: "1017 CE", latest: "1137 CE", precision: decade, circa: true }
+    grade: D
+    label: Possible composition in the traditional chronology
+    sources:
+      - { id: src.ranganathan-ramanuja, locator: "section 1" }
+    note: Tradition assigns Ramanuja a life of 120 years. The composition window is inferred from it.
+claims:
+  - text: >-
+      The Gita Bhashya belongs to the group of works most securely attributed to Ramanuja, alongside
+      the Vedarthasangraha and his commentary on the Brahmasutras, the Shribhashya.
+    grade: B
+    sources:
+      - { id: src.ranganathan-ramanuja, locator: "section 1" }
+  - text: >-
+      Ramanuja regards individual selves and the world as real. He compares their dependence on Brahman
+      to the dependence of a body on its soul.
+    grade: B
+    sources:
+      - { id: src.ranganathan-ramanuja, locator: "sections 2.c and 2.d.iii" }
+  - text: >-
+      In both readings of Krishna's call to surrender discussed by Ranganathan, Ramanuja holds that
+      people must continue to perform their duties.
+    grade: B
+    sources:
+      - { id: src.ranganathan-ramanuja, locator: "section 6.b" }
+relations:
+  - { kind: authored-by, target: person.ramanuja }
+  - { kind: commented-on, target: text.bhagavad-gita }
+tags: [bhagavad-gita, commentary, vishishtadvaita, vedanta]
+review: { status: draft, author: "claude-opus-5-5" }

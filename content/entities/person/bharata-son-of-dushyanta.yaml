@@ -36,7 +36,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.5-8" }
   - text: >-
       The voice from the sky tells Dushyanta to support (bharasva) his son, and the boy is named Bharata for that
-      reason; the prose genealogy quotes the same verses to explain the name.
+      reason; the prose genealogy quotes two of those verses to explain the name.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.29-33" }
@@ -67,6 +67,7 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.44" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.16" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.30" }
   - bond: child-of

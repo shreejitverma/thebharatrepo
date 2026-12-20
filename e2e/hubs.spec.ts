@@ -31,6 +31,10 @@ test.describe('epic hubs', () => {
     test(`the home page has a card for each hub, in ${lang}`, async ({ page }) => {
       await page.goto(at(lang, '/'));
       const section = page.locator('main section[aria-labelledby="epics"]');
+      // The epics come after the grading strip, which says how sure each claim is, and before the reading categories.
+      const order = await page.locator('main section[aria-labelledby]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-labelledby')));
+      expect(order.indexOf('epics')).toBe(order.indexOf('how') + 1);
+      expect(order.indexOf('read')).toBe(order.indexOf('epics') + 1);
       for (const hub of HUBS) {
         const card = section.locator(`a.card[href="${at(lang, hub.path)}"]`);
         await expect(card).toHaveCount(1);

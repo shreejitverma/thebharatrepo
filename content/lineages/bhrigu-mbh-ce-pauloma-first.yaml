@@ -1,0 +1,29 @@
+# The first recital of the Bhrigu line in the Pauloma tale (1.5.7-8), which the bard gives when Shaunaka asks for the
+# line of Bhrigu. It names no mother for Chyavana or Pramati; the second recital (1.8.1-2) names Sukanya as Pramati's
+# mother and is its own record. Pramati is called Chyavana's heir (dayada) here and his son in the second recital.
+# The ablative pūrvapitāmahāt refers to Ruru, the father of Shunaka.
+id: lineage.bhrigu-mbh-ce-pauloma-first
+house: house.bhrigu
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka to tell first the line of Bhrigu, the bard Ugrashravas recites it in the Naimisha forest from
+  Bhrigu to Shunaka. He calls Shunaka's father Ruru a forebear of Shaunaka.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7-8" }
+members:
+  - entity: person.bhrigu
+  - entity: person.chyavana
+    link: child
+    locator: "1.5.7"
+  - entity: person.pramati
+    link: child
+    locator: "1.5.7"
+  - entity: person.ruru
+    link: child
+    mother: { entity: person.ghritachi }
+    locator: "1.5.7"
+  - node: shunaka-son-of-ruru
+    name: { en: Shunaka, iast: Śunaka }
+    link: child
+    mother: { entity: person.pramadvara }
+    locator: "1.5.8"
+review: { status: draft, author: claude-opus-5-5 }

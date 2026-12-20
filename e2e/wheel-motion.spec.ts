@@ -11,6 +11,8 @@ const ASHOKA = 'person.ashoka';
 const KALI_YUGA = 'cosmology.kali-yuga';
 const DHABA = 'site.dhaba';
 const JWALAPURAM = 'site.jwalapuram';
+/** The fictional epic of e2e/fixtures/content, drawn as one cluster mark (see e2e/cluster.spec.ts). */
+const FIXTURE_CLUSTER = 'cluster.e2e-fixture-epic';
 
 async function openWheel(page: Page, query = '') {
   await page.goto(`/kaalchakra${query}`);
@@ -18,11 +20,16 @@ async function openWheel(page: Page, query = '') {
   await expect(page.locator('.kc-canvas .kc-wheel')).toBeVisible();
 }
 
-/** Angle in degrees, clockwise from 3 o'clock, of the selected mark's anchor about the wheel centre. */
+/**
+ * Angle in degrees, clockwise from 3 o'clock, of the selected mark's anchor about the wheel centre. An entry's anchor
+ * is its invisible touch target; a cluster has none, and its anchor is its badge, the only circle it draws.
+ */
 async function selectedAngle(page: Page): Promise<number> {
   return page.evaluate(() => {
     const wheel = document.querySelector('.kc-canvas .kc-wheel')!.getBoundingClientRect();
-    const hit = document.querySelector('.kc-canvas .kc-mark[data-active="true"] circle[fill="transparent"]');
+    const hit = document.querySelector(
+      '.kc-canvas .kc-mark[data-active="true"]:not([data-cluster]) circle[fill="transparent"], .kc-canvas .kc-mark[data-active="true"][data-cluster] circle',
+    );
     if (!hit) throw new Error('no selected mark');
     const r = hit.getBoundingClientRect();
     const dx = r.left + r.width / 2 - (wheel.left + wheel.width / 2);
@@ -139,6 +146,13 @@ test.describe('wheel motion', () => {
     for (let d = -60; d <= 20; d += 8) await page.mouse.move(...at(d), { steps: 2 });
     await page.mouse.up();
     await expectUrl(page, new RegExp(`id=${ASHOKA}`), { isNot: true });
+    await expectAtIndicator(page);
+  });
+
+  test('a link to a cluster spins its badge to the indicator', async ({ page }) => {
+    // A drag, a tap or an arrow key can land on a cluster as well as on an entry, so the wheel must rest on either.
+    await openWheel(page, `?id=${FIXTURE_CLUSTER}`);
+    await expect(page.locator(`.kc-canvas .kc-mark[data-cluster][data-id="${FIXTURE_CLUSTER}"]`)).toHaveAttribute('data-active', 'true');
     await expectAtIndicator(page);
   });
 

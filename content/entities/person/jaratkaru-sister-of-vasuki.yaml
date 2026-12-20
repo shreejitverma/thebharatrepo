@@ -1,0 +1,51 @@
+id: person.jaratkaru-sister-of-vasuki
+type: person
+kind: person
+names:
+  en: Jaratkaru (sister of Vasuki)
+  native: जरत्कारु
+  shared:
+    - Jaratkaru
+    - Jaratkāru
+  qualifier: naga woman, Vasuki's younger sister and mother of Astika
+summary: >-
+  Jaratkaru, younger sister of the serpent king Vasuki, bears the same name as the seer Jaratkaru, and her brother
+  keeps her for him because Brahma has said that their son will save the serpents from their mother's curse. Married
+  to the seer, she wakes him for the evening rite, he leaves her, and she bears Astika and later sends him to the
+  snake sacrifice.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Jaratkaru decides that letting her husband miss his evening rite would be worse than angering him. She wakes
+      him as the sun sinks. When he says he will leave, she pleads that her kin depend on their having a child. He
+      assures her that she is pregnant.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.15-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.30-38" }
+  - text: >-
+      At Vasuki's bidding she tells her son why she was given to his father: Kadru cursed her sons to burn in
+      Janamejaya's sacrifice when they would not help her cheat in the wager over the horse Uchchaihshravas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.1-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.31" }
+bonds:
+  - bond: kin-of
+    target: person.vasuki
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.36" }
+    note: Vasuki calls her his younger sister (1.13.34).
+tags:
+  - mahabharata
+  - naga
+review:
+  status: draft
+  author: claude-opus-5-5

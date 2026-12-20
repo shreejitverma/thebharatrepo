@@ -1,0 +1,74 @@
+id: text.mahabharata-critical-edition
+type: text
+kind: text
+names:
+  en: Critical Edition of the Mahabharata
+  alternates:
+    - Pune critical edition of the Mahabharata
+    - BORI critical edition of the Mahabharata
+summary: >-
+  The critical edition of the Mahabharata, prepared at the Bhandarkar Oriental Research Institute in Pune
+  and issued in fascicules from 1927 to 1966, constitutes the Sanskrit text of the eighteen books from
+  manuscripts of both recensions and prints the passages it leaves out, with the variant readings, in a
+  critical apparatus. Its nineteen volumes were edited book by book under three successive general editors.
+summaries:
+  kids: >-
+    Scholars in Pune compared hundreds of handwritten copies of the Mahabharata and printed the oldest text
+    they could reach, with notes showing every important place where the copies disagree.
+  teen: >-
+    The Pune edition does not claim to print the poem as first composed. It prints the oldest form its
+    editors could reach from the manuscripts and records the other readings, so readers can check each
+    editorial choice.
+region: Pune
+location: { name: "Bhandarkar Oriental Research Institute, Pune", lat: 18.5192, lon: 73.8300 }
+datings:
+  - method: documentary
+    range: { earliest: "1919", latest: "1966", precision: year, circa: false }
+    grade: B
+    label: Preparation of the critical edition at Pune
+    sources:
+      - src.sukthankar-1933-mahabharata-critical-edition
+      - src.bori-publication-department
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. iii" }
+    note: The institute dates the work from April 1919 to September 1966.
+claims:
+  - text: >-
+      Sukthankar set the edition's aim as the oldest form of the text that the surviving manuscripts allow,
+      not an original that could be recovered exactly, and he based the constituted text on all versions of
+      both recensions.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxxxvi, cii" }
+  - text: >-
+      In the Adiparvan, Sukthankar used a wavy underline to flag important uncertain readings. An asterisk
+      identifies a change he made without support from any manuscript.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xcii, cii" }
+  - text: >-
+      Sukthankar was general editor from August 1925 to January 1943 and S. K. Belvalkar from April 1943; P. L.
+      Vaidya followed from April 1961.
+    grade: A
+    sources:
+      - src.burrow-1952-mahabharata-critical-edition-review
+      - src.sukthankar-1933-mahabharata-critical-edition
+  - text: >-
+      The volume editors included Sukthankar for the Adiparvan (1933), Franklin Edgerton for the
+      Sabhaparvan (1944), Belvalkar for the Bhishmaparvan and the Shantiparvan, and R. N. Dandekar for
+      the Anushasanaparvan (1966).
+    grade: A
+    sources:
+      - src.sukthankar-1933-mahabharata-critical-edition
+  - text: >-
+      The first instalment of the Adiparvan appeared in 1927. The completed volume bears the date 1933.
+      The institute released the complete nineteen-volume edition in 1966.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "Adiparvan title page and verso" }
+      - src.bori-publication-department
+relations:
+  - { kind: related-to, target: text.mahabharata, note: An edition of the Sanskrit text with its critical apparatus }
+  - { kind: related-to, target: event.bori-starts-mahabharata-collation, note: The collation that produced the edition began in April 1919 }
+  - { kind: related-to, target: event.bori-releases-completed-mahabharata, note: Release of the completed edition in 1966 }
+tags: [mahabharata, critical-edition, textual-transmission, manuscripts]
+review: { status: draft, author: "claude-opus-5-5" }

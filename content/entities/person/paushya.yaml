@@ -1,0 +1,42 @@
+id: person.paushya
+type: person
+kind: person
+names:
+  en: Paushya
+  iast: Pauṣya
+  native: पौष्य
+  qualifier: king whose queen gives Uttanka her earrings
+summary: >-
+  Paushya is a kshatriya king who, with Janamejaya, chooses the brahmin Veda as his upadhyaya. When Veda's pupil
+  Uttanka comes to beg the queen's earrings, Paushya sends him to her, and over a meal that turns out to be impure
+  the king and the young brahmin curse each other.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Paushya and Janamejaya choose Veda as their upadhyaya. Later, a hair in a cold meal prompts Veda's pupil
+      Uttanka to curse Paushya with blindness. Paushya thinks the food pure and curses Uttanka to be childless. On
+      finding the hair he asks pardon. Uttanka says the blindness will pass, but Paushya says he is still too
+      angry to withdraw his curse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.85-86" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.123-134" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.85" }
+bonds:
+  - bond: cursed-by
+    target: person.uttanka
+    telling: mbh-ce
+    speaker: person.uttanka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.126" }
+    note: Uttanka curses him to go blind for serving impure food, and later says the blindness will not last (1.3.130).
+tags:
+  - mahabharata
+  - king
+review:
+  status: draft
+  author: claude-opus-5-5

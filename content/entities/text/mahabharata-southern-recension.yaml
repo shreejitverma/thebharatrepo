@@ -1,0 +1,63 @@
+id: text.mahabharata-southern-recension
+type: text
+kind: text
+names:
+  en: Southern Recension of the Mahabharata
+summary: >-
+  The Southern recension is the form of the Mahabharata handed down in manuscripts written in the southern
+  scripts, in three versions: Telugu, Grantha and Malayalam. Sukthankar found it appreciably longer and more
+  elaborate than the Northern recension. It is older than its earliest witnesses, and when it took shape is
+  not known.
+summaries:
+  kids: >-
+    Copies of the Mahabharata written in the scripts of South India form their own family. They are longer
+    than the northern copies and sometimes tell an episode differently.
+  teen: >-
+    The southern manuscripts split the epic into twenty-four books instead of eighteen and add passages the
+    northern copies lack, such as a much longer account of how Arjuna wins Subhadra.
+region: South India (Telugu, Grantha and Malayalam manuscript traditions)
+datings:
+  - method: textual-internal
+    range: { earliest: "150 BCE", latest: "300 CE", precision: century, circa: true }
+    grade: C
+    label: "Possible divergence of the Southern branch in Hiltebeitel's reconstruction"
+    sources:
+      - { id: src.hiltebeitel-2011-dharma, locator: "pp. 11, 19" }
+    note: >-
+      Hiltebeitel places the southern reworking before the Kalabhra interregnum, beginning around 300 CE.
+      The lower bound is the earliest date in his model for the epic itself, so the interval gives only
+      outer limits for the proposed divergence.
+claims:
+  - text: >-
+      Sukthankar reconstructs a longer southern Adiparvan. Sastri reports 9,984 stanzas in his edition, a
+      figure Sukthankar thinks inflated. The Parvasamgraha in the Pune text gives 7,984 for the book.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. xxxiv; 'Pedigree of Adiparvan Versions'" }
+  - text: >-
+      Sukthankar describes a division into twenty-four books in southern manuscripts. The Adiparvan
+      accounts for two or three of them. The printed southern editions he consulted retain the usual
+      eighteen books.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. xxxiii" }
+  - text: >-
+      The southern manuscripts place the Yayati episode before the Shakuntala episode, reversing the
+      northern sequence, and give a far longer account of Arjuna carrying off Subhadra.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxxiv, lxxi" }
+  - text: >-
+      Nannaya's Telugu adaptation, dated by Sukthankar to about 1025 CE, reports 9,984 stanzas for the
+      Adiparvan. Sukthankar infers that its source was close in length to the surviving southern texts.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxv-xxvii" }
+  - text: The two dated southern copies listed by Sukthankar for the Adiparvan are Malayalam manuscripts of 1838 and 1842.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vi, ix" }
+relations:
+  - { kind: part-of, target: text.mahabharata }
+tags: [mahabharata, recension, manuscripts, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

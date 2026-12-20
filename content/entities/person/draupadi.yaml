@@ -23,8 +23,8 @@ summaries:
     she became the wife of all five Pandava brothers. When she was badly mistreated in the royal hall after a
     game of dice, she bravely questioned the kings and elders about what was right.
   teen: >-
-    Draupadi is the epic's most forceful woman. She was born from fire with a prophecy of war, married to five
-    brothers by a fate the text traces to a boon in her past life, and humiliated in the assembly. Her sharp
+    Draupadi stands at the centre of the Kuru quarrel. She was born from fire with a prophecy of war, married to
+    five brothers by a fate the text traces to a boon in her past life, and humiliated in the assembly. Her sharp
     question there, whether a man who has already lost himself can stake his wife, is one the elders cannot
     answer.
 datings:
@@ -53,6 +53,7 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.4-9" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.22-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.43-45" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40-42" }
   - text: >-
       Two well-known scenes stand outside the constituted text, among the passages the edition prints in its
@@ -69,7 +70,7 @@ origin:
   mode: fire-altar
   telling: mbh-ce
   sources:
-    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.41-44" }
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.37-45" }
   note: She rises from the middle of the altar at Drupada's sacrifice for a son who would kill Drona.
 corpus:
   - mahabharata
@@ -100,7 +101,7 @@ bonds:
     telling: mbh-ce
     marriage: won by him at her svayamvara, wedded to each brother in turn
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.179.22-23" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.13" }
   - bond: spouse-of
     target: person.nakula

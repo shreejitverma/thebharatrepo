@@ -54,6 +54,7 @@ claims:
       brother, born to her of the Sun.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.143.2-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.18-26" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.27.6-12" }
 corpus:

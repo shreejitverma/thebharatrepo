@@ -10,25 +10,26 @@ names:
   qualifier: rakshasa son of Bhima and Hidimba
 summary: >-
   Ghatotkacha is the son of Bhima and the rakshasi Hidimba, born and grown to youth at once, as rakshasa children
-  are. Named for his hairless head, which shone like a pot, he promises to come whenever the Pandavas need him. In the war, at
-  night, he presses the Kaurava army so hard that Karna uses on him the spear Indra had given for killing Arjuna,
-  and he falls dead on the Kaurava troops.
+  are. Named for his hairless head, which shone like a pot, he promises to come whenever the Pandavas need him. In
+  the war, at night, he presses the Kaurava army so hard that Karna uses on him the spear from Indra that Karna
+  had kept for killing Arjuna, and he falls dead on the Kaurava troops.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
       Born at once and soon grown, he bows to his parents' feet; because his hairless (utkaca) head shines like a pot
-      (ghata) he is named Ghatotkacha, and the narrator says Indra created him to draw out the spear meant
-      for Arjuna.
+      (ghata) he is named Ghatotkacha, and the narrator says Indra created him on account of the spear, for Karna's
+      destruction.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.143.31-38" }
   - text: >-
-      In the night battle Karna hurls at him the irresistible spear Indra gave in exchange for his armour and
-      earrings; it pierces his heart, and in falling he takes on a huge form and crushes part of the Kaurava army.
+      In the night battle Karna hurls at him the irresistible spear he had saved for Arjuna, which this passage
+      says Indra gave in exchange for his earrings; it pierces his heart, and in falling he takes on a huge form
+      and crushes part of the Kaurava army.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.52-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.51-61" }
 corpus:
   - mahabharata
 attested:
@@ -56,7 +57,7 @@ bonds:
     target: person.karna
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.52-60" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.51-60" }
 tags:
   - mahabharata
   - kuru

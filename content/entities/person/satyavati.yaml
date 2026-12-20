@@ -9,6 +9,7 @@ names:
     - Gandhakali
     - Gandhavati
     - Yojanagandha
+    - Dasheyi
   qualifier: daughter of Uparichara Vasu, wife of Shantanu
 summary: >-
   Satyavati is born from a fish, the cursed apsaras Adrika, who had swallowed King Uparichara Vasu's seed, and
@@ -25,6 +26,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.47-55" }
+  - text: >-
+      While she plies a ferry for her father, the seer Parashara creates a fog, promises that her maidenhood will
+      remain unspoiled, and grants her a bodily fragrance smelt a yojana away, whence her names Gandhavati and
+      Yojanagandha; on an island in the Yamuna she bears his son Dvaipayana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.56-71" }
   - text: >-
       Her father the fisher chief gives her to King Shantanu only after Devavrata promises that her son will be
       king and vows never to marry, and she bears Shantanu two sons, Chitrangada and Vichitravirya.
@@ -44,6 +52,13 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.52" }
+bonds:
+  - bond: boon-from
+    target: person.parashara
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.63-68" }
+    note: Unspoiled maidenhood and a bodily fragrance smelt a yojana away.
 tags:
   - mahabharata
   - lunar-line

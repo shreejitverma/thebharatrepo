@@ -10,13 +10,16 @@ telling: mbh-ce
 context: >-
   Asked by Janamejaya for the names of Dhritarashtra's sons in order of seniority, Vaishampayana lists them in
   order of birth, closing with the daughter Duhshala.
-source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2-14" }
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.1-15" }
 sharedBonds:
   - { bond: child-of, target: person.dhritarashtra, role: father, parentage: birth }
 members:
   - entity: person.duryodhana
+    locator: "1.108.2"
   - entity: person.yuyutsu
+    locator: "1.108.2"
   - entity: person.duhshasana
+    locator: "1.108.2"
   - node: duhsaha
     name: { en: "Duhsaha", iast: "Duḥsaha" }
     locator: "1.108.2"
@@ -63,6 +66,7 @@ members:
     name: { en: "Vivimshati", iast: "Viviṃśati" }
     locator: "1.108.4"
   - entity: person.vikarna
+    locator: "1.108.4"
   - node: jalasandha-kaurava-2
     name: { en: "Jalasandha (2nd)", iast: "Jalasaṃdha" }
     locator: "1.108.4"
@@ -313,4 +317,5 @@ members:
     name: { en: "Virajas", iast: "Virajas" }
     locator: "1.108.14"
   - entity: person.duhshala
+    locator: "1.108.14"
 review: { status: draft, author: claude-opus-5-5 }

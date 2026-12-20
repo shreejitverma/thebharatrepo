@@ -11,6 +11,11 @@ import AxeBuilder from '@axe-core/playwright';
  * which loads the fixture root: `npm run build:e2e` (or `npm run build:cloudflare:e2e` with E2E_TARGET=cloudflare).
  * The expected names, locators and days are the ones the fixture files write.
  *
+ * The build also holds the real Mahabharata, which grows, so every assertion is scoped to the fixture's own records
+ * (a house by its name, a war by its heading) or holds whatever real records exist. The real records cite the corpus's
+ * default telling (mbh-ce), so on these pages the fixture's tellings are other tellings: each fixture statement is
+ * named "As told in" its telling, and each fixture line in a tree is numbered (src/lib/epics/corpus.ts).
+ *
  * Every landmark here is matched by its tag and attributes, never by a named role query (docs/testing/firefox-axe-crash.md).
  */
 
@@ -35,13 +40,17 @@ test.describe('hub', () => {
     await expect(page.locator('#story')).toHaveText('The story, parvan by parvan');
     await expect(page.locator('.hub__books > li')).toHaveCount(18);
     await expect(page.locator('.hub__books > li').first()).toContainText('Book of the Beginning');
-    // The fixture orders its events in its own corpus, so no parvan has an episode yet: the books and a note, no lists.
-    await expect(page.locator('.hub__episodes')).toHaveCount(0);
-    await expect(page.locator('#story ~ p.muted')).toHaveText('Episodes are added parvan by parvan.');
-    await expect(page.locator('.hub__house h3').first()).toContainText('Fixture Lunar house (test fixture)');
+    // The fixture orders its events in its own corpus, so none of them is an episode of a parvan; the note stands in for
+    // the lists while no real event is one either.
+    await expect(page.locator('.hub__episodes a[href*="/fixture-"]')).toHaveCount(0);
+    const note = page.locator('#story ~ p.muted');
+    if (await page.locator('.hub__episodes').count()) await expect(note).toHaveCount(0);
+    else await expect(note).toHaveText('Episodes are added parvan by parvan.');
+    await expect(page.locator('.hub__house h3', { hasText: 'Fixture Lunar house (test fixture)' })).toHaveCount(1);
     await expect(page.locator('a[href="/mahabharata/tree"]')).toBeVisible();
     await expect(page.locator('a[href="/mahabharata/lineages/compare/fixture-lunar"]')).toBeVisible();
-    await expect(page.locator('#war ~ .hub__cards a[href="/mahabharata/war"]')).toContainText('1 day');
+    // The card counts the days of every war: the fixture's one, and the real war's once its days are entered.
+    await expect(page.locator('#war ~ .hub__cards a[href="/mahabharata/war"] p')).toHaveText(/^[1-9]\d* days?$/);
     for (const text of ['mahabharata', 'harivamsha', 'bhagavad-gita']) await expect(page.locator(`#texts ~ .hub__cards a[href="/archive/text/${text}"]`)).toBeVisible();
     // The fixture's tellings are listed among the registry's Mahabharata rows, and every telling listed is a registered one.
     const listed = await page.locator('.hub__tellings > li > .hub__telling-name').allTextContents();
@@ -50,10 +59,17 @@ test.describe('hub', () => {
     for (const label of listed) expect(registered).toContain(label);
     await expect(page.locator('a[href="/debates/date-of-the-mahabharata-war"]')).toBeVisible();
     await expect(page.locator('a[href="/debates/dwarka-underwater-findings"]')).toBeVisible();
-    await expect(page.locator('a[href="/kaalchakra?id=cluster.fixture-epic"]')).toBeVisible();
-    // No route section, and no learning section while no path steps on the epic: neither is in the page or its menu.
-    await expect(page.locator('#route, #learning')).toHaveCount(0);
-    await expect(page.locator('.hub__nav a')).toHaveText(['The story, parvan by parvan', 'Characters by house', 'Family trees', 'Lineages', 'The war', 'The texts', 'Tellings', 'Debates']);
+    // Two wheel clusters name this hub: the real cluster.mahabharata, first in the registry and gathering the real
+    // persons, and the fixture's. The hub links one, the first that gathers something.
+    await expect(page.locator('a[href^="/kaalchakra?id="]')).toHaveAttribute('href', '/kaalchakra?id=cluster.mahabharata');
+    // The menu lists exactly the sections the page has, in order. The hub has no route, so no route section; a
+    // learning section shows only while a path steps on the epic, and then it lists one.
+    await expect(page.locator('#route')).toHaveCount(0);
+    if (await page.locator('#learning').count()) await expect(page.locator('#learning ~ * a').first()).toBeVisible();
+    const sections = await page.locator('section.hub__section > h2[id]').evaluateAll((hs) => hs.map((h) => `#${h.id}`));
+    await expect(page.locator('.hub__nav a')).toHaveCount(sections.length);
+    expect(await page.locator('.hub__nav a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(sections);
+    expect(await page.locator('.hub__nav a').allTextContents()).toEqual(expect.arrayContaining(['The story, parvan by parvan', 'Characters by house', 'Family trees', 'Lineages', 'The war', 'The texts', 'Tellings', 'Debates']));
     // A hub with content is indexed, and names its other language.
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator('link[rel="alternate"][hreflang="hi"]')).toHaveAttribute('href', /\/hi\/mahabharata$/);
@@ -79,15 +95,23 @@ test.describe('two fathers in the tree', () => {
     // Fixture Garen: the main line from Fixture Calen (his father in law) and Fixture Elin, his begetter Fixture Hesh beside it.
     const begetter = page.locator('.tree__edges .tree__edge--begetter');
     await expect(begetter).toHaveCount(1);
-    await expect(begetter.locator('title')).toHaveText('Fixture Garen, child of Fixture Hesh, as begetter');
+    // The fixture's tellings are not the Mahabharata's default, so each line names the telling that states it.
+    const main = 'As told in Fixture epic, main telling (test fixture)';
+    await expect(begetter.locator('title')).toHaveText(`Fixture Garen, child of Fixture Hesh, as begetter; ${main}`);
     await expect(page.locator('.tree__edges .tree__edge--divine')).toHaveCount(2);
-    await expect(page.locator('.tree__edges .tree__edge--birth title', { hasText: 'Fixture Garen, child of Fixture Calen, by law; Fixture Elin' })).toHaveCount(1);
-    // The line of another telling is numbered, and the key names the telling of the number.
-    await expect(page.locator('.tree__edges .is-variant .tree__badge text')).toHaveText(['2']);
+    await expect(page.locator('.tree__edges .tree__edge--birth title', { hasText: `Fixture Garen, child of Fixture Calen, by law; Fixture Elin; ${main}` })).toHaveCount(1);
+    // A line of another telling is numbered, in the order of the key, and the key names the telling of each number:
+    // the lines of the fixture's main telling 1, the one line of its regional variant alone 2.
+    const edges = page.locator('.tree__edges .tree__edge');
+    await expect(page.locator('.tree__edges .tree__edge:not(.is-variant)')).toHaveCount(0);
+    await expect(page.locator('.tree__edges .is-variant[data-t="fixture-variant"] .tree__badge text')).toHaveText(['2']);
+    const mainBadges = page.locator('.tree__edges .is-variant[data-t="fixture-main"] .tree__badge text');
+    await expect(mainBadges).toHaveCount((await edges.count()) - 1);
+    expect(new Set(await mainBadges.allTextContents())).toEqual(new Set(['1']));
     const legend = page.locator('.tree__legend');
     await expect(legend).toContainText('Begotten by one who is not the father in law');
     await expect(legend).toContainText('Divine parentage, a boon or an emanation');
-    await expect(legend.locator('.tree__badges li')).toHaveText([/^2\s*Fixture epic, a regional variant \(test fixture\)$/]);
+    await expect(legend.locator('.tree__badges li')).toHaveText([/^1\s*Fixture epic, main telling \(test fixture\)$/, /^2\s*Fixture epic, a regional variant \(test fixture\)$/]);
     // The list is the accessible form: every parent with how the bond holds.
     await expect(page.locator('.tree-list li[data-id="person.fixture-garen"] > .tree-list__links')).toContainText('Fixture Hesh (as begetter)');
     await expect(page.locator('.tree-list li[data-id="person.fixture-ivar"] > .tree-list__links')).toContainText('Fixture Jorun (by divine parentage)');
@@ -193,8 +217,10 @@ test.describe('war', () => {
     await page.goto('/mahabharata/war');
     await expect(page.locator('h1')).toHaveText('The war, day by day');
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
-    await expect(page.locator('section.war h2')).toContainText('Fixture War');
-    const day = page.locator('article#fixture-war-day-01');
+    // The fixture's war, among the real war once its days are entered.
+    const war = page.locator('section.war', { has: page.locator('h2', { hasText: 'Fixture War' }) });
+    await expect(war).toHaveCount(1);
+    const day = war.locator('article#fixture-war-day-01');
     await expect(day.locator('h3')).toContainText('Day 1');
     await expect(day.locator('.war-day__note')).toHaveText('Both commanders are named before the first charge.');
     const lunar = day.locator('.war-side', { has: page.locator('h4', { hasText: 'Fixture Lunar house (test fixture)' }) });
@@ -208,13 +234,14 @@ test.describe('war', () => {
     // Each death opens where it is told.
     await fallen.nth(1).locator('details.cite summary').click();
     await expect(fallen.nth(1).locator('.cite__pop')).toContainText('1.1.83');
-    const fate = (name: string) => page.locator('.war-fate', { has: page.locator('.war-fate__name', { hasText: name }) });
-    await expect(page.locator('.war-fate')).toHaveCount(5);
-    await expect(fate('Fixture Tovan').locator('.war-fate__end')).toHaveText('Fell on Day 1, slain by Fixture Ivar');
+    const fate = (name: string) => war.locator('.war-fate', { has: page.locator('.war-fate__name', { hasText: name }) });
+    await expect(war.locator('.war-fate')).toHaveCount(5);
+    // The fixture's tellings are not the Mahabharata's default, so a death names the telling that tells it.
+    await expect(fate('Fixture Tovan').locator('.war-fate__end')).toHaveText('Fell on Day 1, slain by Fixture Ivar As told in Fixture epic, main telling (test fixture)');
     await expect(fate('Fixture Tovan')).toContainText('Led the Fixture rival house (test fixture) on Day 1');
     await expect(fate('Fixture Ivar')).toContainText('Slew Fixture Tovan on Day 1');
     await expect(fate('Fixture Garen').locator('.war-fate__end')).toHaveText('No death in the war is recorded.');
-    await page.locator('.war__jump a', { hasText: 'Day 1' }).click();
+    await war.locator('.war__jump a', { hasText: 'Day 1' }).click();
     await expect(page).toHaveURL(/#fixture-war-day-01$/);
     await axeClean(page, 'main');
   });

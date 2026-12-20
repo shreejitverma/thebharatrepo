@@ -20,26 +20,28 @@ summary: >-
   Arjuna, also Dhananjaya, is the third Pandava, born to Kunti from Indra and the foremost archer of the epic.
   He wins Draupadi at her svayamvara by stringing the bow and hitting the target, and on his travels marries the
   naga woman Ulupi, Chitrangada of Manalura and Krishna's sister Subhadra, mother of Abhimanyu. Krishna is his
-  charioteer in the war, in which he kills Karna; afterwards his own son Babhruvahana strikes him down, and
-  Ulupi revives him.
+  charioteer in the war, in which he kills Karna; afterwards his own son Babhruvahana strikes him down and
+  revives him with Ulupi's gem.
 summaries:
   kids: >-
-    Arjuna was the third Pandava and the greatest archer of his time, a son of the god Indra. He won the princess
-    Draupadi in an archery contest no other prince could manage. His close friend Krishna drove his chariot in
-    the great war.
+    Arjuna was the third Pandava, whom the epic calls the foremost of archers, and a son of the god Indra. He won
+    the princess Draupadi in an archery contest no other prince could manage. His close friend Krishna drove his
+    chariot in the great war.
   teen: >-
-    Arjuna is the epic's ideal warrior and its most famous pupil: Krishna's teaching to him before the battle is
-    the Bhagavadgita. His story is full of contests, wanderings and marriages, and also of doubt and loss: he
-    kills his unknown elder brother Karna and later falls in battle to his own son, to be revived by Ulupi.
+    Arjuna is the epic's central warrior and pupil: Krishna's teaching to him before the battle is the
+    Bhagavadgita. His story is full of contests, wanderings and marriages, and also of doubt and loss: he kills
+    his unknown elder brother Karna and later falls in battle to his own son, who revives him at Ulupi's
+    direction.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      Pandu stands on one foot in austerity for a year to win Indra's favour; Indra promises a son of world-wide
-      fame, Kunti calls him, and at Arjuna's birth a voice from the sky foretells his glory.
+      Pandu enjoins a year-long vow on Kunti and himself stands on one foot in austerity to win Indra's favour;
+      Indra promises a son of world-wide fame, Kunti calls him, and at Arjuna's birth a voice from the sky
+      foretells his glory.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.20-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.19-30" }
   - text: >-
       At Draupadi's svayamvara, after the kings have failed even to string the bow, he strings it in an instant
       and brings down the target with five arrows.
@@ -55,8 +57,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.67.19-26" }
   - text: >-
       Following the horse of Yudhishthira's horse sacrifice to Manipura, he rebukes his son Babhruvahana for
-      greeting him peacefully; urged on by Ulupi, Babhruvahana fights and fells him with an arrow, and Ulupi
-      revives him with a life-restoring gem.
+      greeting him peacefully; urged on by Ulupi, Babhruvahana fights and fells him with an arrow, and then
+      places Ulupi's life-restoring gem on his chest at her direction.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.1-36" }

@@ -1,0 +1,52 @@
+id: text.prolegomena-mahabharata-critical-edition
+type: text
+kind: text
+names:
+  en: Prolegomena to the Critical Edition of the Mahabharata
+  alternates:
+    - Sukthankar's Prolegomena
+summary: >-
+  V. S. Sukthankar's Prolegomena, printed in 1933 with the Adiparvan volume of the Pune critical edition,
+  sets out the history of the project, the manuscripts collated, their division into recensions and
+  versions, the testimonia, and the principles on which the text was constituted.
+summaries:
+  kids: >-
+    This long introduction explains how the Pune scholars sorted the handwritten copies of the Mahabharata
+    into families and how they chose which words to print.
+  teen: >-
+    Sukthankar argued that the Mahabharata was never one fixed text but a living tradition with many
+    variations, so the edition should show that variety in its notes rather than claim to recover a single
+    original.
+region: Pune
+datings:
+  - method: documentary
+    range: { earliest: "1933", latest: "1933", precision: year, circa: false }
+    grade: A
+    label: Sukthankar’s signature date, August 1933
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. cx" }
+      - src.sukthankar-1933-mahabharata-critical-edition
+claims:
+  - text: >-
+      Sukthankar used script as a starting point for classifying the copies. He distinguished northern and
+      southern families and allowed for the possibility that scribes had changed scripts.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii-ix, lxiii" }
+  - text: >-
+      As testimonia he used three eleventh-century epitomes, the Old Javanese adaptation, Nannaya's Telugu
+      rendering and Kshemendra's Bharatamanjari, together with the Persian rendering made for Akbar.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. xxv" }
+  - text: >-
+      He held that the epic is a fluctuating tradition rather than a fixed text, so that the whole critical
+      apparatus, not the constituted text alone, represents the Mahabharata.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. cii" }
+relations:
+  - { kind: authored-by, target: person.vishnu-sitaram-sukthankar }
+  - { kind: part-of, target: text.mahabharata-critical-edition }
+tags: [mahabharata, critical-edition, textual-criticism, manuscripts]
+review: { status: draft, author: "claude-opus-5-5" }

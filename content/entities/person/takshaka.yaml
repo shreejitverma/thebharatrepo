@@ -39,13 +39,52 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.7.8" }
+  - text: >-
+      In the Mahabharata Takshaka, disguised as a naked mendicant, steals the earrings Uttanka carries, and
+      under Shringin's curse he kills King Parikshit, first buying off the healer Kashyapa on the road and then
+      hiding as a worm in a fruit brought to the king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.136-137" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.34-35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.17-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5" }
+  - text: >-
+      When Janamejaya's snake sacrifice begins he takes refuge with Indra, who promises him safety; drawn toward
+      the fire by the priests' spells, he is held in the air by Astika's word until the king grants Astika's
+      boon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.14-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.8-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.1-9" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.30.13" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.119" }
+bonds:
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.uttanka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.144" }
+    note: Uttanka praises him as Kadraveya, Kadru's son.
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.16-17" }
 tags:
   - ramayana
   - naga
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

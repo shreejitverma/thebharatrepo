@@ -1,0 +1,84 @@
+id: person.janamejaya-son-of-parikshit
+type: person
+kind: person
+names:
+  en: Janamejaya (son of Parikshit)
+  iast: Janamejaya Pārikṣita
+  native: जनमेजय पारिक्षित
+  alternates:
+    - Janamejaya Parikshita
+  shared:
+    - Janamejaya
+  qualifier: son of Parikshit, the king who holds the snake sacrifice
+summary: >-
+  Janamejaya, son of Parikshit, becomes king as a child. When Uttanka urges him to avenge his father's death at
+  the hands of Takshaka, he questions his ministers and undertakes a sacrifice to destroy the serpents. The boy
+  Astika persuades him to stop. It is at this rite that Vyasa's pupil Vaishampayana tells him the story of his
+  forebears.
+summaries:
+  kids: >-
+    King Janamejaya wanted revenge on Takshaka, the serpent who killed his father. He held a great fire ceremony
+    to destroy the snakes. When a boy named Astika asked him to stop, he agreed. At this ceremony he heard the
+    story of the Mahabharata.
+  teen: >-
+    The Mahabharata tells how King Janamejaya holds a snake sacrifice to avenge his father Parikshit. Astika asks
+    him to end it and spare the remaining serpents. During pauses in the rite, Vyasa's pupil Vaishampayana tells
+    the king how his ancestors came to fight one another.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      The prose of the Paushya chapter opens with Janamejaya, son of Parikshit, and his brothers Shrutasena, Ugrasena
+      and Bhimasena at a long sacrifice in Kurukshetra; after the divine dog Sarama, whose son his brothers beat,
+      warns him of an unseen danger, he seeks a priest and takes the seer Somashravas as his purohita.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.1-17" }
+  - text: >-
+      When Parikshit dies, the citizens make his young son Janamejaya king. He rules with his father's ministers
+      and priest. Later Uttanka urges him to avenge his father by burning Takshaka in a snake sacrifice, and the
+      king asks his ministers how his father died.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.185-195" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.45.1-18" }
+  - text: >-
+      Janamejaya vows to hold a snake sacrifice. When the rite is under way, the boy Astika praises it and wins a
+      boon. He asks the king to stop the sacrifice. Janamejaya offers gold, silver and cows instead, but finally
+      agrees to spare the serpents.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.47.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.47.17-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.15-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.7-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.8" }
+bonds:
+  - bond: child-of
+    target: person.parikshit-son-of-abhimanyu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.194-195" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.93" }
+  - bond: spouse-of
+    target: person.vapushtama
+    telling: mbh-ce
+    marriage: sought by his ministers from Suvarnavarman, king of Kashi, who gives her
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.8-11" }
+tags:
+  - mahabharata
+  - kuru
+  - narrator-frame
+review:
+  status: draft
+  author: claude-opus-5-5

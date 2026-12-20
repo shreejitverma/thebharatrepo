@@ -1,0 +1,25 @@
+id: text.smith-mahabharata-abridgement
+type: text
+kind: text
+names:
+  en: John D. Smith's Abridged Mahabharata
+summary: >-
+  Penguin published John D. Smith's abridged English Mahabharata in 2009. The volume brings the story
+  together in a single book.
+datings:
+  - method: documentary
+    range: { earliest: "2009", latest: "2009", precision: year, circa: true }
+    grade: C
+    label: Approximate date of Smith's abridgement
+    sources:
+      - src.smith-2009-mahabharata
+    note: The publication year provides an approximate date for the finished abridgement. Its drafting dates are unknown.
+claims:
+  - text: The catalogue lists 833 numbered pages after the preliminary matter in Smith's 2009 Penguin abridgement.
+    grade: A
+    sources:
+      - src.smith-2009-mahabharata
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Abridged English translation }
+tags: [mahabharata, translation, english, abridgement]
+review: { status: draft, author: "claude-opus-5-5" }

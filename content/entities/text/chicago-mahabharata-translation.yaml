@@ -1,0 +1,47 @@
+id: text.chicago-mahabharata-translation
+type: text
+kind: text
+names:
+  en: University of Chicago Press Mahabharata Translation
+  alternates:
+    - Chicago Mahabharata
+summary: >-
+  The University of Chicago Press translation of the Mahabharata renders the Pune critical edition into
+  English. J. A. B. van Buitenen translated books 1 to 5 in three volumes (1973 to 1978), and James L.
+  Fitzgerald continued with volume 7, books 11 and the first part of 12 (2004).
+region: Chicago (place of publication)
+datings:
+  - method: documentary
+    range: { earliest: "1973", latest: "2004", precision: year, circa: true }
+    grade: C
+    label: Translation project represented by volumes 1, 2, 3 and 7
+    sources:
+      - src.van-buitenen-1973-mahabharata-book-of-the-beginning
+      - src.vanbuitenen-1975-mahabharata-books-2-3
+      - src.vanbuitenen-1978-mahabharata-books-4-5
+      - src.fitzgerald-2004-mahabharata-books-11-12
+    note: The dated volumes document work in this period. Translation may have begun earlier. The last volume listed here does not establish the end of the project.
+claims:
+  - text: >-
+      Van Buitenen's three volumes cover the Book of the Beginning (1973), the Books of the Assembly and the
+      Forest (1975), and the Books of Virata and of the Effort (1978).
+    grade: A
+    sources:
+      - src.van-buitenen-1973-mahabharata-book-of-the-beginning
+      - src.vanbuitenen-1975-mahabharata-books-2-3
+      - src.vanbuitenen-1978-mahabharata-books-4-5
+  - text: >-
+      Fitzgerald's volume 7 (2004) translates the Book of the Women and the first part of the Book of Peace.
+    grade: A
+    sources:
+      - src.fitzgerald-2004-mahabharata-books-11-12
+  - text: The translation follows the Sanskrit text of the Pune critical edition.
+    grade: A
+    sources:
+      - src.van-buitenen-1973-mahabharata-book-of-the-beginning
+      - src.vanbuitenen-1975-mahabharata-books-2-3
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: An English translation of the critical text }
+  - { kind: related-to, target: event.van-buitenen-mahabharata-translation-begins, note: Publication of the first volume in 1973 }
+tags: [mahabharata, translation, english, critical-edition]
+review: { status: draft, author: "claude-opus-5-5" }

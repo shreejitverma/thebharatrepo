@@ -22,6 +22,7 @@ members:
     locator: "1.70.4"
   - node: dakshayani
     name: { en: "Dakshayani", iast: "Dākṣāyaṇī" }
+    alignKey: person.aditi
     link: child
     locator: "1.70.9"
   - entity: person.indra

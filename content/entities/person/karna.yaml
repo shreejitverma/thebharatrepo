@@ -41,7 +41,7 @@ claims:
       is called Vaikartana.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.17-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.16-21" }
   - text: >-
       At the princes' tournament, when Kripa asks his lineage before he may fight Arjuna, Duryodhana makes him king
       of Anga on the spot and asks only for his friendship in return; Karna then bows to his father Adhiratha.
@@ -56,7 +56,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.6-9" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.1-17" }
 corpus:
   - mahabharata
 attested:
@@ -121,7 +121,7 @@ bonds:
     target: person.indra
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.18-20" }
     note: A spear that will kill whomever he throws it at, given for his armour and earrings.
   - bond: friend-of
     target: person.duryodhana

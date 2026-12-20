@@ -27,11 +27,11 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.78" }
   - text: >-
       The prose genealogy names Sahadeva's son by Draupadi Shrutakarman, the name the account of the night raid
-      gives the fifth of the brothers Ashvatthaman kills.
+      gives the fourth of the five brothers Ashvatthaman kills.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.82" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.55-56" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.49-58" }
 corpus:
   - mahabharata
 attested:
@@ -53,6 +53,12 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.101-103" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.73" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.71-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.81" }
 tags:
   - mahabharata
   - kuru

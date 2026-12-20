@@ -35,14 +35,15 @@
         - src.stein-1900-rajatarangini
       note: The Brihat Samhita reckoning places Yudhishthira 2,526 years before the Shaka era. On this reckoning the epic's events are placed around 2449 BCE.
   phases:
-    # lunar-line: the figures of the Lunar line from Pururavas to Shantanu, whom the epic places generations before
-    # the war without counting the years. The window runs from the start of the Treta age to the year before the
-    # war, in the standard 4:3:2:1 yuga lengths (Treta 1,296,000 and Dvapara 864,000 years, together 2,160,000),
-    # since the epic sets the war at the junction of the Dvapara and Kali ages and the archive already places
-    # Nahusha, a forebear of Rama in the Valmiki Ramayana, in the Treta age. It locates the line in traditional
-    # cosmology, not any one figure within it.
+    # lunar-line: pre-war figures of the Lunar line and early Adi Parvan tales, whom the epic places generations
+    # before the war without counting the years. The window runs from the start of the Treta age to the year before
+    # the war, in the standard 4:3:2:1 yuga lengths (Treta 1,296,000 and Dvapara 864,000 years, together 2,160,000;
+    # src.wilson-1840-vishnu-purana, src.gonzalezreimann-2002-mahabharata-yugas, src.plofker-2009-mathematics-in-india),
+    # since CE 1.2.9 (src.sukthankar-1933-mahabharata-critical-edition) sets the war at the junction of the Dvapara
+    # and Kali ages and the archive places Treta figures such as Nahusha in that age. It locates these generations
+    # in traditional cosmology, not any one figure within it.
     - id: lunar-line
-      label: The generations of the Lunar line before the war, in the Treta and Dvapara ages
+      label: The generations before the war, in the Treta and Dvapara ages of traditional reckoning
       from: -2160000
       to: -1
       precision: cosmological
@@ -64,3 +65,34 @@
       label: The thirty-sixth year after the war
       from: 36
       to: 36
+    # Phases for the frame story and the tales of the Adi Parvan's opening books (CE 1.1-1.56).
+    # The omens in year 36 precede Parikshit's installation (16.1.1, 17.1.7). Born after the war
+    # (14.65.8), he is sixty on his final hunt (1.45.23). The ministers also credit him with sixty years
+    # of protection (1.45.15). Counting these from installation instead gives 36 + 60 = 96.
+    # Use the outer bounds for the reign and the two possible estimates for Janamejaya's accession
+    # (1.40.5-7). The latter anchors the frame, including the later recitations (1.1.1-12, 1.1.57-58).
+    # Neither the end of Janamejaya's reign nor the interval to the recitations is specified here.
+    - id: parikshit-reign
+      label: Traditional range for Parikshit's reign, ending about 60 or 96 years after the war
+      from: 36
+      to: 96
+      precision: decade
+      circa: true
+    - id: janamejaya
+      label: Traditional estimates for Janamejaya's accession, used to place the frame stories
+      from: 60
+      to: 96
+      precision: decade
+      circa: true
+    # earlier-ages: figures and events of the Bhrigu and serpent tales before the war, whom the epic places in olden
+    # times without counting the years (1.5.7-8, 1.14.5). To match the archive's existing Treta placement of Bhrigu,
+    # Chyavana, Kadru, Vinata and Garuda (src.gonzalezreimann-2002-mahabharata-yugas, src.wilson-1840-vishnu-purana,
+    # src.plofker-2009-mathematics-in-india), the window runs from the start of the Treta age of the present mahayuga
+    # to the year before the war in the standard 4:3:2:1 yuga lengths (Treta 1,296,000 and Dvapara 864,000 years,
+    # together 2,160,000). It places the tales in traditional cosmology, not any one figure.
+    - id: earlier-ages
+      label: Traditional placement in the Treta and Dvapara ages before the war
+      from: -2160000
+      to: -1
+      precision: cosmological
+      circa: true

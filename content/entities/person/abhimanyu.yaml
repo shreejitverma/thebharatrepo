@@ -41,15 +41,15 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.32-34" }
   - text: >-
       Inside the Kaurava formation, after he and Duhshasana's son strike each other down with maces, Duhshasana's
-      son rises first and strikes Abhimanyu on the head as he gets up; the narrator says he was killed, one against
-      many.
+      son rises first and strikes Abhimanyu on the head as he gets up; Sanjaya reports that he was killed, one
+      against many.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.10-14" }
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.133" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.132" }
 bonds:
   - bond: child-of
     target: person.arjuna

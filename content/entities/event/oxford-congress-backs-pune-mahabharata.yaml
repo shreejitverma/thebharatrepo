@@ -1,0 +1,30 @@
+id: event.oxford-congress-backs-pune-mahabharata
+type: event
+kind: science
+names:
+  en: The Oxford congress of orientalists backs the Pune Mahabharata edition
+summary: >-
+  In 1928 the Indian section of the Seventeenth International Congress of Orientalists at Oxford resolved that
+  the manuscript collations and funds gathered for the European academies' Mahabharata edition be used for the
+  critical edition being prepared in Pune. Collations made by Heinrich Lüders's pupils were then placed at the
+  institute's disposal.
+region: Oxford
+location: { name: "Oxford", lat: 51.7520, lon: -1.2577 }
+datings:
+  - method: documentary
+    range: { earliest: "1928", latest: "1928", precision: year, circa: false }
+    grade: B
+    label: Seventeenth International Congress of Orientalists, Oxford
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vi-vii" }
+claims:
+  - text: >-
+      The congress proposed a loan of the collations to the Bhandarkar Institute and left the academies
+      free to pursue their own edition.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. vi, note 2, resolutions 2 and 3" }
+relations:
+  - { kind: related-to, target: text.mahabharata-critical-edition, note: European collations put at the disposal of the Pune edition }
+tags: [mahabharata, critical-edition, indology, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

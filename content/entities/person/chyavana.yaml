@@ -45,10 +45,26 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.59.1-23" }
+  - text: >-
+      In the Mahabharata's Pauloma tale Chyavana is the son of Bhrigu and Puloma, named because he fell (cyuta)
+      from his mother's womb as the rakshasa Puloman carried her off; at the sight of the newborn the rakshasa
+      burns to ash.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.8" }
+  - text: >-
+      In the bard's first recital of the Bhrigu line, Pramati is Chyavana's heir. In the second, Chyavana fathers
+      Pramati by Sukanya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.102.16" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.117" }
 bonds:
   - bond: child-of
     target: person.bhrigu
@@ -60,9 +76,26 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.81.5" }
     note: >-
       Rama names him among the sages Budha summons, in the story of Ila he tells his brothers.
+  - bond: child-of
+    target: person.bhrigu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.8" }
+  - bond: child-of
+    target: person.puloma-wife-of-bhrigu
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.2" }
 tags:
   - ramayana
   - rishi
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

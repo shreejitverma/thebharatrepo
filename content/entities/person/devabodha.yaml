@@ -1,0 +1,50 @@
+id: person.devabodha
+type: person
+kind: person
+names:
+  en: Devabodha
+  iast: Devabodha
+  native: देवबोध
+  qualifier: commentator on the Mahabharata
+summary: >-
+  Devabodha wrote the Jnanadipika, a Sanskrit commentary on the Mahabharata. Sukthankar considered him the
+  earliest known commentator on the epic. Later commentators, including Arjunamishra and Nilakantha, cite
+  him with respect. His dates and home are uncertain.
+region: Probably northern India (provenance uncertain)
+datings:
+  - method: textual-internal
+    range: { earliest: "400 CE", latest: "1300 CE", precision: century, circa: true }
+    grade: E
+    label: "Outer limits: after the epic took its present form, and centuries before Nilakantha"
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxvi, lxx" }
+      - src.brockington-1998-sanskrit-epics
+    note: >-
+      No absolute date is known. Sukthankar argues that Nilakantha, writing in the last quarter of the 17th
+      century, would not have called Devabodha an ancient authority unless four or five centuries separated
+      them. The lower bound is only the end of the epic's main period of composition.
+claims:
+  - text: >-
+      Sukthankar judged Devabodha certainly earlier than Vimalabodha, Arjunamishra and Nilakantha, who all
+      cite him with respect, and probably earlier than Sarvajna-Narayana and Vadiraja. He called him most
+      likely the earliest known commentator on the Mahabharata, and in his opinion the best.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxx" }
+  - text: >-
+      Because Arjunamishra cites Devabodha and Nilakantha cites Arjunamishra, Sukthankar sets the three in
+      the fixed order Devabodha, Arjunamishra, Nilakantha.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxvi" }
+  - text: >-
+      Sukthankar could not determine Devabodha's provenance. He suggested that Devabodha was a northerner,
+      since the lemmata of his commentary agree most closely with the Kashmiri version of the epic.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxii" }
+relations:
+  - { kind: related-to, target: person.arjunamishra, note: Arjunamishra names Devabodha among his predecessors and draws heavily on his commentary }
+  - { kind: related-to, target: person.nilakantha-chaturdhara, note: Nilakantha cites Devabodha as an ancient authority }
+tags: [mahabharata, commentator, sanskrit-scholarship]
+review: { status: draft, author: "claude-opus-5-5" }

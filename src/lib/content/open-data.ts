@@ -26,8 +26,12 @@ import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
  * `alignKey` and the link `child`; on tellings `corpus`; on sources `locatorShape`; on clusters `rule`; the route
  * kind `journey`; and in an entity's translation `qualifier`, `originNote`, `battleNote` and a bond's `marriage`.
  * Every field of version 3 is unchanged, and a record without the new fields is byte for byte what version 3 wrote.
+ *
+ * Version 5 added the optional house field `root`, the person a house begins with: the root and the persons descended
+ * from the root through household parentage belong to that house. Every field of version 4 is unchanged, and a record
+ * without the new field is byte for byte what version 4 wrote.
  */
-export const DATA_SCHEMA_VERSION = 4;
+export const DATA_SCHEMA_VERSION = 5;
 export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */

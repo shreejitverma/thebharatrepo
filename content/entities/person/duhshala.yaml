@@ -17,8 +17,8 @@ datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      After the hundred sons a daughter, Duhshala, is born to Dhritarashtra, and with Shakuni's consent the king gives
-      her to Jayadratha, king of the Sindhus.
+      Beyond the hundred sons, a daughter, Duhshala, is born to Dhritarashtra, and with Shakuni's consent the king
+      gives her to Jayadratha, king of the Sindhus.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.34-37" }
@@ -49,6 +49,7 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.19-21" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.34-37" }
 tags:
   - mahabharata

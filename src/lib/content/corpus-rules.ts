@@ -32,7 +32,8 @@ export const registryKey = (registry: 'corpus' | 'telling' | 'house' | 'dating-p
 
 /**
  * Rules across the registry rows: every corpus a row names is registered, every polity a house points at exists,
- * and one telling of a corpus at most is its default.
+ * a house's root is a person of the house's corpus that no other house names as its root, and one telling of a
+ * corpus at most is its default.
  */
 export function checkRegistries(r: CorpusRegistries, entities: Entities): RuleProblem[] {
   const problems: RuleProblem[] = [];
@@ -48,10 +49,20 @@ export function checkRegistries(r: CorpusRegistries, entities: Entities): RulePr
   for (const [c, ids] of defaults) {
     if (ids.length > 1) problems.push({ key: registryKey('telling', ids[1]), message: `corpus ${c} has ${ids.length} default tellings (${ids.join(', ')}); a corpus has one` });
   }
+  const rooted = new Map<string, string>();
   for (const h of r.houses.values()) {
     const key = registryKey('house', h.id);
     corpus(key, h.corpus);
     if (h.polity && !entities.has(h.polity)) problems.push({ key, message: `polity: unknown entity ${h.polity}` });
+    if (h.root) {
+      const root = entities.get(h.root);
+      if (!root) problems.push({ key, message: `root: unknown entity ${h.root}` });
+      else if (root.type !== 'person') problems.push({ key, message: `root: ${h.root} is not a person` });
+      else if (!(root.corpus ?? []).includes(h.corpus)) problems.push({ key, message: `root: ${h.root} is not of corpus ${h.corpus}, the house's corpus` });
+      const other = rooted.get(h.root);
+      if (other) problems.push({ key, message: `root: ${h.root} is already the root of ${other}; a person is the root of one house at most` });
+      else rooted.set(h.root, h.id);
+    }
   }
   for (const p of r.datingProfiles.values()) corpus(registryKey('dating-profile', p.id), p.corpus);
   for (const c of r.clusters) corpus(registryKey('cluster', c.id), c.corpus);

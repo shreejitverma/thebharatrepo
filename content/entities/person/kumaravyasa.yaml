@@ -1,0 +1,33 @@
+id: person.kumaravyasa
+type: person
+kind: person
+names:
+  en: Kumaravyasa
+  iast: Kumāravyāsa
+  native: ಕುಮಾರವ್ಯಾಸ
+  nativeLang: kn
+  alternates:
+    - Naranappa
+summary: >-
+  Kumaravyasa was the pen name of Naranappa, the Kannada poet who retold the opening ten books of the
+  Mahabharata in shatpadi verse. Rice places him at the time of the Vijayanagara ruler Praudha Deva Raya.
+region: Gadag and Dharwad region (Karnataka)
+location: { name: "Gadag", lat: 15.43, lon: 75.63 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1419 CE", latest: "1446 CE", precision: decade, circa: true }
+    grade: C
+    label: "Reign of Praudha Deva Raya (E. P. Rice)"
+    sources:
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "pp. 68, 78" }
+    note: Lingayat writers make him a rival of Chamarasa, whose sister he married; Chamarasa read his own work at Praudha Deva Raya's court, and Rice infers that Kumaravyasa lived in that reign.
+claims:
+  - text: >-
+      Rice connects Naranappa with Kodivala in Dharwar district, where he may have served as village
+      headman or accountant.
+    grade: B
+    sources:
+      - { id: src.rice-1921-history-of-kanarese-literature, locator: "p. 78" }
+relations: []
+tags: [kannada-literature, mahabharata, vijayanagara, vaishnava]
+review: { status: draft, author: "claude-opus-5-5" }

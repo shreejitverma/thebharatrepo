@@ -1,0 +1,41 @@
+id: person.aruni-panchalya
+type: person
+kind: person
+names:
+  en: Aruni Panchalya
+  iast: Āruṇi Pāñcālya
+  native: आरुणि पाञ्चाल्य
+  shared:
+    - Aruni
+    - Uddalaka
+  qualifier: pupil of Ayoda Dhaumya, renamed Uddalaka
+summary: >-
+  Aruni of Panchala, a pupil of Ayoda Dhaumya, is sent to stop the water escaping through a breach in a field dyke.
+  Unable to close it, he lies down in the gap himself. When his teacher calls him, he rises and breaks through the
+  dyke, and Dhaumya names him Uddalaka and blesses him with knowledge of all the Vedas.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Aruni lies in the breach of the dyke to hold the water back, rises at his teacher's call by breaking through
+      it, and is named Uddalaka by Dhaumya, who promises that all the Vedas and treatises of dharma will shine in his
+      mind.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.20-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
+bonds:
+  - bond: pupil-of
+    target: person.ayoda-dhaumya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19-21" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

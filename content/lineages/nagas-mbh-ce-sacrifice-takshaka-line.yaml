@@ -1,0 +1,64 @@
+# Serpents of the line of Takshaka who fall into the fire of the snake sacrifice (1.52.7-9). The text names them by
+# family and not by parent, so the catalogue carries no shared bond; the head of the family is not a member, since he
+# is not among the victims. Additions in the apparatus (star passages 451 and 454) are left out.
+id: lineage.nagas-mbh-ce-sacrifice-takshaka-line
+kind: catalogue
+house: house.nagas
+telling: mbh-ce
+context: >-
+  Asked by Shaunaka for the names of the serpents who fell into the fire of Janamejaya's snake sacrifice, the
+  bard names the chief of them family by family; these are the ones he names as born in the line of Takshaka.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.52.7-9" }
+members:
+  - node: puchchhandaka-naga
+    name: { en: "Puchchhandaka", iast: "Pucchaṇḍaka" }
+    locator: "1.52.7"
+  - node: mandalaka-naga
+    name: { en: "Mandalaka", iast: "Maṇḍalaka" }
+    locator: "1.52.7"
+  - node: pindabhettri-naga
+    name: { en: "Pindabhettri", iast: "Piṇḍabhettṛ" }
+    locator: "1.52.7"
+  - node: rabhenaka-naga
+    name: { en: "Rabhenaka", iast: "Rabheṇaka" }
+    locator: "1.52.7"
+  - node: uchchhikha-naga
+    name: { en: "Uchchhikha", iast: "Ucchikha" }
+    locator: "1.52.8"
+  - node: surasa-naga
+    name: { en: "Surasa", iast: "Surasa" }
+    locator: "1.52.8"
+  - node: dranga-naga
+    name: { en: "Dranga", iast: "Draṅga" }
+    locator: "1.52.8"
+  - node: balaheda-naga
+    name: { en: "Balaheda", iast: "Balaheḍa" }
+    locator: "1.52.8"
+  - node: virohana-naga
+    name: { en: "Virohana", iast: "Virohaṇa" }
+    locator: "1.52.8"
+  - node: shilishalakara-naga
+    name: { en: "Shilishalakara", iast: "Śilīśalakara" }
+    locator: "1.52.8"
+  - node: muka-naga
+    name: { en: "Muka", iast: "Mūka" }
+    locator: "1.52.8"
+  - node: sukumara-naga
+    name: { en: "Sukumara", iast: "Sukumāra" }
+    locator: "1.52.8"
+  - node: pravepana-naga
+    name: { en: "Pravepana", iast: "Pravepana" }
+    locator: "1.52.8"
+  - node: mudgara-naga
+    name: { en: "Mudgara", iast: "Mudgara" }
+    locator: "1.52.9"
+  - node: shasharoman-naga
+    name: { en: "Shasharoman", iast: "Śaśaroman" }
+    locator: "1.52.9"
+  - node: sumanas-naga
+    name: { en: "Sumanas", iast: "Sumanas" }
+    locator: "1.52.9"
+  - node: vegavahana-naga
+    name: { en: "Vegavahana", iast: "Vegavāhana" }
+    locator: "1.52.9"
+review: { status: draft, author: claude-opus-5-5 }
