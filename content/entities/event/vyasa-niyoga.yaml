@@ -1,0 +1,70 @@
+id: event.vyasa-niyoga
+type: event
+kind: event
+names:
+  en: Vyasa fathers Dhritarashtra, Pandu and Vidura
+  iast: Vyāsaniyoga
+  native: व्यासनियोग
+summary: >-
+  In the Adi Parvan of the Mahabharata, Vichitravirya dies childless and Bhishma will not break his vow. Satyavati
+  calls her elder son Vyasa to raise sons in the widows' field: Ambika shuts her eyes before the seer and bears the
+  blind Dhritarashtra, Ambalika turns pale and bears Pandu, and a servant woman sent in Ambika's place bears Vidura.
+summaries:
+  kids: >-
+    When the young king Vichitravirya died without children, his mother Satyavati asked her other son, the sage
+    Vyasa, to help. The two queens had sons by him: Dhritarashtra, who was born blind, and Pandu, who was pale. A
+    servant woman had a third son, the wise Vidura.
+  teen: >-
+    The Kuru line survives through niyoga, the custom of a widow bearing a son for her dead husband by another man.
+    The text ties each child's nature to his mother's reaction to the stern seer, and so explains why the eldest
+    heir is blind and why the throne will pass to the younger Pandu.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bhishma, refusing to father sons himself, proposes that a worthy brahmin be invited to raise offspring in
+      Vichitravirya's field; Satyavati then names Vyasa, her son born before her marriage, and he agrees on condition
+      that the widows bear his appearance.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.13-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.42-43" }
+  - text: >-
+      Ambika closes her eyes in fear of the seer's matted hair and blazing eyes, and Vyasa foretells a son strong as
+      ten thousand elephants who will be blind for his mother's fault; Ambalika turns pale, and her son is named
+      Pandu, the pale one.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.4-21" }
+  - text: >-
+      When Satyavati asks for a third son, Ambika sends a servant woman dressed in her own ornaments, who receives the
+      seer gladly; she is freed from servitude and bears Vidura, whom the text calls Dharma born under the curse of
+      Mandavya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.22-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.99.1" }
+sequence: { corpus: mahabharata, book: 1, order: 99 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.satyavati }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.vichitravirya }
+  - { kind: related-to, target: person.ambika }
+  - { kind: related-to, target: person.ambalika }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.pandu }
+  - { kind: related-to, target: person.vidura }
+tags:
+  - mahabharata
+  - kuru
+  - niyoga
+review:
+  status: draft
+  author: claude-opus-5-5

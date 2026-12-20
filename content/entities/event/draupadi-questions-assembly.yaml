@@ -17,44 +17,7 @@ summaries:
     wagers. The court hears conflicting answers about what dharma requires.
 region: "Kuru court in epic geography"
 datings:
-  - method: traditional-puranic
-    range: { earliest: "3200 BCE", latest: "3138 BCE", precision: century, circa: true }
-    grade: D
-    label: "Puranic reckoning from Krishna's departure"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60-63" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.1.1-10" }
-      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
-      - src.plofker-2009-mathematics-in-india
-    note: >-
-      The episode belongs to the years of rivalry and exile before the war. This reckoning puts
-      the war around 3138 BCE, counting back from the conventional Kali epoch.
-      This window extends back from the conventional anchor to cover the preceding years.
-  - method: traditional-puranic
-    range: { earliest: "3200 BCE", latest: "3102 BCE", precision: century, circa: true }
-    grade: D
-    label: "Reckoning from the Aihole inscription"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60-63" }
-      - src.kielhorn-1900-aihole-inscription
-      - src.plofker-2009-mathematics-in-india
-    note: >-
-      The episode belongs to the years of rivalry and exile before the war. The Aihole reckoning
-      places the Bharata war around 3102 BCE.
-      This window extends back from the conventional anchor to cover the preceding years.
-  - method: traditional-puranic
-    range: { earliest: "2500 BCE", latest: "2449 BCE", precision: century, circa: true }
-    grade: D
-    label: "Varahamihira's Yudhishthira reckoning"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60-63" }
-      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
-      - src.pingree-1981-jyotihsastra
-    note: >-
-      The episode belongs to the years of rivalry and exile before the war. The Yudhishthira era
-      quoted by Kalhana places the Kuru generation around 2449 BCE. The bounds are a broad window
-      inferred from the epic sequence.
-      This window extends back from the conventional anchor to cover the preceding years.
+  - { profile: mbh-war, phase: exile }
 claims:
   - text: >-
       The Sabha Parvan of the Mahabharata gives Draupadi's question about who was lost first and
@@ -62,10 +25,52 @@ claims:
     grade: A
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60.7-8; 2.61.11-37" }
+  - text: >-
+      When Duhshasana begins to drag off Draupadi's garment in the middle of the hall, another garment of the same kind
+      appears each time one is pulled away, until a heap of cloth lies there and he sits down exhausted and ashamed;
+      the verses name no one as its cause. Between these verses Bhima swears that he will drink
+      Duhshasana's blood in battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40-48" }
+  - text: >-
+      Passages inserted after 2.61.40 in many manuscripts, printed in the critical apparatus, make the miracle an
+      answer to prayer: in Nilakantha's version Draupadi calls on Krishna as Govinda, dweller in Dvaraka, and in most
+      southern manuscripts she calls on Govinda and Krishna again and again; another widely found passage says that
+      Dharma, unseen, covered her with garments of many kinds.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*543; 2.61.40*547" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*544" }
+  - text: >-
+      After a jackal cries out in Dhritarashtra's fire-chamber and asses and fierce birds answer it, Dhritarashtra
+      rebukes Duryodhana and offers Draupadi boons; she asks freedom for Yudhishthira, then for Bhima and Arjuna with
+      their chariots and bows together with Nakula and Sahadeva, and declines a third, saying that greed destroys
+      dharma, two boons are allotted to a kshatriya woman, and her freed husbands will win good fortune by auspicious
+      deeds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.63.22-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.60" }
+sequence: { corpus: mahabharata, book: 2, order: 60 }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: located-at, target: site.hastinapura, note: "The epic setting of the Kuru court." }
   - { kind: related-to, target: polity.kuru-kingdom }
-  - { kind: related-to, target: event.pandavas-lose-dice-game }
+  - { kind: part-of, target: event.pandavas-lose-dice-game }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.vikarna }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.dhritarashtra }
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

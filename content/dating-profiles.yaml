@@ -48,6 +48,17 @@
       to: -1
       precision: cosmological
       circa: true
+    # pandava-generation: the births, youth and reign at Indraprastha of the war's own principals (Karna, the Kauravas
+    # and the Pandavas), from the curse on Pandu to the Rajasuya. The epic does not count these years. The window runs
+    # from a hundred years before the war, the outer span of one lifetime for figures who still fight in it, to the
+    # year before the exile phase, since the dice game opens the twelve years in the forest and the thirteenth in
+    # hiding (CE 2.67).
+    - id: pandava-generation
+      label: The Pandava generation before the dice game
+      from: -100
+      to: -14
+      precision: decade
+      circa: true
     - id: exile
       label: The years of exile before the war
       from: -13

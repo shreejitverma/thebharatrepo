@@ -1,0 +1,65 @@
+id: event.shishupala-slain
+type: event
+kind: event
+names:
+  en: Krishna kills Shishupala at the Rajasuya
+  iast: Śiśupālavadha
+  native: शिशुपालवध
+summary: >-
+  In the Sabha Parvan of the Mahabharata, Shishupala, king of Chedi, protests when the first honour of Yudhishthira's
+  Rajasuya is given to Krishna, and reviles Krishna and Bhishma before the assembled kings. Bhishma tells how
+  Shishupala was born with three eyes and four arms and how Krishna promised his aunt to forgive her son a hundred
+  offences. When Shishupala goes on to taunt him, Krishna cuts off his head with his discus, and a radiance rises from
+  the body and enters Krishna.
+summaries:
+  kids: >-
+    At Yudhishthira's great ceremony, Krishna was honoured as the first guest. King Shishupala was furious and insulted
+    Krishna again and again. Krishna had promised Shishupala's mother to forgive him a hundred times, but in the end
+    Shishupala went too far, and Krishna struck him down with his discus.
+  teen: >-
+    The quarrel over the guest gift is a quarrel over who ranks first among kings. Shishupala argues that Krishna is no
+    king and that elders and teachers were passed over; Bhishma answers with Krishna's greatness. The text frames the
+    killing as the end of a long-promised patience rather than a sudden act.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      On Bhishma's judgement that Krishna is the most worthy of honour, Sahadeva offers him the guest gift; Shishupala
+      cannot bear the honour and rebukes Bhishma and Yudhishthira before the assembly.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.33.27-32" }
+  - text: >-
+      Bhishma tells that Shishupala was born to the Chedi king with three eyes and four arms, that a voice foretold
+      his slayer would be the one in whose lap the extra arms fell and the third eye vanished, and that when this
+      happened in Krishna's lap Krishna promised the boy's mother to forgive him a hundred offences that deserved death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.40.17-22" }
+  - text: >-
+      Krishna lists Shishupala's past wrongs and says he will not forgive this one; Shishupala mocks him over Rukmini,
+      once promised to himself, and Krishna severs his head with the discus; a light rises from the body, honours
+      Krishna and enters him, as the kings look on.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.5-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.33.31" }
+sequence: { corpus: mahabharata, book: 2, order: 33 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: part-of, target: event.yudhishthira-rajasuya }
+  - { kind: related-to, target: polity.chedi }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.yudhishthira }
+tags:
+  - mahabharata
+  - sabha
+review:
+  status: draft
+  author: claude-opus-5-5

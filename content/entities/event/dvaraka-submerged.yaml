@@ -18,50 +18,7 @@ summaries:
 region: "Dvaraka on the western coast in epic geography"
 location: { name: "Dwarka (traditional site)", lat: 22.2403, lon: 68.9686 }
 datings:
-  - method: traditional-puranic
-    range: { earliest: "3102 BCE", latest: "3000 BCE", precision: century, circa: true }
-    grade: D
-    label: "Puranic reckoning from Krishna's departure"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.39-41" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.1.1-10" }
-      - { id: src.taylor-2021-visnu-purana, locator: "4.24" }
-      - src.plofker-2009-mathematics-in-india
-    note: >-
-      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
-      the Mausala Parvan's reckoning. This reckoning puts the war around 3138 BCE, counting back
-      from the conventional Kali epoch.
-      The range is rounded to allow for this event following Krishna's departure in the
-      narrative sequence.
-  - method: traditional-puranic
-    range: { earliest: "3100 BCE", latest: "3000 BCE", precision: century, circa: true }
-    grade: D
-    label: "Reckoning from the Aihole inscription"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.39-41" }
-      - src.kielhorn-1900-aihole-inscription
-      - src.plofker-2009-mathematics-in-india
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.1.1-10" }
-    note: >-
-      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
-      the Mausala Parvan's reckoning. The Aihole reckoning places the Bharata war around 3102 BCE.
-      The range is rounded to allow for this event following Krishna's departure in the
-      narrative sequence.
-  - method: traditional-puranic
-    range: { earliest: "2500 BCE", latest: "2400 BCE", precision: century, circa: true }
-    grade: D
-    label: "Varahamihira's Yudhishthira reckoning"
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.39-41" }
-      - { id: src.stein-1900-rajatarangini, locator: "1.48-56" }
-      - src.pingree-1981-jyotihsastra
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.1.1-10" }
-    note: >-
-      The episode belongs to the cycle of Krishna's departure, thirty-six years after the war in
-      the Mausala Parvan's reckoning. The Yudhishthira era quoted by Kalhana places the Kuru
-      generation around 2449 BCE.
-      The range is rounded to allow for this event following Krishna's departure in the
-      narrative sequence.
+  - { profile: mbh-war, phase: yadava-end }
 claims:
   - text: >-
       The Mausala Parvan of the Mahabharata places the flooding during the departure led by
@@ -75,11 +32,17 @@ claims:
     grade: A
     sources:
       - { id: src.taylor-2021-visnu-purana, locator: "5.38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8" }
+sequence: { corpus: mahabharata, book: 16, order: 8 }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: text.vishnu-purana }
   - { kind: related-to, target: event.dvaraka-established }
   - { kind: related-to, target: event.kali-yuga-epoch }
   - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

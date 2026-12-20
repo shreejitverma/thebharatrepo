@@ -1,0 +1,54 @@
+id: event.pandu-dies
+type: event
+kind: event
+names:
+  en: Pandu dies and Madri follows him onto the pyre
+  iast: Pāṇḍunidhana
+  native: पाण्डुनिधन
+summary: >-
+  In the Adi Parvan of the Mahabharata, Pandu, living as an ascetic in the mountain forest, is overcome by desire for
+  Madri on a spring day and takes her despite her resistance; Kindama's curse is fulfilled and he dies. Madri claims
+  the right to follow him, asks Kunti to raise her twin sons as her own, and enters his funeral fire.
+summaries:
+  kids: >-
+    One spring day King Pandu forgot the curse and held Queen Madri in love, and he died at once. Madri was full of
+    sorrow and chose to die with him. Before she did, she asked Kunti to look after her twin sons as if they were
+    Kunti's own.
+  teen: >-
+    The curse comes true exactly as Kindama spoke it. The two queens argue over who should follow the king, each in
+    her own words: Kunti as the senior wife, Madri because the king died desiring her. Kunti is left to raise all
+    five boys, who are soon brought to Hastinapura.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the flowering season Pandu sees Madri alone in a fine garment, and, forgetting the curse, takes her by force
+      though she struggles to stop him; he dies in her embrace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.2-12" }
+  - text: >-
+      Kunti, as the senior wife, claims the right to follow the king in death, but Madri answers that the king died
+      desiring her and that she could not treat Kunti's sons as her own; she asks Kunti to raise the twins as her
+      own sons and ascends the pyre with Pandu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.23-31" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.1" }
+sequence: { corpus: mahabharata, book: 1, order: 116 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.pandu }
+  - { kind: related-to, target: person.madri }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

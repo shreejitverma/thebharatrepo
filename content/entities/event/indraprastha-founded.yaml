@@ -1,0 +1,61 @@
+id: event.indraprastha-founded
+type: event
+kind: event
+names:
+  en: The kingdom is divided and Indraprastha is built
+  iast: Indraprasthaniveśa
+  native: इन्द्रप्रस्थनिवेश
+summary: >-
+  In the Adi Parvan of the Mahabharata, the Pandavas return to Hastinapura with Draupadi after their marriage, and
+  Dhritarashtra, to prevent a new quarrel, gives them half the kingdom and sends them to Khandavaprastha. There, with
+  Krishna at their head and Vyasa presiding over the rites, they lay out a walled city that is called Indraprastha,
+  and brahmins, merchants and craftsmen come to settle in it.
+summaries:
+  kids: >-
+    To stop the cousins from fighting, King Dhritarashtra gave the Pandavas half of the kingdom, a wild place called
+    Khandavaprastha. With Krishna's help they built a beautiful city there with walls, gates and gardens, and named
+    it Indraprastha.
+  teen: >-
+    The division is a settlement that leaves Duryodhana in Hastinapura and the Pandavas in a land that has to be
+    cleared and built. The city's wealth and splendour, described at length, become the rival seat whose prosperity
+    Duryodhana will later envy.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Dhritarashtra tells Yudhishthira to take half the kingdom and settle at Khandavaprastha so that there may be no
+      further conflict, and the brothers bow to him and go to that wild land.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.23-26" }
+  - text: >-
+      With Krishna leading them and Vyasa presiding, they perform rites of peace and lay out a city with moats like the
+      sea, high walls, gates and weapons on its ramparts, which shines like the city of the gods as Indraprastha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.27-35" }
+  - text: >-
+      Brahmins learned in the Vedas, merchants and craftsmen come to live there, gardens and lotus pools surround the
+      city, and Krishna and Balarama return to Dvaraka once the Pandavas are settled.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.37-50" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.24" }
+sequence: { corpus: mahabharata, book: 1, order: 199 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.vyasa }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

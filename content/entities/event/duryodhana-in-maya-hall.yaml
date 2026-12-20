@@ -1,0 +1,68 @@
+id: event.duryodhana-in-maya-hall
+type: event
+kind: event
+names:
+  en: Duryodhana is mocked in Maya's hall
+  iast: Mayasabhāyāṃ Duryodhanāvahāsa
+  native: मयसभायां दुर्योधनावहास
+summary: >-
+  In the Sabha Parvan of the Mahabharata, Duryodhana stays on in Yudhishthira's hall after the Rajasuya and is
+  deceived by its illusions: he lifts his clothes at a crystal floor he takes for water, falls into a pool he takes
+  for floor, and strikes his head on a closed door. Servants and the Pandavas laugh. He returns to Hastinapura
+  consumed by envy, and the humiliation becomes one of the grievances that lead to the dice game.
+summaries:
+  kids: >-
+    Duryodhana visited the magic hall Maya had built. He thought a shiny floor was water and lifted his clothes, then
+    walked into real water and fell in. People laughed at him, and he went home angry and jealous of his cousins.
+  teen: >-
+    The scene turns envy into a plan. In the narrator's account the servants, Bhima, Arjuna and the twins laugh at
+    Duryodhana; when he tells his father, he adds Krishna and Draupadi. A taunt about a blind man's son, familiar from
+    retellings, is found neither in the critical text nor in its apparatus of the Sabha Parvan.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Duryodhana, walking through the hall with Shakuni, gathers up his clothes at a crystal floor he takes for water,
+      falls clothed into a crystal pool he takes for dry ground, and strikes his forehead on a door he thinks open;
+      the servants laugh and bring him fresh clothes at the king's order, and Bhima, Arjuna and the twins laugh too.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.1-10" }
+  - text: >-
+      Complaining to Dhritarashtra, Duryodhana says that Bhima laughed when he lifted his garment, and that Krishna
+      laughed with Arjuna, and Draupadi with the women, wounding his heart; in the narrator's own telling of the
+      scene Draupadi is not among those who laugh.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.46.27-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.6-9" }
+  - text: >-
+      Burning at the sight of the Pandavas' prosperity and the kings who obey them, Duryodhana turns pale on the road
+      home and forms an evil resolve; Shakuni tells him the Pandavas cannot be beaten in battle and offers to win their
+      fortune for him at dice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.12-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.44.15-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.1" }
+sequence: { corpus: mahabharata, book: 2, order: 43 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: preceded, target: event.pandavas-lose-dice-game }
+tags:
+  - mahabharata
+  - sabha
+review:
+  status: draft
+  author: claude-opus-5-5

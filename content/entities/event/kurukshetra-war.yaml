@@ -23,31 +23,7 @@ datings:
       - src.brockington-1998-sanskrit-epics
       - src.kulke-2004-history-of-india
     note: Associates a possible historical kernel of an intra-Kuru conflict with the Vedic Kuru-Panchala polity and Painted Grey Ware sites (Hastinapura, Indraprastha, Ahichchhatra, Kurukshetra) of c. 1200-800 BCE, while noting that archaeology cannot verify the epic war itself.
-  - method: traditional-siddhantic
-    range: { earliest: "3102 BCE", latest: "3102 BCE", precision: year, circa: false }
-    grade: D
-    label: Aryabhata and Aihole inscription Kali Yuga epoch (3102 BCE)
-    sources:
-      - src.plofker-2009-mathematics-in-india
-      - src.kielhorn-1900-aihole-inscription
-      - src.bhatnagar-2017-date-mahabharata-war
-    note: The 634 CE Aihole inscription of Pulakeshin II equates Saka 556 with 3,735 years elapsed since the Bharata war, matching Aryabhata's 3102 BCE Kali Yuga epoch.
-  - method: traditional-puranic
-    range: { earliest: "3138 BCE", latest: "3138 BCE", precision: year, circa: false }
-    grade: D
-    label: War 36 years before the Kali Yuga epoch
-    sources:
-      - src.bhatnagar-2017-date-mahabharata-war
-      - src.plofker-2009-mathematics-in-india
-    note: The epic puts Krishna's death in the thirty-sixth year after the war. In the reckoning that equates his death with the Kali epoch of 3102 BCE, counting back 36 years gives 3138 BCE.
-  - method: traditional-siddhantic
-    range: { earliest: "2449 BCE", latest: "2449 BCE", precision: year, circa: false }
-    grade: D
-    label: Varahamihira's Yudhishthira reckoning
-    sources:
-      - src.pingree-1981-jyotihsastra
-      - src.stein-1900-rajatarangini
-    note: The Brihat Samhita reckoning places Yudhishthira 2,526 years before the Shaka era. On this reckoning the epic's events are placed around 2449 BCE.
+  - { profile: mbh-war, phase: war }
   - method: astronomical-reference
     range: { earliest: "3067 BCE", latest: "1478 BCE", best: "3067 BCE", precision: year, circa: true }
     grade: E
@@ -75,11 +51,21 @@ claims:
       - src.achar-2016-calendar-tradition-ancient-india
 debate: >-
   Three distinct approaches exist to the date of the Kurukshetra War: (1) mainstream historical and archaeological scholarship views the epic as a poetic expansion of Iron Age Kuru-Panchala bardic memory (c. 1200-800 BCE) with no verifiable archaeological horizon for a pan-Indian war; (2) traditional Siddhantic and Puranic chronologies date the war to 3102 BCE, 3138 BCE or 2449 BCE; and (3) modern astronomical investigators using planetarium software (including B. N. Narahari Achar proposing 3067 BCE, and others proposing 2559 BCE, 1793 BCE or 1478 BCE) treat selected sky descriptions in the epic as dated observational logs, an approach rejected by textual scholars because the Mahabharata was composed and expanded over many centuries.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.1" }
+sequence: { corpus: mahabharata, book: 6, order: 1 }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: text.bhagavad-gita }
   - { kind: related-to, target: text.aryabhatiya }
   - { kind: related-to, target: person.varahamihira }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.krishna }
 wikidata: Q387123
 tags: [kurukshetra-war, mahabharata, kali-yuga, archeoastronomy, painted-grey-ware, contested-chronology]
 review: { status: draft, author: "gemini-4-argon" }

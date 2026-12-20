@@ -1,0 +1,64 @@
+id: event.kauravas-born
+type: event
+kind: event
+names:
+  en: Gandhari's hundred sons are born
+  iast: Dhārtarāṣṭrajanma
+  native: धार्तराष्ट्रजन्म
+summary: >-
+  In the Adi Parvan of the Mahabharata, Gandhari carries a child for two years after Vyasa grants her a hundred sons.
+  Hearing that Kunti has borne a son, she strikes her womb and delivers a hard mass of flesh, which Vyasa divides into
+  a hundred and one parts and keeps in pots of ghee. Duryodhana is born first of them, and the omens at his birth lead
+  Vidura and the brahmins to urge Dhritarashtra to abandon him.
+summaries:
+  kids: >-
+    Queen Gandhari was promised a hundred sons, but her baby did not come for two years. When she heard that Kunti
+    already had a son, she grew upset and gave birth to a lump of flesh. The sage Vyasa split it into many pieces and
+    kept them in pots, and from them came Duryodhana, his brothers and one sister.
+  teen: >-
+    The birth of the Kauravas is told as a strange and anxious event. Gandhari's jealousy of Kunti, the miraculous
+    pots and the jackals howling at Duryodhana's birth all point ahead to conflict, and Dhritarashtra already asks
+    whether his son can be king after Yudhishthira.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Vyasa grants Gandhari a hundred sons; after two years of pregnancy, hearing that Kunti's son is born, she strikes
+      her womb in grief and brings forth a mass of flesh, which Vyasa has sprinkled with cold water until it divides
+      into a hundred and one parts, each set in a pot of ghee.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.7-21" }
+  - text: >-
+      Duryodhana is born first from the pots, though Yudhishthira is the eldest by birth; when Dhritarashtra asks
+      whether his son may reign after Yudhishthira, jackals and beasts of prey howl, and Vidura and the brahmins tell
+      him the child will destroy the family and should be given up, which he does not do.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.24-33" }
+  - text: >-
+      In the same year a vaishya woman bears Dhritarashtra a son, Yuyutsu, and besides the hundred sons one
+      daughter, Duhshala, is born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.34-37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.7" }
+sequence: { corpus: mahabharata, book: 1, order: 107 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.yuyutsu }
+  - { kind: related-to, target: person.duhshala }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

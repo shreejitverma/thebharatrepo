@@ -1,0 +1,67 @@
+id: event.tournament-of-the-princes
+type: event
+kind: event
+names:
+  en: The princes show their skill and Karna is made king of Anga
+  iast: Kumārāṇām astradarśana
+  native: कुमाराणाम् अस्त्रदर्शन
+summary: >-
+  In the Adi Parvan of the Mahabharata, Drona has the Kuru and Pandava princes display their training in an arena before
+  the court and the people. Karna enters unbidden and challenges Arjuna; when Kripa asks his lineage, Duryodhana makes him king of
+  Anga on the spot and asks only for his friendship. Bhima mocks him as a charioteer's son, and the day ends with the
+  rivalry between Karna and Arjuna set.
+summaries:
+  kids: >-
+    The young princes showed off their skills with weapons in front of the whole city. Then a stranger, Karna,
+    stepped in and matched Arjuna. When people asked about his family, Duryodhana made him a king on the spot, and
+    the two became close friends.
+  teen: >-
+    The tournament turns a display of skill into a question of birth. Karna is barred from a duel because he cannot
+    name a royal family; Duryodhana answers by crowning him, and argues that heroes and rivers have hidden origins.
+    Kunti recognises her son in silence.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      When Karna challenges Arjuna to single combat, Kripa asks him to name his mother, father and family; Duryodhana
+      replies that kingship may come from birth, valour or leading an army, has Karna consecrated king of Anga there
+      and then, and asks in return only for lasting friendship.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.30-39" }
+  - text: >-
+      Karna bows to the aged charioteer Adhiratha, who embraces him as his son; Bhima then tells Karna he is unfit to
+      die at Arjuna's hand and should take up a driver's goad, and Duryodhana defends Karna's worth as the sun sets on
+      the arena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-18" }
+  - text: >-
+      As the crowd disperses, Kunti recognises her son by his divine marks and is glad in secret, and Yudhishthira
+      comes to believe that no archer on earth equals Karna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.22-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.124.1" }
+sequence: { corpus: mahabharata, book: 1, order: 124 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.adhiratha }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.dhritarashtra }
+tags:
+  - mahabharata
+  - kuru
+  - karna
+review:
+  status: draft
+  author: claude-opus-5-5

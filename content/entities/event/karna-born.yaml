@@ -1,0 +1,58 @@
+id: event.karna-born
+type: event
+kind: event
+names:
+  en: Kunti bears Karna to the Sun and casts him away
+  iast: Karṇajanma
+  native: कर्णजन्म
+summary: >-
+  In the Adi Parvan of the Mahabharata, the young Kunti serves the seer Durvasas in her adoptive father's house and
+  receives a mantra that summons any god to give her a son. Out of curiosity she calls the Sun while still unmarried
+  and bears Karna, born with armour and earrings; fearing her kin, she puts the child in the water, and the suta
+  Adhiratha and his wife raise him.
+summaries:
+  kids: >-
+    Kunti was given a secret prayer that could call any god. Before she married, she tried it on the Sun and had a
+    baby boy, Karna, born wearing shining armour and earrings. Afraid of what her family would say, she set him
+    afloat on the water, and a charioteer and his wife brought him up.
+  teen: >-
+    Karna's birth is a secret that shapes the whole epic: the eldest son of Kunti grows up as a charioteer's son, so
+    he will fight against his own brothers without knowing it. The text marks him from birth by the armour and
+    earrings he is born with, which he later gives away to Indra.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Kunti, given by her father Shura to his childless friend Kuntibhoja, pleases the stern Durvasas, who gives her
+      a mantra by which any god she summons will give her a son; still a maiden, she calls the Sun, who gives her a
+      son born in armour and earrings and then restores her maidenhood.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1-12" }
+  - text: >-
+      To hide what had happened from her family, Kunti puts the child in the water; the husband of Radha, a suta,
+      takes him as his son, and the couple name him Vasushena.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.13-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
+sequence: { corpus: mahabharata, book: 1, order: 104 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.surya }
+  - { kind: related-to, target: person.durvasas }
+  - { kind: related-to, target: person.kuntibhoja }
+  - { kind: related-to, target: person.adhiratha }
+  - { kind: related-to, target: person.radha-foster-mother-of-karna }
+  - { kind: preceded, target: event.karna-gives-armor }
+tags:
+  - mahabharata
+  - karna
+review:
+  status: draft
+  author: claude-opus-5-5

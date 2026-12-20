@@ -1,0 +1,67 @@
+id: event.bhishma-vow
+type: event
+kind: event
+names:
+  en: Devavrata's vow and Shantanu's marriage to Satyavati
+  iast: Bhīṣmapratijñā
+  native: भीष्मप्रतिज्ञा
+  alternates:
+    - Bhishma's vow
+    - Devavrata's vow
+    - Bhishma Pratijna
+summary: >-
+  In the Adi Parvan of the Mahabharata, King Shantanu wants to marry Satyavati, the fisher chief's daughter, but
+  her father will give her only if her son is to be king. Shantanu's son Devavrata goes to the chief himself,
+  gives up the throne and then, to remove all doubt, vows never to marry; the gods call him Bhishma for it, and
+  Shantanu grants him death only when he chooses it.
+summaries:
+  kids: >-
+    King Shantanu loved Satyavati, but her father wanted her son to be the next king. Shantanu's son Devavrata gave
+    up the throne and promised never to marry, so that his father could be happy. Because the promise was so hard,
+    he was called Bhishma, the one of the terrible vow.
+  teen: >-
+    The vow decides who will rule the Kurus. Devavrata gives up his own claim and any claim his sons could make, so
+    the line passes to Satyavati's children. When they die without heirs, the promise he refuses to break sets up
+    the problem the rest of the epic's first book has to solve.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Shantanu, drawn by a fragrance on the bank of the Yamuna, finds the fisher girl Satyavati and asks her father
+      for her; the chief agrees only if her son is consecrated king after Shantanu, and the king goes home unwilling
+      to give that promise.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.41-53" }
+  - text: >-
+      Devavrata goes to the chief with aged kshatriyas, promises before the assembled kings that Satyavati's
+      son will be king, and when the chief fears that Devavrata's own sons might still claim the throne, vows
+      lifelong celibacy; flowers fall from the sky and the gods and seers name him Bhishma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.64-90" }
+  - text: >-
+      Bhishma brings Satyavati to Hastinapura in his chariot, and Shantanu, pleased with what his son has done,
+      grants him that he will die only when he wishes; the marriage follows and Satyavati bears Chitrangada.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.91-94" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.41" }
+sequence: { corpus: mahabharata, book: 1, order: 94 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.shantanu }
+  - { kind: related-to, target: person.satyavati }
+  - { kind: related-to, target: person.chitrangada-son-of-shantanu }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5
