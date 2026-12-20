@@ -1071,11 +1071,19 @@ test.describe('files for search engines and AI agents', () => {
     // Every Hindi URL listed is a page of its own: served, and canonical to itself.
     const hindi = urls.filter((u) => u.loc.startsWith(`${SITE}/hi/archive/`) || u.loc.startsWith(`${SITE}/hi/learn/`) || u.loc.startsWith(`${SITE}/hi/science/`));
     expect(hindi.length).toBeGreaterThan(0);
-    for (const { loc } of hindi) {
-      const res = await request.get(loc.slice(SITE.length));
-      expect(res.status(), loc).toBe(200);
-      expect(await res.text(), loc).toContain(`<link rel="canonical" href="${loc}"/>`);
-    }
+    // Thousands of pages, and the count grows with each translation wave: one request at a time ran close to the
+    // timeout on WebKit, so a few lanes share the list, each lane fetching its pages in turn.
+    const LANES = 8;
+    await Promise.all(
+      Array.from({ length: LANES }, async (_, lane) => {
+        for (let i = lane; i < hindi.length; i += LANES) {
+          const { loc } = hindi[i];
+          const res = await request.get(loc.slice(SITE.length));
+          expect(res.status(), loc).toBe(200);
+          expect(await res.text(), loc).toContain(`<link rel="canonical" href="${loc}"/>`);
+        }
+      }),
+    );
   });
 
   test('llms.txt is the reading guide, linking Markdown pages and the open data', async ({ request }) => {
