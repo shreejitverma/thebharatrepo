@@ -8,26 +8,28 @@ names:
     - Veda
   qualifier: pupil of Ayoda Dhaumya and teacher of Uttanka
 summary: >-
-  Veda is the third of Ayoda Dhaumya's pupils, who serves his teacher for a long time like an ox under the yoke and
-  wins all knowledge from his teacher's satisfaction. As a householder he lays no hardship on his own pupils.
-  Janamejaya and Paushya choose him as their teacher, and his pupil Uttanka fetches his wife the queen's earrings.
+  Veda is the third of Ayoda Dhaumya's pupils, who serves his teacher for a long time like an ox under the yoke
+  and wins all knowledge from his teacher's satisfaction. As a householder he lays no hardship on his own pupils.
+  Janamejaya and Paushya choose him as their upadhyaya. His pupil Uttanka brings Veda's wife the queen's earrings.
 datings:
   - { profile: mbh-war, phase: janamejaya }
 claims:
   - text: >-
-      Told to live in his teacher's house and serve him, Veda bears heat, cold, hunger and thirst without complaint
-      for a long time, and his teacher's satisfaction brings him good fortune and knowledge of everything; as a
-      householder with three pupils of his own, he never sets them hard tasks, knowing the pains of a pupil's life.
+      Told to live in his teacher's house and serve him, Veda bears heat, cold, hunger and thirst without
+      complaint for a long time, and his teacher's satisfaction brings him good fortune and knowledge of
+      everything; as a householder with three pupils of his own, he never sets them hard tasks, knowing the pains
+      of a pupil's life. Janamejaya and Paushya choose him as their upadhyaya.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.79-84" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.79-85" }
   - text: >-
-      When Uttanka returns, Veda explains what he saw in the naga world: the two weaving women are the Ordainer and
-      the Disposer, the dark and white threads night and day, the twelve-spoked wheel the year, the man Parjanya, the
-      horse Agni, the bull Airavata and its rider Indra, whom Veda calls his friend.
+      Veda explains the sights Uttanka saw on his journey. In the naga world the two weavers are the Ordainer and
+      the Disposer, the dark and white threads night and day, the twelve-spoked wheel the year, the man Parjanya
+      and the horse Agni. The bull on the road was the serpent king Airavata and its rider Indra, whom Veda calls
+      his friend.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.172-176" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.167-176" }
 corpus:
   - mahabharata
 attested:
@@ -39,18 +41,6 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.79" }
-  - bond: purohita-of
-    target: person.janamejaya-son-of-parikshit
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.85" }
-    note: Janamejaya and Paushya choose him as their upadhyaya, their teacher and officiant.
-  - bond: purohita-of
-    target: person.paushya
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.85" }
-    note: Janamejaya and Paushya choose him as their upadhyaya, their teacher and officiant.
   - bond: friend-of
     target: person.indra
     telling: mbh-ce

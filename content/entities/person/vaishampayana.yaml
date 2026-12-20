@@ -7,7 +7,7 @@ names:
   native: वैशम्पायन
   qualifier: pupil of Vyasa who recites the epic to Janamejaya
 summary: >-
-  Vaishampayana is the pupil of Vyasa who first recites the Mahabharata. When Janamejaya, at his snake
+  Vaishampayana is the pupil of Vyasa who recites the Mahabharata to Janamejaya. When Janamejaya, at his snake
   sacrifice, asks Vyasa how the Kurus and Pandavas came to break apart, Vyasa tells Vaishampayana, seated beside
   him, to tell the king all he has learned from him, and Vaishampayana recites it in the pauses of the rite.
 summaries:
@@ -34,6 +34,7 @@ claims:
       saluting his teacher, begins.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.54.1" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.54.17-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.55.1-3" }
   - text: >-

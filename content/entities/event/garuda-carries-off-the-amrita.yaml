@@ -3,7 +3,7 @@ type: event
 kind: event
 names:
   en: Garuda carries off the amrita
-  iast: Garuḍena amṛtaharaṇa
+  iast: Garuḍenāmṛtaharaṇa
   native: गरुडेनामृतहरण
 summary: >-
   In the Astika tale of the Mahabharata, Garuda wins his mother Vinata's freedom from Kadru and her serpent sons by
@@ -12,26 +12,28 @@ summary: >-
   where Indra carries it back to heaven.
 summaries:
   kids: >-
-    Garuda, the great bird, wanted to free his mother, who had become a slave of the snakes. The snakes asked for
-    the nectar of the gods, so he flew to heaven and took it. But he never drank it himself, and once his mother was
-    free, Indra quietly took the nectar back.
+    Garuda, the great bird, wanted to free his mother from serving her sister. The snakes asked him to bring them
+    the nectar of the gods. He took it without drinking a drop. Once the snakes agreed to free his mother, Indra
+    took the nectar back.
   teen: >-
-    The theft of the amrita is a story of loyalty and of a clever bargain. Garuda brings the serpents the nectar they
-    demand as his mother's ransom, but agrees with Indra beforehand that the gods may take it back. His mother is
-    freed, the serpents only lick the grass it lay on, and the epic explains why snakes have forked tongues.
+    Garuda wants to free his mother. He brings the serpents the nectar they demand for his own freedom, having
+    agreed that Indra can take it back. When the serpents return from bathing, only the grass where the nectar lay
+    remains. The epic says that licking it gave them forked tongues.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
   - text: >-
-      Asked by Garuda what would free him and his mother from serving them, the serpents tell him to bring the
-      amrita by force.
+      Garuda asks the serpents how he can win his freedom. They tell him to seize the amrita. He later tells his
+      father that he seeks it to free his mother.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.23.8-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.7" }
   - text: >-
-      Garuda breaks through the device that guards the amrita and flies off with it without drinking it; Vishnu,
-      pleased that he did not drink, grants him a place above him and immortality without the amrita and takes him
-      as his mount, and Indra's thunderbolt costs him only a single feather.
+      Garuda breaks the device guarding the amrita and flies off without drinking any. Pleased with his restraint,
+      Vishnu grants him immortality and a place above him, then chooses him as his mount. Garuda says Indra's
+      thunderbolt has not hurt him. He sheds one feather in honour of Indra, the weapon and the seer whose bone it
+      came from.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.10-20" }

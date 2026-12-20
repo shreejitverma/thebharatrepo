@@ -12,13 +12,13 @@ summary: >-
   child Janamejaya king.
 summaries:
   kids: >-
-    King Parikshit was cursed to be bitten by the snake king Takshaka within seven days. He hid in a tall tower full
-    of guards and doctors, but Takshaka sneaked in as a tiny worm inside a fruit. Parikshit's young son Janamejaya
-    became king and later wanted revenge.
+    King Parikshit was cursed to die by the snake king Takshaka on the seventh day. Even in a palace surrounded by
+    guards and doctors he could not escape. Takshaka reached him hidden in a gift of fruit. After Parikshit died,
+    his young son Janamejaya became king.
   teen: >-
-    The death of Parikshit begins the Mahabharata's frame story. A moment of anger, a curse the sage himself regrets,
-    a healer bribed to turn back and a serpent disguised in a gift of fruit: the episode explains why Janamejaya
-    holds the snake sacrifice at which the epic is first recited.
+    Janamejaya holds the snake sacrifice to avenge his father Parikshit. A sage's son curses Parikshit in anger.
+    The sage rebukes his son and sends a warning, but Takshaka pays a healer to turn back and reaches the king in
+    a gift of fruit.
 datings:
   - { profile: mbh-war, phase: parikshit-reign }
 claims:
@@ -27,22 +27,22 @@ claims:
       curses him to be taken by Takshaka within seven nights; the sage Shamika sends his pupil to warn the king.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.14-20" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.14-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.13-19" }
   - text: >-
-      On the seventh day Takshaka meets the healer Kashyapa on his way to save the king, proves his venom by burning a
-      banyan tree, and sends him home with more wealth than the king would have given; Kashyapa, seeing by his
-      insight that the king's life is at an end, accepts.
+      On the seventh day Takshaka burns a banyan tree with his bite and the healer Kashyapa revives it. Takshaka
+      offers more than Kashyapa hopes to get from the king. Seeing that the king's life is spent, Kashyapa takes
+      the wealth he wanted and turns back.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.31-35" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.1-6" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.17-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.16-19" }
   - text: >-
-      Serpents disguised as ascetics bring the king fruit; in the fruit he takes is a small coppery worm, which he
-      sets on his neck in jest as sunset nears, and it becomes Takshaka, who coils round him and kills him; the
-      citizens then make his child Janamejaya king.
+      Serpents disguised as ascetics bring fruit to the king. As sunset approaches, Parikshit finds a tiny
+      copper-coloured worm in a fruit and laughingly puts it on his neck. Takshaka emerges from the fruit, coils
+      round the king and kills him. The citizens make the king's young son Janamejaya his successor.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.23-33" }
@@ -50,7 +50,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.8" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.185-189" }
 relations:
   - { kind: preceded, target: event.janamejaya-snake-sacrifice }
 tags:

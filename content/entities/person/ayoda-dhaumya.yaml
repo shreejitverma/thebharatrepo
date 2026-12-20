@@ -9,21 +9,19 @@ names:
     - Dhaumya
   qualifier: seer who tests his pupils Aruni, Upamanyu and Veda
 summary: >-
-  Ayoda Dhaumya is a seer with three pupils, Upamanyu, Aruni of Panchala and Veda, whose obedience he tests with
-  hard tasks: Aruni must stop a breach in a field dyke, Upamanyu must herd the cows while giving up every way of
-  feeding himself, and Veda must serve in the house for many years. Each test ends in the teacher's blessing.
+  The seer Ayoda Dhaumya gives his three pupils hard tasks. Aruni of Panchala must stop water escaping through a
+  breach in a field dyke. Upamanyu must herd cows while giving up one source of food after another. Veda serves in
+  the teacher's household for a long time.
 datings:
   - { profile: mbh-war, phase: janamejaya }
 claims:
   - text: >-
-      The prose turns from Janamejaya with the word "meanwhile" to a seer named Dhaumya Ayoda with three pupils,
-      Upamanyu, Aruni and Veda, and tells the three tests one after another, closing two of them with the words
-      "this was his test".
+      After describing Janamejaya's conquest of Takshashila, the narrator introduces the seer Ayoda Dhaumya and
+      his pupils Upamanyu, Aruni and Veda. He explicitly calls the ordeals of Upamanyu and Veda tests.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.78" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.18-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.78-82" }
 corpus:
   - mahabharata
 attested:

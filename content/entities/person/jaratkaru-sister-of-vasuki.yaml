@@ -6,6 +6,7 @@ names:
   native: जरत्कारु
   shared:
     - Jaratkaru
+    - Jaratkāru
   qualifier: naga woman, Vasuki's younger sister and mother of Astika
 summary: >-
   Jaratkaru, younger sister of the serpent king Vasuki, bears the same name as the seer Jaratkaru, and her brother
@@ -16,11 +17,12 @@ datings:
   - { profile: mbh-war, phase: parikshit-reign }
 claims:
   - text: >-
-      Weighing her husband's anger against the loss of his evening rite, she wakes him at sunset; when he resolves to
-      leave, she pleads that her kin need the son he was given her for, and he tells her the child exists.
+      Jaratkaru decides that letting her husband miss his evening rite would be worse than angering him. She wakes
+      him as the sun sinks. When he says he will leave, she pleads that her kin depend on their having a child. He
+      assures her that she is pregnant.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.15-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.15-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.30-38" }
   - text: >-
       At Vasuki's bidding she tells her son why she was given to his father: Kadru cursed her sons to burn in

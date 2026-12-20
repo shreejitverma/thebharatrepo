@@ -50,12 +50,15 @@ claims:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.33-41" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "6.40.49" }
   - text: >-
-      In the Mahabharata's Astika tale Garuda hatches from Vinata's second egg after she has become Kadru's
-      slave, and the serpents promise to free her if he brings them the amrita.
+      In the Mahabharata's Astika tale Garuda hatches from Vinata's remaining egg after she becomes Kadru's slave.
+      The serpents demand the amrita as the price of Garuda's release. He tells his father he will fetch it to
+      free his mother.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.20.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.12-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.20.1-4" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.23.8-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.7" }
   - text: >-
       He carries off the amrita without tasting it; Vishnu grants him a place above him and immortality without
       the amrita and takes him as his mount and his banner, and Indra, after striking him in vain with the
@@ -113,18 +116,15 @@ bonds:
     parentage: unstated
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.25.7-10" }
   - bond: boon-from
     target: person.vishnu
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.13-15" }
-  - bond: servant-of
-    target: person.vishnu
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.16" }
-    note: Vishnu chooses him as his mount and sets him on his banner.
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.29.13-16" }
+    note: >-
+      Vishnu grants him a place above him and immortality without the amrita; offered a boon by Garuda in turn,
+      Vishnu chooses him as his mount and makes him his banner.
   - bond: boon-from
     target: person.indra
     telling: mbh-ce

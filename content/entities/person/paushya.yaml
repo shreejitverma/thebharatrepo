@@ -7,18 +7,20 @@ names:
   native: पौष्य
   qualifier: king whose queen gives Uttanka her earrings
 summary: >-
-  Paushya is a kshatriya king who, with Janamejaya, chooses the brahmin Veda as his teacher. When Veda's pupil
+  Paushya is a kshatriya king who, with Janamejaya, chooses the brahmin Veda as his upadhyaya. When Veda's pupil
   Uttanka comes to beg the queen's earrings, Paushya sends him to her, and over a meal that turns out to be impure
   the king and the young brahmin curse each other.
 datings:
   - { profile: mbh-war, phase: janamejaya }
 claims:
   - text: >-
-      Uttanka, given a cold meal with a hair in it, curses Paushya to go blind; Paushya, thinking the food clean,
-      curses him to be childless, then finds the food was impure and asks pardon; Uttanka promises he will soon
-      regain his sight, but Paushya says a kshatriya's anger, unlike a brahmin's, cannot be taken back.
+      Paushya and Janamejaya choose Veda as their upadhyaya. Later, a hair in a cold meal prompts Veda's pupil
+      Uttanka to curse Paushya with blindness. Paushya thinks the food pure and curses Uttanka to be childless. On
+      finding the hair he asks pardon. Uttanka says the blindness will pass, but Paushya says he is still too
+      angry to withdraw his curse.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.85-86" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.123-134" }
 corpus:
   - mahabharata

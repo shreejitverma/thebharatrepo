@@ -49,15 +49,19 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.34.17-18" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.35.1-2" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.31-37" }
   - text: >-
-      He serves as the churning rope when the gods and asuras churn the ocean, and when the snake sacrifice
-      begins he asks his nephew Astika to save the serpents.
+      He serves as the churning rope when the gods and asuras churn the ocean, and as serpents fall into
+      Janamejaya's sacrificial fire he bids his sister Jaratkaru send her son Astika to save them, receiving
+      Astika's promise of deliverance.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.35.3-4" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.20-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.19-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.17-25" }
 corpus:
   - ramayana
 attested:
@@ -70,6 +74,7 @@ bonds:
     parentage: unstated
     telling: mbh-ce
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.18.6-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1" }
 tags:
   - ramayana

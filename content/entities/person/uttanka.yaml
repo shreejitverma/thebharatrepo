@@ -5,14 +5,16 @@ names:
   en: Uttanka
   iast: Uttaṅka
   native: उत्तङ्क
+  alternates:
+    - Uttank
   shared:
     - Utanka
   qualifier: pupil of Veda, who wins back the queen's earrings from Takshaka
 summary: >-
   Uttanka, pupil of the teacher Veda, sets out to bring his teacher's wife the earrings of King Paushya's queen as
   his teacher's fee. The serpent Takshaka steals them on the road and carries them into the world of the nagas,
-  where Uttanka follows and, with the help of a man on a great horse, wins them back in time. Still angry, he goes
-  to Janamejaya and urges him to avenge his father by burning Takshaka in a snake sacrifice.
+  where Uttanka follows and, with the help of a man and a great horse, wins them back in time. Still angry, he
+  goes to Janamejaya and urges him to avenge his father by burning Takshaka in a snake sacrifice.
 summaries:
   kids: >-
     Uttanka was a loyal student. To thank his teacher, he set out to fetch a queen's earrings, but the serpent
@@ -27,17 +29,17 @@ datings:
   - { profile: mbh-war, phase: janamejaya }
 claims:
   - text: >-
-      Left in charge of his teacher Veda's household, Uttanka refuses to do what the women of the house ask in his
-      teacher's absence, since his teacher has not told him to; when he asks what fee to bring, the teacher sends him
-      to his wife, who asks for the earrings King Paushya's queen wears.
+      In Veda's absence the women of his household tell Uttanka that his teacher's wife is in her fertile season
+      and ask him to ensure it does not pass in vain. He refuses, saying his teacher never ordered him to do
+      wrong. Later Veda sends him to ask his wife what fee to bring. She wants the earrings of Paushya's queen.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.86-100" }
   - text: >-
-      On the way he eats the dung of a huge bull at its rider's bidding; at Paushya's court he can see the queen only
-      after rinsing himself, and she gives him the earrings and warns him that Takshaka wants them; over a cold meal
-      with a hair in it he and Paushya curse each other, and Uttanka holds that the king's curse cannot bind him
-      because the food was in fact impure.
+      At a rider's urging Uttanka consumes the dung and urine of a huge bull. At Paushya's court he sees the queen
+      only after washing and sipping water as prescribed. She gives him the earrings and warns him that Takshaka
+      wants them. A cold meal containing a hair leads to an exchange of curses. Uttanka argues that the food
+      really was impure, so Paushya's curse cannot bind him.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.101-134" }
@@ -73,8 +75,15 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.127" }
     note: >-
-      Paushya curses him to be childless for spoiling food that was not spoilt; Uttanka answers that the curse cannot
-      hold, since the food was impure (1.3.134).
+      Paushya curses him to be childless for finding fault with food the king thinks pure.
+  - bond: cursed-by
+    target: person.paushya
+    telling: mbh-ce
+    speaker: person.uttanka
+    status: denied
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.134" }
+    note: Uttanka denies that the curse can take effect because the meal was impure.
 tags:
   - mahabharata
   - rishi

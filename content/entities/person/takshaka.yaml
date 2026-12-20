@@ -46,8 +46,10 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.136-137" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11-15" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.34-35" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.17-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5" }
   - text: >-
       When Janamejaya's snake sacrifice begins he takes refuge with Indra, who promises him safety; drawn toward
       the fire by the priests' spells, he is held in the air by Astika's word until the king grants Astika's
@@ -55,6 +57,7 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.14-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.8-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.1-9" }
 corpus:
   - ramayana

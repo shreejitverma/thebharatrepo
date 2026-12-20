@@ -4,7 +4,9 @@ kind: person
 names:
   en: Shringin
   iast: Śṛṅgin
-  native: शृङ्गी
+  native: शृङ्गिन्
+  alternates:
+    - Shringi
   qualifier: son of the sage Shamika, who curses Parikshit
 summary: >-
   Shringin, the young and quick-tempered son of the sage Shamika, is a regular worshipper of Brahma. When his friend
@@ -33,6 +35,7 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.16-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.15" }
   - bond: devotee-of
     target: person.brahma

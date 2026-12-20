@@ -5,38 +5,39 @@ names:
   en: Astika
   iast: Āstīka
   native: आस्तीक
-  qualifier: son of the seer Jaratkaru and Vasuki's sister, who ends the snake sacrifice
+  qualifier: boy who stops the snake sacrifice, son of the two Jaratkarus
 summary: >-
   Astika is the son of the seer Jaratkaru and of Jaratkaru, sister of the serpent king Vasuki. Raised in Vasuki's
-  house and taught the Veda by a Bhargava, son of Chyavana, he goes as a boy to Janamejaya's snake sacrifice, wins
+  house and taught the Vedas by a Bhargava, son of Chyavana, he goes as a boy to Janamejaya's snake sacrifice, wins
   the king's favour with his praise and asks as his boon that the rite stop, which saves Takshaka and the
   remaining serpents, his mother's kin.
 summaries:
   kids: >-
-    Astika was a boy whose mother was a naga princess and whose father was a wandering sage. When King Janamejaya
-    held a fire ceremony to destroy the snakes, Astika praised the king so well that he was offered any wish. He
-    wished for the ceremony to stop, and the snakes, his uncles, were saved.
+    Astika's mother was the sister of Vasuki, king of the snakes. His father was a wandering sage. When King
+    Janamejaya held a fire ceremony to destroy the snakes, Astika won a wish from him. He asked the king to stop
+    the ceremony and save the snakes that were still alive.
   teen: >-
-    The Adi Parvan names a whole section after Astika. Brahma had foretold that a son of Jaratkaru and Vasuki's
-    sister would save the serpents from Kadru's curse. At Janamejaya's sacrifice the boy refuses gold and cows and
-    holds the king to his promise, and the serpents in return protect anyone who recites his story.
+    The Adi Parvan names a section after Astika. Brahma foretells that the son of a seer and a woman of the same
+    name will save the righteous serpents. At Janamejaya's sacrifice Astika turns down gold and cattle to save his
+    mother's kin. In return the serpents promise safety to those who recite his story morning and evening.
 datings:
   - { profile: mbh-war, phase: janamejaya }
 claims:
   - text: >-
-      Vasuki's sister bears the boy in her brother's house; he learns the Veda and its limbs from a Bhargava, son of
-      Chyavana, and is called Astika because his father said of the child in the womb "he is" (asti) as he left.
+      Vasuki's sister gives birth to a son who grows up in the serpent king's house and learns the Vedas and their
+      ancillary disciplines from a Bhargava, son of Chyavana. The narrator traces the boy's name to his father's
+      parting assurance that there is (asti) a child in the womb.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.44.17-21" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.43.38" }
   - text: >-
-      Sent by his mother at Vasuki's request, Astika promises his uncle to end his fear, goes to the sacrifice and,
-      stopped by the doorkeepers, praises the rite until he is admitted.
+      At Vasuki's request Astika's mother asks him to save their kin. He reassures his uncle and hurries to the
+      sacrifice. When the doorkeepers bar his way, he praises the rite to gain entry.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.1-3" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.20-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.49.15-28" }
   - text: >-
       Offered a boon, Astika asks that the sacrifice end and refuses gold, silver and cows in its place; as Takshaka
       falls from Indra's hands toward the fire he cries "stop" three times and the serpent hangs in the air until the
@@ -46,15 +47,15 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.51.15-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.1-9" }
   - text: >-
-      The grateful serpents offer him a boon, and he asks that whoever recites his tale at evening or morning have
-      nothing to fear from them; they call him their sister's son and grant it.
+      The grateful serpents offer Astika a boon. He asks that those who recite his story in good spirits in the
+      evening and morning be safe from them. Addressing him as their sister's son, the serpents agree.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.17-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.17-21" }
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.50" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.11.17" }
 bonds:
   - bond: child-of
     target: person.jaratkaru-the-seer
@@ -82,7 +83,7 @@ bonds:
     target: person.janamejaya-son-of-parikshit
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.53.7-9" }
     note: The boon is that the snake sacrifice end.
 tags:
   - mahabharata
