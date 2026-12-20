@@ -1,0 +1,83 @@
+id: person.shakuni
+type: person
+kind: person
+names:
+  en: Shakuni
+  iast: Śakuni
+  native: शकुनि
+  shared:
+    - Saubala
+  qualifier: son of Subala of Gandhara, maternal uncle of Duryodhana
+summary: >-
+  Shakuni, son of King Subala of Gandhara and brother of Gandhari, brings his sister to the Kurus to marry
+  Dhritarashtra and stays at Hastinapura as Duryodhana's counsellor. A master of dice, he proposes the game in
+  which, playing for Duryodhana, he wins from Yudhishthira his wealth, his kingdom, his brothers, himself and
+  Draupadi. He fights for the Kauravas and is killed by Sahadeva on the last day of the war.
+summaries:
+  kids: >-
+    Shakuni was the brother of Queen Gandhari and the uncle of Duryodhana. He was very clever at the game of dice.
+    He helped Duryodhana trick Yudhishthira into gambling away his kingdom, which led to the great war.
+  teen: >-
+    Shakuni is the epic's schemer at the dice board. Seeing Duryodhana's envy of the Pandavas, he offers to win
+    their kingdom without a battle, because Yudhishthira loves dice and plays them badly. The text says he plays
+    by deceit. His defeat at Sahadeva's hands comes with a reminder of that game.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The list of births names him the son of the king of Gandhara, born with Duryodhana's mother as Subala's
+      children, and the list of incarnations calls him Dvapara born on earth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.93-94" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.72" }
+  - text: >-
+      He tells Duryodhana that the Pandavas cannot be beaten in war, but that Yudhishthira loves dice without
+      knowing how to play and cannot refuse a challenge, and that he, who has no equal at dice, will win the kingdom
+      for him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.44.15-20" }
+  - text: >-
+      At the game Duryodhana stakes the wealth and names Shakuni to throw for him, and Yudhishthira objects that one
+      man playing for another is unfair; the narrator says Shakuni resorts to deceit and calls out each win.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.53.15-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.53.25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.4" }
+  - text: >-
+      On the last day Sahadeva, reminding him of the game, cuts off his head with a broad-headed arrow after he hurls
+      a spear at him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.43-60" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.65" }
+bonds:
+  - bond: child-of
+    target: person.subala
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.94" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.14" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.119.42" }
+  - bond: slain-by
+    target: person.sahadeva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.55-60" }
+tags:
+  - mahabharata
+  - gandhara
+review:
+  status: draft
+  author: claude-opus-5-5

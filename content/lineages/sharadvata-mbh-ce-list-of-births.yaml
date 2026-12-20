@@ -1,0 +1,17 @@
+# The list of births in the Adi Parvan (1.57.86-104) names the twins born from a clump of reeds from Gautama
+# Sharadvat: the mother of Ashvatthaman, named first, and Kripa.
+id: lineage.sharadvata-mbh-ce-list-of-births
+house: house.sharadvata
+telling: mbh-ce
+context: >-
+  Vaishampayana, listing for Janamejaya the births of the heroes of the war, tells of the twins born to Sharadvat
+  Gautama from a clump of reeds.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.90" }
+members:
+  - entity: person.sharadvat
+  - entity: person.kripi
+    link: child
+  - entity: person.kripa
+    link: child
+    parent: person.sharadvat
+review: { status: draft, author: claude-opus-5-5 }

@@ -947,6 +947,7 @@ The epic hubs group their characters by house, and each named house has a tree (
 
 - A person a recitation names is of that recitation's house; a person several houses' recitations name is of the first house by id.
 - Everyone else is of their household father's house (birth, legal, adoptive, foster, ritual or unstated parentage), or failing a household father with a house, their household mother's.
+  Within a telling, a birth or legal father comes before an adoptive, foster, ritual or unstated one, so a child a king fosters stays of their birth father's house.
   A divine, boon, emanation or begetter parent makes nobody a member of a house.
   On one epic's hub, a bond stated only in a telling the registry gives another epic's corpus groups nobody into a house or a family; the trees still draw it.
 - A house's recitations are shown on the hub of the house's corpus only, even when they name a figure another epic shares.

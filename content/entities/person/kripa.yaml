@@ -1,0 +1,99 @@
+id: person.kripa
+type: person
+kind: person
+names:
+  en: Kripa
+  iast: Kṛpa
+  native: कृप
+  alternates:
+    - Kripacharya
+  shared:
+    - Gautama
+    - Sharadvata
+  qualifier: son of Sharadvat born from reeds, teacher of the Kuru princes
+summary: >-
+  Kripa and his twin sister Kripi are born in a clump of reeds from the seed of the seer Sharadvat Gautama. King
+  Shantanu finds them and raises them out of pity, which gives them their names. Taught the science of arms by his
+  father, Kripa teaches the Kaurava and Pandava princes before Drona arrives. He fights for the Kauravas, survives the
+  war, and stands at the gate of the Pandava camp during Ashvatthaman's night raid after urging him to wait.
+summaries:
+  kids: >-
+    Kripa and his twin sister were found as babies among reeds by King Shantanu, who took pity on them and raised
+    them. Kripa grew up to be a master of weapons and taught the young Pandavas and Kauravas before Drona came.
+    He was one of the few warriors who lived through the great war.
+  teen: >-
+    Kripa is a quiet constant of the Kuru court: a brahmin teacher of arms, brother-in-law of Drona and uncle of
+    Ashvatthaman. He is one of the three Kaurava warriors left alive at the end, and on the last night he argues
+    that killing sleeping men is against dharma before he follows Ashvatthaman into the raid.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sharadvat, son of the seer Gautama, cares more for arms than for the Vedas; when Indra sends the apsaras
+      Jalapadi to disturb his austerities his seed falls on a clump of reeds and splits in two, and a boy and a girl
+      are born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.2-13" }
+  - text: >-
+      A soldier of Shantanu's hunting party finds the twins with a bow, arrows and a deerskin; the king takes them
+      home as his own, performs their rites, and names them Kripa and Kripi because he raised them out of pity
+      (kripa). Sharadvat later finds his son and teaches him the fourfold science of arms.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.14-20" }
+  - text: >-
+      The sons of Dhritarashtra and of Pandu learn arms from him, and at the princes' tournament he asks Karna to
+      name his mother, father and family before he may fight Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.126.30-33" }
+  - text: >-
+      When Ashvatthaman resolves to attack the sleeping Panchalas, Kripa urges him to rest and fight at dawn and
+      says that killing sleepers, the disarmed and those who have surrendered is not honoured in dharma;
+      Ashvatthaman answers that the Pandavas broke the rules first, and Kripa and Kritavarman then kill those who
+      flee at the gate of the camp.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.4.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.5.9-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.5.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.100-102" }
+origin:
+  mode: reeds
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.12-13" }
+  note: Sharadvat's seed falls on a clump of reeds, splits in two, and Kripa and Kripi are born from it.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.94" }
+bonds:
+  - bond: child-of
+    target: person.sharadvat
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.90" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.12-13" }
+  - bond: child-of
+    target: person.shantanu
+    role: father
+    parentage: foster
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.16-18" }
+  - bond: pupil-of
+    target: person.sharadvat
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.19-20" }
+tags:
+  - mahabharata
+  - teacher
+review:
+  status: draft
+  author: claude-opus-5-5

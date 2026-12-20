@@ -1,0 +1,14 @@
+# An apparatus passage of the Adi Parvan names Madri as the sister of Shalya, king of the Madras. It stands in the
+# critical edition's apparatus, not its constituted text, and names no parent of the two.
+id: lineage.madra-mbh-ce-apparatus-shalya-and-madri
+kind: catalogue
+house: house.madra
+telling: mbh-ce-apparatus
+context: >-
+  An apparatus passage of the Adi Parvan names Shalya, king of the Madras, and his sister Madri, whom Pandu
+  marries.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.61.38-39" }
+members:
+  - entity: person.shalya
+  - entity: person.madri
+review: { status: draft, author: claude-opus-5-5 }

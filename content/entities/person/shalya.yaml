@@ -1,0 +1,79 @@
+id: person.shalya
+type: person
+kind: person
+names:
+  en: Shalya
+  iast: Śalya
+  native: शल्य
+  shared:
+    - Madraraja
+  qualifier: king of the Madras, maternal uncle of Nakula and Sahadeva
+summary: >-
+  Shalya, king of the Madras, is the maternal uncle of the twins Nakula and Sahadeva. Setting out to join the
+  Pandavas, he accepts Duryodhana's hospitality on the road and is bound by his own promise to fight for the
+  Kauravas, but agrees with Yudhishthira to undermine Karna's spirit if he must drive his chariot. He drives
+  Karna's chariot against Arjuna, commands the Kaurava army on the last day, and is killed by Yudhishthira.
+summaries:
+  kids: >-
+    Shalya was the king of the Madras and the uncle of the twins Nakula and Sahadeva. He wanted to help the
+    Pandavas, but Duryodhana tricked him with a grand welcome, and he had to fight on the other side. In the end
+    he led the Kaurava army and was defeated by Yudhishthira.
+  teen: >-
+    Shalya is a man caught between his word and his kin. Duryodhana wins him with secret hospitality, and Shalya
+    keeps his promise to fight for the Kauravas, yet he also keeps his promise to Yudhishthira, discouraging Karna
+    from the charioteer's seat. On the final day he is made commander and falls to Yudhishthira's spear.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Marching with a great army to join the Pandavas, he is entertained in halls that Duryodhana has built on the
+      road; thinking Yudhishthira's men built them, he offers a reward, and when Duryodhana appears and asks him to
+      lead his army, he agrees.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.1-14" }
+  - text: >-
+      He tells Yudhishthira what happened, and Yudhishthira, calling him uncle, asks that if he must drive Karna's
+      chariot against Arjuna he break Karna's spirit; Shalya promises to speak against Karna in the fight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.24-30" }
+  - text: >-
+      He becomes Karna's charioteer, and after Karna's fall Duryodhana consecrates him commander of the army.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.26.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.6.5" }
+  - text: >-
+      Yudhishthira, recalling Krishna's counsel, hurls a spear that pierces his chest and vital parts, and he falls
+      with his arms spread towards the king.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.16.36-52" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.27" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.11-13" }
+  - bond: charioteer-of
+    target: person.karna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.26.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.26.73" }
+  - bond: slain-by
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.16.38-52" }
+tags:
+  - mahabharata
+  - madra
+review:
+  status: draft
+  author: claude-opus-5-5

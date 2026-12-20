@@ -115,6 +115,21 @@ bonds:
     marriage: won by Arjuna at her svayamvara, wedded to each brother in turn
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.190.13" }
+  - bond: child-of
+    target: person.drupada
+    role: father
+    parentage: ritual
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.41-50" }
+  - bond: child-of
+    target: person.prishati
+    role: mother
+    parentage: ritual
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.47-48" }
+    note: Drupada's queen asks Yaja that the two children know no mother but her, and he agrees.
 tags:
   - mahabharata
   - kuru

@@ -1,0 +1,44 @@
+id: person.shura
+type: person
+kind: person
+names:
+  en: Shura
+  iast: Śūra
+  native: शूर
+  qualifier: Yadava chief, father of Kunti and of Vasudeva
+summary: >-
+  Shura, a chief of the Yadus and the father of Vasudeva, has a daughter named Pritha. Having promised his firstborn
+  child to his childless cousin and friend Kuntibhoja, he gives Pritha to him, and she is known after her adoptive
+  father as Kunti.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Shura, best of the Yadus and father of Vasudeva, gives his peerless daughter Pritha, his firstborn, to his
+      father's sister's son Kuntibhoja, a childless friend to whom he had promised his first child.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1-3" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
+bonds:
+  - bond: kin-of
+    target: person.kuntibhoja
+    relation: cousin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.2" }
+    note: Kuntibhoja is the son of Shura's father's sister.
+  - bond: friend-of
+    target: person.kuntibhoja
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.3" }
+tags:
+  - mahabharata
+  - yadava
+review:
+  status: draft
+  author: claude-opus-5-5

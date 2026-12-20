@@ -63,6 +63,14 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.7-8" }
     note: A hundred sons like her husband.
+  - bond: child-of
+    target: person.subala
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.94" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.9" }
 tags:
   - mahabharata
   - kuru

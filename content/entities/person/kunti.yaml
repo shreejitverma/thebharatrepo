@@ -82,6 +82,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.12" }
     note: The Sun restores her maidenhood after Karna's birth.
+  - bond: child-of
+    target: person.shura
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
 tags:
   - mahabharata
   - kuru

@@ -1,0 +1,43 @@
+id: person.agniveshya
+type: person
+kind: person
+names:
+  en: Agniveshya
+  iast: Agniveśya
+  native: अग्निवेश्य
+  qualifier: seer, pupil of Bharadvaja and teacher of Drona and Drupada
+summary: >-
+  Agniveshya is a seer to whom Bharadvaja gives the fire weapon, and who in turn passes it to Bharadvaja's son Drona.
+  In Drona's own account he lived long with Agniveshya as a student of arms, and Drupada, prince of Panchala,
+  studied beside him under the same teacher.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bharadvaja gives the fire weapon to the great Agniveshya, and the seer passes that weapon on to Drona.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.6-7" }
+  - text: >-
+      Telling Bhishma of his past, Drona says he went to the seer Agniveshya to learn arms and lived there many years
+      as a celibate student, with Drupada as his fellow pupil and friend.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.24-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.6" }
+bonds:
+  - bond: pupil-of
+    target: person.bharadvaja
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.6" }
+tags:
+  - mahabharata
+  - rishi
+  - teacher
+review:
+  status: draft
+  author: claude-opus-5-5

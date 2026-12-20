@@ -1,0 +1,34 @@
+# A star passage some manuscripts insert after 1.103.17: Subala, asked by Bhishma, gives Dhritarashtra ten more
+# daughters, Gandhari's full sisters, all married on one day. The passage says ten but names nine. It stands in the
+# critical edition's apparatus, not its constituted text.
+id: lineage.gandhara-mbh-ce-apparatus-daughters-of-subala
+kind: catalogue
+house: house.gandhara
+telling: mbh-ce-apparatus
+context: >-
+  An apparatus passage of the Adi Parvan lists the daughters of Subala, king of Gandhara, whom he gives to
+  Dhritarashtra after Gandhari.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.103.17*1113" }
+sharedBonds:
+  - { bond: child-of, target: person.subala, role: father, parentage: birth }
+  - { bond: spouse-of, target: person.dhritarashtra }
+members:
+  - node: satyavrata-daughter-of-subala
+    name: { en: "Satyavrata", iast: "Satyavratā" }
+  - node: satyasena-daughter-of-subala
+    name: { en: "Satyasena", iast: "Satyasenā" }
+  - node: sudeshna-daughter-of-subala
+    name: { en: "Sudeshna", iast: "Sudeṣṇā" }
+  - node: susamhita-daughter-of-subala
+    name: { en: "Susamhita", iast: "Susaṃhitā" }
+  - node: tejahshrava-daughter-of-subala
+    name: { en: "Tejahshrava", iast: "Tejaḥśravā" }
+  - node: sushrava-daughter-of-subala
+    name: { en: "Sushrava", iast: "Suśravā" }
+  - node: nikriti-daughter-of-subala
+    name: { en: "Nikriti", iast: "Nikṛti" }
+  - node: shambhuva-daughter-of-subala
+    name: { en: "Shambhuva", iast: "Śaṃbhuvā" }
+  - node: dasharna-daughter-of-subala
+    name: { en: "Dasharna", iast: "Daśārṇā" }
+review: { status: draft, author: claude-opus-5-5 }

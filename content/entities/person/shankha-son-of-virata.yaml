@@ -1,0 +1,48 @@
+id: person.shankha-son-of-virata
+type: person
+kind: person
+names:
+  en: Shankha (son of Virata)
+  iast: Śaṅkha Vairāṭi
+  native: शङ्ख
+  shared:
+    - Shankha
+    - Vairati
+  qualifier: eldest son of Virata
+summary: >-
+  Shankha is the eldest son of King Virata of the Matsyas. He arms himself for his father's battle against the
+  Trigartas, fights for the Pandavas in the war, and on the first day attacks Shalya in anger at his brother
+  Uttara's death; Arjuna has to shield him from Bhishma.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Virata arms against the Trigarta raid, his eldest son Shankha puts on strong armour with an iron core.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.14" }
+  - text: >-
+      Seeing his brother Uttara killed, Shankha blazes up like fire fed with butter and rushes at Shalya; Bhishma
+      comes against him, and Arjuna goes before him to protect him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43-51" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
+bonds:
+  - bond: child-of
+    target: person.virata
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.14" }
+tags:
+  - mahabharata
+  - matsya
+review:
+  status: draft
+  author: claude-opus-5-5

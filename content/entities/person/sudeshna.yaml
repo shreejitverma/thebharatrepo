@@ -1,0 +1,43 @@
+id: person.sudeshna
+type: person
+kind: person
+names:
+  en: Sudeshna
+  iast: Sudeṣṇā
+  native: सुदेष्णा
+  qualifier: queen of Virata of the Matsyas
+summary: >-
+  Sudeshna is the chief queen of King Virata, whom Draupadi serves as a chambermaid during the Pandavas' year in
+  hiding. When her brother, the commander Kichaka, desires Draupadi, Sudeshna yields to his pleading and sends her to
+  his house on an errand, which leads to Kichaka's death at Bhima's hands.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Draupadi plans to serve Sudeshna as a chambermaid skilled in dressing hair, trusting the queen to protect her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.3.17-18" }
+  - text: >-
+      Kichaka, who addresses her as the Kekaya princess, begs her to win Draupadi for him; out of pity for him and
+      with her own interest in mind, the queen tells him to prepare wine and food at a festival and promises to send
+      Draupadi to fetch the wine, and at his sister's word he prepares it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.14.1-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.3.18" }
+bonds:
+  - bond: spouse-of
+    target: person.virata
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.14.3" }
+tags:
+  - mahabharata
+  - matsya
+review:
+  status: draft
+  author: claude-opus-5-5

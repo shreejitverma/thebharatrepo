@@ -1,0 +1,94 @@
+id: person.ekalavya
+type: person
+kind: person
+names:
+  en: Ekalavya
+  iast: Ekalavya
+  native: एकलव्य
+  qualifier: Nishada prince, son of Hiranyadhanus
+summary: >-
+  Ekalavya, son of the Nishada king Hiranyadhanus, asks Drona to teach him archery and is refused because he is a
+  Nishada. He makes a clay image of Drona in the forest, practises before it as before his teacher, and becomes
+  an archer who outshines Arjuna. When Drona asks him for his right thumb as a teacher's fee, he cuts it off and
+  gives it at once, and is never again as quick with the bow.
+summaries:
+  kids: >-
+    Ekalavya was a prince of the Nishada forest people who wanted to learn archery from Drona. Drona would not
+    teach him, so Ekalavya made a clay statue of Drona and practised in front of it until he was a wonderful
+    archer. When Drona asked for his right thumb as payment, Ekalavya gave it without a moment's hesitation.
+  teen: >-
+    The text tells Ekalavya's story without comment. Refused as a Nishada, he becomes Drona's pupil in his own
+    devotion, and his skill makes Arjuna fear that Drona's promise to him is broken. Drona's demand for the thumb
+    keeps Arjuna first; long afterwards Krishna himself recalls that Drona took it by a trick, for Arjuna's sake.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The son of the Nishada king Hiranyadhanus comes to Drona, who will not take him as a pupil in archery because
+      he is a Nishada, out of regard for the princes; Ekalavya bows at his feet, goes to the forest, makes an image
+      of Drona from clay and practises before it with the utmost devotion until he is wonderfully swift and sure.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10-14" }
+  - text: >-
+      When the princes find him after he has filled a barking dog's mouth with seven arrows, he tells them he is the
+      Nishada king's son and Drona's pupil. Arjuna reminds Drona of his promise that no pupil of his would surpass
+      him, and Drona goes to Ekalavya and says that if he is his pupil he must pay the fee: his right thumb.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.17-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.26-35" }
+  - text: >-
+      Keeping his word, Ekalavya cuts off his thumb without hesitation, cheerful and unresentful, and gives it;
+      afterwards he draws the bow with his fingers but is not as swift as before, Arjuna is relieved, and Drona's
+      word stays true that no one would surpass Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.36-39" }
+  - text: >-
+      After Karna has spent Indra's spear on Ghatotkacha, Krishna tells Arjuna that for his sake he brought about the
+      deaths of Jarasandha, the Chedi king and the Nishada Ekalavya, says that Drona took Ekalavya's thumb by a trick,
+      having made himself his teacher, since with his thumb no god or demon could have beaten him, and adds that he
+      himself killed Ekalavya at the forefront of battle for Arjuna's good.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.17-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10" }
+bonds:
+  - bond: pupil-of
+    target: person.drona
+    telling: mbh-ce
+    status: denied
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.11" }
+    note: Drona refuses to take him as a pupil because he is a Nishada.
+  - bond: pupil-of
+    target: person.drona
+    telling: mbh-ce
+    speaker: person.ekalavya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.24" }
+    note: He names himself Drona's pupil to the princes, having practised before a clay image of Drona.
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.21" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.71" }
+tags:
+  - mahabharata
+  - nishada
+review:
+  status: draft
+  author: claude-opus-5-5

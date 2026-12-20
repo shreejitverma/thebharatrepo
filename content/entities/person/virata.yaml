@@ -1,0 +1,80 @@
+id: person.virata
+type: person
+kind: person
+names:
+  en: Virata
+  iast: Virāṭa
+  native: विराट
+  shared:
+    - Matsya
+  qualifier: king of the Matsyas, host of the Pandavas in their year of hiding
+summary: >-
+  Virata, king of the Matsyas, is the ruler at whose court the Pandavas and Draupadi live in disguise during their
+  thirteenth year of exile. When their identities are revealed after the cattle raid he offers his daughter
+  Uttara to Arjuna, who takes her as the wife of his son Abhimanyu. Virata leads an army for the Pandavas and is
+  killed by Drona in the war, together with Drupada.
+summaries:
+  kids: >-
+    Virata was the king of Matsya. The Pandavas and Draupadi worked in his palace in disguise for a whole year
+    so that no one would find them. Later his daughter Uttara married Arjuna's son Abhimanyu, and Virata fought
+    on the side of the Pandavas.
+  teen: >-
+    Virata's court is the stage of the Pandavas' year in hiding, with Yudhishthira as a dice-playing courtier and
+    Arjuna as a dancing master. Virata does not know whom he is sheltering until the end; in anger he even strikes
+    the disguised Yudhishthira with a die. The marriage of his daughter to Abhimanyu seals the alliance.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Yudhishthira chooses the city of the Matsya king Virata, strong, righteous, generous and old, as the place
+      where the brothers will serve unrecognised for a year.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.1.13-14" }
+  - text: >-
+      Angered when the disguised Yudhishthira keeps crediting Brihannada with his son's victory, Virata strikes him in the face
+      with a die, and Yudhishthira catches the blood in his hands so that it does not touch the ground.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.63.44-45" }
+  - text: >-
+      Once the Pandavas are known, Virata offers his daughter Uttara to Arjuna, who takes her instead as his
+      daughter-in-law, and she is married to Abhimanyu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.30-35" }
+  - text: >-
+      The Matsya king joins the Pandavas with his army, and in the war he and Drupada attack Drona together, and
+      Drona kills both.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.29-35" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.114" }
+bonds:
+  - bond: incarnation-of
+    target: person.maruts
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.76" }
+    note: Born from the host of the Maruts.
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.12" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.33-34" }
+tags:
+  - mahabharata
+  - matsya
+review:
+  status: draft
+  author: claude-opus-5-5

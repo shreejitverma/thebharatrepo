@@ -45,6 +45,13 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
+bonds:
+  - bond: kin-of
+    target: person.shalya
+    relation: sibling
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.61.38-39" }
 tags:
   - mahabharata
   - kuru

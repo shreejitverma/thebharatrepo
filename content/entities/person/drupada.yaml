@@ -1,0 +1,101 @@
+id: person.drupada
+type: person
+kind: person
+names:
+  en: Drupada
+  iast: Drupada
+  native: द्रुपद
+  alternates:
+    - Yajnasena
+  shared:
+    - Parshata
+    - Panchalya
+  qualifier: king of Panchala, son of Prishata, father of Draupadi
+summary: >-
+  Drupada, also called Yajnasena, is the son of King Prishata and the king of Panchala. He studies arms beside
+  Drona in boyhood and promises him a share of his kingdom, then spurns him as a pauper once he is king; Drona's
+  pupils capture him and he loses half his realm. Seeking a son who will kill Drona, he holds the rite from whose
+  fire Dhrishtadyumna and Draupadi are born, and he is killed by Drona in the war.
+summaries:
+  kids: >-
+    Drupada was the king of Panchala. As a boy he was Drona's best friend, but when he became king he would not
+    treat poor Drona as an equal. Drona's students defeated him, and Drupada then prayed for a son who could
+    defeat Drona. From a sacred fire came a son, Dhrishtadyumna, and a daughter, Draupadi.
+  teen: >-
+    Drupada's quarrel with Drona drives a whole strand of the epic. His broken boyhood promise leads to his
+    capture by Drona's pupils and the loss of half of Panchala, and his long hunger for revenge produces the
+    children of the fire altar. His daughter's marriage to the Pandavas makes him their strongest ally, and he
+    dies at Drona's hands in the war.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Drupada, son of Bharadvaja's friend King Prishata, plays and studies with Drona at the hermitage; in Drona's
+      own account he promised that his kingdom would be Drona's to enjoy, but when Drona comes to him as a friend
+      the new king answers that a king cannot be the friend of a poor man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.2-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.26-30" }
+  - text: >-
+      As his teacher's fee Drona sends his pupils against Panchala; they bring Drupada captive, and Drona, saying
+      that only a king may be a king's friend, keeps the land north of the Ganga for himself and returns the south
+      to Drupada, who rules from Kampilya and never forgets the enmity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.128.1-18" }
+  - text: >-
+      Unable to match Drona by a warrior's strength, Drupada serves the brahmin brothers Yaja and Upayaja until Yaja
+      performs a rite for a son who will kill Drona; from the fire rise a son and a daughter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.20-41" }
+  - text: >-
+      He secretly hopes to give his daughter to Arjuna and has a bow made that no one else can string; in the war he
+      and Virata attack Drona together, and Drona kills both with two broad-headed arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.176.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.33-34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.88" }
+bonds:
+  - bond: child-of
+    target: person.prishata
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8" }
+  - bond: incarnation-of
+    target: person.maruts
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.73-74" }
+    note: The list of incarnations says he was born from the same host as Satyaki, the host of the Maruts.
+  - bond: pupil-of
+    target: person.agniveshya
+    telling: mbh-ce
+    speaker: person.drona
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.24-27" }
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.11-13" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.33-34" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-5

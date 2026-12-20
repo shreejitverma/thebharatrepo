@@ -1,0 +1,53 @@
+id: person.shveta-son-of-virata
+type: person
+kind: person
+names:
+  en: Shveta (son of Virata)
+  iast: Śveta Vairāṭi
+  native: श्वेत
+  shared:
+    - Shveta
+    - Vairati
+  qualifier: son of Virata, killed by Bhishma in passages outside the critical text
+summary: >-
+  Shveta, a son of Virata and a commander of the Pandava army, appears only in passages that the Pune critical
+  edition prints in its apparatus and appendix, not in its constituted text. There he fights Bhishma on the first
+  day of the war, breaks his bow, and is killed by an arrow charged with the brahma weapon.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      An appendix passage of the Bhishma Parvan, which some manuscripts insert where the constituted text has Shankha
+      rise in anger at Uttara's death, gives the anger to Shveta instead and tells at length his duel with Bhishma,
+      in which he cuts Bhishma's bow into ten pieces and brings down his palm-tree standard before Bhishma kills him
+      with one arrow charged with the brahma weapon while Duhshasana dances for joy.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.162-165" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.271-285" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32*343" }
+bonds:
+  - bond: child-of
+    target: person.virata
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32*343" }
+  - bond: slain-by
+    target: person.bhishma
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.4.271-280" }
+tags:
+  - mahabharata
+  - matsya
+review:
+  status: draft
+  author: claude-opus-5-5

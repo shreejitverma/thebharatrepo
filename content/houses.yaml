@@ -49,3 +49,41 @@
 - id: house.nagas
   label: The nagas, the serpent sons of Kadru
   corpus: mahabharata
+- id: house.panchala
+  label: Panchala house of Prishata and Drupada
+  corpus: mahabharata
+  polity: polity.panchala
+  polityNote: >-
+    Panchala is a historical Vedic polity known from the Brahmanas and modern scholarship; the epic's house of
+    Prishata, Drupada and the children of the fire altar is the story's own, and the archive does not identify its
+    members with that polity's rulers.
+- id: house.matsya
+  label: Matsya house of Virata
+  corpus: mahabharata
+  root: person.virata
+  polity: polity.matsya
+  polityNote: >-
+    Matsya is a historical realm of the region of modern eastern Rajasthan; the epic's house of King Virata is the
+    story's own, and the archive does not identify its members with that realm's rulers.
+- id: house.gandhara
+  label: Gandhara house of Subala, the house of Gandhari and Shakuni
+  corpus: mahabharata
+  root: person.subala
+  polity: polity.gandhara
+  polityNote: >-
+    Gandhara is a historical northwestern realm attested in Achaemenid inscriptions and early Buddhist texts; the
+    epic's house of Subala is the story's own, and the archive does not identify its members with that realm's
+    rulers.
+- id: house.madra
+  label: Madra house of Shalya and Madri
+  corpus: mahabharata
+- id: house.sindhu
+  label: Sindhu house of Vriddhakshatra and Jayadratha
+  corpus: mahabharata
+  root: person.vriddhakshatra
+- id: house.bharadvaja
+  label: Line of the seer Bharadvaja, the house of Drona and Ashvatthaman
+  corpus: mahabharata
+- id: house.sharadvata
+  label: Line of the seer Sharadvat Gautama, the house of Kripa and Kripi
+  corpus: mahabharata

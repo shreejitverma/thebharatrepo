@@ -1,0 +1,37 @@
+id: person.prishata
+type: person
+kind: person
+names:
+  en: Prishata
+  iast: Pṛṣata
+  native: पृषत
+  qualifier: king of Panchala, father of Drupada
+summary: >-
+  Prishata is a king of Panchala and a friend of the seer Bharadvaja, and his son Drupada grows up studying and
+  playing with Bharadvaja's son Drona at the hermitage. After Prishata's death Drupada becomes king of the northern
+  Panchalas, and the patronymic Parshata is used of both Drupada and his son Dhrishtadyumna.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Bharadvaja's friend King Prishata has a son Drupada, who goes daily to the hermitage to play and study with
+      Drona; when Prishata dies, Drupada becomes king of the northern Panchalas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8" }
+bonds:
+  - bond: friend-of
+    target: person.bharadvaja
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.121.8" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-5
