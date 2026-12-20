@@ -229,6 +229,9 @@ Choices made while building:
 - The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
 - The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
   The fixture orders its events in its own corpus, so the hub's story shows the empty state there; the story is tested with unit tests.
+  The real records cite the corpus default `mbh-ce`, so on `/mahabharata` the fixture's tellings are other tellings: its statements are named "As told in" their telling and every fixture line in a tree is numbered.
+  The hub links the real `mahabharata` cluster, the first registered for it that gathers something.
+  The end-to-end specs scope each assertion to the fixture's records (a house by name, a war by its heading, a cluster by its tooltip), so they hold however much real Mahabharata content exists.
 
 ## Phases
 
