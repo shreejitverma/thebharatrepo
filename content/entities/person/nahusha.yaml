@@ -43,10 +43,17 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.5.9" }
+  - text: >-
+      In the Mahabharata's verse genealogy Nahusha, son of Ayu, rules justly, makes the seers pay tribute and
+      carry him on their backs like beasts, and by his power takes Indra's place over the gods.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.24-27" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.29" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23" }
 bonds:
   - bond: child-of
     target: person.ambarisha
@@ -57,6 +64,14 @@ bonds:
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.69.29" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.27" }
+  - bond: child-of
+    target: person.ayu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
 tags:
   - ramayana
   - ikshvaku

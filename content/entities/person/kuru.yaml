@@ -1,0 +1,56 @@
+id: person.kuru
+type: person
+kind: person
+names:
+  en: Kuru (son of Samvarana)
+  native: कुरु
+  shared:
+    - Kuru
+  qualifier: son of Samvarana and Tapati, from whom the Kurus are named
+summary: >-
+  Kuru, son of Samvarana and Tapati, is the king after whom the Kurus are named. The verse genealogy says the
+  people chose him as king for his knowledge of dharma, that the land of Kurujangala bears his name, and that his
+  austerities made Kurukshetra holy.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      All the people choose Kuru as king for his knowledge of dharma; Kurujangala is named after him, and his
+      austerities make Kurukshetra a holy place.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.42-43" }
+  - text: >-
+      The genealogies name different sons: the verse genealogy gives him five by Vahini, Ashvavant, Abhishvant,
+      Chitraratha, Muni and Janamejaya, while the prose genealogy names one, Viduratha, by Shubhangi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.41" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.172" }
+bonds:
+  - bond: child-of
+    target: person.samvarana
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.40" }
+  - bond: child-of
+    target: person.tapati
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.40" }
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

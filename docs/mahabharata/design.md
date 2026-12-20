@@ -1,7 +1,8 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) is implemented; later phases are planned here.
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, and Phase 4 has begun with its first house, `house.lunar`; later phases are planned here.
+`house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 27, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
@@ -225,7 +226,7 @@ Choices made while building:
   It has no day of war yet, so `/mahabharata/war` is `noindex` until the first day is entered.
 - A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
   The hub links its texts and the learning paths that step on its texts or its corpus.
-- The `mahabharata` wheel cluster is registered with the hub; it gathers nothing until the corpus's first entities are entered, so the validator warns, the Kaalchakra draws no mark and the hub links none.
+- The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
 - The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
   The fixture orders its events in its own corpus, so the hub's story shows the empty state there; the story is tested with unit tests.
 

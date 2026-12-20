@@ -1,0 +1,207 @@
+# The verse genealogy of the Lunar line in the Adi Parvan (1.70), from the ten Pracetases through Daksha, the
+# Adityas, Manu and Ila to Pururavas and the five sons of Yayati. Vaishampayana resumes the line from Puru in a
+# second recitation (1.89), after the tale of Yayati, and gives it again in prose (1.90); each is its own record.
+# Two readings are the ledger's and are recorded as the text stands: Martanda, son of Yama, as Manu's father
+# (1.70.10-11), where the prose genealogy has Vivasvat; and Ila, named among Manu's sons in the feminine, as both
+# mother and father of Pururavas (1.70.16). The mother of Nahusha's sons is left out: the locative priyavāsasi at
+# 1.70.28 may be a name or an epithet.
+id: lineage.lunar-mbh-ce-verse-genealogy
+house: house.lunar
+telling: mbh-ce
+context: >-
+  At Janamejaya's snake sacrifice Vaishampayana announces the line of Daksha, Manu, Bharata, Kuru, Puru and
+  Ajamidha, of the Yadavas, Pauravas and Bharatas, and recites it in verse from the ten Pracetases to the five
+  sons of Yayati.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.1-32" }
+members:
+  - node: pracetases
+    name: { en: "The ten Pracetases", iast: "Pracetasaḥ" }
+    locator: "1.70.3"
+  - entity: person.daksha
+    link: child
+    locator: "1.70.4"
+  - node: dakshayani
+    name: { en: "Dakshayani", iast: "Dākṣāyaṇī" }
+    alignKey: person.aditi
+    link: child
+    locator: "1.70.9"
+  - entity: person.indra
+    link: child
+    locator: "1.70.9"
+  - entity: person.surya
+    link: child
+    parent: dakshayani
+    locator: "1.70.9"
+  - entity: person.yama
+    link: child
+    locator: "1.70.10"
+  - node: martanda
+    name: { en: "Martanda", iast: "Mārtaṇḍa" }
+    link: child
+    locator: "1.70.10"
+  - entity: person.vaivasvata-manu
+    link: child
+    locator: "1.70.11"
+  - node: vena-manu-son
+    name: { en: "Vena", iast: "Vena" }
+    link: child
+    locator: "1.70.13"
+  - node: dhrishnu
+    name: { en: "Dhrishnu", iast: "Dhṛṣṇu" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - node: narishyanta
+    name: { en: "Narishyanta", iast: "Nariṣyanta" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - node: nabhaga-manu-son
+    name: { en: "Nabhaga", iast: "Nābhāga" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - entity: person.ikshvaku
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - node: karusha-manu-son
+    name: { en: "Karusha", iast: "Karūṣa" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - node: sharyati
+    name: { en: "Sharyati", iast: "Śaryāti" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - entity: person.ila
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.13"
+  - node: prishadhra
+    name: { en: "Prishadhra", iast: "Pṛṣadhra" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.14"
+  - node: nabhagarishta
+    name: { en: "Nabhagarishta", iast: "Nābhāgāriṣṭa" }
+    link: child
+    parent: person.vaivasvata-manu
+    locator: "1.70.14"
+  - entity: person.pururavas
+    link: child
+    parent: person.ila
+    locator: "1.70.16"
+  - entity: person.ayu
+    link: child
+    mother: { entity: person.urvashi }
+    locator: "1.70.22"
+  - node: amavasu
+    name: { en: "Amavasu", iast: "Amāvasu" }
+    link: child
+    parent: person.pururavas
+    mother: { entity: person.urvashi }
+    locator: "1.70.22"
+  - node: dridhayu
+    name: { en: "Dridhayu", iast: "Dṛḍhāyu" }
+    link: child
+    parent: person.pururavas
+    mother: { entity: person.urvashi }
+    locator: "1.70.22"
+  - node: vanayu
+    name: { en: "Vanayu", iast: "Vanāyu" }
+    link: child
+    parent: person.pururavas
+    mother: { entity: person.urvashi }
+    locator: "1.70.22"
+  - node: shrutayu-pururavas-son
+    name: { en: "Shrutayu", iast: "Śrutāyu" }
+    link: child
+    parent: person.pururavas
+    mother: { entity: person.urvashi }
+    locator: "1.70.22"
+  - entity: person.nahusha
+    link: child
+    parent: person.ayu
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    locator: "1.70.23"
+  - node: vriddhasharman
+    name: { en: "Vriddhasharman", iast: "Vṛddhaśarman" }
+    link: child
+    parent: person.ayu
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    locator: "1.70.23"
+  - node: raji
+    name: { en: "Raji", iast: "Raji" }
+    link: child
+    parent: person.ayu
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    locator: "1.70.23"
+  - node: rambha-ayu-son
+    name: { en: "Rambha", iast: "Rambha" }
+    link: child
+    parent: person.ayu
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    locator: "1.70.23"
+  - node: anenas
+    name: { en: "Anenas", iast: "Anenas" }
+    link: child
+    parent: person.ayu
+    mother: { name: { en: "Svarbhanavi", iast: "Svarbhānavī" } }
+    locator: "1.70.23"
+  - node: yati-nahusha-son
+    name: { en: "Yati", iast: "Yati" }
+    link: child
+    parent: person.nahusha
+    locator: "1.70.28"
+  - entity: person.yayati
+    link: child
+    parent: person.nahusha
+    locator: "1.70.28"
+  - node: samyati-nahusha-son
+    name: { en: "Samyati", iast: "Saṃyāti" }
+    link: child
+    parent: person.nahusha
+    locator: "1.70.28"
+  - node: ayati
+    name: { en: "Ayati", iast: "Āyāti" }
+    link: child
+    parent: person.nahusha
+    locator: "1.70.28"
+  - node: panca-nahusha-son
+    name: { en: "Panca", iast: "Pāñca" }
+    link: child
+    parent: person.nahusha
+    locator: "1.70.28"
+  - node: uddhava-nahusha-son
+    name: { en: "Uddhava", iast: "Uddhava" }
+    link: child
+    parent: person.nahusha
+    locator: "1.70.28"
+  - entity: person.yadu
+    link: child
+    parent: person.yayati
+    mother: { entity: person.devayani }
+    locator: "1.70.32"
+  - entity: person.turvasu
+    link: child
+    parent: person.yayati
+    mother: { entity: person.devayani }
+    locator: "1.70.32"
+  - entity: person.druhyu
+    link: child
+    parent: person.yayati
+    mother: { entity: person.sharmishtha }
+    locator: "1.70.32"
+  - entity: person.anu
+    link: child
+    parent: person.yayati
+    mother: { entity: person.sharmishtha }
+    locator: "1.70.32"
+  - entity: person.puru
+    link: child
+    parent: person.yayati
+    mother: { entity: person.sharmishtha }
+    locator: "1.70.32"
+review: { status: draft, author: claude-opus-5-5 }

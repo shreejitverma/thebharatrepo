@@ -1,0 +1,51 @@
+id: person.ayu
+type: person
+kind: person
+names:
+  en: Ayu
+  iast: Āyu
+  native: आयु
+  alternates:
+    - Ayus
+  qualifier: son of Pururavas and Urvashi, father of Nahusha
+summary: >-
+  Ayu, son of Pururavas and the apsaras Urvashi, links Pururavas to Nahusha in the Lunar line. Both Adi Parvan
+  genealogies make him Nahusha's father, and the verse genealogy gives him five sons by Svarbhanavi: Nahusha,
+  Vriddhasharman, Raji, Rambha and Anenas.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The verse genealogy names Ayu first among the sons of Pururavas by Urvashi and gives him five sons by
+      Svarbhanavi, of whom Nahusha rules a great kingdom; the prose genealogy runs simply from Pururavas to Ayu to
+      Nahusha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.22-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.22" }
+bonds:
+  - bond: child-of
+    target: person.pururavas
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+  - bond: child-of
+    target: person.urvashi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.22" }
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

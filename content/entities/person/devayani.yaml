@@ -1,0 +1,84 @@
+id: person.devayani
+type: person
+kind: person
+names:
+  en: Devayani
+  iast: Devayānī
+  native: देवयानी
+  qualifier: daughter of Shukra, wife of Yayati
+summary: >-
+  Devayani, daughter of Shukra, the preceptor of the asuras, is Yayati's queen and the mother of Yadu and
+  Turvasu. She loves Kacha, her father's pupil, who refuses her. After a quarrel with Sharmishtha, the asura
+  king's daughter, she has her father force Sharmishtha into her service, and she brings Shukra's curse on
+  Yayati when she learns of his sons by Sharmishtha.
+summaries:
+  kids: >-
+    Devayani was the daughter of Shukra, a great teacher who could bring the dead back to life. After a princess
+    pushed her into a well, King Yayati pulled her out, and she married him. Her son Yadu became the ancestor of
+    the Yadavas.
+  teen: >-
+    Devayani's story is one of pride and power. Refused by Kacha, she curses him. Thrown into a well by
+    Sharmishtha, she uses her father's threat to leave the asuras to make Sharmishtha her servant. Married to
+    Yayati, she finds his three sons by Sharmishtha and goes to her father, whose curse makes the king old.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When Kacha, his studies done, refuses to marry her because his teacher's daughter is to him like a sister,
+      Devayani declares that his knowledge will not succeed for him. Kacha answers that no seer's son will ever
+      take her hand, and that he will still be able to teach what he learned.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.72.5-20" }
+  - text: >-
+      After Sharmishtha throws her into a well in a quarrel over clothes, Devayani refuses to return to the asura
+      city. Shukra threatens to leave King Vrishaparvan, and to keep him the king grants her demand that
+      Sharmishtha serve her with a thousand maidens.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.6-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.75.1-25" }
+  - text: >-
+      She asks Yayati to marry her because he took her right hand in drawing her from the well. He fears to marry
+      a brahmin's daughter unless her father gives her, and Shukra gives her to him, telling him to honour
+      Sharmishtha but never call her to his bed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.16-34" }
+  - text: >-
+      She bears Yayati two sons, Yadu and Turvasu; learning in a grove that Sharmishtha has borne him three sons,
+      Druhyu, Anu and Puru, she goes weeping to Shukra, who curses Yayati with old age.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.9-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.31" }
+bonds:
+  - bond: child-of
+    target: person.shukra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.27-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8" }
+  - bond: cursed-by
+    target: person.kacha
+    telling: mbh-ce
+    speaker: person.kacha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.72.19" }
+    note: No seer's son will take her hand.
+image:
+  commons: "File:DEVJANI RESCUED FROM THE WELL.jpg"
+  alt: Painting by Bamapada Banerjee of Devayani being rescued from the well
+  credit: Bamapada Banerjee
+  license: Public domain
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

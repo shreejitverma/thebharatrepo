@@ -1,0 +1,96 @@
+id: person.shantanu
+type: person
+kind: person
+names:
+  en: Shantanu
+  iast: Śaṃtanu
+  native: शंतनु
+  alternates:
+    - Santanu
+  qualifier: Kuru king, son of Pratipa, father of Bhishma
+summary: >-
+  Shantanu, son of Pratipa, is the Kuru king in whom the cursed king Mahabhisha is born again. He marries the
+  goddess Ganga on condition that he never question her, and she drowns seven of their sons, Vasus born under a
+  curse, until he stops her at the eighth, Devavrata (Bhishma). Later he marries Satyavati after Devavrata
+  renounces the throne and marriage for him, and she bears him Chitrangada and Vichitravirya.
+summaries:
+  kids: >-
+    Shantanu was a Kuru king who married the river goddess Ganga. She agreed on one condition: he must never stop
+    or question her. When he finally spoke up, she left, leaving him their son Devavrata, later called Bhishma.
+    Shantanu later married Satyavati.
+  teen: >-
+    Shantanu's two marriages shape the epic. Ganga's condition costs him seven sons, gods freed from a curse by
+    drowning; the eighth becomes Bhishma. His wish to marry Satyavati leads Bhishma to give up both the throne
+    and marriage so that Satyavati's sons would inherit, and Shantanu rewards him with death at a time of his
+    own choosing.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      King Mahabhisha, condemned by Brahma to be born among mortals for gazing at Ganga in Brahma's court, chooses
+      Pratipa as his father and is born to Pratipa and his wife in their old age as Shantanu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.91.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.17-18" }
+  - text: >-
+      Ganga becomes his queen on condition that he never forbid or rebuke her, and drowns seven newborn sons. When
+      he stops her at the eighth, she tells him they are the Vasus, cursed by Vasishtha to be born as men, and
+      leaves with the child; years later she brings him back to Shantanu as Devavrata.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.33-55" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.43-44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.18-38" }
+  - text: >-
+      He desires Satyavati, the fisher chief's daughter, but will not grant her father's demand that her son
+      succeed him. Devavrata gives up the throne and vows lifelong celibacy to win her for his father, and Shantanu
+      grants him death at a time of his own choosing.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.41-94" }
+  - text: >-
+      The text explains his name twice: as the offspring (santana) of one grown tranquil (shanta), and from his
+      touch, which made the old young again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.48-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.78" }
+bonds:
+  - bond: child-of
+    target: person.pratipa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.92.18" }
+  - bond: spouse-of
+    target: person.ganga
+    telling: mbh-ce
+    marriage: on her condition that he never forbid or rebuke her
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.50" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.93.4" }
+  - bond: spouse-of
+    target: person.satyavati
+    telling: mbh-ce
+    marriage: given by the fisher chief after Devavrata's vow
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.95.1" }
+image:
+  commons: "File:Raja Ravi Varma, Ganga and Shantanu (1890).jpg"
+  alt: Raja Ravi Varma's painting of 1890 showing Shantanu trying to stop Ganga from drowning their eighth son
+  credit: Raja Ravi Varma
+  license: Public domain
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

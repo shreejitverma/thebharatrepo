@@ -1,0 +1,62 @@
+id: person.yadu
+type: person
+kind: person
+names:
+  en: Yadu
+  iast: Yadu
+  native: यदु
+  qualifier: eldest son of Yayati and Devayani, ancestor of the Yadavas
+summary: >-
+  Yadu, eldest son of Yayati by Devayani, refuses to take his father's old age in exchange for his youth.
+  Yayati declares that his descendants will not hold the kingship, and he is passed over for his youngest
+  brother Puru. The Yadavas descend from him.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Asked first, as the eldest, to take Yayati's old age for a thousand years, Yadu refuses, and Yayati declares
+      that his descendants will have no share in the kingship.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.1-7" }
+  - text: >-
+      The closing verses of Yayati's tale and the prose genealogy both name the Yadavas as Yadu's descendants.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.80.26; 1.90.10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.172" }
+bonds:
+  - bond: child-of
+    target: person.yayati
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.31-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8-9" }
+  - bond: child-of
+    target: person.devayani
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.78.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.8-9" }
+  - bond: cursed-by
+    target: person.yayati
+    telling: mbh-ce
+    speaker: person.yayati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.79.7" }
+    note: His descendants are to have no share in the kingship.
+tags:
+  - mahabharata
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-5

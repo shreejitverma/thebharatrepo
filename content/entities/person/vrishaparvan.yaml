@@ -1,0 +1,32 @@
+id: person.vrishaparvan
+type: person
+kind: person
+names:
+  en: Vrishaparvan
+  iast: Vṛṣaparvan
+  native: वृषपर्वन्
+  qualifier: king of the danavas, father of Sharmishtha
+summary: >-
+  Vrishaparvan, king of the danavas, is the patron of Shukra, the preceptor of the asuras, and the father of
+  Sharmishtha. When Shukra threatens to leave him over the killing of Kacha and the harm done to Devayani, he
+  offers Shukra lordship over all his wealth, and his daughter becomes Devayani's servant.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Shukra rebukes Vrishaparvan for the killing of his pupil Kacha and the attempt on Devayani's life and
+      threatens to leave his realm; the king, saying the asuras would have no refuge but the sea, offers him
+      lordship over all the asuras' wealth and grants Devayani's demand that Sharmishtha serve her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.75.1-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.24" }
+tags:
+  - mahabharata
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-5
