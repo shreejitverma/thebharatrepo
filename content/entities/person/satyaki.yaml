@@ -1,0 +1,145 @@
+id: person.satyaki
+type: person
+kind: person
+names:
+  en: Satyaki
+  iast: Sātyaki
+  native: सात्यकि
+  alternates:
+    - Yuyudhana
+  shared:
+    - Shaineya
+  qualifier: Vrishni warrior, son of Satyaka, grandson of Shini
+summary: >-
+  Satyaki, also called Yuyudhana, son of Satyaka and grandson of Shini, is the Vrishni warrior who fights for the
+  Pandavas. A pupil of Arjuna in archery and Krishna's devoted follower, he is one of the few on the Pandava side to
+  survive the war. He kills Bhurishravas as that warrior sits in a fast to the death after Arjuna has cut off his
+  arm, a killing his kinsman Kritavarman throws back at him at Prabhasa, where Satyaki beheads Kritavarman and is
+  killed by the Bhojas and Andhakas.
+summaries:
+  kids: >-
+    Satyaki was a brave Yadava warrior and a close friend of Krishna and Arjuna, who taught him archery. He fought
+    for the Pandavas in the great war and was one of the few heroes on their side who survived it.
+  teen: >-
+    Satyaki is loyal and hot-tempered. In the war he kills Bhurishravas, an old enemy of his family, while the man
+    sits disarmed and fasting, and both armies cry out against it. Years later, drunk at Prabhasa, he mocks
+    Kritavarman for the night raid, Kritavarman mocks him for Bhurishravas, and the quarrel ends with the Yadavas
+    killing one another.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The list of births says that Satyaki and Kritavarman, skilled in every weapon and devoted to Narayana, were born
+      of Satyaka and Hridika.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+  - text: >-
+      Dhritarashtra says he has heard that Satyaki learned his weapons from Drona, Arjuna, Vasudeva, Kripa and
+      Bhishma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.23" }
+  - text: >-
+      After Arjuna cuts off Bhurishravas's arm and Bhurishravas sits down in yoga to fast to the death, Satyaki, freed,
+      takes a sword and beheads him, though Krishna, Arjuna, Bhima and warriors of both armies cry out to stop him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.16-36" }
+  - text: >-
+      Drunk at Prabhasa, he taunts Kritavarman with the killing of sleeping men; Kritavarman answers with
+      Bhurishravas, and Satyaki beheads him at Krishna's side, then is beaten to death by the Bhojas and Andhakas.
+      Arjuna later settles Satyaki's son on the Sarasvati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.15-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.69" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.138" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24" }
+bonds:
+  - bond: child-of
+    target: person.satyaka
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+  - bond: child-of
+    target: person.shini
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.27" }
+    note: Called Shini's son here, though the list of births names Satyaka as his father; in the Harivamsha Shini is his grandfather.
+  - bond: devotee-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+    note: Devoted to Narayana, with Kritavarman.
+  - bond: incarnation-of
+    target: person.maruts
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.73" }
+    note: Born from the host of the Maruts.
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.28-29" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.vasudeva-son-of-shura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.7.5-6" }
+  - bond: pupil-of
+    target: person.drona
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.23" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.23" }
+  - bond: pupil-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.23" }
+  - bond: pupil-of
+    target: person.kripa
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.23" }
+  - bond: pupil-of
+    target: person.bhishma
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.23" }
+  - bond: child-of
+    target: person.satyaka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.26" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

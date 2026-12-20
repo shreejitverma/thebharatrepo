@@ -1,0 +1,58 @@
+id: person.aniruddha
+type: person
+kind: person
+names:
+  en: Aniruddha
+  iast: Aniruddha
+  native: अनिरुद्ध
+  qualifier: son of Pradyumna, grandson of Krishna
+summary: >-
+  Aniruddha is the son of Pradyumna and the grandson of Krishna. The Mahabharata names him among the Vrishni
+  fighters and among those killed in the slaughter at Prabhasa. In the Harivamsha he is born to Pradyumna by
+  Rukmin's daughter, the princess of Vidarbha, and marries Rukmin's granddaughter Rukmavati; the wedding at which
+  Balarama kills Rukmin over a game of dice is his.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      In the Harivamsha, Pradyumna's wife, the daughter of Rukmin of Vidarbha, bears him Aniruddha, matchless in
+      deeds and learned in archery, the Veda and statecraft; when he comes of age Rukmini asks for Rukmin's
+      granddaughter Rukmavati as his wife, and Rukmin agrees.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.9-12" }
+  - text: >-
+      At Prabhasa, Krishna sees Samba, Charudeshna, Pradyumna and Aniruddha lying dead, and in his anger kills the
+      rest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.43-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.9" }
+bonds:
+  - bond: child-of
+    target: person.pradyumna
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.9" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.19" }
+  - bond: kin-of
+    target: person.rukmin
+    relation: grandparent
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.4-9" }
+    note: His mother is Rukmin's daughter.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

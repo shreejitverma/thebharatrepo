@@ -1,0 +1,120 @@
+# Vaishampayana's account of the five sons of Yadu and of the line of the eldest, Sahasrada, through Hehaya to
+# Kartavirya Arjuna and his surviving sons (HV 23.134-158). The record stops at Talajangha: the hundred Talajanghas,
+# the Haihaya clans (23.159-160) and the line of Vrisha, Madhu and Vrishana (23.161-162), which the verse attaches to no
+# named member, are not entered. The four sons of 23.137 are read as Kanta's sons (kantaputras). Kroshtu's own line is
+# announced at 23.167-168 and recited in adhyayas 24 and 26-28, which are separate records.
+id: lineage.yadava-harivamsha-ce-sons-of-yadu
+house: house.yadava
+telling: harivamsha-ce
+context: >-
+  Asked by Janamejaya for the lines of the five sons of Yayati, Vaishampayana recites the sons of Yadu and the line
+  of Sahasrada, the Haihayas, down to Kartavirya Arjuna and his sons.
+source: { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.134-158" }
+members:
+  - entity: person.yadu
+    locator: "HV 23.134"
+  - node: sahasrada
+    name: { en: "Sahasrada", iast: "Sahasrada" }
+    link: child
+    parent: person.yadu
+    locator: "HV 23.134"
+  - node: payoda
+    name: { en: "Payoda", iast: "Payoda" }
+    link: child
+    parent: person.yadu
+    locator: "HV 23.134"
+  - node: kroshtu
+    name: { en: "Kroshtu", iast: "Kroṣṭu" }
+    link: child
+    parent: person.yadu
+    locator: "HV 23.134"
+  - node: nila-son-of-yadu
+    name: { en: "Nila", iast: "Nīla" }
+    link: child
+    parent: person.yadu
+    locator: "HV 23.134"
+  - node: anjika
+    name: { en: "Anjika", iast: "Añjika" }
+    link: child
+    parent: person.yadu
+    locator: "HV 23.134"
+  - node: hehaya
+    name: { en: "Hehaya", iast: "Hehaya" }
+    link: child
+    parent: sahasrada
+    locator: "HV 23.135"
+  - node: haya-son-of-sahasrada
+    name: { en: "Haya", iast: "Haya" }
+    link: child
+    parent: sahasrada
+    locator: "HV 23.135"
+  - node: venuhaya
+    name: { en: "Venuhaya", iast: "Veṇuhaya" }
+    link: child
+    parent: sahasrada
+    locator: "HV 23.135"
+  - node: dharmanetra
+    name: { en: "Dharmanetra", iast: "Dharmanetra" }
+    link: child
+    parent: hehaya
+    locator: "HV 23.136"
+  - node: kanta-son-of-dharmanetra
+    name: { en: "Kanta", iast: "Kānta" }
+    link: child
+    parent: dharmanetra
+    locator: "HV 23.136"
+  - node: kritavirya
+    name: { en: "Kritavirya", iast: "Kṛtavīrya" }
+    link: child
+    parent: kanta-son-of-dharmanetra
+    locator: "HV 23.137"
+  - node: kritaujas
+    name: { en: "Kritaujas", iast: "Kṛtaujas" }
+    link: child
+    parent: kanta-son-of-dharmanetra
+    locator: "HV 23.137"
+  - node: kritadhanvan
+    name: { en: "Kritadhanvan", iast: "Kṛtadhanvan" }
+    link: child
+    parent: kanta-son-of-dharmanetra
+    locator: "HV 23.137"
+  - node: kritagni
+    name: { en: "Kritagni", iast: "Kṛtāgni" }
+    link: child
+    parent: kanta-son-of-dharmanetra
+    locator: "HV 23.137"
+  - entity: person.kartavirya-arjuna
+    link: child
+    parent: kritavirya
+    locator: "HV 23.137"
+  - node: shurasena-son-of-kartavirya
+    name: { en: "Shurasena", iast: "Śūrasena" }
+    link: child
+    parent: person.kartavirya-arjuna
+    locator: "HV 23.157"
+  - node: shura-son-of-kartavirya
+    name: { en: "Shura", iast: "Śūra" }
+    link: child
+    parent: person.kartavirya-arjuna
+    locator: "HV 23.157"
+  - node: dhrishtokta
+    name: { en: "Dhrishtokta", iast: "Dhṛṣṭokta" }
+    link: child
+    parent: person.kartavirya-arjuna
+    locator: "HV 23.157"
+  - node: krishna-son-of-kartavirya
+    name: { en: "Krishna", iast: "Kṛṣṇa" }
+    link: child
+    parent: person.kartavirya-arjuna
+    locator: "HV 23.157"
+  - node: jayadhvaja
+    name: { en: "Jayadhvaja", iast: "Jayadhvaja" }
+    link: child
+    parent: person.kartavirya-arjuna
+    locator: "HV 23.157"
+  - node: talajangha
+    name: { en: "Talajangha", iast: "Tālajaṅgha" }
+    link: child
+    parent: jayadhvaja
+    locator: "HV 23.158"
+review: { status: draft, author: claude-opus-5-5 }

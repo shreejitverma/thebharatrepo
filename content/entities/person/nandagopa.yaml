@@ -1,0 +1,40 @@
+id: person.nandagopa
+type: person
+kind: person
+names:
+  en: Nandagopa
+  iast: Nandagopa
+  native: नन्दगोप
+  alternates:
+    - Nanda Gopa
+  shared:
+    - Nanda
+  qualifier: cowherd chief of Vraja, foster father of Krishna
+summary: >-
+  Nandagopa, a cowherd chief in Kamsa's service, is the foster father of Krishna in the Harivamsha. His wife
+  Yashoda bears a daughter on the night Krishna is born, and Vasudeva exchanges the two infants; Vasudeva then asks
+  Nandagopa to take Yashoda back to the cowherd settlement and raise Krishna and Rohini's son there. The Mahabharata
+  does not tell Krishna's childhood among the cowherds.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      In the Harivamsha, Vishnu tells the goddess Nidra to be born as the ninth child of Yashoda, wife of Nandagopa,
+      Kamsa's cowherd; after the exchange Vasudeva asks Nandagopa to raise both boys in Vraja and to guard his son by
+      Rohini.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.33-34" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 49.1-3" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.33" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

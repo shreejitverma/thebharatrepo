@@ -1,0 +1,40 @@
+id: person.devaka
+type: person
+kind: person
+names:
+  en: Devaka
+  iast: Devaka
+  native: देवक
+  qualifier: father of Devaki, brother of Ugrasena
+summary: >-
+  Devaka is the father of Devaki, Krishna's mother. The Mahabharata names him among the kings born as portions of
+  beings from heaven, the portion of a chief of the gandharvas, and tells of the svayamvara of his daughter Devaki,
+  where Shini won her for Vasudeva. In the Harivamsha he is a son of Ahuka of the Kukura line and the brother of
+  Ugrasena, and gives his seven daughters, Devaki first, to Vasudeva.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The account of the portions says that the foremost lord of the gandharvas was born on earth as King Devaka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.62" }
+  - text: >-
+      In the Harivamsha, Ahuka has two sons by a princess of Kashi, Devaka and Ugrasena; Devaka has four sons and seven
+      daughters, Devaki, Shantideva, Sudeva, Devarakshita, Vrikadevi, Upadevi and Sunamni, whom he gives to Vasudeva.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.62" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

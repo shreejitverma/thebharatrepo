@@ -100,6 +100,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.39-40" }
+  - bond: pupil-of
+    target: person.balarama
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.54.23" }
+    note: His pupil in mace fighting.
 tags:
   - mahabharata
   - kuru

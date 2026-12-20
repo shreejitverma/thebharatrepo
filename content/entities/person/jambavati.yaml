@@ -1,0 +1,68 @@
+id: person.jambavati
+type: person
+kind: person
+names:
+  en: Jambavati
+  iast: Jāmbavatī
+  native: जाम्बवती
+  qualifier: daughter of the bear king Jambavat, wife of Krishna, mother of Samba
+summary: >-
+  Jambavati is a wife of Krishna and the mother of Samba. In the Mahabharata Krishna tells how she asked him for a
+  son as brave as himself, and after his death she enters the fire with Rukmini. In the Harivamsha she is the
+  daughter of Jambavat, king of the bears, whom Krishna wins when he fights Jambavat in his cave for twenty-one days
+  to recover the Syamantaka jewel.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      In the Harivamsha, Krishna follows the tracks of the bear that killed Prasena's lion into a cave, hears a nurse
+      soothing Jambavat's child with the jewel, fights Jambavat for twenty-one days, and wins both the jewel and
+      Jambavat's daughter Jambavati.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.21-29" }
+  - text: >-
+      After Krishna's death she is among the queens, with Rukmini, Gandhari, Shaibya and Haimavati, who enter the fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.12" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.28" }
+bonds:
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.12-14" }
+  - bond: spouse-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.71-72" }
+  - bond: child-of
+    target: person.jambavan
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.28" }
+    note: The Harivamsha calls her father Jambavat, king of the bears, without mentioning Rama in this episode.
+  - bond: spouse-of
+    target: person.krishna
+    telling: harivamsha-ce
+    marriage: won when Krishna defeats her father
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.28" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.41" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

@@ -27,37 +27,7 @@ location:
   lat: 27.50
   lon: 77.67
 datings:
-  - method: traditional-puranic
-    range:
-      earliest: "3138 BCE"
-      latest: "3102 BCE"
-      best: "3102 BCE"
-      precision: year
-      circa: true
-    grade: D
-    label: Puranic-Siddhantic tradition (war 3138 BCE, passing at the start of Kali Yuga, 3102 BCE)
-    sources:
-      - src.wilson-1840-vishnu-purana
-      - src.gonzalezreimann-2002-mahabharata-yugas
-      - src.bhatnagar-2017-date-mahabharata-war
-    note: >-
-      The Vishnu Purana (4.24, 5.38) says Kali Yuga began on the day Krishna left the world, 36 years after
-      the war; equated with the Siddhantic Kali epoch, this places his passing in 3102 BCE and the war in
-      3138 BCE.
-  - method: traditional-siddhantic
-    range:
-      earliest: "2449 BCE"
-      latest: "2413 BCE"
-      precision: decade
-      circa: true
-    grade: D
-    label: Vriddha Garga, Varahamihira and Kalhana school (Yudhishthira 2449 BCE)
-    sources:
-      - src.stein-1900-rajatarangini
-      - src.saha-1955-calendar-reform-committee-report
-    note: >-
-      Varahamihira, quoted by Kalhana (Rajatarangini 1.56), dates Yudhishthira's reign to 2,526 years before
-      the Shaka era (2449 BCE); Krishna, his contemporary, would then belong to the mid-25th century BCE.
+  - { profile: mbh-war, phase: war }
 claims:
   - text: >-
       Chandogya Upanishad 3.17.6 names Krishna, son of Devaki, as a pupil of Ghora Angirasa; scholars
@@ -91,6 +61,34 @@ claims:
     sources:
       - src.wilson-1840-vishnu-purana
       - src.gonzalezreimann-2002-mahabharata-yugas
+  - text: >-
+      The list of births in the Adi Parva says that Vishnu, honoured by the worlds, was born from Vasudeva in Devaki
+      for the good of the worlds, among the Andhakas and Vrishnis, and the account of the portions calls Vasudeva the
+      portion of Narayana among men.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.83-87" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.90" }
+  - text: >-
+      After the war Gandhari curses Krishna for letting the Kurus and Pandavas destroy one another: in the
+      thirty-sixth year he will kill his own kin and die alone in the forest by an ignoble means. In that year, after
+      the Yadavas kill one another at Prabhasa, he lies in yoga in the forest and the hunter Jara, taking him for a
+      deer, pierces the sole of his foot with an arrow.
+    grade: D
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.25.36-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.16-21" }
+  - text: >-
+      In the Harivamsha, Devaki bears Vishnu at midnight in the same hour that Yashoda bears a daughter, and Vasudeva
+      carries the child to Yashoda's house and brings her daughter back, so that Krishna grows up among the cowherds of
+      Nandagopa.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.11-20" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 49.1-3" }
 debate: >-
   Traditional chronology places Krishna at the close of Dvapara Yuga, in 3102 BCE or, in the Garga and
   Varahamihira school, around 2449 BCE. Historians trace the growth of the Vasudeva-Krishna tradition
@@ -104,6 +102,81 @@ relations:
     target: text.chandogya-upanishad
   - kind: related-to
     target: text.ashtadhyayi
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.60" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.26" }
+bonds:
+  - bond: child-of
+    target: person.vasudeva-son-of-shura
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.83" }
+  - bond: child-of
+    target: person.devaki
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.83" }
+  - bond: incarnation-of
+    target: person.vishnu
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.90" }
+    note: The portion of the god Narayana among men.
+  - bond: cursed-by
+    target: person.gandhari
+    telling: mbh-ce
+    speaker: person.gandhari
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.25.39-42" }
+    note: In the thirty-sixth year he will kill his kin and die alone by an ignoble means, and his clan's women will grieve like the Bharata women.
+  - bond: cursed-by
+    target: person.gandhari
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.17" }
+    note: As he lies in the forest at the end, he remembers what Gandhari had said to him.
+  - bond: child-of
+    target: person.vasudeva-son-of-shura
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4" }
+  - bond: child-of
+    target: person.devaki
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.13" }
+  - bond: child-of
+    target: person.nandagopa
+    role: father
+    parentage: foster
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 49.2-3" }
+  - bond: child-of
+    target: person.yashoda
+    role: mother
+    parentage: foster
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.18-19" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.8-13" }
+    note: Vishnu enters Devaki's womb as her eighth child, and she bears him.
 wikidata: null
 image:
   commons: "File:Krishna Arjuna Gita.jpg"

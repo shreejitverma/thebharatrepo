@@ -1,0 +1,100 @@
+id: person.vasudeva-son-of-shura
+type: person
+kind: person
+names:
+  en: Vasudeva
+  iast: Vasudeva
+  native: वसुदेव
+  alternates:
+    - Anakadundubhi
+  shared:
+    - Shauri
+  qualifier: son of Shura, father of Krishna, Balarama and Subhadra
+summary: >-
+  Vasudeva, son of the Yadava chief Shura and brother of Kunti, is the father of Krishna by Devaki and of Balarama
+  and Subhadra by Rohini. The Mahabharata tells how his kinsman Shini won Devaki for him at her svayamvara; the
+  Harivamsha adds that the gods' drums sounded at his birth, which is why he is called Anakadundubhi. He outlives
+  the destruction of the Yadavas, hands Dvaraka's women and children to Arjuna, and dies the next day.
+summaries:
+  kids: >-
+    Vasudeva was the father of Krishna and Balarama. The Harivamsha says that when he was born, drums sounded in
+    the sky, so he was also called Anakadundubhi, "drum". He lived to be very old and saw almost all of his family
+    die at the end of the story.
+  teen: >-
+    Vasudeva connects the Yadavas to the Pandavas: he is Kunti's brother, so Arjuna calls him uncle. The
+    Mahabharata gives him a quiet but moving end. After his clan destroys itself, he waits for Arjuna, entrusts
+    the city's women and children to him, and dies; four of his wives follow him onto the pyre.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sanjaya traces Shini's family to the Lunar line: from Yadu came Devamidha, his son Shura, and Shura's son
+      Vasudeva; at the svayamvara of Devaka's daughter Devaki, Shini defeated the assembled kings and carried her
+      off in his chariot for Vasudeva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.4-10" }
+  - text: >-
+      In the Harivamsha, Shura has ten sons by his queen, the eldest Vasudeva; at his birth drums sound in heaven
+      and flowers fall on Shura's house, so he is called Anakadundubhi. He later gives a son of his own, Kaushika,
+      to his childless brother Vatsavat.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.28" }
+  - text: >-
+      In the Harivamsha, when Kamsa hears that Devaki's eighth child will kill him, he has her sons killed at
+      birth; Vasudeva carries the newborn Krishna to the house of Nandagopa's wife Yashoda, exchanges him for her
+      newborn daughter, and asks Nandagopa to raise Krishna and Rohini's son in the cowherd settlement.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.2; HV 48.18-21" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 49.1-3" }
+  - text: >-
+      After the slaughter at Prabhasa he receives Arjuna at Dvaraka, laments his sons and grandsons, and asks him to
+      do as Krishna said; the next morning he dies, and Arjuna cremates him with the four wives who join him on the
+      pyre.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.7.1-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.15-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.83" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.15" }
+bonds:
+  - bond: child-of
+    target: person.shura
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.7" }
+  - bond: child-of
+    target: person.shura
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-15" }
+    note: The eldest of the ten sons Shura has by his queen, a Bhoja woman.
+  - bond: incarnation-of
+    target: person.kashyapa
+    portion: partial
+    telling: harivamsha-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.31-34" }
+    note: Brahma says that the portion of Kashyapa by which the cows were taken is born on earth as Vasudeva, a cowherd near Mathura.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

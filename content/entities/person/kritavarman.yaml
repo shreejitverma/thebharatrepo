@@ -1,0 +1,105 @@
+id: person.kritavarman
+type: person
+kind: person
+names:
+  en: Kritavarman
+  iast: Kṛtavarman
+  native: कृतवर्मन्
+  alternates:
+    - Kritavarma
+    - Hardikya
+  qualifier: Bhoja warrior, son of Hridika, who fought for Duryodhana
+summary: >-
+  Kritavarman, son of Hridika, is the Bhoja warrior of the Yadavas who brings an army to Duryodhana and fights on the
+  Kaurava side. He is one of the three Kaurava warriors left alive at the end of the war, and on the night raid he
+  stands with Kripa at the gate of the Pandava camp, killing those who flee Ashvatthaman. Thirty-six years later, at
+  Prabhasa, Satyaki taunts him with that night and beheads him, and the brawl that follows destroys the Yadavas.
+summaries:
+  kids: >-
+    Kritavarman was a Yadava warrior who fought for Duryodhana in the great war, though Krishna, of his own clan,
+    was on the other side. He was one of only three Kaurava fighters who survived, and he took part in the terrible
+    night attack on the Pandava camp.
+  teen: >-
+    Kritavarman shows how the war split the Yadavas: Krishna and Satyaki go with the Pandavas, and he leads the
+    Bhoja and Andhaka forces to Duryodhana. His part in the night raid is never forgiven, and at Prabhasa a drunken
+    quarrel about it ends with his death and the start of the clan's self-destruction.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The list of births says that Kritavarman and Satyaki, skilled in every weapon and devoted to Narayana, were born
+      of Hridika and Satyaka, and the account of the portions has him born from the host of the Maruts.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.73-75" }
+  - text: >-
+      Kritavarman, son of Hridika, comes to Duryodhana with an army of an akshauhini of Bhojas and Andhakas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.17" }
+  - text: >-
+      While Ashvatthaman enters the sleeping camp, Kritavarman and Kripa stay at its gate and kill those who run out
+      to save their lives; none who leaves the camp escapes them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.100-102" }
+  - text: >-
+      At Prabhasa, mocked by Satyaki for killing sleeping men, he retorts that Satyaki killed Bhurishravas while he
+      sat fasting, armless; Satyaki beheads him with a sword at Krishna's side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.16-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.140" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.5" }
+bonds:
+  - bond: child-of
+    target: person.hridika
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+  - bond: devotee-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+    note: Devoted to Narayana, with Satyaki.
+  - bond: incarnation-of
+    target: person.maruts
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.73-75" }
+    note: Born from the same host of the Maruts as Satyaki.
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.7.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.17" }
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.27" }
+  - bond: child-of
+    target: person.hridika
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.4-5" }
+    note: The eldest of Hridika's sons; Shatadhanvan is the middle one.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

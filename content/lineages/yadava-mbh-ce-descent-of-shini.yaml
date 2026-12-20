@@ -1,0 +1,52 @@
+# Sanjaya's account of the descent of the Yadavas, given to explain the feud between Shini's line and Somadatta's
+# (7.119.4-8): from Atri through Soma, Budha, Pururavas, Ayu, Nahusha and Yayati to Yadu, son of Devayani; in Yadu's line
+# Devamidha, his son Shura and Shura's son Vasudeva; and in the same family King Shini. The record begins at
+# Pururavas: Atri, Soma and Budha are no members of the Yadava house, and Budha's fatherhood of Pururavas at 7.119.4 is
+# kept as Pururavas's bond. Devamidha is aligned with the Harivamsha's Devamidhusha. Shini's descent is stated only as
+# 'in that same family' (tatraiva kule), so he is entered as Yadu's descendant.
+id: lineage.yadava-mbh-ce-descent-of-shini
+house: house.yadava
+telling: mbh-ce
+context: >-
+  Asked by Dhritarashtra how Satyaki could be overcome by Bhurishravas, Sanjaya recites the line from Atri to Yadu,
+  Shura and Vasudeva, and tells how Shini won Devaki for Vasudeva and humbled Somadatta.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.4-8" }
+members:
+  - entity: person.pururavas
+    locator: "7.119.4"
+  - entity: person.ayu
+    link: child
+    parent: person.pururavas
+    locator: "7.119.5"
+  - entity: person.nahusha
+    link: child
+    parent: person.ayu
+    locator: "7.119.5"
+  - entity: person.yayati
+    link: child
+    parent: person.nahusha
+    locator: "7.119.5"
+  - entity: person.yadu
+    link: child
+    parent: person.yayati
+    mother: { entity: person.devayani }
+    locator: "7.119.6"
+  - node: devamidha
+    name: { en: "Devamidha", iast: "Devamīḍha" }
+    link: descendant
+    parent: person.yadu
+    alignKey: devamidhusha
+    locator: "7.119.6"
+  - entity: person.shura
+    link: child
+    parent: devamidha
+    locator: "7.119.7"
+  - entity: person.vasudeva-son-of-shura
+    link: child
+    parent: person.shura
+    locator: "7.119.7"
+  - entity: person.shini
+    link: descendant
+    parent: person.yadu
+    locator: "7.119.8"
+review: { status: draft, author: claude-opus-5-5 }

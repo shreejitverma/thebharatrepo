@@ -1,0 +1,48 @@
+id: person.satyaka
+type: person
+kind: person
+names:
+  en: Satyaka
+  iast: Satyaka
+  native: सत्यक
+  qualifier: father of Satyaki, son of Shini
+summary: >-
+  Satyaka is the father of Satyaki. The Mahabharata's list of births names him as Satyaki's father, and the
+  Harivamsha makes him the son of Shini, so that Satyaki is called both Satyaki, after his father, and Shaineya,
+  after his grandfather.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The list of births says that Satyaki and Kritavarman, skilled in weapons and devoted to Narayana, were born of
+      Satyaka and Hridika.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+  - text: >-
+      In the Harivamsha, Satyaka is twice named as the son of Shini and the father of Yuyudhana.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24; HV 98.26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.88" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24" }
+bonds:
+  - bond: child-of
+    target: person.shini
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.24" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.26" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

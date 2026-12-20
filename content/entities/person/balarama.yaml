@@ -1,0 +1,123 @@
+id: person.balarama
+type: person
+kind: person
+names:
+  en: Balarama
+  iast: Balarāma
+  native: बलराम
+  alternates:
+    - Balaram
+    - Baladeva
+    - Samkarshana
+    - Sankarshana
+    - Halayudha
+    - Haladhara
+    - Rauhineya
+  shared:
+    - Rama
+  qualifier: elder brother of Krishna, son of Rohini
+summary: >-
+  Balarama, also called Baladeva and Samkarshana, is Krishna's elder brother, the son of Rohini, and in the
+  Mahabharata a portion of the serpent Shesha. He refuses to fight in the war: he asks Krishna to help the Kauravas
+  too and, refused, goes on a pilgrimage along the Sarasvati, returning to watch Bhima and Duryodhana, both his
+  pupils in the mace, fight their last duel. The Harivamsha tells that he was conceived by Devaki and carried to
+  term by Rohini, and that he killed Kamsa's brother Sunaman and the king Rukmin.
+summaries:
+  kids: >-
+    Balarama was Krishna's big brother, a strong hero who fought with a plough and a club. He taught Bhima and
+    Duryodhana how to fight with the mace. He did not want to take sides in the great war, so he went on a long
+    pilgrimage instead.
+  teen: >-
+    Balarama stands apart from the war. He loves both sides, cannot persuade Krishna to help the Kauravas, and
+    leaves on a pilgrimage to the sacred fords of the Sarasvati. He comes back only for the mace duel between his
+    two pupils. At the end of the Yadavas he sits in yoga in the forest, and a great white serpent leaves his
+    mouth and goes into the sea.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      In the account of the portions of the gods, Baladeva is named the portion of the serpent Shesha, as Vasudeva is
+      the portion of Narayana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.90-91" }
+  - text: >-
+      As the armies are divided he urges Krishna to help the Kauravas as well; when Krishna does not, he leaves in
+      anger on a pilgrimage along the Sarasvati with the Yadavas, and Kritavarman takes the side of Duryodhana while
+      Krishna and Satyaki stay with the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.10-14" }
+  - text: >-
+      Bhima and Duryodhana, who meet in the final mace duel, are both his pupils in mace fighting.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.54.23" }
+  - text: >-
+      In the Harivamsha, Vishnu has the goddess Nidra move Devaki's seventh embryo into Rohini's womb, and Rohini
+      bears the son, named Samkarshana because he was drawn out; later he kills Kamsa's brother Sunaman at Mathura and,
+      quarrelling over a game of dice, kills Rukmini's brother Rukmin.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.30-31" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.2-7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.45" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.33-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.222" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.27" }
+origin:
+  mode: other
+  telling: harivamsha-ce
+  sources:
+    - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.30-31; HV 48.1-7" }
+  note: >-
+    Conceived as Devaki's seventh embryo, he is drawn into Rohini's womb in the seventh month at Vishnu's command,
+    and Rohini bears him.
+bonds:
+  - bond: child-of
+    target: person.rohini-wife-of-vasudeva
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.36.10" }
+  - bond: kin-of
+    target: person.krishna
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.6" }
+    note: Krishna's elder brother.
+  - bond: incarnation-of
+    target: person.shesha
+    portion: partial
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.91" }
+  - bond: child-of
+    target: person.vasudeva-son-of-shura
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1-2" }
+  - bond: child-of
+    target: person.rohini-wife-of-vasudeva
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.1-2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.5-7" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5

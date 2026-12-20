@@ -1,0 +1,101 @@
+id: person.devaki
+type: person
+kind: person
+names:
+  en: Devaki
+  iast: Devakī
+  native: देवकी
+  qualifier: daughter of Devaka, wife of Vasudeva, mother of Krishna
+summary: >-
+  Devaki, daughter of Devaka, is the wife of Vasudeva and the mother of Krishna. In the Mahabharata, Vishnu is born
+  from Vasudeva in Devaki, and Shini wins her for Vasudeva at her svayamvara. The Harivamsha tells the story of her
+  pregnancies: warned that her eighth child will kill him, her kinsman Kamsa kills six of her sons at birth, her
+  seventh embryo is moved into Rohini's womb, and her eighth, Krishna, is secretly exchanged for Yashoda's daughter.
+summaries:
+  kids: >-
+    Devaki was Krishna's mother. The Harivamsha tells how the cruel king Kamsa heard that her eighth child would
+    defeat him, so he killed her babies. Her husband Vasudeva saved the eighth, Krishna, by carrying him away at
+    night to the cowherd Nandagopa's wife Yashoda.
+  teen: >-
+    Devaki's story is told in full only in the Harivamsha. A prophecy turns Kamsa against her children: six die at
+    his hands, the seventh is transferred to Rohini and born as Balarama, and the eighth, Krishna, survives because
+    Vasudeva swaps him for a girl born the same night. The Mahabharata names her mostly through Krishna's epithet,
+    Devakiputra, "son of Devaki".
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The list of births says that for the good of the worlds Vishnu was born from Vasudeva in Devaki, among the
+      Andhakas and Vrishnis.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.83-87" }
+  - text: >-
+      At the svayamvara of Devaka's daughter Devaki, Shini defeats the kings and takes her in his chariot for
+      Vasudeva; Somadatta cannot bear it, and after a fight of half a day Shini throws him to the ground and spares his life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.9-14" }
+  - text: >-
+      In the Harivamsha, Narada tells Kamsa that Devaki's eighth child will be his death; Kamsa kills the six sons
+      she bears, her seventh embryo is drawn into Rohini's womb, and on the night she bears Krishna, Yashoda bears a
+      daughter, whom Vasudeva puts in Devaki's bed.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.1-19" }
+  - text: >-
+      After Vasudeva's death she is named first among the four wives who resolve to follow him onto the pyre.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.93" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.4" }
+bonds:
+  - bond: child-of
+    target: person.devaka
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.9-10" }
+  - bond: child-of
+    target: person.devaka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.26-27" }
+    note: The first named of Devaka's seven daughters, all of whom he gives to Vasudeva.
+  - bond: spouse-of
+    target: person.vasudeva-son-of-shura
+    telling: mbh-ce
+    marriage: won for Vasudeva by Shini at her svayamvara
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.9-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.18" }
+  - bond: spouse-of
+    target: person.vasudeva-son-of-shura
+    telling: harivamsha-ce
+    marriage: given by her father to Vasudeva with her six sisters
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.26-27" }
+  - bond: incarnation-of
+    target: person.aditi
+    telling: harivamsha-ce
+    speaker: person.brahma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.33-36" }
+    note: Brahma says that Aditi goes with Kashyapa's portion to earth and is Vasudeva's wife Devaki.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-5
