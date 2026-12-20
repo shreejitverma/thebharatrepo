@@ -1,0 +1,68 @@
+id: text.jnanadipika
+type: text
+kind: text
+names:
+  en: Jnanadipika
+  iast: Jñānadīpikā
+  native: ज्ञानदीपिका
+  alternates:
+    - Devabodha's commentary on the Mahabharata
+summary: >-
+  The Jnanadipika is Devabodha's concise Sanskrit commentary on the Mahabharata, probably the oldest
+  known. It explains only difficult words and passages. Sukthankar treated its evidence as of supreme
+  importance for the critical text.
+summaries:
+  kids: >-
+    Devabodha wrote short notes on the hard words of the Mahabharata. His notes are among the oldest
+    anyone has found.
+  teen: >-
+    The Jnanadipika quotes only the words it explains. Even so, it shows which passages Devabodha's copy
+    of the epic contained, which helped the Pune editors decide what was original.
+region: Probably northern India (provenance uncertain)
+datings:
+  - method: textual-internal
+    range: { earliest: "400 CE", latest: "1300 CE", precision: century, circa: true }
+    grade: E
+    label: "Outer limits: after the epic took its present form, and centuries before Nilakantha"
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxvi, lxx" }
+      - src.brockington-1998-sanskrit-epics
+    note: >-
+      No absolute date is known. The commentary precedes Arjunamishra's and Nilakantha's, and Sukthankar
+      puts Devabodha at least four or five centuries before Nilakantha of the late 17th century. The lower
+      bound is only the end of the epic's main period of composition.
+claims:
+  - text: >-
+      Sukthankar describes the Jnanadipika as a concise running commentary. It usually explains only
+      difficult words and passages, sometimes clarifies construction and grammar, and sometimes gives the
+      gist of a passage. One manuscript gives its extent on the Adiparvan as 1400 granthas.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxx" }
+  - text: >-
+      Unlike the commentaries of Arjunamishra, Nilakantha and Ratnagarbha, it has come down without the epic
+      text. Sukthankar ruled out the Southern recension and the vulgate as its basis. He concluded that
+      Devabodha used a version of the Sharada and Kashmiri type.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxx" }
+  - text: >-
+      The commentary passes over the Kanikaniti, a passage of 186 lines on statecraft that Arjunamishra and
+      Nilakantha both discuss at length. The Kashmiri version also lacks the passage, and Sukthankar took
+      the silence as a strong presumption that Devabodha's text did not contain it.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxv, lxx" }
+  - text: >-
+      Sukthankar found that Arjunamishra copied large parts of the Jnanadipika, sometimes word for word, and
+      regarded the Bharatarthadipika as a revised and enlarged edition of it.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxx" }
+relations:
+  - { kind: authored-by, target: person.devabodha }
+  - { kind: commented-on, target: text.mahabharata }
+  - { kind: related-to, target: text.mahabharata-northern-recension, note: "Its lemmata agree with the Sharada and Kashmiri versions of the Northern recension" }
+  - { kind: related-to, target: text.bharatarthadipika, note: Arjunamishra's commentary reworks and enlarges it }
+tags: [mahabharata, commentary, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

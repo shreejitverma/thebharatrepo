@@ -1,0 +1,60 @@
+id: text.mahabharata-northern-recension
+type: text
+kind: text
+names:
+  en: Northern Recension of the Mahabharata
+summary: >-
+  Sukthankar groups several lines of transmission of the Mahabharata in the Northern recension. In the
+  Adiparvan he distinguishes a north-western group comprising Sharada and the related K version from the
+  eastern Nepali, Maithili and Bengali versions. Nilakantha's widely printed text is one of several
+  Devanagari versions.
+summaries:
+  kids: >-
+    Scholars compare handwritten copies to see which ones tell the story in similar ways. The Northern
+    recension is one large family of copies with several smaller groups inside it.
+  teen: >-
+    Script is a clue to the history of a copy. A scribe using Devanagari could copy a text written
+    in another script or combine readings from several sources.
+region: North India and Nepal (Kashmir, Nepal, Mithila, Bengal and the Devanagari-writing regions)
+datings:
+  - method: textual-internal
+    range: { earliest: "150 BCE", latest: "300 CE", precision: century, circa: true }
+    grade: C
+    label: "Possible divergence of the Northern branch in Hiltebeitel's reconstruction"
+    sources:
+      - { id: src.hiltebeitel-2011-dharma, locator: "pp. 11, 19" }
+    note: >-
+      Hiltebeitel traces the source carried south to an ancestor of the Sharada version. The interval is
+      inferred from his earliest proposed date for the epic and the start of the Kalabhra interregnum, by
+      which he thinks the southern reworking had already occurred.
+claims:
+  - text: >-
+      The north-western versions, Sharada and K, descend from a lost archetype that Sukthankar judged
+      shorter than any other known version, while the Nepali, Maithili and Bengali versions descend from a
+      separate eastern archetype.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "'Pedigree of Adiparvan Versions'" }
+  - text: >-
+      The dated northern copies in Sukthankar's Adiparvan apparatus range from 1511 to 1808. His list
+      begins with a Nepali copy of 1511, a K manuscript of 1519 and a Maithili copy of 1528.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vi, viii" }
+  - text: >-
+      Most Sanskrit quotations in the Old Javanese Adiparvan, dated around 1000 CE, occur in both
+      recensions. A few match specifically northern additions. Sukthankar infers a northern source for
+      this book and leaves open the question of the others.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxv-xxvi" }
+  - text: >-
+      Sukthankar describes Devanagari as the chief channel of contamination between versions: a Devanagari
+      manuscript may carry almost any version or a blend of several.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii, lxii-lxiii" }
+relations:
+  - { kind: part-of, target: text.mahabharata }
+tags: [mahabharata, recension, manuscripts, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

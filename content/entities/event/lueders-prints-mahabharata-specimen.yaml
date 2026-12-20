@@ -1,0 +1,35 @@
+id: event.lueders-prints-mahabharata-specimen
+type: event
+kind: science
+names:
+  en: Heinrich Lüders prints a specimen critical edition of the Mahabharata
+summary: >-
+  In 1908 Heinrich Lüders printed at Leipzig an eighteen-page specimen of a critical edition of the
+  Mahabharata, giving the first 67 stanzas of the Adiparvan with variant readings from 29 manuscripts in
+  European libraries. It was laid before the Copenhagen congress of orientalists that year.
+region: Leipzig and Copenhagen
+location: { name: "Leipzig", lat: 51.3397, lon: 12.3731 }
+datings:
+  - method: documentary
+    range: { earliest: "1908", latest: "1908", precision: year, circa: false }
+    grade: B
+    label: Druckprobe einer kritischen Ausgabe des Mahabharata, Leipzig 1908
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. ii" }
+claims:
+  - text: >-
+      The specimen, printed for private circulation with funds from the Göttingen academy, held the
+      constituted text of the opening stanzas, an appendix with the Brahma-Ganesha interpolation and its
+      variants, and a list of its manuscripts.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. ii" }
+  - text: >-
+      Sukthankar treats the specimen as a pioneering attempt to edit the epic critically.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. ii" }
+relations:
+  - { kind: related-to, target: event.academies-adopt-mahabharata-critical-edition, note: Prepared under the academies' scheme }
+tags: [mahabharata, critical-edition, indology, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

@@ -1,0 +1,43 @@
+id: person.nilakantha-chaturdhara
+type: person
+kind: person
+names:
+  en: Nilakantha Chaturdhara
+  iast: Nīlakaṇṭha Caturdhara
+  native: नीलकण्ठ चतुर्धर
+  qualifier: commentator on the Mahabharata
+summary: >-
+  Nilakantha Chaturdhara was a Brahmin scholar from Maharashtra. In the last quarter of the seventeenth
+  century he wrote the Bharatabhavadipa at Benares. Sukthankar describes the authority this commentary
+  enjoyed among Indian readers of the Mahabharata.
+region: Kopargaon on the Godavari (Maharashtra) and Varanasi
+location: { name: "Varanasi", lat: 25.3176, lon: 82.9739 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1676 CE", latest: "1700 CE", precision: decade, circa: true }
+    grade: B
+    label: "Active period: last quarter of the 17th century (Sukthankar)"
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxiii, lxv" }
+claims:
+  - text: >-
+      Sukthankar records him as the son of Govinda Suri and Phullambika, of the Chaturdhara (modern
+      Chaudhari) family of Kurparagrama, modern Kopargaon on the Godavari.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxv" }
+  - text: >-
+      Sukthankar associates Nilakantha with the Ganeshagita and tentatively attributes the
+      Mantrarahasyaprakashika to him.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxv" }
+  - text: >-
+      Sukthankar uses citations to put three scholars in order. Nilakantha knew Arjunamishra's work, and
+      Arjunamishra knew Devabodha's.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxvi" }
+relations: []
+tags: [mahabharata, commentator, sanskrit-scholarship, maharashtra]
+review: { status: draft, author: "claude-opus-5-5" }

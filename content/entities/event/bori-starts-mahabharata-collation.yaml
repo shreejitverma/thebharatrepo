@@ -25,6 +25,12 @@ claims:
     grade: B
     sources:
       - src.bori-publication-department
+  - text: >-
+      Sukthankar records that Sir Ramkrishna Gopal Bhandarkar inaugurated the work in April 1919 by formally
+      collating the opening invocation that stands at the head of some Mahabharata manuscripts.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. iii" }
 relations:
   - kind: related-to
     target: text.mahabharata

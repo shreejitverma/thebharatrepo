@@ -1,7 +1,7 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, and Phase 4 has begun with its first house, `house.lunar`; later phases are planned here.
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with its first house, `house.lunar`, and Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings); later phases are planned here.
 `house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 27, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
@@ -228,7 +228,11 @@ Choices made while building:
   The hub links its texts and the learning paths that step on its texts or its corpus.
 - The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
 - The Fixture epic's entities list the `mahabharata` corpus second, as the first fixture family lists `ramayana`, so the end-to-end build fills `/mahabharata`, and its cluster's hub is `/mahabharata`.
-  The fixture orders its events in its own corpus, so the hub's story shows the empty state there; the story is tested with unit tests.
+  The fixture orders its events in its own corpus, so none of them is an episode of a parvan and the hub's story shows the empty state while no real event is one; the story is tested with unit tests.
+  The real records cite the corpus default `mbh-ce`, so on `/mahabharata` the fixture's tellings are other tellings: its statements are named "As told in" their telling and every fixture line in a tree is numbered.
+  The fixture tree therefore draws no solid main-telling line end to end; `src/lib/epics/layout.test.ts` and `src/components/epics/TreeView.test.ts` cover that layout.
+  The hub links the real `mahabharata` cluster, the first registered for it that gathers something.
+  The end-to-end specs scope each assertion to the fixture's records (a house by name, a war by its heading, a cluster by its tooltip), so they hold however much real Mahabharata content exists.
 
 ## Phases
 

@@ -1,0 +1,31 @@
+id: text.ganguli-mahabharata-translation
+type: text
+kind: text
+names:
+  en: Kisari Mohan Ganguli's Mahabharata Translation
+  alternates:
+    - Ganguli Mahabharata
+summary: >-
+  Kisari Mohan Ganguli's English prose translation of the complete Mahabharata was published in
+  installments from 1883 to 1896. Pratap Chandra Roy issued it, and after his death his widow published the
+  last parts.
+datings:
+  - method: documentary
+    range: { earliest: "1883", latest: "1896", precision: year, circa: true }
+    grade: C
+    label: Work on the serial translation
+    sources:
+      - src.ganguli-mahabharata-motilal
+    note: The publisher describes translation and publication in instalments over this period.
+claims:
+  - text: >-
+      Pratap Chandra Roy issued the early instalments. His widow published the last ones, including the
+      one that named Ganguli as translator. The series ran from 1883 to 1896.
+    grade: B
+    sources:
+      - src.ganguli-mahabharata-motilal
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Complete English prose translation }
+  - { kind: related-to, target: event.ganguli-mahabharata-translation-finished, note: Completion of the publication in 1896 }
+tags: [mahabharata, translation, english, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }
