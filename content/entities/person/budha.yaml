@@ -54,6 +54,13 @@ bonds:
     speaker: person.rama
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.79.9" }
+  - bond: child-of
+    target: person.soma
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.4" }
 tags:
   - ramayana
   - deity

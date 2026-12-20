@@ -61,6 +61,7 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.59" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19" }
 bonds:
   - bond: child-of
     target: person.kuntibhoja
@@ -89,6 +90,21 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
+  - bond: child-of
+    target: person.shura
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-19" }
+    note: Pritha, one of the five daughters Shura has by his Bhoja queen.
+  - bond: child-of
+    target: person.kuntibhoja
+    role: father
+    parentage: adoptive
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.22" }
 tags:
   - mahabharata
   - kuru

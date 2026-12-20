@@ -93,6 +93,13 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.16" }
     note: >-
       The verse genealogy says Ila was both his mother and his father.
+  - bond: child-of
+    target: person.budha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.4" }
 tags:
   - ramayana
 review:

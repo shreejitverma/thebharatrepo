@@ -19,10 +19,18 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1-3" }
+  - text: >-
+      In the Harivamsha, Shura is the son of Devamidhusha by Ashmaki, and has ten sons by his Bhoja queen, Vasudeva the
+      eldest, and five daughters, Prithukirti, Pritha, Shrutadeva, Shrutashrava and Rajadhidevi.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-19" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14" }
 bonds:
   - bond: kin-of
     target: person.kuntibhoja
