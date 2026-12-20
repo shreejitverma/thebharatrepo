@@ -43,6 +43,8 @@ jobs:
 
   # One job per Playwright project, so each browser's run has its own timeout and the suite's wall time is the slowest
   # project rather than the sum. Every job builds for itself, since `next start` serves the production build to all projects.
+  # The four slowest projects run in two shards each (the config is fullyParallel, so tests split evenly): unsharded,
+  # Firefox took 22 minutes on main and hit the 25-minute timeout on a PR, and the suite grows with the content.
   e2e:
     name: Playwright and axe (${{ matrix.label }})
     runs-on: ubuntu-latest
@@ -51,13 +53,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { project: desktop, label: Chromium }
-          - { project: firefox, label: Firefox }
-          - { project: webkit, label: WebKit }
-          - { project: mobile, label: Pixel 7 }
-          - { project: iphone, label: iPhone 14 }
-          - { project: preview-desktop, label: debates preview on Chromium }
-          - { project: preview-mobile, label: debates preview on Pixel 7 }
+          - { project: desktop, label: Chromium, shard: 1/1 }
+          - { project: firefox, label: Firefox 1 of 2, shard: 1/2 }
+          - { project: firefox, label: Firefox 2 of 2, shard: 2/2 }
+          - { project: webkit, label: WebKit 1 of 2, shard: 1/2 }
+          - { project: webkit, label: WebKit 2 of 2, shard: 2/2 }
+          - { project: mobile, label: Pixel 7 1 of 2, shard: 1/2 }
+          - { project: mobile, label: Pixel 7 2 of 2, shard: 2/2 }
+          - { project: iphone, label: iPhone 14 1 of 2, shard: 1/2 }
+          - { project: iphone, label: iPhone 14 2 of 2, shard: 2/2 }
+          - { project: preview-desktop, label: debates preview on Chromium, shard: 1/1 }
+          - { project: preview-mobile, label: debates preview on Pixel 7, shard: 1/1 }
     # The visual snapshots in e2e/visual.spec.ts-snapshots were recorded in this image; any other Linux would rasterise text differently.
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
@@ -77,13 +83,14 @@ jobs:
       - name: Build with the e2e fixture draft (validation, offline verification gate, data export and its round trip, next build, search index)
         run: npm run build:e2e
       # The container runs as root but $HOME is owned by pwuser, and Firefox refuses to start in that state.
-      - run: npx playwright test --project=${{ matrix.project }}
+      - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}
         env:
           HOME: /root
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-${{ matrix.project }}
+          # Artifact names must be unique per run, so the shard index is part of the name.
+          name: playwright-report-${{ matrix.project }}-${{ strategy.job-index }}
           path: |
             playwright-report/
             test-results/
