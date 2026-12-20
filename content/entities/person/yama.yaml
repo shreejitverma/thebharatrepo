@@ -43,6 +43,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.54.28" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.10" }
 bonds:
   - bond: child-of
     target: person.surya
@@ -54,6 +55,13 @@ bonds:
       - { id: src.shah-1975-uttarakanda, locator: "7.20.17" }
     note: >-
       Ravana calls Yama, whom he sets out to fight, the son of the sun.
+  - bond: child-of
+    target: person.surya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.10" }
 tags:
   - ramayana
   - deity

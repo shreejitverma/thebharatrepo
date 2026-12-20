@@ -64,6 +64,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.14.10" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
 bonds:
   - bond: child-of
     target: person.kashyapa
@@ -76,6 +77,14 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.102.5" }
     note: >-
       Named Vivasvat in the genealogy.
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
 tags:
   - ramayana
   - deity
