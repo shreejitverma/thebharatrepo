@@ -1,7 +1,7 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, Phases 5 and 6 have begun with the frame-story events and the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), and Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings); later phases are planned here.
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, and the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), and Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings); later phases are planned here.
 `house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
 The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 27, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
