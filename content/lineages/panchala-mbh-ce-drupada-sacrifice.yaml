@@ -1,0 +1,26 @@
+# The brahmin's account at Ekachakra of how Drupada, son of Prishata, obtained a son and a daughter from the fire
+# of Yaja's rite (1.155). The passage calls Drupada Prishata's son (1.155.7), names the queen Prishati, at whose
+# request the children are to know no other mother (1.155.47-48), and names the twins of the fire (1.155.49-50).
+id: lineage.panchala-mbh-ce-drupada-sacrifice
+house: house.panchala
+telling: mbh-ce
+context: >-
+  A brahmin lodging with the Pandavas at Ekachakra tells them how Drupada, seeking a son who would kill Drona, had
+  the seers Yaja and Upayaja perform a rite from whose fire a son and a daughter were born.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.1-50" }
+members:
+  - entity: person.prishata
+    locator: "1.155.7"
+  - entity: person.drupada
+    link: child
+    locator: "1.155.7"
+  - entity: person.dhrishtadyumna
+    link: child
+    mother: { entity: person.prishati }
+    locator: "1.155.49"
+  - entity: person.draupadi
+    link: child
+    parent: person.drupada
+    mother: { entity: person.prishati }
+    locator: "1.155.50"
+review: { status: draft, author: claude-opus-5-5 }

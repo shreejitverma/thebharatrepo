@@ -1,0 +1,20 @@
+# The list of births in the Adi Parvan (1.57.86-104) gives the line of the seer Bharadvaja in two verses: Drona born
+# from his seed in a vessel, and Ashvatthaman born to Drona of the twin daughter of Sharadvat.
+id: lineage.bharadvaja-mbh-ce-list-of-births
+house: house.bharadvaja
+telling: mbh-ce
+context: >-
+  Vaishampayana, listing for Janamejaya the births of the heroes of the war, tells of the birth of Drona from the
+  seer Bharadvaja and of Ashvatthaman from Drona.
+source: { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.89-90" }
+members:
+  - entity: person.bharadvaja
+    locator: "1.57.89"
+  - entity: person.drona
+    link: child
+    locator: "1.57.89"
+  - entity: person.ashvatthaman
+    link: child
+    mother: { entity: person.kripi }
+    locator: "1.57.90"
+review: { status: draft, author: claude-opus-5-5 }
