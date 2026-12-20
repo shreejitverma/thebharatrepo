@@ -1,0 +1,41 @@
+id: person.arjunamishra
+type: person
+kind: person
+names:
+  en: Arjunamishra
+  iast: Arjunamiśra
+  native: अर्जुनमिश्र
+  qualifier: commentator on the Mahabharata
+summary: >-
+  Arjunamishra was an eastern Indian commentator on the Mahabharata and the Harivamsha, author of the
+  Bharatarthadipika. He came from a family of professional reciters of the epic and styled himself
+  Bharatacharya. He wrote after Devabodha and before Nilakantha; his exact date is unknown.
+region: Bengal
+datings:
+  - method: textual-internal
+    range: { earliest: "1201 CE", latest: "1400 CE", precision: century, circa: true }
+    grade: C
+    label: "Adolf Holtzmann: 13th or 14th century"
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
+    note: >-
+      Sukthankar reports this placement and notes that it was made without cogent reasons. He is certainly
+      earlier than Nilakantha, who cites him, and the earliest reported manuscript of his commentary is
+      dated about 1620 CE.
+claims:
+  - text: >-
+      His father Ishana was a reciter of the Mahabharata, called a prince of reciters, and appears to have
+      borne the title Bharatacharya, which Arjunamishra also uses in his colophons.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
+  - text: >-
+      Sukthankar counts him certainly an Easterner, whose commentary is based on the Bengali text of the
+      epic; he also wrote a commentary on the Purushasukta.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxii-lxiii" }
+relations:
+  - { kind: related-to, target: person.nilakantha-chaturdhara, note: Nilakantha cites Arjunamishra in his own commentary }
+tags: [mahabharata, commentator, bengal, sanskrit-scholarship]
+review: { status: draft, author: "claude-opus-5-5" }

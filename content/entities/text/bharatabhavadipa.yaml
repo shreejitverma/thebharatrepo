@@ -1,0 +1,63 @@
+id: text.bharatabhavadipa
+type: text
+kind: text
+names:
+  en: Bharatabhavadipa
+  iast: Bhāratabhāvadīpa
+  native: भारतभावदीप
+  alternates:
+    - Nilakantha's commentary on the Mahabharata
+summary: >-
+  The Bharatabhavadipa is Nilakantha Chaturdhara's Sanskrit commentary on the whole Mahabharata, written at
+  Benares in the last quarter of the seventeenth century. The Devanagari text it accompanies became the
+  vulgate of the epic, and the commentary long served in India as the standard guide to the poem.
+summaries:
+  kids: >-
+    Nilakantha wrote a long explanation of the Mahabharata in Sanskrit. The version of the epic printed with
+    it became the one most readers used for about two hundred years.
+  teen: >-
+    Before writing, Nilakantha compared many copies of the epic from different regions and he sometimes
+    notes their different readings. The Pune editors found his own text smooth but mixed, and used his notes
+    as evidence for older readings.
+region: Varanasi (Benares)
+location: { name: "Varanasi", lat: 25.3176, lon: 82.9739 }
+datings:
+  - method: textual-internal
+    range: { earliest: "1675 CE", latest: "1700 CE", precision: decade, circa: true }
+    grade: B
+    label: "Sukthankar: written at Benares in the last quarter of the 17th century"
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxv" }
+claims:
+  - text: >-
+      Nilakantha says that before writing he compared many manuscripts gathered from different parts of
+      India and consulted older commentaries; in about 125 places he cites readings and passages of other
+      versions.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxv" }
+  - text: >-
+      He refers to the earlier commentators Devabodha, Vimalabodha, Arjunamishra, Ratnagarbha and
+      Sarvajna-Narayana, and calls Devabodha an ancient authority.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxvi" }
+  - text: >-
+      Sukthankar judged the text Nilakantha used or prepared smooth and eclectic but inferior, an inclusive
+      text with a small southern element, and found most readings of the constituted text among the variants
+      Nilakantha records.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxvi" }
+  - text: >-
+      The Poona vulgate edited by Ramachandrashastri Kinjawadekar prints the Mahabharata with this
+      commentary.
+    grade: A
+    sources:
+      - src.kinjawadekar-mahabharatam-nilakantha
+relations:
+  - { kind: authored-by, target: person.nilakantha-chaturdhara }
+  - { kind: commented-on, target: text.mahabharata }
+  - { kind: related-to, target: text.mahabharata-northern-recension, note: "Accompanies the Devanagari version of Nilakantha, the vulgate" }
+tags: [mahabharata, commentary, vulgate, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

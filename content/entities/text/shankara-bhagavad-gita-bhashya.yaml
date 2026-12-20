@@ -1,0 +1,49 @@
+id: text.shankara-bhagavad-gita-bhashya
+type: text
+kind: dharma
+names:
+  en: Shankara's Commentary on the Bhagavad Gita
+  iast: Gītābhāṣya (Śaṅkara)
+  native: गीताभाष्य
+  alternates:
+    - Shankara's Gita Bhashya
+summary: >-
+  Shankara's commentary (bhashya) on the Bhagavad Gita reads the poem within Advaita Vedanta. With his
+  commentaries on the Brahmasutras and the principal Upanishads it forms the foundation of that school. It
+  shares the contested dates of its author.
+datings:
+  - method: textual-internal
+    range: { earliest: "788 CE", latest: "820 CE", precision: decade, circa: true }
+    grade: C
+    label: Conventional 788 to 820 CE chronology of Shankara
+    sources: [src.isayeva-1993-shankara-indian-philosophy, src.flood-1996-introduction-to-hinduism]
+    note: The commentary is dated with its author, whose conventional dates rest on later records.
+  - method: textual-internal
+    range: { earliest: "700 CE", latest: "750 CE", precision: decade, circa: true }
+    grade: C
+    label: Hajime Nakamura's earlier eighth-century placement of Shankara
+    sources: [src.nakamura-1983-early-vedanta, src.dalal-2021-shankara]
+    note: Nakamura places Shankara earlier on the chronology of the thinkers and texts connected with him.
+  - method: traditional-sampradaya
+    range: { earliest: "509 BCE", latest: "477 BCE", precision: year, circa: false }
+    grade: D
+    label: Kanchi and Dwaraka matha tradition of Shankara's lifetime
+    sources: [src.isayeva-1993-shankara-indian-philosophy]
+    note: The succession lists of these mathas count back to a founder born in 509 BCE who lived thirty-two years.
+claims:
+  - text: >-
+      Shankara's commentaries on the Brahmasutras, the principal Upanishads and the Bhagavad Gita together
+      form the foundational statement of Advaita Vedanta.
+    grade: B
+    sources: [src.isayeva-1993-shankara-indian-philosophy, src.flood-1996-introduction-to-hinduism]
+  - text: >-
+      The Gita, the principal Upanishads and the Brahmasutras make up the triple canon on which Shankara,
+      Ramanuja and Madhva each built a system of Vedanta, so the schools read the same poem in different
+      ways.
+    grade: B
+    sources: [src.malinar-2007-bhagavadgita-doctrines-contexts]
+relations:
+  - { kind: authored-by, target: person.adi-shankara }
+  - { kind: commented-on, target: text.bhagavad-gita }
+tags: [bhagavad-gita, commentary, advaita, vedanta]
+review: { status: draft, author: "claude-opus-5-5" }

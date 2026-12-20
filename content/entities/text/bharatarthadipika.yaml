@@ -1,0 +1,54 @@
+id: text.bharatarthadipika
+type: text
+kind: text
+names:
+  en: Bharatarthadipika
+  iast: Bhāratārthadīpikā
+  native: भारतार्थदीपिका
+  alternates:
+    - Arjunamishra's commentary on the Mahabharata
+    - Bharatasamgrahadipika
+summary: >-
+  The Bharatarthadipika, also called the Arthadipika, is Arjunamishra's Sanskrit commentary on the
+  Mahabharata, written in eastern India on the Bengali version of the text and extended to the Harivamsha.
+  It draws heavily on the older commentary of Devabodha and is earlier than Nilakantha, who cites it.
+region: Bengal
+datings:
+  - method: textual-internal
+    range: { earliest: "1201 CE", latest: "1400 CE", precision: century, circa: true }
+    grade: C
+    label: "Adolf Holtzmann: 13th or 14th century"
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
+    note: >-
+      Sukthankar reports Holtzmann's placement and notes that it was made without cogent reasons. The firm
+      evidence is relative: the commentary follows Devabodha's, precedes Nilakantha's of the late 17th
+      century, and its earliest reported manuscript is dated about 1620 CE.
+claims:
+  - text: >-
+      The name of the commentary is given variously as Bharatarthadipika, Mahabharatarthapradipika and
+      Bharatasamgrahadipika; its manuscripts, in Bengali or Devanagari script, are dated from the 17th
+      century onward, the earliest reported to about 1620 CE.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
+  - text: >-
+      Arjunamishra names Devabodha, Vimalabodha, Shandilya and Sarvajna-Narayana among his predecessors and
+      copied large parts of Devabodha's Jnanadipika, so that Sukthankar called his work a revised and
+      enlarged edition of it.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxiii, lxx" }
+  - text: >-
+      Arjunamishra treats the Harivamsha as an integral part of the epic, defends that view at length, and
+      comments on it as well.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxiii" }
+relations:
+  - { kind: authored-by, target: person.arjunamishra }
+  - { kind: commented-on, target: text.mahabharata }
+  - { kind: related-to, target: text.harivamsha, note: The commentary extends to the Harivamsha }
+  - { kind: related-to, target: text.mahabharata-northern-recension, note: Written on the Bengali version of the Northern recension }
+tags: [mahabharata, commentary, bengal, textual-transmission]
+review: { status: draft, author: "claude-opus-5-5" }

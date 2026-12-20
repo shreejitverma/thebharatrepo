@@ -1,0 +1,40 @@
+id: text.ramanuja-gita-bhashya
+type: text
+kind: dharma
+names:
+  en: Ramanuja's Commentary on the Bhagavad Gita
+  iast: Gītābhāṣya (Rāmānuja)
+  alternates:
+    - Ramanuja's Gita Bhashya
+summary: >-
+  Ramanuja's commentary on the Bhagavad Gita reads the poem within Vishishtadvaita Vedanta, in which selves
+  and the world are real and stand to God as a body to its self. It belongs with his Shribhashya on the
+  Brahmasutras and his Vedarthasangraha, and is dated with its author to the 11th and 12th centuries.
+datings:
+  - method: textual-internal
+    range: { earliest: "1017 CE", latest: "1157 CE", precision: decade, circa: true }
+    grade: C
+    label: Scholarly placement of Ramanuja in the 11th to 12th centuries
+    sources: [src.carman-1974-theology-of-ramanuja, src.lipner-1986-face-of-truth]
+    note: The commentary is dated with its author; scholars accept the 11th to 12th century setting.
+  - method: traditional-sampradaya
+    range: { earliest: "1017 CE", latest: "1137 CE", precision: year, circa: false }
+    grade: D
+    label: Shrivaishnava tradition of Ramanuja's lifetime
+    sources: [src.carman-1974-theology-of-ramanuja]
+    note: The hagiographies give Ramanuja a lifespan of 120 years.
+claims:
+  - text: >-
+      Ramanuja's major works include the Shribhashya on the Brahmasutras, the Vedarthasangraha and a
+      commentary on the Bhagavad Gita.
+    grade: B
+    sources: [src.carman-1974-theology-of-ramanuja, src.lipner-1986-face-of-truth]
+  - text: >-
+      He taught that selves and the material world are real and related to Brahman as body to soul.
+    grade: B
+    sources: [src.lipner-1986-face-of-truth]
+relations:
+  - { kind: authored-by, target: person.ramanuja }
+  - { kind: commented-on, target: text.bhagavad-gita }
+tags: [bhagavad-gita, commentary, vishishtadvaita, vedanta]
+review: { status: draft, author: "claude-opus-5-5" }
