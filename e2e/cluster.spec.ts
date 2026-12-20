@@ -98,11 +98,13 @@ test.describe('a wheel cluster', () => {
 
   test('is one mark in the River', async ({ page }) => {
     await openKaalchakra(page, '?view=river&win=0.2885,0.2900');
-    // Two fictional families share this window, each one cluster mark: this epic's and the Fixture epic's. River marks
-    // carry no id, so find this cluster's by its tooltip, which names the cluster and counts its entries.
+    // Three clusters share this window, each one mark: this epic's, the Fixture epic's and the real Mahabharata's, whose
+    // Lunar line (house.lunar) spans the ages before its war. River marks carry no id, so find this cluster's by its
+    // tooltip, which names the cluster and counts its entries.
     const clusters = page.locator(`.kc-river .kc-mark[data-cluster]`);
-    await expect(clusters).toHaveCount(2);
-    // On a phone the two marks overlap, so a real pointer reaches only the one on top: hover each mark by sending
+    const count = 3;
+    await expect(clusters).toHaveCount(count);
+    // On a phone the marks overlap, so a real pointer reaches only the one on top: hover each mark by sending
     // the pointer event to it directly (React derives onPointerEnter from pointerover), as the click below does.
     const hover = (i: number) => clusters.nth(i).locator('rect').last().dispatchEvent('pointerover');
     const tooltip = page.locator('.kc-tooltip');
@@ -111,7 +113,7 @@ test.describe('a wheel cluster', () => {
     // the tooltip to show the hovered mark (its text changes from the previous mark's) before reading it.
     let found = -1;
     let previous = '';
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < count; i++) {
       await hover(i);
       await expect.poll(tooltipText).not.toBe(previous);
       previous = await tooltipText();
