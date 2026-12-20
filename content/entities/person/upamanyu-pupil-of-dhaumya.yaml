@@ -1,0 +1,53 @@
+id: person.upamanyu-pupil-of-dhaumya
+type: person
+kind: person
+names:
+  en: Upamanyu (pupil of Dhaumya)
+  native: उपमन्यु
+  shared:
+    - Upamanyu
+  qualifier: pupil of Ayoda Dhaumya whose sight the Ashvins restore
+summary: >-
+  Upamanyu, a pupil of Ayoda Dhaumya, herds his teacher's cows and is forbidden in turn to eat his alms, to beg
+  again, to drink the cows' milk and even to drink the froth the calves spill. Starving, he eats leaves of the arka
+  plant, goes blind and falls into a well. At his teacher's word he praises the Ashvins, who restore his sight.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Each time Dhaumya finds him well fed, he takes away the means: first all his alms, then a second round of
+      begging, then the cows' milk, then the froth the calves let fall; fasting, Upamanyu eats arka leaves, is blinded
+      and falls into a well.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.33-52" }
+  - text: >-
+      He praises the Ashvins with verses; they offer him a cake, which he will not eat without first offering it to
+      his teacher, and pleased with his conduct they restore his sight and promise him golden teeth, while his
+      teacher's are of iron.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.58-77" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
+bonds:
+  - bond: pupil-of
+    target: person.ayoda-dhaumya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.32" }
+  - bond: boon-from
+    target: person.ashvins
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.76" }
+    note: He returns to his teacher with his sight restored by the Ashvins.
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

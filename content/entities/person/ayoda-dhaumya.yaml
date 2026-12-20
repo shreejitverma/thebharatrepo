@@ -1,0 +1,36 @@
+id: person.ayoda-dhaumya
+type: person
+kind: person
+names:
+  en: Ayoda Dhaumya
+  iast: Āyoda Dhaumya
+  native: आयोद धौम्य
+  shared:
+    - Dhaumya
+  qualifier: seer who tests his pupils Aruni, Upamanyu and Veda
+summary: >-
+  Ayoda Dhaumya is a seer with three pupils, Upamanyu, Aruni of Panchala and Veda, whose obedience he tests with
+  hard tasks: Aruni must stop a breach in a field dyke, Upamanyu must herd the cows while giving up every way of
+  feeding himself, and Veda must serve in the house for many years. Each test ends in the teacher's blessing.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      The prose turns from Janamejaya with the word "meanwhile" to a seer named Dhaumya Ayoda with three pupils,
+      Upamanyu, Aruni and Veda, and tells the three tests one after another, closing two of them with the words
+      "this was his test".
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.78" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.82" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.19" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

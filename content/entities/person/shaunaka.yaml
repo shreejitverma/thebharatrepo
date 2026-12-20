@@ -1,0 +1,42 @@
+id: person.shaunaka
+type: person
+kind: person
+names:
+  en: Shaunaka (of the Naimisha forest)
+  iast: Śaunaka
+  native: शौनक
+  shared:
+    - Shaunaka
+  qualifier: head of the twelve-year sacrificial session to which the epic is told
+summary: >-
+  Shaunaka is the kulapati, the head of the household of seers, whose twelve-year sacrificial session in the
+  Naimisha forest is the setting of the Mahabharata's outer frame. The seers wait for him to take his seat before
+  the bard Ugrashravas begins, and his questions, first about the line of Bhrigu and then about Astika, lead into
+  the epic's first tales.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      The seers tell the bard Ugrashravas to wait until Shaunaka, their kulapati, learned in divine tales and in the
+      lore of gods, men, serpents and gandharvas, has finished his rites and taken his seat, and then to answer
+      what he asks.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.4.1-10" }
+  - text: >-
+      Shaunaka first asks for the line of Bhrigu, and the bard recites it down to Shunaka, son of Ruru, whom he calls
+      Shaunaka's forebear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.3-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1" }
+tags:
+  - mahabharata
+  - narrator-frame
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

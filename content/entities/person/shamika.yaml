@@ -1,0 +1,35 @@
+id: person.shamika
+type: person
+kind: person
+names:
+  en: Shamika
+  iast: Śamīka
+  native: शमीक
+  qualifier: silent sage on whom Parikshit lays a dead snake, father of Shringin
+summary: >-
+  Shamika is a sage of Parikshit's realm who, keeping a vow of silence among the cattle, does not answer the king's
+  question about a wounded deer and lets him lay a dead snake on his shoulder. He forgives the insult, rebukes his
+  son Shringin for cursing the king, and sends his pupil Gauramukha to warn Parikshit.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Told of the curse, Shamika tells his son that ascetics who live safely under a king's protection must forgive
+      him, that Parikshit acted hungry, tired and unaware of the vow, that the curse cannot now prove false, and that
+      anger destroys an ascetic's merit; he then sends Gauramukha to the king with the
+      warning that Takshaka will come within seven nights.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.20-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.3-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.16-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.14" }
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-5

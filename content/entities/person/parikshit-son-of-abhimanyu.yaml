@@ -1,0 +1,85 @@
+id: person.parikshit-son-of-abhimanyu
+type: person
+kind: person
+names:
+  en: Parikshit (son of Abhimanyu)
+  iast: Parikṣit
+  native: परिक्षित्
+  shared:
+    - Parikshit
+  qualifier: son of Abhimanyu and Uttara, father of Janamejaya
+summary: >-
+  Parikshit, son of Abhimanyu and Uttara, is born after the Kurus have been all but destroyed and rules for sixty
+  years. Out hunting, he hangs a dead snake on the shoulder of a seer keeping a vow of silence, and the seer's son
+  Shringin curses him to die within seven nights by the serpent Takshaka. Despite a guarded palace, Takshaka
+  reaches him hidden in a fruit and kills him.
+summaries:
+  kids: >-
+    Parikshit was a grandson of the hero Arjuna and a good king. One day, tired from hunting, he angrily put a dead
+    snake on a silent sage. The sage's son cursed him to be bitten by the serpent king Takshaka within seven days,
+    and even a guarded tower could not save him.
+  teen: >-
+    Parikshit, Abhimanyu's son, inherits the Kuru kingdom when the Pandavas leave the world. The Adi Parvan tells
+    his death as the cause of the snake sacrifice: one act of anger against a silent sage, a curse from the sage's
+    hot-tempered son, and a serpent who outwits every guard. His son Janamejaya later seeks revenge.
+datings:
+  - { profile: mbh-war, phase: parikshit-reign }
+claims:
+  - text: >-
+      Janamejaya's ministers tell him that Parikshit, son of Abhimanyu, was born of Uttara when the Kurus had been
+      destroyed, was a pupil of Kripa in archery, and protected his subjects for sixty years before he died by the
+      serpent.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.45.11-15" }
+  - text: >-
+      Chasing a wounded deer, the exhausted Parikshit asks a sage among the cattle whether he has seen it, and when the
+      sage, under a vow of silence, does not answer, he lifts a dead snake on the tip of his bow and lays it on the
+      sage's shoulder; the sage's son Shringin, taunted by his friend Krisha, curses him to be taken to Yama by
+      Takshaka within seven nights.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.13-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.36.23-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11-14" }
+  - text: >-
+      Warned by the sage Shamika's pupil Gauramukha, Parikshit lives in a palace on a single pillar ringed with
+      physicians and brahmins; Takshaka buys off the healer Kashyapa on the road, sends serpents disguised as ascetics
+      with fruit, and, hidden as a small worm in the fruit the king picks up, coils round him and kills him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.13-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.38.28-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.39.17-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5" }
+  - text: >-
+      Michael Witzel reads the Kuntapa hymns of the Atharvaveda as praising a Kuru king Parikshit, and treats him and
+      a Janamejaya as kings of the early Kuru state; whether these Vedic kings are the epic's Parikshit and
+      Janamejaya is a separate question that the evidence does not settle.
+    grade: C
+    sources:
+      - src.witzel-1997-early-sanskritization-kuru
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.8" }
+bonds:
+  - bond: cursed-by
+    target: person.shringin
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.37.15" }
+    note: The son curses him for the dead snake laid on his father, who did not know of it.
+  - bond: slain-by
+    target: person.takshaka
+    telling: mbh-ce
+    event: event.parikshit-killed-by-takshaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5

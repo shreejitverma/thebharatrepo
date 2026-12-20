@@ -1,0 +1,40 @@
+id: person.lomaharshana
+type: person
+kind: person
+names:
+  en: Lomaharshana
+  iast: Lomaharṣaṇa
+  native: लोमहर्षण
+  alternates:
+    - Romaharshana
+  qualifier: bard and pupil of Vyasa, father of Ugrashravas
+summary: >-
+  Lomaharshana is a bard and a pupil of Vyasa, and the father of Ugrashravas, who tells the Mahabharata in the
+  Naimisha forest. His son says he learned the old lore from him: Lomaharshana had told the tale of Astika to
+  brahmins who asked for it, and the seers recall that he had studied all the Puranas.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Ugrashravas says that his father Lomaharshana, the wise pupil of Vyasa, once told the tale of Astika when
+      brahmins asked him, and that he tells it as he heard it from him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.7-8" }
+  - text: >-
+      Shaunaka asks the bard whether he has studied the whole of the old lore as his father did, saying the seers had
+      heard its tales from Lomaharshana before.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1" }
+tags:
+  - mahabharata
+  - narrator-frame
+  - suta
+review:
+  status: draft
+  author: claude-opus-5-5

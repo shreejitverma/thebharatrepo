@@ -1,0 +1,31 @@
+id: person.vapushtama
+type: person
+kind: person
+names:
+  en: Vapushtama
+  iast: Vapuṣṭamā
+  native: वपुष्टमा
+  qualifier: daughter of Suvarnavarman of Kashi, wife of Janamejaya
+summary: >-
+  Vapushtama is the wife of Janamejaya. When the young king has grown, his ministers ask Suvarnavarman, king of
+  Kashi, for her hand; he gives her, and Janamejaya, delighting in her as Pururavas once did in Urvashi, thinks of
+  no other woman.
+datings:
+  - { profile: mbh-war, phase: janamejaya }
+claims:
+  - text: >-
+      Janamejaya's ministers seek Vapushtama from Suvarnavarman of Kashi, who gives her after due enquiry, and the
+      king takes his pleasure with her in lakes and flowering woods.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.8-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.8" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-5
