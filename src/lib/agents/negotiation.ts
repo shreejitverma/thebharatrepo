@@ -1,6 +1,8 @@
 /**
- * Serving the Markdown renditions (scripts/build-agent-files.ts writes them to public/ at page path + ".md") without
- * any server code, through next.config.ts routing that Vercel runs as static routes:
+ * Serving the Markdown renditions (scripts/build-agent-files.ts writes them to public/ at page path + ".md"). The
+ * rules here are applied by the Cloudflare Worker in production (src/lib/hosting/worker.ts) and by next.config.ts for
+ * `next start`. A Vercel build leaves out every rule that depends on the Accept header, because Vercel's edge cache
+ * does not vary on it: there the renditions are reachable only at their .md addresses.
  *
  * - Content negotiation: a request for a content page whose Accept header names text/markdown is rewritten, before
  *   the filesystem is checked, to the page's .md file. Browsers never send text/markdown, so they get the page.

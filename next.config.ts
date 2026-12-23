@@ -69,7 +69,7 @@ const serverConfig: NextConfig = {
    * Two kinds of rewrite, in this order:
    *
    * 1. beforeFiles: an English content page requested with `Accept: text/markdown` is served its Markdown rendition
-   *    (src/lib/agents/negotiation.ts), a static file in public/, so Vercel serves it with no function. These run
+   *    (src/lib/agents/negotiation.ts), a static file in public/. Left out on Vercel (see below). These run
    *    before the filesystem and before the language rewrites, and only match unprefixed English paths, so a
    *    /hi/... page is never rewritten to Markdown (English is the only language with renditions).
    * 2. afterFiles: every route lives under app/[lang] (src/i18n/locales.ts). The default language keeps its

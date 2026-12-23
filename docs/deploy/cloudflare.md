@@ -138,6 +138,10 @@ An export does not change while it is served, so nothing is lost.
 ## Differences from Vercel
 
 `next start` routes by the rules in `next.config.ts` that Vercel built from, so it stands for Vercel here (Vercel itself differs where noted).
+The largest exception is Markdown: `next start` and the Worker answer `Accept: text/markdown`, and Vercel does not.
+When `VERCEL` is set, `next.config.ts` leaves out the Markdown rewrites and the header rules that depend on `Accept`, because Vercel's edge cache does not vary on that header.
+On Vercel every page URL is HTML, and the Markdown is reachable only at `<page>.md` (`/home.md` for the home page).
+Content pages there name it only in `<link rel="alternate">`, without the `Link` header; the home page keeps its `Link` header.
 `scripts/compare-hosts.ts` asks `next start` and the Cloudflare build for the same URLs and compares status, redirect target, content type, `Link`, `Content-Signal`, immutable caching, and the body.
 Run on 2026-12-06 over 1,304 URLs (every site page in both languages, the agent discovery files and Worker endpoints, every alias redirect of both kinds in both languages, samples of every content kind as page, `.md` and negotiated, trailing slashes, `/en/...`, unknown addresses, open data, the search index, fonts, build assets, `HEAD` requests, `robots.txt`, `sitemap.xml` and `llms.txt` byte for byte, every Atom feed and every Open Graph image), it found no difference outside this list.
 A page is compared by its language, title, meta description, `og:image`, feed link, canonical and `hreflang` links, `<h1>`, Markdown link and robots meta, so the social and search metadata cannot drift between hosts.
@@ -326,9 +330,9 @@ Steps 1 to 5 were done for production on 2026-12-06, and are needed again only f
 4. GitHub secrets.
    Repository, Settings, Secrets and variables, Actions, New repository secret: `CLOUDFLARE_API_TOKEN` (the token) and `CLOUDFLARE_ACCOUNT_ID` (the account ID from the Workers & Pages overview).
 5. First deploy.
-   Merge to `main`, or re-run the latest `main` workflow; `deploy-cloudflare` creates the Worker.
+   While `www` does not reach the Worker (a new account or a deleted Worker), deploy from a laptop, from an up-to-date checkout of `main` with its whole history.
+   The `deploy-cloudflare` job cannot do it: its last step checks `https://www.thebharatrepo.com`, so until the hostname is attached the check fails, the job runs `wrangler rollback`, and it ends red.
    The first upload is the whole site (1,872 MiB on 2026-12-23); later ones are the changed files.
-   To deploy from a laptop instead:
 
    ```sh
    npm ci
@@ -337,6 +341,8 @@ Steps 1 to 5 were done for production on 2026-12-06, and are needed again only f
    CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npm run deploy:cloudflare -- production
    ```
 
+   Then follow [Attaching the hostname again](#attaching-the-hostname-again).
+   When only the token is new and `www` still reaches the Worker, merge to `main` or re-run the latest `main` workflow instead.
 6. Pull request previews, optional, after the Worker exists.
    Repository, Settings, Secrets and variables, Actions, Variables: `CLOUDFLARE_PREVIEWS` = `true`.
    It was not set on 2026-12-23.
@@ -353,7 +359,10 @@ The project builds again but serves no production host.
 For a new Worker, account or zone, or after the route was removed.
 Steps 1 to 3 change nothing for visitors.
 
-1. Deploy and confirm the Worker is current: the `deploy-cloudflare` job of the latest `main` run is green.
+1. Deploy the current `main` from a laptop, with the commands under step 5 of [One-time setup](#one-time-setup), and confirm that it is the active version: Workers & Pages, `thebharatrepo`, Deployments shows the commit in the version's message.
+   Do not wait for a green `deploy-cloudflare` job: while `www` is not on the Worker, its production check fails and it rolls the Worker back to the previous version.
+   A merge to `main` before step 4 is rolled back in the same way, so deploy from the laptop again after one.
+   A new Worker also needs `OAUTH_SIGNING_KEY` ([Secrets and owner steps](#secrets-and-owner-steps)), or the OAuth metadata answers 503 and the production check fails even with the hostname attached.
 2. Verify on the workers.dev address against `next start`, from a checkout of the deployed commit, with no `CONTENT_ROOTS`:
 
    ```sh
@@ -392,6 +401,7 @@ Steps 1 to 3 change nothing for visitors.
    Expect: no `x-vercel-id` header on the first; `308` to `/archive/concept/ghaggar-hakra-sarasvati-debate`; `text/markdown; charset=utf-8` with `vary: Accept`; `404`; the apex redirecting to `www`; and `RESULT PASS`.
    Then load the site in a browser, search, and switch language.
    Watch Workers & Pages, `thebharatrepo`, Observability for errors for the next hour.
+   Then re-run the latest `main` workflow: `deploy-cloudflare` can pass again, and CI deploys as before.
 
 ## Rollback
 
@@ -405,6 +415,8 @@ Steps 1 to 3 change nothing for visitors.
 
 Rollback to Vercel works only while the Vercel project exists, is not paused and can deploy `main`.
 Vercel has no Markdown negotiation and no [agent endpoints](#agent-endpoints), so `scripts/verify-production.sh` fails against it, and with it the production monitor and the check after each deploy.
+The `deploy-cloudflare` job then rolls the Worker back after every merge to `main` and ends red, so the Worker stays on an old version while Vercel serves the site.
+To return to Cloudflare, start at step 1 of [Attaching the hostname again](#attaching-the-hostname-again), which deploys the current `main` before the hostname moves.
 
 ## Production checks
 
@@ -425,8 +437,9 @@ Until then it is the only way back to a second host.
 If it is decommissioned:
 
 1. Remove the last dependency on Vercel's address, the DNS records left in place at the cutover.
-   Either move `www` to a Custom Domain ([Attaching the hostname again](#attaching-the-hostname-again)), or keep the route and point the proxied records at the discard address (`AAAA 100::`), an older pattern Cloudflare's documentation still describes.
-   The apex record stays proxied either way.
+   For `www`, either move it to a Custom Domain ([Attaching the hostname again](#attaching-the-hostname-again)), or keep the route and replace the record with one for the discard address (`AAAA 100::`), an older pattern Cloudflare's documentation still describes.
+   For the apex, replace the record with `AAAA 100::` in both cases: a Custom Domain on `www` does not change it, and it would go on holding Vercel's address.
+   Keep every `AAAA 100::` record proxied, so that the route and the apex redirect rule see the traffic.
 2. Disconnect the Vercel project from the repository, then delete the project.
 3. In a follow-up change: remove `vercel.json`, the `VERCEL` branches of `src/lib/hosting/target.ts` and their tests, the server configuration in `next.config.ts` if `next start` is no longer wanted as the test reference, and the Vercel notes in `README.md`; point the `e2e` and `lighthouse` CI jobs at the Cloudflare build (`E2E_TARGET=cloudflare`).
 4. Optionally list the hostnames in `wrangler.jsonc` (`routes`), which makes the configuration the record of where the Worker is attached; the deploy token then also needs Zone, Workers Routes, Edit.
