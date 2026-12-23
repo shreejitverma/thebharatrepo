@@ -1,0 +1,45 @@
+id: artifact.inexhaustible-quivers
+type: artifact
+kind: dharma
+names:
+  en: "Inexhaustible quivers of Arjuna"
+  iast: "Akṣayyau maheṣudhī"
+  native: अक्षय्यौ महेषुधी
+summary: >-
+  In the Mahabharata, the two great quivers that Varuna gives Arjuna with the bow Gandiva, whose arrows never run
+  out. They go back into the water with the bow at the end of his life.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Arjuna asks Agni for arrows that will not be used up however fast he shoots, and Varuna gives him two
+      inexhaustible quivers with the bow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.215.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.20" }
+  - text: >-
+      Shiva, disguised as a hunter, takes the bow and the quivers from him in their fight and then gives them
+      back as his by right.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.163.44" }
+  - text: >-
+      When robbers attack the women of Dvaraka the arrows, once without end, are used up, and he fights on
+      with the end of his bow; later he throws the quivers into the water after the bow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.58-60" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.1.40" }
+relations:
+  - { kind: related-to, target: artifact.gandiva, note: "Given and given back with the bow." }
+  - { kind: related-to, target: person.arjuna, note: "Their bearer." }
+  - { kind: related-to, target: person.varuna, note: "Gives them." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.7" }
+tags: [mahabharata, weapon]
+review: { status: draft, author: claude-opus-5-6 }

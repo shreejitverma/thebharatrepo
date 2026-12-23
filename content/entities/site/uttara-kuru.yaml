@@ -52,12 +52,22 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.42.38-41" }
+  - text: >-
+      In the Mahabharata Arjuna's northern campaign ends at the land of the northern Kurus, whose gatekeepers
+      say that no human can see it and give him divine cloth and ornaments as tribute; Sanjaya describes it as
+      a land beside Meru whose trees bear milk, clothes and jewels.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.25.7-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.8.2-6" }
 relations:
   - { kind: related-to, target: person.bharadvaja }
   - { kind: related-to, target: person.kubera }
+  - { kind: related-to, target: event.pandavas-conquer-the-quarters, note: "Arjuna's campaign ends at its gate." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.85.16" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.25.11" }
 tags: [ramayana, region, cosmography]
 review: { status: draft, author: claude-opus-5-5 }

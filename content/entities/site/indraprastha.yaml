@@ -1,0 +1,56 @@
+id: site.indraprastha
+type: site
+kind: site
+names:
+  en: "Indraprastha"
+  iast: "Indraprastha"
+  native: इन्द्रप्रस्थ
+  alternates:
+    - "Khandavaprastha"
+    - "Shakraprastha"
+  qualifier: "city of the Pandavas on the Yamuna"
+summary: >-
+  In the Mahabharata, the walled city the Pandavas lay out at Khandavaprastha when Dhritarashtra gives them half
+  the kingdom, and from which Yudhishthira rules until the dice game. Geographers place it at Indrapat, the ground
+  of the Purana Qila in Delhi.
+region: "On the Yamuna, in epic geography"
+location: { name: "Purana Qila, Delhi (Dey's identification)", lat: 28.6093, lon: 77.2436 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Dhritarashtra tells Yudhishthira to live at Khandavaprastha with half the kingdom; the brothers go to
+      that wild forest, measure out a city with moats like the sea and high ramparts, and it shines as
+      Indraprastha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.24-35" }
+  - text: >-
+      In the campaigns before the Rajasuya, Yudhishthira stays at Khandavaprastha while his brothers march,
+      and the city they bring the tribute back to is called Shakraprastha in Arjuna's case and Indraprastha in
+      Bhima's and Nakula's.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.25.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.27.28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.18" }
+  - text: >-
+      N. L. Dey places the city between the Kotla of Firuz Shah and Humayun's tomb and finds its name in
+      Indrapat, a popular name of the Purana Qila; B. C. Law also gives Indrapat near Delhi. The
+      identification rests on the name and on tradition, and neither author offers it as evidence for the date
+      of the epic city.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
+      - { id: src.law-1954-historical-geography, locator: "p. 86" }
+relations:
+  - { kind: related-to, target: event.indraprastha-founded, note: "The founding of the city." }
+  - { kind: related-to, target: event.yudhishthira-rajasuya, note: "The sacrifice is held there." }
+  - { kind: related-to, target: polity.kuru-kingdom, note: "The epic makes the city the seat of half the Kuru realm; the archive's polity record is the historical kingdom." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.199.35" }
+tags: [mahabharata, city, delhi]
+review: { status: draft, author: claude-opus-5-6 }

@@ -1,0 +1,41 @@
+id: artifact.karna-unfailing-spear
+type: artifact
+kind: dharma
+names:
+  en: "Unfailing spear of Karna"
+  iast: "Amoghā śakti"
+  native: अमोघा शक्ति
+  alternates:
+    - "Vasavi Shakti"
+  qualifier: "given by Indra for his armour and earrings"
+summary: >-
+  In the Mahabharata, the spear Indra gives Karna in exchange for his armour and earrings. It will kill one enemy
+  and then go back to Indra. Karna keeps it for Arjuna and has to use it on Ghatotkacha in the night battle.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Indra will give anything but his thunderbolt, and Karna chooses the spear; in Karna's hand it will kill
+      one mighty enemy and return to Indra, and if he throws it while he has other weapons or is not in danger
+      of his life it will fall on him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.294.19-35" }
+  - text: >-
+      In the night battle, as Ghatotkacha destroys their army by magic, the Kurus beg Karna to use the spear
+      he has kept for years to kill Arjuna; it burns the magic, breaks the rakshasa's heart and flies up among
+      the stars.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.48-60" }
+relations:
+  - { kind: related-to, target: person.karna, note: "Its bearer." }
+  - { kind: related-to, target: person.indra, note: "Gives it." }
+  - { kind: related-to, target: person.ghatotkacha, note: "Killed with it." }
+  - { kind: related-to, target: person.arjuna, note: "Karna keeps it for him." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.20" }
+tags: [mahabharata, weapon]
+review: { status: draft, author: claude-opus-5-6 }

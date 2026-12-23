@@ -1,0 +1,47 @@
+id: artifact.karna-armour-and-earrings
+type: artifact
+kind: dharma
+names:
+  en: "Armour and earrings of Karna"
+  iast: "Karṇasya kavacakuṇḍale"
+  native: कर्णस्य कवचकुण्डले
+  alternates:
+    - "Karna's kavacha and kundala"
+summary: >-
+  In the Mahabharata, the golden armour and the earrings with which Karna, son of the Sun, is born. They make him
+  safe from death, until Indra comes as a brahmin to beg for them and Karna cuts them from his body.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Karna is born to Kunti and the Sun wearing natural armour, his face lit by earrings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.8-11" }
+  - text: >-
+      The Sun warns Karna that Indra will come disguised to help the Pandavas and tells him to offer other
+      gifts instead; Karna tells Indra that with his natural armour and his earrings born of the nectar no one
+      can kill him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.284.10-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.294.10-12" }
+  - text: >-
+      Karna asks for an unfailing spear in exchange and that his body not be left ugly; he smiles as he cuts
+      away the armour and gives it wet to Indra with the earrings, and for that act he is called Vaikartana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.294.17-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.17-21" }
+relations:
+  - { kind: related-to, target: person.karna, note: "Born with them." }
+  - { kind: related-to, target: person.surya, note: "His father, who warns him." }
+  - { kind: related-to, target: person.indra, note: "Begs them from him." }
+  - { kind: related-to, target: event.karna-gives-armor, note: "The gift." }
+  - { kind: related-to, target: artifact.karna-unfailing-spear, note: "Given in exchange." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.11" }
+tags: [mahabharata, armour]
+review: { status: draft, author: claude-opus-5-6 }

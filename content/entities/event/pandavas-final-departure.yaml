@@ -17,6 +17,27 @@ summaries:
     The dog that accompanies them becomes a test of Yudhishthira's willingness to abandon a
     companion.
 region: "Hastinapura and the route toward the Himalayas in epic geography"
+routes:
+  - label: "The Pandavas' last journey, in traditional geography"
+    kind: journey
+    path:
+      - [78.02, 29.17]
+      - [91.7539, 26.1806]
+      - [68.9686, 22.2403]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.1.23-31; 17.1.41-44; 17.2.1-2" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Hastinapura" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Lohitya" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvarika" }
+    note: >-
+      Stops in the text's order: Hastinapura, the Lauhitya in the east, and Dvaraka in the west, which they
+      see covered by the sea. The text calls the Lauhitya a sea of water and names no place on it; N. L. Dey
+      gives Lohitya as the Brahmaputra, and the point is shown at Guwahati, where he cites Kalidasa for the
+      river as the border of Pragjyotisha. Between the two the brothers
+      go south and then south-west along the salt sea without a named stop. From Dvaraka they turn north to
+      Himavat, cross a sea of sand and see Mount Meru; the text gives no point there, so the line ends at
+      Dvaraka.
 datings:
   - { profile: mbh-war, phase: yadava-end }
 claims:

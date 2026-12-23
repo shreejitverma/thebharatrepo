@@ -1,0 +1,49 @@
+id: artifact.maya-hall
+type: artifact
+kind: dharma
+names:
+  en: "Assembly hall built by Maya"
+  iast: "Mayasabhā"
+  native: मयसभा
+  alternates:
+    - "Mayasabha"
+summary: >-
+  In the Mahabharata, the hall the asura Maya builds for Yudhishthira at Indraprastha out of gratitude to Arjuna,
+  with jewels he fetches from Lake Bindu. Its crystal floors and pools deceive the eye, and Duryodhana's fall
+  there feeds his envy.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Maya fetches crystal building stuff that had belonged to the danava king Vrishaparvan from Lake Bindu,
+      north of Kailasa, and with it builds a jewelled hall ten thousand cubits round, finished in fourteen
+      months.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.1-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.34" }
+  - text: >-
+      Eight thousand sky-going rakshasas called Kinkaras guard and carry it, and kings who come to its
+      gem-lined lotus pool do not know it for water and fall in.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.25-30" }
+  - text: >-
+      Duryodhana takes a crystal floor for water and a pool for floor, is laughed at, and goes home burning
+      with envy.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.1-13" }
+relations:
+  - { kind: related-to, target: event.maya-builds-the-hall, note: "Its building." }
+  - { kind: related-to, target: event.duryodhana-in-maya-hall, note: "Duryodhana is deceived there." }
+  - { kind: related-to, target: person.yudhishthira, note: "Built for him." }
+  - { kind: related-to, target: site.indraprastha, note: "It stands in the city." }
+  - { kind: related-to, target: person.vrishaparvan, note: "Its crystal had been his." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.17" }
+tags: [mahabharata, hall, architecture]
+review: { status: draft, author: claude-opus-5-6 }

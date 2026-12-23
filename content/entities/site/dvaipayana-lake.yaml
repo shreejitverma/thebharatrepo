@@ -1,0 +1,48 @@
+id: site.dvaipayana-lake
+type: site
+kind: site
+names:
+  en: "Lake Dvaipayana"
+  iast: "Dvaipāyanahrada"
+  native: द्वैपायनह्रद
+  alternates:
+    - "Dvaipayana Hrada"
+summary: >-
+  In the Mahabharata, the lake in which Duryodhana hides after his army is destroyed, holding the water still by
+  magic, until Yudhishthira's taunts bring him out to fight Bhima. Tradition places it at the great tank of
+  Thanesar.
+region: "Near Kurukshetra, in epic geography"
+location: { name: "Brahma Sarovar, Thanesar (Dey's identification)", lat: 29.9613, lon: 76.8274 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Duryodhana leaves the field on foot with his mace, enters the lake and stiffens its water by his own
+      magic, and his three surviving warriors speak to him as he lies in it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.29.7-10" }
+  - text: >-
+      Yudhishthira comes with his brothers to the lake, which the text names Dvaipayana and likens to a second
+      ocean, shows Krishna the water Duryodhana has stilled by magic and swears that he will not escape alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.29.53-57" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.30.1-5" }
+  - text: >-
+      N. L. Dey equates the lake with Ramahrada, the sacred tank at Thanesar also called Brahmasara, and
+      derives the name from the island in its middle.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvaipayana-hrada" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Ramahrada" }
+relations:
+  - { kind: related-to, target: site.samantapanchaka, note: "The duellists walk from the lake to Samantapanchaka (9.54.7-12)." }
+  - { kind: related-to, target: person.duryodhana, note: "Hides in the lake." }
+  - { kind: related-to, target: person.yudhishthira, note: "Calls him out of it." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.29.53" }
+tags: [mahabharata, lake]
+review: { status: draft, author: claude-opus-5-6 }

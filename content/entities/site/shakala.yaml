@@ -1,0 +1,41 @@
+id: site.shakala
+type: site
+kind: site
+names:
+  en: "Shakala"
+  iast: "Śākala"
+  native: शाकल
+  qualifier: "city of the Madras"
+summary: >-
+  In the Mahabharata, the city of the Madras, where Nakula wins his uncle Shalya over by affection. Karna speaks
+  of it with contempt when he quarrels with Shalya during the war. It is commonly identified with Sialkot.
+region: "In the Madra country, in epic geography"
+location: { name: "Sialkot, Punjab, Pakistan (Fleet's identification)", lat: 32.4945, lon: 74.5416 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Nakula comes to Shakala, the city of the Madras, and wins over his maternal uncle Shalya in friendship,
+      who honours him and gives him many jewels.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.13-14" }
+  - text: >-
+      Karna, answering Shalya's taunts, repeats abuse of the people of the Bahlika country and names the city
+      of Shakala and the river Apaga. The passage is his invective, not a description by the narrator.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.30.13-16" }
+  - text: >-
+      N. L. Dey reports several proposals and accepts J. F. Fleet's, which places the city at Sialkot.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sakala" }
+relations:
+  - { kind: related-to, target: person.shalya, note: "King of the Madras." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.13" }
+tags: [mahabharata, city, madra]
+review: { status: draft, author: claude-opus-5-6 }

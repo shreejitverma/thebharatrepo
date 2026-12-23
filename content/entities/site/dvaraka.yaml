@@ -1,0 +1,58 @@
+id: site.dvaraka
+type: site
+kind: site
+names:
+  en: "Dvaraka"
+  iast: "Dvārakā"
+  native: द्वारका
+  alternates:
+    - "Dvaravati"
+    - "Kushasthali"
+  qualifier: "Krishna's city on the western sea"
+summary: >-
+  In the Mahabharata and the Harivamsha, the fortified city on the western sea to which Krishna leads the Yadavas
+  from Mathura, and which the sea covers after their end. Tradition places it at Dwarka in Gujarat; some place the
+  older city near Girnar.
+region: "On the western sea, in epic geography"
+location: { name: "Dwarka, Gujarat (traditional site)", lat: 22.2403, lon: 68.9686 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that the Yadavas, afraid of Jarasandha, left Mathura for the west and settled
+      again at Kushasthali, which Raivata adorns, with a fort hard even for gods to take.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.47-52" }
+  - text: >-
+      In the Harivamsha the sea draws back twelve yojanas at Krishna's request and Vishvakarman builds the
+      city there by the power of his mind.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.35-44" }
+    telling: harivamsha-ce
+  - text: >-
+      N. L. Dey identifies the city with Dwarka in Gujarat. B. C. Law writes that it lay at first near Mount
+      Girnar and was recognised only later as Dwarka on the coast of Kathiawar.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvarika" }
+      - { id: src.law-1954-historical-geography, locator: "p. 282" }
+  - text: >-
+      A. S. Gaur and colleagues published twenty stone anchors from the waters off Dwarka. Such finds show
+      seafaring at the place and are a separate matter from the epic's account of Krishna's city.
+    grade: B
+    sources:
+      - src.gaur-2001-dwarka-stone-anchors
+relations:
+  - { kind: related-to, target: event.dvaraka-established, note: "The founding of the city." }
+  - { kind: related-to, target: event.dvaraka-submerged, note: "The sea covers it." }
+  - { kind: related-to, target: person.krishna, note: "Leads the Yadavas there." }
+  - { kind: related-to, target: site.mathura, note: "The Yadavas come from Mathura." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.103" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.26" }
+tags: [mahabharata, harivamsha, city, yadava]
+review: { status: draft, author: claude-opus-5-6 }

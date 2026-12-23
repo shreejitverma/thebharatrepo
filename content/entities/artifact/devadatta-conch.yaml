@@ -1,0 +1,45 @@
+id: artifact.devadatta-conch
+type: artifact
+kind: dharma
+names:
+  en: "Devadatta conch"
+  iast: "Devadatta"
+  native: देवदत्त
+  qualifier: "the conch of Arjuna"
+summary: >-
+  In the Mahabharata, the conch of Arjuna. The Sabha Parvan has Maya bring it from Lake Bindu for him; in the
+  Aranyaka Parvan Arjuna says the gods gave it to him in heaven for his war on the danavas. He blows it at the
+  opening of the Gita.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Maya tells Arjuna of Varuna's great conch Devadatta, kept at Lake Bindu near Mainaka, fetches it and
+      gives it to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.16-18" }
+  - text: >-
+      Arjuna tells his brothers another account: before he went against the Nivatakavachas the gods gave him
+      the sea-born conch Devadatta, with which Indra had won the worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.165.20-23" }
+  - text: >-
+      He blows it beside Krishna's Panchajanya as the armies face each other at Kurukshetra, and had blown it
+      when the Kurus retreated from Virata's cattle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.61.28" }
+relations:
+  - { kind: related-to, target: person.arjuna, note: "Its bearer." }
+  - { kind: related-to, target: event.maya-builds-the-hall, note: "Maya brings it for Arjuna." }
+  - { kind: related-to, target: event.krishna-teaches-arjuna, note: "Blown as the teaching opens." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.7" }
+tags: [mahabharata, conch]
+review: { status: draft, author: claude-opus-5-6 }
