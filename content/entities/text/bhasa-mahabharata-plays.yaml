@@ -1,0 +1,47 @@
+id: text.bhasa-mahabharata-plays
+type: text
+kind: text
+names:
+  en: Mahabharata plays ascribed to Bhasa
+  iast: Bhāsa-Mahābhārata-nāṭakāni
+  native: भासस्य महाभारतनाटकानि
+summary: >-
+  Six short Sanskrit plays on the Mahabharata belong to the thirteen published at Trivandrum from 1912 and ascribed to
+  Bhasa: Urubhanga, Karnabhara, Dutavakya, Dutaghatotkacha, Madhyamavyayoga and Pancharatra. Each takes one situation
+  from the epic and changes it freely; in Pancharatra the cousins make peace and the war never comes. Whether one poet
+  wrote all thirteen plays is debated.
+summaries:
+  kids: >-
+    These short plays show heroes of the Mahabharata in new ways. Duryodhana says sorry for his deeds, and Bhima wrestles
+    a stranger who turns out to be his own son.
+  teen: >-
+    The plays ask what the epic's losers felt. A dying Duryodhana tells his son to serve the Pandavas, and Karna gives
+    away his armour knowing the cost. Scholars still argue about their author and date.
+datings:
+  - method: linguistic
+    range: { earliest: 200, latest: 400, precision: century, circa: true }
+    grade: C
+    label: "A. B. Keith: Bhasa about 300 CE"
+    sources:
+      - { id: src.keith-1924-sanskrit-drama, locator: "p. 95" }
+    note: >-
+      Keith writes that placing Bhasa about 300 CE goes as far as the evidence allows. The range allows a century on
+      either side, and it dates the poet, whose authorship of these plays is itself disputed.
+claims:
+  - text: >-
+      Urubhanga and Karnabhara give the last hours of Duryodhana and Karna, Dutavakya and Dutaghatotkacha stage two
+      embassies to Duryodhana, and Madhyamavyayoga brings Bhima face to face with a son who does not know him.
+    grade: A
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.30-66; Karnabhara.5-25; Dutavakya.14-55; Dutaghatotkacha.33-52; Madhyamavyayoga.26-52" }
+  - text: >-
+      Pancharatra ends with Duryodhana granting the Pandavas their former kingdom, so that the quarrel closes without
+      a war.
+    grade: A
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.3.24-26" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Source of the plots }
+  - { kind: related-to, target: event.ganapati-sastri-recovers-bhasa-plays }
+tags: [mahabharata, retelling, sanskrit, drama]
+review: { status: draft, author: claude-opus-5-6 }

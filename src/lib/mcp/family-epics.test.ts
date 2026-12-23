@@ -19,6 +19,7 @@ import { nodeRef } from '../content/kinship';
 import { DATA_SCHEMA_VERSION } from '../content/open-data';
 import { buildCitationIndex } from '../content/references';
 import { ARCHIVE_SCHEMA_VERSION, Archive, type ArchiveExport } from './archive';
+import { exportFiles, isolateArchive } from './__fixtures__/export';
 import { TOOLS, checkArguments, type ToolContext } from './tools';
 
 const SITE = 'https://www.thebharatrepo.com';
@@ -33,7 +34,7 @@ beforeAll(() => {
   temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-epic-'));
   writeDataExport(temp, graph, known);
   exported = JSON.parse(fs.readFileSync(path.join(temp, 'archive.json'), 'utf8'));
-  ctx = { archive: new Archive(exported), markdown: async () => null, today: () => '2026-12-15' };
+  ctx = { archive: isolateArchive(exportFiles(temp)), markdown: async () => null, today: () => '2026-12-15' };
 });
 
 afterAll(() => fs.rmSync(temp, { recursive: true, force: true }));
@@ -49,7 +50,7 @@ const names = (lines: Line[]) => lines.map((l) => l.name);
 describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
     expect(ARCHIVE_SCHEMA_VERSION).toBe(DATA_SCHEMA_VERSION);
-    expect(exported.schemaVersion).toBe(6);
+    expect(exported.schemaVersion).toBe(7);
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {

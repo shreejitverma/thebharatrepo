@@ -8,8 +8,9 @@ names:
 summary: >-
   In the Sabha Parvan of the Mahabharata, Duryodhana stays on in Yudhishthira's hall after the Rajasuya and is
   deceived by its illusions: he lifts his clothes at a crystal floor he takes for water, falls into a pool he takes
-  for floor, and strikes his head on a closed door. Servants and the Pandavas laugh. He returns to Hastinapura
-  consumed by envy, and the humiliation becomes one of the grievances that lead to the dice game.
+  for floor, and strikes his head on a closed door. Servants laugh, and so do Bhima, Arjuna and the twins. He
+  returns to Hastinapura consumed by envy, and the humiliation becomes one of the grievances that lead to the dice
+  game.
 summaries:
   kids: >-
     Duryodhana visited the magic hall Maya had built. He thought a shiny floor was water and lifted his clothes, then
@@ -44,10 +45,18 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.12-15" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.44.15-20" }
+  - text: >-
+      The Bhagavata Purana says that Bhima, the women and the other kings laughed at Duryodhana's fall although
+      Yudhishthira tried to stop them, and that Krishna approved. It does not single out Draupadi.
+    grade: D
+    telling: bhagavata-purana
+    sources:
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.75.37-39" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.1" }
+  - { telling: bhagavata-purana, source: src.gretil-bhagavata-purana-10, locator: "10.75.37" }
 sequence: { corpus: mahabharata, book: 2, order: 43 }
 relations:
   - { kind: related-to, target: text.mahabharata }

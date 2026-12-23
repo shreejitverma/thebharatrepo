@@ -1080,9 +1080,10 @@ names:
 
 ## 27. Kinship on the machine surfaces
 
-- The open data export `archive.json` is schema version 6.
+- The open data export `archive.json` is schema version 7.
   It carries each entity's `bonds`, `origin`, `corpus`, `attested`, `sequence`, `battle` and `datingProfile` as authored, with a profile line already expanded into datings, and the lists `tellings`, `lineages`, `clusters`, `corpora`, `houses`, `datingProfiles` and `ordersOfBattle`.
   It carries nothing derived, and no locator shape.
+  Translations, a bond's notes included, are in `translations/<language>/<type>.json` beside it.
 - The Markdown rendition of a person's page has a Family section: an Origin line, the derived groups, the other bonds, then "Said by a character" for asserted bonds and "Denied, conditional or foretold" for qualified ones.
 - The MCP tool and A2A skill `get_family` return the same groups, with `asserted` and `qualified` apart from the family, a `contested` flag on a contested tie, and the `origin`.
   With a `telling` they also return `ancestry`: the paths up to the root of each recited line.

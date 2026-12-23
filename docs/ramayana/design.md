@@ -196,7 +196,7 @@ Where the code lives:
 | Loading and cross-reference checks | `src/lib/content/load.ts` |
 | Synthetic group item of the Kaalchakra index | `src/lib/content/kaalchakra.ts`, `src/lib/content/kaalchakra-files.ts` |
 | Bond notes in translations | `src/lib/content/translations.ts` |
-| Open data export, schema version 6 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 7 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Corpora, houses, dating profiles and names (added by the single model) | `src/lib/content/corpus-rules.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |

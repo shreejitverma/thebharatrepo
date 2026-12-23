@@ -9,31 +9,35 @@ import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadPublicContent, writeDataExport } from '../../../scripts/data-export';
 import { agentData } from '../hosting/cloudflare';
-import { createHandler, type Assets, type WorkerRoutes } from '../hosting/worker';
+import { createHandler, type WorkerRoutes } from '../hosting/worker';
 import { A2A_PATH, BOT_KEY_DIRECTORY_PATH, MCP_PATH, SEARCH_PATH } from '../agents/endpoints';
 import { DIRECTORY_MEDIA_TYPE, DIRECTORY_PATH, generateEd25519Jwk } from '../webbotauth/signatures';
-import { Archive, astronomicalYear, historicalYear, normalizeText, tokenize, type ArchiveExport } from './archive';
+import { exportFiles, fakeAssets, isolateArchive } from './__fixtures__/export';
+import { astronomicalYear, historicalYear, normalizeText, searchLang, tokenize, type Archive, type Lang } from './archive';
 import { searchResponse } from './search';
 import { TOOLS, TOOL_NAMES, ToolError, checkArguments, type ToolContext } from './tools';
 import { ARCHIVE_PATH, createAgentEndpoints } from './worker';
 
 const SITE = 'https://www.thebharatrepo.com';
-let archiveText: string;
+/** The export's JSON files by site path. */
+let files: Record<string, string>;
+/** The archive with its Hindi text read; what is read when is tested on fresh isolates below. */
 let archive: Archive;
 let ctx: ToolContext;
 const MARKDOWN: Record<string, string> = { '/archive/person/ashoka.md': '# Ashoka\n\nMarkdown rendition.\n' };
 
-beforeAll(() => {
+beforeAll(async () => {
   const graph = loadPublicContent();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-mcp-'));
   try {
     writeDataExport(dir, graph as Parameters<typeof writeDataExport>[1], { date: '2026-12-01T00:00:00.000Z', note: null });
-    archiveText = fs.readFileSync(path.join(dir, 'archive.json'), 'utf8');
+    files = exportFiles(dir);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  archive = new Archive(JSON.parse(archiveText) as ArchiveExport, agentData(graph.sources.values()).verifiedIdentifiers);
-  ctx = { archive, markdown: async (p) => MARKDOWN[p] ?? null, today: () => '2026-12-06' };
+  const load = isolateArchive(files, agentData(graph.sources.values()).verifiedIdentifiers);
+  archive = await load('hi');
+  ctx = { archive: load, markdown: async (p) => MARKDOWN[p] ?? null, today: () => '2026-12-06' };
 }, 120_000);
 
 async function call(name: string, args: Record<string, unknown>) {
@@ -212,7 +216,7 @@ describe('tools', () => {
 
 describe('Search for Agents', () => {
   it('answers Markdown starting with the results heading', async () => {
-    const res = searchResponse(new URL(`${SITE}${SEARCH_PATH}?q=ashoka&limit=3`), archive);
+    const res = await searchResponse(new URL(`${SITE}${SEARCH_PATH}?q=ashoka&limit=3`), ctx.archive);
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
     const text = await res.text();
@@ -222,9 +226,9 @@ describe('Search for Agents', () => {
   });
 
   it('says so plainly when nothing matches, and refuses bad parameters', async () => {
-    expect(await searchResponse(new URL(`${SITE}${SEARCH_PATH}?q=zzqqxxyy`), archive).text()).toContain('No results');
+    expect(await (await searchResponse(new URL(`${SITE}${SEARCH_PATH}?q=zzqqxxyy`), ctx.archive)).text()).toContain('No results');
     for (const q of ['', '?q=', `?q=${'a'.repeat(201)}`, '?q=x&lang=fr', '?q=x&type=planet', '?q=x&limit=0']) {
-      expect(searchResponse(new URL(`${SITE}${SEARCH_PATH}${q}`), archive).status, q).toBe(400);
+      expect((await searchResponse(new URL(`${SITE}${SEARCH_PATH}${q}`), ctx.archive)).status, q).toBe(400);
     }
   });
 });
@@ -244,21 +248,9 @@ const ROUTES: WorkerRoutes = {
   noindexHostSuffix: '.workers.dev',
 };
 
-function fakeAssets(files: Record<string, string>): Assets & { fetched: string[] } {
-  const fetched: string[] = [];
-  return {
-    fetched,
-    async fetch(request: Request) {
-      const p = new URL(request.url).pathname;
-      fetched.push(p);
-      return p in files ? new Response(files[p], { status: 200 }) : new Response('not found', { status: 404 });
-    },
-  };
-}
-
 describe('agent endpoints in the Worker', () => {
   it('reads the export once per isolate and serves A2A, search and the given MCP endpoint with the site headers', async () => {
-    const assets = fakeAssets({ [ARCHIVE_PATH]: archiveText, '/archive/person/ashoka.md': '# Ashoka\n' });
+    const assets = fakeAssets({ ...files, '/archive/person/ashoka.md': '# Ashoka\n' });
     const mcpCalls: string[] = [];
     const mcp = async (request: Request) => (mcpCalls.push(request.method), new Response('{}', { headers: { 'Content-Type': 'application/json' } }));
     const handle = createHandler(ROUTES, createAgentEndpoints({ verifiedIdentifiers: {} }, () => {}, undefined, mcp));
@@ -307,9 +299,152 @@ describe('agent endpoints in the Worker', () => {
     expect(res.status).toBe(503);
     expect(res.headers.get('retry-after')).toBe('60');
     expect(errors).toEqual(['search']);
-    const ok = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets({ [ARCHIVE_PATH]: archiveText }), {}))!;
+    const ok = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets(files), {}))!;
     expect(ok.status).toBe(200);
     const post405 = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=x`, { method: 'POST' }), missing, {}))!;
     expect(post405.status).toBe(405);
+  });
+});
+
+/* ---------- Hindi text, read only when needed ---------- */
+
+describe('the Hindi translation files', () => {
+  const HINDI = /^\/data\/translations\//;
+  const context = (load: ReturnType<typeof isolateArchive>): ToolContext => ({ archive: load, markdown: async () => null, today: () => '2026-12-06' });
+  const run = (name: string, args: Record<string, unknown>, load: ReturnType<typeof isolateArchive>) => {
+    const tool = TOOLS.find((t) => t.name === name)!;
+    return tool.handler(checkArguments(tool.inputSchema, args), context(load));
+  };
+  const lineage = () => [...archive.lineages.keys()][0];
+  /** One call of every tool, with the languages it takes. */
+  const calls = (): [string, Record<string, unknown>, boolean][] => [
+    ['search', { query: 'ashoka' }, true],
+    ['get_entity', { id: 'person.ashoka' }, true],
+    ['get_article', { id: 'history/maurya-empire' }, true],
+    ['get_source', { id: 'src.thapar-2002-early-india' }, true],
+    ['list_debates', {}, false],
+    ['get_debate', { id: 'debate.date-of-the-rigveda' }, false],
+    ['timeline', { from: -300, to: -250 }, true],
+    ['cite', { id: 'person.ashoka' }, true],
+    ['get_family', { focus: 'person.rama' }, true],
+    ['get_lineage', { id: lineage() }, true],
+  ];
+
+  it('are not read by any tool answering in English, and give every tool the same Hindi answer in a fresh isolate as in a warm one', async () => {
+    expect(calls().map(([name]) => name)).toEqual(TOOL_NAMES);
+    const english = isolateArchive(files);
+    for (const [name, args] of calls()) await run(name, args, english);
+    expect(english.fetched).toEqual([ARCHIVE_PATH]);
+
+    for (const [name, args, localized] of calls()) {
+      if (!localized) continue;
+      const fresh = isolateArchive(files);
+      const answer = await run(name, { ...args, lang: 'hi' }, fresh);
+      expect(fresh.fetched.filter((p) => HINDI.test(p)).length, name).toBeGreaterThan(0);
+      // `english` has answered in English before; it now answers in Hindi like an isolate that has not.
+      expect(await run(name, { ...args, lang: 'hi' }, english), name).toEqual(answer);
+    }
+  });
+
+  it('are each read once per isolate, those of entities and articles only, however many requests come at once', async () => {
+    const load = isolateArchive(files);
+    const [a, b, c] = await Promise.all([load('hi'), load(), load('hi')]);
+    expect(a).toBe(b);
+    expect(a).toBe(c);
+    await load('hi');
+    expect(load.fetched).toEqual([ARCHIVE_PATH, ...a.hindiFiles().map((f) => `/data/${f.file}`)]);
+    expect(new Set(load.fetched).size).toBe(load.fetched.length);
+    expect(load.fetched.some((p) => /source|learning-path/.test(p))).toBe(false);
+    expect(a.hiEntities.size).toBe(a.data.translationFiles.filter((f) => !['article', 'source', 'learning-path'].includes(f.records)).reduce((n, f) => n + f.count, 0));
+  });
+
+  it('keeps only the text the server answers with', async () => {
+    const [ashoka] = [archive.hiEntities.get('person.ashoka')!];
+    expect(ashoka.name).toBe('अशोक');
+    for (const field of ['basis', 'review', 'summaries', 'imageAlt']) expect(ashoka).not.toHaveProperty(field);
+  });
+
+  it('are needed by a search in Hindi or with a word that is not plain Latin letters', () => {
+    const needs: [string, Lang, Lang][] = [
+      ['ashoka', 'en', 'en'], ['Aśoka edict', 'en', 'en'], ['r6', 'en', 'en'], ['  ', 'en', 'en'],
+      ['ashoka', 'hi', 'hi'], ['अशोक', 'en', 'hi'], ['ashoka अशोक', 'en', 'hi'], ['1950', 'en', 'hi'], ['kalinga 50', 'en', 'hi'],
+    ];
+    for (const [query, lang, expected] of needs) expect(searchLang(query, lang), query).toBe(expected);
+  });
+
+  it('never change the results of a search that does not need them', async () => {
+    const load = isolateArchive(files);
+    const cold = await load();
+    const queries = ['ashoka', 'Aśoka', 'maurya empire', 'temple', 'ka', 'xii', 'mahabharata', 'add', 'indus script'];
+    const before = queries.map((q) => cold.search(q));
+    expect(cold.hasHindi).toBe(false);
+    await load('hi');
+    expect(cold.hasHindi).toBe(true);
+    expect(queries.map((q) => cold.search(q))).toEqual(before);
+  });
+
+  it('make a request that skipped them fail, rather than answer in English', async () => {
+    const cold = await isolateArchive(files)();
+    const ashoka = { kind: 'entity', id: 'person.ashoka' } as const;
+    for (const ask of [() => cold.name(ashoka, 'hi'), () => cold.url(ashoka, 'hi'), () => cold.search('अशोक'), () => cold.search('ashoka', {}, 'hi'), () => cold.family('person.rama', {}, 'hi')]) {
+      expect(ask).toThrow('before its files were read');
+    }
+    expect(cold.name(ashoka)).toBe('Ashoka');
+    expect(() => cold.addHindi([])).toThrow('not those archive.json lists');
+  });
+});
+
+describe('a Worker and assets from different builds', () => {
+  const PERSON = '/data/translations/hi/person.json';
+  const hindiSearch = () => new Request(`${SITE}${SEARCH_PATH}?q=ashoka&lang=hi`);
+
+  it('refuses an archive.json of another schema version on every endpoint', async () => {
+    const old = JSON.stringify({ ...JSON.parse(files[ARCHIVE_PATH]), schemaVersion: 6, translationFiles: undefined, translations: {} });
+    const errors: string[] = [];
+    const endpoints = createAgentEndpoints({ verifiedIdentifiers: {} }, (e) => errors.push((e as Error).message));
+    const res = (await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), fakeAssets({ [ARCHIVE_PATH]: old }), {}))!;
+    expect(res.status).toBe(503);
+    const a2a = (await endpoints[A2A_PATH](new Request(`${SITE}${A2A_PATH}`, { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'message/send', params: { message: { messageId: 'm', role: 'user', parts: [{ kind: 'text', text: 'ashoka' }] } } }) }), fakeAssets({ [ARCHIVE_PATH]: old }), {}))!;
+    expect(a2a.status).toBe(500);
+    expect(errors).toEqual(Array(2).fill('archive.json schema version 6; this server reads version 7'));
+  });
+
+  it('refuses a missing or different translation file, keeps answering in English, and recovers when the assets agree', async () => {
+    const other = files[PERSON].replace('अशोक', 'अकोश');
+    expect(other).not.toBe(files[PERSON]);
+    for (const [broken, message] of [[undefined, 'missing'], [other, 'is not the file']] as const) {
+      const served = { ...files };
+      if (broken === undefined) delete served[PERSON];
+      else served[PERSON] = broken;
+      const assets = fakeAssets(served);
+      const errors: string[] = [];
+      const endpoints = createAgentEndpoints({ verifiedIdentifiers: {} }, (e) => errors.push((e as Error).message));
+      expect((await endpoints[SEARCH_PATH](hindiSearch(), assets, {}))!.status).toBe(503);
+      expect(errors).toEqual([expect.stringContaining(`${PERSON} `)]);
+      expect(errors[0]).toContain(message);
+      expect(errors[0]).toContain('different builds');
+      expect((await endpoints[SEARCH_PATH](new Request(`${SITE}${SEARCH_PATH}?q=ashoka`), assets, {}))!.status).toBe(200);
+      served[PERSON] = files[PERSON];
+      const recovered = (await endpoints[SEARCH_PATH](hindiSearch(), assets, {}))!;
+      expect(recovered.status).toBe(200);
+      expect(await recovered.text()).toContain('[अशोक]');
+      // The archive itself may have been the stale one, so it was read again too.
+      expect(assets.fetched.filter((p) => p === ARCHIVE_PATH)).toHaveLength(2);
+    }
+  });
+
+  it('refuses translation files when the archive in memory is the older one, then reads the newer', async () => {
+    const served = { ...files };
+    const load = isolateArchive(served);
+    const stale = await load();
+    // A later build: another Hindi name, and an archive.json that lists the new file.
+    const { createHash } = await import('node:crypto');
+    const person = files[PERSON].replace('अशोक', 'अकोश');
+    const next = JSON.parse(files[ARCHIVE_PATH]) as Archive['data'];
+    Object.assign(next.translationFiles.find((f) => `/data/${f.file}` === PERSON)!, { sha256: createHash('sha256').update(person).digest('hex'), bytes: Buffer.byteLength(person) });
+    Object.assign(served, { [PERSON]: person, [ARCHIVE_PATH]: JSON.stringify(next) });
+    await expect(load('hi')).rejects.toThrow('different builds');
+    expect(stale.hasHindi).toBe(false);
+    expect((await load('hi')).data.translationFiles).toEqual(next.translationFiles);
   });
 });

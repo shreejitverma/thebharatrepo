@@ -1,0 +1,74 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Duryodhana,duryodhana,being,human,Urubhanga.1,,person.duryodhana,1,exists,Also Suyodhana (Urubhanga.3).
+2,Karna,karṇa,being,human,Karnabhara.2,,person.karna,1,exists,
+3,Arjuna,arjuna,being,human,Urubhanga.1,,person.arjuna,1,exists,
+4,Bhima,"bhīmasena, vṛkodara",being,human,Urubhanga.3,,person.bhima,1,exists,"The 'middle one' of the Madhyamavyayoga, as the second of Kunti's three sons (Madhyamavyayoga.28)."
+5,Yudhishthira,yudhiṣṭhira,being,human,Urubhanga.21,,person.yudhishthira,1,exists,Disguised as Bhagavan at Virata's court in the Pancharatra.
+6,Krishna,"keśava, vāsudeva, nārāyaṇa",being,human,Urubhanga.1,,person.krishna,1,exists,Addressed as the god Narayana throughout the Dutavakya.
+7,Balarama,"baladeva, halāyudha",being,human,Urubhanga.21,,person.balarama,1,exists,
+8,Vyasa,"vyāsa, dvaipāyana",being,rishi,Urubhanga.21,,person.vyasa,2,exists,Watches the mace duel and leaves through the air (Urubhanga.24-25).
+9,Vidura,vidura,being,human,Urubhanga.21,,person.vidura,3,exists,
+10,Dhritarashtra,dhṛtarāṣṭra,being,human,Urubhanga.36,,person.dhritarashtra,1,exists,
+11,Gandhari,gāndhārī,being,human,Urubhanga.36-37,,person.gandhari,1,exists,
+12,Durjaya,durjaya,being,human,Urubhanga.36-37,,node:durjaya-son-of-duryodhana,1,new,"Duryodhana's small son; the critical text gives him another son, Lakshmana."
+13,Malavi,mālavī,being,human,Urubhanga.50-51,,node:malavi-wife-of-duryodhana,2,new,
+14,Pauravi,pauravī,being,human,Urubhanga.51-52,,node:pauravi-wife-of-duryodhana,2,new,Resolved to enter the fire (Urubhanga.52-53).
+15,Ashvatthaman,aśvatthāman,being,human,Urubhanga.55-56,,person.ashvatthaman,1,exists,
+16,Bhishma,bhīṣma,being,human,Urubhanga.1,,person.bhishma,1,exists,
+17,Drona,droṇa,being,human,Urubhanga.1,,person.drona,1,exists,
+18,Kripa,kṛpa,being,human,Urubhanga.1,,person.kripa,3,exists,
+19,Abhimanyu,abhimanyu,being,human,Urubhanga.63,,person.abhimanyu,1,exists,
+20,Draupadi,draupadī,being,human,Urubhanga.15-16,,person.draupadi,2,exists,
+21,Kunti,"kuntī, pṛthā",being,human,Urubhanga.52-53,,person.kunti,2,exists,
+22,Shalya,śalyarāja,being,human,Karnabhara.3-4,,person.shalya,1,exists,
+23,Indra,śakra,being,deity,Karnabhara.15-16,,person.indra,1,exists,Comes as a brahmin beggar who speaks Prakrit.
+24,Parashurama,jāmadagnya,being,rishi,Karnabhara.8-9,,person.parashurama,2,exists,
+25,"Radha, foster mother of Karna",rādhā,being,human,Karnabhara.7,,person.radha-foster-mother-of-karna,3,exists,In the metronymic Radheya.
+26,Badarayana,bādarāyaṇa,being,human,Dutavakya.5-6,,node:badarayana-chamberlain-of-duryodhana,3,new,
+27,Duhshasana,duḥśāsana,being,human,Dutavakya.6-7,,person.duhshasana,2,exists,
+28,Nakula,nakula,being,human,Dutavakya.9-10,,person.nakula,3,exists,
+29,Sahadeva,sahadeva,being,human,Dutavakya.9-10,,person.sahadeva,3,exists,
+30,Shakuni,"gāndhārarāja, śakuni",being,human,Dutavakya.11-12,,person.shakuni,1,exists,
+31,Kamsa,kaṃsa,being,human,Dutavakya.5-6,,person.kamsa,3,exists,
+32,Vichitravirya,vicitravīrya,being,human,Dutavakya.22,,person.vichitravirya,3,exists,
+33,Ambika,ambikā,being,human,Dutavakya.22,,person.ambika,3,exists,
+34,Chitrasena,citrasena,being,gandharva,Dutavakya.33,,person.chitrasena-gandharva,3,exists,Called Chitrangada at Dutaghatotkacha.22.
+35,Garuda,garuḍa,being,bird,Dutavakya.52-53,,person.garuda,3,exists,
+36,Sudarshana,sudarśana,being,weapon,Dutavakya.41-42,,artifact.sudarshana-chakra,1,exists,"The discus in person, who speaks."
+37,Jayadratha,jayadratha,being,human,Dutaghatotkacha.11-12,,person.jayadratha,2,exists,
+38,Duhshala,duḥśalā,being,human,Dutaghatotkacha.4-5,,person.duhshala,2,exists,
+39,"Uttara, daughter of Virata",uttarā,being,human,Dutaghatotkacha.6-7,,person.uttara-daughter-of-virata,2,exists,
+40,Jayatrata,jayatrāta,being,human,Dutaghatotkacha.7-8,,node:jayatrata-soldier,3,new,
+41,Ghatotkacha,ghaṭotkaca,being,rakshasa,Dutaghatotkacha.33-34,,person.ghatotkacha,1,exists,
+42,Hidimba,hiḍimbā,being,rakshasa,Dutaghatotkacha.34,,person.hidimba,1,exists,
+43,Keshavadasa,keśavadāsa,being,brahmin,Madhyamavyayoga.3-4,,node:keshavadasa-brahmin,2,new,A brahmin of the Mathara gotra with a wife and three sons.
+44,Dhaumya,dhaumya,being,rishi,Madhyamavyayoga.11-12,,person.dhaumya,3,exists,
+45,Virata,virāṭa,being,human,Pancharatra.1.27-28,,person.virata,1,exists,
+46,"Uttara, son of Virata",uttara,being,human,Pancharatra.2.14,,person.uttara-son-of-virata,2,exists,
+47,Bhurishravas,bhūriśravas,being,human,Pancharatra.1.27-28,,person.bhurishravas,3,exists,
+48,Bhishmaka,bhīṣmaka,being,human,Pancharatra.1.27-28,,person.bhishmaka,3,exists,
+49,"Sahadeva, son of Jarasandha",sahadeva,being,human,Pancharatra.1.27-28,,node:sahadeva-son-of-jarasandha,3,new,
+50,Subhadra,subhadrā,being,human,Pancharatra.2.25,,person.subhadra,3,exists,
+51,Samantapanchaka,samantapañcaka,place,field,Urubhanga.2-3,,site.samantapanchaka,1,exists,
+52,Hastinapura,hastināpura,place,city,Dutavakya.43-44,,site.hastinapura,3,exists,
+53,Virata's city,virāṭanagara,place,city,Pancharatra.1.48-49,,site.bairat,2,exists,
+54,Karna's armour and earrings,"kavaca, kuṇḍala",object,weapon,Karnabhara.21,,artifact.karna-armour-and-earrings,1,exists,
+55,"Vimala, the spear",vimalā,object,weapon,Karnabhara.23-24,,artifact.karna-unfailing-spear,1,exists,Named Vimala here; it kills one of the Pandavas.
+56,Gandiva,gāṇḍīva,object,weapon,Urubhanga.21,,artifact.gandiva,2,exists,
+57,Kaumodaki,kaumodakī,object,weapon,Dutavakya.48,,artifact.kaumodaki,2,exists,
+58,Panchajanya,pāñcajanya,object,conch,Dutavakya.49,,artifact.panchajanya,2,exists,
+59,Sharnga,śārṅga,object,weapon,Dutavakya.47,,node:sharnga,3,new,
+60,Nandaka,nandaka,object,weapon,Dutavakya.50,,node:nandaka,3,new,
+61,Bhima fells Duryodhana with the mace at Krishna's sign,,event,episode,Urubhanga.15-25,,event.kurukshetra-war-day-18,1,exists,
+62,"Duryodhana takes leave of his parents, wives and son",,event,episode,Urubhanga.36-53,,event.kurukshetra-war-day-18,1,exists,"Not in the epic, where his parents are at Hastinapura."
+63,Ashvatthaman vows the night raid and names Durjaya king,,event,episode,Urubhanga.55-66,,event.ashvatthama-attacks-camp,1,exists,Duryodhana dies before the raid; the epic has him die after hearing of it (10.9.50-57).
+64,Karna tells how his teacher cursed him,,event,episode,Karnabhara.8-10,,node:parashurama-curses-karna,2,new,
+65,Indra takes the armour and earrings,,event,episode,Karnabhara.15-24,,event.karna-gives-armor,1,exists,"On the day of the last battle, not during the forest exile (3.284-294)."
+66,Krishna's embassy,,event,episode,Dutavakya.5-55,,event.krishna-peace-mission,1,exists,
+67,Ghatotkacha's embassy on the day of Abhimanyu's death,,event,episode,Dutaghatotkacha.33-52,,node:ghatotkacha-embassy,1,new,Not in the epic.
+68,Bhima ransoms a brahmin boy and meets his son,,event,episode,Madhyamavyayoga.12-52,,node:bhima-meets-ghatotkacha-in-the-forest,1,new,Not in the epic.
+69,Drona's fee and the promise of five nights,,event,episode,Pancharatra.1.31-47,,node:drona-asks-half-the-kingdom,1,new,Not in the epic.
+70,The raid on Virata's cattle,,event,episode,Pancharatra.2.1-31,,event.arjuna-routs-kurus-at-matsya,1,exists,
+71,Bhima captures Abhimanyu,,event,episode,Pancharatra.2.34-70,,node:bhima-captures-abhimanyu,1,new,"Not in the epic, where Abhimanyu comes to Virata's city for his wedding (4.67)."
+72,Uttara is given to Abhimanyu,,event,episode,Pancharatra.2.70-72,,event.abhimanyu-weds-uttara,1,exists,
+73,Duryodhana gives back the kingdom,,event,episode,Pancharatra.3.21-26,,node:duryodhana-returns-the-kingdom,1,new,Ends the quarrel without a war.

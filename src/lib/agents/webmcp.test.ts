@@ -11,7 +11,7 @@ function page(over: Partial<PageEnv> = {}): PageEnv & { assigned: string[] } {
     lang: 'en',
     title: 'Ashoka | The Bharat Repo',
     link: (rel, type) => (rel === 'canonical' ? `${ORIGIN}/archive/person/ashoka` : rel === 'alternate' && type === 'text/markdown' ? '/archive/person/ashoka.md' : null),
-    search: async (query, limit) => Array.from({ length: limit }, (_, i) => ({ title: `${query} ${i}`, url: `${ORIGIN}/x/${i}`, excerpt: '' })),
+    search: async (query, limit) => ({ results: Array.from({ length: limit }, (_, i) => ({ title: `${query} ${i}`, url: `${ORIGIN}/x/${i}`, excerpt: '' })), similar: query === 'कर्न' }),
     today: () => '2026-12-06',
     ...over,
   };
@@ -47,6 +47,8 @@ describe('WebMCP tools', () => {
     const tools = webMcpTools(p);
     const found = await run(tools, 'search_archive', { query: 'ashoka', limit: 2 });
     expect((found.structuredContent!.results as unknown[]).length).toBe(2);
+    expect(found.structuredContent).not.toHaveProperty('note');
+    expect((await run(tools, 'search_archive', { query: 'कर्न' })).structuredContent!.note).toBe('No exact match for "कर्न". These results are for similar spellings.');
     expect((await run(tools, 'search_archive', { query: ' ' })).isError).toBe(true);
 
     expect((await run(tools, 'open_entry', { id: 'person.ashoka' })).structuredContent).toEqual({ url: `${ORIGIN}/archive/person/ashoka` });

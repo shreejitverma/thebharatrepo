@@ -1,0 +1,38 @@
+id: text.jinasena-harivamshapurana
+type: text
+kind: text
+names:
+  en: Harivamshapurana of Jinasena
+  iast: Harivaṃśapurāṇa (Jinasena)
+  native: जिनसेनकृत हरिवंशपुराण
+summary: >-
+  Jinasena's Harivamshapurana is a Digambara Jain account, in sixty-six Sanskrit cantos, of the Hari line: the Jina
+  Neminatha, his cousins Krishna and Baladeva, and the Pandavas. The great war in it is Krishna's war with Jarasandha,
+  and the surviving Pandavas end their lives as Jain monks.
+summaries:
+  kids: >-
+    This Jain book tells the story of Krishna and his cousin Neminatha, a great teacher of the Jains. The Pandavas are in
+    it too, and at the end they become monks.
+  teen: >-
+    Jinasena tells the epic from a Jain point of view. Krishna is a hero with a set place in Jain world history, the main
+    battle is against Jarasandha, and the lasting victory belongs to those who give up arms.
+datings:
+  - method: textual-internal
+    range: { earliest: 783, latest: 783, precision: year, circa: true }
+    grade: A
+    label: The poem's own date, Shaka 705
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "66.52" }
+    note: The closing canto dates the work in the Shaka year 705, which corresponds to 783-784 CE.
+claims:
+  - text: >-
+      The poem makes the battle of the epic kings a war between Krishna and Jarasandha, with Duryodhana and his brothers
+      on Jarasandha's side.
+    grade: A
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "50.102-133; 52.83" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Jain account of its heroes }
+  - { kind: related-to, target: text.harivamsha, note: A different work on the same family }
+tags: [jainism, mahabharata, retelling, sanskrit, purana]
+review: { status: draft, author: claude-opus-5-6 }

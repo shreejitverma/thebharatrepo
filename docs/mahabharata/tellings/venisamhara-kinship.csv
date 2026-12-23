@@ -1,0 +1,18 @@
+stmt,subject_row,subject,bond,role,parentage,target_row,target,locator,speaker,ce_stmt,relation_to_ce,notes
+VS001,14,Bhanumati,spouse-of,,,13,Duryodhana,1.19-20,person.sahadeva,,absent-in-ce,
+VS002,30,Duhshala,spouse-of,,,29,Jayadratha,2.23-24,,1.108.18,same,
+VS003,17,Karna,child-of,mother,foster,18,"Radha, foster mother of Karna",3.34-35,person.ashvatthaman,1.104.14,same,In the insult 'burden of Radha's womb'.
+VS004,17,Karna,pupil-of,,,12,Parashurama,3.32-33,person.ashvatthaman,5.61.2-3; 8.29.4-6; 12.2.14-18,same,
+VS005,20,Ashvatthaman,child-of,father,birth,21,Drona,3.5,person.ashvatthaman,1.57.90; 1.121.12-15,same,
+VS006,43,Vrishasena,child-of,father,birth,17,Karna,4.9-14,,8.32.41; 8.62.59-62,same,
+VS007,13,Duryodhana,child-of,mother,birth,25,Gandhari,5.2-3,person.gandhari,1.57.94; 1.90.61-62,same,
+VS008,13,Duryodhana,child-of,father,birth,24,Dhritarashtra,5.4-5,person.dhritarashtra,1.57.99; 1.90.61-62; 1.108.2,same,
+VS009,21,Drona,slain-by,,,38,Dhrishtadyumna,3.2-3,,7.165.46-53,same,
+VS010,13,Duryodhana,slain-by,,,2,Bhima,6.38-39,person.bhima,9.57.40-45,same,
+VS011,16,Duhshasana,slain-by,,,2,Bhima,6.41,person.bhima,8.61.2-11; 8.62.1,same,
+VS012,7,Krishna,charioteer-of,,,5,Arjuna,6.6-7,,6.91.74,same,
+VS013,13,Duryodhana,pupil-of,,,54,Balarama,6.16,person.charvaka-rakshasa,9.54.23,same,
+VS014,53,Charvaka,friend-of,,,13,Duryodhana,6.13-14,person.charvaka-rakshasa,12.39.23,same,
+VS015,3,Yudhishthira,child-of,father,legal,37,Pandu,6.29,person.yudhishthira,1.57.96; 1.90.68-69,same,
+VS016,1,Draupadi,spouse-of,,,2,Bhima,1.17-18,person.draupadi,1.190.13,same,
+VS017,33,Subhadra,spouse-of,,,5,Arjuna,1.19-20,,1.90.85; 1.211.21-23; 1.212.6-8,same,Named first among the co-wives.

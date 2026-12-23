@@ -31,9 +31,9 @@ claims:
       on his last hunt before he died by the serpent.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.94" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.45.11-15" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.45.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.13" }
   - text: >-
       Chasing a wounded deer, the exhausted Parikshit asks a sage among the cattle whether he has seen it, and when the
       sage, under a vow of silence, does not answer, he lifts a dead snake on the tip of his bow and lays it on the
@@ -95,11 +95,11 @@ bonds:
       archery from Kripa (1.45.11).
   - bond: pupil-of
     target: person.kripa
-    status: foretold
     telling: mbh-ce
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.13" }
+    note: Krishna foretells it to Ashvatthaman before Parikshit is born.
   - bond: boon-from
     target: person.krishna
     telling: mbh-ce

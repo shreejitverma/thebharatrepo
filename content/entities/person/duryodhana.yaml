@@ -38,7 +38,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.24-33" }
   - text: >-
       Resolving to kill Bhima and then imprison Yudhishthira and Bhima's younger brother so as to rule alone, he
-      has Bhima bound and thrown into the water, set upon by venomous snakes and given poison, all without success.
+      binds the sleeping Bhima with creepers and throws him into the water, has venomous snakes bite him and has
+      poison put in his food, all without success.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.119.25-41" }
@@ -63,11 +64,32 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.1-9" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.50-57" }
+  - text: >-
+      In the one-act play Urubhanga the fallen Duryodhana stops Balarama from avenging him and says that the
+      feud has ended with him. He tells his son Durjaya to serve the Pandavas as he would his father and to
+      obey Kunti and honour Subhadra and Draupadi like his own mother, and he answers Ashvatthaman that the Pandavas
+      have done him little harm beside what he did to them.
+    grade: D
+    telling: bhasa-urubhanga
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.31-33" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.52-53" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.63" }
+  - text: >-
+      His wife is called Bhanumati in Bhatta Narayana's Venisamhara; the critical text gives no wife of his that
+      name. She asks Draupadi mockingly why her hair is still untied, and she dreams of a mongoose, nakula, that
+      kills a hundred snakes, a dream Duryodhana overhears in part and at first takes for a confession about the
+      Pandava Nakula.
+    grade: D
+    telling: venisamhara
+    sources:
+      - { id: src.kale-1936-venisamhara, locator: "1.19-20" }
+      - { id: src.kale-1936-venisamhara, locator: "2.9-14" }
 origin:
   mode: pot
   telling: mbh-ce
   sources:
-    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.9-24" }
   note: >-
     Gandhari's two-year pregnancy ends in a mass of flesh that, sprinkled at Vyasa's order, separates into a
     hundred and one embryos, which he keeps in pots of ghee; Duryodhana is the first born from them.
@@ -75,6 +97,9 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.65" }
+  - { telling: bhasa-urubhanga, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.1" }
+  - { telling: venisamhara, source: src.kale-1936-venisamhara, locator: "1.5-6" }
+  - { telling: jinasena-harivamshapurana, source: src.jinasena-1962-harivamsa-purana, locator: "45.36" }
 bonds:
   - bond: child-of
     target: person.dhritarashtra

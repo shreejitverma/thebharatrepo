@@ -1,0 +1,42 @@
+id: text.abhijnanashakuntala
+type: text
+kind: text
+names:
+  en: Abhijnanashakuntala
+  iast: Abhijñānaśākuntala
+  native: अभिज्ञानशाकुन्तल
+  alternates:
+    - Recognition of Shakuntala
+summary: >-
+  The Abhijnanashakuntala is Kalidasa's Sanskrit play in seven acts on Shakuntala and Dushyanta, a story of the Adi
+  Parvan. A curse by the seer Durvasas makes the king forget his wife, a ring found inside a fish brings his memory back,
+  and the family meets again in a hermitage of the gods.
+summaries:
+  kids: >-
+    A sage's curse makes King Dushyanta forget Shakuntala. A fisherman finds her lost ring inside a fish, and the king
+    remembers everything.
+  teen: >-
+    In the epic the king knows Shakuntala and denies her. Kalidasa invents a curse and a lost ring, so that the king is
+    a victim of forgetting and must earn his family back.
+datings:
+  - method: textual-internal
+    range: { earliest: 350, latest: 475, precision: century, circa: true }
+    grade: C
+    label: Gupta-era literary placement of Kalidasa
+    sources:
+      - src.lienhard-1984-history-classical-poetry
+      - src.pollock-2006-language-of-the-gods
+    note: The archive gives the same placement, with its evidence, on the record of the play's composition.
+claims:
+  - text: >-
+      The curse and its limit, that a token of recognition will end it, are spoken at the opening of the fourth act, and
+      the seer Maricha explains them to the couple in the seventh.
+    grade: A
+    sources:
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "4.1-2; 7.31-32" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Source of the plot }
+  - { kind: related-to, target: event.kalidasa-writes-shakuntala-play }
+  - { kind: authored-by, target: person.kalidasa }
+tags: [mahabharata, retelling, sanskrit, drama]
+review: { status: draft, author: claude-opus-5-6 }

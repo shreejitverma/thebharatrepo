@@ -165,8 +165,11 @@ Measured by `build-cloudflare.ts`, which prints the file count on every build (i
 The file count has a budget below Cloudflare's limit: a build over 90% of it fails, and one over 80% passes with a warning (`fileCountCheck` in `src/lib/hosting/cloudflare.ts`).
 The pull request's `production-export` job runs that build, so content that would take the site over the budget is stopped in review; the deploy job runs it again before anything is uploaded, so a failing build leaves production on its current version.
 The figures below are `npm run build:cloudflare` on 2026-12-23, at 3,136 entities and 2,169 sources in 2 languages; every build prints the current ones.
-The `data/archive.json` row was measured later the same day, at 3,350 entities and 2,184 sources.
-`data/archive.json` is written without indentation, which took a fifth off its size. About half of it is `translations`, so if it nears the limit again, move those to a file per language (a new data schema version, which `src/lib/mcp/archive.ts` must read).
+Every file is also checked against Cloudflare's 25 MiB limit: one over it fails the build, and one over 80% of it (20 MiB) passes with a warning that names it (`fileSizeCheck`); `npm run data:export` prints the same warning for the files of the open data.
+The data files are written without indentation, which takes a fifth off their size.
+Until data schema version 7 the translations were in `data/archive.json`, which had reached 22.6 MiB; they are now in `data/translations/<language>/<type>.json`, one file per language and record type (`src/lib/content/translation-files.ts` says why by type).
+The largest of those, the Hindi of the events, can grow 4.5 times before the limit; `data/archive.json` can grow 2.4 times, to about 8,200 entities, and warns at just under twice, about 6,500.
+What is left in it is the English records, 85% of them entities, so the next step would be entity files by type, listed in `archive.json` in the same way: another data schema version, which `src/lib/mcp/archive.ts` must read.
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
@@ -426,11 +429,16 @@ To close it sooner, attach the hostnames (Cutover, step 4).
 
 ### How the MCP server reads the archive
 
-Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 24 MB), from the static assets on the first request an isolate serves, parses it and builds an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
-Measured in Node 26 on the development machine on 2026-12-23, at 23.7 MB: parse about 50 ms, index about 120 ms, about 30 MB of heap once parsed and about 60 MB with the index; the first search about 25 ms.
-Through the Worker in workerd (`npm run preview:cloudflare`), the first MCP call of an isolate took 133 ms end to end and later calls 5 to 7 ms; that was measured when the file was about 9 MB and has not been repeated.
-That fits the Workers Paid CPU limit (30 s by default) with room, and the memory limit (128 MB) with less: while it is parsed, the file's text takes about 32 MB more as a string.
-No separate index is generated; the export is also the one format with a published schema, so the server cannot drift from it.
+Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 10 MB), from the static assets on the first request an isolate serves, parse it and build an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
+The Hindi text is in `/data/translations/hi/` (about 12 MB in ten files of entities and articles; the server never reads the two of sources and learning paths).
+An isolate reads those files once, one after another, on the first request that needs them: one with `lang=hi`, or a search with a word that is not plain Latin letters, such as a Devanagari name or a year (`searchLang` in `src/lib/mcp/archive.ts`).
+The rule looks at the request alone, so a query has the same results whatever the isolate has read before; code that asks for Hindi text before it is read throws rather than answer in English.
+
+A Worker and assets from different builds fail instead of answering from mixed data.
+The Worker refuses an `archive.json` of another schema version, and checks each translation file against the SHA-256 `archive.json` lists; on a missing or different file the request fails (a tool error on `/mcp`, 500 on `/a2a`, 503 on `/.well-known/search`), the log says which file, and the next request reads everything again.
+Measured in Node 26 on the development machine at 3,350 entities: reading and indexing the archive about 110 ms, the Hindi files about 70 ms more; 41 MB of heap in English and 58 MB with Hindi, where the single file of schema version 6 took 190 ms and held 62 MB whatever was asked.
+In workerd, with Hindi asked for first, the Worker answers with its V8 old space capped at 40 MB; the version 6 Worker failed at 48 MB.
+That fits the Workers Paid CPU limit (30 s by default) and memory limit (128 MB) with room, so no separate index is generated; the export is also the one format with a published schema, so the server cannot drift from it.
 The one fact the export lacks, which source identifiers passed the verification gate, is generated into `build/cloudflare/mcp.json` by `scripts/build-cloudflare.ts` and bundled into the Worker.
 
 ### Rate limits

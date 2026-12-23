@@ -46,7 +46,7 @@
     "files": {
       "archive": {
         "label": "Full archive",
-        "description": "Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle, and the translations of these records."
+        "description": "Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists."
       },
       "entities": {
         "label": "Entities",
@@ -58,12 +58,16 @@
       },
       "schema": {
         "label": "Archive schema",
-        "description": "The structure of archive.json, generated from the validators the archive itself is checked with."
+        "description": "The structure of archive.json, and under $defs.translationFile that of a translation file, generated from the validators the files themselves are checked with."
       }
+    },
+    "translations": {
+      "heading": "Translations: {language}",
+      "description": "The text of the records in another language, one file per type of record. Each translation names the record it belongs to by its identifier, and carries text only: datings, grades and sources stay in archive.json, which lists these files under {field}."
     },
     "manifest": {
       "label": "Manifest",
-      "description": "The schema version, licence, record counts, content date and the SHA-256 checksum of every other file."
+      "description": "The schema version, licence, record counts, content date, and the size and SHA-256 checksum of every other file."
     },
     "reading": {
       "heading": "Reading the data",

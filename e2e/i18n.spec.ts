@@ -455,6 +455,40 @@ test.describe('search in each language', () => {
     expect(await firstResult(page, `/hi/search?q=${encodeURIComponent('सुश्रुत संहिता')}`)).toBe('/hi/archive/text/sushruta-samhita');
   });
 
+  test('Hindi search finds a word whose consonants a commoner word shares, on every page that has it', async ({ page }) => {
+    // Pagefind files these with कारण, वरुण and पुराण, which rank higher; the page then showed nothing, or one record.
+    for (const word of ['कर्ण', 'वर्ण', 'पूर्ण']) {
+      await page.goto(`/hi/search?q=${encodeURIComponent(word)}`);
+      await expect(page.locator('.search-result mark').filter({ hasText: word }).first()).toBeVisible();
+      expect(await page.locator('.search-result').count(), word).toBeGreaterThan(5);
+    }
+  });
+
+  test('a misspelt Hindi word shows similar spellings and says so, to screen readers too', async ({ page }) => {
+    const status = page.locator('.search-status');
+    const word = 'जमदग्नी';
+    await page.goto(`/hi/search?q=${encodeURIComponent(word)}`);
+    await expect(status).toHaveText(new RegExp(`^“${word}” का सटीक मिलान नहीं मिला। मिलती-जुलती वर्तनियाँ दिखाई जा रही हैं। \\d+ परिणाम।$`));
+    // The line is in the live region that announces the result count, not beside it.
+    await expect(status).toHaveAttribute('role', 'status');
+    await expect(status).toHaveAttribute('aria-live', 'polite');
+    await expect(page.locator('.search-result mark').filter({ hasText: 'जमदग्नि' }).first()).toBeVisible();
+    // Typed over with an exact word, and then with nonsense, the line goes.
+    await page.locator('#search-q').fill('कर्ण');
+    await expect(status).toHaveText(/^“कर्ण” के लिए \d+ परिणाम।$/);
+    await page.locator('#search-q').fill('झझझझटटट');
+    await expect(status).toHaveText('“झझझझटटट” के लिए 0 परिणाम।');
+    await expect(page.locator('.search-result')).toHaveCount(0);
+    // A filter that leaves a similar spelling no result gives the plain empty state; an exact word it excludes is no misspelling.
+    for (const q of [word, 'कर्ण']) {
+      await page.goto(`/hi/search?q=${encodeURIComponent(q)}&kind=debate`);
+      await expect(status).toContainText('0 परिणाम');
+      await expect(status).not.toContainText('सटीक मिलान');
+    }
+    await page.goto(`/search?q=${encodeURIComponent('अर्जून')}`);
+    await expect(status).toHaveText(/^No exact match for “अर्जून”\. Showing similar spellings\. \d+ results?\.$/);
+  });
+
   test('Hindi search still finds a translated record by its English name, and stays in Hindi', async ({ page }) => {
     expect(await firstResult(page, '/hi/search?q=Ashoka')).toBe('/hi/archive/person/ashoka');
     const hrefs = await page.locator('.search-result a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));

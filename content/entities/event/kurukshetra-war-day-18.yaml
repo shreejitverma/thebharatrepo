@@ -70,10 +70,20 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.11-26" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.60.27-46" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.60.51-62" }
+  - text: >-
+      The play Urubhanga brings Dhritarashtra, Gandhari, two of Duryodhana's queens and his small son Durjaya
+      onto the field where he lies. The boy tries to climb onto his broken thighs, Ashvatthaman declares the
+      child king and vows a night raid, and Duryodhana dies seeing his ancestors and brothers before him.
+    grade: D
+    telling: bhasa-urubhanga
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.36-49" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.64-66" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.7.1" }
+  - { telling: bhasa-urubhanga, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Urubhanga.3" }
 sequence: { corpus: mahabharata, book: 9, order: 7 }
 battle:
   day: 18

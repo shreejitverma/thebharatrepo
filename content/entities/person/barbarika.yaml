@@ -1,0 +1,77 @@
+id: person.barbarika
+type: person
+kind: person
+names:
+  en: Barbarika
+  iast: Barbarīka
+  native: बर्बरीक
+  alternates:
+    - Maurveya
+  qualifier: son of Ghatotkacha in the Skanda Purana
+summary: >-
+  Barbarika is Ghatotkacha's son in the Kaumarika Khanda of the Skanda Purana; the critical text of the Mahabharata does
+  not know him. Armed by the goddesses he has worshipped, he tells the Pandavas that he can end the war in a moment, and
+  Krishna cuts off his head. The head, made deathless, watches the whole battle from a hilltop.
+summaries:
+  kids: >-
+    Barbarika was a mighty young archer, the grandson of Bhima. A Purana says that he lost his head before the great war
+    began, but the head stayed alive and watched every day of the battle from a hill.
+  teen: >-
+    Barbarika belongs to a Purana and not to the epic. His story asks who really won the war. When the brothers argue about
+    it, his head answers that it saw one figure alone cutting down the enemy, with the marks of Shiva on one side and of Vishnu on the other, and the brothers bow to Krishna.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Arjuna says that he could destroy the Kauravas in a day, Barbarika says that he needs only a moment, and he
+      shoots an arrow whose red ash marks the mortal spots of the warriors on both sides, sparing only the Pandavas, Kripa
+      and Ashvatthaman. While he is still saying that he will now shoot his real arrows, Krishna cuts off his head with the discus.
+    grade: D
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.66.17-48" }
+  - text: >-
+      The goddess Chandika explains to the grieving kings that he was the yaksha Suryavarchas, who had boasted that he alone
+      would relieve the earth of its burden, and that Brahma had cursed him to die by Krishna's hand when the war began.
+      Krishna grants that he will be worshipped as long as the sun and moon last.
+    grade: D
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.66.54-77" }
+  - text: >-
+      His head watches the eighteen days from a mountain peak. Asked afterwards by Bhima who killed the sons of
+      Dhritarashtra, it says that it saw only one man fighting the enemy.
+    grade: D
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.66.78-90" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: skanda-purana-kaumarika, source: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.60.67" }
+bonds:
+  - bond: child-of
+    target: person.ghatotkacha
+    role: father
+    parentage: birth
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.61.1" }
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.66.51" }
+  - bond: slain-by
+    target: person.krishna
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.66.48" }
+  - bond: cursed-by
+    target: person.brahma
+    telling: skanda-purana-kaumarika
+    sources:
+      - { id: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.66.62-65" }
+    note: As the yaksha Suryavarchas, to lose his body at Krishna's hand when the war is about to begin.
+tags:
+  - mahabharata
+  - puranic
+review:
+  status: draft
+  author: claude-opus-5-6

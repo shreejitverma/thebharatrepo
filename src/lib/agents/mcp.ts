@@ -7,7 +7,7 @@
  * result carries the page URL and its Markdown URL, for citation.
  *
  * The record tools (get_entity, get_article, get_source, list_debates, get_debate, timeline, cite, get_family, get_lineage) answer with
- * structured data from the open data export, /data/archive.json (src/lib/mcp/tools.ts, shared with the A2A agent):
+ * structured data from the open data export, /data/archive.json and its translation files (src/lib/mcp/tools.ts, shared with the A2A agent):
  * every dating with its grade, method and lens, every claim with its cited works, relations, and how to cite.
  *
  * Discovery: /.well-known/mcp/server-card.json (src/lib/agents/discovery.ts) names this endpoint.
@@ -19,8 +19,8 @@ import { createMcpHandler, McpServer, type CallToolResult } from '@modelcontextp
 import * as z from 'zod';
 import { AGENT_RECORD_TYPES, createAgentSearch, pagePath, type AgentIndex, type AgentSearch } from './agent-search';
 import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp-constants';
-import type { Archive } from '../mcp/archive';
-import { TOOLS, ToolError, checkArguments, type ToolDefinition } from '../mcp/tools';
+import type { Archive, Lang } from '../mcp/archive';
+import { TOOLS, ToolError, checkArguments, type ToolContext, type ToolDefinition } from '../mcp/tools';
 
 export { MCP_PATH, MCP_SERVER_NAME, MCP_SERVER_VERSION, MCP_TOOL_NAMES } from './mcp-constants';
 
@@ -30,8 +30,8 @@ export interface McpSources {
   loadIndex(): Promise<AgentIndex>;
   /** A published text file by site path, such as /archive/person/ashoka.md, or null if there is none. */
   readText(path: string): Promise<string | null>;
-  /** The open data export, indexed (src/lib/mcp/archive.ts), for the record tools. Without it they are not offered. */
-  loadArchive?(): Promise<Archive>;
+  /** The open data export, indexed (src/lib/mcp/archive.ts), with the text of a language read, for the record tools. Without it they are not offered. */
+  loadArchive?(lang: Lang): Promise<Archive>;
   /** Today's date, YYYY-MM-DD, for "accessed" in citations. */
   today?(): string;
 }
@@ -166,14 +166,14 @@ function buildServer(sources: McpSources, search: () => Promise<AgentSearch>): M
 
   if (sources.loadArchive) {
     const loadArchive = sources.loadArchive;
-    const context = async () => ({ archive: await loadArchive(), markdown: sources.readText, today: sources.today ?? (() => new Date().toISOString().slice(0, 10)) });
+    const context: ToolContext = { archive: loadArchive, markdown: sources.readText, today: sources.today ?? (() => new Date().toISOString().slice(0, 10)) };
     for (const tool of RECORD_TOOLS) {
       server.registerTool(
         tool.name,
         { title: tool.title, description: tool.description, inputSchema: zodFor(tool.inputSchema), annotations: tool.annotations },
         async (args: Record<string, unknown>) => {
           try {
-            const data = await tool.handler(checkArguments(tool.inputSchema, args), await context());
+            const data = await tool.handler(checkArguments(tool.inputSchema, args), context);
             return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data };
           } catch (error) {
             if (error instanceof ToolError) return failure(`Error: ${error.message}`);

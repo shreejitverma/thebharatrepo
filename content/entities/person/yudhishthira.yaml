@@ -44,20 +44,21 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.10-43" }
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.8-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.63.27-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.67.1-21" }
   - text: >-
       When a yaksha at a lake offers to revive one of his dead brothers, he chooses Nakula, so that Madri as well as
       Kunti should have a living son; the yaksha reveals himself as Dharma, his father, and restores all four.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.66-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.65-74" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.1-10" }
   - text: >-
       At the end of the final journey Indra offers to take him to heaven in his body, but he will not leave behind
       the dog that has followed him; Dharma then appears in his own form and praises him for this compassion.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.7-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.5-21" }
 corpus:
   - mahabharata
 attested:

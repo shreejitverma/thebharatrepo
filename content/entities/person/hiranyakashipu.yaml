@@ -116,6 +116,12 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20-21" }
+  - bond: reborn-as
+    target: person.ravana
+    telling: shishupalavadha
+    speaker: person.narada
+    sources:
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.42-48" }
 tags:
   - mahabharata
   - asura

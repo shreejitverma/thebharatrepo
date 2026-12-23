@@ -10,7 +10,7 @@ import {
   type ArticleMetadata, type ContentGraph,
 } from '../src/lib/content/load';
 import {
-  DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, DATA_SCHEMA_VERSION, ManifestSchema, RETIRED_DATA_FILES,
+  DATA_LICENSE, DATA_LICENSE_URL, DATA_SCHEMA_VERSION, ManifestSchema, RETIRED_DATA_FILES,
   type DataFile, type Manifest,
 } from '../src/lib/content/open-data';
 import {
@@ -19,9 +19,12 @@ import {
 } from '../src/lib/content/schema';
 import {
   ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, SourceTranslationSchema,
-  type TranslationRecord,
+  type TranslationSet, type TranslationRecord,
 } from '../src/lib/content/translations';
-import { ARTICLE_REF } from '../src/lib/content/schema';
+import { ARTICLE_REF, ENTITY_TYPES } from '../src/lib/content/schema';
+import {
+  TRANSLATED_RECORDS, TRANSLATIONS_DIR, translationFileName, type TranslatedRecords, type TranslationFileRef,
+} from '../src/lib/content/translation-files';
 import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '../src/i18n/locales';
 import type { ContentCommitDate } from './content-commit-date';
 
@@ -49,20 +52,43 @@ const ArticleTranslationMetadataSchema = ArticleTranslationFrontmatterSchema.ext
   ref: z.string().regex(ARTICLE_REF, 'article references look like history/maurya-empire'),
 });
 
-/**
- * Translations of the records above, by language code. Each carries text only and names the record it
- * translates (`id`, or `ref` for an article) and the digest of the English text it was made from (`basis`).
- * A language with no translation yet has no key.
- */
-const TranslationsSchema = z.partialRecord(
-  z.enum(LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE) as [Locale, ...Locale[]]),
+const TranslationLanguage = z.enum(LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE) as [Locale, ...Locale[]]);
+
+const translationFile = <R extends z.ZodType<TranslatedRecords>, T extends z.ZodType>(records: R, translation: T) =>
   z.strictObject({
-    entities: z.array(EntityTranslationSchema),
-    sources: z.array(SourceTranslationSchema),
-    learningPaths: z.array(LearningPathTranslationSchema),
-    articles: z.array(ArticleTranslationMetadataSchema),
-  }),
-);
+    schemaVersion: z.literal(DATA_SCHEMA_VERSION),
+    license: z.literal(DATA_LICENSE),
+    language: TranslationLanguage,
+    /** The type of the records translated here. */
+    records,
+    translations: z.array(translation).min(1),
+  });
+
+/**
+ * A translation file: the translations of one type of record into one language. Each carries text only and names the
+ * record it translates (`id`, or `ref` for an article) and the digest of the English text it was made from (`basis`).
+ */
+const TranslationFileSchema = z.discriminatedUnion('records', [
+  translationFile(z.enum(ENTITY_TYPES), EntityTranslationSchema),
+  translationFile(z.literal('article'), ArticleTranslationMetadataSchema),
+  translationFile(z.literal('source'), SourceTranslationSchema),
+  translationFile(z.literal('learning-path'), LearningPathTranslationSchema),
+]);
+type TranslationFile = z.infer<typeof TranslationFileSchema>;
+
+/** Where a translation file is and which one it is: a reader that checks `sha256` cannot mix two versions of the export. */
+const TranslationFileRefSchema = z.strictObject({
+  language: TranslationLanguage,
+  records: z.enum(TRANSLATED_RECORDS),
+  /** Path relative to archive.json. */
+  file: z.string(),
+  count: z.number().int().positive(),
+  bytes: z.number().int().positive(),
+  sha256: z.string().regex(/^[a-f0-9]{64}$/),
+}).refine((ref) => ref.file === translationFileName(ref.language, ref.records), {
+  path: ['file'],
+  message: 'a translation file is named by its language and record type',
+}) satisfies z.ZodType<TranslationFileRef>;
 
 /**
  * archive.json is a pure function of the validated content, so its bytes change only when content does.
@@ -91,8 +117,19 @@ const ArchiveSchema = z.strictObject({
   datingProfiles: z.array(DatingProfileSchema),
   /** The order of battle of each war that has one: sides, akshauhinis, leaders, and those who joined neither side. */
   ordersOfBattle: z.array(OrderOfBattleSchema),
-  translations: TranslationsSchema,
+  /** The translations of these records, one file per language and record type. A pair with no translation has no file. */
+  translationFiles: z.array(TranslationFileRefSchema),
 });
+
+/** The JSON Schema of archive.json, with that of a translation file under `$defs.translationFile`. */
+function jsonSchema() {
+  const archive = z.toJSONSchema(ArchiveSchema, { io: 'output' });
+  const translation = z.toJSONSchema(TranslationFileSchema, { io: 'output' });
+  delete translation.$schema;
+  // A "#/..." reference inside the nested schema would point at the archive's root instead.
+  if (archive.$defs || JSON.stringify(translation).includes('"$ref"')) throw new Error('schema.json: the generated schemas now share definitions; merge their $defs');
+  return { ...archive, $defs: { translationFile: translation } };
+}
 
 /** Keys are sorted, so the bytes depend only on the content. `indent` is for the small files people open to read. */
 function json(value: unknown, indent?: number): string {
@@ -115,6 +152,25 @@ function assertValid(graph: ContentGraph<ArticleMetadata>, context: string) {
 export function loadPublicContent(): ContentGraph {
   const { records, errors } = readContentRecords([CONTENT_DIR], path.join(ROOT, '_content'));
   return assembleContent(records, errors);
+}
+
+/**
+ * The usable translations of one type of record, sorted by the record (see assembleTranslations: a stale one that no
+ * longer fits its record is not exported).
+ */
+function translationsOf(set: TranslationSet, records: TranslatedRecords): unknown[] {
+  switch (records) {
+    case 'article':
+      return [...set.articles.values()]
+        .map(({ data }) => ({ ref: data.ref, basis: data.basis, title: data.title, summary: data.summary, review: data.review }))
+        .sort((a, b) => compare(a.ref, b.ref));
+    case 'source':
+      return [...set.sources.values()].map((t) => t.data).sort(byId);
+    case 'learning-path':
+      return [...set.learningPaths.values()].map((t) => t.data).sort(byId);
+    default:
+      return [...set.entities.values()].map((t) => t.data).filter((t) => t.id.startsWith(`${records}.`)).sort(byId);
+  }
 }
 
 function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentCommitDate) {
@@ -143,20 +199,19 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const houses = [...graph.houses.values()];
   const datingProfiles = [...graph.datingProfiles.values()];
   const ordersOfBattle = [...graph.ordersOfBattle.values()];
-  // Every usable translation (see assembleTranslations): a stale one that no longer fits its record is not exported.
-  const translations = Object.fromEntries(
-    [...graph.translations].sort(([a], [b]) => compare(a, b)).map(([locale, set]) => [
-      locale,
-      {
-        entities: [...set.entities.values()].map((t) => t.data).sort(byId),
-        sources: [...set.sources.values()].map((t) => t.data).sort(byId),
-        learningPaths: [...set.learningPaths.values()].map((t) => t.data).sort(byId),
-        articles: [...set.articles.values()]
-          .map(({ data }) => ({ ref: data.ref, basis: data.basis, title: data.title, summary: data.summary, review: data.review }))
-          .sort((a, b) => compare(a.ref, b.ref)),
-      },
-    ]),
-  );
+  const translationFiles: Record<string, string> = {};
+  const translationRefs: TranslationFileRef[] = [];
+  for (const [language, set] of [...graph.translations].sort(([a], [b]) => compare(a, b))) {
+    for (const records of TRANSLATED_RECORDS) {
+      const translations = translationsOf(set, records);
+      if (!translations.length) continue;
+      const file = translationFileName(language, records);
+      // Compact, like archive.json.
+      const contents = json(TranslationFileSchema.parse({ schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, language, records, translations }));
+      translationFiles[file] = contents;
+      translationRefs.push({ language, records, file, count: translations.length, bytes: Buffer.byteLength(contents), sha256: sha256(contents) });
+    }
+  }
   const datings = entities.flatMap((entity) => {
     const primary = primaryDating(entity.datings);
     return entity.datings.map((dating, index) => ({
@@ -181,10 +236,10 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
     debates: debates.length, learningPaths: learningPaths.length,
   };
   const csvOptions = { header: true, record_delimiter: 'windows' } as const;
-  const files: Record<DataFile, string> = {
+  const files: Record<DataFile, string> & Record<string, string> = {
     // Compact: indentation was a fifth of the file, which Cloudflare limits to 25 MiB.
     'archive.json': json(ArchiveSchema.parse({
-      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, translations,
+      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, translationFiles: translationRefs,
     })),
     'entities.csv': csv(entities.map((entity) => ({
       id: entity.id, type: entity.type, kind: entity.kind, name: entity.names.en, primaryDate: summarizeDatings(entity.datings),
@@ -194,7 +249,8 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
       ...csvOptions,
       columns: ['entityId', 'ordinal', 'primary', 'method', 'grade', 'earliest', 'latest', 'best', 'precision', 'circa', 'label', 'note', 'sources'],
     }),
-    'schema.json': json(z.toJSONSchema(ArchiveSchema, { io: 'output' }), 2),
+    'schema.json': json(jsonSchema(), 2),
+    ...translationFiles,
   };
   const manifest: Manifest = ManifestSchema.parse({
     schemaVersion: DATA_SCHEMA_VERSION,
@@ -204,8 +260,19 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
     contentCommitDateNote: commit.note,
     counts,
     sha256: Object.fromEntries(Object.entries(files).map(([name, contents]) => [name, sha256(contents)])),
+    bytes: Object.fromEntries(Object.entries(files).map(([name, contents]) => [name, Buffer.byteLength(contents)])),
   });
-  return { manifest, files: { ...files, 'manifest.json': json(manifest, 2) } };
+  return { manifest, files: { ...files, 'manifest.json': json(manifest, 2) } as Record<string, string> };
+}
+
+/** Every file under the export's translations directory, by its path in the bundle. */
+function translationFilesIn(dir: string): string[] {
+  const root = path.join(dir, TRANSLATIONS_DIR);
+  if (!fs.existsSync(root)) return [];
+  return fs.readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((entry) => !entry.isDirectory())
+    .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
+    .sort();
 }
 
 /**
@@ -217,13 +284,21 @@ export function writeDataExport(dir: string, graph: ContentGraph<ArticleMetadata
   fs.mkdirSync(dir, { recursive: true });
   const staging = fs.mkdtempSync(path.join(path.dirname(dir), '.data-export-'));
   try {
-    for (const [name, contents] of Object.entries(files)) fs.writeFileSync(path.join(staging, name), contents);
+    for (const [name, contents] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(staging, name)), { recursive: true });
+      fs.writeFileSync(path.join(staging, name), contents);
+    }
     // manifest.json is the last key, so an interrupted write cannot advertise checksums for files not yet in place.
-    for (const name of Object.keys(files)) fs.renameSync(path.join(staging, name), path.join(dir, name));
+    for (const name of Object.keys(files)) {
+      fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+      fs.renameSync(path.join(staging, name), path.join(dir, name));
+    }
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
   }
   for (const name of RETIRED_DATA_FILES) fs.rmSync(path.join(dir, name), { force: true });
+  // A translation file whose last translation is gone.
+  for (const name of translationFilesIn(dir)) if (!(name in files)) fs.rmSync(path.join(dir, name));
   return manifest;
 }
 
@@ -243,9 +318,43 @@ function readExportFile(dir: string, name: string): Buffer {
   }
 }
 
+/** Reads the translation files archive.json lists, each checked against its entry there. */
+function importTranslationFiles(refs: readonly TranslationFileRef[], actual: ReadonlyMap<string, Buffer>): TranslationFile[] {
+  const listed = new Set(refs.map((ref) => ref.file));
+  const unlisted = [...actual.keys()].filter((name) => name.startsWith(`${TRANSLATIONS_DIR}/`) && !listed.has(name));
+  if (unlisted.length) throw new Error(`archive.json does not list ${unlisted.join(', ')}`);
+  return refs.map((ref) => {
+    const contents = actual.get(ref.file);
+    if (!contents) throw new Error(`archive.json lists ${ref.file}, which manifest.json does not`);
+    if (contents.length !== ref.bytes || sha256(contents) !== ref.sha256) throw new Error(`${ref.file} is not the file archive.json lists`);
+    const parsed = TranslationFileSchema.parse(parseJson(contents, ref.file));
+    if (parsed.language !== ref.language || parsed.records !== ref.records || parsed.translations.length !== ref.count) {
+      throw new Error(`${ref.file} holds other translations than archive.json says`);
+    }
+    return parsed;
+  });
+}
+
+/** The loader's records from a translation file: what the content files it was exported from hold. */
+function translationRecords(file: TranslationFile): TranslationRecord[] {
+  const locale = file.language;
+  const dir = `content/i18n/${locale}`;
+  switch (file.records) {
+    case 'article':
+      // The export carries no article bodies, in either language, so a re-imported translation has none to check.
+      return file.translations.map((data) => ({ locale, kind: 'articles', file: `${dir}/articles/${data.ref}.md`, data: { ...data, body: '', inlineCitations: [], links: [] } }));
+    case 'source':
+      return file.translations.map((data) => ({ locale, kind: 'sources', file: `${dir}/sources/${data.id.slice(4)}.yaml`, data }));
+    case 'learning-path':
+      return file.translations.map((data) => ({ locale, kind: 'learning', file: `${dir}/learning/${data.id.slice('learn.'.length)}.yaml`, data }));
+    default:
+      return file.translations.map((data) => ({ locale, kind: 'entities', file: `${dir}/entities/${data.id.replace('.', '/')}.yaml`, data }));
+  }
+}
+
 /**
- * Proves the published bundle round-trips: checksums match the manifest, archive.json re-imports through
- * the Zod schemas and the loader's integrity checks, the re-import regenerates every file byte for byte,
+ * Proves the published bundle round-trips: checksums match the manifest, archive.json and the translation files it
+ * lists re-import through the Zod schemas and the loader's integrity checks, the re-import regenerates every file byte for byte,
  * and the bundle equals what the current content and commit date produce.
  */
 export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetadata>, commit: ContentCommitDate) {
@@ -253,11 +362,14 @@ export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetad
   const manifestFile = readExportFile(dir, 'manifest.json');
   const manifest = ManifestSchema.parse(parseJson(manifestFile, 'manifest.json'));
   const actual = new Map<string, Buffer>([['manifest.json', manifestFile]]);
-  for (const name of Object.keys(DATA_FILES) as DataFile[]) {
+  for (const [name, digest] of Object.entries(manifest.sha256)) {
     const contents = readExportFile(dir, name);
-    if (sha256(contents) !== manifest.sha256[name]) throw new Error(`${name} does not match the manifest SHA-256`);
+    if (sha256(contents) !== digest) throw new Error(`${name} does not match the manifest SHA-256`);
+    if (contents.length !== manifest.bytes[name]) throw new Error(`${name} does not have the size the manifest gives`);
     actual.set(name, contents);
   }
+  const stray = translationFilesIn(dir).filter((name) => !actual.has(name));
+  if (stray.length) throw new Error(`manifest.json does not list ${stray.join(', ')}. Run npm run data:export to regenerate the bundle.`);
 
   const imported = ArchiveSchema.parse(parseJson(actual.get('archive.json')!, 'archive.json'));
   const reloaded = assembleContent({
@@ -274,28 +386,18 @@ export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetad
     houses: imported.houses.map((data) => ({ data, file: 'content/houses.yaml' })),
     datingProfiles: imported.datingProfiles.map((data) => ({ data, file: 'content/dating-profiles.yaml' })),
     ordersOfBattle: imported.ordersOfBattle.map((data) => ({ data, file: `content/${ORDER_OF_BATTLE_FILE}` })),
-    translations: Object.entries(imported.translations).flatMap(([code, set]): TranslationRecord[] => {
-      const locale = code as Locale;
-      const dir = `content/i18n/${locale}`;
-      return [
-        ...set.entities.map((data): TranslationRecord => ({ locale, kind: 'entities', file: `${dir}/entities/${data.id.replace('.', '/')}.yaml`, data })),
-        ...set.sources.map((data): TranslationRecord => ({ locale, kind: 'sources', file: `${dir}/sources/${data.id.slice(4)}.yaml`, data })),
-        ...set.learningPaths.map((data): TranslationRecord => ({ locale, kind: 'learning', file: `${dir}/learning/${data.id.slice('learn.'.length)}.yaml`, data })),
-        // The export carries no article bodies, in either language, so a re-imported translation has none to check.
-        ...set.articles.map((data): TranslationRecord => ({ locale, kind: 'articles', file: `${dir}/articles/${data.ref}.md`, data: { ...data, body: '', inlineCitations: [], links: [] } })),
-      ];
-    }),
+    translations: importTranslationFiles(imported.translationFiles, actual).flatMap(translationRecords),
   });
   assertValid(reloaded, 'Export re-import');
   const roundTrip = artifactContents(reloaded, {
     date: manifest.contentCommitDate, note: manifest.contentCommitDateNote,
   } as ContentCommitDate);
-  for (const [name, contents] of Object.entries(expected.files)) {
-    const actualFile = actual.get(name)!;
-    if (!actualFile.equals(Buffer.from(roundTrip.files[name as keyof typeof roundTrip.files]))) {
+  for (const name of new Set([...Object.keys(expected.files), ...actual.keys()])) {
+    const actualFile = actual.get(name);
+    if (!actualFile?.equals(Buffer.from(roundTrip.files[name] ?? ''))) {
       throw new Error(`${name} changed during re-import. Run npm run data:export to regenerate it.`);
     }
-    if (!actualFile.equals(Buffer.from(contents))) {
+    if (!actualFile.equals(Buffer.from(expected.files[name] ?? ''))) {
       throw new Error(`${name} differs from the current validated content. Run npm run data:export to regenerate it.`);
     }
   }

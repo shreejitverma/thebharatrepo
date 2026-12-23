@@ -64,11 +64,21 @@ claims:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.2-7" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.45" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.33-49" }
+  - text: >-
+      In the Ghata Jataka Baladeva kills the wrestlers Chanura and Mutthika. Mutthika dies wishing to become a
+      yaksha and devour him, and after the brothers have destroyed one another the yaksha challenges Baladeva in
+      a forest and eats him.
+    grade: D
+    telling: ghata-jataka
+    sources:
+      - { id: src.fausboll-1887-jataka-volume-4, locator: "4.82" }
+      - { id: src.fausboll-1887-jataka-volume-4, locator: "4.88" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.222" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.27" }
+  - { telling: ghata-jataka, source: src.fausboll-1887-jataka-volume-4, locator: "4.81" }
 origin:
   mode: other
   telling: harivamsha-ce

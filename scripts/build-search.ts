@@ -35,7 +35,7 @@ import { debateHref, debateSearchHrefs, debatesPreview } from '../src/lib/conten
 import { entityHref, sourceHref } from '../src/lib/content/kaalchakra';
 import { learningSearchHrefs } from '../src/lib/content/learning';
 import { lineageNameRecords } from '../src/lib/search/lineage-names';
-import { EXACT_FILTER, exactFilterValues, exactHash, exactKeys, sharedNames } from '../src/lib/search/normalise';
+import { EXACT_FILTER, SPELLING_MARKS, exactFilterValues, exactHash, exactKeys, sharedNames } from '../src/lib/search/normalise';
 import { localizeGraph } from '../src/lib/content/translations';
 import { LOCALES, LOCALE_CODES, localePath } from '../src/i18n/locales';
 
@@ -129,7 +129,8 @@ async function main() {
   for (const href of debateSearchHrefs(g)) expected.set(href, 'debate');
 
   // No forced language: Pagefind reads each page's <html lang> and keeps one index per language.
-  const { index, errors } = await pagefind.createIndex();
+  // Indic words are indexed as they are spelled (SPELLING_MARKS), which the search page relies on (prepareQuery).
+  const { index, errors } = await pagefind.createIndex({ includeCharacters: SPELLING_MARKS });
   if (!index || errors.length) fail(`could not create the index: ${errors.join('; ')}`);
 
   const counts: Record<PageType, number> = { entity: 0, article: 0, source: 0, learning: 0, debate: 0 };

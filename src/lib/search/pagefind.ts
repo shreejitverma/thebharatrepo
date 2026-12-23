@@ -4,7 +4,7 @@
  */
 
 import { FACETS } from './facets';
-import { normaliseWord } from './normalise';
+import { foldNukta, normaliseWord } from './normalise';
 
 export interface PagefindResultData {
   url: string;
@@ -82,6 +82,26 @@ export function loadPagefind(): Promise<PagefindHandle> {
     });
   }
   return loading;
+}
+
+const INDIC = /[\u0900-\u0dff]/;
+
+/**
+ * Readies Pagefind for a query and returns the term to search for. Every search goes through it.
+ *
+ * Pagefind files a word under its letters without their marks, so that "asoka" finds "Aśoka". In an Indic script the
+ * vowels are marks: "कर्ण", "कारण" and "किरण" are all filed under "करण", and a search for the first returned the pages
+ * of all three, often with another word on top. `exactDiacritics` keeps the words spelled as the query begins (or as its
+ * stem is), so an Indic query uses it; a Latin query does not, so its diacritics stay optional.
+ */
+export async function prepareQuery(pagefind: Pagefind, query: string): Promise<string> {
+  await pagefind.options({ exactDiacritics: INDIC.test(query) });
+  return normaliseQuery(query);
+}
+
+/** The content is in NFC, and the indexer drops zero-width joiners, which some keyboards type. */
+function normaliseQuery(query: string): string {
+  return query.normalize('NFC').replace(/[\u200c\u200d]/g, '');
 }
 
 /** Only the facets the filter panel shows: the `exact` lookup filter never reaches the panel or its counts. */
@@ -169,12 +189,15 @@ const MIN_STEM = 3;
  * so "xyzzyplugh" returns every page containing "x". That fallback is right for stems ("running" finds
  * "run") and wrong for nonsense. A match is genuine when, for every query term, some matched word
  * either extends the term (prefix search) or shares a stem with it at least MIN_STEM long that leaves at
- * most MAX_STEM_CUT characters of the term unmatched ("cities" and "city" share "cit"). Pagefind applies the fallback to the whole result set of a term, so checking
- * the top result decides it for all of them.
+ * most MAX_STEM_CUT characters of the term unmatched ("cities" and "city" share "cit"). Pagefind also indexes the
+ * parts of a compound, so "हाकरा" is matched by "घग्गर-हाकरा" and each part counts as a word here too. Pagefind
+ * applies the fallback to the whole result set of a term, so checking the top result decides it for all of them.
+ * It judges by spelling alone and cannot see every stem; isGenuineResult asks the index about the rest.
  */
 export function isGenuineMatch(query: string, matchedWords: string[]): boolean {
-  const terms = query.split(/\s+/).map(normaliseWord).filter(Boolean);
-  const words = matchedWords.map(normaliseWord).filter(Boolean);
+  const fold = (w: string) => foldNukta(normaliseWord(w));
+  const terms = query.split(/\s+/).map(fold).filter(Boolean);
+  const words = matchedWords.flatMap((w) => [w, ...w.split(/[^\p{L}\p{N}\p{M}]+/u)]).map(fold).filter(Boolean);
   return terms.every((t) =>
     words.some((w) => {
       if (w.startsWith(t)) return true;
@@ -182,6 +205,35 @@ export function isGenuineMatch(query: string, matchedWords: string[]): boolean {
       return shared >= MIN_STEM && t.length - shared <= MAX_STEM_CUT;
     }),
   );
+}
+
+/**
+ * Whether a query's results are matches and not Pagefind's fallback, given the matched words of the top one. A term
+ * whose top match does not look like it may still be right: stems can be shorter than MIN_STEM ("घरों" to "घर") or cut
+ * more than MAX_STEM_CUT ("publications" to "public"). A quoted search has no fallback: it finds a term only if the
+ * index holds the term's stem, so it settles those. It reads index chunks the query has already loaded.
+ * `query` is the term prepareQuery returned.
+ */
+export async function isGenuineResult(pagefind: Pagefind, query: string, matchedWords: string[]): Promise<boolean> {
+  const unsure = query.split(/\s+/).filter((t) => !isGenuineMatch(t, matchedWords));
+  const found = await Promise.all(unsure.map((t) => pagefind.search(`"${t.replace(/"/g, '')}"`)));
+  return found.every((r) => r.results.length > 0);
+}
+
+/**
+ * The results for the words spelled much like an Indic query (a vowel sign too long or too short, "अतिथी" for
+ * "अतिथि"), or null when there are none or the query is not Indic. For a query whose exact search found nothing at
+ * all, and only then: these results are other words, so whoever shows them says so.
+ *
+ * It leaves Pagefind ignoring marks, so searches that follow for the same query, such as filtered ones, match alike. The
+ * quoted search of isGenuineResult ignores them too and would accept any word with the same consonants, so here the
+ * top result must look like the query (isGenuineMatch).
+ */
+export async function similarSpellings(pagefind: Pagefind, query: string): Promise<PagefindResult[] | null> {
+  if (!INDIC.test(query)) return null;
+  await pagefind.options({ exactDiacritics: false });
+  const { results } = await pagefind.search(normaliseQuery(query));
+  return results.length && isGenuineMatch(query, matchedWords(await results[0].data())) ? results : null;
 }
 
 function commonPrefix(a: string, b: string): number {

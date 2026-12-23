@@ -20,8 +20,8 @@ summaries:
     herself and her son Bharata.
   teen: >-
     Shakuntala is one of the epic's strongest speakers. Denied by Dushyanta in his court, she argues at length
-    about the worth of a wife and a son and the weight of truth, and turns to leave with her boy. A voice from
-    heaven proves her right. Kalidasa's famous play later retold her story with a ring the epic does not have.
+    about the worth of a wife and a son and the weight of truth, and turns to leave. A voice from heaven
+    proves her right. Kalidasa's famous play later retold her story with a ring the epic does not have.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -58,10 +58,21 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.18" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.28-33" }
       - { id: src.miller-1984-theater-of-memory, locator: Sakuntala and the Ring of Recollection }
+  - text: >-
+      Kalidasa's play adds a curse. Lost in thought of her husband, she does not notice the seer Durvasas at the
+      door, and he declares that the man she is thinking of will not remember her. Her friend wins a limit to
+      it: a token of recognition will end the curse. The ring that should have been the token slips from her
+      finger at a bathing place on the way.
+    grade: D
+    telling: abhijnanashakuntala
+    sources:
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "4.1-2" }
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "5.21-22" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.65.9" }
+  - { telling: abhijnanashakuntala, source: src.kale-1969-abhijnanasakuntalam, locator: "1.13-14" }
 relations:
   - { kind: related-to, target: event.kalidasa-writes-shakuntala-play }
 bonds:
@@ -92,6 +103,13 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.67.32-33" }
+  - bond: cursed-by
+    target: person.durvasas
+    telling: abhijnanashakuntala
+    speaker: person.durvasas
+    sources:
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "4.1" }
+    note: "The man she is thinking of will not remember her; the sight of a token of recognition will end it."
 image:
   commons: "File:Miniature painting showing Dushyant and Shakuntala( based on the epic Mahabharata), circa 1840, Nalagarh, Himachal Pradesh National Museum, Delhi.jpg"
   alt: Nalagarh miniature of about 1840 showing Dushyanta and Shakuntala, in the National Museum, New Delhi

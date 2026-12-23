@@ -389,13 +389,14 @@ describe('sitemap.xml', () => {
 
 describe('llms.txt', () => {
   const manifest: Manifest = {
-    schemaVersion: 6,
+    schemaVersion: 7,
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     contentCommitDate: '2026-12-01T00:00:00.000Z',
     contentCommitDateNote: null,
     counts: { entities: 2, sources: 1, articles: 1, corrections: 0, datings: 2, debates: 1, learningPaths: 1 },
-    sha256: { 'archive.json': 'a'.repeat(64), 'entities.csv': 'b'.repeat(64), 'datings.csv': 'c'.repeat(64), 'schema.json': 'd'.repeat(64) },
+    sha256: { 'archive.json': 'a'.repeat(64), 'entities.csv': 'b'.repeat(64), 'datings.csv': 'c'.repeat(64), 'schema.json': 'd'.repeat(64), 'translations/hi/event.json': 'e'.repeat(64), 'translations/hi/source.json': 'f'.repeat(64) },
+    bytes: { 'archive.json': 8_000_000, 'entities.csv': 800_000, 'datings.csv': 820_000, 'schema.json': 49_000, 'translations/hi/event.json': 5 * 1024 * 1024, 'translations/hi/source.json': 1024 * 1024 },
   };
   const dataSizes = { 'archive.json': 8_000_000, 'entities.csv': 800_000, 'datings.csv': 820_000, 'schema.json': 49_000, 'manifest.json': 900 };
   const text = llmsTxt({
@@ -425,6 +426,8 @@ describe('llms.txt', () => {
     expect(text).toContain(`- [archive.json](${SITE}/data/archive.json):`);
     expect(text).toContain(`- [schema.json](${SITE}/data/schema.json):`);
     expect(text).toContain(`- [entities.csv](${SITE}/data/entities.csv):`);
+    expect(text).toContain(`- Translations into Hindi: [event](${SITE}/data/translations/hi/event.json), [source](${SITE}/data/translations/hi/source.json). `);
+    expect(text).toMatch(/Translations into Hindi: .* JSON, 6\.0 MB together$/m);
     expect(text).toContain('[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)');
     expect(text).toContain('There is no llms-full.txt: the Markdown of every page together is 14.3 MB');
   });
@@ -434,7 +437,7 @@ describe('llms.txt', () => {
     expect(text).toContain(`- Hindi (हिन्दी) at ${SITE}/hi: every page's interface, and 0 records, 0 articles, 0 learning paths and 0 source notes translated so far. Search in it at ${SITE}/hi/search?q=.`);
     const hindi = llmsTxt({ graph: i18nFixtureGraph(), manifest, dataSizes, markdownBytes: 1 });
     expect(hindi).toContain(`- Hindi (हिन्दी) at ${SITE}/hi: every page's interface, and 1 record, 1 article, 1 learning path and 1 source note translated so far, for example ${SITE}/hi/archive/person/someone.`);
-    expect(hindi).toContain('archive.json also carries every translation, under `translations.<code>`');
+    expect(hindi).toContain('the open data has every translation too, in the files archive.json lists under `translationFiles`');
   });
 
   it('links content to its Markdown rendition and never names a draft debate', () => {

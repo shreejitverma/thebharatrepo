@@ -9,7 +9,7 @@
 
 import { SITE_NAME, SITE_URL } from '../content/site-url';
 import { MCP_PATH } from '../agents/endpoints';
-import { Archive, LANGS, RECORD_TYPES, type Lang, type RecordType } from './archive';
+import { Archive, LANGS, RECORD_TYPES, searchLang, type Lang, type RecordType } from './archive';
 
 const MARKDOWN = 'text/markdown; charset=utf-8';
 const HEADERS = { 'Content-Type': MARKDOWN, 'Access-Control-Allow-Origin': '*' };
@@ -29,7 +29,7 @@ function escape(text: string): string {
 export function searchMarkdown(archive: Archive, query: string, options: { lang?: Lang; type?: RecordType; limit?: number } = {}): string {
   const lang = options.lang ?? 'en';
   const limit = options.limit ?? 10;
-  const hits = archive.search(query, { type: options.type });
+  const hits = archive.search(query, { type: options.type }, lang);
   const shown = hits.slice(0, limit);
   const lines = [`# Search results for: "${escape(query)}"`, ''];
   lines.push(
@@ -67,7 +67,8 @@ export function searchMarkdown(archive: Archive, query: string, options: { lang?
   return lines.join('\n');
 }
 
-export function searchResponse(url: URL, archive: Archive, head = false): Response {
+/** `archive` gives the archive with the text of a language read; it is asked only for a query that can be answered. */
+export async function searchResponse(url: URL, archive: (lang: Lang) => Promise<Archive>, head = false): Promise<Response> {
   const q = (url.searchParams.get('q') ?? '').trim();
   if (!q) return markdown(400, '# Missing query\n\nAdd `?q=` with the words to search for, for example `/.well-known/search?q=ashoka`.\n', head);
   if (q.length > MAX_QUERY_LENGTH) return markdown(400, `# Query too long\n\nKeep the query under ${MAX_QUERY_LENGTH} characters.\n`, head);
@@ -77,7 +78,7 @@ export function searchResponse(url: URL, archive: Archive, head = false): Respon
   if (type !== undefined && !(RECORD_TYPES as readonly string[]).includes(type)) return markdown(400, `# Unknown type\n\n\`type\` is one of ${RECORD_TYPES.join(', ')}.\n`, head);
   const limit = Number(url.searchParams.get('limit') ?? '10');
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) return markdown(400, '# Bad limit\n\n`limit` is a whole number from 1 to 50.\n', head);
-  return markdown(200, searchMarkdown(archive, q, { lang: lang as Lang, type: type as RecordType | undefined, limit }), head, { 'Cache-Control': CACHE });
+  return markdown(200, searchMarkdown(await archive(searchLang(q, lang as Lang)), q, { lang: lang as Lang, type: type as RecordType | undefined, limit }), head, { 'Cache-Control': CACHE });
 }
 
 searchResponse.methodNotAllowed = () => markdown(405, '# Method not allowed\n\nUse GET.\n', false, { Allow: 'GET, HEAD' });

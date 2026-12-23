@@ -3,14 +3,15 @@
  * the A2A agent at /a2a (src/lib/a2a/server.ts), Search for Agents at /.well-known/search, and the OAuth provider
  * (src/lib/oauth/provider.ts). The MCP server and
  * the search read the archive from the static assets: the open data export (/data/archive.json) once per Worker
- * isolate, and each page's Markdown rendition when a tool returns it.
+ * isolate, its Hindi translation files once per isolate when a request first needs them, and each page's Markdown
+ * rendition when a tool returns it.
  *
  * Every endpoint is rate limited (src/lib/agents/rate-limit.ts): by client address, or by registered agent for a
  * request with a valid access token. A token that is present but invalid is refused with 401 on the MCP server, so
  * a client knows to fetch a new one; an anonymous request is always served.
  *
- * Cost (docs/deploy/cloudflare.md, "The MCP server"): the first request in an isolate reads and indexes the 9 MB
- * export; every later request is answered from memory.
+ * Cost (docs/deploy/cloudflare.md, "The MCP server"): the first request in an isolate reads and indexes the 10 MB
+ * export, and the first that needs Hindi the 12 MB of Hindi files; every later request is answered from memory.
  */
 
 import { createA2AServer } from '../a2a/server';
@@ -20,7 +21,8 @@ import { rateLimitKey, tooManyRequests, withinLimit } from '../agents/rate-limit
 import { SITE_URL } from '../content/site-url';
 import type { Assets, Endpoint, WorkerEnv } from '../hosting/worker';
 import { authenticate, createOAuthEndpoints } from '../oauth/provider';
-import { Archive, type ArchiveExport, type VerifiedIdentifiers } from './archive';
+import type { TranslationFileRef } from '../content/translation-files';
+import { Archive, trimTranslationFile, type ArchiveExport, type Lang, type TranslationFileExport, type VerifiedIdentifiers } from './archive';
 import { searchResponse } from './search';
 import type { ToolContext } from './tools';
 
@@ -53,13 +55,35 @@ export function guarded(endpoint: Endpoint, onError: OnError, strict: boolean, r
 }
 
 export interface ArchiveLoader {
-  (request: Request, assets: Assets): Promise<Archive>;
+  /** The archive, with the text of `lang` (English unless given) read. */
+  (request: Request, assets: Assets, lang?: Lang): Promise<Archive>;
 }
 
-/** The archive, read and indexed on first use in this isolate. A failed load is not kept, so the next request tries again. */
+/** The assets hold another version of the export than the archive in memory, or than this Worker reads. */
+export class ArchiveMismatchError extends Error {}
+
+/** The part of a translation file the server reads, checked against its entry in archive.json: its digest ties it to that archive. */
+async function readTranslationFile(ref: TranslationFileRef, request: Request, assets: Assets): Promise<TranslationFileExport> {
+  const path = `/data/${ref.file}`;
+  const response = await assets.fetch(assetRequest(request, path));
+  if (response.status === 404) throw new ArchiveMismatchError(`${path} is listed in ${ARCHIVE_PATH} but missing: the assets are from different builds`);
+  if (response.status !== 200) throw new Error(`${path} answered ${response.status}`);
+  const bytes = await response.arrayBuffer();
+  const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (digest !== ref.sha256) throw new ArchiveMismatchError(`${path} is not the file ${ARCHIVE_PATH} lists (SHA-256 ${digest}, listed ${ref.sha256}): the assets are from different builds`);
+  return trimTranslationFile(JSON.parse(new TextDecoder().decode(bytes)) as TranslationFileExport);
+}
+
+/**
+ * The archive, read and indexed on first use in this isolate, and its Hindi files on the first request that needs
+ * them. A failed load is not kept, so the next request tries again; after a mismatch the archive itself is read again
+ * too, since it may be the older of the two.
+ */
 export function archiveLoader(data: AgentData): ArchiveLoader {
   let loading: Promise<Archive> | null = null;
-  return (request, assets) => {
+  let hindi: Promise<Archive> | null = null;
+
+  const english: ArchiveLoader = (request, assets) => {
     loading ??= (async () => {
       const response = await assets.fetch(assetRequest(request, ARCHIVE_PATH));
       if (response.status !== 200) throw new Error(`${ARCHIVE_PATH} answered ${response.status}`);
@@ -71,12 +95,31 @@ export function archiveLoader(data: AgentData): ArchiveLoader {
     });
     return current;
   };
+
+  return (request, assets, lang = 'en') => {
+    if (lang === 'en') return english(request, assets);
+    hindi ??= (async () => {
+      const archive = await english(request, assets);
+      // One at a time, each trimmed before the next is read, so the load needs no more memory than archive.json's own did.
+      const files: TranslationFileExport[] = [];
+      for (const ref of archive.hindiFiles()) files.push(await readTranslationFile(ref, request, assets));
+      archive.addHindi(files);
+      return archive;
+    })();
+    const current = hindi;
+    current.catch((error: unknown) => {
+      if (hindi !== current) return;
+      hindi = null;
+      if (error instanceof ArchiveMismatchError) loading = null;
+    });
+    return current;
+  };
 }
 
 /** What the tools read: the archive, and the Markdown renditions from the assets. */
 export function toolContext(archive: ArchiveLoader, request: Request, assets: Assets): () => Promise<ToolContext> {
   return async () => ({
-    archive: await archive(request, assets),
+    archive: (lang) => archive(request, assets, lang),
     async markdown(path: string) {
       const response = await assets.fetch(assetRequest(request, path));
       if (response.status === 404) return null;
@@ -96,7 +139,7 @@ export function createAgentEndpoints(data: AgentData, onError: OnError = () => {
   const search: Endpoint = async (request, assets) => {
     if (request.method !== 'GET' && request.method !== 'HEAD') return searchResponse.methodNotAllowed();
     try {
-      return searchResponse(new URL(request.url), await archive(request, assets), request.method === 'HEAD');
+      return await searchResponse(new URL(request.url), (lang) => archive(request, assets, lang), request.method === 'HEAD');
     } catch (error) {
       onError(error, 'search');
       return searchResponse.unavailable();

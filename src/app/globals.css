@@ -3025,6 +3025,28 @@ a.pager__page:hover {
   margin-top: auto;
 }
 
+.data-file--set {
+  grid-column: 1 / -1;
+}
+
+.data-file__list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px 24px;
+  font-size: 0.95rem;
+}
+
+.data-file__list code {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  color: var(--ink-soft);
+}
+
 .data-page code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
