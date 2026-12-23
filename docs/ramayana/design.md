@@ -229,7 +229,7 @@ Choices made while building, each within the decisions above:
   The `ramayana` row was added in content wave 1, whose deities and rishis, `person.rama` and the 17 story events are its first members; its hub is `/ramayana`.
   The Mahabharata desk added the `mahabharata` row with its hub page, `/mahabharata`.
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
-- Source pages list the bonds, births and battle formations that cite a source, each with its telling and place (added by the Mahabharata desk after this phase).
+- Source pages count the bonds, births and battle formations that cite a source, with every place (added by the Mahabharata desk after this phase).
 
 ## Phase 2 as built
 

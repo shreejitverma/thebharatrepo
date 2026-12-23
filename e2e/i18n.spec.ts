@@ -429,7 +429,7 @@ test.describe('search engines', () => {
     await expect(robots).toHaveAttribute('content', 'noindex, follow');
     expect(await alternates(page)).toEqual({});
     expect(await canonical(page)).toBe(thin);
-    await expect(records).toHaveCount(0);
+    await expect(page.locator('#cited-by')).toBeVisible();
     await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', new RegExp(`${thin}\\.md$`));
     expect((await request.get(`${thin}.md`)).status()).toBe(200);
   });

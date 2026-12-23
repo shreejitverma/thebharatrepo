@@ -256,7 +256,9 @@ Choices made while building:
   The order is: records titled with the name, records that have it as a name of their own, records that share it, then figures only a lineage names.
 - Each figure only a lineage names is a search record of the kind "Names in lineages" (`src/lib/search/lineage-names.ts`) that opens the figure's line on the lineage page.
   Only its names are searchable: its house is a Pagefind filter value, because Pagefind matches metadata too and a search for "Kuru" would otherwise return every member of the house.
-- A source's page and its Markdown list the bonds, births and battle formations that cite the source, each with its telling and place.
+- A source's page and its Markdown count bonds, births and battle formations among what cites the source.
+  The page lists each citing record once (`src/components/CitingRecords.tsx`): in full for a source up to ten records cite, else in a line with its statements counted by kind and every place they cite, grouped by type with the long groups closed.
+- The trees give every couple a marriage line and a drop of their own, and no line runs through a box (`src/lib/epics/routing.ts`), so a child's line leads to one couple only.
 - `llms.txt` has a section on the epics, which links each hub with content and the pages under it that the sitemap lists.
 - Every page of a hub, the war view included, already shares the hub's Open Graph image (`hubOg`), one per language.
 - Not done: the cards of a hub and the trees do not show qualifiers, the notes of the order of battle have no Hindi, and the Worker's search (`/mcp`) does not hold name-only lineage members, which `get_lineage` returns.
