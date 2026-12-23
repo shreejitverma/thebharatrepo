@@ -1,0 +1,56 @@
+id: person.kali-who-enters-nala
+type: person
+kind: person
+names:
+  en: "Kali (who enters Nala)"
+  native: "कलि"
+  shared:
+    - "Kali"
+  qualifier: "spirit of the losing throw, who possesses Nala"
+summary: >-
+  Kali, a being named like the last of the four ages and the worst throw at dice, comes too late to Damayanti's
+  svayamvara and is enraged that she has chosen a man while gods stood by. He possesses Nala, ruins him at dice and
+  parts him from his wife, but burns inside him from her curse and the venom of Karkotaka until Nala learns the
+  secret of the dice.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Told by the gods, who approve of the match, that Damayanti has chosen Nala, Kali swears to live in Nala, to
+      drive him from his kingdom and to part him from his wife. He asks his companion Dvapara to enter the dice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.55.1-13" }
+  - text: >-
+      When Nala learns the heart of the dice, Kali comes out of him, vomiting Karkotaka's poison. Trembling, he begs
+      Nala not to curse him, says that the curse of Indrasena's mother has tormented him, promises that those who
+      tell Nala's story need not fear him, and goes into a vibhitaka tree, which has been held in ill repute since.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.27-38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.55.1" }
+relations:
+  - { kind: related-to, target: cosmology.kali-yuga, note: "The spirit and the age bear the same name." }
+bonds:
+  - bond: cursed-by
+    target: person.damayanti
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.60.15-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.31" }
+    note: >-
+      She curses the unknown being who has done this to Nala to suffer worse than he does, without knowing that it
+      is Kali.
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - spirit
+  - dice
+review:
+  status: draft
+  author: claude-opus-5-6

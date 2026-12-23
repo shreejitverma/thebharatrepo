@@ -1,0 +1,32 @@
+id: person.parnada
+type: person
+kind: person
+names:
+  en: "Parnada"
+  iast: "Parṇāda"
+  native: "पर्णाद"
+  qualifier: "brahmin who brings back Nala's answer"
+summary: >-
+  Parnada is the brahmin who brings Damayanti the first word of Nala. After a long search he repeats her message at
+  Rituparna's court in Ayodhya, where no one answers except the king's ugly charioteer, who speaks to him alone.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The charioteer Bahuka, sighing and weeping, tells him that good women do not grow angry even when their
+      husbands leave them, and that a man whose clothes were stolen by birds should not be blamed. Damayanti rewards
+      Parnada and promises more if Nala comes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.68.1-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.68.1" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+review:
+  status: draft
+  author: claude-opus-5-6

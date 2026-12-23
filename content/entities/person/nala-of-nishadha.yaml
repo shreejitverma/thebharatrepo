@@ -1,0 +1,150 @@
+id: person.nala-of-nishadha
+type: person
+kind: person
+names:
+  en: "Nala (king of Nishadha)"
+  iast: "Nala Naiṣadha"
+  native: "नल"
+  alternates:
+    - "Naishadha"
+    - "Bahuka"
+    - "Punyashloka"
+  shared:
+    - "Nala"
+  qualifier: "son of Virasena, husband of Damayanti"
+summary: >-
+  Nala, son of Virasena, is the king of Nishadha whose story the seer Brihadashva tells Yudhishthira in the forest.
+  Chosen by Damayanti over four gods, he loses his kingdom at dice to Pushkara while the spirit Kali possesses him,
+  abandons his wife asleep in the forest, and serves King Rituparna in disguise as the charioteer Bahuka until he
+  learns the secret of the dice, finds her again and wins his kingdom back.
+summaries:
+  kids: >-
+    Nala was a good king who was wonderful with horses. A jealous spirit made him gamble away his kingdom, and he
+    had to work in disguise as a charioteer. In the end he found his wife Damayanti again and won everything back.
+  teen: >-
+    Nala's story is told to Yudhishthira to show him that another king lost everything at dice and recovered.
+    Possessed by Kali, Nala gambles away his realm and leaves his wife in the forest. He gets both back only after
+    learning the secret of the dice, and he forgives the brother who beat him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The gods Indra, Agni, Varuna and Yama make Nala promise to carry a message before he knows what it is. It is
+      their proposal to Damayanti, whom he also wants to marry. He delivers it faithfully, tells her to choose one
+      of the gods, and reports to them that she has set her heart on him instead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.51.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.52.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.53.5-21" }
+  - text: >-
+      Kali waits twelve years for an opening and enters Nala when he sits down to his evening worship without
+      washing his feet. Possessed, he plays dice with Pushkara for months and hears neither his citizens, his
+      ministers nor Damayanti, until everything but his wife is lost. Asked to stake her, he strips off his
+      ornaments and leaves.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.2-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.58.1-7" }
+  - text: >-
+      He cuts Damayanti's one garment in two while she sleeps and goes, returning again and again before he finally
+      runs, pulled one way by Kali and the other by his love. The serpent Karkotaka, whom he then carries out of a
+      forest fire, bites him and changes his looks, so that he goes unrecognized and the venom torments the spirit
+      inside him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.59.13-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.63.1-24" }
+  - text: >-
+      When Rituparna teaches him the heart of the dice, Kali leaves his body. Back with Damayanti, he stakes all he
+      has and his life on a single throw against Pushkara, wins, and then spares him, saying that Kali and not
+      Pushkara did the earlier wrong.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.23-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.77.4-29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.109" }
+bonds:
+  - bond: child-of
+    target: person.virasena-of-nishadha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.49.39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.50.1" }
+  - bond: spouse-of
+    target: person.damayanti
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    marriage: chosen by her at her svayamvara before the gods
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.25-34" }
+  - bond: charioteer-of
+    target: person.rituparna
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.64.1-8" }
+    note: >-
+      In disguise under the name Bahuka, as master of the horses for a wage.
+  - bond: friend-of
+    target: person.karkotaka
+    telling: mbh-ce
+    speaker: person.karkotaka
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.63.7" }
+    note: >-
+      Karkotaka promises to be his friend if Nala carries him out of the fire.
+  - bond: friend-of
+    target: person.rituparna
+    telling: mbh-ce
+    speaker: person.nala-of-nishadha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.76.14" }
+    note: >-
+      Once recognized, Nala tells Rituparna that he was already his friend and kinsman and asks him to be more so.
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.29" }
+    note: >-
+      To see the god in person at his sacrifices, and a blessed end.
+  - bond: boon-from
+    target: person.agni
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.30" }
+    note: >-
+      Fire wherever he wishes, and worlds bright as the god's own.
+  - bond: boon-from
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.31" }
+    note: >-
+      Skill in the flavour of food, and firmness in dharma.
+  - bond: boon-from
+    target: person.varuna
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.31" }
+    note: >-
+      Water wherever he wishes.
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - nishadha
+review:
+  status: draft
+  author: claude-opus-5-6

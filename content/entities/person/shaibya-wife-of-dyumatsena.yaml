@@ -1,0 +1,35 @@
+id: person.shaibya-wife-of-dyumatsena
+type: person
+kind: person
+names:
+  en: "Shaibya (wife of Dyumatsena)"
+  iast: "Śaibyā (Dyumatsenapatnī)"
+  native: "शैब्या"
+  shared:
+    - "Shaibya"
+  qualifier: "wife of Dyumatsena, mother of Satyavan"
+summary: >-
+  Shaibya is the wife of the exiled Shalva king Dyumatsena and the mother of Satyavan. She shares her husband's
+  years in the forest, runs with him from hermitage to hermitage on the night their son does not come home, and
+  returns to the city beside Savitri.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      On the night of Satyavan's death and return, she and Dyumatsena search the woods until their feet are torn,
+      running toward every sound, and the hermits bring them back and comfort them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.282.2-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.282.2" }
+tags:
+  - mahabharata
+  - sub-tale
+  - savitri-and-satyavan
+  - shalva
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,90 @@
+id: event.nala-regains-damayanti
+type: event
+kind: event
+names:
+  en: "Nala loses and regains his kingdom and Damayanti"
+  iast: "Nalopākhyāna"
+  native: "नलोपाख्यान"
+summary: >-
+  Possessed by Kali, Nala loses Nishadha at dice to his brother Pushkara and leaves Damayanti asleep in the forest.
+  She finds shelter and then her father's house, while he, his looks changed by the serpent Karkotaka, serves King
+  Rituparna as a charioteer. In the fourth year her ruse of a second svayamvara brings him to her, freed of Kali,
+  and he wins back his kingdom in a single throw.
+summaries:
+  kids: >-
+    A jealous spirit tricked King Nala into gambling away his kingdom, and he and his wife Damayanti were parted.
+    She never stopped looking for him. Her clever plan brought him back, the spirit left him, and he won his kingdom
+    again.
+  teen: >-
+    The seer Brihadashva tells this story to Yudhishthira, who has also lost a kingdom at dice. Nala's ruin comes
+    from a spirit, but he still has to face what he did to Damayanti, and she questions him about it. The tale ends
+    with forgiveness, even for the brother who took the throne.
+region: "Nishadha, Chedi, Vidarbha and Ayodhya in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Kali enters Nala and Dvapara the dice. Nala loses his realm and wealth over many months. He and Damayanti go
+      out in one garment each, and after birds, which say they are the dice, fly off with his, he leaves her
+      sleeping in a forest shelter with half of hers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.55.12-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.58.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.59.4-25" }
+  - text: >-
+      Damayanti's messengers draw an answer out of Rituparna's charioteer Bahuka, and she has word sent that she
+      will marry again the next morning. On the drive of a hundred yojanas Rituparna trades him the heart of the
+      dice, and Kali leaves his body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.68.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.69.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.70.7-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.72.8-9" }
+  - text: >-
+      She reproaches him for leaving her, and he reproaches her with the second svayamvara. The Wind declares from
+      the sky that she has done no wrong and that the announcement was a device to find him. He takes back his own
+      form, in the fourth year after their parting.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.74.8-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.75.1-25" }
+  - text: >-
+      Nala defeats Pushkara in one throw and forgives him. Brihadashva draws the lesson for Yudhishthira, who still
+      has his brothers and Draupadi beside him, and says that ill luck does not come to those who tell and hear the
+      story.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.77.4-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.78.5-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.55-78" }
+sequence: { corpus: mahabharata, book: 3, order: 55 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.nala-of-nishadha }
+  - { kind: related-to, target: person.damayanti }
+  - { kind: related-to, target: person.pushkara-brother-of-nala }
+  - { kind: related-to, target: person.kali-who-enters-nala }
+  - { kind: related-to, target: person.karkotaka }
+  - { kind: related-to, target: person.rituparna }
+  - { kind: related-to, target: person.varshneya-charioteer }
+  - { kind: related-to, target: person.keshini-maid-of-damayanti }
+  - { kind: related-to, target: person.sudeva-brahmin }
+  - { kind: related-to, target: person.parnada }
+  - { kind: related-to, target: person.bhima-of-vidarbha }
+  - { kind: related-to, target: person.brihadashva-seer, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told in the forest" }
+  - { kind: related-to, target: event.pandavas-lose-dice-game, note: "The loss that Brihadashva answers with this story" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - dice
+review:
+  status: draft
+  author: claude-opus-5-6

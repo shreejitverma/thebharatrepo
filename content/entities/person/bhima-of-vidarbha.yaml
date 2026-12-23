@@ -1,0 +1,43 @@
+id: person.bhima-of-vidarbha
+type: person
+kind: person
+names:
+  en: "Bhima (king of Vidarbha)"
+  iast: "Bhīma Vaidarbha"
+  native: "भीम"
+  shared:
+    - "Bhima"
+  qualifier: "king of Vidarbha, father of Damayanti"
+summary: >-
+  Bhima, king of Vidarbha, is childless until the seer Damana, pleased with his welcome, grants him and his queen a
+  daughter and three sons: Damayanti, Dama, Danta and Damana. He holds Damayanti's svayamvara, shelters her
+  children, and sends brahmins across the kingdoms to look for her and for Nala.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      When Nala and Damayanti vanish, he promises a thousand cows and a village to whichever brahmin brings them
+      back, and as many cows even for news of them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.65.1-5" }
+  - text: >-
+      Rituparna arrives at his city for a svayamvara Bhima knows nothing about, because Damayanti arranged the
+      message with her mother and kept it from him. He receives the guest politely and wonders why he has come so
+      far.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.68.14-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.71.19-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.50.5" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - vidarbha
+review:
+  status: draft
+  author: claude-opus-5-6
