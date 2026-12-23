@@ -29,14 +29,40 @@ export const NAME_ONLY_MARK = '+';
 /** Letters NFD does not decompose into a base letter and a mark. */
 const FOLD: Record<string, string> = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
 
+/** Each nasal of Devanagari with the consonants of its own class, before which it may also be written as anusvara. */
+const NASAL_CLASSES = [
+  ['ङ', 'कखगघ'],
+  ['ञ', 'चछजझ'],
+  ['ण', 'टठडढ'],
+  ['न', 'तथदध'],
+  ['म', 'पफबभ'],
+] as const;
+const VIRAMA = '\u094d';
+const ANUSVARA = '\u0902';
+/** A conjunct nasal and the sign before it: at the start of a word and after a virama ("शार्ङ्ग") no anusvara can stand. */
+const CONJUNCT_NASAL = new RegExp(`([\\u0900-\\u094c\\u0950-\\u0963])(?:${NASAL_CLASSES.map(([n, own]) => `${n}${VIRAMA}(?=[${own}])`).join('|')})`, 'g');
+const ANUSVARA_NASALS = NASAL_CLASSES.map(([nasal, own]) => [new RegExp(`${ANUSVARA}(?=[${own}])`, 'g'), `${nasal}${VIRAMA}`] as const);
+
+/** Writes a nasal before a consonant of its own class as anusvara: "गङ्गा" and "गंगा" are one word, both correct. */
+export function foldNasals(s: string): string {
+  return s.replace(CONJUNCT_NASAL, `$1${ANUSVARA}`);
+}
+
+/** The spellings of a word by its nasals: as given, then all as anusvara, then all as conjuncts. One when it has no such nasal. */
+export function nasalSpellings(word: string): string[] {
+  const folded = foldNasals(word);
+  const conjunct = ANUSVARA_NASALS.reduce((w, [anusvara, nasal]) => w.replace(anusvara, nasal), folded);
+  return [...new Set([word, folded, conjunct])];
+}
+
 /**
  * Lowercase letters and digits only, Latin diacritics removed, so "Ṛgveda." compares equal to "rgveda".
  * Only the combining diacritical marks of Latin text (U+0300 to U+036F) are folded away: the vowel signs and
- * virama of an Indic script are marks too, and dropping them would make "राम" and "रम" the same name.
+ * virama of an Indic script are marks too, and dropping them would make "राम" and "रम" the same name. The two ways to
+ * write a nasal in Devanagari compare equal (foldNasals).
  */
 export function normaliseWord(w: string): string {
-  return w
-    .normalize('NFD')
+  return foldNasals(w.normalize('NFD'))
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[ßæœøłđðþı]/g, (c) => FOLD[c])

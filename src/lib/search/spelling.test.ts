@@ -9,7 +9,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as indexer from 'pagefind';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { SPELLING_MARKS } from './normalise';
+import { SPELLING_MARKS, nasalSpellings } from './normalise';
 import { RANKING, isGenuineResult, matchedWords, prepareQuery, similarSpellings, type Pagefind } from './pagefind';
 
 const made: string[] = [];
@@ -125,6 +125,39 @@ describe('Hindi words that share their consonants', () => {
   });
 });
 
+describe('the two spellings of a nasal', () => {
+  let hi: Pagefind;
+  beforeAll(async () => {
+    hi = await indexOf('hi', {
+      '/ganga': 'भगीरथ गंगा को पृथ्वी पर लाते हैं।',
+      '/bhagiratha': 'गंगा के तट पर भगीरथ का तप।',
+      '/native': 'नदी का संस्कृत नाम गङ्गा है।',
+      '/gandharva': 'गन्धर्व चित्ररथ का गान।',
+      '/kishkindha': 'किष्किन्धाकाण्ड में सुग्रीव की कथा।',
+      '/sharnga': 'विष्णु का धनुष शार्ङ्ग।',
+      '/ganaka': 'गगन और गण।',
+    });
+  });
+
+  it.each([
+    ['the conjunct for a word indexed with the anusvara', 'गङ्गा', ['/bhagiratha', '/ganga']],
+    ['the spelling most pages have, as typed', 'गंगा', ['/bhagiratha', '/ganga']],
+    ['the anusvara for a word indexed with the conjunct', 'गंधर्व', ['/gandharva']],
+    ['a word indexed with the conjunct, as typed', 'गन्धर्व', ['/gandharva']],
+    ['a word typed with one nasal of each kind', 'किष्किंधाकाण्ड', ['/kishkindha']],
+    ['a word being typed', 'किष्किंध', ['/kishkindha']],
+    ['a nasal after a virama', 'शार्ङ्ग', ['/sharnga']],
+    ['one word of two', 'गङ्गा भगीरथ', ['/bhagiratha', '/ganga']],
+  ])('finds %s: %s', async (_, query, urls) => {
+    expect((await find(hi, query)).sort()).toEqual(urls);
+  });
+
+  it('finds a misspelling of a word whose nasal the index spells otherwise, as a similar one', async () => {
+    expect(await outcome(hi, 'गंधर्वि')).not.toBe('nothing');
+    expect(await outcome(hi, 'झंझझटट')).toBe('nothing');
+  });
+});
+
 describe('English words', () => {
   let en: Pagefind;
   beforeAll(async () => {
@@ -187,6 +220,19 @@ describe('the words of the Hindi translations', () => {
       else if (results.length < records.get(word)!.length) lost.push(`${word}: ${results.length} of ${records.get(word)!.length} records`);
     }
     expect(lost).toEqual([]);
+
+    // A word typed with its nasal written the other way finds as many records as the spelling the archive uses.
+    const nasals = words.filter((w) => nasalSpellings(w).length > 1);
+    const askedNasals = nasals.filter((_, i) => i % Math.ceil(nasals.length / 150) === 0);
+    expect(askedNasals.length).toBeGreaterThan(75);
+    const missed: string[] = [];
+    for (const word of askedNasals) {
+      for (const typed of nasalSpellings(word).slice(1)) {
+        const { results } = await hi.search(await prepareQuery(hi, typed));
+        if (results.length < records.get(word)!.length) missed.push(`${typed}: ${results.length} of the ${records.get(word)!.length} records with ${word}`);
+      }
+    }
+    expect(missed).toEqual([]);
 
     // The commonest slip: the last vowel sign long for short, or short for long. 176 of 225 such words found something
     // before queries asked for their own spelling, so at least that share must still.
