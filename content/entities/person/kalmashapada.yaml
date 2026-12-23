@@ -58,6 +58,7 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.1-38" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.1-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.173.22-24" }
     telling: mbh-ce
 corpus:
   - ramayana

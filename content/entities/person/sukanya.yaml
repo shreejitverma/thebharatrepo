@@ -33,7 +33,7 @@ bonds:
   - bond: spouse-of
     target: person.chyavana
     telling: mbh-ce
-    speaker: person.draupadi
+    speaker: person.bhima
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.20.7" }
   - bond: child-of

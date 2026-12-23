@@ -177,7 +177,10 @@ Rules:
 
 - `summary` is 1 to 3 sentences, at most 600 characters, factual, no superlatives without evidence.
 - `summaries.kids` (ages 8 to 12, at most 400 characters) and `summaries.teen` (ages 13 to 17, at most 500 characters) follow the same evidence standard; simpler is never looser.
-- `claims` are the 1 to 4 most important checkable statements, each graded and sourced.
+- `claims` are the most important checkable statements, each graded and sourced.
+  A person, place or object has 1 to 4.
+  A concept, a text or an event of several scenes may have more, up to 9, when each claim is a separate checkable statement.
+  A few records of persons, places and objects already have more than 4; do not add to them.
 - `relations` target only entity ids that exist.
   A relation always reads as a sentence with this entity as the subject: `<this entity> <kind> <target>`.
   For example, on `text.aitareya-brahmana` write `{ kind: commented-on, target: text.rigveda }` (the Brahmana comments on the Rigveda), and on `person.ashoka` write `{ kind: ruled, target: polity.maurya-empire }`.
@@ -1130,4 +1133,4 @@ names:
   It never links to a historical polity of the same name.
 - The `side` slugs are the ones the `battle` blocks of the war's days use, and a day that names any other side is rejected.
 - Notes are not translatable yet, and a page in Hindi marks them as English.
-  A `native` name is shown there in place of the English one.
+  A `native` name is shown there in place of the English one, so it has the Hindi spelling (`docs/i18n.md`, Rules).

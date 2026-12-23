@@ -82,9 +82,10 @@ routes:
     note: >-
       Stops in the text's order: Hastinapura, Pragjyotisha (Guwahati), Rajagriha (Rajgir), Gokarna, Prabhasa,
       Dvaravati and Hastinapura again. The countries where Arjuna fights without a named town are left out: the
-      Trigartas, the Sindhu country, Chedi with its city Shuktimati, Kashi, Kosala, Dasharna, the Nishadas, the
-      Dravidas and Andhras, Surashtra, the Panjab and Gandhara. So is Manipura, the city of Babhruvahana, whose site is
-      disputed. The horse goes where it likes, and the line between the stops is not a road the text describes.
+      Trigartas, the Sindhu country, Kashi, Kosala, Dasharna, the Nishadas, the Dravidas and Andhras, Surashtra, the
+      Panjab and Gandhara. So are Shuktimati, the city of Chedi, and Manipura, the city of
+      Babhruvahana, whose site is disputed. The horse goes where it likes, and the line between the
+      stops is not a road the text describes.
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: person.arjuna }

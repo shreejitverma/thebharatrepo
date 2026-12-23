@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
 import { fmt, plural } from '@/i18n/format';
@@ -20,8 +21,8 @@ export const OPEN_GROUP = 25;
 /**
  * The archive records that cite a source, once each. A source a few records cite shows what each says where it cites
  * it. One that many cite (an epic's critical edition, hundreds) would be a page of the archive's own text, so there
- * each record has one line: how many of its claims, bonds and so on cite the source, and every place they cite; the
- * record itself, one link away, holds the statements. Grouped by type, a long group closed: a <details>, no script.
+ * each record has one line: how many of its claims, bonds and so on cite the source, each bond by its kind and the other
+ * person, and every place they cite; the record itself, one link away, holds the statements. Grouped by type, a long group closed: a <details>, no script.
  */
 export default function CitingRecords({ records, withSummary, g, i18n }: { records: readonly EntityCitation[]; withSummary: boolean; g: LocalizedGraph; i18n: PageI18n }) {
   const { t, tf, href, locale } = i18n;
@@ -75,17 +76,48 @@ export default function CitingRecords({ records, withSummary, g, i18n }: { recor
             {group.records.map((r) => (
               <li key={r.entity.id}>
                 {name(r)}{' '}
-                {summarizeContexts(r.contexts)
-                  .map((use) => {
-                    const uses = plural(locale, use.count, x.uses[use.kind]);
-                    return use.locators.length ? fmt(x.usesAt, { uses, locators: use.locators.join('; ') }) : uses;
-                  })
-                  .join(x.usesSeparator)}
+                {summarizeContexts(r.contexts).map((use, i) => {
+                  const uses = (
+                    <>
+                      {plural(locale, use.count, x.uses[use.kind])}
+                      {use.kind === 'bond' ? <BondList contexts={r.contexts} g={g} i18n={i18n} /> : null}
+                    </>
+                  );
+                  return (
+                    <Fragment key={use.kind}>
+                      {i ? x.usesSeparator : null}
+                      {use.locators.length ? rich(x.usesAt, { uses, locators: use.locators.join('; ') }) : uses}
+                    </Fragment>
+                  );
+                })}
               </li>
             ))}
           </ul>
         </details>
       ))}
+    </>
+  );
+}
+
+/** The bonds among a record's citing statements, each once: its kind, the other person, and its status when it is not simply stated. */
+function BondList({ contexts, g, i18n }: { contexts: readonly EntityContext[]; g: LocalizedGraph; i18n: PageI18n }) {
+  const { labels, sources } = i18n.t;
+  const bonds = new Map(contexts.flatMap((c) => (c.kind === 'bond' ? [[`${c.bond.bond} ${c.bond.target} ${c.bond.status ?? 'stated'}`, c.bond] as const] : [])));
+  return (
+    <>
+      {' ('}
+      {[...bonds].map(([key, b], i) => {
+        const lang = langAttr(g, b.target);
+        const name = g.entities.get(b.target)?.names.en ?? b.target;
+        return (
+          <Fragment key={key}>
+            {i ? '; ' : null}
+            {rich(sources.record.bondOf, { bond: labels.bond[b.bond], name: lang ? <span lang={lang}>{name}</span> : name })}
+            {b.status && b.status !== 'stated' ? `${sources.record.listSeparator}${labels.bondStatus[b.status]}` : null}
+          </Fragment>
+        );
+      })}
+      )
     </>
   );
 }

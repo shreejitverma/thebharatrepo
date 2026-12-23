@@ -25,7 +25,7 @@ routes:
     path:
       - [70.401, 20.888]
       - [76.5832, 29.9784]
-      - [76.878, 29.969]
+      - [76.8500, 29.9708]
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.36; 9.38.23-30; 9.51.25-26; 9.53.1" }

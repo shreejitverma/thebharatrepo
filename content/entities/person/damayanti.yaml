@@ -20,9 +20,10 @@ summaries:
     Damayanti was a clever and brave princess. She picked King Nala as her husband even when gods disguised
     themselves to look like him. When Nala was lost, she thought of a smart plan to find him, and it worked.
   teen: >-
-    Damayanti drives the plot of her own story. She outthinks four gods at her svayamvara, gets her children out
-    before the ruin is complete, survives alone in the forest, and finds her disguised husband with a riddle, a
-    false announcement and a series of tests. Later in the epic Draupadi's sufferings are compared with hers.
+    Damayanti drives the plot of her own story. She wins Nala from four gods at her svayamvara by an appeal to
+    truth, gets her children out before the ruin is complete, survives alone in the forest, and finds her
+    disguised husband with a riddle, a false announcement and a series of tests. Later in the epic Draupadi's
+    sufferings are compared with hers.
 datings:
   - { profile: mbh-war, phase: earlier-ages }
 claims:
@@ -35,11 +36,13 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.54.10-28" }
   - text: >-
-      While Nala plays, she twice calls the ministers and he will not listen. She then has the charioteer Varshneya
-      take their son and daughter to her family in Vidarbha. Turned out of the city with Nala, each in a single
-      garment, she tells him that physicians know no medicine for sorrow equal to a wife, and refuses to leave him.
+      While Nala plays, the ministers come to him, first on their own and then at her call, and he will not listen.
+      She then has the charioteer Varshneya take their son and daughter to her family in Vidarbha. Turned out of the
+      city with Nala, each in a single garment, she tells him that physicians know no medicine for sorrow equal to a
+      wife, and refuses to leave him.
     grade: D
     sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.11-17" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.1-22" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.58.6-7" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.58.23-34" }
@@ -56,7 +59,9 @@ claims:
   - text: >-
       She sends brahmins through the kingdoms with words only Nala could answer. When a reply comes from Rituparna's
       charioteer, she has a second svayamvara announced for the very next day, because only Nala could drive so far
-      so fast. She has him watched, tastes his cooking, sends him his children, and then questions him herself.
+      so fast. She has him watched, tastes his cooking, sends him his children, and then questions
+      him herself. Before the war Shalya consoles Yudhishthira by saying that Draupadi has met with
+      all this misfortune as Damayanti did.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.67.8-19" }
@@ -64,6 +69,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.1-28" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.74.7-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.75.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.33-34" }
 corpus:
   - mahabharata
 attested:
