@@ -62,7 +62,7 @@ The scan files, their URLs, times and hashes are kept with the desk's corpus (`c
 3. Each row was matched to the critical-text ledger by name and role.
    Where the names agree and the role is the same figure's, the ledger row is given; where they differ but the role is plainly the same figure's (Prabhavati and Svayamprabha), the row is matched and the note gives the reason; where a namesake plays another part (the Kala mountain, Krathana, the rakshasa band of 3.269.2) it is not matched.
    An episode is matched to the ledger episode that tells the same action, and the notes name other ledger episodes it covers.
-   `entity_or_node` is the ledger's id where matched (as the ledger stands after wave 3 and the Mahabharata records of 2026-12-23), else a proposed id; `status` is `exists` when the archive has that id (`content/entities`, `content/houses.yaml` or `content/lineages`).
+   `entity_or_node` is the ledger's id where matched (as the ledger stands after wave 3 and the Mahabharata records of 2026-12-23), else the archive's id where a record exists, or a proposed id; `status` is `exists` when the archive has that id (`content/entities`, `content/houses.yaml` or `content/lineages`).
 4. Kinship statements were recorded with the verse that states them.
    The narrator of the telling is Markandeya (Vaishampayana in the frame verses), and a statement in his voice has an empty `speaker`; a character's statement names the character.
    A bond the narrator states is recorded at the first place he states it, and again where a later episode states it afresh (the summary of 3.258.1-3 and the genealogy of 3.258.6-10, then the narrative); each character's assertion is recorded once, at the first place that character makes it.
