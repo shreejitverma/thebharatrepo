@@ -35,6 +35,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.90" }
+  - bond: pupil-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.10.10-12" }
+    note: He teaches her song and instrumental music while disguised as Brihannada.
 tags:
   - mahabharata
   - kuru

@@ -65,6 +65,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.55-56" }
     note: The account of the night raid names this brother Shrutakarman.
+  - bond: pupil-of
+    target: person.pradyumna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.27-29" }
+    note: Krishna tells Draupadi that Pradyumna trains her sons at Dvaraka.
 tags:
   - mahabharata
   - kuru

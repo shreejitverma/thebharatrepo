@@ -59,6 +59,20 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.39.46" }
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.16.6" }
+bonds:
+  - bond: child-of
+    target: person.kadru
+    role: mother
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.40" }
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.32.15-19" }
 tags:
   - ramayana
   - naga

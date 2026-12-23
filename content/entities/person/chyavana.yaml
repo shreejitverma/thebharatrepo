@@ -92,6 +92,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.5.11-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.6.2" }
+  - bond: boon-from
+    target: person.ashvins
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.118" }
 tags:
   - ramayana
   - rishi

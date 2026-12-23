@@ -93,6 +93,19 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.33-34" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.189.3-8" }
+    note: He asks for a son to avenge himself on Bhishma and is promised a daughter who will become a man.
+  - bond: boon-from
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.189.35-39" }
+    note: Divine sight, by which he sees the Pandavas in their earlier bodies.
 tags:
   - mahabharata
   - panchala

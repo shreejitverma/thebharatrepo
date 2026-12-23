@@ -31,6 +31,13 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1" }
+bonds:
+  - bond: pupil-of
+    target: person.vyasa
+    telling: mbh-ce
+    speaker: person.ugrashravas
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.13.7" }
 tags:
   - mahabharata
   - narrator-frame

@@ -62,6 +62,13 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.57-58" }
+  - bond: pupil-of
+    target: person.pradyumna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.27-29" }
+    note: Krishna tells Draupadi that Pradyumna trains her sons at Dvaraka.
 tags:
   - mahabharata
   - kuru

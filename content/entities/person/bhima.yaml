@@ -124,6 +124,26 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.23" }
     note: Called Vata, the wind, in the verse.
+  - bond: boon-from
+    target: person.hanuman
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.150.7-15" }
+    note: Hanuman promises to add his roar to Bhima's and to sit on Arjuna's banner.
+  - bond: boon-from
+    target: person.vasuki
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1 App.I.72.12-24" }
+    note: >-
+      Vasuki lets the boy, bound and thrown into the water, drink eight jars of the elixir that holds the
+      strength of a thousand nagas. The critical text tells of the snakes that bite him but not of this gift.
+  - bond: servant-of
+    target: person.virata
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.7.5-11" }
+    note: In disguise, as the cook Ballava.
 tags:
   - mahabharata
   - kuru

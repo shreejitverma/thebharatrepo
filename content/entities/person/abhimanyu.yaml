@@ -97,6 +97,12 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.5" }
     note: Called Partha in the verse.
+  - bond: pupil-of
+    target: person.pradyumna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.27-29" }
 tags:
   - mahabharata
   - kuru

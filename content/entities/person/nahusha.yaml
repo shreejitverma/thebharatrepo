@@ -72,6 +72,18 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.23-24" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+  - bond: cursed-by
+    target: person.agastya
+    telling: mbh-ce
+    speaker: person.nahusha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.178.37-41" }
+  - bond: cursed-by
+    target: person.agastya
+    telling: mbh-ce
+    speaker: person.shalya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.18.13" }
 tags:
   - ramayana
   - ikshvaku

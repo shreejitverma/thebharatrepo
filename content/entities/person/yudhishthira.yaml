@@ -119,6 +119,24 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.23" }
+  - bond: boon-from
+    target: person.surya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.1-4" }
+    note: Food that does not run out for the twelve years in the forest.
+  - bond: boon-from
+    target: person.dharma
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.10-25" }
+    note: Among the three boons, that no one will recognise the Pandavas in the thirteenth year.
+  - bond: pupil-of
+    target: person.dhaumya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.3.17-30" }
+    note: He learns from him the Sun's hundred and eight names.
 tags:
   - mahabharata
   - kuru

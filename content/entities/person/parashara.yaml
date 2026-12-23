@@ -30,6 +30,15 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.53" }
+bonds:
+  - bond: kin-of
+    target: person.vasishtha
+    relation: grandparent
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.2" }
+    note: >-
+      Told by the gandharva Chitraratha: Vasishtha performs the birth rites of his dead son Shakti's child.
 tags:
   - mahabharata
   - kuru

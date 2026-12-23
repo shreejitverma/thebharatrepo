@@ -93,6 +93,20 @@ bonds:
     speaker: person.brahma
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.30.25-29" }
+  - bond: child-of
+    target: person.aditi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.14-15" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
 tags:
   - ramayana
   - deity

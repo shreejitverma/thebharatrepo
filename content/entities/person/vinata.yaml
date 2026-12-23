@@ -93,6 +93,14 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.20.2-3" }
     note: Bound by the lost wager; freed when Garuda brings the amrita (1.30.16-17).
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.12-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.5" }
 tags:
   - ramayana
   - bird

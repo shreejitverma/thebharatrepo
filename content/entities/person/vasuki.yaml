@@ -76,6 +76,12 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.18.6-8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1" }
+  - bond: cursed-by
+    target: person.kadru
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.18.6-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.33.1" }
 tags:
   - ramayana
   - naga

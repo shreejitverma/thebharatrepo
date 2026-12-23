@@ -106,6 +106,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.14-24" }
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.1-4" }
+    note: He leads out Yudhishthira's army.
 tags:
   - mahabharata
   - panchala

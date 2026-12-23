@@ -65,6 +65,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.75.23" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.5-6" }
+  - bond: friend-of
+    target: person.devayani
+    telling: mbh-ce
+    speaker: person.devayani
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.73.34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.76.9" }
 tags:
   - mahabharata
   - lunar-line
