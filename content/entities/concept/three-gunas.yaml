@@ -1,0 +1,90 @@
+id: concept.three-gunas
+type: concept
+kind: dharma
+names:
+  en: "The three gunas"
+  iast: "Triguṇa"
+  native: "त्रिगुण"
+  alternates:
+    - "Trigunas"
+    - "Sattva, rajas and tamas"
+summary: >-
+  The three gunas, sattva, rajas and tamas, are the strands of material nature that bind the embodied self. The
+  Bhagavad Gita uses them to sort faith, food, sacrifice, gifts, knowledge and action, and other teachings of
+  the Mahabharata return to them. The schools differ on whether they are real constituents of matter and on what
+  lies beyond them.
+summaries:
+  kids: >-
+    The Bhagavad Gita says three strands run through everything in nature. One is clear and calm, one is
+    restless and busy, and one is dull and sleepy. All of us have some of each, and they change from hour to
+    hour.
+  teen: >-
+    Sattva is clarity, rajas is drive, tamas is inertia. The Gita uses the three to sort almost everything,
+    from food to charity, and says that not even the gods in heaven are free of them. The aim is not to become
+    purely sattvic, since sattva binds too, by making us cling to happiness and knowledge. It is to go beyond
+    all three.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna says that the three gunas arise from material nature and bind the changeless self in the body:
+      sattva, clear and healthy, by attachment to happiness and knowledge; rajas, whose nature is passion,
+      by attachment to action; tamas, born of ignorance, by negligence, sloth and sleep. Each in turn
+      prevails by overcoming the other two.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.36.5-10" }
+  - text: >-
+      The last chapters of the Gita grade by the three gunas people's faith, the food they like, their
+      sacrifices, austerities and gifts, and say that no being on earth or among the gods in heaven is free
+      of them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.39.2-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.40" }
+  - text: >-
+      Arjuna asks how one passes beyond the gunas. Krishna describes someone who neither hates their
+      workings when they come nor longs for them when they cease, who sits like an onlooker, the same in
+      honour and disgrace; and he adds that one who serves him with unswerving devotion passes beyond them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.36.21-26" }
+  - text: >-
+      The subject returns elsewhere in the epic. The hunter of Mithila explains the gunas to the Brahmin
+      Kaushika by the conduct each produces, and in the Anugita a teacher tells his pupil that the three
+      live in pairs, lean on one another and follow one another.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.203.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.36.4-7" }
+  - text: >-
+      Shankara (Advaita) says that guna here is a technical term and not a quality inhering in a substance.
+      The gunas are called so because they always depend on the knower of the field, being forms of
+      ignorance; and they bind the self only as it were.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 14.5" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) takes them as attributes that inhere in matter, latent in it before the
+      world unfolds and known afterwards from their effects. They confine in a body a soul that is
+      essentially free.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 14.5" }
+  - text: >-
+      Madhva (Dvaita) reads 14.19 to mean that the gunas are the causes that undergo change, while the Lord
+      is their independent controller. To say that nothing but the gunas acts would contradict scripture,
+      for which the Lord is always the real agent.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 14.19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.36.5" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Chapter 14 and the gradings of chapters 17 and 18" }
+  - { kind: related-to, target: text.samkhya-karika, note: "The classical Samkhya account of the gunas" }
+tags: [mahabharata, bhagavad-gita, samkhya, vedanta, cosmology]
+review: { status: draft, author: claude-opus-5-6 }

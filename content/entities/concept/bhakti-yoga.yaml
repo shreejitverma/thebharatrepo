@@ -1,0 +1,88 @@
+id: concept.bhakti-yoga
+type: concept
+kind: dharma
+names:
+  en: "Bhakti-yoga"
+  iast: "Bhaktiyoga"
+  native: "भक्तियोग"
+  alternates:
+    - "Yoga of devotion"
+summary: >-
+  Bhakti-yoga is the discipline of devotion in the Bhagavad Gita: fixing the mind on Krishna, offering him every
+  act, and taking refuge in him. The text opens this path to people of every birth. The commentators differ on
+  what the devotee finally attains: identity with the Lord, or a union of love in which the two remain distinct.
+summaries:
+  kids: >-
+    Krishna says that love matters more than costly gifts. If someone offers him only a leaf, a flower or a
+    little water with love, he accepts it. This path of love and trust in God is called bhakti-yoga, and
+    Krishna says it is open to everyone.
+  teen: >-
+    Bhakti-yoga makes devotion a path in its own right, open to people of every birth. Readers have disagreed
+    about where it leads. For Shankara the perfect devotee finds that he was never different from God. For
+    Ramanuja and Madhva love needs two, and the devotee stays distinct from the God he reaches.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna says that he accepts a leaf, a flower, fruit or water offered with devotion, and asks Arjuna
+      to make all that he does an offering. Even a man of very bad conduct who worships him alone is to be
+      counted good, for he has resolved rightly, and no devotee of his is lost.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.31.26-31" }
+  - text: >-
+      Asked who knows yoga best, Krishna names those who fix their minds on him with faith; those who revere
+      the imperishable unmanifest reach him too, but with greater toil. For one who cannot hold the mind
+      steady he sets out easier steps: practice, then work done for his sake, then giving up the fruit of
+      all works.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.34.1-12" }
+  - text: >-
+      The verse on who may take this path says that those who take refuge in Krishna reach the highest goal
+      even if they are of an evil birth, and names women, Vaishyas and Shudras; how much more, it adds, holy
+      Brahmins and devoted royal seers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.31.32-33" }
+  - text: >-
+      Commentators read that verse in different ways. In the verse as Sastri translates it in the light of
+      Shankara's commentary, women, Vaishyas and Shudras are those meant by evil birth. Abhinavagupta refers
+      evil birth to animals, birds and reptiles, and rejects commentators who say that the verse only
+      glorifies Brahmins and Kshatriyas and does not intend release for women and the rest: they limit a
+      grace that is for all.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "on 9.32" }
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 9.32-34 (9.33-35 in this edition's numbering)" }
+  - text: >-
+      Shankara (Advaita) calls the highest of four kinds of devotion the devotion of knowledge: the wise man
+      is the Lord's own self, not different from him, and to enter into the Lord is that knowledge itself.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 7.17-18 and 18.54-55" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) describes the wise devotee as one who loves the Lord as the only object of
+      love, beyond what can be told, and is loved in return. The Vedas, austerity, gifts and sacrifice
+      cannot show the Lord as he is without devotion; by exclusive devotion he can be known, seen and
+      entered.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 7.17 and 11.53-54" }
+  - text: >-
+      Madhva (Dvaita) treats devotion as the means of attaining the Lord and denies that it ends in
+      identity. Where the Gita says that the devotee is fit to become Brahman, he understands becoming dear
+      to the Lord, since one thing cannot become another.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 7.15 and 14.26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.36.26" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Taught in chapters 7 to 12 of the Gita; the compound bhakti-yoga itself stands at 14.26" }
+  - { kind: related-to, target: concept.jnana-yoga, note: "Compared at 12.1-7 and, by the commentators, at 7.17-18" }
+tags: [mahabharata, bhagavad-gita, yoga, bhakti, vedanta]
+review: { status: draft, author: claude-opus-5-6 }

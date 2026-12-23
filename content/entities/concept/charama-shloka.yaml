@@ -1,0 +1,86 @@
+id: concept.charama-shloka
+type: concept
+kind: dharma
+names:
+  en: "Charama-shloka of the Gita"
+  iast: "Caramaśloka"
+  native: "चरमश्लोक"
+  alternates:
+    - "Gita 18.66"
+    - "Sarvadharman parityajya"
+summary: >-
+  The charama-shloka, the final verse, is the name Sri Vaishnavas give to Bhagavad Gita 18.66, in which Krishna
+  tells Arjuna to give up all dharmas and take refuge in him alone. Few verses have been read in more different
+  ways: as the giving up of all works, of the fruit of works, of the sense of being the doer, or of every means
+  but God.
+summaries:
+  kids: >-
+    Near the end of their long talk, Krishna tells Arjuna to stop worrying, trust him and come to him for
+    shelter. Many people in India know this verse by heart, and great teachers have explained it in different
+    ways.
+  teen: >-
+    Give up all dharmas and take refuge in me alone: this one line of the Gita seems to undo eighteen chapters
+    about duty. Does Krishna mean stop acting, stop wanting results, or stop thinking that you are the doer?
+    Shankara, Ramanuja, Madhva, Abhinavagupta and Jnaneshwar each gave a different answer.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Near the end of the dialogue Krishna offers Arjuna his most secret word because Arjuna is dear to him.
+      He tells him to fix his mind on him, and then to let go of all dharmas and come to him alone for
+      refuge: he will free him from all sins, and Arjuna is not to grieve.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.64-66" }
+  - text: >-
+      Ramanuja's translator Govindacharya notes that this verse is known as the Charama-shloka, that it is
+      one of the three mysteries of the Vishishtadvaitins, that many commentaries have been written on it,
+      and that a further interpretation finds in it self-surrender (prapatti) beyond devotion.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "translator's note on 18.66" }
+  - text: >-
+      Shankara (Advaita) takes dharma here to include its opposite, so that the verse teaches the renouncing
+      of all works. To take refuge is to know that there is nothing other than the Lord, who is one's own
+      self.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 18.66" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) gives two explanations. The first is that the disciplines of action,
+      knowledge and devotion are to be practised as worship while their fruit, ownership and authorship are
+      given up. The second is that Arjuna, in despair at the sins that stand in the way of beginning
+      devotion, is to take refuge in God in place of the endless rites of expiation.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 18.66" }
+  - text: >-
+      Madhva (Dvaita) holds that what is given up is the fruit of duties, not duty itself; otherwise the
+      command to fight could not be explained.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 18.66" }
+  - text: >-
+      Abhinavagupta (non-dual Shaivism of Kashmir) refers the dharmas to acts such as the killing of kinsmen
+      that arise in battle. Arjuna is not to own them as his attributes by thinking himself their doer, nor
+      to count merit from avoiding them, but to come to the Lord as the agent of all acts.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 18.66" }
+  - text: >-
+      Jnaneshwar, in Marathi, says that what must be cast out is the ignorance from which good and evil
+      actions come. When it is gone only the Lord remains, and taking refuge in him means being one with
+      him, as the space in a broken pot is one with the space around it.
+    grade: B
+    sources:
+      - { id: src.pradhan-1987-jnaneshvari-translation, locator: "on 18.66" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.66" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Verse 18.66" }
+  - { kind: related-to, target: concept.bhakti-yoga, note: "Ramanuja relates the verse to the beginning of bhakti-yoga" }
+tags: [mahabharata, bhagavad-gita, vedanta, sri-vaishnava, surrender]
+review: { status: draft, author: claude-opus-5-6 }

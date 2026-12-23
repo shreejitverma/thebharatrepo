@@ -1,0 +1,86 @@
+id: concept.nishkama-karma
+type: concept
+kind: dharma
+names:
+  en: "Nishkama karma"
+  iast: "Niṣkāmakarma"
+  native: "निष्काम कर्म"
+  alternates:
+    - "Desireless action"
+    - "Karmaphala-tyaga"
+summary: >-
+  Nishkama karma, action without desire for its fruit, is the usual name for the central ethical teaching of the
+  Bhagavad Gita. The Gita itself speaks of giving up attachment and the fruit of action rather than using this
+  compound. Its commentators ask what exactly is given up: the reward, the sense of ownership, or the idea of
+  being the doer.
+summaries:
+  kids: >-
+    Imagine drawing a picture because you love drawing, not to win a prize. The Bhagavad Gita teaches
+    something like this: do the right thing with care, and do not do it only for what you will get.
+  teen: >-
+    Nishkama karma is often summed up as action without desire. The Gita puts it more carefully: give up the
+    fruit, not the act. Commentators then ask how far this goes. Ramanuja says that you must give up the
+    reward, the feeling that the act is yours, and even the idea that you are the one who does it.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The Gita's own words for this teaching are the abandoning of attachment, of the fruit of action and of
+      desire and purpose. The compound nishkama is not found in the critical text of its eighteen chapters.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23-40" }
+  - text: >-
+      Krishna points to Janaka and others who reached perfection by action, and says that one should act
+      with a view to holding the world together. He calls wise the person whose undertakings are free of
+      desire and purpose, and says that such a one does nothing at all even when engaged in work.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.25.19-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.26.19-20" }
+  - text: >-
+      In the last chapter Krishna gives his settled view that sacrifice, gift and austerity are not to be
+      given up but done without attachment to them or their fruits. Dropping a required act out of delusion
+      or fear of trouble is no true giving up; since no embodied being can stop acting, the one who gives up
+      the fruit is the one who gives up.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.1-11" }
+  - text: >-
+      Shankara (Advaita) explains that thirst for the results of works makes a person subject to reap them.
+      Works done without it belong to the stage before knowledge, and are not themselves the means of
+      release.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 2.47 and 18.66" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) names three things to be given up: the fruit of the act, the sense that it
+      is one's own, and the sense of being its author. An act done so, as worship of the Lord, becomes a
+      means to release.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 2.47 and 18.66" }
+  - text: >-
+      Madhva (Dvaita) says that action ceases to bind only when desire for its reward is given up, and not
+      when a legitimate act is left undone. He explains the abandoning of all duties in 18.66 in the same
+      way, as abandoning their fruit.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 3.4 and 18.66" }
+  - text: >-
+      Abhinavagupta (non-dual Shaivism of Kashmir) argues that a fruit is by definition something sought, so
+      that it does not befall one who does not desire it; clinging to inaction is itself a grip that has to
+      be let go.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 2.47 (2.48 in this edition's numbering)" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.47" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "The teaching of 2.47-51, 3.19-20, 4.19-23 and 18.1-12" }
+  - { kind: part-of, target: concept.karma-yoga, note: "How the act is to be done in karma-yoga" }
+tags: [mahabharata, bhagavad-gita, ethics, karma, vedanta]
+review: { status: draft, author: claude-opus-5-6 }

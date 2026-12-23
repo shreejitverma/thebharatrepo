@@ -1,0 +1,77 @@
+id: concept.jnana-yoga
+type: concept
+kind: dharma
+names:
+  en: "Jnana-yoga"
+  iast: "Jñānayoga"
+  native: "ज्ञानयोग"
+  alternates:
+    - "Yoga of knowledge"
+summary: >-
+  Jnana-yoga is the discipline of knowledge in the Bhagavad Gita, which Krishna assigns to the Samkhyas beside
+  the discipline of action for the yogins. He praises knowledge as the fire that burns up all works. What is to
+  be known, and whether knowledge alone gives release, is where the schools of Vedanta part.
+summaries:
+  kids: >-
+    Krishna tells Arjuna that knowing the truth is like a fire: it burns away our mistakes the way a fire
+    burns wood. To find such knowledge we should be humble, ask good questions and learn from wise teachers.
+  teen: >-
+    In the Gita knowledge means more than information. Krishna's list of what counts as knowledge includes
+    honesty, patience, non-violence and evenness of mind. For Shankara it is seeing that the self never acts;
+    for Madhva it is knowing how great God is and that God and the soul are different.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna ranks the sacrifice made with knowledge above the sacrifice of goods, since all action finds
+      its completion in knowledge. It is to be learned from those who see the truth, by reverence,
+      questioning and service; it burns up works as a fire burns fuel, and nothing in the world purifies as
+      it does.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.26.33-39" }
+  - text: >-
+      In the chapter on the field and its knower, the Gita gives the name of knowledge to a way of living:
+      freedom from pride and deceit, non-violence, patience, honesty, service of the teacher, detachment
+      from home and family, evenness of mind, unswerving devotion to Krishna, and constancy in the knowledge
+      of the self.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.35.7-11" }
+  - text: >-
+      For Shankara (Advaita) bondage is ignorance, the notion that the self acts and enjoys. Knowledge of
+      the self as free of action removes that notion as light removes the mistaking of a rope for a snake.
+      It alone gives release, and it cannot be combined with works.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 18.66" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) explains the path of knowledge as the withdrawal of the senses and mind
+      from their objects in order to attain the vision of the self. It is suited only to those who are able
+      for it, after work done without desire has cleansed the heart.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 3.1-3" }
+  - text: >-
+      Madhva (Dvaita) agrees that release comes from knowledge, but the thing known is the greatness of the
+      Lord as distinct from the soul. He rejects Shankara's reading of 13.23, that to know the person is to
+      know the self as identical with the Lord, as contrary to the purport of all scripture.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 3.4 and 13.23" }
+  - text: >-
+      Abhinavagupta (non-dual Shaivism of Kashmir) comments that other things are pure only through the
+      touch of consciousness, while the purity of knowledge is its own.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 4.38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.25.3" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Named at 3.3 and praised at 4.33-39" }
+  - { kind: related-to, target: concept.karma-yoga, note: "The other of the two disciplines named at 3.3" }
+tags: [mahabharata, bhagavad-gita, yoga, vedanta, jnana]
+review: { status: draft, author: claude-opus-5-6 }
