@@ -74,6 +74,7 @@ for p in / /archive/person/ashoka /history/maurya-empire; do markdown "$p"; done
 
 file /data/manifest.json json
 file /data/archive.json json
+file /data/translations/hi/event.json json
 file /data/kaalchakra.json json
 file /pagefind/pagefind.js javascript
 file /robots.txt text/plain
