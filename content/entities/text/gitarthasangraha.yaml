@@ -42,7 +42,7 @@ claims:
       Nirnaya Sagar Press.
     grade: B
     sources:
-      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, on the Kashmirian commentators" }
+      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, pp. lxxii and lxxvii" }
 relations:
   - { kind: authored-by, target: person.abhinavagupta }
   - { kind: commented-on, target: text.bhagavad-gita }

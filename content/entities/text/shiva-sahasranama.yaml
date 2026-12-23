@@ -32,15 +32,6 @@ datings:
     note: >-
       This is the range scholars give for the compilation of the epic as a whole. No separate date is
       claimed for this section.
-  - method: textual-internal
-    range: { earliest: "200 CE", latest: "400 CE", precision: century, circa: true }
-    grade: C
-    label: "Hopkins: the last books, with the Anushasana recognised as a separate book"
-    sources:
-      - { id: src.hopkins-1901-great-epic-of-india, locator: "pp. 397-398" }
-    note: >-
-      Hopkins offers these dates in 1901 as provisional and only reasonably probable. They concern the book
-      in which this section stands.
 claims:
   - text: >-
       When Yudhishthira asks for the names of Shiva, Bhishma turns to Krishna to tell them. Krishna relates
