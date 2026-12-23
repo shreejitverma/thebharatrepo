@@ -1,0 +1,109 @@
+id: person.sanjaya
+type: person
+kind: person
+names:
+  en: Sanjaya
+  iast: Saṃjaya
+  native: संजय
+  alternates:
+    - Gavalgani
+  qualifier: son of the suta Gavalgana, who tells Dhritarashtra the war
+summary: >-
+  Sanjaya, son of the suta Gavalgana, is Dhritarashtra's counsellor and envoy, and the voice through which the epic
+  tells its war. Vyasa gives him sight of everything on the field, by day or night, even the thoughts of the
+  fighters, and he describes the eighteen days to the blind king, the Bhagavad Gita among them. He speaks to the
+  king without flattery, and after the war follows him to the forest.
+summaries:
+  kids: >-
+    Sanjaya was the trusted helper of the blind king Dhritarashtra. The sage Vyasa gave him a special gift: he could
+    see the whole great war. Day after day he told the king what was happening, even when the news was very sad. The
+    Bhagavad Gita comes to us in his telling.
+  teen: >-
+    Almost everything the Mahabharata says about the battle is told by Sanjaya to Dhritarashtra. He is no neutral
+    reporter: he pities the king, but keeps telling him that his own weakness toward Duryodhana brought the war. The
+    gift of sight that Vyasa gave him ends when Duryodhana dies.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Dhritarashtra declines the sight to watch his kinsmen die but asks to hear of it, Vyasa grants the
+      boon to Sanjaya: he will know all that happens in the battle, open or hidden, no weapon will cut him, and
+      he will come out of it alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.2.6-12" }
+  - text: >-
+      Sent to the Pandavas as the king's envoy before the war, he returns by night and tells Dhritarashtra to
+      his face that he is following his son's will and that the blame for the ruin will be his.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.32.10-30" }
+  - text: >-
+      On the last day Satyaki raises a sword to kill him, and Vyasa has him set free. When Duryodhana dies,
+      Sanjaya tells the king, the sight the seer gave him is lost.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.28.35-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.58" }
+  - text: >-
+      In the forest he stays with Dhritarashtra until a fire closes in. The king, resolved to die there, sends
+      him away; he escapes, brings the news to the ascetics on the Ganga, and leaves for the Himalaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.45.22-33" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.95" }
+bonds:
+  - bond: minister-of
+    target: person.dhritarashtra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.216" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.22.4" }
+    note: Called his mahamatra, a high officer, and a suta.
+  - bond: boon-from
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.2.8-12" }
+    note: The sight by which he sees and tells the whole war.
+  - bond: boon-from
+    target: person.vyasa
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.7-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.75" }
+  - bond: boon-from
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.129.13" }
+    note: Given divine sight to look on the form Krishna shows in the Kuru assembly.
+  - bond: devotee-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.67.5" }
+  - bond: friend-of
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.yudhishthira
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.30.6" }
+image:
+  commons: "File:The blind king Dhrtarastra listens as the visionary narrator Sanjaya relates the events of the battle between the Kaurava and the Pandava clans.jpg"
+  alt: Painting of about 1820 to 1840 showing Sanjaya kneeling before the enthroned blind king Dhritarashtra to tell him of the battle
+  credit: Unknown artist
+  license: Public domain
+tags:
+  - mahabharata
+  - kuru
+  - narrator-frame
+review:
+  status: draft
+  author: claude-opus-5-6

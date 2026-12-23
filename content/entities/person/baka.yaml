@@ -1,0 +1,60 @@
+id: person.baka
+type: person
+kind: person
+names:
+  en: Baka
+  iast: Baka
+  native: बक
+  alternates:
+    - Bakasura
+  qualifier: man-eating rakshasa of Ekachakra, killed by Bhima
+summary: >-
+  Baka is the man-eating rakshasa who holds the town of Ekachakra and its country in his power. He keeps other
+  enemies away and takes in payment a load of rice, two buffaloes and the person who brings them, house by house.
+  When the turn comes to the brahmin family with whom the Pandavas are hiding, Kunti sends Bhima, who eats the food
+  himself and kills him.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The brahmin tells Kunti that each household must in its turn send the rakshasa a load of rice, two
+      buffaloes and a person, and that those who try to escape are killed with their wives and children.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.148.3-8" }
+  - text: >-
+      Bhima calls him by name while eating the food meant for him, takes his blows without turning round, fights
+      him with trees and bare hands, and bends him double until he breaks. He makes Baka's people swear never to
+      harm humans again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.151.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.152.1-7" }
+  - text: >-
+      To keep the Pandavas hidden, the brahmin tells the townspeople that an unnamed brahmin skilled in mantras
+      went in his place and must have done it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.152.12-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.36" }
+bonds:
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.151.18-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.152.6-7" }
+image:
+  commons: "File:Bhima carries a cartload of food to Bakasura (9738624691).jpg"
+  alt: Relief at the Hoysala temple of Somanathapura, which its photographer identifies as Bhima driving a cartload of food to Baka
+  credit: Kandukuru Nagarjun
+  license: CC BY 2.0
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6
