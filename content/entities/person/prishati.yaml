@@ -8,18 +8,19 @@ names:
   qualifier: queen of Drupada, mother of Dhrishtadyumna and Draupadi
 summary: >-
   Prishati is the name by which the account of Drupada's rite calls his queen. Summoned by the priest Yaja to
-  receive the oblation, she asks him to wait; the son and daughter rise from the fire, and at her request Yaja
-  grants that the two shall know no mother but her.
+  receive the oblation, she asks him to wait; the son rises from the fire and the daughter from the altar, and
+  at her request Yaja grants that the two shall know no mother but her.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
   - text: >-
       At the end of the rite Yaja calls Prishati to come to him, since the pair of children is at hand; she asks him
-      to wait, saying that her mouth is not yet purified and she is wearing fragrances, and the children rise from
-      the fire. She then asks Yaja that they know no other mother, and he agrees.
+      to wait, saying that her mouth is not yet purified and she is wearing fragrances, and the son rises from the
+      fire and the daughter from the middle of the altar. She then asks Yaja that they know no other mother, and he
+      agrees.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.34-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.34-41" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.47-48" }
 corpus:
   - mahabharata

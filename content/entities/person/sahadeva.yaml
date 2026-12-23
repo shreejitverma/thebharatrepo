@@ -109,12 +109,13 @@ bonds:
     target: person.kunti
     role: mother
     parentage: foster
-    status: foretold
     telling: mbh-ce
-    speaker: person.madri
+    speaker: person.kunti
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.28" }
-    note: Before entering the fire Madri asks Kunti to treat her two sons as her own.
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.70.8" }
+    note: Before entering the fire Madri asks Kunti to treat her two sons as her own. Kunti
+      later calls Sahadeva her son.
 tags:
   - mahabharata
   - kuru

@@ -37,7 +37,8 @@ claims:
       from battle.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.15.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.9-33" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.19.1-5" }
   - text: >-
       At Prabhasa he joins Satyaki in mocking Kritavarman, and when the Bhojas and Andhakas fall on Satyaki he runs to

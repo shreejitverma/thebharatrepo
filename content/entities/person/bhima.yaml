@@ -15,8 +15,9 @@ names:
 summary: >-
   Bhima, also Bhimasena and Vrikodara, is the second Pandava, born to Kunti from the wind god Vayu and the
   strongest of the brothers. Duryodhana's hatred of him starts in childhood, when he tries to drown and poison
-  him. Bhima marries the rakshasi Hidimba, who bears Ghatotkacha, vows revenge when Draupadi is dragged into the
-  assembly, and in the war drinks Duhshasana's blood and breaks Duryodhana's thighs with his mace.
+  him. Bhima marries the rakshasi Hidimba, who bears Ghatotkacha, vows revenge when Duhshasana tries to strip
+  Draupadi in the assembly, and in the war drinks Duhshasana's blood and breaks Duryodhana's thighs with his
+  mace.
 summaries:
   kids: >-
     Bhima was the strongest of the five Pandava brothers, a son of the wind god. As a baby he fell from his
@@ -24,8 +25,9 @@ summaries:
     and killed fierce rakshasas in the forest.
   teen: >-
     Bhima is the Pandavas' strength and their anger. Bound and thrown into deep water as a boy, and later given
-    poisoned food, he survives; when Duhshasana drags Draupadi into the hall, he swears a terrible oath, and he
-    keeps it in the war. His vows and their fulfilment make him the brother who carries the family's revenge.
+    poisoned food, he survives; when Duhshasana tries to strip Draupadi in the hall, Bhima swears a terrible
+    oath, and he keeps it in the war. His vows and their fulfilment make him the brother who carries the
+    family's revenge.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -48,11 +50,11 @@ claims:
       chest and drinks his blood.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.43-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40-46" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.61.2-11" }
   - text: >-
-      In the mace duel at the end of the war he hurls his mace at Duryodhana's thighs as Duryodhana tries to leap
-      aside, and breaks them.
+      In the mace duel at the end of the war he hurls his mace at Duryodhana's thighs as Duryodhana tries to
+      trick him by leaping up, and breaks them.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }

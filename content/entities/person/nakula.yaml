@@ -41,7 +41,7 @@ claims:
       and Madri equal and wants each mother to have a son alive.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.66-73" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.297.65-73" }
 corpus:
   - mahabharata
 attested:
@@ -105,12 +105,13 @@ bonds:
     target: person.kunti
     role: mother
     parentage: foster
-    status: foretold
     telling: mbh-ce
-    speaker: person.madri
+    speaker: person.kunti
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.28" }
-    note: Before entering the fire Madri asks Kunti to treat her two sons as her own.
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.88.39-41" }
+    note: Before entering the fire Madri asks Kunti to treat her two sons as her own. Kunti
+      later calls Nakula her child, brought up in comfort.
 tags:
   - mahabharata
   - kuru
