@@ -1,0 +1,52 @@
+id: person.kritavirya
+type: person
+kind: person
+names:
+  en: Kritavirya
+  iast: Kṛtavīrya
+  native: कृतवीर्य
+  qualifier: "king whose heirs massacre the Bhrigus, father of Arjuna Kartavirya"
+summary: >-
+  Kritavirya is a king who gives great wealth to his priests, the Bhrigus. After his death his kinsmen, in need
+  of money, come to ask the Bhrigus for it, and when they find wealth buried in a Bhrigu's house they kill the
+  whole clan, even the unborn. He is the father of the thousand-armed Arjuna, who is called Kartavirya after
+  him.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vasishtha tells his grandson the story to turn him from revenge. At the end of a soma sacrifice the king
+      fills the Bhrigus, for whom he is patron, with grain and riches. The killing comes only when he is dead
+      and his family is short of money.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.10-18" }
+  - text: >-
+      Krishna and Bhishma both call Arjuna of the Haihayas, the king whom Parashurama kills, the son of
+      Kritavirya. The Harivamsha makes Kritavirya the first of four brothers in the line of Haihaya, a grandson
+      of Yadu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.137.6" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.134-137" }
+  - text: >-
+      The prose genealogy says that Ahampati of the Puru line married his daughter Bhanumati, who bore
+      Sarvabhauma. Narada sees a Kritavirya among the royal seers in Yama's hall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.15" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.137" }
+tags:
+  - mahabharata
+  - haihaya
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

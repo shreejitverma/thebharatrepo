@@ -1,0 +1,69 @@
+id: person.muchukunda
+type: person
+kind: person
+names:
+  en: Muchukunda
+  iast: Mucukunda
+  native: मुचुकुन्द
+  alternates:
+    - Mucukunda
+  qualifier: "son of Mandhata, whose waking glance burns Kalayavana"
+summary: >-
+  Muchukunda is a royal seer who will not take the earth as a gift from Kubera, wanting only what his own arms
+  win. The Harivamsha makes him a son of Mandhata who fought for the gods and was granted sleep. Krishna leads
+  Kalayavana to the cave where he lies, and his first glance on waking burns the man who kicked him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma tells how he attacks Kubera to test his strength. Kubera's rakshasas crush his army until his
+      priest Vasishtha destroys them by austerity. Mocked for relying on a brahmin, he answers that priestly and
+      royal power have one source and must protect the people together.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.75.3-15" }
+  - text: >-
+      Kubera offers him the whole earth and he refuses it: he wants to enjoy a kingdom won by the strength of
+      his arms. Kunti sends the same story to Yudhishthira, to stir him to fight for his share.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.75.16-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.130.8-10" }
+  - text: >-
+      In the Harivamsha he fights for the gods against the asuras and, worn out, asks for sleep, and that he may
+      burn with his eyes whoever wakes him. Krishna slips behind his head in the cave. Kalayavana takes the
+      sleeper for Krishna, touches him with his foot and is burnt.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.40-52" }
+  - text: >-
+      Krishna tells him that he was born in the Treta age and that this is now the Kali. He comes out to find
+      the earth full of small, weak people and his kingdom in other hands, and goes to the Himalaya to practise
+      austerity, and from there to heaven.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.55-64" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.20" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.85" }
+relations:
+  - { kind: related-to, target: person.kubera, note: "He refuses the earth as Kubera's gift (12.75.17-18; 5.130.8-9)." }
+bonds:
+  - bond: child-of
+    target: person.mandhata
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.40" }
+tags:
+  - mahabharata
+  - ikshvaku
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

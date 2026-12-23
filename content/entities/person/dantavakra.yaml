@@ -1,0 +1,77 @@
+id: person.dantavakra
+type: person
+kind: person
+names:
+  en: Dantavakra
+  iast: Dantavakra
+  native: दन्तवक्र
+  alternates:
+    - Dantavaktra
+  qualifier: "king of Karusha, ally of Jarasandha, killed by Krishna"
+summary: >-
+  Dantavakra, also spelled Dantavaktra, is a king of Karusha who follows Jarasandha. The Harivamsha makes him
+  the son of Vasudeva's sister Prithukirti, and so Krishna's cousin. He fights the Yadavas at Mathura and when
+  Krishna carries off Rukmini, and Krishna kills him in the south.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The account of the portions lists him among the kings born of the Krodhavasha host. Krishna names him
+      among those who follow Jarasandha, and on his conquest of the south Sahadeva beats him, makes him pay
+      tribute and gives him back his kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.54-57" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.3" }
+  - text: >-
+      In the Harivamsha he is the son of Vriddhasharman, king of Karusha, and of Prithukirti, one of the five
+      sisters of Vasudeva.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.21-22" }
+  - text: >-
+      He marches with Jarasandha on Mathura. When Krishna drives away with Rukmini he comes out against the
+      Yadavas with Jarasandha and Shishupala, and trades arrows with Akrura and Chakradeva. Among Krishna's
+      deeds the text later counts his death in the southern country.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.9-16" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.49-62" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 105.11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.57" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.22" }
+bonds:
+  - bond: kin-of
+    target: person.vasudeva-son-of-shura
+    relation: maternal-uncle
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.14-22" }
+  - bond: ally-of
+    target: person.jarasandha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.9-12" }
+  - bond: ally-of
+    target: person.jarasandha
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.9-16" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 105.11" }
+tags:
+  - mahabharata
+  - karusha
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

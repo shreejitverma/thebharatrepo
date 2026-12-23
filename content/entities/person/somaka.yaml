@@ -1,0 +1,59 @@
+id: person.somaka
+type: person
+kind: person
+names:
+  en: Somaka
+  iast: Somaka
+  native: सोमक
+  qualifier: "king who has his only son sacrificed to gain a hundred"
+summary: >-
+  Somaka is a king with a hundred wives and, after long effort, one son, Jantu. In Lomasha's tale he lets his
+  priest sacrifice the boy so that all the wives may bear sons, and they do. After death he finds the priest
+  burning in hell for it, and insists on sharing the punishment.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      An ant bites Jantu, all the mothers cry out, and the king leaves his council to comfort him. An only son,
+      he says, is nothing but worry, and he asks whether some rite could give him a hundred. He promises to do
+      it whether it is right or wrong.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.127.2-18" }
+  - text: >-
+      The mothers hold the boy by the right hand and the priest pulls him by the left. The women smell the smoke
+      of the offering, fall to the ground in grief and conceive. Ten months later a hundred sons are born, Jantu
+      again the eldest, with a golden mark on his side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.127.19-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.128.2-8" }
+  - text: >-
+      Dharma tells him that no one ever enjoys the fruit of another's deed. Somaka answers that he and the
+      priest did the same act and wants no heaven without him, so they suffer for the same time and then rise
+      together to the good worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.128.9-17" }
+  - text: >-
+      The Harivamsha puts Somaka, son of Sahadeva and father of Jantu, in the Panchala line that leads to
+      Prishata and his son Drupada.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.101-102" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.119" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.101" }
+relations:
+  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "Lomasha tells the tale at his hermitage on the pilgrimage (3.128.18-19)." }
+tags:
+  - mahabharata
+  - panchala
+  - sub-tale
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6
