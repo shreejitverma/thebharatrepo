@@ -400,7 +400,7 @@
           realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.24-27" }]
-        - name: { en: "Satyavat", iast: "Satyavat", native: "सत्यवत्" }
+        - name: { en: "Satyavat, a commander of Duryodhana", iast: "Satyavat", native: "सत्यवत्" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.30-32" }]
         - person: person.alayudha

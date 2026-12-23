@@ -81,6 +81,13 @@ describe('the order of battle in the content graph', () => {
     expect(said(withSide({ leaders: [{ ...leader, command: { of: 'host', sources: at('1.1.999') } }] })).join()).toMatch(/sides\[0\]\.leaders\[0\].*1\.1\.999/);
   });
 
+  it('rejects a war of no story corpus, whose order of battle no page would show', () => {
+    const records = structuredClone(epicRecords());
+    const war = records.entities.find((x) => x.data.id === WAR)!.data;
+    Object.assign(war, { corpus: undefined, attested: undefined, sequence: undefined, datingProfile: undefined, datings: [] });
+    expect(assembleContent(records, []).errors.map((e) => e.message)).toContain(`war: ${WAR} belongs to no story corpus, so no hub shows its order of battle`);
+  });
+
   it('rejects a second order of battle of one war', () => {
     const data = OrderOfBattleSchema.parse(base);
     const g = assembleContent({ ...epicRecords(), ordersOfBattle: [{ file: 'a.yaml', data }, { file: 'b.yaml', data }] }, []);
