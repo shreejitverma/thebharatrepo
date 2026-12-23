@@ -362,8 +362,7 @@ Steps 1 to 3 change nothing for visitors.
 1. Deploy the current `main` from a laptop, with the commands under step 5 of [One-time setup](#one-time-setup), and confirm that it is the active version: Workers & Pages, `thebharatrepo`, Deployments shows the commit in the version's message.
    Do not wait for a green `deploy-cloudflare` job: while `www` is not on the Worker, its production check fails and it rolls the Worker back to the previous version.
    A merge to `main` before step 4 is rolled back in the same way, so deploy from the laptop again after one.
-   A new Worker also needs `OAUTH_SIGNING_KEY` ([Secrets and owner steps](#secrets-and-owner-steps)), or the OAuth metadata answers 503 and the production check cannot pass even with the hostname attached.
-   It does not fail promptly either: the 503 carries `Retry-After: 3600`, which the check's `curl --retry` obeys, so the check waits for hours and `deploy-cloudflare` reaches its 40-minute limit before it can roll back.
+   A new Worker also needs `OAUTH_SIGNING_KEY` ([Secrets and owner steps](#secrets-and-owner-steps)), or the OAuth metadata answers 503: even with the hostname attached, the production check fails on the OAuth files and `deploy-cloudflare` rolls the Worker back.
 2. Verify on the workers.dev address against `next start`, from a checkout of the deployed commit, with no `CONTENT_ROOTS`:
 
    ```sh
@@ -374,7 +373,7 @@ Steps 1 to 3 change nothing for visitors.
    ```
 
    The script draws its URLs from the content and from the built search index.
-   It sends about 1,000 requests to each host; if Cloudflare's bot protection challenges them, lower `--sample`.
+   It sends about 1,800 requests to each host; if Cloudflare's bot protection challenges them, lower `--sample`.
    Expect the differences listed above.
    Also open the workers.dev address in a browser: home, a Hindi page, the Kaalchakra, search, a 404, and an old URL such as `/archive/concept/rigvedic-sarasvati`.
    Every response there carries `X-Robots-Tag: noindex`; that is intended and is absent on the public hostnames.
