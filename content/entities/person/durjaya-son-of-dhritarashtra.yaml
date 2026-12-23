@@ -1,0 +1,67 @@
+id: person.durjaya-son-of-dhritarashtra
+type: person
+kind: person
+names:
+  en: Durjaya (son of Dhritarashtra)
+  iast: Durjaya Dhārtarāṣṭra
+  native: दुर्जय
+  shared:
+    - Durjaya
+    - Dhartarashtra
+    - Kaurava
+  qualifier: "son of Dhritarashtra who dies defending Karna from Bhima"
+summary: >-
+  Durjaya is a son of Dhritarashtra whom the gandharvas carry off in bonds at Dvaitavana. On the fourteenth day
+  of the war he is the first of the brothers whom Duryodhana sends to save Karna from Bhima. Bhima kills him,
+  and Karna, in tears, walks round his body in honour.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the twelfth day he and his brothers Jaya and Vijaya hold off three kings on the Pandava side, Nila,
+      Kashya and a second Jaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.43-44" }
+  - text: >-
+      Seeing Karna hard pressed, Duryodhana, shaking with anger, tells Durjaya to go and kill the "beardless"
+      Bhima. He agrees, wounds Bhima, his horses and his driver, and is killed with his own horses and driver.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.108.34-39" }
+  - text: >-
+      His name is not in the list of the hundred sons. A danava and a king born of the Krodhavasha host also
+      bear it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.54-57" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.231.12" }
+relations:
+  - { kind: related-to, target: event.gandharvas-capture-duryodhana, note: "The gandharvas lead him away bound (3.231.12)." }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.24.43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.108.36-39" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.108.36-39" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

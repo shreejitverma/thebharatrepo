@@ -1,0 +1,93 @@
+id: person.durmukha-son-of-dhritarashtra
+type: person
+kind: person
+names:
+  en: Durmukha (son of Dhritarashtra)
+  iast: Durmukha Dhārtarāṣṭra
+  native: दुर्मुख
+  shared:
+    - Durmukha
+    - Dhartarashtra
+    - Kaurava
+  qualifier: "son of Dhritarashtra who dies bringing Karna a chariot"
+summary: >-
+  Durmukha, a son of Dhritarashtra, meets Sahadeva, Ghatotkacha and Dhrishtadyumna in single fights during the
+  war. On the fourteenth day Duryodhana sends him with a chariot for Karna, whom Bhima has left on foot. Bhima
+  kills him with nine arrows, and Karna weeps over his body.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the tenth day he trades arrows with Ghatotkacha. On the twelfth, to please Drona, he holds off
+      Dhrishtadyumna while Drona breaks up Yudhishthira's army. On the fourteenth Sahadeva, laughing, brother
+      against brother, destroys his chariot, and he climbs up beside a prince of Trigarta.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.107.35-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.19.27-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.82.19-27" }
+  - text: >-
+      Bhima licks his lips with joy when he sees Durmukha come to Karna's side, holds Karna off with arrows and
+      kills the prince at once. Karna takes the dead man's chariot, stands with tears in his eyes, walks round
+      him in honour and cannot act.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.109.15-23" }
+  - text: >-
+      Dhritarashtra blames Duryodhana for sending one man, unskilled in battle, like a moth into the fire. The
+      roll of the dead in the Karna Parvan says instead that Bhima killed him with a mace, and credits him with
+      killing Janamejaya, a mace-fighter of the mountains.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.70" }
+  - text: >-
+      After the war Yudhishthira gives his gilded house to Sahadeva. Gandhari finds his face half eaten by
+      beasts and says that it shines like the moon on the seventh night.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.19.7-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.44.12-13" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: >-
+    One of the hundred born from the embryos that Vyasa has kept in jars of ghee.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.83" }
+relations:
+  - { kind: related-to, target: event.gandharvas-capture-duryodhana, note: "The gandharvas lead him away bound (3.231.12)." }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.3" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.109.17-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.32" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6
