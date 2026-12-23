@@ -3107,3 +3107,24 @@
   reason: The narrator says that Shakuni returned to his own city after giving his sister (1.103.15).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.jarasandha
+  before: The summary said that Kamsa's marriage to Jarasandha's daughters made him the Yadavas' enemy.
+  after: The summary says that the killing of his son-in-law Kamsa did so.
+  reason: Krishna says that Jarasandha rose against the Yadavas after he and Rama had killed Kamsa (2.13.33-34). The marriage gave Kamsa power over his kin (2.13.29-31).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.akrura
+  before: The claim said that Akrura does not come to Shatadhanvan's aid when Krishna pursues him.
+  after: The claim says that he does not come to his aid in the fight with Krishna.
+  reason: Shatadhanvan looks for Akrura during the battle, and flees only afterwards (Harivamsha 29.12-14).
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: event.arjuna-follows-the-sacrificial-horse
+  before: The note on the route said that Arjuna fights in all the countries it leaves out, Kashi, Kosala and Surashtra among them.
+  after: The note says that he passes through them.
+  reason: Kashi and Kosala receive him with honour (14.84.4-5), and Surashtra is only passed (14.84.12).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
