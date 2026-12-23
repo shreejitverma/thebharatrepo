@@ -35,7 +35,7 @@ import { debateHref, debateSearchHrefs, debatesPreview } from '../src/lib/conten
 import { entityHref, sourceHref } from '../src/lib/content/kaalchakra';
 import { learningSearchHrefs } from '../src/lib/content/learning';
 import { lineageNameRecords } from '../src/lib/search/lineage-names';
-import { EXACT_FILTER, exactFilterValues, exactHash, exactKeys } from '../src/lib/search/normalise';
+import { EXACT_FILTER, exactFilterValues, exactHash, exactKeys, sharedNames } from '../src/lib/search/normalise';
 import { localizeGraph } from '../src/lib/content/translations';
 import { LOCALES, LOCALE_CODES, localePath } from '../src/i18n/locales';
 
@@ -140,9 +140,10 @@ async function main() {
     const lg = localizeGraph(g, locale);
     // Alternate names an entity or debate page adds to its title in the `exact` filter; other pages use their title alone.
     // Taken from the graph in this language: a translated entity is titled in the language and keeps its English name as an alternate.
-    const pageNames = new Map<string, (string | undefined)[]>([
-      ...[...lg.entities.values()].map((e): [string, (string | undefined)[]] => [entityHref(e.id), [e.names.iast, ...(e.names.alternates ?? [])]]),
-      ...lg.debates.map((d): [string, (string | undefined)[]] => [debateHref(d), d.alternates ?? []]),
+    type PageNames = { names: (string | undefined)[]; shared?: string[] };
+    const pageNames = new Map<string, PageNames>([
+      ...[...lg.entities.values()].map((e): [string, PageNames] => [entityHref(e.id), { names: [e.names.iast, ...(e.names.alternates ?? [])], shared: sharedNames(e.names.en, e.names.shared) }]),
+      ...lg.debates.map((d): [string, PageNames] => [debateHref(d), { names: d.alternates ?? [] }]),
     ]);
     // Each language has its own filter index, so a hash need only be unique within one language.
     const keyByHash = new Map<string, string>();
@@ -171,9 +172,9 @@ async function main() {
       if (res.errors.length) problems.push(`${url}: ${res.errors.join('; ')}`);
       else if (!res.file.meta.title || !res.file.meta.kind) problems.push(`${url}: indexed without title or kind metadata`);
       else {
-        const names = pageNames.get(href) ?? [];
-        const keys = exactKeys([res.file.meta.title, ...names]);
-        const want = [...new Set(exactFilterValues(res.file.meta.title, names, { titleIsAlias: type === 'source' }))].sort().join(' ');
+        const { names, shared = [] } = pageNames.get(href) ?? { names: [] };
+        const keys = exactKeys([res.file.meta.title, ...names, ...shared]);
+        const want = [...new Set(exactFilterValues(res.file.meta.title, names, { titleIsAlias: type === 'source', shared }))].sort().join(' ');
         const got = [...new Set([...content.matchAll(EXACT_VALUE)].map((m) => m[1]))].sort().join(' ');
         if (got !== want) problems.push(`${url}: exact-name filter [${got}] does not match its title and names [${want}]`);
         for (const k of keys) {

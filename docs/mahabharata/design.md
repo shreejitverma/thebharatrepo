@@ -252,7 +252,8 @@ Choices made while building:
 
 ## Search and machine reach, completed
 
-- A search result and an entity's page show `names.qualifier`; the page lists `names.shared`, so a shared name finds everyone who bears it and pins nobody.
+- A search result and an entity's page show `names.qualifier`; the page lists `names.shared`, and a search for exactly that name lists everyone who bears it before partial matches.
+  The order is: records titled with the name, records that have it as a name of their own, records that share it, then figures only a lineage names.
 - Each figure only a lineage names is a search record of the kind "Names in lineages" (`src/lib/search/lineage-names.ts`) that opens the figure's line on the lineage page.
   Only its names are searchable: its house is a Pagefind filter value, because Pagefind matches metadata too and a search for "Kuru" would otherwise return every member of the house.
 - A source's page and its Markdown list the bonds, births and battle formations that cite the source, each with its telling and place.

@@ -90,35 +90,35 @@ export function facetCounts(counts: FilterCounts): FilterCounts {
 }
 
 /**
- * Puts the exact-name hits first, then the ranked results without them. Hits whose title is the query (`titled`, a
- * subset of `exact`) come before hits that have it only as an alternate name, so "elephanta caves" pins the site
- * titled Elephanta Caves before the bibliography entry of that title. Within each group, hits keep the order the
- * ranked results give them, as the ranked result objects; one the ranked results lack (a name matched only through
- * an alternate spelling) follows those, in the order the lookup returned it. A reader who types a name expects
- * that record first, even when shorter pages that mention the name in their own titles score higher.
+ * Puts the exact-name hits first, then the ranked results without them. `groups` are the hits by how the name is
+ * theirs, best first (lookupValues in ./normalise.ts): titled with it, having it as an alternate name, sharing it with
+ * others, only named it by a lineage. So "elephanta caves" pins the site titled Elephanta Caves before the bibliography
+ * entry of that title, and "nala" lists everyone who bears that name before Nalanda. A hit in several groups counts in
+ * the first. Within a group, hits keep the order the ranked results give them, as the ranked result objects; one the
+ * ranked results lack (a name matched only through an alternate spelling) follows those, in the order the lookup
+ * returned it. A reader who types a name expects those records first, even when shorter pages that mention the name in
+ * their own titles score higher.
  */
-export function pinExact<T extends { id: string }>(ranked: T[], exact: T[], titled: T[] = []): T[] {
-  if (!exact.length) return ranked;
+export function pinExact<T extends { id: string }>(ranked: T[], groups: readonly T[][]): T[] {
+  const hits = new Map<string, { hit: T; group: number }>();
+  groups.forEach((group, g) => group.forEach((hit) => hits.has(hit.id) || hits.set(hit.id, { hit, group: g })));
+  if (!hits.size) return ranked;
   const rank = new Map(ranked.map((r, i) => [r.id, i]));
-  const ids = [...new Set(exact.map((r) => r.id))];
-  const lookup = new Map(exact.map((r) => [r.id, r]));
-  const isTitled = new Set(titled.map((r) => r.id));
-  const pinned = ids
-    .map((id, i) => ({ id, group: isTitled.has(id) ? 0 : 1, at: rank.get(id) ?? ranked.length + i }))
+  const pinned = [...hits.values()]
+    .map(({ hit, group }, i) => ({ hit, group, at: rank.get(hit.id) ?? ranked.length + i }))
     .sort((a, b) => a.group - b.group || a.at - b.at)
     // The ranked result, where there is one, carries the query's matched words for excerpts and the
     // genuine-match check; a filter-only lookup result has none.
-    .map(({ id, at }) => (at < ranked.length ? ranked[at] : lookup.get(id)!));
-  const pinnedIds = new Set(ids);
-  return [...pinned, ...ranked.filter((r) => !pinnedIds.has(r.id))];
+    .map(({ hit, at }) => (at < ranked.length ? ranked[at] : hit));
+  return [...pinned, ...ranked.filter((r) => !hits.has(r.id))];
 }
 
 /**
  * The exact hits alone, in the order pinExact put them at the front of `pinned` (its result), so the results kept
  * when the query term itself matched nothing are in the same order as the fragments already loaded from `pinned`.
  */
-export function exactHits<T extends { id: string }>(pinned: T[], exact: T[]): T[] {
-  return pinned.slice(0, new Set(exact.map((r) => r.id)).size);
+export function exactHits<T extends { id: string }>(pinned: T[], groups: readonly T[][]): T[] {
+  return pinned.slice(0, new Set(groups.flat().map((r) => r.id)).size);
 }
 
 /**

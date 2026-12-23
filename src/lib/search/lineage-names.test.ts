@@ -6,7 +6,7 @@ import { loadContentUncached } from '../content/load';
 import { localizeGraph } from '../content/translations';
 import { FACET_OPTIONS } from './facets';
 import { LINEAGE_NAME_KIND, lineageNameRecords } from './lineage-names';
-import { aliasValue, exactHash, exactKey } from './normalise';
+import { exactHash, exactKey, lookupValues } from './normalise';
 import { HOUSE_FILTER } from './pagefind';
 
 describe('search records of name-only lineage members', () => {
@@ -39,10 +39,11 @@ describe('search records of name-only lineage members', () => {
     }
   });
 
-  it('is found by its exact name after a record titled with it, never as a title', () => {
+  it('is found by its exact name after every record that bears it: its values carry a mark of their own', () => {
     for (const r of lineageNameRecords(localizeGraph(g, 'en'))) {
-      expect(r.filters.exact).toContain(aliasValue(exactHash(exactKey(r.meta.title))));
-      expect(r.filters.exact).not.toContain(exactHash(exactKey(r.meta.title)));
+      const [title, alias, shared, nameOnly] = lookupValues(exactHash(exactKey(r.meta.title)));
+      expect(r.filters.exact).toContain(nameOnly);
+      for (const other of [title, alias, shared]) expect(r.filters.exact).not.toContain(other);
     }
     expect(FACET_OPTIONS.kind.map((o) => o.value)).toContain(LINEAGE_NAME_KIND);
   });

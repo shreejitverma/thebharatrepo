@@ -11,8 +11,8 @@
  * house is a filter value, which a result carries and no query matches: in the text or the metadata it would make a
  * search for "Kuru" return every member of the Kuru house.
  *
- * The name goes in the `exact` filter as an alternate name, so a search for exactly that name lists the record
- * after an entity titled with it and before pages that only mention it.
+ * The names go in the `exact` filter under a mark of their own, so a search for exactly that name lists the figure
+ * after every record that bears it and before pages that only mention it.
  */
 
 import { localePath } from '../../i18n/locales';
@@ -20,7 +20,7 @@ import type { LocalizedGraph } from '../content/translations';
 import { hubLineages } from '../epics/houses';
 import { HUBS, lineageHref } from '../epics/hubs';
 import { houseLabel, memberAnchor } from '../epics/view';
-import { EXACT_FILTER, exactFilterValues, exactKey } from './normalise';
+import { EXACT_FILTER, exactKey, nameOnlyValues } from './normalise';
 import { HOUSE_FILTER } from './pagefind';
 
 /** The `kind` of these records (a facet value; src/lib/search/facets.ts). */
@@ -57,12 +57,12 @@ export function lineageNameRecords(g: LocalizedGraph): LineageNameRecord[] {
   }
   return [...found.values()].map((r) => {
     const names = [...r.names];
-    const [title, ...others] = names;
+    const [title] = names;
     return {
       url: r.url,
       content: names.join(' '),
       meta: { title, kind: LINEAGE_NAME_KIND },
-      filters: { kind: [LINEAGE_NAME_KIND], [HOUSE_FILTER]: [r.house], [EXACT_FILTER]: exactFilterValues(title, others, { titleIsAlias: true }) },
+      filters: { kind: [LINEAGE_NAME_KIND], [HOUSE_FILTER]: [r.house], [EXACT_FILTER]: nameOnlyValues(names) },
       sort: { title: title.toLowerCase() },
       keys: [...new Set(names.map(exactKey).filter(Boolean))],
     };

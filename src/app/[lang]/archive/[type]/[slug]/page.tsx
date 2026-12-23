@@ -12,6 +12,7 @@ import LeveledText from '@/components/LeveledText';
 import ReadingLevelSwitcher from '@/components/ReadingLevel';
 import KaalchakraStrip from '@/components/KaalchakraStrip';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
+import { sharedNames } from '@/lib/search/normalise';
 import RelationGraph from '@/components/RelationGraph';
 import FamilyPanel from '@/components/epics/FamilyPanel';
 import SourceCitation from '@/components/SourceCitation';
@@ -140,6 +141,7 @@ export default async function EntityPage({ params }: { params: Params }) {
       <SearchIndexMeta
         title={e.names.en}
         names={[e.names.iast, ...(e.names.alternates ?? [])]}
+        shared={sharedNames(e.names.en, e.names.shared)}
         kind={e.kind}
         when={summarizeDatings(e.datings, tf)}
         qualifier={e.names.qualifier}

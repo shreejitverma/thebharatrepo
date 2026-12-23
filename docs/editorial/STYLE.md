@@ -1058,8 +1058,8 @@ Two entities that hold the same such name cannot both be pinned.
 - The names are compared as search compares them: case, Latin diacritics and punctuation are folded, hyphens and slashes separate words, and a leading "The" is dropped.
 - The same name on two entities is an error when either belongs to a story corpus, and a warning otherwise.
 - A name an entity bears and deliberately shares with others, such as an epithet several figures carry, goes in `names.shared`.
-  A shared name never pins, so it may repeat across entities.
-  The entity's page lists it, so a search for it finds everyone who bears it.
+  A shared name never pins one entity above another, so it may repeat across entities.
+  The entity's page lists it, and a search for exactly that name puts everyone who bears it before partial matches, after the entity the name means alone.
   It may not also be the entity's own English name, IAST name or an alternate.
 - `names.qualifier` is a few words, 3 to 80 characters, that tell an entity from others of the same name, such as "son of X and Y".
   It shows on the entity's page and in search results.

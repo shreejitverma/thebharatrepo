@@ -9,7 +9,7 @@
  * name, the alternate names marked with ALIAS_MARK. It is a lookup key, not a facet: Search queries it by exact
  * value and never shows it in the filter panel or its counts. The mark lets Search put a record whose title is the
  * query before one that only has it as an alternate name ("mahavira" is the Jain teacher's title and the
- * mathematician's IAST name).
+ * mathematician's IAST name), then the records that share the name with others, then figures only a lineage names.
  *
  * Hashes, not the keys themselves: every search waits for the filter file, and hashes keep it under half the
  * size of the text keys (measured in README.md, Search). scripts/build-search.ts fails the build if two
@@ -19,6 +19,12 @@ export const EXACT_FILTER = 'exact';
 
 /** Prefix of an alternate name's `exact` value. Not a base-36 digit, so it never collides with a title hash. */
 export const ALIAS_MARK = '~';
+
+/** Prefix of the value of a name a record shares with others: `names.shared`, or a title without its closing "(son of X)". */
+export const SHARED_MARK = '=';
+
+/** Prefix of the value of a figure only a lineage names (lineage-names.ts), which has no record. */
+export const NAME_ONLY_MARK = '+';
 
 /** Letters NFD does not decompose into a base letter and a mark. */
 const FOLD: Record<string, string> = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
@@ -75,6 +81,21 @@ export function aliasValue(hash: string): string {
   return `${ALIAS_MARK}${hash}`;
 }
 
+/** The values a lookup of a name's hash asks for, best first: titled with it, named it alone, sharing it, only named it by a lineage. */
+export function lookupValues(hash: string): [title: string, alias: string, shared: string, nameOnly: string] {
+  return [hash, aliasValue(hash), `${SHARED_MARK}${hash}`, `${NAME_ONLY_MARK}${hash}`];
+}
+
+/**
+ * The names an entity shares with others, for its `exact` values: those it lists (`names.shared`), and its title without
+ * a closing parenthesis, which is how a title tells namesakes apart ("Nala (king of Nishadha)"). The second also holds
+ * in a language whose sidecar translates the title but not the shared names.
+ */
+export function sharedNames(title: string, shared: readonly string[] = []): string[] {
+  const bare = title.replace(/\s*\([^()]*\)\s*$/, '');
+  return [...shared, ...(bare && bare !== title ? [bare] : [])];
+}
+
 /**
  * The `exact` filter values for a page: the hash of its title's key, then the marked hash of each alternate
  * name whose key differs from the title's. A title with no key (punctuation only) adds no value of its own.
@@ -82,12 +103,23 @@ export function aliasValue(hash: string): string {
  * With `titleIsAlias`, the title is written as an alternate name too. A bibliography entry is titled with the
  * name of the work it records ("The Mahabharata", a translation), so a reader who types that name still finds
  * it among the pinned hits, but after the archive record titled with the name: the record the reader named.
+ *
+ * `shared` names, which others bear too, come last: they rank a record before partial matches and after every record
+ * the name means alone.
  */
-export function exactFilterValues(title: string, names: (string | null | undefined)[] = [], { titleIsAlias = false }: { titleIsAlias?: boolean } = {}): string[] {
+export function exactFilterValues(title: string, names: (string | null | undefined)[] = [], { titleIsAlias = false, shared = [] }: { titleIsAlias?: boolean; shared?: readonly string[] } = {}): string[] {
   const own = exactKey(title);
-  const aliases = exactKeys(names)
-    .filter((k) => k !== own)
-    .map((k) => aliasValue(exactHash(k)));
-  if (!own) return aliases;
-  return titleIsAlias ? [aliasValue(exactHash(own)), ...aliases] : [exactHash(own), ...aliases];
+  const aliasKeys = exactKeys(names).filter((k) => k !== own);
+  const aliases = aliasKeys.map((k) => aliasValue(exactHash(k)));
+  // A name that is also the title or an alternate name already ranks higher under it.
+  const others = exactKeys([...shared])
+    .filter((k) => k !== own && !aliasKeys.includes(k))
+    .map((k) => `${SHARED_MARK}${exactHash(k)}`);
+  if (!own) return [...aliases, ...others];
+  return [titleIsAlias ? aliasValue(exactHash(own)) : exactHash(own), ...aliases, ...others];
+}
+
+/** The `exact` values of a figure only a lineage names: each of its names, marked so that every record comes before it. */
+export function nameOnlyValues(names: readonly string[]): string[] {
+  return exactKeys([...names]).map((k) => `${NAME_ONLY_MARK}${exactHash(k)}`);
 }
