@@ -171,9 +171,9 @@ export function browserPage(): PageEnv {
       return el ? el.href : null;
     },
     async search(query, limit) {
-      const { loadPagefind } = await import('../search/pagefind');
+      const { loadPagefind, prepareQuery } = await import('../search/pagefind');
       const { pagefind } = await loadPagefind();
-      const found = await pagefind.search(query);
+      const found = await pagefind.search(await prepareQuery(pagefind, query));
       const data = await Promise.all(found.results.slice(0, limit).map((r) => r.data()));
       return data.map((d) => ({ title: d.meta.title ?? d.url, url: new URL(d.url, window.location.origin).href, excerpt: d.excerpt.replace(/<[^>]+>/g, '') }));
     },

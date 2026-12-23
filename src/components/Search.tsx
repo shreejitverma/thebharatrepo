@@ -28,11 +28,12 @@ import {
   HOUSE_FILTER,
   excerptWithEllipses,
   facetCounts,
-  isGenuineMatch,
+  isGenuineResult,
   loadPagefind,
   matchedWords,
   exactHits,
   pinExact,
+  prepareQuery,
   type FilterCounts,
   type PagefindHandle,
   type PagefindResult,
@@ -140,9 +141,9 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
         if (!cancelled) setOutcome({ status: 'idle', counts });
         return;
       }
-      const term = state.q || null;
+      const term = state.q ? await prepareQuery(pagefind, state.q) : null;
       // The exact-name lookup value: the hash of the query's normalised form, as SearchIndexMeta writes it.
-      const named = term ? exactKey(term) : '';
+      const named = exactKey(state.q);
       const values = named ? lookupValues(exactHash(named)) : null;
       // The filter index is in memory, so a lookup fetches no index chunk.
       const lookUp = (value: string | { any: string[] }) => pagefind.search(null, { filters: { ...toPagefindFilters(state.filters), [EXACT_FILTER]: value } });
@@ -180,11 +181,12 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
       const probeAt = probeTop ? ranked.slice(0, FIRST_BATCH).findIndex((r) => r.id === probeTop.id) : -1;
       const topData = !probeTop ? null : probeAt >= 0 ? firstData[probeAt] : probeTop.data();
       const [top, first] = await Promise.all([topData, Promise.all(firstData)]);
+      const genuine = !term || !top || (await isGenuineResult(pagefind, term, matchedWords(top)));
       if (cancelled) return;
       let results = ranked;
       let items = first;
       let counts: FilterCounts;
-      if (term && top && !isGenuineMatch(term, matchedWords(top))) {
+      if (!genuine) {
         // The term itself matched nothing. A record named by it is still an honest answer; the fallback is not.
         results = exactHits(ranked, groups);
         items = first.slice(0, Math.min(pinnedHits.length, FIRST_BATCH));

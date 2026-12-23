@@ -1,0 +1,174 @@
+/**
+ * Real queries against real Pagefind indexes, run as the search page runs them (Search.tsx): prepareQuery, search, then
+ * isGenuineResult on the top result. Pagefind files Indic words without their vowel signs, so "कर्ण" shares an entry with
+ * "कारण" and "किरण", and the page used to show nothing when another word of the entry ranked first.
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import * as indexer from 'pagefind';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { SPELLING_MARKS } from './normalise';
+import { RANKING, isGenuineResult, matchedWords, prepareQuery, type Pagefind } from './pagefind';
+
+const made: string[] = [];
+
+/** Builds an index of `texts` (url to text) with the build's settings and loads Pagefind's browser code on it. */
+async function indexOf(language: string, texts: Record<string, string>): Promise<Pagefind> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pagefind-spelling-'));
+  made.push(dir);
+  const { index } = await indexer.createIndex({ includeCharacters: SPELLING_MARKS });
+  if (!index) throw new Error('no index');
+  for (const [url, content] of Object.entries(texts)) {
+    const { errors } = await index.addCustomRecord({ url, content, language, meta: { title: url } });
+    if (errors.length) throw new Error(errors.join('; '));
+  }
+  const { errors } = await index.writeFiles({ outputPath: dir });
+  if (errors.length) throw new Error(errors.join('; '));
+  // The browser code reads the page language from the document and its files through fetch.
+  vi.stubGlobal('document', { currentScript: null, querySelector: () => ({ getAttribute: () => language }) });
+  const pagefind = (await import(/* @vite-ignore */ pathToFileURL(path.join(dir, 'pagefind.js')).href)) as Pagefind;
+  await pagefind.options({ basePath: `${dir}/`, baseUrl: '/', ranking: RANKING });
+  await pagefind.init();
+  await pagefind.filters();
+  return pagefind;
+}
+
+/** The URLs the search page would list for a query, best first; none when it judges the results a fallback. */
+async function find(pagefind: Pagefind, query: string): Promise<string[]> {
+  const term = await prepareQuery(pagefind, query);
+  const { results } = await pagefind.search(term);
+  if (!results.length) return [];
+  const top = await results[0].data();
+  if (!(await isGenuineResult(pagefind, term, matchedWords(top)))) return [];
+  return Promise.all(results.map(async (r) => (await r.data()).url));
+}
+
+beforeAll(() => {
+  vi.stubGlobal('fetch', async (url: string) => new Response(fs.readFileSync(String(url).split('?')[0])));
+});
+
+afterAll(async () => {
+  vi.unstubAllGlobals();
+  await indexer.close();
+  for (const dir of made) fs.rmSync(dir, { recursive: true, force: true });
+});
+
+describe('Hindi words that share their consonants', () => {
+  let hi: Pagefind;
+  beforeAll(async () => {
+    const often = (word: string) => Array(12).fill(word).join(' ');
+    hi = await indexOf('hi', {
+      '/karna': 'कुंती के पुत्र कर्ण ने अंग देश पर राज किया और कर्णपर्व उनके नाम पर है।',
+      '/karan': `${often('कारण')} ${often('किरण')} ${often('करण')}`,
+      '/varna': 'समाज के चार वर्ण और उनका वर्णन।',
+      '/varuna': often('वरुण'),
+      '/purna': 'यह काम पूर्ण हुआ।',
+      '/purana': `${often('पुराण')} ${often('प्राण')}`,
+      '/kram': often('क्रम'),
+      '/karma': 'कर्म का फल।',
+      '/hakra': 'घग्गर-हाकरा नदी।',
+      '/ghar': 'वह घर गई।',
+      '/mughal': 'मुग़ल काल।',
+      '/kshatriya': 'क्षत्रिय कुल।',
+      '/history': 'इतिहास की पुस्तक।',
+    });
+  });
+
+  it.each([
+    ['कर्ण', ['/karna']],
+    ['वर्ण', ['/varna']],
+    ['पूर्ण', ['/purna']],
+    ['कर्म', ['/karma']],
+    ['पुराण', ['/purana']],
+    ['वरुण', ['/varuna']],
+    ['करण', ['/karan']],
+  ])('%s finds the pages that have it, and no page of a word spelled otherwise', async (query, urls) => {
+    expect(await find(hi, query)).toEqual(urls);
+  });
+
+  it.each([
+    ['a part of a compound', 'हाकरा', '/hakra'],
+    ['a two-letter stem', 'घरों', '/ghar'],
+    ['a one-letter stem', 'गए', '/ghar'],
+    ['a long ending', 'इतिहासकारों', '/history'],
+    ['a nukta as written', 'मुग़ल', '/mughal'],
+    ['a nukta left out', 'मुगल', '/mughal'],
+    ['a zero-width joiner', 'क्\u200dषत्रिय', '/kshatriya'],
+    ['a nukta typed as one character', 'मु\u095aल', '/mughal'],
+    ['a word being typed', 'कर्णप', '/karna'],
+    ['two words', 'कर्ण कुंती', '/karna'],
+  ])('finds %s: %s', async (_, query, url) => {
+    expect(await find(hi, query)).toEqual([url]);
+  });
+
+  it('still answers nonsense with nothing', async () => {
+    for (const query of ['कखगघङचछ', 'xyzzyplugh']) expect(await find(hi, query)).toEqual([]);
+  });
+});
+
+describe('English words', () => {
+  let en: Pagefind;
+  beforeAll(async () => {
+    en = await indexOf('en', {
+      '/ashoka': 'The emperor Aśoka and his edicts.',
+      '/scythian': 'The Indo-Scythian kings.',
+      '/public': 'A public library.',
+      '/karna': 'Karna (कर्ण), son of Kunti.',
+      '/karana': Array(12).fill('कारण').join(' '),
+    });
+  });
+
+  it.each([
+    ['asoka', '/ashoka'],
+    ['aśoka', '/ashoka'],
+    ['scythian', '/scythian'],
+    ['publications', '/public'],
+    ['कर्ण', '/karna'],
+  ])('%s is found, with Latin diacritics optional', async (query, url) => {
+    expect(await find(en, query)).toEqual([url]);
+  });
+
+  it('still answers nonsense with nothing', async () => {
+    for (const query of ['xyzzyplugh', 'publicxqzwvkj', 'asoka xyzzyplugh']) expect(await find(en, query)).toEqual([]);
+  });
+});
+
+/**
+ * The same over every Hindi translation in the archive, so a word that new content brings cannot be lost again. A
+ * query takes a few milliseconds and there are thousands of words, so it asks for every word that ends in "र्ण" and an
+ * even sample of the rest.
+ */
+describe('the words of the Hindi translations', () => {
+  const SAMPLE = 600;
+  const root = path.join(process.cwd(), 'content', 'i18n', 'hi');
+
+  it('are each found, with every record that has them', { timeout: 120_000 }, async () => {
+    const texts: Record<string, string> = {};
+    for (const file of fs.readdirSync(root, { recursive: true, encoding: 'utf8' })) {
+      if (/\.(yaml|md)$/.test(file)) texts[`/${file}`] = fs.readFileSync(path.join(root, file), 'utf8').normalize('NFC');
+    }
+    const records = new Map<string, string[]>();
+    for (const [url, text] of Object.entries(texts)) {
+      for (const word of new Set(text.match(/[\p{L}\p{M}\p{N}]+/gu))) {
+        if (/^\p{Script=Devanagari}{2,}$/u.test(word)) records.set(word, [...(records.get(word) ?? []), url]);
+      }
+    }
+    const words = [...records.keys()].filter((w) => records.get(w)!.length >= 3).sort();
+    const step = Math.ceil(words.length / SAMPLE);
+    const asked = words.filter((w, i) => w.endsWith('र्ण') || i % step === 0);
+    expect(asked).toEqual(expect.arrayContaining(['कर्ण', 'वर्ण', 'पूर्ण']));
+
+    const hi = await indexOf('hi', texts);
+    const lost: string[] = [];
+    for (const word of asked) {
+      const term = await prepareQuery(hi, word);
+      const { results } = await hi.search(term);
+      const top = results.length ? await results[0].data() : null;
+      if (!top || !(await isGenuineResult(hi, term, matchedWords(top)))) lost.push(`${word}: nothing found`);
+      else if (results.length < records.get(word)!.length) lost.push(`${word}: ${results.length} of ${records.get(word)!.length} records`);
+    }
+    expect(lost).toEqual([]);
+  });
+});
