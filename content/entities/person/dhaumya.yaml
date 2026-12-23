@@ -76,13 +76,6 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.174.6-7" }
     note: All five brothers choose him together.
-  - bond: kin-of
-    target: person.devala
-    relation: sibling
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.174.2" }
-    note: Dhaumya is the younger brother; the gandharva Chitraratha says so.
 tags:
   - mahabharata
   - rishi
