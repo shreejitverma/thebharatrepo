@@ -1,0 +1,190 @@
+id: learn.mahabharata-who-is-who-kids
+title: Who is who in the Mahabharata
+level: kids
+audience: Ages 8 to 12, with a parent or teacher
+summary: >-
+  The Mahabharata is a very long old poem about one royal family.
+  Two sets of cousins, the Pandavas and the Kauravas, quarrel over a kingdom.
+  Meet the main people and draw their family tree as you go.
+  Watch the fathers carefully.
+  In this story some fathers are gods, and some are fathers by law.
+goals:
+  - Name the five Pandavas and say who the Kauravas were.
+  - Explain what it means in this story to be someone's father by law.
+  - Draw a family tree that runs from King Shantanu to the Pandavas and the Kauravas.
+steps:
+  - entity: text.mahabharata
+    title: A story about a family
+    note: >-
+      This long poem is about two sets of cousins, the Pandavas and the Kauravas.
+      Take a big sheet of paper before you start.
+      Each time you meet someone, write down the name and draw lines to the parents.
+      By the end you will have a family tree.
+  - entity: person.shantanu
+    title: King Shantanu
+    note: >-
+      Put Shantanu at the top of your page.
+      He married twice.
+      His first wife was Ganga, the goddess of the river.
+      Later he married Satyavati.
+      Which of them was Bhishma's mother?
+  - entity: person.bhishma
+    title: The prince who gave up a throne
+    note: >-
+      Bhishma was Shantanu's son, and he was going to be the next king.
+      He gave that up so that his father could marry Satyavati.
+      He also promised never to marry, so your line stops at his name.
+      Later he looked after the young princes of the family.
+  - entity: person.vyasa
+    title: The sage who tells the story
+    note: >-
+      Satyavati had a son before she married the king.
+      This was Vyasa, who became a great sage.
+      The poem says he taught this story to his pupils, and he is a person in the story too.
+      Draw a line from Vyasa to his mother.
+  - entity: person.dhritarashtra
+    title: Two kinds of father
+    note: >-
+      Shantanu and Satyavati had a son named Vichitravirya.
+      He became king, but he died without children.
+      Satyavati asked Vyasa to help, and Dhritarashtra and Pandu were born.
+      They came from Vyasa, but the family counted them as Vichitravirya's sons.
+      We say that Vichitravirya was their father by law.
+      Draw two father lines for each boy.
+  - entity: person.gandhari
+    title: The mother of the Kauravas
+    note: >-
+      Gandhari married Dhritarashtra, who was blind.
+      She tied a cloth over her own eyes.
+      Their hundred sons are called the Kauravas, and the eldest was Duryodhana.
+      They had one daughter as well.
+      Can you find her name?
+  - entity: person.kunti
+    title: The girl with a secret prayer
+    note: >-
+      Kunti was the daughter of Shura.
+      He gave her to his cousin Kuntibhoja, who had no children, and Kuntibhoja brought her up.
+      A sage taught her a prayer that could call a god.
+      When she grew up she married Pandu, Dhritarashtra's brother.
+  - entity: event.pandavas-born
+    title: Five brothers and the gods
+    note: >-
+      The five Pandavas are Yudhishthira, Bhima, Arjuna, Nakula and Sahadeva.
+      In the story their fathers are gods, and Pandu is their father by law.
+      Write the name of the right god beside each brother.
+      Two of the brothers are twins.
+      Who is their mother?
+  - entity: person.karna
+    title: The brother nobody knew about
+    note: >-
+      Kunti had a son before she married Pandu.
+      His father was the Sun god.
+      She was afraid to keep him, so a charioteer named Adhiratha and his wife Radha brought him up.
+      Karna was the eldest of Kunti's sons, but for a long time the Pandavas did not know it.
+  - entity: person.draupadi
+    title: The princess from the altar
+    note: >-
+      Draupadi was the daughter of King Drupada.
+      The story says she rose from the altar where the king was holding a fire ceremony.
+      She married all five Pandavas.
+      Draw a line from her to each brother.
+  - entity: person.krishna
+    title: A cousin and a friend
+    note: >-
+      Krishna's father Vasudeva was Kunti's brother, so Krishna and Arjuna are cousins.
+      They are close friends too, and Krishna drives Arjuna's chariot in the war.
+      The poem says that the god Vishnu was born as Krishna.
+      Many people worship Krishna today.
+  - entity: person.vaishampayana
+    title: The family hears its own story
+    note: >-
+      Years later King Janamejaya asked how the cousins had come to quarrel.
+      He was the great-grandson of Arjuna.
+      Vyasa asked his pupil Vaishampayana to tell the king the whole story.
+      Now look at your family tree.
+      Can you follow the lines from Shantanu down to the Pandavas and the Kauravas?
+quiz:
+  - id: bhishma-promise
+    question: Why did Bhishma promise never to be king?
+    choices:
+      - text: He wanted to live in the forest.
+        explanation: Bhishma stayed with his family and looked after the young princes.
+      - text: He wanted his father to be able to marry Satyavati.
+        correct: true
+        explanation: >-
+          Satyavati's father wanted her son to be the next king.
+          Bhishma gave up the throne so that the wedding could take place.
+      - text: He thought Arjuna would be a better king.
+        explanation: Arjuna was born many years after Bhishma made his promise.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.94.77-94" }
+  - id: father-by-law
+    question: Who was Dhritarashtra's father by law?
+    choices:
+      - text: Vichitravirya
+        correct: true
+        explanation: >-
+          Vichitravirya had died without children.
+          The family counted Dhritarashtra as his son.
+      - text: Vyasa
+        explanation: Dhritarashtra came from Vyasa, but the family counted him as another man's son.
+      - text: Bhishma
+        explanation: Bhishma kept his promise and had no children.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.95" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.59-60" }
+  - id: arjuna-god
+    question: Which god is Arjuna's father in the story?
+    choices:
+      - text: Vayu, the god of the wind
+        explanation: Vayu is the father of Bhima, the strongest brother.
+      - text: Surya, the Sun god
+        explanation: The Sun god is the father of Karna.
+      - text: Indra, the king of the gods
+        correct: true
+        explanation: >-
+          Kunti called Indra with her prayer, and Arjuna was born.
+          Pandu was Arjuna's father by law.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.96-97" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.27" }
+  - id: twins
+    question: Who was the mother of the twins Nakula and Sahadeva?
+    choices:
+      - text: Kunti
+        explanation: Kunti was the mother of Yudhishthira, Bhima and Arjuna. She shared her prayer with the twins' mother.
+      - text: Madri
+        correct: true
+        explanation: Madri was Pandu's second wife. She used the prayer once and called the twin gods, the Ashvins.
+      - text: Gandhari
+        explanation: Gandhari was the mother of the Kauravas.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.115.16-21" }
+  - id: karna-home
+    question: Who brought Karna up?
+    choices:
+      - text: Adhiratha and Radha
+        correct: true
+        explanation: Adhiratha was a charioteer. He and his wife Radha took the baby as their own son.
+      - text: Kunti and Pandu
+        explanation: Kunti was afraid to keep Karna, and she had not yet married Pandu.
+      - text: Drupada and his queen
+        explanation: Drupada was the father of Draupadi.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.13-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.1-3" }
+  - id: cousins
+    question: Krishna's father was the brother of Arjuna's mother. What does that make Krishna and Arjuna?
+    choices:
+      - text: Brothers
+        explanation: Brothers share a parent. Krishna's parents were Vasudeva and Devaki.
+      - text: Father and son
+        explanation: Krishna was Arjuna's friend and drove his chariot.
+      - text: Cousins
+        correct: true
+        explanation: Vasudeva and Kunti were both children of Shura, so their sons were cousins.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.83" }
+tags: [mahabharata, kinship, families]
+review: { status: draft, author: "claude-opus-5-6" }
