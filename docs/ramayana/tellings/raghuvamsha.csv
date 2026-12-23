@@ -264,11 +264,11 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 263,Golden image of Sita,Pratikṛti,object,image,14.87,1523,artifact.golden-sita,2,exists,Rama's companion at his sacrifices (14.87); his golden wife at the horse sacrifice (15.61).
 264,Shatrughna slays Lavana and founds Mathura,,event,episode,15.1-38,1489,event.shatrughna-slays-lavana,1,exists,"The sages of the Yamuna seek help against Lavana; Shatrughna goes, staying a night at Valmiki's, where the twins are born; kills Lavana with Vishnu's arrow; founds Mathura; returns (15.1-38)."
 265,Lavana,Lavaṇa,being,rakshasa,15.2,1477,person.lavana,2,exists,"Son of Kumbhinasi, armed with a trident (15.2-5, 15.15); killed by Shatrughna before he can fetch it (15.17-24)."
-266,Lavana's trident,Śūla,object,weapon,15.5,,node:lavana-trident,3,new,"Lavana is invincible while he holds it (15.5, 15.17)."
+266,Lavana's trident,Śūla,object,weapon,15.5,1476,artifact.madhu-trident,3,exists,"Lavana is invincible while he holds it (15.5, 15.17)."
 267,Birth of Kusha and Lava,,event,episode,15.13,1485,event.kusha-lava-born,1,exists,Sita bears twin sons the night Shatrughna stays at the hermitage (15.13); named by Valmiki (15.31-32).
 268,Kumbhinasi,Kumbhīnasī,being,rakshasi,15.15,1133,person.kumbhinasi,3,exists,Lavana's mother (15.15).
 269,Madhupaghna,Madhūpaghna,place,city,15.15,1423,site.mathura,3,exists,Lavana's seat (15.15). The ledger's Madhupura (row 1423).
-270,Vishnu's arrow,Kārṣṇa pattrin,object,weapon,15.24,,node:vishnu-arrow-lavana,3,new,The arrow of Krishna (Vishnu) that kills Lavana (15.24); Shatrughna first uses Indra's weapon (15.22).
+270,Vishnu's arrow,Kārṣṇa pattrin,object,weapon,15.24,1480,artifact.vishnu-arrow-madhu-kaitabha,3,exists,The arrow of Krishna (Vishnu) that kills Lavana (15.24); Shatrughna first uses Indra's weapon (15.22).
 271,Kusha,Kuśa,being,human,15.32,1486,person.kusha,1,exists,"Elder twin of Sita and Rama, named from kusha grass (15.32); sings the Ramayana (15.63); king at Kushavati (15.97); restores Ayodhya (16.4-42); marries Kumudvati (16.86); dies fighting Durjaya (17.5)."
 272,Lava,Lava,being,human,15.32,1487,person.lava,1,exists,"Younger twin, named from the cow's tail (15.32); king at Sharavati (15.97). Named here as kuśalava."
 273,Vidisha,Vidiśā,place,city,15.36,1559,site.vidisha,3,exists,Given to Shatrughna's son (15.36).

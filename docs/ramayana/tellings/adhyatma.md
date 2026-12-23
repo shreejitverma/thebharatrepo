@@ -82,7 +82,7 @@ Three rows were added at the merge for figures that statements need but the text
 Locators were converted from the e-text's numbering to Baij Nath's with the table above.
 Row numbers are the ranges' own (1-195, 1001-1185, 2001-2207, 3001-3247) and keep their gaps; statement ids run A0001-A0472 in text order.
 
-Rows link to [`../ledger.csv`](../ledger.csv) where the critical text has the same figure, place, object or episode (502 of 603), with the reason in notes where names or roles differ.
+Rows link to [`../ledger.csv`](../ledger.csv) where the critical text has the same figure, place, object or episode (503 of 603), with the reason in notes where names or roles differ.
 Statements link to [`../kinship.csv`](../kinship.csv) by `ce_stmt`; 32 statements are `same` without a `ce_stmt` because the critical text states the tie at a verse kinship.csv does not record (such as Brahma's boons), and the note gives that verse.
 The frame narrator is Shiva telling Parvati, so a statement in his narration has no speaker, and a statement inside a character's speech names the character (341 statements).
 

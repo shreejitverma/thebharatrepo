@@ -53,7 +53,7 @@ Every sweep was reviewed by an agent that had not built it, and each method note
 |---|---|---|---|---|---|---|---|
 | [`valmiki-vulgate`](tellings/valmiki-vulgate.md), the vulgate-only passages | Nirnaya Sagar, 1930 | 394 | 257 | 132 | 78 | 7 | 47 |
 | [`mbh-ramopakhyana`](tellings/mbh-ramopakhyana.md), Mahabharata 3.257-276 | Poona critical edition | 232 | 194 | 130 | 83 | 12 | 35 |
-| [`raghuvamsha`](tellings/raghuvamsha.md), Kalidasa | Johnstone, 1902 | 340 | 224 | 219 | 114 | 19 | 86 |
+| [`raghuvamsha`](tellings/raghuvamsha.md), Kalidasa | Johnstone, 1902 | 340 | 226 | 219 | 114 | 19 | 86 |
 | [`adhyatma`](tellings/adhyatma.md) | Baij Nath, 1913 | 603 | 503 | 472 | 365 | 11 | 96 |
 | [`bhavabhuti-uttararamacarita`](tellings/bhavabhuti-uttararamacarita.md) | Belvalkar, 1915 | 138 | 110 | 56 | 31 | 1 | 24 |
 | [`dasaratha-jataka`](tellings/dasaratha-jataka.md), Jataka 461 | Fausboll, vol. 4 | 30 | 17 | 18 | 6 | 3 | 9 |
