@@ -1,0 +1,89 @@
+id: event.ashvatthaman-and-arjuna-release-great-weapons
+type: event
+kind: event
+names:
+  en: Ashvatthaman and Arjuna release the great weapons
+  iast: Aiṣīkāstravisarga
+  native: ऐषीकास्त्रविसर्ग
+  alternates:
+    - "Ashvatthaman's curse"
+    - "Ashvatthama's curse"
+    - "Ashwatthama's curse"
+summary: >-
+  In the Sauptika Parvan of the Mahabharata, Bhima hunts Ashvatthaman after the night raid, with Krishna, Arjuna and
+  Yudhishthira behind him. Cornered beside Vyasa on the Ganga, Ashvatthaman charges a reed with the Brahmashiras
+  weapon to end the Pandavas, and Arjuna answers with the same weapon. Arjuna can call his back; Ashvatthaman
+  cannot, and turns his on the unborn children of the Pandava line. Krishna promises that Uttara's child will live
+  and curses Ashvatthaman to wander alone for three thousand years.
+summaries:
+  kids: >-
+    After the night attack, Bhima went after Ashvatthaman. Ashvatthaman turned a reed into a terrible weapon, and
+    Arjuna sent out the same weapon to stop it. Two sages stood between the fires and asked both men to take them
+    back. Arjuna could, but Ashvatthaman could not. Krishna promised to save the baby the weapon would strike.
+  teen: >-
+    Two warriors hold the same weapon, and the text measures them by whether they can recall it. Arjuna, disciplined
+    and without anger, withdraws his. Ashvatthaman admits he released his out of fear and rage and cannot call it
+    back, so it falls on a child not yet born. He gives up the jewel from his head and leaves for the forest under
+    Krishna's curse.
+region: The bank of the Ganga in epic geography
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Draupadi sits down to fast to death unless Ashvatthaman pays with his life, and asks for the jewel he was born
+      with on his head. Bhima sets out with Nakula as his driver. Krishna warns Yudhishthira that Drona had taught
+      his son the Brahmashiras weapon, and follows with him and Arjuna to the bank of the Ganga, where Ashvatthaman
+      is sitting near Vyasa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.11.10-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.12.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.12.40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.13.5-16" }
+  - text: >-
+      Ashvatthaman takes a reed in his left hand, charges it with the weapon and releases it with the words that
+      there be no Pandavas. At Krishna's bidding Arjuna releases his own, wishing well first to his teacher's son
+      and praying that weapon be stilled by weapon. Narada and Vyasa stand between the two fires. Arjuna withdraws
+      his weapon, and Ashvatthaman, trying to do the same, cannot.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.13.17-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.14.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.1-15" }
+  - text: >-
+      Ashvatthaman gives up his jewel but lets the weapon fall on the wombs of the Pandava women. Krishna answers
+      that the child, born dead, will live a long life and rule for sixty years, and condemns Ashvatthaman to roam
+      the earth for three thousand years, alone, diseased and shut out from human company; Vyasa confirms it. Bhima
+      brings Draupadi the jewel, and at her word Yudhishthira wears it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.27-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.25-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.11.1" }
+sequence: { corpus: mahabharata, book: 10, order: 11 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.ashvatthaman }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.uttara-daughter-of-virata }
+  - { kind: related-to, target: person.parikshit-son-of-abhimanyu }
+  - { kind: related-to, target: event.ashvatthama-attacks-camp }
+  - { kind: preceded, target: event.parikshit-revived }
+tags:
+  - mahabharata
+  - kuru
+  - weapon
+review:
+  status: draft
+  author: claude-opus-5-6

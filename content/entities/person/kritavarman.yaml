@@ -85,6 +85,7 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.17" }
   - bond: slain-by
     target: person.satyaki
+    event: event.yadavas-destroyed-at-prabhasa
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.27" }

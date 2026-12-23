@@ -1,0 +1,70 @@
+id: event.vidura-enters-yudhishthira
+type: event
+kind: event
+names:
+  en: "Vidura dies and enters Yudhishthira's body"
+  iast: Vidurasya yogapraveśa
+  native: विदुरस्य योगप्रवेश
+  alternates:
+    - "Vidura's death"
+    - Death of Vidura
+summary: >-
+  In the Ashramavasika Parvan of the Mahabharata, the Pandavas visit the old people in the forest and ask after
+  Vidura, who has stopped eating and is seldom seen. Yudhishthira follows him alone among the trees. Vidura fixes
+  his eyes on him and passes into him by yoga, leaving his body lifeless against a tree. Vyasa explains that both
+  were the god Dharma.
+summaries:
+  kids: >-
+    Yudhishthira went to the forest to visit his family and looked for his wise uncle Vidura. He found him thin and
+    silent, leaning against a tree. Vidura looked steadily into his eyes, and his life passed into Yudhishthira.
+    Yudhishthira felt stronger. The sage Vyasa said that both of them came from the god Dharma.
+  teen: >-
+    Vidura spent his life giving advice that was rarely followed. At the end he gives himself to the one king who
+    listened. A voice stops Yudhishthira from burning the body, because Vidura had reached the state of a renouncer.
+    Vyasa's explanation makes the scene a reunion: Dharma, born as Vidura through a curse and present in
+    Yudhishthira, is one again.
+region: The forest hermitages of Kurukshetra in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Asked about Vidura, Dhritarashtra says that he is living on air in severe penance and is sometimes glimpsed in
+      the empty woods. At that moment Vidura appears in the distance, naked, matted-haired and smeared with dirt,
+      and turns away. Yudhishthira runs after him alone, calling out his own name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.33.14-20" }
+  - text: >-
+      Leaning on a tree, Vidura fixes an unblinking gaze on Yudhishthira and by the power of yoga enters him limb by
+      limb, breath by breath and sense by sense. The body stays leaning against the tree with its eyes set, and
+      Yudhishthira feels himself stronger. When he wishes to cremate it, a voice forbids it, saying that Vidura had
+      attained the way of ascetics.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.33.21-32" }
+  - text: >-
+      Vyasa tells Dhritarashtra that Dharma was born as Vidura because of the seer Mandavya's curse, and that
+      Yudhishthira too was born of Dharma by the power of yoga: Dharma is Vidura, and Vidura is the Pandava.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.35.11-22" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.33.14" }
+sequence: { corpus: mahabharata, book: 15, order: 33, epicYear: 16 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.dharma }
+  - { kind: preceded, target: event.vyasa-calls-up-the-dead }
+tags:
+  - mahabharata
+  - kuru
+  - yoga
+review:
+  status: draft
+  author: claude-opus-5-6

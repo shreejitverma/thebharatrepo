@@ -1,0 +1,76 @@
+id: event.arjuna-follows-the-sacrificial-horse
+type: event
+kind: event
+names:
+  en: "Arjuna follows the horse of Yudhishthira's sacrifice"
+  iast: Aśvānusaraṇa
+  native: अश्वानुसरण
+  alternates:
+    - "Arjuna's horse campaign"
+summary: >-
+  In the Ashvamedhika Parvan of the Mahabharata, the horse chosen for Yudhishthira's sacrifice is set free to
+  wander, and Arjuna follows to guard it. The sons and grandsons of men killed at Kurukshetra try to seize it, from
+  Trigarta to Gandhara. Told by his brother not to kill the kings, Arjuna defeats and spares them and invites them
+  to the sacrifice, though many of their soldiers die.
+summaries:
+  kids: >-
+    Before the great sacrifice, a horse was allowed to roam wherever it liked, and Arjuna followed to protect it.
+    Many kings who had lost fathers in the war tried to stop the horse. Arjuna beat them, but his brother had asked
+    him to spare the kings, so he let them go and invited them to come as guests.
+  teen: >-
+    The horse's wandering takes Arjuna back through the war's consequences. Many who challenge him have lost fathers
+    or grandfathers at Kurukshetra. Yudhishthira's order to spare the kings changes the meaning of victory, though
+    many of their soldiers still die. The sharpest moment comes when Duhshala, his cousin, holds up her orphaned
+    grandson.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Vyasa names Arjuna to guard the horse, while Bhima and Nakula protect the realm and Sahadeva sees to the
+      household. Yudhishthira tells Arjuna to act so that there is no war with the kings who come against him, and
+      to invite them to the sacrifice. Vyasa himself releases the horse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.71.12-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.72.3-8" }
+  - text: >-
+      The Trigartas attack and submit after losing men. Vajradatta, son of Bhagadatta, fights from his elephant
+      until Arjuna brings the animal down on the fourth day and spares him. Arjuna is overpowering the Sindhus when
+      Duhshala comes with the infant son of her dead son Suratha and asks for peace; he curses Duryodhana's greed
+      and grants it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.73.1-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.74.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.75.1-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.20-42" }
+  - text: >-
+      After Manipura he defeats and spares Meghasandhi, Jarasandha's grandson, at Rajagriha. At Dvaraka the Yadava
+      boys seize the horse until Ugrasena stops them, and he and Vasudeva receive Arjuna with honour. In Gandhara
+      Shakuni's son fights on, and is spared when his mother comes out to calm him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.83.1-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.84.12-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.85.1-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.71.11" }
+sequence: { corpus: mahabharata, book: 14, order: 71 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.duhshala }
+  - { kind: related-to, target: person.ugrasena-son-of-ahuka }
+  - { kind: related-to, target: person.vasudeva-son-of-shura }
+  - { kind: part-of, target: event.yudhishthira-horse-sacrifice }
+tags:
+  - mahabharata
+  - kuru
+  - ashvamedha
+review:
+  status: draft
+  author: claude-opus-5-6

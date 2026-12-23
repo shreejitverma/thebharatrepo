@@ -51,6 +51,7 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.185-189" }
+sequence: { corpus: mahabharata, book: 1, order: 36 }
 relations:
   - { kind: preceded, target: event.janamejaya-snake-sacrifice }
 tags:

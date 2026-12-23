@@ -1,0 +1,82 @@
+id: event.gandhari-curses-krishna
+type: event
+kind: event
+names:
+  en: Gandhari laments the dead and curses Krishna
+  iast: Gāndhārīśāpa
+  native: गान्धारीशाप
+  alternates:
+    - "Gandhari's curse"
+    - "Gandhari's lament"
+    - Curse of Gandhari
+summary: >-
+  In the Stri Parvan of the Mahabharata, Gandhari, given divine sight by Vyasa, sees the whole field of Kurukshetra
+  and describes her dead sons and the other fallen to Krishna, with the women who mourn over them. She then holds
+  him to blame for a destruction he had the power to stop, and curses him to destroy his own kin in the thirty-sixth
+  year and to die alone.
+summaries:
+  kids: >-
+    After the war, Queen Gandhari walked among the fallen and wept for her sons and for everyone who had died. She
+    told Krishna that he could have stopped the war. In her sorrow she cursed him: thirty-six years later his own
+    family would fight and be lost too. Krishna listened calmly and said he already knew.
+  teen: >-
+    Gandhari's lament makes the reader look at the war from the side of those left behind. Her charge against
+    Krishna is direct: he was strong enough to prevent the slaughter and chose not to. Krishna does not deny his
+    power. He accepts what is coming to his clan, and answers that her own indulgence of Duryodhana destroyed the
+    Kurus. The text lets both speak.
+region: Kurukshetra in epic geography
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Gandhari wishes to curse Yudhishthira, but Vyasa restrains her. She reproaches Bhima for the low blow that
+      felled Duryodhana and for drinking Duhshasana's blood; he answers that he acted from fear for his life and to
+      keep his vow, and that the blood did not pass his lips. When Yudhishthira bows before her, her glance from
+      under the blindfold falls on his fingertips and spoils his nails, and then her anger leaves her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.13.2-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.14.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.15.1-8" }
+  - text: >-
+      Through Vyasa's gift she sees the battlefield as if it were near. She falls beside Duryodhana, and tells
+      Krishna that when her son had asked her for a blessing of victory she had answered that victory lies where
+      dharma is.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.16.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.16.16-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.17.1-8" }
+  - text: >-
+      Gandhari tells Krishna that because he let the Kurus and Pandavas kill one another when he could have
+      prevented it, he will kill his own kinsmen in the thirty-sixth year and die in the forest by an ignoble means.
+      Krishna, with a faint smile, says that he knows this and that the Yadavas will die at one another's hands; he
+      then tells her the Kurus perished through her own fault.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.25.35-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.26.1-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.13.1" }
+sequence: { corpus: mahabharata, book: 11, order: 13 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: event.kurukshetra-war }
+  - { kind: preceded, target: event.yadavas-destroyed-at-prabhasa, note: "Krishna recalls Gandhari's words when the omens appear in the thirty-sixth year (16.3.18-19)." }
+tags:
+  - mahabharata
+  - kuru
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-6
