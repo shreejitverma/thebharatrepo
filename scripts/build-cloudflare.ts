@@ -14,7 +14,8 @@
  *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies.
  * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
- * 5. Limits: the largest file is checked against Cloudflare's limit, and the file count against the build's budget,
+ * 5. Limits: every file is checked against Cloudflare's limit on a file, with a warning above 80% of it (fileSizeCheck in
+ *    src/lib/hosting/cloudflare.ts), and the file count against the build's budget,
  *    90% of Cloudflare's (fileCountCheck in src/lib/hosting/cloudflare.ts). Every build prints the count and the
  *    room left; in GitHub Actions it is also an annotation on the run, a warning above 80% and an error above 90%.
  * 6. Indexing: the sitemaps, canonical URLs and hreflang alternates of the laid-out export are checked together
@@ -37,7 +38,7 @@ import { performance } from 'node:perf_hooks';
 import { DEFAULT_LOCALE, LOCALE_CODES } from '../src/i18n/locales';
 import { assertPreviewNotDeployed, debateHref, debatesPreview } from '../src/lib/content/debates';
 import { E2E_FIXTURE_ARTICLES, E2E_FIXTURE_ROOT, ROOT, assertFixturesNotDeployed, contentRoots, loadContentUncached } from '../src/lib/content/load';
-import { LIMITS, agentData, fileCountCheck, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
+import { LIMITS, agentData, fileCountCheck, fileSizeCheck, headersFile, redirectsFile, workerRoutes } from '../src/lib/hosting/cloudflare';
 import { cloudflareBuild, deploymentHost } from '../src/lib/hosting/target';
 import { MAX_RECORD_DEPTH } from '../src/lib/seo/click-depth';
 import { checkClickDepth } from './check-click-depth';
@@ -215,15 +216,23 @@ function main() {
   let bytes = 0;
   let largest = { file: '', size: 0 };
   const kinds = new Map<string, number>();
+  const oversize: NonNullable<ReturnType<typeof fileSizeCheck>>[] = [];
   walkAssets((file, size) => {
     const name = path.basename(file);
     files += 1;
     bytes += size;
     if (size > largest.size) largest = { file, size };
+    const check = fileSizeCheck(file, size);
+    if (check) oversize.push(check);
     const kind = name.startsWith('__next.') ? 'segment .txt' : path.extname(name) || name;
     kinds.set(kind, (kinds.get(kind) ?? 0) + 1);
   });
-  if (largest.size > LIMITS.fileBytes) fail(`${largest.file} is ${mib(largest.size)}; Cloudflare allows ${mib(LIMITS.fileBytes)} a file`);
+  for (const { level, message } of oversize) {
+    console.log(`build-cloudflare: ${level}: ${message}`);
+    if (process.env.GITHUB_ACTIONS === 'true') console.log(`::${level} title=Cloudflare static asset size::${message}`);
+  }
+  const tooLarge = oversize.filter((check) => check.level === 'error');
+  if (tooLarge.length) fail(tooLarge.map((check) => check.message).join(' '));
   const fileCount = fileCountCheck(files);
   console.log(`build-cloudflare: ${fileCount.message}`);
   if (process.env.GITHUB_ACTIONS === 'true') {

@@ -4,7 +4,7 @@ import { ACCEPTS_MARKDOWN, discoveryHeaders, homeMarkdownRewrite } from '../agen
 import { publicPages } from '../agents/pages';
 import { loadContentUncached } from '../content/load';
 import { aliasRedirects, sourceAliasRedirects } from '../content/redirects';
-import { FILE_BUDGET_SHARE, LIMITS, SITE_HEADERS, aliasPagePaths, fileCountCheck, discoveryRouting, headersFile, markdownPagesPattern, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
+import { FILE_BUDGET_SHARE, LIMITS, SITE_HEADERS, aliasPagePaths, fileCountCheck, fileSizeCheck, discoveryRouting, headersFile, markdownPagesPattern, redirectsFile, workerFirstPatterns, workerRoutes } from './cloudflare';
 import { cloudflareBuild, deploymentHost } from './target';
 
 /** wrangler.jsonc with its comment lines dropped; no value in it holds "//" at the start of a line. */
@@ -306,5 +306,21 @@ describe('the file budget', () => {
     const fine = fileCountCheck(65_933);
     expect(fine).toEqual({ level: 'ok', message: expect.stringContaining('65,933 static asset files, 65.9% of the 100,000') });
     expect(fine.message).toContain('24,067 below the 90% budget');
+  });
+});
+
+describe('the size of one file', () => {
+  const MIB = 1024 * 1024;
+
+  it('says nothing up to 80% of the 25 MiB limit, warns above it, and fails above the limit', () => {
+    expect(fileSizeCheck('data/archive.json', 20 * MIB)).toBeNull();
+    const near = fileSizeCheck('data/archive.json', 20 * MIB + 1);
+    expect(near?.level).toBe('warning');
+    expect(near?.message).toContain('data/archive.json is 20.0 MiB, 80.0% of the 25.0 MiB');
+    expect(fileSizeCheck('data/archive.json', 25 * MIB)?.level).toBe('warning');
+    const over = fileSizeCheck('data/translations/hi/event.json', 25 * MIB + 1);
+    expect(over?.level).toBe('error');
+    expect(over?.message).toContain('data/translations/hi/event.json');
+    expect(over?.message).toContain('File count and limits');
   });
 });
