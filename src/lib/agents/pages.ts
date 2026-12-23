@@ -30,7 +30,7 @@ import { sourceIndexable } from '../seo/indexing';
 import { SITEMAP_CHUNK_DIR } from './sitemap';
 import { HUBS, compareHref, lineageHref, treeHref, warHref } from '../epics/hubs';
 import { hubData, hubHasContent } from '../epics/hub-data';
-import { warDayCount } from '../epics/war';
+import { warHasContent } from '../epics/war';
 
 /** File name of an Atom feed (src/lib/agents/feed.ts), here because the feeds are among the files this list owns. */
 export const FEED_FILE = 'feed.xml';
@@ -126,7 +126,7 @@ export function markdownAlternate(locale: Locale, path: string): { types?: { 'te
   return locale === DEFAULT_LOCALE ? { types: { 'text/markdown': markdownPath(path) } } : {};
 }
 
-type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'corrections' | 'debates' | 'learningPaths' | 'translations' | 'tellings' | 'lineages' | 'houses'>;
+type Graph = Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'corrections' | 'debates' | 'learningPaths' | 'translations' | 'tellings' | 'lineages' | 'houses' | 'ordersOfBattle'>;
 
 type Translated = Exclude<keyof TranslationSet, 'sources'>;
 
@@ -184,7 +184,7 @@ export function publicPages(g: Graph, citedBy: ReadonlyMap<string, CitedBy> = bu
       const page = (path: string) => ({ path, kind: 'index' as const, files: [], wholeArchive: true, markdown: false, ...every });
       return [
         ...(hubHasContent(d) ? [page(hub.path)] : []),
-        ...(hub.war && warDayCount(d.wars) ? [page(warHref(hub))] : []),
+        ...(hub.war && warHasContent(d.wars) ? [page(warHref(hub))] : []),
         ...(d.combined.nodes.length ? [page(treeHref(hub)), ...d.named.map((h) => page(treeHref(hub, h.id)))] : []),
         ...(d.lineages.length
           ? [page(lineageHref(hub)), ...d.lineages.map((l) => page(lineageHref(hub, l.id))), ...[...d.comparable.keys()].map((house) => page(compareHref(hub, house)))]

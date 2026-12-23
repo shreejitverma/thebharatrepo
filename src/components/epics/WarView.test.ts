@@ -24,13 +24,17 @@ function warWith(extra: WarDeath[]): War[] {
   const [war] = corpusWars(g, kinshipOf(g), 'mahabharata');
   const [day] = war.days;
   const days = [{ ...day, deaths: [...day.deaths, ...extra] }];
-  return [{ ...war, days, warriors: warriors(days) }];
+  return [{ ...war, days, warriors: warriors(days, war.order) }];
 }
+
+function render(wars: War[], locale: 'en' | 'hi' = 'en', primary = MAIN): string {
+  return renderToStaticMarkup(createElement(WarView, { wars, g: localizeGraph(epicGraph(), locale), i18n: i18n(locale), primary }));
+}
+const text = (s: string) => s.replace(/<details class="cite[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** Each fate card by the warrior's name: its data-fate, its facts and its closing line, as text. */
 function fates(wars: War[]): Map<string, { fate: string; facts: string[]; end: string }> {
-  const g = localizeGraph(epicGraph(), 'en');
-  const html = renderToStaticMarkup(createElement(WarView, { wars, g, i18n: i18n('en'), primary: MAIN }));
+  const html = render(wars);
   const text = (s: string) => s.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const out = new Map<string, { fate: string; facts: string[]; end: string }>();
   for (const [, fate, body] of html.matchAll(/<li class="war-fate" data-fate="([^"]+)">([\s\S]*?<p class="war-fate__end">[\s\S]*?<\/p>)<\/li>/g)) {
@@ -60,6 +64,71 @@ describe('the fate of a warrior', () => {
     );
     expect(cards.get('Fixture Garen')).toMatchObject({ fate: 'unrecorded', end: `Fell on Day 1, slain by Fixture Kesh As told in ${VARIANT_LABEL}` });
     expect(cards.get('Fixture Tovan')).toMatchObject({ fate: 'fell', end: `Fell on Day 1, slain by Fixture Ivar; Fell on Day 1, slain by Fixture Kesh As told in ${VARIANT_LABEL}` });
-    expect(cards.get('Fixture Kesh')!.facts).toEqual(['Slew Fixture Osha on Day 1', `Slew Fixture Garen on Day 1 As told in ${VARIANT_LABEL}`, `Slew Fixture Tovan on Day 1 As told in ${VARIANT_LABEL}`]);
+    expect(cards.get('Fixture Kesh')!.facts).toEqual(['Slew Fixture Osha on Day 1', `Slew Fixture Garen and Fixture Tovan on Day 1 As told in ${VARIANT_LABEL}`]);
+  });
+});
+
+describe('a warrior with many days and deeds', () => {
+  it('reads days in command as spans, and names together the slain of a day and the slayers of one warrior', () => {
+    const [war] = warWith([]);
+    const [day] = war.days;
+    const sources = day.deaths[0].sources;
+    const on = (n: number, deaths: WarDeath[] = []) => ({ ...day, id: `event.fixture-day-${n}`, day: n, deaths });
+    const days = [on(1), on(2), on(3, [f('osha'), f('kesh')].map((victim) => ({ victim, slayer: f('garen'), telling: MAIN, sources }))), on(5, [f('ivar'), f('kesh')].map((slayer) => ({ victim: f('tovan'), slayer, telling: MAIN, sources })))];
+    const wars = [{ ...war, days, warriors: warriors(days, war.order) }];
+    const cards = fates(wars);
+    expect(cards.get('Fixture Garen')!.facts).toEqual(['Led the Fixture Lunar host on Days 1 to 3 and Day 5', 'Slew Fixture Osha and Fixture Kesh on Day 3']);
+    expect(cards.get('Fixture Tovan')!.end).toBe('Fell on Day 5, slain by Fixture Ivar and Fixture Kesh');
+    // The day's card has one line for a warrior slain by two, with a place for each.
+    const html = render(wars);
+    const fallen = html.slice(html.indexOf('id="fixture-day-5-fallen"')).split('</section>')[0];
+    expect(fallen.match(/<li class="kin">/g)).toHaveLength(1);
+    expect(text(fallen)).toContain('slain by Fixture Ivar and Fixture Kesh');
+    expect(fallen).toContain('+1');
+  });
+
+  it('never says no death is recorded of one slain on none of the days', () => {
+    const [war] = warWith([]);
+    const at = (event?: string) => [{ ...war, warriors: war.warriors.map((w) => (w.id === f('garen') ? { ...w, elsewhere: [{ slayer: f('kesh'), telling: MAIN, ...(event ? { event } : {}) }] } : w)) }];
+    expect(fates(at()).get('Fixture Garen')).toMatchObject({ fate: 'unrecorded', end: 'Slain by Fixture Kesh; no day is recorded for it' });
+    expect(fates(at('event.fixture-war')).get('Fixture Garen')!.end).toBe('Slain by Fixture Kesh (Fixture War)');
+    expect(fates(warWith([])).get('Fixture Garen')!.end).toBe('No death in the war is recorded.');
+  });
+});
+
+describe('the order of battle', () => {
+  const order = (html: string) => html.slice(html.indexOf('<section class="war-order"'), html.indexOf('<ol class="war__days"'));
+
+  it('gives each side its total per telling, its commanders, then the others behind a disclosure', () => {
+    const html = order(render(warWith([])));
+    expect(text(html)).toMatch(/Fixture Lunar host 2 akshauhinis 3 akshauhinis As told in Fixture epic, a regional variant \(test fixture\) The variant counts the forest host too\./);
+    expect(text(html)).toMatch(/Commanders Fixture Garen Commands the host Fixture Kesh Fixture hills Commands a division Brings 1 akshauhini 1 other named on this side Fixture Sumar Phikscara Sumāra Fixture shore The epic gives his troops no number\./);
+    expect(text(html)).toMatch(/Who joined neither side Fixture Hesh He goes to the river instead\.$/);
+  });
+
+  it('links a leader with a record and leaves one without as a name', () => {
+    const html = order(render(warWith([])));
+    expect(html).toContain('href="/archive/person/fixture-garen"');
+    expect(html).toMatch(/<span class="war-leader__name">Fixture Sumar<\/span>/);
+  });
+
+  it('holds no citation in a paragraph, which a browser would split', () => {
+    for (const p of order(render(warWith([]))).match(/<p[ >][\s\S]*?<\/p>/g) ?? []) expect(p).not.toContain('<details');
+  });
+
+  it('is in Hindi with the Devanagari names it has, and marks what is still English', () => {
+    const html = order(render(warWith([]), 'hi'));
+    expect(html).toContain('>फिक्स्चर चंद्र पक्ष</h4>');
+    expect(html).toMatch(/<span class="war-leader__name">फिक्स्चर सुमार<\/span>/);
+    expect(html).toContain('<span lang="en" class="war-leader__name">Fixture Orvane</span>');
+    expect(html).toContain('lang="en">The epic gives his troops no number.</p>');
+  });
+
+  it('stands before the first day is entered, and says that no day is', () => {
+    const [war] = warWith([]);
+    const html = render([{ ...war, days: [], warriors: [] }]);
+    expect(html).toContain('class="war-order"');
+    expect(text(html)).toContain('The days of this war are not entered yet.');
+    expect(html).not.toContain('war-fates');
   });
 });

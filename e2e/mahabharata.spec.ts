@@ -223,10 +223,10 @@ test.describe('war', () => {
     const day = war.locator('article#fixture-war-day-01');
     await expect(day.locator('h3')).toContainText('Day 1');
     await expect(day.locator('.war-day__note')).toHaveText('Both commanders are named before the first charge.');
-    const lunar = day.locator('.war-side', { has: page.locator('h4', { hasText: 'Fixture Lunar house (test fixture)' }) });
+    const lunar = day.locator('.war-side', { has: page.locator('h4', { hasText: 'Fixture Lunar host' }) });
     await expect(lunar.locator('dd').first()).toHaveText('Fixture Garen');
     await expect(lunar).toContainText('Fixture wedge');
-    await expect(day.locator('.war-side', { hasText: 'Fixture rival house (test fixture)' })).toContainText('Fixture crescent');
+    await expect(day.locator('.war-side', { hasText: 'Fixture rival host' })).toContainText('Fixture crescent');
     const fallen = day.locator('.war-day__fallen > ul > li');
     await expect(fallen).toHaveCount(2);
     await expect(fallen.nth(0)).toContainText(/Fixture Osha\s*slain by Fixture Kesh/);
@@ -238,7 +238,7 @@ test.describe('war', () => {
     await expect(war.locator('.war-fate')).toHaveCount(5);
     // The fixture's tellings are not the Mahabharata's default, so a death names the telling that tells it.
     await expect(fate('Fixture Tovan').locator('.war-fate__end')).toHaveText('Fell on Day 1, slain by Fixture Ivar As told in Fixture epic, main telling (test fixture)');
-    await expect(fate('Fixture Tovan')).toContainText('Led the Fixture rival house (test fixture) on Day 1');
+    await expect(fate('Fixture Tovan')).toContainText('Led the Fixture rival host on Day 1');
     await expect(fate('Fixture Ivar')).toContainText('Slew Fixture Tovan on Day 1');
     await expect(fate('Fixture Garen').locator('.war-fate__end')).toHaveText('No death in the war is recorded.');
     await war.locator('.war__jump a', { hasText: 'Day 1' }).click();
@@ -246,11 +246,42 @@ test.describe('war', () => {
     await axeClean(page, 'main');
   });
 
+  test('gives the order of battle: each side with its strength, commanders and other kings, and who joined neither', async ({ page }) => {
+    await page.goto('/mahabharata/war');
+    const order = page.locator('section.war', { has: page.locator('h2', { hasText: 'Fixture War' }) }).locator('.war-order');
+    const lunar = order.locator('.war-order__side', { has: page.locator('h4', { hasText: 'Fixture Lunar host' }) });
+    // Each telling's own total, and never one added up.
+    await expect(lunar.locator('.war-order__total')).toHaveCount(2);
+    await expect(lunar.locator('.war-order__total').first()).toContainText('2 akshauhinis');
+    await expect(lunar.locator('.war-order__total').last()).toContainText(/3 akshauhinis\s*As told in Fixture epic, a regional variant/);
+    const leader = (name: string) => lunar.locator('.war-leader', { has: page.locator('.war-leader__name', { hasText: name }) });
+    await expect(leader('Fixture Garen')).toContainText('Commands the host');
+    await expect(leader('Fixture Kesh')).toContainText(/Commands a division[\s\S]*Brings 1 akshauhini/);
+    // A king without a record is a name, behind the disclosure of everyone else on the side; his place opens there.
+    await expect(leader('Fixture Sumar')).toBeHidden();
+    await lunar.locator('.war-order__more > summary').click();
+    await expect(leader('Fixture Sumar')).toBeVisible();
+    await expect(leader('Fixture Sumar').locator('a.war-leader__name')).toHaveCount(0);
+    await leader('Fixture Sumar').locator('details.cite summary').click();
+    await expect(leader('Fixture Sumar').locator('.cite__pop')).toContainText('1.1.65');
+    await expect(order.locator('.war-order__apart a[href="/archive/person/fixture-hesh"]')).toBeVisible();
+    await axeClean(page, '.war-order');
+  });
+
+  test('fits a phone, its order of battle opened', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto('/mahabharata/war');
+    for (const summary of await page.locator('.war-order__more > summary').all()) await summary.click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
   test('is in Hindi', async ({ page }) => {
     await page.goto('/hi/mahabharata/war');
     await expect(page.locator('h1')).toHaveText('युद्ध, दिन प्रतिदिन');
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
     await expect(page.locator('article#fixture-war-day-01 h3')).toContainText('दिन 1');
+    await expect(page.locator('#war-fixture-war-order')).toHaveText('दोनों पक्षों की सेनाएँ');
+    await expect(page.locator('article#fixture-war-day-01 h4', { hasText: 'फिक्स्चर चंद्र पक्ष' })).toHaveCount(1);
     await axeClean(page, 'main');
   });
 });

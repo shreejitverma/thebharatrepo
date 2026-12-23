@@ -9,7 +9,7 @@
  *   /<hub>/lineages                         every recitation, by house
  *   /<hub>/lineages/<lineage>               one recitation
  *   /<hub>/lineages/compare/<house>         the recitations of a house side by side
- *   /<hub>/war                              the days of the corpus's wars (hubs with `war`)
+ *   /<hub>/war                              the corpus's wars, their order of battle and days (hubs with `war`)
  *
  * Optional catch-all segments keep every route non-empty for the static export even before a hub has houses or
  * lineages (an empty generateStaticParams fails an `output: export` build).
@@ -36,7 +36,7 @@ import { inCorpus, tellingsOf } from '@/lib/epics/corpus';
 import { hubData, hubHasContent, lineageSummary, type HubData } from '@/lib/epics/hub-data';
 import { COMPARE_SEGMENT, compareHref, lineageHref, slugOf, treeHref, warHref, type Hub } from '@/lib/epics/hubs';
 import { hubJourneys, isJourney } from '@/lib/epics/summary';
-import { warDayCount } from '@/lib/epics/war';
+import { warDayCount, warHasContent } from '@/lib/epics/war';
 import { houseLabel, memberAnchor, personRef, tellingLabeller } from '@/lib/epics/view';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { hubOg } from '@/lib/seo/og';
@@ -157,7 +157,7 @@ export function hubRoute(hub: Hub) {
       { id: 'characters', label: x.characters, show: groups.length > 0 },
       { id: 'trees', label: x.trees, show: d.combined.nodes.length > 0 },
       { id: 'lineages', label: x.lineages, show: d.lineages.length > 0 },
-      { id: 'war', label: x.war, show: hub.war && days > 0 },
+      { id: 'war', label: x.war, show: hub.war && warHasContent(d.wars) },
       { id: 'route', label: x.route, show: hub.route },
       { id: 'texts', label: x.texts, show: texts.length > 0 },
       { id: 'tellings', label: x.tellings, show: d.listedTellings.length > 0 },
@@ -304,7 +304,7 @@ export function hubRoute(hub: Hub) {
               <li>
                 <Link className="card" href={href(warHref(hub))} prefetch={false}>
                   <h3>{t.epic.war.title}</h3>
-                  <p>{plural(locale, days, t.epic.war.days)}</p>
+                  <p>{days ? plural(locale, days, t.epic.war.days) : t.epic.war.order.title}</p>
                 </Link>
               </li>
             </ul>
@@ -773,7 +773,7 @@ export function warRoute(hub: Hub) {
     const s = strings(i18n, hub);
     const x = i18n.t.epic.war;
     const m = meta(i18n, hub, warHref(hub), fmt(x.metaTitle, { hub: s.name }), fmt(x.metaDescription, { hub: s.name }));
-    return warDayCount(data(hub).wars) ? m : unindexed(m);
+    return warHasContent(data(hub).wars) ? m : unindexed(m);
   }
 
   async function Page({ params }: { params: Promise<{ lang: string }> }) {
@@ -791,7 +791,7 @@ export function warRoute(hub: Hub) {
         <h1>{x.title}</h1>
         <p className="lede">{x.lede}</p>
         <p className="hub__note">{t.epic.hub.storyNote}</p>
-        {warDayCount(d.wars) ? <WarView wars={d.wars} g={g} i18n={i18n} primary={d.primary} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
+        {warHasContent(d.wars) ? <WarView wars={d.wars} g={g} i18n={i18n} primary={d.primary} /> : <p className="muted">{fmt(x.empty, { hub: s.name })}</p>}
       </div>
     );
   }
