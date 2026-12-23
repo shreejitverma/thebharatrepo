@@ -22,9 +22,10 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.16.23" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.21.7-11" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.10-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.29-30" }
   - text: >-
       Krishna complains to Narada that he is ground between his own kinsmen: to have Ahuka and Akrura on one's
-      side is misery, and not to have them is worse. He compares himself to the mother of two gamblers, who
+      side is misery, and not to have them is no less. He compares himself to the mother of two gamblers, who
       hopes that one wins and the other does not lose.
     grade: D
     sources:
@@ -49,7 +50,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.26" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.32" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.18" }
 relations:
   - { kind: related-to, target: site.dvaraka, note: "He is its king (3.16.23; 3.22.12)." }

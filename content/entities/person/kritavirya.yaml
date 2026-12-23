@@ -31,8 +31,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.137.6" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.134-137" }
   - text: >-
-      The prose genealogy says that Ahampati of the Puru line married his daughter Bhanumati, who bore
-      Sarvabhauma. Narada sees a Kritavirya among the royal seers in Yama's hall.
+      The prose genealogy says that Ahampati of the Puru line married Bhanumati, daughter of a Kritavirya,
+      who bore Sarvabhauma. Narada sees a Kritavirya among the royal seers in Yama's hall.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.15" }
@@ -40,7 +40,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.15" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.11" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.137" }
 tags:
   - mahabharata

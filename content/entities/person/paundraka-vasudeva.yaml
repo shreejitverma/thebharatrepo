@@ -32,11 +32,12 @@ claims:
   - text: >-
       In the Harivamsha he marches with Jarasandha on Mathura, and when Shishupala is to be married, Jarasandha
       calls up his son Sudeva, who leads an akshauhini. Narada, praising Krishna, says that he killed the kings
-      of Pandya, Pundra, Matsya and Kalinga together.
+      of Pandya, Pundra, Matsya and Kalinga together, and the king of Vanga as well.
     grade: D
+    telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.10" }
-      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.1-4" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.15" }
   - text: >-
       The full story of the false Vasudeva stands in an appendix of the edition, outside the constituted text.
