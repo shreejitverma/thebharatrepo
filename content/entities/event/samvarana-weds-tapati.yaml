@@ -1,0 +1,63 @@
+id: event.samvarana-weds-tapati
+type: event
+kind: event
+names:
+  en: "Samvarana wins Tapati, daughter of the Sun"
+  iast: "Tāpatyopākhyāna"
+  native: "तापत्योपाख्यान"
+summary: >-
+  The gandharva Angaraparna tells Arjuna why he is called Tapatya. King Samvarana, a worshipper of the Sun, meets
+  the Sun's daughter Tapati on a mountain and faints for love of her. She will marry only if her father gives her.
+  Vasishtha goes to the Sun and brings her back, and she becomes the mother of Kuru.
+summaries:
+  kids: >-
+    King Samvarana fell in love with Tapati, the daughter of the Sun. She told him to ask her father. A wise seer
+    flew up to the Sun to ask for him, and the Sun said yes. Their son Kuru was an ancestor of Arjuna.
+  teen: >-
+    Arjuna learns that he has the Sun's daughter among his ancestors, the same Sun who is Karna's father. The story
+    also shows what happens when a king forgets his work: twelve years of happiness on a mountain mean twelve years
+    of famine at home. The seer who arranged the match has to end the honeymoon.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The Sun has already settled on Samvarana as the only fit husband. Tapati tells the king that she is not her
+      own mistress and that he must ask her father with worship and austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.160.6-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.161.13-20" }
+  - text: >-
+      For twelve days the king stands with raised arms, thinking of his priest Vasishtha. The seer comes, rises to
+      the Sun and asks for Tapati on his behalf, and the Sun gives her at once.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.162.11-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.163.1-10" }
+  - text: >-
+      The couple stay on the mountain for twelve years, and no rain falls on the king's land until Vasishtha brings
+      them home. Arjuna's line descends from their son Kuru.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.163.11-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.160-163" }
+sequence: { corpus: mahabharata, book: 1, order: 160 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.samvarana }
+  - { kind: related-to, target: person.tapati }
+  - { kind: related-to, target: person.surya }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.kuru }
+  - { kind: related-to, target: person.angaraparna, note: "Tells the story" }
+  - { kind: related-to, target: person.arjuna, note: "To whom it is told" }
+tags:
+  - mahabharata
+  - sub-tale
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-6

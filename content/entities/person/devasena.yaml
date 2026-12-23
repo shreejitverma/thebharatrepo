@@ -1,0 +1,48 @@
+id: person.devasena
+type: person
+kind: person
+names:
+  en: "Devasena"
+  iast: "Devasenā"
+  native: "देवसेना"
+  qualifier: "wife of Skanda, whose name means army of the gods"
+summary: >-
+  Devasena is a daughter of Prajapati whom Indra saves from the asura Keshin on Mount Manasa. She asks him for a
+  husband who can defeat all the enemies of the gods, and Indra's search for one leads to the birth of Skanda, whom
+  she marries after he is made general. Her name means "army of the gods".
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Her sister Daityasena, whose name means "army of the demons", went with Keshin willingly, while she refused
+      him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.6-19" }
+  - text: >-
+      Indra, remembering that Brahma had destined her for Skanda before his birth, has her brought to him adorned,
+      and Brihaspati recites the wedding mantras. Markandeya says that brahmins also call her Shashthi, Lakshmi and
+      other names.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.34-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.218.42-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.16" }
+bonds:
+  - bond: spouse-of
+    target: person.kartikeya
+    telling: mbh-ce
+    speaker: person.markandeya
+    marriage: given by Indra, as Brahma had ordained before his birth
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.218.43-47" }
+tags:
+  - mahabharata
+  - sub-tale
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-6

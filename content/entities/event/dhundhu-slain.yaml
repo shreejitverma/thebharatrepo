@@ -1,0 +1,67 @@
+id: event.dhundhu-slain
+type: event
+kind: event
+names:
+  en: "Kuvalashva slays Dhundhu and is named Dhundhumara"
+  iast: "Dhundhumāropākhyāna"
+  native: "धुन्धुमारोपाख्यान"
+summary: >-
+  Markandeya tells Yudhishthira how the seer Uttanka stops King Brihadashva of Ayodhya on his way to the forest and
+  asks him to kill the asura Dhundhu, who lies under the desert sand. The old king sends his son Kuvalashva instead.
+  Vishnu enters him, his sons dig for seven days, nearly all of them are burnt, and he kills the asura and wins a
+  new name.
+summaries:
+  kids: >-
+    Once a year a huge demon sleeping under the desert breathed out, and the earth shook for a week. A wise man
+    asked the king for help. Prince Kuvalashva and his many sons dug in the sand for seven days, found the demon and
+    defeated him.
+  teen: >-
+    Markandeya explains how a king got his second name. Behind the monster lies an argument about duty: may a king
+    retire to seek his own peace while his people are in danger? The victory costs Kuvalashva nearly all his sons,
+    and his wishes afterwards are for generosity and goodwill, not for power.
+region: "Ayodhya and the desert of Ujjanaka in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Uttanka argues that a king gains more merit by protecting his people than by austerity in the forest. He has a
+      promise from Vishnu that the king who kills Dhundhu will do it with the god's own power. The story does not
+      say whether he is the Uttanka who later urges Janamejaya to the snake sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.192.20-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.193.8-27" }
+  - text: >-
+      Brihadashva has already laid down his weapons and gives the task to his son. Kuvalashva's sons dig up the sand
+      sea and find the asura blazing in the west, and he burns them in an instant, as Kapila burnt the sons of
+      Sagara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.194.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.10-25" }
+  - text: >-
+      Three sons survive, Dridhashva, Kapilashva and Chandrashva, and the line of the Ikshvakus runs on through
+      them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.34" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.192-195" }
+sequence: { corpus: mahabharata, book: 3, order: 192 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.kuvalashva }
+  - { kind: related-to, target: person.dhundhu }
+  - { kind: related-to, target: person.vishnu }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.markandeya, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told in the forest" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-6

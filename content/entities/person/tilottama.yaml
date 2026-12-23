@@ -1,0 +1,52 @@
+id: person.tilottama
+type: person
+kind: person
+names:
+  en: "Tilottama"
+  iast: "Tilottamā"
+  native: "तिलोत्तमा"
+  qualifier: "apsaras made to divide Sunda and Upasunda"
+summary: >-
+  Tilottama is the woman whom Vishvakarman makes, at Brahma's order, from what is most beautiful in the three
+  worlds. She is named for the particle (tila) by particle from which she is put together. Sent to divide Sunda and
+  Upasunda, she gathers flowers in a single red garment where they are drinking, and they kill each other for her.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      As she walks around the assembled gods, Shiva, who wants to see her but will not turn his head, grows a face
+      on each side, and Indra's thousand eyes come out all over him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.203.20-26" }
+  - text: >-
+      Pleased with her success, Brahma grants that she may move through the worlds the sun travels, so bright that
+      no one can look at her for long.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.21-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.114.51" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.203.10-17" }
+  note: >-
+    Fashioned by Vishvakarman at Brahma's command out of the finest part of everything in the three worlds.
+bonds:
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.22-24" }
+tags:
+  - mahabharata
+  - sub-tale
+  - apsaras
+review:
+  status: draft
+  author: claude-opus-5-6

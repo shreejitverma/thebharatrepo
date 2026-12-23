@@ -1,0 +1,63 @@
+id: person.sunda-brother-of-upasunda
+type: person
+kind: person
+names:
+  en: "Sunda (brother of Upasunda)"
+  iast: "Sunda Naikumbhi"
+  native: "सुन्द"
+  shared:
+    - "Sunda"
+  qualifier: "asura, inseparable brother of Upasunda"
+summary: >-
+  Sunda is one of two asura brothers, sons of Nikumbha in the line of Hiranyakashipu, who share one kingdom, one
+  house and one bed. Brahma grants that nothing in the three worlds can kill them except each other. Sunda and
+  Upasunda conquer everything, and then kill each other over Tilottama.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The brothers keep their vow on Mount Vindhya through every temptation, even the sight of their wives, mothers
+      and sisters attacked by a demon. Refused immortality, they ask to be safe from all but each other.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.2-24" }
+  - text: >-
+      Drunk, Sunda takes Tilottama's right hand and his brother her left. Each calls her his wife, and they beat
+      each other to death with maces.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.11-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.200.18" }
+bonds:
+  - bond: kin-of
+    target: person.upasunda
+    relation: sibling
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.200.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.3-5" }
+  - bond: slain-by
+    target: person.upasunda
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.17-19" }
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.16-25" }
+    note: >-
+      Safety from every being except his brother.
+tags:
+  - mahabharata
+  - sub-tale
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-6
