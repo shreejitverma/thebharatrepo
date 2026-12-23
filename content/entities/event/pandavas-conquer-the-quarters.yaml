@@ -1,0 +1,171 @@
+id: event.pandavas-conquer-the-quarters
+type: event
+kind: event
+names:
+  en: "The Pandavas conquer the four quarters"
+  iast: "Digvijaya"
+  native: दिग्विजय
+summary: >-
+  In the Sabha Parvan of the Mahabharata, Yudhishthira's four brothers march out at the same time to win tribute
+  for the Rajasuya: Arjuna to the north, Bhima to the east, Sahadeva to the south and Nakula to the west. Some
+  kings fight, some submit in friendship, and all four return with their wealth to the city.
+summaries:
+  kids: >-
+    Before his great sacrifice, King Yudhishthira needed the other kings to accept him. His four brothers set
+    out in four directions: Arjuna north, Bhima east, Sahadeva south and Nakula west. Some kings fought and some
+    became friends. The brothers came home with gold, jewels and horses.
+  teen: >-
+    The four marches name scores of peoples, towns, rivers and mountains in every direction. Known places stand
+    beside wonders, such as the land of the northern Kurus, where gatekeepers tell Arjuna that no human eye can
+    see anything. Some tribute is won by battle, and some by friendship, as when Shishupala and Shalya welcome
+    their guests.
+region: "The four quarters of India, in epic geography"
+routes:
+  - label: "Arjuna's northern campaign, in traditional geography"
+    kind: journey
+    path:
+      - [77.2436, 28.6093]
+      - [91.7539, 26.1806]
+      - [77.1089, 31.9579]
+      - [74.8204, 34.0747]
+      - [72.9525, 32.7246]
+      - [81.4829, 30.6735]
+      - [77.2436, 28.6093]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.7-26; 2.24.4-10; 2.24.16; 2.24.19; 2.25.4-5; 2.25.20" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Lohitya" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kuluta" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kasmira" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Simhapura" }
+    note: >-
+      Stops in the text's order: Pragjyotisha (Guwahati), Kuluta (Kullu), the Kashmiras (Srinagar), Simhapura
+      (Katas, after Cunningham), Lake Manasa (Manasarovar) and back. Kuluta and the Kashmiras are peoples in
+      the text and are shown at the chief town of the country. The peoples and mountains between them, and the
+      northern Kurus, have no agreed point and are left out.
+  - label: "Bhima's eastern campaign, in traditional geography"
+    kind: journey
+    path:
+      - [77.2436, 28.6093]
+      - [82.2044, 26.7992]
+      - [85.4207, 25.03]
+      - [86.4731, 25.3774]
+      - [87.921, 22.3]
+      - [91.7539, 26.1806]
+      - [77.2436, 28.6093]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.26.1; 2.27.2; 2.27.15-16; 2.27.19; 2.27.22; 2.27.24; 2.27.28" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Girivrajapura" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Modagiri" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Tamralipti" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Lohitya" }
+      - { id: src.law-1954-historical-geography, locator: "pp. 252-253" }
+    note: >-
+      Stops in the text's order: Ayodhya, Girivraja (Rajgir), Modagiri (Munger), Tamralipta (Tamluk) and the
+      Lauhitya, the Brahmaputra, which the text reaches at no named place; it is shown at Guwahati, where Dey
+      sets the river as the border of Pragjyotisha. Countries such as Videha, Chedi, Kashi and Vanga are named
+      without a town and are left out.
+  - label: "Sahadeva's southern campaign, in traditional geography"
+    kind: journey
+    path:
+      - [77.2436, 28.6093]
+      - [76.15, 22.245]
+      - [79.8393, 23.1483]
+      - [72.8195, 19.4204]
+      - [72.9957, 21.708]
+      - [77.2436, 28.6093]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.1; 2.28.11; 2.28.38; 2.28.43; 2.28.50; 2.28.54" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
+      - { id: src.law-1954-historical-geography, locator: "p. 174" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Tripuri" }
+      - { id: src.law-1954-historical-geography, locator: "p. 299" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Bharukachchha" }
+    note: >-
+      Stops in the text's order: Mahishmati (Mandhata), Tripuri (Tewar, from the king the text calls
+      Traipura), Shurparaka (Sopara) and Bharukachchha (Bharuch), from which he sends to Vibhishana. The
+      places he wins only through envoys, such as Karahata, and the southern peoples are left out.
+  - label: "Nakula's western campaign, in traditional geography"
+    kind: journey
+    path:
+      - [77.2436, 28.6093]
+      - [76.5802, 28.9011]
+      - [74.68, 24.97]
+      - [74.554, 26.4876]
+      - [74.5416, 32.4945]
+      - [77.2436, 28.6093]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.2; 2.29.4; 2.29.7; 2.29.13; 2.29.18" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Rohtak" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Madhyamika" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Pushkara" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sakala" }
+    note: >-
+      Stops in the text's order: Rohitaka (Rohtak), the people of Madhyamika (Nagari near Chittor), the
+      Pushkara forest (Pushkar) and Shakala (Sialkot, after Fleet). The desert, the Sindhu bank, the Panjab
+      and the western peoples are named without a town and are left out.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Arjuna proposes the campaigns so that the treasury may grow, and the brothers leave together while
+      Yudhishthira stays at Khandavaprastha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.1-12" }
+  - text: >-
+      Arjuna fights Bhagadatta of Pragjyotisha for eight days, subdues the mountain kings, the Kashmiras and
+      the Bahlikas, and reaches Lake Manasa; at the land of the northern Kurus its gatekeepers tell him that
+      no human can see it and give him tribute without a battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.17-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.24.1-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.25.1-20" }
+  - text: >-
+      Bhima is received as a guest by Shishupala, wins over Jarasandha's son at Girivraja, defeats Karna and
+      goes as far as the Lauhitya; Nakula takes Rohitaka and the west and is honoured by his uncle Shalya at
+      Shakala.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.26.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.27.15-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.2-19" }
+  - text: >-
+      At Mahishmati Agni, who protects its king, sets Sahadeva's army on fire until Sahadeva sits down before
+      him and praises him; he goes on by the west coast and wins far kings, Vibhishana among them, by envoys.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.11-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.43-55" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.agni, note: "Guards Mahishmati." }
+  - { kind: related-to, target: person.shishupala, note: "Receives Bhima as a guest." }
+  - { kind: related-to, target: person.karna, note: "Defeated by Bhima." }
+  - { kind: related-to, target: person.shalya, note: "Receives Nakula." }
+  - { kind: related-to, target: site.pragjyotisha, note: "Arjuna fights there." }
+  - { kind: related-to, target: site.rohitaka, note: "Nakula fights there." }
+  - { kind: related-to, target: site.shakala, note: "Shalya receives Nakula there." }
+  - { kind: related-to, target: site.shurparaka, note: "Sahadeva subdues it." }
+  - { kind: related-to, target: site.mahishmati, note: "Agni resists Sahadeva there." }
+  - { kind: related-to, target: site.girivraja, note: "Jarasandha's son submits to Bhima there." }
+  - { kind: preceded, target: event.yudhishthira-rajasuya }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.1" }
+sequence: { corpus: mahabharata, book: 2, order: 23 }
+tags: [mahabharata, sabha, campaign, journey]
+review: { status: draft, author: claude-opus-5-6 }

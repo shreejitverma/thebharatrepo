@@ -19,6 +19,30 @@ summaries:
     The departure turns the humiliation in the hall into a promise of war. Each brother names his enemy, and Vidura's
     description of how they go, Yudhishthira covering his face so that his anger will not burn the people, gives the
     reader the meaning of each gesture.
+routes:
+  - label: "The Pandavas' exile, from Hastinapura to Virata's city, in traditional geography"
+    kind: journey
+    path:
+      - [78.02, 29.17]
+      - [76.7313, 29.9359]
+      - [79.491, 30.745]
+      - [76.7313, 29.9359]
+      - [76.1624, 27.417]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.1.8-9; 3.6.1-4; 3.145.10-38; 3.174.8-24; 3.179.18; 4.1.13-14; 4.5.1-9" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Hastinapura" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kamyaka-vana" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Badarikasrama" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Birata" }
+      - { id: src.law-1954-historical-geography, locator: "pp. 333-334" }
+    note: >-
+      Stops in the text's order: Hastinapura; the Kamyaka forest on the Sarasvati (Kamoda, by N. L. Dey's
+      identification); Badari in the Himalaya (Badrinath), where the brothers wait for Arjuna; Kamyaka again;
+      and Virata's city (Bairat), for the year in hiding. The brothers also live three times in the Dvaita
+      forest and a year at Vishakhayupa; neither has an agreed place, so both are left out, and so is the long
+      pilgrimage with Lomasha between the first stay at Kamyaka and Badari. The text fixes no stop on a map,
+      and the line between them is not a road it describes.
 datings:
   - { profile: mbh-war, phase: exile }
 claims:

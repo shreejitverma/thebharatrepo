@@ -1,0 +1,114 @@
+id: event.arjuna-first-exile
+type: event
+kind: event
+names:
+  en: "Arjuna's first exile"
+  iast: "Arjunavanavāsa"
+  native: अर्जुनवनवास
+summary: >-
+  In the Adi Parvan of the Mahabharata, Arjuna breaks the brothers' agreement about Draupadi to fetch his weapons
+  and save a brahmin's cattle, and holds himself to its penalty of twelve years away. He travels the holy places
+  of India, meets the naga Ulupi, marries Chitrangada and Subhadra, and returns to Khandavaprastha.
+summaries:
+  kids: >-
+    The five Pandava brothers had made a promise about giving each other privacy. Arjuna broke it to get his bow
+    and help a man whose cows had been stolen. His brother forgave him, but Arjuna kept the promise anyway and
+    went away for twelve years. He saw rivers, mountains and seas all over the land before he came home.
+  teen: >-
+    The exile turns on a question of duty: Arjuna has broken a rule for a good reason, and refuses the easy
+    excuse his brother offers. His road runs round the whole country, from the gate of the Ganga to the eastern
+    and western seas, and the unions he makes on it matter later, above all his marriage to Subhadra, mother of
+    Abhimanyu.
+region: "From Khandavaprastha round the coasts of India, in epic geography"
+routes:
+  - label: "Arjuna's first exile, from Khandavaprastha round the coasts and back, in traditional geography"
+    kind: journey
+    path:
+      - [77.2436, 28.6093]
+      - [78.1642, 29.9457]
+      - [80.4851, 27.3511]
+      - [85.008, 24.7964]
+      - [84.3648, 18.9663]
+      - [74.3184, 14.544]
+      - [70.401, 20.888]
+      - [70.5231, 21.527]
+      - [68.9686, 22.2403]
+      - [74.554, 26.4876]
+      - [77.2436, 28.6093]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.205.30; 1.206.6; 1.207.6-7; 1.207.13; 1.209.24; 1.210.2-15; 1.213.13" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Haridvara" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Naimisharanya" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Mahendra" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Gokarna" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Raivata" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvarika" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Pushkara" }
+      - { id: src.law-1954-historical-geography, locator: "p. 293" }
+    note: >-
+      The order of stops is the text's: Khandavaprastha, Gangadvara, the Naimisha forest, Gaya, Mount
+      Mahendra, Gokarna, Prabhasa, Raivataka, Dvaraka, Pushkara and Khandavaprastha again. Each point is the
+      place the cited geographers or pilgrimage tradition identify with the station (Delhi, Haridwar, Nimsar,
+      Gaya, Mahendragiri, Gokarna in Karnataka, Prabhas Patan, Girnar, Dwarka, Pushkar); the text fixes none
+      of them on a map, and the line between them is not a road it describes. Named stops with no agreed place
+      are left out: the Himalayan shrines of 1.207.1-4, Manalura, and the five tirthas of the southern sea.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The five brothers agree before Narada that whoever intrudes on another alone with Draupadi will live
+      twelve years in the forest as a celibate. To recover a brahmin's stolen cattle Arjuna goes into the room
+      where Yudhishthira and Draupadi are; Yudhishthira forgives him, and Arjuna answers that one does not
+      practise dharma by pretexts, and goes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.27-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.205.5-30" }
+  - text: >-
+      At Gangadvara the naga Ulupi argues that the vow of celibacy concerned Draupadi only and that he must
+      save a life in need, and he spends a night with her; at Manalura he marries Chitrangada and stays three
+      years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.13-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.207.13-23" }
+  - text: >-
+      At five tirthas of the southern sea that hermits avoid he drags out the crocodiles that seize bathers,
+      and they turn back into apsarases, cursed by a brahmin they had tried to tempt.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.208.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.209.1-24" }
+  - text: >-
+      Krishna meets him at Prabhasa and takes him to Raivataka and Dvaraka. With Krishna's consent he carries
+      off Subhadra, marries her, stays a year, spends the rest of the time at Pushkara and comes home when the
+      twelfth year is full.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.2-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.212.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.12-13" }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.ulupi }
+  - { kind: related-to, target: person.chitrangada-of-manalura }
+  - { kind: related-to, target: person.subhadra }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: site.gangadvara, note: "Ulupi draws him into the river there." }
+  - { kind: related-to, target: site.manalura, note: "He marries Chitrangada there." }
+  - { kind: related-to, target: site.prabhasa, note: "Krishna meets him there." }
+  - { kind: related-to, target: site.raivataka, note: "He carries off Subhadra from the hill." }
+  - { kind: related-to, target: site.dvaraka, note: "He stays there with Krishna." }
+  - { kind: preceded, target: event.burning-of-khandava }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.205.30" }
+sequence: { corpus: mahabharata, book: 1, order: 205 }
+tags: [mahabharata, adi, exile, journey]
+review: { status: draft, author: claude-opus-5-6 }
