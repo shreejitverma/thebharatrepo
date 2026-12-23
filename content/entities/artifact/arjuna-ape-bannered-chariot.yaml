@@ -1,0 +1,54 @@
+id: artifact.arjuna-ape-bannered-chariot
+type: artifact
+kind: dharma
+names:
+  en: "Ape-bannered chariot of Arjuna"
+  iast: "Kapidhvaja ratha"
+  native: कपिध्वज रथ
+summary: >-
+  In the Mahabharata, the divine chariot with white horses that Varuna gives Arjuna for the burning of Khandava,
+  with a roaring ape and other beings on its banner. Krishna drives it in the war, and when he steps down at its
+  end it burns to ash.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The chariot, once made by the divine craftsman and ridden by Soma against the danavas, has silver-white
+      horses quick as thought and a golden flagstaff on which a divine ape seems to roar among other
+      creatures.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.8-16" }
+  - text: >-
+      At the opening of the Gita Krishna and Arjuna blow their conches standing in the great chariot with its
+      white horses, and Arjuna is called ape-bannered.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.20" }
+  - text: >-
+      When the war is won Krishna has Arjuna get down first; as Krishna leaves it the ape vanishes from the
+      banner and the chariot burns to ashes. He explains that weapons had already consumed it and that only
+      his presence held it together.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.61.7-19" }
+  - text: >-
+      On Gandhamadana Hanuman promises Bhima to stand on Arjuna's banner and utter cries that will take their
+      enemies' lives. The Adi Parvan, where the chariot is given, calls the ape divine and does not name him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.150.13-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.13" }
+relations:
+  - { kind: related-to, target: person.hanuman, note: "Promises to stand on the banner." }
+  - { kind: related-to, target: person.arjuna, note: "Its warrior." }
+  - { kind: related-to, target: person.krishna, note: "Drives it in the war." }
+  - { kind: related-to, target: person.varuna, note: "Gives it." }
+  - { kind: related-to, target: event.burning-of-khandava, note: "Given for this work." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.216.8" }
+tags: [mahabharata, chariot]
+review: { status: draft, author: claude-opus-5-6 }

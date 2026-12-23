@@ -1,0 +1,55 @@
+id: artifact.brahmashiras
+type: artifact
+kind: dharma
+names:
+  en: "Brahmashiras weapon"
+  iast: "Brahmaśiras astra"
+  native: ब्रह्मशिरोऽस्त्र
+  alternates:
+    - "Brahmashira"
+summary: >-
+  In the Mahabharata, a weapon that can burn the world, which Drona teaches to Arjuna and, unwillingly, to his son
+  Ashvatthaman. After the night raid the two loose it against each other; Arjuna can call it back and Ashvatthaman
+  cannot.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Drona gives Arjuna the weapon named Brahmashiras with the way to use and withdraw it, and forbids its
+      use on human beings, because on a weak target it could burn the world.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.74-78" }
+  - text: >-
+      Krishna tells Yudhishthira that Drona's son asked for it out of resentment; Drona taught it to him with
+      no joy and warned him never to use it on men, even in the worst danger.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.12.4-10" }
+  - text: >-
+      Cornered by the Pandavas, Ashvatthaman charges a blade of grass with it for their destruction and Arjuna
+      answers with the same weapon. Narada and Vyasa stand between the two; Arjuna withdraws his, and
+      Ashvatthaman turns his on the unborn children of the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.13.17-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.14.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.1-33" }
+  - text: >-
+      Arjuna asks Shiva for the Pashupata as the terrible weapon of Rudra named Brahmashiras, so the text also
+      uses the name for Shiva's weapon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.7-8" }
+relations:
+  - { kind: related-to, target: person.drona, note: "Teaches it." }
+  - { kind: related-to, target: person.arjuna, note: "Learns it and withdraws it." }
+  - { kind: related-to, target: person.ashvatthaman, note: "Uses it and cannot withdraw it." }
+  - { kind: related-to, target: artifact.pashupata, note: "The name is also used of this weapon (3.41.8)." }
+  - { kind: related-to, target: person.parikshit-son-of-abhimanyu, note: "Struck by it in the womb (10.16.7-8)." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.74" }
+tags: [mahabharata, weapon, astra]
+review: { status: draft, author: claude-opus-5-6 }

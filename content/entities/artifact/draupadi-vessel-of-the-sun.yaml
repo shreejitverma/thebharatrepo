@@ -1,0 +1,41 @@
+id: artifact.draupadi-vessel-of-the-sun
+type: artifact
+kind: dharma
+names:
+  en: "Draupadi's vessel of the sun"
+  iast: "Akṣayapātra"
+  native: अक्षयपात्र
+  alternates:
+    - "Akshaya Patra"
+    - "Akshayapatra"
+summary: >-
+  A copper cooking pot that the Sun gives Yudhishthira in the forest, said to serve for as long as Draupadi
+  wishes. The constituted text of the critical edition has the Sun promise food that will not run out and names no
+  pot; the pot stands in a passage of the edition's apparatus.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      In the constituted text the Sun, pleased by Yudhishthira's praise, promises him food for twelve years
+      and says that whatever is cooked in his kitchen will not run out. Yudhishthira feeds the brahmins and
+      his brothers, then eats, and Draupadi eats last.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.1-8" }
+  - text: >-
+      A two-line passage of the southern manuscripts and some northern ones, which the edition leaves out of
+      its text, has the Sun hand the king a copper pot, to serve for as long as Draupadi wishes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.3*21" }
+    telling: mbh-ce-apparatus
+relations:
+  - { kind: related-to, target: person.surya, note: "Gives the food." }
+  - { kind: related-to, target: person.draupadi, note: "Eats last." }
+  - { kind: related-to, target: person.yudhishthira, note: "Receives the gift." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.3*21" }
+tags: [mahabharata, vessel]
+review: { status: draft, author: claude-opus-5-6 }

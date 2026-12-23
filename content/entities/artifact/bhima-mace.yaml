@@ -1,0 +1,42 @@
+id: artifact.bhima-mace
+type: artifact
+kind: dharma
+names:
+  en: "Mace of Bhima"
+  iast: "Bhīmagadā"
+  native: भीमगदा
+summary: >-
+  In the Mahabharata, the heavy mace studded with gold that Maya brings Bhima from Lake Bindu, where the king
+  Yauvanashva had left it after a victory. Bhima vows at the dice game to kill Duryodhana with a mace, and does so
+  at Samantapanchaka.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Maya tells Arjuna of a mace at Lake Bindu, left there by the king Yauvanashva after he had killed his
+      enemies in battle, spotted with gold and the equal of a hundred thousand others, and as fit for Bhima as
+      Gandiva for Arjuna; he brings it and gives it to Bhima.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.5-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.16-18" }
+  - text: >-
+      Leaving the dice hall for exile, Bhima swears to kill Duryodhana with his mace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.68.26-33" }
+  - text: >-
+      In the last duel Bhima throws his mace at Duryodhana's thighs as he leaps, and breaks both of them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }
+relations:
+  - { kind: related-to, target: person.bhima, note: "Its bearer." }
+  - { kind: related-to, target: person.duryodhana, note: "Bhima vows to kill him with his mace." }
+  - { kind: related-to, target: event.maya-builds-the-hall, note: "Maya brings it for Bhima." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.3.5" }
+tags: [mahabharata, weapon]
+review: { status: draft, author: claude-opus-5-6 }
