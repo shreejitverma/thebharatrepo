@@ -1,0 +1,56 @@
+id: person.dharmavyadha
+type: person
+kind: person
+names:
+  en: Dharmavyadha
+  iast: Dharmavyādha
+  native: धर्मव्याध
+  alternates:
+    - The hunter of Mithila
+  qualifier: "meat-seller of Mithila who teaches the brahmin Kaushika"
+summary: >-
+  Dharmavyadha, the righteous hunter, sells meat in Mithila and teaches the brahmin Kaushika about dharma,
+  action and the care of parents, in a story that Markandeya tells Yudhishthira. He says that he was himself a
+  brahmin in a former life, born as he is now through a seer's curse.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Kaushika finds him among the slaughterhouses, selling venison and buffalo meat. He gets up at once to
+      greet him, and knows before he is told that the housewife has sent him and why. The trade, he says, is
+      that of his fathers; others kill the animals, and he eats no meat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.10-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.31-32" }
+  - text: >-
+      He shows Kaushika his old father and mother, seated in a fine house in white garments. They are his gods,
+      he says: he bathes them, washes their feet and feeds them himself, and it is through this that he has come
+      to see as he does.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.204.3-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.1-2" }
+  - text: >-
+      In a former life, he says, he was a learned brahmin who took up the bow in the company of a king and on a
+      hunt shot a seer by mistake. The seer cursed him to be born a hunter in a Shudra womb, then softened the
+      curse: he would know dharma, serve his parents, remember his birth and in the end be a brahmin again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.21-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.206.1-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.197.41" }
+relations:
+  - { kind: related-to, target: text.vyadha-gita, note: "The teaching he gives." }
+  - { kind: related-to, target: site.mithila, note: "Where he lives (3.197.41)." }
+tags:
+  - mahabharata
+  - sub-tale
+  - vyadha-gita
+  - ahimsa
+review:
+  status: draft
+  author: claude-opus-5-6

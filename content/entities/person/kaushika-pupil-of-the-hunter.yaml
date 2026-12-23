@@ -1,0 +1,62 @@
+id: person.kaushika-pupil-of-the-hunter
+type: person
+kind: person
+names:
+  en: Kaushika (pupil of the hunter)
+  iast: Kauśika (Vyādhaśiṣya)
+  native: कौशिक
+  shared:
+    - Kaushika
+  qualifier: "brahmin ascetic taught by a housewife and by the hunter of Mithila"
+summary: >-
+  Kaushika is a learned brahmin and ascetic in a story that Markandeya tells Yudhishthira. In a moment of rage
+  he has killed a crane with a look. A housewife sees through him and sends him to a meat-seller of Mithila, who
+  teaches him dharma and sends him home to the parents he has left.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He is reciting the Vedas under a tree when a crane fouls him from above. He looks at it in rage and it
+      falls dead, and he grieves over the bird and over what anger has made him do.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.197.1-6" }
+  - text: >-
+      Begging in a village, he is kept waiting by a housewife while she serves her husband, and speaks to her in
+      anger. She tells him that she knows of the crane, that anger is an enemy lodged in a man's own body, and
+      that for all his study he does not know dharma as it truly is.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.197.7-41" }
+  - text: >-
+      Though shocked at the hunter's trade, he questions him at length. At the end he says that he was falling
+      into hell and the hunter has lifted him out, walks round him in reverence, and goes home to serve his old
+      parents, whom he had left without their leave.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.7-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.206.28-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.197.1" }
+relations:
+  - { kind: related-to, target: text.vyadha-gita, note: "The teaching he is given." }
+bonds:
+  - bond: pupil-of
+    target: person.dharmavyadha
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.56" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.204.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.14-18" }
+tags:
+  - mahabharata
+  - rishi
+  - sub-tale
+  - vyadha-gita
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,56 @@
+id: person.jalasandha-of-magadha
+type: person
+kind: person
+names:
+  en: Jalasandha (of Magadha)
+  iast: Jalasaṃdha Māgadha
+  native: जलसंध
+  shared:
+    - Jalasandha
+  qualifier: "Magadhan elephant-warrior of Duryodhana, killed by Satyaki"
+summary: >-
+  Jalasandha of Magadha is a warrior king on Duryodhana's side, skilled at fighting from an elephant. On the
+  fourteenth day he meets Satyaki on his way through the Kaurava army, wounds him, and is killed by him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma, counting Duryodhana's warriors, ranks him as a ratha, a man who fights from an elephant's neck or
+      from a chariot, and foretells that he will give up his life in the battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.24-27" }
+  - text: >-
+      He drives his elephant at Satyaki, wearing gold and red sandal paste, cuts his bow, and sends a lance
+      through his left arm. Satyaki cuts off both his arms and then his head, and the elephant, drenched in his
+      blood, runs back trampling its own army.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.91.24-50" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.43" }
+  - text: >-
+      Elsewhere a Jalasandha among the dead is called a Kaurava and a Paurava, and two sons of Dhritarashtra
+      also bear the name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.2.33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.23.25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.24" }
+bonds:
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.91.42-47" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.43" }
+tags:
+  - mahabharata
+  - magadha
+review:
+  status: draft
+  author: claude-opus-5-6

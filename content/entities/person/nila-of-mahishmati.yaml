@@ -1,0 +1,62 @@
+id: person.nila-of-mahishmati
+type: person
+kind: person
+names:
+  en: Nila (king of Mahishmati)
+  iast: Nīla Māhiṣmatīvāsin
+  native: नील
+  shared:
+    - Nila
+  qualifier: "king guarded by Agni, enemy of Sahadeva and ally of Duryodhana"
+summary: >-
+  Nila is the king of Mahishmati, whose city the god Agni guards. When Sahadeva comes on his southern campaign,
+  Agni sets his army on fire, and Nila yields only when the god has been won over. In the war he brings his
+  southern warriors to Duryodhana.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sahadeva sits down on kusha grass before the flames, in front of his frightened army, and prays to Agni.
+      The god says that he was only testing him, but that he must guard the city as long as Nila's line lasts.
+      Nila then comes out and honours Sahadeva, who goes on southward.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.26-37" }
+  - text: >-
+      Agni's bond with the city goes back to one of Nila's forebears. The god, wandering there as a brahmin, was
+      brought before that king as an adulterer and punished by the law. He blazed up in anger, the king bowed to
+      him, and Agni granted his army freedom from fear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.17-22" }
+  - text: >-
+      He joins Duryodhana with warriors of the southern country, and Bhishma recalls his old feud with Sahadeva.
+      The text does not tell his death. A Nila who falls to Ashvatthaman is lord of Anupa and fights for the
+      Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.4-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.90.27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.30.19-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.11" }
+relations:
+  - { kind: related-to, target: site.mahishmati, note: "His city, guarded by Agni (2.28.11-34)." }
+  - { kind: related-to, target: person.sahadeva, note: "He fights him on the southern campaign and then honours him (2.28.11-37)." }
+  - { kind: related-to, target: person.agni, note: "The god guards his city and his line (2.28.34)." }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.23" }
+tags:
+  - mahabharata
+  - mahishmati
+review:
+  status: draft
+  author: claude-opus-5-6

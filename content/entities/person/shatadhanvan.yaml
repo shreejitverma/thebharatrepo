@@ -1,0 +1,68 @@
+id: person.shatadhanvan
+type: person
+kind: person
+names:
+  en: Shatadhanvan
+  iast: Śatadhanvan
+  native: शतधन्वन्
+  alternates:
+    - Shatadhanva
+    - Satadhanvan
+  qualifier: "Bhoja son of Hridika, who kills Satrajit for the Syamantaka jewel"
+summary: >-
+  In the Harivamsha Shatadhanvan, a Bhoja, son of Hridika and brother of Kritavarman, kills Satrajit by night
+  and takes the Syamantaka jewel, which he gives to Akrura. Satyabhama brings the news to Krishna, who hunts
+  Shatadhanvan down and kills him near Mithila, but does not find the jewel on him.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Akrura takes the jewel from him on the condition that he will not betray who has it, and promises that he
+      and his will stand by him if Krishna attacks. When Krishna comes, Akrura, though he could, does not help
+      him.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.3-5" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.12-13" }
+  - text: >-
+      He flees on his mare Hridaya, who can run a hundred yojanas. When she dies of the effort, Krishna leaves
+      his own tired horses with Balarama, goes after him on foot and kills him. Balarama does not believe that
+      the jewel was not there, and leaves in anger for Mithila.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.14-23" }
+  - text: >-
+      In the Mahabharata Arjuna counts a Shatadhanvan among those whom Krishna has defeated. The verse says
+      nothing more of him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.5" }
+relations:
+  - { kind: related-to, target: artifact.syamantaka, note: "He kills Satrajit for it and gives it to Akrura (HV 29.3)." }
+bonds:
+  - bond: child-of
+    target: person.hridika
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.5" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.19-20" }
+tags:
+  - mahabharata
+  - yadava
+  - bhoja
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

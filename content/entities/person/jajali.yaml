@@ -1,0 +1,59 @@
+id: person.jajali
+type: person
+kind: person
+names:
+  en: Jajali
+  iast: Jājali
+  native: जाजलि
+  qualifier: "brahmin ascetic humbled by the trader Tuladhara"
+summary: >-
+  Jajali is a brahmin ascetic in a story that Bhishma tells Yudhishthira. He stands so still that birds raise
+  their young in his hair, and believes that he has won dharma. A voice from the sky tells him that he is no
+  equal of Tuladhara, a trader of Varanasi, and he goes there to learn why.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      A pair of birds build a nest in his matted hair. Out of pity he does not move while they lay, hatch and
+      rear their young, and he waits until the birds have been gone for a month. Then he thinks himself perfect,
+      claps his arms and cries that he has won dharma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.253.17-43" }
+  - text: >-
+      He asks Tuladhara how a seller of juices and perfumes came to such understanding. When the trader has
+      spoken against harm to living things, he objects that people live by the plough and by cattle, that
+      sacrifice depends on them, and that this is the talk of an unbeliever.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.255.1-3" }
+  - text: >-
+      Told to call down the birds that were born on his head, his children, he does so, and they tell him in a
+      divine voice to give up rivalry and to have faith. He finds peace, and before long he and Tuladhara go to
+      heaven, each to the place his own deeds have won.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.256.2-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.253.1" }
+relations:
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "His story is told there (12.253-256)." }
+bonds:
+  - bond: pupil-of
+    target: person.tuladhara
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.256.18" }
+tags:
+  - mahabharata
+  - rishi
+  - sub-tale
+  - ahimsa
+review:
+  status: draft
+  author: claude-opus-5-6

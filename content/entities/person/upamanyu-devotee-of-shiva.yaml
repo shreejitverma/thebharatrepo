@@ -1,0 +1,74 @@
+id: person.upamanyu-devotee-of-shiva
+type: person
+kind: person
+names:
+  en: Upamanyu (devotee of Shiva)
+  iast: Upamanyu Vaiyāghrapadya
+  native: उपमन्यु
+  shared:
+    - Upamanyu
+  qualifier: "seer, son of Vyaghrapada, who initiates Krishna in the worship of Shiva"
+summary: >-
+  Upamanyu, son of the seer Vyaghrapada, is a worshipper of Shiva with a hermitage in the Himalaya. When Krishna
+  goes there to win a son for Jambavati, Upamanyu tells him how he himself saw the god, initiates him, and
+  teaches him the hymn of Shiva's names.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      As a boy he tasted cow's milk at a hermitage. After that the flour stirred into water that he and his
+      younger brother Dhaumya were given as milk no longer pleased him, and he asked his mother for rice in
+      milk. Grieved, she said that those who live in the forest cannot have it unless Shiva is gracious.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.75-84" }
+  - text: >-
+      He did penance for a thousand years of the gods. Shiva came to him in the form of Indra and offered a
+      boon; he refused, saying that he would rather be a worm at Shiva's word than take the three worlds from
+      another. Then Shiva showed himself, with Parvati, on the bull.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.86-115" }
+  - text: >-
+      Shiva gave him freedom from age and death, unfading youth, an ocean of milk wherever he should want it,
+      and the promise to be always near his hermitage.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.187-195" }
+  - text: >-
+      He tells Krishna that he will have a son like himself, and on the eighth day initiates him for his
+      penance. The epic does not say whether the Dhaumya who is his brother is the priest of the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.45-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.15.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.75" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.28" }
+relations:
+  - { kind: related-to, target: text.shiva-sahasranama, note: "He teaches it to Krishna (13.17.1-6, 13.17.169)." }
+bonds:
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.85" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.upamanyu-devotee-of-shiva
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.190-195" }
+    note: >-
+      Freedom from age and death, unfading youth, and milk wherever he wishes.
+tags:
+  - mahabharata
+  - rishi
+  - shiva
+  - shaiva
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -91,7 +91,7 @@
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.9" }] }
           note: >-
             Five Kekaya brothers stand on each side. These are to take the Kekayas of the other host as their share of the fighting (5.56.17).
-        - name: { en: "The king of the Pandyas", iast: "Pāṇḍya", native: "पांड्यराज" }
+        - person: person.pandya-king
           realm: { en: "Pandya", iast: "Pāṇḍya", native: "पांड्य" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.9-10" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.24" }]
@@ -215,7 +215,7 @@
         - name: { en: "Sukumara", iast: "Sukumāra", native: "सुकुमार" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
-        - name: { en: "Nila, ally of the Pandavas", iast: "Nīla", native: "नील" }
+        - person: person.nila-of-anupa
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
           note: >-
@@ -329,7 +329,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.6-8" }]
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }] }
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
-        - name: { en: "Shrutayudha", iast: "Śrutāyudha", native: "श्रुतायुध" }
+        - person: person.shrutayudha
           realm: { en: "Kalinga", iast: "Kaliṅga", native: "कलिंग" }
           telling: mbh-ce
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
@@ -356,7 +356,7 @@
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.25" }] }
           note: >-
             Five Kekaya brothers stand on each side.
-        - name: { en: "Nila of Mahishmati", iast: "Nīla", native: "माहिष्मती के नील" }
+        - person: person.nila-of-mahishmati
           realm: { en: "Mahishmati", iast: "Māhiṣmatī", native: "माहिष्मती" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.23" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.4-5" }]
@@ -396,7 +396,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.23" }]
           note: >-
             Called the son of Karna.
-        - name: { en: "Jalasandha", iast: "Jalasaṃdha", native: "जलसंध" }
+        - person: person.jalasandha-of-magadha
           realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.24-27" }]
@@ -408,11 +408,11 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.33-34" }]
           note: >-
             Called a lord of rakshasas.
-        - name: { en: "Achala", iast: "Acala", native: "अचल" }
+        - person: person.achala
           realm: { en: "Gandhara", iast: "Gāndhāra", native: "गांधार" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.165.1-2" }]
-        - name: { en: "Vrishaka", iast: "Vṛṣaka", native: "वृषक" }
+        - person: person.vrishaka
           realm: { en: "Gandhara", iast: "Gāndhāra", native: "गांधार" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.165.1-2" }]

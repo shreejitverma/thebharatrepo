@@ -1,0 +1,59 @@
+id: person.nila-of-anupa
+type: person
+kind: person
+names:
+  en: Nila (lord of Anupa)
+  iast: Nīla Anūpādhipati
+  native: नील
+  shared:
+    - Nila
+  qualifier: "friend of Bhima in the war, killed by Ashvatthaman"
+summary: >-
+  Nila, lord of Anupa, is a dear friend of Bhima who fights for the Pandavas and always measures himself against
+  Ashvatthaman. He is wounded by him on the eighth day and killed by him on the twelfth.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the eighth day, when Drona and others press Bhima, he goes at Ashvatthaman and draws blood.
+      Ashvatthaman kills his four horses and shoots him in the chest, and he sinks down stunned until
+      Ghatotkacha comes to help.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.90.24-35" }
+  - text: >-
+      On the twelfth day he burns through the Kaurava ranks as fire burns dry grass. Ashvatthaman, smiling,
+      challenges him to fight one man instead of burning many. His bow, standard and parasol cut down, he leaps
+      from his chariot with sword and shield to take Ashvatthaman's head, and loses his own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.30.19-27" }
+  - text: >-
+      Bhishma counts a Nila among the good chariot-warriors of the Pandavas. The text does not say whether Nila
+      of Anupa has anything to do with Nila of Mahishmati, who joins the other side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.89.14" }
+bonds:
+  - bond: friend-of
+    target: person.bhima
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.90.27" }
+  - bond: slain-by
+    target: person.ashvatthaman
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.30.23-27" }
+tags:
+  - mahabharata
+  - anupa
+review:
+  status: draft
+  author: claude-opus-5-6

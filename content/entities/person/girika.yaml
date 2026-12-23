@@ -1,0 +1,53 @@
+id: person.girika
+type: person
+kind: person
+names:
+  en: Girika
+  iast: Girikā
+  native: गिरिका
+  qualifier: "wife of King Uparichara Vasu, daughter of a river and a mountain"
+summary: >-
+  Girika is the wife of King Vasu, called Uparichara. She is born with a twin brother of the river Shuktimati,
+  which the mountain Kolahala had blocked in his desire. The seed that Vasu sends her from the forest never
+  reaches her, and from it Satyavati is born.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vasu kicks the mountain Kolahala, who has blocked the river that flows past his city, and the river runs
+      out through the gap. The mountain has fathered twins on her, and in gratitude she gives them to the king.
+      He makes the boy the commander of his army and the girl, Girika, his wife.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.32-35" }
+  - text: >-
+      On the day when she has bathed after her season and tells Vasu that it is time to conceive, his
+      forefathers send him out to hunt. He goes, thinking only of her, and sends his seed to her by a hawk; a
+      second hawk attacks the first, and the seed falls into the Yamuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.36-46" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.34" }
+  note: >-
+    Fathered by the mountain Kolahala on the river Shuktimati, with a twin brother.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.35" }
+bonds:
+  - bond: spouse-of
+    target: person.uparichara-vasu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.35-36" }
+tags:
+  - mahabharata
+  - lunar-line
+  - chedi
+review:
+  status: draft
+  author: claude-opus-5-6

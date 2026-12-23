@@ -1,0 +1,60 @@
+id: person.jaigishavya
+type: person
+kind: person
+names:
+  en: Jaigishavya
+  iast: Jaigīṣavya
+  native: जैगीषव्य
+  alternates:
+    - Jaigisavya
+  qualifier: "yogin and mendicant who teaches Devala the way of release"
+summary: >-
+  Jaigishavya is a mendicant and master of yoga who lives for years in the hermitage of the seer Devala on the
+  Sarasvati without speaking a word. Devala follows him through the worlds as far as he can go, and then asks
+  him for the teaching of release.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He comes to Devala's hermitage at a ford of the Sarasvati and lives there in yoga, coming before him at
+      the hour of alms. Devala honours him for many years, until it strikes him that his guest has never said
+      anything to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.49.5-13" }
+  - text: >-
+      Devala flies to the sea and finds him already there, and finds him again in the hermitage when he returns.
+      He follows him through the worlds of the fathers, of Yama, of Soma and of those who offer the sacrifices,
+      until Jaigishavya vanishes; the siddhas say that he has gone to the world of Brahma, where Devala cannot
+      go.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.49.14-48" }
+  - text: >-
+      Found once more in the hermitage, he teaches Devala the rule of yoga and what is and is not to be done,
+      and performs the rites of his renunciation. Narada tells the gods that there is no austerity in a man who
+      astonishes Asita; they answer that he must not say so of Jaigishavya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.49.50-64" }
+  - text: >-
+      Bhishma recalls another talk, in which Devala asks why praise does not please him nor blame anger him. He
+      answers that he has taken the road of those who are the same toward both, who wish no creature harm and
+      grudge nobody, and asks whom he should envy and why he should be glad or sorry.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.222.3-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.49.5" }
+relations:
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "His talk with Devala is told there (12.222)." }
+tags:
+  - mahabharata
+  - rishi
+  - yoga
+  - moksha
+review:
+  status: draft
+  author: claude-opus-5-6

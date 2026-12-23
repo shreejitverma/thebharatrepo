@@ -1,0 +1,85 @@
+id: person.prahlada
+type: person
+kind: person
+names:
+  en: Prahlada
+  iast: Prahlāda
+  native: प्रह्लाद
+  alternates:
+    - Prahrada
+    - Prahlad
+  qualifier: "king of the daityas, son of Hiranyakashipu, father of Virochana"
+summary: >-
+  Prahlada, first of the sons of Hiranyakashipu, is a king of the daityas whom the Mahabharata remembers for his
+  wisdom. He wins the three worlds by good conduct and gives that conduct away to Indra, and he judges truly
+  against his own son. The story of his devotion to Vishnu is told in the Puranas.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births names him first of the five sons of Hiranyakashipu and gives him three sons, Virochana,
+      Kumbha and Nikumbha. In the Gita Krishna says that among the daityas he is Prahlada.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.32.30" }
+  - text: >-
+      Dhritarashtra tells Duryodhana how Prahlada took Indra's kingdom and ruled the three worlds by his
+      conduct. Indra served him in the guise of a brahmin pupil and, offered a boon, asked for that conduct.
+      Prahlada kept his word, and conduct, dharma, truth, right action, strength and Shri left his body one
+      after another.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.19-60" }
+  - text: >-
+      He tells Bali, his son's son, that neither severity nor forbearance is always the better. Bound and fallen
+      from his kingdom, he tells Indra that he does not grieve, since all things come and go by their own
+      nature. Indra elsewhere claims to have killed him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.29.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.215.8-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.49" }
+  - text: >-
+      The Vishnu Purana tells of his devotion to Vishnu against his father's will. In the Bhagavata Purana the
+      man-lion comes out of a pillar after his father mocks his claim that Vishnu is everywhere.
+    grade: A
+    sources:
+      - { id: src.taylor-2021-visnu-purana, locator: "1.16-20" }
+      - { id: src.gretil-bhagavata-purana-7, locator: "7.8-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.18" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.59" }
+relations:
+  - { kind: related-to, target: event.narasimha-defends-prahlada, note: "The Puranic story of his devotion." }
+bonds:
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-18" }
+  - bond: child-of
+    target: person.hiranyakashipu
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.59" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.49" }
+tags:
+  - mahabharata
+  - asura
+  - daitya
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

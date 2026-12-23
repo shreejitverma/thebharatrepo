@@ -1,0 +1,67 @@
+id: person.jaimini-pupil-of-vyasa
+type: person
+kind: person
+names:
+  en: Jaimini (pupil of Vyasa)
+  iast: Jaimini (Vyāsaśiṣya)
+  native: जैमिनि
+  shared:
+    - Jaimini
+  qualifier: "seer whom Vyasa teaches the Vedas and the Mahabharata"
+summary: >-
+  Jaimini is one of the pupils to whom Vyasa teaches the four Vedas and, as a fifth, the Mahabharata, with
+  Sumantu, Paila, Vaishampayana and Vyasa's son Shuka. Later tradition takes him for the author of the Mimamsa
+  Sutra, who has a record of his own here.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He is one of the five who each made known a collection of the Bharata of his own. With Vyasa's other
+      pupils he is among the seers who sit in Yudhishthira's hall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74-75" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.9" }
+  - text: >-
+      On the mountain where Vyasa teaches them, he and the other pupils ask that no sixth should become famous,
+      so that the Vedas may rest with them and with Shuka. They then go down to the earth, where they sacrifice
+      for others and teach.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.314.23-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.315.4-9" }
+  - text: >-
+      At Janamejaya's snake sacrifice the udgatar, the singer of the Saman, is an old and learned brahmin called
+      Kautsa Arya Jaimini. The text does not say whether he is Vyasa's pupil.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.6" }
+  - text: >-
+      Later tradition makes the Jaimini who received the Samaveda from Vyasa the author of the Mimamsa Sutra. K.
+      A. Nilakanta Sastry observed that the sutras show no special tie between their author and the Samaveda,
+      and held that their being one man could be called no more than a possibility.
+    grade: C
+    sources:
+      - { id: src.nilakanta-sastry-1921-jaimini-badarayana, locator: "pp. 167-168 and 173" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+relations:
+  - { kind: related-to, target: person.jaimini, note: "Later tradition takes the two for one man; the epic does not name its Jaimini as author of the sutras." }
+  - { kind: related-to, target: event.vyasa-divides-veda, note: "The Vishnu Purana gives him the Samaveda to hand down." }
+bonds:
+  - bond: pupil-of
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.16-18" }
+tags:
+  - mahabharata
+  - rishi
+  - veda
+review:
+  status: draft
+  author: claude-opus-5-6

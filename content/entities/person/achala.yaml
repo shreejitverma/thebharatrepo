@@ -1,0 +1,54 @@
+id: person.achala
+type: person
+kind: person
+names:
+  en: Achala
+  iast: Acala
+  native: अचल
+  qualifier: "Gandhara prince, brother of Shakuni and Vrishaka"
+summary: >-
+  Achala is a young prince of Gandhara who fights for Duryodhana with his brother Vrishaka, always named beside
+  him. On the twelfth day Arjuna kills both with one arrow as they stand on Achala's chariot.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma counts the two brothers together as chariot-warriors, the foremost of the Gandharas, young,
+      handsome and fixed in their anger.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.165.1-2" }
+  - text: >-
+      When Vrishaka's chariot is destroyed he climbs up beside Achala, and from that one chariot the two shoot
+      at Arjuna again and again. One arrow goes through them as they stand pressed together. The sons of
+      Dhritarashtra weep for their uncles, and Shakuni turns to magic to avenge his brothers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.2-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.7" }
+bonds:
+  - bond: child-of
+    target: person.subala
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.2" }
+    note: >-
+      Called a son of the king of Gandhara; Shakuni is his brother (7.29.15).
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.39" }
+tags:
+  - mahabharata
+  - gandhara
+review:
+  status: draft
+  author: claude-opus-5-6
