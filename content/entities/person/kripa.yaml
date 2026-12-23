@@ -91,6 +91,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.120.19-20" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.26-28" }
+    note: Made leader of one of the armies of Duryodhana's host.
 tags:
   - mahabharata
   - teacher

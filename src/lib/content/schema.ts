@@ -998,6 +998,101 @@ export const HouseSchema = z
   });
 export type House = z.infer<typeof HouseSchema>;
 
+/* ---------- Order of battle (content/mahabharata/order-of-battle.yaml) ---------- */
+
+/** Where the order of battle sits under a content root. One row per war. */
+export const ORDER_OF_BATTLE_FILE = 'mahabharata/order-of-battle.yaml';
+
+/** What a leader commands: the whole host, or one of the divisions the telling divides it into. */
+export const COMMANDS = ['host', 'division'] as const;
+export type Command = (typeof COMMANDS)[number];
+
+const Located = z.array(LocatedCitation).min(1, 'cite where the telling says it: at least one source with a locator');
+const Akshauhinis = z.number().int().min(1, 'a count of akshauhinis is a whole number from 1');
+
+/**
+ * Whoever a telling names: a person with a record (`person`), or a name only (`name`), as a member of a lineage is.
+ * A name-only king has no page; once a record is entered, `person` replaces `name` (order-of-battle.ts warns).
+ */
+const Named = { person: PersonRef.optional(), name: NodeName.optional() };
+
+function checkNamed(l: { person?: string; name?: unknown }, ctx: z.RefinementCtx) {
+  if ((l.person === undefined) === (l.name === undefined)) ctx.addIssue({ code: 'custom', message: 'name either a person (person: person.<slug>) or, for one without a record, a name (name: { en, iast })' });
+}
+
+/**
+ * One king or warrior on a side, as one telling gives it: that they are there (`sources`), the troops they bring
+ * (`akshauhinis`) and what they command (`command`), each statement with its own place. At least one of the three.
+ */
+export const LeaderSchema = z
+  .strictObject({
+    ...Named,
+    /** The realm or people the telling gives them: a name only, never a link to a historical polity. */
+    realm: NodeName.optional(),
+    telling: TellingRef,
+    sources: Located.optional(),
+    /** Only where the telling counts the troops; a host it leaves uncounted has none. */
+    akshauhinis: z.strictObject({ count: Akshauhinis, sources: Located }).optional(),
+    command: z.strictObject({ of: z.enum(COMMANDS), sources: Located }).optional(),
+    note: z.string().min(3).optional(),
+  })
+  .superRefine((l, ctx) => {
+    checkNamed(l, ctx);
+    if (!l.sources && !l.akshauhinis && !l.command) ctx.addIssue({ code: 'custom', path: ['sources'], message: 'cite where the telling puts this leader on the side' });
+  });
+export type Leader = z.infer<typeof LeaderSchema>;
+
+export const BattleSideSchema = z.strictObject({
+  /** The slug the `battle` blocks of the war's days use for this side. */
+  side: SideId,
+  /** The side's name, as the pages show it. */
+  name: NodeName,
+  /** The telling's own total, one per telling. Never computed: a telling's count of its parts need not add up to it. */
+  strength: z.array(z.strictObject({ telling: TellingRef, akshauhinis: Akshauhinis, sources: Located, note: z.string().min(3).optional() })).default([]),
+  leaders: z.array(LeaderSchema).min(1, 'a side has at least one leader'),
+});
+export type BattleSide = z.infer<typeof BattleSideSchema>;
+
+/** Someone a telling says joined neither side. */
+export const NeutralSchema = z.strictObject({ ...Named, realm: NodeName.optional(), telling: TellingRef, sources: Located, note: z.string().min(3).optional() }).superRefine(checkNamed);
+export type Neutral = z.infer<typeof NeutralSchema>;
+
+/** The order of battle of one war: its sides, how strong each is, who leads and who comes with troops, and who stays out. */
+export const OrderOfBattleSchema = z
+  .strictObject({
+    /** The event that is the war, which its days are `part-of`. */
+    war: z.string().regex(/^event\.[a-z0-9]+(?:-[a-z0-9]+)*$/, 'the war is an event id, such as event.something'),
+    /** What the telling counts as one akshauhini. */
+    unit: z.strictObject({ telling: TellingRef, sources: Located, note: z.string().min(3) }).optional(),
+    sides: z.array(BattleSideSchema).min(2, 'a war has at least two sides'),
+    apart: z.array(NeutralSchema).default([]),
+  })
+  .superRefine((o, ctx) => {
+    const sides = new Set<string>();
+    const key = (l: { person?: string; name?: { en: string }; telling: string }) => `${l.person ?? l.name?.en} ${l.telling}`;
+    o.sides.forEach((s, i) => {
+      if (sides.has(s.side)) ctx.addIssue({ code: 'custom', path: ['sides', i, 'side'], message: `side ${s.side} is listed twice` });
+      sides.add(s.side);
+      const totals = new Set<string>();
+      s.strength.forEach((t, j) => {
+        if (totals.has(t.telling)) ctx.addIssue({ code: 'custom', path: ['sides', i, 'strength', j], message: `${s.side} has two totals in telling ${t.telling}; a telling gives one, and a second goes in its note` });
+        totals.add(t.telling);
+      });
+      const leaders = new Set<string>();
+      s.leaders.forEach((l, j) => {
+        if (leaders.has(key(l))) ctx.addIssue({ code: 'custom', path: ['sides', i, 'leaders', j], message: `${l.person ?? l.name?.en} is listed twice on side ${s.side} in telling ${l.telling}; put what the telling says of one leader in one row` });
+        leaders.add(key(l));
+      });
+    });
+    const apart = new Set<string>();
+    o.apart.forEach((l, i) => {
+      if (apart.has(key(l))) ctx.addIssue({ code: 'custom', path: ['apart', i], message: `${l.person ?? l.name?.en} is listed twice in telling ${l.telling}` });
+      apart.add(key(l));
+      if (o.sides.some((s) => s.leaders.some((x) => key(x) === key(l)))) ctx.addIssue({ code: 'custom', path: ['apart', i], message: `${l.person ?? l.name?.en} is on a side in telling ${l.telling}, so that telling does not set them apart` });
+    });
+  });
+export type OrderOfBattle = z.infer<typeof OrderOfBattleSchema>;
+
 /* ---------- Dating profiles (content/dating-profiles.yaml) ---------- */
 
 const WholeYear = z.preprocess(parseYear, z.number({ message: 'year must be a number or a string like "3138 BCE"' }).int());

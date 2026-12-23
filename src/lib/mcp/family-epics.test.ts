@@ -49,7 +49,7 @@ const names = (lines: Line[]) => lines.map((l) => l.name);
 describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
     expect(ARCHIVE_SCHEMA_VERSION).toBe(DATA_SCHEMA_VERSION);
-    expect(exported.schemaVersion).toBe(5);
+    expect(exported.schemaVersion).toBe(6);
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {
@@ -401,5 +401,14 @@ describe('A2A skills', () => {
     const message = await send({ skill: 'get_lineage', id: LUNAR });
     expect(message.parts[0].text).toContain('Fixture Lunar house (test fixture), As told in Fixture epic, main telling (test fixture) 1.2.1-20 (lineage.fixture-lunar-verse):');
     expect(message.parts[0].text).toContain('Fixture Amun > Fixture Besh > Fixture Orun');
+  });
+});
+
+describe('a name several figures share', () => {
+  it('finds everyone who bears it in the Worker search, and is the exact name of none', () => {
+    const archive = new Archive(exported as unknown as ArchiveExport);
+    const ids = archive.search('Fixture Prince', { type: 'person' }).map((h) => h.ref.id);
+    expect(ids.slice(0, 3).sort()).toEqual([f('garen'), f('ivar'), f('kesh')]);
+    expect(archive.search('sky god', { type: 'person' }).map((h) => h.ref.id)).toContain(f('ivar'));
   });
 });

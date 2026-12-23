@@ -1,0 +1,43 @@
+id: site.gangadvara
+type: site
+kind: site
+names:
+  en: "Gangadvara"
+  iast: "Gaṅgādvāra"
+  native: गङ्गाद्वार
+summary: >-
+  In the Mahabharata, the gate of the Ganga, where the river breaks through the mountains to the plain. Arjuna
+  camps there on his first exile and is drawn into the water by the naga Ulupi, and Drona's father Bharadvaja
+  lives there. It is identified with Haridwar.
+region: "Where the Ganga leaves the mountains, in epic geography"
+location: { name: "Haridwar, Uttarakhand (Dey's identification)", lat: 29.9457, lon: 78.1642 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Arjuna camps at Gangadvara with a company of brahmins whose fires line the bank; as he bathes, Ulupi,
+      daughter of the naga Kauravya, pulls him down to her father's house, and he spends a night with her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.206.6-34" }
+  - text: >-
+      Dhaumya tells Yudhishthira that the Ganga split the mountain by its force at Gangadvara, a holy place
+      visited by brahmin seers, and names Kanakhala after it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.88.17-19" }
+  - text: >-
+      N. L. Dey gives Gangadvara as a name of Haridwar, where the river leaves the Siwalik hills.
+    grade: B
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Haridvara" }
+relations:
+  - { kind: related-to, target: person.bharadvaja, note: "Lives by the river there when Drona is born." }
+  - { kind: related-to, target: person.ulupi, note: "Draws Arjuna into the river there." }
+  - { kind: related-to, target: site.ganga, note: "The river leaves the mountains there." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.154.1" }
+tags: [mahabharata, tirtha, ganga]
+review: { status: draft, author: claude-opus-5-6 }

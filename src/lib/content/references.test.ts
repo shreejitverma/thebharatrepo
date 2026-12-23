@@ -183,6 +183,30 @@ describe('buildCitationIndex', () => {
     ]);
     expect(index.get('src.road')!.entities[0].contexts).toEqual([{ kind: 'route', index: 0, route: e.routes![0], locators: [] }]);
   });
+
+  it('lists a source cited by a bond, a birth or a formation, one context for each', () => {
+    const at = (id: string, locator: string) => ({ id, locator });
+    const e = entity({
+      id: 'person.eta',
+      type: 'person',
+      kind: 'person',
+      names: { en: 'Eta' },
+      bonds: [
+        { bond: 'child-of', target: 'person.theta', role: 'father', parentage: 'birth', telling: 'one', sources: [at('src.epic', '1.2.3'), at('src.epic', '1.4.5')] },
+        { bond: 'slain-by', target: 'person.iota', telling: 'one', sources: [at('src.epic', '6.1.1')] },
+      ],
+      origin: { mode: 'pot', telling: 'one', sources: [at('src.epic', '1.2.3')] },
+    });
+    const contexts = buildCitationIndex({ entities: new Map([[e.id, e]]), articles: [], corrections: [] }).get('src.epic')!.entities[0].contexts;
+    expect(contexts.map((c) => [c.kind, c.index, c.locators])).toEqual([
+      ['bond', 0, ['1.2.3', '1.4.5']],
+      ['bond', 1, ['6.1.1']],
+      ['origin', 0, ['1.2.3']],
+    ]);
+    expect(contexts[1]).toMatchObject({ kind: 'bond', bond: { target: 'person.iota' } });
+    const day = entity({ id: 'event.day', type: 'event', kind: 'event', battle: { day: 1, commanders: [], formations: [{ side: 'a', name: 'Wedge', sources: [at('src.epic', '6.2.1')] }] } });
+    expect(buildCitationIndex({ entities: new Map([[day.id, day]]), articles: [], corrections: [] }).get('src.epic')!.entities[0].contexts).toMatchObject([{ kind: 'formation', index: 0, locators: ['6.2.1'] }]);
+  });
 });
 
 describe('buildCitationIndex for quizzes and debates', () => {

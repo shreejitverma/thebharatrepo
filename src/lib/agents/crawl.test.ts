@@ -14,6 +14,7 @@ import { AGENT_FILE_ROOTS, markdownPath, pageLastModified, publicPages, sitemapL
 import { llmsTxt } from './llms';
 import { ACCEPTS_MARKDOWN, MARKDOWN_PAGE_PATTERNS, discoveryHeaders, homeMarkdownRewrite, markdownHeaders, markdownRewrites } from './negotiation';
 import { apiCatalog, authMd, homeMarkdown } from './discovery';
+import { epicGraph } from '../content/__fixtures__/fixture-epic';
 import { fixtureGraph, i18nFixtureGraph } from './__fixtures__/graph';
 
 // The completeness test loads the whole corpus, which takes seconds on a loaded machine.
@@ -388,7 +389,7 @@ describe('sitemap.xml', () => {
 
 describe('llms.txt', () => {
   const manifest: Manifest = {
-    schemaVersion: 5,
+    schemaVersion: 6,
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     contentCommitDate: '2026-12-01T00:00:00.000Z',
@@ -441,6 +442,19 @@ describe('llms.txt', () => {
     expect(text).toContain(`- [A fixture path](${SITE}/learn/a-path.md): Teen level`);
     expect(text).toContain(`- [An approved debate](${SITE}/debates/approved-one.md): When did the fixture person live?`);
     expect(text).not.toContain('draft-one');
+  });
+
+  it('links each epic with content and only the pages of it that are in the sitemap', () => {
+    // The base fixture has no story corpus, so it has no epics section (the H2 list above).
+    const epic = epicGraph();
+    const linked = (g: typeof epic) => [...(llmsTxt({ graph: g, manifest, dataSizes, markdownBytes: 1 }).split('## The epics')[1]?.split('\n## ')[0] ?? '').matchAll(/\]\(https:\/\/www\.thebharatrepo\.com([^)]+)\)/g)].map((m) => m[1]);
+    expect(linked(epic)).toEqual(['/mahabharata', '/mahabharata/tree', '/mahabharata/lineages', '/mahabharata/war']);
+    const paths = new Set(publicPages(epic).map((p) => p.path));
+    for (const path of linked(epic)) expect(paths).toContain(path);
+    expect(llmsTxt({ graph: epic, manifest, dataSizes, markdownBytes: 1 })).toContain(`(${SITE}/mahabharata/war): the order of battle, then 1 day with commanders, formations and the fallen`);
+    // Without a day or an order of battle the war view is noindex, and is not linked.
+    const peace = { ...epic, entities: new Map([...epic.entities].filter(([, e]) => !e.battle)), ordersOfBattle: new Map() };
+    expect(linked(peace)).toEqual(['/mahabharata', '/mahabharata/tree', '/mahabharata/lineages']);
   });
 });
 

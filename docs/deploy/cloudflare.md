@@ -163,13 +163,15 @@ Not compared by the script, and worth knowing:
 Measured by `build-cloudflare.ts`, which prints the file count on every build (in GitHub Actions also as an annotation on the run) and fails a build that exceeds a limit.
 The file count has a budget below Cloudflare's limit: a build over 90% of it fails, and one over 80% passes with a warning (`fileCountCheck` in `src/lib/hosting/cloudflare.ts`).
 The pull request's `production-export` job runs that build, so content that would take the site over the budget is stopped in review; the deploy job runs it again before anything is uploaded, so a failing build leaves production on its current version.
-The figures below are `npm run build:cloudflare` on 2026-12-15, at 2,412 entities and 2,149 sources in 2 languages; every build prints the current ones.
+The figures below are `npm run build:cloudflare` on 2026-12-23, at 3,136 entities and 2,169 sources in 2 languages; every build prints the current ones.
+The `data/archive.json` row was measured later the same day, at 3,350 entities and 2,184 sources.
+`data/archive.json` is written without indentation, which took a fifth off its size. About half of it is `translations`, so if it nears the limit again, move those to a file per language (a new data schema version, which `src/lib/mcp/archive.ts` must read).
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
-| Files per Worker version | 65,932 | 100,000 (budget 90,000) | 65.9%, 24,068 below the budget |
-| Largest file | 14.6 MiB (`data/archive.json`) | 25 MiB | 58% |
-| Total size | 1,724 MiB | none stated | |
+| Files per Worker version | 78,522 | 100,000 (budget 90,000) | 78.5%, 11,478 below the budget |
+| Largest file | about 22.6 MiB (`data/archive.json`) | 25 MiB | 90% |
+| Total size | about 2,325 MiB | none stated | |
 | `_redirects` static and dynamic rules | 43 | 2,000 and 100 | 2% |
 | `_headers` rules | 23 | 100 | 23% |
 | `run_worker_first` entries | 29 | 100 | 29% |
@@ -379,10 +381,11 @@ To close it sooner, attach the hostnames (Cutover, step 4).
 
 ### How the MCP server reads the archive
 
-Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (9 MB), from the static assets on the first request an isolate serves, parses it and builds an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
-Measured in Node 26 on the development machine: parse about 30 ms, index about 55 ms, about 11 MB of heap; a search about 5 ms.
-Through the Worker in workerd (`npm run preview:cloudflare`), the first MCP call of an isolate took 133 ms end to end and later calls 5 to 7 ms.
-That fits the Workers Paid CPU limit (30 s by default) and memory limit (128 MB) with room, so no separate index is generated; the export is also the one format with a published schema, so the server cannot drift from it.
+Its page tools (`search_archive`, `read_page`, `browse_archive`, `get_overview`) read `/agents/index.json` and the Markdown renditions. Its record tools, the A2A agent and Search for Agents read the open data export, `/data/archive.json` (about 24 MB), from the static assets on the first request an isolate serves, parses it and builds an in-memory index; every later request in that isolate is answered from memory, and a tool that returns a page's Markdown fetches that one `.md` file from the assets.
+Measured in Node 26 on the development machine on 2026-12-23, at 23.7 MB: parse about 50 ms, index about 120 ms, about 30 MB of heap once parsed and about 60 MB with the index; the first search about 25 ms.
+Through the Worker in workerd (`npm run preview:cloudflare`), the first MCP call of an isolate took 133 ms end to end and later calls 5 to 7 ms; that was measured when the file was about 9 MB and has not been repeated.
+That fits the Workers Paid CPU limit (30 s by default) with room, and the memory limit (128 MB) with less: while it is parsed, the file's text takes about 32 MB more as a string.
+No separate index is generated; the export is also the one format with a published schema, so the server cannot drift from it.
 The one fact the export lacks, which source identifiers passed the verification gate, is generated into `build/cloudflare/mcp.json` by `scripts/build-cloudflare.ts` and bundled into the Worker.
 
 ### Rate limits

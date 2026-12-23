@@ -1,0 +1,47 @@
+id: person.varshneya-charioteer
+type: person
+kind: person
+names:
+  en: "Varshneya (charioteer of Nala)"
+  iast: "Vārṣṇeya (sūta)"
+  native: "वार्ष्णेय"
+  shared:
+    - "Varshneya"
+  qualifier: "charioteer of Nala, then of Rituparna"
+summary: >-
+  Varshneya is Nala's charioteer, whom Damayanti trusts to carry her children to safety in Vidarbha. He then takes
+  service with Rituparna in Ayodhya, works beside the disguised Nala, and on the drive to Vidarbha wonders whether
+  the ugly Bahuka can be his old master.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Riding with Bahuka, Varshneya notices that his age and his mastery of horses match Nala's while his looks do
+      not, and he decides in the end that Bahuka is Nala.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.69.23-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.9" }
+bonds:
+  - bond: charioteer-of
+    target: person.nala-of-nishadha
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.9-19" }
+  - bond: charioteer-of
+    target: person.rituparna
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.57.23" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+review:
+  status: draft
+  author: claude-opus-5-6

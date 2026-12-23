@@ -73,6 +73,7 @@ relations:
   - { kind: related-to, target: person.duhshasana }
   - { kind: related-to, target: event.kurukshetra-war }
   - { kind: preceded, target: event.yadavas-destroyed-at-prabhasa, note: "Krishna recalls Gandhari's words when the omens appear in the thirty-sixth year (16.3.18-19)." }
+  - { kind: located-at, target: site.kurukshetra, note: "The women have come to the field of the dead (11.16.10-11)" }
 tags:
   - mahabharata
   - kuru

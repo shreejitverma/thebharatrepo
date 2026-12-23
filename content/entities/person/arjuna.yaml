@@ -29,9 +29,9 @@ summaries:
     chariot in the great war.
   teen: >-
     Arjuna is the epic's central warrior and pupil: Krishna's teaching to him before the battle is the
-    Bhagavadgita. His story is full of contests, wanderings and marriages, and also of doubt and loss: he kills
-    his unknown elder brother Karna and later falls in battle to his own son, who revives him at Ulupi's
-    direction.
+    Bhagavadgita. His story is full of contests, wanderings and marriages, and also of doubt and
+    loss: he kills Karna, not knowing that he is his elder brother, and later falls in battle to his
+    own son, who revives him at Ulupi's direction.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -145,6 +145,70 @@ bonds:
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.23" }
+  - bond: friend-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.5" }
+  - bond: boon-from
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.225.8-12" }
+    note: Indra promises him all his weapons once Shiva has been pleased.
+  - bond: pupil-of
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.3-4" }
+    note: In Indra's own house he learns the use of the great weapons.
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.13-19" }
+    note: The Pashupata weapon.
+  - bond: boon-from
+    target: person.yama
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.42.23-24" }
+    note: The weapon of the staff.
+  - bond: boon-from
+    target: person.varuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.42.25-30" }
+    note: Varuna's nooses.
+  - bond: boon-from
+    target: person.kubera
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.42.31-34" }
+    note: The weapon of disappearance.
+  - bond: cursed-by
+    target: person.urvashi
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.6.130-136" }
+    note: >-
+      Refused by him as a foremother of his line, she curses him to live as a dancer among women. The critical
+      text does not have the episode.
+  - bond: pupil-of
+    target: person.chitrasena-gandharva
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.164.54" }
+    note: In the music of the gandharvas.
+  - bond: pupil-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.7" }
+    note: >-
+      He calls himself Krishna's pupil and asks to be taught, on the field before the battle.
 tags:
   - mahabharata
   - kuru

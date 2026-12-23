@@ -1,0 +1,35 @@
+id: person.virasena-of-nishadha
+type: person
+kind: person
+names:
+  en: "Virasena (king of Nishadha)"
+  iast: "Vīrasena Naiṣadha"
+  native: "वीरसेन"
+  shared:
+    - "Virasena"
+  qualifier: "king of Nishadha, father of Nala"
+summary: >-
+  Virasena is a king of Nishadha and the father of Nala in the story Brihadashva tells Yudhishthira. He takes no
+  part in the action: the tale remembers him in the names it gives Nala, "son of Virasena", and Damayanti, his
+  daughter-in-law.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Brihadashva opens the story by naming Virasena as king among the Nishadhas and Nala as his son, one who sees
+      what is right and what is useful.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.49.39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.49.39" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - nishadha
+review:
+  status: draft
+  author: claude-opus-5-6

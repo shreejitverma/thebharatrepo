@@ -10,7 +10,8 @@
  * 4. Position: each pass asks every unit for the x that centres it over its children (up) or under its parents
  *    (down) and places the row by isotonic regression (pool adjacent violators): the positions closest to those
  *    wishes, in least squares, that keep the row's order and its minimum gaps. Nothing in a row can overlap.
- * 5. Junctions: every marriage gets a junction node between the spouses, which descent lines start from.
+ * 5. Junctions: every marriage gets a junction node between the spouses, which descent lines start from. Where the lines
+ *    themselves run, and how far apart the rows stand for them, is routing.ts.
  *
  * Pure and deterministic: the same input gives the same output, whatever order its arrays come in.
  */

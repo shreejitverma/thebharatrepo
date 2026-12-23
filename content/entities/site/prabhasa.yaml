@@ -1,0 +1,51 @@
+id: site.prabhasa
+type: site
+kind: site
+names:
+  en: "Prabhasa"
+  iast: "Prabhāsa"
+  native: प्रभास
+  qualifier: "tirtha of the Moon on the western sea"
+summary: >-
+  In the Mahabharata, the place of pilgrimage on the western sea where the Moon recovered his light. Arjuna meets
+  Krishna there, the exiled Pandavas are visited there by the Yadavas, and the Yadavas destroy one another there.
+  It is identified with Prabhas Patan in Gujarat.
+region: "On the western sea, in epic geography"
+location: { name: "Prabhas Patan, Gujarat (Law's identification)", lat: 20.888, lon: 70.401 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Wasting under Daksha's curse for favouring Rohini, the Moon bathes at Prabhasa on the Sarasvati on the
+      new-moon day and regains his rays, and the place takes its name from that light.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.43-50; 9.34.66-77" }
+  - text: >-
+      On his exile Arjuna reaches Prabhasa and Krishna comes to meet him there; years later Yudhishthira does
+      penance there for twelve days and Krishna and Balarama come to him with the Vrishnis.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.2-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.118.15-21" }
+  - text: >-
+      When omens threaten the city, the Yadavas go on pilgrimage to Prabhasa with their households, and the
+      drinking there turns into the fight in which they die.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.6-41" }
+  - text: >-
+      B. C. Law identifies the place with Prabhas Patan or Somnath Patan on the south coast of Kathiawar and
+      notes an early mention of Prabhasa in a Nasik cave inscription of the time of Nahapana.
+    grade: B
+    sources:
+      - { id: src.law-1954-historical-geography, locator: "p. 293" }
+relations:
+  - { kind: related-to, target: site.somnath-temple, note: "The medieval and modern temple stands at Prabhas Patan." }
+  - { kind: related-to, target: person.soma, note: "Recovers his light there." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.210.2" }
+tags: [mahabharata, tirtha]
+review: { status: draft, author: claude-opus-5-6 }

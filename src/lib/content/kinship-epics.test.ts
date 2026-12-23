@@ -1193,7 +1193,8 @@ describe('dating profiles', () => {
 
   it('rejects a traditional dating written by hand where the corpus has a profile', () => {
     const errors = (change: (e: Entity) => void) => {
-      const records = structuredClone(epicRecords());
+      // Only the datings are under test: the war's order of battle has rules of its own (order-of-battle.test.ts).
+      const records = { ...structuredClone(epicRecords()), ordersOfBattle: [] };
       change(records.entities.find((x) => x.data.id === 'event.fixture-war')!.data);
       return assembleContent(records, []).errors.map((x) => x.message);
     };

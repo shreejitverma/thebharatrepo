@@ -1,0 +1,48 @@
+id: person.arvavasu
+type: person
+kind: person
+names:
+  en: "Arvavasu"
+  iast: "Arvāvasu"
+  native: "अर्वावसु"
+  qualifier: "son of Raibhya, who restores the dead"
+summary: >-
+  Arvavasu is the son of Raibhya who takes on himself the penance for his brother's killing of their
+  father. Accused of the crime, he says that it was not his: his brother did it, and he has made it
+  good. The gods, pleased, choose him for the sacrifice, and he asks them to give life back to his
+  father, to Bharadvaja and to Yavakrita.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      He also asks that his brother be free of guilt and that his father not remember being killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.10-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.13" }
+bonds:
+  - bond: child-of
+    target: person.raibhya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135.13" }
+  - bond: boon-from
+    target: person.agni
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.16-19" }
+    note: >-
+      Agni leads the gods who grant his wishes.
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

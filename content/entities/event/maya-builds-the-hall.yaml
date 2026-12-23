@@ -49,6 +49,7 @@ relations:
   - { kind: related-to, target: person.krishna }
   - { kind: related-to, target: person.yudhishthira }
   - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.maya-danava, note: "The builder (2.1.2-9)" }
 tags:
   - mahabharata
   - sabha

@@ -1,5 +1,5 @@
 /**
- * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 5, the
+ * The archive as the MCP server reads it: the open data export (public/data/archive.json, schema version 6, the
  * same file anyone can download) indexed in memory for lookups, search and timelines, plus the one fact the export
  * does not carry, which identifiers of each source passed the verification gate (build/cloudflare/mcp.json, written
  * by scripts/build-cloudflare.ts from content/verification.json).
@@ -36,7 +36,7 @@ export interface ExportEntity {
   id: string;
   type: EntityType;
   kind: Kind;
-  names: { en: string; iast?: string; native?: string };
+  names: { en: string; iast?: string; native?: string; shared?: string[]; qualifier?: string };
   aliases: string[];
   summary: string;
   region?: string;
@@ -147,7 +147,7 @@ export interface ExportArticleTranslation { ref: string; title: string; summary:
  * The archive.json schema version this module reads: DATA_SCHEMA_VERSION of src/lib/content/open-data.ts, repeated
  * here because that module is not bundled into the Worker. A test holds the two together.
  */
-export const ARCHIVE_SCHEMA_VERSION = 5;
+export const ARCHIVE_SCHEMA_VERSION = 6;
 
 export interface ArchiveExport {
   schemaVersion: number;
@@ -702,6 +702,8 @@ export class Archive {
         fields: [
           { weight: 10, tokens: tokenize(e.names.en) },
           { weight: 8, tokens: tokenize([e.names.iast, e.names.native, hi?.name, ...e.aliases.map((a) => a.split('.')[1] ?? a)].filter(Boolean).join(' ')) },
+          // A shared name finds everyone who bears it and is the exact name of nobody, so it is not in `names`.
+          { weight: 6, tokens: tokenize([...(e.names.shared ?? []), e.names.qualifier ?? ''].join(' ')) },
           { weight: 4, tokens: tokenize([...e.tags, e.region ?? '', e.location?.name ?? ''].join(' ')) },
           { weight: 1, tokens: tokenize(`${e.summary} ${hi?.summary ?? ''}`) },
         ],

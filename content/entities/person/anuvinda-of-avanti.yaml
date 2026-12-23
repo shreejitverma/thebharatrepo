@@ -1,0 +1,52 @@
+id: person.anuvinda-of-avanti
+type: person
+kind: person
+names:
+  en: Anuvinda of Avanti
+  iast: Anuvinda Āvantya
+  native: अनुविन्द
+  shared:
+    - Anuvinda
+  qualifier: "prince of Avanti, younger brother of Vinda"
+summary: >-
+  Anuvinda is the younger of the two princes of Avanti who fight for Duryodhana. When Arjuna kills his brother Vinda
+  on the fourteenth day of the war, he comes on foot with a mace and strikes Krishna on the forehead, and Arjuna
+  cuts him to pieces.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Seeing Vinda dead, he leaves his chariot and strikes Krishna on the forehead with his mace without moving him;
+      Arjuna's six arrows cut off his neck, feet, arms and head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.74.26-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.10" }
+bonds:
+  - bond: kin-of
+    target: person.vinda-of-avanti
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.74.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.74.25-27" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.74.27-30" }
+tags:
+  - mahabharata
+  - avanti
+review:
+  status: draft
+  author: claude-opus-5-6

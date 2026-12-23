@@ -17,6 +17,11 @@ import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { entityHref } from '../content/hrefs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
 import { getMessages } from '../../i18n/messages';
+import type { Messages } from '../../i18n/messages';
+import { hubData } from '../epics/hub-data';
+import { lineageHref, treeHref, warHref } from '../epics/hubs';
+import { linkedHubs } from '../epics/summary';
+import { warDayCount, warHasContent } from '../epics/war';
 import { articleHref, markdownPath } from './pages';
 import { escapeMarkdown } from './markdown';
 import { FEED_LIMIT, feedPath, feeds } from './feed';
@@ -24,7 +29,7 @@ import { A2A_PATH, AGENT_CARD_PATH, AGENT_SKILLS_INDEX_PATH, AI_CATALOG_PATH, MC
 import { MCP_TOOL_NAMES } from './mcp-constants';
 
 export interface LlmsInput {
-  graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations'>;
+  graph: Pick<ContentGraph, 'entities' | 'sources' | 'articles' | 'debates' | 'learningPaths' | 'translations' | 'tellings' | 'lineages' | 'houses' | 'ordersOfBattle'>;
   manifest: Manifest;
   /** Size in bytes of each open data file. */
   dataSizes: Record<DataFile | 'manifest.json', number>;
@@ -62,6 +67,28 @@ function languageLines(g: LlmsInput['graph'], site: string, example: string): st
   });
 }
 
+/**
+ * The epic hubs the site links (linkedHubs), each with the pages under it that have something to show: the same rule
+ * as the sitemap, so no line leads to a noindex page. These pages are HTML only.
+ */
+function epicLines(g: LlmsInput['graph'], site: string): string[] {
+  const t = getMessages(DEFAULT_LOCALE).epic;
+  const n = (k: number, one: string, many: string) => `${count(k)} ${k === 1 ? one : many}`;
+  return linkedHubs(g).flatMap(({ hub, characters, episodes }) => {
+    const d = hubData(g, hub);
+    const s = t.hubs[hub.id as keyof Messages['epic']['hubs']];
+    const days = warDayCount(d.wars);
+    return [
+      `- [${s.title}](${site}${hub.path}): ${s.metaDescription} ${n(characters, 'character', 'characters')} and ${n(episodes, 'episode', 'episodes')}.`,
+      ...(d.combined.nodes.length ? [`- [${s.name}: family trees](${site}${treeHref(hub)}): every house in one tree, and a tree of each of ${n(d.named.length, 'house', 'houses')}, with the telling and place of every tie`] : []),
+      ...(d.lineages.length ? [`- [${s.name}: lineages](${site}${lineageHref(hub)}): ${n(d.lineages.length, 'recited lineage or catalogue', 'recited lineages and catalogues')}, each as its passage gives it, and the recitations of one house side by side`] : []),
+      ...(hub.war && warHasContent(d.wars)
+        ? [`- [${s.name}: the war](${site}${warHref(hub)}): ${[...(d.wars.some((w) => w.order) ? ['the order of battle'] : []), ...(days ? [`${n(days, 'day', 'days')} with commanders, formations and the fallen`] : [])].join(', then ')}`]
+        : []),
+    ];
+  });
+}
+
 export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = SITE_URL }: LlmsInput): string {
   const md = (path: string) => `${site}${markdownPath(path)}`;
   const debates = publishedDebates(g.debates);
@@ -69,6 +96,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
   const exampleEntity = g.entities.get('person.ashoka') ?? [...g.entities.values()][0];
   const example = entityHref(exampleEntity.id);
   const grades = getMessages(DEFAULT_LOCALE).pages.methodology.grades.text;
+  const epics = epicLines(g, site);
   const languages = languageLines(g, site, exampleEntity.id);
 
   const lines: string[] = [
@@ -92,7 +120,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     '- Requesting a page URL with an `Accept: text/markdown` header returns the same Markdown.',
     '- Each page names its Markdown version in `<link rel="alternate" type="text/markdown">` and in a `Link` response header.',
     `- A Markdown page lists its datings and claims with grades, numbered citations, relations as links, and the cited works with their verified identifiers, then the review status, licence and how to cite. A person with recorded kinship has a Family section: parents, spouses, siblings and children, each tie with the telling that states it and its locator.`,
-    `- Kinship is told per telling: a tie reads "as told in <telling> <locator>", and tellings that disagree are all listed. The MCP tools get_family and get_lineage give a family and a recited lineage as data; archive.json carries the bonds on each entity and the lists tellings, lineages and clusters. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
+    `- Kinship is told per telling: a tie reads "as told in <telling> <locator>", and tellings that disagree are all listed. The MCP tools get_family and get_lineage give a family and a recited lineage as data; archive.json carries the bonds on each entity and the lists tellings, lineages, clusters and ordersOfBattle. Other site pages are HTML; ${site}/sitemap.xml lists them all.`,
     `- There is no llms-full.txt: the Markdown of every page together is ${mb(markdownBytes)}, too large to read in one request. For the whole archive use archive.json (${size(dataSizes['archive.json'])}) under Open data below; for one record, its Markdown page.`,
     '',
     '### Interfaces for agents',
@@ -126,6 +154,16 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     `- [Bibliography](${site}/sources): every source with the records that cite it`,
     `- [Corrections](${site}/corrections): the public log of substantive changes`,
     '',
+    ...(epics.length
+      ? [
+          '## The epics',
+          '',
+          'The figures and episodes of each epic, as its named tellings give them and never as dated history. These pages are HTML; each figure and episode has a Markdown record, and the bonds and lineages are in archive.json.',
+          '',
+          ...epics,
+          '',
+        ]
+      : []),
     '## Open data',
     '',
     `Regenerated from the validated content on every build and checked by re-importing it through the same validators. Schema version ${manifest.schemaVersion}${manifest.contentCommitDate ? `, content as of ${manifest.contentCommitDate.slice(0, 10)}` : ''}.`,

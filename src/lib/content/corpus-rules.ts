@@ -28,7 +28,7 @@ export interface CorpusRegistries {
 
 type Entities = ReadonlyMap<string, Entity>;
 
-export const registryKey = (registry: 'corpus' | 'telling' | 'house' | 'dating-profile' | 'cluster', id: string) => `${registry}:${id}`;
+export const registryKey = (registry: 'corpus' | 'telling' | 'house' | 'dating-profile' | 'cluster' | 'order-of-battle', id: string) => `${registry}:${id}`;
 
 /**
  * Rules across the registry rows: every corpus a row names is registered, every polity a house points at exists,

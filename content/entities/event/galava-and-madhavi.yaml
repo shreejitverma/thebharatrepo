@@ -1,0 +1,81 @@
+id: event.galava-and-madhavi
+type: event
+kind: event
+names:
+  en: "Galava seeks eight hundred horses and Madhavi bears four kings"
+  iast: "Gālavacarita"
+  native: "गालवचरित"
+summary: >-
+  Narada tells Duryodhana how the pupil Galava, pressing his teacher Vishvamitra to name a fee, is asked for eight
+  hundred white horses with one black ear. King Yayati gives him his daughter Madhavi instead. She bears a son to
+  each of three kings in return for two hundred horses apiece and a fourth to Vishvamitra himself, and then leaves
+  for the forest.
+summaries:
+  kids: >-
+    Galava kept asking his teacher what gift he owed him, even when the teacher said nothing. At last the teacher
+    asked for eight hundred very rare horses. Finding them took the help of an eagle, a princess and three kings.
+    The lesson is not to be stubborn.
+  teen: >-
+    Narada tells this to warn Duryodhana about stubbornness, but the figure who stays in mind is Madhavi. Her father
+    gives her away, and four men have sons by her in exchange for horses. She proposes the plan herself, and when
+    she is at last free to choose a husband, she chooses the forest.
+region: "Pratishthana, Ayodhya and Kashi in epic geography"
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vishvamitra has already released his pupil, but Galava asks so many times what he should pay that his teacher
+      grows angry and names the horses.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104.19-26" }
+  - text: >-
+      Haryashva of Ayodhya, Divodasa of Kashi and Ushinara of the Bhojas' city each have two hundred horses of the
+      kind. Madhavi bears them Vasumanas, Pratardana and Shibi, and is a maiden again each time.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.8-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.115.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.1-21" }
+  - text: >-
+      Galava offers Vishvamitra six hundred horses and Madhavi in place of the rest. Vishvamitra accepts and is the
+      father of Ashtaka. Galava returns Madhavi to her father, telling her that she has saved him, four kings and
+      Galava himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.9-23" }
+  - text: >-
+      Narada tells the story after the assembly has urged Duryodhana to accept Krishna's terms of peace, and says
+      that Galava's obstinacy brought him defeat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104.4-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.121.18-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.104-118" }
+sequence: { corpus: mahabharata, book: 5, order: 104 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.galava }
+  - { kind: related-to, target: person.madhavi }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.garuda }
+  - { kind: related-to, target: person.yayati }
+  - { kind: related-to, target: person.haryashva-of-ayodhya }
+  - { kind: related-to, target: person.divodasa-of-kashi }
+  - { kind: related-to, target: person.ushinara }
+  - { kind: related-to, target: person.vasumanas }
+  - { kind: related-to, target: person.pratardana }
+  - { kind: related-to, target: person.shibi }
+  - { kind: related-to, target: person.ashtaka }
+  - { kind: related-to, target: person.narada, note: "Tells the story" }
+  - { kind: related-to, target: person.duryodhana, note: "To whom it is told" }
+  - { kind: related-to, target: event.krishna-peace-mission, note: "The embassy during which it is told" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

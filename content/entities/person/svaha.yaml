@@ -1,0 +1,63 @@
+id: person.svaha
+type: person
+kind: person
+names:
+  en: "Svaha"
+  iast: "Svāhā"
+  native: "स्वाहा"
+  qualifier: "daughter of Daksha, wife of Agni, mother of Skanda"
+summary: >-
+  Svaha is a daughter of Daksha who has loved Agni since childhood. In Markandeya's account of Skanda's birth she
+  takes the forms of six wives of the seven seers, whom Agni desires, unites with him as each, and drops his seed in
+  a golden pit on the White Mountain, where Skanda is born. Her name is called at every offering in the fire.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      She cannot take the form of the seventh wife, Arundhati, because of that wife's austerity and devotion to her
+      husband. To keep the others from blame she flies out of the forest as a bird. The seers still put away their
+      six wives, although she tells them that the child is hers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.50-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.214.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.215.1-6" }
+  - text: >-
+      She tells Skanda that Agni has never truly known her love and asks to live with him always. Skanda grants that
+      whenever brahmins pour an offering into the fire with a mantra they will say "svaha".
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.220.1-7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.191.5" }
+bonds:
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.50" }
+  - bond: spouse-of
+    target: person.agni
+    telling: mbh-ce
+    speaker: person.markandeya
+    marriage: joined to him for ever by Skanda's boon
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.220.3-7" }
+  - bond: boon-from
+    target: person.kartikeya
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.220.2-7" }
+tags:
+  - mahabharata
+  - sub-tale
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-6

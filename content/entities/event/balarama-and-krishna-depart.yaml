@@ -69,6 +69,8 @@ relations:
   - { kind: related-to, target: person.arjuna }
   - { kind: preceded, target: event.dvaraka-submerged }
   - { kind: related-to, target: event.gandhari-curses-krishna, note: "Krishna remembers her words as he lies down to die (16.5.17)." }
+  - { kind: related-to, target: person.jara-the-hunter, note: "Shoots Krishna in the foot, taking him for a deer (16.5.19-21)" }
+  - { kind: related-to, target: site.dvaraka, note: "Krishna goes back to take leave of his father (16.5.7)" }
 tags:
   - mahabharata
   - yadava

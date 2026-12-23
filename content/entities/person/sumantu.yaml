@@ -1,0 +1,51 @@
+id: person.sumantu
+type: person
+kind: person
+names:
+  en: Sumantu
+  iast: Sumantu
+  native: सुमन्तु
+  qualifier: pupil of Vyasa, named first among those he taught
+summary: >-
+  Sumantu is one of the pupils to whom Vyasa teaches the four Vedas and, as a fifth, the Mahabharata. He studies
+  with Paila, Jaimini and Vaishampayana at Vyasa's hermitage in the Himalaya, and leaves with them to teach and
+  sacrifice among men.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The four pupils ask Vyasa that no sixth should become famous, so that the Vedas may rest with them and
+      with his son Shuka. Vyasa answers that they should become many and spread the Veda, though only to
+      pupils who have been tested, and he lets them go down to the earth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.314.23-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.315.1-9" }
+  - text: >-
+      Vaishampayana counts him first of the five, himself fourth and Shuka fifth, and recalls how they waited on their
+      teacher when he had composed the Bharata and was worn out by austerity.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.16-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.10-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+relations:
+  - { kind: related-to, target: event.vyasa-divides-veda, note: "The Vishnu Purana gives him the Atharvaveda to hand down." }
+bonds:
+  - bond: pupil-of
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.327.16-18" }
+tags:
+  - mahabharata
+  - rishi
+  - veda
+review:
+  status: draft
+  author: claude-opus-5-6

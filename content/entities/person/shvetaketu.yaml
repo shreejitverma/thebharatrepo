@@ -1,0 +1,59 @@
+id: person.shvetaketu
+type: person
+kind: person
+names:
+  en: "Shvetaketu"
+  iast: "Śvetaketu"
+  native: "श्वेतकेतु"
+  alternates:
+    - "Svetaketu"
+  qualifier: "son of Uddalaka, uncle of Ashtavakra"
+summary: >-
+  Shvetaketu is the son of Uddalaka, called the foremost knower of mantras on earth. He goes to Janaka's sacrifice
+  with his nephew Ashtavakra, who is his own age. In the Adi Parvan Pandu tells how Shvetaketu, angry when a brahmin
+  leads his mother away, laid down that husbands and wives must be faithful to each other.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Lomasha says that at his hermitage Shvetaketu saw the goddess Sarasvati in human form and asked her for
+      mastery of speech.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.1-2" }
+  - text: >-
+      Pandu tells Kunti that in earlier times women were free to go where they wished, and that Shvetaketu set the
+      present limit by force for both sexes. Pandu uses it to persuade her to have sons for him by another.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.9-20" }
+  - text: >-
+      He and Uddalaka are among the assessors at Janamejaya's snake sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.7" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.7" }
+relations:
+  - { kind: related-to, target: event.uddalaka-teaches-shvetaketu, note: "The Upanishad's father and son of the same names" }
+bonds:
+  - bond: child-of
+    target: person.aruni-panchalya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.pandu
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.113.9" }
+    note: >-
+      Pandu names the father Uddalaka. The Adi Parvan gives that name to Aruni Panchalya (1.3.29); the passage does
+      not say that he is meant.
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

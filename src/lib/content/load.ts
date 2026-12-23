@@ -12,6 +12,7 @@
  *   content/clusters.yaml                 registry of the Kaalchakra's wheel clusters
  *   content/corpora.yaml                  registry of the story corpora an entity can belong to
  *   content/houses.yaml                   registry of the houses a lineage belongs to
+ *   content/mahabharata/order-of-battle.yaml  the sides, troops and allied kings of a war, one row per war
  *   content/dating-profiles.yaml          traditional reckonings of one anchor event, and phases relative to it
  *   content/locator-shapes/<id>.json      verse counts of an edition, for the locator check (see locators.ts)
  *   _content/<category>/<slug>.md         articles (frontmatter + Markdown with [@src.id, locator] citations)
@@ -32,6 +33,7 @@ import { checkLineages } from './lineages';
 import { checkClusters } from './clusters';
 import { describeScheme, locatorMismatch, parseLocatorScheme, shapeProblems, type LocatorScheme, type LocatorShape } from './locators';
 import { checkCorpusEntities, checkNames, checkRegistries, registryKey, type RuleProblem } from './corpus-rules';
+import { checkOrdersOfBattle, orderStatements } from './order-of-battle';
 import { unfinishedFields } from './scaffold-markers';
 import { watchContent, type ContentWatch } from './watch';
 import { sameTitle, subtitleOnlyOverlap, volumesMatch } from './similarity';
@@ -62,6 +64,8 @@ import {
   LearningPathSchema,
   LineageSchema,
   LocatorShapeSchema,
+  ORDER_OF_BATTLE_FILE,
+  OrderOfBattleSchema,
   SourceSchema,
   TellingSchema,
   citationId,
@@ -80,6 +84,7 @@ import {
   type Entity,
   type LearningPath,
   type Lineage,
+  type OrderOfBattle,
   type Source,
   type Telling,
 } from './schema';
@@ -148,6 +153,8 @@ export interface ContentRecords<T extends ArticleMetadata = Article> {
   corpora?: ContentRecord<Corpus>[];
   houses?: ContentRecord<House>[];
   datingProfiles?: ContentRecord<DatingProfile>[];
+  /** The rows of every content root's mahabharata/order-of-battle.yaml, in file order. */
+  ordersOfBattle?: ContentRecord<OrderOfBattle>[];
   /** Verse counts of editions (locator-shapes/<id>.json). A check aid: never exported, so absent from a re-imported archive. */
   locatorShapes?: ContentRecord<LocatorShape>[];
 }
@@ -170,6 +177,8 @@ export interface ContentGraph<T extends ArticleMetadata = Article> {
   corpora: Map<string, Corpus>;
   houses: Map<string, House>;
   datingProfiles: Map<string, DatingProfile>;
+  /** The order of battle of each war that has one, by the war's event id, in file order. */
+  ordersOfBattle: Map<string, OrderOfBattle>;
   /** entity id -> articles about it */
   articlesByEntity: Map<string, T[]>;
   /** entity id -> entities pointing at it */
@@ -607,6 +616,7 @@ export function readContentRecords(
   records.clusters = loadRegistry(roots, 'clusters.yaml', (raw) => ClusterSchema.safeParse(raw), errors);
   records.corpora = loadRegistry(roots, 'corpora.yaml', (raw) => CorpusSchema.safeParse(raw), errors);
   records.houses = loadRegistry(roots, 'houses.yaml', (raw) => HouseSchema.safeParse(raw), errors);
+  records.ordersOfBattle = loadRegistry(roots, ORDER_OF_BATTLE_FILE, (raw) => OrderOfBattleSchema.safeParse(raw), errors);
   records.locatorShapes = loadLocatorShapes(roots, errors);
   records.lineages = loadTyped(roots, 'lineages', 'lineage', (raw) => LineageSchema.safeParse(raw), errors, strays);
   records.translations = loadTranslations(roots, errors, strays);
@@ -927,18 +937,33 @@ export function assembleContent<T extends ArticleMetadata>(
   for (const message of clusterCheck.errors) errors.push({ file: clusterFile, message });
   for (const { file, data } of clusterRows) ruleFile.set(registryKey('cluster', data.id), file);
 
+  const ordersOfBattle = new Map<string, OrderOfBattle>();
+  for (const { file, data } of records.ordersOfBattle ?? []) {
+    const key = registryKey('order-of-battle', data.war);
+    if (ordersOfBattle.has(data.war)) reportConflict(file, ruleFile.get(key)!, `duplicate order of battle of ${data.war}; a war has one`);
+    else {
+      ordersOfBattle.set(data.war, data);
+      ruleFile.set(key, file);
+    }
+    for (const { where, telling, sources } of orderStatements(data)) {
+      checkTelling(file, `${data.war}: ${where}`, telling);
+      for (const s of sources) cite(file, `${data.war}: ${where}`, s);
+    }
+  }
+
   const registries = { corpora, tellings, houses, datingProfiles, clusters };
   const names = checkNames(entities.values());
+  const orders = checkOrdersOfBattle(ordersOfBattle, entities, unknownEntity);
   const filed = (problems: RuleProblem[]) => problems.map((p) => ({ file: ruleFile.get(p.key) ?? p.key, message: p.message }));
-  errors.push(...filed([...checkRegistries(registries, entities), ...checkCorpusEntities(entities, registries, unknownEntity), ...names.errors]));
+  errors.push(...filed([...checkRegistries(registries, entities), ...checkCorpusEntities(entities, registries, unknownEntity), ...orders.errors, ...names.errors]));
 
   const relations = checkRelations(entities.values());
   const warnings = [...relations.warnings, ...bondProblems.filter((b) => b.warning)].map((w) => ({ file: entityFile.get(w.id) ?? w.id, message: w.message })).concat(clusterCheck.warnings.map((message) => ({ file: clusterFile, message })));
-  warnings.push(...filed(names.warnings));
+  warnings.push(...filed([...names.warnings, ...orders.warnings]));
   for (const id of unusedShapes) warnings.push({ file: shapeFile.get(id)!, message: `no source names locator shape ${id} (locatorShape: ${id}), so nothing is checked against it` });
   const translations = assembleTranslations(records.translations ?? [], { entities, sources, articles, learningPaths }, errors, warnings);
 
-  return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
+  return { entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, articlesByEntity, inbound, aliases, sourceAliases, translations, errors, warnings, relationStats: relations.stats };
 }
 
 /* ---------- Debates and learning paths ---------- */

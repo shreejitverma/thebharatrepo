@@ -1,0 +1,81 @@
+id: person.ashtavakra
+type: person
+kind: person
+names:
+  en: "Ashtavakra"
+  iast: "Aṣṭāvakra"
+  native: "अष्टावक्र"
+  alternates:
+    - "Astavakra"
+  qualifier: "son of Kahoda and Sujata, victor over Bandin"
+summary: >-
+  Ashtavakra is the seer whose body is bent in eight places because his father cursed him in the womb for finding
+  fault with his recitation. At twelve he goes with his uncle Shvetaketu to Janaka's sacrifice, defeats the court
+  debater Bandin, and wins back his drowned father.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      From the womb he tells his father that a whole night of study has still not come out right. Shamed before his
+      pupils, Kahoda curses him to be crooked in eight ways.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.8-10" }
+  - text: >-
+      He grows up thinking his grandfather Uddalaka is his father, until Shvetaketu pulls him off the old man's lap
+      and says that it is not his father's. His mother then tells him the truth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.14-18" }
+  - text: >-
+      Stopped at the gate as a child, he argues that age is not learning. In a contest that counts upward from one,
+      he completes the verse on thirteen that Bandin leaves unfinished.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.133.5-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.20-22" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.120" }
+bonds:
+  - bond: child-of
+    target: person.kahoda
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.8-10" }
+  - bond: child-of
+    target: person.sujata-mother-of-ashtavakra
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.7-11" }
+  - bond: cursed-by
+    target: person.kahoda
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.9" }
+  - bond: kin-of
+    target: person.shvetaketu
+    relation: maternal-uncle
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.3-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.10" }
+    note: >-
+      The two are of the same age.
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

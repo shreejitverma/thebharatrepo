@@ -1,0 +1,48 @@
+id: site.samantapanchaka
+type: site
+kind: site
+names:
+  en: "Samantapanchaka"
+  iast: "Samantapañcaka"
+  native: समन्तपञ्चक
+summary: >-
+  In the Mahabharata, the holy ground of five lakes in Kurukshetra, which Parashurama filled with the blood of the
+  kshatriyas. The narrator sets the war there, and Bhima and Duryodhana go to it for their duel with maces.
+region: "In Kurukshetra, in epic geography"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Ugrashravas explains the name: Parashurama, having destroyed the kshatriyas, made five lakes of blood
+      there and offered the blood to his ancestors, who made him stop. At the turn of the Dvapara and Kali
+      ages the armies of the Kurus and Pandavas fought on the same ground.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.3-11" }
+  - text: >-
+      A verse given twice bounds Kurukshetra-Samantapanchaka by Tarantuka, Arantuka, the lakes of Rama and
+      Machakruka, and calls it the northern altar of the creator.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.178" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.52.20" }
+  - text: >-
+      Duryodhana asks Yudhishthira to move the duel to Samantapanchaka, where death in battle leads to heaven;
+      they walk west and choose ground south of the Sarasvati that is not barren.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.54.4-13" }
+  - text: >-
+      N. L. Dey treats the name as another name of Kurukshetra.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Samanta-panchaka" }
+relations:
+  - { kind: related-to, target: site.kurukshetra, note: "The five lakes lie in Kurukshetra." }
+  - { kind: related-to, target: person.parashurama, note: "Makes the five lakes." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.11" }
+tags: [mahabharata, tirtha, battlefield]
+review: { status: draft, author: claude-opus-5-6 }

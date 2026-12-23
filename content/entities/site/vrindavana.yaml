@@ -1,0 +1,48 @@
+id: site.vrindavana
+type: site
+kind: site
+names:
+  en: "Vrindavana"
+  iast: "Vṛndāvana"
+  native: वृन्दावन
+summary: >-
+  In the Harivamsha, the forest on the Yamuna to which the cowherds move from their first settlement when wolves
+  attack it, and where Krishna and Balarama grow up. Tradition places it at Vrindavan in Mathura district, an
+  identification N. L. Dey doubts, and the archive records no point.
+region: "On the Yamuna, in the geography of the Harivamsha"
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna describes Vrindavana to his brother as a forest on the bank of the Yamuna without thorns, full
+      of kadamba trees, with Mount Govardhana near it and the banyan Bhandira in its midst, and wants the
+      settlement moved there.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.20-28" }
+    telling: harivamsha-ce
+  - text: >-
+      He sends wolves out of his own body; they eat the calves and carry off children by night until
+      the elders decide to leave, and Nandagopa gives the order to go to Vrindavana.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.29-36" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 53.1-10" }
+    telling: harivamsha-ce
+  - text: >-
+      N. L. Dey describes Brindaban in Mathura district, the place now so called, but judges its identity
+      with the Brindavana of the Puranas extremely doubtful: the Puranic forest lay across the Yamuna from
+      Mathura, a day's drive away, and had hills.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Brindavana" }
+relations:
+  - { kind: related-to, target: person.krishna, note: "Grows up there." }
+  - { kind: related-to, target: person.nandagopa, note: "Leads the cowherds there." }
+  - { kind: related-to, target: site.yamuna, note: "The forest is on its bank." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.68" }
+tags: [harivamsha, mahabharata, forest, krishna]
+review: { status: draft, author: claude-opus-5-6 }

@@ -70,8 +70,7 @@ members:
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"
-  - node: sharyati
-    name: { en: "Sharyati", iast: "Śaryāti" }
+  - entity: person.sharyati
     link: child
     parent: person.vaivasvata-manu
     locator: "1.70.13"

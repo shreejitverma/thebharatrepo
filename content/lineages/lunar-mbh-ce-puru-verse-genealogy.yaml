@@ -471,8 +471,7 @@ members:
     link: child
     parent: person.pratipa
     locator: "1.89.52"
-  - node: bahlika-pratipa-son
-    name: { en: "Bahlika", iast: "Bāhlīka" }
+  - entity: person.bahlika-son-of-pratipa
     link: child
     parent: person.pratipa
     locator: "1.89.52"

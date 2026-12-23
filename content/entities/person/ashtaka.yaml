@@ -1,0 +1,55 @@
+id: person.ashtaka
+type: person
+kind: person
+names:
+  en: "Ashtaka"
+  iast: "Aṣṭaka Vaiśvāmitra"
+  native: "अष्टक"
+  qualifier: "son of Vishvamitra and Madhavi"
+summary: >-
+  Ashtaka is the son of Vishvamitra and Madhavi and one of the four royal grandsons of Yayati. In the Adi Parvan it
+  is he who sees the falling king in the sky, asks him who he is, and draws from him a long teaching on heaven,
+  rebirth and right conduct.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He greets Yayati as he hangs in the air, shining like the sun, tells him to put away fear, and says that the
+      good are the refuge of those who have fallen from happiness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.83.6-13" }
+  - text: >-
+      Vishvamitra gives him wealth, duties and the horses Galava has brought, and Ashtaka goes to a city of his own.
+      He later offers Yayati the merit of hundreds of sacrifices.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.17-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.120.12-14" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.81.5" }
+bonds:
+  - bond: child-of
+    target: person.vishvamitra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.17" }
+  - bond: child-of
+    target: person.madhavi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.117.17" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -16,7 +16,8 @@ summary: >-
   Karna is the son Kunti bears to the Sun god before her marriage, born wearing armour and earrings and set
   adrift on the water. Raised by the charioteer Adhiratha and his wife Radha, he becomes a great archer and
   Duryodhana's closest friend, who makes him king of Anga. He gives his armour and earrings to Indra, refuses
-  Krishna's and Kunti's offers to join the Pandavas, and is killed by Arjuna, his unknown younger brother.
+  Krishna's and Kunti's offers to join the Pandavas, and is killed by his younger brother Arjuna,
+  who does not know who he is.
 summaries:
   kids: >-
     Karna was the son of Kunti and the Sun god, born with golden armour and earrings. Kunti was afraid and set him
@@ -131,6 +132,7 @@ bonds:
   - bond: slain-by
     target: person.arjuna
     telling: mbh-ce
+    event: event.kurukshetra-war-day-17
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.67.19-26" }
   - bond: pupil-of
@@ -138,6 +140,45 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.47" }
+  - bond: pupil-of
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.karna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.61.2-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.29.4-6" }
+    note: He says he lived with him disguised as a brahmin to win the divine weapon.
+  - bond: pupil-of
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.2.14-18" }
+  - bond: cursed-by
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.karna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.29.6-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.61.2-3" }
+    note: The weapon won by deceit is to fail him at the hour of his death.
+  - bond: cursed-by
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.3.30-32" }
+  - bond: devotee-of
+    target: person.surya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.16-17" }
+  - bond: minister-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.55.16" }
+    note: Named by his epithet Vrisha among the counsellors with whom Duryodhana plots the house of lac.
 tags:
   - mahabharata
   - kuru

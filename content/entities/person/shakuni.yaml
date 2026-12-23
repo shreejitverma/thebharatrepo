@@ -10,8 +10,8 @@ names:
   qualifier: son of Subala of Gandhara, maternal uncle of Duryodhana
 summary: >-
   Shakuni, son of King Subala of Gandhara and brother of Gandhari, brings his sister to the Kurus to marry
-  Dhritarashtra and stays at Hastinapura as Duryodhana's counsellor. A master of dice, he proposes the game in
-  which, playing for Duryodhana, he wins from Yudhishthira his wealth, his kingdom, his brothers, himself and
+  Dhritarashtra and goes back to his own city; later he is Duryodhana's counsellor. A master of dice, he proposes the
+  game in which, playing for Duryodhana, he wins from Yudhishthira his wealth, his kingdom, his brothers, himself and
   Draupadi. He fights for the Kauravas and is killed by Sahadeva on the last day of the war.
 summaries:
   kids: >-
@@ -47,8 +47,9 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.53.25" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.58.4" }
   - text: >-
-      On the last day Sahadeva, reminding him of the game, cuts off his head with a broad-headed arrow after he hurls
-      a spear at him.
+      On the last day Sahadeva reminds him of the game. When he attacks with a lance, Sahadeva cuts
+      the lance and both his arms with three arrows, then takes off his head with a broad-headed
+      arrow.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.43-60" }
@@ -73,6 +74,7 @@ bonds:
   - bond: slain-by
     target: person.sahadeva
     telling: mbh-ce
+    event: event.kurukshetra-war-day-18
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.55-60" }
 tags:

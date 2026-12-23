@@ -79,6 +79,8 @@ relations:
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: person.draupadi }
   - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.chitrasena-gandharva, note: "The gandharvas report to him, and he orders the attack (3.230.7-8)" }
+  - { kind: located-at, target: site.dvaita-forest, note: "By the lake where the Pandavas are living (3.226.12)" }
 tags:
   - mahabharata
   - vana

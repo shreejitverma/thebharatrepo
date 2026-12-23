@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { expectUrl } from './url';
@@ -190,6 +192,28 @@ test.describe('search', () => {
       await page.goto(`/search?q=${encodeURIComponent(q)}`);
       await expect(status(page)).toHaveText(new RegExp(`results? for “${q}”`));
       await expect(results(page).first().locator('a[data-result]')).toHaveText(title);
+    }
+  });
+
+  test('everything that bears exactly the queried name comes before partial matches: titled, then shared, then only named by a lineage', async ({ page }) => {
+    const record = (id: string) => fs.existsSync(path.join(__dirname, '..', 'content', 'entities', `${id}.yaml`));
+    for (const [prefix, q, bearers] of [
+      ['', 'nala', ['person/nala', 'person/nala-of-nishadha']],
+      ['', 'shuka', ['person/shuka', 'person/shuka-son-of-vyasa']],
+      ['', 'hidimba', ['person/hidimba', 'person/hidimba-rakshasa']],
+      ['', 'chitraratha', ['person/angaraparna']],
+      ['/hi', 'नल', ['person/nala', 'person/nala-of-nishadha']],
+    ] as const) {
+      await page.goto(`${prefix}/search?q=${encodeURIComponent(q)}`);
+      await expect(results(page).first()).toBeVisible();
+      await expect(page.locator('.search-results')).toHaveAttribute('aria-busy', 'false');
+      const links = await results(page).locator('a[data-result]').evaluateAll((as) => as.map((el) => el.getAttribute('href')!));
+      // A bearer the archive does not hold is left out, so the order is tested whatever content the build has.
+      const expected = bearers.filter(record).map((b) => `${prefix}/archive/${b}`);
+      expect([...links.slice(0, expected.length)].sort(), q).toEqual([...expected].sort());
+      // Names only a lineage gives follow the records at once: none stands after a partial match.
+      const named = links.map((l) => l.includes('/lineages/'));
+      expect(named.lastIndexOf(true), q).toBeLessThan(bearers.length + named.filter(Boolean).length);
     }
   });
 
@@ -428,6 +452,7 @@ test.describe('references', () => {
     await expect(record).toBeVisible();
     const entity = await page.locator('h1').textContent();
     await record.click();
-    await expect(page.locator('.cited-by').getByRole('link', { name: entity!, exact: true })).toBeVisible();
+    // A long group of records is closed at first, so the link may be folded away: it is there either way.
+    await expect(page.locator('.cited-by a', { hasText: entity! }).first()).toBeAttached();
   });
 });

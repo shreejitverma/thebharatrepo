@@ -95,6 +95,22 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.122.39-40" }
+  - bond: servant-of
+    target: person.virata
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.11.4-12" }
+    note: In disguise, as the keeper of the horses, Granthika.
+  - bond: child-of
+    target: person.kunti
+    role: mother
+    parentage: foster
+    status: foretold
+    telling: mbh-ce
+    speaker: person.madri
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.116.28" }
+    note: Before entering the fire Madri asks Kunti to treat her two sons as her own.
 tags:
   - mahabharata
   - kuru

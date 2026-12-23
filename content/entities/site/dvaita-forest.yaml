@@ -1,0 +1,51 @@
+id: site.dvaita-forest
+type: site
+kind: site
+names:
+  en: "Dvaita forest"
+  iast: "Dvaitavana"
+  native: द्वैतवन
+  alternates:
+    - "Dvaitavana"
+summary: >-
+  In the Mahabharata, the forest and lake where the Pandavas spend much of their exile and where Yudhishthira
+  answers the yaksha. The text sets it on the Sarasvati, which does not fit the place proposed for it at Deoband,
+  so the archive records no point.
+region: "On the Sarasvati, in epic geography"
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Arjuna suggests the holy lake of Dvaitavana, rich in flowers, fruit and birds, as a home for the twelve
+      years; the brothers enter its great forest at the end of the hot season and find it full of hermits.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.25.10-24" }
+  - text: >-
+      The text sets the forest on the Sarasvati: the brothers live among the sal woods of that river there,
+      and on the return from the Himalaya they reach the lake by way of the Sarasvati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.26.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.174.21-24" }
+  - text: >-
+      Balarama also comes to Dvaitavana on his pilgrimage along the Sarasvati, bathes there and gives gifts to
+      its hermits.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.36.26-28" }
+  - text: >-
+      N. L. Dey identifies the forest with Deoband, north of Meerut, where a small lake is a place of
+      pilgrimage. Deoband lies east of the Yamuna, away from the river on which the epic places the forest.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvaita-vana" }
+relations:
+  - { kind: related-to, target: site.kamyaka-forest, note: "The Pandavas move between the two forests." }
+  - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "Told of the brothers while they live in this forest." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.68" }
+tags: [mahabharata, forest, lake]
+review: { status: draft, author: claude-opus-5-6 }

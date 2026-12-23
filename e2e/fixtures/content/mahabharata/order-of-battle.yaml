@@ -1,0 +1,44 @@
+# Test fixture, not content: the fictional Fixture epic, a second invented family for the kinship machinery (legal,
+# begetter and ritual parentage, origins, a speaker's bond, catalogues, branching recitations, houses, a dating
+# profile and a battle day; docs/mahabharata/design.md, "Fixtures"). Loaded only when CONTENT_ROOTS names
+# e2e/fixtures/content, never by `npm run build` or a deployment (assertFixturesNotDeployed), and never exported
+# (loadPublicContent). Every name, source and locator here is invented. Never add a translation under content/i18n/.
+- war: event.fixture-war
+  unit:
+    telling: fixture-main
+    note: One akshauhini of the Fixture epic is a hundred invented chariots.
+    sources: [{ id: src.fixture-epic-edition, locator: "1.1.60" }]
+  sides:
+    - side: fixture-lunar
+      name: { en: Fixture Lunar host, native: "फिक्स्चर चंद्र पक्ष" }
+      strength:
+        - { telling: fixture-main, akshauhinis: 2, sources: [{ id: src.fixture-epic-edition, locator: "1.1.61" }] }
+        - { telling: fixture-variant, akshauhinis: 3, sources: [{ id: src.fixture-epic-edition, locator: "1.1.62" }], note: The variant counts the forest host too. }
+      leaders:
+        - person: person.fixture-garen
+          telling: fixture-main
+          command: { of: host, sources: [{ id: src.fixture-epic-edition, locator: "1.1.63" }] }
+        - person: person.fixture-kesh
+          realm: { en: Fixture hills }
+          telling: fixture-main
+          akshauhinis: { count: 1, sources: [{ id: src.fixture-epic-edition, locator: "1.1.64" }] }
+          command: { of: division, sources: [{ id: src.fixture-epic-edition, locator: "1.1.63" }] }
+        # A king without a record: a name only.
+        - name: { en: Fixture Sumar, iast: "Phikscara Sumāra", native: "फिक्स्चर सुमार" }
+          realm: { en: Fixture shore }
+          telling: fixture-main
+          sources: [{ id: src.fixture-epic-edition, locator: "1.1.65" }]
+          note: The epic gives his troops no number.
+    - side: fixture-rival
+      name: { en: Fixture rival host }
+      strength:
+        - { telling: fixture-main, akshauhinis: 1, sources: [{ id: src.fixture-epic-edition, locator: "1.1.61" }] }
+      leaders:
+        - person: person.fixture-tovan
+          telling: fixture-main
+          command: { of: host, sources: [{ id: src.fixture-epic-edition, locator: "1.1.66" }] }
+        - name: { en: Fixture Orvane }
+          telling: fixture-variant
+          akshauhinis: { count: 1, sources: [{ id: src.fixture-epic-edition, locator: "1.1.67" }] }
+  apart:
+    - { person: person.fixture-hesh, telling: fixture-main, sources: [{ id: src.fixture-epic-edition, locator: "1.1.69" }], note: He goes to the river instead. }

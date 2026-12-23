@@ -69,6 +69,8 @@ relations:
   - { kind: related-to, target: person.arjuna }
   - { kind: related-to, target: person.yuyutsu }
   - { kind: related-to, target: event.burning-of-khandava }
+  - { kind: related-to, target: person.sanjaya, note: "Sent away by the king, he escapes the fire (15.45.22-33)" }
+  - { kind: related-to, target: site.gangadvara, note: "Where the king had gone from Kurukshetra (15.45.10)" }
 tags:
   - mahabharata
   - kuru

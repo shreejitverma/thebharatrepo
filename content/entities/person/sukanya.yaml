@@ -17,10 +17,41 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1" }
+  - text: >-
+      Lomasha tells how Princess Sukanya blinds the seer Chyavana by mistake, is given to him, and refuses the
+      Ashvins when they urge her to leave him. When they have made him young and all three stand before her alike,
+      she picks out her husband.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.5-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.123.1-19" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1" }
+bonds:
+  - bond: spouse-of
+    target: person.chyavana
+    telling: mbh-ce
+    speaker: person.bhima
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.20.7" }
+  - bond: child-of
+    target: person.sharyati
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.5-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.123.4" }
+  - bond: spouse-of
+    target: person.chyavana
+    telling: mbh-ce
+    speaker: person.lomasha
+    marriage: given by her father to win pardon for his army
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.23-27" }
 tags:
   - mahabharata
   - bhrigu-line

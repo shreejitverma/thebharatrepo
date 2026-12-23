@@ -1,0 +1,48 @@
+id: site.govardhana-hill
+type: site
+kind: site
+names:
+  en: "Mount Govardhana"
+  iast: "Govardhanagiri"
+  native: गोवर्धनगिरि
+  alternates:
+    - "Govardhana Hill"
+  shared:
+    - "Govardhana"
+summary: >-
+  In the Harivamsha, the hill near Vrindavana that Krishna persuades the cowherds to honour in place of Indra, and
+  that he lifts to shelter them and their cattle from Indra's rain. It is identified with the hill at Govardhan in
+  Mathura district.
+region: "Near Vrindavana, in the geography of the Harivamsha"
+location: { name: "Govardhan Hill, Uttar Pradesh (traditional site)", lat: 27.473, lon: 77.444 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna describes the hill as standing not far from Vrindavana, high and long-crested, like Mandara
+      beside Indra's garden.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 52.24" }
+    telling: harivamsha-ce
+  - text: >-
+      When Indra's clouds pour down on the herds, Krishna tears the hill up with both arms and holds it on his
+      left hand so that it stands over them like a house.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 61.25-30" }
+    telling: harivamsha-ce
+  - text: >-
+      N. L. Dey identifies the hill with Govardhan, eighteen miles from Vrindavan.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Govardhan" }
+relations:
+  - { kind: related-to, target: event.govardhana-lifted, note: "Krishna lifts the hill." }
+  - { kind: related-to, target: site.vrindavana, note: "The hill stands near the forest." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 45.35" }
+tags: [harivamsha, mahabharata, mountain, krishna]
+review: { status: draft, author: claude-opus-5-6 }

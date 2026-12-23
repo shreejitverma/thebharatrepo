@@ -1,0 +1,88 @@
+id: text.anugita
+type: text
+kind: dharma
+names:
+  en: "Anugita"
+  iast: "Anugītā"
+  native: "अनुगीता"
+  alternates:
+    - "Anugita Parvan"
+summary: >-
+  The Anugita, the later song, is the teaching Krishna gives Arjuna in the hall at Indraprastha after the war,
+  in the Ashvamedhika Parvan of the Mahabharata (14.16-50). Arjuna confesses that he has forgotten what he was
+  told on the battlefield. Krishna says that he cannot repeat it, and teaches him by way of three older
+  dialogues.
+summaries:
+  kids: >-
+    After the great war, Arjuna tells Krishna that he has forgotten the lessons of the Bhagavad Gita. Krishna
+    is a little cross, but he teaches him again, this time by telling three old stories.
+  teen: >-
+    The Mahabharata contains its own sequel to the Gita. Arjuna admits that he has forgotten it, and Krishna
+    says that he could not repeat it even if he wished. The new teaching uses stories inside stories, and at
+    the end Krishna reveals that their characters were his own mind and understanding.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      Arjuna reminds Krishna of the greatness and the lordly form he revealed when battle was near, and says
+      that what was taught then has slipped from his mind. Krishna embraces him but is displeased: that
+      teaching was given in a state of yoga and cannot be told again in full, so he will relate an ancient
+      story on the same matter.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.5-13" }
+  - text: >-
+      The first dialogue reports what a perfected being taught a Brahmin of Kashyapa's line, called Kāśyapa, on how
+      the self leaves one body and enters another and how it is freed. In closing Krishna says that by this dharma even
+      those of evil birth, women, Vaishyas and Shudras reach the highest goal, and how much more Brahmins
+      and learned Kshatriyas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.14-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.17.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.19.46-57" }
+  - text: >-
+      The second is between a Brahmin and his wife, who asks what world she will gain through a husband who
+      has laid all works aside. Krishna then explains that the Brahmin is his own mind, the wife his
+      understanding, and the knower of the field himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.20.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.34.11-12" }
+  - text: >-
+      The third is between a teacher and a pupil and treats of the gunas, the elements and the ways of life.
+      At its end Krishna says that he is the teacher and his mind the pupil, that he told this same thing
+      when the battle was at hand, and that he now wishes to go home and see his father.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.35.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.50.44-49" }
+  - text: >-
+      Telang notes that some manuscripts and commentators call only the first four chapters Anugita and name
+      the rest the Brahmana Gita and the dialogue of teacher and pupil. He follows Shankara, who quotes the
+      later chapters too under the name Anugita. He held it to be later than the Gita and thought the fourth
+      century BCE a not unlikely date.
+    grade: C
+    sources:
+      - { id: src.telang-1882-bhagavadgita-sanatsugatiya-anugita, locator: "pp. 198-204, 208 and 215" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.16.1" }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Ashvamedhika Parvan, 14.16-50" }
+  - { kind: related-to, target: text.bhagavad-gita, note: "Presented by the epic as a second telling of its teaching" }
+  - { kind: related-to, target: person.krishna, note: "The speaker" }
+  - { kind: related-to, target: person.arjuna, note: "The hearer" }
+tags: [mahabharata, philosophy, krishna, ashvamedhika-parvan]
+review: { status: draft, author: claude-opus-5-6 }

@@ -1,0 +1,90 @@
+id: text.vidura-niti
+type: text
+kind: dharma
+names:
+  en: "Vidura-niti"
+  iast: "Viduranīti"
+  native: "विदुरनीति"
+  alternates:
+    - "Vidura's counsel"
+    - "Prajagara Parvan"
+summary: >-
+  The Vidura-niti is the counsel that Vidura gives the sleepless king Dhritarashtra through the night before the
+  Pandavas' message is heard in court, in the Udyoga Parvan of the Mahabharata (5.33-41). It gathers sayings on
+  wisdom, conduct and rule, and presses one point: give the Pandavas their share and treat all your sons alike.
+summaries:
+  kids: >-
+    One night King Dhritarashtra could not sleep because he was worried. His wise brother Vidura sat with him
+    and told him how good people live and how a good king rules. His most important advice was to be fair to
+    the Pandavas.
+  teen: >-
+    Vidura's advice is often read as a collection of wise sayings, but in the epic it has a sharp purpose. War
+    is close, and Vidura uses every proverb he knows to move the king to share the kingdom. The king agrees
+    with all of it, and does nothing.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      Dhritarashtra cannot sleep: Sanjaya has come back from the Pandavas, rebuked him, and will deliver
+      their message only in the morning. He sends for Vidura, whom he calls the one man of wisdom in the
+      line, and asks to hear what is right and good for him. The epic's own list of its sections names this
+      one after his wakefulness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.50" }
+  - text: >-
+      Vidura describes the wise and the foolish, counts virtues and faults in numbered groups, and praises
+      one who is bent on the peace of all beings, truthful, gentle and generous. He sums up dharma as not
+      doing to another what would be hateful to oneself, and advises conquering anger with calm, the wicked
+      with goodness, the miser with giving and falsehood with truth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.16-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.101" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.39.57-58" }
+  - text: >-
+      He argues by example. Prahlada, asked to judge between his son Virochana and the Brahmin Sudhanvan
+      with their lives at stake, decides against his own son; and a seer in the form of a swan teaches the
+      gods called Sadhyas not to answer abuse with abuse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.35.5-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.36.1-6" }
+  - text: >-
+      He returns again and again to the case at hand: the sons of Pandu, brought up by Dhritarashtra
+      himself, should have their due share of the kingdom, and the king should deal evenly with his
+      own sons and with them. Dhritarashtra agrees, but says that his mind turns back whenever he
+      meets Duryodhana, and that fate is stronger than effort.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.103-104" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.39.70" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.40.27-30" }
+  - text: >-
+      Asked whether anything is left unsaid, Vidura says that he was born of a Shudra womb and cannot
+      venture further, and by thought alone summons the ancient seer Sanatsujata to teach the rest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.41.1-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.1" }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Udyoga Parvan, 5.33-41" }
+  - { kind: related-to, target: person.vidura, note: "The speaker" }
+  - { kind: related-to, target: person.dhritarashtra, note: "The hearer" }
+  - { kind: related-to, target: person.sanjaya, note: "Whose rebuke, on his return, keeps the king awake (5.33.9)" }
+tags: [mahabharata, niti, ethics, kingship, udyoga-parvan]
+review: { status: draft, author: claude-opus-5-6 }

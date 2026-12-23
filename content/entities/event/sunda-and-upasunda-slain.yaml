@@ -1,0 +1,64 @@
+id: event.sunda-and-upasunda-slain
+type: event
+kind: event
+names:
+  en: "Sunda and Upasunda kill each other over Tilottama"
+  iast: "Sundopasundopākhyāna"
+  native: "सुन्दोपसुन्दोपाख्यान"
+summary: >-
+  When the Pandavas have settled at Indraprastha with Draupadi, Narada tells Yudhishthira and his brothers how two
+  asura brothers who shared everything, and whom only the other could kill, destroyed each other over the apsaras
+  Tilottama. He asks the five to make a rule so that Draupadi never divides them, and they do.
+summaries:
+  kids: >-
+    Two demon brothers did everything together, and only they could hurt each other. Then a wonderful woman walked
+    by, and both wanted to marry her. They fought and both lost. Narada told this story so that the five Pandava
+    brothers would never quarrel.
+  teen: >-
+    Narada uses a story as advice. The five Pandavas have one wife, and the most united pair of brothers ever known
+    were destroyed by wanting one woman. The Pandavas answer with a rule and a penalty, and it is Arjuna who soon
+    has to pay it.
+region: "Mount Vindhya in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The brothers use Brahma's boon to conquer heaven, the underworld and the sea and to wipe out sacrifices and
+      brahmins. The seers appeal to Brahma, who has Vishvakarman make a woman no one can resist.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.201.23-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.202.5-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.203.1-19" }
+  - text: >-
+      They die within moments of seeing her, each saying "I was first".
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.9-19" }
+  - text: >-
+      The Pandavas agree in Narada's presence that whoever intrudes on a brother who is alone with Draupadi must
+      live in the forest as a celibate for twelve years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.26-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.200-204" }
+sequence: { corpus: mahabharata, book: 1, order: 200 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.sunda-brother-of-upasunda }
+  - { kind: related-to, target: person.upasunda }
+  - { kind: related-to, target: person.tilottama }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.vishvakarman }
+  - { kind: related-to, target: person.narada, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told, with his brothers" }
+  - { kind: related-to, target: person.draupadi, note: "The rule the story leads to concerns her" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

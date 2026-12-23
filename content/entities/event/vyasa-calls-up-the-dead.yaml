@@ -77,6 +77,7 @@ relations:
   - { kind: related-to, target: person.janamejaya-son-of-parikshit }
   - { kind: preceded, target: event.dhritarashtra-dies-in-forest-fire }
   - { kind: related-to, target: event.kurukshetra-war }
+  - { kind: located-at, target: site.ganga, note: "The dead rise from its water (15.40.4-7)" }
 tags:
   - mahabharata
   - kuru

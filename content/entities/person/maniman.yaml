@@ -1,0 +1,67 @@
+id: person.maniman
+type: person
+kind: person
+names:
+  en: Maniman
+  iast: Maṇimān
+  native: मणिमान्
+  alternates:
+    - Manimat
+  qualifier: rakshasa lord of Mount Gandhamadana, friend of Kubera
+summary: >-
+  Maniman is a lord of the rakshasas who guards Kubera's mountain and is the god's friend. When Bhima climbs Mount
+  Gandhamadana alone and puts its guards to flight, Maniman turns to meet him and is killed with a mace. Kubera
+  explains that he had once spat on the seer Agastya, who cursed him to die by a man's hand.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      He laughs at the fleeing guards, asking what they will say to Kubera when one man has beaten so many. He
+      wounds Bhima in the right arm with his spear before Bhima breaks his lance and hurls the mace that kills
+      him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.52-68" }
+  - text: >-
+      On the way to a council of the gods, Kubera tells Yudhishthira, Maniman in his folly and pride spat from
+      the sky on the head of Agastya, who stood in penance by the Yamuna. The seer cursed both: Maniman to die
+      with his troops at a man's hand, and Kubera to suffer for them until he saw that man.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.51-59" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.113" }
+bonds:
+  - bond: friend-of
+    target: person.kubera
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.52" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.bhima-slays-maniman
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.64-69" }
+  - bond: cursed-by
+    target: person.agastya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.159.34" }
+  - bond: cursed-by
+    target: person.agastya
+    telling: mbh-ce
+    speaker: person.kubera
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.54-56" }
+    note: >-
+      To die with his troops at a man's hand, for spitting on the seer's head.
+tags:
+  - mahabharata
+  - rakshasa
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-6

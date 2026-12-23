@@ -51,6 +51,11 @@ relations:
   - { kind: related-to, target: person.vidura }
   - { kind: related-to, target: person.dhritarashtra }
   - { kind: succeeded, target: event.pandavas-enter-kamyaka-forest }
+  - { kind: related-to, target: person.kirmira, note: "Names himself to Yudhishthira (3.12.22)" }
+  - { kind: related-to, target: person.baka, note: "The brother Kirmira wants to avenge (3.12.30)" }
+  - { kind: related-to, target: person.hidimba-rakshasa, note: "Named by Kirmira as his friend (3.12.32)" }
+  - { kind: related-to, target: person.dhaumya, note: "Destroys the rakshasa's illusion with mantras (3.12.19)" }
+  - { kind: located-at, target: site.kamyaka-forest, note: "On the way into the forest, at midnight (3.12.3-6)" }
 tags:
   - mahabharata
   - vana

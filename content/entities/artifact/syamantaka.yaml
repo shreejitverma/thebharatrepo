@@ -1,0 +1,58 @@
+id: artifact.syamantaka
+type: artifact
+kind: dharma
+names:
+  en: "Syamantaka jewel"
+  iast: "Syamantaka maṇi"
+  native: स्यमन्तक मणि
+  alternates:
+    - "Syamantaka"
+    - "Syamantaka Mani"
+summary: >-
+  In the Harivamsha, a jewel from the sea that pours out gold and keeps off drought and disease. Its owner Prasena
+  is killed for it, Krishna is suspected and brings it back from the bear Jambavat, and it passes through murder
+  to Akrura. The Mahabharata recalls the story once.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Prasena gets the jewel from the sea; it yields gold in the house of the Vrishnis and Andhakas, rain
+      falls in season and there is no fear of disease. Krishna wants it but does not take it by force.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.12-14" }
+    telling: harivamsha-ce
+  - text: >-
+      A lion kills Prasena for the jewel and Jambavat kills the lion. The Yadavas suspect Krishna, who follows
+      the tracks to the bear's cave, fights him for twenty-one days, and comes out with the jewel and
+      Jambavat's daughter Jambavati; he gives the jewel to Satrajit before the assembled Satvatas.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.15-31" }
+    telling: harivamsha-ce
+  - text: >-
+      Shatadhanvan kills Satrajit by night and leaves the jewel with Akrura, who hides it. Krishna later makes
+      him show it before the assembly and gives it back to him.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 29.1-40" }
+    telling: harivamsha-ce
+  - text: >-
+      In the quarrel at Prabhasa that ends the Yadavas, Satyaki reminds Krishna of the jewel that had been
+      Satrajit's, and Satyabhama goes weeping to Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.22-23" }
+relations:
+  - { kind: related-to, target: person.satrajit, note: "Receives it from Krishna." }
+  - { kind: related-to, target: person.jambavati, note: "Won with it." }
+  - { kind: related-to, target: person.akrura, note: "Keeps it last." }
+  - { kind: related-to, target: person.krishna, note: "Recovers it." }
+  - { kind: related-to, target: person.satyabhama, note: "Satrajit's daughter." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.12" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.22" }
+tags: [harivamsha, mahabharata, jewel, yadava]
+review: { status: draft, author: claude-opus-5-6 }

@@ -1,0 +1,48 @@
+id: site.khandava-forest
+type: site
+kind: site
+names:
+  en: "Khandava forest"
+  iast: "Khāṇḍavavana"
+  native: खाण्डववन
+  alternates:
+    - "Khandava"
+summary: >-
+  In the Mahabharata, the forest near the Yamuna that Indra guards for the serpent Takshaka and that Agni consumes
+  with the help of Krishna and Arjuna. Later sources place it in different parts of the upper Doab, and the
+  archive records no point for it.
+region: "Near the Yamuna, in epic geography"
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna and Arjuna have gone to the Yamuna to escape the heat when Agni, as a brahmin, comes to them
+      near the Khandava; he says Indra always protects the forest because his friend Takshaka lives in it with
+      his people.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.214.14-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.215.1-8" }
+  - text: >-
+      B. C. Law notes that the Taittiriya Aranyaka (5.1.1) makes Khandava the southern boundary of
+      Kurukshetra, and describes the Kurujangala as probably reaching from the Kamyaka forest to Khandava near
+      the Yamuna.
+    grade: B
+    sources:
+      - { id: src.law-1954-historical-geography, locator: "p. 101" }
+  - text: >-
+      N. L. Dey identifies the forest with Muzaffarnagar, says the name was used of much of the Meerut
+      division, and adds that the Padma Purana sets it on the Yamuna with Indraprastha as a part of it.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Khandava-vana" }
+relations:
+  - { kind: related-to, target: event.burning-of-khandava, note: "The burning of the forest." }
+  - { kind: related-to, target: site.indraprastha, note: "The Pandavas settle at Khandavaprastha, which shares its name." }
+  - { kind: related-to, target: person.takshaka, note: "Lives in the forest." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.144" }
+tags: [mahabharata, forest]
+review: { status: draft, author: claude-opus-5-6 }

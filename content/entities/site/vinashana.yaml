@@ -1,0 +1,43 @@
+id: site.vinashana
+type: site
+kind: site
+names:
+  en: "Vinashana"
+  iast: "Vinaśana"
+  native: विनशन
+summary: >-
+  In the Mahabharata, the place where the Sarasvati disappears into the ground. The epic says the river vanished
+  there out of dislike for the Shudras and Abhiras, or for the Nishadas, and Balarama bathes there on his
+  pilgrimage.
+region: "On the edge of the desert, in epic geography"
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Balarama comes to Vinashana, where the Sarasvati was lost because of her aversion to Shudras and
+      Abhiras, and bathes there.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.36.1-3" }
+  - text: >-
+      Lomasha shows it to the Pandavas as the gate of the Nishada country, where the river entered the earth
+      so that the Nishadas should not know her, and says she can be seen again at Chamasodbheda.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130.3-5" }
+  - text: >-
+      Pulastya says the Sarasvati goes hidden there on the back of the desert and appears again at Chamasa,
+      Shivodbheda and Nagodbheda. The passages describe the river's course in ritual geography and are not a
+      record of when it dried.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.80.118" }
+relations:
+  - { kind: related-to, target: concept.ghaggar-hakra-sarasvati-debate, note: "Scholars discuss these passages with the Ghaggar-Hakra." }
+  - { kind: related-to, target: site.plaksha-prasravana, note: "The other end of the river's course." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.80.118" }
+tags: [mahabharata, tirtha, sarasvati]
+review: { status: draft, author: claude-opus-5-6 }

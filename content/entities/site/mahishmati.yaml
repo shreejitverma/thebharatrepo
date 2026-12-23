@@ -49,14 +49,23 @@ claims:
     grade: C
     sources:
       - { id: src.pargiter-1922-ancient-indian-historical-tradition, locator: "p. 262" }
+  - text: >-
+      In the Mahabharata Mahishmati is the city of king Nila, protected by Agni, who burns the army of
+      Sahadeva on his southern campaign until Sahadeva sits down before the fire and praises him; Nila then
+      pays tribute.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.11-37" }
 relations:
   - { kind: related-to, target: person.kartavirya-arjuna }
   - { kind: related-to, target: person.ravana }
   - { kind: related-to, target: site.narmada, note: "Arjuna plays in the river near his city." }
+  - { kind: related-to, target: person.agni, note: "Protects the city in the Mahabharata (2.28.17-34)." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.31.6" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.31.6" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.11" }
 tags: [ramayana, city]
 review: { status: draft, author: claude-opus-5-5 }

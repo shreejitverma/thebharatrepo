@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { FACET_OPTIONS, activeFilterCount, parseSearchParams, toPagefindFilters, toSearchParams, withoutFacet } from './facets';
+import { FACETS, FACET_VALUES, activeFilterCount, parseSearchParams, toPagefindFilters, toSearchParams, withoutFacet } from './facets';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
-import { ALIAS_MARK, EXACT_FILTER, aliasValue, exactFilterValues, exactHash, exactKey, exactKeys, normaliseWord } from './normalise';
+import { LOCALE_CODES } from '@/i18n/locales';
+import { getMessages } from '@/i18n/messages';
+import { ALIAS_MARK, EXACT_FILTER, aliasValue, exactFilterValues, exactHash, exactKey, exactKeys, lookupValues, nameOnlyValues, normaliseWord, sharedNames } from './normalise';
 import { exactHits, excerptParts, excerptWithEllipses, facetCounts, isGenuineMatch, matchedWords, pinExact } from './pagefind';
 
 describe('search URL state', () => {
@@ -41,9 +43,16 @@ describe('search URL state', () => {
   });
 
   it('offers every entity kind plus articles, sources, learning paths and debates, and all five grades', () => {
-    expect(FACET_OPTIONS.kind.map((o) => o.value)).toEqual(expect.arrayContaining(['text', 'person', 'cosmology', 'article', 'source', 'learning-path', 'debate']));
-    expect(FACET_OPTIONS.kind.find((o) => o.value === 'debate')?.label).toBe('Debates');
-    expect(FACET_OPTIONS.grade.map((o) => o.value)).toEqual(['A', 'B', 'C', 'D', 'E']);
+    expect(FACET_VALUES.kind).toEqual(expect.arrayContaining(['text', 'person', 'cosmology', 'article', 'source', 'learning-path', 'debate']));
+    expect(FACET_VALUES.grade).toEqual(['A', 'B', 'C', 'D', 'E']);
+  });
+
+  it('has a label for every facet value in every language', () => {
+    for (const locale of LOCALE_CODES) {
+      const { labels, search } = getMessages(locale);
+      const shown = { kind: { ...labels.kind, ...search.ui.kind }, category: labels.category, grade: labels.grade, lens: labels.lens };
+      for (const f of FACETS) for (const value of FACET_VALUES[f]) expect(shown[f], `${locale} ${f}`).toHaveProperty([value], expect.stringMatching(/\S/));
+    }
   });
 });
 
@@ -183,6 +192,20 @@ describe('the exact filter written at index time', () => {
     expect(exactFilterValues(' . ', ['Ashoka'])).toEqual([aliasValue(exactHash('ashoka'))]);
   });
 
+  it('writes shared names and the bare name of a qualified title under a mark of their own', () => {
+    expect(sharedNames('Nala (king of Nishadha)', ['Nala'])).toEqual(['Nala', 'Nala']);
+    expect(sharedNames('नल (निषध के राजा)', ['Nala'])).toEqual(['Nala', 'नल']);
+    expect(sharedNames('Nala')).toEqual([]);
+    const [title, alias, shared, nameOnly] = lookupValues(exactHash('nala'));
+    expect(new Set([title[0], alias[0], shared[0], nameOnly[0]].filter((c) => !/[0-9a-z]/.test(c))).size).toBe(3);
+    expect(exactFilterValues('Nala (king of Nishadha)', ['Bahuka'], { shared: ['Nala', 'Nala'] })).toEqual([exactHash('nala king of nishadha'), aliasValue(exactHash('bahuka')), shared]);
+    // A name the record already has alone is not written again as shared.
+    expect(exactFilterValues('Mahavira (mathematician)', ['Mahāvīra'], { shared: ['Mahavira'] })).toEqual([exactHash('mahavira mathematician'), aliasValue(exactHash('mahavira'))]);
+    expect(nameOnlyValues(['Nala', 'nala'])).toEqual([nameOnly]);
+    const html = renderToStaticMarkup(createElement(SearchIndexMeta, { title: 'Angaraparna', shared: ['Chitraratha'], kind: 'person', filters: {} }));
+    expect(valuesIn(html)).toEqual([exactHash('angaraparna'), lookupValues(exactHash('chitraratha'))[2]]);
+  });
+
   it('writes a source title as an alternate name, so the record titled with that name pins before the book', () => {
     // A bibliography entry is titled with the name of the work it records; the archive record of the work is what
     // a reader who types the name means, so the source joins the pinned hits only as an alternate-name match.
@@ -210,23 +233,23 @@ describe('exact-name pinning', () => {
 
   it('moves an exact hit to the front and keeps the rest in ranked order', () => {
     const ranked = [r('lion-capital'), r('edict-xiii'), r('ashoka-in-india'), r('ashoka')];
-    expect(ids(pinExact(ranked, [r('ashoka', 'exact')]))).toEqual(['ashoka', 'lion-capital', 'edict-xiii', 'ashoka-in-india']);
+    expect(ids(pinExact(ranked, [[r('ashoka', 'exact')]]))).toEqual(['ashoka', 'lion-capital', 'edict-xiii', 'ashoka-in-india']);
   });
 
   it('uses the ranked result object, which carries the matched words, when there is one', () => {
     const ranked = [r('a'), r('b')];
-    expect(pinExact(ranked, [r('b', 'exact')])[0]).toBe(ranked[1]);
+    expect(pinExact(ranked, [[r('b', 'exact')]])[0]).toBe(ranked[1]);
   });
 
   it('orders several exact hits by rank, then appends hits the ranked results lack', () => {
     const ranked = [r('a'), r('b'), r('c'), r('d')];
     const exact = [r('x', 'exact'), r('d', 'exact'), r('b', 'exact'), r('y', 'exact')];
-    expect(ids(pinExact(ranked, exact))).toEqual(['b', 'd', 'x', 'y', 'a', 'c']);
+    expect(ids(pinExact(ranked, [exact]))).toEqual(['b', 'd', 'x', 'y', 'a', 'c']);
   });
 
   it('pins a hit found only through an alternate name, without duplicating anything', () => {
     const ranked = [r('src.asoka-and-the-decline'), r('src.asoka-edicts')];
-    const out = pinExact(ranked, [r('person.ashoka', 'exact'), r('person.ashoka', 'exact')]);
+    const out = pinExact(ranked, [[r('person.ashoka', 'exact'), r('person.ashoka', 'exact')]]);
     expect(ids(out)).toEqual(['person.ashoka', 'src.asoka-and-the-decline', 'src.asoka-edicts']);
     expect(out[0].from).toBe('exact');
   });
@@ -236,14 +259,14 @@ describe('exact-name pinning', () => {
     // fallback rank, and the first fragments rendered come from the pinned list.
     const ranked = [r('a'), r('b'), r('c'), r('d')];
     const exact = [r('x', 'exact'), r('d', 'exact'), r('b', 'exact'), r('y', 'exact')];
-    expect(ids(exactHits(pinExact(ranked, exact), exact))).toEqual(['b', 'd', 'x', 'y']);
-    expect(exactHits(pinExact(ranked, []), [])).toEqual([]);
+    expect(ids(exactHits(pinExact(ranked, [exact]), [exact]))).toEqual(['b', 'd', 'x', 'y']);
+    expect(exactHits(pinExact(ranked, [[]]), [[]])).toEqual([]);
   });
 
   it('pages through more exact hits than the first batch without repeating or skipping one', () => {
     const exact = ['h', 'g', 'f', 'e', 'd', 'c', 'b', 'a'].map((id) => r(id, 'exact'));
-    const pinned = pinExact(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'z'].map((id) => r(id)), exact);
-    const results = exactHits(pinned, exact);
+    const pinned = pinExact(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'z'].map((id) => r(id)), [exact]);
+    const results = exactHits(pinned, [exact]);
     const firstBatch = pinned.slice(0, 6);
     // "Show more" continues from the number of results already shown.
     const shown = [...firstBatch, ...results.slice(firstBatch.length)];
@@ -252,7 +275,7 @@ describe('exact-name pinning', () => {
 
   it('counts an exact hit listed twice once', () => {
     const exact = [r('b', 'exact'), r('b', 'exact')];
-    expect(ids(exactHits(pinExact([r('a'), r('b')], exact), exact))).toEqual(['b']);
+    expect(ids(exactHits(pinExact([r('a'), r('b')], [exact]), [exact]))).toEqual(['b']);
   });
 
   it('puts hits titled with the query before hits that have it only as an alternate name', () => {
@@ -260,22 +283,31 @@ describe('exact-name pinning', () => {
     const ranked = [r('src.mahavira-ganita'), r('person.mahavira-mathematician'), r('person.mahavira')];
     const exact = [r('person.mahavira-mathematician', 'exact'), r('person.mahavira', 'exact')];
     const titled = [r('person.mahavira', 'exact')];
-    expect(ids(pinExact(ranked, exact, titled))).toEqual(['person.mahavira', 'person.mahavira-mathematician', 'src.mahavira-ganita']);
+    expect(ids(pinExact(ranked, [titled, exact]))).toEqual(['person.mahavira', 'person.mahavira-mathematician', 'src.mahavira-ganita']);
     // Without the title lookup every hit counts as one group, ordered by rank.
-    expect(ids(pinExact(ranked, exact))).toEqual(['person.mahavira-mathematician', 'person.mahavira', 'src.mahavira-ganita']);
+    expect(ids(pinExact(ranked, [exact]))).toEqual(['person.mahavira-mathematician', 'person.mahavira', 'src.mahavira-ganita']);
   });
 
   it('orders titled hits the ranked results lack before ranked alternate-name hits', () => {
     const ranked = [r('alias-a'), r('other')];
     const exact = [r('alias-a', 'exact'), r('titled-x', 'exact')];
-    const out = pinExact(ranked, exact, [r('titled-x', 'exact')]);
+    const groups = [[r('titled-x', 'exact')], exact];
+    const out = pinExact(ranked, groups);
     expect(ids(out)).toEqual(['titled-x', 'alias-a', 'other']);
-    expect(ids(exactHits(out, exact))).toEqual(['titled-x', 'alias-a']);
+    expect(ids(exactHits(out, groups))).toEqual(['titled-x', 'alias-a']);
+  });
+
+  it('lists every bearer of a name before partial matches: titled, then alone, then shared, then only named by a lineage', () => {
+    // The live case: "nala" ranked Nalanda and Nalakubara above the Nala of Nishadha, who shares the name.
+    const ranked = [r('nalanda'), r('member-nala'), r('nalakubara'), r('nala-of-nishadha'), r('nala')];
+    const lineage = [r('member-nala', 'exact'), r('nala', 'exact'), r('nala-of-nishadha', 'exact')];
+    expect(ids(pinExact(ranked, [[r('nala', 'exact')], [], [r('nala-of-nishadha', 'exact')], lineage]))).toEqual(['nala', 'nala-of-nishadha', 'member-nala', 'nalanda', 'nalakubara']);
   });
 
   it('changes nothing without an exact hit', () => {
     const ranked = [r('a'), r('b')];
     expect(pinExact(ranked, [])).toBe(ranked);
-    expect(pinExact([], [r('a')]).map((x) => x.id)).toEqual(['a']);
+    expect(pinExact(ranked, [[], []])).toBe(ranked);
+    expect(pinExact([], [[r('a')]]).map((x) => x.id)).toEqual(['a']);
   });
 });

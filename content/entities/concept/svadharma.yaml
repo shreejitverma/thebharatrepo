@@ -1,0 +1,97 @@
+id: concept.svadharma
+type: concept
+kind: dharma
+names:
+  en: "Svadharma"
+  iast: "Svadharma"
+  native: "स्वधर्म"
+  alternates:
+    - "One's own dharma"
+summary: >-
+  Svadharma, one's own dharma, is the duty that belongs to a person by birth, station or nature. The Bhagavad
+  Gita grounds Arjuna's obligation to fight in it and says that one's own duty done imperfectly is better than
+  another's done well. The text ties it to the four varnas and to innate nature; later readers have weighed the
+  two differently.
+summaries:
+  kids: >-
+    Svadharma means the duty that is truly yours. In the Bhagavad Gita Krishna tells Arjuna that doing your
+    own duty, even with mistakes, is better than copying someone else's perfectly.
+  teen: >-
+    What makes a duty yours: your birth, your job or your character? The Gita links duty both to the four
+    varnas and to a person's nature. In another part of the Mahabharata a sage says that varnas came from what
+    people do and that conduct, not birth, shows who is a Brahmin. The epic lets these voices stand side by
+    side.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna tells Arjuna that, looking to his own dharma, he should not waver, since for a Kshatriya
+      nothing is better than a battle that accords with dharma. Twice in the dialogue he says that one's own
+      dharma, even with defects, is better than another's well performed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.25.35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.47" }
+  - text: >-
+      The Gita says that the four varnas were created by Krishna with a division of gunas and works, and
+      lists the works of Brahmins, Kshatriyas, Vaishyas and Shudras as arising from their nature: for
+      Shudras, work that consists of service. Each person reaches perfection by worshipping through his own
+      work the one from whom all beings come.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.26.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.40.41-46" }
+  - text: >-
+      The same idea is argued elsewhere in the epic by those whose work is despised. The hunter of Mithila,
+      reproached by a Brahmin for selling meat, answers that it is the trade of his family and his own
+      dharma, and that to abandon one's own work is seen to be against dharma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.18-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.199.14-15" }
+  - text: >-
+      The Shanti Parvan records a doubt about the scheme itself. Bharadvaja asks how varnas can be told
+      apart when desire, anger, hunger and toil affect everyone. Bhrigu replies that there is no distinction
+      of varnas, since the whole world was created as Brahmins and came to be varnas through works, and that
+      conduct shows who is a Brahmin or a Shudra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.181.6-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.182.1-8" }
+  - text: >-
+      Shankara explains the division by the proportion of gunas in each varna, and compares one who does the
+      duty set by his nature to a worm that is not harmed by the poison it is born in. Since no one who
+      lacks knowledge of the self can stop acting, one's own duty should not be given up even if faulty.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 4.13 and 18.47-48" }
+  - text: >-
+      Ramanuja takes one's own dharma in 3.35 to be karma-yoga, which comes naturally to an embodied person,
+      and another's dharma to be the path of knowledge, which is hard for one tied to matter.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 3.35 and 18.47-48" }
+  - text: >-
+      Abhinavagupta explains one's own duty as something rooted in the heart as a natural taste, without
+      which no creature is born, and which therefore cannot be given up.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 3.34-35" }
+  - text: >-
+      P. V. Kane, in his history of Hindu law, sets such passages side by side. He cites several from the
+      Mahabharata, among them the Brahmin Kaushika's words to the hunter, for which truthfulness,
+      self-restraint and conduct rather than birth make a Brahmin.
+    grade: B
+    sources:
+      - { id: src.kane-1941-history-of-dharmasastra-vol-2-part-1, locator: "p. 101" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.31" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "2.31-33, 3.35 and 18.41-48" }
+  - { kind: related-to, target: concept.nishkama-karma, note: "How one's own duty is to be done" }
+tags: [mahabharata, bhagavad-gita, dharma, varna, ethics]
+review: { status: draft, author: claude-opus-5-6 }

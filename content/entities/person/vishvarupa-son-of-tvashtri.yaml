@@ -1,0 +1,62 @@
+id: person.vishvarupa-son-of-tvashtri
+type: person
+kind: person
+names:
+  en: "Vishvarupa (son of Tvashtri)"
+  iast: "Viśvarūpa Tvāṣṭra"
+  native: "विश्वरूप"
+  shared:
+    - "Vishvarupa"
+    - "Trishiras"
+  qualifier: "three-headed son of Tvashtri, killed by Indra"
+summary: >-
+  Vishvarupa, also called Trishiras, is the three-headed son of Tvashtri. With one mouth he recites the Vedas, with
+  one he drinks, and with the third he seems to swallow the directions. Indra, afraid that he will take his place,
+  sends apsarases to distract him and then kills him with the thunderbolt.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The apsarases cannot move him. Even dead he blazes, and Indra persuades a carpenter at work nearby to cut off
+      his heads with an axe, promising him a share in sacrifices. Partridges and other birds fly out of the mouths.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.3-38" }
+  - text: >-
+      Krishna gives Arjuna another account: Vishvarupa, priest of the gods and sister's son of the asuras, gives the
+      gods their share openly and the asuras theirs in secret, and falls for the apsarases before he turns on Indra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.17-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.3" }
+bonds:
+  - bond: child-of
+    target: person.tvashtri
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.shalya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.3" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.shalya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.22-24" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.27" }
+tags:
+  - mahabharata
+  - sub-tale
+  - asura
+review:
+  status: draft
+  author: claude-opus-5-6

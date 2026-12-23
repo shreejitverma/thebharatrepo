@@ -73,6 +73,7 @@ relations:
   - { kind: related-to, target: person.nivatakavacha, note: "The clan Arjuna destroys." }
   - { kind: related-to, target: person.kalakeya, note: "The Kalakeyas hold Hiranyapura with the Paulomas." }
   - { kind: succeeded, target: event.arjuna-in-indras-heaven }
+  - { kind: related-to, target: artifact.devadatta-conch, note: "Given to Arjuna by the gods for this fight (3.165.22)" }
 tags:
   - mahabharata
   - vana

@@ -50,12 +50,22 @@ claims:
     grade: C
     sources:
       - { id: src.sankalia-1982-ramayana-historical-perspective, locator: "p. 32" }
+  - text: >-
+      In the Mahabharata Girivraja in Magadha is Jarasandha's city, guarded by five mountains, Vaihara,
+      Varaha, Vrishabha, Rishigiri and Chaityaka; Krishna, Bhima and Arjuna, dressed as brahmins, break down
+      the peak of Chaityaka and enter it to challenge him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.18.21-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.19.1-19" }
 relations:
   - { kind: related-to, target: polity.magadha, note: "The text sets Vasu's Girivraja in the Magadha country; the archive's polity record is the historical kingdom." }
   - { kind: related-to, target: person.vasu-son-of-kusha }
+  - { kind: related-to, target: person.jarasandha, note: "King of the city in the Mahabharata." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.31.5" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.62" }
 tags: [ramayana, city, magadha]
 review: { status: draft, author: claude-opus-5-5 }

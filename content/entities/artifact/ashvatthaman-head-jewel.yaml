@@ -1,0 +1,44 @@
+id: artifact.ashvatthaman-head-jewel
+type: artifact
+kind: dharma
+names:
+  en: "Head jewel of Ashvatthaman"
+  iast: "Aśvatthāmno maṇi"
+  native: अश्वत्थाम्नो मणि
+summary: >-
+  In the Mahabharata, the jewel Ashvatthaman is born with on his head. After the night raid he gives it up as the
+  price of his life; Bhima takes it to Draupadi, and at her word Yudhishthira wears it.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Vyasa tells Ashvatthaman to hand over the jewel on his head and keep his life. Ashvatthaman says it is
+      worth more than all the wealth of the Pandavas and Kauravas, since its wearer need fear no weapon,
+      disease or hunger, nor gods, danavas, nagas, rakshasas or thieves.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.27-31" }
+  - text: >-
+      He gives up the jewel he was born with and goes away to the forest in the sight of the Pandavas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.19-21" }
+  - text: >-
+      Bhima gives it to Draupadi, who had sat down to fast to death for her sons. She says the debt is paid
+      and the teacher's son is her teacher too, and asks that the king wear it; Yudhishthira sets it on his
+      head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.25-35" }
+relations:
+  - { kind: related-to, target: person.ashvatthaman, note: "Born with it." }
+  - { kind: related-to, target: person.draupadi, note: "Receives it for her sons." }
+  - { kind: related-to, target: person.yudhishthira, note: "Wears it." }
+  - { kind: related-to, target: person.bhima, note: "Brings it to her." }
+  - { kind: related-to, target: event.ashvatthama-attacks-camp, note: "The price of the raid." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.15.27" }
+tags: [mahabharata, jewel]
+review: { status: draft, author: claude-opus-5-6 }

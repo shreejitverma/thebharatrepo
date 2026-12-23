@@ -74,6 +74,7 @@ relations:
   - { kind: related-to, target: person.yudhishthira }
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: event.pandavas-enter-kamyaka-forest, note: "The passage turns on the food the Sun granted." }
+  - { kind: related-to, target: artifact.draupadi-vessel-of-the-sun, note: "The pot the Sun gave, in which Krishna finds a scrap (3 App.I.25.99-105)" }
 tags:
   - mahabharata
   - vana

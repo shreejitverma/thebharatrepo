@@ -1,0 +1,43 @@
+id: person.kuvalashva
+type: person
+kind: person
+names:
+  en: "Kuvalashva"
+  iast: "Kuvalāśva"
+  native: "कुवलाश्व"
+  alternates:
+    - "Dhundhumara"
+    - "Kuvalayashva"
+  qualifier: "Ikshvaku king of Ayodhya, called Dhundhumara"
+summary: >-
+  Kuvalashva, son of Brihadashva, is an Ikshvaku king of Ayodhya whom Markandeya calls greater than his father.
+  Filled with Vishnu's power, he digs the asura Dhundhu out of a sea of sand with his twenty-one thousand sons,
+  kills him, and is known from then on as Dhundhumara, "slayer of Dhundhu".
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      All but three of his sons are burnt by the fire from Dhundhu's mouth. The king drinks up the flood that pours
+      from the asura's body, puts out the fire with the water, and burns him with the weapon of Brahma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.18-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.34" }
+  - text: >-
+      Offered a boon, he asks to be generous to brahmins and unconquered by enemies, to be Vishnu's friend, to bear
+      no malice to any creature, to delight in dharma and to live in heaven for ever.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.195.30-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.192.4" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ikshvaku
+  - ayodhya
+review:
+  status: draft
+  author: claude-opus-5-6

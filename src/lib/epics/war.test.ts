@@ -13,7 +13,7 @@ import { kinshipOf } from '../content/kinship';
 import type { ContentGraph } from '../content/load';
 import { hubData, hubHasContent, hubStory, hubTellings } from './hub-data';
 import { MAHABHARATA, RAMAYANA, warHref } from './hubs';
-import { corpusWars, warDayCount, warriors } from './war';
+import { corpusWars, dayRuns, gather, leadersByCommand, warDayCount, warHasContent, warriors, type WarDay } from './war';
 
 const DAY = 'event.fixture-war-day-01';
 const WAR = 'event.fixture-war';
@@ -72,6 +72,76 @@ describe('the war of a corpus', () => {
   it('is empty for a corpus with no battle days', () => {
     expect(corpusWars(familyGraph(), kinshipOf(familyGraph()), 'ramayana')).toEqual([]);
     expect(warriors([])).toEqual([]);
+  });
+});
+
+describe('a war with an order of battle', () => {
+  const g = epicGraph();
+  const kinship = kinshipOf(g);
+  const without = (test: (id: string) => boolean): ContentGraph => ({ ...g, entities: new Map([...g.entities].filter(([id]) => !test(id))) });
+
+  it('carries it, and is shown, indexed and linked before its first day is entered', () => {
+    expect(corpusWars(g, kinship, 'mahabharata')[0].order).toBe(g.ordersOfBattle.get(WAR));
+    const early = without((id) => id === DAY);
+    const [war] = corpusWars(early, kinship, 'mahabharata');
+    expect(war).toMatchObject({ id: WAR, days: [], warriors: [] });
+    expect(war.order).toBeDefined();
+    expect(warHasContent([war])).toBe(true);
+    expect(publicPages(early).map((p) => p.path)).toContain(warHref(MAHABHARATA));
+    // With neither a day nor an order of battle there is no war to show, and the page is out of the sitemap.
+    const none: ContentGraph = { ...early, entities: new Map(early.entities), ordersOfBattle: new Map() };
+    expect(corpusWars(none, kinship, 'mahabharata')).toEqual([]);
+    expect(publicPages(none).map((p) => p.path)).not.toContain(warHref(MAHABHARATA));
+  });
+
+  it('is of the corpus of its war only', () => {
+    expect(corpusWars(g, kinship, 'ramayana')).toEqual([]);
+  });
+
+  it('lists the sides of every day in its own order', () => {
+    const day = g.entities.get(DAY)!;
+    const turned = { ...day, battle: { ...day.battle!, commanders: [...day.battle!.commanders].reverse(), formations: [] } };
+    const sides = (graph: ContentGraph) => corpusWars(graph, kinship, 'mahabharata')[0].days[0].sides;
+    const swapped: ContentGraph = { ...g, entities: new Map([...g.entities, [DAY, turned]]) };
+    expect(sides(swapped)).toEqual(['fixture-lunar', 'fixture-rival']);
+    expect(sides({ ...swapped, ordersOfBattle: new Map() })).toEqual(['fixture-rival', 'fixture-lunar']);
+  });
+
+  it('gives a slayer who commands no day the side it lists, and never a second side to one who commands', () => {
+    const [war] = corpusWars(g, kinship, 'mahabharata');
+    const sides = Object.fromEntries(war.warriors.map((w) => [w.id, w.sides]));
+    expect(sides).toEqual({ [f('garen')]: ['fixture-lunar'], [f('kesh')]: ['fixture-lunar'], [f('tovan')]: ['fixture-rival'], [f('ivar')]: [], [f('osha')]: [] });
+  });
+
+  it('puts who commands the host first, then the divisions, then the rest', () => {
+    const side = g.ordersOfBattle.get(WAR)!.sides[0];
+    const { commanders, others } = leadersByCommand({ leaders: [...side.leaders].reverse() });
+    expect(commanders.map((l) => l.person)).toEqual([f('garen'), f('kesh')]);
+    expect(others.map((l) => l.name?.en)).toEqual(['Fixture Sumar']);
+  });
+});
+
+describe('a war of many days', () => {
+  const day = (n: number, deaths: WarDay['deaths'] = []): WarDay => ({ id: `event.day-${n}`, day: n, commanders: [{ side: 'a', person: 'person.x' }], formations: [], sides: ['a'], deaths });
+
+  it('reads consecutive days as one run', () => {
+    expect(dayRuns([])).toEqual([]);
+    expect(dayRuns([3, 1, 2, 2, 5, 17, 18])).toEqual([[1, 3], [5, 5], [17, 18]]);
+  });
+
+  it('gathers what says the same thing of several people, in order of first appearance', () => {
+    expect(gather([1, 4, 3, 6], (n) => String(n % 2))).toEqual([[1, 3], [4, 6]]);
+  });
+
+  it('keeps a death the record gives on none of the days apart, with its event when it names one', () => {
+    const deathsOf = new Map([
+      ['person.x', [{ slayer: 'person.y', telling: MAIN, event: 'event.night-raid' }, { slayer: 'person.z', telling: MAIN, event: 'event.day-2' }]],
+      ['person.unnamed', [{ slayer: 'person.y', telling: MAIN }]],
+    ]);
+    const all = warriors([day(1), day(2, [{ victim: 'person.x', slayer: 'person.z', telling: MAIN, sources: [] }])], undefined, deathsOf);
+    expect(all.map((w) => w.id)).toEqual(['person.x', 'person.z']);
+    expect(all[0]).toMatchObject({ fell: [{ day: 2, slayer: 'person.z' }], elsewhere: [{ slayer: 'person.y', event: 'event.night-raid' }] });
+    expect(all[1].elsewhere).toEqual([]);
   });
 });
 

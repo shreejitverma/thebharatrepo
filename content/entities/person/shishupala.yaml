@@ -16,7 +16,7 @@ summary: >-
   pardon a hundred of his offences. At Yudhishthira's Rajasuya he objects to the first honour given to Krishna and
   insults him, and Krishna cuts off his head with his discus.
 datings:
-  - { profile: mbh-war, phase: lunar-line }
+  - { profile: mbh-war, phase: pandava-generation }
 claims:
   - text: >-
       The account of the portions says that Diti's son Hiranyakashipu was born among men as Shishupala.
@@ -62,6 +62,7 @@ bonds:
   - bond: slain-by
     target: person.krishna
     telling: mbh-ce
+    event: event.shishupala-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.21-25" }
   - bond: kin-of
@@ -71,6 +72,18 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-20" }
     note: His mother Shrutashrava is Shura's daughter.
+  - bond: ally-of
+    target: person.jarasandha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.9" }
+    note: Krishna says he had become the commander of Jarasandha's army.
+  - bond: incarnation-of
+    target: person.hiranyakashipu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.5" }
 tags:
   - mahabharata
   - chedi

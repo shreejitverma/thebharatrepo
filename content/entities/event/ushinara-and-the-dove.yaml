@@ -1,0 +1,68 @@
+id: event.ushinara-and-the-dove
+type: event
+kind: event
+names:
+  en: "Ushinara gives his flesh for a dove"
+  iast: "Śyenakapotīya"
+  native: "श्येनकपोतीय"
+summary: >-
+  Beside the Yamuna Lomasha tells Yudhishthira how Indra and Agni tested King Ushinara. Agni, as a dove, flies to
+  the king's lap from Indra, who chases it as a hawk and claims it as his food. The king will not give up a creature
+  that has come to him for shelter. He cuts off his own flesh to match its weight, and at last climbs onto the
+  scale.
+summaries:
+  kids: >-
+    A frightened dove flew to a king to escape a hawk. The king would not give it up, but the hawk was hungry too.
+    So the king offered some of his own flesh instead. The birds were really gods, testing how kind he was.
+  teen: >-
+    The hawk is not a villain. It has a good argument: animals must eat, and saving one life costs others. The king
+    cannot refute it, so he pays the price himself. The epic's summary of contents, and Bhishma when he recalls
+    the story, call the king Shibi, but in Lomasha's telling he is Ushinara, king of the Shibis.
+region: "The Yamuna in epic geography"
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The hawk argues that by saving one bird the king will starve another and its family, and that a duty which
+      blocks another duty is no duty. The king admires the reasoning and still will not hand the dove over.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.131.1-21" }
+  - text: >-
+      However much flesh he adds, the dove outweighs it. When he steps onto the scale himself, the two reveal who
+      they are and promise that his fame will last as long as people tell of him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.131.22-30" }
+  - text: >-
+      The Adi Parvan's summary of contents lists this story with Shibi as the king and with Dharma beside Indra and
+      Agni, and in the Anushasana Parvan Bhishma, recalling Lomasha's words, says that Shibi gave his life for a
+      dove. The story itself names Ushinara, who rules the Shibis. In Narada's story of Galava a King Ushinara is
+      Shibi's father; the text does not say that the two Ushinaras are one.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.115" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130.17-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.131.20-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.66.9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.115" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130-131" }
+sequence: { corpus: mahabharata, book: 3, order: 130 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.ushinara }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.agni }
+  - { kind: related-to, target: person.shibi, note: "Named as the king in the summary of contents (1.2.115) and by Bhishma (13.66.9)" }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

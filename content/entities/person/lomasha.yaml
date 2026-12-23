@@ -1,0 +1,47 @@
+id: person.lomasha
+type: person
+kind: person
+names:
+  en: "Lomasha"
+  iast: "Lomaśa"
+  native: "लोमश"
+  alternates:
+    - "Romasha"
+  qualifier: "seer who guides the Pandavas on their pilgrimage"
+summary: >-
+  Lomasha is the seer who brings the Pandavas news of Arjuna from Indra's heaven and then leads them from one sacred
+  place to the next. At each he tells Yudhishthira what happened there: the stories of Agastya, Rishyashringa,
+  Chyavana, Mandhata, Ushinara, Ashtavakra and Yavakrita are all in his voice.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Visiting Indra, he is surprised to find Arjuna sharing the god's seat, and is asked to go down and look after
+      Yudhishthira on his journey to the holy places.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.45.9-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.89.1-21" }
+  - text: >-
+      Yudhishthira's questions set him telling: why Agastya destroyed Vatapi, how Vindhya grew, how a seer was born of
+      a doe, how Chyavana stopped Indra's arm. Several answers end by pointing to the place itself and its bathing
+      place.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.2-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.102.1-2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.6-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.121.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.110" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+  - narrator
+review:
+  status: draft
+  author: claude-opus-5-6

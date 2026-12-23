@@ -1,0 +1,70 @@
+id: event.agastya-weds-lopamudra
+type: event
+kind: event
+names:
+  en: "Agastya weds Lopamudra and digests Vatapi"
+  iast: "Agastyopākhyāna"
+  native: "अगस्त्योपाख्यान"
+summary: >-
+  At Agastya's hermitage Lomasha tells Yudhishthira how the seer, begged by his ancestors for a son, shapes a
+  perfect woman and gives her to the childless king of Vidarbha to raise as his daughter. He marries her as
+  Lopamudra. When she asks for the comforts of her father's house before she will bear a child, he goes to the asura
+  Ilvala for wealth and eats his brother Vatapi.
+summaries:
+  kids: >-
+    The wise Agastya married Princess Lopamudra, who wanted a home as nice as her father's before having a child. To
+    find riches he visited a demon who tricked guests with a magic ram. Agastya simply digested the ram, and the
+    demon gave him gold.
+  teen: >-
+    Lopamudra negotiates. She accepts the hard life of a seer's wife, but on having a child she sets her own terms
+    and will not let him pay with his merit. Agastya, for his part, will take no king's money that would leave the
+    king's people short. The demon who kills his guests is the only one with wealth to spare.
+region: "Vidarbha, Gangadvara and Manimati in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Lopamudra tells her frightened father to give her to the seer and save himself. She puts off her fine clothes
+      for bark and shares her husband's austerities. When he calls her to his bed she asks that he first come to her
+      adorned, on a couch such as she had at home, without spending his merit to get it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.95.1-24" }
+  - text: >-
+      Agastya asks three kings for whatever they can spare without hurting others. Their accounts show income equal
+      to spending, so he takes nothing, and the kings go with him to the rich Ilvala.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.96.1-20" }
+  - text: >-
+      Ilvala serves Vatapi, cooked as a ram, and calls him to come out. Agastya has already digested him. The
+      frightened asura gives the kings and the seer cattle, gold and a golden chariot. In this telling Ilvala is
+      left alive, while in Rama's account in the Valmiki Ramayana Agastya burns him with a look.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.1-16" }
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.60-64" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94-97" }
+sequence: { corpus: mahabharata, book: 3, order: 94 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.lopamudra }
+  - { kind: related-to, target: person.ilvala }
+  - { kind: related-to, target: person.vatapi }
+  - { kind: related-to, target: person.dridhasyu }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+  - { kind: related-to, target: event.vatapi-ilvala-tale, note: "The Valmiki Ramayana's telling of Vatapi and Ilvala" }
+  - { kind: related-to, target: event.agastya-drinks-the-ocean, note: "The next story of Agastya that Lomasha tells" }
+tags:
+  - mahabharata
+  - sub-tale
+  - agastya
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -7,7 +7,7 @@
 
 import { GRADES, isTraditional, type DatingMethod, type Grade } from './labels';
 import { rankDatings } from './lens';
-import { type CitationRef, type Claim, type Correction, type Dating, type Entity, type Extent, type Route } from './schema';
+import { type Battle, type Bond, type CitationRef, type Claim, type Correction, type Dating, type Entity, type Extent, type Origin, type Route } from './schema';
 import type { Article, DebateDoc, LearningPathDoc } from './load';
 import { publishedDebates } from './debates';
 
@@ -85,7 +85,7 @@ export function backlinkLabel(i: number): string {
 // ---------- Reverse index: what cites each source ----------
 
 /**
- * One dating, claim, extent or route of an entity that cites the source. A context that cites the same source more than
+ * One dating, claim, extent, route, bond, birth (`origin`) or battle formation of an entity that cites the source. A context that cites the same source more than
  * once (a dating citing two passages of one edition) is one context with every distinct locator, in order of first use.
  */
 export type EntityContext = { index: number; locators: string[] } & (
@@ -93,7 +93,29 @@ export type EntityContext = { index: number; locators: string[] } & (
   | { kind: 'claim'; claim: Claim }
   | { kind: 'extent'; extent: Extent }
   | { kind: 'route'; route: Route }
+  | { kind: 'bond'; bond: Bond }
+  | { kind: 'origin'; origin: Origin }
+  | { kind: 'formation'; formation: Battle['formations'][number] }
 );
+
+/** What of one record cites a source: how many of its statements of each kind, and every distinct place they cite. */
+export interface ContextSummary {
+  kind: EntityContext['kind'];
+  count: number;
+  locators: string[];
+}
+
+/** The contexts of a record by kind, in order of first appearance. No place is lost: each kind keeps every distinct locator. */
+export function summarizeContexts(contexts: readonly EntityContext[]): ContextSummary[] {
+  const byKind = new Map<EntityContext['kind'], ContextSummary>();
+  for (const c of contexts) {
+    let s = byKind.get(c.kind);
+    if (!s) byKind.set(c.kind, (s = { kind: c.kind, count: 0, locators: [] }));
+    s.count++;
+    for (const l of c.locators) if (!s.locators.some((seen) => locatorKey(seen) === locatorKey(l))) s.locators.push(l);
+  }
+  return [...byKind.values()];
+}
 
 export interface EntityCitation {
   entity: Entity;
@@ -212,6 +234,9 @@ export function buildCitationIndex(g: {
     e.claims.forEach((c, i) => c.sources.forEach((s) => push(s, { kind: 'claim', index: i, claim: c, locators: [] })));
     e.extents?.forEach((x, i) => x.sources.forEach((s) => push(s, { kind: 'extent', index: i, extent: x, locators: [] })));
     e.routes?.forEach((r, i) => r.sources.forEach((s) => push(s, { kind: 'route', index: i, route: r, locators: [] })));
+    e.bonds?.forEach((b, i) => b.sources.forEach((s) => push(s, { kind: 'bond', index: i, bond: b, locators: [] })));
+    e.origin?.sources.forEach((s) => push(s, { kind: 'origin', index: 0, origin: e.origin!, locators: [] }));
+    e.battle?.formations.forEach((f, i) => f.sources.forEach((s) => push(s, { kind: 'formation', index: i, formation: f, locators: [] })));
     for (const [id, contexts] of perSource) slot(id).entities.push({ entity: e, contexts });
   }
 

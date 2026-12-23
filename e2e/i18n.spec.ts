@@ -297,10 +297,8 @@ test.describe('translated and untranslated content', () => {
     expect(hindi.routes).toBeGreaterThan(0);
 
     await page.goto(`/hi${ROUTES_SOURCE}`);
-    const cited = page.locator('.cited-by__what');
-    await expect(cited.filter({ hasText: 'मानचित्र पर मार्ग' }).first()).toBeVisible();
-    await expect(cited.filter({ hasText: 'मानचित्र पर विस्तार' }).first()).toBeVisible();
-    await expect(page.locator('.main-content')).toContainText('उत्तरापथ, व्यापार मार्ग');
+    await expect(page.locator('.cited-by')).toContainText('मानचित्र पर मार्ग');
+    await expect(page.locator('.cited-by')).toContainText('मानचित्र पर विस्तार');
 
     await page.goto(ROUTES_ENTITY);
     await expect(routes.locator('h2')).toHaveText('Routes on the map');
@@ -407,22 +405,22 @@ test.describe('search engines', () => {
 
   test('a source page is indexable in English only, and only when cited at least twice; no source page names another language', async ({ page, request }) => {
     const robots = page.locator('meta[name="robots"]');
-    const records = page.locator('section.source-records');
-    // Cited by many records: the English page is indexable and lists them with their dating and summary.
+    const records = page.locator('.cited-by a[href^="/archive/"]');
+    // Cited by many records: the English page is indexable and lists them.
     await page.goto(ROUTES_SOURCE);
     await expect(robots).toHaveCount(0);
     expect(await alternates(page)).toEqual({});
     expect(await canonical(page)).toBe(ROUTES_SOURCE);
-    await expect(records.locator('h2')).toHaveText('Archive records that cite this source');
-    const first = records.locator('.source-records__list > li').first();
-    await expect(first.locator('a')).toHaveAttribute('href', /^\/archive\/[a-z]+\/[a-z0-9-]+$/);
-    await expect(first.locator('.source-records__summary')).toHaveText(/\S{3,}/);
-    // The same data under Hindi labels: noindex, still followed, with no records block and no English alternate.
+    // Each citing record once, in one list.
+    const hrefs = await records.evaluateAll((links) => links.map((l) => l.getAttribute('href')));
+    expect(hrefs.length).toBeGreaterThan(1);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    // The same data under Hindi labels: noindex, still followed, with no English alternate.
     await page.goto(`/hi${ROUTES_SOURCE}`);
     await expect(robots).toHaveAttribute('content', 'noindex, follow');
     expect(await alternates(page)).toEqual({});
     expect(await canonical(page)).toBe(`/hi${ROUTES_SOURCE}`);
-    await expect(records).toHaveCount(0);
+    await expect(page.locator('.cited-by a[href^="/hi/archive/"]')).toHaveCount(hrefs.length);
     await expect(page.locator('#cited-by')).toBeVisible();
     // A work cited once, taken from the bibliography, which still links it: noindex, unchanged, and still served as Markdown.
     const thin = (await (await request.get('/sources')).text()).match(/<a [^>]*href="(\/sources\/[a-z0-9-]+)"[^>]*>source record, cited by 1 item<\/a>/)?.[1];
@@ -431,7 +429,7 @@ test.describe('search engines', () => {
     await expect(robots).toHaveAttribute('content', 'noindex, follow');
     expect(await alternates(page)).toEqual({});
     expect(await canonical(page)).toBe(thin);
-    await expect(records).toHaveCount(0);
+    await expect(page.locator('#cited-by')).toBeVisible();
     await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', new RegExp(`${thin}\\.md$`));
     expect((await request.get(`${thin}.md`)).status()).toBe(200);
   });

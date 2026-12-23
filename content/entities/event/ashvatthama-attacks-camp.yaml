@@ -47,5 +47,8 @@ relations:
   - { kind: related-to, target: person.shrutakirti-son-of-arjuna }
   - { kind: related-to, target: person.shatanika-son-of-nakula }
   - { kind: related-to, target: person.shrutasena-son-of-sahadeva }
+  - { kind: related-to, target: person.ashvatthaman, note: "Leads the raid (10.8.5-12)" }
+  - { kind: related-to, target: person.kripa, note: "Waits at the gate of the camp (10.8.5)" }
+  - { kind: related-to, target: person.kritavarman, note: "Waits at the gate of the camp (10.8.5)" }
 tags: ["itihasa", "mahabharata"]
 review: { status: draft, author: "codex-gpt-6" }

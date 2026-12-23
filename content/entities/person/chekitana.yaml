@@ -1,0 +1,45 @@
+id: person.chekitana
+type: person
+kind: person
+names:
+  en: Chekitana
+  iast: Cekitāna
+  native: चेकितान
+  qualifier: "Vrishni warrior on the Pandava side"
+summary: >-
+  Chekitana is a Vrishni chariot warrior who fights for the Pandavas, named by Yudhishthira among the seven leaders
+  of their army. He duels Kripa on the seventh day of the war until both fall senseless, and on the last day
+  Duryodhana kills him with a lance.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Yudhishthira names him among the seven leaders of the Pandava divisions, and Sanjaya calls him a Vrishni when
+      he fights Kripa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.4-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.80.20" }
+  - text: >-
+      On the eighteenth day Duryodhana leads a charge and pierces his heart with a lance, and he falls in his
+      chariot, covered with blood.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.11.29-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.10" }
+bonds:
+  - bond: slain-by
+    target: person.duryodhana
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.11.30-32" }
+tags:
+  - mahabharata
+  - yadava
+review:
+  status: draft
+  author: claude-opus-5-6

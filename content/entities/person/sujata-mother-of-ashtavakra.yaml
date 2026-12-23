@@ -1,0 +1,45 @@
+id: person.sujata-mother-of-ashtavakra
+type: person
+kind: person
+names:
+  en: "Sujata (mother of Ashtavakra)"
+  iast: "Sujātā Auddālakī"
+  native: "सुजाता"
+  shared:
+    - "Sujata"
+  qualifier: "daughter of Uddalaka, mother of Ashtavakra"
+summary: >-
+  Sujata is Uddalaka's daughter, given to his pupil Kahoda. Near her time and without means, she asks her husband to
+  find money, and he does not come back. On her father's advice she keeps the truth from her son Ashtavakra until he
+  asks her where his father is.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Afraid of a curse, she tells the twelve-year-old Ashtavakra everything, and he sets out for Janaka's
+      sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.11-19" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.7" }
+bonds:
+  - bond: child-of
+    target: person.aruni-panchalya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.6-7" }
+    note: >-
+      Lomasha calls her father Uddalaka. The Adi Parvan gives that name to Aruni Panchalya (1.3.29); this story does
+      not say that he is meant.
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

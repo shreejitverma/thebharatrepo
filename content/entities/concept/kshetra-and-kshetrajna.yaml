@@ -1,0 +1,80 @@
+id: concept.kshetra-and-kshetrajna
+type: concept
+kind: dharma
+names:
+  en: "Kshetra and kshetrajna"
+  iast: "Kṣetra-kṣetrajña"
+  native: "क्षेत्र-क्षेत्रज्ञ"
+  alternates:
+    - "The field and the knower of the field"
+summary: >-
+  Kshetra, the field, and kshetrajna, the knower of the field, are the terms with which the thirteenth chapter
+  of the Bhagavad Gita distinguishes the body and all material nature from the one who knows it. Krishna adds
+  that he is himself the knower in every field, and on that sentence the schools of Vedanta divide.
+summaries:
+  kids: >-
+    Krishna compares the body to a field and the one who lives in it to someone who knows the field. A farmer
+    is not the same as his land, and in the same way, he says, we are not the same as our bodies.
+  teen: >-
+    The Gita asks what in us knows, and what in us is only known. Body, senses, feelings and even the
+    intellect fall on the side of the field. Then Krishna says that he is the knower in every field. Does that
+    make every self God? Shankara says yes. Ramanuja says that God is the soul within our souls. Madhva says
+    that God and selves always differ.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna calls this body the field and the one who knows it the knower of the field, and tells Arjuna
+      to know him as the knower in all fields. The field comprises the great elements, the sense of self,
+      understanding, the unmanifest, the senses and their objects, desire and hatred, pleasure and pain, the
+      bodily whole, awareness and firmness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.35.1-6" }
+  - text: >-
+      Many manuscripts open the chapter with a verse in which Arjuna asks about nature and person, the field
+      and its knower, knowledge and what is to be known. The critical edition leaves it out of the text and
+      prints it in the apparatus.
+    grade: A
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.35.1*108" }
+  - text: >-
+      Shankara (Advaita) concludes that there is one knower, the Lord himself, who appears to be a
+      transmigrating self through limits that ignorance sets up. Pleasure, pain and bondage never belong to
+      the self, as the shape of a man never belongs to the pillar mistaken for one in the dark.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 13.2" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) understands Krishna to say that the knower, too, has him for its self.
+      Field and knower are each inseparable from the Lord as a body is from its soul, and he remains
+      distinct from souls both bound and freed.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 13.2" }
+  - text: >-
+      Madhva (Dvaita) sees in the chapter a summary of what went before, including the plurality of souls
+      and their difference from the Lord. He objects to Shankara's identification of the individual self
+      with the Lord in 13.23, since all scripture has the glory of the Lord as its purport.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "introduction to chapter 13 and commentary on 13.23" }
+  - text: >-
+      For Abhinavagupta (non-dual Shaivism of Kashmir) the knower is he by whose grace the insentient body
+      becomes sentient. Taken as limited he is called the individual self, and taken as pervading every
+      field without limit he is Vasudeva, the supreme self.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 13.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.35.1" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.35.1*108" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Chapter 13 of the Gita" }
+  - { kind: related-to, target: concept.three-gunas, note: "The gunas belong to the field (13.19-21)" }
+tags: [mahabharata, bhagavad-gita, samkhya, vedanta, self]
+review: { status: draft, author: claude-opus-5-6 }

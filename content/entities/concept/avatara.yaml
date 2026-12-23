@@ -1,0 +1,86 @@
+id: concept.avatara
+type: concept
+kind: dharma
+names:
+  en: "Avatara"
+  iast: "Avatāra"
+  native: "अवतार"
+  alternates:
+    - "Avatar"
+    - "Divine descent"
+summary: >-
+  Avatara, descent, is the later standard name for the teaching that God is born in the world to restore dharma.
+  The Bhagavad Gita states the idea without using the word, and the Narayaniya of the Shanti Parvan lists the
+  manifestations of Narayana. The schools dispute whether such a birth is real or only appears so.
+summaries:
+  kids: >-
+    Krishna tells Arjuna that whenever goodness grows weak and wrongdoing grows strong, he comes into the
+    world to help. People later called such a coming an avatara, which means a descent.
+  teen: >-
+    The famous promise to return whenever dharma declines is in the Gita, but the word avatara is not. Another
+    part of the Mahabharata lists several of these appearances, from a boar to Krishna himself. Philosophers
+    asked a sharp question: is God really born, as Ramanuja says, or does it only look that way, as Shankara
+    says?
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna says that he and Arjuna have passed through many births, of which he knows all. Though unborn
+      and lord of beings, he comes into being by his own power whenever dharma declines, to protect the
+      good, destroy evildoers and set dharma up again, age after age.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.26.5-8" }
+  - text: >-
+      The noun avatara is not used for this in the critical text of the Gita, which has Krishna say that he
+      sends himself forth and comes to be. The Narayaniya calls such appearances pradurbhava,
+      manifestations.
+    grade: A
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.26.6-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.94-95" }
+  - text: >-
+      In the Narayaniya, Narayana tells Narada of the forms in which he acts: the boar, the man-lion, the
+      son of Aditi who takes back the worlds from Bali, Rama of the Bhrigus, Rama son of Dasharatha, and the
+      one who will appear at Mathura to destroy Kamsa; he also names the swan and the horse-headed form.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.71-94" }
+  - text: >-
+      Shankara (Advaita) explains that the Lord, ruling over the nature that is made of the three gunas,
+      appears to be born and embodied through his own maya, but not in reality.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 4.6" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) holds that the Lord is truly born, without laying aside any of his
+      attributes, by his own free choice and in his own form. He takes maya here to mean will or knowledge.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 4.6" }
+  - text: >-
+      Madhva (Dvaita) says that the Lord's body too is imperishable. He manifests himself in Vasudeva and
+      others by his own will, not by ignorance, and only those who are deluded think him born as others are;
+      he acts so as a sport of his nature.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 4.6-8" }
+  - text: >-
+      Abhinavagupta (non-dual Shaivism of Kashmir) says that the Lord, out of compassion, takes a body in
+      which the self becomes secondary as the helper of that body. His birth is divine because it comes from
+      his own power of freedom and not from past works.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 4.5-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.26.6" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.71" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "4.5-9" }
+  - { kind: related-to, target: text.narayaniya, note: "The list of manifestations at 12.326.71-94" }
+  - { kind: related-to, target: person.vishnu }
+tags: [mahabharata, bhagavad-gita, vaishnava, theology, vedanta]
+review: { status: draft, author: claude-opus-5-6 }

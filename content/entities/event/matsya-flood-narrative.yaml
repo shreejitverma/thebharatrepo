@@ -57,6 +57,16 @@ claims:
     sources:
       - src.eggeling-1882-satapatha-brahmana-part-1
       - src.flood-2003-blackwell-companion-hinduism
+  - text: >-
+      In the Mahabharata Markandeya tells Yudhishthira that Manu moved the growing fish from a jar to a pond, to the
+      Ganga and to the sea. He boarded the ship with the seven seers and all seeds, and the fish drew it by its horn
+      to the Himalayan peak still called Naubandhana, "the tying of the ship".
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.185.2-54" }
+    telling: mbh-ce
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.185" }
 relations:
   - kind: related-to
     target: person.vaivasvata-manu
@@ -64,6 +74,8 @@ relations:
     target: cosmology.vaivasvata-manvantara
   - kind: related-to
     target: text.shatapatha-brahmana
+  - { kind: related-to, target: person.markandeya, note: "Tells it to Yudhishthira in the Mahabharata (3.185)" }
+  - { kind: related-to, target: person.brahma, note: "The fish reveals itself as Brahma Prajapati in the Mahabharata (3.185.48)" }
 wikidata: null
 image:
   commons: "File:Matsya and Manu.jpg"

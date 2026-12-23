@@ -1,0 +1,56 @@
+id: person.lakshmana-son-of-duryodhana
+type: person
+kind: person
+names:
+  en: Lakshmana (son of Duryodhana)
+  iast: Lakṣmaṇa Duryodhanasuta
+  native: लक्ष्मण
+  shared:
+    - Lakshmana
+  qualifier: "son of Duryodhana, killed by Abhimanyu"
+summary: >-
+  Lakshmana is Duryodhana's son and Dhritarashtra's grandson. He fights his cousin Abhimanyu on several days of the
+  war and is killed by him in the wheel array on the thirteenth, under his father's eyes; Duryodhana then calls on
+  all his warriors to kill Abhimanyu.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He meets Abhimanyu on the second and fifth days; on the fifth he loses his horses and driver, and Kripa
+      carries him off.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.51.8-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.69.30-36" }
+  - text: >-
+      Reared in comfort and fearless, he stands beside his father to face Abhimanyu, who tells him to take a good
+      look at this world and beheads him; Duryodhana cries out to the kshatriyas to kill his killer.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.45.8-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.14" }
+bonds:
+  - bond: child-of
+    target: person.duryodhana
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.45.8-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.45.17-18" }
+  - bond: slain-by
+    target: person.abhimanyu
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-13
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.45.16-17" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

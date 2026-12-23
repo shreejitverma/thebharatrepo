@@ -136,7 +136,7 @@
     "lineages": "Lineages",
     "lineagesAll": "Every recitation",
     "war": "The war",
-    "warText": "The days of the war in the story’s order, with the commanders, formations and dead of each day.",
+    "warText": "The armies of each side, then the days of the war in the story’s order, with the commanders, formations and dead of each day.",
     "route": "The exile route",
     "routeText": "The route of the exile is being mapped from the text, stop by stop. Until then the Kaalchakra map shows the places already in the archive.",
     "routeLink": "Open the Map view",
@@ -218,17 +218,36 @@
   },
   "war": {
     "title": "The war, day by day",
-    "lede": "The days of the war in the story’s own order, as the events record them: who led each side, how each side was arrayed, who fell, and the fate of every warrior the days name.",
+    "lede": "The war in the story’s own order: the sides and their armies, then each day as the events record it, with who led, how each side was arrayed and who fell, and the fate of every warrior the days name.",
     "metaTitle": "The war of the {hub}, day by day",
-    "metaDescription": "The days of the war of the {hub} in story order: the commanders and formations of each side and who fell, each death with the telling and place it is told.",
+    "metaDescription": "The war of the {hub}: the order of battle, then each day in story order with its commanders, formations and dead, each statement with the telling and place it is told.",
     "empty": "No days of the war yet. They appear here as the days of the {hub} war are entered, each with its commanders, formations and dead.",
+    "noDays": "The days of this war are not entered yet. They appear here one by one, each with its commanders, formations and dead.",
     "days": {
       "one": "{count} day",
       "other": "{count} days"
     },
     "day": "Day {n}",
+    "dayRange": "Days {from} to {to}",
     "unnamed": "Battle days",
     "jump": "Days of {war}",
+    "order": {
+      "title": "Order of battle",
+      "intro": "The sides as the telling musters them: how strong each is, who commands it and who comes to it with troops. A name without a link has no record in the archive yet.",
+      "unit": "One akshauhini:",
+      "akshauhinis": {
+        "one": "{count} akshauhini",
+        "other": "{count} akshauhinis"
+      },
+      "host": "Commands the host",
+      "division": "Commands a division",
+      "brings": "Brings {troops}",
+      "others": {
+        "one": "{count} other named on this side",
+        "other": "{count} others named on this side"
+      },
+      "apart": "Who joined neither side"
+    },
     "commanders": "Commanders",
     "formations": "Formations",
     "fallen": "Fallen",
@@ -239,6 +258,8 @@
     "led": "Led the {side} on {day}",
     "slew": "Slew {name} on {day}",
     "fell": "Fell on {day}, slain by {name}",
+    "fellIn": "Slain by {name} ({event})",
+    "fellElsewhere": "Slain by {name}; no day is recorded for it",
     "survived": "No death in the war is recorded."
   }
 }

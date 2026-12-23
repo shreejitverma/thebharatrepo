@@ -1,0 +1,49 @@
+id: event.vidura-counsels-dhritarashtra
+type: event
+kind: dharma
+names:
+  en: "Vidura counsels Dhritarashtra through the night"
+  iast: "Viduropadeśa"
+  native: "विदुरोपदेश"
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, king Dhritarashtra lies awake after Sanjaya returns from the Pandavas
+  with a rebuke and a message kept for the morning. He calls Vidura, who counsels him on right conduct and urges
+  him to restore the Pandavas' share. The king agrees and does not act on it.
+summaries:
+  kids: >-
+    King Dhritarashtra is so worried that he cannot sleep. He calls wise Vidura, who tells him kindly but
+    firmly to be fair to his nephews. The king knows that Vidura is right, but he is too weak to say no to his
+    son.
+  teen: >-
+    This is a scene about knowing what is right and failing to do it. Vidura talks through the night, and the
+    king agrees with him. Then he admits that all his resolve disappears whenever he is with Duryodhana.
+region: "Kuru court in epic geography"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Dhritarashtra says that not knowing what Yudhishthira's message will be burns his limbs and keeps him
+      awake, and Vidura, admitted to the inner rooms at any hour, asks first whether he is coveting what
+      belongs to others.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.1-14" }
+  - text: >-
+      At the end the king says that his own mind inclines to what Vidura advises, but turns back again when
+      he is with Duryodhana; no mortal can overstep fate.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.40.28-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.33.1" }
+sequence: { corpus: mahabharata, book: 5, order: 33 }
+relations:
+  - { kind: related-to, target: text.vidura-niti, note: "The teaching given that night" }
+  - { kind: related-to, target: person.vidura, note: "The counsellor" }
+  - { kind: related-to, target: person.dhritarashtra, note: "The king" }
+  - { kind: related-to, target: event.krishna-peace-mission, note: "Follows in the same book" }
+  - { kind: located-at, target: site.hastinapura, note: "The palace of Dhritarashtra in the epic" }
+tags: [itihasa, mahabharata, vidura]
+review: { status: draft, author: claude-opus-5-6 }

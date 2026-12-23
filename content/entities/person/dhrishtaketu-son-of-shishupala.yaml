@@ -1,0 +1,72 @@
+id: person.dhrishtaketu-son-of-shishupala
+type: person
+kind: person
+names:
+  en: Dhrishtaketu (king of Chedi)
+  iast: Dhṛṣṭaketu Śaiśupāli
+  native: धृष्टकेतु
+  shared:
+    - Dhrishtaketu
+    - Shaishupali
+  qualifier: "king of Chedi, son of Shishupala, ally of the Pandavas"
+summary: >-
+  Dhrishtaketu, king of Chedi, is the son of Shishupala, whom Krishna killed at Yudhishthira's sacrifice, but he
+  takes the Pandavas' side. He visits them in exile, brings them an akshauhini and is one of their seven army
+  leaders. Drona kills him, and then his son, on the fourteenth day of the war.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      After Shishupala's death Yudhishthira has his son consecrated king of Chedi, without the passage naming him;
+      Dhrishtaketu later comes to the Pandavas with a full army and is consecrated one of their seven commanders.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }
+  - text: >-
+      He attacks Drona after Drona has killed the Kekaya prince Brihatkshatra, and loses bow, horses, driver and
+      mace before Drona's arrow goes through his armour and heart; his son dies trying to take his place.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.22-39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.2" }
+bonds:
+  - bond: child-of
+    target: person.shishupala
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.28" }
+  - bond: child-of
+    target: person.shishupala
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.8" }
+  - bond: ally-of
+    target: person.yudhishthira
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.7" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.101.35-37" }
+tags:
+  - mahabharata
+  - chedi
+review:
+  status: draft
+  author: claude-opus-5-6

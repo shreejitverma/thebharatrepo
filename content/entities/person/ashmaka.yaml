@@ -1,0 +1,60 @@
+id: person.ashmaka
+type: person
+kind: person
+names:
+  en: "Ashmaka (son of Madayanti)"
+  iast: "Aśmaka Saudāsa"
+  native: "अश्मक"
+  shared:
+    - "Ashmaka"
+  qualifier: "son of Madayanti by Vasishtha, founder of Potana"
+summary: >-
+  Ashmaka is the son born to Queen Madayanti for King Kalmashapada by the seer Vasishtha. His mother carries him
+  twelve years and finally opens her womb with a stone, from which he has his name. He founds the city of Potana.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Kalmashapada asks Vasishtha for the child so that he may pay his debt to the Ikshvaku line, and the seer
+      agrees.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.21-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.25" }
+bonds:
+  - bond: child-of
+    target: person.kalmashapada
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.173.24" }
+  - bond: child-of
+    target: person.vasishtha
+    role: father
+    parentage: begetter
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.22-25" }
+  - bond: child-of
+    target: person.madayanti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.21-25" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-6

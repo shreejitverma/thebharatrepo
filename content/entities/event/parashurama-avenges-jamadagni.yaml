@@ -55,10 +55,30 @@ claims:
     sources:
       - src.gonzalezreimann-2021-ramayana-and-yugas
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.3; 12.326.77" }
+  - text: >-
+      Akritavrana, Rama's companion, tells the story to Yudhishthira on Mount Mahendra. Kartavirya robs the
+      hermitage, Rama cuts off his arms, and the king's sons take revenge on the unarmed Jamadagni.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.3-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.19-29" }
+  - text: >-
+      Rama clears the earth of kshatriyas twenty-one times and fills five lakes at Samantapanchaka with blood. His
+      grandfather Richika appears and restrains him, and he gives the earth to Kashyapa and withdraws to Mahendra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.117.5-15" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115-117" }
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: text.skanda-purana }
   - { kind: related-to, target: cosmology.treta-yuga }
   - { kind: related-to, target: cosmology.dvapara-yuga }
+  - { kind: related-to, target: person.parashurama }
+  - { kind: related-to, target: person.jamadagni }
+  - { kind: related-to, target: person.kartavirya-arjuna }
+  - { kind: related-to, target: person.renuka }
+  - { kind: related-to, target: person.akritavrana, note: "Tells the story to Yudhishthira (3.115-117)" }
 tags: [itihasa, parashurama, jamadagni]
 review: { status: draft, author: "codex-gpt-6" }

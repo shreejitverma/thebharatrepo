@@ -53,6 +53,7 @@ relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: person.bhima }
   - { kind: related-to, target: person.hidimba }
+  - { kind: related-to, target: person.hidimba-rakshasa }
   - { kind: related-to, target: person.ghatotkacha }
   - { kind: related-to, target: person.kunti }
   - { kind: related-to, target: person.yudhishthira }

@@ -1,0 +1,76 @@
+id: event.kalmashapada-cursed-by-shakti
+type: event
+kind: event
+names:
+  en: "Kalmashapada is cursed and eats Vasishtha's sons"
+  iast: "Vāsiṣṭhopākhyāna"
+  native: "वासिष्ठोपाख्यान"
+summary: >-
+  The gandharva Angaraparna tells Arjuna how King Kalmashapada, cursed by Vasishtha's son Shakti to eat human flesh
+  and possessed by a rakshasa at Vishvamitra's bidding, devours Shakti and then his brothers. Vasishtha tries to die
+  and cannot, and will not take revenge. Twelve years later he frees the king with a word and consecrated water and
+  gives him an heir.
+summaries:
+  kids: >-
+    A proud king hit a young seer who would not get out of his way, and a curse turned him into a monster. He did
+    terrible harm. The seer's father, Vasishtha, was heartbroken, but he did not take revenge. He forgave the king
+    and set him free.
+  teen: >-
+    Neither man would step off a narrow path, and a hundred lives were lost for it. The story is really about
+    Vasishtha, who has the power to strike back and refuses. He heals the man who killed his sons and even gives him
+    an heir. The gandharva offers him to Arjuna as the model of a family priest.
+region: "Ayodhya in epic geography"
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      A second curse makes the first one bite: possessed, the king has human flesh served to a hungry brahmin, who
+      condemns him to crave it himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.15-33" }
+  - text: >-
+      Vasishtha throws himself from Meru, into fire and into the sea, and binds himself and leaps into rivers, and
+      each of them spares him. Knowing that Vishvamitra had his sons killed, he still does not think of destroying
+      his line.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166.37-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.167.1-10" }
+  - text: >-
+      He turns back when he hears his unborn grandson Parashara recite the Veda, meets the raging king, and frees
+      him from the rakshasa. The king asks him for a son by the queen.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.167.11-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.168.1-25" }
+  - text: >-
+      Asked by Arjuna how a seer could go to another man's wife, the gandharva explains that a brahmin widow, whose
+      husband the king had eaten as they made love, had cursed him to die if he touched his own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.173.1-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.166-173" }
+sequence: { corpus: mahabharata, book: 1, order: 166 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.kalmashapada }
+  - { kind: related-to, target: person.shakti-son-of-vasishtha }
+  - { kind: related-to, target: person.vasishtha }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.adrishyanti }
+  - { kind: related-to, target: person.parashara }
+  - { kind: related-to, target: person.madayanti }
+  - { kind: related-to, target: person.ashmaka }
+  - { kind: related-to, target: person.angaraparna, note: "Tells the story" }
+  - { kind: related-to, target: person.arjuna, note: "To whom it is told" }
+  - { kind: related-to, target: event.saudasa-cursed, note: "The Uttarakanda's account, in which Vasishtha himself curses the king" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

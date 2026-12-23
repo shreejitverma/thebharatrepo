@@ -85,6 +85,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.2.13" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.146.59" }
 bonds:
   - bond: child-of
     target: person.vayu
@@ -229,6 +230,21 @@ bonds:
     note: >-
       Hanuman reports that Mainaka called himself his paternal uncle as the friend of his father Vayu; the
       text names no shared parent.
+  - bond: child-of
+    target: person.vayu
+    role: father
+    parentage: divine
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.147.4" }
+  - bond: child-of
+    target: person.kesari
+    role: father
+    parentage: legal
+    telling: mbh-ce
+    speaker: person.hanuman
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.147.24" }
 tags:
   - ramayana
   - vanara

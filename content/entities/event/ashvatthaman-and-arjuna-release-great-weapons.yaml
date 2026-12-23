@@ -80,6 +80,9 @@ relations:
   - { kind: related-to, target: person.parikshit-son-of-abhimanyu }
   - { kind: related-to, target: event.ashvatthama-attacks-camp }
   - { kind: preceded, target: event.parikshit-revived }
+  - { kind: related-to, target: artifact.brahmashiras, note: "The weapon both let loose (10.12.4; 10.13.17-19; 10.15.19)" }
+  - { kind: related-to, target: artifact.ashvatthaman-head-jewel, note: "Given up in return for his life (10.15.27)" }
+  - { kind: related-to, target: site.ganga, note: "Ashvatthaman is found on its bank with Vyasa (10.13.12-14)" }
 tags:
   - mahabharata
   - kuru
