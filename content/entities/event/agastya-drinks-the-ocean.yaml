@@ -1,0 +1,69 @@
+id: event.agastya-drinks-the-ocean
+type: event
+kind: event
+names:
+  en: "Agastya drinks the ocean"
+  iast: "Samudraśoṣaṇa"
+  native: "समुद्रशोषण"
+summary: >-
+  After Vritra's death his allies, the Kaleyas, hide in the sea by day and come out at night to kill the seers whose
+  austerity upholds the worlds. Vishnu tells the gods that only Agastya can dry up the ocean. He drinks it, the gods
+  kill the Kaleyas, and when they ask for the water back he says that he has digested it. Lomasha tells the story to
+  Yudhishthira.
+summaries:
+  kids: >-
+    Demons were hiding in the sea and coming out at night to hurt wise people. The gods asked the seer Agastya for
+    help. He drank up the whole ocean so the gods could find the demons. When they asked for the water back, he had
+    already digested it.
+  teen: >-
+    The demons in this story understand power: they attack scholars and ascetics because they think the world stands
+    on them. The gods win but are left with an empty sea, a problem that Agastya cheerfully says they must solve
+    themselves. Lomasha uses it to lead into the story of the Ganga's descent.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The Kaleyas reason that all the worlds rest on austerity and set out to destroy the ascetics first. They kill
+      by night at the hermitages of Vasishtha, Chyavana and Bharadvaja, and no one can discover who has done it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.99.18-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.1-8" }
+  - text: >-
+      Asking for his help, the gods recall how Agastya once stopped the mountain Vindhya. Jealous of Meru, Vindhya
+      had grown to block the paths of sun and moon. Agastya asked him to wait until he came back from the south, and
+      he has never come back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.101.13-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.102.2-14" }
+  - text: >-
+      Before the assembled gods and seers he drinks the sea dry, and most of the Kaleyas are killed, while a few
+      escape to the underworld. The ocean stays empty until, Brahma says, it is filled in after ages because of
+      Bhagiratha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.102.16-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.103.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.104.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100-103" }
+sequence: { corpus: mahabharata, book: 3, order: 100 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.agastya }
+  - { kind: related-to, target: person.vishnu }
+  - { kind: related-to, target: person.brahma }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+  - { kind: related-to, target: event.indra-slays-vritra, note: "The battle after which the Kaleyas hide in the sea" }
+  - { kind: related-to, target: event.bhagiratha-brings-ganga, note: "How the ocean is filled again" }
+tags:
+  - mahabharata
+  - sub-tale
+  - agastya
+review:
+  status: draft
+  author: claude-opus-5-6

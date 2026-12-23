@@ -1,0 +1,61 @@
+id: event.mandhata-born
+type: event
+kind: event
+names:
+  en: "Mandhata is born from his father's side"
+  iast: "Māndhātṛjanma"
+  native: "मान्धातृजन्म"
+summary: >-
+  Beside the Yamuna, where Mandhata once sacrificed, Lomasha tells Yudhishthira how the king was born. His father
+  Yuvanashva drank water that seers had charged with mantras for the queen, and after a hundred years the child came
+  out of his side. Indra gave the motherless boy his finger to suck and with it his name.
+summaries:
+  kids: >-
+    A thirsty king drank special water that was meant to give his queen a baby. A hundred years later a baby boy
+    came out of the king's own side. The god Indra fed him from his finger, and he grew up to be a great ruler.
+  teen: >-
+    The epic explains a name with a pun and a miracle. The king who drinks the wrong water becomes both father and
+    mother of his heir, and the god Indra becomes the nurse. The boy grows into a ruler who can do what Indra does,
+    even bringing rain while the god stands watching.
+region: "The Yamuna in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      When the gods wonder what the child will drink, Indra puts his forefinger in the boy's mouth and says "me he
+      shall suck", mām ayaṃ dhāsyati, and the gods name him Mandhata from the words.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.27-29" }
+  - text: >-
+      The Vedas, the lore of arms and the heavenly weapons come to him at a thought. Consecrated by Indra himself,
+      he wins the earth in a day, shares Indra's throne, brings rain in a twelve-year drought while Indra looks on,
+      and kills the king of Gandhara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.30-41" }
+  - text: >-
+      The Shanti Parvan's list of great kings who died gives a shorter version, in which the Maruts take the child
+      from his father's side and milk flows from Indra's hand.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.74-80" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126" }
+sequence: { corpus: mahabharata, book: 3, order: 126 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.mandhata }
+  - { kind: related-to, target: person.yuvanashva-father-of-mandhata }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-6

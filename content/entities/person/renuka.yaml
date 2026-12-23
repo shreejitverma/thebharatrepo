@@ -1,0 +1,55 @@
+id: person.renuka
+type: person
+kind: person
+names:
+  en: "Renuka"
+  iast: "Reṇukā"
+  native: "रेणुका"
+  qualifier: "wife of Jamadagni, mother of Rama Jamadagnya"
+summary: >-
+  Renuka is the daughter of King Prasenajit, the wife of the seer Jamadagni and the mother of five sons, of whom
+  Rama is the youngest. For a moment's desire at the sight of another king, her husband orders her sons to kill her.
+  Only Rama obeys, and by his first wish she is restored to life with no memory of it.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Going to bathe, she sees King Chitraratha at play in the water with his wife and longs for him. Jamadagni
+      knows it when she comes home shaken. Four sons, struck dumb by the command, are cursed to lose their wits, and
+      Rama takes his axe and cuts off her head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.5-14" }
+  - text: >-
+      Granted wishes for his obedience, Rama asks that she live again and forget the killing, that no guilt touch
+      him, and that his brothers be themselves again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.15-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.2" }
+bonds:
+  - bond: spouse-of
+    target: person.jamadagni
+    telling: mbh-ce
+    speaker: person.akritavrana
+    marriage: given to him by her father, King Prasenajit, at his request
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.2-3" }
+  - bond: slain-by
+    target: person.parashurama
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.14-18" }
+    note: >-
+      At his father's command. She is restored to life by his first wish.
+tags:
+  - mahabharata
+  - sub-tale
+  - bhrigu-line
+review:
+  status: draft
+  author: claude-opus-5-6

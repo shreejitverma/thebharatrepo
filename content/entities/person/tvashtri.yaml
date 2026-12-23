@@ -1,0 +1,43 @@
+id: person.tvashtri
+type: person
+kind: person
+names:
+  en: "Tvashtri"
+  iast: "Tvaṣṭṛ"
+  native: "त्वष्टृ"
+  alternates:
+    - "Tvastr"
+    - "Tvashtr"
+  qualifier: "divine maker, father of Vishvarupa and maker of Vritra"
+summary: >-
+  Tvashtri is the divine craftsman and lord of creatures who forges Indra's thunderbolt in Lomasha's story of
+  Vritra. In Shalya's story he is Indra's enemy: he produces the three-headed Vishvarupa to spite the god, and when
+  Indra kills him, brings forth Vritra from the fire to avenge him.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Told of the gods' need, he gladly makes the terrible thunderbolt from Dadhicha's bones and hands it to Indra,
+      telling him to burn the enemy of the gods to ashes and rule heaven in peace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.22-24" }
+  - text: >-
+      Hearing that Indra has killed his son, who was self-controlled and had done no wrong, he sips water, makes an
+      offering in the fire and produces Vritra, whom he commands to grow by the power of his austerity and to kill
+      Indra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.40-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.22" }
+tags:
+  - mahabharata
+  - sub-tale
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-6

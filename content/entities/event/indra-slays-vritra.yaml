@@ -1,0 +1,88 @@
+id: event.indra-slays-vritra
+type: event
+kind: event
+names:
+  en: "Indra slays Vritra, in three accounts"
+  iast: "Vṛtravadha (Mahābhārata)"
+  native: "वृत्रवध"
+summary: >-
+  The Mahabharata tells the killing of Vritra several times. Lomasha has a terrified Indra throw the thunderbolt
+  made of Dadhicha's bones and flee. Shalya has him break a treaty with Vritra at twilight, using sea foam. Bhishma
+  has him strike the devout asura when a fever makes him yawn. In the last two the guilt of killing a brahmin then
+  pursues the god.
+summaries:
+  kids: >-
+    Vritra was so strong that even Indra, king of the gods, was afraid of him. The epic tells in different ways how
+    Indra defeated him: with a weapon made from a seer's bones, or with sea foam at sunset. Afterwards Indra was
+    troubled by what he had done.
+  teen: >-
+    The same victory looks very different in each telling. In one Indra is a frightened hero, in another he breaks
+    his word to a friend, and in the third he kills an enemy who is more devout than he is. The epic keeps all three
+    and does not choose. In two of them the winner has to hide from his own guilt.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Lomasha to Yudhishthira: Vritra leads the Kaleyas, and Vishnu, the gods and the seers put their strength into
+      Indra. At Vritra's roar he hurls the thunderbolt in fear and runs to hide in a lake, not believing that the
+      asura is dead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.3-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.99.1-16" }
+  - text: >-
+      Shalya to Yudhishthira: Tvashtri makes Vritra to avenge his son. Vritra swallows Indra, who escapes when he
+      yawns. The seers arrange a peace on terms that Vritra be killed with nothing dry or wet, by day or night.
+      Indra finds foam on the shore at dusk, Vishnu enters it, and Vritra dies. Indra hides in the waters, overcome
+      by untruth and by the guilt of killing Vishvarupa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.40-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.10.1-46" }
+  - text: >-
+      Bhishma to Yudhishthira: Vritra is righteous and devoted to Vishnu. Shiva's power enters him as a fever, he
+      yawns, and Indra strikes. The guilt of brahmin-killing, a fearful woman, comes out of his body and clings to
+      Indra until Brahma divides her among fire, plants, apsarases and waters, and Indra offers a horse sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272.30-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.273.1-57" }
+  - text: >-
+      In Shalya's account the guilt is shared among trees, rivers, mountains, earth and women after a horse
+      sacrifice to Vishnu. He tells the story to show Yudhishthira that even the king of the gods suffered and hid
+      with his wife before he recovered his kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.8.35-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.13.12-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.18.10-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98-99" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9-10" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272-273" }
+sequence: { corpus: mahabharata, book: 3, order: 98 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.vritra }
+  - { kind: related-to, target: person.vishnu }
+  - { kind: related-to, target: person.dadhicha }
+  - { kind: related-to, target: person.tvashtri }
+  - { kind: related-to, target: person.vishvarupa-son-of-tvashtri }
+  - { kind: related-to, target: artifact.vajra }
+  - { kind: related-to, target: person.lomasha, note: "Tells it in the Aranyaka Parvan" }
+  - { kind: related-to, target: person.shalya, note: "Tells it in the Udyoga Parvan" }
+  - { kind: related-to, target: person.bhishma, note: "Tells it in the Shanti Parvan" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom all three tell it" }
+  - { kind: related-to, target: event.vritra-slain-indra-purified, note: "The Uttarakanda's telling, by Lakshmana" }
+tags:
+  - mahabharata
+  - sub-tale
+  - indra
+  - vritra
+review:
+  status: draft
+  author: claude-opus-5-6

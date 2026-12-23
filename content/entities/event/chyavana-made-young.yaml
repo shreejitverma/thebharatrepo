@@ -1,0 +1,68 @@
+id: event.chyavana-made-young
+type: event
+kind: event
+names:
+  en: "The Ashvins make Chyavana young and receive Soma"
+  iast: "Saukanyākhyāna"
+  native: "सौकन्याख्यान"
+summary: >-
+  Lomasha tells Yudhishthira how Princess Sukanya, given in marriage to the old seer Chyavana after she pierced his
+  eyes by mistake, refuses the Ashvins, who then make her husband as young as themselves. In return he offers them
+  Soma at her father's sacrifice. When Indra raises the thunderbolt to stop him, Chyavana freezes his arm and
+  creates the monster Mada, and Indra gives way.
+summaries:
+  kids: >-
+    Princess Sukanya married an old seer and was kind to him. The Ashvins, the healers of the gods, made him young,
+    but then three young men who looked just the same stood in front of her. She still knew which one was her
+    husband.
+  teen: >-
+    Two outsiders win a place in this story. The Ashvins, looked down on by Indra because they work as doctors, get
+    their share of the Soma, and Sukanya, handed over to settle her father's trouble, shows more judgment than
+    anyone. The tests she passes mirror Damayanti's, told shortly before.
+region: "The Narmada and the Vaidurya mountain in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Chyavana has stood so long in penance that an anthill covers him. Sukanya sees two bright points in it and
+      pricks them with a thorn. She becomes his wife and serves him willingly.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.1-27" }
+  - text: >-
+      The Ashvins tell her to leave a worn-out husband and choose one of them. She says that she loves him. They
+      offer to make him young if she will then choose among the three, and out of the lake come three identical
+      youths. She knows her own husband and picks him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.123.1-23" }
+  - text: >-
+      Indra objects that the Ashvins are healers who wander among mortals and do not deserve Soma. Chyavana pours it
+      for them all the same. Threatened by Mada, whose jaws reach from earth to heaven, Indra grants them their
+      share for ever, and Mada is divided among drink, women, dice and hunting.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.124.8-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.125.1-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.121-125" }
+sequence: { corpus: mahabharata, book: 3, order: 121 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.chyavana }
+  - { kind: related-to, target: person.sukanya }
+  - { kind: related-to, target: person.ashvins }
+  - { kind: related-to, target: person.sharyati }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ashvins
+  - soma
+review:
+  status: draft
+  author: claude-opus-5-6

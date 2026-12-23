@@ -1,0 +1,64 @@
+id: event.ashtavakra-defeats-bandin
+type: event
+kind: event
+names:
+  en: "Ashtavakra defeats Bandin at Janaka's sacrifice"
+  iast: "Aṣṭāvakrīya"
+  native: "अष्टावक्रीय"
+summary: >-
+  At Shvetaketu's hermitage Lomasha tells Yudhishthira how the twelve-year-old Ashtavakra, crooked in eight places,
+  talks his way past the gatekeeper into King Janaka's sacrifice. He defeats the debater Bandin, who had his father
+  Kahoda drowned, and Kahoda and the other lost brahmins come back out of the water.
+summaries:
+  kids: >-
+    Ashtavakra was only twelve and his body was bent, but he was very clever. He went to a king's court to face the
+    man who had beaten his father in a contest. They made up verses about numbers, and Ashtavakra won and got his
+    father back.
+  teen: >-
+    People keep judging Ashtavakra by what they see: a child, and a crooked one. He answers each of them with
+    argument. The contest is a counting game in verse, from one to thirteen, and what is at stake is his father's
+    life. The story also turns a father who cursed his son into one saved by him.
+region: "Videha in epic geography"
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The king makes way for him on the road once he argues that a king yields to a brahmin. The gatekeeper says
+      that only the old and learned may enter, and is answered in turn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132.19-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.133.1-5" }
+  - text: >-
+      The two trade verses on the numbers. Bandin falls silent halfway through thirteen, and Ashtavakra finishes the
+      verse amid a great shout.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.1-22" }
+  - text: >-
+      Bandin reveals that he sent the best brahmins to his father Varuna's twelve-year sacrifice. They return
+      honoured, and Ashtavakra goes home with his father and his uncle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.134.24-39" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.132-134" }
+sequence: { corpus: mahabharata, book: 3, order: 132 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.ashtavakra }
+  - { kind: related-to, target: person.bandin }
+  - { kind: related-to, target: person.kahoda }
+  - { kind: related-to, target: person.sujata-mother-of-ashtavakra }
+  - { kind: related-to, target: person.shvetaketu }
+  - { kind: related-to, target: person.varuna }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

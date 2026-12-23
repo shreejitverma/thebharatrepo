@@ -1,0 +1,52 @@
+id: person.dridhasyu
+type: person
+kind: person
+names:
+  en: "Dridhasyu"
+  iast: "Dṛḍhasyu"
+  native: "दृढस्यु"
+  alternates:
+    - "Idhmavaha"
+    - "Drdhasyu"
+  qualifier: "son of Agastya and Lopamudra"
+summary: >-
+  Dridhasyu is the only son of Agastya and Lopamudra, born after seven years in the womb already reciting the Vedas.
+  He is called Idhmavaha, "carrier of firewood", for the loads he fetched as a boy in his father's house.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Offered a thousand sons, a hundred, ten, or one worth a thousand, Lopamudra chooses the one. With his birth
+      Agastya's ancestors, who had been hanging in a pit for want of descendants, reach the worlds they longed for.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.18-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.23" }
+bonds:
+  - bond: child-of
+    target: person.agastya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.21-24" }
+  - bond: child-of
+    target: person.lopamudra
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.21-23" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6
