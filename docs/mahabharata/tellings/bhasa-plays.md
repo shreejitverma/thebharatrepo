@@ -34,7 +34,7 @@ At the end of the Madhyamavyayoga he is one lower (his 1.49 is Woolner's 1.50).
 ## How it was read
 
 All six plays were read through in translation, and every place cited in a record or in the rows of tier 1 was then found in the Sanskrit.
-A play has no narrator, so `speaker` names the character; the soldiers who report the mace duel have no record, and that statement has no speaker.
+A play has no narrator, so `speaker` names the character; the soldiers who report the mace duel have neither a record nor a name, and the two statements taken from them (BH006 and BH007) have no speaker.
 
 ## Counts
 

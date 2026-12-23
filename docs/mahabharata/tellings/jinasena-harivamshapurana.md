@@ -31,6 +31,7 @@ Where the OCR lost a numeral the neighbouring numbers fix it.
 Cantos 45, 46, 54 and 62 were read in the Hindi translation, and cantos 50 (from verse 87), 52 and 61 in part.
 The statements of descent in cantos 18 and 45, the wedding, and the deaths of Jarasandha and Krishna were then read in the Sanskrit.
 Cantos 18, 35, 47, 55 and 64 were read only at the passages cited.
+Canto 42, the carrying off of Rukmini, is cited only as a whole.
 The page images were not used; a reviewer should settle doubtful readings on them.
 A reviewer read 45.35-48, 45.134-146 and 46.26-37 on the page images (leaves 576, 584 and 589 of the scan) on 2026-12-23, and they agree with the OCR at every verse cited there.
 
@@ -47,7 +48,7 @@ A reviewer read 45.35-48, 45.134-146 and 46.26-37 on the page images (leaves 576
 53 rows name an archive entity that exists, and 18 are name-only.
 
 Statements: 28 `child-of`, 2 `slain-by`, 1 `spouse-of`.
-Against the critical text: 10 `same`, 15 `differs`, 6 `absent-in-ce`.
+Against the critical text: 10 `same`, 16 `differs`, 5 `absent-in-ce`.
 
 ## Where it differs from the critical edition
 
@@ -71,7 +72,7 @@ There is no index to test them against, so none was checked by machine.
 
 ## Left out
 
-- Cantos 1 to 17, 19 to 34, 36 to 44, 48, 49, 51, 53, 56 to 60, 63, 65 and 66.
+- Cantos 1 to 17, 19 to 34, 36 to 41, 43, 44, 48, 49, 51, 53, 56 to 60, 63, 65 and 66.
 - The wives of Yudhishthira and Bhima in canto 45, except Hridayasundari.
 - The lists of warriors in canto 50.
 

@@ -14,8 +14,8 @@ A telling is never described as a deviation from the epic: a sweep says only whe
 | [`kiratarjuniya`](kiratarjuniya.md) | Cappeller, 1912 | 35 | 23 | 6 | 6 | 0 | 0 |
 | [`shishupalavadha`](shishupalavadha.md) | Durgaprasad and Sivadatta, 1905 | 47 | 32 | 8 | 6 | 0 | 2 |
 | [`abhijnanashakuntala`](abhijnanashakuntala.md) | Kale, 1969 | 39 | 19 | 10 | 9 | 0 | 1 |
-| [`ghata-jataka`](ghata-jataka.md) | Fausboll, volume IV | 44 | 13 | 25 | 3 | 4 | 18 |
-| [`jinasena-harivamshapurana`](jinasena-harivamshapurana.md) | Pannalal Jain, 1962 (partial) | 71 | 53 | 31 | 10 | 15 | 6 |
+| [`ghata-jataka`](ghata-jataka.md) | Fausboll, volume IV | 44 | 13 | 25 | 3 | 5 | 17 |
+| [`jinasena-harivamshapurana`](jinasena-harivamshapurana.md) | Pannalal Jain, 1962 (partial) | 71 | 53 | 31 | 10 | 16 | 5 |
 
 ## Columns
 

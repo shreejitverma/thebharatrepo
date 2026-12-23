@@ -42,7 +42,7 @@ Upasagara, who has the place of the epic's Vasudeva, is left unmatched, because 
 13 rows name an archive entity that exists, and 31 are name-only.
 
 Statements: 14 `child-of`, 6 `slain-by`, 3 `reborn-as`, 2 `spouse-of`.
-Against the critical text: 3 `same`, 4 `differs`, 18 `absent-in-ce`.
+Against the critical text: 3 `same`, 5 `differs`, 17 `absent-in-ce`.
 
 ## Where it differs from the critical edition
 
