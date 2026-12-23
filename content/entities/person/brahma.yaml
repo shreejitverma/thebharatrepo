@@ -73,6 +73,8 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.14.5" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.30" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.25" }
 tags:
   - ramayana
   - deity

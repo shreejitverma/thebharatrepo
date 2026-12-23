@@ -43,6 +43,21 @@ bonds:
     event: event.kurukshetra-war-day-14
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.30-34" }
+  - bond: child-of
+    target: person.jatasura
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.5" }
+  - bond: child-of
+    target: person.jatasura
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.alambala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.7" }
 tags:
   - mahabharata
   - rakshasa

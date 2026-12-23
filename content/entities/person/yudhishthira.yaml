@@ -137,6 +137,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.3.17-30" }
     note: He learns from him the Sun's hundred and eight names.
+  - bond: boon-from
+    target: person.brihadashva-seer
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.78.14-17" }
+    note: >-
+      The secret of the dice, so that he need not fear being called to play again.
 tags:
   - mahabharata
   - kuru

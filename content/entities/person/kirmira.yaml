@@ -44,12 +44,14 @@ bonds:
     target: person.bhima
     telling: mbh-ce
     speaker: person.vidura
+    event: event.bhima-slays-kirmira
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.59-69" }
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce
     speaker: person.krishna
+    event: event.bhima-slays-kirmira
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.23" }
   - bond: friend-of

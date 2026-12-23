@@ -60,6 +60,7 @@ bonds:
     target: person.raibhya
     telling: mbh-ce
     speaker: person.lomasha
+    event: event.yavakrita-slain-and-restored
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.137.9-20" }
     note: >-

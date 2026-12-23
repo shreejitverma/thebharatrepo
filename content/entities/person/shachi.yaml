@@ -88,6 +88,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.55.34" }
+  - bond: spouse-of
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.brihaspati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.12.22" }
 tags:
   - ramayana
   - deity

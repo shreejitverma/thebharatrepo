@@ -109,18 +109,21 @@ bonds:
     target: person.indra
     telling: mbh-ce
     speaker: person.shalya
+    event: event.indra-slays-vritra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.10.33-39" }
   - bond: slain-by
     target: person.indra
     telling: mbh-ce
     speaker: person.lomasha
+    event: event.indra-slays-vritra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.99.13-15" }
   - bond: slain-by
     target: person.indra
     telling: mbh-ce
     speaker: person.bhishma
+    event: event.indra-slays-vritra
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.273.5-9" }
 tags:

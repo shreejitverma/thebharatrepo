@@ -51,6 +51,7 @@ bonds:
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce
+    event: event.jayadratha-abducts-draupadi
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.255.24-26" }
 tags:

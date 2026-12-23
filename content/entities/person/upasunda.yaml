@@ -27,6 +27,7 @@ bonds:
     target: person.sunda-brother-of-upasunda
     telling: mbh-ce
     speaker: person.narada
+    event: event.sunda-and-upasunda-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.204.17-19" }
   - bond: boon-from

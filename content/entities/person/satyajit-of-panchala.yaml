@@ -46,6 +46,16 @@ bonds:
     event: event.kurukshetra-war-day-12
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.13-17" }
+  - bond: child-of
+    target: person.drupada
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }
+    note: >-
+      Named first among the ten sons who come with the Panchala king.
 tags:
   - mahabharata
   - panchala

@@ -43,6 +43,21 @@ bonds:
     event: event.kurukshetra-war-day-14
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.153.31-33" }
+  - bond: kin-of
+    target: person.baka
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.153.4" }
+    note: >-
+      Elsewhere the narrator calls him only Baka's kinsman (jnati; 7.151.3, 7.153.33).
+  - bond: friend-of
+    target: person.hidimba-rakshasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.3" }
+    note: >-
+      Alayudha himself counts Hidimba, Baka and Kirmira among his kin (7.151.6).
 tags:
   - mahabharata
   - rakshasa

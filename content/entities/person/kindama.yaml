@@ -28,6 +28,7 @@ bonds:
   - bond: slain-by
     target: person.pandu
     telling: mbh-ce
+    event: event.kindama-curses-pandu
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.64-65" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.109.5-6" }

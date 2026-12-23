@@ -75,11 +75,13 @@ bonds:
     target: person.krishna
     telling: mbh-ce
     speaker: person.krishna
+    event: event.kamsa-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.33" }
   - bond: slain-by
     target: person.krishna
     telling: harivamsha-ce
+    event: event.kamsa-slain
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 76.25-40" }
   - bond: child-of

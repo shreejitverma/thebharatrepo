@@ -50,6 +50,7 @@ bonds:
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce
+    event: event.jarasandha-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.5-10" }
   - bond: devotee-of

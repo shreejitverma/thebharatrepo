@@ -42,6 +42,7 @@ bonds:
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce
+    event: event.bhima-slays-maniman
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.64-69" }
   - bond: cursed-by

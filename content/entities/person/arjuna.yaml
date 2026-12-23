@@ -201,6 +201,14 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.164.54" }
     note: In the music of the gandharvas.
+  - bond: pupil-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.arjuna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.7" }
+    note: >-
+      He calls himself Krishna's pupil and asks to be taught, on the field before the battle.
 tags:
   - mahabharata
   - kuru

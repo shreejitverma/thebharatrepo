@@ -76,6 +76,15 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.174.6-7" }
     note: All five brothers choose him together.
+  - bond: kin-of
+    target: person.devala
+    relation: sibling
+    telling: mbh-ce
+    speaker: person.angaraparna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.174.2" }
+    note: >-
+      Called Devala's younger brother.
 tags:
   - mahabharata
   - rishi

@@ -137,6 +137,14 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.82.8-9" }
     note: >-
       She tells Arjuna that he struck Bhishma down against dharma, while Bhishma was engaged with Shikhandi.
+  - bond: slain-by
+    target: person.shikhandi
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.14.5-9" }
+    note: >-
+      Said in his first report to Dhritarashtra, on the day Bhishma falls to the bed of arrows.
 tags:
   - mahabharata
   - kuru
