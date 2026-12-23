@@ -9,7 +9,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as indexer from 'pagefind';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { SPELLING_MARKS, nasalSpellings } from './normalise';
+import { NAMESAKES, SPELLING_MARKS, foldNasals, nasalSpellings } from './normalise';
 import { RANKING, isGenuineResult, matchedWords, prepareQuery, similarSpellings, type Pagefind } from './pagefind';
 
 const made: string[] = [];
@@ -136,6 +136,10 @@ describe('the two spellings of a nasal', () => {
       '/kishkindha': 'किष्किन्धाकाण्ड में सुग्रीव की कथा।',
       '/sharnga': 'विष्णु का धनुष शार्ङ्ग।',
       '/ganaka': 'गगन और गण।',
+      '/kumbha': 'राक्षस कुम्भ लड़ता है।',
+      '/nikumbha': 'कुम्भ और निकुम्भ।',
+      '/kumbh-mela': 'प्रयाग का कुंभ मेला।',
+      '/danda': 'राजा दण्ड का राज्य।',
     });
   });
 
@@ -148,6 +152,9 @@ describe('the two spellings of a nasal', () => {
     ['a word being typed', 'किष्किंध', ['/kishkindha']],
     ['a nasal after a virama', 'शार्ङ्ग', ['/sharnga']],
     ['one word of two', 'गङ्गा भगीरथ', ['/bhagiratha', '/ganga']],
+    ['a namesake in the spelling fewer pages have, as typed', 'कुंभ', ['/kumbh-mela']],
+    ['a namesake in the spelling more pages have, as typed', 'कुम्भ', ['/kumbha', '/nikumbha']],
+    ['a namesake the index has only in the other spelling', 'दंड', ['/danda']],
   ])('finds %s: %s', async (_, query, urls) => {
     expect((await find(hi, query)).sort()).toEqual(urls);
   });
@@ -221,8 +228,9 @@ describe('the words of the Hindi translations', () => {
     }
     expect(lost).toEqual([]);
 
-    // A word typed with its nasal written the other way finds as many records as the spelling the archive uses.
-    const nasals = words.filter((w) => nasalSpellings(w).length > 1);
+    // A word typed with its nasal written the other way finds as many records as the spelling the archive uses. A
+    // namesake is two words, each found in its own spelling (above).
+    const nasals = words.filter((w) => nasalSpellings(w).length > 1 && !NAMESAKES.has(foldNasals(w)));
     const askedNasals = nasals.filter((_, i) => i % Math.ceil(nasals.length / 150) === 0);
     expect(askedNasals.length).toBeGreaterThan(75);
     const missed: string[] = [];

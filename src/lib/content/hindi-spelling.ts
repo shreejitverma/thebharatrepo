@@ -3,22 +3,8 @@
  * spellings in Devanagari, "गंगा" and "गङ्गा"; docs/i18n.md (Rules) says which words take which. A word that occurs in
  * both is a slip in one of them, whichever the rule gives it, so this needs no list of the names that keep the conjunct.
  */
-import { foldNasals } from '../search/normalise';
+import { NAMESAKES, foldNasals } from '../search/normalise';
 import type { ContentProblem } from './load';
-
-/** Spellings that differ because the words do: a name written with the conjunct, and its namesake with the anusvara. */
-const NAMESAKES: Record<string, string> = {
-  अङ्गद: 'son of Vali; अंगद is the Sikh Guru',
-  कम्पन: 'a rakshasa; कंपन is a vibration',
-  कुम्भ: 'son of Kumbhakarna; कुंभ is a pot, a zodiac sign and the fair',
-  कुम्भकर्ण: 'brother of Ravana; कुंभकर्ण is the Maharana of Mewar',
-  दण्ड: 'son of Ikshvaku; दंड is a staff or a punishment',
-  दुन्दुभि: 'a danava; दुंदुभि is a drum',
-  मतङ्ग: 'a sage of the Ramayana; मतंग wrote the Brihaddeshi',
-  सुन्दर: 'the fifth book of the Ramayana; सुंदर is beautiful',
-  सुन्दरी: 'wife of Malyavan; सुंदरी is a beautiful woman and a goddess',
-};
-const NAMESAKE_WORDS = new Set(Object.keys(NAMESAKES).map(foldNasals));
 
 /** Articles on the Sanskrit language quote its words as Sanskrit writes them. */
 const QUOTES_SANSKRIT = /\/articles\/language\//;
@@ -33,7 +19,7 @@ export function nasalSpellingWarnings(translations: Iterable<{ file: string; dat
     if (QUOTES_SANSKRIT.test(file)) continue;
     for (const spelling of new Set(JSON.stringify(data).match(DEVANAGARI_WORD))) {
       const word = foldNasals(spelling);
-      if (NAMESAKE_WORDS.has(word)) continue;
+      if (NAMESAKES.has(word)) continue;
       const spellings = byWord.get(word) ?? new Map<string, Set<string>>();
       byWord.set(word, spellings);
       spellings.set(spelling, (spellings.get(spelling) ?? new Set()).add(file));

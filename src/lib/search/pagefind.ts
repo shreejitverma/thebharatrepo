@@ -4,7 +4,7 @@
  */
 
 import { FACETS } from './facets';
-import { foldNukta, nasalSpellings, normaliseWord } from './normalise';
+import { NAMESAKES, foldNasals, foldNukta, nasalSpellings, normaliseWord } from './normalise';
 
 export interface PagefindResultData {
   url: string;
@@ -106,11 +106,13 @@ export async function prepareQuery(pagefind: Pagefind, query: string): Promise<s
 /**
  * The spelling of a word's nasals that most pages of the index have; the first that begins an indexed word when none is
  * a whole one, as while a reader types; else the word as given. A quoted search has no fallback to shorter words.
+ * A namesake (NAMESAKES) is another word in each spelling, so it keeps the spelling typed whenever the index has it.
  */
 async function indexedSpelling(pagefind: Pagefind, word: string): Promise<string> {
   const spellings = nasalSpellings(word);
   if (spellings.length === 1) return word;
   const found = await Promise.all(spellings.map(async (s) => (await pagefind.search(`"${s.replace(/"/g, '')}"`)).results.length));
+  if (found[0] && NAMESAKES.has(foldNasals(word.replace(/"/g, '')))) return word;
   const most = Math.max(...found);
   if (most) return spellings[found.indexOf(most)];
   for (const s of spellings) {

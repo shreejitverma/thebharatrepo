@@ -56,6 +56,19 @@ export function nasalSpellings(word: string): string[] {
 }
 
 /**
+ * Words that have both spellings because they are two words (docs/i18n.md, Rules), by their nasals folded: the conjunct
+ * is the name in the epics, the anusvara its namesake or an ordinary word. अङ्गद is Vali's son (अंगद the Sikh Guru),
+ * कम्पन a rakshasa (कंपन a vibration), कुम्भ Kumbhakarna's son (कुंभ a pot, the sign, the fair), कुम्भकर्ण Ravana's
+ * brother (कुंभकर्ण the Maharana of Mewar), दण्ड Ikshvaku's son (दंड a staff or punishment), दुन्दुभि a danava (दुंदुभि
+ * a drum), मतङ्ग the sage of the Ramayana (मतंग the author of the Brihaddeshi), सुन्दर the fifth book (सुंदर beautiful),
+ * सुन्दरी Malyavan's wife (सुंदरी a beautiful woman, the goddess), जयन्त Indra's son (जयंत the Panchala warrior), काण्ड a
+ * division of a text (कांड an incident). Search looks such a word up as typed, and content:validate lets both stand.
+ */
+export const NAMESAKES: ReadonlySet<string> = new Set(
+  ['अङ्गद', 'कम्पन', 'कुम्भ', 'कुम्भकर्ण', 'दण्ड', 'दुन्दुभि', 'मतङ्ग', 'सुन्दर', 'सुन्दरी', 'जयन्त', 'काण्ड', 'काण्डों'].map(foldNasals),
+);
+
+/**
  * Lowercase letters and digits only, Latin diacritics removed, so "Ṛgveda." compares equal to "rgveda".
  * Only the combining diacritical marks of Latin text (U+0300 to U+036F) are folded away: the vowel signs and
  * virama of an Indic script are marks too, and dropping them would make "राम" and "रम" the same name. The two ways to
