@@ -45,7 +45,7 @@ async function call(name: string, args: Record<string, unknown>) {
 }
 
 describe('kinship in the open data export', () => {
-  it('is schema version 6 and carries tellings, lineages, clusters and the bonds of each entity', () => {
+  it('is schema version 7 and carries tellings, lineages, clusters and the bonds of each entity', () => {
     expect(DATA_SCHEMA_VERSION).toBe(7);
     expect(exported.schemaVersion).toBe(7);
     expect(exported.tellings.map((t) => t.id)).toEqual([FIRST_TELLING, SECOND_TELLING]);

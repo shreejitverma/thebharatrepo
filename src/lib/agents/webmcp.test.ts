@@ -1,7 +1,14 @@
-import { describe, expect, it } from 'vitest';
-import { entryPath, registerWebMcpTools, webMcpTools, type ModelContext, type PageEnv, type WebMcpTool } from './webmcp';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Pagefind, PagefindResult } from '../search/pagefind';
+import { browserPage, entryPath, registerWebMcpTools, webMcpTools, type ModelContext, type PageEnv, type WebMcpTool } from './webmcp';
 
 const ORIGIN = 'https://www.thebharatrepo.com';
+
+const stub = vi.hoisted(() => ({ pagefind: null as unknown }));
+vi.mock('../search/pagefind', async (original) => ({
+  ...(await original<typeof import('../search/pagefind')>()),
+  loadPagefind: async () => ({ pagefind: stub.pagefind, filtersReady: Promise.resolve() }),
+}));
 
 function page(over: Partial<PageEnv> = {}): PageEnv & { assigned: string[] } {
   const assigned: string[] = [];
@@ -75,5 +82,61 @@ describe('WebMCP tools', () => {
     const names = await registerWebMcpTools(context, page(), controller.signal);
     expect(names).toEqual(['search_archive', 'get_page_citation']);
     expect(registered.every((r) => r.signal === controller.signal)).toBe(true);
+  });
+});
+
+describe('search_archive in the browser', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** One page, whose first word is the word Pagefind matched. */
+  const hit = (url: string, content: string): PagefindResult => ({
+    id: url,
+    score: 1,
+    data: async () => ({ url, excerpt: `<mark>${content}</mark>`, content, locations: [0], meta: { title: content }, filters: {} }),
+  });
+
+  /**
+   * Pagefind as its documentation describes it: a term no page has falls back to the pages with a shorter word it
+   * begins with, a quoted term has no fallback, and `exactDiacritics: false` ignores vowel signs.
+   */
+  function stubPagefind(): Pagefind {
+    let exactDiacritics = false;
+    const ashoka = hit('/archive/person/ashoka', 'Ashoka');
+    const guest = hit('/archive/concept/atithi', 'अतिथि');
+    const fallback = hit('/archive/site/x', 'x');
+    const found = (term: string | null): PagefindResult[] => {
+      if (term === 'ashoka') return [ashoka];
+      if (term === 'अतिथी') return exactDiacritics ? [] : [guest];
+      return term?.startsWith('"') ? [] : [fallback];
+    };
+    return {
+      options: async (o) => void (exactDiacritics = (o.exactDiacritics as boolean | undefined) ?? exactDiacritics),
+      init: async () => {},
+      search: async (term) => ({ results: found(term), unfilteredResultCount: 0, filters: {}, totalFilters: {} }),
+      filters: async () => ({}),
+      preload: async () => {},
+    };
+  }
+
+  async function search(query: string) {
+    stub.pagefind = stubPagefind();
+    vi.stubGlobal('window', { location: { origin: ORIGIN } });
+    return (await run(webMcpTools(browserPage()), 'search_archive', { query })).structuredContent;
+  }
+
+  it('returns the matches of a query spelled as the archive spells it, without a note', async () => {
+    expect(await search('ashoka')).toEqual({ query: 'ashoka', results: [{ title: 'Ashoka', url: `${ORIGIN}/archive/person/ashoka`, excerpt: 'Ashoka' }] });
+  });
+
+  it('returns similar spellings of a misspelt Hindi word and says that they are', async () => {
+    expect(await search('अतिथी')).toEqual({
+      query: 'अतिथी',
+      results: [{ title: 'अतिथि', url: `${ORIGIN}/archive/concept/atithi`, excerpt: 'अतिथि' }],
+      note: 'No exact match for "अतिथी". These results are for similar spellings.',
+    });
+  });
+
+  it.each(['xyzzyplugh', 'झठढञ'])('returns nothing for %s, which no page has in any spelling', async (query) => {
+    expect(await search(query)).toEqual({ query, results: [] });
   });
 });

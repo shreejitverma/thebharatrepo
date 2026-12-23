@@ -226,7 +226,7 @@ Choices made while building:
 - A hub lists the tellings its records cite, the registry rows of its corpus, and the rows with no corpus whose text is one of its texts.
   The Ramopakhyana, a telling of the Ramayana inside the Mahabharata, now names the `ramayana` corpus, so the Ramayana hub lists it and the Mahabharata hub does not.
 - A hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, war or telling) is `noindex`, names no other language and is left out of the sitemap; so is a war view with neither a day nor an order of battle.
-  A deployment build lists the seven registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
+  A deployment build lists the registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
   `/mahabharata/war` holds the order of battle and the eighteen days, so it is indexed too.
 - A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
   The hub links its texts and the learning paths that step on its texts or its corpus.

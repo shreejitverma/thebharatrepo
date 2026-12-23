@@ -178,7 +178,7 @@ export function browserPage(): PageEnv {
       const { results } = await pagefind.search(term);
       const exact = results.length > 0 && (await isGenuineResult(pagefind, term, matchedWords(await results[0].data())));
       const similar = exact ? null : await similarSpellings(pagefind, query);
-      const data = await Promise.all((similar ?? results).slice(0, limit).map((r) => r.data()));
+      const data = await Promise.all((exact ? results : (similar ?? [])).slice(0, limit).map((r) => r.data()));
       const found = data.map((d) => ({ title: d.meta.title ?? d.url, url: new URL(d.url, window.location.origin).href, excerpt: d.excerpt.replace(/<[^>]+>/g, '') }));
       return { results: found, similar: similar !== null };
     },

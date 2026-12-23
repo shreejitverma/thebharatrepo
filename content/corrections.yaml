@@ -3002,7 +3002,7 @@
 - date: 2026-12-23
   target: event.sanjaya-embassy
   before: The summary for teenagers said that Krishna asks why no one preached dharma in the hall when Draupadi was dragged there.
-  after: It says that Krishna tells Sanjaya that he preached no dharma there and that only Vidura spoke up.
+  after: It says that Krishna reproaches Sanjaya, who preached no dharma there, and that only Vidura spoke up.
   reason: Krishna says that Vidura alone spoke of dharma in the hall, and reproaches Sanjaya, who did not (5.29.33-35).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
@@ -3022,17 +3022,31 @@
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
   target: person.rukmin
-  before: The record said that Rukmin never forgave Krishna, came to the Pandavas still angry, was turned away for his boasting, and gave his daughter to Pradyumna.
-  after: The record says that he once could not bear his sister's abduction, comes wishing to please Vasudeva, and is turned away by both sides, and that his daughter chooses Pradyumna at her svayamvara.
-  reason: The text puts his resentment in the past (5.155.11) and gives the wish to please Vasudeva as his motive (5.155.19). It names no boasting as the ground of either refusal (5.155.33-35). The daughter chooses Pradyumna at Harivamsha 89.5, and Rukmin puts the enmity aside at 89.12.
+  before: The record said that Rukmin never forgave Krishna for carrying off Rukmini, came to the Pandavas still angry, and was turned away by both sides for his boasting.
+  after: The record says that he had once sworn to kill Krishna, that he came to the Pandavas wishing to please him, and that both sides turned him away.
+  reason: The text puts the anger and the vow in the past (5.155.11-12) and says that he came wishing to please Vasudeva (5.155.19). It does not give his boasting as the reason for Duryodhana's refusal (5.155.35).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.rukmin
+  before: The record said that Rukmin had once sworn to kill Krishna for carrying off his sister, and that he gave his daughter to Pradyumna.
+  after: The record says that he once could not bear his sister's abduction, that he offers Arjuna his help if he is afraid, and that his daughter chooses Pradyumna at her svayamvara.
+  reason: The text says first that he formerly could not bear the abduction (5.155.11), and his offer to Arjuna is made on the condition that he is afraid (5.155.21). The daughter chooses Pradyumna at Harivamsha 89.5.
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
     - src.vaidya-1969-harivamsa-critical-edition
 - date: 2026-12-23
   target: person.rukmini
-  before: The record said that Rukmin never forgave or accepted her abduction, and the children's summary that he wanted her to marry someone else.
-  after: The record says that Rukmin once could not bear it, and that he refused her to Krishna while her father promised her to another king.
-  reason: The Mahabharata says that Rukmin formerly could not bear it (5.155.11). In the Harivamsha Rukmin refuses her to Krishna (87.16), and Bhishmaka gives her to Shishupala at Jarasandha's request (87.25).
+  before: The summary said that Rukmini's brother never forgave Krishna for carrying her off.
+  after: The summary says that her brother at the time would not bear it.
+  reason: The verse puts his anger in the past (5.155.11), and he later comes to the Pandavas wishing to please Vasudeva (5.155.19).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.rukmini
+  before: The summary said that her brother at the time would not bear her abduction, the first claim that he had never accepted it, and the children's summary that he wanted her to marry someone else.
+  after: The summary and the claim say that Rukmin once could not bear it, and the children's summary that he would not let her marry Krishna and that her father promised her to another king.
+  reason: The Mahabharata says that Rukmin formerly could not bear it (5.155.11). In the Harivamsha Rukmin refuses her to Krishna (87.16), and Bhishmaka gives her to Shishupala (87.25).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
     - src.vaidya-1969-harivamsa-critical-edition
@@ -3052,9 +3066,16 @@
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
   target: person.uddhava
-  before: The summary said that Uddhava leaves Prabhasa knowing what is coming.
+  before: The summary said that Uddhava, knowing what is coming, takes leave of the Yadavas at Prabhasa.
+  after: The summary says that Uddhava takes leave, and that Krishna, who knows what is coming, does not stop him.
+  reason: The verse gives the knowledge of the Vrishnis' destruction to Krishna, not to Uddhava (16.4.11). The record's first claim already said so.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.uddhava
+  before: The summary said that Krishna, who knows what is coming, does not stop him.
   after: The summary says that Krishna, knowing what is coming, does not stop him.
-  reason: The one who knows of the destruction is Hari (16.4.11), as the record's claim already said.
+  reason: A change of wording only, closer to the verse, in which Hari does not wish to hold him back, knowing the destruction of the Vrishnis (16.4.11).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
@@ -3066,9 +3087,16 @@
     - src.sukthankar-1933-prolegomena
 - date: 2026-12-23
   target: person.nandagopa
-  before: The record said that the goddess Nidra is to be born as the ninth child of Yashoda, and that the Mahabharata does not tell Krishna's childhood among the cowherds.
-  after: The record quotes Vishnu's words, the ninth child in our family, and adds that Shishupala belittles deeds of that childhood.
-  reason: The verse counts the family, after Devaki's eight, and gives Yashoda no earlier children (Harivamsha 47.34, with 47.27-32). Shishupala speaks of Putana, the cart and Govardhana at 2.38.4-9.
+  before: The claim said that Vishnu tells the goddess Nidra to be born as the ninth child of Yashoda.
+  after: The claim says that he tells her to be born to Yashoda as the ninth child "in our family", after Devaki's eight.
+  reason: In the verse Vishnu counts her as the ninth child in our family (asmakam kule, HV 47.34), following Devaki's seventh and eighth (HV 47.30-32). It does not give Yashoda nine children.
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: person.nandagopa
+  before: The claim said that Nidra is to be born to Yashoda as the ninth child "in our family", after Devaki's eight, and the summary said only that the Mahabharata does not tell Krishna's childhood among the cowherds.
+  after: The claim quotes Vishnu's words, "the ninth child in our family", without the count from Devaki's eight, and the summary adds that Shishupala belittles deeds of that childhood.
+  reason: The verse says only that she will be the ninth child in our family (Harivamsha 47.34); the count from Devaki's eight is drawn from the verses before it (47.27-32). Shishupala speaks of Putana, the cart and Govardhana at 2.38.4-9.
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
     - src.vaidya-1969-harivamsa-critical-edition
@@ -3258,9 +3286,9 @@
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
   target: event.house-of-lac
-  before: The teen summary called the lac house the first open attempt on the Pandavas' lives.
-  after: The teen summary calls it a secret plan to kill all five brothers and their mother at once, after earlier attempts on Bhima.
-  reason: Duryodhana has already tried to drown, poison and kill Bhima with snakes (1.119.34-39), and Purochana is told to keep the plan unsuspected (1.132.12).
+  before: The kids summary said that Duryodhana sent the Pandavas and their mother to live in the house, and the teen summary called the lac house the first open attempt on the Pandavas' lives.
+  after: The kids summary says that King Dhritarashtra sent them to the town where Duryodhana had the house built, and the teen summary calls it a secret plan to kill all five brothers and their mother at once, after earlier attempts on Bhima.
+  reason: Duryodhana himself says that the Pandavas are sent to Varanavata by Dhritarashtra (1.132.6). He has already tried to drown, poison and kill Bhima with snakes (1.119.34-39), and Purochana is told to keep the plan unsuspected (1.132.12).
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
@@ -3300,8 +3328,8 @@
     - src.sukthankar-1933-mahabharata-critical-edition
 - date: 2026-12-23
   target: event.draupadi-svayamvara
-  before: The kids summary said that Draupadi placed the wedding garland on Arjuna.
-  after: The kids summary says that she came to him, smiling, with the garland.
+  before: The kids summary said that Draupadi placed the wedding garland on Arjuna, and the summary that he receives it.
+  after: Both say that she comes to him, smiling, with the garland.
   reason: She takes up the garland and goes to him (1.179.22); the constituted text does not say that she puts it on him.
   sources:
     - src.sukthankar-1933-mahabharata-critical-edition
