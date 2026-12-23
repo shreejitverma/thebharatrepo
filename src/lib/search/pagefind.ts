@@ -112,7 +112,7 @@ async function indexedSpelling(pagefind: Pagefind, word: string): Promise<string
   const spellings = nasalSpellings(word);
   if (spellings.length === 1) return word;
   const found = await Promise.all(spellings.map(async (s) => (await pagefind.search(`"${s.replace(/"/g, '')}"`)).results.length));
-  if (found[0] && NAMESAKES.has(foldNasals(word.replace(/"/g, '')))) return word;
+  if (found[0] && NAMESAKES.has(foldNasals(normaliseWord(word)))) return word;
   const most = Math.max(...found);
   if (most) return spellings[found.indexOf(most)];
   for (const s of spellings) {
@@ -215,10 +215,11 @@ const MIN_STEM = 3;
  * most MAX_STEM_CUT characters of the term unmatched ("cities" and "city" share "cit"). Pagefind also indexes the
  * parts of a compound, so "हाकरा" is matched by "घग्गर-हाकरा" and each part counts as a word here too. Pagefind
  * applies the fallback to the whole result set of a term, so checking the top result decides it for all of them.
+ * Either spelling of a nasal matches the other, a namesake's too: the index may hold only one of them.
  * It judges by spelling alone and cannot see every stem; isGenuineResult asks the index about the rest.
  */
 export function isGenuineMatch(query: string, matchedWords: string[]): boolean {
-  const fold = (w: string) => foldNukta(normaliseWord(w));
+  const fold = (w: string) => foldNukta(foldNasals(normaliseWord(w)));
   const terms = query.split(/\s+/).map(fold).filter(Boolean);
   const words = matchedWords.flatMap((w) => [w, ...w.split(/[^\p{L}\p{N}\p{M}]+/u)]).map(fold).filter(Boolean);
   return terms.every((t) =>

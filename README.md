@@ -184,8 +184,8 @@ Content-hashed chunks (`/pagefind/{index,filter,fragment}/`) are served as immut
 Pages declare what is indexed with `data-pagefind-body` and `data-pagefind-ignore`, and their filters (kind, article category, evidence grade, lens) through `src/components/SearchIndexMeta.tsx`.
 Pagefind files a word under its letters without their marks, so "asoka" finds "Aśoka"; in an Indic script the vowel signs are marks too, so "कर्ण", "कारण" and "किरण" are one entry.
 A query in an Indic script therefore asks only for the words of that entry spelled as it is typed (`prepareQuery` in `src/lib/search/pagefind.ts`), and the index keeps the virama its indexer would drop (`SPELLING_MARKS` in `src/lib/search/normalise.ts`); a nukta may be left out.
-"गंगा" and "गङ्गा" are two correct spellings of one word, so `prepareQuery` searches for each word of a query in the spelling of its nasals that most pages of the index have, and exact names compare the two as equal (`foldNasals`).
-A word whose two spellings are two words (`NAMESAKES`, such as कुम्भ the rakshasa and कुंभ the fair) is searched as typed when the index has it.
+"गंगा" and "गङ्गा" are two correct spellings of one word, so `prepareQuery` searches for each word of a query in the spelling of its nasals that most pages of the index have, and exact names compare the two as equal (`foldWord`).
+A word whose two spellings are two words (`NAMESAKES`, such as कुम्भ the rakshasa and कुंभ the fair) is searched as typed when the index has it, and as an exact name each spelling finds only its own records.
 When nothing at all is spelled as such a query is, the page falls back to the whole entry (`similarSpellings`) and says so in its live status line, so a wrong vowel length still finds the word; the `search_archive` WebMCP tool adds a `note`.
 For a word it does not hold, Pagefind returns the pages of the longest shorter word; `isGenuineResult` tells that fallback from a match on a stem, and the page then says there are no results.
 `src/lib/search/spelling.test.ts` runs real queries against real indexes, one of them of every Hindi translation in the archive.

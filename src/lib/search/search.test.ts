@@ -163,9 +163,18 @@ describe('exact-name normalisation', () => {
 
 describe('the two spellings of a nasal in Devanagari', () => {
   it('compares a conjunct nasal equal to the anusvara, before each consonant class', () => {
-    for (const [conjunct, anusvara] of [['गङ्गा', 'गंगा'], ['पञ्चवटी', 'पंचवटी'], ['दण्ड', 'दंड'], ['गन्धर्व', 'गंधर्व'], ['कुम्भकर्ण', 'कुंभकर्ण']]) {
+    for (const [conjunct, anusvara] of [['गङ्गा', 'गंगा'], ['पञ्चवटी', 'पंचवटी'], ['दण्डक', 'दंडक'], ['गन्धर्व', 'गंधर्व'], ['निकुम्भ', 'निकुंभ']]) {
       expect(foldNasals(conjunct)).toBe(anusvara);
       expect(exactKey(conjunct)).toBe(exactKey(anusvara));
+    }
+  });
+
+  it('gives the two spellings of a namesake two keys, alone, with punctuation and beside other words', () => {
+    for (const [name, namesake] of [['कुम्भ', 'कुंभ'], ['अङ्गद', 'अंगद'], ['कुम्भकर्ण', 'कुंभकर्ण'], ['दण्ड', 'दंड']]) {
+      expect(exactKey(name)).not.toBe(exactKey(namesake));
+      expect(exactKey(`"${name}"`)).toBe(exactKey(name));
+      expect(exactKey(`${name} गङ्गा`)).toBe(exactKey(`${name} गंगा`));
+      expect(exactKey(`${name} गंगा`)).not.toBe(exactKey(`${namesake} गंगा`));
     }
   });
 

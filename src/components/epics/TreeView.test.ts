@@ -127,6 +127,21 @@ describe('the tree drawing', () => {
     expect(hi).toContain(`(<span lang="en">${THIRD}</span> में विवादित)`);
   });
 
+  it('words each parentage with its telling where the narrators of two give one parent two', () => {
+    // The main telling has Fixture Kesh the child of Fixture Elin in law, the variant by birth: one line for both.
+    const graph = epicGraph();
+    const kesh = graph.entities.get(f('kesh'))!;
+    const stated = kesh.bonds!.find((b) => b.telling === VARIANT && b.target === f('elin'))!;
+    const entities = new Map([...graph.entities, [kesh.id, { ...kesh, bonds: [{ ...stated, telling: MAIN, parentage: 'legal' as const }, { ...stated, parentage: 'birth' as const }] }]]);
+    const tellingOrder = [MAIN, VARIANT];
+    const model = buildTree({ persons: [f('kesh'), f('elin')], kinship: deriveKinship(entities.values(), tellingOrder), tellingOrder });
+    const holds = 'by law, as told in Fixture epic, main telling (test fixture); by birth, as told in Fixture epic, a regional variant (test fixture)';
+    const out = render('en', { ...graph, entities }, model);
+    expect(out).toContain(`<title>Fixture Kesh, child of Fixture Elin, ${holds}</title>`);
+    expect(reads(out)).toContain(`Parents: Fixture Elin (${holds})`);
+    expect(render('hi', { ...graph, entities }, model)).toContain('<span lang="en">Fixture epic, a regional variant (test fixture)</span> के अनुसार)');
+  });
+
   it('is translated', () => {
     expect(render('hi')).toContain('विधिक पिता से भिन्न जनक से उत्पन्न');
   });
@@ -170,6 +185,27 @@ describe('the tree drawing', () => {
       const out = render('en', { ...graph, entities }, model);
       expect(out).toContain('<title>Fixture Tovan, child of Fixture Calen, as Fixture Jorun tells it; Fixture Elin, as Fixture Osha tells it</title>');
       expect(reads(out)).toContain('Parents: Fixture Calen (as Fixture Jorun tells it), Fixture Elin (as Fixture Osha tells it)');
+    });
+
+    it('words each parentage with its own teller where two characters give one parent two', () => {
+      const said = (role: 'father' | 'mother', parentage: 'birth' | 'emanation', target: string, speaker: string) => ({ bond: 'child-of' as const, role, parentage, telling: MAIN, target: f(target), speaker: f(speaker), sources: [{ id: 'src.fixture-epic-edition', locator: '1.1.64' }] });
+      const graph = epicGraph();
+      const tovan = graph.entities.get(f('tovan'))!;
+      const drawing = (locale: Locale, bonds: ReturnType<typeof said>[]) => {
+        const entities = new Map([...graph.entities, [tovan.id, { ...tovan, bonds }]]);
+        const model = buildTree({ persons: [f('tovan'), f('calen'), f('elin')], kinship: deriveKinship(entities.values(), [MAIN]), tellingOrder: [MAIN] });
+        return render(locale, { ...graph, entities }, model);
+      };
+      const father = [said('father', 'birth', 'calen', 'jorun'), said('father', 'emanation', 'calen', 'osha')];
+      const alone = drawing('en', father);
+      expect(alone).toContain('<title>Fixture Tovan, child of Fixture Calen, by birth, as Fixture Jorun tells it; by emanation, as Fixture Osha tells it</title>');
+      expect(reads(alone)).toContain('Parents: Fixture Calen (by birth, as Fixture Jorun tells it; by emanation, as Fixture Osha tells it)');
+      expect(reads(alone)).not.toContain('Fixture Jorun and Fixture Osha tell it');
+      expect(drawing('hi', father)).toContain('जन्म से, Fixture Jorun के कथन के अनुसार; अंश रूप में, Fixture Osha के कथन के अनुसार');
+      // The other parent on the line keeps both tellers: they agree on her.
+      const both = drawing('en', [...father, said('mother', 'birth', 'elin', 'jorun'), said('mother', 'birth', 'elin', 'osha')]);
+      expect(both).toContain('by emanation, as Fixture Osha tells it; Fixture Elin, as Fixture Jorun and Fixture Osha tell it</title>');
+      expect(reads(both)).toContain('by emanation, as Fixture Osha tells it), Fixture Elin (as Fixture Jorun and Fixture Osha tell it)');
     });
 
     it('is translated', () => {

@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { fmt } from '@/i18n/format';
 import { rich } from '@/i18n/rich';
 import type { PageI18n } from '@/i18n/server';
+import type { Parentage } from '@/lib/content/labels';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { NODE_H, NODE_W } from '@/lib/epics/layout';
 import { tellersOf } from '@/lib/epics/spoken';
@@ -215,27 +216,65 @@ function contestText(contest: 'all' | string[] | null, i18n: PageI18n, telling: 
   return fmt(i18n.t.epic.tree.contestedIn, { telling: contest.map((tid) => telling(tid).label).join(', ') });
 }
 
-/** How a line holds for one parent on it, when it is not simply by birth and stated: "as begetter", a contest. */
-function parentHold(e: TreeEdge, pid: string, i18n: PageI18n): { term: string | null; contest: 'all' | string[] | null } {
-  const bonds = e.bonds.filter((b) => b.to === pid);
-  const parentage = bonds[0]?.parentage;
-  return { term: parentage && parentage !== 'birth' ? i18n.t.labels.parentage[parentage] : null, contest: contestOf(bonds) };
+/** The bonds a line draws to one parent, by the parentage they give. */
+function bondsByParentage(e: TreeEdge, pid: string): Map<Parentage, TreeBond[]> {
+  const out = new Map<Parentage, TreeBond[]>();
+  for (const b of e.bonds) {
+    if (b.to !== pid) continue;
+    const parentage = b.parentage ?? 'birth';
+    out.set(parentage, [...(out.get(parentage) ?? []), b]);
+  }
+  return out;
+}
+
+/** How a line holds for one parent on it in one parentage. */
+interface Hold {
+  /** "as begetter"; null when it is simply by birth. */
+  term: string | null;
+  contest: 'all' | string[] | null;
+  /** Who gives this parentage, when the line's bonds give the parent more than one: the characters, or for the narrator's bonds the tellings. */
+  speakers: string[];
+  tellings: string[];
+}
+
+/** How a line holds for one parent on it: once, or once for each parentage its bonds give. */
+function parentHolds(e: TreeEdge, pid: string, i18n: PageI18n): Hold[] {
+  const groups = [...bondsByParentage(e, pid)];
+  const several = groups.length > 1;
+  return groups.map(([parentage, bonds]) => ({
+    term: several || parentage !== 'birth' ? i18n.t.labels.parentage[parentage] : null,
+    contest: contestOf(bonds),
+    speakers: several ? tellersOf(bonds) : [],
+    tellings: several && !e.spoken ? [...new Set(bonds.map((b) => b.telling))] : [],
+  }));
 }
 
 /** A parent's name with how the bond holds, when it is not simply by birth and stated: "Fixture Hesh, as begetter". */
 function parentName(e: TreeEdge, pid: string, person: (id: string) => { name: string }, i18n: PageI18n, telling: ReturnType<typeof tellingLabeller>): string {
-  const { term, contest } = parentHold(e, pid, i18n);
-  return [person(pid).name, term, contestText(contest, i18n, telling), tellsText(e, person, i18n, pid)].filter(Boolean).join(', ');
+  const holds = parentHolds(e, pid, i18n).map(({ term, contest, speakers, tellings }) =>
+    [
+      term,
+      speakers.length ? saidBy(speakers, person, i18n) : null,
+      tellings.length ? fmt(i18n.t.epic.tree.toldIn, { telling: tellings.map((tid) => telling(tid).label).join(', ') }) : null,
+      contestText(contest, i18n, telling),
+    ]
+      .filter(Boolean)
+      .join(', '),
+  );
+  return [person(pid).name, holds.join('; '), tellsText(e, person, i18n, pid)].filter(Boolean).join(', ');
 }
 
 /**
  * Who tells a spoken line, as text ("as Lomasha tells it"): for the whole line when its parents have the same tellers,
- * else for one parent at a time (`pid`). Null for a line the narrator states.
+ * else for one parent at a time (`pid`). Null for a line the narrator states, and for a parent whose tellers give
+ * different parentages: each parentage then names its own (parentHolds).
  */
 function tellsText(e: TreeEdge, person: (id: string) => { name: string }, i18n: PageI18n, pid?: string): string | null {
   if (!e.spoken) return null;
+  const split = (e.parents ?? []).filter((p) => bondsByParentage(e, p).size > 1);
+  if (pid !== undefined && split.includes(pid)) return null;
   const perParent = (e.parents ?? []).map((p) => tellersOf(e.bonds.filter((b) => b.to === p)));
-  const same = perParent.every((ids) => ids.length === perParent[0].length && ids.every((x) => perParent[0].includes(x)));
+  const same = !split.length && perParent.every((ids) => ids.length === perParent[0].length && ids.every((x) => perParent[0].includes(x)));
   if (same !== (pid === undefined)) return null;
   return saidBy(tellersOf(pid === undefined ? e.bonds : e.bonds.filter((b) => b.to === pid)), person, i18n);
 }
@@ -381,29 +420,31 @@ function TreeList({
     const said = tellsText(e, person, i18n);
     return said ? <span className="kin__telling kin__telling--spoken">{said}</span> : null;
   };
-  const holdNote = (term: string | null, contest: 'all' | string[] | null, said: string | null = null) =>
-    term || contest || said ? (
+  const joined = (parts: React.ReactNode[], separator: string) =>
+    parts.map((part, i) => (
+      <Fragment key={i}>
+        {i ? separator : null}
+        {part}
+      </Fragment>
+    ));
+  const tellingNames = (ids: string[]) => joined(ids.map((tid) => <span key={tid} lang={telling(tid).lang}>{telling(tid).label}</span>), ', ');
+  const contestNote = (contest: Hold['contest']) => (contest === 'all' ? i18n.t.labels.bondStatus.contested : contest ? rich(x.contestedIn, { telling: tellingNames(contest) }) : null);
+  const holdNote = (holds: Hold[], said: string | null) => {
+    const notes = holds
+      .map(({ term, contest, speakers, tellings }) =>
+        [term, speakers.length ? saidBy(speakers, person, i18n) : null, tellings.length ? rich(x.toldIn, { telling: tellingNames(tellings) }) : null, contestNote(contest)].filter(Boolean),
+      )
+      .filter((parts) => parts.length)
+      .map((parts) => joined(parts, ', '));
+    const parts = [...(notes.length ? [joined(notes, '; ')] : []), ...(said ? [said] : [])];
+    return parts.length ? (
       <span className="kin__term">
         {' ('}
-        {term}
-        {term && contest ? ', ' : null}
-        {contest === 'all'
-          ? i18n.t.labels.bondStatus.contested
-          : contest
-            ? rich(i18n.t.epic.tree.contestedIn, {
-                telling: contest.map((tid, i) => (
-                  <Fragment key={tid}>
-                    {i ? ', ' : null}
-                    <span lang={telling(tid).lang}>{telling(tid).label}</span>
-                  </Fragment>
-                )),
-              })
-            : null}
-        {said && (term || contest) ? ', ' : null}
-        {said}
+        {joined(parts, ', ')}
         {')'}
       </span>
     ) : null;
+  };
   const items = (ids: readonly string[]): React.ReactNode[] =>
     ids.flatMap((id) => [id, ...(after.get(id) ?? []).sort(order)]).map((id) => {
       const p = person(id);
@@ -420,28 +461,26 @@ function TreeList({
                   <span className="kin__term">{x.parents}:</span>{' '}
                   {/* One item of the line's flex row, so a comma never wraps away from the name before it. */}
                   <span>
-                    {e.parents!.map((pid, i) => {
-                      const { term, contest } = parentHold(e, pid, i18n);
-                      return (
-                        <span key={pid}>
-                          {i ? ', ' : null}
-                          {person(pid).name}
-                          {holdNote(term, contest, tellsText(e, person, i18n, pid))}
-                        </span>
-                      );
-                    })}
+                    {e.parents!.map((pid, i) => (
+                      <span key={pid}>
+                        {i ? ', ' : null}
+                        {person(pid).name}
+                        {holdNote(parentHolds(e, pid, i18n), tellsText(e, person, i18n, pid))}
+                      </span>
+                    ))}
                   </span>{' '}
                   {spokenNote(e)} {variantNote(e)} {cite(e, true)}
                 </li>
               ))}
               {asSpouse.map((e) => {
                 const other = e.spouses!.find((s) => s !== id)!;
+                const contested = contestNote(contestOf(e.bonds));
                 return (
                   <li key={e.id} data-t={e.tellings.join(' ')}>
                     <span className="kin__term">{x.spouses}:</span>{' '}
                     <span>
                       {person(other).name}
-                      {holdNote(null, contestOf(e.bonds))}
+                      {contested ? <span className="kin__term"> ({contested})</span> : null}
                     </span>{' '}
                     {spokenNote(e)} {variantNote(e)}{' '}
                     {cite(e, e.spouses![0] === id)}

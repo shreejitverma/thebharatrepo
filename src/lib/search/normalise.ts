@@ -62,20 +62,27 @@ export function nasalSpellings(word: string): string[] {
  * brother (कुंभकर्ण the Maharana of Mewar), दण्ड Ikshvaku's son (दंड a staff or punishment), दुन्दुभि a danava (दुंदुभि
  * a drum), मतङ्ग the sage of the Ramayana (मतंग the author of the Brihaddeshi), सुन्दर the fifth book (सुंदर beautiful),
  * सुन्दरी Malyavan's wife (सुंदरी a beautiful woman, the goddess), जयन्त Indra's son (जयंत the Panchala warrior), काण्ड a
- * division of a text (कांड an incident). Search looks such a word up as typed, and content:validate lets both stand.
+ * division of a text (कांड an incident). Search looks such a word up as typed and never takes one for the other as an
+ * exact name, and content:validate lets both stand.
  */
 export const NAMESAKES: ReadonlySet<string> = new Set(
   ['अङ्गद', 'कम्पन', 'कुम्भ', 'कुम्भकर्ण', 'दण्ड', 'दुन्दुभि', 'मतङ्ग', 'सुन्दर', 'सुन्दरी', 'जयन्त', 'काण्ड', 'काण्डों'].map(foldNasals),
 );
 
+/** foldNasals for one bare word, which leaves a namesake as it is spelled. */
+export function foldWord(word: string): string {
+  const folded = foldNasals(word);
+  return NAMESAKES.has(folded) ? word : folded;
+}
+
 /**
  * Lowercase letters and digits only, Latin diacritics removed, so "Ṛgveda." compares equal to "rgveda".
  * Only the combining diacritical marks of Latin text (U+0300 to U+036F) are folded away: the vowel signs and
- * virama of an Indic script are marks too, and dropping them would make "राम" and "रम" the same name. The two ways to
- * write a nasal in Devanagari compare equal (foldNasals).
+ * virama of an Indic script are marks too, and dropping them would make "राम" and "रम" the same name.
  */
 export function normaliseWord(w: string): string {
-  return foldNasals(w.normalize('NFD'))
+  return w
+    .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[ßæœøłđðþı]/g, (c) => FOLD[c])
@@ -104,13 +111,14 @@ export const SPELLING_MARKS = Array.from({ length: 0x0e00 - 0x0900 }, (_, i) => 
  * stripped, whitespace collapsed. Hyphens, dashes and slashes separate words, so "Ghaggar-Hakra" and
  * "ghaggar hakra" share a key; other punctuation joins ("Ashoka's" is "ashokas"). A leading "The" is dropped,
  * so "date of the buddha" names the debate "The date of the Buddha" and "the ramayana" names "Ramayana"; a
- * "the" anywhere else, or a title that is only "The", is kept. Returns "" when nothing is left.
+ * "the" anywhere else, or a title that is only "The", is kept. The two ways to write a nasal in Devanagari share a key,
+ * except in a namesake (foldWord). Returns "" when nothing is left.
  */
 export function exactKey(s: string): string {
   const words = s
     .replace(/[\p{Pd}/\\]/gu, ' ')
     .split(/\s+/)
-    .map(normaliseWord)
+    .map((w) => foldWord(normaliseWord(w)))
     .filter(Boolean);
   return (words.length > 1 && words[0] === 'the' ? words.slice(1) : words).join(' ');
 }
