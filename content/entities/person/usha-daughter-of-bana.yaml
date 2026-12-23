@@ -59,14 +59,14 @@ bonds:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.9" }
   - bond: spouse-of
     target: person.aniruddha
+    status: foretold
     telling: harivamsha-ce
-    marriage: "foretold by Uma and begun in secret in Bana's palace"
     speaker: person.uma
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.15" }
     note: >-
-      Uma calls the man of the dream her husband to be; the narrator tells of their union (HV 108.11-12) and of
-      no wedding.
+      Uma says the man of the dream will be her husband; the narrator tells of their secret union (HV
+      108.11-12) and of no wedding.
 tags:
   - mahabharata
   - asura
