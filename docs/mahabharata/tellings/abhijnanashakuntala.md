@@ -21,8 +21,7 @@ GRETIL's electronic text by Muneo Tokunaga, made from Kale's ninth edition (Crea
 
 ## Numbering
 
-The e-text was compared with page images of the tenth edition at 3.3, 5.7, 5.8, 7.6, 7.27 and 7.28, and all agree.
-The number of the curse, 4.1, is the e-text's; the pages on either side of it (120 and 126) were seen, but not the page of the verse.
+The e-text was compared with page images of the tenth edition at 3.3, 4.1 (the curse, page 122), 5.7, 5.8, 5.21, 7.6, 7.27 and 7.28, and all agree.
 
 ## How it was read
 
