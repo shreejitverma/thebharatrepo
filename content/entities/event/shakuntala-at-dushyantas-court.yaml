@@ -47,10 +47,19 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.13-20" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.69.26-44" }
+  - text: >-
+      In Kalidasa's play no voice from the sky settles the case. The king, under the curse, turns her away; his
+      priest offers to house her until the child is born, and as she leaves in tears a shape of light carries
+      her off.
+    grade: D
+    telling: abhijnanashakuntala
+    sources:
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "5.28-31" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.62-69" }
+  - { telling: abhijnanashakuntala, source: src.kale-1969-abhijnanasakuntalam, locator: "5.9-31" }
 sequence: { corpus: mahabharata, book: 1, order: 62 }
 relations:
   - { kind: related-to, target: text.mahabharata }

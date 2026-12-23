@@ -62,10 +62,23 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.55.15-25" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.59.40-44" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.61.7-29" }
+  - text: >-
+      In the play Pancharatra Drona asks, as his fee for Duryodhana's sacrifice, that the Pandavas be given half
+      the kingdom, and Duryodhana agrees if news of them comes within five nights. In the cattle raid that
+      follows, Bhima carries off Abhimanyu, who is fighting for the Kurus; an arrow marked with Arjuna's name
+      betrays the brothers, and Duryodhana keeps his word.
+    grade: D
+    telling: bhasa-pancharatra
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.1.31" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.1.45-47" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.2.34-38" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.3.18-25" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.1" }
+  - { telling: bhasa-pancharatra, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.2.1" }
 sequence: { corpus: mahabharata, book: 4, order: 33 }
 relations:
   - { kind: related-to, target: text.mahabharata }

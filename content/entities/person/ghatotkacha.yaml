@@ -30,10 +30,31 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.51-61" }
+  - text: >-
+      In the play Dutaghatotkacha Krishna sends him to the Kaurava camp on the day Abhimanyu is killed. He
+      greets Dhritarashtra as his grandfather and warns him of Arjuna's revenge. Taunted with his mother's race,
+      he answers that rakshasas do not burn their brothers asleep in a house of lac or lay hands on a brother's
+      wife.
+    grade: D
+    telling: bhasa-dutaghatotkacha
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutaghatotkacha.33-37" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutaghatotkacha.46-52" }
+  - text: >-
+      In the play Madhyamavyayoga he seizes the second of a brahmin's three sons as food for his mother and
+      shouts for 'the middle one'. Bhima, the middle son of Kunti, answers the call and lets himself be led away
+      in the boy's place, and father and son learn who they are only when Hidimba sees her husband.
+    grade: D
+    telling: bhasa-madhyamavyayoga
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.12" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.24-50" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.141" }
+  - { telling: bhasa-dutaghatotkacha, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Dutaghatotkacha.33-34" }
+  - { telling: bhasa-madhyamavyayoga, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.2-3" }
 bonds:
   - bond: child-of
     target: person.bhima
@@ -59,6 +80,22 @@ bonds:
     event: event.kurukshetra-war-day-14
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.51-60" }
+  - bond: child-of
+    target: person.bhima
+    role: father
+    parentage: birth
+    telling: bhasa-madhyamavyayoga
+    speaker: person.ghatotkacha
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.45" }
+  - bond: child-of
+    target: person.hidimba
+    role: mother
+    parentage: birth
+    telling: bhasa-madhyamavyayoga
+    speaker: person.ghatotkacha
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.37-38" }
 tags:
   - mahabharata
   - kuru

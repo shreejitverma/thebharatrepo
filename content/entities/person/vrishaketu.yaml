@@ -1,0 +1,56 @@
+id: person.vrishaketu
+type: person
+kind: person
+names:
+  en: Vrishaketu
+  iast: Vṛṣaketu
+  native: वृषकेतु
+  qualifier: son of Karna in Jaimini's Ashvamedhika Parvan
+summary: >-
+  Vrishaketu is a surviving son of Karna who serves the Pandavas after the war. He belongs to the Ashvamedhika Parvan that
+  bears Jaimini's name and not to the critical text of the Mahabharata. He goes with Bhima to win the horse for
+  Yudhishthira's sacrifice, rides with Arjuna, and is killed by Babhruvahana and brought back to life.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      When Yudhishthira doubts that Bhima can bring the horse alone, Vrishaketu asks to go with him. Bhima says that he is
+      ashamed to look at the boy whose father they killed, and Vrishaketu answers that they did Karna a service by sending
+      him to heaven in battle.
+    grade: D
+    telling: jaimini-ashvamedhika
+    sources:
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "2.8-19" }
+  - text: >-
+      He tells King Yauvanashva that he is the son of Karna, a giver without equal on earth. Later he fights Babhruvahana
+      for five days at Manipura and is killed there, before Krishna restores him and Arjuna to life.
+    grade: D
+    telling: jaimini-ashvamedhika
+    sources:
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "4.141-144" }
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "37.88-91" }
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "40" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: jaimini-ashvamedhika, source: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "2.10" }
+bonds:
+  - bond: child-of
+    target: person.karna
+    role: father
+    parentage: birth
+    telling: jaimini-ashvamedhika
+    sources:
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "2.10" }
+  - bond: slain-by
+    target: person.babhruvahana
+    telling: jaimini-ashvamedhika
+    sources:
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "37" }
+    note: Krishna later brings him back to life.
+tags:
+  - mahabharata
+  - jaimini
+review:
+  status: draft
+  author: claude-opus-5-6

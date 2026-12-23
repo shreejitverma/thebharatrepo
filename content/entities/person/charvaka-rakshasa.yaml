@@ -35,10 +35,20 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.63.38" }
+  - text: >-
+      In the last act of Venisamhara he comes to Yudhishthira as a thirsty sage and says that he has seen Bhima
+      fall and Arjuna take up the mace against Duryodhana. Yudhishthira and Draupadi prepare to enter a fire,
+      and only Bhima's arrival shows them that the story was false.
+    grade: D
+    telling: venisamhara
+    sources:
+      - { id: src.kale-1936-venisamhara, locator: "6.13-21" }
+      - { id: src.kale-1936-venisamhara, locator: "6.36-44" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.63" }
+  - { telling: venisamhara, source: src.kale-1936-venisamhara, locator: "6.13-14" }
 bonds:
   - bond: friend-of
     target: person.duryodhana

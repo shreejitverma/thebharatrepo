@@ -61,10 +61,18 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.80-98" }
+  - text: >-
+      Jinasena's Jain account places him in Shantanu's line but names his father as Rukmana, brother of King
+      Dhritaraja, and his mother as the princess Ganga.
+    grade: D
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "45.35" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.53" }
+  - { telling: jinasena-harivamshapurana, source: src.jinasena-1962-harivamsa-purana, locator: "45.35" }
 bonds:
   - bond: child-of
     target: person.shantanu

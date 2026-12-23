@@ -1,0 +1,58 @@
+id: person.neminatha
+type: person
+kind: person
+names:
+  en: Neminatha
+  iast: Neminātha
+  native: नेमिनाथ
+  shared:
+    - Arishtanemi
+  qualifier: Jina, cousin of Krishna in Jain accounts
+summary: >-
+  Neminatha is a Jina of Jain tradition and, in Jinasena's Harivamshapurana, Krishna's cousin, the son of Samudravijaya and
+  Shivadevi. He turns back from his own wedding when he sees animals penned for the feast, becomes a monk, and foretells the
+  burning of Dvaraka and the death of Krishna.
+summaries:
+  kids: >-
+    Prince Nemi was riding to his wedding when he saw frightened animals shut in a pen for the feast. He set them free, gave
+    up his wedding and became a holy man.
+  teen: >-
+    Jain writers place a great teacher inside Krishna's own family. Nemi is as strong as his cousin, but he chooses to harm
+    nobody and leaves his bride and his rank. The poem sets his peace beside the ruin that comes to the warriors.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On the way to his wedding he asks why so many animals are shut up, learns that they are to be cooked for the guests,
+      has them released and gives up the marriage for the life of a monk.
+    grade: D
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "55.86-120" }
+  - text: >-
+      Asked by Baladeva how long Dvaraka will last, he answers that it will perish in the twelfth year because of drink and
+      the ascetic Dvaipayana, and that Jaratkumara will be the cause of Krishna's death.
+    grade: D
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "61.17-30" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: jinasena-harivamshapurana, source: src.jinasena-1962-harivamsa-purana, locator: "50.3" }
+bonds:
+  - bond: kin-of
+    target: person.krishna
+    relation: cousin
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "18.12-14" }
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "50.3" }
+    note: Nemi's father Samudravijaya and Krishna's father Vasudeva are brothers.
+tags:
+  - mahabharata
+  - jainism
+  - jina
+review:
+  status: draft
+  author: claude-opus-5-6

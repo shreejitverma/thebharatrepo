@@ -89,6 +89,36 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.11-20" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 49.1-3" }
+  - text: >-
+      The Ghata Jataka, a Buddhist birth story, makes Vasudeva the first of ten sons of Devagabbha and
+      Upasagara, who are brought up by her servant Nandagopa in exchange for ten daughters. He kills his uncles
+      Kamsa and Upakamsa with a wheel, takes Dvaravati with his brothers, and is cured of grief for a dead son
+      by his brother Ghata, whom the Buddha names as himself in an earlier life.
+    grade: D
+    telling: ghata-jataka
+    sources:
+      - { id: src.fausboll-1887-jataka-volume-4, locator: "4.80-87" }
+      - { id: src.fausboll-1887-jataka-volume-4, locator: "4.89" }
+  - text: >-
+      In Jinasena's Jain Harivamshapurana he is the cousin of the Jina Neminatha. He kills Jarasandha with the
+      wheel that Jarasandha had thrown at him, and he dies in the forest from an arrow shot by his elder brother
+      Jaratkumara, who had gone there twelve years before to escape that prophecy.
+    grade: D
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "52.59-83" }
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "62.30-62" }
+  - text: >-
+      Radha, his beloved in later poetry, is named neither in the critical text of the Mahabharata nor in that
+      of the Harivamsha, where the only woman of that name is Karna's foster mother. Bhatta Narayana, before about 800 CE,
+      opens his Venisamhara with Krishna following Radhika as she leaves the rasa dance in anger. The Bhagavata
+      Purana tells of one cowherd woman whom he led away from the others and does not give her name.
+    grade: B
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+      - { id: src.kale-1936-venisamhara, locator: "1.2" }
+      - { id: src.keith-1924-sanskrit-drama, locator: "p. 212" }
+      - { id: src.gretil-bhagavata-purana-10, locator: "10.30.24-29" }
 debate: >-
   Traditional chronology places Krishna at the close of Dvapara Yuga, in 3102 BCE or, in the Garga and
   Varahamihira school, around 2449 BCE. Historians trace the growth of the Vasudeva-Krishna tradition
@@ -107,6 +137,8 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.60" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 9.26" }
+  - { telling: ghata-jataka, source: src.fausboll-1887-jataka-volume-4, locator: "4.81" }
+  - { telling: jinasena-harivamshapurana, source: src.jinasena-1962-harivamsa-purana, locator: "50.2" }
 bonds:
   - bond: child-of
     target: person.vasudeva-son-of-shura
@@ -213,6 +245,14 @@ bonds:
     speaker: person.draupadi
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.80.21" }
+  - bond: child-of
+    target: person.devaki
+    role: mother
+    parentage: birth
+    telling: ghata-jataka
+    sources:
+      - { id: src.fausboll-1887-jataka-volume-4, locator: "4.81" }
+    note: "The text calls her Devagabbha."
 wikidata: null
 image:
   commons: "File:Krishna Arjuna Gita.jpg"
