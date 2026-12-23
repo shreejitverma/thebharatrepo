@@ -41,9 +41,10 @@ jobs:
         run: |
           want='308 https://www.thebharatrepo.com/hi/archive?type=person'
           for attempt in 1 2 3; do
-            got="$(curl -s -o /dev/null --max-time 30 -w '%{http_code} %{redirect_url}' 'https://thebharatrepo.com/hi/archive?type=person')"
+            # The step runs under bash -e: without `|| true` a timeout or refused connection would end it at once, with no retry.
+            got="$(curl -s -o /dev/null --max-time 30 -w '%{http_code} %{redirect_url}' 'https://thebharatrepo.com/hi/archive?type=person' || true)"
             if [ "$got" = "$want" ]; then echo "ok   $got"; exit 0; fi
             echo "attempt $attempt: got [$got], expected [$want]"
-            sleep 20
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
           done
           exit 1
