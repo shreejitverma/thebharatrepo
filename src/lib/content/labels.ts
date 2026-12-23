@@ -8,11 +8,11 @@
  */
 
 import en from '../../i18n/messages/en/labels.json';
+import type { Category, Grade, Kind } from './vocabulary';
+
+export * from './vocabulary';
 
 export const PRECISIONS = ['day', 'year', 'decade', 'century', 'millennium', 'ka', 'Ma', 'cosmological'] as const;
-
-export const GRADES = ['A', 'B', 'C', 'D', 'E'] as const;
-export type Grade = (typeof GRADES)[number];
 
 export const GRADE_LABELS: Record<Grade, string> = en.grade;
 
@@ -48,27 +48,7 @@ export type EntityType = (typeof ENTITY_TYPES)[number];
 /** An entity id: its type, a dot and a slug, such as artifact.ashoka-major-rock-edict-xiii. */
 export const ENTITY_ID = new RegExp(`^(${ENTITY_TYPES.join('|')})\\.[a-z0-9]+(?:-[a-z0-9]+)*$`);
 
-/** Rings of the Kaalchakra wheel, innermost first. */
-export const KINDS = [
-  'cosmology',
-  'prehistory',
-  'civilisation',
-  'polity',
-  'text',
-  'person',
-  'science',
-  'art',
-  'dharma',
-  'site',
-  'event',
-] as const;
-export type Kind = (typeof KINDS)[number];
-
 export const KIND_LABELS: Record<Kind, string> = en.kind;
-
-/** Article categories, one directory each under _content/. */
-export const CATEGORIES = ['history', 'philosophy', 'science', 'literature', 'art-and-culture', 'music', 'language'] as const;
-export type Category = (typeof CATEGORIES)[number];
 
 export const CATEGORY_LABELS: Record<Category, string> = en.category;
 

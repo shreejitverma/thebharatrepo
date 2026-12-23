@@ -7,6 +7,7 @@ import type { Lens } from '@/lib/content/lens';
 import type { CalendarSystem } from '@/lib/time';
 import { segmentOf } from '@/lib/time/scale';
 import GradeBadge from '@/components/GradeBadge';
+import enLabels from '@/i18n/messages/en/labels.json';
 import { formatDating, primaryAnchor, primaryDating } from './shared';
 import type { ListRow } from './clusterView';
 
@@ -145,7 +146,7 @@ const Row = memo(function Row({ item, lens, cal, selected, onSelect, bare, note 
           {note ? `, ${note}` : null}
         </span>
       </span>
-      {d ? <GradeBadge grade={d.grade} showLabel={false} /> : <span />}
+      {d ? <GradeBadge grade={d.grade} showLabel={false} t={enLabels} /> : <span />}
     </button>
   );
   return bare ? button : <li>{button}</li>;

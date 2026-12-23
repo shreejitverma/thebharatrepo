@@ -9,10 +9,10 @@ import { useLocale } from '@/i18n/LocaleContext';
 import { localePath } from '@/i18n/locales';
 import type { Messages } from '@/i18n/messages';
 import { kaalchakraHref } from '@/lib/content/hrefs';
-import { GRADES, type Grade } from '@/lib/content/labels';
+import { GRADES, type Grade } from '@/lib/content/vocabulary';
 import {
   FACETS,
-  FACET_OPTIONS,
+  FACET_VALUES,
   activeFilterCount,
   emptySelection,
   parseSearchParams,
@@ -369,26 +369,26 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
           </button>
           <div id="search-filters" className={`search-filters${filtersOpen ? ' is-open' : ''}`}>
             {FACETS.map((facet) => {
-              const options = FACET_OPTIONS[facet].filter((o) => state.filters[facet].includes(o.value) || (counts[facet]?.[o.value] ?? 0) > 0);
+              const options = FACET_VALUES[facet].filter((value) => state.filters[facet].includes(value) || (counts[facet]?.[value] ?? 0) > 0);
               if (!options.length) return null;
               return (
                 <fieldset key={facet} className="search-facet">
                   <legend>{t.facet[facet]}</legend>
-                  {options.map((o) => {
-                    const id = `f-${facet}-${o.value}`;
-                    const n = counts[facet]?.[o.value] ?? 0;
+                  {options.map((value) => {
+                    const id = `f-${facet}-${value}`;
+                    const n = counts[facet]?.[value] ?? 0;
                     return (
-                      <div key={o.value} className="search-facet__option">
+                      <div key={value} className="search-facet__option">
                         <input
                           id={id}
                           type="checkbox"
                           name={facet}
-                          value={o.value}
-                          checked={state.filters[facet].includes(o.value)}
-                          onChange={(e) => toggle(facet, o.value, e.target.checked)}
+                          value={value}
+                          checked={state.filters[facet].includes(value)}
+                          onChange={(e) => toggle(facet, value, e.target.checked)}
                         />
                         <label htmlFor={id}>
-                          {facet === 'grade' ? <GradeOption grade={o.value as Grade} t={t} labels={labels} /> : (optionLabels[facet][o.value] ?? o.label)}
+                          {facet === 'grade' ? <GradeOption grade={value as Grade} t={t} labels={labels} /> : optionLabels[facet][value]}
                           <span className="search-facet__count"> ({n})</span>
                         </label>
                       </div>

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { FACET_OPTIONS, activeFilterCount, parseSearchParams, toPagefindFilters, toSearchParams, withoutFacet } from './facets';
+import { FACETS, FACET_VALUES, activeFilterCount, parseSearchParams, toPagefindFilters, toSearchParams, withoutFacet } from './facets';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
+import { LOCALE_CODES } from '@/i18n/locales';
+import { getMessages } from '@/i18n/messages';
 import { ALIAS_MARK, EXACT_FILTER, aliasValue, exactFilterValues, exactHash, exactKey, exactKeys, lookupValues, nameOnlyValues, normaliseWord, sharedNames } from './normalise';
 import { exactHits, excerptParts, excerptWithEllipses, facetCounts, isGenuineMatch, matchedWords, pinExact } from './pagefind';
 
@@ -41,9 +43,16 @@ describe('search URL state', () => {
   });
 
   it('offers every entity kind plus articles, sources, learning paths and debates, and all five grades', () => {
-    expect(FACET_OPTIONS.kind.map((o) => o.value)).toEqual(expect.arrayContaining(['text', 'person', 'cosmology', 'article', 'source', 'learning-path', 'debate']));
-    expect(FACET_OPTIONS.kind.find((o) => o.value === 'debate')?.label).toBe('Debates');
-    expect(FACET_OPTIONS.grade.map((o) => o.value)).toEqual(['A', 'B', 'C', 'D', 'E']);
+    expect(FACET_VALUES.kind).toEqual(expect.arrayContaining(['text', 'person', 'cosmology', 'article', 'source', 'learning-path', 'debate']));
+    expect(FACET_VALUES.grade).toEqual(['A', 'B', 'C', 'D', 'E']);
+  });
+
+  it('has a label for every facet value in every language', () => {
+    for (const locale of LOCALE_CODES) {
+      const { labels, search } = getMessages(locale);
+      const shown = { kind: { ...labels.kind, ...search.ui.kind }, category: labels.category, grade: labels.grade, lens: labels.lens };
+      for (const f of FACETS) for (const value of FACET_VALUES[f]) expect(shown[f], `${locale} ${f}`).toHaveProperty([value], expect.stringMatching(/\S/));
+    }
   });
 });
 
