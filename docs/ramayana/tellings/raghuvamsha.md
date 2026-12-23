@@ -15,7 +15,7 @@ The Raghuvamsha is presented as a telling of its own, a court epic on the line o
 The columns are those of the phase 3 brief.
 `name_telling` is the IAST name as the poem has it; where the poem never uses the archive's name, it is the form the poem does use (Kauśika for Vishvamitra, Gṛdhra for Jatayu, Gautamavadhū for Ahalya, Tāḍakāsuta for Maricha).
 `kind`, `subkind` and `tier` follow the ledger; tier 3 is a name with no role beyond a list or a mention.
-`entity_or_node` is the ledger's id where `ledger_row` is set, as the ledger stands after wave 3; otherwise a proposed id, with `node:` for tier 3.
+`entity_or_node` is the ledger's id where `ledger_row` is set, as the ledger stands after wave 3 and the Mahabharata records of 2026-12-23; otherwise it is the archive's id where a record exists, or else a proposed id, with `node:` for tier 3.
 `status` is `exists` when the archive has the id (`content/entities`, `content/houses.yaml` or `content/lineages`).
 
 ## Edition and e-text
@@ -83,7 +83,8 @@ Decisions:
 - Patronymics and matronymics that name a parent (dāśarathi, saumitri, maithileya, kaumudvateya, māruti, aindri, prācetasa) are statements with parentage `unstated`; house names (rāghava, kākutstha, aikṣvāka, paulastya) are not.
 - Four statements use `descendant-of`, which is not a STYLE bond: Dilipa of Manu (1.12) and of Kakutstha (6.74), Pratipa of Kartavirya (6.41), Janaka of Nimi (11.49).
   They correspond to the lineage member link `descendant`, and are kept so the line can be compared.
-- Homonyms are kept apart where the poem gives no ground to identify them: the gana Nikumbha (not the rakshasa), Kumuda the naga (not the vanara), the western Trikuta, the eastern Pragjyotisha and the river Lauhitya, Nahusha who usurped Indra (not the Nahusha of Vasishtha's list), the king Kausalya (not the queen), and the later kings Shankhana, Dhruvasandhi, Sudarshana and Agnivarna (see the line below).
+- Homonyms are kept apart where the poem gives no ground to identify them: the gana Nikumbha (not the rakshasa), Kumuda the naga (not the vanara), the western Trikuta, the eastern Pragjyotisha and the river Lauhitya, the king Kausalya (not the queen), and the later kings Shankhana, Dhruvasandhi, Sudarshana and Agnivarna (see the line below).
+  The poem does not identify Nahusha who usurped Indra (row 239) with the Nahusha of Vasishtha's list (ledger row 380); the archive's one record, `person.nahusha`, covers both, so row 239 has that id and no ledger row.
   Two identifications rest on the name only and are marked for review: Matanga (5.53) and Trinabindu (8.79).
 - Pracetas appears twice and is two rows: the sacrificer in Patala (1.80) and Valmiki's father through the patronymic (15.63).
 
@@ -92,13 +93,13 @@ Decisions:
 | Kind | Tier 1 | Tier 2 | Tier 3 | Total | Mapped to a ledger row |
 |------|-------:|-------:|-------:|------:|-----------------------:|
 | being | 32 | 62 | 75 | 169 | 111 |
-| place | 10 | 22 | 50 | 82 | 55 |
-| object | 3 | 13 | 6 | 22 | 12 |
+| place | 10 | 22 | 50 | 82 | 62 |
+| object | 3 | 13 | 6 | 22 | 16 |
 | event | 43 | 19 | 5 | 67 | 37 |
-| all | 88 | 116 | 136 | 340 | 215 |
+| all | 88 | 116 | 136 | 340 | 226 |
 
-202 rows name an entity that exists in the archive; 138 propose new ids.
-Of the 125 rows with no ledger row, most are figures and places the critical text does not have: Dilipa's queen Sudakshina, Nandini and Kumbhodara, Kautsa, Indumati, her brother Bhoja and the svayamvara kings, Priyamvada, Harini, Atithi, Kumuda and Kumudvati, the twenty-two kings of cantos 18 and 19, and the peoples of Raghu's conquest.
+216 rows name an entity that exists in the archive; 124 propose new ids.
+Of the 114 rows with no ledger row, most are figures and places the critical text does not have: Dilipa's queen Sudakshina, Nandini and Kumbhodara, Kautsa, Indumati, her brother Bhoja and the svayamvara kings, Priyamvada, Harini, Atithi, Kumuda and Kumudvati, the twenty-two kings of cantos 18 and 19, and the peoples of Raghu's conquest.
 
 Statements: 219, of which 34 are spoken by a character.
 

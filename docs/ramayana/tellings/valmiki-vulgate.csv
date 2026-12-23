@@ -101,7 +101,7 @@ V0099,Pavani (stream of the Ganga),pāvanī,place,river,1.43,,node:pavani,3,new,
 V0100,Sindhu,sindhu,place,river,1.43,862,site.sindhu,3,exists,A western stream of the Ganga in this passage; the critical text first names the river at 4.39.20.,1.43.13
 V0101,Sita (stream of the Ganga),sītā,place,river,1.43,,node:sita-river,3,new,"Western stream of the Ganga, a river named Sita, not the heroine (see Hladini).",1.43.13
 V0102,Sucakshus (stream of the Ganga),sucakṣus,place,river,1.43,,node:sucakshus,3,new,Western stream of the Ganga (see Hladini).,1.43.13
-V0103,Jahnu,jahnu,being,rishi,1.43,,person.jahnu,2,new,The sage whose sacrificial ground the Ganga floods; the critical text has only the name Jahnavi.,1.43.33
+V0103,Jahnu,jahnu,being,rishi,1.43,,person.jahnu,2,exists,The sage whose sacrificial ground the Ganga floods; the critical text has only the name Jahnavi.,1.43.33
 V0104,Jahnu drinks the Ganga and releases her,jahnoḥ gaṅgāpāna,event,episode,1.43,,event.jahnu-drinks-ganga,2,new,"Angered at the flood, Jahnu drinks all the Ganga; the gods and sages make her his daughter and he lets her out through his ears, hence the name Jahnavi. Listed in ledger-stats.md as not in the critical text.",1.43.33-37
 V0105,Rasatala,rasātala,place,region,1.43,256,site.rasatala,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,1.43.39
 V0106,Shiva takes the halahala poison,hālāhalagrahaṇa,event,episode,1.45,,event.shiva-takes-halahala,2,new,"The gods seek Shiva's protection; Vishnu tells him the first fruit of the churning is his due, and Shiva takes the poison as if it were nectar.",1.45.19-26
@@ -143,7 +143,7 @@ V0141,Yama,yama,being,deity,2.9,320,person.yama,2,exists,Named in a vulgate-only
 V0142,Anga,aṅga,place,region,2.10,36,polity.anga,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
 V0143,Dakshinapatha,dakṣiṇāpatha,place,region,2.10,,node:dakshinapatha,3,new,"The southern lands, in Dasharatha's list of lands offered to Kaikeyi.",2.10.37
 V0144,Kashi,kāśi,place,region,2.10,46,polity.kashi,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
-V0145,Matsya,matsya,place,region,2.10,,node:matsya,3,new,In Dasharatha's list of lands offered to Kaikeyi; not in the critical text's ledger.,2.10.37
+V0145,Matsya,matsya,place,region,2.10,,polity.matsya,3,exists,In Dasharatha's list of lands offered to Kaikeyi; not in the critical text's ledger.,2.10.37
 V0146,Saurashtra,saurāṣṭreya,place,region,2.10,48,node:saurashtra,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
 V0147,Sindhu-Sauvira,sindhusauvīra,place,region,2.10,49,node:sindhu-sauvira,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.10.37
 V0148,Vanga,vaṅga,place,region,2.10,866,node:vanga,3,new,"In Dasharatha's list of the rich lands he offers Kaikeyi (with Anga, Magadha, Matsya, Kashi and Kosala); the critical text names Vanga at 4.39.21.",2.10.37
@@ -153,7 +153,7 @@ V0151,Sumitra,sumitrā,being,human,2.12,61,person.sumitra,1,exists,Named in a vu
 V0152,Matali,mātali,being,deity,2.14,475,person.matali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.14.48
 V0153,Shatrunjaya (Rama's elephant),śatruṃjaya,being,animal,2.15,467,person.shatrunjaya,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.15.47
 V0154,Ashvapati,aśvapati,being,human,2.16,439,person.ashvapati,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.16.17
-V0155,Yayati,yayāti,being,human,2.21,384,node:yayati-ikshvaku,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.21.46
+V0155,Yayati,yayāti,being,human,2.21,384,person.yayati,3,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,2.21.46
 V0156,Trijata (brahmin),trijaṭa,being,human,2.32,471,person.trijata-gargya,2,exists,The poor brahmin who throws his staff across the Sarayu for cows; named in a vulgate-only verse.,2.32.33
 V0157,Sumantra rebukes Kaikeyi with the story of her mother,sumantrakaikeyīnindā,event,episode,2.35,,event.sumantra-rebukes-kaikeyi,2,new,"Sumantra reproaches Kaikeyi: her father had a boon to understand all creatures' speech, laughed at the cry of a jrimbha bird, and when her mother insisted on the reason, the boon-giver told him to let her die and he banished her; Kaikeyi has her mother's nature. A whole vulgate sarga with no counterpart in the critical text.",2.35.1-37
 V0158,Mother of Kaikeyi,kaikeyyāḥ mātā,being,human,2.35,,person.mother-of-kaikeyi,2,new,"Unnamed queen of the Kekaya king; Sumantra tells how she demanded to know why her husband laughed, though telling would cost him his life, and how he cast her out. Not in the critical text.",2.35.17
@@ -227,7 +227,7 @@ V0225,Hanuman overcomes Lanka at the gate,laṅkāvijaya,event,episode,5.3,,even
 V0226,Lanka (the city personified),laṅkā,being,deity,5.3,,person.lanka-city-goddess,2,new,"The city of Lanka in her own form, a fearsome woman who guards the gate for Ravana; she is called Lanka in the text, not Lankini, the name later tradition gives her. Ledger-stats.md lists Lankini as not in the critical text.",5.3.21
 V0227,Kumbhakarna,kumbhakarṇa,being,rakshasa,5.27,715,person.kumbhakarna,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.27.29
 V0228,Nandin,nandin,being,deity,5.50,712,person.nandi,2,exists,"Ravana wonders whether the vanara is Nandin, who cursed him on Kailasa when he shook it.",5.50.2
-V0229,Bana (asura),bāṇa,being,asura,5.50,,person.bana-asura,3,new,Ravana wonders whether the vanara is Bana the asura in disguise; the ledger's Bana (row 362) is a king of the Ikshvaku list.,5.50.3
+V0229,Bana (asura),bāṇa,being,asura,5.50,,person.bana-son-of-bali,3,exists,Ravana wonders whether the vanara is Bana the asura in disguise; the ledger's Bana (row 362) is a king of the Ikshvaku list.,5.50.3
 V0230,Hanuman burns the named houses of Lanka,gṛhadāha,event,episode,5.54,,event.hanuman-burns-the-houses,3,new,"The vulgate names the houses Hanuman burns one by one (Prahasta, Vajradamshtra, Shuka, Sarana, Indrajit, Jambumali, Sumali, Rashmiketu, Suryashatru and others, Kumbhakarna, Narantaka, Kumbha, Nikumbha), sparing Vibhishana's, before Ravana's own; the critical text names such houses only during the search (5.5.20-24).",5.54.7-19
 V0231,Prahasta,prahasta,being,rakshasa,5.54,1019,person.prahasta,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.8
 V0232,Indrajit,indrajit,being,rakshasa,5.54,1025,person.indrajit,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.10
@@ -235,7 +235,7 @@ V0233,Shuka,śuka,being,rakshasa,5.54,1027,person.shuka,2,exists,Named in a vulg
 V0234,Vajradamshtra,vajradaṃṣṭra,being,rakshasa,5.54,1021,person.vajradamshtra,2,exists,His house is among those Hanuman burns (5.54.10); killed by Angada in the vulgate's 6.54.,5.54.10
 V0235,Jambumali,jambumāli,being,rakshasa,5.54,1028,person.jambumali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.11
 V0236,Sumali,sumāli,being,rakshasa,5.54,1030,person.sumali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.11
-V0237,Romasha,romaśa,being,rakshasa,5.54,,node:romasha,3,new,"His house is among those Hanuman burns; not named in the critical text, whose list of houses stands at 5.5.20-24.",5.54.12
+V0237,Romasha,romaśa,being,rakshasa,5.54,1040,node:romasha,3,new,"His house is among those Hanuman burns; the critical text names him in its list of houses (5.5.22; ledger row).",5.54.12
 V0238,Dhumraksha,dhūmrākṣa,being,rakshasa,5.54,1033,person.dhumraksha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.13
 V0239,Shonitaksha,śoṇitākṣa,being,rakshasa,5.54,1053,node:shonitaksha,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,5.54.14
 V0240,Brahmashatru,brahmaśatru,being,rakshasa,5.54,,node:brahmashatru,3,new,His house is among those Hanuman burns; not named in the critical text.,5.54.15
@@ -302,8 +302,8 @@ V0302,Crown made by Brahma,brahmanirmitaṃ kirīṭam,object,regalia,6.131,,art
 V0303,Ananta (Shesha),ananta,being,naga,6.131,886,person.shesha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,6.131.121
 V0304,Suvela,suvela,place,mountain,6.22,1169,site.suvela,2,exists,Named in a vulgate-only verse (the bridge reaches Suvela on the fifth day); the critical text has the same figure (ledger row).,6.22.70
 V0305,Narmada (gandharvi),narmadā,being,gandharva,7.5,1358,node:narmada-gandharvi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.5.31
-V0306,Kalanemi (asura),kālanemi,being,asura,7.6,,node:kalanemi-asura,3,new,"An asura in a list of the gods' enemies slain by Vishnu; not the rakshasa who waylays Hanuman in later tellings, who is not in the vulgate.",7.6.34
-V0307,Namuci (asura),namuci,being,asura,7.6,1412,node:namuci-asura,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.6.34
+V0306,Kalanemi (asura),kālanemi,being,asura,7.6,,person.kalanemi,3,exists,"An asura in a list of the gods' enemies slain by Vishnu; not the rakshasa who waylays Hanuman in later tellings, who is not in the vulgate.",7.6.34
+V0307,Namuci (asura),namuci,being,asura,7.6,1412,person.namuci,3,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.6.34
 V0308,Samhrada,saṃhrāda,being,asura,7.6,,node:samhrada,3,new,In the rakshasas' list of asuras and danavas slain by Vishnu (with Namuci and Kalanemi); not in the critical text.,7.6.34
 V0309,Bahumayin,bahumāyin,being,asura,7.6,,node:bahumayin,3,new,In the same list.,7.6.35
 V0310,Hardikya,hārdikya,being,asura,7.6,,node:hardikya,3,new,"In the same list; the name is a patronymic of the Mahabharata's Kritavarman, which the verse does not say.",7.6.35
@@ -320,7 +320,7 @@ V0321,Chandrahasa,candrahāsa,object,weapon,7.16,,artifact.chandrahasa,2,new,"Th
 V0322,Vedavati reborn from a lotus and found in Janaka's field,vedavatīpunarjanma,event,episode,7.17,,event.vedavati-reborn-from-lotus,2,new,"Agastya tells that Vedavati rose again in a lotus, was carried off by Ravana, shown to a minister who read in her marks Ravana's death, thrown into the sea, and came to earth in the midst of a sacrificial ground, where the king's plough raised her as Janaka's daughter, Rama's wife; the critical text has her vow and rebirth as Sita without the lotus.",7.17.36-44
 V0323,Bali (Mahabali),bali,being,asura,7.22,204,person.mahabali,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
 V0324,Dhumaketu (rakshasa),dhūmaketu,being,rakshasa,7.22,1428,node:dhumaketu-rakshasa,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
-V0325,Hiranyakashipu,hiraṇyakaśipu,being,asura,7.22,1061,node:hiranyakashipu,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
+V0325,Hiranyakashipu,hiraṇyakaśipu,being,asura,7.22,1061,person.hiranyakashipu,3,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.25
 V0326,Visandhi,visandhi,being,asura,7.22,,node:visandhi,3,new,In Mrityu's list of the mighty he has destroyed; not in the critical text.,7.22.25
 V0327,Dambhu,dambhu,being,daitya,7.22,,node:dambhu,3,new,A great king of the daityas in the same list.,7.22.26
 V0328,Vritra,vṛtra,being,asura,7.22,99,person.vritra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.22.26
@@ -328,18 +328,18 @@ V0329,Kalakeyas,kālakeya,being,danava,7.23,1383,person.kalakeya,2,exists,Named 
 V0330,Ashmanagara,aśmanagara,place,city,7.23,1416,node:ashmanagara,3,new,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1040): the danava city where Ravana finds Bali.",
 V0331,Dandin (doorkeeper of the Sun),daṇḍin,being,deity,7.23,,node:dandin-doorkeeper,3,new,"After 7.23, interpolated sarga 2 of 5 (scan leaf 1042).",
 V0332,Galava,gālava,being,rishi,7.23,,node:galava,3,new,"After 7.23, interpolated sarga 3 of 5 (scan leaf 1044): with Pulastya he stops the fight; not in the critical text's ledger.",
-V0333,Kamsa,kaṃsa,being,asura,7.23,,node:kamsa,3,new,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1041): in Bali's list of the mighty that Vishnu has brought low; not in the critical text.",
-V0334,Karkotaka,karkoṭaka,being,naga,7.23,,node:karkotaka,3,new,"After 7.23, interpolated sarga 5 of 5 (scan leaf 1046).",
+V0333,Kamsa,kaṃsa,being,asura,7.23,,person.kamsa,3,exists,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1041): in Bali's list of the mighty that Vishnu has brought low; not in the critical text.",
+V0334,Karkotaka,karkoṭaka,being,naga,7.23,,person.karkotaka,3,exists,"After 7.23, interpolated sarga 5 of 5 (scan leaf 1046).",
 V0335,Narasimha,nṛsiṃha,being,deity,7.23,,person.narasimha,2,new,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1042): Vishnu in the form of a man-lion tears Hiranyakashipu apart; not in the critical text.",
-V0336,Parvata (sage),parvata,being,rishi,7.23,,node:parvata-rishi,3,new,"After 7.23, interpolated sarga 3 of 5 (scan leaf 1043): the devarshi who shows Ravana the travellers; the vulgate also names him beside Narada at 7.54.7; the ledger's Parvata (row 589) is a gandharva.",
+V0336,Parvata (sage),parvata,being,rishi,7.23,,person.parvata-seer,3,exists,"After 7.23, interpolated sarga 3 of 5 (scan leaf 1043): the devarshi who shows Ravana the travellers; the vulgate also names him beside Narada at 7.54.7; the ledger's Parvata (row 589) is a gandharva.",
 V0337,Pingala (doorkeeper of the Sun),piṅgala,being,deity,7.23,,node:pingala-doorkeeper,3,new,"After 7.23, interpolated sarga 2 of 5 (scan leaf 1042); not the ledger's Pingala (row 1464), Rama's companion.",
-V0338,Prahrada,prahrāda,being,asura,7.23,1267,node:prahrada,3,new,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1042): Hiranyakashipu's quarrel with Prahrada, and among the asuras Vishnu has subdued (leaf 1041).",
+V0338,Prahrada,prahrāda,being,asura,7.23,1267,person.prahlada,3,exists,"After 7.23, interpolated sarga 1 of 5 (scan leaf 1042): Hiranyakashipu's quarrel with Prahrada, and among the asuras Vishnu has subdued (leaf 1041).",
 V0339,Ravana and Kapila,kapiladarśana,event,episode,7.23,,event.ravana-and-kapila,2,new,"After 7.23, interpolated sarga 5 of 5 (72 verses, scan leaves 1045-1047): on an island of the western ocean a fiery man bearing all the gods and nagas in his body fells Ravana with his palm; in the underworld Ravana sees a sleeper fanned by Lakshmi, tries to seize her and falls; Agastya tells Rama the island man was Kapila and the sleeper the god himself.",
 V0340,Ravana at the world of the Sun,sūryalokagamana,event,episode,7.23,,event.ravana-at-the-sun,3,new,"After 7.23, interpolated sarga 2 of 5 (15 verses, scan leaf 1042): from Meru Ravana goes to the Sun's world and challenges him through the doorkeepers Pingala and Dandin; the Sun bids Dandin tell him to proclaim his victory if he wishes, and Ravana leaves proclaiming it.",
 V0341,Ravana fights Mandhata,māndhātṛyuddha,event,episode,7.23,,event.ravana-fights-mandhata,2,new,"After 7.23, interpolated sarga 3 of 5 (56 verses, scan leaves 1043-1044): on the way to the Moon's world the sage Parvata points out the righteous travellers and names Mandhata, son of Yuvanashva, lord of the seven continents and king of Ayodhya; Ravana and his ministers fight him, Mandhata readies the Pashupata, and Pulastya and Galava part them.",
 V0342,Ravana in the paths of the wind and at the Moon,candralokagamana,event,episode,7.23,,event.ravana-at-the-moon,2,new,"After 7.23, interpolated sarga 4 of 5 (50 verses, scan leaves 1044-1045): Ravana rises through the paths of the wind (the heavenly Ganga, the abode of Garuda, the sages) to the Moon, whose cold numbs him; Brahma intervenes and gives him a hymn of the hundred and eight names of Mahadeva to recite.",
 V0343,Ravana visits Bali in the netherworld,balidarśana,event,episode,7.23,,event.ravana-visits-bali,2,new,"After 7.23, interpolated sarga 1 of 5 (88 verses, scan leaves 1040-1042; not in the e-text). Ravana reaches Ashmanagara, finds Bali bound, offers to free him, and cannot lift the earring of Hiranyakashipu, Bali's ancestor, slain by Narasimha; Bali tells him the dark man at the door is Vishnu, who has bound all the great asuras (Vritra, Danu, Shumbha, Nishumbha, Kalanemi, Prahrada, Kamsa, Kaitabha, Madhu and others), and Vishnu vanishes.",
-V0344,Vasuki,vāsuki,being,naga,7.23,,person.vasuki,3,exists,"After 7.23, interpolated sarga 5 of 5 (scan leaf 1046): among the nagas in the fiery man's body (with Shesha, Iravata, Kambala, Ashvatara, Karkotaka, Dhananjaya and Takshaka).",
+V0344,Vasuki,vāsuki,being,naga,7.23,276,person.vasuki,3,exists,"After 7.23, interpolated sarga 5 of 5 (scan leaf 1046): among the nagas in the fiery man's body (with Shesha, Iravata, Kambala, Ashvatara, Karkotaka, Dhananjaya and Takshaka).",
 V0345,Nalakubara,nalakūbara,being,yaksha,7.26,1425,person.nalakubara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.26.61
 V0350,Ahalya,ahalyā,being,human,7.30,302,person.ahalya,1,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.30.25
 V0351,Hanuman's learning and his destiny to be Brahma,hanumadbrahmatva,event,episode,7.36,,event.hanuman-destined-to-be-brahma,3,new,"Agastya adds that Hanuman mastered grammar and every science, rivalling the gods' preceptor, and by Rama's grace will become Brahma; not in the critical text.",7.36.47-48
@@ -356,8 +356,8 @@ V0361,Nrga is cursed to become a lizard,nṛgaśāpa,event,episode,7.53-54,,even
 V0362,Pushkara,puṣkara,place,lake,7.53,333,site.pushkara,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.53.8
 V0363,Kanakhala,kanakhala,place,region,7.53,,node:kanakhala,3,new,Where the brahmin finds his lost cow.,7.53.11
 V0364,Shabala (the brahmin's cow),śabalā,being,animal,7.53,,node:shabala-cow-of-nrga,3,new,The strayed cow that answers to her name; not Vasishtha's Shabala (ledger row 311).,7.53.12
-V0365,Vasudeva (Vishnu among the Yadus),vāsudeva,being,deity,7.53,,person.vasudeva-krishna,2,new,"The brahmins foretell that Vishnu will be born in human form as Vasudeva, glory of the Yadus, and free Nrga, and that Nara and Narayana will be born to lighten the earth's burden; the ledger's Vasudeva (row 259) is Kapila.",7.53.20
-V0366,Nara and Narayana,naranārāyaṇau,being,deity,7.53,,node:nara-narayana,3,new,Foretold to be born together in the same prophecy.,7.53.22
+V0365,Vasudeva (Vishnu among the Yadus),vāsudeva,being,deity,7.53,,person.krishna,2,exists,"The brahmins foretell that Vishnu will be born in human form as Vasudeva, glory of the Yadus, and free Nrga, and that Nara and Narayana will be born to lighten the earth's burden; the ledger's Vasudeva (row 259) is Kapila.",7.53.20
+V0366,Nara and Narayana,naranārāyaṇau,being,deity,7.53,,person.nara-seer,3,exists,"Foretold to be born together in the same prophecy. Narayana has his own record, person.narayana-seer.",7.53.22
 V0367,Vasu (son of Nrga),vasu,being,human,7.54,,node:vasu-son-of-nrga,3,new,"Nrga's son, crowned when Nrga retires into the pit.",7.54.8
 V0368,Nimi,nimi,being,human,7.55,346,person.nimi,2,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.55.4
 V0369,Nimi and Vasishtha curse each other,nimivasiṣṭhaśāpa,event,episode,7.55,,event.nimi-and-vasishtha-curse,2,new,"Nimi, twelfth son of Ikshvaku, founds Vaijayanta near Gautama's hermitage and begins a long sacrifice with Gautama while Vasishtha is engaged by Indra; the two curse each other to lose their bodies. Not in the critical text.",7.55.4-21
@@ -366,23 +366,23 @@ V0371,Manu,manu,being,human,7.55,9,person.vaivasvata-manu,1,exists,Named in a vu
 V0372,Angiras,aṅgiras,being,rishi,7.55,671,person.angiras,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.55.9
 V0373,Vasishtha and Agastya born of Mitra and Varuna; Urvashi cursed,mitrāvaruṇajanma,event,episode,7.56-57,,event.vasishtha-reborn-from-the-pot,2,new,"Bodiless Vasishtha, by Brahma's word, enters the seed of Mitra and Varuna; Varuna, desiring Urvashi, sheds his seed in a pot; Mitra curses Urvashi to live among men as wife of Pururavas, son of Budha; from the pot Agastya is born first and then Vasishtha, whom Ikshvaku makes his priest. Not in the critical text.",7.56.4-7.57.8
 V0374,Mitra,mitra,being,deity,7.56,1239,node:mitra,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.12
-V0375,Urvashi,urvaśī,being,apsaras,7.56,755,node:urvashi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.13
+V0375,Urvashi,urvaśī,being,apsaras,7.56,755,person.urvashi,3,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.13
 V0376,Budha,budha,being,deity,7.56,476,person.budha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.25
 V0377,Pururavas,purūravas,being,human,7.56,754,person.pururavas,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.25
-V0378,Ayu,āyu,being,human,7.56,,person.ayu,3,new,"Son of Pururavas and Urvashi, father of Nahusha.",7.56.27
+V0378,Ayu,āyu,being,human,7.56,,person.ayu,3,exists,"Son of Pururavas and Urvashi, father of Nahusha.",7.56.27
 V0379,Nahusha,nahuṣa,being,human,7.56,380,person.nahusha,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.56.27
 V0380,Nimi becomes the blink; Mithi churned from his body,nimimithijanma,event,episode,7.57,,event.mithi-born-from-nimi,2,new,"The gods let Nimi's spirit dwell in the eyes of all beings, so that they blink; the sages churn his body like a fire-stick and a son is born, called Mithi, Janaka and Vaideha, the first of the kings of Videha. Not in the critical text.",7.57.10-20
 V0381,Mithi,mithi,being,human,7.57,389,node:mithi,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.57.19
-V0382,Yayati and his sons Puru and Yadu,yayātikathā,event,episode,7.58-59,,event.yayati-and-his-sons,2,new,"Yayati, son of Nahusha, has two wives, Sharmishtha, daughter of the daitya Vrishaparvan, mother of Puru, and Devayani, daughter of Ushanas, mother of Yadu; Ushanas curses Yayati with old age, Puru takes it on, Yadu refuses and is cursed to beget yatudhanas; Puru rules at Pratishthana. Not in the critical text.",7.58.6-7.59.21
-V0383,Sharmishtha,śarmiṣṭhā,being,daitya,7.58,,person.sharmishtha,2,new,"Yayati's favoured wife, daughter of Vrishaparvan, mother of Puru.",7.58.8
-V0384,Vrishaparvan,vṛṣaparvan,being,daitya,7.58,,node:vrishaparvan,3,new,Father of Sharmishtha.,7.58.8
-V0385,Devayani,devayānī,being,human,7.58,,person.devayani,2,new,"Daughter of Ushanas (Shukra), Yayati's less loved wife, mother of Yadu.",7.58.9
+V0382,Yayati and his sons Puru and Yadu,yayātikathā,event,episode,7.58-59,,event.yayati-exchanges-his-old-age,2,exists,"Yayati, son of Nahusha, has two wives, Sharmishtha, daughter of the daitya Vrishaparvan, mother of Puru, and Devayani, daughter of Ushanas, mother of Yadu; Ushanas curses Yayati with old age, Puru takes it on, Yadu refuses and is cursed to beget yatudhanas; Puru rules at Pratishthana. Not in the critical text.",7.58.6-7.59.21
+V0383,Sharmishtha,śarmiṣṭhā,being,daitya,7.58,,person.sharmishtha,2,exists,"Yayati's favoured wife, daughter of Vrishaparvan, mother of Puru.",7.58.8
+V0384,Vrishaparvan,vṛṣaparvan,being,daitya,7.58,,person.vrishaparvan,3,exists,Father of Sharmishtha.,7.58.8
+V0385,Devayani,devayānī,being,human,7.58,,person.devayani,2,exists,"Daughter of Ushanas (Shukra), Yayati's less loved wife, mother of Yadu.",7.58.9
 V0386,Shukra (Ushanas),uśanas,being,deity,7.58,510,person.shukra,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.58.9
-V0387,Puru,pūru,being,human,7.58,,person.puru,2,new,"Son of Yayati and Sharmishtha, who takes on his father's old age and is crowned.",7.58.10
-V0388,Yadu,yadu,being,human,7.58,,person.yadu,2,new,"Son of Yayati and Devayani, cursed by his father to beget yatudhanas; lives in Kraunchavana.",7.58.10
+V0387,Puru,pūru,being,human,7.58,,person.puru,2,exists,"Son of Yayati and Sharmishtha, who takes on his father's old age and is crowned.",7.58.10
+V0388,Yadu,yadu,being,human,7.58,,person.yadu,2,exists,"Son of Yayati and Devayani, cursed by his father to beget yatudhanas; lives in Kraunchavana.",7.58.10
 V0389,Pratishthana (city of Puru),pratiṣṭhāna,place,city,7.59,1520,site.pratishthana-prayag,2,exists,"Where Puru rules, in the kingdom of Kashi.",7.59.19
 V0390,Kraunchavana,krauñcavana,place,forest,7.59,,node:kraunchavana,3,new,"The fastness where Yadu begets the yatudhanas, outside the royal line.",7.59.20
-V0391,Kaitabha,kaiṭabha,being,asura,7.63,1346,node:kaitabha,3,new,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.63.23
+V0391,Kaitabha,kaiṭabha,being,asura,7.63,1346,person.madhu-and-kaitabha,3,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.63.23
 V0392,Saudasa's feet are stained,kalmāṣapādatva,event,episode,7.65,,event.kalmashapada-named,3,new,"About to curse Vasishtha, Saudasa is checked by his wife and pours the angry water on his own feet, which become spotted; hence the name Kalmashapada. The critical text has Saudasa's story without this.",7.65.29-32
 V0393,Kalmashapada,kalmāṣapāda,being,human,7.65,374,person.kalmashapada,2,exists,Named in a vulgate-only verse; the critical text has the same figure (ledger row).,7.65.32
 V0394,Mandhata,māndhātṛ,being,human,7.23,365,person.mandhata,2,exists,"After 7.23, interpolated sarga 3 of 5 (scan leaf 1043): Parvata names King Mandhata, son of Yuvanashva; the critical text has the same figure (ledger row). The first e-text occurrence is 7.67.25.",

@@ -32,7 +32,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 31,Shishupala's mother,pitṛṣvasṛ,being,human,2.108,,node:shrutashrava,3,new,"Krishna's father's sister, unnamed here."
 32,Dvaraka,dvāravatī,place,city,3.69,,site.dvaraka,2,exists,
 33,Raivataka,raivataka,place,mountain,4.1,,site.raivataka,2,exists,
-34,Yamuna,yamunā,place,river,12.66,,node:yamuna-river,3,new,
+34,Yamuna,yamunā,place,river,12.66,,site.yamuna,3,exists,
 35,Indraprastha,indraprastha,place,city,2.63,,site.indraprastha,2,exists,
 36,Mahishmati,māhiṣmatī,place,city,2.64,,site.mahishmati,3,exists,Shishupala's city here.
 37,Sudarshana,cakra,object,weapon,20.78,,artifact.sudarshana-chakra,1,exists,

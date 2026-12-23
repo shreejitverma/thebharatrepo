@@ -82,7 +82,7 @@ Three rows were added at the merge for figures that statements need but the text
 Locators were converted from the e-text's numbering to Baij Nath's with the table above.
 Row numbers are the ranges' own (1-195, 1001-1185, 2001-2207, 3001-3247) and keep their gaps; statement ids run A0001-A0472 in text order.
 
-Rows link to [`../ledger.csv`](../ledger.csv) where the critical text has the same figure, place, object or episode (502 of 603), with the reason in notes where names or roles differ.
+Rows link to [`../ledger.csv`](../ledger.csv) where the critical text has the same figure, place, object or episode (503 of 603), with the reason in notes where names or roles differ.
 Statements link to [`../kinship.csv`](../kinship.csv) by `ce_stmt`; 32 statements are `same` without a `ce_stmt` because the critical text states the tie at a verse kinship.csv does not record (such as Brahma's boons), and the note gives that verse.
 The frame narrator is Shiva telling Parvati, so a statement in his narration has no speaker, and a statement inside a character's speech names the character (341 statements).
 
@@ -96,7 +96,7 @@ The frame narrator is Shiva telling Parvati, so a statement in his narration has
 | event | 133 | 137 | 4 | 274 |
 | total | 203 | 292 | 108 | 603 |
 
-474 rows name an archive entity that exists, and 129 propose one; 56 episodes have no counterpart in the ledger.
+485 rows name an archive entity that exists, and 118 propose one; 56 episodes have no counterpart in the ledger.
 
 Statements by bond: 136 `child-of`, 78 `incarnation-of`, 59 `kin-of`, 46 `spouse-of`, 45 `slain-by`, 21 `boon-from`, 16 `devotee-of`, 13 `pupil-of`, 13 `servant-of`, 10 `cursed-by`, 8 `ally-of`, 7 `minister-of`, 7 `friend-of`, 4 `sworn-friend-of`, 3 `reborn-as`, 3 `purohita-of`, 3 `charioteer-of`.
 Against the critical text: 365 `same`, 11 `differs`, 96 `absent-in-ce`.
