@@ -12,17 +12,17 @@ names:
 summary: >-
   Jayadratha, king of Sindhu and son of Vriddhakshatra, is married to Duhshala, the only daughter of Dhritarashtra.
   During the exile he tries to carry off Draupadi from the forest hermitage and is caught and humiliated by Bhima.
-  A boon from Shiva lets him hold back all the Pandavas but Arjuna for a day, which he uses on the day Abhimanyu
-  dies; Arjuna kills him before sunset the next day.
+  A boon from Shiva lets him hold back all the Pandavas but Arjuna, and he uses it on the day
+  Abhimanyu dies; Arjuna kills him before sunset the next day.
 summaries:
   kids: >-
     Jayadratha was the king of Sindhu and the husband of Duryodhana's sister Duhshala. He once tried to kidnap
     Draupadi in the forest, but the Pandavas rescued her. In the war, Arjuna promised to defeat him before sunset
     and kept his promise.
   teen: >-
-    Jayadratha's shame at Bhima's hands turns into a boon: Shiva grants that he will hold back the Pandavas, except
-    Arjuna, for one day. On the day of Abhimanyu's death he blocks the brothers at the breach in Drona's
-    formation, and Arjuna's vow to kill him by sunset drives the next day's battle.
+    Jayadratha's shame at Bhima's hands turns into a boon: Shiva grants that he will hold back the
+    Pandavas, except Arjuna. On the day of Abhimanyu's death he blocks the brothers at the breach in
+    Drona's formation, and Arjuna's vow to kill him by sunset drives the next day's battle.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
@@ -97,6 +97,7 @@ bonds:
   - bond: slain-by
     target: person.arjuna
     telling: mbh-ce
+    event: event.kurukshetra-war-day-14
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.121.31-32" }
 tags:

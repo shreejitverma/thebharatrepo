@@ -1,0 +1,77 @@
+id: person.satyavan
+type: person
+kind: person
+names:
+  en: "Satyavan"
+  iast: "Satyavān"
+  native: "सत्यवान्"
+  alternates:
+    - "Chitrashva"
+    - "Satyavat"
+  qualifier: "son of Dyumatsena, husband of Savitri"
+summary: >-
+  Satyavan is the son of Dyumatsena, the blind and exiled king of the Shalvas, and grows up in a forest hermitage.
+  Savitri chooses him although the seer Narada says he has one year to live. Yama draws the life out of his body on
+  the appointed day, and gives it back when Savitri has won him over with her words.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Narada praises him as generous, brave, truthful and handsome, says that brahmins named him Satyavan because
+      his parents speak the truth, and that he is also called Chitrashva because as a boy he loved horses and
+      modelled and painted them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.10-22" }
+  - text: >-
+      Waking in the dark after his return to life, he thinks he has only slept too long. His first thought is for
+      his parents, who call him the staff of their old age, and he weeps at what they must be suffering.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.281.62-94" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.10" }
+bonds:
+  - bond: child-of
+    target: person.dyumatsena
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.savitri
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.7-10" }
+    note: >-
+      Savitri tells it to her father, within Markandeya's story.
+  - bond: child-of
+    target: person.shaibya-wife-of-dyumatsena
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.282.2" }
+  - bond: spouse-of
+    target: person.savitri
+    telling: mbh-ce
+    speaker: person.markandeya
+    marriage: her own choice, given by her father in the forest hermitage
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.279.15-17" }
+  - bond: boon-from
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.281.54-57" }
+    note: >-
+      Yama lets him go, and grants him four hundred years of life with Savitri and a hundred sons.
+tags:
+  - mahabharata
+  - sub-tale
+  - savitri-and-satyavan
+  - shalva
+review:
+  status: draft
+  author: claude-opus-5-6

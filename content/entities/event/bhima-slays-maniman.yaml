@@ -53,6 +53,8 @@ relations:
   - { kind: related-to, target: person.nakula }
   - { kind: related-to, target: person.sahadeva }
   - { kind: succeeded, target: event.bhima-slays-jatasura }
+  - { kind: related-to, target: person.maniman, note: "Bhima runs at him with the mace (3.157.64)" }
+  - { kind: located-at, target: site.gandhamadana-mountain, note: "The mountain they reach at 3.155.34" }
 tags:
   - mahabharata
   - vana

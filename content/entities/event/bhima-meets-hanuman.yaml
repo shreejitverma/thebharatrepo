@@ -71,6 +71,8 @@ relations:
   - { kind: related-to, target: person.ghatotkacha }
   - { kind: related-to, target: event.hanuman-leaps-the-ocean, note: "Hanuman shows Bhima the form in which he made the leap." }
   - { kind: succeeded, target: event.pandavas-pilgrimage-with-lomasha }
+  - { kind: located-at, target: site.gandhamadana-mountain, note: "Bhima goes over its slopes for the flowers (3.146.19)" }
+  - { kind: related-to, target: site.badari, note: "The hermitage from which he sets out (3.145.23; 3.146.1)" }
 tags:
   - mahabharata
   - vana

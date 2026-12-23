@@ -52,13 +52,22 @@ claims:
     sources:
       - src.singh-2008-ancient-early-medieval-india
       - src.allchin-1995-archaeology-early-historic-south-asia
+  - text: >-
+      In the Mahabharata Drona takes Ahichchhatra and its country, the northern half of Panchala, after Arjuna
+      defeats Drupada for him. This is epic tradition and is separate from the site's excavated sequence.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.128.12-18" }
 relations:
   - { kind: contemporary-of, target: site.hastinapura }
   - { kind: contemporary-of, target: site.atranjikhera }
+  - { kind: related-to, target: person.drona, note: "Takes the city and its country in the Mahabharata (1.128.17-18)." }
 image:
   commons: "File:Ahichchhatra Fort Temple Bareilly.jpg"
   alt: Excavated brick terraced monument and fortification remains at Ahichhatra, Bareilly district
   credit: Suneet87
   license: CC BY-SA 4.0
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.128.17" }
 tags: [ahichhatra, panchala, archaeology, painted-grey-ware, nbpw, fortification]
 review: { status: draft, author: "gemini-4-argon" }

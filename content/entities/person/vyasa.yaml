@@ -76,6 +76,14 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.69-71" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.52" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.310.26-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.311.1" }
+    note: A son as pure as the elements, who is Shuka.
 tags:
   - mahabharata
   - kuru

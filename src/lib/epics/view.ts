@@ -51,6 +51,15 @@ export function personRef(g: Graph, id: string, href: (path: string) => string):
   return { id, name: e?.names.en ?? id, href: href(entityHref(id)), lang: e ? langAttr(g, id) : undefined };
 }
 
+/**
+ * A name an author wrote for someone or something without a record (a name-only king, a realm, a side): the Devanagari
+ * name on a page in Hindi where there is one, else the English name, tagged as English there. It links nowhere.
+ */
+export function namedRef(g: Pick<LocalizedGraph, 'locale'>, name: { en: string; native?: string }): PersonRef {
+  if (g.locale === DEFAULT_LOCALE) return { id: name.en, name: name.en };
+  return name.native ? { id: name.en, name: name.native } : { id: name.en, name: name.en, lang: LOCALES[DEFAULT_LOCALE].htmlLang };
+}
+
 /** The page of a lineage in the page's language, under the first hub that shows it; undefined when no hub does. */
 export function lineagePageHref(g: Pick<LocalizedGraph, 'entities' | 'lineages' | 'houses'>, lineageId: string, href: (path: string) => string): string | undefined {
   const lineage = g.lineages.find((l) => l.id === lineageId);

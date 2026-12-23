@@ -18,7 +18,8 @@
 
 import type { BondCitation, Family, KinLink } from '../content/kinship';
 import type { BondRole, Parentage } from '../content/labels';
-import { junctionId, layoutTree, NODE_H, NODE_W, ROW_GAP, type Layout } from './layout';
+import { junctionId, layoutTree, NODE_H, NODE_W } from './layout';
+import { routeTree } from './routing';
 
 export type EdgeStyle = 'birth' | 'adoptive' | 'begetter' | 'divine' | 'ritual';
 
@@ -162,7 +163,7 @@ export function buildTree(input: TreeInput): TreeModel {
   const marriagePairs = new Map<string, { a: string; b: string }>();
   for (const id of persons) for (const l of spouseLinks(id)) marriagePairs.set(junctionId(id, l.id), id < l.id ? { a: id, b: l.id } : { a: l.id, b: id });
   // Household links of every telling place children; divine parents are placed too, after them, as roots above.
-  const layout: Layout = layoutTree({
+  const placed = layoutTree({
     nodes: persons.map((id) => ({ id, group: houseIndex(id) })),
     parents: persons.flatMap((id) => parentLinks(id).map((l) => ({ child: id, parent: l.id }))),
     marriages: [...marriagePairs.values()],
@@ -253,46 +254,25 @@ export function buildTree(input: TreeInput): TreeModel {
   const hasDescendants = new Set<string>();
   for (const id of persons) for (const p of parentsOf(id)) hasDescendants.add(p);
 
-  // Geometry.
-  const node = (id: string) => layout.nodes.get(id)!;
-  const centreX = (id: string) => node(id).x + NODE_W / 2;
   const list = [...edges.values()].sort((x, y) => {
     const kx = x.kind === 'marriage' ? `0 ${x.spouses!.join(' ')}` : `1 ${x.child} ${x.parents!.join(' ')} ${x.style}`;
     const ky = y.kind === 'marriage' ? `0 ${y.spouses!.join(' ')}` : `1 ${y.child} ${y.parents!.join(' ')} ${y.style}`;
     return compare(kx, ky);
   });
-  // Bus lines: each source of square descent in a row gets a level, so two families' horizontal runs never merge.
+  // Square lines are the first telling's main descent; the rest are curves.
   const square = (e: TreeEdge) => e.kind === 'descent' && !e.variant && !SECONDARY_STYLES.has(e.style);
   for (const e of list) {
     e.tellings.sort(byTelling);
     e.variant = primary === undefined || !e.tellings.includes(primary);
     e.bonds.sort((a, b) => byTelling(a.telling, b.telling) || compare(a.to, b.to));
   }
-  const busLevel = new Map<string, number>();
-  const rows = new Map<number, { source: string; from: number; to: number }[]>();
-  for (const e of list.filter(square)) {
-    const source = e.parents!.length === 2 ? junctionId(e.parents![0], e.parents![1]) : e.parents![0];
-    const childRow = node(e.child!).gen;
-    const xs = [centreX(e.child!), e.parents!.length === 2 ? layout.junctions.get(source)!.x : centreX(source)];
-    const spans = rows.get(childRow) ?? [];
-    const existing = spans.find((s) => s.source === source);
-    if (existing) {
-      existing.from = Math.min(existing.from, ...xs);
-      existing.to = Math.max(existing.to, ...xs);
-    } else spans.push({ source, from: Math.min(...xs), to: Math.max(...xs) });
-    rows.set(childRow, spans);
-  }
-  for (const [row, spans] of rows) {
-    spans.sort((a, b) => a.from - b.from || compare(a.source, b.source));
-    const levels: number[] = [];
-    for (const s of spans) {
-      let level = levels.findIndex((end) => end + 12 < s.from);
-      if (level < 0) level = levels.length;
-      levels[level] = s.to;
-      busLevel.set(`${row} ${s.source}`, level);
-    }
-  }
-  const BUS_STEP = 7;
+
+  // Geometry: the routing moves rows apart where their lines need room, so it comes before any position is read.
+  const squares = list.filter(square);
+  const { layout, paths, dropX } = routeTree(placed, squares.map((e) => ({ parents: e.parents!, child: e.child! })));
+  squares.forEach((e, i) => (e.d = paths[i]));
+  const node = (id: string) => layout.nodes.get(id)!;
+  const centreX = (id: string) => node(id).x + NODE_W / 2;
   const tellings = [...new Set(list.flatMap((e) => e.tellings))].sort(byTelling);
   /** The numbers a badge shows: each of the edge's tellings in the model's list, counted from 1, in order. */
   const tellingNumbers = (e: TreeEdge) => e.tellings.map((t) => tellings.indexOf(t) + 1).sort((a, b) => a - b);
@@ -328,15 +308,10 @@ export function buildTree(input: TreeInput): TreeModel {
       sx = j.x;
       sy = j.y;
     } else {
-      sx = r(centreX(e.parents![0]));
+      sx = r(dropX.get(e.parents![0]) ?? centreX(e.parents![0]));
       sy = node(e.parents![0]).y + NODE_H;
     }
-    if (square(e)) {
-      const source = e.parents!.length === 2 ? junctionId(e.parents![0], e.parents![1]) : e.parents![0];
-      const level = busLevel.get(`${child.gen} ${source}`) ?? 0;
-      const bus = r(cy - ROW_GAP / 2 + 6 + level * BUS_STEP - 10);
-      e.d = sx === cx ? `M${sx} ${sy}V${cy}` : `M${sx} ${sy}V${bus}H${cx}V${cy}`;
-    } else {
+    if (!square(e)) {
       // A secondary curve ends a little to the side of the child's top, so it never hides a square line arriving
       // there: each secondary style on a side and at a distance of its own, so a begetter and a deity never meet.
       const ex = r(cx + CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style]);

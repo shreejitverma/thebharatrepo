@@ -1,0 +1,48 @@
+id: person.dyumatsena
+type: person
+kind: person
+names:
+  en: "Dyumatsena"
+  iast: "Dyumatsena"
+  native: "द्युमत्सेन"
+  qualifier: "blind exiled king of the Shalvas, father of Satyavan"
+summary: >-
+  Dyumatsena, king of the Shalvas, goes blind while his son Satyavan is a child, loses his kingdom to an old enemy,
+  and lives as an ascetic in the forest with his wife. Through the first two boons Yama grants Savitri he recovers
+  his sight and his throne.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      When Ashvapati asks him to accept Savitri as a daughter-in-law, he objects that people driven from their
+      kingdom live too hard a life for her. He had long wished for the alliance, he says, and had given up the
+      thought when he lost his realm.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.279.6-15" }
+  - text: >-
+      His sight returns while Savitri and Satyavan are still in the forest. The next morning his subjects arrive to
+      say that the usurper has been killed by his own minister, and they take him home to be consecrated.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.282.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.283.3-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.7" }
+bonds:
+  - bond: spouse-of
+    target: person.shaibya-wife-of-dyumatsena
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.282.2" }
+tags:
+  - mahabharata
+  - sub-tale
+  - savitri-and-satyavan
+  - shalva
+review:
+  status: draft
+  author: claude-opus-5-6

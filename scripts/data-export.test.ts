@@ -105,7 +105,7 @@ describe('open data export', () => {
     expect(fs.readdirSync(temp).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
 
     const archive = JSON.parse(contents('archive.json'));
-    expect(archive).toMatchObject({ schemaVersion: 5, license: 'CC BY-SA 4.0', corrections: [] });
+    expect(archive).toMatchObject({ schemaVersion: 6, license: 'CC BY-SA 4.0', corrections: [] });
     expect(archive.entities.map((e: { id: string }) => e.id)).toEqual(['event.thing', 'person.someone']);
     expect(archive.articles[0]).not.toHaveProperty('body');
     expect(archive.articles[0].inlineCitations).toEqual([{ id: 'src.doe-2001-a-book', locator: 'p. 12' }, { id: 'src.doe-2001-a-book' }]);
@@ -142,6 +142,15 @@ describe('open data export', () => {
       a.debates[0].published = false;
     });
     expect(() => verifyDataExport(temp, graph, known)).toThrow(/published/);
+  });
+
+  it('writes archive.json without padding, to stay under the 25 MiB Cloudflare allows a file, and the small JSON files indented', () => {
+    writeDataExport(temp, fixtureGraph(), known);
+    const bytes = contents('archive.json');
+    expect(bytes).toBe(`${JSON.stringify(JSON.parse(bytes))}\n`);
+    for (const file of ['schema.json', 'manifest.json']) {
+      expect(contents(file)).toBe(`${JSON.stringify(JSON.parse(contents(file)), null, 2)}\n`);
+    }
   });
 
   it('is byte-stable: a rerun rewrites identical files, and only the manifest depends on the commit date', () => {

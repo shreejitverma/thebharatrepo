@@ -376,8 +376,9 @@ export function articleMarkdown(ctx: MarkdownContext, a: Article): string {
 
 /* ---------- Sources ---------- */
 
-function contextLine(ctx: EntityContext): string {
+function contextLine(ctx: EntityContext, md: MarkdownContext): string {
   const at = ctx.locators.length ? `, cited at ${ctx.locators.map(escapeMarkdown).join('; ')}` : '';
+  const told = (telling: string) => `as told in ${escapeMarkdown(md.graph.tellings.get(telling)?.label ?? telling)}`;
   switch (ctx.kind) {
     case 'dating':
       return `Dating ${formatRange(ctx.dating.range)}, ${METHOD_LABELS[ctx.dating.method]}${ctx.dating.label ? ` (${escapeMarkdown(ctx.dating.label)})` : ''}, grade ${ctx.dating.grade}${at}`;
@@ -387,6 +388,25 @@ function contextLine(ctx: EntityContext): string {
       return `Extent on the map: ${escapeMarkdown(ctx.extent.label ?? 'Approximate extent')}${years(ctx.extent)}, grade ${ctx.extent.grade}${at}`;
     case 'route':
       return `Route on the map: ${escapeMarkdown(ctx.route.label)}, ${ROUTE_KIND_LABELS[ctx.route.kind]}${years(ctx.route)}, grade ${ctx.route.grade}${at}`;
+    case 'bond': {
+      const b = ctx.bond;
+      const person = (id: string) => {
+        const e = md.graph.entities.get(id);
+        return e ? link(md, e.names.en, entityHref(id)) : escapeMarkdown(id);
+      };
+      const details = [
+        ...(b.role ? [b.role] : []),
+        ...(b.parentage ? [PARENTAGE_LABELS[b.parentage]] : []),
+        ...(b.relation ? [KIN_RELATION_LABELS[b.relation]] : []),
+        ...(b.status && b.status !== 'stated' ? [BOND_STATUS_LABELS[b.status]] : []),
+        ...(b.speaker ? [`as ${person(b.speaker)} says`] : []),
+      ];
+      return `Bond: ${BOND_LABELS[b.bond]} ${person(b.target)}${details.length ? ` (${details.join(', ')})` : ''}, ${told(b.telling)}${at}`;
+    }
+    case 'origin':
+      return `Birth: ${ORIGIN_MODE_LABELS[ctx.origin.mode]}, ${told(ctx.origin.telling)}${at}`;
+    case 'formation':
+      return `Battle formation: ${escapeMarkdown(ctx.formation.name)}${at}`;
   }
 }
 
@@ -432,7 +452,7 @@ export function sourceMarkdown(ctx: MarkdownContext, s: Source): string {
     if (cited.entities.length) {
       body.push(`### Archive records (${cited.entities.length})`, '');
       for (const { entity: e, contexts } of cited.entities) {
-        body.push(`- ${link(ctx, e.names.en, entityHref(e.id))}, ${KIND_LABELS[e.kind]}`, ...contexts.map((c) => `  - ${contextLine(c)}`));
+        body.push(`- ${link(ctx, e.names.en, entityHref(e.id))}, ${KIND_LABELS[e.kind]}`, ...contexts.map((c) => `  - ${contextLine(c, ctx)}`));
       }
       body.push('');
     }

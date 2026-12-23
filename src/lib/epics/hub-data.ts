@@ -11,9 +11,9 @@ import { corpusTellings, inCorpus, primaryTelling } from './corpus';
 import { hubHouses, hubLineages, type House } from './houses';
 import { COMPARE_SEGMENT, slugOf, type Hub } from './hubs';
 import { buildTree, type TreeModel } from './tree';
-import { corpusWars, warDayCount, type War } from './war';
+import { corpusWars, warHasContent, type War } from './war';
 
-type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses'>;
+type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses' | 'ordersOfBattle'>;
 
 export interface HubData {
   hub: Hub;
@@ -28,7 +28,7 @@ export interface HubData {
   story: string[][];
   /** Persons of the corpus in no house, by id. */
   others: string[];
-  /** The wars of the corpus, with their days, for the war view. */
+  /** The wars of the corpus, with their days and orders of battle, for the war view. */
   wars: War[];
   houses: House[];
   houseOf: ReadonlyMap<string, string>;
@@ -81,12 +81,12 @@ export function hubStory(g: Pick<ContentGraph, 'entities'>, hub: Pick<Hub, 'corp
 }
 
 /**
- * Whether a hub has anything of its own to show: an episode, a character, a tree, a lineage, a day of war or a
+ * Whether a hub has anything of its own to show: an episode, a character, a tree, a lineage, a war or a
  * telling. A hub with none has only its book list and links elsewhere, so it stays out of search engines and the
  * sitemap until its corpus is entered.
  */
 export function hubHasContent(d: HubData): boolean {
-  return d.story.some((b) => b.length > 0) || d.houses.length > 0 || d.others.length > 0 || d.combined.nodes.length > 0 || d.lineages.length > 0 || warDayCount(d.wars) > 0 || d.listedTellings.length > 0;
+  return d.story.some((b) => b.length > 0) || d.houses.length > 0 || d.others.length > 0 || d.combined.nodes.length > 0 || d.lineages.length > 0 || warHasContent(d.wars) || d.listedTellings.length > 0;
 }
 
 const cache = new WeakMap<object, Map<string, HubData>>();

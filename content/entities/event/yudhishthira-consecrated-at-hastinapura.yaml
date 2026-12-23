@@ -78,6 +78,9 @@ relations:
   - { kind: related-to, target: person.satyaki }
   - { kind: related-to, target: person.kunti }
   - { kind: preceded, target: event.bhishma-teaches-from-arrows }
+  - { kind: related-to, target: person.dhaumya, note: "Prepares the altar as family priest (12.40.12)" }
+  - { kind: related-to, target: person.sanjaya, note: "Put in charge of income and spending (12.41.10)" }
+  - { kind: related-to, target: person.charvaka-rakshasa, note: "Curses the king in a brahmin's disguise and is killed by the brahmins (12.39.22-37)" }
 tags:
   - mahabharata
   - kuru

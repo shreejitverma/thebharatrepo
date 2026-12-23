@@ -1,9 +1,9 @@
 # Mahabharata desk: design
 
 Status: approved by the owner on 2026-12-15, who delegated every open decision.
-Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, then Panchala, the allied houses and the teachers (`house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja` and `house.sharadvata`), then the Yadavas (`house.yadava`, rooted at Yadu), Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the events of the Vana, Virata and Udyoga Parvans (books 3 to 5) and those from the end of the Sauptika Parvan to the Svargarohana Parvan (books 10 to 18), the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, and the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings), and Phase 8 has begun with three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made); the rest of each phase is planned here.
+Phase 1 (the shared schema, validator, loader, export, tests, fixtures and documentation) and Phase 2 (below) are implemented, Phase 4 has begun with the houses `house.lunar`, `house.kuru` (rooted at Shantanu), `house.bhrigu` and `house.nagas`, then Panchala, the allied houses and the teachers (`house.panchala`, `house.matsya`, `house.gandhara`, `house.madra`, `house.sindhu`, `house.bharadvaja` and `house.sharadvata`), then the Yadavas (`house.yadava`, rooted at Yadu), Phases 5 and 6 have begun with the frame-story events, the Adi and Sabha Parvan events, the events of the Vana, Virata and Udyoga Parvans (books 3 to 5) and those from the end of the Sauptika Parvan to the Svargarohana Parvan (books 10 to 18), the existing Mahabharata events rewired to the profile `mbh-war` and to their participants, the Adi Parvan sub-tales (the Pauloma, Ruru, Uttanka and Astika tales), the eighteen days of the war with their slain and the war's order of battle, tales told inside the epic (Nala, Savitri, Rishyashringa and others), places, journeys and campaigns, weapons and objects, and the Bhagavad Gita's concepts and the teaching books, Phase 7 has begun with the text and its reception (the critical edition and its editors, the two recensions, the commentators, the translations and the regional retellings), and Phase 8 has begun with three learning paths and their Hindi (who is who, whether the war can be dated, and how a critical edition is made) and with Hindi for every record; the rest of each phase is planned here.
 `house.lunar` was drafted from a reviewed ledger of the critical edition's 1.1-1.123 that is not yet committed at the Phase 3 path below.
-The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 27, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
+The rules an author follows are in [`docs/editorial/STYLE.md`](../editorial/STYLE.md), sections 16 to 28, and the workflow is in [`CONTRIBUTING.md`](../../CONTRIBUTING.md), section 6.
 
 This design extends the Ramayana desk's, in [`docs/ramayana/design.md`](../ramayana/design.md).
 The shared machinery (bonds, lineages, catalogues, houses, tellings, clusters, dating profiles) is one model, built once for both epics and the Puranic lines.
@@ -38,6 +38,7 @@ Each is named by its number in the approved contract.
 - Decision 8: A source record names its numbering with `locatorScheme` and the verse counts it is checked against with `locatorShape`, so the printed edition and its e-text share one shape.
 - Decision 9: `journey` is a route kind, for a route a narrative gives one of its figures; it is traditional geography, grade D.
 - Decision 10: An event that is one day of a war carries a `battle` block, and a death is a `slain-by` bond whose `event` names the day.
+  The order of battle, in one validated file, came later ("The order of battle" below).
 - Decision 11: A wheel cluster gathers the members of a corpus that carry only traditional datings; scholarly dated items are never clustered.
 - Decision 13: The e-text of a critical edition is a finding aid and the basis of the mechanical locator check, through a shape file; it is never cited.
 
@@ -112,6 +113,7 @@ It counts only what the narrator simply states: a spoken bond, a bond whose stat
 | `content/houses.yaml` | `{ id: house.<slug>, label, corpus, polity?, polityNote?, root? }` |
 | `content/dating-profiles.yaml` | `{ id, label, corpus, anchor, reckonings, phases }` |
 | `content/clusters.yaml` | `{ id, label, summary, hub, corpus, kind, rule? }` |
+| `content/mahabharata/order-of-battle.yaml` | `{ war, unit?, sides: [{ side, name, strength, leaders }], apart }` |
 | `content/lineages/<slug>.yaml` | `{ id, kind?, house, telling, context, source, sharedBonds?, members, review }` |
 | `content/locator-shapes/<id>.json` | `{ id, scheme, basis, chapters, stars?, appendices? }` |
 
@@ -133,7 +135,7 @@ A star passage is checked against its book's highest star number and its anchor 
 
 ### Machine reach
 
-- `archive.json` is schema version 5, described by the generated `schema.json`.
+- `archive.json` is schema version 6, described by the generated `schema.json`.
 - The Family section of a Markdown page shows an origin, the derived groups, the other bonds, and the asserted and qualified bonds under headings of their own.
 - `get_family` returns the same, with `ancestry` when a telling is asked for; `get_lineage` takes a house id and returns catalogues beside recitations.
 
@@ -148,9 +150,10 @@ A star passage is checked against its book's highest star number and its anchor 
 | Pattern schemes, named schemes, shape check | `src/lib/content/locators.ts` |
 | Rules of corpora, houses, dating profiles and names | `src/lib/content/corpus-rules.ts` |
 | Cluster rule | `src/lib/content/clusters.ts` |
+| Order of battle rules | `src/lib/content/order-of-battle.ts` |
 | Reading the registries and shapes, expanding profile lines, cross-reference checks | `src/lib/content/load.ts` |
 | Translatable text (qualifier, marriage, origin and battle notes) | `src/lib/content/translations.ts` |
-| Open data export, schema version 5 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 6 | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Staging merge of lineages, shapes and registry rows | `scripts/content-merge-staging.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
@@ -167,6 +170,7 @@ Every id begins `fixture-`, and every name, source and locator is invented.
 - Two recitations of one house that disagree, one of which branches, names mothers, a begetter and a member's own locator, and joins the other through an `alignKey`; and one catalogue of sons with shared bonds.
 - The dating profile `fixture-war` with two reckonings and three phases, a war event and one battle day with commanders and formations.
 - A wheel cluster for the corpus.
+- An order of battle of the war: two sides, a total that two tellings count differently, a name-only king and someone who joins neither side.
 
 `src/lib/content/__fixtures__/fixture-epic.ts` loads the Fixture epic as a graph of its own for unit tests, and `__fixtures__/family.ts` loads the first family without it.
 The fixture root is loaded only by the end-to-end builds, is refused by a deployment build, and is never exported.
@@ -183,10 +187,8 @@ Each of these keeps a record of the Ramayana desk valid, or follows a rule that 
 - A `divine`, `boon` or `emanation` parent beside a `birth` parent of the same role is allowed, as a share in the birth, and derives no siblings.
 - A cluster row keeps `summary` and `kind`, and `rule` is optional.
 - A bond's sources, an origin's and a formation's must each carry a locator.
-- Search does not yet show qualifiers, or index shared names or name-only nodes; that is Phase 2.
 - JSON-LD's schema.org `parent` and `children` now take every household parentage (HOUSEHOLD_PARENTAGES), so a father in law (`legal`), a `ritual` parent or an `unstated` parent is a schema.org parent.
 - The sitemap lists a house's comparison page only when the house has two or more recitations; a catalogue is no column of it.
-- `content/mahabharata/order-of-battle.yaml`, OG images and `llms.txt` are unchanged in this phase.
 
 ## Phase 2 as built
 
@@ -197,7 +199,7 @@ The Mahabharata's surfaces are the Ramayana desk's generic epic pages with one m
 | Hub row (the eighteen parvans, the texts `text.mahabharata`, `text.harivamsha` and `text.bhagavad-gita`, the two debates, `war`) | `src/lib/epics/hubs.ts` |
 | Story by book, listed tellings, whether a hub has anything to show | `src/lib/epics/hub-data.ts` |
 | Days of each war, deaths, the fate of each warrior | `src/lib/epics/war.ts` |
-| War view | `src/components/epics/WarView.tsx`, `warRoute` in `src/components/epics/routes.tsx` |
+| War view | `src/components/epics/WarView.tsx`, `src/components/epics/OrderOfBattle.tsx`, `warRoute` in `src/components/epics/routes.tsx` |
 | Line of descent | `src/components/epics/AncestryLadder.tsx`, in the family panel and the tree's focus view (`TreeIsland.tsx`) |
 | Edge styles of the two fathers | `PARENTAGE_STYLE` in `src/lib/epics/tree.ts`, `src/styles/epics.css` |
 | Routes | `src/app/[lang]/mahabharata/` (hub, `tree`, `lineages`, `war`) |
@@ -217,13 +219,14 @@ Choices made while building:
 - The tree's focus view (`#focus=<id>`) reads the focused person's ladders from their own page when they are focused, instead of carrying a ladder for every person in the tree page, which would grow with every generation of every house.
 - The war view groups the days of a corpus by the event each is `part-of`, orders them by `battle.day`, and reads a day's dead from the narrator's `slain-by` bonds that name it; a bond a character only asserts, or one denied or foretold, is no death.
   A warrior is everyone the days name as a commander, a slayer or one who falls, and where no day records a death none is assumed.
+  A warrior whose own record gives a death on none of these days, such as one killed in the night raid, is said to be slain by that hand, with the event when the bond names one.
   A death or a kill that a telling other than the one shown first tells is labelled with its telling on the day and on the warrior's card, and only a death the first telling tells marks the card as fallen.
-  A side is named by the house `house.<side>` when the registry has it, else by its slug in words.
+  A side is named by the war's order of battle, else by the house `house.<side>` when the registry has it, else by its slug in words.
 - A hub lists the tellings its records cite, the registry rows of its corpus, and the rows with no corpus whose text is one of its texts.
   The Ramopakhyana, a telling of the Ramayana inside the Mahabharata, now names the `ramayana` corpus, so the Ramayana hub lists it and the Mahabharata hub does not.
-- A hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, day of war or telling) is `noindex`, names no other language and is left out of the sitemap; so is a war view with no day.
+- A hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, war or telling) is `noindex`, names no other language and is left out of the sitemap; so is a war view with neither a day nor an order of battle.
   A deployment build lists the seven registered Mahabharata tellings, its texts and its debates, so `/mahabharata` is indexed, names its other language and is in the sitemap.
-  It has no day of war yet, so `/mahabharata/war` is `noindex` until the first day is entered.
+  `/mahabharata/war` holds the order of battle and the eighteen days, so it is indexed too.
 - A section of a hub with nothing to show is left out, with its place in the hub's menu; the story always lists its books.
   The hub links its texts and the learning paths that step on its texts or its corpus.
 - The `mahabharata` wheel cluster is registered with the hub; it gathers the corpus's entities that carry only traditional datings (the first are the Lunar line's), so the Kaalchakra draws its mark and the hub links it.
@@ -233,6 +236,32 @@ Choices made while building:
   The fixture tree therefore draws no solid main-telling line end to end; `src/lib/epics/layout.test.ts` and `src/components/epics/TreeView.test.ts` cover that layout.
   The hub links the real `mahabharata` cluster, the first registered for it that gathers something.
   The end-to-end specs scope each assertion to the fixture's records (a house by name, a war by its heading, a cluster by its tooltip), so they hold however much real Mahabharata content exists.
+
+## The order of battle
+
+`content/mahabharata/order-of-battle.yaml` holds the rest of decision 10; STYLE.md section 28 has its format.
+
+- It follows the critical edition: the coming of the kings (5.19), Sanjaya's count of the Pandava allies (5.56), the choice of commanders (5.149, 5.152-154), Bhishma's count of the warriors (5.162-169) and the first morning (6.16-17).
+  It does not list every warrior the war names.
+- A telling's total stands beside its parts and is never computed.
+  The critical edition gives Duryodhana eleven akshauhinis, and the parts of 5.19 come to twelve when each king of Avanti brings one.
+- The war view opens with it: each side's strength and commanders, everyone else named on the side behind a disclosure, and who joined neither side.
+  It needs no script.
+- With eighteen days the view reads days of command as spans ("Days 1 to 10"), names together the slain of one day and the several slayers of one warrior, and sets the fate cards in columns, so no card is stretched to the tallest beside it.
+- `content:validate` rejects a battle day whose side the order of battle does not name, and warns when a name-only leader now has a record.
+
+## Search and machine reach, completed
+
+- A search result and an entity's page show `names.qualifier`; the page lists `names.shared`, and a search for exactly that name lists everyone who bears it before partial matches.
+  The order is: records titled with the name, records that have it as a name of their own, records that share it, then figures only a lineage names.
+- Each figure only a lineage names is a search record of the kind "Names in lineages" (`src/lib/search/lineage-names.ts`) that opens the figure's line on the lineage page.
+  Only its names are searchable: its house is a Pagefind filter value, because Pagefind matches metadata too and a search for "Kuru" would otherwise return every member of the house.
+- A source's page and its Markdown count bonds, births and battle formations among what cites the source.
+  The page lists each citing record once (`src/components/CitingRecords.tsx`): in full for a source up to ten records cite, else in a line with its statements counted by kind, each bond named by its kind and the other person, and every place they cite, grouped by type with the long groups closed.
+- The trees give every couple a marriage line and a drop of their own, and no line runs through a box (`src/lib/epics/routing.ts`), so a child's line leads to one couple only.
+- `llms.txt` has a section on the epics, which links each hub with content and the pages under it that the sitemap lists.
+- Every page of a hub, the war view included, already shares the hub's Open Graph image (`hubOg`), one per language.
+- Not done: the cards of a hub and the trees do not show qualifiers, the notes of the order of battle have no Hindi, and the Worker's search (`/mcp`) does not hold name-only lineage members, which `get_lineage` returns.
 
 ## Phases
 

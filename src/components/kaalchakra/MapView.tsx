@@ -36,6 +36,7 @@ import { formatDating, kindColor, primaryDating } from './shared';
 import { niceStep } from './ticks';
 import { fmt, plural } from '@/i18n/format';
 import { DEFAULT_LOCALE } from '@/i18n/locales';
+import enLabels from '@/i18n/messages/en/labels.json';
 // The Map view's own sentences, in English: the interactive Kaalchakra is not translated yet (docs/i18n.md).
 import m from '@/i18n/messages/en/map.json';
 
@@ -963,7 +964,7 @@ export default function MapView({ items, overlayItems, unplaced, lens, cal, sele
                         {it.lang ? <span lang={it.lang}>{it.place!.name}</span> : it.place!.name} ({KIND_LABELS[it.kind]})
                       </span>
                     </span>
-                    {d ? <GradeBadge grade={d.grade} showLabel={false} /> : <span />}
+                    {d ? <GradeBadge grade={d.grade} showLabel={false} t={enLabels} /> : <span />}
                   </button>
                 </li>
               );

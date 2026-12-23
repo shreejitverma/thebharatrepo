@@ -14,15 +14,21 @@ export default function SearchIndexMeta({
   title,
   kind,
   when,
+  qualifier,
   names = [],
+  shared,
   titleIsAlias = false,
   filters,
 }: {
   title: string;
   kind: string;
   when?: string;
+  /** The few words that tell the record from its namesakes (names.qualifier), shown beside its title in the results. */
+  qualifier?: string;
   /** Alternate names a reader may type instead of the title. */
   names?: (string | undefined)[];
+  /** Names it shares with other records (sharedNames): a search for one lists it after the records the name means alone. */
+  shared?: readonly string[];
   /** Write the title as an alternate name: a page that bears a name without being the record of it (a source). */
   titleIsAlias?: boolean;
   filters: Partial<Record<Facet, string[]>>;
@@ -33,12 +39,13 @@ export default function SearchIndexMeta({
       <span data-pagefind-meta="title[data-v]" data-v={title} />
       <span data-pagefind-meta="kind[data-v]" data-v={kind} />
       {when ? <span data-pagefind-meta="when[data-v]" data-v={when} /> : null}
+      {qualifier ? <span data-pagefind-meta="qualifier[data-v]" data-v={qualifier} /> : null}
       {grades.length ? <span data-pagefind-meta="grades[data-v]" data-v={grades.join(' ')} /> : null}
       <span data-pagefind-sort="title[data-v]" data-v={title.toLowerCase()} />
       {(Object.entries(filters) as [Facet, string[]][]).flatMap(([facet, values]) =>
         [...new Set(values)].map((v) => <span key={`${facet}:${v}`} data-pagefind-filter={`${facet}[data-v]`} data-v={v} />),
       )}
-      {exactFilterValues(title, names, { titleIsAlias }).map((v) => (
+      {exactFilterValues(title, names, { titleIsAlias, shared }).map((v) => (
         <span key={`${EXACT_FILTER}:${v}`} data-pagefind-filter={`${EXACT_FILTER}[data-v]`} data-v={v} />
       ))}
     </span>

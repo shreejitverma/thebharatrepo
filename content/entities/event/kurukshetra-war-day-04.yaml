@@ -1,0 +1,66 @@
+id: event.kurukshetra-war-day-04
+type: event
+kind: event
+names:
+  en: "Ghatotkacha drives off Bhagadatta"
+  iast: "Kurukṣetrayuddhasya caturthaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य चतुर्थं दिनम्
+  alternates:
+    - "Kurukshetra War, day 4"
+summary: >-
+  On the fourth day of the Kurukshetra war Bhima kills eight of Dhritarashtra's sons in one attack. When Bhagadatta
+  stuns him from his elephant, Bhima's son Ghatotkacha comes to his aid with elephants made by illusion, and Bhishma
+  calls the withdrawal rather than go on fighting him.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma marches at the head of the army when the night has turned to dawn. Toward evening he says he will not
+      fight Ghatotkacha with tired animals and has the withdrawal proclaimed, and the Kauravas return to camp at
+      nightfall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.56.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.60.66-77" }
+  - text: >-
+      Fourteen of Dhritarashtra's sons attack Bhima together; he kills Senapati, Jalasandha, Sushena, Ugra,
+      Bhimabahu, Bhima, Bhimaratha and Sulochana, and the others flee.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.60.24-33" }
+  - text: >-
+      Bhagadatta's arrow makes Bhima faint against his flagstaff. Ghatotkacha vanishes, returns on an illusory
+      Airavata with other elephants of the quarters, and drives them against Bhagadatta's elephant.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.60.45-55" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.56.1" }
+sequence: { corpus: mahabharata, book: 6, order: 56 }
+battle:
+  day: 4
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  note: >-
+    Neither array is named: the Kaurava one is likened to a great cloud, and the Pandavas stand as Yudhishthira had
+    arrayed them on the day before.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-05 }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.ghatotkacha }
+  - { kind: related-to, target: person.bhagadatta }
+  - { kind: related-to, target: person.bhishma }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

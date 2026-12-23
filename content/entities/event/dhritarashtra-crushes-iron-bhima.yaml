@@ -67,6 +67,7 @@ relations:
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: person.duryodhana }
   - { kind: related-to, target: event.kurukshetra-war }
+  - { kind: related-to, target: person.sanjaya, note: "Holds the fallen king and calms him (11.11.20)" }
 tags:
   - mahabharata
   - kuru

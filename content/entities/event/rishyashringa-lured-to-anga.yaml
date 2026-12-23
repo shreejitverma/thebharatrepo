@@ -56,6 +56,24 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.24-31" }
+  - text: >-
+      In the Mahabharata Lomasha tells the story to Yudhishthira by the river Kaushiki. The drought follows
+      Lomapada's falsehood to the brahmins. An old courtesan builds a floating hermitage and sends her daughter to
+      Rishyashringa, who describes the visitor to his father as a marvellous young ascetic.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.1-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.111.1-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.112.1-18" }
+    telling: mbh-ce
+  - text: >-
+      There Vibhandaka sets out for Champa in anger to burn the king and his land. Honoured at the herding stations on
+      the way and told that the cattle are his son's, he is calm when he arrives, and he asks only that his son return
+      to the forest after a child is born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.11-22" }
+    telling: mbh-ce
 relations:
   - { kind: related-to, target: text.valmiki-ramayana }
   - { kind: related-to, target: person.rishyashringa }
@@ -64,10 +82,12 @@ relations:
   - { kind: related-to, target: person.shanta }
   - { kind: related-to, target: person.sumantra }
   - { kind: related-to, target: cosmology.treta-yuga }
+  - { kind: related-to, target: person.lomasha, note: "Tells it to Yudhishthira in the Mahabharata (3.110-113)" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.9" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110-113" }
 sequence: { corpus: ramayana, book: 1, order: 9 }
 tags: ["itihasa", "ramayana", "treta-yuga"]
 review: { status: draft, author: "claude-opus-5-5" }

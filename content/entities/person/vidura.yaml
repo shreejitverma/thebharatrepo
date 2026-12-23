@@ -82,6 +82,22 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.100.28" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.101.27" }
     note: Dharma is born as Vidura through Animandavya's curse.
+  - bond: minister-of
+    target: person.dhritarashtra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.51.20" }
+  - bond: friend-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.87.25-26" }
+  - bond: boon-from
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.129.13" }
+    note: Given divine sight to look on the form Krishna shows in the Kuru assembly.
 tags:
   - mahabharata
   - kuru

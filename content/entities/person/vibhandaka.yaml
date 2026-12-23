@@ -38,6 +38,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.7" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.11" }
 bonds:
   - bond: child-of
     target: person.kashyapa
@@ -50,9 +51,22 @@ bonds:
     note: >-
       Sumantra repeats what Sanatkumara foretold; the verse reads kasyapasya, a form that can also name a
       descendant of Kashyapa.
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.13" }
+    note: >-
+      Lomasha calls him Kashyapa's descendant by the patronymic Kāśyapa.
 tags:
   - ramayana
   - rishi
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

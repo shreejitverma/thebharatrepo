@@ -1,0 +1,98 @@
+id: text.shiva-sahasranama
+type: text
+kind: dharma
+names:
+  en: "Shiva Sahasranama"
+  iast: "Śivasahasranāma"
+  native: "शिवसहस्रनाम"
+  alternates:
+    - "Thousand names of Shiva"
+    - "Shivasahasranama Stotra"
+summary: >-
+  The Shiva Sahasranama of the Mahabharata is the hymn of the names of Shiva in the Anushasana Parvan (13.17).
+  Krishna recites it to Yudhishthira as he learned it from the seer Upamanyu, when he worshipped Shiva in the
+  Himalaya to obtain a son. It is framed by Krishna's own account of his vision of the god (13.14-18).
+summaries:
+  kids: >-
+    Krishna tells how he once climbed the snowy mountains to pray to Shiva for a son. A wise man there taught
+    him more than a thousand names of Shiva, and Krishna shares them with Yudhishthira.
+  teen: >-
+    In the same book that praises Vishnu by a thousand names, Krishna himself praises Shiva by a thousand and
+    eight. He tells how he fasted and prayed until Shiva and Uma appeared to him and granted him a son. Here
+    one great god worships another.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      When Yudhishthira asks for the names of Shiva, Bhishma turns to Krishna to tell them. Krishna relates
+      that his wife Jambavati asked him for a son, and that he went for this to the Himalaya and came to the
+      hermitage of Upamanyu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.24-46" }
+  - text: >-
+      Initiated by Upamanyu, Krishna practises austerity for months and sees Shiva with Uma in a blaze of
+      light. The god offers him eight boons, and Uma tells him that he will have the son named Samba and
+      grants eight more.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.15.4-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.15.49-51" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.16.1-8" }
+  - text: >-
+      Upamanyu says that Brahma's ten thousand names were churned like curds to yield these as their butter,
+      and that they number a thousand and eight. The hymn passed from Brahma through Indra, Death and the
+      Rudras to the seer Tandi, and so down to Markandeya and Upamanyu, who gave it to Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.13-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.164-169" }
+  - text: >-
+      After it, seers in the assembly, Vyasa, Valmiki and Rama Jamadagnya among them, testify to what they
+      gained by praising Shiva.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.1-12" }
+  - text: >-
+      Another hymn in which Shiva is praised by a thousand and eight names, spoken by Daksha after the ruin
+      of his sacrifice, is found in many Northern manuscripts of the Shanti Parvan. The critical edition
+      prints it in an appendix.
+    grade: A
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.28.155" }
+  - text: >-
+      Nilakantha commented on this hymn in the seventeenth century. His translator R. Anantakrishna Sastri
+      says that he did not comment on the thousand names of Vishnu and sent readers to Shankara's commentary
+      for them.
+    grade: B
+    sources:
+      - { id: src.anantakrishna-sastri-1955-siva-sahasranama, locator: "Preface" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.17.1" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12 App.I.28" }
+sequence: { corpus: mahabharata, book: 13, order: 17 }
+relations:
+  - { kind: part-of, target: text.danadharma-parvan, note: "Anushasana Parvan, 13.17, within 13.14-18" }
+  - { kind: related-to, target: person.shiva, note: "The god praised" }
+  - { kind: related-to, target: person.krishna, note: "Recites it to Yudhishthira" }
+  - { kind: related-to, target: person.jambavati, note: "Her wish for a son is the occasion" }
+  - { kind: related-to, target: person.nilakantha-chaturdhara, note: "Commented on it" }
+  - { kind: related-to, target: text.vishnu-sahasranama, note: "The companion hymn in the same book" }
+tags: [mahabharata, stotra, shiva, shaiva, anushasana-parvan]
+review: { status: draft, author: claude-opus-5-6 }

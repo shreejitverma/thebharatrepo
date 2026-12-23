@@ -27,6 +27,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43-51" }
+  - text: >-
+      On the seventh day of the war Drona destroys Virata's horses and driver, and Virata climbs onto Shankha's
+      chariot; as father and son fight side by side, Drona's arrow goes through Shankha's heart and he falls beside
+      his father, who flees.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.78.17-23" }
 corpus:
   - mahabharata
 attested:
@@ -38,8 +45,14 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-07
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.78.20-23" }
 tags:
   - mahabharata
   - matsya

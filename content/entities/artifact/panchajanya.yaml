@@ -51,13 +51,31 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.7.9-12" }
+  - text: >-
+      In the Harivamsha Krishna wins the conch by killing the daitya Panchajana, who in the form of a great
+      fish had swallowed the son of his teacher Samdipani.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.9-20" }
+    telling: harivamsha-ce
+  - text: >-
+      In the Mahabharata Krishna blows Panchajanya beside Arjuna's Devadatta as the armies face each other at
+      Kurukshetra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.14-15" }
+    telling: mbh-ce
 relations:
   - { kind: related-to, target: person.vishnu, note: "Blows it in battle (7.7.9)" }
   - { kind: related-to, target: event.origin-of-rakshasas, note: "Sounded against the sons of Sukesha (7.7.9-12)" }
+  - { kind: related-to, target: person.krishna, note: "Wins it from Panchajana and blows it at Kurukshetra." }
+  - { kind: related-to, target: artifact.devadatta-conch, note: "Blown with it at the opening of the Gita (6.23.15)." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.7.9" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.7.9" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.19.10" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 79.16" }
 tags: [ramayana, conch, vishnu]
 review: { status: draft, author: claude-opus-5-5 }

@@ -1,0 +1,75 @@
+id: person.devala
+type: person
+kind: person
+names:
+  en: Devala
+  iast: Devala
+  native: देवल
+  alternates:
+    - Asita Devala
+  shared:
+    - Asita
+  qualifier: seer, also called Asita Devala, elder brother of Dhaumya
+summary: >-
+  Devala, also called Asita Devala, is a seer whom the epic quotes on conduct and on release. He lives as a
+  householder at a ford of the Sarasvati until he sees the yogic power of the mendicant Jaigishavya, and gives up
+  his household for the way of release. A gandharva tells the Pandavas that Dhaumya, who becomes their priest, is
+  his younger brother.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      A silent guest for years, Jaigishavya is always ahead of him, at the ocean, in the hermitage and in
+      world after world, until he passes into the world of Brahma, where Devala cannot follow. Devala asks him
+      for his teaching. The creatures he has fed weep at losing him, and he wavers before he renounces.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.49.5-61" }
+  - text: >-
+      His sayings are quoted at the dice match: by Yudhishthira, that gambling with cheats is evil and victory
+      in fair battle the better game, and by Bhima, that a man has three lights, his children, his deeds and
+      his learning.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.53.6-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.64.5" }
+  - text: >-
+      He tells Yudhishthira that his store of merit was once lost through a curse of Indra, and that Shiva
+      gave him back merit, fame and long life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.14" }
+  - text: >-
+      The list of births makes a seer Devala the son of Pratyusha, one of the Vasus. The text does not join
+      the passages on Devala into one life, and at the Rajasuya "Devala" and "Asita" can be read as one name
+      or two.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.49.10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.64" }
+bonds:
+  - bond: cursed-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.devala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.14" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.devala
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.18.14" }
+    note: >-
+      Merit, fame and long life.
+tags:
+  - mahabharata
+  - rishi
+  - moksha
+review:
+  status: draft
+  author: claude-opus-5-6

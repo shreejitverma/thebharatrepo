@@ -10,7 +10,7 @@
  *    Translations (i18n/<locale>/...) are added like entities: an existing translation is updated in place in
  *    content/i18n, never overwritten by a batch.
  *    Lineages (lineages/<slug>.yaml) and locator shapes (locator-shapes/<slug>.json) are added like entities.
- *    Rows of the registry files (corpora, tellings, houses, dating profiles, clusters) are appended to the
+ *    Rows of the registry files (corpora, tellings, houses, dating profiles, clusters, orders of battle) are appended to the
  *    published file, whose comments are kept; step 1 has already rejected a row whose id is published.
  * 3. Aborts on any conflict, otherwise writes everything. Corrections are appended without duplicates.
  * The staging verification cache is never copied: run content:verify-sources after merging.
@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
-import { CATEGORIES } from '../src/lib/content/schema';
+import { CATEGORIES, ORDER_OF_BATTLE_FILE } from '../src/lib/content/schema';
 
 const batch = process.argv[2];
 const dry = process.argv.includes('--dry-run');
@@ -32,7 +32,7 @@ const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content');
 const batchArticles = path.join(batch, '_content');
 /** The registry list files of the story corpora (src/lib/content/schema.ts). */
-const REGISTRY_FILES = ['corpora.yaml', 'tellings.yaml', 'houses.yaml', 'dating-profiles.yaml', 'clusters.yaml'];
+const REGISTRY_FILES = ['corpora.yaml', 'tellings.yaml', 'houses.yaml', 'dating-profiles.yaml', 'clusters.yaml', ORDER_OF_BATTLE_FILE];
 
 async function main() {
   // 1. Validate published content plus this batch.
@@ -119,6 +119,7 @@ async function main() {
     }
     for (const { name, rows } of registryRows) {
       const target = path.join(CONTENT, name);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
       // The document form keeps the published file's comments and the rows already there exactly as written.
       const doc: YAML.Document = YAML.parseDocument(fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '[]\n');
       const list = doc.contents;

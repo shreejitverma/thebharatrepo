@@ -5,25 +5,22 @@ import { DESCRIPTION_RANGE, length } from '@/lib/seo/audit';
 import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import GradeBadge from '@/components/GradeBadge';
+import CitingRecords from '@/components/CitingRecords';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import SourceCitation from '@/components/SourceCitation';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd, sourcePageJsonLd } from '@/lib/agents/jsonld';
 import { markdownAlternate } from '@/lib/agents/pages';
 import { getCitationIndex, getGraph } from '@/lib/content/site';
-import { entityHref, formatSource, sourceHref } from '@/lib/content/kaalchakra';
-import { citedByCount, emptyCitedBy, type CitedBy, type EntityContext } from '@/lib/content/references';
+import { formatSource, sourceHref } from '@/lib/content/kaalchakra';
+import { citedByCount, emptyCitedBy, type CitedBy } from '@/lib/content/references';
 import { debateHref } from '@/lib/content/debates';
 import { learnHref } from '@/lib/content/learning';
 import { articleRef, langAttr } from '@/lib/content/translations';
 import { sourceIdentifiers } from '@/lib/content/verification';
-import { summarizeDatings } from '@/lib/content/lens';
 import { sourceIndexable } from '@/lib/seo/indexing';
-import { formatRange, formatYear } from '@/lib/time';
 import { fmt, plural } from '@/i18n/format';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
-import { rich } from '@/i18n/rich';
 import { metadataI18n, pageI18n, type PageI18n } from '@/i18n/server';
 
 type Params = Promise<{ lang: string; slug: string }>;
@@ -109,50 +106,10 @@ function articleDetail(inText: number, dating: boolean, locators: string[], { lo
   return at ? fmt(x.datingAt, at) : x.dating;
 }
 
-function Context({ ctx, lang, i18n }: { ctx: EntityContext; /** `lang` of the entity's text on this page. */ lang: string | undefined; i18n: PageI18n }) {
-  const { t, tf } = i18n;
-  const x = t.sources.record;
-  const locator = ctx.locators.length ? <span className="muted">, {fmt(x.citedAt, { locator: ctx.locators.join('; ') })}</span> : null;
-  if (ctx.kind === 'dating') {
-    const d = ctx.dating;
-    return (
-      <>
-        <span className="cited-by__what">{x.dating}</span> {formatRange(d.range, tf)}, {t.labels.method[d.method]}
-        {d.label ? <> (<span lang={lang}>{d.label}</span>)</> : ''} <GradeBadge grade={d.grade} showLabel={false} t={t.labels} />
-        {locator}
-      </>
-    );
-  }
-  if (ctx.kind === 'extent' || ctx.kind === 'route') {
-    const o = ctx.kind === 'extent' ? ctx.extent : ctx.route;
-    const name =
-      ctx.kind === 'route' ? (
-        rich(t.entity.route, { label: <span lang={lang}>{ctx.route.label}</span>, kind: t.labels.routeKind[ctx.route.kind] })
-      ) : ctx.extent.label ? (
-        <span lang={lang}>{ctx.extent.label}</span>
-      ) : (
-        t.entity.approximateExtent
-      );
-    return (
-      <>
-        <span className="cited-by__what">{ctx.kind === 'extent' ? x.extent : x.route}</span> {name}
-        {o.from !== undefined && o.to !== undefined ? ` (${fmt(tf.terms.range, { from: formatYear(o.from, 'year', false, 0, tf), to: formatYear(o.to, 'year', false, 0, tf) })})` : ''} <GradeBadge grade={o.grade} showLabel={false} t={t.labels} />
-        {locator}
-      </>
-    );
-  }
-  return (
-    <>
-      <span className="cited-by__what">{x.claim}</span> <span lang={lang}>{ctx.claim.text}</span> <GradeBadge grade={ctx.claim.grade} showLabel={false} t={t.labels} />
-      {locator}
-    </>
-  );
-}
-
 export default async function SourcePage({ params }: { params: Params }) {
   const { slug } = await params;
   const i18n = await pageI18n(params);
-  const { locale, t, tf, href } = i18n;
+  const { locale, t, href } = i18n;
   const x = t.sources.record;
   const s = find(locale, slug);
   if (!s) notFound();
@@ -162,10 +119,7 @@ export default async function SourcePage({ params }: { params: Params }) {
   const cited = getCitationIndex(locale).get(s.id) ?? emptyCitedBy();
   const total = citedByCount(cited);
   const ids = sourceIdentifiers(s);
-  // The records block is what an indexable page adds to the bibliographic fields; a noindex page stays as it was.
-  const records = sourceIndexable(locale, cited) ? cited.entities : [];
   const type = capitalize(t.common.sourceType[s.type]);
-  const identifiers = ids.map((i) => `${i.kind} ${i.value}`).join(x.records.identifierSeparator);
   const linked = ids.filter((i) => i.href).map((i) => i.kind);
   const unlinkedNote = linked.length
     ? linked.length === 1
@@ -247,24 +201,6 @@ export default async function SourcePage({ params }: { params: Params }) {
         </dl>
       </div>
 
-      {records.length ? (
-        <section className="source-records" aria-labelledby="source-records" data-pagefind-ignore>
-          <h2 id="source-records">{x.records.heading}</h2>
-          <p className="muted">{identifiers ? fmt(x.records.profile, { type, identifiers }) : fmt(x.records.profileBare, { type })}</p>
-          <ul className="source-records__list">
-            {records.map(({ entity: e }) => (
-              <li key={e.id}>
-                <Link href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>{e.names.en}</Link>{' '}
-                <span className="muted">
-                  {t.labels.kind[e.kind]}, {summarizeDatings(e.datings, tf)}
-                </span>
-                <p className="source-records__summary" lang={langAttr(g, e.id)}>{e.summary}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
       <section className="cited-by" aria-labelledby="cited-by" data-pagefind-ignore>
         <h2 id="cited-by">{x.citedIn}</h2>
         {total === 0 ? (
@@ -287,25 +223,7 @@ export default async function SourcePage({ params }: { params: Params }) {
           </>
         ) : null}
 
-        {cited.entities.length ? (
-          <>
-            <h3 id="cited-by-entities">{fmt(x.headings.entities, { count: cited.entities.length })}</h3>
-            <ul className="cited-by__list">
-              {cited.entities.map(({ entity: e, contexts }) => (
-                <li key={e.id}>
-                  <Link href={href(entityHref(e.id))} prefetch={false} lang={langAttr(g, e.id)}>{e.names.en}</Link> <span className="muted">{t.labels.kind[e.kind]}</span>
-                  <ul className="cited-by__contexts">
-                    {contexts.map((ctx) => (
-                      <li key={`${ctx.kind}-${ctx.index}`}>
-                        <Context ctx={ctx} lang={langAttr(g, e.id)} i18n={i18n} />
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
+        {cited.entities.length ? <CitingRecords records={cited.entities} withSummary={sourceIndexable(locale, cited)} g={g} i18n={i18n} /> : null}
 
         {cited.quizzes.length ? (
           <>

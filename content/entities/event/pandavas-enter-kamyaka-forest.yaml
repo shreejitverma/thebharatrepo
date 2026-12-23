@@ -74,6 +74,10 @@ relations:
   - { kind: related-to, target: person.surya }
   - { kind: related-to, target: person.vidura }
   - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.dhaumya, note: "Sends Yudhishthira to the Sun for food (3.3.4)" }
+  - { kind: related-to, target: person.sanjaya, note: "Sent to bring Vidura back (3.7.7)" }
+  - { kind: located-at, target: site.kamyaka-forest, note: "On the bank of the Sarasvati (3.6.3)" }
+  - { kind: related-to, target: artifact.draupadi-vessel-of-the-sun, note: "The copper pot, only in a passage some manuscripts add (3.4.3*21)" }
 tags:
   - mahabharata
   - vana

@@ -37,3 +37,12 @@ export function plural(locale: Locale, count: number, forms: PluralForms, vars: 
   const form = forms[pluralRules(locale, type).select(count) as keyof PluralForms] ?? forms.other;
   return fmt(form, { count, ...vars });
 }
+
+const lists = new Map<Locale, Intl.ListFormat>();
+
+/** Joins names as a sentence lists them: "A, B and C" in English (no serial comma, the archive's style), in the locale's own way otherwise. */
+export function joinList(locale: Locale, items: readonly string[]): string {
+  let f = lists.get(locale);
+  if (!f) lists.set(locale, (f = new Intl.ListFormat(locale === 'en' ? 'en-GB' : locale, { type: 'conjunction' })));
+  return f.format(items);
+}

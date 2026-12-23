@@ -46,14 +46,21 @@ bonds:
     parentage: birth
     telling: mbh-ce
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.8" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.33.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43" }
   - bond: slain-by
     target: person.shalya
     telling: mbh-ce
+    event: event.kurukshetra-war-day-01
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.38-39" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43" }
+  - bond: charioteer-of
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.41.1-2" }
+    note: At first Arjuna, as Brihannada, drives for him (4.35.20-21); the two change places before the fight.
 tags:
   - mahabharata
   - matsya

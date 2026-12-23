@@ -1,0 +1,433 @@
+# The order of battle of the war of the Mahabharata: its sides, their akshauhinis, who commands, who comes with troops
+# and who joins neither side. Format and rules: docs/editorial/STYLE.md, section 28.
+#
+# Every place was read in the text of the Pune critical edition. The rows come from the coming of the kings (5.19), Sanjaya's
+# count of the Pandava allies (5.56), the choice of commanders (5.149, 5.152-154), Bhishma's count of the warriors
+# (5.162-169) and the first morning (6.16-17). They are not every warrior the war names. A king without a record is a
+# name only: when a record is entered, write `person: person.<slug>` in place of `name`.
+- war: event.kurukshetra-war
+  unit:
+    telling: mbh-ce
+    note: >-
+      The Adi Parvan reckons one akshauhini as 21,870 chariots, as many elephants, 65,610 horses and 109,350 men on
+      foot.
+    sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.15-23" }]
+  sides:
+    - side: pandavas
+      name: { en: "Pandavas", iast: "Pāṇḍava", native: "पांडव" }
+      strength:
+        - telling: mbh-ce
+          akshauhinis: 7
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.13" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.3" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.23" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.44" }]
+      leaders:
+        - person: person.dhrishtadyumna
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          command: { of: host, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.12" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.11" }] }
+          note: >-
+            He is also one of the seven consecrated over the divisions (5.154.10-11).
+        - person: person.arjuna
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.166.28-36" }]
+          command: { of: host, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.13" }] }
+          note: >-
+            Yudhishthira makes him commander over all these commanders together.
+        - person: person.krishna
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.14" }]
+          note: >-
+            Named here as Arjuna's guide and the driver of his horses, not as the head of a division.
+        - person: person.drupada
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.11" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4-5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.13" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
+        - person: person.virata
+          realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.12" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6-7" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.13" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
+        - person: person.satyaki
+          telling: mbh-ce
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.1-6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.2-3" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
+        - person: person.dhrishtaketu-son-of-shishupala
+          realm: { en: "Chedi", iast: "Cedi", native: "चेदि" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.8-9" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.7" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.8" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
+          note: >-
+            King of the Chedis, called the son of Shishupala at 5.168.8.
+        - person: person.shikhandi
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.1-3" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
+        - name: { en: "Sahadeva of Magadha", iast: "Sahadeva Māgadha", native: "मगध के सहदेव" }
+          realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
+          telling: mbh-ce
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
+          note: >-
+            A Magadhan, and not the Pandava of the same name.
+        - name: { en: "Jayatsena of Magadha", iast: "Jayatsena", native: "जयत्सेन" }
+          realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
+          telling: mbh-ce
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.8" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.8" }] }
+          note: >-
+            Called the son of Jarasandha; 5.56.8 names him by that descent only. The Karna Parvan counts a Jayatsena, son of Jarasandha, among the dead of Duryodhana's side (8.4.31).
+        - person: person.chekitana
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.17" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.2-3" }] }
+          note: >-
+            Yudhishthira's first list of seven commanders (5.149.4-5) has him and Bhima; the seven consecrated later (5.154.10-11) have Dhrishtaketu and Sahadeva of Magadha instead.
+        - name: { en: "The five Kekaya brothers with the Pandavas", iast: "Kekaya", native: "पांडवों के पक्ष के पाँच केकय भाई" }
+          realm: { en: "Kekaya", iast: "Kekaya", native: "केकय" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.13" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.9" }] }
+          note: >-
+            Five Kekaya brothers stand on each side. These are to take the Kekayas of the other host as their share of the fighting (5.56.17).
+        - name: { en: "The king of the Pandyas", iast: "Pāṇḍya", native: "पांड्यराज" }
+          realm: { en: "Pandya", iast: "Pāṇḍya", native: "पांड्य" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.9-10" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.24" }]
+          note: >-
+            His host is described and not counted.
+        - person: person.yudhishthira
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.52" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.166.16" }]
+        - person: person.bhima
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.4-5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.166.17" }]
+        - person: person.nakula
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.166.18" }]
+        - person: person.sahadeva
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.166.18" }]
+        - person: person.abhimanyu
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.50" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.2-3" }]
+        - person: person.prativindhya
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.1" }]
+          note: >-
+            The verse names the five sons of Draupadi together.
+        - person: person.sutasoma
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.1" }]
+          note: >-
+            The verse names the five sons of Draupadi together.
+        - person: person.shrutakirti-son-of-arjuna
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.1" }]
+          note: >-
+            The verse names the five sons of Draupadi together.
+        - person: person.shatanika-son-of-nakula
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.1" }]
+          note: >-
+            The verse names the five sons of Draupadi together.
+        - person: person.shrutasena-son-of-sahadeva
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.1" }]
+          note: >-
+            The verse names the five sons of Draupadi together.
+        - person: person.ghatotkacha
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.6-7" }]
+        - person: person.uttara-son-of-virata
+          realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.1" }]
+        - person: person.shankha-son-of-virata
+          realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }]
+        - name: { en: "Suryadatta", iast: "Sūryadatta", native: "सूर्यदत्त" }
+          realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
+          note: >-
+            He comes with Virata.
+        - name: { en: "Madirashva", iast: "Madirāśva", native: "मदिराश्व" }
+          realm: { en: "Matsya", iast: "Matsya", native: "मत्स्य" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
+          note: >-
+            He comes with Virata.
+        - name: { en: "The king of Kashi", iast: "Kāśya", native: "काशिराज" }
+          realm: { en: "Kashi", iast: "Kāśi", native: "काशी" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.21" }]
+        - name: { en: "Shrenimat", iast: "Śreṇimat", native: "श्रेणिमान" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
+        - name: { en: "Vasudana", iast: "Vasudāna", native: "वसुदान" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
+        - name: { en: "Purujit Kuntibhoja", iast: "Purujit Kuntibhoja", native: "पुरुजित कुंतिभोज" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.2-5" }]
+          note: >-
+            The verse speaks of one warrior, the maternal uncle of Bhima.
+        - person: person.yudhamanyu
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.3" }]
+        - person: person.uttamaujas
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.3" }]
+        - person: person.satyajit-of-panchala
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.22-23" }]
+          note: >-
+            Called a young son of Drupada.
+        - name: { en: "Kshatradharman", iast: "Kṣatradharman", native: "क्षत्रधर्मा" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }]
+          note: >-
+            Called a son of Dhrishtadyumna.
+        - name: { en: "Kshatradeva", iast: "Kṣatradeva", native: "क्षत्रदेव" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10" }]
+        - name: { en: "Jayanta", iast: "Jayanta", native: "जयंत" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10-11" }]
+        - name: { en: "Amitaujas", iast: "Amitaujas", native: "अमितौजा" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10-11" }]
+        - name: { en: "Aja", iast: "Aja", native: "अज" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.12" }]
+        - name: { en: "Bhoja", iast: "Bhoja", native: "भोज" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.12" }]
+        - name: { en: "Sukumara", iast: "Sukumāra", native: "सुकुमार" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
+        - name: { en: "Nila, ally of the Pandavas", iast: "Nīla", native: "नील" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.14" }]
+          note: >-
+            A Nila of Mahishmati comes to Duryodhana (5.19.23); the verse does not say whether this is another king.
+        - name: { en: "Vardhakshemi", iast: "Vārdhakṣemi", native: "वार्धक्षेमि" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.16" }]
+        - name: { en: "Chitrayudha", iast: "Citrāyudha", native: "चित्रायुध" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.16" }]
+        - name: { en: "Satyadhriti", iast: "Satyadhṛti", native: "सत्यधृति" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.17" }]
+        - name: { en: "Vyaghradatta", iast: "Vyāghradatta", native: "व्याघ्रदत्त" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.18" }]
+        - name: { en: "Chandrasena", iast: "Candrasena", native: "चंद्रसेन" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.18" }]
+        - name: { en: "Senabindu", iast: "Senābindu", native: "सेनाबिंदु" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.19" }]
+        - name: { en: "Rochamana", iast: "Rocamāna", native: "रोचमान" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.1" }]
+    - side: kauravas
+      name: { en: "Kauravas", iast: "Kaurava", native: "कौरव" }
+      strength:
+        - telling: mbh-ce
+          akshauhinis: 11
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.27" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.23" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.44" }]
+          note: >-
+            The coming of the kings adds three hosts from kings it does not name (5.19.26). With one for each king of
+            Avanti its parts come to twelve, and its own total is eleven. Duryodhana consecrates eleven commanders
+            (5.152.28-29); the list of the first morning (6.16.33-35) has ten, with the eleventh host under Bhishma.
+      leaders:
+        - person: person.bhishma
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.23" }]
+          command: { of: host, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.153.26" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.39" }] }
+        - person: person.kripa
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.20-22" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
+        - person: person.drona
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.12-18" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
+        - person: person.shalya
+          realm: { en: "Madra", iast: "Madra", native: "मद्र" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.26-27" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.16" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - person: person.jayadratha
+          realm: { en: "Sindhu and Sauvira", iast: "Sindhu, Sauvīra", native: "सिंधु और सौवीर" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.30-33" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.19-20" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - person: person.sudakshina
+          realm: { en: "Kamboja", iast: "Kāmboja", native: "कांबोज" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.1-3" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.21-22" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+          note: >-
+            He comes with Yavanas and Shakas.
+        - person: person.kritavarman
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.24-25" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.17-18" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+          note: >-
+            He comes with the Bhojas and Andhakas.
+        - person: person.ashvatthaman
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.3-11" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
+        - person: person.karna
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.165.3-6" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
+          note: >-
+            He refuses to fight while Bhishma lives (5.153.25).
+        - person: person.bhurishravas
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.28-29" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.16" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
+          note: >-
+            Called the son of Somadatta.
+        - person: person.shakuni
+          realm: { en: "Gandhara", iast: "Gāndhāra", native: "गांधार" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.1-2" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - person: person.bahlika-son-of-pratipa
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.28-29" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
+        - person: person.vinda-of-avanti
+          realm: { en: "Avanti", iast: "Avanti", native: "अवंति" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.6-8" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - person: person.anuvinda-of-avanti
+          realm: { en: "Avanti", iast: "Avanti", native: "अवंति" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.6-8" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }] }
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - name: { en: "Shrutayudha", iast: "Śrutāyudha", native: "श्रुतायुध" }
+          realm: { en: "Kalinga", iast: "Kaliṅga", native: "कलिंग" }
+          telling: mbh-ce
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - name: { en: "Jayatsena, on the side of Duryodhana", iast: "Jayatsena", native: "जयत्सेन" }
+          telling: mbh-ce
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+          note: >-
+            The verse calls him only a king. A Jayatsena of Magadha comes to Yudhishthira at 5.19.8.
+        - person: person.brihadbala
+          realm: { en: "Kosala", iast: "Kosala", native: "कोसल" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.18-19" }]
+          command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
+        - person: person.bhagadatta
+          realm: { en: "Pragjyotisha", iast: "Prāgjyotiṣa", native: "प्राग्ज्योतिष" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.35-38" }]
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.14-15" }] }
+          note: >-
+            He comes with troops of the Chinas and Kiratas, as the text names them.
+        - name: { en: "The five Kekaya brothers with Duryodhana", iast: "Kekaya", native: "दुर्योधन के पक्ष के पाँच केकय भाई" }
+          realm: { en: "Kekaya", iast: "Kekaya", native: "केकय" }
+          telling: mbh-ce
+          akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.25" }] }
+          note: >-
+            Five Kekaya brothers stand on each side.
+        - name: { en: "Nila of Mahishmati", iast: "Nīla", native: "माहिष्मती के नील" }
+          realm: { en: "Mahishmati", iast: "Māhiṣmatī", native: "माहिष्मती" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.23" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.4-5" }]
+          note: >-
+            His host is named and not counted.
+        - person: person.duryodhana
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.19-22" }]
+        - person: person.duhshasana
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.19-22" }]
+        - person: person.lakshmana-son-of-duryodhana
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.14-16" }]
+        - person: person.son-of-duhshasana
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.14-16" }]
+          note: >-
+            The verse does not name him.
+        - name: { en: "Satyaratha and his four brothers", iast: "Satyaratha", native: "सत्यरथ और उनके चार भाई" }
+          realm: { en: "Trigarta", iast: "Trigarta", native: "त्रिगर्त" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.9-13" }]
+          note: >-
+            Five brothers of Trigarta, with Satyaratha at their head.
+        - name: { en: "Dandadhara", iast: "Daṇḍadhāra", native: "दंडधार" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.17" }]
+        - name: { en: "Paurava", iast: "Paurava", native: "पौरव" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.19-20" }]
+        - name: { en: "Satyavrata", iast: "Satyavrata", native: "सत्यव्रत" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.21-22" }]
+        - person: person.vrishasena
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.23" }]
+          note: >-
+            Called the son of Karna.
+        - name: { en: "Jalasandha", iast: "Jalasaṃdha", native: "जलसंध" }
+          realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.24-27" }]
+        - name: { en: "Satyavat, a commander of Duryodhana", iast: "Satyavat", native: "सत्यवान (दुर्योधन के सेनापति)" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.30-32" }]
+        - person: person.alayudha
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.33-34" }]
+          note: >-
+            Called a lord of rakshasas.
+        - name: { en: "Achala", iast: "Acala", native: "अचल" }
+          realm: { en: "Gandhara", iast: "Gāndhāra", native: "गांधार" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.165.1-2" }]
+        - name: { en: "Vrishaka", iast: "Vṛṣaka", native: "वृषक" }
+          realm: { en: "Gandhara", iast: "Gāndhāra", native: "गांधार" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.165.1-2" }]
+        - name: { en: "Govasana", iast: "Govāsana", native: "गोवासन" }
+          realm: { en: "Shibi", iast: "Śibi", native: "शिबि" }
+          telling: mbh-ce
+          sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.17.20" }]
+  apart:
+    - person: person.balarama
+      telling: mbh-ce
+      sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.32-34" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.36" }]
+      note: >-
+        Bound alike to Bhima and Duryodhana, his pupils with the mace, he leaves for the fords of the Sarasvati.
+    - person: person.rukmin
+      telling: mbh-ce
+      sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.20-36" }]
+      note: >-
+        He offers his army to Arjuna and then to Duryodhana, and both decline it.

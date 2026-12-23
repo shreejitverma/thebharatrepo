@@ -74,6 +74,7 @@ relations:
   - { kind: related-to, target: polity.kuru-kingdom }
   - { kind: succeeded, target: event.kunti-meets-karna }
   - { kind: preceded, target: event.kurukshetra-war }
+  - { kind: related-to, target: site.kurukshetra, note: "The Pandava army reaches it and pitches camp (5.149.63-67)" }
 tags:
   - mahabharata
   - udyoga

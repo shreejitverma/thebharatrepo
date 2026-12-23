@@ -13,7 +13,7 @@ summary: >-
   Krishna, Bhima and Arjuna go to his city, and Bhima kills him in a wrestling match that clears the way for
   Yudhishthira's Rajasuya.
 datings:
-  - { profile: mbh-war, phase: lunar-line }
+  - { profile: mbh-war, phase: pandava-generation }
 claims:
   - text: >-
       The account of the portions says that the danava Vipracitti was born as Jarasandha.
@@ -50,8 +50,20 @@ bonds:
   - bond: slain-by
     target: person.bhima
     telling: mbh-ce
+    event: event.jarasandha-slain
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.5-10" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.63" }
+  - bond: incarnation-of
+    target: person.viprachitti
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.4" }
 tags:
   - mahabharata
   - magadha

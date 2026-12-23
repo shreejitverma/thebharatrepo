@@ -187,7 +187,7 @@ An entity of a corpus that has a dating profile takes its traditional datings fr
 
 A staging batch may carry the same records.
 `npm run content:merge` copies `lineages/<slug>.yaml` and `locator-shapes/<id>.json` like entities, and refuses a file that already exists.
-It appends the rows of a batch's `corpora.yaml`, `tellings.yaml`, `houses.yaml`, `dating-profiles.yaml` and `clusters.yaml` to the published files, keeping their comments; a row whose id is already published fails validation before anything is written.
+It appends the rows of a batch's `corpora.yaml`, `tellings.yaml`, `houses.yaml`, `dating-profiles.yaml`, `clusters.yaml` and `mahabharata/order-of-battle.yaml` to the published files, keeping their comments; a row whose id, or war, is already published fails validation before anything is written.
 
 Write every summary, claim and note in your own words.
 Never copy or closely paraphrase a translation, and never state a verse number you have not read in the cited edition.

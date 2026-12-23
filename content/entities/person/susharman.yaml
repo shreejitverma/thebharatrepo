@@ -1,0 +1,57 @@
+id: person.susharman
+type: person
+kind: person
+names:
+  en: Susharman
+  iast: Suśarman
+  native: सुशर्मन्
+  qualifier: "king of the Trigartas and leader of the warriors sworn to kill Arjuna"
+summary: >-
+  Susharman is the king of the Trigartas and lord of Prasthala. He leads the raid on Virata's cattle and is captured
+  by Bhima. In the war he and his brothers head the Samshaptakas, warriors sworn before fire to kill Arjuna or die,
+  who draw Arjuna away from Yudhishthira. Arjuna kills him on the last day.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Often beaten by the Matsyas while Kichaka lived, he urges Duryodhana to raid them now that Kichaka is dead; he
+      takes Virata prisoner, and Bhima takes him in turn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.29.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.32.7-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.32.28-34" }
+  - text: >-
+      He tells Duryodhana that Arjuna has always wronged the Trigartas though they gave no offence, and he and his
+      allies take an oath before a fire that they will not turn back without killing Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.16.11-37" }
+  - text: >-
+      On the eighteenth day Arjuna kills his horses and shoots him through the heart, and then kills his sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.26.39-45" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.23" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.29.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.16.11-20" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.26.42-44" }
+tags:
+  - mahabharata
+  - trigarta
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -40,10 +40,19 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.1.5" }
+  - text: >-
+      In the Mahabharata Akritavrana tells how Jamadagni has his son Rama kill Renuka and then grants him her life
+      again. Kartavirya's sons later shoot him down while Rama is away, as he refuses to fight and calls his son's
+      name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.116.1-29" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.74.22" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.46" }
 bonds:
   - bond: child-of
     target: person.richika
@@ -62,9 +71,29 @@ bonds:
     note: >-
       Parashurama tells Rama that Arjuna killed his father after he had laid down his weapons; the verse names
       the killer only as Arjuna.
+  - bond: child-of
+    target: person.richika
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.18-28" }
+  - bond: child-of
+    target: person.satyavati-sister-of-vishvamitra
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.akritavrana
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.115.28" }
+    note: >-
+      Bhrigu meant her son to be a brahmin with a warrior's ways, because she and her mother embraced the wrong
+      trees. She begged that it be her grandson instead.
 tags:
   - ramayana
   - rishi
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

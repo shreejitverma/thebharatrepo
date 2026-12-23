@@ -1,6 +1,6 @@
 /**
  * The fictional Fixture epic of e2e/fixtures/content as a content graph of its own, for unit tests: its persons,
- * events, source, locator shape, tellings, houses, lineages, dating profile and cluster, without the rest of the
+ * events, source, locator shape, tellings, houses, lineages, dating profile, cluster and order of battle, without the rest of the
  * fixture root and without the real content. It exercises what the first fixture family (family.ts) does not:
  * legal, begetter and ritual parentage, origins, a bond a character asserts, catalogues, branching recitations,
  * houses, a dating profile and a battle day.
@@ -37,6 +37,7 @@ export function epicRecords(): ContentRecords {
     corpora: [...records.corpora!.filter(({ data }) => own(data.id)), { file: 'content/corpora.yaml', data: { id: 'mahabharata', label: 'Mahabharata' } }],
     houses: records.houses!.filter(({ data }) => own(data.id)),
     datingProfiles: records.datingProfiles!.filter(({ data }) => own(data.id)),
+    ordersOfBattle: records.ordersOfBattle!.filter(({ data }) => own(data.war)),
     locatorShapes: records.locatorShapes!.filter(({ data }) => own(data.id)),
   };
 }

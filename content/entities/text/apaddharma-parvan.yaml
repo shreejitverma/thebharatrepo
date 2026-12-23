@@ -1,0 +1,99 @@
+id: text.apaddharma-parvan
+type: text
+kind: dharma
+names:
+  en: "Apaddharma of the Shanti Parvan"
+  iast: "Āpaddharmaparvan"
+  native: "आपद्धर्मपर्वन्"
+  alternates:
+    - "Apaddharma Parvan"
+summary: >-
+  The Apaddharma is the second division of the Shanti Parvan of the Mahabharata (12.129-167), on what is right
+  in times of distress. Bhishma teaches Yudhishthira how a king who has lost his treasury and allies may act,
+  and how anyone may live when the ordinary rules fail. Much of it is told through animal fables and hard cases.
+summaries:
+  kids: >-
+    What should you do when everything goes wrong? Bhishma tells stories about hard times. In one, a clever
+    mouse and a trapped cat, who are enemies, help each other to escape.
+  teen: >-
+    Rules are made for ordinary days. This part of the Mahabharata asks what is right when a kingdom is
+    collapsing or people are starving. In one story a holy man steals meat from a despised outcaste, and it is
+    the outcaste who warns him about dharma. The epic lets both of them argue.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+  - method: textual-internal
+    range: { earliest: "200 BCE", latest: "200 CE", precision: century, circa: true }
+    grade: C
+    label: "Hopkins: the period in which masses of didactic matter entered the epic"
+    sources:
+      - { id: src.hopkins-1901-great-epic-of-india, locator: "pp. 397-398" }
+    note: >-
+      Hopkins offers these dates in 1901 as provisional and only reasonably probable. He counts the Shanti
+      Parvan among the didactic books.
+claims:
+  - text: >-
+      Yudhishthira describes a king who is exhausted, slow and too soft with his kin, whose people are
+      disaffected, whose stores are gone and whom a stronger enemy attacks. Bhishma advises a quick peace
+      with a conqueror who respects dharma. With one who does not, he should make terms even at cost to
+      himself, or escape by giving up the capital, for if he lives he can win wealth again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.129.1-6" }
+  - text: >-
+      Already at the close of the preceding section Bhishma calls this a secret dharma, of which he would
+      not speak unasked, since dharma is finer than words and understanding can grasp.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.128.1-6" }
+  - text: >-
+      In a tale of enemies who need each other, the mouse Palita, with a mongoose below him and an owl
+      above, offers to free the cat Lomasha from a hunter's net in return for his protection.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.136.18-55" }
+  - text: >-
+      In a twelve-year drought the starving seer Vishvamitra steals dog's meat from the hut of a Chandala.
+      The Chandala urges him not to confuse dharma, and the two argue about it; Vishvamitra answers that one
+      must first live in order to practise dharma. Bhishma concludes that in distress a wise person should
+      save himself by every means, using judgment about right and wrong.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.139.13-60" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.139.92-94" }
+  - text: >-
+      The division also holds a debate among the Pandavas and Vidura on which of the three aims of life
+      comes first. Vidura speaks for dharma and Arjuna for wealth; Yudhishthira, speaking last, praises
+      release from all three.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.161.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.161.40-46" }
+  - text: >-
+      Belvalkar stresses that the epic allows such departures from the strict code for the welfare of the
+      state and of humanity, and that it also shows those who make them, Krishna included, suffering the
+      consequences.
+    grade: B
+    sources:
+      - { id: src.belvalkar-1966-santiparvan-introduction, locator: "pp. cxcv and ccii-cciii" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.129.1" }
+sequence: { corpus: mahabharata, book: 12, order: 129 }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Shanti Parvan, 12.129-167" }
+  - { kind: related-to, target: person.bhishma, note: "The teacher" }
+  - { kind: related-to, target: person.vishvamitra, note: "In the story of the famine" }
+  - { kind: related-to, target: text.rajadharma-parvan, note: "The division it follows" }
+tags: [mahabharata, ethics, kingship, shanti-parvan]
+review: { status: draft, author: claude-opus-5-6 }

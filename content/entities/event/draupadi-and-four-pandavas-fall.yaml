@@ -64,6 +64,9 @@ relations:
   - { kind: related-to, target: person.varuna }
   - { kind: related-to, target: event.pandavas-final-departure, note: "The journey that begins with their departure from Hastinapura." }
   - { kind: preceded, target: event.yudhishthira-refuses-to-abandon-the-dog }
+  - { kind: related-to, target: artifact.gandiva, note: "Thrown into the water at Agni's demand (17.1.37-40)" }
+  - { kind: related-to, target: site.himalaya, note: "Crossed on the way north (17.2.1)" }
+  - { kind: related-to, target: site.meru, note: "Seen beyond the desert of sand (17.2.2)" }
 tags:
   - mahabharata
   - kuru

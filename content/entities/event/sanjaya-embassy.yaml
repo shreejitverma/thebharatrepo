@@ -82,6 +82,8 @@ relations:
   - { kind: located-at, target: site.hastinapura, note: "Sanjaya sets out from the Kuru court and reports there." }
   - { kind: succeeded, target: event.council-of-war-at-virata-city }
   - { kind: preceded, target: event.krishna-peace-mission }
+  - { kind: related-to, target: person.sanjaya, note: "The envoy (5.22.1)" }
+  - { kind: related-to, target: site.upaplavya, note: "Where he is sent to find the Pandavas (5.22.1)" }
 tags:
   - mahabharata
   - udyoga

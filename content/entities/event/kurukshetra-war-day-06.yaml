@@ -1,0 +1,84 @@
+id: event.kurukshetra-war-day-06
+type: event
+kind: event
+names:
+  en: "Bhima and Dhrishtadyumna pierce the Kaurava ranks"
+  iast: "Kurukṣetrayuddhasya ṣaṣṭhaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य षष्ठं दिनम्
+  alternates:
+    - "Kurukshetra War, day 6"
+summary: >-
+  On the sixth day of the Kurukshetra war the Pandavas form the makara and Bhishma the crane. Bhima cuts his way
+  alone into the Kaurava ranks, and Dhrishtadyumna follows and stuns Dhritarashtra's sons with a weapon of
+  bewilderment, which Drona undoes. The fighting runs on past sunset.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The armies march out again when night is over and join battle at sunrise; they fight fiercely for a while
+      after the sun has set, and then Bhishma withdraws his troops and Yudhishthira goes to his camp glad to see
+      Bhima and Dhrishtadyumna safe.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.75.56-59" }
+  - text: >-
+      Dhrishtadyumna, at Yudhishthira's order, arrays the Pandavas as a makara, and Bhishma answers with a great
+      crane.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.4-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.14-21" }
+  - text: >-
+      Dhrishtadyumna says he has no use for life if he leaves Bhima, follows him in along a path of felled
+      elephants, and makes Dhritarashtra's sons lose their senses with the Pramohana weapon; Drona breaks its
+      effect. Abhimanyu and others go in after them in a needle-pointed array.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.5-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.24-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.42-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.47-50" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.51-55" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.1" }
+sequence: { corpus: mahabharata, book: 6, order: 71 }
+battle:
+  day: 6
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: pandavas
+      name: "Makara"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.4-12" }
+    - side: kauravas
+      name: "Krauncha, the crane"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.71.14-21" }
+    - side: pandavas
+      name: "Suchimukha, the needle-point, of the force led by Abhimanyu"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.73.54-55" }
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-07 }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.dhrishtadyumna }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: person.abhimanyu }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

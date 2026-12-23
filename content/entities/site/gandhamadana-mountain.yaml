@@ -1,0 +1,47 @@
+id: site.gandhamadana-mountain
+type: site
+kind: site
+names:
+  en: "Mount Gandhamadana"
+  iast: "Gandhamādanaparvata"
+  native: गन्धमादनपर्वत
+  shared:
+    - "Gandhamadana"
+  qualifier: "mountain of the far Himalaya, not the vanara chief"
+summary: >-
+  In the Mahabharata, the fragrant mountain of the far Himalaya, home of kimpurushas, gandharvas and yakshas,
+  where the exiled Pandavas climb to meet Arjuna on his return from Indra's heaven. The epic makes it part of its
+  sacred cosmography as well as a place on the road.
+region: "In the far Himalaya, in epic geography"
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Lomasha says the mountain can be reached by austerity, and that they will all apply themselves
+      to it; as the Pandavas enter it a storm of wind, dust and rain darkens earth and sky.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.141.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.143.2-7" }
+  - text: >-
+      From the hermitage of Vrishaparvan they climb for days over the white mountain and Malyavat and come to
+      Gandhamadana, whose woods are like Indra's garden, and there they wait for Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.155.16-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.161.1-4" }
+  - text: >-
+      N. L. Dey calls Gandhamadana a part of the Himalaya of Garhwal, through which the Alaknanda flows, with
+      Badari upon it. The name covers a range, and the archive records no point for it.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Gandhamadana" }
+relations:
+  - { kind: related-to, target: site.badari, note: "The hermitage stands on the way to the mountain." }
+  - { kind: related-to, target: person.kubera, note: "Yudhishthira walks round his dwelling on leaving (3.173.17)." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.26.5" }
+tags: [mahabharata, mountain, himalaya]
+review: { status: draft, author: claude-opus-5-6 }

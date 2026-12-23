@@ -48,6 +48,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "4.50.10" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.89" }
 bonds:
   - bond: child-of
     target: person.diti
@@ -68,6 +69,11 @@ bonds:
     speaker: person.svayamprabha
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "4.50.14" }
+  - bond: boon-from
+    target: person.arjuna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.219.37-40" }
 tags:
   - ramayana
   - asura

@@ -1,0 +1,46 @@
+id: site.manalura
+type: site
+kind: site
+names:
+  en: "Manalura"
+  iast: "Maṇalūra"
+  native: मणलूर
+  shared:
+    - "Manipura"
+  qualifier: "city of Chitrangada, not the modern state of Manipur"
+summary: >-
+  In the Mahabharata, the city by the sea beyond Kalinga where Arjuna marries Chitrangada and where their son
+  Babhruvahana later rules. The critical text calls it Manalura in the Adi Parvan and Manipura in the Ashvamedhika
+  Parvan. Its site is disputed.
+region: "On the eastern sea beyond Kalinga, in epic geography"
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      After Mount Mahendra Arjuna goes slowly along the seashore to Manalura, whose king Chitravahana gives
+      him his daughter on condition that her son continue his own line; Arjuna stays three years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.207.13-23" }
+  - text: >-
+      Following the sacrificial horse after the war, Arjuna comes to the country of the lord of Manipura, his
+      son Babhruvahana, and rebukes him for not fighting.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.77.46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.1-7" }
+  - text: >-
+      N. L. Dey records four proposals: Lassen's Manphur-Bandar south of Chicacole, Oppert's Manaluru near
+      Madurai, Rice's Ratanpur in central India, and his own, Manikapatnam at the mouth of the Chilika lake.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Manipura" }
+relations:
+  - { kind: related-to, target: person.chitrangada-of-manalura, note: "Daughter of its king." }
+  - { kind: related-to, target: person.babhruvahana, note: "Rules it later." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.207.13" }
+tags: [mahabharata, city]
+review: { status: draft, author: claude-opus-5-6 }

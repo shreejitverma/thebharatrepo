@@ -48,15 +48,25 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.83.2-4" }
+  - text: >-
+      The Mahabharata opens in the Naimisha forest, where Ugrashravas, son of Lomaharshana, comes to
+      Shaunaka's twelve-year session and is asked for its stories; in the third book the exiled Pandavas come
+      to the forest and bathe in the Gomati.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.1-2" }
 relations:
   - { kind: related-to, target: event.rama-ashvamedha }
   - { kind: related-to, target: event.lava-kusha-recite }
   - { kind: related-to, target: site.gomati, note: "The river on which the forest lies." }
   - { kind: related-to, target: event.naimisharanya-sattra-sessions, note: "The Mahabharata sets its frame sacrifice in a forest of the same name." }
+  - { kind: related-to, target: person.ugrashravas, note: "Tells the Mahabharata in this forest." }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.82.14" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.82.14" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.1" }
 tags: [ramayana, forest, tirtha]
 review: { status: draft, author: claude-opus-5-5 }

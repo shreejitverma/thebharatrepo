@@ -13,7 +13,7 @@ import { inCorpus } from './corpus';
 import { hubData, hubHasContent } from './hub-data';
 import { HUBS, type Hub } from './hubs';
 
-type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses'>;
+type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses' | 'ordersOfBattle'>;
 
 export interface HubSummary {
   hub: Hub;

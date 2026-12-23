@@ -1,0 +1,49 @@
+id: site.varanavata
+type: site
+kind: site
+names:
+  en: "Varanavata"
+  iast: "Vāraṇāvata"
+  native: वारणावत
+summary: >-
+  In the Mahabharata, the pleasant town to which Dhritarashtra sends the Pandavas for a festival of Shiva, and
+  where the house of lac is built to burn them. N. L. Dey identifies it with Barnawa, north-west of Meerut.
+region: "Within reach of Hastinapura, in epic geography"
+location: { name: "Barnawa, Uttar Pradesh (Dey's identification)", lat: 29.1152, lon: 77.4289 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Courtiers coached by Dhritarashtra praise the town and its festival of Pashupati until the Pandavas wish
+      to go, and he tells them to enjoy themselves there for a time and come home.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.131.1-11" }
+  - text: >-
+      The townspeople welcome the brothers, who visit houses of every order before Purochana leads them to
+      their lodging; after a year there they burn the house and escape southward by night.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.134.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.17-18" }
+  - text: >-
+      Before the war Yudhishthira names Varanavata among the five villages with which he would be content.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.31.19-20" }
+  - text: >-
+      N. L. Dey identifies the town with Barnawa, nineteen miles north-west of Meerut. His entry gives no
+      ground for it beyond the name.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Baranavata" }
+relations:
+  - { kind: related-to, target: event.house-of-lac, note: "The house of lac stands in the town." }
+  - { kind: related-to, target: site.hastinapura, note: "The Pandavas are sent there from the capital." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.130.10" }
+tags: [mahabharata, town]
+review: { status: draft, author: claude-opus-5-6 }

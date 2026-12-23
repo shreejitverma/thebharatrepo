@@ -1,0 +1,116 @@
+id: event.kurukshetra-war-day-14
+type: event
+kind: event
+names:
+  en: "Jayadratha's death and the battle by night"
+  iast: "Kurukṣetrayuddhasya caturdaśaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य चतुर्दशं दिनम्
+  alternates:
+    - "Kurukshetra War, day 14"
+summary: >-
+  On the fourteenth day of the Kurukshetra war Arjuna fights through Drona's deep array to keep his vow and kills
+  Jayadratha before sunset, just after Satyaki has beheaded Bhurishravas. The armies do not withdraw but fight on
+  through the night by torchlight, and Karna uses Indra's spear to kill Ghatotkacha.
+summaries:
+  kids: >-
+    Arjuna had promised to defeat Jayadratha before sunset, and he did it just in time. But the armies did not stop
+    when it grew dark. They went on fighting by the light of lamps, and Bhima's giant son Ghatotkacha was killed. At
+    last everyone was so tired that both armies slept on the battlefield.
+  teen: >-
+    The fighting on this day runs on past midnight. Arjuna keeps his vow before sunset; earlier, he cuts off
+    Bhurishravas's arm to save Satyaki, and the two argue about whether it was fair. Then the fighting goes on by
+    night, and Karna spends on Ghatotkacha the weapon he was saving for Arjuna.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Drona arrays the army at daybreak. Sunset brings no withdrawal, and the fighting goes on in darkness, then by
+      lamplight, until Arjuna calls on both sides to rest and all fall asleep where they are; they wake to fight
+      again under the moon, in the last third of the night.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.63.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.123.19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.129.12-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.138.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.159.22-50" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.161.1" }
+  - text: >-
+      Bhurishravas has Satyaki by the hair with his sword raised when Arjuna, urged by Krishna, cuts off his arm.
+      Bhurishravas calls it a shameful blow at a man fighting another and sits down to fast to death; Arjuna replies
+      that he had to protect his own man and recalls how Abhimanyu died. Satyaki beheads Bhurishravas over the
+      protests of both armies, defending himself with the same example.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.117.53-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.3-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.16-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.31-49" }
+  - text: >-
+      As the sun hurries down, Krishna warns Arjuna that whoever makes Jayadratha's head fall to earth will have his
+      own head burst, and Arjuna's arrows carry it into the lap of Jayadratha's father Vriddhakshatra, whose head
+      bursts when he rises. The sun is still up when Jayadratha falls; the constituted text has no false sunset.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.121.15-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.123.19" }
+  - text: >-
+      Passages that the critical edition prints in its apparatus and appendix have Krishna cover the sun with
+      darkness, so that Jayadratha, taking the day for over, drops his guard and Arjuna can strike.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.121.14*1010" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.16.5-14" }
+  - text: >-
+      In the night Bhima kills Bahlika, Satyaki kills Somadatta, and Ghatotkacha kills Alambala and Alayudha. To
+      save the army Karna throws at Ghatotkacha the spear Indra gave him, which he had kept for Arjuna; the Pandavas
+      weep, but Krishna rejoices that Karna no longer has it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.132.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.137.31-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.30-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.153.31-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.154.48-60" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.155.1-13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.63.1" }
+sequence: { corpus: mahabharata, book: 7, order: 63 }
+battle:
+  day: 14
+  commanders:
+    - { side: kauravas, person: person.drona }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Chakrashakata, the wheeled cart, with the lotus (Padma) and the needle (Suchi) inside its rear half"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.63.21-28" }
+  note: >-
+    The night fighting belongs to this day, since the text has no withdrawal at sunset; the renewed fighting before
+    the next sunrise is told with the fifteenth day.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-15 }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.jayadratha }
+  - { kind: related-to, target: person.bhurishravas }
+  - { kind: related-to, target: person.satyaki }
+  - { kind: related-to, target: person.ghatotkacha }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: artifact.karna-unfailing-spear, note: "Karna throws it at Ghatotkacha (7.154.53-58)" }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

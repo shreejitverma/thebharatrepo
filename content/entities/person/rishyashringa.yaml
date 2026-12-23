@@ -57,10 +57,30 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.14.2-3" }
+  - text: >-
+      In Lomasha's telling in the Mahabharata, Rishyashringa is born of a doe that swallowed Vibhandaka's seed in a
+      lake, and has a horn on his head. He takes the young courtesan who visits him for an ascetic boy, is carried
+      to Anga in a boat made to look like a hermitage, marries Shanta, and returns to the forest with her once a son
+      is born.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.13-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.111.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.6-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.113.21-24" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.8.7" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.116" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.13-17" }
+  note: >-
+    Born of a doe that drank water into which Vibhandaka's seed had fallen, and named for the horn on his head.
 bonds:
   - bond: child-of
     target: person.vibhandaka
@@ -72,9 +92,18 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.9.14" }
     note: >-
       He calls himself Vibhandaka's son born of his body, within Sumantra's account.
+  - bond: child-of
+    target: person.vibhandaka
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.110.11-16" }
 tags:
   - ramayana
   - rishi
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

@@ -1,0 +1,50 @@
+id: person.paila
+type: person
+kind: person
+names:
+  en: Paila
+  iast: Paila
+  native: पैल
+  qualifier: pupil of Vyasa, hotar at Yudhishthira's Rajasuya
+summary: >-
+  Paila is one of the pupils to whom Vyasa teaches the four Vedas and, as a fifth, the Mahabharata. He is the
+  hotar, the reciting priest, at Yudhishthira's Rajasuya, and Vyasa names him with himself and Yajnavalkya to
+  carry out the horse sacrifice after the war.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He is named with Sumantu, Jaimini, Shuka and Vaishampayana as one of the five who each made known a
+      collection of the Bharata of his own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74-75" }
+  - text: >-
+      At the Rajasuya he serves as hotar together with Dhaumya, and is there called the son of Vasu. Before
+      the horse sacrifice Vyasa assures Yudhishthira that he, Paila and Yajnavalkya will do everything at the
+      right time.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.30.35" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.71.3" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+relations:
+  - { kind: related-to, target: event.vyasa-divides-veda, note: "The Vishnu Purana gives him the Rigveda to hand down." }
+  - { kind: related-to, target: event.yudhishthira-rajasuya, note: "He is the hotar (2.30.35)." }
+bonds:
+  - bond: pupil-of
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.74" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.4.9" }
+tags:
+  - mahabharata
+  - rishi
+  - veda
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -45,6 +45,7 @@ relations:
   - { kind: related-to, target: person.dhritarashtra }
   - { kind: related-to, target: person.bhima }
   - { kind: located-at, target: site.hastinapura, note: "The Kuru court in the Vana Parvan." }
+  - { kind: related-to, target: person.maitreya, note: "Speaks the curse (3.11.11-34)" }
 tags:
   - mahabharata
   - vana

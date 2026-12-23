@@ -21,7 +21,7 @@ summaries:
     devotion, and his skill makes Arjuna fear that Drona's promise to him is broken. Drona's demand for the thumb
     keeps Arjuna first; long afterwards Krishna himself recalls that Drona took it by a trick, for Arjuna's sake.
 datings:
-  - { profile: mbh-war, phase: lunar-line }
+  - { profile: mbh-war, phase: pandava-generation }
 claims:
   - text: >-
       The son of the Nishada king Hiranyadhanus comes to Drona, who will not take him as a pupil in archery because
@@ -101,6 +101,14 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19; HV 24.27" }
     note: His mother Shrutadeva is Shura's daughter.
+  - bond: child-of
+    target: person.hiranyadhanus
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.123.24" }
 tags:
   - mahabharata
   - nishada

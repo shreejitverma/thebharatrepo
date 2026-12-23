@@ -2928,3 +2928,60 @@
   reason: The text's own general-information file (MBh00.txt) is headed "Electronic text (C) Bhandarkar Oriental Research Institute, Pune, India, 1999" and signed by John D. Smith, who describes its derivation from Muneo Tokunaga's keyed text of the critical edition (BORI, 1933-66). It is an electronic text of the edition, not the printed edition, and source ids name the first author or editor.
   sources:
     - src.smith-1999-mahabharata-electronic-text
+- date: 2026-12-23
+  target: event.savitri-reclaims-satyavan
+  before: The story had its own dating, the whole elapsed age of Vaivasvata Manu before the Kali epoch, with a note that in the Puranic solar line Dyumatsena belongs to the lineage of Ikshvaku, cited to the Vishnu Purana 4.1 and 4.4.
+  after: The story takes its traditional dating from the Mahabharata profile, in the ages before the war, and the statement about Dyumatsena's lineage is withdrawn.
+  reason: Neither the text nor the index of Taylor's translation of the Vishnu Purana names Dyumatsena, so the cited chapters do not support the statement. The Mahabharata calls him a king of the Shalvas (3.278.7) and gives him no ancestry there. That the story is older than the Pandavas stands, and the profile's phase says so.
+  sources:
+    - src.taylor-2021-visnu-purana
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.bhishma
+  before: The claim on Satyavati's request after Vichitravirya's death ended with Bhishma proposing that a worthy brahmin be invited to raise sons in his brother's field.
+  after: The claim adds that when Vyasa has fathered Dhritarashtra, Pandu and Vidura, Bhishma brings up all three from birth as if they were his own.
+  reason: The narrator says that Bhishma protected the three like sons from their birth (1.102.15). The record left this out, and the claim is extended because a person's record has 1 to 4 claims. Nothing in the earlier text was wrong.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.kuntibhoja
+  before: The claim on Pritha's adoption called Shura the son of Kuntibhoja's father's sister.
+  after: The claim calls Shura the son of Kuntibhoja's mother's brother.
+  reason: The verse says that Shura gave Pritha to his own father's sister's son (paitrishvaseya, 1.104.2), so Kuntibhoja is the aunt's son and Shura the uncle's. The records of Shura and Kunti already agreed with the verse.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.uddhava
+  before: The summary said that Uddhava, knowing what is coming, takes leave of the Yadavas at Prabhasa.
+  after: The summary says that Uddhava takes leave, and that Krishna, who knows what is coming, does not stop him.
+  reason: The verse gives the knowledge of the Vrishnis' destruction to Krishna, not to Uddhava (16.4.11). The record's first claim already said so.
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.shakuni
+  before: The summary said that Shakuni brings Gandhari to the Kurus and stays at Hastinapura as Duryodhana's counsellor.
+  after: The summary says that he brings her, goes back to his own city, and is later Duryodhana's counsellor.
+  reason: The narrator says that Shakuni returned to his own city after giving his sister (1.103.15).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.nandagopa
+  before: The claim said that Vishnu tells the goddess Nidra to be born as the ninth child of Yashoda.
+  after: The claim says that he tells her to be born to Yashoda as the ninth child "in our family", after Devaki's eight.
+  reason: In the verse Vishnu counts her as the ninth child in our family (asmakam kule, HV 47.34), following Devaki's seventh and eighth (HV 47.30-32). It does not give Yashoda nine children.
+  sources:
+    - src.vaidya-1969-harivamsa-critical-edition
+- date: 2026-12-23
+  target: person.rukmin
+  before: The record said that Rukmin never forgave Krishna for carrying off Rukmini, came to the Pandavas still angry, and was turned away by both sides for his boasting.
+  after: The record says that he had once sworn to kill Krishna, that he came to the Pandavas wishing to please him, and that both sides turned him away.
+  reason: The text puts the anger and the vow in the past (5.155.11-12) and says that he came wishing to please Vasudeva (5.155.19). It does not give his boasting as the reason for Duryodhana's refusal (5.155.35).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition
+- date: 2026-12-23
+  target: person.rukmini
+  before: The summary said that Rukmini's brother never forgave Krishna for carrying her off.
+  after: The summary says that her brother at the time would not bear it.
+  reason: The verse puts his anger in the past (5.155.11), and he later comes to the Pandavas wishing to please Vasudeva (5.155.19).
+  sources:
+    - src.sukthankar-1933-mahabharata-critical-edition

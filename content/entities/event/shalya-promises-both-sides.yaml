@@ -60,6 +60,7 @@ relations:
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: person.arjuna }
   - { kind: succeeded, target: event.arjuna-chooses-krishna }
+  - { kind: related-to, target: site.upaplavya, note: "Shalya finds the Pandavas in their camp there (5.8.15)" }
 tags:
   - mahabharata
   - udyoga

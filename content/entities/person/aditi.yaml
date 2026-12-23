@@ -84,6 +84,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-12" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.7" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
 tags:
   - ramayana
   - deity

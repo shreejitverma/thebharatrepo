@@ -1,0 +1,49 @@
+id: person.dadhicha
+type: person
+kind: person
+names:
+  en: "Dadhicha"
+  iast: "Dadhīca"
+  native: "दधीच"
+  alternates:
+    - "Dadhichi"
+    - "Dadhyanch"
+  qualifier: "seer who gives his bones for the thunderbolt"
+summary: >-
+  Dadhicha is the seer who lives beyond the Sarasvati and gives up his life so that the gods can make Indra's
+  thunderbolt from his bones. The epic tells it three times, in the Aranyaka, Shalya and Shanti Parvans, with
+  different details each time.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Lomasha tells how the gods, on Brahma's advice, ask Dadhicha for a boon and then for his bones. Delighted, he
+      says that he will do what is good for them and lets go of his life, and Tvashtri makes the six-edged
+      thunderbolt.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98.7-24" }
+  - text: >-
+      In the account of Balarama's pilgrimage, Indra, afraid of Dadhicha's austerity, once sent an apsaras to tempt
+      him. Later no other bones can kill the asuras, and the seer gives his own without a second thought.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.50.5-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.50.27-30" }
+  - text: >-
+      Krishna tells Arjuna that the thunderbolt from Dadhicha's bones, with Vishnu within it, killed Vishvarupa
+      first and then Vritra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.25-27" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.127.12" }
+tags:
+  - mahabharata
+  - sub-tale
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

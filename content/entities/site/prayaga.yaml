@@ -77,5 +77,6 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.48.5" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.83.65" }
 tags: [ramayana, ganga, yamuna, ashrama, sacred-geography]
 review: { status: draft, author: claude-opus-5-5 }

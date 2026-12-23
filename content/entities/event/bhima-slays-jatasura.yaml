@@ -49,6 +49,7 @@ relations:
   - { kind: related-to, target: person.sahadeva }
   - { kind: related-to, target: person.draupadi }
   - { kind: succeeded, target: event.bhima-meets-hanuman }
+  - { kind: related-to, target: person.jatasura, note: "The rakshasa in brahmin dress (3.154.3-5)" }
 tags:
   - mahabharata
   - vana

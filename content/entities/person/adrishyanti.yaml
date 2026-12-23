@@ -1,0 +1,44 @@
+id: person.adrishyanti
+type: person
+kind: person
+names:
+  en: "Adrishyanti"
+  iast: "Adṛśyantī"
+  native: "अदृश्यन्ती"
+  qualifier: "wife of Shakti, mother of Parashara"
+summary: >-
+  Adrishyanti is the widow of Vasishtha's son Shakti. Her unborn child recites the Vedas in the womb for twelve
+  years, and hearing him gives the grieving Vasishtha a reason to live. She later tells her son Parashara who his
+  father was and how he died.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Vasishtha hears the Veda recited behind him as he used to hear it from his dead son, asks who is there, and
+      learns from Adrishyanti that the voice is his grandson's. He turns back from death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.167.11-16" }
+  - text: >-
+      When the boy calls Vasishtha father, she weeps and tells him that this is his father's father, and that a
+      rakshasa in the forest ate his own.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.169.4-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.167.11" }
+bonds:
+  - bond: spouse-of
+    target: person.shakti-son-of-vasishtha
+    telling: mbh-ce
+    speaker: person.adrishyanti
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.167.12" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

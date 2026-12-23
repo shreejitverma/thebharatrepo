@@ -1,0 +1,84 @@
+id: concept.karma-yoga
+type: concept
+kind: dharma
+names:
+  en: "Karma-yoga"
+  iast: "Karmayoga"
+  native: "कर्मयोग"
+  alternates:
+    - "Yoga of action"
+summary: >-
+  Karma-yoga is the discipline of action that Krishna teaches Arjuna in the Bhagavad Gita: to do the work that
+  falls to one with an even mind, laying no claim to its fruit, as a sacrifice and an offering. The classical
+  commentators all commend it. They disagree on whether action can bring release, or only prepares the way for
+  knowledge or devotion.
+summaries:
+  kids: >-
+    In the Bhagavad Gita, Krishna tells Arjuna to do his work as well as he can and not to worry about the
+    reward. Doing what is yours to do with a calm mind, whether you win or lose, is called karma-yoga, the
+    yoga of action.
+  teen: >-
+    Karma-yoga is Krishna's answer to a warrior who wants to walk away from a terrible duty: act, but give up
+    your claim on the result. Thinkers of later centuries argued over what such action achieves. Shankara
+    thought it prepares the mind for knowledge, while Abhinavagupta thought knowledge and action could never
+    be separated at all.
+region: "Pan-Indian (narrative setting at Kurukshetra)"
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Arjuna will not fight, Krishna tells him that he has a claim to the action and none to its
+      fruits, and that he should neither act for the sake of a result nor cling to doing nothing. He defines
+      yoga twice: as evenness of mind in success and failure, and as skill in works.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.47-50" }
+  - text: >-
+      Krishna names two disciplines, that of knowledge for the Samkhyas and that of action for the yogins.
+      Asked which is better, he answers that renunciation and karma-yoga both lead to the highest good, that
+      karma-yoga surpasses the renunciation of action, and that only the immature speak of the two as
+      different.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.25.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.27.1-5" }
+  - text: >-
+      Shankara (Advaita) takes the instruction to act as meant for one not yet fit for the path of
+      knowledge. Karma-yoga leads to release by giving rise to knowledge, and is better only than a
+      renunciation that lacks knowledge; at the close of the Gita he argues that knowledge alone, not works
+      and not the two combined, is the means to the highest good.
+    grade: B
+    sources:
+      - { id: src.sastri-1901-bhagavad-gita-shankara, locator: "commentary on 2.47, 5.2 and 18.66" }
+  - text: >-
+      Ramanuja (Vishishtadvaita) holds that work done as worship of God, without desire for reward, cleanses
+      the heart and fits a person for the path of knowledge. For one still tied to matter he ranks
+      karma-yoga first, because it is natural and free from risk, while the path of knowledge is hard and
+      beset with danger.
+    grade: B
+    sources:
+      - { id: src.govindacharya-1898-bhagavad-gita-ramanuja, locator: "commentary on 3.3 and 3.35" }
+  - text: >-
+      Madhva (Dvaita) says that knowledge, not the mere absence of action, gives release. He distinguishes
+      knowers who leave the household, such as Sanaka, from those such as King Janaka whom God has charged
+      with duties in the world; Arjuna is of the second kind, and reaches his end through his work and not
+      by giving it up.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 3.3-4" }
+  - text: >-
+      Abhinavagupta (non-dual Shaivism of Kashmir) reads the two paths as one. Consciousness consists
+      chiefly of knowledge and action, so that knowledge without action does not exist, nor skilled action
+      without knowledge.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 3.3-5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.24.39" }
+relations:
+  - { kind: related-to, target: text.bhagavad-gita, note: "Taught in 2.39-53 and chapters 3 to 5 of the Gita" }
+  - { kind: related-to, target: person.krishna, note: "The teacher in the dialogue" }
+tags: [mahabharata, bhagavad-gita, yoga, vedanta, karma]
+review: { status: draft, author: claude-opus-5-6 }

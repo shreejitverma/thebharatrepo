@@ -1,0 +1,44 @@
+id: person.brihadashva-seer
+type: person
+kind: person
+names:
+  en: "Brihadashva (seer)"
+  iast: "Bṛhadaśva"
+  native: "बृहदश्व"
+  shared:
+    - "Brihadashva"
+  qualifier: "seer who tells Yudhishthira the story of Nala"
+summary: >-
+  Brihadashva is the great seer who visits the Pandavas in the forest while Arjuna is away seeking weapons. When
+  Yudhishthira says there can be no king unhappier than himself, Brihadashva tells him the story of Nala and then
+  teaches him the secret of the dice.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Yudhishthira asks whether the seer has ever seen or heard of a more unfortunate king. Brihadashva answers with
+      Nala, who had neither brothers, friends, horses nor chariot with him in the forest, while Yudhishthira has all
+      his brothers and learned brahmins.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.49.29-43" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.78.6-11" }
+  - text: >-
+      Seeing that Yudhishthira fears another challenge to dice, he gives him the whole heart of the dice before he
+      leaves.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.78.14-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.108" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - rishi
+  - narrator
+review:
+  status: draft
+  author: claude-opus-5-6

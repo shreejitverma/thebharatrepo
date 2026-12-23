@@ -43,12 +43,6 @@
     "listSeparator": ", ",
     "note": "Note",
     "citedIn": "Cited in the archive",
-    "records": {
-      "heading": "Archive records that cite this source",
-      "profile": "{type}. {identifiers}.",
-      "profileBare": "{type}.",
-      "identifierSeparator": "; "
-    },
     "none": "0 records cite this source.",
     "summary": "Cited by {list} and {last}.",
     "counts": {
@@ -104,6 +98,11 @@
     "claim": "Claim",
     "extent": "Extent on the map",
     "route": "Route on the map",
+    "bond": "Bond",
+    "bondOf": "{bond} {name}",
+    "origin": "Birth",
+    "formation": "Battle formation",
+    "toldIn": "as told in {telling}",
     "question": "Question",
     "position": "Position",
     "commonGround": "Common ground",
@@ -112,6 +111,39 @@
     "correctionCitedAt": "Cited at {locator}.",
     "level": "{level} level",
     "metaTitle": "{title} ({type}, {detail})",
-    "metaTitleUndated": "{title} ({type})"
+    "metaTitleUndated": "{title} ({type})",
+    "uses": {
+      "dating": {
+        "one": "{count} dating",
+        "other": "{count} datings"
+      },
+      "claim": {
+        "one": "{count} claim",
+        "other": "{count} claims"
+      },
+      "extent": {
+        "one": "{count} extent on the map",
+        "other": "{count} extents on the map"
+      },
+      "route": {
+        "one": "{count} route on the map",
+        "other": "{count} routes on the map"
+      },
+      "bond": {
+        "one": "{count} bond",
+        "other": "{count} bonds"
+      },
+      "origin": {
+        "one": "{count} birth",
+        "other": "{count} births"
+      },
+      "formation": {
+        "one": "{count} battle formation",
+        "other": "{count} battle formations"
+      }
+    },
+    "compact": "Each line counts what in the record cites this source, names the bonds among it, and gives every place cited. The record holds the statements.",
+    "usesAt": "{uses} at {locators}",
+    "usesSeparator": ". "
   }
 }

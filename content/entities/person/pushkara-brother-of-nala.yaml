@@ -1,0 +1,54 @@
+id: person.pushkara-brother-of-nala
+type: person
+kind: person
+names:
+  en: "Pushkara (brother of Nala)"
+  iast: "Puṣkara Naiṣadha"
+  native: "पुष्कर"
+  shared:
+    - "Pushkara"
+  qualifier: "brother of Nala, who wins Nishadha from him at dice"
+summary: >-
+  Pushkara is the brother of Nala who, urged on by Kali, challenges him to dice and wins his kingdom. He forbids the
+  citizens to help the ruined king and asks him to stake Damayanti. Years later he loses everything in one throw,
+  and Nala gives him back his life and his city.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Kali promises Pushkara victory and draws near him in the shape of the winning bull of the dice. Pushkara calls
+      on Nala to play again and again, and after months of play he has the kingdom. He then has it proclaimed that
+      anyone who treats Nala well will be put to death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.4-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.58.1-9" }
+  - text: >-
+      When Nala returns and offers a game or a duel, Pushkara laughs and boasts that Damayanti will now attend on
+      him. He loses all he has and his life on one throw. Nala tells him that Kali did the earlier deed, forgives
+      him, and sends him home after a month as a guest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.77.4-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.49.40" }
+bonds:
+  - bond: kin-of
+    target: person.nala-of-nishadha
+    relation: sibling
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.77.23" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - nishadha
+review:
+  status: draft
+  author: claude-opus-5-6

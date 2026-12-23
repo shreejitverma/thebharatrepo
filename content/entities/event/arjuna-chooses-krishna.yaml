@@ -65,6 +65,7 @@ relations:
   - { kind: related-to, target: person.kritavarman }
   - { kind: related-to, target: event.krishna-teaches-arjuna, note: "Krishna speaks there as the charioteer chosen here." }
   - { kind: succeeded, target: event.council-of-war-at-virata-city }
+  - { kind: located-at, target: site.dvaraka, note: "Arjuna and Duryodhana arrive on the same day (5.7.3-5)" }
 tags:
   - mahabharata
   - udyoga

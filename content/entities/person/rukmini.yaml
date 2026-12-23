@@ -10,9 +10,9 @@ names:
   qualifier: daughter of Bhishmaka of Vidarbha, chief wife of Krishna
 summary: >-
   Rukmini, daughter of King Bhishmaka of Vidarbha and sister of Rukmin, is Krishna's chief wife and the mother of
-  Pradyumna. The Mahabharata recalls that Vasudeva carried her off, which her brother never forgave, and that
-  Shishupala claimed she had first been his. The Harivamsha tells the abduction, Krishna's defeat of Rukmin, their
-  marriage at Dvaraka and her ten sons and a daughter. After Krishna's death she enters the fire.
+  Pradyumna. The Mahabharata recalls that Vasudeva carried her off, which her brother at the time would not bear, and
+  that Shishupala claimed she had first been his. The Harivamsha tells the abduction, Krishna's defeat of Rukmin,
+  their marriage at Dvaraka and her ten sons and a daughter. After Krishna's death she enters the fire.
 summaries:
   kids: >-
     Rukmini was a princess of Vidarbha who loved Krishna. Her brother Rukmin wanted her to marry someone else, so
@@ -89,6 +89,12 @@ bonds:
     telling: mbh-ce-apparatus
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.95*566" }
+  - bond: boon-from
+    target: person.durvasas
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.144.40" }
 tags:
   - mahabharata
   - yadava

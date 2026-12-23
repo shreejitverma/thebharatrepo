@@ -1,0 +1,85 @@
+id: person.madhavi
+type: person
+kind: person
+names:
+  en: "Madhavi (daughter of Yayati)"
+  iast: "Mādhavī Yāyātī"
+  native: "माधवी"
+  shared:
+    - "Madhavi"
+  qualifier: "daughter of Yayati, mother of four kings"
+summary: >-
+  Madhavi is the daughter of King Yayati, who gives her to the seer Galava in place of the eight hundred horses he
+  cannot provide. By a boon she becomes a maiden again after each birth, and she bears one son to each of three
+  kings and to Vishvamitra. Offered a svayamvara at the end, she chooses the forest and lives there among the deer.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      Yayati gives her as one who will found four dynasties and asks only that he may have grandsons by her. When
+      King Haryashva can pay only a quarter of the horses, it is Madhavi who tells Galava of her boon and proposes
+      that he take her to four kings.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.11-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.8-13" }
+  - text: >-
+      At her svayamvara, driven there by her brothers Puru and Yadu, she passes over every suitor, chooses the forest
+      as her bridegroom, and practises austerity, grazing and drinking like a doe. When Yayati falls among her sons
+      she tells him that they are his daughter's sons and offers him half her merit.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.118.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.119.20-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.14" }
+bonds:
+  - bond: child-of
+    target: person.yayati
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.yayati
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.11-14" }
+  - bond: child-of
+    target: person.yayati
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.118.6" }
+  - bond: kin-of
+    target: person.puru
+    relation: sibling
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.118.2" }
+  - bond: kin-of
+    target: person.yadu
+    relation: sibling
+    telling: mbh-ce
+    speaker: person.narada
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.118.2" }
+  - bond: spouse-of
+    target: person.haryashva-of-ayodhya
+    telling: mbh-ce
+    speaker: person.narada
+    marriage: given for two hundred horses, until the birth of one son
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.20-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.15-16" }
+    note: >-
+      Galava offers her to be the king's wife; Narada's story returns her to Galava after the birth.
+tags:
+  - mahabharata
+  - sub-tale
+  - lunar-line
+review:
+  status: draft
+  author: claude-opus-5-6

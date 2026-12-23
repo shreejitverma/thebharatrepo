@@ -130,6 +130,26 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.155.47-48" }
     note: Drupada's queen asks Yaja that the two children know no mother but her, and he agrees.
+  - bond: boon-from
+    target: person.dhritarashtra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.63.27-33" }
+    note: She asks for the freedom of her husbands and declines a third boon.
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.157.6-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.189.41-47" }
+    note: In an earlier birth, as a seer's daughter, she asked five times for a husband and was promised five.
+  - bond: servant-of
+    target: person.sudeshna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.8.32-33" }
+    note: In disguise, as a sairandhri, on terms she sets herself.
 tags:
   - mahabharata
   - kuru

@@ -44,7 +44,8 @@
       "article": "Articles",
       "source": "Sources",
       "learning-path": "Learning paths",
-      "debate": "Debates"
+      "debate": "Debates",
+      "lineage-name": "Names in lineages"
     },
     "gradeOption": "Grade {grade}: ",
     "status": {
@@ -89,6 +90,7 @@
     "browseAlso": "You can also browse the {archive} or the {kaalchakra}.",
     "results": "Search results",
     "loadingMore": "Loading...",
-    "showMore": "Show {n} more of {remaining} remaining"
+    "showMore": "Show {n} more of {remaining} remaining",
+    "lineageName": "Named in a lineage of {house}. The archive has no record of this figure."
   }
 }

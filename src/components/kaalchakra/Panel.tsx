@@ -13,6 +13,7 @@ import { loadEntryText, useEntryTextResult } from './data';
 import PanelIntro from './PanelIntro';
 import { useLocale } from '@/i18n/LocaleContext';
 import { localePath, type Locale } from '@/i18n/locales';
+import enLabels from '@/i18n/messages/en/labels.json';
 import enShared from '@/i18n/messages/en/shared.json';
 import { formatDatingRange, summaryFor, visibleDatings, type Level, type View } from './shared';
 
@@ -146,8 +147,8 @@ export default function Panel({ item, byId, onSelect, version, lens, cal, level,
               <span className="dating__range">{formatDatingRange(d, cal)}</span>
             </div>
             <div className="dating__top" style={{ marginTop: 6 }}>
-              <GradeBadge grade={d.grade} />
-              <LensTag lens={d.lens} />
+              <GradeBadge grade={d.grade} t={enLabels} />
+              <LensTag lens={d.lens} t={enLabels} />
             </div>
             <div className="dating__method" style={{ marginTop: 6 }}>
               {METHOD_LABELS[d.method]}

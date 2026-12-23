@@ -1,0 +1,44 @@
+id: artifact.pandava-conches
+type: artifact
+kind: dharma
+names:
+  en: "Conches of the Pandavas"
+  iast: "Pāṇḍavaśaṅkhāḥ"
+  native: पाण्डवशङ्खाः
+  alternates:
+    - "Anantavijaya"
+    - "Manipushpaka"
+    - "Sughosha"
+  shared:
+    - "Paundra"
+summary: >-
+  In the Mahabharata, the named conches that Arjuna's four brothers blow as the armies face each other at the
+  opening of the Gita: Paundra for Bhima, Anantavijaya for Yudhishthira, Sughosha for Nakula and Manipushpaka for
+  Sahadeva.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhima blows the great conch Paundra, Yudhishthira Anantavijaya, and Nakula and Sahadeva Sughosha and
+      Manipushpaka; the kings on their side each blow a conch the text does not name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.15-18" }
+  - text: >-
+      The noise fills sky and earth and pierces the hearts of Dhritarashtra's sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.19" }
+relations:
+  - { kind: related-to, target: person.bhima, note: "Blows Paundra." }
+  - { kind: related-to, target: person.yudhishthira, note: "Blows Anantavijaya." }
+  - { kind: related-to, target: person.nakula, note: "Blows Sughosha." }
+  - { kind: related-to, target: person.sahadeva, note: "Blows Manipushpaka." }
+  - { kind: related-to, target: event.krishna-teaches-arjuna, note: "Blown as the teaching opens." }
+  - { kind: related-to, target: artifact.devadatta-conch, note: "Arjuna's conch, blown with them." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.23.15" }
+tags: [mahabharata, conch, gita]
+review: { status: draft, author: claude-opus-5-6 }

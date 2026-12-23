@@ -1,0 +1,61 @@
+id: event.yavakrita-slain-and-restored
+type: event
+kind: event
+names:
+  en: "Yavakrita is killed and restored to life"
+  iast: "Yavakrītopākhyāna"
+  native: "यवक्रीतोपाख्यान"
+summary: >-
+  At Raibhya's hermitage Lomasha tells Yudhishthira how Yavakrita wins the Vedas from Indra without study and dies
+  of the arrogance they bring. His father Bharadvaja curses Raibhya and burns himself. Raibhya is killed by his own
+  son Paravasu, and the innocent son, Arvavasu, wins back the lives of all of them from the gods.
+summaries:
+  kids: >-
+    Yavakrita wanted to know all the sacred books without going to school. A god gave him his wish, but it made him
+    proud and he behaved very badly, and it cost him his life. A kind young man's good deed later brought him back.
+  teen: >-
+    This is a story about shortcuts. Knowledge that comes without effort gives Yavakrita power but no self-control,
+    and one wrong sets off a chain of anger, curses and deaths. It is broken by Arvavasu, who does another man's
+    penance and then asks for nothing for himself.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Yavakrita assaults the wife of Paravasu at Raibhya's hermitage. Pursued by the rakshasa Raibhya makes, he
+      finds every lake and river dried up and is stopped at the door of his father's fire room by a blind watchman.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.137.1-20" }
+  - text: >-
+      Bharadvaja learns of the death when his sacred fires do not rise to greet him. He mourns, curses his friend to
+      die at the hands of his elder son, and enters the fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.138.1-19" }
+  - text: >-
+      Paravasu kills his father by mistake, and Arvavasu does the penance and is blamed. The gods reward him, and at
+      his wish the three dead men live again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.139.1-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.135-139" }
+sequence: { corpus: mahabharata, book: 3, order: 135 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yavakrita }
+  - { kind: related-to, target: person.bharadvaja }
+  - { kind: related-to, target: person.raibhya }
+  - { kind: related-to, target: person.paravasu }
+  - { kind: related-to, target: person.arvavasu }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.lomasha, note: "Tells the story" }
+  - { kind: related-to, target: person.yudhishthira, note: "To whom it is told on pilgrimage" }
+tags:
+  - mahabharata
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

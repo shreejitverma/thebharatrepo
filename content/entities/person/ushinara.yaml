@@ -1,0 +1,43 @@
+id: person.ushinara
+type: person
+kind: person
+names:
+  en: "Ushinara"
+  iast: "Uśīnara"
+  native: "उशीनर"
+  alternates:
+    - "Usinara"
+  qualifier: "king of the Shibis, father of Shibi"
+summary: >-
+  Ushinara is a king whom Lomasha places beside the Yamuna, where his sacrifices surpassed Indra's. Indra as a hawk
+  and Agni as a dove test him there, and he cuts off his own flesh to save the bird that has come to him. In
+  Narada's story of Galava a King Ushinara takes Madhavi for two hundred horses and is the father of Shibi; the
+  text does not say that the two are one king.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      When the hawk demands the dove as its natural food, Ushinara offers any other meat and even his kingdom. He
+      then agrees to give his own flesh to the dove's weight, and when no amount is enough he climbs onto the scale
+      himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.131.1-27" }
+  - text: >-
+      Asked to give four hundred horses for two sons by Madhavi, he says that he too has only two
+      hundred, that his wealth belongs to his people and not to his pleasure, and that he will have
+      one son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.116.2-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.130.17" }
+tags:
+  - mahabharata
+  - sub-tale
+  - shibi
+review:
+  status: draft
+  author: claude-opus-5-6

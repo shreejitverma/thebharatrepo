@@ -1,0 +1,39 @@
+id: person.haryashva-of-ayodhya
+type: person
+kind: person
+names:
+  en: "Haryashva (king of Ayodhya)"
+  iast: "Haryaśva Aikṣvāka"
+  native: "हर्यश्व"
+  shared:
+    - "Haryashva"
+  qualifier: "Ikshvaku king of Ayodhya, father of Vasumanas"
+summary: >-
+  Haryashva is an Ikshvaku king of Ayodhya, brave, generous and childless, who takes Madhavi for two hundred of the
+  horses Galava seeks. She bears him one son, Vasumanas, and he keeps his word and gives her back.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He has only two hundred horses of the kind Galava wants, though many of others, and asks for one son in return
+      for them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.1-9" }
+  - text: >-
+      When the child is born Galava comes for Madhavi, and the king, true to his word, returns her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.114.16-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.113.18" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ikshvaku
+  - ayodhya
+review:
+  status: draft
+  author: claude-opus-5-6

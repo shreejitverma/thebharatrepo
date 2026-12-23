@@ -70,6 +70,7 @@ relations:
   - { kind: related-to, target: person.parashurama }
   - { kind: related-to, target: event.bhishma-teaches-from-arrows }
   - { kind: related-to, target: event.bhishma-vow }
+  - { kind: located-at, target: site.kurukshetra, note: "Where Yudhishthira finds him lying (13.153.12)" }
 tags:
   - mahabharata
   - kuru

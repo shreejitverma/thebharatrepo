@@ -1,0 +1,36 @@
+id: person.yuvanashva-father-of-mandhata
+type: person
+kind: person
+names:
+  en: "Yuvanashva (father of Mandhata)"
+  iast: "Yuvanāśva Saudyumni"
+  native: "युवनाश्व"
+  shared:
+    - "Yuvanashva"
+    - "Saudyumni"
+  qualifier: "Ikshvaku king who gives birth to Mandhata"
+summary: >-
+  Yuvanashva Saudyumni is a childless Ikshvaku king who, wandering thirsty into the hermitage of a Bhargava seer at
+  night, drinks the consecrated water meant for his queen. A hundred years later a son breaks out of his left side,
+  and he lives.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The seers had prepared the water to give his wife a son equal to Indra and had fallen asleep, and no one heard
+      him ask for a drink. The Bhargava tells him that fate must have done it, and that he will bear the son
+      himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.5-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.5" }
+tags:
+  - mahabharata
+  - sub-tale
+  - ikshvaku
+review:
+  status: draft
+  author: claude-opus-5-6

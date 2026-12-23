@@ -1,0 +1,52 @@
+id: site.kurukshetra
+type: site
+kind: site
+names:
+  en: "Kurukshetra"
+  iast: "Kurukṣetra"
+  native: कुरुक्षेत्र
+  qualifier: "the field of Kuru, where the Mahabharata war is fought"
+summary: >-
+  In the Mahabharata, the field of Kuru between the Sarasvati and the Drishadvati, a place of pilgrimage that
+  sends those who die on it to heaven, and the ground on which the war is fought. It is identified with the
+  country around Thanesar in Haryana.
+region: "Between the Sarasvati and the Drishadvati, in epic geography"
+location: { name: "Kurukshetra (Thanesar), Haryana", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Pulastya, listing the holy places, sets Kurukshetra south of the Sarasvati and north of the Drishadvati,
+      and ranks it above every other place of pilgrimage in the three worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.173-175" }
+  - text: >-
+      Seers tell Balarama that the king Kuru ploughed the field so that those who died on it would reach
+      heaven, and that Indra, who first mocked him, granted it to those who die there fasting or in battle.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.52.2-15" }
+  - text: >-
+      The Pandava army enters Kurukshetra with its conches sounding and camps on level ground with grass and
+      fuel, away from cremation grounds, shrines and hermitages.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.63-68" }
+  - text: >-
+      N. L. Dey identifies the field with Thanesar and the country around it, including Sonipat, Amin, Karnal
+      and Panipat. That names the region the epic describes; it is not archaeological evidence of the war.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kurukshetra" }
+      - { id: src.law-1954-historical-geography, locator: "p. 101" }
+relations:
+  - { kind: related-to, target: event.kurukshetra-war, note: "The war is fought there." }
+  - { kind: related-to, target: person.kuru, note: "The field is named for his ploughing." }
+  - { kind: related-to, target: event.krishna-teaches-arjuna, note: "The teaching is given on the field." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.1" }
+tags: [mahabharata, tirtha, battlefield]
+review: { status: draft, author: claude-opus-5-6 }

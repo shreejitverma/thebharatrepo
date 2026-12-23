@@ -1,0 +1,43 @@
+id: person.keshini-maid-of-damayanti
+type: person
+kind: person
+names:
+  en: "Keshini (maid of Damayanti)"
+  iast: "Keśinī (dūtī)"
+  native: "केशिनी"
+  shared:
+    - "Keshini"
+  qualifier: "maid and messenger of Damayanti"
+summary: >-
+  Keshini is the maid Damayanti sends to question and watch the charioteer Bahuka. She repeats to him the words the
+  brahmins had carried, sees him weep, and reports the wonders that show he is Nala.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      She reports that low doorways rise for Bahuka, that empty pots fill with water when he looks at them, that
+      grass catches fire in his hand without burning him, and that flowers he crushes grow fresher. She then brings
+      Damayanti some of the meat he has cooked.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.72.1-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.73.6-22" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.72.1" }
+bonds:
+  - bond: servant-of
+    target: person.damayanti
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.71.34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.72.1-5" }
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+review:
+  status: draft
+  author: claude-opus-5-6

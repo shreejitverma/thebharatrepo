@@ -6,37 +6,24 @@
  * Unknown facet values are dropped, so an old or hand-edited link still loads.
  */
 
-import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_LABELS, KINDS, KIND_LABELS } from '@/lib/content/labels';
+import { CATEGORIES, GRADES, KINDS } from '@/lib/content/vocabulary';
 
 export const FACETS = ['kind', 'category', 'grade', 'lens'] as const;
 export type Facet = (typeof FACETS)[number];
 
-export const FACET_LABELS: Record<Facet, string> = {
-  kind: 'Kind',
-  category: 'Article category',
-  grade: 'Evidence grade',
-  lens: 'Lens',
-};
-
-export interface FacetOption {
-  value: string;
-  label: string;
-}
-
 /**
- * Record kinds: every entity kind (the Kaalchakra rings), plus articles, sources, learning paths and debates.
+ * Every facet's values, in the order the filter panel lists them. Values only: their labels are the page language's
+ * messages, which the search page passes to Search, so no label catalogue is bundled for the browser.
+ *
+ * Record kinds are every entity kind (the Kaalchakra rings), plus articles, sources, learning paths, debates and
+ * the name-only members of lineages (lineage-names.ts).
  * Only published debates are indexed (lib/content/debates.ts), so the debate option never surfaces a draft.
  */
-export const RECORD_KIND_LABELS: Record<string, string> = { ...KIND_LABELS, article: 'Articles', source: 'Sources', 'learning-path': 'Learning paths', debate: 'Debates' };
-
-export const FACET_OPTIONS: Record<Facet, FacetOption[]> = {
-  kind: [...KINDS, 'article', 'source', 'learning-path', 'debate'].map((value) => ({ value, label: RECORD_KIND_LABELS[value] })),
-  category: CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value] })),
-  grade: GRADES.map((value) => ({ value, label: `${value}: ${GRADE_LABELS[value]}` })),
-  lens: [
-    { value: 'scholarship', label: 'Scholarship' },
-    { value: 'tradition', label: 'Tradition' },
-  ],
+export const FACET_VALUES: Record<Facet, readonly string[]> = {
+  kind: [...KINDS, 'article', 'source', 'learning-path', 'debate', 'lineage-name'],
+  category: CATEGORIES,
+  grade: GRADES,
+  lens: ['scholarship', 'tradition'],
 };
 
 export type FacetSelection = Record<Facet, string[]>;
@@ -53,7 +40,7 @@ export function emptySelection(): FacetSelection {
 /** Selected values for one facet, deduplicated, unknown values dropped, in option order. */
 function cleanFacet(facet: Facet, values: string[]): string[] {
   const wanted = new Set(values);
-  return FACET_OPTIONS[facet].map((o) => o.value).filter((v) => wanted.has(v));
+  return FACET_VALUES[facet].filter((v) => wanted.has(v));
 }
 
 export function parseSearchParams(params: URLSearchParams): SearchState {

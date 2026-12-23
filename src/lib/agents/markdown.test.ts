@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
 import { buildCitationIndex } from '../content/references';
 import { articleMarkdown, debateMarkdown, entityMarkdown, escapeMarkdown, learningMarkdown, renderMarkdownPages, sourceMarkdown, type MarkdownContext } from './markdown';
+import { EDITION, epicGraph } from '../content/__fixtures__/fixture-epic';
 import { fixtureGraph } from './__fixtures__/graph';
 
 const SITE = 'https://www.thebharatrepo.com';
@@ -102,6 +103,17 @@ describe('Markdown renditions', () => {
     expect(body).toContain(`### Learning-path quizzes (1)\n\n- [A fixture path](${SITE}/learn/a-path.md)\n  - How is the fixture person dated?, cited at p. 4`);
     expect(body).toContain(`### Debates (1)\n\n- [An approved debate](${SITE}/debates/approved-one.md)\n  - Early dating, cited at p. 4\n  - Traditional dating, cited at p. 9`);
     expectFooter(body, '/sources/doe-2001-a-book', 'A Book About Things');
+  });
+
+  it('lists on a source the bonds, births and formations that cite it, each with its telling and place', () => {
+    const graph = epicGraph();
+    const { body } = parse(sourceMarkdown({ graph, citedBy: buildCitationIndex(graph), markdownPaths: new Set() }, graph.sources.get(EDITION)!));
+    expect(body).toMatch(/- \[Fixture Osha\]\(\S+\), People\n(?: {2}- .*\n)* {2}- Bond: slain by \[Fixture Kesh\]\(\S+\), as told in Fixture epic, main telling \(test fixture\), cited at 1\.1\.68\n/);
+    // A bond only foretold, and by whom, is never listed as plainly stated.
+    expect(body).toMatch(/Bond: slain by \[Fixture Tovan\]\(\S+\) \(foretold, as \[Fixture Hesh\]\(\S+\) says\), as told in/);
+    expect(body).toMatch(/Bond: child of \[[^\]]+\]\(\S+\) \(father, by law\), as told in/);
+    expect(body).toMatch(/Birth: born from a pot, as told in/);
+    expect(body).toContain('Battle formation: Fixture wedge, cited at 1.1.87');
   });
 
   it('renders a learning path with its steps, quiz, answers and explanations', () => {
