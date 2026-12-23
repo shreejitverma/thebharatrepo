@@ -44,6 +44,16 @@ bonds:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.11" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.42" }
     note: Akrura has two sons by Ugrasena's daughter, Sugatri.
+  - bond: kin-of
+    target: person.ahuka
+    relation: parent-in-law
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.32" }
+    note: >-
+      Krishna says that Ahuka's daughter Sutanu was given to Akrura. The Harivamsha names a Sutanu among
+      Ugrasena's daughters (HV 27.29).
 tags:
   - mahabharata
   - yadava

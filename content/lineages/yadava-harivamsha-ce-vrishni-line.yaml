@@ -310,8 +310,7 @@ members:
     parent: shrutashrava
     mother: { node: shrutashrava }
     locator: "HV 24.20"
-  - node: dantavakra
-    name: { en: "Dantavakra", iast: "Dantavaktra" }
+  - entity: person.dantavakra
     link: child
     parent: prithukirti
     mother: { node: prithukirti }
@@ -486,8 +485,7 @@ members:
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Sunama" } }
     locator: "HV 25.7"
-  - node: gada-son-of-vasudeva
-    name: { en: "Gada", iast: "Gada" }
+  - entity: person.gada
     link: child
     parent: person.vasudeva-son-of-shura
     mother: { name: { en: "Sunama" } }

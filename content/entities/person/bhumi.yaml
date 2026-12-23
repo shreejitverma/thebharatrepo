@@ -51,6 +51,17 @@ attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18" }
 relations:
   - { kind: related-to, target: event.sita-enters-earth }
+bonds:
+  - bond: child-of
+    target: person.prithu-son-of-vena
+    role: father
+    parentage: adoptive
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 6.6" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 6.40" }
+    note: >-
+      She agrees to be his daughter when he hunts her down to feed his people, and is called Prithvi after him.
 tags:
   - ramayana
   - deity

@@ -1,0 +1,75 @@
+id: person.gada
+type: person
+kind: person
+names:
+  en: Gada
+  iast: Gada
+  native: गद
+  qualifier: "younger brother of Krishna"
+summary: >-
+  Gada is a younger brother of Krishna, who is often called "Gada's elder brother" after him. He is named among
+  the leading Vrishnis from Draupadi's svayamvara to Yudhishthira's horse sacrifice. He is drinking with the
+  others at Prabhasa when the quarrel starts, and at the sight of his body Krishna kills all who are left.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He is called the best of the learned when the Vrishnis bring Subhadra's wedding gifts to the Pandavas.
+      Satyaki names him with Pradyumna and Samba as fighters like Time, the thunderbolt and fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.28-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.3.19" }
+  - text: >-
+      Krishna tells Narada that his kinsmen leave him without help: strength is always with Balarama, delicacy
+      with Gada, and Pradyumna is drunk with his own beauty.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.82.7" }
+  - text: >-
+      In the Harivamsha he is a son of Vasudeva by Sunama and fights the king of Chedi when Jarasandha attacks
+      Mathura. It names his wife Brihati and their children, among them a son Angada.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.7" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 82.2" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.15" }
+  - text: >-
+      At Prabhasa he drinks beside Krishna with Balarama, Satyaki, Kritavarman and Babhru. Krishna is already
+      angry at his sons' deaths when he sees Gada lying there, and then leaves nobody alive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.43-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.16" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.7" }
+relations:
+  - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa, note: "He is among the dead (16.4.44)." }
+bonds:
+  - bond: child-of
+    target: person.vasudeva-son-of-shura
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.6-7" }
+  - bond: kin-of
+    target: person.krishna
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.84" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.48.15" }
+    note: >-
+      Krishna is called gadāgraja, the elder brother of Gada.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

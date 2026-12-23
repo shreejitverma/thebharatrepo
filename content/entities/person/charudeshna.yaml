@@ -1,0 +1,94 @@
+id: person.charudeshna
+type: person
+kind: person
+names:
+  en: Charudeshna
+  iast: Cārudeṣṇa
+  native: चारुदेष्ण
+  qualifier: "son of Krishna and Rukmini"
+summary: >-
+  Charudeshna is a son of Krishna and Rukmini, named among the leading fighters of the Vrishnis. When Shalva
+  attacks Dvaraka he kills the danava Vivindhya with an arrow charged with a mantra. He dies at Prabhasa when
+  the clan destroys itself.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He goes to Draupadi's svayamvara with his kinsmen and to the festival on Raivataka. Krishna names him
+      first when he counts the seven chariot-warriors of the Vrishnis.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.211.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.56-57" }
+  - text: >-
+      Krishna tells how he, Samba and Pradyumna went out against Shalva's army. Charudeshna and Vivindhya fought
+      like Indra and Vritra, until he set an arrow bright as fire and sun to his bow and shot the danava dead.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.22-26" }
+  - text: >-
+      The Harivamsha says that Krishna gave him to the childless Gandusha as a son. Crows by the thousand
+      followed him, it says, expecting to feast on those he killed. Jambavati, asking Krishna for a son of her
+      own, names him first among Rukmini's children.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.29-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.17" }
+  - text: >-
+      He comes with Krishna to Hastinapura for Yudhishthira's horse sacrifice. At Prabhasa the sight of him
+      lying dead with Samba, Pradyumna and Aniruddha turns Krishna's patience to anger.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.65.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.42-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.16" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.29" }
+relations:
+  - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa, note: "He is among the dead (16.4.43)." }
+bonds:
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.22-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.16-17" }
+  - bond: child-of
+    target: person.rukmini
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.14.13" }
+  - bond: child-of
+    target: person.krishna
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.36-37" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.5" }
+  - bond: child-of
+    target: person.rukmini
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 88.36-37" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.5" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

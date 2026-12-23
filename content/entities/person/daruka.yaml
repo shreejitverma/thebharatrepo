@@ -1,0 +1,91 @@
+id: person.daruka
+type: person
+kind: person
+names:
+  en: Daruka
+  iast: Dāruka
+  native: दारुक
+  qualifier: "Krishna's charioteer"
+summary: >-
+  Daruka is the charioteer of Krishna, whom Prince Uttara names beside Indra's driver Matali as the best of his
+  craft. He is hurt in the battle with Shalva, brings Satyaki Krishna's own chariot against Karna, and in the
+  end carries the news of the Yadavas' destruction to the Pandavas.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      When Krishna leaves Indraprastha, Yudhishthira out of love puts Daruka aside and drives the chariot
+      himself. Krishna tells how in the fight with Shalva no spot on Daruka's body was free of arrows, and he
+      went on holding the reins because, he said, it was his place to stand. Uttara, boasting of his own
+      driving, compares himself to Daruka and to Matali.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.2.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.4-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.40.17" }
+  - text: >-
+      In the night before Jayadratha must die Krishna tells Daruka that he cannot look on a world without Arjuna
+      even for an hour, and orders him to have the chariot ready with his weapons and to come at the sound of
+      the conch. Daruka answers that a man whose driver is Krishna cannot lose.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.56.17-40" }
+  - text: >-
+      The conch is blown for Satyaki, whom Karna faces with no chariot. Daruka drives him in Krishna's, and
+      those who watch marvel at his turns and circles. His younger brother is Satyaki's own driver and friend,
+      and his son drives Pradyumna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.122.38-53" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.87.59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.19.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.20.6" }
+  - text: >-
+      At Prabhasa he watches the horses carry Krishna's chariot away over the sea. After the slaughter Krishna
+      sends him to tell Arjuna, and he goes to the Kurus and brings Arjuna back with him to Dvaraka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.2-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.6.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.2.14" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.78" }
+relations:
+  - { kind: related-to, target: event.balarama-and-krishna-depart, note: "Krishna sends him to fetch Arjuna (16.5.2-3)." }
+  - { kind: related-to, target: event.kurukshetra-war-day-14, note: "He drives Satyaki against Karna (7.122.43-53)." }
+bonds:
+  - bond: charioteer-of
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.2.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.56.17-40" }
+  - bond: charioteer-of
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.21.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.4-9" }
+  - bond: charioteer-of
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 86.78" }
+  - bond: charioteer-of
+    target: person.satyaki
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.122.43-53" }
+    note: >-
+      For one fight against Karna, in Krishna's chariot and with his leave.
+tags:
+  - mahabharata
+  - yadava
+  - charioteer
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,90 @@
+id: person.duhsaha
+type: person
+kind: person
+names:
+  en: Duhsaha
+  iast: Duḥsaha
+  native: दुःसह
+  alternates:
+    - Dussaha
+  shared:
+    - Dhartarashtra
+    - Kaurava
+  qualifier: "son of Dhritarashtra, killed by Bhima with four of his brothers"
+summary: >-
+  Duhsaha is a son of Dhritarashtra, named straight after Duhshasana in the list of the hundred. He tries to
+  rescue his brother Vikarna from Arjuna at the cattle raid on Matsya and fights Satyaki on the fourteenth day
+  of the war. Bhima kills him that day with four of his brothers.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The account of the portions names him and Durmukha when it says that Duryodhana's brothers and helpers
+      were descendants of Pulastya born among men.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.82-83" }
+  - text: >-
+      He and his brothers surround Satyaki as he drives through the army after Arjuna. Duhsaha hits him in the
+      chest with fifteen arrows and is wounded in return, and Satyaki fights on.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.92.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.96.31-37" }
+  - text: >-
+      When Bhima has beaten Karna, five full brothers, Durmarshana, Duhsaha, Durmada, Durdhara and Jaya, attack
+      him together. He receives them almost laughing and kills them with twenty-five arrows. The roll of the
+      dead says that he killed Duhsaha with a mace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.32" }
+  - text: >-
+      Gandhari sees his body covered with arrows, like a mountain overgrown with karnikara trees in flower, asks
+      who could withstand Duhsaha, "hard to withstand", and says that even dead he shines like a white mountain
+      lit by fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.19.19-21" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: >-
+    One of the hundred born from the embryos that Vyasa has kept in jars of ghee.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.83" }
+relations:
+  - { kind: related-to, target: event.arjuna-routs-kurus-at-matsya, note: "Arjuna wounds him and kills his horses (4.56.25-27)." }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.2" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
+  - bond: slain-by
+    target: person.bhima
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.110.28-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.32" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

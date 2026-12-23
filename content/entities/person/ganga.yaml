@@ -108,6 +108,23 @@ bonds:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.46.71" }
     note: >-
       Sita, praying to the river on the crossing, hails her as the wife of the lord of the ocean.
+  - bond: child-of
+    target: person.jahnu
+    role: father
+    parentage: adoptive
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.4.3" }
+  - bond: child-of
+    target: person.jahnu
+    role: father
+    parentage: adoptive
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.75-79" }
+    note: >-
+      The seers bring her to him as his daughter after he has drunk her up.
 tags:
   - ramayana
   - deity

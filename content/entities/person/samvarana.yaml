@@ -47,6 +47,15 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.163.5-9" }
     note: >-
       The Sun, won over by the king's austerity, gives him Tapati through Vasishtha.
+  - bond: child-of
+    target: person.ajamidha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.39" }
+    note: >-
+      So the prose genealogy; the verse genealogy puts Riksha, Ajamidha's son, between them (1.89.28-30).
 tags:
   - mahabharata
   - lunar-line

@@ -1,0 +1,91 @@
+id: person.devapi
+type: person
+kind: person
+names:
+  en: Devapi
+  iast: Devāpi
+  native: देवापि
+  qualifier: "eldest son of Pratipa, kept from the throne"
+summary: >-
+  Devapi is the eldest son of King Pratipa and brother of Shantanu and Bahlika. The genealogies say that he left
+  for the forest, one of them that he was still a boy. Dhritarashtra tells it differently: the people loved him,
+  but he had a disease of the skin, and the brahmins and elders would not let him be made king.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      The verse genealogy says that he went away seeking dharma, and that Shantanu and Bahlika got the earth.
+      The prose genealogy says that he entered the forest while still a child.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52-53" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.46-47" }
+  - text: >-
+      Dhritarashtra tells Duryodhana that Pratipa had everything ready for the consecration when brahmins,
+      elders and townspeople stopped it, since the gods do not welcome a king with a defective body. Pratipa
+      died of grief, and Devapi went to the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.15-26" }
+  - text: >-
+      Dhritarashtra sets it beside his own case: he too was the eldest, and was passed over for Pandu because
+      his body was defective. He uses it to argue that Duryodhana has no claim to the kingdom.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.29-30" }
+  - text: >-
+      At a ford of the Sarasvati he wins the rank of a brahmin by austerity. The Harivamsha says that he became
+      a sage, the teacher of the gods and an adopted son of Chyavana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.38.32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.39.10" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.117" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.114" }
+relations:
+  - { kind: related-to, target: event.devapi-officiates-for-shantanu, note: "A Rigveda hymn has a Devapi pray for rain for Shantanu." }
+bonds:
+  - bond: child-of
+    target: person.pratipa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.46" }
+  - bond: child-of
+    target: person.pratipa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.14-16" }
+  - bond: child-of
+    target: person.pratipa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.114" }
+  - bond: child-of
+    target: person.chyavana
+    role: father
+    parentage: adoptive
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.117" }
+    note: >-
+      The half-verse that calls him Chyavana's adopted son does not repeat his name; it follows the one that
+      names him.
+tags:
+  - mahabharata
+  - kuru
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6
