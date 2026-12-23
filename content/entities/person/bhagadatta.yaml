@@ -60,6 +60,15 @@ bonds:
     event: event.kurukshetra-war-day-12
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.36-43" }
+  - bond: child-of
+    target: person.naraka-of-pragjyotisha
+    role: father
+    parentage: unstated
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.8*296" }
+    note: >-
+      In one Grantha manuscript only, outside the constituted text.
 tags:
   - mahabharata
   - pragjyotisha

@@ -28,6 +28,16 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.43-44" }
+  - text: >-
+      Later in the Harivamsha, Usha, daughter of the asura Bana, sees him in a dream, and her friend Chitralekha
+      carries him to her at Shonitapura. He fights Bana's guards with an iron bar and wounds Bana himself, until
+      arrows that turn into serpents bind him. Krishna defeats Bana and brings him home with her.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.71-87" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.5-86" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 113.1-6" }
 corpus:
   - mahabharata
 attested:

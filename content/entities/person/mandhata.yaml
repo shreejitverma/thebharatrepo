@@ -78,6 +78,14 @@ bonds:
     speaker: person.lomasha
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.23-28" }
+  - bond: pupil-of
+    target: person.utathya
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.91.1-2" }
+    note: >-
+      Utathya teaches him the duties of a king.
 tags:
   - ramayana
   - ikshvaku

@@ -47,6 +47,8 @@ corpus:
 attested:
   - { telling: valmiki-ce, source: src.shah-1975-uttarakanda, locator: "7.88.10" }
   - { telling: valmiki-uttara, source: src.shah-1975-uttarakanda, locator: "7.88.10" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.27" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.18" }
 relations:
   - { kind: related-to, target: event.sita-enters-earth }
 tags:
