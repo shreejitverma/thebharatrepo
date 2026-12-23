@@ -1,0 +1,61 @@
+id: person.charvaka-rakshasa
+type: person
+kind: person
+names:
+  en: Charvaka (rakshasa)
+  iast: Cārvāka Rākṣasa
+  native: चार्वाक राक्षस
+  shared:
+    - Charvaka
+  qualifier: rakshasa friend of Duryodhana who denounces Yudhishthira
+summary: >-
+  Charvaka is a rakshasa and a friend of Duryodhana. Dressed as a wandering mendicant, he stands up among the
+  brahmins who are blessing Yudhishthira on his return to Hastinapura and denounces him in their name as a killer
+  of his kin. The brahmins disown him and destroy him with the force of their anger.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He carries a triple staff and passes for a mendicant of the Samkhya. He says that all the brahmins have
+      asked him to tell the king that a man who has destroyed his kin and his elders is better dead. The
+      brahmins see who he is with the eye of knowledge, and he falls burnt by their power.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.39.22-37" }
+  - text: >-
+      Krishna tells his earlier history. In the Krita age he did penance at Badari and won from Brahma safety
+      from all beings, except if he should insult brahmins. Brahma then told the gods that friendship with a
+      king named Duryodhana would lead him to that insult and to his death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.39.38-47" }
+  - text: >-
+      Dying on the field, Duryodhana says that if the eloquent mendicant Charvaka comes to know of it, he will
+      surely avenge him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.63.38" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.63" }
+bonds:
+  - bond: friend-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.39.23" }
+  - bond: boon-from
+    target: person.brahma
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.39.39-41" }
+    note: >-
+      Safety from all beings, unless he insults brahmins.
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

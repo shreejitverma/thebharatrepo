@@ -1,0 +1,65 @@
+id: person.hidimba-rakshasa
+type: person
+kind: person
+names:
+  en: Hidimba (rakshasa)
+  iast: Hiḍimba Rākṣasa
+  native: हिडिम्ब राक्षस
+  alternates:
+    - Hidimbasura
+  shared:
+    - Hidimba
+  qualifier: man-eating rakshasa killed by Bhima, brother of Hidimba
+summary: >-
+  Hidimba is the man-eating rakshasa of the forest where the Pandavas sleep after their escape from the house of
+  lac. He smells them from his sal tree and sends his sister, also named Hidimba, to kill them and bring him the
+  flesh. When she falls in love with Bhima instead, he comes to kill her with the others, and Bhima wrestles him
+  to death.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He tells his sister that it is long since he had such a meal, and promises that the two of them will eat
+      together once she has killed the sleepers. No one who sleeps in his territory, he says, is any danger to
+      her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.1-10" }
+  - text: >-
+      Finding her in human form with flowers in her hair, he calls her a disgrace to the rakshasa lords before
+      her and rushes at her. Bhima tells him to fight a man and not a woman, and says that it is the god of
+      love who is at fault, not she.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.140.13-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.141.1-7" }
+  - text: >-
+      His death is still a grievance in the war. The rakshasa Alayudha, coming to Duryodhana by night to fight
+      Bhima, names Hidimba, Baka and Kirmira as the kinsmen Bhima has killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.151.3-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.1" }
+bonds:
+  - bond: kin-of
+    target: person.hidimba
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.139.11" }
+  - bond: slain-by
+    target: person.bhima
+    event: event.bhima-slays-hidimba
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.142.28-31" }
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

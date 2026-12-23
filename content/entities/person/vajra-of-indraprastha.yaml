@@ -1,0 +1,67 @@
+id: person.vajra-of-indraprastha
+type: person
+kind: person
+names:
+  en: Vajra of Indraprastha
+  iast: Vajra Yādava
+  native: वज्र यादव
+  shared:
+    - Vajra
+  qualifier: Yadava survivor made king at Indraprastha, of Krishna's line
+summary: >-
+  Vajra is a prince of Krishna's line who is still alive when the Yadavas have destroyed one another. Arjuna
+  brings him out of Dvaraka with the women and the old, and gives him the kingdom at Indraprastha. When the
+  Pandavas leave on their last journey, Yudhishthira asks Subhadra to protect him.
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      The women of Krishna's household leave Dvaraka with him at their head. At Indraprastha Arjuna makes him
+      king and settles the men of Dvaraka under him. The wives of Akrura go away as renouncers although Vajra
+      tries to keep them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.70-73" }
+  - text: >-
+      Yudhishthira tells Subhadra that her grandson will be king of the Kurus and that Vajra, what remains of
+      the Yadus, has been made a king as well. She is to protect him and not set her mind on wrong.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.1.8-9" }
+  - text: >-
+      The Harivamsha gives him as the son of Aniruddha, Pradyumna's son, and continues the line through his
+      son Prativaha.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.19" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.24-25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.37" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.24" }
+bonds:
+  - bond: kin-of
+    target: person.krishna
+    relation: grandparent
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.37" }
+    note: >-
+      The text calls him pautra, a son's son. The Harivamsha puts one more generation between them.
+  - bond: child-of
+    target: person.aniruddha
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.24" }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

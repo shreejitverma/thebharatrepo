@@ -1,0 +1,51 @@
+id: person.jara-the-hunter
+type: person
+kind: person
+names:
+  en: Jara (hunter)
+  iast: Jarā Lubdhaka
+  native: जरा लुब्धक
+  shared:
+    - Jara
+  qualifier: hunter whose arrow pierces Krishna's foot; not the rakshasi Jara
+summary: >-
+  Jara is the hunter who comes upon Krishna lying in yoga in the forest after the end of the Yadavas. Taking him
+  for a deer, he pierces the sole of his foot with an arrow, then sees whom he has struck and clasps his feet.
+  Krishna comforts him and rises to heaven.
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      Running up to take his prey, the hunter finds a man in a yellow robe, with many arms, absorbed in yoga.
+      He bows his head to his feet, knowing that he has done wrong. The narrator says that the arrow pierced
+      the foot and that Krishna, having consoled him, went up filling heaven and earth with his splendour; he
+      does not say that the hunter killed him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.19-24" }
+  - text: >-
+      The seers whom the Yadava youths mock foretell that Jara will pierce Krishna as he lies on the ground.
+      The name is also the ordinary word for old age.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.8-10" }
+  - text: >-
+      The Harivamsha names a Jara, lord of the Nishadas, among the sons of Vasudeva, which would make him
+      Krishna's half-brother. It does not say that he is the hunter.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 98.23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.5.19" }
+relations:
+  - { kind: related-to, target: person.krishna, note: "His arrow pierces the sole of Krishna's foot (16.5.20)." }
+tags:
+  - mahabharata
+  - yadava
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

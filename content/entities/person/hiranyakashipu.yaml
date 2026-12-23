@@ -1,0 +1,126 @@
+id: person.hiranyakashipu
+type: person
+kind: person
+names:
+  en: Hiranyakashipu
+  iast: Hiraṇyakaśipu
+  native: हिरण्यकशिपु
+  alternates:
+    - Hiranyakasipu
+  qualifier: son of Diti, killed by Vishnu as the man-lion, reborn as Shishupala
+summary: >-
+  Hiranyakashipu, son of Diti, is the first of the daityas and the father of Prahlada. In the Harivamsha he wins
+  from Brahma safety from gods, men, weapons and curses, drives the gods from heaven, and is killed by Vishnu in
+  the form of a man-lion. The Mahabharata says that he was born among men as Shishupala.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Harivamsha's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.32" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      The Harivamsha says that he did his penance and won his gifts in a Krita Yuga of old. The text does not
+      say which cycle of ages it means; this range is the Krita (Satya) Yuga of the present, 28th mahayuga in
+      the standard 4:3:2:1 scheme. It places the figure's part in the story and is not a date for the text.
+claims:
+  - text: >-
+      The list of births makes him Diti's only son and names five sons of his, the eldest of them Prahlada;
+      the account of the portions says that he was born in the world of men as Shishupala.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.5" }
+  - text: >-
+      The gods, asking Vishnu for help, recall that he took the form of a man-lion to kill him, and Sanjaya
+      compares Dhrishtadyumna rushing at Drona to Vishnu at that killing.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.100.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.146" }
+  - text: >-
+      In a story Krishna tells Arjuna, he changes his priest for Vishvarupa, and Vasishtha curses him: his
+      sacrifice will not be finished, and he will be killed by a being such as never existed before.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.18-20" }
+  - text: >-
+      The Harivamsha tells of his long penance in the Krita age, Brahma's gifts, and his rule over the three
+      worlds, which ends when Vishnu comes to his hall half man and half lion and kills him with one hand.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.32-67" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.58" }
+relations:
+  - { kind: related-to, target: event.narasimha-defends-prahlada }
+bonds:
+  - bond: child-of
+    target: person.diti
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.5" }
+  - bond: child-of
+    target: person.diti
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.58" }
+  - bond: child-of
+    target: person.kashyapa
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.58" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.sanjaya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.164.146" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.64-67" }
+    note: >-
+      In the form of a man-lion.
+  - bond: boon-from
+    target: person.brahma
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 31.39-47" }
+    note: >-
+      Safety from gods, demons, men and curses, and from weapons, stone and wood, dry or wet.
+  - bond: cursed-by
+    target: person.vasishtha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.329.20" }
+  - bond: reborn-as
+    target: person.shishupala
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20-21" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - narasimha
+review:
+  status: draft
+  author: claude-opus-5-6
