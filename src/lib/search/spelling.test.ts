@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import * as indexer from 'pagefind';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { SPELLING_MARKS } from './normalise';
-import { RANKING, isGenuineResult, matchedWords, prepareQuery, type Pagefind } from './pagefind';
+import { RANKING, isGenuineResult, matchedWords, prepareQuery, similarSpellings, type Pagefind } from './pagefind';
 
 const made: string[] = [];
 
@@ -45,6 +45,12 @@ async function find(pagefind: Pagefind, query: string): Promise<string[]> {
   return Promise.all(results.map(async (r) => (await r.data()).url));
 }
 
+/** Whether a query finds words spelled as it is, only similar ones (the page then says so), or nothing. */
+async function outcome(pagefind: Pagefind, query: string): Promise<'exact' | 'similar' | 'nothing'> {
+  if ((await find(pagefind, query)).length) return 'exact';
+  return (await similarSpellings(pagefind, query)) ? 'similar' : 'nothing';
+}
+
 beforeAll(() => {
   vi.stubGlobal('fetch', async (url: string) => new Response(fs.readFileSync(String(url).split('?')[0])));
 });
@@ -73,6 +79,7 @@ describe('Hindi words that share their consonants', () => {
       '/mughal': 'मुग़ल काल।',
       '/kshatriya': 'क्षत्रिय कुल।',
       '/history': 'इतिहास की पुस्तक।',
+      '/guest': 'अतिथि का सत्कार।',
     });
   });
 
@@ -103,8 +110,18 @@ describe('Hindi words that share their consonants', () => {
     expect(await find(hi, query)).toEqual([url]);
   });
 
-  it('still answers nonsense with nothing', async () => {
-    for (const query of ['कखगघङचछ', 'xyzzyplugh']) expect(await find(hi, query)).toEqual([]);
+  it('falls back to similar spellings only when nothing is spelled as the query', async () => {
+    expect(await find(hi, 'अतिथी')).toEqual([]);
+    expect(await outcome(hi, 'अतिथी')).toBe('similar');
+    const similar = await similarSpellings(hi, 'अतिथी');
+    expect(await Promise.all(similar!.map(async (r) => (await r.data()).url))).toEqual(['/guest']);
+    // The next query is exact again.
+    expect(await find(hi, 'कर्ण')).toEqual(['/karna']);
+    for (const query of ['कर्ण', 'वर्ण', 'पूर्ण', 'घरों', 'मुगल', 'अतिथि']) expect(await outcome(hi, query), query).toBe('exact');
+  });
+
+  it('still answers nonsense with nothing, not with similar spellings', async () => {
+    for (const query of ['कखगघङचछ', 'झझझझटटट', 'कर्ण झझझझटटट', 'xyzzyplugh']) expect(await outcome(hi, query), query).toBe('nothing');
   });
 });
 
@@ -131,7 +148,7 @@ describe('English words', () => {
   });
 
   it('still answers nonsense with nothing', async () => {
-    for (const query of ['xyzzyplugh', 'publicxqzwvkj', 'asoka xyzzyplugh']) expect(await find(en, query)).toEqual([]);
+    for (const query of ['xyzzyplugh', 'publicxqzwvkj', 'asoka xyzzyplugh']) expect(await outcome(en, query), query).toBe('nothing');
   });
 });
 
@@ -144,7 +161,7 @@ describe('the words of the Hindi translations', () => {
   const SAMPLE = 600;
   const root = path.join(process.cwd(), 'content', 'i18n', 'hi');
 
-  it('are each found, with every record that has them', { timeout: 120_000 }, async () => {
+  it('are each found, with every record that has them, and most by a misspelling too', { timeout: 120_000 }, async () => {
     const texts: Record<string, string> = {};
     for (const file of fs.readdirSync(root, { recursive: true, encoding: 'utf8' })) {
       if (/\.(yaml|md)$/.test(file)) texts[`/${file}`] = fs.readFileSync(path.join(root, file), 'utf8').normalize('NFC');
@@ -170,5 +187,15 @@ describe('the words of the Hindi translations', () => {
       else if (results.length < records.get(word)!.length) lost.push(`${word}: ${results.length} of ${records.get(word)!.length} records`);
     }
     expect(lost).toEqual([]);
+
+    // The commonest slip: the last vowel sign long for short, or short for long. 176 of 225 such words found something
+    // before queries asked for their own spelling, so at least that share must still.
+    const SWAP: Record<string, string> = { 'ि': 'ी', 'ी': 'ि', 'ु': 'ू', 'ू': 'ु' };
+    const slips = words.filter((w) => w.length >= 4 && SWAP[w.at(-1)!]).map((w) => w.slice(0, -1) + SWAP[w.at(-1)!]).filter((w) => !records.has(w));
+    const tried = slips.filter((_, i) => i % Math.ceil(slips.length / 200) === 0);
+    let found = 0;
+    for (const word of tried) if ((await outcome(hi, word)) !== 'nothing') found++;
+    expect(tried.length).toBeGreaterThan(100);
+    expect(found / tried.length).toBeGreaterThanOrEqual(176 / 225);
   });
 });

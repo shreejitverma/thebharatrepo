@@ -96,7 +96,11 @@ const INDIC = /[\u0900-\u0dff]/;
  */
 export async function prepareQuery(pagefind: Pagefind, query: string): Promise<string> {
   await pagefind.options({ exactDiacritics: INDIC.test(query) });
-  // The content is in NFC, and the indexer drops zero-width joiners, which some keyboards type.
+  return normaliseQuery(query);
+}
+
+/** The content is in NFC, and the indexer drops zero-width joiners, which some keyboards type. */
+function normaliseQuery(query: string): string {
   return query.normalize('NFC').replace(/[\u200c\u200d]/g, '');
 }
 
@@ -214,6 +218,22 @@ export async function isGenuineResult(pagefind: Pagefind, query: string, matched
   const unsure = query.split(/\s+/).filter((t) => !isGenuineMatch(t, matchedWords));
   const found = await Promise.all(unsure.map((t) => pagefind.search(`"${t.replace(/"/g, '')}"`)));
   return found.every((r) => r.results.length > 0);
+}
+
+/**
+ * The results for the words spelled much like an Indic query (a vowel sign too long or too short, "अतिथी" for
+ * "अतिथि"), or null when there are none or the query is not Indic. For a query whose exact search found nothing at
+ * all, and only then: these results are other words, so whoever shows them says so.
+ *
+ * It leaves Pagefind ignoring marks, so searches that follow for the same query, such as filtered ones, match alike. The
+ * quoted search of isGenuineResult ignores them too and would accept any word with the same consonants, so here the
+ * top result must look like the query (isGenuineMatch).
+ */
+export async function similarSpellings(pagefind: Pagefind, query: string): Promise<PagefindResult[] | null> {
+  if (!INDIC.test(query)) return null;
+  await pagefind.options({ exactDiacritics: false });
+  const { results } = await pagefind.search(normaliseQuery(query));
+  return results.length && isGenuineMatch(query, matchedWords(await results[0].data())) ? results : null;
 }
 
 function commonPrefix(a: string, b: string): number {
