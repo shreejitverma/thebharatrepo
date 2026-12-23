@@ -1,0 +1,46 @@
+id: text.kiratarjuniya
+type: text
+kind: text
+names:
+  en: Kiratarjuniya
+  iast: Kirātārjunīya
+  native: किरातार्जुनीय
+summary: >-
+  The Kiratarjuniya is Bharavi's Sanskrit court poem in eighteen cantos on one episode of the Vana Parvan, Arjuna's
+  penance and his fight with Shiva, who comes disguised as a Kirata hunter. It opens with a spy's report on Duryodhana's
+  rule and ends with the gift of Shiva's weapon.
+summaries:
+  kids: >-
+    Arjuna prays alone on a mountain to win a weapon from the gods. A hunter quarrels with him over a boar, and the hunter
+    turns out to be the god Shiva.
+  teen: >-
+    Bharavi spends eighteen cantos on a story the epic tells in a few chapters. He adds a spy, a debate on politics,
+    nymphs sent to break Arjuna's penance and a battle against Shiva's army.
+datings:
+  - method: textual-internal
+    range: { earliest: 500, latest: 634, precision: decade, circa: true }
+    grade: B
+    label: "Before the Aihole inscription of 634; A. B. Keith places Bharavi about 550"
+    sources:
+      - src.kielhorn-1900-aihole-inscription
+      - { id: src.keith-1928-history-of-sanskrit-literature, locator: "p. 109" }
+    note: The Aihole inscription of 634 names Bharavi beside Kalidasa. Keith prefers about 550 to a date as early as 500.
+claims:
+  - text: >-
+      Keith notes that the poem begins with the return of a spy whom Yudhishthira had sent to observe Duryodhana, where
+      the epic's debate rises from the brothers' hardship alone.
+    grade: B
+    sources:
+      - { id: src.keith-1928-history-of-sanskrit-literature, locator: "pp. 109-110" }
+      - { id: src.cappeller-1912-kiratarjuniya, locator: "1.1-25" }
+  - text: >-
+      Cappeller finds that cantos 4 to 11, with the journey, the landscapes and the nymphs, are mostly the poet's own,
+      and that from canto 12 he keeps close to the epic.
+    grade: B
+    sources:
+      - src.cappeller-1912-kiratarjuniya
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Source of the plot }
+  - { kind: related-to, target: event.arjuna-receives-pashupata }
+tags: [mahabharata, retelling, sanskrit, kavya]
+review: { status: draft, author: claude-opus-5-6 }
