@@ -8,8 +8,8 @@ names:
   alternates:
     - "Kurukshetra War, day 8"
 summary: >-
-  On the eighth day of the Kurukshetra war Bhima kills Sunabha and seven more of Dhritarashtra's sons. Arjuna's son
-  Iravat, whose mother was a naga, is killed by the rakshasa Alambusa, and Arjuna, hearing of it, calls the killing
+  On the eighth day of the Kurukshetra war Bhima kills Sunabha and seven more of Dhritarashtra's sons, and nine others
+  later in the day. Arjuna's son Iravat, whose mother was a naga, is killed by the rakshasa Alambusa, and Arjuna, hearing of it, calls the killing
   of kinsmen for wealth a wretched work.
 region: "Kurukshetra in epic geography"
 location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
@@ -30,6 +30,14 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.5-13" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.17-21" }
+  - text: >-
+      Bhima kills Bhishma's charioteer and beheads Sunabha, and then kills the seven brothers of Sunabha who come at
+      him together. Later in the day, with Drona raining arrows on him, he kills nine more of Dhritarashtra's sons,
+      and the rest flee.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.84.12-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.92.22-30" }
   - text: >-
       Duryodhana sends Alambusa, whom the text here calls Arshyashringi, against Iravat. Iravat hacks him again and
       again and is joined by the nagas of his mother's line, but the rakshasa takes the form of Garuda, devours

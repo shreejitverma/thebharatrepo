@@ -51,11 +51,17 @@ claims:
   - text: >-
       As the sun hurries down, Krishna warns Arjuna that whoever makes Jayadratha's head fall to earth will have his
       own head burst, and Arjuna's arrows carry it into the lap of Jayadratha's father Vriddhakshatra, whose head
-      bursts when he rises. The constituted text has no false sunset; passages in the critical apparatus have
-      Krishna hide the sun so that Jayadratha is off guard.
+      bursts when he rises. The sun is still up when Jayadratha falls; the constituted text has no false sunset.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.121.15-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.123.19" }
+  - text: >-
+      Passages that the critical edition prints in its apparatus and appendix have Krishna cover the sun with
+      darkness, so that Jayadratha, taking the day for over, drops his guard and Arjuna can strike.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.121.14*1010" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7 App.I.16.5-14" }
   - text: >-

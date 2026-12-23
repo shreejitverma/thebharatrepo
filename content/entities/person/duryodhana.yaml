@@ -54,6 +54,15 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-48" }
+  - text: >-
+      He does not die on the day of the mace duel. He lies on the field through the night with his thighs broken,
+      and after the raid on the sleeping Pandava camp Ashvatthaman, Kripa and Kritavarman find him barely alive and
+      tell him of it; he wishes them well, says they will meet again in heaven, and dies, and Sanjaya leaves for
+      the city at daybreak.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.50-57" }
 origin:
   mode: pot
   telling: mbh-ce
