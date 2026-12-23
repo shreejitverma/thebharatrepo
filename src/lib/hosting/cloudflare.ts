@@ -237,7 +237,7 @@ export function agentData(sources: Iterable<Source>): AgentData {
  * - The agent endpoints the Worker answers in code (WORKER_ENDPOINTS: the MCP server, Search for Agents). No file
  *   exists there, so they would reach the Worker anyway; listing them keeps POST and OPTIONS away from the asset layer.
  * - Not the React Server Component payloads beside each page (".txt", fetched on every in-site navigation and
- *   prefetch): they need nothing from the Worker, and they are most of the requests on these paths.
+ *   prefetch): they need nothing from the Worker.
  */
 export function workerFirstPatterns(): string[] {
   const first = [...new Set(MARKDOWN_PAGE_PATTERNS.map((p) => p.split('/')[1]))].flatMap((segment) => {

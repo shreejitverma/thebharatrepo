@@ -17,7 +17,7 @@ The product brief is in [`docs/prompts/kaalchakra-master-prompt.md`](docs/prompt
 ## Stack
 
 - Next.js 16 App Router, React 19, static generation for every page.
-- Hosted on Vercel today; the same site also builds as a static export for Cloudflare Workers static assets, with a small Worker for redirects, Markdown negotiation and the 404 page ([Deployment](#deployment), [`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md)).
+- Hosted on Cloudflare Workers static assets as a static export, with a small Worker for redirects, Markdown negotiation and the 404 page ([Deployment](#deployment), [`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md)).
 - Content as YAML and Markdown in git, validated by Zod schemas at build time.
 - English at the unprefixed URLs and Hindi under `/hi`, both fully static, from one route tree (`src/app/[lang]/`), a typed message catalogue (`src/i18n/messages/`) and per-record translation files (`content/i18n/`); the design, how to add a language and how to translate are in [`docs/i18n.md`](docs/i18n.md).
 - Kaalchakra views (Wheel, River, Map, List) are hand-written SVG with no charting or mapping dependency.
@@ -419,7 +419,7 @@ Bot settings beyond that, such as Bot Preference Sync, are configured in Cloudfl
 
 ### Agent endpoints (Cloudflare Worker)
 
-These answer only where the Cloudflare Worker serves the site (`src/lib/agents/endpoints.ts`, `WORKER_ENDPOINTS`); on Vercel they are 404 until the cutover, and the discovery files above list them on both hosts because they describe the site as it will be served.
+These answer only where the Cloudflare Worker serves the site (`src/lib/agents/endpoints.ts`, `WORKER_ENDPOINTS`); on Vercel they are 404, and the discovery files above list them on both hosts because they describe the site as it is served in production.
 The design, cost, secrets and owner steps are in [`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md#agent-endpoints).
 
 | Path | What |
@@ -498,16 +498,16 @@ On the build of 2026-12-15 (3,188 indexable records, English and Hindi, each mea
 
 ## Deployment
 
-Production is on Vercel, which builds `main` with `npm run build` (`vercel.json`) through its Git integration.
+Production is on Cloudflare Workers static assets.
+The Vercel project that served the site before builds `main` with `npm run build` (`vercel.json`) through its Git integration, when it is not paused, until it is decommissioned.
 
-The site also deploys to Cloudflare Workers static assets, which is where hosting is moving; the domain's DNS is already on Cloudflare.
 [`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md) is the design and the runbook: what a static export drops and what replaces each piece, which requests run the Worker, the measured differences from Vercel, the file count against Cloudflare's limits, one-time setup, cutover, rollback and decommissioning Vercel.
 In short:
 
 - `npm run build:cloudflare` runs every gate of `npm run build`, then `next build` as a static export (`output: 'export'`, switched on by `DEPLOY_TARGET=cloudflare` in `next.config.ts`), the search index, and `scripts/build-cloudflare.ts`, which moves the English pages to the unprefixed URLs and writes `_redirects`, `_headers` and the Worker's routes.
 - `wrangler.jsonc` serves `out/` as static assets. The Worker (`cloudflare/worker.ts`, logic and tests in `src/lib/hosting/`) runs only for the home page (Markdown negotiation and the agent discovery `Link` header), the Kaalchakra deep links of merged entities, English content pages (Markdown negotiation and its headers, old URLs), and paths that match no file (the 404 page).
 - CI deploys `main` to the Worker after every other job passes, once the repository has the secrets `CLOUDFLARE_API_TOKEN` (a token with the single permission Account, Workers Scripts, Edit) and `CLOUDFLARE_ACCOUNT_ID`. Without them the job skips.
-- Deploying does not move traffic: the Worker answers on its `workers.dev` address until the public hostnames are attached to it in the Cloudflare dashboard, which is the cutover, and detaching them is the rollback. Vercel keeps deploying until it is decommissioned.
+- The public hostname is attached to the Worker in the Cloudflare dashboard, so a deploy of `main` is live at once; the apex redirects to `www` by a rule of the Cloudflare zone.
 
 ## Licence
 

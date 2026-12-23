@@ -99,7 +99,9 @@ test.describe('family tree', () => {
     // Every line of the drawing has its citation in the list, which the popover reads.
     const edges = await page.locator('.tree__edges [data-e]').evaluateAll((els) => els.map((e) => e.getAttribute('data-e')));
     expect(edges.length).toBeGreaterThan(8);
-    for (const e of edges) await expect(page.locator(`#cite-${e}`)).toHaveCount(1);
+    // Read in one go: the tree has hundreds of lines, and a round trip for each adds seconds on a busy machine.
+    const uncited = await page.evaluate((ids) => ids.filter((e) => document.querySelectorAll(`[id="cite-${e}"]`).length !== 1), edges);
+    expect(uncited).toEqual([]);
     // The fixture marriage that joins its two houses is marked (the archive's own families have joining marriages too).
     await expect(page.locator(`.tree__edges .tree__edge--marriage.is-joining[data-t~="${FIRST}"]`)).toHaveCount(1);
     await axeClean(page, '.tree');

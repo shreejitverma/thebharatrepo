@@ -276,6 +276,7 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
 - A spoken line is its own class, whatever its parentage: short dashes in a colour no other line has, with a quotation mark on every line, so it is told apart without colour.
   Its entry in the key says it is told by a character and not by the narrator.
   The teller is in the line's accessible name ("as Lomasha tells it"), in the list, and in the citation the line opens; the parentage is in words.
+  Where a line's bonds give one parent two parentages, each is worded with its own tellers.
 - Where the narrator of the same telling states a tie between the same two persons, or the narrator of the telling shown first does, the spoken bond adds nothing to the drawing, whatever parentage the character gives.
   Where only the narrator of another telling states it, both are drawn, each on its own line.
 - A bond that is `denied`, `conditional` or `foretold` is not drawn, whoever says it; a `contested` one is drawn and reads as contested.
