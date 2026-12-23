@@ -43,6 +43,23 @@ export function normaliseWord(w: string): string {
     .replace(/[^\p{L}\p{N}\p{M}]/gu, '');
 }
 
+/** The nukta signs of the Indic scripts. Typed text often omits them ("मुगल" for "मुग़ल"). */
+const NUKTA = /[\u093c\u09bc\u0a3c\u0abc\u0b3c\u0cbc]/g;
+
+export function foldNukta(s: string): string {
+  return s.normalize('NFD').replace(NUKTA, '').normalize('NFC');
+}
+
+/**
+ * The marks of Indic scripts that Pagefind's indexer would drop from a word: it keeps letters and vowel signs, but
+ * files "कर्ण" as spelled "करण", without the virama. Passed to it as `includeCharacters` (scripts/build-search.ts), they
+ * are kept, so a word can be found by its own spelling (prepareQuery in ./pagefind.ts). The nuktas are left out on
+ * purpose: the indexer then records such a word both with and without its nukta, and either spelling finds it.
+ */
+export const SPELLING_MARKS = Array.from({ length: 0x0e00 - 0x0900 }, (_, i) => String.fromCodePoint(0x0900 + i))
+  .filter((c) => /\p{M}/u.test(c) && !/\p{Alphabetic}/u.test(c) && foldNukta(c) === c)
+  .join('');
+
 /**
  * The key a title or name is looked up by: lowercase, diacritics folded (IAST to ASCII), punctuation
  * stripped, whitespace collapsed. Hyphens, dashes and slashes separate words, so "Ghaggar-Hakra" and

@@ -65,6 +65,11 @@
         "one": "{count} result for “{q}” with {filters}.",
         "other": "{count} results for “{q}” with {filters}."
       },
+      "similar": "No exact match for “{q}”. Showing similar spellings.",
+      "resultsSimilar": {
+        "one": "{count} result.",
+        "other": "{count} results."
+      },
       "filterCount": {
         "one": "{count} filter",
         "other": "{count} filters"
