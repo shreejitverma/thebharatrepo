@@ -38,11 +38,12 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.6" }
   - text: >-
       Later tradition makes the Jaimini who received the Samaveda from Vyasa the author of the Mimamsa Sutra. K.
-      A. Nilakanta Sastry observed that the sutras show no special tie between their author and the Samaveda,
-      and held that their being one man could be called no more than a possibility.
+      A. Nilakanta Sastry called that identity a presumption of a comparatively late tradition: he found nothing
+      in the sutras that ties their author to the Samaveda, and concluded that at least three men probably bore
+      the name Jaimini.
     grade: C
     sources:
-      - { id: src.nilakanta-sastry-1921-jaimini-badarayana, locator: "pp. 167-168 and 173" }
+      - { id: src.nilakanta-sastry-1921-jaimini-badarayana, locator: "pp. 168 and 172" }
 corpus:
   - mahabharata
 attested:
