@@ -1,0 +1,85 @@
+id: event.durvasa-visits-pandavas-in-forest
+type: event
+kind: event
+names:
+  en: Durvasa visits the Pandavas and the single grain
+  iast: Durvāsasa ātithya
+  native: दुर्वासस आतिथ्य
+  alternates:
+    - Durvasa and the single grain
+    - Durvasa and the grain of rice
+    - Krishna and the last grain
+summary: >-
+  In a passage that the critical edition of the Mahabharata prints in an appendix to the Vana Parvan, Duryodhana has
+  the irascible seer Durvasas go with ten thousand pupils to the Pandavas after Draupadi has eaten, when no food is
+  left. She prays to Krishna, who eats a scrap of vegetable and rice left in the pot. The seer and his pupils, bathing
+  at the river, find themselves full and run away.
+summaries:
+  kids: >-
+    In a story found in some versions of the Mahabharata, the hot-tempered sage Durvasa came to dinner with thousands
+    of pupils when all the food was gone. Draupadi prayed to Krishna. He ate one tiny scrap left in the pot, and
+    suddenly the sage and all his pupils felt completely full!
+  teen: >-
+    This well-loved tale does not stand in the text the critical edition prints; the edition gives it in an appendix,
+    from a handful of the manuscripts it compares. In it Krishna answers Draupadi's prayer at once, as he does in
+    verses that some manuscripts add to the dice game.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      The passage, two chapters placed after 3.247, stands only in the critical edition's Appendix I; it is found in a
+      few Devanagari manuscripts, Nilakantha's version among them, and in one southern manuscript, and it is absent
+      from the constituted text.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25" }
+  - text: >-
+      Duryodhana serves the demanding Durvasas day and night to avoid his curse; offered a boon, he asks, as he had
+      planned with Karna and Duhshasana, that the seer visit Yudhishthira with his pupils after Draupadi has eaten and
+      rested.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25.10-57" }
+  - text: >-
+      While the guests bathe, Draupadi prays to Krishna, who saved her from Duhshasana in the hall; he comes, asks for
+      food himself, finds a bit of vegetable and rice stuck to the neck of the pot the Sun gave, and eats it, wishing
+      that the soul of all be satisfied.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25.58-108" }
+  - text: >-
+      Sahadeva goes to call the guests, but they have come out of the river sated; Durvasas, remembering Ambarisha and
+      afraid of devotees of Hari, tells his pupils to flee, and Krishna assures the Pandavas that the seer will not
+      return.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25.109-154" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3 App.I.25.1" }
+sequence: { corpus: mahabharata, book: 3, order: 247 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.durvasas }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: event.pandavas-enter-kamyaka-forest, note: "The passage turns on the food the Sun granted." }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - apparatus
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

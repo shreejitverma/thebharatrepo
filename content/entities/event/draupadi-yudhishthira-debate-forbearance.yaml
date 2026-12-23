@@ -1,0 +1,87 @@
+id: event.draupadi-yudhishthira-debate-forbearance
+type: event
+kind: event
+names:
+  en: Draupadi and Yudhishthira debate forbearance and anger
+  iast: Draupadīyudhiṣṭhirasaṃvāda
+  native: द्रौपदीयुधिष्ठिरसंवाद
+  alternates:
+    - Draupadi and Yudhishthira's debate
+    - Draupadi Yudhishthira samvada
+summary: >-
+  In the Vana Parvan of the Mahabharata, one evening in exile, Draupadi asks Yudhishthira why the sight of his
+  brothers and of her in the forest does not anger him, and argues that the time for force has come. He answers that
+  anger destroys and that patience holds the world together. She questions the justice of the Ordainer, he defends
+  dharma, and Bhima joins her side. Yudhishthira will not break his pledge.
+summaries:
+  kids: >-
+    In the forest Draupadi asked Yudhishthira why he was not angry with the people who had cheated them. She said
+    there is a time to be gentle and a time to be strong. Yudhishthira said anger makes people do wrong, and that a
+    promise must be kept. They did not agree, but they listened to each other.
+  teen: >-
+    Neither side is a straw man. Draupadi holds that forgiveness is right only at the right time, and asks why good
+    people suffer. Yudhishthira answers that if everyone returned blow for blow no one would be left, and that he does
+    not do right to earn a reward. Bhima wants war at once; Yudhishthira stands by the thirteen years he agreed to.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Draupadi lists each brother's hardship with the refrain 'why does your anger not grow?', and quotes Prahlada's
+      answer to Bali that neither constant force nor constant forgiveness is good; she concludes that toward the
+      greedy Kauravas the time for force has come.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.28.18-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.29.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.29.33-35" }
+  - text: >-
+      Yudhishthira answers that anger makes a person unable to tell what may be said or done, that if the injured
+      always struck back creatures would perish, and that without patient people there would be no peace; he will hold
+      to patience and non-cruelty as the conduct of those who master themselves.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.30.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.30.25-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.30.48-50" }
+  - text: >-
+      Draupadi says that dharma has not protected its protector and blames the Ordainer, who plays with creatures as a
+      child with toys; Yudhishthira calls this denial, saying that he acts because he should and not for the fruit,
+      and she replies that she spoke in grief and argues for effort.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.31.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.31.35-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.32.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.32.36-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.33.1-8" }
+  - text: >-
+      Bhima urges an immediate attack, later adding that thirteen months may count as thirteen years; Yudhishthira
+      admits that his gambling caused their fall but refuses to break the agreement made before the Kurus, saying that
+      he chooses dharma over life and immortality.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.34.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.34.80-85" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.35.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.36.31-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.28.1" }
+sequence: { corpus: mahabharata, book: 3, order: 28 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.vyasa, note: "Vyasa arrives as the debate ends and teaches Yudhishthira the knowledge that sends Arjuna for weapons." }
+  - { kind: preceded, target: event.arjuna-receives-pashupata }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - dharma
+  - draupadi
+review:
+  status: draft
+  author: claude-opus-5-6
