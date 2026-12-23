@@ -1,0 +1,50 @@
+id: text.gitarthasangraha
+type: text
+kind: dharma
+names:
+  en: "Abhinavagupta's Gitarthasangraha"
+  iast: "Gītārthasaṃgraha"
+  native: "गीतार्थसंग्रह"
+  alternates:
+    - "Abhinavagupta's commentary on the Bhagavad Gita"
+summary: >-
+  The Gitarthasangraha is Abhinavagupta's commentary on the Bhagavad Gita, written in Kashmir in the light of
+  non-dual Shaivism. It follows the Kashmirian text of the Gita, which has extra verses and many variant
+  readings.
+datings:
+  - method: textual-internal
+    range: { earliest: "950 CE", latest: "1025 CE", precision: decade, circa: true }
+    grade: C
+    label: "Within Abhinavagupta's lifetime"
+    sources:
+      - src.pollock-2016-rasa-reader
+      - src.flood-1996-introduction-to-hinduism
+    note: >-
+      Two of his works carry dates, about 991 and 1015 CE. The commentary is not dated; his lifetime is only
+      an outer limit for it.
+claims:
+  - text: >-
+      Abhinavagupta reads the paths of knowledge and of action as one, because consciousness consists
+      chiefly of both.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 3.3-5" }
+  - text: >-
+      On the verse that opens release to those of evil birth, women, Vaishyas and Shudras, he rejects
+      commentators who say that it only praises Brahmins and Kshatriyas. They limit, he says, the Lord's
+      power of grace towards all.
+    grade: B
+    sources:
+      - { id: src.sankaranarayanan-1985-gitarthasangraha, locator: "commentary on 9.32-34 (9.33-35 in this edition's numbering)" }
+  - text: >-
+      Belvalkar counts it with the commentaries of Anandavardhana, Bhaskara and Rajanaka Ramakantha as the
+      witnesses that give the Kashmirian version of the poem. It was printed among eight commentaries by the
+      Nirnaya Sagar Press.
+    grade: B
+    sources:
+      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, pp. lxxii and lxxvii" }
+relations:
+  - { kind: authored-by, target: person.abhinavagupta }
+  - { kind: commented-on, target: text.bhagavad-gita }
+tags: [bhagavad-gita, commentary, kashmir-shaivism]
+review: { status: draft, author: claude-opus-5-6 }

@@ -1,0 +1,55 @@
+id: text.madhva-gita-bhashya
+type: text
+kind: dharma
+names:
+  en: "Madhva's Commentary on the Bhagavad Gita"
+  iast: "Gītābhāṣya (Madhva)"
+  alternates:
+    - "Madhva's Gita Bhashya"
+summary: >-
+  Madhva's Gita Bhashya is a short Sanskrit commentary on the Bhagavad Gita by the founder of the Dvaita school
+  of Vedanta. It explains the dialogue as teaching the supremacy of Vishnu and the lasting difference between
+  God and souls, and argues at several points against Shankara's reading.
+datings:
+  - method: textual-internal
+    range: { earliest: "1238 CE", latest: "1317 CE", precision: decade, circa: true }
+    grade: C
+    label: "Possible composition within Madhva's life as most scholars date it"
+    sources:
+      - src.sarma-2003-introduction-madhva-vedanta
+    note: >-
+      These are the dates favoured for Madhva's life. They give only an outer limit for his commentary.
+  - method: traditional-sampradaya
+    range: { earliest: "1199 CE", latest: "1278 CE", precision: decade, circa: true }
+    grade: D
+    label: "Possible composition in the Madhva community's chronology"
+    sources:
+      - src.sarma-2003-introduction-madhva-vedanta
+    note: >-
+      The window is inferred from the community's dates for Madhva's life.
+claims:
+  - text: >-
+      The commentary closes by describing itself as a condensed exposition of the Gita. Madhva wrote a
+      second work on the text, the Gitatatparyanirnaya, and Jayatirtha explained the commentary in his
+      Prameyadipika.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 18.66 and close" }
+      - { id: src.belvalkar-1947-bhishmaparvan, locator: "Introduction, p. lxxv" }
+  - text: >-
+      On the chapter on the field and its knower Madhva rejects the view that to know the person is to know
+      the self as identical with the Lord. The purport of all scripture, he says, is the glory of the Lord.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 13.23" }
+  - text: >-
+      He takes the form Arjuna saw as the Lord's own form and not a work of illusion, and understands 18.66
+      as asking Arjuna to give up the fruit of duties and not the duties.
+    grade: B
+    sources:
+      - { id: src.sharma-1989-bhagavadgita-bhashya-madhva, locator: "commentary on 11.50 and 18.66" }
+relations:
+  - { kind: authored-by, target: person.madhvacharya }
+  - { kind: commented-on, target: text.bhagavad-gita }
+tags: [bhagavad-gita, commentary, dvaita, vedanta]
+review: { status: draft, author: claude-opus-5-6 }

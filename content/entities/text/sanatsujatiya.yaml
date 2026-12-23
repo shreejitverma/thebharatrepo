@@ -1,0 +1,87 @@
+id: text.sanatsujatiya
+type: text
+kind: dharma
+names:
+  en: "Sanatsujatiya"
+  iast: "Sanatsujātīya"
+  native: "सनत्सुजातीय"
+  alternates:
+    - "Sanatsujata Parvan"
+summary: >-
+  The Sanatsujatiya is the teaching on death and the immortal that the ancient seer Sanatsujata gives king
+  Dhritarashtra in the Udyoga Parvan of the Mahabharata (5.42-45), on the same night as Vidura's counsel. Its
+  central claim is that death is heedlessness. A commentary on it is ascribed to Shankara.
+summaries:
+  kids: >-
+    A very old and wise teacher tells King Dhritarashtra something surprising: death is not a monster that
+    eats people. The real danger, he says, is being careless about how we live. Staying awake to what is right
+    is what never dies.
+  teen: >-
+    What if death is not an event but a way of living? Sanatsujata tells the blind king that heedlessness is
+    death and attention is deathlessness. He is also blunt about learning: reciting many Vedas does not make
+    someone a Brahmin, but holding to truth does.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      Vidura will not speak of the highest matters because of his Shudra birth, and calls up Sanatsujata,
+      the eternal youth who has declared that there is no death. The dialogue fills the rest of the night,
+      until the kings assemble at dawn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.41.2-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.46.1-2" }
+  - text: >-
+      Dhritarashtra asks how there can be no death when even gods and demons practised holy discipline to
+      escape it. Sanatsujata answers that both statements are true: delusion is what the wise call death,
+      but he calls heedlessness death and constant heedfulness immortality. Death does not devour creatures
+      like a tiger; it has no form that anyone can perceive.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.42.2-5" }
+  - text: >-
+      The Vedas, he says, do not save a deceitful person from evil; they leave him at the end as fledged
+      birds leave the nest. One is not to be thought a Brahmin for much reciting: a Brahmin is one who does
+      not depart from truth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.43.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.43.29" }
+  - text: >-
+      The third part describes holy studentship in four quarters, with the teacher as a second and undying
+      birth. The last is a hymn on the pure and radiant source of all, with the refrain that yogins behold
+      the eternal Lord.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.44.4-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.45.1-21" }
+  - text: >-
+      K. T. Telang, who translated it into English in 1882, reports the commentary of Shankara on it and
+      says that the copies he used differ from one another. He judged its connection with the story very
+      loose, and concluded provisionally that it is older than Buddhism and nearly of the same time as the
+      Gita.
+    grade: C
+    sources:
+      - { id: src.telang-1882-bhagavadgita-sanatsugatiya-anugita, locator: "pp. 135-148" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.42.1" }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Udyoga Parvan, 5.42-45" }
+  - { kind: related-to, target: person.sanatsujata, note: "The speaker" }
+  - { kind: related-to, target: person.dhritarashtra, note: "The hearer" }
+  - { kind: related-to, target: text.vidura-niti, note: "Follows it in the same night" }
+  - { kind: related-to, target: person.adi-shankara, note: "A commentary on it is ascribed to him" }
+tags: [mahabharata, philosophy, vedanta, udyoga-parvan]
+review: { status: draft, author: claude-opus-5-6 }

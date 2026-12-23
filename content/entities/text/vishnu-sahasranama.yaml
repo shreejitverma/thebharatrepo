@@ -1,0 +1,92 @@
+id: text.vishnu-sahasranama
+type: text
+kind: dharma
+names:
+  en: "Vishnu Sahasranama"
+  iast: "Viṣṇusahasranāma"
+  native: "विष्णुसहस्रनाम"
+  alternates:
+    - "Thousand names of Vishnu"
+    - "Vishnusahasranama Stotra"
+summary: >-
+  The Vishnu Sahasranama is the hymn of the thousand names of Vishnu that Bhishma recites to Yudhishthira in the
+  Anushasana Parvan of the Mahabharata (13.135). It answers the question which one god is to be praised, and is
+  still widely recited. A commentary ascribed to Shankara and one by Parashara Bhattar read the names within
+  different schools.
+summaries:
+  kids: >-
+    Bhishma tells Yudhishthira that a simple and good way to pray is to say the many names of Vishnu with
+    love. There are a thousand of them, and many families still recite them today.
+  teen: >-
+    A thousand names, each describing a quality or a deed: the hymn works as a prayer and as a compact
+    theology. The commentary attributed to Shankara makes a striking point. Unlike a great sacrifice, reciting
+    names costs nothing, hurts no living thing and is open to every human being.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      Having heard all the dharmas, Yudhishthira asks who is the one god and the one refuge, which dharma
+      Bhishma holds highest, and by what recitation a creature is freed from birth. Bhishma answers that to
+      worship the lotus-eyed Lord always with devotion and hymns is in his view the greatest dharma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.1-8" }
+  - text: >-
+      The names, which Bhishma says were sung by seers and are drawn from the god's qualities, begin with
+      vishva, the all, and vishnu, and close with the bearer of conch, sword, discus, bow and mace. Among
+      them are the knower of the field and the son of Devaki.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.12-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.118-121" }
+  - text: >-
+      The closing verses promise fruit to hearers of all four varnas: Vedic learning to the Brahmin, victory
+      to the Kshatriya, wealth to the Vaishya and happiness to the Shudra. They say that the hymn was
+      proclaimed by Vyasa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.122-123" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.141" }
+  - text: >-
+      The commentary ascribed to Shankara explains why praise is ranked first: it harms no creature, needs
+      no helpers or money, and has no fixed rules of place or time. From the word for creature in the
+      question it draws the conclusion that all human beings are entitled to it according to their capacity.
+    grade: B
+    sources:
+      - { id: src.ananthakrishna-sastry-1927-vishnu-sahasranama, locator: "commentary on verses 3 and 8" }
+  - text: >-
+      Its translator R. Ananthakrishna Sastry records that many doubted Shankara's authorship, and argues
+      for it from style. He places Parashara Bhattar's commentary in the Vishishtadvaita school and says
+      that it draws on the Vaishnava Agamas as well as the epics and Puranas.
+    grade: C
+    sources:
+      - { id: src.ananthakrishna-sastry-1927-vishnu-sahasranama, locator: "Translator's Preface" }
+  - text: >-
+      R. N. Dandekar, editing the chapter, found its text practically unchanged since Shankara's commentary,
+      and lists other thousand-name hymns of Vishnu in the Narada Pancharatra and the Garuda Purana.
+    grade: B
+    sources:
+      - { id: src.dandekar-1964-anusasanaparvan-fascicule-35, locator: "note on 13.135.13" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.135.1" }
+sequence: { corpus: mahabharata, book: 13, order: 135 }
+relations:
+  - { kind: part-of, target: text.danadharma-parvan, note: "Anushasana Parvan, 13.135" }
+  - { kind: related-to, target: person.vishnu, note: "The god praised" }
+  - { kind: related-to, target: person.bhishma, note: "Recites it" }
+  - { kind: related-to, target: event.bhattar-writes-bhagavad-gunadarpana, note: "A Sri Vaishnava commentary on it" }
+  - { kind: related-to, target: person.adi-shankara, note: "A commentary on it is ascribed to him" }
+tags: [mahabharata, stotra, vishnu, vaishnava, anushasana-parvan]
+review: { status: draft, author: claude-opus-5-6 }

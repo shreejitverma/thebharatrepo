@@ -38,11 +38,58 @@ claims:
     grade: B
     sources:
       - src.rastelli-2019-vaisnava-pancaratra
+  - text: >-
+      In the critical edition the section is 12.321-339, within the Mokshadharma. Yudhishthira asks which
+      deity a person in any stage of life should worship to be freed, and Bhishma answers with the talk of
+      Narada and the seer Narayana, who practised austerity with Nara at Badari.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.1-12" }
+  - text: >-
+      On the White Island north of the ocean of milk Narada sees radiant beings without senses or food. The
+      god shows him his universal form, telling him that the seers Ekata, Dvita and Trita came there and did
+      not see him, since none but one of exclusive devotion can.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.322.8-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.325.1-3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.1-12" }
+  - text: >-
+      Vaishampayana tells Janamejaya that this dharma of exclusive devotion was sung by the Lord himself
+      when Arjuna lost heart between the armies, and that Samkhya, Yoga, the Pancharatra, the Vedas and the
+      Pashupata are different systems whose common end is Narayana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.336.8-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.337.59-68" }
+  - text: >-
+      R. G. Bhandarkar found two accounts woven together. In the older one king Vasu Uparichara worships
+      Hari at a sacrifice where no animal is killed; in the later one the god is Vasudeva with his three
+      other forms. He took them for two stages of one religious reform.
+    grade: C
+    sources:
+      - { id: src.bhandarkar-1913-vaisnavism-saivism, locator: "pp. 4-8" }
+  - text: >-
+      S. K. Belvalkar notes a manuscript that ends the Shanti Parvan before this section begins, and finds
+      its grammar peculiar by comparison with the rest of the epic. He concludes that it was not at first an
+      integral part of the Mokshadharma, though the principles of the edition did not allow him to remove
+      it.
+    grade: B
+    sources:
+      - { id: src.belvalkar-1966-santiparvan-introduction, locator: "p. ccii" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.7" }
+sequence: { corpus: mahabharata, book: 12, order: 321 }
 relations:
   - kind: part-of
     target: text.mahabharata
   - kind: related-to
     target: text.pancaratra-samhitas
+  - kind: part-of
+    target: text.mokshadharma-parvan
+    note: "Chapters 12.321-339"
 tags:
   - itihasa
   - vaishnava

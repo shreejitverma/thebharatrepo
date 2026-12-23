@@ -1,0 +1,108 @@
+id: text.mokshadharma-parvan
+type: text
+kind: dharma
+names:
+  en: "Mokshadharma of the Shanti Parvan"
+  iast: "Mokṣadharmaparvan"
+  native: "मोक्षधर्मपर्वन्"
+  alternates:
+    - "Mokshadharma Parvan"
+    - "Mokshadharma"
+summary: >-
+  The Mokshadharma is the third and longest division of the Shanti Parvan of the Mahabharata (12.168-353), on
+  release from rebirth. Bhishma answers Yudhishthira with a large collection of older dialogues, in which
+  Brahmins, kings, demons, a merchant and a woman renouncer teach. Several of the dialogues expound Samkhya and
+  Yoga.
+summaries:
+  kids: >-
+    In this long part of the Mahabharata, Bhishma tells many old stories about how to be free from sorrow.
+    Some of the wisest teachers in them are a shopkeeper and a woman who travels alone.
+  teen: >-
+    The Mokshadharma is like a library of early Indian philosophy. A shopkeeper corrects a famous ascetic, a
+    woman defeats a king in debate about what freedom means, and a sage questions whether varnas are real at
+    all. The views do not all agree, and the text keeps them side by side.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+  - method: textual-internal
+    range: { earliest: "200 BCE", latest: "200 CE", precision: century, circa: true }
+    grade: C
+    label: "Hopkins: the period in which masses of didactic matter entered the epic"
+    sources:
+      - { id: src.hopkins-1901-great-epic-of-india, locator: "pp. 397-398" }
+    note: >-
+      Hopkins offers these dates in 1901 as provisional and only reasonably probable. He counts the Shanti
+      Parvan among the didactic books.
+claims:
+  - text: >-
+      Yudhishthira turns from the dharmas of kings to the best dharma for those in the stages of life, and
+      to the grief of losing wealth, wife, son or father. Bhishma replies that a person who sees how empty
+      the course of the world is becomes detached and strives for the release of the self.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.168.1-10" }
+  - text: >-
+      Teachers come from every side. The merchant Tuladhara of the scales teaches the ascetic Jajali that a
+      living that harms no creature, or as little as can be, is the highest dharma, and that he praises and
+      blames nobody.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.254.1-13" }
+  - text: >-
+      The woman renouncer Sulabha tests king Janaka's claim to be free. He charges her with mixing varnas,
+      stages of life and lineages by entering him through yoga. She answers that one who still asks whose
+      she is and where she comes from is not free, since the same constituents make up all beings, and the
+      king finds no reply.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.16-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.55-61" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.96-131" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.176-191" }
+  - text: >-
+      When Bhrigu assigns colours to the four varnas, Bharadvaja objects that the colours are mixed and that
+      all share the same passions and bodies. Bhrigu answers that all were first Brahmins and were divided
+      by their works, and defines Brahmin and Shudra by conduct.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.181.5-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.182.1-8" }
+  - text: >-
+      Yudhishthira asks Bhishma for the difference between Samkhya and Yoga and then for the Samkhya
+      teaching in full. Other dialogues treat the unmanifest, the perishable and the imperishable, and the
+      twenty-five principles.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.289.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.290.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.291.1-4" }
+  - text: >-
+      Belvalkar reports that the three divisions of the book, and this one above all, became subjects of
+      study in themselves, so that many manuscripts hold only one or two of them. Hopkins counted the Shanti
+      Parvan with the didactic books added to an older poem.
+    grade: B
+    sources:
+      - { id: src.belvalkar-1966-santiparvan-introduction, locator: "Introduction, first page" }
+      - { id: src.hopkins-1901-great-epic-of-india, locator: "p. 381" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.168.1" }
+sequence: { corpus: mahabharata, book: 12, order: 168 }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Shanti Parvan, 12.168-353" }
+  - { kind: related-to, target: person.bhishma, note: "The teacher" }
+  - { kind: related-to, target: person.yudhishthira, note: "The questioner" }
+  - { kind: related-to, target: text.apaddharma-parvan, note: "The division it follows" }
+  - { kind: related-to, target: text.samkhya-karika, note: "Later systematic text of the Samkhya" }
+tags: [mahabharata, philosophy, moksha, samkhya, yoga, shanti-parvan]
+review: { status: draft, author: claude-opus-5-6 }

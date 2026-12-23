@@ -1,0 +1,99 @@
+id: text.danadharma-parvan
+type: text
+kind: dharma
+names:
+  en: "Danadharma of the Anushasana Parvan"
+  iast: "Dānadharmaparvan"
+  native: "दानधर्मपर्वन्"
+  alternates:
+    - "Danadharma Parvan"
+    - "Danadharma"
+summary: >-
+  The Danadharma, the law of giving, is the main part of the Anushasana Parvan of the Mahabharata (13.1-152).
+  Bhishma, still on the bed of arrows, answers Yudhishthira's questions about gifts and those who deserve them,
+  and about much else: women and marriage, varna and teaching, cows, fasting, Shiva and Vishnu.
+summaries:
+  kids: >-
+    Yudhishthira asks Bhishma what the best gift is. Bhishma says that the best gifts are keeping others safe,
+    helping people in trouble, and giving water to someone who is thirsty.
+  teen: >-
+    This part of the epic is about giving, and it also records how people argued about women and social rank.
+    It contains bitter sayings against women and a demand that they be honoured, both in Bhishma's mouth.
+    Reading them side by side shows that the text does not speak with one settled voice.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      Yudhishthira cannot find peace while he sees Bhishma lying pierced and bleeding through his fault.
+      Bhishma tells him of Gautami, who will not let a hunter kill the snake that bit her son. Snake, Death
+      and Time each disclaim the deed, and Time lays it to the boy's own past acts.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.1.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.1.27-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.1.63-76" }
+  - text: >-
+      Asked which gift follows the giver beyond death, Bhishma puts first safety granted to all creatures,
+      help in distress, and giving what is asked to one who is thirsty and begs; he goes on to gifts of
+      gold, cows and land.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.58.1-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.61.1-2" }
+  - text: >-
+      On women the book speaks with more than one voice. Yudhishthira asks about their nature, and Bhishma
+      repeats the harsh sayings of the apsaras Panchachuda, who had first told Narada that a woman should
+      not speak ill of women, and agrees with them; he then adds that both good and bad are found, and that
+      good women are mothers of the world.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.38.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.40.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.43.18-20" }
+  - text: >-
+      Elsewhere Bhishma says that women are to be honoured by fathers, brothers and the husband's family,
+      that rites bear no fruit in a house where they are not, and also that a woman is guarded in turn by
+      father, husband and sons and does not have independence. Uma, asked by Shiva, describes a wife's
+      dharma as devotion to her husband as to a god.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.46.3-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.134.30-51" }
+  - text: >-
+      On teaching across varna Bhishma tells of a seer who came to grief after helping a Shudra ascetic with
+      a rite for the ancestors, and concludes that a Brahmin should not instruct a person of lower varna.
+      This stands beside the epic's story of the hunter of Mithila, in which a Brahmin is the pupil.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.10.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.10.58-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.10-18" }
+  - text: >-
+      P. V. Kane cites the sayings of Panchachuda among passages hostile to women in Sanskrit literature,
+      and the chapter on honouring them among those in their praise. He adds that some ancient writers
+      protested against such censure.
+    grade: B
+    sources:
+      - { id: src.kane-1941-history-of-dharmasastra-vol-2-part-1, locator: "pp. 575-578" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.1.1" }
+sequence: { corpus: mahabharata, book: 13, order: 1 }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Anushasana Parvan, 13.1-152" }
+  - { kind: related-to, target: person.bhishma, note: "The teacher" }
+  - { kind: related-to, target: person.yudhishthira, note: "The questioner" }
+  - { kind: related-to, target: event.bhishma-teaches-from-arrows, note: "The setting" }
+tags: [mahabharata, gift, dharma, anushasana-parvan]
+review: { status: draft, author: claude-opus-5-6 }
