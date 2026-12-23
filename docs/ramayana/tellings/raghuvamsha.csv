@@ -244,19 +244,19 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 243,Sharabhanga,Śarabhaṅga,being,rishi,13.45,637,person.sharabhanga,2,exists,"His grove, where he offered his body to the fire (13.45-46)."
 244,Mandakini,Mandākinī,place,river,13.48,594,site.mandakini,2,exists,By Chitrakuta (13.48).
 245,Atri,Atri,being,rishi,2.75,627,person.atri,2,exists,First in a simile: the sky bearing the light born of Atri's eye (2.75); his penance forest (13.50).
-246,Shyama banyan,Śyāma vaṭa,place,tree,13.53,,site.shyama-vata,3,exists,The banyan to which Sita had prayed (13.53). Named here as vaṭaḥ.
+246,Shyama banyan,Śyāma vaṭa,place,tree,13.53,498,site.shyama-vata,3,exists,The banyan to which Sita had prayed (13.53). Named here as vaṭaḥ.
 247,Confluence of Ganga and Yamuna,Gaṅgāyamunāsaṃgama,place,region,13.57,492,site.prayaga,2,exists,Described at length; bathing there frees from rebirth (13.54-58). Not named Prayaga in the text.
 248,City of the Nishada chief,Niṣādādhipateḥ pura,place,city,13.59,485,site.shringaverapura,2,exists,Where Rama put off his crest jewel and Sumantra wept (13.59). The ledger's Shringaverapura (row 485). Named here as niṣādādhipateḥ.
 249,Nishada chief,Niṣādādhipati,being,human,13.59,486,person.guha,3,exists,"Named only by his title, for his city (13.59). The ledger's Guha (row 486); a Nishada's boat takes Lakshmana and Sita over the Ganga at 14.52."
 250,Sumantra,Sumantra,being,human,13.59,26,person.sumantra,2,exists,Wept when Rama matted his hair (13.59); drives Sita and Lakshmana (14.47).
-251,Brahma's lake,Brāhma saras,place,lake,13.60,,site.manasa,3,exists,The source of the Sarayu (13.60). Named here as brāhmaṃ saraḥ.
+251,Brahma's lake,Brāhma saras,place,lake,13.60,96,site.manasa,3,exists,The source of the Sarayu (13.60). Named here as brāhmaṃ saraḥ.
 252,Rama meets his mothers and is crowned,,event,episode,14.1-20,1318,event.rama-abhisheka,1,exists,Rama and Lakshmana meet their mothers; Sita bows to them; consecration with waters brought by rakshasas and monkeys; entry into the city; Rama honours Kaikeyi; allies sent home; Pushpaka returned to Kubera (14.1-20).
 253,Rama's reign; Sita's pregnancy,,event,episode,14.21-30,,event.rama-reign-raghuvamsha,2,new,Rama rules and lives with Sita; she conceives and wishes to see the hermitages by the Ganga (14.21-30).
 254,Hermitages by the Bhagirathi,Bhāgīrathītīratapovana,place,forest,14.28,,node:bhagirathi-hermitages,3,new,Sita's pregnancy wish (14.28).
 255,The rumour and the abandonment of Sita,,event,episode,14.31-68,1467,event.sita-abandoned,1,exists,"A spy reports the citizens' talk; Rama resolves to give up Sita; Lakshmana takes her to the Ganga, crosses, tells her, and leaves her with her message for Rama (14.31-68)."
 256,Rama's spy,Apasarpa,being,human,14.31,1457,person.bhadra,3,exists,"Reports the talk about Sita (14.31-32). The e-text's bhadram can be read as an adjective or as the name Bhadra; Johnstone reads it as an epithet (a faithful squire, p. 140). The critical text names him Bhadra (ledger row 1457)."
 257,Valmiki,Vālmīki,being,rishi,14.45,1468,person.valmiki,1,exists,"Rama names his hermitage (14.45); hears Sita weeping and takes her in, recalling the first shloka (14.70-82); rites and names for the twins, teaches them his poem (15.31-34); presents Sita (15.69-80)."
-258,Valmiki's hermitage,Vālmīkipada,place,ashrama,14.45,,site.valmiki-ashrama,1,exists,"Where Sita is left (14.45, 14.79); Shatrughna stays a night (15.11); the twins born (15.13)."
+258,Valmiki's hermitage,Vālmīkipada,place,ashrama,14.45,1469,site.valmiki-ashrama,1,exists,"Where Sita is left (14.45, 14.79); Shatrughna stays a night (15.11); the twins born (15.13)."
 259,Ganga (goddess),Jahnor duhitṛ,being,deity,14.51,241,person.ganga,2,exists,"Jahnu's daughter, holding back Lakshmana with wave hands (14.51); jahnukanyā at 8.95."
 260,Earth (goddess),Dharitrī,being,deity,14.54,1532,person.bhumi,2,exists,"Sita's mother, who will not yet take her in (14.54-55); rises on a serpent throne and takes her to Patala (15.81-84). Earth as the kingdom is constant from 1.30; as a person here first."
 261,Valmiki shelters Sita,,event,episode,14.69-82,1471,event.sita-abandoned,1,exists,Valmiki comforts Sita and lodges her with the ascetic women (14.69-82).
@@ -277,9 +277,9 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 276,A brahmin's son dies; Shambuka beheaded,,event,episode,15.42-57,1495,event.shambuka-slain,1,exists,A brahmin lays his dead son at the gate; a voice says a wrong is abroad; Rama finds the shudra Shambuka at penance and beheads him; Agastya gives Rama the ocean's ornament; the child lives (15.42-57).
 277,Yama,Vaivasvata,being,deity,12.95,320,person.yama,3,exists,"First in a simile, Yama's thorny silk-cotton tree (12.95); Rama sets out to conquer him (15.45, 15.57). Named here as vaivasvata."
 278,Shambuka,Śambuka,being,human,15.50,1497,person.shambuka,2,exists,"A shudra practising penance head down; beheaded by Rama, he reaches the world of the good (15.49-53)."
-279,Agastya's ornament,Alaṃkāra,object,jewel,15.55,,artifact.agastya-ornament,2,exists,"The ocean's gift to Agastya, given to Rama (15.55-56), passed to Kusha and lost in the Sarayu (16.72-84)."
+279,Agastya's ornament,Alaṃkāra,object,jewel,15.55,1498,artifact.agastya-ornament,2,exists,"The ocean's gift to Agastya, given to Rama (15.55-56), passed to Kusha and lost in the Sarayu (16.72-84)."
 280,Rama's horse sacrifice; the twins sing; Sita returns to Earth,,event,episode,15.58-86,1527,event.sita-enters-earth,1,exists,Allies and sages come; the golden Sita; Kusha and Lava sing Valmiki's poem; Valmiki presents Sita; at her oath Earth takes her (15.58-86).
-281,Ramayana (Valmiki's poem),Rāmāyaṇa,object,text,15.63,,text.valmiki-ramayana,2,exists,"Composed by Valmiki and sung by the twins (15.33-34, 15.63-69)."
+281,Ramayana (Valmiki's poem),Rāmāyaṇa,object,text,15.63,1525,text.valmiki-ramayana,2,exists,"Composed by Valmiki and sung by the twins (15.33-34, 15.63-69)."
 282,Pracetas (father of Valmiki),Prācetasa,being,rishi,15.63,673,node:pracetas,3,new,"Named only through Valmiki's patronymic prācetasa (15.63, 15.70)."
 283,Kingdoms for the brothers' sons,,event,episode,15.87-91,1534,event.bharata-conquers-gandharva-country,1,exists,Bharata wins the gandharvas' country and installs Taksha and Pushkala; Lakshmana's sons get Karapatha (15.87-91).
 284,Yudhajit,Yudhājit,being,human,15.87,412,person.yudhajit,3,exists,At his message Rama gives Bharata the Sindhu country (15.87). His kinship to Bharata is not stated.
@@ -288,14 +288,14 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 287,Pushkala,Puṣkala,being,human,15.89,1538,person.pushkala,2,exists,"Bharata's son, king of the city named after him (15.89)."
 288,Angada (son of Lakshmana),Aṅgada,being,human,15.90,1543,person.angada-son-of-lakshmana,2,exists,"Lakshmana's son, lord in Karapatha (15.90)."
 289,Chandraketu,Candraketu,being,human,15.90,1544,person.chandraketu,2,exists,"Lakshmana's son, lord in Karapatha (15.90)."
-290,Karapatha,Kārāpatha,place,region,15.90,,site.karapatha,3,exists,Given to Lakshmana's sons (15.90). The critical text has Karapatha only in an episode title (ledger row 1542).
+290,Karapatha,Kārāpatha,place,region,15.90,1545,site.karapatha,3,exists,Given to Lakshmana's sons (15.90). The critical text names the country at 7.92.5 (ledger row 1545).
 291,Kala's visit; Lakshmana's death,,event,episode,15.92-96,1550,event.lakshmana-departs,1,exists,Kala comes as an ascetic with a condition of privacy; Lakshmana admits Durvasas for fear of his curse and gives up his body by yoga at the Sarayu (15.92-96).
 292,Kala,Kāla,being,deity,15.92,1350,person.kala,2,exists,"Time in an ascetic's guise, sent by Brahma (15.92-93)."
 293,Durvasas,Durvāsas,being,rishi,15.94,1473,person.durvasas,2,exists,Lakshmana admits him for fear of his curse (15.94).
 294,Rama installs Kusha and Lava and goes into the Sarayu,,event,episode,15.97-103,1564,event.rama-enters-sarayu,1,exists,"Rama sets Kusha at Kushavati and Lava at Sharavati, goes north with the citizens into the Sarayu, and Vishnu re-enters his own form, leaving Vibhishana and Hanuman on earth (15.97-103)."
 295,Kushavati,Kuśāvatī,place,city,15.97,1554,site.kushavati,2,exists,"Kusha's capital (15.97), left to brahmins when he returns to Ayodhya (16.25)."
 296,Sharavati,Śarāvatī,place,city,15.97,1555,site.shravasti,2,exists,Lava's capital (15.97). The critical text's Shravasti (ledger row 1555); the name differs.
-297,Goprataraka,Gopratara,place,tirtha,15.101,,site.gopratara,3,exists,The ford named from the crowding of those who followed Rama into the Sarayu (15.101).
+297,Goprataraka,Gopratara,place,tirtha,15.101,1566,site.gopratara,3,exists,The ford named from the crowding of those who followed Rama into the Sarayu (15.101).
 298,The goddess of Ayodhya calls Kusha back,,event,episode,16.1-24,,event.ayodhya-goddess-appears,1,new,The seven princes make Kusha their head; at midnight the deserted city's goddess appears and describes its ruin; Kusha agrees to return (16.1-24).
 299,Goddess of Ayodhya,Adhidevatā,being,deity,16.9,,node:ayodhya-adhidevata,2,new,The presiding deity of the deserted city who calls Kusha home (16.4-24); the city's deities attend Atithi's crowning (17.36).
 300,Pulindas,Pulinda,being,people,16.19,,node:pulindas,3,new,Forest people who bring gifts as Kusha crosses the Vindhya (16.32); in a simile at 16.19.
@@ -309,7 +309,7 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 308,Kusha dies fighting for Indra,,event,episode,17.5-7,,event.kusha-dies,2,new,"Kusha helps Indra, kills the daitya Durjaya and is killed by him; Kumudvati follows him; both are honoured in heaven (17.5-7)."
 309,Durjaya,Durjaya,being,daitya,17.5,,node:durjaya-daitya,3,new,The daitya Kusha kills and is killed by (17.5). Johnstone takes durjaya as a name (p. 174).
 310,Atithi crowned; his rule,,event,episode,17.8-81,,event.atithi-reign,2,new,The ministers crown Atithi; the rites and his dress; the model reign and horse sacrifice (17.8-81).
-311,Sudharma,Sudharmā,place,hall,17.27,,node:sudharma,3,new,"The gods' hall, to which Atithi's hall is compared (17.27)."
+311,Sudharma,Sudharmā,place,hall,17.27,500,node:sudharma,3,new,"The gods' hall, to which Atithi's hall is compared (17.27)."
 312,The later kings of Raghu's line,,event,episode,18.1-53,,event.raghuvamsha-later-kings,1,new,Twenty-one generations from Nishadha to Sudarshana in quick succession; Sudarshana crowned as a child (18.1-53).
 313,Princess of Nishadha,Naiṣadhasutā,being,human,18.1,,node:nishadha-princess,3,new,"Atithi's queen, daughter of the Nishadha king (18.1)."
 314,Nishadha,Niṣadha,being,human,18.1,,node:nishadha-raghuvamsha,3,new,"Son of Atithi, named after the mountain (18.1); grandson of Kusha (18.4)."
@@ -337,5 +337,5 @@ row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,ti
 336,Sudarshana (son of Dhruvasandhi),Sudarśana,being,human,18.35,,node:sudarshana-son-of-dhruvasandhi,2,new,"Crowned as a child of six (18.35-53); installs Agnivarna and retires to Naimisha (19.1). Homonym of Vasishtha's Sudarshana (ledger row 379), Shankhana's son before Raghu; not identified."
 337,Agnivarna's reign and death; the queen regent,,event,episode,19.1-57,,event.agnivarna-reign,1,new,"Agnivarna leaves rule to ministers, lives for pleasure, wastes away; the ministers burn him secretly and his pregnant queen rules for the unborn heir (19.1-57)."
 338,Agnivarna (son of Sudarshana),Agnivarṇa,being,human,19.1,,node:agnivarna-son-of-sudarshana,2,new,"Last king of the poem: given to pleasure, dies of consumption without a son, his pregnant queen ruling (19.1-57). Johnstone spells Agnivarma (p. 192). Homonym of Vasishtha's Agnivarna (ledger row 376), Sudarshana's son before Raghu; the father's name matches, the place in the line does not."
-339,Naimisha,Naimiṣa,place,forest,19.1,,site.naimisharanya,3,exists,Sudarshana retires there (19.1).
+339,Naimisha,Naimiṣa,place,forest,19.1,1522,site.naimisharanya,3,exists,Sudarshana retires there (19.1).
 340,Agnivarna's queen,Sahadharmacāriṇī,being,human,19.55,,node:agnivarna-queen,3,new,"Pregnant at his death, she rules as regent (19.55-57)."

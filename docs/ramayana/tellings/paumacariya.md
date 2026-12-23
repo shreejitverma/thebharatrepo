@@ -86,9 +86,9 @@ Rows and statements were written after each uddesa or pair of uddesas.
 | event | 79 | 62 | 21 | 162 |
 | all | 141 | 221 | 389 | 751 |
 
-- 125 rows are matched to a ledger row (60 beings, 49 events, 13 places, 3 objects); 116 rows name an entity the archive already has.
+- 137 rows are matched to a ledger row (62 beings, 49 events, 20 places, 6 objects); 116 rows name an entity the archive already has.
 - 451 statements: child-of 261, spouse-of 85, reborn-as 20, slain-by 18, pupil-of 16, kin-of 14, servant-of 13, boon-from 8, ally-of 7, friend-of 4, devotee-of 2, minister-of 2, charioteer-of 1.
-- Against `kinship.csv`: 37 same, 39 differs, 375 absent-in-ce (most statements concern figures the critical text does not have).
+- Against `kinship.csv`: 38 same, 40 differs, 373 absent-in-ce (most statements concern figures the critical text does not have).
 - Counts after the review below.
 
 ## Check

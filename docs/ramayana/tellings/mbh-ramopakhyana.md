@@ -75,11 +75,11 @@ The scan files, their URLs, times and hashes are kept with the desk's corpus (`c
 
 | Kind | Rows | Tier 1 | Tier 2 | Tier 3 | Matched to a ledger row | Archive entity exists |
 |---|---|---|---|---|---|---|
-| being | 121 | 32 | 49 | 40 | 91 | 95 |
+| being | 121 | 32 | 49 | 40 | 93 | 95 |
 | place | 27 | 10 | 12 | 5 | 25 | 24 |
 | object | 10 | 3 | 5 | 2 | 9 | 8 |
 | event | 74 | 33 | 37 | 4 | 67 | 67 |
-| total | 232 | 78 | 103 | 51 | 192 | 194 |
+| total | 232 | 78 | 103 | 51 | 194 | 194 |
 
 130 statements: 44 child-of, 22 slain-by, 14 sibling-of, 13 spouse-of, 9 minister-of, 7 friend-of, 7 boon-from, 4 cursed-by, 3 kin-of, 3 servant-of, 2 incarnation-of, 1 reborn-as and 1 charioteer-of; 45 are a character's assertion.
 Against the critical text: 83 `same`, 12 `differs`, 35 `absent-in-ce`.

@@ -93,13 +93,13 @@ Decisions:
 | Kind | Tier 1 | Tier 2 | Tier 3 | Total | Mapped to a ledger row |
 |------|-------:|-------:|-------:|------:|-----------------------:|
 | being | 32 | 62 | 75 | 169 | 111 |
-| place | 10 | 22 | 50 | 82 | 55 |
-| object | 3 | 13 | 6 | 22 | 12 |
+| place | 10 | 22 | 50 | 82 | 62 |
+| object | 3 | 13 | 6 | 22 | 14 |
 | event | 43 | 19 | 5 | 67 | 37 |
-| all | 88 | 116 | 136 | 340 | 215 |
+| all | 88 | 116 | 136 | 340 | 224 |
 
 214 rows name an entity that exists in the archive; 126 propose new ids.
-Of the 125 rows with no ledger row, most are figures and places the critical text does not have: Dilipa's queen Sudakshina, Nandini and Kumbhodara, Kautsa, Indumati, her brother Bhoja and the svayamvara kings, Priyamvada, Harini, Atithi, Kumuda and Kumudvati, the twenty-two kings of cantos 18 and 19, and the peoples of Raghu's conquest.
+Of the 116 rows with no ledger row, most are figures and places the critical text does not have: Dilipa's queen Sudakshina, Nandini and Kumbhodara, Kautsa, Indumati, her brother Bhoja and the svayamvara kings, Priyamvada, Harini, Atithi, Kumuda and Kumudvati, the twenty-two kings of cantos 18 and 19, and the peoples of Raghu's conquest.
 
 Statements: 219, of which 34 are spoken by a character.
 

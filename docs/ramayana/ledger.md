@@ -51,13 +51,13 @@ Every sweep was reviewed by an agent that had not built it, and each method note
 
 | Telling | Edition | Rows | Mapped to the ledger | Statements | Same | Differs | Not in the critical text |
 |---|---|---|---|---|---|---|---|
-| [`valmiki-vulgate`](tellings/valmiki-vulgate.md), the vulgate-only passages | Nirnaya Sagar, 1930 | 394 | 255 | 132 | 78 | 7 | 47 |
-| [`mbh-ramopakhyana`](tellings/mbh-ramopakhyana.md), Mahabharata 3.257-276 | Poona critical edition | 232 | 192 | 130 | 83 | 12 | 35 |
-| [`raghuvamsha`](tellings/raghuvamsha.md), Kalidasa | Johnstone, 1902 | 340 | 215 | 219 | 114 | 19 | 86 |
-| [`adhyatma`](tellings/adhyatma.md) | Baij Nath, 1913 | 603 | 502 | 472 | 365 | 11 | 96 |
+| [`valmiki-vulgate`](tellings/valmiki-vulgate.md), the vulgate-only passages | Nirnaya Sagar, 1930 | 394 | 257 | 132 | 78 | 7 | 47 |
+| [`mbh-ramopakhyana`](tellings/mbh-ramopakhyana.md), Mahabharata 3.257-276 | Poona critical edition | 232 | 194 | 130 | 83 | 12 | 35 |
+| [`raghuvamsha`](tellings/raghuvamsha.md), Kalidasa | Johnstone, 1902 | 340 | 224 | 219 | 114 | 19 | 86 |
+| [`adhyatma`](tellings/adhyatma.md) | Baij Nath, 1913 | 603 | 503 | 472 | 365 | 11 | 96 |
 | [`bhavabhuti-uttararamacarita`](tellings/bhavabhuti-uttararamacarita.md) | Belvalkar, 1915 | 138 | 110 | 56 | 31 | 1 | 24 |
-| [`dasaratha-jataka`](tellings/dasaratha-jataka.md), Jataka 461 | Fausboll, vol. 4 | 30 | 15 | 18 | 6 | 3 | 9 |
-| [`paumacariya`](tellings/paumacariya.md), Vimalasuri, uddesas 1-59 | Jacobi, Part I | 751 | 125 | 451 | 37 | 39 | 375 |
+| [`dasaratha-jataka`](tellings/dasaratha-jataka.md), Jataka 461 | Fausboll, vol. 4 | 30 | 17 | 18 | 6 | 3 | 9 |
+| [`paumacariya`](tellings/paumacariya.md), Vimalasuri, uddesas 1-59 | Jacobi, Part I | 751 | 137 | 451 | 38 | 40 | 373 |
 
 The vulgate's locators are at sarga level, because its verse numbers drift from the e-texts' by one in places; six unnumbered interpolated sargas are cited to the sarga before them.
 The Raghuvamsha's verse numbers are those of the standard Sanskrit text, since Johnstone's translation prints none.
