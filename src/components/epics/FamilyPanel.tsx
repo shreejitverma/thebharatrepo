@@ -8,7 +8,7 @@ import type { Entity } from '@/lib/content/schema';
 import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { langAttr } from '@/lib/content/translations';
-import { hubForCorpus, treeHref } from '@/lib/epics/hubs';
+import { HUBS, hubForCorpus, treeHref } from '@/lib/epics/hubs';
 import { spokenKin } from '@/lib/epics/spoken';
 import { hubData } from '@/lib/epics/hub-data';
 import { personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
@@ -92,9 +92,9 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   const drawn = tellings
     .map((id) => ({ id, family: familyInTelling(family, id) }))
     .find(({ family: f }) => [...f.parents, ...f.spouses, ...f.children, ...Object.values(spokenKin(f)).flat()].length > 0);
-  // The first of the person's hubs whose trees draw them: a figure of both epics may have kin in one only (Savitri).
-  const d = (e.corpus ?? [])
-    .flatMap((c) => hubForCorpus(c) ?? [])
+  // The first hub whose trees draw the person, their own corpora's before the rest: a figure one epic names may have
+  // kin only in the other, whose tree draws them beside that kin (Savitri, the wife of Satyavan).
+  const d = [...new Set([...(e.corpus ?? []).flatMap((c) => hubForCorpus(c) ?? []), ...HUBS])]
     .map((hub) => hubData(getGraph(), hub))
     .find((x) => x.combined.nodes.some((n) => n.id === e.id));
   let tree: string | undefined;

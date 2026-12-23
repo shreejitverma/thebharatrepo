@@ -88,7 +88,10 @@ describe('the family panel', () => {
   it('gives everyone a character gives kin to a drawing and a link to a tree that draws them, in the real archive', () => {
     const g = localizeGraph(loadContentUncached(), 'en');
     const kinship = kinshipOf(g);
-    const people = [...g.entities.values()].filter((e) => e.type === 'person' && e.corpus?.some((c) => HUBS.some((h) => h.corpus === c && Object.values(spokenKin(kinship.get(e.id))).flat().some((l) => hubHears(g, h)(l.telling)))));
+    // Whatever corpus the record lists: Savitri's names the Ramayana, and her kin are told in the Mahabharata.
+    const drawnIn = HUBS.map((h) => ({ hears: hubHears(g, h), drawn: new Set(hubData(g, h).combined.nodes.map((n) => n.id)) }));
+    const people = [...g.entities.values()].filter((e) => e.type === 'person' && drawnIn.some((h) => h.drawn.has(e.id) && Object.values(spokenKin(kinship.get(e.id))).flat().some((l) => h.hears(l.telling))));
+    expect(people.map((e) => e.id)).toContain('person.savitri');
     expect(people.length).toBeGreaterThan(0);
     for (const e of people) {
       const html = renderToStaticMarkup(createElement(FamilyPanel, { g, e, family: kinship.get(e.id)!, primary: primaryTellingOf(g, e)!, i18n: i18n('en') }));
