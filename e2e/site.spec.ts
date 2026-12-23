@@ -307,6 +307,11 @@ test.describe('navigation', () => {
     const errors = collectErrors(page);
     const failed: string[] = [];
     const payloads: string[] = [];
+    const prefetchedRecords: string[] = [];
+    page.on('request', (r) => {
+      const { pathname } = new URL(r.url());
+      if (/^\/(?:hi\/)?(?:archive|sources)(?:\/|$)/.test(pathname) && (r.method() === 'HEAD' || pathname.includes('/__next.') || r.headers()['next-router-prefetch'])) prefetchedRecords.push(`${r.method()} ${pathname}`);
+    });
     page.on('response', (r) => {
       const url = new URL(r.url());
       if (url.origin !== new URL(baseURL!).origin) return;
@@ -342,20 +347,67 @@ test.describe('navigation', () => {
       await page.locator(`main a[href^="${prefix}/archive/"]`).first().click();
       await expectUrl(page, new RegExp(`${prefix}/archive/[a-z-]+/[a-z0-9-]+$`));
       await settle();
+      // From the record to a connected record, to one of its sources, then back twice and forward once.
+      const visited = [page.url()];
+      for (const link of ['.relgraph__nodes a', 'main a.source-record']) {
+        const heading = await page.locator('h1').first().textContent();
+        await page.locator(link).first().click();
+        await expect(page.locator('h1').first()).not.toHaveText(heading!);
+        await settle();
+        visited.push(page.url());
+      }
+      expect(new URL(visited[2]).pathname).toMatch(new RegExp(`^${prefix}/sources/`));
+      await page.goBack();
+      await expect(page).toHaveURL(visited[1]);
+      await page.goBack();
+      await expect(page).toHaveURL(visited[0]);
+      await page.goForward();
+      await expect(page).toHaveURL(visited[1]);
+      await page.goBack();
+      await expect(page).toHaveURL(visited[0]);
       await page.goBack();
       await expectUrl(page, new RegExp(`${history}/[a-z0-9-]+$`));
       expect(await softNavigated(), `${home}: every navigation stayed in the page`).toBe(true);
     }
 
+    // The links the Kaalchakra's panel renders in the browser, which the build cannot check in a payload.
+    await page.goto('/kaalchakra?id=person.rama');
+    await page.evaluate(() => ((window as unknown as { __softNav?: boolean }).__softNav = true));
+    await page.waitForLoadState('networkidle');
+    await page.locator('.kc-panel a.btn--primary').click();
+    await expectUrl(page, /\/archive\/person\/rama$/);
+    await settle();
+    expect(await softNavigated()).toBe(true);
+
     await page.waitForLoadState('networkidle');
     expect(failed).toEqual([]);
     expect(hostErrors()).toEqual([]);
+    // No link prefetches an archive or source page, whose segment files the Cloudflare build leaves out
+    // (removeUnprefetchedSegments in scripts/build-cloudflare.ts). `next start` serves a prefetch from the page's own URL.
+    expect(prefetchedRecords).toEqual([]);
     if (CLOUDFLARE) {
       // The export's router fetches the route tree and segment files to prefetch, never the whole-page copy.
       expect(payloads.some((p) => p.endsWith('/__next._tree.txt'))).toBe(true);
       expect(payloads.some((p) => p.endsWith('.__PAGE__.txt'))).toBe(true);
       expect(payloads.filter((p) => p.endsWith('/__next._full.txt'))).toEqual([]);
     }
+  });
+
+  test('a page payload the host does not have falls back to a full page load', async ({ page }) => {
+    await page.goto('/archive/person/rama');
+    await page.waitForLoadState('networkidle');
+    const link = page.locator('.relgraph__nodes a').first();
+    const target = new URL((await link.getAttribute('href'))!, page.url()).pathname;
+    // As after a deployment that dropped the page's payload: the router's own request finds nothing.
+    await page.route(
+      (url) => url.pathname === `${target}.txt` || url.pathname === target,
+      (route) => (route.request().resourceType() === 'fetch' ? route.fulfill({ status: 404, contentType: 'text/html', body: '<!DOCTYPE html>' }) : route.continue()),
+    );
+    await page.evaluate(() => ((window as unknown as { __softNav?: boolean }).__softNav = true));
+    await link.click();
+    await page.waitForFunction(() => !(window as unknown as { __softNav?: boolean }).__softNav);
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await page.evaluate(() => document.contentType)).toBe('text/html');
   });
 
   test('every main navigation link is shown whole, on one row from a 768 px tablet up', async ({ page }) => {
