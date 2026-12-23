@@ -39,6 +39,14 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.40" }
+  - bond: boon-from
+    target: person.surya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.163.5-9" }
+    note: >-
+      Told by the gandharva Chitraratha: the Sun, won over by the king's austerity, gives him Tapati through
+      Vasishtha.
 tags:
   - mahabharata
   - lunar-line

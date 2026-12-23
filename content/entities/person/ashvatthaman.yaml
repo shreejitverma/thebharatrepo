@@ -100,6 +100,24 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.8-12" }
     note: To wander for three thousand years through lonely places, shunned and diseased.
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.26-29" }
+    note: Made leader of one of the armies of Duryodhana's host.
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.7.64-65" }
+    note: Before the night raid Shiva gives him a sword and enters his body.
+  - bond: cursed-by
+    target: person.vyasa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.16-17" }
+    note: Vyasa confirms Krishna's curse for the cruelty of the deed.
 tags:
   - mahabharata
   - teacher

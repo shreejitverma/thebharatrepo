@@ -65,6 +65,11 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.12-14" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.27.34" }
+  - bond: charioteer-of
+    target: person.surya
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.21*259" }
 tags:
   - ramayana
   - bird

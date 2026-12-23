@@ -32,6 +32,12 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.17" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.25" }
+bonds:
+  - bond: pupil-of
+    target: person.brihaspati
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.213.26" }
 tags:
   - mahabharata
   - yadava

@@ -71,18 +71,20 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6" }
-  - bond: kin-of
-    target: person.vinata
-    relation: sibling
-    telling: mbh-ce
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.5-6" }
   - bond: boon-from
     target: person.kashyapa
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.6-10" }
     note: He grants her the thousand serpent sons she asks for.
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.12-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.14.5" }
 tags:
   - ramayana
   - deity

@@ -36,6 +36,11 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.104.14" }
+  - bond: friend-of
+    target: person.dhritarashtra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.293.1" }
 tags:
   - mahabharata
   - kuru

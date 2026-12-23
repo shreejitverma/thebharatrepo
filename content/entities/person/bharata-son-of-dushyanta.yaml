@@ -88,6 +88,12 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.68.72" }
     note: Before his court Dushyanta says he does not know the boy as his son.
+  - bond: boon-from
+    target: person.bharadvaja
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.18" }
+    note: After great sacrifices he obtains his son Bhumanyu from Bharadvaja.
 tags:
   - mahabharata
   - lunar-line

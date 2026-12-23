@@ -21,6 +21,20 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.8.1" }
+bonds:
+  - bond: spouse-of
+    target: person.chyavana
+    telling: mbh-ce
+    marriage: given by her father, King Sharyati, to appease the seer she had hurt
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.24-27" }
+    note: Told by the seer Lomasha to the Pandavas on their pilgrimage.
+  - bond: spouse-of
+    target: person.chyavana
+    telling: mbh-ce
+    speaker: person.draupadi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.20.7" }
 tags:
   - mahabharata
   - bhrigu-line

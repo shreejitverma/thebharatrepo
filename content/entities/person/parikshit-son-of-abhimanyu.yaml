@@ -71,6 +71,41 @@ bonds:
     event: event.parikshit-killed-by-takshaka
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.40.5" }
+  - bond: child-of
+    target: person.abhimanyu
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.90-92" }
+  - bond: child-of
+    target: person.uttara-daughter-of-virata
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.90-92" }
+  - bond: pupil-of
+    target: person.kripa
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.1.13" }
+    note: >-
+      Leaving the throne, Yudhishthira gives him to Kripa as a pupil; Janamejaya's ministers also say he learned
+      archery from Kripa (1.45.11).
+  - bond: pupil-of
+    target: person.kripa
+    status: foretold
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.16.13" }
+  - bond: boon-from
+    target: person.krishna
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.68.16-24" }
+    note: Stillborn from the weapon of Ashvatthaman, he stirs to life when Krishna swears by his own truth.
 tags:
   - mahabharata
   - kuru

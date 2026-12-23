@@ -52,6 +52,12 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.22.5-10" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.63" }
 tags:
   - mahabharata
   - magadha
