@@ -105,7 +105,7 @@ describe('open data export', () => {
     expect(fs.readdirSync(temp).sort()).toEqual([...DATA_FILES, 'manifest.json'].sort());
 
     const archive = JSON.parse(contents('archive.json'));
-    expect(archive).toMatchObject({ schemaVersion: 5, license: 'CC BY-SA 4.0', corrections: [] });
+    expect(archive).toMatchObject({ schemaVersion: 6, license: 'CC BY-SA 4.0', corrections: [] });
     expect(archive.entities.map((e: { id: string }) => e.id)).toEqual(['event.thing', 'person.someone']);
     expect(archive.articles[0]).not.toHaveProperty('body');
     expect(archive.articles[0].inlineCitations).toEqual([{ id: 'src.doe-2001-a-book', locator: 'p. 12' }, { id: 'src.doe-2001-a-book' }]);

@@ -1041,6 +1041,7 @@ battle:
 
 - Only an event carries `battle`.
 - A commander is an existing person, listed once per side.
+- A `side` is the slug of a side in the war's order of battle, when the war has one (section 28).
 - A formation cites at least one source with a locator, and its optional `concept` is an existing entity.
 - The note is translatable.
 - A death on that day is a `slain-by` bond with `event` naming the day (section 18.1).
@@ -1074,10 +1075,56 @@ names:
 
 ## 27. Kinship on the machine surfaces
 
-- The open data export `archive.json` is schema version 5.
-  It carries each entity's `bonds`, `origin`, `corpus`, `attested`, `sequence`, `battle` and `datingProfile` as authored, with a profile line already expanded into datings, and the lists `tellings`, `lineages`, `clusters`, `corpora`, `houses` and `datingProfiles`.
+- The open data export `archive.json` is schema version 6.
+  It carries each entity's `bonds`, `origin`, `corpus`, `attested`, `sequence`, `battle` and `datingProfile` as authored, with a profile line already expanded into datings, and the lists `tellings`, `lineages`, `clusters`, `corpora`, `houses`, `datingProfiles` and `ordersOfBattle`.
   It carries nothing derived, and no locator shape.
 - The Markdown rendition of a person's page has a Family section: an Origin line, the derived groups, the other bonds, then "Said by a character" for asserted bonds and "Denied, conditional or foretold" for qualified ones.
 - The MCP tool and A2A skill `get_family` return the same groups, with `asserted` and `qualified` apart from the family, a `contested` flag on a contested tie, and the `origin`.
   With a `telling` they also return `ancestry`: the paths up to the root of each recited line.
 - `get_lineage` takes a lineage id, a house id or the entity id of an older house, and returns every recitation and catalogue of the house, with the alignment of its recitations.
+
+## 28. The order of battle
+
+`content/mahabharata/order-of-battle.yaml` holds one row per war: its sides, how many akshauhinis each has, who commands, who comes with troops, and who joins neither side.
+
+```yaml
+- war: event.<the war, which its days are part-of>
+  unit:
+    telling: mbh-ce
+    note: <what the telling counts as one akshauhini>
+    sources: [{ id: src.<a registered edition>, locator: "<place>" }]
+  sides:
+    - side: <side slug>
+      name: { en: <Name>, iast: <IAST>, native: <Devanagari> }
+      strength:
+        - { telling: mbh-ce, akshauhinis: 7, sources: [...], note: <optional> }
+      leaders:
+        - person: person.<a person with a record>
+          realm: { en: <Realm>, iast: <IAST>, native: <Devanagari> }
+          telling: mbh-ce
+          sources: [...]                                  # where the telling puts the leader on this side
+          akshauhinis: { count: 1, sources: [...] }       # where it counts the troops
+          command: { of: division, sources: [...] }       # host or division
+          note: <a qualification the text itself makes>
+        - name: { en: <Name>, iast: <IAST>, native: <Devanagari> }
+          telling: mbh-ce
+          sources: [...]
+  apart:
+    - { person: person.<someone who joins neither side>, telling: mbh-ce, sources: [...], note: <optional> }
+```
+
+- Every statement names its telling and cites at least one source with a locator.
+  A leader's row needs at least one of `sources`, `akshauhinis` and `command`.
+- A leader is a `person` with a record or, without one, a `name`; never both.
+  A name-only leader has no page.
+  When a record is entered, replace `name` with `person`: `content:validate` warns when a name-only leader's name is now a person's.
+- What a telling says of one leader on one side goes in one row.
+  A second telling's statement is a row of its own.
+- `strength` is the telling's own total, at most one per telling.
+  Never add the parts up: where they do not come to the total, say so in the note.
+- Leave `akshauhinis` out where the telling describes a host without counting it.
+- `realm` is a name only.
+  It never links to a historical polity of the same name.
+- The `side` slugs are the ones the `battle` blocks of the war's days use, and a day that names any other side is rejected.
+- Notes are not translatable yet, and a page in Hindi marks them as English.
+  A `native` name is shown there in place of the English one.

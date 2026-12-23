@@ -49,7 +49,7 @@ const names = (lines: Line[]) => lines.map((l) => l.name);
 describe('the open data export from schema version 4 on', () => {
   it('the Worker reads the version the exporter writes', () => {
     expect(ARCHIVE_SCHEMA_VERSION).toBe(DATA_SCHEMA_VERSION);
-    expect(exported.schemaVersion).toBe(5);
+    expect(exported.schemaVersion).toBe(6);
   });
 
   it('carries the registries of corpora, houses and dating profiles', () => {

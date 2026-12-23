@@ -15,7 +15,7 @@ import {
 } from '../src/lib/content/open-data';
 import {
   ArticleFrontmatterSchema, CATEGORIES, ClusterSchema, CorpusSchema, CorrectionSchema, DatingProfileSchema, DebateSchema, EntitySchema, HouseSchema, LearningPathSchema, LineageSchema,
-  SLUG, SOURCE_ID, SourceSchema, TellingSchema,
+  ORDER_OF_BATTLE_FILE, OrderOfBattleSchema, SLUG, SOURCE_ID, SourceSchema, TellingSchema,
 } from '../src/lib/content/schema';
 import {
   ArticleTranslationFrontmatterSchema, EntityTranslationSchema, LearningPathTranslationSchema, SourceTranslationSchema,
@@ -89,6 +89,8 @@ const ArchiveSchema = z.strictObject({
   houses: z.array(HouseSchema),
   /** The traditional reckonings and phases an entity's `datingProfile` names; the entity's datings already hold the expanded result. */
   datingProfiles: z.array(DatingProfileSchema),
+  /** The order of battle of each war that has one: sides, akshauhinis, leaders, and those who joined neither side. */
+  ordersOfBattle: z.array(OrderOfBattleSchema),
   translations: TranslationsSchema,
 });
 
@@ -139,6 +141,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const corpora = [...graph.corpora.values()];
   const houses = [...graph.houses.values()];
   const datingProfiles = [...graph.datingProfiles.values()];
+  const ordersOfBattle = [...graph.ordersOfBattle.values()];
   // Every usable translation (see assembleTranslations): a stale one that no longer fits its record is not exported.
   const translations = Object.fromEntries(
     [...graph.translations].sort(([a], [b]) => compare(a, b)).map(([locale, set]) => [
@@ -179,7 +182,7 @@ function artifactContents(graph: ContentGraph<ArticleMetadata>, commit: ContentC
   const csvOptions = { header: true, record_delimiter: 'windows' } as const;
   const files: Record<DataFile, string> = {
     'archive.json': json(ArchiveSchema.parse({
-      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, translations,
+      schemaVersion: DATA_SCHEMA_VERSION, license: DATA_LICENSE, entities, sources, articles, corrections, debates, learningPaths, tellings, lineages, clusters, corpora, houses, datingProfiles, ordersOfBattle, translations,
     })),
     'entities.csv': csv(entities.map((entity) => ({
       id: entity.id, type: entity.type, kind: entity.kind, name: entity.names.en, primaryDate: summarizeDatings(entity.datings),
@@ -268,6 +271,7 @@ export function verifyDataExport(dir: string, current: ContentGraph<ArticleMetad
     corpora: imported.corpora.map((data) => ({ data, file: 'content/corpora.yaml' })),
     houses: imported.houses.map((data) => ({ data, file: 'content/houses.yaml' })),
     datingProfiles: imported.datingProfiles.map((data) => ({ data, file: 'content/dating-profiles.yaml' })),
+    ordersOfBattle: imported.ordersOfBattle.map((data) => ({ data, file: `content/${ORDER_OF_BATTLE_FILE}` })),
     translations: Object.entries(imported.translations).flatMap(([code, set]): TranslationRecord[] => {
       const locale = code as Locale;
       const dir = `content/i18n/${locale}`;

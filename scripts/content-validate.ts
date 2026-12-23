@@ -5,6 +5,7 @@
  */
 
 import { loadContentUncached } from '../src/lib/content/load';
+import { orderStatements } from '../src/lib/content/order-of-battle';
 import { GRADES, KINDS, citationId, isTraditional } from '../src/lib/content/schema';
 
 const g = loadContentUncached();
@@ -29,6 +30,7 @@ if (report) {
   for (const t of g.tellings.values()) for (const id of t.editions) cited.add(id);
   for (const l of g.lineages) for (const s of [l.source, ...(l.sharedBonds ?? []).flatMap((b) => b.sources ?? [])]) cited.add(s.id);
   for (const p of g.datingProfiles.values()) for (const r of p.reckonings) for (const s of r.sources) cited.add(citationId(s));
+  for (const o of g.ordersOfBattle.values()) for (const st of orderStatements(o)) for (const s of st.sources) cited.add(s.id);
   for (const a of g.articles) {
     for (const c of a.inlineCitations) cited.add(c.id);
     for (const d of a.datings) for (const s of d.sources) cited.add(citationId(s));

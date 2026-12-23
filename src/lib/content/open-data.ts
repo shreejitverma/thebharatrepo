@@ -30,8 +30,11 @@ import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
  * Version 5 added the optional house field `root`, the person a house begins with: the root and the persons descended
  * from the root through household parentage belong to that house. Every field of version 4 is unchanged, and a record
  * without the new field is byte for byte what version 4 wrote.
+ *
+ * Version 6 added the top-level list `ordersOfBattle`: for a war, its sides, their akshauhinis, their leaders and those
+ * who joined neither side, each statement with its telling and place. Every field of version 5 is unchanged.
  */
-export const DATA_SCHEMA_VERSION = 5;
+export const DATA_SCHEMA_VERSION = 6;
 export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */
@@ -44,7 +47,7 @@ export const DATA_FILES = {
   'archive.json': {
     label: 'Full archive',
     format: 'JSON',
-    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses and dating profiles, and the translations of these records.',
+    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle, and the translations of these records.',
   },
   'entities.csv': {
     label: 'Entities',

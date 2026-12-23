@@ -39,6 +39,7 @@ export function familyRecords(): ContentRecords {
     corpora: [...records.corpora!.filter(({ data }) => own(data.id)), ...contentCorpora(named)],
     houses: [],
     datingProfiles: [],
+    ordersOfBattle: [],
     locatorShapes: [],
   };
 }
