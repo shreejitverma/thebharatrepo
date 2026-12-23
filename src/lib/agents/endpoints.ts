@@ -10,8 +10,8 @@
  *   AI_CATALOG_PATH, ARD_PATH                       the AI Catalog (ARD manifest) naming every interface
  *   AGENT_SKILLS_INDEX_PATH, agentSkillPath()       the Agent Skills Discovery index and its SKILL.md files
  *
- * Worker endpoints (answered only by the Cloudflare Worker; on Vercel they are 404 until the cutover in
- * docs/deploy/cloudflare.md):
+ * Worker endpoints (answered only by the Cloudflare Worker, which serves production; a Vercel build answers them with
+ * 404, docs/deploy/cloudflare.md):
  *   MCP_PATH          the remote MCP server (Streamable HTTP)
  *   SEARCH_PATH       Search for Agents: GET ?q= returns Markdown results
  *   A2A_PATH          the A2A agent (JSON-RPC)

@@ -20,7 +20,7 @@
  *
  * Every link in these files resolves on the static build, except the endpoints the Cloudflare Worker answers in code
  * (./endpoints.ts, WORKER_ENDPOINTS), which answer only where the Worker serves the site. They are listed on both
- * hosts because the files describe the site as it is served after the move to Cloudflare
+ * hosts because the files describe the site as production, the Worker, serves it
  * (docs/deploy/cloudflare.md, "Agent endpoints before the cutover").
  */
 

@@ -4,7 +4,7 @@
  *
  *   npx tsx scripts/oauth-keygen.ts | npx wrangler secret put OAUTH_SIGNING_KEY
  *
- * Rotation (docs/deploy/cloudflare.md, "OAuth"): before replacing the secret, copy the current key's public part into
+ * Rotation (docs/deploy/cloudflare.md, "Secrets and owner steps"): before replacing the secret, copy the current key's public part into
  * OAUTH_PREVIOUS_KEYS (a JSON array of public JWKs) so tokens it signed stay valid until they expire (30 days for
  * refresh tokens and identity assertions), then remove it. `--public` prints the public JWK of a private one read from
  * standard input, for that step:
