@@ -53,7 +53,7 @@
           telling: mbh-ce
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.1-6" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.2-3" }] }
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
-        - name: { en: "Dhrishtaketu", iast: "Dhṛṣṭaketu", native: "धृष्टकेतु" }
+        - person: person.dhrishtaketu-son-of-shishupala
           realm: { en: "Chedi", iast: "Cedi", native: "चेदि" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.8-9" }]
@@ -78,7 +78,7 @@
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.8" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.8" }] }
           note: >-
             Called the son of Jarasandha; 5.56.8 names him by that descent only. The Karna Parvan counts a Jayatsena, son of Jarasandha, among the dead of Duryodhana's side (8.4.31).
-        - name: { en: "Chekitana", iast: "Cekitāna", native: "चेकितान" }
+        - person: person.chekitana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.17" }]
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.2-3" }] }
@@ -175,15 +175,15 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.2-5" }]
           note: >-
             The verse speaks of one warrior, the maternal uncle of Bhima.
-        - name: { en: "Yudhamanyu", iast: "Yudhāmanyu", native: "युधामन्यु" }
+        - person: person.yudhamanyu
           realm: { en: "Panchala", iast: "Pañcāla", native: "पञ्चाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.3" }]
-        - name: { en: "Uttamaujas", iast: "Uttamaujas", native: "उत्तमौजस्" }
+        - person: person.uttamaujas
           realm: { en: "Panchala", iast: "Pañcāla", native: "पञ्चाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.3" }]
-        - name: { en: "Satyajit", iast: "Satyajit", native: "सत्यजित्" }
+        - person: person.satyajit-of-panchala
           realm: { en: "Panchala", iast: "Pañcāla", native: "पञ्चाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.22-23" }]
@@ -276,7 +276,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.30-33" }]
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.19-20" }] }
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
-        - name: { en: "Sudakshina", iast: "Sudakṣiṇa", native: "सुदक्षिण" }
+        - person: person.sudakshina
           realm: { en: "Kamboja", iast: "Kāmboja", native: "काम्बोज" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.1-3" }]
@@ -301,7 +301,7 @@
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
           note: >-
             He refuses to fight while Bhishma lives (5.153.25).
-        - name: { en: "Bhurishravas", iast: "Bhūriśravas", native: "भूरिश्रवस्" }
+        - person: person.bhurishravas
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.28-29" }]
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.16" }] }
@@ -313,17 +313,17 @@
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.1-2" }]
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
-        - name: { en: "Bahlika", iast: "Bāhlīka", native: "बाह्लीक" }
+        - person: person.bahlika-son-of-pratipa
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.28-29" }]
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.28-29" }] }
-        - name: { en: "Vinda of Avanti", iast: "Vinda", native: "अवन्ति के विन्द" }
+        - person: person.vinda-of-avanti
           realm: { en: "Avanti", iast: "Avanti", native: "अवन्ति" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.6-8" }]
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }] }
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
-        - name: { en: "Anuvinda of Avanti", iast: "Anuvinda", native: "अवन्ति के अनुविन्द" }
+        - person: person.anuvinda-of-avanti
           realm: { en: "Avanti", iast: "Avanti", native: "अवन्ति" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.6-8" }]
@@ -338,12 +338,12 @@
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
           note: >-
             The verse calls him only a king. A Jayatsena of Magadha comes to Yudhishthira at 5.19.8.
-        - name: { en: "Brihadbala", iast: "Bṛhadbala", native: "बृहद्बल" }
+        - person: person.brihadbala
           realm: { en: "Kosala", iast: "Kosala", native: "कोसल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.18-19" }]
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.33-35" }] }
-        - name: { en: "Bhagadatta", iast: "Bhagadatta", native: "भगदत्त" }
+        - person: person.bhagadatta
           realm: { en: "Pragjyotisha", iast: "Prāgjyotiṣa", native: "प्राग्ज्योतिष" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.35-38" }]
@@ -368,10 +368,10 @@
         - person: person.duhshasana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.162.19-22" }]
-        - name: { en: "Lakshmana, son of Duryodhana", iast: "Lakṣmaṇa", native: "दुर्योधन-पुत्र लक्ष्मण" }
+        - person: person.lakshmana-son-of-duryodhana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.14-16" }]
-        - name: { en: "The son of Duhshasana", native: "दुःशासन का पुत्र" }
+        - person: person.son-of-duhshasana
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.163.14-16" }]
           note: >-
@@ -391,7 +391,7 @@
         - name: { en: "Satyavrata", iast: "Satyavrata", native: "सत्यव्रत" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.21-22" }]
-        - name: { en: "Vrishasena", iast: "Vṛṣasena", native: "वृषसेन" }
+        - person: person.vrishasena
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.23" }]
           note: >-
@@ -403,7 +403,7 @@
         - name: { en: "Satyavat", iast: "Satyavat", native: "सत्यवत्" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.30-32" }]
-        - name: { en: "Alayudha", iast: "Alāyudha", native: "अलायुध" }
+        - person: person.alayudha
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.33-34" }]
           note: >-
