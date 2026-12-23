@@ -1,0 +1,73 @@
+id: event.half-golden-mongoose
+type: event
+kind: event
+names:
+  en: The half-golden mongoose at the horse sacrifice
+  iast: Nakulākhyāna
+  native: नकुलाख्यान
+  alternates:
+    - The golden mongoose
+    - The half-golden mongoose
+summary: >-
+  In the Ashvamedhika Parvan of the Mahabharata, a mongoose with one golden side comes out of its burrow when
+  Yudhishthira's horse sacrifice is over and tells the brahmins that it was not worth a measure of barley meal. He
+  tells of a starving family at Kurukshetra who gave their last food to a guest, and whose gift turned half his body
+  to gold. He has gone from sacrifice to sacrifice since, hoping in vain to turn the other half.
+summaries:
+  kids: >-
+    A mongoose who was half gold came to the king's great sacrifice and said it was not as good as a handful of
+    flour. Long ago a very poor family had given all their food to a hungry guest. Touching what was left had turned
+    half of the mongoose to gold. Not even a king's riches could turn the other half.
+  teen: >-
+    Right after describing mountains of food and rivers of gold, the epic lets an animal laugh at them. The mongoose
+    measures a gift by what it costs the giver and by how honestly it was earned, not by its size. The story does
+    not cancel the king's sacrifice, but it refuses to let wealth stand in for goodness.
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      When the gifts have been given and flowers are falling on Yudhishthira, a mongoose with a golden side comes
+      from his burrow and says in a human voice that the sacrifice does not equal a measure of barley meal given by
+      a brahmin of Kurukshetra who lived by gleaning. The brahmins ask him to explain.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.92.4-22" }
+  - text: >-
+      In a famine the gleaner, his wife, son and daughter-in-law had divided a little barley meal when a hungry
+      guest came. One after another each gave up a share until he was satisfied. He was Dharma in human form; he
+      told them that no number of royal consecrations and horse sacrifices equalled their gift, and sent all four to
+      heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.2-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.28-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.39-42" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.54-59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.78-82" }
+  - text: >-
+      Traces of the meal, the water and the fallen heavenly flowers turned the mongoose's head and half his body to
+      gold, but this sacrifice changed nothing. The text then explains that he was Anger, who once spoiled the milk
+      Jamadagni had set aside for his ancestors; they made him a mongoose until he should disparage Dharma, and
+      since Yudhishthira is Dharma, his words set him free.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.93.83-90" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.96.3-15" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.92.5" }
+sequence: { corpus: mahabharata, book: 14, order: 92 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: event.yudhishthira-horse-sacrifice }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.dharma }
+  - { kind: related-to, target: person.jamadagni }
+tags:
+  - mahabharata
+  - ashvamedha
+  - gift
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,79 @@
+id: event.bhishma-dies-on-the-bed-of-arrows
+type: event
+kind: event
+names:
+  en: Bhishma gives up his life on the bed of arrows
+  iast: Bhīṣmasvargārohaṇa
+  native: भीष्मस्वर्गारोहण
+  alternates:
+    - "Bhishma's death"
+    - Death of Bhishma
+    - Bhishma Svargarohana
+summary: >-
+  In the Anushasana Parvan of the Mahabharata, Yudhishthira returns to Bhishma when the sun has turned north, as the
+  old man had asked. After fifty-eight nights on the arrows Bhishma takes leave of Dhritarashtra, Krishna and the
+  Pandavas and releases his life by yoga. The Pandavas cremate him, and his mother Ganga rises from her waters to
+  mourn him until Krishna and Vyasa console her.
+summaries:
+  kids: >-
+    Bhishma had a gift: he could choose when to die. He waited on his bed of arrows until the sun began its journey
+    north. Then he said goodbye, told everyone to hold on to truth, and peacefully let go of his life. His mother,
+    the river Ganga, rose from the water and wept, and Krishna comforted her.
+  teen: >-
+    Bhishma's death is told as an act of control, not defeat: as his breath leaves each limb, the arrows drop out of
+    it. The question of who killed him stays open to the last. Ganga grieves that Shikhandi brought down the man
+    Parashurama could not beat; Krishna answers that it was Arjuna, and that in the end no one could have killed him
+    against his will.
+region: Kurukshetra and the bank of the Ganga in epic geography
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma tells Yudhishthira to come back when the sun turns north. When he does, Bhishma says that fifty-eight
+      nights on the sharp arrows have passed like a hundred years. He asks Dhritarashtra to look after Pandu's sons
+      as his own, asks Krishna's leave and receives it, and tells them all to strive for truth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.152.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.153.5-48" }
+  - text: >-
+      Bhishma falls silent and holds his breath in stages by yoga. As it leaves each limb, that limb is freed of
+      arrows, until his life breaks out through the crown of his head and rises into the sky like a great meteor.
+      The Pandavas, Vidura and Yuyutsu build the pyre, and the Kurus burn him and offer water in the Ganga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.1-17" }
+  - text: >-
+      Ganga rises from the water weeping that the man Parashurama could not defeat has been killed by Shikhandi.
+      Krishna tells her that her son was a Vasu born as a man through a curse, that Arjuna and not Shikhandi struck
+      him down in battle, and that he went to heaven by his own will and has rejoined the Vasus.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.18-33" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.152.1" }
+sequence: { corpus: mahabharata, book: 13, order: 152 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.ganga }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.yuyutsu }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.shikhandi }
+  - { kind: related-to, target: person.parashurama }
+  - { kind: related-to, target: event.bhishma-teaches-from-arrows }
+  - { kind: related-to, target: event.bhishma-vow }
+tags:
+  - mahabharata
+  - kuru
+  - bhishma
+review:
+  status: draft
+  author: claude-opus-5-6

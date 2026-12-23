@@ -1,0 +1,73 @@
+id: event.yudhishthira-refuses-to-abandon-the-dog
+type: event
+kind: event
+names:
+  en: Yudhishthira will not enter heaven without the dog
+  iast: Yudhiṣṭhirasya śvaparīkṣā
+  native: युधिष्ठिरस्य श्वपरीक्षा
+  alternates:
+    - Yudhishthira and the dog
+    - "Yudhishthira's dog"
+summary: >-
+  In the Mahaprasthanika Parvan of the Mahabharata, Indra comes with his chariot to take Yudhishthira to heaven in
+  his own body. Yudhishthira will not go without the dog that has followed him, though Indra argues that heaven has
+  no place for dogs. The dog is revealed as the god Dharma, his father, who praises his compassion. In heaven
+  Yudhishthira asks at once for his brothers and Draupadi.
+summaries:
+  kids: >-
+    At the end of the journey the god Indra came in a chariot to take Yudhishthira to heaven. But Indra said the dog
+    could not come. Yudhishthira refused to leave a friend who had been loyal to him. Then the dog changed into the
+    god Dharma, his own father, who had been testing him and was very proud.
+  teen: >-
+    Indra has a sharp argument: you left your wife and brothers on the road, so why cling to a dog? Yudhishthira
+    answers that they were already dead and beyond his help, while the dog is alive and depends on him. To abandon
+    one who is devoted is for him as grave as the worst crimes. He is ready to lose heaven over it, and that is the
+    test he passes.
+region: Beyond the Himalaya in epic geography
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      Indra tells Yudhishthira to mount his chariot. Yudhishthira says he does not want heaven without his brothers
+      and Draupadi; Indra answers that they have gone there before him, leaving their bodies, and that he will enter
+      in the body he has.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.1-6" }
+  - text: >-
+      Yudhishthira asks to bring the dog. Indra says there is no place in heaven for those who keep dogs, and that a
+      man who has given up his brothers and wife can give up a dog. Yudhishthira replies that he left them only when
+      they were dead and could not be brought back, and that to desert one who is devoted equals the killing of a
+      brahmin.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.7-15" }
+  - text: >-
+      The dog takes his own form as Dharma and praises him, recalling the test at the lake in the Dvaita forest,
+      when he chose Nakula's life over those of Bhima and Arjuna. Carried up on the chariot, Yudhishthira tells the
+      gods that he wants no other world than the one where his brothers and Draupadi are.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.16-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.28-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "17.3.1" }
+sequence: { corpus: mahabharata, book: 17, order: 3 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.dharma }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: event.yaksha-questions-yudhishthira, note: "Dharma recalls his earlier test of Yudhishthira at the lake (17.3.18-19)." }
+  - { kind: preceded, target: event.yudhishthira-sees-hell-and-heaven }
+tags:
+  - mahabharata
+  - kuru
+  - dharma
+review:
+  status: draft
+  author: claude-opus-5-6

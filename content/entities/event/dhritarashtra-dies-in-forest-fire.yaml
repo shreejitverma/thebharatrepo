@@ -1,0 +1,77 @@
+id: event.dhritarashtra-dies-in-forest-fire
+type: event
+kind: event
+names:
+  en: Dhritarashtra, Gandhari and Kunti die in a forest fire
+  iast: Dhṛtarāṣṭrādidāha
+  native: धृतराष्ट्रादिदाह
+  alternates:
+    - "Dhritarashtra's death"
+    - "Kunti's death"
+    - "Gandhari's death"
+summary: >-
+  In the Ashramavasika Parvan of the Mahabharata, Narada tells Yudhishthira how the old people died. Weak from
+  fasting in the woods near Gangadvara, Dhritarashtra, Gandhari and Kunti could not escape a forest fire; the king
+  sent Sanjaya away and sat down with the two queens in meditation to meet it. Yudhishthira is overcome, and Narada
+  tells him that the fire came from the king's own sacred fires.
+summaries:
+  kids: >-
+    The sage Narada brought sad news to Yudhishthira. Dhritarashtra, Gandhari and Kunti had been living in the
+    forest, and a great fire had come. They were too weak to run, so they sat down together in calm meditation.
+    Yudhishthira and his brothers wept for them and made offerings by the river.
+  teen: >-
+    The deaths are reported, not shown, and the news divides its hearers. Yudhishthira sees only abandonment: his
+    mother burned like someone with no family, by the very fire god Arjuna once fed at Khandava. Narada answers that
+    the king had met his own consecrated fire, left burning by his priests, so that his death was a last offering
+    and not an accident.
+region: Gangadvara in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Two years after the Pandavas' visit Narada comes with news. The old people had moved from Kurukshetra to
+      Gangadvara, where Dhritarashtra lived on air, Gandhari on water, and Kunti fasted for a month at a time;
+      Sanjaya guided the king, and Kunti was Gandhari's eyes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.45.1-17" }
+  - text: >-
+      When wind drives a fire through the forest they are too weak to flee. Dhritarashtra tells Sanjaya to save
+      himself, saying that such a death is no misfortune for those who have left home by choice, and sits facing
+      east with Gandhari and Kunti, still as wood. The fire takes all three; Sanjaya escapes and goes to the
+      Himalaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.45.18-34" }
+  - text: >-
+      Yudhishthira cries that Agni, whom Arjuna had satisfied at Khandava, was ungrateful to burn Arjuna's mother.
+      Narada says he has heard that the king's priests left his sacred fires in the forest and that these spread, so
+      that he died by his own fire. The Pandavas make the water offerings at the Ganga. The king had spent fifteen
+      years in the city and three in the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.46.7-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.47.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.47.25" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.45.1" }
+sequence: { corpus: mahabharata, book: 15, order: 45, epicYear: 18 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.gandhari }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.agni }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.yuyutsu }
+  - { kind: related-to, target: event.burning-of-khandava }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

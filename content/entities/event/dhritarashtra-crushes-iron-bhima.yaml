@@ -1,0 +1,75 @@
+id: event.dhritarashtra-crushes-iron-bhima
+type: event
+kind: event
+names:
+  en: Dhritarashtra crushes the iron image of Bhima
+  iast: Āyasabhīmabhañjana
+  native: आयसभीमभञ्जन
+  alternates:
+    - The iron Bhima
+    - Iron image of Bhima
+summary: >-
+  In the Stri Parvan of the Mahabharata, the Pandavas come before Dhritarashtra as he goes out to the battlefield
+  with the women of Hastinapura. He embraces Yudhishthira unwillingly and then reaches for Bhima, who killed his
+  sons. Krishna, who has foreseen his intent, pulls Bhima away and puts an iron image of him in the old king's arms,
+  and Dhritarashtra breaks it to pieces.
+summaries:
+  kids: >-
+    The blind king Dhritarashtra was very strong and very angry with Bhima, who had killed his sons. When he reached
+    out to hug Bhima, Krishna quickly gave him an iron statue instead. The king crushed it. When his anger passed,
+    he wept for Bhima, and was glad to learn that Bhima was alive.
+  teen: >-
+    The scene shows grief turning into violence and then into remorse. Dhritarashtra wants to crush the man who
+    killed his sons; when he believes he has done so, he cries out for him. Krishna tells him the truth, and also
+    tells him that his own failure to restrain Duryodhana brought on the ruin. The king agrees, and embraces the
+    brothers.
+region: On the way from Hastinapura to Kurukshetra in epic geography
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Reading Dhritarashtra's intent towards Bhima, Krishna draws Bhima aside with both hands and offers an iron
+      Bhima he has had ready. The king, who has the strength of ten thousand elephants, takes it for Bhima and
+      breaks it; his own chest is crushed, he spits blood and falls. Once his anger has left him he cries out in
+      grief for Bhima.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.11.10-21" }
+  - text: >-
+      Krishna tells the king that what he broke was an iron image his own son had had made of Bhima, that killing
+      Bhima would not bring his sons back, and that he had followed Duryodhana against good advice. Dhritarashtra
+      admits that love for his son overcame him, and weeping embraces Bhima, Arjuna and the sons of Madri.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.11.22-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.12.1-15" }
+  - text: >-
+      A passage found in some manuscripts and set in the critical edition's apparatus names Duryodhana as the one
+      who had the image made, on his exercise ground, to train against with Bhima in mind. The constituted text says
+      only that the king's son had it made.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.11.15*34" }
+    telling: mbh-ce-apparatus
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.11.1" }
+sequence: { corpus: mahabharata, book: 11, order: 11 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: event.kurukshetra-war }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

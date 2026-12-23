@@ -1,0 +1,83 @@
+id: event.yudhishthira-sees-hell-and-heaven
+type: event
+kind: event
+names:
+  en: Yudhishthira sees hell and is reunited with his family in heaven
+  iast: Yudhiṣṭhirasya narakadarśana
+  native: युधिष्ठिरस्य नरकदर्शन
+  alternates:
+    - "Yudhishthira's vision of hell"
+    - Yudhishthira in heaven
+summary: >-
+  In the Svargarohana Parvan of the Mahabharata, Yudhishthira finds Duryodhana enthroned in heaven and demands to be
+  taken to his brothers instead. A messenger leads him down a foul road into hell, where he hears the voices of
+  Karna, his brothers and Draupadi, and he chooses to stay with them. Indra and Dharma reveal that it was an
+  illusion and his last test, and he joins his family among the gods.
+summaries:
+  kids: >-
+    In heaven Yudhishthira could not find his brothers. A messenger took him to a dark and dreadful place, where he
+    heard them calling. He was told he could leave, but he said he would stay, because being near him helped them.
+    Then the darkness vanished. It had been a test, and he found his whole family safe and shining.
+  teen: >-
+    The epic ends by turning reward upside down: the enemy sits in glory and the good are in torment. Yudhishthira
+    condemns the gods and dharma itself, and stays in hell because his presence gives relief. Indra says that every
+    king must see hell, and that he saw it for one deception, the lie that broke Drona. Only when he lets go of his
+    human body does his hatred end.
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      Yudhishthira sees Duryodhana seated in splendour among the gods and refuses to share a heaven with him. Narada
+      says that Duryodhana won his place by the duty of a warrior and that there are no enmities in heaven.
+      Yudhishthira asks where Karna, his brothers and those who died for him are, and says that heaven for him is
+      where they are.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.1.4-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.2.1-12" }
+  - text: >-
+      The messenger of the gods takes him along a dark road through filth, fire and corpses. As he turns back,
+      voices beg him to stay because the air that comes with him eases their pain, and they name themselves as
+      Karna, Bhima, Arjuna, the twins, Dhrishtadyumna, Draupadi and her sons. He blames the gods and dharma, and
+      sends the messenger away, saying that he will remain.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.2.14-54" }
+  - text: >-
+      The gods come and the horrors vanish. Indra tells him that all kings must see hell, and that he was shown it
+      by a deception because he had deceived Drona about his son. Dharma calls it the third test and an illusion
+      made by Indra. Yudhishthira bathes in the heavenly Ganga, leaves his human body and his enmity there, and sees
+      Krishna, Karna, his brothers and Draupadi in their divine state.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.3.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.3.28-41" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.4.1-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.1.4" }
+sequence: { corpus: mahabharata, book: 18, order: 1 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.indra }
+  - { kind: related-to, target: person.dharma }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.dhrishtadyumna }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: person.krishna }
+tags:
+  - mahabharata
+  - kuru
+  - dharma
+review:
+  status: draft
+  author: claude-opus-5-6
