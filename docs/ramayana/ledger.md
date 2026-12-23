@@ -30,7 +30,7 @@ The desk's `check-ledger-ids.mjs`, kept with the desk's other tools outside this
 - `tier`: 1 for the principals, 2 for every other named figure or place with a role, 3 for names that only appear in a list.
 - `entity_or_node`: the existing or proposed archive id, or `node:<slug>` for a name-only lineage node.
 - `status`: `exists` when the archive already has the entity, otherwise `new` (896 rows `exists` and 651 `new` on 2026-12-23, after the Mahabharata records were matched by identity; a shared name alone is not a match).
-  Two rows share an id where one record covers both figures (Madhu and Kaitabha), and a telling's single row for a pair with two records takes the first (Nara, with Narayana's id in the note).
+  Rows share an id where one record covers more than one figure or place (Madhu and Kaitabha) or where one figure has two rows (Namuci the asura, rows 736 and 1412), and a telling's single row for a pair with two records takes the first (Nara, with Narayana's id in the note).
 - `notes`, `kandas`, `aliases_of`: the reviewers' notes and flags, the kandas the row occurs in, and the sweep rows merged into it.
 - `print_reading`: where the printed edition corrects the electronic text at a verse the row cites or names, the printed reading and the electronic one.
 

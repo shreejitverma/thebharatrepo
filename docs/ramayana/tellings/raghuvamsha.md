@@ -83,7 +83,8 @@ Decisions:
 - Patronymics and matronymics that name a parent (dāśarathi, saumitri, maithileya, kaumudvateya, māruti, aindri, prācetasa) are statements with parentage `unstated`; house names (rāghava, kākutstha, aikṣvāka, paulastya) are not.
 - Four statements use `descendant-of`, which is not a STYLE bond: Dilipa of Manu (1.12) and of Kakutstha (6.74), Pratipa of Kartavirya (6.41), Janaka of Nimi (11.49).
   They correspond to the lineage member link `descendant`, and are kept so the line can be compared.
-- Homonyms are kept apart where the poem gives no ground to identify them: the gana Nikumbha (not the rakshasa), Kumuda the naga (not the vanara), the western Trikuta, the eastern Pragjyotisha and the river Lauhitya, Nahusha who usurped Indra (not the Nahusha of Vasishtha's list), the king Kausalya (not the queen), and the later kings Shankhana, Dhruvasandhi, Sudarshana and Agnivarna (see the line below).
+- Homonyms are kept apart where the poem gives no ground to identify them: the gana Nikumbha (not the rakshasa), Kumuda the naga (not the vanara), the western Trikuta, the eastern Pragjyotisha and the river Lauhitya, the king Kausalya (not the queen), and the later kings Shankhana, Dhruvasandhi, Sudarshana and Agnivarna (see the line below).
+  The poem does not identify Nahusha who usurped Indra (row 239) with the Nahusha of Vasishtha's list (ledger row 380); the archive's one record, `person.nahusha`, covers both, so row 239 has that id and no ledger row.
   Two identifications rest on the name only and are marked for review: Matanga (5.53) and Trinabindu (8.79).
 - Pracetas appears twice and is two rows: the sacrificer in Patala (1.80) and Valmiki's father through the patronymic (15.63).
 
