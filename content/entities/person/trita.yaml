@@ -23,8 +23,8 @@ claims:
   - text: >-
       Afraid to die without having drunk soma, he takes a creeper hanging in the well for soma, pebbles for
       pressing stones and water for butter, and recites the hymns in his mind. The sound reaches heaven.
-      Brihaspati warns the gods that he could create other gods in anger, and they come to the well for their
-      shares.
+      Brihaspati warns the gods that Trita could create other gods in anger, and they come to the well for
+      their shares.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.30-43" }
@@ -40,7 +40,7 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.50.16" }
 relations:
-  - { kind: related-to, target: event.balarama-sarasvati-pilgrimage, note: "Balarama visits his well (9.35.1-2, 52-53)." }
+  - { kind: related-to, target: event.balarama-sarasvati-pilgrimage, note: "Balarama visits Trita's well (9.35.1-2, 52-53)." }
 tags:
   - mahabharata
   - rishi

@@ -14,9 +14,10 @@ datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
   - text: >-
-      The Harivamsha says that Gargya, teacher of the Vrishnis and Andhakas, insulted as no man, did penance for
-      twelve years and won from Shiva a son who could subdue them. The childless king of the Yavanas brought him
-      among the herdswomen, where an apsaras in a herdswoman's dress bore the boy, and raised him in his palace.
+      The Harivamsha says that Gargya, teacher of the Vrishnis and Andhakas, insulted as no man, did penance
+      for twelve years and won from Shiva a son who could subdue them. The childless king of the Yavanas
+      brought Gargya among the herdswomen, where an apsaras in a herdswoman's dress bore the boy, and raised
+      him in his palace.
     grade: D
     telling: harivamsha-ce
     sources:
@@ -39,7 +40,7 @@ claims:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.37-52" }
   - text: >-
       The Mahabharata names him once: Narayana tells Narada that the death of Kalayavana, wrapped in Garga's
-      power, will come from him alone.
+      power, will come from Narayana alone.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.88" }
@@ -58,7 +59,7 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.50-52" }
     note: >-
-      Burnt by his angry glance on waking, in the cave to which Krishna had led him.
+      Burnt by Muchukunda's angry glance on waking, in the cave to which Krishna had led Kalayavana.
 tags:
   - mahabharata
   - king

@@ -36,6 +36,7 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.161" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.8*296" }
 bonds:
   - bond: friend-of
     target: person.indra

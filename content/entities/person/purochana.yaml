@@ -9,7 +9,7 @@ names:
 summary: >-
   Purochana is the minister whom Duryodhana trusts to build a house of lac at Varanavata and burn the Pandavas
   in it. He lives with them at its door for a year, thinking that they suspect nothing. Bhima sets the fire
-  where he sleeps, and he burns in his own trap.
+  where Purochana sleeps, and he burns in his own trap.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -30,8 +30,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.134.21" }
   - text: >-
       He is glad when a year has passed and they seem to trust him, and Yudhishthira takes that as the sign to
-      leave. The townspeople find him in the ashes, and Bhishma, hearing that the Pandavas live, says that the
-      world blames Duryodhana more than Purochana.
+      leave. The townspeople find Purochana in the ashes, and Bhishma, hearing that the Pandavas live, says
+      that the world blames Duryodhana more than Purochana.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.1-9" }
@@ -58,7 +58,7 @@ bonds:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.136.9" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.137.2" }
     note: >-
-      Bhima lights the fire where he sleeps.
+      Bhima lights the fire where Purochana sleeps.
 tags:
   - mahabharata
   - house-of-lac

@@ -7,9 +7,9 @@ names:
   native: देवापि
   qualifier: "eldest son of Pratipa, kept from the throne"
 summary: >-
-  Devapi is the eldest son of King Pratipa and brother of Shantanu and Bahlika. The genealogies say that he left
-  for the forest, one of them that he was still a boy. Dhritarashtra tells it differently: the people loved him,
-  but he had a disease of the skin, and the brahmins and elders would not let him be made king.
+  Devapi is the eldest son of King Pratipa and brother of Shantanu and Bahlika. The genealogies say that he
+  left for the forest, one of them that he was still a boy. Dhritarashtra tells it differently: the people
+  loved Devapi, but he had a disease of the skin, and the brahmins and elders would not let him be made king.
 datings:
   - { profile: mbh-war, phase: lunar-line }
 claims:
@@ -29,7 +29,7 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.15-26" }
   - text: >-
       Dhritarashtra sets it beside his own case: he too was the eldest, and was passed over for Pandu because
-      his body was defective. He uses it to argue that Duryodhana has no claim to the kingdom.
+      his own body was defective. He uses it to argue that Duryodhana has no claim to the kingdom.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.147.29-30" }
@@ -80,8 +80,8 @@ bonds:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.117" }
     note: >-
-      The half-verse that calls him Chyavana's adopted son does not repeat his name; it follows the one that
-      names him.
+      The half-verse that speaks of Chyavana's adopted son does not repeat Devapi's name; it follows the one
+      that names him.
 tags:
   - mahabharata
   - kuru

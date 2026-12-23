@@ -9,9 +9,10 @@ names:
     - Shalva
   qualifier: "king of the flying city Saubha who besieges Dvaraka"
 summary: >-
-  Shalva is the king who attacks Dvaraka from the flying city Saubha to avenge Shishupala. Krishna is away at
-  Yudhishthira's royal sacrifice, and the young Vrishnis hold the city. When he returns he hunts Shalva down
-  over the sea and cuts both the city and the king in two. He says that this war kept him from the dice game.
+  Shalva is the king who attacks Dvaraka from the flying city Saubha to avenge Shishupala, while Krishna is
+  away at Yudhishthira's royal sacrifice and the young Vrishnis hold the city. On his return Krishna hunts
+  Shalva down over the sea and cuts both Saubha and the king in two. Krishna says that this war kept him from
+  the dice game.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -22,17 +23,17 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.15.3-14" }
   - text: >-
-      Samba routs his general Kshemavriddhi, and Pradyumna twice strikes Shalva down. As Pradyumna lays a deadly
-      arrow on the string, the gods send Narada and the Wind to tell him that Shalva is destined to die by
-      Krishna's hand, and Shalva withdraws into the sky.
+      Samba routs Shalva's general Kshemavriddhi, and Pradyumna twice strikes Shalva down. As Pradyumna lays a
+      deadly arrow on the string, the gods send Narada and the Wind to tell him that Shalva is destined to die
+      by Krishna's hand, and Shalva withdraws into the sky.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.11-16" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.18.16-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.20.16-27" }
   - text: >-
-      Krishna finds him over the sea. Shalva fights with illusions and shows him his own father Vasudeva falling
-      dead from Saubha, and Krishna faints before he sees through it. He then sends the discus, which saws
+      Krishna finds him over the sea. Shalva fights with illusions: Krishna sees his own father Vasudeva
+      falling dead from Saubha, and faints before he sees through it. He then sends the discus, which saws
       Saubha in two and comes back, and then cuts Shalva in two as he swings his mace.
     grade: D
     sources:
@@ -52,7 +53,7 @@ attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.29" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.6" }
 relations:
-  - { kind: related-to, target: event.krishna-visits-pandavas-in-forest, note: "Krishna tells the war with him there (3.15-23)." }
+  - { kind: related-to, target: event.krishna-visits-pandavas-in-forest, note: "Krishna tells of the war with Shalva there (3.15-23)." }
   - { kind: related-to, target: artifact.sudarshana-chakra, note: "Cuts Saubha and then him in two (3.23.32-37)." }
   - { kind: related-to, target: person.amba, note: "The king she had chosen is also called lord of Saubha (1.96.48)." }
   - { kind: related-to, target: person.shishupala, note: "He attacks Dvaraka to avenge him (3.15.5)." }

@@ -12,9 +12,9 @@ names:
     - Bhauma
   qualifier: "asura lord of Pragjyotisha, son of the Earth, killed by Krishna"
 summary: >-
-  Naraka is the asura lord of Pragjyotisha, a son of the Earth, who steals the earrings of Aditi, mother of the
-  gods. Krishna cuts the nooses that guard the way to his city and kills him. The weapon that the Earth had won
-  for him passes to Bhagadatta, who throws it at Arjuna in the war.
+  Naraka is the asura lord of Pragjyotisha, a son of the Earth, who steals the earrings of Aditi, mother of
+  the gods. Krishna cuts the nooses that guard the way to Naraka's city and kills him. The weapon that the
+  Earth had won for him passes to Bhagadatta, who throws it at Arjuna in the war.
 datings:
   - { profile: mbh-war, phase: pandava-generation }
 claims:
@@ -27,17 +27,17 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.47.74-79" }
   - text: >-
-      During the war Krishna tells Arjuna that the Earth once asked him for a gift: that her son should hold the
-      Vaishnava weapon and not be killed by gods or asuras. He gave her the weapon for Naraka's protection, and
-      from Naraka it came to the king of Pragjyotisha, Bhagadatta.
+      During the war Krishna tells Arjuna that the Earth once asked Krishna for a gift: that her son should
+      hold the Vaishnava weapon and not be killed by gods or asuras. He gave her the weapon for Naraka's
+      protection, and from Naraka it came to the king of Pragjyotisha, Bhagadatta.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.22-35" }
   - text: >-
-      The Harivamsha tells the story at length. Naraka carries off jewels and women of the gandharvas, gods and
-      men, and Indra comes to Dvaraka for help. Krishna flies on Garuda with Satyabhama, kills the four guards
-      of the border, Mura among them, and cuts Naraka in two with his discus. The Earth brings him the earrings
-      and asks him to protect her son's children.
+      The Harivamsha tells the story at length. Naraka carries off jewels and women of the gandharvas, gods
+      and men, and Indra comes to Dvaraka for help. Krishna flies on Garuda with Satyabhama, kills the four
+      guards of the border, Mura among them, and cuts Naraka in two with his discus. The Earth brings Krishna
+      the earrings and asks him to protect her son's children.
     grade: D
     telling: harivamsha-ce
     sources:
@@ -58,7 +58,7 @@ attested:
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 91.5" }
 relations:
   - { kind: related-to, target: site.pragjyotisha, note: "His city (5.47.74)." }
-  - { kind: related-to, target: event.duryodhana-fasts-to-death, note: "The danavas say that his self has entered Karna (3.240.19)." }
+  - { kind: related-to, target: event.duryodhana-fasts-to-death, note: "The danavas say that Naraka's self has entered Karna (3.240.19)." }
 bonds:
   - bond: child-of
     target: person.bhumi
@@ -83,7 +83,7 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.28.27-31" }
     note: >-
-      The Vaishnava weapon, given to the Earth for his protection.
+      The Vaishnava weapon, given to the Earth for Naraka's protection.
   - bond: boon-from
     target: person.brahma
     telling: harivamsha-ce
