@@ -1,0 +1,60 @@
+id: person.mandapala
+type: person
+kind: person
+names:
+  en: Mandapala
+  iast: Mandapāla
+  native: मन्दपाल
+  qualifier: "seer who becomes a bird to have sons, spared at Khandava"
+summary: >-
+  Mandapala is a seer who finds the heaven he has earned closed to him because he has no children. He becomes a
+  sharngaka bird, fathers four sons on the hen Jarita and leaves her for another. When Agni burns the Khandava
+  forest he wins from the god a promise to spare the nestlings.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      A celibate master of the Vedas, he leaves his body for the world of the fathers and finds no reward there.
+      The gods explain that a man is born with debts and that he has not paid the one of offspring. Looking for
+      the quickest way to many children, he goes among the birds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.5-17" }
+  - text: >-
+      Flying about the forest with his second mate Lapita, he sees Agni coming and praises him, and Agni agrees
+      to pass over his sons. When the fire reaches the nest the god remembers the promise and does as one of
+      them, Drona, asks.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.20-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.223.20-25" }
+  - text: >-
+      He worries aloud for the brood, and Lapita, jealous, tells him to go back to Jarita. When he comes neither
+      the sons nor Jarita will speak to him, and she sends him to his young Lapita. He tells the sons that he
+      had already spoken to Agni for them, and takes his family to another country.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.224.1-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.225.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.94" }
+relations:
+  - { kind: related-to, target: event.burning-of-khandava, note: "His four sons are among the six creatures spared (1.219.40)." }
+bonds:
+  - bond: boon-from
+    target: person.agni
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.220.30-32" }
+    note: >-
+      That his sons will be spared when the forest burns.
+tags:
+  - mahabharata
+  - rishi
+  - khandava
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

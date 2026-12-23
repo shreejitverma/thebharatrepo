@@ -1,0 +1,71 @@
+id: person.arishta-bull-danava
+type: person
+kind: person
+names:
+  en: Arishta (the bull danava)
+  iast: Ariṣṭa (Vṛṣabhadānava)
+  native: अरिष्ट
+  alternates:
+    - Arishtasura
+  shared:
+    - Arishta
+  qualifier: "danava in the shape of a bull, killed by Krishna"
+summary: >-
+  Arishta is a danava in the shape of a black bull who attacks the herds of the cowherd settlement at dusk.
+  Krishna wrestles with him, tears off his left horn and kills him with it.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the Harivamsha he makes the cows lose their calves, mounts them out of season and has left the
+      settlement without a bull. When he charges, Krishna stands like a rock, sets a foot between his horns and
+      wrings his neck, then pulls out the left horn and strikes him in the face with it.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 64.1-21" }
+  - text: >-
+      Narada tells Vishnu that he is an asura of old, Bali's son Arishta, come back as a bull who is the enemy
+      of cattle.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.69" }
+  - text: >-
+      In the Mahabharata Vidura names him among those whom Krishna has killed. Dhritarashtra, without the name,
+      tells of a danava in a bull's form, deadly to cattle, whom Krishna killed as a boy with his bare arms.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.69" }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.25-26" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 64.19-22" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.vidura
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.128.46" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

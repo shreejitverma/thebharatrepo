@@ -1,0 +1,53 @@
+id: person.animandavya
+type: person
+kind: person
+names:
+  en: Animandavya
+  iast: Aṇīmāṇḍavya
+  native: अणीमाण्डव्य
+  alternates:
+    - Mandavya
+    - Ani-Mandavya
+  qualifier: "seer impaled as a thief, whose curse makes Dharma be born as Vidura"
+summary: >-
+  Mandavya is a seer who keeps silence when thieves hide in his hermitage and is impaled with them as one of
+  them. He lives on the stake, and is called Animandavya because its point stays in his body. Finding the
+  punishment too great for a small offence of his past, he curses Dharma to be born of a shudra woman, and
+  Dharma becomes Vidura.
+datings:
+  - { profile: mbh-war, phase: lunar-line }
+claims:
+  - text: >-
+      He stands with raised arms under a vow of silence when robbers hide their loot and themselves in his
+      hermitage. He gives the guards no answer, and the king has him put on the stake. He does not die, and
+      other seers come to him at night as birds. The king begs his pardon, but the stake cannot be drawn out and
+      is cut off at its base.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.101.2-21" }
+  - text: >-
+      He asks Dharma what he has done to earn this. Dharma says that he once stuck stalks into the tails of
+      insects. He answers that the punishment is far too heavy, curses Dharma to be born from a shudra womb, and
+      lays down that nothing done up to the fourteenth year shall count as sin.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.101.22-27" }
+  - text: >-
+      An earlier summary in the same book differs: there he himself remembers the offence, that as a child he
+      pierced one small bird with a stalk, and asks why his austerity has not outweighed it.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.77-81" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.57.77" }
+relations:
+  - { kind: related-to, target: person.vidura, note: "Dharma is born as Vidura by his curse (1.101.27)." }
+tags:
+  - mahabharata
+  - rishi
+  - dharma
+review:
+  status: draft
+  author: claude-opus-5-6

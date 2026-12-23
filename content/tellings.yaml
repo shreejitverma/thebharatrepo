@@ -152,6 +152,13 @@
   corpus: mahabharata
   editions:
     - src.vaidya-1969-harivamsa-critical-edition
+- id: harivamsha-ce-apparatus
+  label: Harivamsha, critical edition, star passages and appendices
+  text: text.harivamsha
+  family: epic-supplement
+  corpus: mahabharata
+  editions:
+    - src.vaidya-1969-harivamsa-critical-edition
 - id: jinasena-harivamshapurana
   label: Harivamshapurana of Jinasena
   text: text.jinasena-harivamshapurana

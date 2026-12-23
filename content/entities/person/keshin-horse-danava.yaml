@@ -1,0 +1,83 @@
+id: person.keshin-horse-danava
+type: person
+kind: person
+names:
+  en: Keshin (the horse danava)
+  iast: Keśin (Hayadānava)
+  native: केशिन्
+  alternates:
+    - Keshi
+  shared:
+    - Keshin
+  qualifier: "danava in the shape of a horse, sent by Kamsa against Krishna"
+summary: >-
+  Keshin is a danava in the shape of a horse whom Kamsa sets on the cowherds of Vrindavana. Krishna thrusts his
+  arm into the horse's mouth and splits him in two. The Mahabharata recalls him mostly in names of Krishna that
+  mean slayer of Keshin.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the Harivamsha Kamsa sends him a messenger with the order to kill Krishna. He haunts the woods of
+      Vrindavana, killing cattle and cowherds and eating human flesh, until the forest is strewn with bones and
+      nobody will use the paths.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 67.3-12" }
+  - text: >-
+      He strikes Krishna on the chest with his forefeet and bites his arm. Krishna bends the arm and forces it
+      into his mouth; his teeth fall out, his jaw breaks, and his body lies on the ground in two halves. Narada,
+      watching unseen, tells Krishna that he will be known as Keshava because he has killed Keshin.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 67.28-44" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 67.52-58" }
+  - text: >-
+      Reviving the stillborn Parikshit, Krishna swears by the truth that he killed Kamsa and Keshin according to
+      dharma. Dhritarashtra, listing Krishna's deeds, speaks of a king of horses, swift as the wind, who lived
+      in the woods by the Yamuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.68.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.3" }
+  - text: >-
+      Another asura Keshin carries off Daityasena and is driven from her sister Devasena by Indra. The text does
+      not connect the two.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.213.8-18" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.36.2" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.67" }
+relations:
+  - { kind: related-to, target: event.parikshit-revived, note: "Krishna swears by his just killing of Keshin (14.68.23)." }
+  - { kind: related-to, target: site.vrindavana, note: "He haunts its woods (HV 67.4-12)." }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 67.3-9" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 67.33-44" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.68.23" }
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

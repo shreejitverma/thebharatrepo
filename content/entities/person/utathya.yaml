@@ -1,0 +1,56 @@
+id: person.utathya
+type: person
+kind: person
+names:
+  en: Utathya
+  iast: Utathya
+  native: उतथ्य
+  qualifier: "seer, son of Angiras, who drank the waters to win back his wife"
+summary: >-
+  Utathya is a seer, son of Angiras, elder brother of Brihaspati and father of the blind Dirghatamas. When
+  Varuna carries off his wife Bhadra he drinks up the god's waters until she is returned. He teaches King
+  Mandhatri the duties of a king.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births names three sons of Angiras: Brihaspati, Utathya and Samvarta. Bhishma calls Utathya
+      the elder of the first two and names his wife Mamata, whom Brihaspati forced while she was with child.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.6-12" }
+  - text: >-
+      The Wind tells Kartavirya that Soma gave Utathya his daughter Bhadra. Varuna, who had wanted her before,
+      took her from the Yamuna to his city and threw out Narada, sent to ask for her. Utathya drank the water,
+      had the earth lay the lake bare and sent the Sarasvati away into the desert, and Varuna gave her back.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.139.9-30" }
+  - text: >-
+      Bhishma repeats to Yudhishthira what Utathya taught Mandhatri, son of Yuvanashva: a king exists for the
+      sake of dharma, not to do as he likes, and he is the protector of the world.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.91.1-4" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.5" }
+relations:
+  - { kind: related-to, target: text.rajadharma-parvan, note: "His teaching to Mandhatri is told there (12.91-92)." }
+bonds:
+  - bond: child-of
+    target: person.angiras
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.5" }
+tags:
+  - mahabharata
+  - rishi
+  - angirasa
+review:
+  status: draft
+  author: claude-opus-5-6

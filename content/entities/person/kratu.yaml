@@ -1,0 +1,68 @@
+id: person.kratu
+type: person
+kind: person
+names:
+  en: Kratu
+  iast: Kratu
+  native: क्रतु
+  qualifier: "mind-born son of Brahma, one of the seven seers"
+summary: >-
+  Kratu is the last named of the six great seers born from the mind of Brahma. His sons are like himself, says
+  the list of births: they move with the sun and hold to truth. The Harivamsha places him among the seven seers
+  of the first Manu's age.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births calls him a mind-born son of Brahma. His sons, his equals, are famous in the three
+      worlds as companions of the sun, or of the bird, since the word patamga means both, and are devoted to
+      vows of truth. The verse does not name them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.8" }
+  - text: >-
+      He is one of the four seers who come to Parashara's sacrifice, wishing the rakshasas to live. In the
+      Narayaniya he is one of the seven seers who are called the foundations of the world and who made the first
+      treatise on dharma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.172.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.322.26-36" }
+  - text: >-
+      The Harivamsha counts him among the seven sons of Brahma who are the seers in the north in the age of Manu
+      Svayambhuva.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 7.7-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.10" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.29" }
+relations:
+  - { kind: related-to, target: text.narayaniya, note: "Tells of the treatise of the seven seers (12.322)." }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.4" }
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.29" }
+tags:
+  - mahabharata
+  - rishi
+  - prajapati
+review:
+  status: draft
+  author: claude-opus-5-6

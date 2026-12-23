@@ -1,0 +1,79 @@
+id: person.durga
+type: person
+kind: person
+names:
+  en: Durga
+  iast: Durgā
+  native: दुर्गा
+  shared:
+    - Katyayani
+    - Mahishasuramardini
+  qualifier: "goddess to whom Yudhishthira and Arjuna pray before the war"
+summary: >-
+  Durga is the goddess praised in two hymns of the Mahabharata, one by Yudhishthira and one by Arjuna. Both
+  stand outside the constituted text, in the appendices of the critical edition. The hymns call her the sister
+  of Krishna born in the cowherd Nanda's family, the child whom the Harivamsha names Sleep.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Some manuscripts give Yudhishthira a hymn to her on the way to Virata's city, which the edition prints in
+      seven versions as passage 4 of the appendix to Book 4. It derives her name from the danger (durga) through
+      which she brings people. She promises him victory, and that neither the Kurus nor the townspeople will
+      recognise the Pandavas.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.5.29-31" }
+  - text: >-
+      In another passage of the appendix, set just before the Gita, Krishna tells Arjuna to recite a hymn to
+      Durga for the defeat of his enemies. Arjuna gets down from the chariot and praises her under many names,
+      and she appears in the sky and promises that he will soon win.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.1.1-39" }
+  - text: >-
+      In the Harivamsha Vishnu sends the goddess Sleep to be born as Yashoda's daughter and promises her a home
+      in the Vindhya, the killing of Shumbha and Nishumbha, and worship. Kamsa has the newborn dashed on a rock.
+      She rises into the sky, four-armed and laughing, and tells him that she will drink his blood when he dies.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 47.26-57" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.12" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.28-36" }
+  - text: >-
+      Her best known deed, the killing of the buffalo demon Mahisha, is told in the Devi Mahatmya. In the
+      constituted text of the Mahabharata it is Skanda who kills Mahisha.
+    grade: A
+    sources:
+      - { id: src.coburn-1991-encountering-the-goddess, locator: "Devi Mahatmya, chapters 2-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.221.52-66" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.5.29-31" }
+  - { telling: mbh-ce-apparatus, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6 App.I.1.4" }
+relations:
+  - { kind: related-to, target: event.durga-kills-mahishasura, note: "The story as the Devi Mahatmya tells it." }
+  - { kind: related-to, target: event.devi-defeats-shumbha, note: "The Harivamsha promises her this victory (HV 47.49)." }
+  - { kind: related-to, target: tradition.durga-puja-kolkata-unesco, note: "Her autumn festival." }
+bonds:
+  - bond: child-of
+    target: person.yashoda
+    role: mother
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 48.12-13" }
+    note: >-
+      The text calls her Sleep, sent by Vishnu, and not Durga.
+tags:
+  - mahabharata
+  - deity
+  - goddess
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,79 @@
+id: person.shalva-of-saubha
+type: person
+kind: person
+names:
+  en: Shalva (lord of Saubha)
+  iast: Śālva Saubhapati
+  native: शाल्व
+  shared:
+    - Shalva
+  qualifier: "king of the flying city Saubha who besieges Dvaraka"
+summary: >-
+  Shalva is the king who attacks Dvaraka from the flying city Saubha to avenge Shishupala. Krishna is away at
+  Yudhishthira's royal sacrifice, and the young Vrishnis hold the city. When he returns he hunts Shalva down
+  over the sea and cuts both the city and the king in two. He says that this war kept him from the dice game.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that Shalva, calling Shishupala his brother, came to Dvaraka on hearing of his
+      death. He killed many Vrishni boys, broke up the gardens and went about asking where Krishna was.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.15.3-14" }
+  - text: >-
+      Samba routs his general Kshemavriddhi, and Pradyumna twice strikes Shalva down. As Pradyumna lays a deadly
+      arrow on the string, the gods send Narada and the Wind to tell him that Shalva is destined to die by
+      Krishna's hand, and Shalva withdraws into the sky.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.17.11-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.18.16-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.20.16-27" }
+  - text: >-
+      Krishna finds him over the sea. Shalva fights with illusions and shows him his own father Vasudeva falling
+      dead from Saubha, and Krishna faints before he sees through it. He then sends the discus, which saws
+      Saubha in two and comes back, and then cuts Shalva in two as he swings his mace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.21.16-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.22-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.23.28-37" }
+  - text: >-
+      The Shalva whom Amba had chosen, two generations earlier, is also called lord of Saubha. The text does not
+      say how the two are related.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.96.48-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.175.24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.29" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.6" }
+relations:
+  - { kind: related-to, target: event.krishna-visits-pandavas-in-forest, note: "Krishna tells the war with him there (3.15-23)." }
+  - { kind: related-to, target: artifact.sudarshana-chakra, note: "Cuts Saubha and then him in two (3.23.32-37)." }
+  - { kind: related-to, target: person.amba, note: "The king she had chosen is also called lord of Saubha (1.96.48)." }
+  - { kind: related-to, target: person.shishupala, note: "He attacks Dvaraka to avenge him (3.15.5)." }
+bonds:
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.23.35-37" }
+  - bond: slain-by
+    target: person.krishna
+    telling: harivamsha-ce
+    speaker: person.narada
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 97.6" }
+tags:
+  - mahabharata
+  - king
+  - dvaraka
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

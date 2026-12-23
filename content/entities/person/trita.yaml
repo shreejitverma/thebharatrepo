@@ -1,0 +1,51 @@
+id: person.trita
+type: person
+kind: person
+names:
+  en: Trita
+  iast: Trita
+  native: त्रित
+  qualifier: "seer who offers the soma sacrifice at the bottom of a well"
+summary: >-
+  Trita is the best of three brother seers, sons of Gautama. Left by the others at the bottom of a dry well, he
+  performs a soma sacrifice there in his mind, and the gods come to receive their shares. The Sarasvati rises
+  and lifts him out, and he curses his brothers.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vaishampayana tells that Ekata, Dvita and Trita collected cattle from their patrons for a sacrifice.
+      Walking behind, the other two planned to keep the herd. That night Trita, backing away from a wolf, fell
+      into a deep well by the Sarasvati. They heard him cry out and left, for fear of the wolf and from greed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.7-28" }
+  - text: >-
+      Afraid to die without having drunk soma, he takes a creeper hanging in the well for soma, pebbles for
+      pressing stones and water for butter, and recites the hymns in his mind. The sound reaches heaven.
+      Brihaspati warns the gods that he could create other gods in anger, and they come to the well for their
+      shares.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.30-43" }
+  - text: >-
+      He asks to be saved, and that whoever touches the water of that well may win what the soma drinker wins,
+      and the river carries him up. He curses his brothers to roam as fanged beasts and to have monkeys and
+      bears for children.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.35.44-51" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.50.16" }
+relations:
+  - { kind: related-to, target: event.balarama-sarasvati-pilgrimage, note: "Balarama visits his well (9.35.1-2, 52-53)." }
+tags:
+  - mahabharata
+  - rishi
+  - sarasvati
+  - sacrifice
+review:
+  status: draft
+  author: claude-opus-5-6

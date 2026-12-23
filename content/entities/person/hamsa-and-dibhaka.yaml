@@ -1,0 +1,85 @@
+id: person.hamsa-and-dibhaka
+type: person
+kind: person
+names:
+  en: Hamsa and Dibhaka
+  iast: Haṃsa-Ḍibhaka
+  native: हंसडिभक
+  alternates:
+    - Dibhaka
+    - Dimbhaka
+  shared:
+    - Hamsa
+  qualifier: "two warriors of Jarasandha who drown themselves for each other"
+summary: >-
+  Hamsa and Dibhaka are two warriors and counsellors of Jarasandha, whom no weapon can kill. Each drowns himself
+  in the Yamuna on hearing that the other is dead. A long passage that the edition of the Harivamsha prints in
+  its appendix tells of two princes of these names whom Krishna and Balarama fight.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Krishna tells Yudhishthira that Jarasandha and these two together were a match for the three worlds. When
+      another king named Hamsa fell in battle, someone said that Hamsa was dead. Dibhaka would not live without
+      him and drowned himself in the Yamuna, Hamsa did the same when he heard of it, and Jarasandha went back to
+      his city.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.36-43" }
+  - text: >-
+      Krishna says that they were not to die by weapons and were the best of counsellors, skilled in the science
+      of war. With them gone, he says, the time for Jarasandha's death has come.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.25-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.18.1" }
+  - text: >-
+      In the Harivamsha's appendix they are sons of King Brahmadatta of the Shalvas, given to him by Shiva. They
+      do penance, and Shiva grants that no god or asura shall defeat them, with weapons and two of his spirits
+      to guard them in battle.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2123-2195" }
+  - text: >-
+      The same passage says that they break the staffs and bowls of Durvasa's ascetics and demand tribute from
+      Krishna for their father's royal sacrifice. Hamsa leaps into the Yamuna and some say that Krishna kills
+      him there. Dibhaka searches the water for his brother, tears out his own tongue and dies.
+    grade: D
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2392-2396" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.3494-3498" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.3540-3588" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.11" }
+  - { telling: harivamsha-ce-apparatus, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2158" }
+relations:
+  - { kind: related-to, target: event.jarasandha-slain, note: "Krishna counts their death as the sign that his time has come (2.18.1)." }
+bonds:
+  - bond: ally-of
+    target: person.jarasandha
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.36-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.17.25-26" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2199-2205" }
+  - bond: boon-from
+    target: person.shiva
+    telling: harivamsha-ce-apparatus
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV App.I.31.2177-2195" }
+tags:
+  - mahabharata
+  - magadha
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

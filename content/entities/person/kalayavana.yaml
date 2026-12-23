@@ -1,0 +1,61 @@
+id: person.kalayavana
+type: person
+kind: person
+names:
+  en: Kalayavana
+  iast: Kālayavana
+  native: कालयवन
+  qualifier: "king of the Yavanas burned by the glance of Muchukunda"
+summary: >-
+  Kalayavana is a king of the Yavanas born to be stronger than the Vrishnis and Andhakas. When he marches on
+  Mathura, Krishna moves his people to Dvaraka. He then lets the king chase him into a cave where Muchukunda
+  sleeps, and the sleeper's waking glance burns Kalayavana up.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      The Harivamsha says that Gargya, teacher of the Vrishnis and Andhakas, insulted as no man, did penance for
+      twelve years and won from Shiva a son who could subdue them. The childless king of the Yavanas brought him
+      among the herdswomen, where an apsaras in a herdswoman's dress bore the boy, and raised him in his palace.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.7-16" }
+  - text: >-
+      Krishna sends him a black snake sealed in a jar to frighten him. Kalayavana fills the jar with ants, which
+      eat the snake, and sends it back. Since Shiva's gift protects the king and Jarasandha threatens too,
+      Krishna gives up Mathura.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.25-35" }
+  - text: >-
+      Krishna comes back on foot, with his arms for his only weapon, and the king runs after him. In the cave
+      Kalayavana takes the sleeping Muchukunda for Krishna and kicks him. The gods had granted Muchukunda, after
+      he fought for them, that whoever woke him would burn at his angry look.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.37-52" }
+  - text: >-
+      The Mahabharata names him once: Narayana tells Narada that the death of Kalayavana, wrapped in Garga's
+      power, will come from him alone.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.88" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.88" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 25.11" }
+relations:
+  - { kind: related-to, target: event.dvaraka-established, note: "The Yadavas leave Mathura before him and Jarasandha (HV 84.12-17)." }
+  - { kind: related-to, target: person.jarasandha, note: "The two threaten Mathura at the same time (HV 84.12-14)." }
+tags:
+  - mahabharata
+  - king
+  - yavana
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

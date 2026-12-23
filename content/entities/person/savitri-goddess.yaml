@@ -1,0 +1,55 @@
+id: person.savitri-goddess
+type: person
+kind: person
+names:
+  en: Savitri (the goddess)
+  iast: Sāvitrī (Vedamātṛ)
+  native: सावित्री
+  alternates:
+    - Vedamata
+  shared:
+    - Savitri
+  qualifier: "goddess of the Savitri verse, called mother of the Vedas"
+summary: >-
+  Savitri is the goddess of the sacred verse that bears her name, called mother of the Vedas. She rises from the
+  fire to promise King Ashvapati the daughter who will be named after her, and she comes to a brahmin who has
+  spent a thousand years reciting.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Markandeya tells how the childless Ashvapati of Madra offered a hundred thousand oblations with her verse
+      and ate sparingly for eighteen years. She rose from the fire in her own form. He asked for sons, and she
+      said that by Brahma's word he would have a radiant daughter. The child was named Savitri as the goddess's
+      gift.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.8-24" }
+  - text: >-
+      Bhishma tells of a brahmin of the Himalaya who recited for a thousand years. When the goddess came he went
+      on in silence to the end, and only then fell at her feet and asked for nothing but more joy in reciting.
+      She granted it, and foretold that Dharma, Time, Death and Yama would come and dispute with him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.192.4-17" }
+  - text: >-
+      In another of his tales she comes in person to the sacrifice of a poor brahmin of Vidarbha and invites him
+      to offer a deer who is his neighbour. He answers that he will not kill a companion, and she turns away and
+      enters the fire of the sacrifice.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.264.3-11" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.10" }
+relations:
+  - { kind: related-to, target: person.savitri, note: "The princess is named after her (3.277.24)." }
+tags:
+  - mahabharata
+  - deity
+  - goddess
+  - savitri-and-satyavan
+review:
+  status: draft
+  author: claude-opus-5-6

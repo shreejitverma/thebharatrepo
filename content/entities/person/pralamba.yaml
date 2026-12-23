@@ -1,0 +1,79 @@
+id: person.pralamba
+type: person
+kind: person
+names:
+  en: Pralamba
+  iast: Pralamba
+  native: प्रलम्ब
+  alternates:
+    - Pralambasura
+  qualifier: "danava killed by Balarama in the cowherd boys' game"
+summary: >-
+  Pralamba is a danava who joins the cowherd boys at play, disguised as one of them, and runs off with Balarama
+  on his shoulder. Krishna reminds his brother who he is, and Balarama kills the danava with one blow of his
+  fist.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      In the Harivamsha he comes to the banyan Bhandira watching for a chance to harm the two brothers. Judging
+      Krishna too strong, he turns to Balarama. The boys race in pairs and the losers must carry the winners;
+      beaten by Balarama, Pralamba lifts him, runs, and swells to the size of the tree.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 58.12-29" }
+  - text: >-
+      Balarama calls to Krishna, who answers that the two of them are one being in two bodies and that he is
+      Shesha, the eternal. Balarama brings his fist down on the danava's head and drives it into his body. The
+      gods in the sky say that he was killed by strength, bala, and so give Baladeva his name.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 58.31-58" }
+  - text: >-
+      The Mahabharata names him in passing. Krishna, calming Balarama after Duryodhana's fall, calls him the
+      slayer of Pralamba, while Dhritarashtra counts the asura among those whom Krishna killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 44.71" }
+bonds:
+  - bond: servant-of
+    target: person.kamsa
+    telling: harivamsha-ce
+    speaker: person.kamsa
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 46.25-26" }
+  - bond: slain-by
+    target: person.balarama
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 58.51-52" }
+  - bond: slain-by
+    target: person.balarama
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
+  - bond: slain-by
+    target: person.krishna
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.10.5" }
+    note: >-
+      Elsewhere the text calls Balarama his slayer (9.59.15).
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - balarama
+review:
+  status: draft
+  author: claude-opus-5-6
