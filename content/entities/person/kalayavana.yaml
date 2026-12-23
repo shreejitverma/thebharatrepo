@@ -51,6 +51,14 @@ attested:
 relations:
   - { kind: related-to, target: event.dvaraka-established, note: "The Yadavas leave Mathura before him and Jarasandha (HV 84.12-17)." }
   - { kind: related-to, target: person.jarasandha, note: "The two threaten Mathura at the same time (HV 84.12-14)." }
+bonds:
+  - bond: slain-by
+    target: person.muchukunda
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 85.50-52" }
+    note: >-
+      Burnt by his angry glance on waking, in the cave to which Krishna had led him.
 tags:
   - mahabharata
   - king
