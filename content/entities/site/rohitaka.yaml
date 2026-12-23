@@ -1,0 +1,36 @@
+id: site.rohitaka
+type: site
+kind: site
+names:
+  en: "Rohitaka"
+  iast: "Rohītaka"
+  native: रोहीतक
+summary: >-
+  In the Mahabharata, the rich country dear to Karttikeya that Nakula attacks on leaving Khandavaprastha for the
+  west, and where he fights the Mattamayurakas. It is identified with Rohtak in Haryana.
+region: "West of Khandavaprastha, in epic geography"
+location: { name: "Rohtak, Haryana (Dey's identification)", lat: 28.9011, lon: 76.5802 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Nakula falls on Rohitaka, rich in cattle, horses and grain and dear to Karttikeya, fights a great battle
+      there with the brave Mattamayurakas, and goes on to subdue the desert country.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.4-5" }
+  - text: >-
+      N. L. Dey gives Rohitaka as the ancient name of Rohtak. His entry sets the town north-east of Delhi; it
+      lies to the north-west.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Rohtak" }
+relations:
+  - { kind: related-to, target: person.nakula, note: "Attacks it on his western campaign." }
+  - { kind: related-to, target: person.kartikeya, note: "The country is dear to him." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.4" }
+tags: [mahabharata, city]
+review: { status: draft, author: claude-opus-5-6 }

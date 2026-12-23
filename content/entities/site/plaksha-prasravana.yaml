@@ -1,0 +1,42 @@
+id: site.plaksha-prasravana
+type: site
+kind: site
+names:
+  en: "Plaksha Prasravana"
+  iast: "Plakṣaprasravaṇa"
+  native: प्लक्षप्रस्रवण
+summary: >-
+  In the Mahabharata, the source of the Sarasvati on the side of the Himalaya. Balarama ends his pilgrimage there
+  and learns from Narada that Bhima and Duryodhana are about to fight. N. L. Dey connects it with Adi Badri at the
+  foot of the Siwalik hills.
+region: "At the source of the Sarasvati, in epic geography"
+location: { name: "Adi Badri, Haryana (Dey's identification)", lat: 30.4578, lon: 77.341 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sending his camp back, Balarama climbs the flank of the Himalaya and comes to Plaksha Prasravana, the
+      source of the Sarasvati, and to the tirtha of Karapachana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.53.9-12" }
+  - text: >-
+      Hearing Narada's news of the duel, he comes down from the mountain, praises life on the Sarasvati in a
+      verse and drives to see his two pupils fight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.53.29-37" }
+  - text: >-
+      N. L. Dey says the Sarasvati rises in the Sirmur hills and enters the plain at Ad-Badri, and that its
+      spring at the foot of a plaksha tree gave the place its name.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sarasvati" }
+relations:
+  - { kind: related-to, target: event.sarasvata-sattra-vinashana-journey, note: "The Vedic session moves up the river to the same place." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.53.11" }
+tags: [mahabharata, tirtha, sarasvati]
+review: { status: draft, author: claude-opus-5-6 }

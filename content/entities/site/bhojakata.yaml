@@ -1,0 +1,42 @@
+id: site.bhojakata
+type: site
+kind: site
+names:
+  en: "Bhojakata"
+  iast: "Bhojakaṭa"
+  native: भोजकट
+summary: >-
+  In the Mahabharata, the city Rukmin founds on the field where Krishna defeated him, because he has sworn not to
+  return to Kundina without killing Krishna. Sahadeva sends envoys to it on his southern campaign.
+region: "In the Vidarbha country, in epic geography"
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Rukmin had sworn not to return without killing Krishna; beaten and ashamed, he makes the great city of
+      Bhojakata on the very field of his defeat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.10-16" }
+  - text: >-
+      From Surashtra Sahadeva sends messengers to Rukmin and his father Bhishmaka at Bhojakata, and they
+      accept his rule out of regard for Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.40-42" }
+  - text: >-
+      N. L. Dey offers Bhojpur near Vidisha and also cites the Chammak copper plate of the Vakataka king
+      Pravarasena II, which describes Bhojakata as a kingdom matching Berar. The two do not agree, and no
+      point is recorded.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Bhojakata-pura" }
+relations:
+  - { kind: related-to, target: person.rukmin, note: "Founds the city." }
+  - { kind: related-to, target: person.bhishmaka, note: "Rules with his son there." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.40" }
+tags: [mahabharata, city, vidarbha]
+review: { status: draft, author: claude-opus-5-6 }

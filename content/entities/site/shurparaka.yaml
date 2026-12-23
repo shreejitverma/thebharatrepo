@@ -1,0 +1,42 @@
+id: site.shurparaka
+type: site
+kind: site
+names:
+  en: "Shurparaka"
+  iast: "Śūrpāraka"
+  native: शूर्पारक
+summary: >-
+  In the Mahabharata, the land on the western coast that the ocean yields to Parashurama, a tirtha the Pandavas
+  visit and a place Sahadeva subdues. It is identified with Sopara near Mumbai.
+region: "On the western coast, in epic geography"
+location: { name: "Sopara, Maharashtra (Law's identification)", lat: 19.4204, lon: 72.8195 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Told by Kashyapa to leave the earth he has given away, Parashurama goes to the shore of the southern
+      ocean, and the frightened sea makes the land of Shurparaka for him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.49.58-59" }
+  - text: >-
+      On the pilgrimage with Lomasha, Yudhishthira visits Shurparaka and, in a forest beyond it, the altar of
+      Richika's son, then returns to it before going on to Prabhasa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.118.8-15" }
+  - text: >-
+      B. C. Law and N. L. Dey identify the place with Sopara in the old Thana district. Dey notes that an
+      edict of Ashoka was set up there, which belongs to its history and not to the epic.
+    grade: B
+    sources:
+      - { id: src.law-1954-historical-geography, locator: "p. 299" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sopara" }
+relations:
+  - { kind: related-to, target: person.parashurama, note: "The sea makes the land for him." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.43" }
+tags: [mahabharata, tirtha, coast]
+review: { status: draft, author: claude-opus-5-6 }

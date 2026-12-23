@@ -44,10 +44,21 @@ claims:
     sources:
       - "src.scharfe-2002-education-in-ancient-india"
       - "src.altekar-1965-education-in-ancient-india"
-relations: []
+  - text: >-
+      In the Mahabharata Janamejaya marches on Takshashila and brings its country under his rule, and after
+      the snake sacrifice, at which the epic is recited to him, he returns from Takshashila to Hastinapura.
+      This is epic tradition and is separate from the city's excavated history.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "18.5.26-29" }
+relations:
+  - { kind: related-to, target: person.janamejaya-son-of-parikshit, note: "Conquers the country in the Mahabharata." }
 debate: "Altekar uses stories of individual teachers to argue against a single organised university,
   while some comparative historians use university as a broad category for ancient centres of
   advanced learning. The two usages imply different standards of institutional evidence."
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.18" }
 tags:
   - "punjab"
   - "gandhara"

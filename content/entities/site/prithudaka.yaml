@@ -1,0 +1,40 @@
+id: site.prithudaka
+type: site
+kind: site
+names:
+  en: "Prithudaka"
+  iast: "Pṛthūdaka"
+  native: पृथूदक
+summary: >-
+  In the Mahabharata, the tirtha on the northern bank of the Sarasvati where the aged Rushangu has his sons bring
+  him to die, and which Pulastya ranks above every other. It is identified with Pehowa in Haryana.
+region: "On the Sarasvati, in epic geography"
+location: { name: "Pehowa, Haryana (Law's identification)", lat: 29.9784, lon: 76.5832 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Pulastya says Kurukshetra is holy, the Sarasvati holier, its tirthas holier still, and Prithudaka
+      holiest of all; one who gives up the body there in prayer has no death to fear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.122-128" }
+  - text: >-
+      Balarama bathes and gives gifts where the old brahmin Rushangu, ready to die, had his sons carry him to
+      the Sarasvati and told them what he had found the place to be worth.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.38.23-30" }
+  - text: >-
+      B. C. Law gives Prithudaka as modern Pehoa, about fourteen miles west of Thanesar.
+    grade: B
+    sources:
+      - { id: src.law-1954-historical-geography, locator: "p. 12" }
+relations:
+  - { kind: related-to, target: site.kurukshetra, note: "A tirtha of the Kurukshetra country." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.81.122" }
+tags: [mahabharata, tirtha, sarasvati]
+review: { status: draft, author: claude-opus-5-6 }

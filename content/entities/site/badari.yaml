@@ -1,0 +1,55 @@
+id: site.badari
+type: site
+kind: site
+names:
+  en: "Badari"
+  iast: "Badarī"
+  native: बदरी
+  alternates:
+    - "Vishala Badari"
+    - "Badarikashrama"
+summary: >-
+  In the Mahabharata, the hermitage of Nara and Narayana beneath a great jujube tree in the Himalaya, by the
+  Ganga. The Pandavas live there while they wait for Arjuna's return from heaven. It is identified with Badrinath
+  in Uttarakhand.
+region: "In the Himalaya by the Ganga, in epic geography"
+location: { name: "Badrinath, Uttarakhand (Dey's identification)", lat: 30.745, lon: 79.491 }
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Shiva tells Arjuna that in an earlier life he was Nara and practised austerity at Badari for ages with
+      Narayana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.41.1" }
+  - text: >-
+      Carried over the mountains by Ghatotkacha and his rakshasas, the Pandavas see the broad-boughed jujube
+      tree and the bright hermitage of Nara and Narayana, are welcomed by its seers and live there beside the
+      Bhagirathi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.145.10-43" }
+  - text: >-
+      Dhaumya names the hermitage of Narayana at wide Badari as known in the three worlds, where the Ganga
+      runs hot and elsewhere cold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.88.22-27" }
+  - text: >-
+      N. L. Dey identifies the hermitage with Badrinath, near a hot spring on the Alaknanda. The present
+      temple is a much later building with its own record.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Badarikasrama" }
+relations:
+  - { kind: related-to, target: site.badrinath-temple, note: "The temple at the place identified with the hermitage." }
+  - { kind: related-to, target: person.arjuna, note: "Said to be Nara reborn." }
+  - { kind: related-to, target: event.arjuna-receives-pashupata, note: "Shiva speaks of Badari there." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.32.3" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.145.10" }
+tags: [mahabharata, ashrama, himalaya]
+review: { status: draft, author: claude-opus-5-6 }

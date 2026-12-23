@@ -1,0 +1,44 @@
+id: site.upaplavya
+type: site
+kind: site
+names:
+  en: "Upaplavya"
+  iast: "Upaplavya"
+  native: उपप्लव्य
+summary: >-
+  In the Mahabharata, the town in Virata's kingdom where the Pandavas settle when their year in hiding ends. Their
+  allies gather there, the envoys of both sides come and go from it, and the army marches from it to Kurukshetra.
+  Its site is not known.
+region: "In the Matsya country, in epic geography"
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      When the thirteenth year is over the five brothers settle at Upaplavya, and Arjuna sends for Krishna,
+      Abhimanyu and the Dasharhas; kings arrive with their armies for Abhimanyu's wedding.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.14-20" }
+  - text: >-
+      Dhritarashtra sends Sanjaya to them there, and it is from Upaplavya that Krishna leaves on his embassy.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.22.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.82.18" }
+  - text: >-
+      B. C. Law reports the commentator Nilakantha's note that Upaplavya was a town near Virata's capital and
+      concludes that its exact site is uncertain. N. L. Dey treats it as another name of the capital itself.
+    grade: C
+    sources:
+      - { id: src.law-1954-historical-geography, locator: "p. 333" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Upaplavya" }
+relations:
+  - { kind: related-to, target: person.virata, note: "The town is in his kingdom." }
+  - { kind: related-to, target: site.bairat, note: "Virata's capital, near which Nilakantha places the town." }
+  - { kind: related-to, target: event.krishna-peace-mission, note: "Krishna leaves from the town." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.67.14" }
+tags: [mahabharata, town, matsya]
+review: { status: draft, author: claude-opus-5-6 }

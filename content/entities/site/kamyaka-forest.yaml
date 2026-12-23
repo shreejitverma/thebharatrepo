@@ -1,0 +1,49 @@
+id: site.kamyaka-forest
+type: site
+kind: site
+names:
+  en: "Kamyaka forest"
+  iast: "Kāmyakavana"
+  native: काम्यकवन
+  alternates:
+    - "Kamyaka"
+summary: >-
+  In the Mahabharata, the forest on the Sarasvati where the Pandavas first settle in their exile and to which they
+  return several times. Arjuna leaves from it for Indra's heaven, and his brothers set out from it on their
+  pilgrimage. N. L. Dey places it at Kamoda near Thanesar.
+region: "On the Sarasvati, in epic geography"
+location: { name: "Kamoda, Haryana (Dey's identification)", lat: 29.9359, lon: 76.7313 }
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Leaving the Ganga, the Pandavas pass through Kurukshetra, visiting the Sarasvati, the Drishadvati and
+      the Yamuna and going always westward, and come to the Kamyaka forest on the bank of the Sarasvati, on
+      level desert ground dear to hermits.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.6.1-4" }
+  - text: >-
+      They come back to it from the Dvaita forest on Vyasa's advice, again after their return from the
+      Himalaya, and once more when the deer of Dvaitavana beg Yudhishthira in a dream to move away.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.37.37-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.179.18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.244.2-16" }
+  - text: >-
+      N. L. Dey puts the forest in Kurukshetra and reports that at Kamoda, near Thanesar, people show the
+      place where Draupadi cooked for her husbands. He sets Kamoda south-east of Thanesar; the village of that
+      name on current maps lies to the west. He distinguishes it from Kamyavana near Mathura.
+    grade: C
+    sources:
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kamyaka-vana" }
+relations:
+  - { kind: related-to, target: event.pandavas-go-into-exile, note: "The first home of the exile." }
+  - { kind: related-to, target: person.draupadi, note: "Local tradition at Kamoda shows her kitchen." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.10" }
+tags: [mahabharata, forest]
+review: { status: draft, author: claude-opus-5-6 }

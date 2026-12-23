@@ -61,6 +61,18 @@ claims:
       - src.lal-1955-excavation-hastinapura
       - src.singh-2008-ancient-early-medieval-india
       - src.thapar-2002-early-india
-relations: []
+  - text: >-
+      In the Mahabharata the city takes its name from king Hastin, who laid it out, and it is the seat of
+      Dhritarashtra and his sons, to which the Pandavas come back after the war. This is the epic's account
+      and is separate from the dated sequence of the excavation.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.131.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.38.30" }
+relations:
+  - { kind: related-to, target: event.pandavas-go-into-exile, note: "The Pandavas leave by its Vardhamana gate, facing north (3.1.8-9)." }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.10" }
 tags: [hastinapura, archaeology, bb-lal, painted-grey-ware, kuru, ganga]
 review: { status: draft, author: "gemini-4-argon" }

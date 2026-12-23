@@ -1,0 +1,42 @@
+id: site.pragjyotisha
+type: site
+kind: site
+names:
+  en: "Pragjyotisha"
+  iast: "Prāgjyotiṣa"
+  native: प्राग्ज्योतिष
+summary: >-
+  In the Mahabharata, the eastern city and kingdom of Bhagadatta, friend of Indra, who fights Arjuna for eight
+  days before the Rajasuya. Later tradition places it in Assam, at or near Guwahati.
+region: "In the east, in epic geography"
+location: { name: "Guwahati, Assam (traditional site)", lat: 26.1806, lon: 91.7539 }
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Bhagadatta, with Kiratas, Chinas and warriors from the sea coast, fights Arjuna for eight days, then
+      calls him his son, since Arjuna's father Indra is his friend, and agrees to pay tribute.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.17-26" }
+  - text: >-
+      After the war Bhagadatta's son Vajradatta comes out of the city and seizes the sacrificial horse, and
+      Arjuna fights him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.74.1-4" }
+  - text: >-
+      B. C. Law and N. L. Dey, following the Kalika Purana, identify the capital with Kamakhya or Guwahati.
+      The epic itself gives its people from the mountains and from the sea coast and does not fix the place.
+    grade: C
+    sources:
+      - { id: src.law-1954-historical-geography, locator: "pp. 252-253" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Lohitya" }
+relations:
+  - { kind: related-to, target: polity.kamarupa-kingdom, note: "The historical kingdom of Assam that later used the name." }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.17" }
+tags: [mahabharata, city, assam]
+review: { status: draft, author: claude-opus-5-6 }
