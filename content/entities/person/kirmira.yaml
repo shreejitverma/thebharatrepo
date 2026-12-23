@@ -52,6 +52,12 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.156.23" }
+  - bond: friend-of
+    target: person.hidimba-rakshasa
+    telling: mbh-ce
+    speaker: person.kirmira
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.32" }
 tags:
   - mahabharata
   - rakshasa

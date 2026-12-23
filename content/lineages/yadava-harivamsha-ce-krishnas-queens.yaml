@@ -257,15 +257,14 @@ members:
     parent: person.samba
     mother: { name: { en: "a princess of Kashi" } }
     locator: "HV 98.24"
-  - node: vajra-son-of-aniruddha
-    name: { en: "Vajra", iast: "Vajra" }
+  - entity: person.vajra-of-indraprastha
     link: child
     parent: person.aniruddha
     locator: "HV 98.24"
   - node: prativaha-son-of-vajra
     name: { en: "Prativaha", iast: "Prativaha" }
     link: child
-    parent: vajra-son-of-aniruddha
+    parent: person.vajra-of-indraprastha
     locator: "HV 98.25"
   - node: sucharu-son-of-prativaha
     name: { en: "Sucharu", iast: "Sucāru" }

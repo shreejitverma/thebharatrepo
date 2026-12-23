@@ -45,6 +45,7 @@ corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.10.53" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.77" }
 bonds:
   - bond: kin-of
     target: person.ilvala
@@ -59,6 +60,13 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.10.59" }
+  - bond: child-of
+    target: person.viprachitti
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.75-77" }
 tags:
   - ramayana
   - asura

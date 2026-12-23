@@ -58,6 +58,13 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.80-98" }
+  - text: >-
+      He brings up Dhritarashtra, Pandu and Vidura from birth like sons of his own. They are given their rites and
+      become skilled in the Vedas, in statecraft and in the use of the bow, the mace, the sword, the horse and the
+      elephant.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.102.15-18" }
 corpus:
   - mahabharata
 attested:

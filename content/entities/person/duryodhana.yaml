@@ -106,6 +106,18 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.54.23" }
     note: His pupil in mace fighting.
+  - bond: cursed-by
+    target: person.maitreya
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.11.32-36" }
+    note: Bhima will break his thigh with the mace, unless he makes peace.
+  - bond: cursed-by
+    target: person.maitreya
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.15" }
 tags:
   - mahabharata
   - kuru
