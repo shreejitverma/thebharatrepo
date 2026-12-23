@@ -1,0 +1,103 @@
+id: text.vyadha-gita
+type: text
+kind: dharma
+names:
+  en: "Vyadha Gita"
+  iast: "Vyādhagītā"
+  native: "व्याधगीता"
+  alternates:
+    - "Dharmavyadha teaching"
+    - "The hunter of Mithila"
+summary: >-
+  The Vyadha Gita is the teaching a meat-seller of Mithila, called the righteous hunter, gives to the learned
+  Brahmin Kaushika in the Aranyaka Parvan of the Mahabharata (3.198-206). Markandeya tells the story to
+  Yudhishthira. Its subjects are one's own work, violence and non-violence, conduct and birth, and the care of
+  parents.
+summaries:
+  kids: >-
+    A proud scholar is sent to learn from a man who sells meat in the market. The scholar is shocked, but the
+    meat-seller turns out to be wise and kind. He takes loving care of his old parents, and tells the scholar
+    to go home and care for his own.
+  teen: >-
+    A Brahmin ascetic gets his lessons in dharma from a housewife and a butcher. The butcher's questions are
+    hard ones. Can anyone live without harming living things? Must you leave work others look down on? Does
+    birth or conduct make a person worthy? The story gives more than one answer, and does not hide the tension
+    between them.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+claims:
+  - text: >-
+      Kaushika, a learned ascetic, has killed a crane with an angry look. A housewife who makes him wait
+      while she serves her husband tells him that she knows of the crane, that anger is a person's enemy,
+      and that he does not truly know dharma; she sends him to a hunter in Mithila who serves his parents,
+      speaks the truth and has mastered his senses.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.197.1-44" }
+  - text: >-
+      Kaushika finds the hunter selling venison and buffalo meat and says that the work does not suit him.
+      The hunter answers that it is his family's trade; he does not kill the animals himself and eats no
+      meat. He grants that the work is terrible and puts it down to deeds of an earlier life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.10-32" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.199.1-3" }
+  - text: >-
+      He calls non-violence the highest dharma, resting on truth, and yet asks who in the world does no
+      harm: ploughs kill what lives in the soil, grain is alive, and people tread on creatures as they walk.
+      Ascetics devoted to non-violence do harm too, though by effort it becomes less.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.69" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.199.19-29" }
+  - text: >-
+      He leads Kaushika to his old parents, whom he bathes and feeds and calls his highest gods, and tells
+      him to go home to his own parents, who have gone blind with grief since he left without their leave.
+      Kaushika obeys.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.204.3-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.6-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.206.30" }
+  - text: >-
+      On birth the dialogue says several things. The hunter says that a person of Shudra birth who has good
+      qualities attains to the standing of a Vaishya, a Kshatriya and, living uprightly, a Brahmin. He
+      explains his own birth by a curse he incurred as a Brahmin in a former life. Kaushika tells him that a
+      Shudra constant in restraint, truth and dharma is in his view a Brahmin, since conduct makes one so.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.203.11-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.205.21-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.206.1-12" }
+  - text: >-
+      Shankara, while arguing that Shudras are not qualified for knowledge gained through the Veda, allows
+      that those who, like Vidura and the righteous hunter, have knowledge as a result of former deeds
+      cannot be denied its fruit. Kane cites Kaushika's words among the epic's passages that rest the name
+      of Brahmin on conduct.
+    grade: B
+    sources:
+      - { id: src.thibaut-1890-vedanta-sutras-shankara, locator: "commentary on 1.3.38, pp. 228-229" }
+      - { id: src.kane-1941-history-of-dharmasastra-vol-2-part-1, locator: "pp. 101 and 156" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.198.1" }
+sequence: { corpus: mahabharata, book: 3, order: 198 }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Aranyaka Parvan, 3.198-206, within the sitting with Markandeya" }
+  - { kind: related-to, target: person.markandeya, note: "The narrator" }
+  - { kind: related-to, target: person.yudhishthira, note: "The hearer of the story" }
+  - { kind: related-to, target: concept.svadharma, note: "The hunter defends his trade as his own dharma" }
+  - { kind: related-to, target: site.mithila, note: "Where the hunter lives" }
+tags: [mahabharata, ethics, ahimsa, varna, aranyaka-parvan]
+review: { status: draft, author: claude-opus-5-6 }

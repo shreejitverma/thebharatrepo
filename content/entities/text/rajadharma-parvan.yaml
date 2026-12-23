@@ -1,0 +1,99 @@
+id: text.rajadharma-parvan
+type: text
+kind: dharma
+names:
+  en: "Rajadharma of the Shanti Parvan"
+  iast: "Rājadharmaparvan"
+  native: "राजधर्मपर्वन्"
+  alternates:
+    - "Rajadharma Parvan"
+    - "Rajadharma-anushasana"
+summary: >-
+  The Rajadharma is the first division of the Shanti Parvan of the Mahabharata (12.1-128), on the duties of
+  kings. After the war Yudhishthira is ready to give up the throne. Once he has been persuaded to rule, the
+  dying Bhishma, on his bed of arrows, answers his questions about how a king should govern.
+summaries:
+  kids: >-
+    After winning the war, Yudhishthira is sad and does not want to be king. His great-uncle Bhishma teaches
+    him what a good king does: he protects people, listens, and is neither too soft nor too hard.
+  teen: >-
+    Why should one person rule over others who are just like him? Yudhishthira asks this directly, and Bhishma
+    answers with stories about how kingship began, one of them about people making an agreement to escape
+    violence. The section is an important source for early Indian political thought.
+region: "Pan-Indian (Sanskrit epic)"
+datings:
+  - method: textual-internal
+    range: { earliest: "400 BCE", latest: "400 CE", precision: century, circa: true }
+    grade: C
+    label: "Within the growth of the Sanskrit Mahabharata (Brockington, Hiltebeitel)"
+    sources:
+      - src.brockington-1998-sanskrit-epics
+      - src.hiltebeitel-2011-dharma
+    note: >-
+      This is the range scholars give for the compilation of the epic as a whole. No separate date is
+      claimed for this section.
+  - method: textual-internal
+    range: { earliest: "200 BCE", latest: "200 CE", precision: century, circa: true }
+    grade: C
+    label: "Hopkins: the period in which masses of didactic matter entered the epic"
+    sources:
+      - { id: src.hopkins-1901-great-epic-of-india, locator: "pp. 397-398" }
+    note: >-
+      Hopkins offers these dates in 1901 as provisional and only reasonably probable. He counts the Shanti
+      Parvan among the didactic books.
+claims:
+  - text: >-
+      Yudhishthira asks Bhishma first about the dharmas of kings, because he finds rule a heavy burden and
+      because, he says, all living beings depend on them and all the aims of life are contained in them.
+      Bhishma bows to dharma, to Krishna and to the Brahmins, and begins.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.56.1-12" }
+  - text: >-
+      Asked how one man with hands and head like everyone else comes to stand over all, Bhishma says that at
+      first there was neither king nor punishment and people protected one another by dharma, until delusion
+      and greed came over them; the gods then turned to Vishnu for a ruler. In a second account people
+      without a king devour one another like fish, make a compact, fail to keep it, and ask Brahma for a
+      lord, who names Manu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.5-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.93-94" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.67.17-22" }
+  - text: >-
+      He gives the king images to live by: to be neither always mild nor always harsh, like the sun in
+      spring; to give up his own pleasure for the people's good as a pregnant woman does for her child; to
+      be like a garland-maker and not like a charcoal-burner. The king, he says, makes the age.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.56.36-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.72.20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.92.6" }
+  - text: >-
+      Before the separate duties of the varnas, Bhishma lists nine that belong to all of them, among them
+      freedom from anger, truthfulness, sharing, patience, purity and honesty.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.60.7-8" }
+  - text: >-
+      S. K. Belvalkar, who edited the book, describes this division as advice on the ruler's duties in
+      normal times and says that it can be compared with the Arthashastra and with Machiavelli. E. W.
+      Hopkins had counted the Shanti Parvan as part of a pseudo-epic, a mass of teaching added bodily to an
+      older poem.
+    grade: B
+    sources:
+      - { id: src.belvalkar-1966-santiparvan-introduction, locator: "pp. clxxxi and ccii" }
+      - { id: src.hopkins-1901-great-epic-of-india, locator: "p. 381" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.56.1" }
+sequence: { corpus: mahabharata, book: 12, order: 1 }
+relations:
+  - { kind: part-of, target: text.mahabharata, note: "Shanti Parvan, 12.1-128" }
+  - { kind: related-to, target: person.bhishma, note: "The teacher" }
+  - { kind: related-to, target: person.yudhishthira, note: "The questioner" }
+  - { kind: related-to, target: event.bhishma-teaches-from-arrows, note: "The setting" }
+  - { kind: related-to, target: text.arthashastra, note: "Compared by Belvalkar" }
+tags: [mahabharata, kingship, polity, shanti-parvan]
+review: { status: draft, author: claude-opus-5-6 }
