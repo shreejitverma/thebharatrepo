@@ -1,0 +1,60 @@
+id: person.uluka-son-of-shakuni
+type: person
+kind: person
+names:
+  en: Uluka (son of Shakuni)
+  iast: Ulūka Kaitavya
+  native: उलूक
+  alternates:
+    - Kaitavya
+  shared:
+    - Uluka
+  qualifier: "son of Shakuni and Duryodhana's envoy before the war"
+summary: >-
+  Uluka, called Kaitavya, the gambler's son, is Shakuni's son. On the eve of the war Duryodhana sends him to the
+  Pandava camp to recite insults to Yudhishthira, Bhima, Arjuna and Krishna. On the last day of the war Sahadeva
+  beheads him in front of his father, moments before killing Shakuni.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Duryodhana instructs him in the words he is to repeat in the Pandava camp; he delivers them, is told he need
+      not fear, and brings the answers back to the Kuru assembly.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.157.1-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.158.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.158.22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.159.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.160.24-25" }
+  - text: >-
+      He attacks Bhima and Sahadeva to protect his father, and Sahadeva cuts off his head; Shakuni, weeping,
+      remembers Vidura's warning.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.26-32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.150" }
+bonds:
+  - bond: child-of
+    target: person.shakuni
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.29-31" }
+  - bond: slain-by
+    target: person.sahadeva
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.29-30" }
+tags:
+  - mahabharata
+  - gandhara
+review:
+  status: draft
+  author: claude-opus-5-6

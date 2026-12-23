@@ -1,0 +1,110 @@
+id: event.kurukshetra-war-day-18
+type: event
+kind: event
+names:
+  en: "Shalya, Shakuni and Duryodhana fall"
+  iast: "Kurukṣetrayuddhasya aṣṭādaśaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य अष्टादशं दिनम्
+  alternates:
+    - "Kurukshetra War, day 18"
+summary: >-
+  On the eighteenth and last day of the Kurukshetra war Yudhishthira kills Shalya about midday and Sahadeva kills
+  Shakuni. Duryodhana, his army gone, hides in a lake, comes out to fight Bhima with maces, and is felled by a blow
+  to the thighs. He lives through the night, until after the raid on the Pandava camp.
+summaries:
+  kids: >-
+    On the last day of the war, Duryodhana had almost no army left. He fought Bhima one against one with heavy
+    maces. Bhima won by hitting his legs. Balarama was very angry and said that this broke the rules, and people
+    argued about it. The great battle was over, but both families had lost almost everyone.
+  teen: >-
+    The war ends with an argument, not a cheer. Bhima wins by a blow to the thighs, after a sign from Arjuna;
+    Balarama calls it adharma, Krishna points to Bhima's oath and an old curse, and the dying Duryodhana lists the
+    tricks he says were used against his side. Flowers fall from the sky for him.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The army arms when the night is over; Shalya falls at midday and Duryodhana in the afternoon. The victors
+      spend the night outside their camp, by the river Oghavati, at Krishna's word.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.7.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.1.10-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.61.35-37" }
+  - text: >-
+      Shalya, commander for this day, arrays the Sarvatobhadra. Yudhishthira kills him with a spear; Arjuna kills
+      Susharman of the Trigartas, and Sahadeva kills Shakuni's son Uluka and then Shakuni, reminding him of the
+      dice. Duryodhana goes on foot to a lake, enters it, and holds its water still by magic.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.6.5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.7.19-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.16.38-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.26.42-44" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.29-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.27.45-59" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.28.24-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.28.52" }
+  - text: >-
+      Krishna tells Arjuna that Bhima will not win by fair fighting and should keep his oath to break Duryodhana's
+      thighs; Arjuna slaps his own thigh, and Bhima, taking the sign, strikes there as Duryodhana leaps. Duryodhana
+      is left alive and dies near dawn, after Ashvatthaman brings him news of the raid.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.3-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.18-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.42-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.9.52-57" }
+  - text: >-
+      Balarama calls a blow below the navel adharma and goes to attack Bhima; Krishna answers that a kshatriya must
+      keep his vow and that the seer Maitreya had laid this end on Duryodhana by a curse. Duryodhana charges Krishna
+      with the falls of Bhishma, Drona, Bhurishravas and Karna, Krishna replies with Duryodhana's own deeds, flowers
+      fall on Duryodhana, and Krishna tells the ashamed Pandavas that these men could not have been killed in fair
+      fight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.3-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.59.11-26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.60.27-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.60.51-62" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.7.1" }
+sequence: { corpus: mahabharata, book: 9, order: 7 }
+battle:
+  day: 18
+  commanders:
+    - { side: kauravas, person: person.shalya }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Sarvatobhadra"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.7.19-25" }
+  note: >-
+    The Pandavas attack in three divisions. Duryodhana is struck down on this day and dies at the end of the
+    following night, after the raid on the sleeping camp.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.ashvatthama-attacks-camp }
+  - { kind: related-to, target: person.shalya }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.shakuni }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.susharman }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

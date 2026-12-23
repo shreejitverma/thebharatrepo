@@ -1,0 +1,54 @@
+id: person.satyajit-of-panchala
+type: person
+kind: person
+names:
+  en: Satyajit of Panchala
+  iast: Satyajit Pāñcālya
+  native: सत्यजित्
+  shared:
+    - Satyajit
+  qualifier: "Panchala prince who guards Yudhishthira against Drona"
+summary: >-
+  Satyajit is a Panchala prince, a son of Drupada in Bhishma's account. When Arjuna is called away on the twelfth
+  day of the war he leaves Satyajit to guard Yudhishthira from Drona. Satyajit fights Drona until Drona beheads him,
+  and Yudhishthira gets away.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Arjuna tells Yudhishthira that Drona cannot reach him while Satyajit lives, and that if Satyajit falls no one
+      should stay on the field.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.16.44-45" }
+  - text: >-
+      He breaks Drona's attack again and again as his bows are cut from his hands; Drona beheads him with a crescent
+      arrow, and Yudhishthira flees.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.3-17" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }
+bonds:
+  - bond: child-of
+    target: person.drupada
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.22" }
+  - bond: slain-by
+    target: person.drona
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.20.13-17" }
+tags:
+  - mahabharata
+  - panchala
+review:
+  status: draft
+  author: claude-opus-5-6

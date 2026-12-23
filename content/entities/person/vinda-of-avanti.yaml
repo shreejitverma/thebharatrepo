@@ -1,0 +1,52 @@
+id: person.vinda-of-avanti
+type: person
+kind: person
+names:
+  en: Vinda of Avanti
+  iast: Vinda Āvantya
+  native: विन्द
+  shared:
+    - Vinda
+  qualifier: "prince of Avanti, elder brother of Anuvinda"
+summary: >-
+  Vinda and his younger brother Anuvinda are the princes of Avanti, almost always named together. Beaten by Sahadeva
+  before Yudhishthira's royal sacrifice, they bring armies to Duryodhana. On the fourteenth day of the war they
+  attack Arjuna while his horses are tired, and Arjuna kills Vinda first.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sahadeva defeats the two brothers in his southern campaign; they later join Duryodhana with an akshauhini
+      each.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }
+  - text: >-
+      They wound Arjuna, Krishna and the horses on the way to Jayadratha; Arjuna cuts their bows twice and then
+      beheads Vinda, the elder.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.74.17-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.28.10" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.24" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.74.25-26" }
+tags:
+  - mahabharata
+  - avanti
+review:
+  status: draft
+  author: claude-opus-5-6

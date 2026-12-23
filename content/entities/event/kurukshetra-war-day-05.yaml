@@ -1,0 +1,75 @@
+id: event.kurukshetra-war-day-05
+type: event
+kind: event
+names:
+  en: "Bhurishravas kills Satyaki's ten sons"
+  iast: "Kurukṣetrayuddhasya pañcamaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य पञ्चमं दिनम्
+  alternates:
+    - "Kurukshetra War, day 5"
+summary: >-
+  On the fifth day of the Kurukshetra war the Kaurava makara array faces the Pandava hawk. In the afternoon
+  Bhurishravas, fighting alone, kills ten sons of Satyaki, whose attack on him leaves both without chariots. Bhishma
+  withdraws the armies at sunset.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The armies meet when night is over and the sun has risen; as the sun sets confusion falls on all the troops,
+      and Bhishma withdraws them at dusk.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.65.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.70.34-37" }
+  - text: >-
+      Bhishma guards a makara array; the Pandavas take the hawk array, with Bhima at its beak and Shikhandi and
+      Dhrishtadyumna at its eyes.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.65.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.65.7-12" }
+  - text: >-
+      Satyaki's ten sons challenge Bhurishravas to fight them one by one or all together, and he takes them all at
+      once, cuts their bows and beheads them. Satyaki attacks him; each kills the other's horses, and Bhima and a
+      son of Dhritarashtra carry them off as they face each other with swords.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.70.11-29" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.65.1" }
+sequence: { corpus: mahabharata, book: 6, order: 65 }
+battle:
+  day: 5
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Makara"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.65.4" }
+    - side: pandavas
+      name: "Shyena, the hawk"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.65.7-12" }
+  note: >-
+    The feud of Satyaki and Bhurishravas ends on the fourteenth day.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-06 }
+  - { kind: related-to, target: person.bhurishravas }
+  - { kind: related-to, target: person.satyaki }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.arjuna }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

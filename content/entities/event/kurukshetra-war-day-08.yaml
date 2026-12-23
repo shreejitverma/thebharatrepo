@@ -1,0 +1,77 @@
+id: event.kurukshetra-war-day-08
+type: event
+kind: event
+names:
+  en: "Iravat falls to the rakshasa Alambusa"
+  iast: "Kurukṣetrayuddhasya aṣṭamaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य अष्टमं दिनम्
+  alternates:
+    - "Kurukshetra War, day 8"
+summary: >-
+  On the eighth day of the Kurukshetra war Bhima kills Sunabha and seven more of Dhritarashtra's sons. Arjuna's son
+  Iravat, whose mother was a naga, is killed by the rakshasa Alambusa, and Arjuna, hearing of it, calls the killing
+  of kinsmen for wealth a wretched work.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The kings pass the night asleep and march out again to battle; at the end night has fallen and the fighting
+      can no longer be seen, and both sides withdraw in the dark.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.92.77-79" }
+  - text: >-
+      Bhishma's array is compared to an ocean and given no name; Dhrishtadyumna counters it with the Shringataka,
+      with Bhima and Satyaki at its horns and Arjuna at its navel.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.5-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.17-21" }
+  - text: >-
+      Duryodhana sends Alambusa, whom the text here calls Arshyashringi, against Iravat. Iravat hacks him again and
+      again and is joined by the nagas of his mother's line, but the rakshasa takes the form of Garuda, devours
+      them, and beheads the bewildered Iravat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.45-49" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.86.56-71" }
+  - text: >-
+      Told that his son is dead, Arjuna says to Krishna that wealth won by the killing of kinsmen is worth less than
+      death in poverty, and that he now sees why Yudhishthira asked for half the kingdom or even five villages.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.92.1-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.1" }
+sequence: { corpus: mahabharata, book: 6, order: 83 }
+battle:
+  day: 8
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: pandavas
+      name: "Shringataka, the horned array"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.83.17-21" }
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-09 }
+  - { kind: related-to, target: person.iravat }
+  - { kind: related-to, target: person.alambusa }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.duryodhana }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

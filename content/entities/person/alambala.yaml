@@ -1,0 +1,51 @@
+id: person.alambala
+type: person
+kind: person
+names:
+  en: Alambala
+  iast: Alaṃbala
+  native: अलंबल
+  shared:
+    - Jatasuri
+  qualifier: "rakshasa son of Jatasura"
+summary: >-
+  Alambala is a rakshasa, the son of the Jatasura whom the Pandavas killed in the forest. In the night battle of the
+  fourteenth day he asks Duryodhana to let him avenge his father and is sent against Ghatotkacha, who kills him and
+  throws his severed head into Duryodhana's chariot.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He tells Duryodhana that the sons of Pritha killed his father and asks for leave to fight them; Duryodhana
+      sends him against Ghatotkacha.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.5-9" }
+  - text: >-
+      The two fight with changing shapes, as fire and sea, Garuda and Takshaka, cloud and storm, until Ghatotkacha
+      falls on him like a hawk, dashes him down and cuts off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.24-35" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.5" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.5-9" }
+  - bond: slain-by
+    target: person.ghatotkacha
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.149.30-34" }
+tags:
+  - mahabharata
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

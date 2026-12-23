@@ -1,0 +1,53 @@
+id: person.vrishasena
+type: person
+kind: person
+names:
+  en: Vrishasena
+  iast: Vṛṣasena
+  native: वृषसेन
+  qualifier: "eldest son of Karna, killed by Arjuna"
+summary: >-
+  Vrishasena is Karna's eldest son and guards his father's rear in battle. On the seventeenth day of the war he
+  defeats Nakula and wounds Arjuna, Bhima and Krishna, and Arjuna kills him while Karna looks on. Karna weeps, and
+  rides out to his last duel.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sanjaya calls him Karna's eldest son and has him cover Karna from behind while two brothers guard the wheels.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.40-41" }
+  - text: >-
+      After Duhshasana's death he attacks Bhima, breaks Nakula's chariot, sword and shield, and strikes Arjuna in
+      the arm; Arjuna cuts off his bow, his arms and his head, and Karna drives at Arjuna in grief.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.15-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.53-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.63.1-2" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.9" }
+bonds:
+  - bond: child-of
+    target: person.karna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.41" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.59-62" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-17
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.62.59-61" }
+tags:
+  - mahabharata
+  - kaurava-army
+review:
+  status: draft
+  author: claude-opus-5-6

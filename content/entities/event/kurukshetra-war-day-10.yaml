@@ -1,0 +1,94 @@
+id: event.kurukshetra-war-day-10
+type: event
+kind: event
+names:
+  en: "Bhishma falls on a bed of arrows"
+  iast: "Kurukṣetrayuddhasya daśamaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य दशमं दिनम्
+  alternates:
+    - "Kurukshetra War, day 10"
+summary: >-
+  On the tenth day of the Kurukshetra war Arjuna attacks Bhishma from behind Shikhandi, at whom Bhishma will not
+  shoot. Pierced all over, Bhishma falls from his chariot shortly before sunset and lies on the arrows without
+  touching the ground. He does not die that day: he keeps his life until the sun turns north.
+summaries:
+  kids: >-
+    Bhishma, the grandfather of both families, had promised never to fight Shikhandi, who was born a girl. Arjuna
+    stood behind Shikhandi and shot, and the old warrior fell on a bed of arrows. Both armies stopped fighting and
+    came to honour him. Bhishma chose to stay alive for many more days.
+  teen: >-
+    Bhishma has told the Pandavas how he can be felled, and on the tenth day they do it: Shikhandi in front, Arjuna
+    shooting from behind. Bhishma says the arrows that hurt him are Arjuna's. The epic then lets its characters
+    disagree about who brought him down, and whether it was right.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The Pandavas march at sunrise with Shikhandi at their head. Bhishma falls when only a little of the day is
+      left; the news makes Drona faint, both armies stop fighting and come to him without armour, and at evening
+      they set a guard over him and go to their camps.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.104.2-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.81" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.115.24-30" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.115.57-59" }
+  - text: >-
+      Bhishma tells Shikhandi he will not fight him whatever he does. Judging that his time has come, he stops
+      resisting Arjuna, and says to Duhshasana that the shafts cutting into him are Arjuna's, not Shikhandi's; the
+      narrator has him fall cut to pieces by Arjuna's arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.104.40-41" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.32-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.49-60" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.80-84" }
+  - text: >-
+      He does not die on this day. By his father's boon he may choose his death, and he waits for the sun's
+      northward turn; fifty-eight nights later, in the presence of the Pandavas and Krishna, he gives up his life by
+      yoga, and the arrows leave his body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.114.86-100" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.153.26-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.1-7" }
+  - text: >-
+      The epic's voices differ on who felled him. Sanjaya's first report names Shikhandi; Ganga mourns that
+      Shikhandi killed her son, and Krishna answers that Arjuna did, and that Bhishma went to heaven by his own
+      will; Ulupi tells Arjuna that he struck Bhishma down unrighteously while Bhishma was engaged with Shikhandi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.14.3-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.19-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.82.8-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.104.2" }
+sequence: { corpus: mahabharata, book: 6, order: 104 }
+battle:
+  day: 10
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  note: >-
+    Bhishma falls on this day and dies much later, after the war; no death of his is recorded here. The Pandavas
+    form an array with Shikhandi in front, which the text does not name.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-11 }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.shikhandi }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: event.bhishma-teaches-from-arrows }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6
