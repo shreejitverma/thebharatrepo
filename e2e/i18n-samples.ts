@@ -3,8 +3,8 @@
  *
  * The Hindi translation of the corpus grows wave by wave until every record is translated, so a record named in
  * a test as untranslated stops being so and the test breaks. These helpers pick the subject at test time from
- * the build's open data export (/data/archive.json), which carries every usable translation under
- * `translations.<code>`: a record without one is shown in the English fallback (docs/i18n.md, Content).
+ * the build's open data export (/data/archive.json), whose `translationFiles` list the files of every usable
+ * translation: a record without one is shown in the English fallback (docs/i18n.md, Content).
  * The choice is deterministic: the first by id among the records that suit every fallback test.
  *
  * Once every real entity is translated, the entity tests use the e2e fixture entity instead
@@ -35,7 +35,7 @@ export interface ArticleSample {
 
 interface Archive {
   entities: { id: string; names: { en: string }; datings: unknown[] }[];
-  translations: Record<string, { entities: { id: string }[] } | undefined>;
+  translationFiles: { language: string; file: string }[];
 }
 
 export const FIXTURE_ENTITY: EntitySample = {
@@ -56,6 +56,17 @@ const entityPath = (id: string) => `/archive/${id.replace('.', '/')}`;
 const kaalchakraEntry = (id: string) => `/data/kaalchakra/${id}.json`;
 const byKey = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+/** Ids (or article refs) with a usable Hindi translation, from the translation files archive.json lists. */
+async function translatedIntoHindi(request: APIRequestContext, { translationFiles }: Archive): Promise<Set<string>> {
+  const ids = new Set<string>();
+  for (const { file } of translationFiles.filter((f) => f.language === 'hi')) {
+    const res = await request.get(`/data/${file}`);
+    expect(res.ok(), `/data/${file}`).toBe(true);
+    for (const t of ((await res.json()) as { translations: { id?: string; ref?: string }[] }).translations) ids.add((t.id ?? t.ref)!);
+  }
+  return ids;
+}
+
 /** Read once per worker; a failed read is not kept, so it fails only the test that made it. */
 const cache: { archive?: Archive; entity?: EntitySample } = {};
 
@@ -75,9 +86,9 @@ async function readArchive(request: APIRequestContext): Promise<Archive> {
  */
 export async function untranslatedEntity(request: APIRequestContext): Promise<EntitySample> {
   if (cache.entity) return cache.entity;
-  const { entities, translations } = await readArchive(request);
-  const translated = new Set((translations.hi?.entities ?? []).map((t) => t.id));
-  const candidates = entities.filter((e) => !translated.has(e.id) && e.datings.length > 0).sort((a, b) => byKey(a.id, b.id));
+  const archive = await readArchive(request);
+  const translated = await translatedIntoHindi(request, archive);
+  const candidates = archive.entities.filter((e) => !translated.has(e.id) && e.datings.length > 0).sort((a, b) => byKey(a.id, b.id));
   for (const e of candidates) {
     if ((await request.get(kaalchakraEntry(e.id))).ok()) return (cache.entity = { id: e.id, name: e.names.en, path: entityPath(e.id) });
   }

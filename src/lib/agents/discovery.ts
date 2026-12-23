@@ -310,7 +310,7 @@ ${SITE_NAME} (${site}/) is an evidence-based archive of the history, knowledge a
 1. **MCP server** at ${site}${MCP_PATH} (Streamable HTTP, read-only, no authentication needed).${toolList ? ` Tools: ${toolList}.` : ''} Server Card: ${site}${SERVER_CARD_PATH}.
 2. **Search for Agents**: \`GET ${site}${SEARCH_PATH}?q=<words>\` returns the best matches as Markdown, with ids, one-line datings and URLs. Optional \`lang=hi\`, \`type=\` and \`limit=\`.
 3. **Markdown pages**: every record, article, source, learning path and debate is Markdown at its page URL plus \`.md\` (for example ${site}/archive/person/ashoka.md), or at its page URL requested with \`Accept: text/markdown\`.
-4. **Bulk data**: ${site}/data/archive.json, the whole archive as JSON, described by ${site}/data/manifest.json. Download it once rather than crawling pages.
+4. **Bulk data**: ${site}/data/archive.json, the whole archive as JSON in English, with the files of its translations listed under \`translationFiles\`; described by ${site}/data/manifest.json. Download it once rather than crawling pages.
 5. **Reading guide**: ${site}/llms.txt.
 
 The MCP server and the search endpoint are answered by the site's Cloudflare Worker. If either answers 404, use the Markdown pages and the open data, which hold the same records.

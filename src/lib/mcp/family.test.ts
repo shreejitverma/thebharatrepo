@@ -19,6 +19,7 @@ import { assembleContent } from '../content/load';
 import { DATA_SCHEMA_VERSION } from '../content/open-data';
 import { buildCitationIndex } from '../content/references';
 import { Archive, type ArchiveExport } from './archive';
+import { exportFiles, isolateArchive } from './__fixtures__/export';
 import { TOOLS, ToolError, checkArguments, type ToolContext } from './tools';
 
 const SITE = 'https://www.thebharatrepo.com';
@@ -33,7 +34,7 @@ beforeAll(() => {
   temp = fs.mkdtempSync(path.join(os.tmpdir(), 'bharat-family-'));
   writeDataExport(temp, graph, known);
   exported = JSON.parse(fs.readFileSync(path.join(temp, 'archive.json'), 'utf8'));
-  ctx = { archive: new Archive(exported), markdown: async () => null, today: () => '2026-12-15' };
+  ctx = { archive: isolateArchive(exportFiles(temp)), markdown: async () => null, today: () => '2026-12-15' };
 });
 
 afterAll(() => fs.rmSync(temp, { recursive: true, force: true }));
@@ -45,8 +46,8 @@ async function call(name: string, args: Record<string, unknown>) {
 
 describe('kinship in the open data export', () => {
   it('is schema version 6 and carries tellings, lineages, clusters and the bonds of each entity', () => {
-    expect(DATA_SCHEMA_VERSION).toBe(6);
-    expect(exported.schemaVersion).toBe(6);
+    expect(DATA_SCHEMA_VERSION).toBe(7);
+    expect(exported.schemaVersion).toBe(7);
     expect(exported.tellings.map((t) => t.id)).toEqual([FIRST_TELLING, SECOND_TELLING]);
     expect(exported.tellings[0]).toEqual({ default: true, editions: [FIRST_SOURCE], family: 'folk', id: FIRST_TELLING, label: 'Test fixture: first telling' });
     expect(exported.lineages.map((l) => l.id)).toEqual(['lineage.e2e-fixture-first-recitation', 'lineage.e2e-fixture-second-recitation']);
@@ -90,6 +91,7 @@ describe('kinship in the open data export', () => {
       fs.writeFileSync(path.join(dir, 'archive.json'), bytes);
       const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
       manifest.sha256['archive.json'] = createHash('sha256').update(bytes).digest('hex');
+      manifest.bytes['archive.json'] = Buffer.byteLength(bytes);
       fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest));
       expect(() => verifyDataExport(dir, graph, known)).toThrow(/unknown telling no-such-telling/);
     } finally {
@@ -286,12 +288,12 @@ describe('an archive without kinship', () => {
     try {
       writeDataExport(dir, assembleContent({ entities: [...plain.entities.values()].map((data) => ({ data, file: `content/entities/${data.id.replace('.', '/')}.yaml` })), sources: [...plain.sources.values()].map((data) => ({ data, file: `content/sources/${data.id.slice(4)}.yaml` })), articles: [], corrections: [], debates: [], learningPaths: [] }), known);
       const data = JSON.parse(fs.readFileSync(path.join(dir, 'archive.json'), 'utf8')) as ArchiveExport;
-      const empty: ToolContext = { archive: new Archive(data), markdown: async () => null, today: () => '2026-12-15' };
+      const empty: ToolContext = { archive: isolateArchive(exportFiles(dir)), markdown: async () => null, today: () => '2026-12-15' };
       const family = TOOLS.find((t) => t.name === 'get_family')!;
       expect(await family.handler(checkArguments(family.inputSchema, { focus: 'person.someone' }), empty)).toMatchObject({ total: 0, people: [], tellings: [] });
       const lineage = TOOLS.find((t) => t.name === 'get_lineage')!;
       expect(await lineage.handler(checkArguments(lineage.inputSchema, {}), empty)).toEqual({ total: 0, lineages: [] });
-      expect(() => new Archive({ ...data, schemaVersion: 2 })).toThrow('archive.json schema version 2; this server reads version 6');
+      expect(() => new Archive({ ...data, schemaVersion: 2 })).toThrow('archive.json schema version 2; this server reads version 7');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

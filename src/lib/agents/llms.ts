@@ -12,7 +12,7 @@ import type { ContentGraph } from '../content/load';
 import { CATEGORIES, CATEGORY_LABELS, GRADES, GRADE_LABELS, KINDS, KIND_LABELS, READING_LEVEL_LABELS } from '../content/labels';
 import { debateHref, publishedDebates } from '../content/debates';
 import { learnHref } from '../content/learning';
-import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, type DataFile, type Manifest } from '../content/open-data';
+import { DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, TRANSLATION_FILES_DESCRIPTION, translationFilesByLanguage, type DataFile, type Manifest } from '../content/open-data';
 import { REPO_URL, SITE_NAME, SITE_URL } from '../content/site-url';
 import { entityHref } from '../content/hrefs';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_CODES, localePath, type Locale } from '../../i18n/locales';
@@ -141,7 +141,7 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
           '',
           ...languages,
           '- A page whose content is not translated yet shows the English text, marked as English, and names the English page as its canonical URL. Each page lists its versions in `<link rel="alternate" hreflang>`, and the sitemaps indexed by sitemap.xml list every indexable language version with its alternates.',
-          '- The Markdown versions, this file and the open data are English; archive.json also carries every translation, under `translations.<code>`.',
+          '- The Markdown versions, this file and archive.json are English; the open data has every translation too, in the files archive.json lists under `translationFiles`.',
           '',
         ]
       : []),
@@ -169,7 +169,11 @@ export function llmsTxt({ graph: g, manifest, dataSizes, markdownBytes, site = S
     `Regenerated from the validated content on every build and checked by re-importing it through the same validators. Schema version ${manifest.schemaVersion}${manifest.contentCommitDate ? `, content as of ${manifest.contentCommitDate.slice(0, 10)}` : ''}.`,
     '',
     ...(Object.keys(DATA_FILES) as DataFile[]).map((name) => `- [${name}](${site}/data/${name}): ${DATA_FILES[name].description} ${DATA_FILES[name].format}, ${size(dataSizes[name])}`),
-    `- [manifest.json](${site}/data/manifest.json): schema version, licence, record counts, content date and the SHA-256 checksum of every other file`,
+    ...[...translationFilesByLanguage(manifest)].map(
+      ([language, files]) =>
+        `- Translations into ${new Intl.DisplayNames(['en'], { type: 'language' }).of(LOCALES[language as Locale].htmlLang)}: ${files.map(({ file, records }) => `[${records}](${site}/data/${file})`).join(', ')}. ${TRANSLATION_FILES_DESCRIPTION} JSON, ${size(files.reduce((sum, { file }) => sum + manifest.bytes[file], 0))} together`,
+    ),
+    `- [manifest.json](${site}/data/manifest.json): schema version, licence, record counts, content date, and the size and SHA-256 checksum of every other file`,
     `- [Open data page](${site}/data): how to read the files`,
     '',
     '## Articles',

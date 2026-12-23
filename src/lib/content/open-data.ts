@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
+import { parseTranslationFileName, type TranslatedRecords } from './translation-files';
 
 /**
  * Version 2 added `translations` to archive.json (text of entities, sources, learning paths and article
@@ -33,8 +34,17 @@ import { DATA_LICENSE, DATA_LICENSE_URL } from './site-url';
  *
  * Version 6 added the top-level list `ordersOfBattle`: for a war, its sides, their akshauhinis, their leaders and those
  * who joined neither side, each statement with its telling and place. Every field of version 5 is unchanged.
+ *
+ * Version 7 moved the translations out of archive.json, because they were more than half of it and it was at 90% of the
+ * 25 MiB the host allows a file. `translations` is gone from archive.json; in its place `translationFiles` lists one file
+ * per language and record type (translation-files.ts), such as translations/hi/event.json, each with its record count,
+ * size and SHA-256. A translation file holds `schemaVersion`, `license`, `language`, `records` and `translations`, whose
+ * items are exactly those version 6 had in `translations.<code>`: the entities of `translations.hi.entities` are now in
+ * the file of their type, and `sources`, `learningPaths` and `articles` in source.json, learning-path.json and
+ * article.json. manifest.json lists the files in `sha256`, and gained `bytes`, the size of every file. Every other field
+ * of version 6 is unchanged.
  */
-export const DATA_SCHEMA_VERSION = 6;
+export const DATA_SCHEMA_VERSION = 7;
 export { DATA_LICENSE, DATA_LICENSE_URL };
 
 /** How the /data page writes a record count: Indian digit grouping, as in "1,027" and "1,02,700". */
@@ -47,7 +57,7 @@ export const DATA_FILES = {
   'archive.json': {
     label: 'Full archive',
     format: 'JSON',
-    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle, and the translations of these records.',
+    description: 'Every entity with its datings, claims, relations and kinship bonds, every source, article metadata with inline citations, the corrections log, the learning paths, the published debates, the tellings, lineages, wheel clusters, story corpora, houses, dating profiles and orders of battle. Text is in English; the translations are in files of their own, which translationFiles lists.',
   },
   'entities.csv': {
     label: 'Entities',
@@ -62,10 +72,14 @@ export const DATA_FILES = {
   'schema.json': {
     label: 'Archive schema',
     format: 'JSON Schema',
-    description: 'The structure of archive.json, generated from the validators the archive itself is checked with.',
+    description: 'The structure of archive.json, and under $defs.translationFile that of a translation file, generated from the validators the files themselves are checked with.',
   },
 } as const;
 export type DataFile = keyof typeof DATA_FILES;
+
+/** What the translation files are, for the pages and files that list the export. Each file's format is JSON. */
+export const TRANSLATION_FILES_DESCRIPTION =
+  'The text of the records in another language, one file per language and record type. Each translation names the record it belongs to by id and the digest of the English text it was made from, and carries text only: datings, grades and sources stay in archive.json.';
 
 /**
  * Files earlier versions of the export wrote into public/data. The export removes these, and only these,
@@ -77,6 +91,14 @@ export const RETIRED_DATA_FILES = ['index.html'] as const;
 const sha256Hex = z.string().regex(/^[a-f0-9]{64}$/);
 const count = z.number().int().nonnegative();
 
+/** A value for each fixed file of the export, and for each translation file by its path under /data/. */
+function perFile<T extends z.ZodType>(value: T) {
+  return z
+    .object(Object.fromEntries(Object.keys(DATA_FILES).map((name) => [name, value])) as Record<DataFile, T>)
+    .catchall(value)
+    .refine((files) => Object.keys(files).every((name) => name in DATA_FILES || parseTranslationFileName(name)), 'lists a file the export does not write');
+}
+
 export const ManifestSchema = z.strictObject({
   schemaVersion: z.literal(DATA_SCHEMA_VERSION),
   license: z.literal(DATA_LICENSE),
@@ -84,12 +106,29 @@ export const ManifestSchema = z.strictObject({
   contentCommitDate: z.iso.datetime().nullable(),
   contentCommitDateNote: z.string().min(1).nullable(),
   counts: z.strictObject({ entities: count, sources: count, articles: count, corrections: count, datings: count, debates: count, learningPaths: count }),
-  sha256: z.strictObject(Object.fromEntries(Object.keys(DATA_FILES).map((name) => [name, sha256Hex])) as Record<DataFile, typeof sha256Hex>),
+  sha256: perFile(sha256Hex),
+  bytes: perFile(count),
 }).refine((m) => (m.contentCommitDate === null) !== (m.contentCommitDateNote === null), {
   path: ['contentCommitDateNote'],
   message: 'a note is required exactly when the content commit date is unknown',
+}).refine((m) => Object.keys(m.sha256).sort().join() === Object.keys(m.bytes).sort().join(), {
+  path: ['bytes'],
+  message: 'sha256 and bytes must list the same files',
 });
 export type Manifest = z.infer<typeof ManifestSchema>;
+
+/** The translation files a manifest lists, by language in the order of the manifest. */
+export function translationFilesByLanguage(manifest: Pick<Manifest, 'sha256'>): Map<string, { file: string; records: TranslatedRecords }[]> {
+  const out = new Map<string, { file: string; records: TranslatedRecords }[]>();
+  for (const file of Object.keys(manifest.sha256)) {
+    const parsed = parseTranslationFileName(file);
+    if (!parsed) continue;
+    const files = out.get(parsed.language) ?? [];
+    files.push({ file, records: parsed.records });
+    out.set(parsed.language, files);
+  }
+  return out;
+}
 
 export const DATA_DIR = path.join(process.cwd(), 'public', 'data');
 

@@ -4,13 +4,12 @@ import type { Metadata } from 'next';
 import { socialMetadata } from '@/lib/seo/metadata';
 import { sitePageOg } from '@/lib/seo/og';
 import Link from 'next/link';
-import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, formatCount, readManifest, type DataFile } from '@/lib/content/open-data';
+import { DATA_DIR, DATA_FILES, DATA_LICENSE, DATA_LICENSE_URL, formatCount, readManifest, translationFilesByLanguage, type DataFile } from '@/lib/content/open-data';
 import { REPO_URL } from '@/lib/content/site-url';
-import { getGraph } from '@/lib/content/site';
 import JsonLd from '@/components/JsonLd';
 import { datasetJsonLd } from '@/lib/agents/jsonld';
 import { fmt } from '@/i18n/format';
-import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/locales';
 import type { Messages } from '@/i18n/messages';
 import { alternates, metadataI18n, pageI18n } from '@/i18n/server';
 import { rich } from '@/i18n/rich';
@@ -54,6 +53,14 @@ export default async function DataPage({ params }: { params: Params }) {
   const manifest = readManifest();
   const size = (name: string) => formatBytes(fs.statSync(path.join(DATA_DIR, name)).size, x.size);
   const files = (Object.keys(DATA_FILES) as DataFile[]).map((name) => ({ name, format: DATA_FILES[name].format, ...x.files[FILE_KEYS[name]], size: size(name), sha256: manifest.sha256[name] }));
+  // Each language named in the page's own language: "Hindi" on the English page, "हिन्दी" on the Hindi one.
+  const languageNames = new Intl.DisplayNames([LOCALES[locale].htmlLang], { type: 'language' });
+  const translations = [...translationFilesByLanguage(manifest)].map(([language, list]) => ({
+    language: language as Locale,
+    name: language === locale ? LOCALES[locale].name : languageNames.of(LOCALES[language as Locale].htmlLang)!,
+    size: formatBytes(list.reduce((sum, { file }) => sum + manifest.bytes[file], 0), x.size),
+    files: list.map(({ file }) => ({ file, size: size(file), sha256: manifest.sha256[file] })),
+  }));
   const { counts } = manifest;
   const totals: [number, string][] = [
     [counts.entities, x.counts.entities],
@@ -71,9 +78,8 @@ export default async function DataPage({ params }: { params: Params }) {
       <JsonLd
         data={datasetJsonLd(manifest, {
           locale,
-          // archive.json carries every usable translation, under translations.<code>.
-          languages: [DEFAULT_LOCALE, ...getGraph().translations.keys()],
-          sizes: Object.fromEntries([...Object.keys(DATA_FILES), 'manifest.json'].map((name) => [name, fs.statSync(path.join(DATA_DIR, name)).size])),
+          languages: [DEFAULT_LOCALE, ...translations.map((l) => l.language)],
+          sizes: { ...manifest.bytes, 'manifest.json': fs.statSync(path.join(DATA_DIR, 'manifest.json')).size },
         })}
       />
       <div className="prose-wrap">
@@ -131,6 +137,27 @@ export default async function DataPage({ params }: { params: Params }) {
             {fmt(x.download, { file: 'manifest.json' })}
           </a>
         </li>
+        {translations.map((l) => (
+          <li key={l.language} className="data-file data-file--set">
+            <h2>{fmt(x.translations.heading, { language: l.name })}</h2>
+            <p className="data-file__meta">
+              <span>JSON</span>
+              <span>{l.size}</span>
+            </p>
+            <p>{rich(x.translations.description, { field: <code>translationFiles</code> })}</p>
+            <ul className="data-file__list">
+              {l.files.map((f) => (
+                <li key={f.file}>
+                  <a href={`/data/${f.file}`} download aria-label={fmt(x.download, { file: f.file })}>
+                    {f.file}
+                  </a>{' '}
+                  <span className="muted">{f.size}</span>
+                  <code>{f.sha256}</code>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
 
       <div className="prose-wrap">

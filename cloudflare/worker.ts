@@ -41,7 +41,7 @@ function mcpEndpoint(assets: Assets) {
         const response = await get(path);
         return response.ok ? response.text() : null;
       },
-      loadArchive: () => archive(new Request(workerRoutes.siteUrl), assets),
+      loadArchive: (lang) => archive(new Request(workerRoutes.siteUrl), assets, lang),
     });
   });
   const current = mcp;
