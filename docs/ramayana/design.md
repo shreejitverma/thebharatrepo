@@ -132,7 +132,7 @@ The validator requires a source with a locator, a unique member order, and each 
 A node key may not equal the slug of an existing entity, which forces the use of the entity and prevents duplicates.
 A `son` link between two entities must agree with a `child-of` bond in the same telling.
 Lineages never create bonds for entities.
-Name-only nodes are indexed in search, pointing at the lineage page, and have no page of their own.
+Name-only nodes are indexed in search, pointing at the lineage page, and have no page of their own (`src/lib/search/lineage-names.ts`).
 The comparison view aligns the recitations of one house by node key and entity id; the alignment is computed at build time and shows the gaps.
 
 ### Clusters: `content/clusters.yaml`
@@ -196,7 +196,7 @@ Where the code lives:
 | Loading and cross-reference checks | `src/lib/content/load.ts` |
 | Synthetic group item of the Kaalchakra index | `src/lib/content/kaalchakra.ts`, `src/lib/content/kaalchakra-files.ts` |
 | Bond notes in translations | `src/lib/content/translations.ts` |
-| Open data export, schema version 5 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
+| Open data export, schema version 6 (version 3 when this phase shipped) | `scripts/data-export.ts`, `src/lib/content/open-data.ts` |
 | Corpora, houses, dating profiles and names (added by the single model) | `src/lib/content/corpus-rules.ts` |
 | Family section of Markdown pages | `src/lib/agents/markdown.ts` |
 | MCP tools and A2A skills | `src/lib/mcp/tools.ts`, `src/lib/mcp/archive.ts`, `src/lib/a2a/server.ts` |
@@ -229,7 +229,7 @@ Choices made while building, each within the decisions above:
   The `ramayana` row was added in content wave 1, whose deities and rishis, `person.rama` and the 17 story events are its first members; its hub is `/ramayana`.
   The Mahabharata desk added the `mahabharata` row with its hub page, `/mahabharata`.
 - The manifest's record counts are unchanged, so the `/data` page reads as before.
-- Source pages do not yet list the bonds that cite a source.
+- Source pages list the bonds, births and battle formations that cite a source, each with its telling and place (added by the Mahabharata desk after this phase).
 
 ## Phase 2 as built
 
@@ -278,7 +278,7 @@ Choices made while building:
 - Under reduced motion the list is the view and the drawing is a choice away.
 - Routes use optional catch-all segments (`/ramayana/tree/[[...house]]`, `/ramayana/lineages/[[...path]]`), so a static export never meets an empty `generateStaticParams` before the houses are entered.
   A tree or lineage index with nothing to show is `noindex` and left out of `publicPages`.
-  So is a hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, day of war or telling; `hubHasContent`), added by the Mahabharata desk: the Ramayana hub lists the Valmiki tellings, so it stays listed.
+  So is a hub whose corpus has nothing of its own to show (no episode, character, tree, lineage, war or telling; `hubHasContent`), added by the Mahabharata desk: the Ramayana hub lists the Valmiki tellings, so it stays listed.
   Like a `noindex` source page, it keeps its own canonical URL but names no other language (`unindexed` in `src/components/epics/routes.tsx`), since `seo-verify` rejects `hreflang` on or to a `noindex` page.
 - The comparison view of a house is `/ramayana/lineages/compare/<house>`, for a house with two or more recitations; a catalogue is no column of it and is listed after the recitations on the lineage index.
   No lineage may take the slug `compare`.
