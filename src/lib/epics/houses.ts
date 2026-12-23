@@ -29,6 +29,13 @@
  *
  * A tree draws a house's members, their spouses and all their parents, so every bond of a member is on it.
  *
+ * What a character tells (spoken.ts) makes nobody a member of a house or a family: the grouping is the narrator's.
+ * It only adds persons to the drawings. A house's tree also draws the parents, spouses and children a character gives
+ * a member, one step from the member, and the combined tree every person of the corpus a character gives a parent, a
+ * spouse or a child, with that kin, so a person known only from speech (the Mahabharata's Nala) has a tree. Only
+ * tellings of this hub count here (hubHears): what a character of the Ramayana says adds nobody to a tree of the
+ * Mahabharata.
+ *
  * Pure functions over the content graph and its derived kinship.
  */
 
@@ -36,8 +43,9 @@ import type { ContentGraph } from '../content/load';
 import type { Family, KinLink } from '../content/kinship';
 import { HOUSEHOLD_PARENTAGES, LEGAL_LINE, type Parentage } from '../content/labels';
 import { lineagesByHouse } from '../content/lineages';
-import { hubForCorpus, type Hub } from './hubs';
+import { HUBS, hubForCorpus, type Hub } from './hubs';
 import { corpusTellings, inCorpus } from './corpus';
+import { spokenKin } from './spoken';
 
 type Graph = Pick<ContentGraph, 'entities' | 'tellings' | 'lineages' | 'houses'>;
 
@@ -50,7 +58,7 @@ export interface House {
   root?: string;
   /** The persons of the house, by generation and then id. */
   members: string[];
-  /** Everyone its tree draws: the members, their spouses and their parents, by id. */
+  /** Everyone its tree draws: the members, their spouses and their parents, and the kin a character gives a member, by id. */
   drawn: string[];
   /** The recitations of a named house, the primary telling's first. */
   lineages: string[];
@@ -94,6 +102,18 @@ export function hubLineages<L extends Graph['lineages'][number]>(g: { entities: 
 /** Whether a registry row's corpus is one another hub gathers: a corpus no hub gathers (a test fixture's) is nobody's. */
 function ofOtherHub(corpus: string | undefined, hub: Pick<Hub, 'corpus'>): boolean {
   return corpus !== undefined && corpus !== hub.corpus && hubForCorpus(corpus) !== undefined;
+}
+
+/**
+ * Whether a hub's trees draw what the characters of a telling say: all but the tellings of another hub, by the corpus
+ * the registry gives the row, or failing one by its text (the Valmiki rows name the Ramayana's text and no corpus).
+ */
+export function hubHears(g: { tellings: ReadonlyMap<string, { corpus?: string; text?: string }> }, hub: Pick<Hub, 'corpus'>): (telling: string) => boolean {
+  return (telling) => {
+    const row = g.tellings.get(telling);
+    const corpus = row?.corpus ?? HUBS.find((h) => row?.text !== undefined && h.texts.includes(row.text))?.corpus;
+    return !ofOtherHub(corpus, hub);
+  };
 }
 
 /**
@@ -178,6 +198,7 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
   const byHouse = lineagesByHouse(lineages, order);
   /** The tellings that group the hub's persons: every telling but those of another hub's corpus. */
   const ours = (l: KinLink) => !ofOtherHub(g.tellings.get(l.telling)?.corpus, hub);
+  const hears = hubHears(g, hub);
   const hubLinks = (id: string) => links(kinship.get(id)).filter(ours);
 
   // The persons of the hub: corpus persons with any family link, and every entity a recitation names.
@@ -262,6 +283,12 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
     for (const id of members) for (const other of [...parentIds(id), ...spouseIds(id)]) out.add(other);
     return [...out].sort(compare);
   };
+  /** The kin only a character of the hub's own tellings gives a person. */
+  const spokenIds = (id: string) => {
+    const { parents, spouses, children } = spokenKin(kinship.get(id), order[0]);
+    return [...parents, ...spouses, ...children].filter((l) => hears(l.telling)).map((l) => l.id);
+  };
+  const withSpoken = (drawn: readonly string[], members: readonly string[]) => [...new Set([...drawn, ...members.flatMap(spokenIds)])].sort(compare);
   const byGeneration = (members: string[], drawn: string[]) => {
     const gen = generations(drawn, parentIds, spouseIds);
     return [...members].sort((a, b) => gen.get(a)! - gen.get(b)! || compare(a, b));
@@ -272,7 +299,7 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
     const members = [...core].filter((id) => houseOf.get(id) === house);
     if (!members.length) continue;
     const drawn = drawnFor(members);
-    houses.push({ id: house, named: true, members: byGeneration(members, drawn), drawn, lineages: (byHouse.get(house) ?? []).map((l) => l.id) });
+    houses.push({ id: house, named: true, members: byGeneration(members, drawn), drawn: withSpoken(drawn, members), lineages: (byHouse.get(house) ?? []).map((l) => l.id) });
   }
   for (const members of families) {
     const drawn = drawnFor(members);
@@ -290,12 +317,17 @@ export function hubHouses(g: Graph, kinship: ReadonlyMap<string, Family>, hub: P
     };
     const roots = members.filter((id) => !parentIds(id).some((p) => inFamily.has(p)));
     const root = [...roots].sort((a, b) => gen.get(a)! - gen.get(b)! || descendants(b) - descendants(a) || compare(a, b))[0];
-    houses.push({ id: root, named: false, root, members: byGeneration(members, drawn), drawn, lineages: [] });
+    houses.push({ id: root, named: false, root, members: byGeneration(members, drawn), drawn: withSpoken(drawn, members), lineages: [] });
   }
   houses.sort((a, b) => Number(b.named) - Number(a.named) || compare(a.id, b.id));
   for (const h of houses) if (!h.named) for (const id of h.members) houseOf.set(id, h.id);
 
   const persons = new Set<string>();
   for (const id of core) for (const x of drawnFor([id])) persons.add(x);
+  for (const e of g.entities.values()) {
+    if (e.type !== 'person' || !inCorpus(e, hub.corpus)) continue;
+    const kin = spokenIds(e.id);
+    if (kin.length) for (const x of [e.id, ...kin]) persons.add(x);
+  }
   return { houses, houseOf, persons: [...persons].sort(compare) };
 }

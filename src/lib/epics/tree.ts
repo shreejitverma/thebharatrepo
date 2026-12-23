@@ -13,13 +13,20 @@
  * primary telling are drawn square; secondary and variant edges as curves, so they read as secondary and never share
  * a bus line with the main descent.
  *
+ * Spoken lines: a bond only a character states (spoken.ts) is drawn on a line of its own class, `spoken`, whatever its
+ * parentage, with the speaker on each of its bonds. It never shares a line with a bond the narrator states: a tie the
+ * narrator of its telling, or of the primary telling, states between the same two persons is his line alone. Spoken
+ * lines come first in the model, so they are drawn beneath, and where one runs along the narrator's line from the same
+ * parents the narrator's shows. The routing (routing.ts) treats a spoken main line as any other.
+ *
  * Pure and deterministic; the model is serialisable (the build writes it as JSON beside the page).
  */
 
-import type { BondCitation, Family, KinLink } from '../content/kinship';
+import type { AssertedLink, BondCitation, Family, KinLink } from '../content/kinship';
 import type { BondRole, Parentage } from '../content/labels';
 import { junctionId, layoutTree, NODE_H, NODE_W } from './layout';
 import { routeTree } from './routing';
+import { spokenKin } from './spoken';
 
 export type EdgeStyle = 'birth' | 'adoptive' | 'begetter' | 'divine' | 'ritual';
 
@@ -39,6 +46,8 @@ export interface TreeBond {
   note?: string;
   /** The telling itself contests this bond (status: contested). */
   contested?: true;
+  /** The character who says so, on a bond the narrator does not state. */
+  speaker?: string;
 }
 
 export interface TreeEdge {
@@ -47,6 +56,8 @@ export interface TreeEdge {
   style: EdgeStyle;
   /** No bond of the primary telling states it. */
   variant: boolean;
+  /** Only characters state it: every bond has its speaker. */
+  spoken?: true;
   /** For a marriage in a combined tree: the spouses belong to different houses. */
   joinsHouses?: boolean;
   /** descent: the child; marriage: the two spouses. */
@@ -57,6 +68,8 @@ export interface TreeEdge {
   bonds: TreeBond[];
   /** SVG path data. */
   d: string;
+  /** For a spoken edge: where its quotation mark sits. */
+  quote?: { x: number; y: number };
   /** For a variant edge: where its badge sits (the middle of the line) and the number of each of its tellings in TreeModel.tellings, counted from 1, in order. */
   badge?: { x: number; y: number; ns: number[] };
   /** Collapsing any of these persons hides the edge. */
@@ -85,6 +98,7 @@ export interface TreeModel {
   /** House ids, in the order nodes index them. */
   houses: string[];
   nodes: TreeNode[];
+  /** The marks of the marriages, one per couple; a marriage only a character states has its quotation mark instead. */
   junctions: { id: string; x: number; y: number; tellings: string[]; hiddenBy: string[]; variant: boolean }[];
   edges: TreeEdge[];
 }
@@ -99,6 +113,8 @@ export interface TreeInput {
   houseOf?: ReadonlyMap<string, string>;
   /** Houses in the order they seed the layout. */
   houseOrder?: readonly string[];
+  /** Whether the drawing shows what the characters of a telling say; those of every telling when left out. */
+  hears?: (telling: string) => boolean;
 }
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -140,6 +156,13 @@ const r = (v: number) => Math.round(v * 2) / 2;
 /** Where a curve meets its child's top, from the child's centre: secondary styles to the left, a variant main line to the right. */
 const CURVE_END: Readonly<Record<EdgeStyle | 'variant', number>> = { birth: 18, adoptive: 18, variant: 18, divine: -18, begetter: -34, ritual: -50 };
 
+/** Where a spoken curve meets its child's top, from the centre: outside every other line, on the side it comes from, so it crosses none of them. */
+const SPOKEN_END = 62;
+/** How far above the child the quotation mark of a square spoken line stands. */
+const QUOTE_RISE = 8;
+/** How far a spoken marriage line stands from the line another telling's narrator draws between the same two. */
+const SPOKEN_OFFSET = 14;
+
 export function buildTree(input: TreeInput): TreeModel {
   const persons = [...new Set(input.persons)].sort(compare);
   const drawn = new Set(persons);
@@ -152,6 +175,16 @@ export function buildTree(input: TreeInput): TreeModel {
   const fam = (id: string) => input.kinship.get(id);
   const parentLinks = (id: string): KinLink[] => (fam(id)?.parents ?? []).filter((l) => drawn.has(l.id));
   const spouseLinks = (id: string): KinLink[] => (fam(id)?.spouses ?? []).filter((l) => drawn.has(l.id));
+  // What only characters state between the persons drawn.
+  const spoken = new Map(
+    persons.map((id) => {
+      const kin = spokenKin(fam(id), primary);
+      const shown = (l: AssertedLink) => drawn.has(l.id) && (input.hears?.(l.telling) ?? true);
+      return [id, { parents: kin.parents.filter(shown), spouses: kin.spouses.filter(shown) }] as const;
+    }),
+  );
+  const parentIds = (id: string) => [...parentLinks(id), ...spoken.get(id)!.parents].map((l) => l.id);
+  const spouseIds = (id: string) => [...spouseLinks(id), ...spoken.get(id)!.spouses].map((l) => l.id);
 
   // Layout: every parent link places the child below the parent; every marriage keeps the spouses in one unit.
   const houseOrder = input.houseOrder ?? [];
@@ -161,11 +194,11 @@ export function buildTree(input: TreeInput): TreeModel {
     return i < 0 ? houseOrder.length : i;
   };
   const marriagePairs = new Map<string, { a: string; b: string }>();
-  for (const id of persons) for (const l of spouseLinks(id)) marriagePairs.set(junctionId(id, l.id), id < l.id ? { a: id, b: l.id } : { a: l.id, b: id });
-  // Household links of every telling place children; divine parents are placed too, after them, as roots above.
+  for (const id of persons) for (const s of spouseIds(id)) marriagePairs.set(junctionId(id, s), id < s ? { a: id, b: s } : { a: s, b: id });
+  // Links of every telling, a character's too, children; divine parents are placed too, as roots above.
   const placed = layoutTree({
     nodes: persons.map((id) => ({ id, group: houseIndex(id) })),
-    parents: persons.flatMap((id) => parentLinks(id).map((l) => ({ child: id, parent: l.id }))),
+    parents: persons.flatMap((id) => parentIds(id).map((parent) => ({ child: id, parent }))),
     marriages: [...marriagePairs.values()],
   });
 
@@ -179,16 +212,20 @@ export function buildTree(input: TreeInput): TreeModel {
       if (!e.tellings.includes(b.telling)) e.tellings.push(b.telling);
     }
   };
+  /** Where a bond is stated and how its telling holds it. */
+  const statement = (l: KinLink | AssertedLink) => ({
+    telling: l.telling,
+    sources: l.sources ?? [],
+    ...(l.note ? { note: l.note } : {}),
+    ...(l.contested ? { contested: true as const } : {}),
+  });
   const bondOf = (child: string, l: KinLink): TreeBond => ({
     bond: 'child-of',
     from: child,
     to: l.id,
     role: l.term === 'father' || l.term === 'mother' ? l.term : undefined,
     parentage: l.parentage,
-    telling: l.telling,
-    sources: l.sources ?? [],
-    ...(l.note ? { note: l.note } : {}),
-    ...(l.contested ? { contested: true as const } : {}),
+    ...statement(l),
   });
   for (const child of persons) {
     const links = parentLinks(child);
@@ -218,18 +255,46 @@ export function buildTree(input: TreeInput): TreeModel {
       }
     }
   }
+  // Spoken descents, one group per telling: a parent several characters name, or name in two ways, is on it once, on
+  // the main line if anyone puts them there, with a bond for each statement.
+  for (const child of persons) {
+    const byTellingOf = new Map<string, Map<string, AssertedLink[]>>();
+    for (const l of spoken.get(child)!.parents) {
+      const parents = byTellingOf.get(l.telling) ?? new Map<string, AssertedLink[]>();
+      byTellingOf.set(l.telling, parents.set(l.id, [...(parents.get(l.id) ?? []), l]));
+    }
+    for (const parents of byTellingOf.values()) {
+      const said = [...parents].map(([id, links]) => {
+        const styles = links.map((l) => edgeStyle(l.parentage));
+        const style = styles.find((x) => !SECONDARY_STYLES.has(x)) ?? styles[0];
+        return { id, role: links[0].role, style, bonds: links.map((l): TreeBond => ({ bond: 'child-of', from: child, to: l.id, role: l.role, parentage: l.parentage, ...statement(l), speaker: l.speaker })) };
+      });
+      const used = new Set<string>();
+      const line = (ids: string[], style: EdgeStyle, bonds: TreeBond[]) =>
+        add(`s ${ids.join('+')} ${child} ${style}`, () => ({ id: '', kind: 'descent', style, variant: false, spoken: true, child, parents: ids, tellings: [], bonds: [], d: '', hiddenBy: [] }), bonds);
+      for (const f of said.filter((x) => x.role === 'father')) {
+        const m = said.find((x) => x.role === 'mother' && x.style === f.style && !used.has(x.id) && marriagePairs.has(junctionId(f.id, x.id)));
+        if (!m) continue;
+        used.add(f.id).add(m.id);
+        line([f.id, m.id].sort(compare), f.style, [...f.bonds, ...m.bonds]);
+      }
+      for (const p of said) if (!used.has(p.id)) line([p.id], p.style, p.bonds);
+    }
+  }
   for (const [jid, { a, b }] of [...marriagePairs].sort(([x], [y]) => compare(x, y))) {
-    const bonds = spouseLinks(a)
-      .filter((l) => l.id === b)
-      .map((l): TreeBond => ({ bond: 'spouse-of', from: l.authored?.on ?? a, to: l.authored?.on === b ? a : b, telling: l.telling, sources: l.sources ?? [], ...(l.note ? { note: l.note } : {}), ...(l.contested ? { contested: true as const } : {}) }));
+    const wedding = (l: KinLink | AssertedLink): TreeBond => ({ bond: 'spouse-of', from: l.authored?.on ?? a, to: l.authored?.on === b ? a : b, ...statement(l) });
+    const bonds = spouseLinks(a).filter((l) => l.id === b).map(wedding);
+    const said = spoken.get(a)!.spouses.filter((l) => l.id === b).map((l) => ({ ...wedding(l), speaker: l.speaker }));
     const ha = input.houseOf?.get(a);
     const hb = input.houseOf?.get(b);
-    add(`m ${jid}`, () => ({ id: '', kind: 'marriage', style: 'birth', variant: false, spouses: [a, b], tellings: [], bonds: [], d: '', hiddenBy: [], ...(ha && hb && ha !== hb ? { joinsHouses: true } : {}) }), bonds);
+    const marriage = (): TreeEdge => ({ id: '', kind: 'marriage', style: 'birth', variant: false, spouses: [a, b], tellings: [], bonds: [], d: '', hiddenBy: [], ...(ha && hb && ha !== hb ? { joinsHouses: true } : {}) });
+    if (bonds.length) add(`m ${jid}`, marriage, bonds);
+    if (said.length) add(`s ${jid}`, () => ({ ...marriage(), spoken: true }), said);
   }
 
   // Collapse: a person is hidden when any of their ancestors in the tree is collapsed; a spouse who married in,
   // with no parents here, is hidden with the person they married.
-  const parentsOf = (id: string) => [...new Set(parentLinks(id).map((l) => l.id))];
+  const parentsOf = (id: string) => [...new Set(parentIds(id))];
   const ancestors = new Map<string, Set<string>>();
   const ancestry = (id: string, seen = new Set<string>()): Set<string> => {
     const known = ancestors.get(id);
@@ -249,12 +314,13 @@ export function buildTree(input: TreeInput): TreeModel {
   for (const id of persons) hiddenBy.set(id, new Set(ancestors.get(id)));
   for (const id of persons) {
     if (parentsOf(id).length) continue;
-    for (const s of spouseLinks(id)) for (const a of ancestors.get(s.id) ?? []) if (a !== id) hiddenBy.get(id)!.add(a);
+    for (const s of spouseIds(id)) for (const a of ancestors.get(s) ?? []) if (a !== id) hiddenBy.get(id)!.add(a);
   }
   const hasDescendants = new Set<string>();
   for (const id of persons) for (const p of parentsOf(id)) hasDescendants.add(p);
 
   const list = [...edges.values()].sort((x, y) => {
+    if (x.spoken !== y.spoken) return x.spoken ? -1 : 1;
     const kx = x.kind === 'marriage' ? `0 ${x.spouses!.join(' ')}` : `1 ${x.child} ${x.parents!.join(' ')} ${x.style}`;
     const ky = y.kind === 'marriage' ? `0 ${y.spouses!.join(' ')}` : `1 ${y.child} ${y.parents!.join(' ')} ${y.style}`;
     return compare(kx, ky);
@@ -274,6 +340,8 @@ export function buildTree(input: TreeInput): TreeModel {
   const node = (id: string) => layout.nodes.get(id)!;
   const centreX = (id: string) => node(id).x + NODE_W / 2;
   const tellings = [...new Set(list.flatMap((e) => e.tellings))].sort(byTelling);
+  /** The couples a narrator marries. */
+  const narrated = new Set(list.filter((e) => e.kind === 'marriage' && !e.spoken).map((e) => junctionId(e.spouses![0], e.spouses![1])));
   /** The numbers a badge shows: each of the edge's tellings in the model's list, counted from 1, in order. */
   const tellingNumbers = (e: TreeEdge) => e.tellings.map((t) => tellings.indexOf(t) + 1).sort((a, b) => a - b);
   list.forEach((e, i) => {
@@ -294,7 +362,22 @@ export function buildTree(input: TreeInput): TreeModel {
         e.d = `M${r(x0)} ${r(y0)}C${r(x0)} ${j.y + 20} ${r(x3)} ${j.y - 20} ${r(x3)} ${r(y3)}`;
         mid = { x: bezierMid(x0, x0, x3, x3), y: bezierMid(y0, j.y + 20, j.y - 20, y3) };
       }
-      if (e.variant) e.badge = { x: r(mid.x), y: r(mid.y), ns: tellingNumbers(e) };
+      if (e.spoken && narrated.has(junctionId(a, b))) {
+        // Another telling's narrator marries the two as well: the spoken line runs beside that one, not under it.
+        if (j.adjacent) {
+          const y = l.y + NODE_H / 2 - SPOKEN_OFFSET;
+          e.d = `M${r(l.x + NODE_W)} ${r(y)}H${r(rt.x)}`;
+          mid = { ...mid, y };
+        } else {
+          const [x0, y0, x3, y3] = [l.x + NODE_W / 2 + SPOKEN_OFFSET, l.y + NODE_H, rt.x + NODE_W / 2 - SPOKEN_OFFSET, rt.y + (l.gen === rt.gen ? NODE_H : 0)];
+          const [y1, y2] = l.gen === rt.gen ? [j.y + 20, j.y + 20] : [j.y + 20, j.y - 20];
+          e.d = `M${r(x0)} ${r(y0)}C${r(x0)} ${y1} ${r(x3)} ${y2} ${r(x3)} ${r(y3)}`;
+          mid = { x: bezierMid(x0, x0, x3, x3), y: bezierMid(y0, y1, y2, y3) };
+        }
+      }
+      // On the junction, which the routing may have moved along the line, unless a narrator's marriage has it.
+      if (e.spoken) e.quote = { x: narrated.has(junctionId(a, b)) || l.gen !== rt.gen ? r(mid.x) : j.x, y: r(mid.y) };
+      if (e.variant) e.badge = { x: r(mid.x + (e.spoken ? SPOKEN_OFFSET : 0)), y: r(mid.y), ns: tellingNumbers(e) };
       e.hiddenBy = [...new Set([...hiddenBy.get(a)!, ...hiddenBy.get(b)!])].sort(compare);
       return;
     }
@@ -314,10 +397,15 @@ export function buildTree(input: TreeInput): TreeModel {
     if (!square(e)) {
       // A secondary curve ends a little to the side of the child's top, so it never hides a square line arriving
       // there: each secondary style on a side and at a distance of its own, so a begetter and a deity never meet.
-      const ex = r(cx + CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style]);
+      const ex = r(cx + (e.spoken ? Math.sign(sx - cx || 1) * SPOKEN_END : CURVE_END[e.variant && !SECONDARY_STYLES.has(e.style) ? 'variant' : e.style]));
       const dy = Math.max(30, (cy - sy) / 2);
       e.d = `M${sx} ${sy}C${sx} ${r(sy + dy)} ${ex} ${r(cy - dy)} ${ex} ${cy}`;
-      if (e.variant) e.badge = { x: r(bezierMid(sx, sx, ex, ex)), y: r(bezierMid(sy, sy + dy, cy - dy, cy)), ns: tellingNumbers(e) };
+      const mid = { x: r(bezierMid(sx, sx, ex, ex)), y: r(bezierMid(sy, sy + dy, cy - dy, cy)) };
+      if (e.spoken) e.quote = mid;
+      if (e.variant) e.badge = { ...mid, x: mid.x + (e.spoken ? SPOKEN_OFFSET : 0), ns: tellingNumbers(e) };
+    } else if (e.spoken) {
+      // Over the child, where the line is this child's alone, whatever it shares on the way.
+      e.quote = { x: Number(/(?:H|^M)([\d.]+)[^H]*$/.exec(e.d)![1]), y: cy - QUOTE_RISE };
     }
     e.hiddenBy = [...new Set([...hiddenBy.get(e.child!)!, ...e.parents!.flatMap((p) => [...hiddenBy.get(p)!])])].sort(compare);
   });
@@ -347,9 +435,9 @@ export function buildTree(input: TreeInput): TreeModel {
         collapsible: hasDescendants.has(id),
       };
     }),
-    junctions: [...layout.junctions.values()].map((j) => {
-      const e = list.find((x) => x.kind === 'marriage' && junctionId(x.spouses![0], x.spouses![1]) === j.id)!;
-      return { id: j.id, x: j.x, y: j.y, tellings: e.tellings, hiddenBy: e.hiddenBy, variant: e.variant };
+    junctions: [...layout.junctions.values()].flatMap((j) => {
+      const e = list.find((x) => x.kind === 'marriage' && !x.spoken && junctionId(x.spouses![0], x.spouses![1]) === j.id);
+      return e ? [{ id: j.id, x: j.x, y: j.y, tellings: e.tellings, hiddenBy: e.hiddenBy, variant: e.variant }] : [];
     }),
     edges: list,
   };
