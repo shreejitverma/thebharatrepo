@@ -1,0 +1,84 @@
+id: person.bhurishravas
+type: person
+kind: person
+names:
+  en: Bhurishravas
+  iast: Bhūriśravas
+  native: भूरिश्रवस्
+  alternates:
+    - Yupaketu
+    - Yupadhvaja
+  shared:
+    - Saumadatti
+  qualifier: "Kuru prince, son of Somadatta, rival of Satyaki"
+summary: >-
+  Bhurishravas, son of Somadatta, is a Kuru prince known for his many sacrifices, whose banner bears a sacrificial
+  post. He kills ten sons of Satyaki on the fifth day of the war. On the fourteenth he is about to behead Satyaki
+  when Arjuna cuts off his arm; he sits down to fast to death, and Satyaki beheads him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He brings Duryodhana a full akshauhini. On the fifth day of the war Satyaki's ten sons challenge him together,
+      and he beheads them all.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.70.11-25" }
+  - text: >-
+      He drags Satyaki by the hair and sets his foot on his chest; Arjuna, whom he cannot see, severs his sword arm.
+      He asks Arjuna what he will tell Yudhishthira of striking a man who was fighting someone else, and blames the
+      company of Krishna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.117.52-62" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.1-15" }
+  - text: >-
+      He spreads arrows on the ground with his left hand and enters yoga. Arjuna answers him that he was bound to
+      save his own man and that the unarmed Abhimanyu had fared worse, and he falls silent. Satyaki then beheads
+      him, though Krishna, Arjuna and both armies cry out against it; the text says nobody there praised the
+      killing.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.16-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.31-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.50" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+bonds:
+  - bond: child-of
+    target: person.somadatta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.17-19" }
+  - bond: child-of
+    target: person.somadatta
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.dhrishtadyumna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.14" }
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.16" }
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.118.31-37" }
+    note: >-
+      Arjuna had already cut off his arm, and he had given up fighting to fast to death.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

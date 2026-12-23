@@ -103,6 +103,15 @@ bonds:
     speaker: person.krishna
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.180.27-29" }
+  - bond: slain-by
+    target: person.son-of-duhshasana
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-13
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.11-13" }
+    note: >-
+      After six warriors had together left him without chariot, bow, horses, sword and shield; the narrator says
+      that one was killed by many.
 tags:
   - mahabharata
   - kuru

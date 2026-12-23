@@ -1,0 +1,100 @@
+id: event.kurukshetra-war-day-13
+type: event
+kind: event
+names:
+  en: "Abhimanyu falls in the wheel array"
+  iast: "Kurukṣetrayuddhasya trayodaśaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य त्रयोदशं दिनम्
+  alternates:
+    - "Kurukshetra War, day 13"
+summary: >-
+  On the thirteenth day of the Kurukshetra war, with Arjuna drawn away again, his young son Abhimanyu breaks into
+  Drona's wheel array at Yudhishthira's request. Jayadratha shuts out those who were to follow, six great warriors
+  strip Abhimanyu of chariot and weapons, and Duhshasana's son kills him with a mace.
+summaries:
+  kids: >-
+    Abhimanyu was Arjuna's brave young son. He knew how to break into the enemy's wheel-shaped formation, but not
+    how to get out. His uncles promised to follow him but were stopped, and many warriors fought him at once.
+    Abhimanyu died, and everyone in his camp was heartbroken.
+  teen: >-
+    Yudhishthira names four people who can break the wheel array, and Abhimanyu is the only one there. He goes in;
+    Jayadratha, using a boon, keeps the others out. Then six warriors disarm him together. The epic itself has
+    voices in the sky say this was not right, and Arjuna vows revenge by the next sunset.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      At dawn Duryodhana reproaches Drona for not taking Yudhishthira, and Drona promises to fell a great warrior
+      that day if Arjuna is led away; the sworn Trigartas challenge Arjuna to the south. After Abhimanyu's death the
+      Kauravas go back to camp at evening, while the sun hangs low.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.32.5-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.39-42" }
+  - text: >-
+      Yudhishthira says that only Arjuna, Krishna, Pradyumna and Abhimanyu can break the wheel. Abhimanyu answers
+      that his father taught him how to break in, but that he cannot come out if he is in trouble, and the others
+      promise to follow. Jayadratha, by Shiva's boon, holds back every Pandava but the absent Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.34.12-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.35.15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.41.11-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.42.6-19" }
+  - text: >-
+      Abhimanyu kills Duryodhana's son Lakshmana and King Brihadbala of Kosala. On Drona's advice Karna cuts his bow
+      as he shoots, others kill his horses and drivers, and six chariot warriors shoot at him together; he fights on
+      with sword, wheel and mace until Duhshasana's son strikes him on the head as he rises.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.45.11-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.46.20-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.47.26-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.3-13" }
+  - text: >-
+      Sanjaya says that one was killed by many, and beings in the sky cry out that this is not dharma; Dhritarashtra
+      too asks how so many could strike a boy. Arjuna, holding Jayadratha the cause, swears to kill him before the
+      next sunset or enter the fire.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.20-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.32.22-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.51.20-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.51.36-37" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.32.5" }
+sequence: { corpus: mahabharata, book: 7, order: 32 }
+battle:
+  day: 13
+  commanders:
+    - { side: kauravas, person: person.drona }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Chakravyuha, the wheel"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.32.18" }
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.33.12-20" }
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-14 }
+  - { kind: related-to, target: event.abhimanyu-enters-formation }
+  - { kind: related-to, target: person.abhimanyu }
+  - { kind: related-to, target: person.jayadratha }
+  - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.son-of-duhshasana }
+  - { kind: related-to, target: person.yudhishthira }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

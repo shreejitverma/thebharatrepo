@@ -51,6 +51,7 @@ bonds:
   - bond: slain-by
     target: person.shalya
     telling: mbh-ce
+    event: event.kurukshetra-war-day-01
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.38-39" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43" }

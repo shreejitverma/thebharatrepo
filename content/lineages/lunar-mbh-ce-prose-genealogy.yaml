@@ -220,8 +220,7 @@ members:
     parent: person.pratipa
     mother: { name: { en: "Sunanda", iast: "Sunandā" } }
     locator: "1.90.46"
-  - node: bahlika-pratipa-son
-    name: { en: "Bahlika", iast: "Bāhlīka" }
+  - entity: person.bahlika-son-of-pratipa
     link: child
     parent: person.pratipa
     mother: { name: { en: "Sunanda", iast: "Sunandā" } }

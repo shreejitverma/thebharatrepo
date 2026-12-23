@@ -59,6 +59,7 @@ bonds:
   - bond: slain-by
     target: person.ashvatthaman
     telling: mbh-ce
+    event: event.ashvatthama-attacks-camp
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "10.8.53-54" }
   - bond: pupil-of

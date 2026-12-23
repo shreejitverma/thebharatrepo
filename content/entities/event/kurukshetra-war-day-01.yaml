@@ -1,0 +1,91 @@
+id: event.kurukshetra-war-day-01
+type: event
+kind: event
+names:
+  en: "Battle opens at Kurukshetra"
+  iast: "Kurukṣetrayuddhasya prathamaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य प्रथमं दिनम्
+  alternates:
+    - "Kurukshetra War, day 1"
+summary: >-
+  On the first day of the Kurukshetra war Yudhishthira walks unarmed to his elders in the opposing army and asks
+  their leave to fight, and Dhritarashtra's son Yuyutsu crosses over to the Pandavas. In the fighting Shalya kills
+  Virata's son Uttara, and Bhishma presses the Pandavas until they withdraw at sunset.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The armies rise and arm at sunrise, and the fighting starts in the forenoon; when the sun has set and nothing
+      can be made out, the Pandavas, seeing Bhishma still pressing on, withdraw their troops.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.21-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.43.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.62-63" }
+  - text: >-
+      Before the first blow Yudhishthira puts off his armour, goes on foot into the Kaurava ranks and asks Bhishma,
+      Drona, Kripa and Shalya in turn for leave to fight them, and each wishes him victory. He then calls for anyone
+      who will join him, and Yuyutsu leaves his brothers for the Pandava side.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.6-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.30-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.45-46" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.73-75" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.81-83" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.41.89-95" }
+  - text: >-
+      Bhishma commands for Duryodhana; Dhrishtadyumna is set over the whole Pandava army, with Arjuna above its
+      commanders. Arjuna draws up the smaller Pandava force in the array called Vajra or Achala, which he ascribes
+      to Indra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.153.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.19.4-7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.19.34" }
+  - text: >-
+      Uttara's elephant crushes Shalya's four horses, and Shalya kills him with a spear; when his brother Shankha
+      attacks Shalya in anger, Arjuna shields him from Bhishma.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.35-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.45.43-52" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.21" }
+sequence: { corpus: mahabharata, book: 6, order: 16 }
+battle:
+  day: 1
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: pandavas
+      name: "Vajra, also called Achala"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.19.7" }
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.19.34" }
+  note: >-
+    The Kaurava array is described but not named. The death of Virata's son Shveta at Bhishma's hands on this day is
+    told only in a passage of the critical edition's appendix.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-02 }
+  - { kind: related-to, target: event.krishna-teaches-arjuna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.shalya }
+  - { kind: related-to, target: person.uttara-son-of-virata }
+  - { kind: related-to, target: person.yuyutsu }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

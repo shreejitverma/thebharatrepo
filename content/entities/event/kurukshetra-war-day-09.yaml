@@ -1,0 +1,79 @@
+id: event.kurukshetra-war-day-09
+type: event
+kind: event
+names:
+  en: "The Pandavas ask Bhishma how he can be felled"
+  iast: "Kurukṣetrayuddhasya navamaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य नवमं दिनम्
+  alternates:
+    - "Kurukshetra War, day 9"
+summary: >-
+  On the ninth day of the Kurukshetra war Bhishma lays waste to the Pandava army, and Krishna, goad in hand, runs at
+  him until Arjuna drags him back. That night the Pandavas go unarmed to Bhishma's tent, and he tells them to attack
+  him from behind Shikhandi.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Duryodhana rises at dawn and orders the army to be yoked. The sun sets while Bhishma is still crushing the
+      Pandava troops, and Yudhishthira, seeing his men throw down their weapons and flee, calls the withdrawal.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.95.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.102.78" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.103.1-5" }
+  - text: >-
+      Bhishma forms the Sarvatobhadra, an array guarded on every side; the Pandavas draw up a counter-array that the
+      text does not name.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.95.26-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.95.34-38" }
+  - text: >-
+      Krishna jumps down and runs at Bhishma with only his goad. Bhishma invites him to strike; Arjuna seizes him,
+      stops him at the tenth step, and reminds him of his promise not to fight, taking the burden of killing Bhishma
+      on himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.102.50-70" }
+  - text: >-
+      In the night Bhishma tells the Pandavas that he will not strike one who was born a woman, and that Arjuna
+      should shoot him with Shikhandi in front. Arjuna is ashamed and asks how he can kill the grandfather in whose
+      lap he climbed as a child; Krishna answers with a warrior's duty and with what the gods have ordained.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.103.53-82" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.103.84-96" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.95.1" }
+sequence: { corpus: mahabharata, book: 6, order: 95 }
+battle:
+  day: 9
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Sarvatobhadra"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.95.26-33" }
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-10 }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.shikhandi }
+  - { kind: related-to, target: person.yudhishthira }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

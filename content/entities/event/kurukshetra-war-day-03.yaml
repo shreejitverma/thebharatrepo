@@ -1,0 +1,76 @@
+id: event.kurukshetra-war-day-03
+type: event
+kind: event
+names:
+  en: "Krishna takes up the discus against Bhishma"
+  iast: "Kurukṣetrayuddhasya tṛtīyaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य तृतीयं दिनम्
+  alternates:
+    - "Kurukshetra War, day 3"
+summary: >-
+  On the third day of the Kurukshetra war Bhishma's Garuda array faces a half-moon formed by Arjuna and
+  Dhrishtadyumna. When Arjuna fights Bhishma without his full force, Krishna leaps down with his discus to kill
+  Bhishma himself; Arjuna holds him back and renews his promise to fight.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma gives the order to form up when night has passed into dawn; at nightfall, with the sun's rays drawn
+      in, the Kauravas pull back, and Arjuna goes to his camp.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.52.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.55.127-132" }
+  - text: >-
+      Bhishma stands at the beak of an array shaped as Garuda, and Arjuna with Dhrishtadyumna counters it with a
+      half-moon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.52.2-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.52.10-18" }
+  - text: >-
+      Seeing the army break and Arjuna fight mildly, Krishna says he will kill Bhishma and Drona himself and runs at
+      Bhishma with the discus Sudarshana. Bhishma welcomes death at his hands as an honour. Arjuna catches Krishna
+      and stops him at the tenth step, and Krishna returns to the chariot when Arjuna swears to finish the war.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.55.80-101" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.52.1" }
+sequence: { corpus: mahabharata, book: 6, order: 52 }
+battle:
+  day: 3
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Garuda"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.52.2-9" }
+    - side: pandavas
+      name: "Ardhachandra, the half-moon"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.52.10-18" }
+  note: >-
+    Krishna had undertaken not to fight; a like scene, with the driving goad in place of the discus, is told of the
+    ninth day.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-04 }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.dhrishtadyumna }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

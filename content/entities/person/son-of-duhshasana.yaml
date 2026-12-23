@@ -1,0 +1,51 @@
+id: person.son-of-duhshasana
+type: person
+kind: person
+names:
+  en: Son of Duhshasana
+  iast: Dauḥśāsani
+  native: दौःशासनि
+  alternates:
+    - Dauhshasani
+  qualifier: "son of Duhshasana, who strikes the last blow at Abhimanyu"
+summary: >-
+  Duhshasana's son is known in the critical edition only by his patronymic, Dauhshasani. On the thirteenth day of
+  the war, when six warriors have left Abhimanyu without chariot, bow or sword, he fights him with maces; both fall,
+  and he rises first and strikes Abhimanyu dead.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Abhimanyu, taunting him with his father's flight from the field, wounds him, and later smashes his chariot;
+      the two cousins then knock each other down with their maces, and Duhshasana's son strikes Abhimanyu on the
+      head as he gets up.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.47.9-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.8-13" }
+  - text: >-
+      Sanjaya's list of the dead at Karna's fall says that one of Draupadi's sons killed him, without naming which.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.14" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.32.19" }
+bonds:
+  - bond: child-of
+    target: person.duhshasana
+    role: father
+    parentage: unstated
+    patronymic: true
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.12" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

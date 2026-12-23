@@ -1,0 +1,61 @@
+id: person.somadatta
+type: person
+kind: person
+names:
+  en: Somadatta
+  iast: Somadatta
+  native: सोमदत्त
+  qualifier: "Kuru elder, son of Bahlika and father of Bhurishravas"
+summary: >-
+  Somadatta is a Kuru elder, the son of Bahlika and the father of Bhuri, Bhurishravas and Shala. Humbled long before
+  the war by Shini, Satyaki's grandfather, he wins from Shiva a son who will do the same to a descendant of Shini.
+  After Bhurishravas dies he fights Satyaki in the night battle and is killed.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Sanjaya tells how Shini, carrying off Devaki for Vasudeva, threw Somadatta down before a thousand kings, set
+      his foot on him and let him live; Somadatta asks Shiva for a son who will strike down Shini's offspring in the
+      same way, and is granted Bhurishravas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.9-19" }
+  - text: >-
+      On the fourteenth night Satyaki and Bhima leave him senseless in one encounter; in a later one Satyaki
+      destroys his bow, horses and driver and kills him with an arrow in the chest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.132.8-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.137.18-33" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.117.13" }
+bonds:
+  - bond: child-of
+    target: person.bahlika-son-of-pratipa
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.132.10-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.137.24" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.119.15-19" }
+    note: >-
+      A son who will throw down a descendant of Shini before a thousand kings and strike him with his foot.
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.137.31-33" }
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

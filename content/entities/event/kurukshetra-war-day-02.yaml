@@ -1,0 +1,78 @@
+id: event.kurukshetra-war-day-02
+type: event
+kind: event
+names:
+  en: "Bhima breaks the Kalinga host"
+  iast: "Kurukṣetrayuddhasya dvitīyaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य द्वितीयं दिनम्
+  alternates:
+    - "Kurukshetra War, day 2"
+summary: >-
+  On the second day of the Kurukshetra war the Pandavas form the crane array. Bhima, left alone by his Chedi allies,
+  destroys the Kalinga division and kills its king Shrutayus and the king's son Shakradeva. By evening Arjuna has
+  scattered the Kauravas, and Bhishma orders the withdrawal.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      At daybreak Arjuna is placed at the head of the troops, who stand arrayed waiting for sunrise; at the end, as
+      the sun reaches the western mountain, Bhishma tells Drona that the frightened and weary men will not fight on,
+      and both armies withdraw at dusk.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.41" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.55" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.51.40-43" }
+  - text: >-
+      Yudhishthira confirms Dhrishtadyumna as commander, and at Arjuna's word the army takes the crane array,
+      Krauncharuna, which Brihaspati is said to have taught Indra.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.39-40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.47.1" }
+  - text: >-
+      When the Chedis fall back, Bhima holds his ground against the Kalingas. He kills Shakradeva with a mace, King
+      Shrutayus with seven iron arrows, and then Ketumat; Satyaki congratulates him on destroying the Kalinga array
+      alone.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.15-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.61-70" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.50.111-113" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.41" }
+sequence: { corpus: mahabharata, book: 6, order: 46 }
+battle:
+  day: 2
+  commanders:
+    - { side: kauravas, person: person.bhishma }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: pandavas
+      name: "Krauncharuna, the crane"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.46.39-40" }
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.47.1" }
+  note: >-
+    Drona, Bhishma and Duryodhana answer with a great array of their own, which the text does not name.
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-03 }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.dhrishtadyumna }
+  - { kind: related-to, target: person.satyaki }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

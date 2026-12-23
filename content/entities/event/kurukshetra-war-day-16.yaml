@@ -1,0 +1,81 @@
+id: event.kurukshetra-war-day-16
+type: event
+kind: event
+names:
+  en: "Karna takes command"
+  iast: "Kurukṣetrayuddhasya ṣoḍaśaṃ dinam"
+  native: कुरुक्षेत्रयुद्धस्य षोडशं दिनम्
+  alternates:
+    - "Kurukshetra War, day 16"
+summary: >-
+  On the sixteenth day of the Kurukshetra war Karna, newly consecrated commander, forms the makara against Arjuna's
+  half-moon. Ashvatthaman kills the Pandya king, and Karna defeats Nakula but lets him go, remembering Kunti's
+  words. The armies part at sunset for fear of another night battle.
+region: "Kurukshetra in epic geography"
+location: { name: "Kurukshetra (traditional site)", lat: 29.9708, lon: 76.8500 }
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Karna, consecrated by Duryodhana, orders the army to be yoked toward sunrise. When the sun reaches the western
+      mountain and nothing can be seen for dust and dark, the warriors leave the field in fear of fighting by night
+      again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.6.36-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.7.2-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.21.35-41" }
+  - text: >-
+      Karna stands at the mouth of a makara array; Yudhishthira tells Arjuna that only Karna is left worth fearing,
+      and Arjuna answers with a half-moon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.7.14-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.7.22-30" }
+  - text: >-
+      Karna drives Nakula from the field, puts his bow round Nakula's neck and mocks him, but does not kill him,
+      because he remembers Kunti's words.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.17.90-97" }
+  - text: >-
+      Ashvatthaman kills the Pandya king, who fights from an elephant after losing his chariot, cutting off his arms
+      and head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.15.32-43" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.7.1" }
+sequence: { corpus: mahabharata, book: 8, order: 7 }
+battle:
+  day: 16
+  commanders:
+    - { side: kauravas, person: person.karna }
+    - { side: pandavas, person: person.dhrishtadyumna }
+  formations:
+    - side: kauravas
+      name: "Makara"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.7.14-21" }
+    - side: pandavas
+      name: "Ardhachandra, the half-moon"
+      sources:
+        - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.7.27-30" }
+relations:
+  - { kind: part-of, target: event.kurukshetra-war }
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: preceded, target: event.kurukshetra-war-day-17 }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.ashvatthaman }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.kunti }
+tags:
+  - itihasa
+  - mahabharata
+  - kurukshetra-war
+review:
+  status: draft
+  author: claude-opus-5-6

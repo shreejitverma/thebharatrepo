@@ -109,6 +109,31 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.129.13" }
     note: Given divine sight to look on the form Krishna shows in the Kuru assembly.
+  - bond: slain-by
+    target: person.shikhandi
+    telling: mbh-ce
+    speaker: person.ganga
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.24-25" }
+    note: >-
+      Said in mourning, after his death at the turn of the sun.
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "13.154.29-31" }
+    note: >-
+      Said in answer to Ganga; he adds that Bhishma went to heaven by his own will.
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    speaker: person.ulupi
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.82.8-9" }
+    note: >-
+      She tells Arjuna that he struck Bhishma down against dharma, while Bhishma was engaged with Shikhandi.
 tags:
   - mahabharata
   - kuru

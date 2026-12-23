@@ -1,0 +1,51 @@
+id: person.brihadbala
+type: person
+kind: person
+names:
+  en: Brihadbala
+  iast: Bṛhadbala
+  native: बृहद्बल
+  qualifier: "king of Kosala, killed by Abhimanyu"
+summary: >-
+  Brihadbala, king of Kosala, is defeated by Bhima before Yudhishthira's royal sacrifice and leads one of the armies
+  of Duryodhana's allies in the war. He is one of the six warriors who surround Abhimanyu in the wheel array on the
+  thirteenth day, and Abhimanyu kills him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhima defeats him in the campaign of the east; at Kurukshetra he is counted among the ten lords of armies who
+      follow Duryodhana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.27.1" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.34-36" }
+  - text: >-
+      He wounds Abhimanyu in the chest; losing his chariot, he comes at him with sword and shield, and Abhimanyu
+      shoots him through the heart.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.46.4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.46.18-24" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.177.15" }
+bonds:
+  - bond: ally-of
+    target: person.duryodhana
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.34-36" }
+  - bond: slain-by
+    target: person.abhimanyu
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-13
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.46.21-24" }
+tags:
+  - mahabharata
+  - kosala
+review:
+  status: draft
+  author: claude-opus-5-6
