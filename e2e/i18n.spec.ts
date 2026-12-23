@@ -455,6 +455,15 @@ test.describe('search in each language', () => {
     expect(await firstResult(page, `/hi/search?q=${encodeURIComponent('सुश्रुत संहिता')}`)).toBe('/hi/archive/text/sushruta-samhita');
   });
 
+  test('Hindi search finds a word whose consonants a commoner word shares, on every page that has it', async ({ page }) => {
+    // Pagefind files these with कारण, वरुण and पुराण, which rank higher; the page then showed nothing, or one record.
+    for (const word of ['कर्ण', 'वर्ण', 'पूर्ण']) {
+      await page.goto(`/hi/search?q=${encodeURIComponent(word)}`);
+      await expect(page.locator('.search-result mark').filter({ hasText: word }).first()).toBeVisible();
+      expect(await page.locator('.search-result').count(), word).toBeGreaterThan(5);
+    }
+  });
+
   test('Hindi search still finds a translated record by its English name, and stays in Hindi', async ({ page }) => {
     expect(await firstResult(page, '/hi/search?q=Ashoka')).toBe('/hi/archive/person/ashoka');
     const hrefs = await page.locator('.search-result a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
