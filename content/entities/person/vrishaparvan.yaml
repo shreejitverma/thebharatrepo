@@ -24,6 +24,14 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.24" }
+bonds:
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21-24" }
 tags:
   - mahabharata
   - asura

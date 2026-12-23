@@ -107,6 +107,15 @@ bonds:
     telling: mbh-ce
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.9" }
+  - bond: pupil-of
+    target: person.prahlada
+    telling: mbh-ce
+    speaker: person.dhritarashtra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.27-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.124.58" }
+    note: >-
+      Disguised as a brahmin, to win from him the good conduct by which he ruled the three worlds.
 tags:
   - ramayana
   - deity
