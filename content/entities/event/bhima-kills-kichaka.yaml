@@ -1,0 +1,86 @@
+id: event.bhima-kills-kichaka
+type: event
+kind: event
+names:
+  en: Bhima kills Kichaka
+  iast: Kīcakavadha
+  native: कीचकवध
+  alternates:
+    - Kichaka-vadha
+    - Keechaka vadha
+    - Death of Kichaka
+summary: >-
+  In the Virata Parvan of the Mahabharata, Kichaka, the brother of Queen Sudeshna and commander of Virata's army,
+  desires Draupadi, who serves the queen as a maid. She refuses him, and he kicks her before the king and the
+  disguised Yudhishthira. She turns to Bhima, who waits for Kichaka by night in the dancing hall and kills him, and
+  then kills his kinsmen when they try to burn her with the body.
+summaries:
+  kids: >-
+    A powerful general named Kichaka would not leave Draupadi alone, even though she told him no. He hurt her in front
+    of the king, and no one stopped him. That night she asked Bhima for help. Bhima waited in the dark dancing hall
+    and fought Kichaka, who never troubled anyone again.
+  teen: >-
+    The year in hiding tests what secrecy may cost. Yudhishthira and Bhima see Draupadi struck and must not react. She
+    accuses the king and his court of allowing it, and then goes to the husband who will act. The text gives her the
+    anger, the plan's details and the last word to the guards.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Kichaka asks his sister for the maid; Sudeshna sends Draupadi to his house for drink though she fears to go. She
+      prays to the Sun, who sets a hidden rakshasa to guard her; when Kichaka seizes her she throws him off and runs
+      to the hall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.13.3-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.14.1-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.15.1-6" }
+  - text: >-
+      Kichaka catches her by the hair and kicks her in front of the king; Bhima grinds his teeth and Yudhishthira
+      restrains him. She asks how her husbands can bear it and tells Virata that this is the law of robbers, not of
+      kings; he says that he does not know the cause of the quarrel.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.15.7-35" }
+  - text: >-
+      By night she wakes Bhima in the kitchen and says that she will take poison if Kichaka sees the sunrise;
+      following Bhima's plan she promises to meet Kichaka in the dancing hall, where Bhima lies in wait, wrestles him
+      and crushes his limbs into his body.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.16.4-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.20.29-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.21.1-17" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.21.38-62" }
+  - text: >-
+      Kichaka's kinsmen bind her to burn her with him, with the king's consent; Bhima, taken for a gandharva, uproots
+      a tree and kills a hundred and five of them. Virata has her told to leave, and she asks for thirteen days more.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.22.5-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.23.8-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.23.25-28" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.13.1" }
+sequence: { corpus: mahabharata, book: 4, order: 13 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.kichaka }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.sudeshna }
+  - { kind: related-to, target: person.virata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.surya }
+  - { kind: related-to, target: polity.matsya }
+  - { kind: succeeded, target: event.pandavas-in-disguise-at-virata-court }
+tags:
+  - mahabharata
+  - virata
+  - exile
+  - draupadi
+review:
+  status: draft
+  author: claude-opus-5-6
