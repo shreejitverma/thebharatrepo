@@ -98,7 +98,8 @@ test.describe('two fathers in the tree', () => {
     // The fixture's tellings are not the Mahabharata's default, so each line names the telling that states it.
     const main = 'As told in Fixture epic, main telling (test fixture)';
     await expect(begetter.locator('title')).toHaveText(`Fixture Garen, child of Fixture Hesh, as begetter; ${main}`);
-    await expect(page.locator('.tree__edges .tree__edge--divine')).toHaveCount(2);
+    // Fixture Jorun's sons Fixture Ivar, Fixture Kesh and Fixture Osha, whom a character's word brings into this tree.
+    await expect(page.locator('.tree__edges .tree__edge--divine')).toHaveCount(3);
     await expect(page.locator('.tree__edges .tree__edge--birth title', { hasText: `Fixture Garen, child of Fixture Calen, by law; Fixture Elin; ${main}` })).toHaveCount(1);
     // A line of another telling is numbered, in the order of the key, and the key names the telling of each number:
     // the lines of the fixture's main telling 1, the one line of its regional variant alone 2.

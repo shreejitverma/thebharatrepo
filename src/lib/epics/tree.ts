@@ -15,7 +15,7 @@
  *
  * Spoken lines: a bond only a character states (spoken.ts) is drawn on a line of its own class, `spoken`, whatever its
  * parentage, with the speaker on each of its bonds. It never shares a line with a bond the narrator states: a tie the
- * narrator of its telling, or of the primary telling, states between the same two persons is his line alone. Spoken
+ * narrator of its telling, or of the primary telling, states between the same two persons is the narrator's line alone. Spoken
  * lines come first in the model, so they are drawn beneath, and where one runs along the narrator's line from the same
  * parents the narrator's shows. The routing (routing.ts) treats a spoken main line as any other.
  *
@@ -195,7 +195,7 @@ export function buildTree(input: TreeInput): TreeModel {
   };
   const marriagePairs = new Map<string, { a: string; b: string }>();
   for (const id of persons) for (const s of spouseIds(id)) marriagePairs.set(junctionId(id, s), id < s ? { a: id, b: s } : { a: s, b: id });
-  // Links of every telling, a character's too, children; divine parents are placed too, as roots above.
+  // Links of every telling, a character's too, place children; divine parents are placed too, as roots above.
   const placed = layoutTree({
     nodes: persons.map((id) => ({ id, group: houseIndex(id) })),
     parents: persons.flatMap((id) => parentIds(id).map((parent) => ({ child: id, parent }))),
