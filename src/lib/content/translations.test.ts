@@ -132,7 +132,7 @@ describe('translation checks', () => {
 
   it('rejects text left in English', async () => {
     const { errors } = await withChange('entities', (d) => (d.summary = 'A fixture person used to exercise the content loader in tests.'));
-    expect(errors).toEqual(['content/i18n/hi/entities/person/someone.yaml: summary: still the English text; translate it into हिन्दी']);
+    expect(errors).toEqual(['content/i18n/hi/entities/person/someone.yaml: summary: still the English text; translate it into हिंदी']);
   });
 
   it('rejects an article translation that drops, adds or moves a citation to another locator', async () => {

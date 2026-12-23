@@ -3,13 +3,15 @@
  * public content page, built at build time by buildAgentIndex (src/lib/agents/agent-index.ts) and published as
  * /agents/index.json. The Worker reads that file once per isolate and searches it in memory.
  *
- * No node or Next.js imports: this file is bundled into the Worker.
+ * No node or Next.js imports, here or in what it imports: this file is bundled into the Worker.
  *
  * Ranking, by design simple and explainable: every query term must match somewhere in a record (a term is a word of
  * the query, accents and case ignored, so "asoka" finds Aśoka). A record then scores by where its terms match: the
  * title above other names, other names above the summary, and a whole-word match above a prefix. A query that is a
  * record's whole title or one of its names puts that record first. Ties keep the index order (kind, then title).
  */
+
+import { foldNasals } from '../search/normalise';
 
 /** Where the build publishes the index (scripts/build-agent-files.ts). */
 export const AGENT_INDEX_PATH = '/agents/index.json';
@@ -62,10 +64,10 @@ const MAX_TERMS = 12;
 /**
  * Lower case, with the Latin combining diacritics removed (U+0300 to U+036F, which hold every IAST mark), so that
  * "Aśoka" and "asoka" are the same word. Only those: the vowel signs of Indic scripts are combining marks too, and
- * removing them would turn अशोक into अशक.
+ * removing them would turn अशोक into अशक. The two ways to write a nasal in Devanagari are one: गङ्गा is गंगा.
  */
 export function fold(text: string): string {
-  return text.normalize('NFKD').replace(/[\u0300-\u036f]+/g, '').normalize('NFC').toLowerCase();
+  return foldNasals(text.normalize('NFKD').replace(/[\u0300-\u036f]+/g, '').normalize('NFC').toLowerCase());
 }
 
 /** The words of a text: runs of letters, digits and the marks that belong to them (Indic vowel signs, viramas), in any script. */

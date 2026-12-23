@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import SearchIndexMeta from '@/components/SearchIndexMeta';
 import { LOCALE_CODES } from '@/i18n/locales';
 import { getMessages } from '@/i18n/messages';
-import { ALIAS_MARK, EXACT_FILTER, aliasValue, exactFilterValues, exactHash, exactKey, exactKeys, lookupValues, nameOnlyValues, normaliseWord, sharedNames } from './normalise';
+import { ALIAS_MARK, EXACT_FILTER, aliasValue, exactFilterValues, exactHash, exactKey, exactKeys, foldNasals, lookupValues, nameOnlyValues, nasalSpellings, normaliseWord, sharedNames } from './normalise';
 import { exactHits, excerptParts, excerptWithEllipses, facetCounts, isGenuineMatch, matchedWords, pinExact } from './pagefind';
 
 describe('search URL state', () => {
@@ -158,6 +158,26 @@ describe('exact-name normalisation', () => {
   it('keeps word normalisation for the genuine-match check unchanged', () => {
     expect(normaliseWord('Ṛgveda.')).toBe('rgveda');
     expect(normaliseWord('Ash-Mound')).toBe('ashmound');
+  });
+});
+
+describe('the two spellings of a nasal in Devanagari', () => {
+  it('compares a conjunct nasal equal to the anusvara, before each consonant class', () => {
+    for (const [conjunct, anusvara] of [['गङ्गा', 'गंगा'], ['पञ्चवटी', 'पंचवटी'], ['दण्ड', 'दंड'], ['गन्धर्व', 'गंधर्व'], ['कुम्भकर्ण', 'कुंभकर्ण']]) {
+      expect(foldNasals(conjunct)).toBe(anusvara);
+      expect(exactKey(conjunct)).toBe(exactKey(anusvara));
+    }
+  });
+
+  it('leaves a nasal that cannot be an anusvara: after a virama, at the start of a word, before another class or a nasal', () => {
+    for (const w of ['शार्ङ्ग', 'म्पु', 'जन्म', 'अन्न', 'सम्मान', 'तुम्हारा', 'कन्या']) expect(nasalSpellings(w)).toEqual([w]);
+  });
+
+  it('lists the spellings of a word, the given one first', () => {
+    expect(nasalSpellings('गंगा')).toEqual(['गंगा', 'गङ्गा']);
+    expect(nasalSpellings('किष्किंधाकाण्ड')).toEqual(['किष्किंधाकाण्ड', 'किष्किंधाकांड', 'किष्किन्धाकाण्ड']);
+    expect(nasalSpellings('राम')).toEqual(['राम']);
+    expect(nasalSpellings('ashoka')).toEqual(['ashoka']);
   });
 });
 

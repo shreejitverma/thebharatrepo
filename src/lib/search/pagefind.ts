@@ -4,7 +4,7 @@
  */
 
 import { FACETS } from './facets';
-import { foldNukta, normaliseWord } from './normalise';
+import { NAMESAKES, foldNasals, foldNukta, nasalSpellings, normaliseWord } from './normalise';
 
 export interface PagefindResultData {
   url: string;
@@ -93,10 +93,33 @@ const INDIC = /[\u0900-\u0dff]/;
  * vowels are marks: "कर्ण", "कारण" and "किरण" are all filed under "करण", and a search for the first returned the pages
  * of all three, often with another word on top. `exactDiacritics` keeps the words spelled as the query begins (or as its
  * stem is), so an Indic query uses it; a Latin query does not, so its diacritics stay optional.
+ *
+ * Then "गङ्गा" and "गंगा", two correct spellings of one word, are different words to it. The content keeps to one of them
+ * for each word (docs/i18n.md, Rules), so each word of the query is searched for in the spelling the index has.
  */
 export async function prepareQuery(pagefind: Pagefind, query: string): Promise<string> {
   await pagefind.options({ exactDiacritics: INDIC.test(query) });
-  return normaliseQuery(query);
+  const words = normaliseQuery(query).split(/(\s+)/);
+  return (await Promise.all(words.map((w) => indexedSpelling(pagefind, w)))).join('');
+}
+
+/**
+ * The spelling of a word's nasals that most pages of the index have; the first that begins an indexed word when none is
+ * a whole one, as while a reader types; else the word as given. A quoted search has no fallback to shorter words.
+ * A namesake (NAMESAKES) is another word in each spelling, so it keeps the spelling typed whenever the index has it.
+ */
+async function indexedSpelling(pagefind: Pagefind, word: string): Promise<string> {
+  const spellings = nasalSpellings(word);
+  if (spellings.length === 1) return word;
+  const found = await Promise.all(spellings.map(async (s) => (await pagefind.search(`"${s.replace(/"/g, '')}"`)).results.length));
+  if (found[0] && NAMESAKES.has(foldNasals(word.replace(/"/g, '')))) return word;
+  const most = Math.max(...found);
+  if (most) return spellings[found.indexOf(most)];
+  for (const s of spellings) {
+    const { results } = await pagefind.search(s);
+    if (results.length && isGenuineMatch(s, matchedWords(await results[0].data()))) return s;
+  }
+  return word;
 }
 
 /** The content is in NFC, and the indexer drops zero-width joiners, which some keyboards type. */
@@ -232,8 +255,11 @@ export async function isGenuineResult(pagefind: Pagefind, query: string, matched
 export async function similarSpellings(pagefind: Pagefind, query: string): Promise<PagefindResult[] | null> {
   if (!INDIC.test(query)) return null;
   await pagefind.options({ exactDiacritics: false });
-  const { results } = await pagefind.search(normaliseQuery(query));
-  return results.length && isGenuineMatch(query, matchedWords(await results[0].data())) ? results : null;
+  for (const spelling of nasalSpellings(normaliseQuery(query))) {
+    const { results } = await pagefind.search(spelling);
+    if (results.length && isGenuineMatch(query, matchedWords(await results[0].data()))) return results;
+  }
+  return null;
 }
 
 function commonPrefix(a: string, b: string): number {

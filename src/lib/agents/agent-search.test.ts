@@ -19,6 +19,7 @@ describe('agent search', () => {
   it('folds accents and case, and splits words in any script', () => {
     expect(fold('Aśoka')).toBe('asoka');
     expect(words('Valmiki Rāmāyaṇa, अशोक!')).toEqual(['valmiki', 'ramayana', 'अशोक']);
+    expect(words('गङ्गा')).toEqual(words('गंगा'));
   });
 
   it('finds a record by any of its names, accents ignored, Devanagari included', () => {

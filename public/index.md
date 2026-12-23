@@ -50,7 +50,7 @@ Pages write years as CE and BCE; the open data uses astronomical year numbers (1
 
 English, at the unprefixed URLs, is the source of every record. The site is also published in one other language, each under its language code:
 
-- Hindi (हिन्दी) at https://www.thebharatrepo.com/hi: every page's interface, and 329 records, 77 articles, 0 learning paths and 1 source note translated so far, for example https://www.thebharatrepo.com/hi/archive/person/ashoka. Search in it at https://www.thebharatrepo.com/hi/search?q=.
+- Hindi (हिंदी) at https://www.thebharatrepo.com/hi: every page's interface, and 329 records, 77 articles, 0 learning paths and 1 source note translated so far, for example https://www.thebharatrepo.com/hi/archive/person/ashoka. Search in it at https://www.thebharatrepo.com/hi/search?q=.
 - A page whose content is not translated yet shows the English text, marked as English, and names the English page as its canonical URL. Each page lists its versions in `<link rel="alternate" hreflang>`, and sitemap.xml lists every language version with its alternates.
 - The Markdown versions, this file and the open data are English; archive.json also carries every translation, under `translations.<code>`.
 

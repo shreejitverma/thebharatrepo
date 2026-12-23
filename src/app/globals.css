@@ -528,7 +528,7 @@ a:hover {
 }
 
 /*
- * A language named in a script the page has no web font for (हिन्दी on an English page) is set in a system face.
+ * A language named in a script the page has no web font for (हिंदी on an English page) is set in a system face.
  * Its [lang] stack (learning.css) would fetch that script's reading font, 50 KB of Noto Serif Devanagari, for one
  * word, and not only when the menu opens: Chrome lays out the closed menu too (its page-content extraction), and on
  * /search?q=Harappa that fetch landed before the first result painted.

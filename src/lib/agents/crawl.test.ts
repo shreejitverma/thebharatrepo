@@ -434,9 +434,9 @@ describe('llms.txt', () => {
 
   it('names every other language, where its pages are and how much is translated', () => {
     expect(text).toContain('### Languages');
-    expect(text).toContain(`- Hindi (हिन्दी) at ${SITE}/hi: every page's interface, and 0 records, 0 articles, 0 learning paths and 0 source notes translated so far. Search in it at ${SITE}/hi/search?q=.`);
+    expect(text).toContain(`- Hindi (हिंदी) at ${SITE}/hi: every page's interface, and 0 records, 0 articles, 0 learning paths and 0 source notes translated so far. Search in it at ${SITE}/hi/search?q=.`);
     const hindi = llmsTxt({ graph: i18nFixtureGraph(), manifest, dataSizes, markdownBytes: 1 });
-    expect(hindi).toContain(`- Hindi (हिन्दी) at ${SITE}/hi: every page's interface, and 1 record, 1 article, 1 learning path and 1 source note translated so far, for example ${SITE}/hi/archive/person/someone.`);
+    expect(hindi).toContain(`- Hindi (हिंदी) at ${SITE}/hi: every page's interface, and 1 record, 1 article, 1 learning path and 1 source note translated so far, for example ${SITE}/hi/archive/person/someone.`);
     expect(hindi).toContain('the open data has every translation too, in the files archive.json lists under `translationFiles`');
   });
 
