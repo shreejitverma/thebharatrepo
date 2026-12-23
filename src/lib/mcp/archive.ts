@@ -36,7 +36,7 @@ export interface ExportEntity {
   id: string;
   type: EntityType;
   kind: Kind;
-  names: { en: string; iast?: string; native?: string };
+  names: { en: string; iast?: string; native?: string; shared?: string[]; qualifier?: string };
   aliases: string[];
   summary: string;
   region?: string;
@@ -702,6 +702,8 @@ export class Archive {
         fields: [
           { weight: 10, tokens: tokenize(e.names.en) },
           { weight: 8, tokens: tokenize([e.names.iast, e.names.native, hi?.name, ...e.aliases.map((a) => a.split('.')[1] ?? a)].filter(Boolean).join(' ')) },
+          // A shared name finds everyone who bears it and is the exact name of nobody, so it is not in `names`.
+          { weight: 6, tokens: tokenize([...(e.names.shared ?? []), e.names.qualifier ?? ''].join(' ')) },
           { weight: 4, tokens: tokenize([...e.tags, e.region ?? '', e.location?.name ?? ''].join(' ')) },
           { weight: 1, tokens: tokenize(`${e.summary} ${hi?.summary ?? ''}`) },
         ],

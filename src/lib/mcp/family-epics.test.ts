@@ -403,3 +403,12 @@ describe('A2A skills', () => {
     expect(message.parts[0].text).toContain('Fixture Amun > Fixture Besh > Fixture Orun');
   });
 });
+
+describe('a name several figures share', () => {
+  it('finds everyone who bears it in the Worker search, and is the exact name of none', () => {
+    const archive = new Archive(exported as unknown as ArchiveExport);
+    const ids = archive.search('Fixture Prince', { type: 'person' }).map((h) => h.ref.id);
+    expect(ids.slice(0, 3).sort()).toEqual([f('garen'), f('ivar'), f('kesh')]);
+    expect(archive.search('sky god', { type: 'person' }).map((h) => h.ref.id)).toContain(f('ivar'));
+  });
+});

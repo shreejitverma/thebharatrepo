@@ -92,6 +92,8 @@ export default async function EntityPage({ params }: { params: Params }) {
   const g = getGraph(locale);
   // Text of this entity that is still English on a page in another language is tagged as English.
   const lang = langAttr(g, e.id);
+  // Shared names are not translated.
+  const english = locale === DEFAULT_LOCALE ? undefined : LOCALES[DEFAULT_LOCALE].htmlLang;
   const translationReview = g.translationReview(e.id);
   const img = e.image ? verifiedImage(e.image.commons) : null;
   if (img) preconnect(new URL(img.thumb).origin);
@@ -140,6 +142,7 @@ export default async function EntityPage({ params }: { params: Params }) {
         names={[e.names.iast, ...(e.names.alternates ?? [])]}
         kind={e.kind}
         when={summarizeDatings(e.datings, tf)}
+        qualifier={e.names.qualifier}
         filters={{
           kind: [e.kind],
           grade: [...e.datings.map((d) => d.grade), ...e.claims.map((c) => c.grade)],
@@ -156,6 +159,14 @@ export default async function EntityPage({ params }: { params: Params }) {
         <div>
           <h1 lang={lang}>{e.names.en}</h1>
           <EntityNames native={item.native} iast={item.iast} nativeLang={item.nativeLang} iastLang={item.iastLang} />
+          {e.names.qualifier ? (
+            <p className="entity-qualifier" lang={lang}>
+              {e.names.qualifier}
+            </p>
+          ) : null}
+          {e.names.shared?.length ? (
+            <p className="entity-shared">{rich(x.sharedNames, { names: <span lang={english}>{e.names.shared.join(', ')}</span> })}</p>
+          ) : null}
           {levels.length > 1 ? <ReadingLevelSwitcher available={levels} terms={{ t: t.shared.readingLevel, labels: t.labels.readingLevel, audience: t.labels.readingLevelAudience }} /> : null}
           <LeveledText className="lede entity-lede" adult={e.summary} teen={e.summaries?.teen} kids={e.summaries?.kids} tagged audience={t.labels.readingLevelAudience} lang={lang} />
           {e.region ? <p className="muted">{fmt(x.region, { region: e.region })}</p> : null}

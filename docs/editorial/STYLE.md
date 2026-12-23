@@ -1059,8 +1059,10 @@ Two entities that hold the same such name cannot both be pinned.
 - The same name on two entities is an error when either belongs to a story corpus, and a warning otherwise.
 - A name an entity bears and deliberately shares with others, such as an epithet several figures carry, goes in `names.shared`.
   A shared name never pins, so it may repeat across entities.
+  The entity's page lists it, so a search for it finds everyone who bears it.
   It may not also be the entity's own English name, IAST name or an alternate.
 - `names.qualifier` is a few words, 3 to 80 characters, that tell an entity from others of the same name, such as "son of X and Y".
+  It shows on the entity's page and in search results.
   It is translatable.
 
 ```yaml

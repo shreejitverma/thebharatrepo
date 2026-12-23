@@ -47,9 +47,13 @@ export const PAGEFIND_URL = '/pagefind/pagefind.js';
  * ranked 4th or 5th for three of them. At 0.25 all but "ashoka" ranked first; lower values changed nothing
  * further. At 1,027 entities shorter pages that mention a name in their titles outrank its own record again
  * ("ashoka" 8th, "buddha" 6th), so ranking alone cannot do it: Search pins the record whose title or alternate
- * name is exactly the query (see pinExact and the `exact` filter in SearchIndexMeta).
+ * name is exactly the query (see pinExact and the `exact` filter in SearchIndexMeta). An entity's qualifier is metadata
+ * that its page's text already holds, so it weighs nothing a second time.
  */
-export const RANKING = { pageLength: 0.25 } as const;
+export const RANKING = { pageLength: 0.25, metaWeights: { qualifier: 0 } } as const;
+
+/** Filter naming the house of a name-only lineage member (lineage-names.ts). Shown on its result, never in the filter panel. */
+export const HOUSE_FILTER = 'house';
 
 export interface PagefindHandle {
   pagefind: Pagefind;

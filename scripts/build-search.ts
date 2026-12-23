@@ -13,6 +13,9 @@
  * command exits (vercel.json pins that command to `npm run build`), and `next start` serves it, so the
  * index ships with the deployment without a static export.
  *
+ * Besides pages it indexes the name-only members of lineages, which have no page, as records of their own
+ * (src/lib/search/lineage-names.ts).
+ *
  * What is indexed, and with which filters, is declared on the pages themselves (data-pagefind-body and
  * SearchIndexMeta). The build fails if any expected page is missing, unmarked or fails to index, so a
  * stale or partial index can never ship silently. It also fails if a page's `exact` filter (hashes of its
@@ -31,6 +34,7 @@ import { contentRoots, loadContentUncached } from '../src/lib/content/load';
 import { debateHref, debateSearchHrefs, debatesPreview } from '../src/lib/content/debates';
 import { entityHref, sourceHref } from '../src/lib/content/kaalchakra';
 import { learningSearchHrefs } from '../src/lib/content/learning';
+import { lineageNameRecords } from '../src/lib/search/lineage-names';
 import { EXACT_FILTER, exactFilterValues, exactHash, exactKeys } from '../src/lib/search/normalise';
 import { localizeGraph } from '../src/lib/content/translations';
 import { LOCALES, LOCALE_CODES, localePath } from '../src/i18n/locales';
@@ -130,6 +134,7 @@ async function main() {
 
   const counts: Record<PageType, number> = { entity: 0, article: 0, source: 0, learning: 0, debate: 0 };
   const exactNames: Record<string, number> = {};
+  const lineageNames: Record<string, number> = {};
   const problems: string[] = [];
   for (const locale of LOCALE_CODES) {
     const lg = localizeGraph(g, locale);
@@ -180,6 +185,22 @@ async function main() {
         if (locale === LOCALE_CODES[0]) counts[type]++;
       }
     }
+    // Figures a lineage only names have no page: each is a record of its own that opens its line on the lineage's page.
+    const members = lineageNameRecords(lg);
+    for (const { keys, ...record } of members) {
+      const page = record.url.split('#')[0];
+      const html = pages.get(prerendered(locale, locale === LOCALE_CODES[0] ? page : page.slice(`/${locale}`.length)));
+      if (!html || !fs.readFileSync(html, 'utf8').includes(`id="${record.url.split('#')[1]}"`)) problems.push(`${record.url}: no such line in the prerendered lineage page`);
+      const res = await index.addCustomRecord({ ...record, language: LOCALES[locale].htmlLang });
+      if (res.errors.length) problems.push(`${record.url}: ${res.errors.join('; ')}`);
+      for (const k of keys) {
+        const h = exactHash(k);
+        const prior = keyByHash.get(h);
+        if (prior !== undefined && prior !== k) problems.push(`${record.url}: exact-name hash ${h} is shared by "${prior}" and "${k}"; widen exactHash in src/lib/search/normalise.ts`);
+        keyByHash.set(h, k);
+      }
+    }
+    lineageNames[locale] = members.length;
     exactNames[locale] = keyByHash.size;
   }
   if (problems.length) {
@@ -196,7 +217,8 @@ async function main() {
   const entry = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'pagefind-entry.json'), 'utf8')) as { languages: Record<string, { page_count: number }> };
   for (const locale of LOCALE_CODES) {
     const got = entry.languages[LOCALES[locale].htmlLang]?.page_count ?? 0;
-    if (got !== expected.size) fail(`the ${LOCALES[locale].htmlLang} index holds ${got} pages, expected ${expected.size}`);
+    const want = expected.size + lineageNames[locale];
+    if (got !== want) fail(`the ${LOCALES[locale].htmlLang} index holds ${got} records, expected ${want}`);
   }
   const stray = Object.keys(entry.languages).filter((l) => !LOCALE_CODES.some((c) => LOCALES[c].htmlLang === l));
   if (stray.length) fail(`the index has languages the site does not define: ${stray.join(', ')}`);
@@ -207,7 +229,7 @@ async function main() {
   const size = dirSize(OUT_DIR);
   const filters = dirSize(path.join(OUT_DIR, 'filter'));
   console.log(
-    `build-search: indexed ${counts.entity} entities, ${counts.article} articles, ${counts.source} sources, ${counts.learning} learning paths, ${counts.debate} published debates ` +
+    `build-search: indexed ${counts.entity} entities, ${counts.article} articles, ${counts.source} sources, ${counts.learning} learning paths, ${counts.debate} published debates and ${lineageNames[LOCALE_CODES[0]]} name-only members of lineages ` +
       `in each of ${LOCALE_CODES.length} languages (exact names: ${LOCALE_CODES.map((l) => `${l} ${exactNames[l]}`).join(', ')}); ${path.relative(ROOT, OUT_DIR)} has ${size.files} files, ${(size.bytes / 1024).toFixed(0)} KiB total, ` +
       `of which the filter indexes (one per language, loaded by every search in it) are ${(filters.bytes / 1024).toFixed(1)} KiB`,
   );

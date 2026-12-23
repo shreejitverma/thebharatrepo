@@ -14,6 +14,7 @@ export default function SearchIndexMeta({
   title,
   kind,
   when,
+  qualifier,
   names = [],
   titleIsAlias = false,
   filters,
@@ -21,6 +22,8 @@ export default function SearchIndexMeta({
   title: string;
   kind: string;
   when?: string;
+  /** The few words that tell the record from its namesakes (names.qualifier), shown beside its title in the results. */
+  qualifier?: string;
   /** Alternate names a reader may type instead of the title. */
   names?: (string | undefined)[];
   /** Write the title as an alternate name: a page that bears a name without being the record of it (a source). */
@@ -33,6 +36,7 @@ export default function SearchIndexMeta({
       <span data-pagefind-meta="title[data-v]" data-v={title} />
       <span data-pagefind-meta="kind[data-v]" data-v={kind} />
       {when ? <span data-pagefind-meta="when[data-v]" data-v={when} /> : null}
+      {qualifier ? <span data-pagefind-meta="qualifier[data-v]" data-v={qualifier} /> : null}
       {grades.length ? <span data-pagefind-meta="grades[data-v]" data-v={grades.join(' ')} /> : null}
       <span data-pagefind-sort="title[data-v]" data-v={title.toLowerCase()} />
       {(Object.entries(filters) as [Facet, string[]][]).flatMap(([facet, values]) =>

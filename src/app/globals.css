@@ -2795,6 +2795,14 @@ a.pager__page:hover {
   font-size: 1.5rem;
 }
 
+/* What tells an entity from its namesakes, and the names it shares with them. */
+.entity-qualifier,
+.entity-shared {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
 .kc-panel .names {
   font-size: 0.95rem;
   margin-bottom: 8px;
@@ -3327,6 +3335,12 @@ kbd {
 
 .search-result__title a:hover {
   text-decoration: underline;
+}
+
+.search-result__qualifier {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
 }
 
 .search-result__excerpt {

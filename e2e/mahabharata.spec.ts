@@ -304,3 +304,35 @@ test.describe('source page', () => {
     await expect(page.locator('.cited-by__contexts > li', { hasText: 'Fixture Kesh: वध करने वाले' })).toHaveCount(1);
   });
 });
+
+test.describe('names in search', () => {
+  const results = (page: Page) => page.locator('.search-results > li');
+
+  test('a shared name lists everyone who bears it, each told apart by its qualifier', async ({ page }) => {
+    await page.goto('/search?q=Fixture+Prince&kind=person');
+    for (const slug of ['ivar', 'garen', 'kesh']) await expect(results(page).locator(`a[href="/archive/person/fixture-${slug}"]`)).toHaveCount(1);
+    await expect(results(page).filter({ has: page.locator('a[href="/archive/person/fixture-ivar"]') }).locator('.search-result__qualifier')).toHaveText('son of Fixture Elin and the sky god');
+    await axeClean(page, '.search-results');
+  });
+
+  test('a name only a lineage gives opens its line on the lineage page', async ({ page }) => {
+    await page.goto('/search?q=Fixture+Dovan');
+    const first = results(page).first();
+    await expect(first.locator('.search-result__kind')).toHaveText('Names in lineages');
+    await expect(first.locator('.search-result__excerpt')).toHaveText('Named in a lineage of Fixture Lunar house (test fixture). The archive has no record of this figure.');
+    await first.locator('a').click();
+    await expect(page).toHaveURL(/\/mahabharata\/lineages\/fixture-lunar-prose#member-fixture-dovan$/);
+    await expect(page.locator('#member-fixture-dovan')).toBeVisible();
+  });
+
+  test('a search for a house does not return every name its lineages give', async ({ page }) => {
+    await page.goto('/search?q=%22Fixture+Lunar+house%22&kind=lineage-name');
+    await expect(page.locator('.search-status')).toContainText('0 results');
+  });
+
+  test('a page shows its qualifier and the names it shares', async ({ page }) => {
+    await page.goto('/archive/person/fixture-ivar');
+    await expect(page.locator('.entity-qualifier')).toHaveText('son of Fixture Elin and the sky god');
+    await expect(page.locator('.entity-shared')).toHaveText('Names shared with others: Fixture Prince');
+  });
+});

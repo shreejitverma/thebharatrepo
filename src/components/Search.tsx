@@ -25,6 +25,7 @@ import {
 import { EXACT_FILTER, aliasValue, exactHash, exactKey } from '@/lib/search/normalise';
 import { rich } from '@/i18n/rich';
 import {
+  HOUSE_FILTER,
   excerptWithEllipses,
   facetCounts,
   isGenuineMatch,
@@ -431,7 +432,7 @@ export default function Search({ t, labels }: { t: SearchTerms; labels: SearchLa
             <>
               <ol className="search-results" ref={listRef} onKeyDown={onListKeyDown} aria-label={t.results} aria-busy={!current.complete}>
                 {current.items.map((d) => (
-                  <ResultItem key={d.url} data={d} kindLabels={kindLabels} labels={labels} />
+                  <ResultItem key={d.url} data={d} t={t} kindLabels={kindLabels} labels={labels} />
                 ))}
               </ol>
               {current.complete && current.items.length < total ? (
@@ -461,8 +462,10 @@ function GradeOption({ grade, t, labels }: { grade: Grade; t: SearchTerms; label
   );
 }
 
-function ResultItem({ data, kindLabels, labels }: { data: PagefindResultData; kindLabels: Record<string, string>; labels: SearchLabels }) {
+function ResultItem({ data, t, kindLabels, labels }: { data: PagefindResultData; t: SearchTerms; kindLabels: Record<string, string>; labels: SearchLabels }) {
   const kind = data.meta.kind ?? '';
+  // A name only a lineage gives has no page to excerpt: its result says which house's lineage names it.
+  const house = data.filters[HOUSE_FILTER]?.[0];
   const grades = (data.meta.grades ?? '').split(' ').filter((g): g is Grade => (GRADES as readonly string[]).includes(g));
   return (
     <li className="search-result">
@@ -473,8 +476,9 @@ function ResultItem({ data, kindLabels, labels }: { data: PagefindResultData; ki
           {data.meta.title ?? data.url}
         </Link>
       </h2>
+      {data.meta.qualifier ? <p className="search-result__qualifier">{data.meta.qualifier}</p> : null}
       <p className="search-result__excerpt">
-        {excerptWithEllipses(data.excerpt, data.content).map((p, i) => (p.mark ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}
+        {house ? fmt(t.lineageName, { house }) : excerptWithEllipses(data.excerpt, data.content).map((p, i) => (p.mark ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}
       </p>
       {data.meta.when || grades.length ? (
         <p className="search-result__meta">
