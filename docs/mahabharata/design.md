@@ -284,6 +284,7 @@ The trees therefore draw a bond with a `speaker`, and never as the narrator's.
   A person added so is a member of no house: they carry no house colour and stay among the hub's other characters.
 - A hub draws the characters of its own tellings only (`hubHears`: the corpus of the registry row, else its text), so nobody the Valmiki Ramayana's characters name enters a tree of the Mahabharata.
 - The small drawing on a person's page adds the same kin after the narrator's in each row, with the quotation mark, and its caption names the tellers of the lines it shows.
+  It shows the first telling that gives the person a parent, a spouse or a child, and the link below it opens the first of the person's hubs whose tree draws them, so Savitri, whom both epics name, leads to the Mahabharata's.
 - The routing is the same for every line: a spoken main line is routed as the narrator's are, and a spoken begetter, deity or rite, or a line of another telling, is a curve.
   Spoken lines are drawn beneath the narrator's, so a stretch both share reads as the narrator's.
 - A tree to which no spoken line is added keeps its geometry.

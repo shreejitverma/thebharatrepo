@@ -54,10 +54,15 @@ interface Kin {
   tellers?: string[];
 }
 
+/** Who tells of the kin a last box counts, when only characters tell of all of them: then its line is a spoken one too. */
+function tellersOfAll(kin: readonly Kin[]): string[] | undefined {
+  return kin.length && kin.every((k) => k.tellers) ? [...new Set(kin.flatMap((k) => k.tellers!))] : undefined;
+}
+
 function row(shape: Shape, ids: readonly Kin[], y: number, make: (id: string) => Omit<Box, 'x' | 'y'>, moreLabel: (n: number) => string): Box[] {
   const shown = ids.slice(0, ids.length > shape.max ? shape.max - 1 : shape.max);
   const extra = ids.length - shown.length;
-  const all: Omit<Box, 'x' | 'y'>[] = [...shown.map((x) => ({ ...make(x.id), dashed: x.dashed, tellers: x.tellers })), ...(extra > 0 ? [{ id: 'more', name: moreLabel(extra), kind: 'more' as const }] : [])];
+  const all: Omit<Box, 'x' | 'y'>[] = [...shown.map((x) => ({ ...make(x.id), dashed: x.dashed, tellers: x.tellers })), ...(extra > 0 ? [{ id: 'more', name: moreLabel(extra), kind: 'more' as const, tellers: tellersOfAll(ids.slice(shown.length)) }] : [])];
   const width = all.length * shape.boxW + (all.length - 1) * shape.gap;
   const start = (widthOf(shape) - width) / 2;
   return all.map((b, i) => ({ ...b, x: start + i * (shape.boxW + shape.gap), y }));
@@ -101,7 +106,7 @@ export default function FamilyMini({ g, focus, family, telling, i18n }: { g: Loc
     const right = spouses.slice(left.length, slots);
     const hidden = spouses.length - slots;
     const MORE = 'more-spouses';
-    const middleIds = [...left, { id: focus.id }, ...right, ...(hidden > 0 ? [{ id: MORE }] : [])];
+    const middleIds = [...left, { id: focus.id }, ...right, ...(hidden > 0 ? [{ id: MORE, tellers: tellersOfAll(spouses.slice(slots)) }] : [])];
     const mid = row(shape, middleIds, midY, (id) => (id === focus.id ? { id, name: focus.names.en, kind: 'focus' } : id === MORE ? { id, name: more(hidden), kind: 'more' } : make(id)), more);
     const down = children.length ? row(shape, children, bottom, make, more) : [];
     const height = (children.length ? bottom : midY) + BOX_H + shape.pad;

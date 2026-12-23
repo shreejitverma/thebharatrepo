@@ -8,7 +8,8 @@ import type { Entity } from '@/lib/content/schema';
 import { getGraph } from '@/lib/content/site';
 import type { LocalizedGraph } from '@/lib/content/translations';
 import { langAttr } from '@/lib/content/translations';
-import { hubOf, treeHref } from '@/lib/epics/hubs';
+import { hubForCorpus, treeHref } from '@/lib/epics/hubs';
+import { spokenKin } from '@/lib/epics/spoken';
 import { hubData } from '@/lib/epics/hub-data';
 import { personRef, tellingLabeller, type PersonRef } from '@/lib/epics/view';
 import AncestryLadder, { ladderSets } from './AncestryLadder';
@@ -87,11 +88,17 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
   family.asserted.forEach((l, i) => push('asserted', l, { key: `a${i}`, statements: stated(l), term: setApartTerm(l), said: saidBy(l.speaker) }));
   family.qualified.forEach((l, i) => push('qualified', l, { key: `q${i}`, statements: stated(l), term: setApartTerm(l), said: [labels.bondStatus[l.status], ...(l.speaker ? [saidBy(l.speaker)] : [])].join(', ') }));
 
-  const primaryFamily = familyInTelling(family, primary);
-  const hub = hubOf(e);
-  const d = hub ? hubData(getGraph(), hub) : undefined;
+  // The drawing shows the first telling that gives the person a parent, a spouse or a child, by its narrator or a character.
+  const drawn = tellings
+    .map((id) => ({ id, family: familyInTelling(family, id) }))
+    .find(({ family: f }) => [...f.parents, ...f.spouses, ...f.children, ...Object.values(spokenKin(f)).flat()].length > 0);
+  // The first of the person's hubs whose trees draw them: a figure of both epics may have kin in one only (Savitri).
+  const d = (e.corpus ?? [])
+    .flatMap((c) => hubForCorpus(c) ?? [])
+    .map((hub) => hubData(getGraph(), hub))
+    .find((x) => x.combined.nodes.some((n) => n.id === e.id));
   let tree: string | undefined;
-  if (d?.combined.nodes.some((n) => n.id === e.id)) {
+  if (d) {
     const house = d.named.find((h) => h.id === d.houseOf.get(e.id));
     tree = href(treeHref(d.hub, house?.id, e.id));
   }
@@ -107,7 +114,7 @@ export default function FamilyPanel({ g, e, family, primary, i18n }: { g: Locali
       <TellingFilter name="family-telling" options={tellings.map((id) => ({ id, ...telling(id) }))} primary={primary} initial={initial} i18n={i18n} />
       {!hasPrimary ? <p className="family__none">{fmt(x.none, { telling: telling(primary).label })}</p> : null}
       <div className="family__body">
-        {hasPrimary ? <FamilyMini g={g} focus={e} family={primaryFamily} telling={primary} i18n={i18n} /> : null}
+        {drawn ? <FamilyMini g={g} focus={e} family={drawn.family} telling={drawn.id} i18n={i18n} /> : null}
         <dl className="family__groups">
           {GROUPS.map((group) => {
             const list = entries.get(group)!;
