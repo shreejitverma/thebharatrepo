@@ -277,7 +277,7 @@ Choices made while building:
 
 Tiers:
 
-- Tier 1 is about 120 principals: a full entity, three summaries, three or four claims, complete kinship, a verified image and Hindi.
+- Tier 1 is about 120 principals: a full entity, three summaries, three or four claims besides those on other tellings, complete kinship, a verified image and Hindi.
 - Tier 2 is every other named figure with a role: a summary, key claims and kinship.
 - Tier 3 is the list-only names, which become lineage or catalogue nodes.
 

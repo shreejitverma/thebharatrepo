@@ -181,6 +181,7 @@ Rules:
   A person, place or object has 1 to 4.
   A concept, a text or an event of several scenes may have more, up to 9, when each claim is a separate checkable statement.
   A few records of persons, places and objects already have more than 4; do not add to them.
+  For a person, place or object of a story corpus, claims that say how another work tells it, or that attribute to its work a motif absent from the critical text, do not count towards the 1 to 4 and may be added to a record that already has more.
 - `relations` target only entity ids that exist.
   A relation always reads as a sentence with this entity as the subject: `<this entity> <kind> <target>`.
   For example, on `text.aitareya-brahmana` write `{ kind: commented-on, target: text.rigveda }` (the Brahmana comments on the Rigveda), and on `person.ashoka` write `{ kind: ruled, target: polity.maurya-empire }`.
