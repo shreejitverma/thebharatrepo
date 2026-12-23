@@ -18,14 +18,14 @@ summaries:
     began, but the head stayed alive and watched every day of the battle from a hill.
   teen: >-
     Barbarika belongs to a Purana and not to the epic. His story asks who really won the war. When the brothers argue about
-    it, his head answers that it saw one figure alone cutting down the enemy, and that figure was Krishna.
+    it, his head answers that it saw one figure alone cutting down the enemy, with the marks of Shiva on one side and of Vishnu on the other, and the brothers bow to Krishna.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
       When Arjuna says that he could destroy the Kauravas in a day, Barbarika says that he needs only a moment, and he
       shoots an arrow whose red ash marks the mortal spots of the warriors on both sides, sparing only the Pandavas, Kripa
-      and Ashvatthaman. As he takes up his real arrows Krishna cuts off his head with the discus.
+      and Ashvatthaman. While he is still saying that he will now shoot his real arrows, Krishna cuts off his head with the discus.
     grade: D
     telling: skanda-purana-kaumarika
     sources:
@@ -48,7 +48,7 @@ claims:
 corpus:
   - mahabharata
 attested:
-  - { telling: skanda-purana-kaumarika, source: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.61.1-14" }
+  - { telling: skanda-purana-kaumarika, source: src.khemraj-1909-skanda-purana-kaumarika, locator: "1.2.60.67" }
 bonds:
   - bond: child-of
     target: person.ghatotkacha

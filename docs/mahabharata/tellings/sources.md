@@ -40,11 +40,15 @@ Each was looked for in the critical text by machine and then in a text that has 
 | Abhimanyu in the womb | Kashiram Das, Bengali, page 606 of the 1925 edition; the critical text says only that his father taught him the way in (7.34.18-19) | `person.abhimanyu` |
 | The name Bhanumati | Venisamhara, acts 1 and 2 | `person.duryodhana` |
 | Shakuni's dice of bone and his motive | Sarala Das, Odia, Adi Parva, pages 468 to 471 of Mohanty's edition | `person.shakuni` |
-| Barbarika | Skanda Purana 1.2.61 and 1.2.66; the name does not occur in the critical text | `person.barbarika` |
+| Barbarika | Skanda Purana 1.2.60 (his birth and name, verse 67), 1.2.61 and 1.2.66; the name does not occur in the critical text | `person.barbarika` |
 | Iravan's sacrifice | Bharata Venba, Udyoga book, verses 423 to 431; Villiputturar, pages 307 and 308 | `person.iravat` |
-| Vrishaketu | Jaimini's Ashvamedhika Parvan, chapters 2, 4, 37 and 40; the critical text has no son of Karna of this name | `person.vrishaketu` |
+| Vrishaketu | Jaimini's Ashvamedhika Parvan, chapters 1 (first named, 1.59), 2, 4, 37 and 40; the critical text has no son of Karna of this name | `person.vrishaketu` |
 | Draupadi mocking Duryodhana | Duryodhana says it himself in the critical text (2.46.27-30), and the narrator does not; the Bhagavata Purana has the women laugh (10.75.38) | `event.duryodhana-in-maya-hall` |
 | Radha | Venisamhara 1.2; absent from both critical texts; unnamed in the Bhagavata Purana (10.30.24-29) | `person.krishna` |
+
+None of the regional passages rests on a translation or a secondary source.
+The Odia passage was read on the page images of Mohanty's edition, because its OCR is unusable; the Bengali and Tamil passages were read in the OCR of the scans named in the source records.
+A second reader checked the Odia pages 468 to 471 on the page images, Kashiram Das page 606 and the two Tamil passages in the OCR, and Jinasena 45.35-48, 45.134-146 and 46.26-37 on the page images, on 2026-12-23.
 
 One saying was not found in any text opened: the taunt that a blind man's son is blind.
 It is not in the critical text, its apparatus, the Bhagavata Purana, or, by a keyword search, the chapters on the hall in the Bengali and Hindi Bharatas.

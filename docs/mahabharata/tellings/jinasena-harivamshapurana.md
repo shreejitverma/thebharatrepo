@@ -32,6 +32,7 @@ Cantos 45, 46, 54 and 62 were read in the Hindi translation, and cantos 50 (from
 The statements of descent in cantos 18 and 45, the wedding, and the deaths of Jarasandha and Krishna were then read in the Sanskrit.
 Cantos 18, 35, 47, 55 and 64 were read only at the passages cited.
 The page images were not used; a reviewer should settle doubtful readings on them.
+A reviewer read 45.35-48, 45.134-146 and 46.26-37 on the page images (leaves 576, 584 and 589 of the scan) on 2026-12-23, and they agree with the OCR at every verse cited there.
 
 ## Counts
 

@@ -28,12 +28,12 @@ claims:
     telling: jaimini-ashvamedhika
     sources:
       - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "4.141-144" }
-      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "37.88-91" }
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "37.88-93" }
       - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "40" }
 corpus:
   - mahabharata
 attested:
-  - { telling: jaimini-ashvamedhika, source: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "2.10" }
+  - { telling: jaimini-ashvamedhika, source: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "1.59" }
 bonds:
   - bond: child-of
     target: person.karna
@@ -46,7 +46,7 @@ bonds:
     target: person.babhruvahana
     telling: jaimini-ashvamedhika
     sources:
-      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "37" }
+      - { id: src.shastri-1995-jaiminiya-ashvamedha-parva, locator: "37.92-93" }
     note: Krishna later brings him back to life.
 tags:
   - mahabharata
