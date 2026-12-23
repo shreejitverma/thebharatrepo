@@ -20,8 +20,7 @@ members:
     locator: "1.108.2"
   - entity: person.duhshasana
     locator: "1.108.2"
-  - node: duhsaha
-    name: { en: "Duhsaha", iast: "Duḥsaha" }
+  - entity: person.duhsaha
     locator: "1.108.2"
   - node: duhshala-dhritarashtra-son
     name: { en: "Duhshala (son)", iast: "Duḥśala" }
@@ -50,11 +49,9 @@ members:
   - node: dushpradharshana
     name: { en: "Dushpradharshana", iast: "Duṣpradharṣaṇa" }
     locator: "1.108.3"
-  - node: durmarshana
-    name: { en: "Durmarshana", iast: "Durmarṣaṇa" }
+  - entity: person.durmarshana
     locator: "1.108.3"
-  - node: durmukha-kaurava
-    name: { en: "Durmukha", iast: "Durmukha" }
+  - entity: person.durmukha-son-of-dhritarashtra
     locator: "1.108.3"
   - node: dushkarna
     name: { en: "Dushkarna", iast: "Duṣkarṇa" }
@@ -62,8 +59,7 @@ members:
   - node: karna-dhritarashtra-son
     name: { en: "Karna (son of Dhritarashtra)", iast: "Karṇa" }
     locator: "1.108.3"
-  - node: vivimshati
-    name: { en: "Vivimshati", iast: "Viviṃśati" }
+  - entity: person.vivimshati
     locator: "1.108.4"
   - entity: person.vikarna
     locator: "1.108.4"

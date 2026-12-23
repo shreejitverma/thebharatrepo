@@ -359,8 +359,7 @@ members:
     link: child
     parent: punarvasu-son-of-taittiri
     locator: "HV 27.17"
-  - node: ahuka
-    name: { en: "Ahuka", iast: "Āhuka" }
+  - entity: person.ahuka
     link: child
     parent: abhijit
     locator: "HV 27.18"
@@ -371,12 +370,12 @@ members:
     locator: "HV 27.18"
   - entity: person.devaka
     link: child
-    parent: ahuka
+    parent: person.ahuka
     mother: { name: { en: "a princess of Kashi" } }
     locator: "HV 27.25"
   - entity: person.ugrasena-son-of-ahuka
     link: child
-    parent: ahuka
+    parent: person.ahuka
     mother: { name: { en: "a princess of Kashi" } }
     locator: "HV 27.25"
   - node: devavat-son-of-devaka

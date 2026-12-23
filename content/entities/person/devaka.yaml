@@ -31,6 +31,14 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.62" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25" }
+bonds:
+  - bond: child-of
+    target: person.ahuka
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25" }
 tags:
   - mahabharata
   - yadava

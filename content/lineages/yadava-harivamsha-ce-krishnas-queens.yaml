@@ -24,8 +24,7 @@ members:
     parent: person.krishna
     mother: { entity: person.rukmini }
     locator: "HV 98.5"
-  - node: charudeshna
-    name: { en: "Charudeshna", iast: "Cārudeṣṇa" }
+  - entity: person.charudeshna
     link: child
     parent: person.krishna
     mother: { entity: person.rukmini }

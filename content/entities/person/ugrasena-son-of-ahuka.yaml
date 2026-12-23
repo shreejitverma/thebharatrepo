@@ -42,13 +42,13 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.13" }
     note: Named Svarbhanu in the verse.
-  - bond: kin-of
-    target: person.devaka
-    relation: sibling
+  - bond: child-of
+    target: person.ahuka
+    role: father
+    parentage: birth
     telling: harivamsha-ce
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.25" }
-    note: Both are sons of Ahuka by a princess of Kashi.
 tags:
   - mahabharata
   - yadava

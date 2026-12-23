@@ -14,12 +14,10 @@ members:
   - entity: person.krishna
   - entity: person.pradyumna
   - entity: person.samba
-  - node: charudeshna
-    name: { en: "Charudeshna", iast: "Cārudeṣṇa" }
+  - entity: person.charudeshna
   - node: sarana-yadava
     name: { en: "Sarana", iast: "Sāraṇa" }
-  - node: gada-yadava
-    name: { en: "Gada", iast: "Gada" }
+  - entity: person.gada
   - entity: person.akrura
   - entity: person.satyaki
   - entity: person.uddhava
