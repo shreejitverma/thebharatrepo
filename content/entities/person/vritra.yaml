@@ -48,10 +48,31 @@ claims:
       - { id: src.shah-1975-uttarakanda, locator: "7.76.15-21" }
       - { id: src.shah-1975-uttarakanda, locator: "7.75.1-3" }
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.15-21" }
+  - text: >-
+      In the Mahabharata Shalya tells how Tvashtri brings Vritra out of the fire to avenge his son Vishvarupa, and
+      how Indra kills him with sea foam at twilight, breaking a treaty. Lomasha and Bhishma tell the killing
+      differently, and Bhishma's Vritra is a devotee of Vishnu.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.98-99" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.40-52" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.10.17-38" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.272.1-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.273.1-9" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.23.17" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.32" }
+origin:
+  mode: fire-altar
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.42-44" }
+  note: >-
+    In Shalya's account Tvashtri makes an offering in the fire and brings him forth from it, telling him to grow and
+    to kill Indra.
 bonds:
   - bond: slain-by
     target: person.indra
@@ -76,9 +97,36 @@ bonds:
     telling: valmiki-ce
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "1.23.17-18" }
+  - bond: child-of
+    target: person.tvashtri
+    role: father
+    parentage: ritual
+    telling: mbh-ce
+    speaker: person.shalya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.9.40-44" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.shalya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.10.33-39" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.99.13-15" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.273.5-9" }
 tags:
   - ramayana
   - asura
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

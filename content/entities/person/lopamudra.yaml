@@ -41,13 +41,42 @@ claims:
       - id: src.jamison-brereton-2014-rigveda
         locator: Introduction
       - src.elby-2014-contemporary-guide-vedas
+  - text: >-
+      In the Mahabharata Lomasha tells Yudhishthira that Agastya formed Lopamudra himself and gave her to the king
+      of Vidarbha to raise. As his wife she shares his austerities, asks for the comforts of her father's house
+      before she will bear a child, and chooses one son worth a thousand.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.16-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.95.7-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.97.17-23" }
+    telling: mbh-ce
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.2.114" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.94.16-21" }
+  note: >-
+    Formed by Agastya from the finest part of one creature after another and given to the king of Vidarbha, in whose
+    house she is born.
 relations:
   - kind: related-to
     target: text.rigveda
+bonds:
+  - bond: spouse-of
+    target: person.agastya
+    telling: mbh-ce
+    speaker: person.lomasha
+    marriage: given by the king of Vidarbha at her own urging
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.95.7-12" }
 tags:
   - rigveda
   - dialogue-hymn
   - women
+  - mahabharata
 review:
   status: draft
   author: codex-gpt-6

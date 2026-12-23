@@ -43,10 +43,26 @@ claims:
     grade: D
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.59.20-22" }
+  - text: >-
+      In the Mahabharata Mandhata is born from the side of his father Yuvanashva, who had drunk consecrated water
+      meant for the queen. Indra gives the child his finger to suck and says "me he shall suck", from which the gods
+      name him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.5-29" }
+    telling: mbh-ce
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "1.69.22" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.8.8" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.14-26" }
+  note: >-
+    Born from his father's left side a hundred years after the king drank water consecrated to give his queen a son.
 bonds:
   - bond: slain-by
     target: person.lavana
@@ -54,9 +70,18 @@ bonds:
     speaker: person.chyavana
     sources:
       - { id: src.shah-1975-uttarakanda, locator: "7.59.20-22" }
+  - bond: child-of
+    target: person.yuvanashva-father-of-mandhata
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.lomasha
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.126.23-28" }
 tags:
   - ramayana
   - ikshvaku
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5

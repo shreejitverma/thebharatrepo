@@ -40,14 +40,57 @@ claims:
     grade: D
     sources:
       - { id: src.bhatt-1960-valmiki-ramayana, locator: "2.110.10" }
+  - text: >-
+      In the Mahabharata Savitri is a princess of Madra, named for the goddess whose worship brought her birth.
+      Markandeya tells Yudhishthira how she chooses Satyavan although he has a year to live, fasts for three days
+      before the day Narada named, and goes into the forest beside him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.8-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.278.10-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.280.2-9" }
+  - text: >-
+      Following Yama, she speaks of dharma and of the company of the good until he grants her boon after boon: her
+      father-in-law's sight and kingdom, a hundred brothers, a hundred sons by Satyavan, and last, since those sons
+      need a father, Satyavan's life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.281.20-57" }
 corpus:
   - ramayana
 attested:
   - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "2.27.6" }
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.24" }
 relations:
   - { kind: related-to, target: event.savitri-reclaims-satyavan }
+bonds:
+  - bond: child-of
+    target: person.ashvapati-of-madra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.21-25" }
+  - bond: child-of
+    target: person.malavi
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.21-24" }
+  - bond: boon-from
+    target: person.yama
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.281.25-57" }
+    note: >-
+      Yama tells her four times to choose anything but Satyavan's life, and then grants that too.
 tags:
   - ramayana
+  - mahabharata
 review:
   status: draft
   author: claude-opus-5-5
