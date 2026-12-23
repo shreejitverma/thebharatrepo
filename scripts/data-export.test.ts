@@ -144,6 +144,15 @@ describe('open data export', () => {
     expect(() => verifyDataExport(temp, graph, known)).toThrow(/published/);
   });
 
+  it('writes archive.json without padding, to stay under the 25 MiB Cloudflare allows a file, and the small JSON files indented', () => {
+    writeDataExport(temp, fixtureGraph(), known);
+    const bytes = contents('archive.json');
+    expect(bytes).toBe(`${JSON.stringify(JSON.parse(bytes))}\n`);
+    for (const file of ['schema.json', 'manifest.json']) {
+      expect(contents(file)).toBe(`${JSON.stringify(JSON.parse(contents(file)), null, 2)}\n`);
+    }
+  });
+
   it('is byte-stable: a rerun rewrites identical files, and only the manifest depends on the commit date', () => {
     const graph = fixtureGraph();
     writeDataExport(temp, graph, known);
