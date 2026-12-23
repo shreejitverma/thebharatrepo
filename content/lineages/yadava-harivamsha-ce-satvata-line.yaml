@@ -580,8 +580,7 @@ members:
     link: child
     parent: person.hridika
     locator: "HV 28.5"
-  - node: shatadhanvan
-    name: { en: "Shatadhanvan", iast: "Śatadhanvan" }
+  - entity: person.shatadhanvan
     link: child
     parent: person.hridika
     locator: "HV 28.5-6"

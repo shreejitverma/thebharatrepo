@@ -1,0 +1,54 @@
+id: person.vrishaka
+type: person
+kind: person
+names:
+  en: Vrishaka
+  iast: Vṛṣaka
+  native: वृषक
+  qualifier: "Gandhara prince, brother of Shakuni and Achala"
+summary: >-
+  Vrishaka is a young prince of Gandhara, son of Subala, who fights for Duryodhana with his brother Achala. On
+  the twelfth day Arjuna breaks his chariot to pieces; he climbs onto his brother's, and one arrow kills them
+  both.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      The brothers attack Arjuna just after he has killed Bhagadatta, one from in front and one from behind.
+      Arjuna cuts Vrishaka's horses, driver, bow, parasol, chariot and standard to small pieces, and Vrishaka
+      jumps down, mounts his brother's chariot and takes another bow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.1-7" }
+  - text: >-
+      They fall together from the chariot, brothers of one mother and alike in looks. When Vyasa calls up the
+      dead from the Ganga, the two are named side by side again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.40.12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.31.7" }
+bonds:
+  - bond: child-of
+    target: person.subala
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.2-4" }
+  - bond: slain-by
+    target: person.arjuna
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-12
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.29.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.39" }
+tags:
+  - mahabharata
+  - gandhara
+review:
+  status: draft
+  author: claude-opus-5-6

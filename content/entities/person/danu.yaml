@@ -1,0 +1,70 @@
+id: person.danu
+type: person
+kind: person
+names:
+  en: Danu
+  iast: Danu
+  native: दनु
+  qualifier: "daughter of Daksha, mother of the danavas"
+summary: >-
+  Danu is one of the daughters of Daksha from whom, by Kashyapa, the epic derives all creatures. Her sons are
+  the danavas, who are named after her; the first-born and king of them is Viprachitti.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births counts her among thirteen daughters of Daksha. It gives her forty famous sons, with
+      Viprachitti, Shambara, Namuchi, Puloman and Vrishaparvan among them, and then names ten more danavas as
+      her sons, one of them Vatapi.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.11-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21-29" }
+  - text: >-
+      Narada names her beside Aditi and Diti among those who attend Brahma in his hall.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.11.29-31" }
+  - text: >-
+      In the Harivamsha her sons by Kashyapa are a hundred, with Viprachitti as their chief.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.65" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.70" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.12" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.45" }
+  - { telling: valmiki-ce, source: src.bhatt-1960-valmiki-ramayana, locator: "3.13.11" }
+bonds:
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.12-13" }
+  - bond: child-of
+    target: person.daksha
+    role: father
+    parentage: birth
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.10-11" }
+  - bond: spouse-of
+    target: person.kashyapa
+    telling: valmiki-ce
+    speaker: person.jatayu
+    sources:
+      - { id: src.bhatt-1960-valmiki-ramayana, locator: "3.13.11" }
+tags:
+  - mahabharata
+  - danava
+  - harivamsha
+  - ramayana
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,62 @@
+id: person.arshtishena
+type: person
+kind: person
+names:
+  en: Arshtishena
+  iast: Ārṣṭiṣeṇa
+  native: आर्ष्टिषेण
+  alternates:
+    - Arstisena
+  qualifier: "royal seer whose hermitage stands on Gandhamadana"
+summary: >-
+  Arshtishena is a royal seer, worn thin by austerity, whose hermitage the Pandavas reach on Mount Gandhamadana
+  in their years of exile. He questions Yudhishthira on his conduct, warns the brothers not to climb higher, and
+  lets them live with him while they wait for Arjuna.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      He knows the sons of Pandu by divine sight and seats them. He asks Yudhishthira whether he keeps from
+      untruth and holds to dharma, whether he honours his elders and repays a good deed, and whether he follows
+      the ways of his fathers even in the forest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.155.89-90" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.156.1-14" }
+  - text: >-
+      He tells them to go no higher. Beyond lies the pleasure ground of the gods, where rakshasas strike at rash
+      men, and where Kubera is seen on the peak at the turning of the month. They are to live there without
+      rashness until they see Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.156.19-31" }
+  - text: >-
+      They stay in his hermitage for many months. When the brothers climb after Bhima they leave Draupadi in his
+      care, and Kubera, whom they meet above, sends Yudhishthira back to him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.157.11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.158.3" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.159.10" }
+  - text: >-
+      The epic also tells of a brahmin Arshtishena of the Krita age, who could not master the Vedas in his
+      teacher's house, won them by austerity at a ford of the Sarasvati, and gave that ford three boons. It does
+      not say that he is the royal seer of Gandhamadana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.39.3-9" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.155.89" }
+relations:
+  - { kind: related-to, target: person.yudhishthira, note: "He questions him on his conduct (3.156.6-14)." }
+  - { kind: related-to, target: event.bhima-slays-maniman, note: "The Pandavas are living in his hermitage when Bhima climbs the peak (3.157.11)." }
+  - { kind: related-to, target: site.gandhamadana-mountain, note: "Where his hermitage stands (3.155.89)." }
+tags:
+  - mahabharata
+  - rishi
+  - exile
+review:
+  status: draft
+  author: claude-opus-5-6

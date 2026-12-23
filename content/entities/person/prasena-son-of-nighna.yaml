@@ -1,0 +1,52 @@
+id: person.prasena-son-of-nighna
+type: person
+kind: person
+names:
+  en: Prasena
+  iast: Prasena
+  native: प्रसेन
+  qualifier: "Vrishni brother of Satrajit, killed by a lion for the Syamantaka jewel"
+summary: >-
+  In the Harivamsha Prasena, son of Nighna and brother of Satrajit, gets the Syamantaka jewel from the sea. He
+  wears it on a hunt and is killed for it by a lion. Krishna, who had wanted the jewel, falls under suspicion
+  and goes out to clear himself.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      He finds the jewel at the time when his people are settling in Dvaravati. Krishna would like to have it
+      and is not given it; though he could take it by force, he does not.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.12-14" }
+  - text: >-
+      After his death the king of the bears kills the lion and carries the jewel into his cave. The Vrishnis and
+      Andhakas suspect Krishna, who promises to bring the jewel back. He follows Prasena's track, finds him dead
+      with his horse and the lion lying near by, and goes on after the footprints of the bear.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.15-22" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.11" }
+relations:
+  - { kind: related-to, target: artifact.syamantaka, note: "He gets it from the sea and dies wearing it (HV 28.12-15)." }
+bonds:
+  - bond: kin-of
+    target: person.satrajit
+    relation: sibling
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 28.11" }
+    note: >-
+      Both are sons of Nighna.
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

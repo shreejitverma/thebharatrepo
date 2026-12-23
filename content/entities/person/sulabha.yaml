@@ -1,0 +1,62 @@
+id: person.sulabha
+type: person
+kind: person
+names:
+  en: Sulabha
+  iast: Sulabhā
+  native: सुलभा
+  qualifier: "wandering mendicant and yogini who tests King Janaka"
+summary: >-
+  Sulabha is a mendicant who wanders the earth alone, practising yoga. Hearing that the king of Mithila, a
+  Janaka named Dharmadhvaja, is said to be released while he still rules, she goes to find out whether it is
+  true. Her answer to his attack on her leaves him with nothing to say.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      By yoga she lays aside her form for another of flawless beauty, reaches Mithila in the blink of an eye and
+      comes before the king as if to beg. He receives her with honour. Doubting that he is released, she enters
+      his being with her own and holds him with the bonds of yoga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.7-17" }
+  - text: >-
+      The king says that he learned release from the mendicant Panchashikha and is free amid the marks of
+      kingship. He charges her with confusing castes, stages of life and lineages by entering him, asks whether
+      she has a husband, and says that she wants to defeat his whole court. She is not shaken.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.22-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.58-76" }
+  - text: >-
+      She answers that one who is free would not ask who she is and whose. No limb of hers has touched him, and
+      he should not have spoken of it before his court. She is of his own varna, born in the line of the royal
+      seer Pradhana; no fit husband was found for her, and she wanders alone in the vow of a sage.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.126-127" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.167-172" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.181-184" }
+  - text: >-
+      She will stay in him that one night, she says, as a mendicant sleeps in an empty house, and leave in the
+      morning. The king finds no reply. Bhishma tells the story when Yudhishthira asks who has reached release
+      without giving up the life of a householder.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.1-4" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.189-191" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.308.3" }
+relations:
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "Her debate with the king is told there (12.308)." }
+  - { kind: related-to, target: site.mithila, note: "Where she meets the king (12.308.12)." }
+tags:
+  - mahabharata
+  - yoga
+  - moksha
+  - sub-tale
+review:
+  status: draft
+  author: claude-opus-5-6

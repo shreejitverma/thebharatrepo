@@ -1,0 +1,84 @@
+id: person.sushena-son-of-karna
+type: person
+kind: person
+names:
+  en: Sushena (son of Karna)
+  iast: Suṣeṇa Karṇaputra
+  native: सुषेण
+  shared:
+    - Sushena
+  qualifier: "guard of his father's chariot wheels in the war"
+summary: >-
+  Sushena is a son of Karna who guards the wheels of his father's chariot on the seventeenth day, with his
+  brother Satyasena. The text tells his death three times, at the hands of Uttamaujas, of Satyaki, and, on the
+  eighteenth day, of Nakula.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      He cuts Bhima's bow and wounds him in the chest. Bhima kills Satyasena and then takes an arrow for him,
+      telling him that he is a dead man, and Karna cuts that arrow and the next to save his son. Sushena goes on
+      to fight Nakula.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.40-61" }
+  - text: >-
+      On the seventeenth day Uttamaujas strikes off his head, and Karna sees it lying on the ground. Later that
+      day he is shown fighting again, until Satyaki's arrows bring him down and Karna turns on Satyaki in rage
+      for his son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.53.6-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.60.4-7" }
+  - text: >-
+      On the eighteenth day he and Satyasena attack Nakula, who has just killed their brother Chitrasena. Nakula
+      kills Satyasena with a spear and beheads Sushena with a crescent-shaped arrow.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.9.19-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.40" }
+bonds:
+  - bond: child-of
+    target: person.karna
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.32.40" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.9.21" }
+  - bond: slain-by
+    target: person.uttamaujas
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-17
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.53.10-11" }
+    note: >-
+      The first of three accounts of his death.
+  - bond: slain-by
+    target: person.satyaki
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-17
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.60.6-7" }
+    note: >-
+      The second of three accounts of his death.
+  - bond: slain-by
+    target: person.nakula
+    telling: mbh-ce
+    status: contested
+    event: event.kurukshetra-war-day-18
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.9.46-49" }
+    note: >-
+      The third of three accounts of his death.
+tags:
+  - mahabharata
+  - kuru
+review:
+  status: draft
+  author: claude-opus-5-6

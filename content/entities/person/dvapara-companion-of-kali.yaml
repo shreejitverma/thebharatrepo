@@ -1,0 +1,64 @@
+id: person.dvapara-companion-of-kali
+type: person
+kind: person
+names:
+  en: Dvapara (companion of Kali)
+  iast: Dvāpara (Kalisahāya)
+  native: द्वापर
+  shared:
+    - Dvapara
+  qualifier: "spirit of the dice whom Kali asks to help ruin Nala"
+summary: >-
+  Dvapara, who bears the name of the third of the four ages and of a throw at dice, comes with Kali too late for
+  Damayanti's svayamvara. Kali asks him to enter the dice, so that Nala will lose his kingdom. The epic's
+  account of the portions says that he was born among men as Shakuni.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The guardians of the world, on their way back from the svayamvara, meet him coming with Kali and tell them
+      that Damayanti has chosen Nala. When the gods have gone, Kali says that he will live in Nala and throw him
+      out of his kingdom, and asks Dvapara to enter the dice and help him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.55.1-13" }
+  - text: >-
+      He makes the pact with Kali, and Kali goes with him to where Nala lives. The tale does not name him again:
+      at the game it tells of Kali, who has entered Nala, and of Nala's brother Pushkara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.1-9" }
+  - text: >-
+      Shakuni, who wins the Pandavas' kingdom at dice, is Dvapara come to birth, says the account of the
+      portions. The name is also that of a throw: Ashvatthaman says that Arjuna's bow Gandiva does not cast the
+      krita or the dvapara, but burning arrows.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.72" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.45.23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.61.72" }
+relations:
+  - { kind: related-to, target: cosmology.dvapara-yuga, note: "The spirit and the age bear the same name." }
+  - { kind: related-to, target: event.nala-regains-damayanti, note: "He is asked to enter the dice by which Nala is ruined (3.55.13)." }
+bonds:
+  - bond: ally-of
+    target: person.kali-who-enters-nala
+    telling: mbh-ce
+    speaker: person.brihadashva-seer
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.55.2" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.56.1" }
+    note: >-
+      They make a pact against Nala.
+tags:
+  - mahabharata
+  - sub-tale
+  - nala-and-damayanti
+  - spirit
+  - dice
+review:
+  status: draft
+  author: claude-opus-5-6

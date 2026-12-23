@@ -1,0 +1,56 @@
+id: person.anjanaparvan
+type: person
+kind: person
+names:
+  en: Anjanaparvan
+  iast: Añjanaparvan
+  native: अञ्जनपर्वन्
+  alternates:
+    - Anjanaparva
+  qualifier: "son of Ghatotkacha, grandson of Bhima"
+summary: >-
+  Anjanaparvan is the son of Ghatotkacha and grandson of Bhima, dark as a heap of kohl and a master of illusion.
+  In the night battle of the fourteenth day he stands in the way of Ashvatthaman, who kills him before his
+  father's eyes.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Ashvatthaman cuts down his standard, driver, bow and horses, and then his sword and his mace as he hurls
+      it. He flies up and rains trees from the sky; pierced there, he comes down and stands again on his
+      chariot, and Ashvatthaman kills him in his iron armour.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.44-53" }
+  - text: >-
+      Ghatotkacha, seeing his son dead, challenges Ashvatthaman, who calls him child and tells him to go and
+      fight others: he bears him no anger, and it is not right for a father to be harassed by a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.54-58" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.45" }
+bonds:
+  - bond: child-of
+    target: person.ghatotkacha
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.44-45" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.53-54" }
+  - bond: slain-by
+    target: person.ashvatthaman
+    telling: mbh-ce
+    event: event.kurukshetra-war-day-14
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.131.53-54" }
+tags:
+  - mahabharata
+  - kuru
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6
