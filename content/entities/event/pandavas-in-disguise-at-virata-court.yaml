@@ -58,12 +58,17 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.11.1-13" }
   - text: >-
       In the constituted text Arjuna's life as a dancer is his own choice of disguise, which he later calls a year's
-      vow of celibacy at his brother's bidding; that it fulfils a curse of Urvashi is said only in lines some
-      manuscripts add.
+      vow of celibacy at his brother's bidding.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.2.21-27" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.40.12-13" }
+  - text: >-
+      Lines that some manuscripts add at these places say instead that his loss of manhood comes from a curse of
+      Urvashi.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.2.21*53; 4.2.26*62; 4.40.13*758" }
 corpus:
   - mahabharata
