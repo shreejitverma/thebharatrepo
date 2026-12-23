@@ -55,6 +55,32 @@ describe('the family panel', () => {
     expect(groups('calen').get('Spouses')).toEqual(expect.arrayContaining([expect.stringMatching(/^Fixture Elin chosen at a bridegroom choice/)]));
   });
 
+  it('draws kin only a character gives on lines of their own, names the teller, and keeps them out of the narrated groups', () => {
+    // Fixture Osha: only the god Fixture Jorun says Fixture Calen is his father in law (fixture-osha.yaml). Where a
+    // drawing has no room for him among the narrated kin, its caption explains no line.
+    expect(groups('osha').get('Parents')!.some((s) => s.includes('Fixture Calen'))).toBe(false);
+    expect(groups('osha').get('What characters say')!.some((s) => s.includes('Fixture Calen') && s.includes('said by Fixture Jorun'))).toBe(true);
+    for (const who of ['osha', 'calen', 'garen']) {
+      const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(render(epicGraph(), who, 'en'))![0];
+      expect(figure.includes('Lines with a quotation mark'), who).toBe(figure.includes('spoken-mark'));
+    }
+  });
+
+  it('draws a family for a person known only from what a character says', () => {
+    const graph = epicGraph();
+    const tovan = graph.entities.get(f('tovan'))!;
+    const said = { bond: 'child-of' as const, role: 'father' as const, parentage: 'birth' as const, telling: MAIN, target: f('calen'), speaker: f('jorun'), sources: [{ id: 'src.fixture-epic-edition', locator: '1.1.64' }] };
+    const told = { ...graph, entities: new Map([...graph.entities, [tovan.id, { ...tovan, bonds: [said] }]]) };
+    const html = render(told, 'tovan', 'en');
+    const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(html)![0];
+    expect(figure).toContain('<title>Fixture Calen, as Fixture Jorun tells it</title>');
+    // One line in each of the two drawings, wide and narrow, each with its mark, and one caption for both.
+    expect([...figure.matchAll(/class="is-spoken"/g)]).toHaveLength(2);
+    expect([...figure.matchAll(/class="spoken-mark"/g)]).toHaveLength(2);
+    expect([...figure.matchAll(/Lines with a quotation mark: as Fixture Jorun tells it, not the narrator\./g)]).toHaveLength(1);
+    expect(render(told, 'tovan', 'hi')).toContain('Fixture Jorun के कथन के अनुसार, कथावाचक के नहीं।');
+  });
+
   it('tags a marriage text with the language it is written in, translated or not', () => {
     // A Hindi translation of Fixture Calen gives his marriage to Fixture Elin its own text; Fixture Dara's stays English.
     const base = epicGraph();

@@ -130,4 +130,52 @@ describe('the tree drawing', () => {
   it('is translated', () => {
     expect(render('hi')).toContain('विधिक पिता से भिन्न जनक से उत्पन्न');
   });
+
+  describe('a line only a character tells', () => {
+    // Fixture Osha: only the god Fixture Jorun says Fixture Calen is his father in law (fixture-osha.yaml).
+    const edge = /<g class="(tree__edge [^"]*)"[^>]*>(?:(?!<\/g>)[\s\S])*?<title>(Fixture Osha, child of Fixture Calen[^<]*)<\/title>/.exec(html)!;
+
+    it('has a class of its own, a mark that is not a colour, and its teller in its name', () => {
+      expect(edge[1].split(' ')).toContain('tree__edge--spoken');
+      expect(edge[1]).not.toContain('tree__edge--birth');
+      expect(edge[2]).toBe('Fixture Osha, child of Fixture Calen, by law; as Fixture Jorun tells it');
+      const marks = /<g class="tree__marks"[\s\S]*?<\/g>/.exec(html)![0];
+      expect([...marks.matchAll(/<use /g)].length).toBe([...html.matchAll(/<g class="tree__edge tree__edge--spoken/g)].length - 1);
+    });
+
+    it('is keyed, only in a tree that has one', () => {
+      expect(text(legend)).toContain('Told by a character, not by the narrator: descent or marriage');
+      const model = hubData(epicGraph(), MAHABHARATA).combined;
+      const without = render('en', epicGraph(), { ...model, edges: model.edges.filter((e) => !e.spoken) });
+      expect(without).not.toContain('Told by a character');
+      expect(without).not.toContain('tree__marks');
+    });
+
+    it('names its teller in the list and in the citation the line opens', () => {
+      const list = /<section class="tree__list"[\s\S]*$/.exec(html)![0];
+      const osha = /<li data-id="person.fixture-osha">([\s\S]*?)<\/ul><\/li>/.exec(list)![1];
+      expect(reads(osha.replace(/<details[\s\S]*?<\/details>/g, ''))).toContain('Parents: Fixture Calen (by law) as Fixture Jorun tells it');
+      expect(text(osha)).toContain('As told in Fixture epic, main telling (test fixture) , as Fixture Jorun tells it');
+      // The narrator's lines name no teller.
+      const garen = /<li data-id="person.fixture-garen">([\s\S]*?)<\/ul>/.exec(list)![1];
+      expect(garen).not.toContain('tells it');
+    });
+
+    it('names each parent with their own teller where two characters each give one', () => {
+      const said = (role: 'father' | 'mother', target: string, speaker: string) => ({ bond: 'child-of' as const, role, parentage: 'birth' as const, telling: MAIN, target: f(target), speaker: f(speaker), sources: [{ id: 'src.fixture-epic-edition', locator: '1.1.64' }] });
+      const graph = epicGraph();
+      const tovan = graph.entities.get(f('tovan'))!;
+      const entities = new Map([...graph.entities, [tovan.id, { ...tovan, bonds: [said('father', 'calen', 'jorun'), said('mother', 'elin', 'osha')] }]]);
+      const model = buildTree({ persons: [f('tovan'), f('calen'), f('elin')], kinship: deriveKinship(entities.values(), [MAIN]), tellingOrder: [MAIN] });
+      const out = render('en', { ...graph, entities }, model);
+      expect(out).toContain('<title>Fixture Tovan, child of Fixture Calen, as Fixture Jorun tells it; Fixture Elin, as Fixture Osha tells it</title>');
+      expect(reads(out)).toContain('Parents: Fixture Calen (as Fixture Jorun tells it), Fixture Elin (as Fixture Osha tells it)');
+    });
+
+    it('is translated', () => {
+      const hi = render('hi');
+      expect(hi).toContain('कथावाचक का नहीं, किसी पात्र का कथन: वंश या विवाह');
+      expect(hi).toContain('Fixture Jorun के कथन के अनुसार');
+    });
+  });
 });

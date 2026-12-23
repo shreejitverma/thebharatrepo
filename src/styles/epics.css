@@ -291,16 +291,19 @@
   margin: 0 auto;
 }
 
-.family-mini__svg--narrow {
+.family-mini__svg--narrow,
+.family-mini__said--narrow {
   display: none !important;
 }
 
 @media (max-width: 520px) {
-  .family-mini__svg--wide {
+  .family-mini__svg--wide,
+  .family-mini__said--wide {
     display: none !important;
   }
 
-  .family-mini__svg--narrow {
+  .family-mini__svg--narrow,
+  .family-mini__said--narrow {
     display: block !important;
   }
 }
@@ -344,6 +347,15 @@
 
 .family-mini__lines .is-other {
   stroke-dasharray: 5 4;
+}
+
+.family-mini__lines .is-spoken {
+  stroke: var(--spoken);
+  stroke-dasharray: 3 4;
+}
+
+.family-mini__said {
+  display: block;
 }
 
 .family-mini figcaption {
@@ -594,6 +606,39 @@
 
 .tree__edge--ritual.is-variant .tree__edge-line {
   stroke-dasharray: 10 5 0.1 5;
+}
+
+/* A line only a character tells: short dashes in a colour no other line has, and a quotation mark on every one
+   (SpokenMark.tsx). */
+.tree,
+.family-mini {
+  --spoken: var(--k-art);
+}
+
+.tree__edge--spoken .tree__edge-line,
+.tree__edge--spoken.is-variant .tree__edge-line {
+  stroke: var(--spoken);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 4;
+}
+
+.tree__marks {
+  pointer-events: none;
+}
+
+.spoken-mark circle {
+  fill: var(--bg-elev);
+  stroke: var(--spoken);
+  stroke-width: 1.2;
+}
+
+.spoken-mark path {
+  fill: var(--spoken);
+}
+
+.kin__telling--spoken {
+  border-color: var(--k-art);
+  color: var(--k-art);
 }
 
 .tree__badge circle,
