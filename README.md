@@ -499,7 +499,7 @@ On the build of 2026-12-15 (3,188 indexable records, English and Hindi, each mea
 ## Deployment
 
 Production is on Cloudflare Workers static assets.
-The Vercel project that served the site before still exists but is paused; when it runs, it builds with `npm run build` (`vercel.json`) through its Git integration.
+The Vercel project that served the site before still exists and builds with `npm run build` (`vercel.json`) through its Git integration, but serves no production host.
 Whether to decommission it is the owner's decision.
 
 [`docs/deploy/cloudflare.md`](docs/deploy/cloudflare.md) is the design and the runbook: what a static export drops and what replaces each piece, which requests run the Worker, the measured differences from Vercel, the file count against Cloudflare's limits, one-time setup, the record of the cutover, rollback, and what decommissioning Vercel would take.

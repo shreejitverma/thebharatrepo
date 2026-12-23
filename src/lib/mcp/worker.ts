@@ -10,7 +10,7 @@
  * request with a valid access token. A token that is present but invalid is refused with 401 on the MCP server, so
  * a client knows to fetch a new one; an anonymous request is always served.
  *
- * Cost (docs/deploy/cloudflare.md, "The MCP server"): the first request in an isolate reads and indexes the 10 MB
+ * Cost (docs/deploy/cloudflare.md, "How the MCP server reads the archive"): the first request in an isolate reads and indexes the 10 MB
  * export, and the first that needs Hindi the 12 MB of Hindi files; every later request is answered from memory.
  */
 

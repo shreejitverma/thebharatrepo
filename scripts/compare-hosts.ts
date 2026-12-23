@@ -3,7 +3,7 @@
  * type, the Link, Content-Signal and immutable Cache-Control headers, and the body (byte for byte for files; the
  * language, title, canonical link and h1 for pages, whose script names differ between builds).
  *
- * It exists for the move from Vercel to Cloudflare (docs/deploy/cloudflare.md): `next start` is the reference and
+ * It was written for the move from Vercel to Cloudflare (docs/deploy/cloudflare.md): `next start` is the reference and
  * the Cloudflare build must answer the same, except for the differences listed in DOCUMENTED below, each with its
  * reason. Any other difference fails the run.
  *
@@ -11,7 +11,8 @@
  *   npx next start -p 4717 &  npx tsx scripts/cloudflare-serve.ts --port 8787 &
  *   CONTENT_ROOTS=content:e2e/fixtures/content npx tsx scripts/compare-hosts.ts http://localhost:4717 http://localhost:8787
  *
- * The same command checks a deployed Worker before cutover: pass its workers.dev URL as the second address.
+ * The same command checks a deployed Worker, before a hostname is attached to it: pass its workers.dev URL as the
+ * second address.
  *
  * The sample is drawn from the content the command loads (CONTENT_ROOTS as the builds had it) with a fixed seed, so
  * two runs ask for the same URLs: every site page in every language, every redirect of a merged or renamed record
@@ -75,7 +76,7 @@ const DOCUMENTED: Documented[] = [
   {
     id: 'worker-endpoint',
     reason:
-      'The agent endpoints (src/lib/agents/endpoints.ts: MCP, A2A, Search for Agents, OAuth, the signed bot key directory) are answered by the Cloudflare Worker in code. `next start` and Vercel have no route there and answer 404 until the cutover (docs/deploy/cloudflare.md, "Agent endpoints before the cutover").',
+      'The agent endpoints (src/lib/agents/endpoints.ts: MCP, A2A, Search for Agents, OAuth, the signed bot key directory) are answered by the Cloudflare Worker in code. `next start` and Vercel have no route there and answer 404 (docs/deploy/cloudflare.md, "Agent endpoints before the cutover").',
     matches: (_field, a, b, probe) => probe.kind === 'worker endpoint' && a.status === 404 && b.status !== 404,
   },
   {

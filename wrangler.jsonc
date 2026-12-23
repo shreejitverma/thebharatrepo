@@ -6,9 +6,10 @@
   "name": "thebharatrepo",
   "main": "cloudflare/worker.ts",
   "compatibility_date": "2026-12-01",
-  // Deployed to the workers.dev address only, until cutover. The public hostnames are attached to the Worker in the
-  // Cloudflare dashboard (the runbook), not here: a `routes` entry would move production traffic on the next deploy
-  // and would need a deploy token with zone permissions.
+  // Production: www.thebharatrepo.com is routed to this Worker in the Cloudflare dashboard (the runbook), not here, so
+  // a deploy changes only what the Worker serves, and is live at once. A `routes` entry would make a deploy set which
+  // hostnames reach the Worker and would need a deploy token with zone permissions. The workers.dev address stays on
+  // beside it, sent with `X-Robots-Tag: noindex`.
   "workers_dev": true,
   "preview_urls": true,
   "observability": { "enabled": true },

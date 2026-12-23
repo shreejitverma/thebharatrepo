@@ -5,7 +5,8 @@ This document is the design, the differences from Vercel, and the runbook for se
 
 Status: production is the Worker, deployed from `main` by the `deploy-cloudflare` job of `.github/workflows/ci.yml`; `www.thebharatrepo.com` has been served by it since the [cutover](#cutover) of 2026-12-06.
 The apex redirects to `www` by a zone rule since 2026-12-23 ([Production checks](#production-checks)).
-The Vercel project still exists but is paused.
+The Vercel project still exists and builds through its Git integration, but serves no production host.
+It was paused for part of 2026-12-23.
 Nothing in this repository changes DNS or the Cloudflare zone.
 
 ## Contents
@@ -295,7 +296,8 @@ The same two rules now cover Cloudflare (`src/lib/hosting/target.ts`):
 Both deploy jobs skip with a notice when `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is missing, so a repository without them does not fail.
 A deploy uploads only the files whose content changed since the last version.
 Vercel's Git integration is independent of this workflow.
-The project was found paused on 2026-12-23; while it is paused, its check on a pull request stays pending or fails, which says nothing about the code.
+It builds commits but serves no production host.
+It was paused for part of 2026-12-23; while a project is paused, its check on a pull request stays pending or fails, which says nothing about the code.
 The deploy build checks out the whole history, so the sitemap dates every page by its last commit (Vercel's shallow clone dated only recent changes).
 The sitemap index and its children (`/sitemap.xml`, `/sitemaps/<section>-<code>.xml`) are plain files of the export: the asset layer serves them as `application/xml` with no rule of their own in `_headers`, `_redirects` or `run_worker_first`, and they count as six files against the file limit.
 Before the build is stamped as deployable, `scripts/build-cloudflare.ts` runs the indexing checks of `scripts/seo-verify.ts` on `out/` (sitemap URLs, canonical URLs and `hreflang`; `README.md`, "For agents and crawlers") and the click-depth check of `scripts/check-click-depth.ts` (every indexable record within three static links of a home page; `README.md`, "Titles and descriptions"); any problem fails the build, so it cannot be deployed.
@@ -343,7 +345,8 @@ Steps 1 to 5 were done for production on 2026-12-06, and are needed again only f
 
 Done on 2026-12-06: the Worker route `www.thebharatrepo.com/*` was added on the zone, in front of the proxied DNS records, which were left pointing at Vercel.
 A route was chosen over Custom Domains because it needs no DNS change and is removed in one click.
-On 2026-12-23 the Vercel project, which still redirected the apex to `www`, was found paused and the apex answered 503; the zone redirect rule has done that since ([Production checks](#production-checks)).
+The Vercel project, which still redirected the apex to `www`, was paused for part of 2026-12-23 and the apex answered 503; the zone redirect rule has done that since ([Production checks](#production-checks)).
+The project builds again but serves no production host.
 
 ### Attaching the hostname again
 
@@ -395,12 +398,12 @@ Steps 1 to 3 change nothing for visitors.
 - A bad deploy, with the hostname staying on Cloudflare: Workers & Pages, `thebharatrepo`, Deployments, and roll back to the previous version, or `npx wrangler rollback` with the token.
   This is independent of DNS.
   The deploy job does this itself when production fails its check twice.
-- Back to Vercel, with the Worker route: unpause the Vercel project and check that it serves the current `main`, then delete the route (Workers & Pages, `thebharatrepo`, Settings, Domains & Routes).
+- Back to Vercel, with the Worker route: check that the Vercel project is not paused (unpause it first if it is) and serves the current `main`, then delete the route (Workers & Pages, `thebharatrepo`, Settings, Domains & Routes).
   Traffic returns to Vercel at once; no DNS change, nothing to propagate.
-- Back to Vercel, with a Custom Domain: unpause and check as above, remove the Custom Domain, then recreate the `www` record, proxied (the CNAME to Vercel, or an A record `216.198.79.1`, Vercel's address at the cutover).
+- Back to Vercel, with a Custom Domain: check the project as above, remove the Custom Domain, then recreate the `www` record, proxied (the CNAME to Vercel, or an A record `216.198.79.1`, Vercel's address at the cutover).
   The hostname does not resolve between the two steps.
 
-Rollback to Vercel works only while the Vercel project exists and can deploy `main`.
+Rollback to Vercel works only while the Vercel project exists, is not paused and can deploy `main`.
 Vercel has no Markdown negotiation and no [agent endpoints](#agent-endpoints), so `scripts/verify-production.sh` fails against it, and with it the production monitor and the check after each deploy.
 
 ## Production checks

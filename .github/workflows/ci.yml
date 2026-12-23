@@ -20,8 +20,8 @@ env:
 # Parallel jobs: verify, one e2e job per Playwright project, Lighthouse, the Cloudflare build, and the production export. Lighthouse runs alone on its runner so Playwright never
 # competes with it for CPU, which would skew the simulated-throttling metrics its budgets gate on.
 # After them, on main only, the site is deployed to Cloudflare Workers; a pull request can get a preview version. Both skip, with a notice, until the
-# repository has the Cloudflare secrets. Production is the Cloudflare Worker (docs/deploy/cloudflare.md). The Vercel project still exists, paused; its
-# Git integration is independent of this workflow, and its check on a pull request stays pending or fails while it is paused.
+# repository has the Cloudflare secrets. Production is the Cloudflare Worker (docs/deploy/cloudflare.md). The Vercel project still exists and builds through its own
+# Git integration, independently of this workflow; it serves no production host.
 jobs:
   verify:
     name: Lint, types, unit tests, content gates
