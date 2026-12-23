@@ -10,9 +10,8 @@ names:
 summary: >-
   In the Mahabharata, the forest on the Sarasvati where the Pandavas first settle in their exile and to which they
   return several times. Arjuna leaves from it for Indra's heaven, and his brothers set out from it on their
-  pilgrimage. N. L. Dey places it at Kamoda near Thanesar.
+  pilgrimage. N. L. Dey places it at Kamoda near Thanesar; the archive records no point for it.
 region: "On the Sarasvati, in epic geography"
-location: { name: "Kamoda, Haryana (Dey's identification)", lat: 29.9359, lon: 76.7313 }
 datings:
   - { profile: mbh-war, phase: exile }
 claims:
@@ -33,8 +32,8 @@ claims:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.244.2-16" }
   - text: >-
       N. L. Dey puts the forest in Kurukshetra and reports that at Kamoda, near Thanesar, people show the
-      place where Draupadi cooked for her husbands. He sets Kamoda south-east of Thanesar; the village of that
-      name on current maps lies to the west. He distinguishes it from Kamyavana near Mathura.
+      place where Draupadi cooked for her husbands. He sets Kamoda six miles south-east of Thanesar, and
+      distinguishes the forest from Kamyavana near Mathura.
     grade: C
     sources:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kamyaka-vana" }

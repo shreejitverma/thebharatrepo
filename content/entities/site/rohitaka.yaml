@@ -20,11 +20,11 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.29.4-5" }
   - text: >-
-      N. L. Dey gives Rohitaka as the ancient name of Rohtak. His entry sets the town north-east of Delhi; it
-      lies to the north-west.
+      N. L. Dey identifies Rohitaka with Rohtak, forty-two miles north-west of Delhi, and records Nakula's
+      conquest of it.
     grade: C
     sources:
-      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Rohtak" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Rohitaka" }
 relations:
   - { kind: related-to, target: person.nakula, note: "Attacks it on his western campaign." }
   - { kind: related-to, target: person.kartikeya, note: "The country is dear to him." }

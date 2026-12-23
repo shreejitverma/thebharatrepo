@@ -26,12 +26,13 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.74.1-4" }
   - text: >-
-      B. C. Law and N. L. Dey, following the Kalika Purana, identify the capital with Kamakhya or Guwahati.
-      The epic itself gives its people from the mountains and from the sea coast and does not fix the place.
+      B. C. Law, citing the Kalika Purana, and N. L. Dey identify the capital with Kamakhya or Guwahati. The
+      epic itself gives Bhagadatta an army of Kiratas, Chinas and dwellers by the sea and does not fix the
+      place.
     grade: C
     sources:
       - { id: src.law-1954-historical-geography, locator: "pp. 252-253" }
-      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Lohitya" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Pragjyotishapura" }
 relations:
   - { kind: related-to, target: polity.kamarupa-kingdom, note: "The historical kingdom of Assam that later used the name." }
 corpus:

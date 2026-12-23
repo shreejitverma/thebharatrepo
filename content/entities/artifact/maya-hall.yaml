@@ -34,7 +34,7 @@ claims:
       with envy.
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.1-10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.43.1-13" }
 relations:
   - { kind: related-to, target: event.maya-builds-the-hall, note: "Its building." }
   - { kind: related-to, target: event.duryodhana-in-maya-hall, note: "Duryodhana is deceived there." }

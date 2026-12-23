@@ -26,21 +26,19 @@ routes:
       - [70.401, 20.888]
       - [76.5832, 29.9784]
       - [76.878, 29.969]
-      - [77.341, 30.4578]
-      - [76.878, 29.969]
     grade: D
     sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.36; 9.38.23-30; 9.51.25-26; 9.53.1; 9.53.11; 9.53.33-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.34.36; 9.38.23-30; 9.51.25-26; 9.53.1" }
       - { id: src.law-1954-historical-geography, locator: "p. 293" }
       - { id: src.law-1954-historical-geography, locator: "p. 12" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kurukshetra" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sarasvati" }
     note: >-
-      Stops in the text's order: Prabhasa by the sea (Prabhas Patan), Prithudaka (Pehowa), Kurukshetra
-      (Thanesar), Plaksha Prasravana at the river's source (Adi Badri) and back to Kurukshetra for the duel.
-      The text names some thirty tirthas; those with no agreed place, among them Chamasodbheda, Udapana,
-      Vinashana and Dvaitavana, are left out. The line does not trace the river's bed, whose course is a
-      matter of debate.
+      Stops in the text's order: Prabhasa by the sea (Prabhas Patan), Prithudaka (Pehowa) and Kurukshetra
+      (Thanesar). The text names some thirty tirthas; those with no agreed place, among them Chamasodbheda,
+      Udapana, Vinashana and Dvaitavana, are left out, and so is Plaksha Prasravana at the source, which N. L.
+      Dey puts in the Sirmur hills without a point, and the return to Kurukshetra for the duel. The line does
+      not trace the river's bed, whose course is a matter of debate.
 datings:
   - { profile: mbh-war, phase: war }
 claims:

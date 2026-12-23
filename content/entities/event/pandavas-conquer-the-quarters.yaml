@@ -35,7 +35,7 @@ routes:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.23.7-26; 2.24.4-10; 2.24.16; 2.24.19; 2.25.4-5; 2.25.20" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Indraprastha" }
-      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Lohitya" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Pragjyotishapura" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kuluta" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kasmira" }
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Simhapura" }
