@@ -33,17 +33,9 @@ bonds:
   - bond: spouse-of
     target: person.chyavana
     telling: mbh-ce
-    marriage: given by her father, King Sharyati, to appease the seer she had hurt
-    sources:
-      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.122.24-27" }
-    note: Told by the seer Lomasha to the Pandavas on their pilgrimage.
-  - bond: spouse-of
-    target: person.chyavana
-    telling: mbh-ce
     speaker: person.draupadi
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.20.7" }
-bonds:
   - bond: child-of
     target: person.sharyati
     role: father
