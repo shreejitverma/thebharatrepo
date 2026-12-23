@@ -1,0 +1,80 @@
+id: event.yadavas-destroyed-at-prabhasa
+type: event
+kind: event
+names:
+  en: The Yadavas destroy one another at Prabhasa
+  iast: Vṛṣṇyandhakavināśa
+  native: वृष्ण्यन्धकविनाश
+  alternates:
+    - Destruction of the Yadavas
+    - The Yadava massacre at Prabhasa
+summary: >-
+  In the Mausala Parvan of the Mahabharata, sages mocked by young Yadavas foretell that Krishna's son Samba will
+  bear an iron club that will destroy the clan. In the thirty-sixth year after the war, amid evil omens, Krishna
+  sends the Yadavas to Prabhasa on the coast. There they drink, Satyaki and Kritavarman quarrel over old killings,
+  and the clan kills itself with reeds that turn into clubs.
+summaries:
+  kids: >-
+    Some young Yadavas played a rude trick on three sages, who grew angry and said that the clan would destroy
+    itself. Years after the great war, the Yadavas went to the seaside at Prabhasa and drank too much. An old
+    quarrel began, and a terrible fight broke out. Almost all the great Yadava warriors were lost that day.
+  teen: >-
+    Thirty-six years on, the war catches up with the Yadavas. The quarrel that ends the clan is about who fought
+    unfairly at Kurukshetra: Kritavarman in the night raid, Satyaki in killing a maimed man who had sat down to fast
+    to death. Krishna sees it coming, remembers Gandhari's curse and will not change what is fated. The text says
+    that time had turned.
+region: Dvaraka and Prabhasa in epic geography
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      Vishvamitra, Kanva and Narada visit Dvaraka. Young men led by Sarana dress Samba as a woman and ask what she
+      will bear; the sages answer that he will bear an iron club to destroy the Vrishnis and Andhakas, all but
+      Balarama and Krishna. The club is born the next day, ground to powder and thrown into the sea, and drink is
+      forbidden on pain of death.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.4-20" }
+  - text: >-
+      Krishna reads the omens as Gandhari's words coming true and orders a pilgrimage to the sea. Drunk at Prabhasa,
+      Satyaki taunts Kritavarman with killing sleeping men, Kritavarman answers with the killing of Bhurishravas,
+      and Satyaki beheads him. The Bhojas and Andhakas set on Satyaki, and he and Pradyumna, who runs to help him,
+      are both killed.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.3.16-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.14-33" }
+  - text: >-
+      Seeing them dead, Krishna seizes a handful of reeds, which becomes an iron club, and strikes down those in
+      front of him. Every blade of grass that anyone picks up turns into a club, and fathers and sons kill each
+      other. When Krishna sees Samba, Charudeshna, Pradyumna, Aniruddha and Gada lying dead, he kills the rest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.4.34-44" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.2" }
+sequence: { corpus: mahabharata, book: 16, order: 2, epicYear: 36 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.samba }
+  - { kind: related-to, target: person.satyaki }
+  - { kind: related-to, target: person.kritavarman }
+  - { kind: related-to, target: person.pradyumna }
+  - { kind: related-to, target: person.aniruddha }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.satyabhama }
+  - { kind: related-to, target: person.uddhava }
+  - { kind: related-to, target: person.vishvamitra }
+  - { kind: related-to, target: person.kanva }
+  - { kind: related-to, target: person.narada }
+  - { kind: preceded, target: event.balarama-and-krishna-depart }
+tags:
+  - mahabharata
+  - yadava
+  - curse
+review:
+  status: draft
+  author: claude-opus-5-6

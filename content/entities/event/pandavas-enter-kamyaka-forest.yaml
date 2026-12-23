@@ -1,0 +1,83 @@
+id: event.pandavas-enter-kamyaka-forest
+type: event
+kind: event
+names:
+  en: The Pandavas enter the Kamyaka forest
+  iast: Pāṇḍavānāṃ Kāmyakavanapraveśa
+  native: पाण्डवानां काम्यकवनप्रवेश
+  alternates:
+    - Pandavas in Kamyaka
+summary: >-
+  In the Vana Parvan of the Mahabharata, the Pandavas leave Hastinapura with Draupadi, and the townspeople follow
+  until Yudhishthira asks them to go home and care for his elders. Brahmins stay with him, and on Dhaumya's advice he
+  worships the Sun, who promises that the food of his kitchen will not run out for twelve years. They settle in the
+  Kamyaka forest, where Vidura visits them after a quarrel with Dhritarashtra.
+summaries:
+  kids: >-
+    When the Pandavas left for the forest, many people of the city wanted to go with them, and Yudhishthira had to ask
+    them to turn back. He worried about feeding the brahmins who stayed. He prayed to the Sun, who promised that the
+    food from his kitchen would not run out for twelve years.
+  teen: >-
+    The exile opens with a question of duty: how can a king without a kingdom feed those who depend on him? The Sun's
+    gift answers it. At court, Vidura tells Dhritarashtra to give the kingdom back, is told to go or stay as he likes,
+    and leaves for the forest, until the old king, sick with regret, sends Sanjaya to bring him home.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      The people of the city blame Duryodhana and the elders and beg to share the exile; Yudhishthira thanks them,
+      asks them to go back and look after Bhishma, Dhritarashtra, Vidura and his mother, and they return unwillingly,
+      while some brahmins with their fires and pupils follow him to the Ganga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.1.11-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.1.31-41" }
+  - text: >-
+      Unable to feed the brahmins who follow him, Yudhishthira asks Dhaumya what to do and is told that all food comes
+      from the Sun; he worships the Sun, who grants that for twelve years the food made ready in his kitchen will be
+      inexhaustible. He eats after the brahmins and his brothers, and Draupadi eats last.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.3.1-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.1-7" }
+  - text: >-
+      The copper pot that retellings know as the akshaya patra stands outside the constituted text: in a passage found
+      in southern and some northern manuscripts the Sun hands Yudhishthira a copper pot and links its supply to
+      Draupadi.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.4.3*21" }
+  - text: >-
+      Vidura advises Dhritarashtra to restore Yudhishthira to his kingdom; the king accuses him of favouring the
+      Pandavas and tells him to go or stay as he pleases. Vidura joins them in Kamyaka, but Dhritarashtra collapses
+      with remorse, sends Sanjaya after him and asks his forgiveness.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.5.15-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.6.5-6" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.7.1-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.1.8" }
+sequence: { corpus: mahabharata, book: 3, order: 1 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: succeeded, target: event.pandavas-go-into-exile }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.surya }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.dhritarashtra }
+tags:
+  - mahabharata
+  - vana
+  - exile
+review:
+  status: draft
+  author: claude-opus-5-6

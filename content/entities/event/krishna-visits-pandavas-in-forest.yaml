@@ -1,0 +1,80 @@
+id: event.krishna-visits-pandavas-in-forest
+type: event
+kind: event
+names:
+  en: Krishna visits the Pandavas in the forest
+  iast: Kṛṣṇasya Kāmyakāgamana
+  native: कृष्णस्य काम्यकागमन
+  alternates:
+    - Krishna's visit to Kamyaka
+summary: >-
+  In the Vana Parvan of the Mahabharata, Krishna comes to the Kamyaka forest with the Vrishnis, Panchala princes and
+  other allies. Draupadi tells him what was done to her in the hall and reproaches her husbands and him; he promises
+  that the wives of her enemies will weep and that she will be a queen of kings. He explains that he would have
+  stopped the dice game had he not been away fighting Shalva.
+summaries:
+  kids: >-
+    Krishna and other friends came to see the Pandavas in the forest. Draupadi wept as she told Krishna how she had
+    been insulted and asked why no one had protected her. Krishna promised her that those who had hurt her would lose,
+    and that she would be a queen again.
+  teen: >-
+    Draupadi's speech names those who failed her: husbands who are great warriors, a father, a brother and a friend.
+    Krishna replies with a vow, saying the sky may fall before his word proves empty. He also explains his absence:
+    had he been in Dvaraka he would have come to the dice game uninvited and stopped it.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Hearing of the exile, the Bhojas, Vrishnis and Andhakas come with Dhrishtaketu of Chedi, the Kekaya brothers and
+      the heirs of Panchala; Krishna says the earth will drink the blood of Duryodhana, Karna, Shakuni and Duhshasana,
+      and Arjuna calms his anger by reciting his deeds in earlier bodies.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.1-9" }
+  - text: >-
+      Draupadi tells Krishna how she was dragged into the hall in a single garment while she had her period, and
+      faults the strength of Bhima and Arjuna, who bore it; she ends by saying that she has no husbands, sons,
+      brothers or father, nor even him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.52-70" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.107-113" }
+  - text: >-
+      Krishna promises that the wives of those she is angry with will weep and that she will be queen of kings: the
+      sky may fall and the Himalaya break, but his word will not fail. Dhrishtadyumna names who will kill whom,
+      himself for Drona.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.114-118" }
+  - text: >-
+      Krishna says that had he been in Dvaraka he would have come to the game even uninvited and stopped it, by force
+      if need be; he was away destroying Shalva and his city Saubha. He leaves with Subhadra and Abhimanyu, and
+      Dhrishtadyumna takes Draupadi's sons.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.14.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.15.2-5" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.23.38-46" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.13.1" }
+sequence: { corpus: mahabharata, book: 3, order: 13 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.dhrishtadyumna }
+  - { kind: related-to, target: person.subhadra }
+  - { kind: related-to, target: person.abhimanyu }
+  - { kind: related-to, target: event.draupadi-questions-assembly, note: "Draupadi tells Krishna of it here." }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - draupadi
+review:
+  status: draft
+  author: claude-opus-5-6

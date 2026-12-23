@@ -48,6 +48,7 @@ corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.23.12" }
+sequence: { corpus: mahabharata, book: 1, order: 23 }
 relations:
   - { kind: related-to, target: event.samudra-manthana, note: "The amrita Garuda carries off is the one the gods churned from the ocean (1.15-17)." }
 tags:

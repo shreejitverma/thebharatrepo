@@ -1,0 +1,81 @@
+id: event.krishna-tells-karna-his-birth
+type: event
+kind: event
+names:
+  en: Krishna tells Karna of his birth
+  iast: Kṛṣṇakarṇasaṃvāda
+  native: कृष्णकर्णसंवाद
+  alternates:
+    - Krishna and Karna on the chariot
+    - Krishna offers Karna the kingdom
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, as he leaves Hastinapura after his failed embassy, Krishna takes Karna on
+  his chariot and tells him that he is Kunti's eldest son and by law a son of Pandu; if he comes over, the Pandavas
+  will serve him as king. Karna already knows. He will not leave Radha, Adhiratha or Duryodhana, and foresees the war
+  as a sacrifice in which he will die.
+summaries:
+  kids: >-
+    Krishna told Karna a secret: he was really the eldest brother of the Pandavas, and he could be king. Karna said he
+    already knew. But a charioteer and his wife had raised him with love, and Duryodhana had been his friend. He would
+    not leave them, even though he expected to lose.
+  teen: >-
+    Karna turns down a throne, brothers and victory for loyalty. He asks Krishna to keep the secret, because
+    Yudhishthira would give the kingdom to him and he would hand it to Duryodhana. He admits regret for his harsh
+    words to the Pandavas, and describes the coming battle as one great ritual.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna says that the learned count a son born to a woman before marriage as her husband's, so that Karna is
+      Pandu's son; the five brothers will hold his feet, he will be consecrated, Yudhishthira will be his heir, and
+      Draupadi will come to him in the sixth turn.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.6-28" }
+  - text: >-
+      Karna answers that Kunti cast him away, while Radha's breasts filled with milk for love of him and Adhiratha
+      performed his birth rites; he has wives, sons and grandsons, and has ruled for thirteen years through
+      Duryodhana, whom he will not betray for the whole earth or out of fear.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.3-17" }
+  - text: >-
+      He asks Krishna to keep the matter secret, since Yudhishthira would not accept the kingdom if he knew; he
+      pictures the war as a sacrifice with Krishna as its adhvaryu priest, and says that he regrets the bitter words
+      that he spoke to please Duryodhana.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.20-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.29-57" }
+  - text: >-
+      Krishna sees that his words have not reached Karna's heart and names the coming new moon for the start of
+      battle; Karna embraces him, says that they will meet again in this world or in heaven, and returns with Sanjaya.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.140.1-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.141.43-49" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.1" }
+sequence: { corpus: mahabharata, book: 5, order: 138 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.adhiratha }
+  - { kind: related-to, target: person.radha-foster-mother-of-karna }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: event.karna-born, note: "Karna speaks here of that birth." }
+  - { kind: succeeded, target: event.krishna-peace-mission }
+tags:
+  - mahabharata
+  - udyoga
+  - karna
+  - krishna
+review:
+  status: draft
+  author: claude-opus-5-6

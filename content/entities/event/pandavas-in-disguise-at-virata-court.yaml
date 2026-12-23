@@ -1,0 +1,98 @@
+id: event.pandavas-in-disguise-at-virata-court
+type: event
+kind: event
+names:
+  en: "The Pandavas live in disguise at Virata's court"
+  iast: Pāṇḍavānām ajñātavāsa
+  native: पाण्डवानाम् अज्ञातवास
+  alternates:
+    - Ajnatavasa
+    - Agyatavasa
+    - Pandavas in disguise
+summary: >-
+  In the Virata Parvan of the Mahabharata, the Pandavas spend the thirteenth year of exile unrecognised in the city of
+  Virata of Matsya. They hide their weapons in a shami tree and enter his service: Yudhishthira as the dice player
+  Kanka, Bhima as the cook Ballava, Arjuna as the dance teacher Brihannada, Nakula as a groom, Sahadeva as a cowherd
+  and Draupadi as Queen Sudeshna's maid.
+summaries:
+  kids: >-
+    For one whole year nobody was allowed to recognise the Pandavas. They hid their weapons in a tree and took jobs
+    with King Virata. Yudhishthira played dice with the king, Bhima cooked, Arjuna taught dancing, Nakula cared for
+    horses, Sahadeva for cows, and Draupadi dressed the queen's hair.
+  teen: >-
+    The heroes become servants, and each disguise plays on a real skill or hidden trait. Yudhishthira, ruined by dice,
+    lives by dice; Arjuna lives among women as a dancer. If they are found out, they must go back to the forest for
+    twelve more years. In secret they share what they earn.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Yudhishthira chooses Matsya because its old king Virata is strong, generous and just; each brother and Draupadi
+      then says what work they will do, and the god Dharma's boon, given at the end of the forest years, helps to keep
+      them unknown.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.1.7-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.1.19-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.2.1-8" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.3.1-19" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.298.15-19" }
+  - text: >-
+      Outside the city they unstring their bows, and Nakula ties the weapons in a great shami tree near the burning
+      ground; they hang a corpse beside them so that the smell will keep people away, and say it is their mother of a
+      hundred and eighty years.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.5.9-29" }
+  - text: >-
+      Virata sees in each newcomer the bearing of a king or a warrior but accepts their stories; Sudeshna fears that
+      her husband will want Draupadi, who says that five gandharvas are her husbands and will kill any man who desires
+      her.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.6.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.7.1-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.8.6-33" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.9.1-15" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.10.1-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.11.1-13" }
+  - text: >-
+      In the constituted text Arjuna's life as a dancer is his own choice of disguise, which he later calls a year's
+      vow of celibacy at his brother's bidding.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.2.21-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.40.12-13" }
+  - text: >-
+      Lines that some manuscripts add at these places say instead that his loss of manhood comes from a curse of
+      Urvashi.
+    grade: D
+    telling: mbh-ce-apparatus
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.2.21*53; 4.2.26*62; 4.40.13*758" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.1.4" }
+sequence: { corpus: mahabharata, book: 4, order: 1 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.virata }
+  - { kind: related-to, target: person.sudeshna }
+  - { kind: related-to, target: person.uttara-daughter-of-virata }
+  - { kind: related-to, target: polity.matsya }
+  - { kind: succeeded, target: event.yaksha-questions-yudhishthira }
+tags:
+  - mahabharata
+  - virata
+  - exile
+  - disguise
+review:
+  status: draft
+  author: claude-opus-5-6

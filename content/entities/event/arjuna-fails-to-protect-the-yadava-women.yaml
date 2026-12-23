@@ -1,0 +1,80 @@
+id: event.arjuna-fails-to-protect-the-yadava-women
+type: event
+kind: event
+names:
+  en: Arjuna cannot protect the Yadava survivors
+  iast: Vṛṣṇikalatrāpaharaṇa
+  native: वृष्णिकलत्रापहरण
+  alternates:
+    - Arjuna and the Abhiras
+    - Arjuna loses his powers
+summary: >-
+  In the Mausala Parvan of the Mahabharata, Arjuna comes to Dvaraka, performs the rites for Vasudeva, Balarama and
+  Krishna, and leads the survivors away. In the land of the five rivers Abhira raiders armed with staves attack. He
+  can hardly string his bow, his divine weapons will not come to mind, his arrows run out, and many women are
+  carried off. Vyasa tells him that his work and the Pandavas' time are over.
+summaries:
+  kids: >-
+    Arjuna, the famous archer, went to help Krishna's family after Krishna was gone. On the road robbers attacked
+    them with sticks. Arjuna could barely bend his bow, and he could not remember his magic weapons. Many people
+    were taken away. The sage Vyasa told him gently that his work in the world was finished.
+  teen: >-
+    Men with sticks overcome the hero of Kurukshetra. The text gives them no credit for it; Arjuna calls it fate.
+    Vyasa explains that strength and skill belong to their time, and leave when it has passed. Without Krishna, who
+    used to go before his chariot, Arjuna is a man with a bow he can scarcely bend.
+region: Dvaraka, the land of the five rivers and Indraprastha in epic geography
+datings:
+  - { profile: mbh-war, phase: yadava-end }
+claims:
+  - text: >-
+      Vasudeva gives Arjuna Krishna's message and hands over the city, its women and its treasure; the next morning
+      he dies by yoga. Arjuna cremates him with the four wives who join him on the pyre, performs the rites for
+      those killed with the reed clubs, has the bodies of Balarama and Krishna burned, and sets out on the seventh
+      day.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.7.12-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.15-32" }
+  - text: >-
+      In the land of the five rivers, Abhiras, seeing one bowman leading so many widows, attack with staves. Arjuna
+      strings Gandiva with great effort, cannot recall his divine weapons, sees his once inexhaustible arrows run
+      out, and beats the raiders with the end of his bow. They carry off many of the women before his eyes, and some
+      go of their own will.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.43-64" }
+  - text: >-
+      He settles the survivors in several places and gives Vajra, of Krishna's line, the rule of Indraprastha.
+      Rukmini, Jambavati and three other queens enter the fire, and Satyabhama and others go to the forest. Vyasa
+      tells Arjuna that the weapons have done their work and gone, and that it is time for the Pandavas to go as
+      well.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.65-74" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.9.25-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.8.43" }
+sequence: { corpus: mahabharata, book: 16, order: 8.1, epicYear: 36 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.vasudeva-son-of-shura }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.vyasa }
+  - { kind: related-to, target: person.rukmini }
+  - { kind: related-to, target: person.jambavati }
+  - { kind: related-to, target: person.satyabhama }
+  - { kind: related-to, target: person.devaki }
+  - { kind: related-to, target: person.rohini-wife-of-vasudeva }
+  - { kind: related-to, target: event.dvaraka-submerged }
+  - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa }
+  - { kind: preceded, target: event.pandavas-final-departure }
+tags:
+  - mahabharata
+  - yadava
+  - arjuna
+review:
+  status: draft
+  author: claude-opus-5-6

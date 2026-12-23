@@ -1,0 +1,213 @@
+id: learn.mahabharata-critical-edition-adult
+title: "How a critical edition is made: the Mahabharata in Pune"
+level: adult
+audience: Adult readers, for self-study or a reading group
+summary: >-
+  Handwritten copies of the Mahabharata differ in single words and in whole passages, so which text should an editor print?
+  Follow the Pune edition from a proposal in 1897 to the completed volumes of 1966.
+  See how its editors sorted the copies, used old commentaries as witnesses and marked their own doubts.
+  Then read a star passage and an appendix passage, and weigh what the edition claims.
+# The preparation of the edition; some steps are on texts and commentaries that are much older.
+focus: { earliest: "1919", latest: "1966", precision: year, circa: false }
+goals:
+  - Explain collation, recension, version, archetype and stemma with examples from the Mahabharata.
+  - Explain why mixed manuscripts limit what a family tree of copies can prove.
+  - Tell a verse of the constituted text from a star passage and an appendix passage by its citation.
+  - State what Sukthankar claimed for the edition and what he did not.
+steps:
+  - entity: event.winternitz-calls-for-mahabharata-critical-edition
+    title: The case for a new edition
+    note: >-
+      Moriz Winternitz argued from South Indian manuscripts that the Mahabharata needed a critical edition.
+      Many of his colleagues wanted an edition of the southern text and thought the Calcutta and Bombay printings served the north well enough.
+      What can a comparison of northern and southern copies show that two separate editions would leave out?
+  - entity: event.lueders-prints-mahabharata-specimen
+    title: A specimen of 67 stanzas
+    note: >-
+      Look at the parts of Heinrich Lüders's specimen of 1908.
+      It has a constituted text, meaning the text an editor establishes from the evidence, and variant readings from 29 manuscripts.
+      An appendix holds the Brahma-Ganesha passage, which the specimen treats as an interpolation.
+      You will meet the same three parts in the Pune volumes.
+  - entity: event.bori-starts-mahabharata-collation
+    title: Collation
+    note: >-
+      The institute in Pune dates the start of the work to April 1919.
+      Collation means comparing copies closely and recording where they differ.
+      Its first formal act was to collate the opening invocation, which stands at the head of only some manuscripts.
+      The editors then had to decide which readings to print in the text and which to record in the notes.
+  - entity: text.mahabharata-northern-recension
+    title: Families of copies
+    note: >-
+      A recension is a main branch of the tradition, and a version is a smaller group within it.
+      Sukthankar traced the Sharada and K versions to a lost common source, or archetype.
+      Editors call a family tree of this kind a stemma.
+      Then read the claim about Devanagari copies.
+      A manuscript that blends several versions belongs on more than one branch, which is why a stemma alone could not settle the text.
+  - entity: text.mahabharata-southern-recension
+    title: The other branch
+    note: >-
+      Compare the southern copies with the northern ones in length, in the number of books and in the order of the Yayati and Shakuntala episodes.
+      The two dated southern copies on Sukthankar's list for the Adiparvan were written in 1838 and 1842.
+      The recension itself is older than its earliest witnesses.
+      Why should an editor keep the age of a copy apart from the age of the text it carries?
+  - entity: text.jnanadipika
+    title: A commentary as a witness
+    note: >-
+      Devabodha wrote what is probably the oldest known commentary on the epic.
+      It quotes the words it explains, so it gives evidence of the text he had in front of him.
+      It passes over the Kanikaniti, a passage on statecraft that later commentators discuss at length.
+      Notice how Sukthankar words his conclusion from this silence, and which version of the epic supports it.
+  - entity: text.bharatabhavadipa
+    title: Nilakantha and the vulgate
+    note: >-
+      Nilakantha wrote at Benares in the late seventeenth century, and the text that accompanies his commentary became the vulgate, the widely printed form of the epic.
+      He compared copies too, and pointed out other readings in about 125 places.
+      Sukthankar often preferred a variant that Nilakantha records to the reading in Nilakantha's own text.
+      What does that tell you about the use of a late source?
+  - entity: text.prolegomena-mahabharata-critical-edition
+    title: The editor explains the method
+    note: >-
+      Sukthankar published his Prolegomena in 1933 with the Adiparvan volume.
+      Besides manuscripts he used testimonia, which are older works that quote, summarise or adapt the epic.
+      Find the Old Javanese, Telugu and Persian works among them.
+      Then read the third claim.
+      If the epic is a fluctuating tradition, what is the critical apparatus for?
+  - entity: person.vishnu-sitaram-sukthankar
+    title: The first general editor
+    note: >-
+      Sukthankar directed the edition from August 1925 to January 1943 and edited the Adiparvan and the Aranyakaparvan himself.
+      Other scholars edited other books, and S. K. Belvalkar and P. L. Vaidya followed him as general editors.
+      When you cite an editorial decision, check which book it comes from and who edited it.
+  - entity: text.mahabharata-critical-edition
+    title: What the printed page claims
+    note: >-
+      Read the first claim for the aim of the edition.
+      Sukthankar sought the oldest form of the text that the surviving manuscripts allow, and he did not offer it as the poem's original wording.
+      Then look at how he marked doubt in the Adiparvan.
+      A wavy underline flags an important uncertain reading, and an asterisk flags a change made without support from any manuscript.
+  - entity: event.draupadi-questions-assembly
+    title: Reading a star passage
+    note: >-
+      The constituted text at 2.61.40-48 describes one garment after another appearing and names no one as the cause.
+      Now look at the citations 2.61.40*543 and 2.61.40*544.
+      The number after the star identifies a passage printed in the apparatus, and the verse number shows where it is inserted.
+      One passage has Draupadi call on Krishna, and the other says that Dharma covered her.
+      Which manuscripts does the record name?
+  - entity: person.shveta-son-of-virata
+    title: Reading an appendix passage
+    note: >-
+      Shveta appears only in passages outside the constituted text.
+      The locator 6 App.I.4 means passage 4 of Appendix I in the volume for Book 6.
+      Compare its story with the constituted text, where Shankha is the one who rises in anger at Uttara's death.
+      A figure can be missing from the constituted text and still belong to the epic as some manuscripts tell it.
+  - entity: event.bori-releases-completed-mahabharata
+    title: Nineteen volumes
+    note: >-
+      The institute released the completed edition on 22 September 1966, 47 years after the collation began.
+      It covers the eighteen books in nineteen volumes and prints the variants with the text.
+      Choose a scene you know well from a retelling.
+      Which parts of the edition would you check before saying that the scene is, or is not, in the Mahabharata?
+quiz:
+  - id: aim
+    question: What did Sukthankar set out to print as the constituted text?
+    choices:
+      - text: The exact words in which the epic was first composed
+        explanation: He did not think the original could be recovered exactly, and he said so in the Prolegomena.
+      - text: The oldest form of the text that the surviving manuscripts allow
+        correct: true
+        explanation: >-
+          This is his own statement of the aim.
+          He based the text on all versions of both recensions and recorded other readings in the apparatus.
+      - text: The fullest text, with every passage found in any manuscript
+        explanation: Passages left out of the constituted text are printed in the apparatus and appendices.
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. lxxxvi, cii-ciii" }
+  - id: archetype
+    question: On Sukthankar's pedigree of the Adiparvan versions, what is the archetype of the Sharada and K versions?
+    choices:
+      - text: A lost text from which both versions descend
+        correct: true
+        explanation: >-
+          No copy of it survives.
+          Sukthankar inferred it from what the two versions share and judged it shorter than any other known version.
+      - text: The Nepali manuscript of 1511
+        explanation: This is the earliest dated copy on his list. The Nepali version belongs to the eastern group.
+      - text: The text printed with Nilakantha's commentary
+        explanation: Nilakantha's text is one of several Devanagari versions, and it became the vulgate.
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "'Pedigree of Adiparvan Versions'" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vi, viii" }
+  - id: contamination
+    question: Why is a Devanagari manuscript hard to place on a family tree of the versions?
+    choices:
+      - text: Devanagari copies survive only from the nineteenth century.
+        explanation: Sukthankar counts K as a Devanagari version, and one of its manuscripts is dated 1519.
+      - text: Devanagari copies leave out the Adiparvan.
+        explanation: Sukthankar used many Devanagari copies for his edition of the Adiparvan.
+      - text: It may carry almost any version, or a blend of several.
+        correct: true
+        explanation: >-
+          Sukthankar calls Devanagari the chief channel of contamination between versions.
+          He concluded that a stemma cannot strictly be applied to mixed manuscripts of this kind.
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. vii, lxii-lxiii" }
+      - { id: src.sukthankar-1933-prolegomena, locator: "p. lxxxii" }
+  - id: silence
+    question: What did Sukthankar infer from Devabodha's silence about the Kanikaniti?
+    choices:
+      - text: There is a strong presumption that Devabodha's text lacked the passage.
+        correct: true
+        explanation: >-
+          The passage is long and later commentators discuss it in detail.
+          The Kashmiri version lacks it as well, which supports the inference.
+      - text: Devabodha thought the passage too easy to need a note.
+        explanation: Sukthankar read the silence as evidence about the text that Devabodha used.
+      - text: Nilakantha composed the passage himself.
+        explanation: Arjunamishra discusses it at length, and he wrote before Nilakantha.
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xxv, lxx" }
+  - id: asterisk
+    question: What does an asterisk inside the constituted text of the Adiparvan tell the reader?
+    choices:
+      - text: The reading is important but uncertain.
+        explanation: A wavy underline marks an uncertain reading.
+      - text: The editor changed the text without support from any manuscript.
+        correct: true
+        explanation: >-
+          Sukthankar marked each of these changes so that readers could see them.
+          In a citation such as 2.61.40*543 the star has another use and gives the number of a passage in the apparatus.
+      - text: The verse occurs in the Southern recension alone.
+        explanation: As a rule, passages found in one recension alone are printed in the apparatus or the appendix.
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xcii, cii" }
+  - id: star-passage
+    question: Where does the edition print the passage 2.61.40*543, in which Draupadi calls on Krishna?
+    choices:
+      - text: In the constituted text of the Sabhaparvan
+        explanation: The constituted text at 2.61.40-48 describes the garments and names no one as their cause.
+      - text: In Appendix I of the Bhishmaparvan
+        explanation: The record of Shveta cites this appendix for his duel with Bhishma.
+      - text: In the critical apparatus of the Sabhaparvan
+        correct: true
+        explanation: >-
+          The star and the number 543 identify it as a passage in the apparatus.
+          The record gives it as the form found in Nilakantha's version.
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40*543" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.61.40-48" }
+  - id: whole-tradition
+    question: In Sukthankar's view, what represents the Mahabharata?
+    choices:
+      - text: The constituted text on its own
+        explanation: He held that the constituted text alone does not represent a tradition that kept changing.
+      - text: The whole of the critical apparatus, with its variants and additional passages
+        correct: true
+        explanation: >-
+          He described the epic as a fluctuating tradition.
+          He also cautioned that a passage placed in the notes or the appendix is not for that reason spurious.
+      - text: The single best manuscript
+        explanation: He drew on all versions of both recensions and did not follow one copy.
+    sources:
+      - { id: src.sukthankar-1933-prolegomena, locator: "pp. xcv, cii" }
+tags: [mahabharata, critical-edition, manuscripts, textual-criticism]
+review: { status: draft, author: "claude-opus-5-6" }

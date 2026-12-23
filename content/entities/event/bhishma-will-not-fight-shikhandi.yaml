@@ -1,0 +1,88 @@
+id: event.bhishma-will-not-fight-shikhandi
+type: event
+kind: event
+names:
+  en: Bhishma tells why he will not fight Shikhandi
+  iast: Bhīṣmasya Śikhaṇḍyavadhapratijñā
+  native: भीष्मस्य शिखण्ड्यवधप्रतिज्ञा
+  alternates:
+    - Bhishma and Shikhandi before the war
+    - Bhishma tells the story of Amba
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, at the end of his count of the warriors on both sides, Bhishma says that he
+  will kill any king who meets him except Shikhandi and the sons of Kunti. Asked why, he tells Duryodhana the story of
+  Amba, whom he carried off for his brother, who was left without a husband, and who died vowing to kill him and was
+  born again as Drupada's child Shikhandi.
+summaries:
+  kids: >-
+    Before the battle Bhishma told Duryodhana that there was one warrior he would never fight: Shikhandi. Long ago
+    Bhishma had taken a princess named Amba away from her wedding hopes, and her life was ruined. She promised to be
+    born again to defeat him, and she was reborn as Shikhandi.
+  teen: >-
+    Bhishma tells the story against himself. He reports Amba's words, the reproach of his teacher Rama Jamadagnya and
+    his own fear when she began her penance. He knows exactly how he can be defeated and tells his own king, yet he
+    will not break his rule never to strike a woman or one who has been a woman.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Bhishma says that he will not strike Shikhandi even if attacked with raised arrows, since the world knows his
+      vow and Shikhandi was born a girl and became a man; he will also not kill the sons of Kunti.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.16-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.170.1-3" }
+  - text: >-
+      He tells how he won Amba and her sisters by force, let her go when she said that she had chosen Shalva, and how
+      Shalva rejected her as another man's; Amba considers herself, her father, Shalva and the Ordainer all at fault,
+      but holds Bhishma to be the root of her misfortune.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.170.9-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.171.5-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.172.1-23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.173.1-8" }
+  - text: >-
+      Asked by Amba, Rama Jamadagnya, Bhishma's teacher, orders him to take her back; Bhishma refuses, and they fight
+      until the seers and the ancestors make them stop, Rama declaring that he cannot defeat him. Amba leaves to do
+      penance herself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.178.5-22" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.186.1-36" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.187.1-10" }
+  - text: >-
+      Shiva grants Amba that she will kill Bhishma in another body, and she enters the fire; Bhishma knows from Narada
+      and his spies that Drupada's daughter was brought up as a son and became a man by an exchange with a yaksha, and
+      says that to kill a woman would be to kill himself.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.188.7-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.189.12-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.1-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.193.58-65" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.16" }
+sequence: { corpus: mahabharata, book: 5, order: 169 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.shikhandi }
+  - { kind: related-to, target: person.amba }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.parashurama }
+  - { kind: related-to, target: person.drupada }
+  - { kind: related-to, target: person.shiva }
+  - { kind: related-to, target: person.narada }
+  - { kind: related-to, target: person.vichitravirya }
+  - { kind: preceded, target: event.kurukshetra-war }
+tags:
+  - mahabharata
+  - udyoga
+  - bhishma
+  - shikhandi
+review:
+  status: draft
+  author: claude-opus-5-6

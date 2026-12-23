@@ -1,0 +1,74 @@
+id: event.kunti-reveals-karna-was-her-son
+type: event
+kind: event
+names:
+  en: Kunti tells the Pandavas that Karna was their brother
+  iast: Karṇajanmaprakāśana
+  native: कर्णजन्मप्रकाशन
+  alternates:
+    - "Kunti reveals Karna's birth"
+    - Funeral rites after the Kurukshetra war
+summary: >-
+  In the Stri Parvan of the Mahabharata, Yudhishthira has the dead of both armies cremated at Kurukshetra, and the
+  families go to the Ganga to offer water to them. There Kunti tells her sons to make the offering for Karna too,
+  because he was their eldest brother, born to her of the Sun. Yudhishthira grieves that her silence cost them so
+  much, and performs the rites for Karna with Karna's wives.
+summaries:
+  kids: >-
+    After the war everyone went to the river Ganga to say goodbye to those who had died. There Kunti told her sons a
+    secret: Karna, whom they had fought as an enemy, was really their eldest brother. Yudhishthira was heartbroken.
+    He made the offering for Karna as a brother should.
+  teen: >-
+    Kunti speaks only when it is too late to change anything. Yudhishthira says that had they known, the war itself
+    might not have happened, and that this grief is a hundred times worse than the others. His sorrow over Karna
+    carries straight into the next book, where it becomes a wish to give up the throne.
+region: Kurukshetra and the bank of the Ganga in epic geography
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      On Yudhishthira's orders Vidura, Yuyutsu and others burn the leading warriors of both sides on their pyres
+      with full rites, Duryodhana and his brothers, Abhimanyu and Karna among them. Vidura has the dead who have no
+      family gathered in heaps and cremated.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.26.24-43" }
+  - text: >-
+      As the women offer water to the dead in the Ganga, Kunti, weeping, asks her sons to give water for Karna, whom
+      they took for a charioteer's son: he was their eldest brother, born to her of the Sun with earrings and
+      armour.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.27.1-12" }
+  - text: >-
+      Yudhishthira says that by hiding this she has ruined them, and that the loss of Karna hurts a hundred times
+      more than those of Abhimanyu and Draupadi's sons. He has Karna's wives brought and performs the rites with
+      them. Later, still on the riverbank, he utters a curse that women will never be able to keep a secret.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.27.13-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.6.9-10" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.26.24" }
+sequence: { corpus: mahabharata, book: 11, order: 26 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.yuyutsu }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.surya }
+  - { kind: related-to, target: event.karna-born }
+  - { kind: preceded, target: event.yudhishthira-wishes-to-renounce }
+tags:
+  - mahabharata
+  - kuru
+  - karna
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,61 @@
+id: event.bhima-slays-kirmira
+type: event
+kind: event
+names:
+  en: Bhima kills Kirmira
+  iast: Kirmīravadha
+  native: किर्मीरवध
+  alternates:
+    - Kirmira-vadha
+    - Death of Kirmira
+summary: >-
+  In the Vana Parvan of the Mahabharata, the Pandavas reach the Kamyaka forest at midnight after three days' travel
+  and find the way barred by the rakshasa Kirmira, brother of Baka and friend of Hidimba, whom Bhima had killed. He
+  wants revenge on Bhima. They fight with trees and rocks and then hand to hand, and Bhima kills him. Vidura tells the
+  story to Dhritarashtra.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Kirmira blocks the path with a firebrand in his hand and with frightening illusions, which Dhaumya's mantras
+      dispel; asked who he is, he says that he is Baka's brother, that he lives by eating the men he defeats, and that
+      he has long searched for Bhima.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.3-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.28-32" }
+  - text: >-
+      Bhima holds Arjuna back and fights alone, first with trees, then in a wrestling match; he whirls the exhausted
+      rakshasa round, presses a knee into his waist and strangles him, telling him that he will not wipe away the
+      tears of Hidimba and Baka.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.39-67" }
+  - text: >-
+      Vidura reports the fight to Dhritarashtra as he heard it from the brahmins in the forest, adding that he saw the
+      body on his way; the king falls into brooding and sighs.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.73-75" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.12.1" }
+sequence: { corpus: mahabharata, book: 3, order: 12 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: succeeded, target: event.pandavas-enter-kamyaka-forest }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

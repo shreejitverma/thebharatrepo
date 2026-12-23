@@ -1,0 +1,80 @@
+id: event.kunti-meets-karna
+type: event
+kind: event
+names:
+  en: Kunti asks Karna to join his brothers
+  iast: Kuntīkarṇasamāgama
+  native: कुन्तीकर्णसमागम
+  alternates:
+    - Kunti and Karna
+    - Kunti meets Karna
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, Kunti, afraid of the war, finds Karna praying by the Ganga and tells him
+  that he is her son by the Sun; the Sun's voice confirms it. Karna replies that she wronged him by casting him away
+  and that he cannot desert Duryodhana now. He promises to spare all her sons but Arjuna, so that she will still have
+  five.
+summaries:
+  kids: >-
+    Kunti went to the river where Karna was praying and told him that she was his mother. She asked him to join his
+    brothers. Karna was hurt that she had left him when he was a baby, and he would not leave his friends. But he
+    promised not to kill any of her sons except Arjuna, so she would always have five.
+  teen: >-
+    Karna names the injury plainly: no enemy could have harmed him more than the mother who cost him a warrior's
+    rites, and she comes now for her own sake. Still he gives her something. His promise means that one of two sons
+    must die, and Kunti goes away trembling, holding him to it.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Vidura tells Kunti of his fears after Krishna's failure; she decides that Karna is the great danger, recalls the
+      boon by which she once called the Sun, and waits behind him in the shade of his upper garment until he ends his
+      prayer on the bank of the Ganga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.142.1-30" }
+  - text: >-
+      She tells him that he is not Radha's son but hers, born of the Sun with earrings and armour in her father's
+      house, and asks him to join his brothers so that the Kurus see Karna and Arjuna united; a voice from the Sun
+      tells him to do as his mother says.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.143.1-12" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.1-2" }
+  - text: >-
+      Karna says that her abandoning him destroyed his name and denied him a kshatriya's rites, that she has never
+      acted as a mother to him, and that men would call him a coward if he changed sides on the eve of war, when those
+      who fed him count on him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.4-17" }
+  - text: >-
+      He promises to kill none of her sons but Arjuna: with Arjuna dead or with himself dead, she will have five.
+      Kunti embraces him, says that fate is strong, and asks him to remember the safety that he has granted to four
+      brothers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.144.18-26" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.142.1" }
+sequence: { corpus: mahabharata, book: 5, order: 142 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.kunti }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.surya }
+  - { kind: related-to, target: person.vidura }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.radha-foster-mother-of-karna }
+  - { kind: located-at, target: site.ganga, note: "The bank of the river where Karna prays." }
+  - { kind: related-to, target: event.karna-born, note: "Kunti tells Karna of that birth." }
+  - { kind: succeeded, target: event.krishna-tells-karna-his-birth }
+tags:
+  - mahabharata
+  - udyoga
+  - karna
+  - kunti
+review:
+  status: draft
+  author: claude-opus-5-6

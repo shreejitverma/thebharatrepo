@@ -1,0 +1,89 @@
+id: event.gandharvas-capture-duryodhana
+type: event
+kind: event
+names:
+  en: The gandharvas capture Duryodhana
+  iast: Ghoṣayātrā
+  native: घोषयात्रा
+  alternates:
+    - Ghosha-yatra
+    - Cattle expedition of Duryodhana
+summary: >-
+  In the Vana Parvan of the Mahabharata, Karna and Shakuni persuade Duryodhana to visit the cattle stations at
+  Dvaitavana so that he can show his wealth to the exiled Pandavas. His men try to drive the gandharva Chitrasena from
+  the lake, and the gandharvas defeat Karna and carry Duryodhana off. Yudhishthira sends his brothers to free him,
+  saying that against outsiders the family stands together.
+summaries:
+  kids: >-
+    Duryodhana went to the forest with a grand party to show off to his poor cousins. But he quarrelled with the
+    gandharvas, heavenly musicians, who beat his army and tied him up. Bhima was glad, but Yudhishthira said they must
+    help. Arjuna and his brothers fought and set Duryodhana free.
+  teen: >-
+    A trip meant to humiliate the Pandavas ends with Duryodhana owing them his life. Yudhishthira's reason is not
+    affection: kinsmen may quarrel, he says, but an attack by outsiders is an attack on the whole family, and anyone
+    who asks for refuge must be protected. Shame, not gratitude, is what Duryodhana takes home.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Karna tells Duryodhana that no joy equals looking on an enemy's misery, and wishes his wives in their finery to
+      be seen by Draupadi in her bark cloth; counting the cattle is the pretext, and Dhritarashtra, who fears the
+      Pandavas' anger, consents against his will.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.226.12-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.227.1-24" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.228.1-22" }
+  - text: >-
+      Duryodhana's soldiers order the gandharvas away from the lake and are mocked; in the battle Karna holds firm
+      until his chariot is hacked to pieces and escapes on Vikarna's, and Chitrasena takes Duryodhana alive while
+      the gandharvas seize his brothers and the royal women.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.229.18-29" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.230.11-31" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.231.1-13" }
+  - text: >-
+      Bhima is glad that others have done their work; Yudhishthira says that ties of kin are not dissolved by
+      quarrels, that a refugee must be protected, and that to free an enemy from distress is worth as much as a boon,
+      a kingdom and the birth of a son.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.231.14-21" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.232.1-18" }
+  - text: >-
+      Arjuna fights the gandharvas until Chitrasena shows himself as his friend and says that Indra sent him because
+      the Kauravas had come to mock the Pandavas. Yudhishthira has the captives released and tells Duryodhana not to
+      act so rashly again.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.234.1-28" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.235.1-23" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.225.1" }
+sequence: { corpus: mahabharata, book: 3, order: 225 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.shakuni }
+  - { kind: related-to, target: person.duhshasana }
+  - { kind: related-to, target: person.vikarna }
+  - { kind: related-to, target: person.dhritarashtra }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: related-to, target: person.indra }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - gandharva
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,59 @@
+id: event.bhima-slays-jatasura
+type: event
+kind: event
+names:
+  en: Bhima kills Jatasura
+  iast: Jaṭāsuravadha
+  native: जटासुरवध
+  alternates:
+    - Jatasura-vadha
+    - Death of Jatasura
+summary: >-
+  In the Vana Parvan of the Mahabharata, a rakshasa named Jatasura lives among the Pandavas disguised as a brahmin,
+  waiting for his chance at their weapons and Draupadi. When Bhima goes hunting he seizes the weapons, Draupadi,
+  Yudhishthira and the twins. Sahadeva breaks free, Yudhishthira makes himself heavy to slow him, and Bhima returns
+  and kills him in single combat.
+datings:
+  - { profile: mbh-war, phase: exile }
+claims:
+  - text: >-
+      Jatasura poses as a brahmin expert in mantras and weapons and serves the Pandavas daily; when Bhima is out
+      hunting and Ghatotkacha has left, he takes a terrible form and carries off the weapons, Draupadi and three of
+      the brothers.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.1-7" }
+  - text: >-
+      Yudhishthira tells him that he is betraying people whose food he has eaten and whose shelter he shares, and
+      makes himself a heavy load so that the rakshasa slows down; Sahadeva, who has escaped, challenges him to fight.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.8-27" }
+  - text: >-
+      Bhima says he had suspected him from the way he examined the weapons, but would not kill a guest in a brahmin's
+      form who had done no wrong; now he refuses the twins' help, fights with trees, rocks and fists, crushes him on
+      the ground and strikes off his head.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.32-61" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.154.1" }
+sequence: { corpus: mahabharata, book: 3, order: 154 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhima }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.nakula }
+  - { kind: related-to, target: person.sahadeva }
+  - { kind: related-to, target: person.draupadi }
+  - { kind: succeeded, target: event.bhima-meets-hanuman }
+tags:
+  - mahabharata
+  - vana
+  - exile
+  - rakshasa
+review:
+  status: draft
+  author: claude-opus-5-6

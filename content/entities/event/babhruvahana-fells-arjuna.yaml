@@ -1,0 +1,76 @@
+id: event.babhruvahana-fells-arjuna
+type: event
+kind: event
+names:
+  en: Babhruvahana fells Arjuna at Manipura
+  iast: Babhruvāhanayuddha
+  native: बभ्रुवाहनयुद्ध
+  alternates:
+    - Arjuna and Babhruvahana
+    - "Arjuna's death at Manipura"
+summary: >-
+  In the Ashvamedhika Parvan of the Mahabharata, Arjuna follows the sacrificial horse to Manipura, where his son
+  Babhruvahana is king, and scolds him for coming with a welcome instead of weapons. Urged by Ulupi, Babhruvahana
+  fights and brings his father down. Ulupi has him lay a life-giving gem on Arjuna's chest, and explains that the
+  defeat has freed Arjuna from a curse for killing Bhishma.
+summaries:
+  kids: >-
+    Arjuna's son Babhruvahana came to welcome him kindly, but Arjuna told him that a warrior should fight. So they
+    fought, and the son's arrow struck his father down. Babhruvahana and his mother were filled with grief. Then the
+    serpent princess Ulupi brought a magic gem, and Arjuna woke as if from sleep.
+  teen: >-
+    A father demands a fight and is felled by the son who obeys him. The text gives Ulupi a hidden reason: Arjuna
+    shot Bhishma while the old man was engaged with Shikhandi, and the Vasus had cursed him for it with Ganga's
+    consent. Losing to his own son, who is his other self, is the price that lifts the curse. Even the greatest
+    archer has a debt to pay.
+region: Manipura in epic geography
+datings:
+  - { profile: mbh-war, phase: post-war }
+claims:
+  - text: >-
+      Babhruvahana goes out to meet his father respectfully, with brahmins and offerings of welcome. Arjuna rebukes
+      him for welcoming an armed challenger like a woman, and Ulupi, rising from the earth, names herself his mother
+      and tells him to fight, since that will please Arjuna. He arms himself and seizes the horse.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.1-17" }
+  - text: >-
+      Babhruvahana's arrow pierces Arjuna's chest and he falls; the son, badly wounded, faints beside him.
+      Chitrangada finds them, blames Ulupi and sits down to fast to death, and Babhruvahana, when he wakes, vows to
+      do the same if his father does not rise.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.33-39" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.79.1-18" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.80.1-22" }
+  - text: >-
+      At Ulupi's direction Babhruvahana lays on Arjuna's chest a gem that revives dead serpents, and Arjuna rises as
+      if from sleep. Ulupi tells him that the Vasus, with Ganga's assent, had resolved to curse him for bringing
+      down Bhishma when he was fighting another, and that at her father's plea they granted that Arjuna would be
+      freed from the curse when his own son felled him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.81.1-16" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.82.5-21" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.78.1" }
+sequence: { corpus: mahabharata, book: 14, order: 78 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.babhruvahana }
+  - { kind: related-to, target: person.ulupi }
+  - { kind: related-to, target: person.chitrangada-of-manalura }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.ganga }
+  - { kind: part-of, target: event.arjuna-follows-the-sacrificial-horse }
+tags:
+  - mahabharata
+  - kuru
+  - naga
+  - ashvamedha
+review:
+  status: draft
+  author: claude-opus-5-6
