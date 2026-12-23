@@ -164,7 +164,7 @@ Not compared by the script, and worth knowing:
 Measured by `build-cloudflare.ts`, which prints the file count on every build (in GitHub Actions also as an annotation on the run) and fails a build that exceeds a limit.
 The file count has a budget below Cloudflare's limit: a build over 90% of it fails, and one over 80% passes with a warning (`fileCountCheck` in `src/lib/hosting/cloudflare.ts`).
 The pull request's `production-export` job runs that build, so content that would take the site over the budget is stopped in review; the deploy job runs it again before anything is uploaded, so a failing build leaves production on its current version.
-The figures below are `npm run build:cloudflare` on 2026-12-23, at 3,136 entities and 2,169 sources in 2 languages; every build prints the current ones.
+The figures below are `npm run build:cloudflare` on 2026-12-23, at 3,359 entities and 2,196 sources in 2 languages; every build prints the current ones.
 Every file is also checked against Cloudflare's 25 MiB limit: one over it fails the build, and one over 80% of it (20 MiB) passes with a warning that names it (`fileSizeCheck`); `npm run data:export` prints the same warning for the files of the open data.
 The data files are written without indentation, which takes a fifth off their size.
 Until data schema version 7 the translations were in `data/archive.json`, which had reached 22.6 MiB; they are now in `data/translations/<language>/<type>.json`, one file per language and record type (`src/lib/content/translation-files.ts` says why by type).
@@ -173,14 +173,14 @@ What is left in it is the English records, 85% of them entities, so the next ste
 
 | | Measured | Limit (Workers Paid) | Used |
 |---|---|---|---|
-| Files per Worker version | 46,530 | 100,000 (budget 90,000) | 46.5%, 43,470 below the budget |
-| Largest file | 24.1 MiB (`data/archive.json`) | 25 MiB | 96% |
-| Total size | 1,801 MiB | none stated | |
+| Files per Worker version | 50,518 | 100,000 (budget 90,000) | 50.5%, 39,482 below the budget |
+| Largest file | 10.3 MiB (`data/archive.json`) | 25 MiB | 41% |
+| Total size | 1,872 MiB | none stated | |
 | `_redirects` static and dynamic rules | 43 | 2,000 and 100 | 2% |
 | `_headers` rules | 23 | 100 | 23% |
 | `run_worker_first` entries | 29 | 100 | 29% |
 
-The largest file is now the nearer limit: `data/archive.json` holds every record, so it grows with each one, and a build fails once it passes 25 MiB.
+The file count is the nearer limit again, since the translations left `data/archive.json`.
 
 Workers Free allows 20,000 files, so the site needs Workers Paid.
 The limits were read from <https://developers.cloudflare.com/workers/platform/limits/#static-assets> on 2026-12-15 ("Files per Worker version: 20,000 Free, 100,000 Paid"; Wrangler 4.34.0 or later is needed for the higher limit, and this repository pins 4.171.0).
@@ -190,17 +190,17 @@ What the files are, by category:
 
 | Files | What | Requested by |
 |---|---|---|
-| 11,105 | Pages, `.html`, half in each language | Browsers and crawlers |
-| 11,104 | Page payloads, `<page>.txt` | The router, for a click on a link that was not prefetched |
-| 10,838 | Search fragments, `/pagefind/fragment` | Search, one per result shown |
-| 6,043 | Kaalchakra entry files, `/data/kaalchakra` and `/data/hi/kaalchakra` | The Kaalchakra, when an entry is opened |
-| 5,424 | Markdown renditions, `.md` | Agents (content negotiation and `rel="alternate"`) |
+| 11,609 | Pages, `.html`, half in each language | Browsers and crawlers |
+| 11,608 | Page payloads, `<page>.txt` | The router, for a click on a link that was not prefetched |
+| 12,880 | Search fragments, `/pagefind/fragment` | Search, one per result shown |
+| 6,720 | Kaalchakra entry files, `/data/kaalchakra` and `/data/hi/kaalchakra` | The Kaalchakra, when an entry is opened |
+| 5,674 | Markdown renditions, `.md` | Agents (content negotiation and `rel="alternate"`) |
 | 1,320 | Per-segment payloads, three per page that links prefetch: `__next._tree.txt`, the layout's `__next.$d$lang.txt` and the page's `__next.….__PAGE__.txt` | The router, to prefetch a link in view (after a `HEAD` of the page) |
-| 696 | The rest of the search index, Open Graph images, whole-archive open data, scripts, styles, fonts, feeds and sitemaps | Browsers, crawlers, link previews |
+| 707 | The rest of the search index, Open Graph images, whole-archive open data, scripts, styles, fonts, feeds and sitemaps | Browsers, crawlers, link previews |
 
 A record costs 9 files: in each of two languages a page, its page payload and a search fragment, plus a Markdown rendition and its Kaalchakra entry file per translated language.
 A source costs 7: the same without the entry files.
-The room below the budget is 4,830 more records, or 3,140 if sources keep growing with them at today's rate (0.69 sources a record).
+The room below the budget is 4,380 more records, or 2,900 if sources keep growing with them at today's rate (0.65 sources a record).
 A third language would add about 4 files a record.
 Wrangler's own line, "Read N files from the assets directory", counts directories as well; the limit applies to files.
 
@@ -235,7 +235,7 @@ The prefetched column is the best case, a link that had been in view for seconds
 ### Files the build removes
 
 No browser asks for the segment files of a page that no link prefetches, so `build-cloudflare.ts` removes them for every page under `/archive` and `/sources`, in every language (`removeUnprefetchedSegments`, `UNPREFETCHED_SECTIONS`).
-That was 31,992 files, 41% of the export, on 2026-12-23.
+That was 33,504 files, 40% of the export, on 2026-12-23.
 Pages, page payloads, Markdown, data and search files are not touched.
 The build first reads the links in every page's payload and fails, removing nothing, if one would still prefetch such a page; the fix is `prefetch={false}` on that `<Link>`.
 A link that a client component renders in the browser is not in a payload.
@@ -254,7 +254,7 @@ The e2e test "soft navigation and link prefetching ask only for files the host s
 
 In order of preference:
 
-1. Serve the search fragments (`/pagefind/fragment`, 23% of the files) from bundles through the Worker, or from R2. Pagefind 1.6 has no option to write fewer fragments. It would take a record from 9 files to 7 and a source from 7 to 5. The cost is a billed Worker request per search result shown, and its latency.
+1. Serve the search fragments (`/pagefind/fragment`, 25% of the files) from bundles through the Worker, or from R2. Pagefind 1.6 has no option to write fewer fragments. It would take a record from 9 files to 7 and a source from 7 to 5. The cost is a billed Worker request per search result shown, and its latency.
 2. Move the alias redirects out of `_redirects` only if they pass 2,000: the Worker already holds them, and Bulk Redirects is the zone-level alternative.
 
 Considered on 2026-12-23 and not chosen, for the segment files of records:
@@ -388,11 +388,13 @@ Rollback to Vercel works only while Vercel is still deploying `main`, so keep th
 ## Production checks
 
 Cutover was done on 2026-12-06 with Option A: the Worker route `www.thebharatrepo.com/*`.
-The apex stays on Vercel, which redirects it to `www`; the Worker has no apex redirect of its own, so do not route the apex to it.
+The apex is redirected to `www` by a zone redirect rule, "Apex to www (308)" (Rules, Redirect Rules), which keeps the path and the query and answers before any origin is asked.
+It was added on 2026-12-23, when the Vercel project that did this until then was paused and the apex answered 503.
+The Worker has no apex redirect of its own, so do not route the apex to it, and keep the apex DNS record proxied, or the rule sees no traffic.
 
 - `scripts/verify-production.sh <base-url>` checks a deployed site as a browser and an agent use it: Markdown requests first, then every page type in both languages must come back to a browser as a styled HTML document; the Markdown negotiation, the agent discovery files, OAuth metadata, the MCP server and the entity count.
 - The `deploy-cloudflare` CI job runs it after every deploy. If it fails twice, the job runs `wrangler rollback` and fails, so a bad deploy is live for a few minutes at most.
-- `.github/workflows/production-monitor.yml` runs it every 30 minutes. A failure there means something outside the code changed (a zone setting, DNS, the route, a cache rule).
+- `.github/workflows/production-monitor.yml` runs it every 30 minutes. It also checks that the apex redirects to `www` with its path and query. A failure there means something outside the code changed (a zone setting, DNS, the route, a cache rule).
 - Runs on `main` are never cancelled by a newer push (they queue), so the latest green commit always reaches production.
 - Zone settings that matter: Browser Cache TTL "Respect Existing Headers" (a fixed TTL made browsers keep the 6 Dec 2026 plain-text pages for hours); no cache rule that caches HTML; AI Crawl Control allowing every crawler.
 
