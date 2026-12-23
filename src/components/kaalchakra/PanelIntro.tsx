@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import GradeBadge from '@/components/GradeBadge';
+import enLabels from '@/i18n/messages/en/labels.json';
 import type { View } from './shared';
 
 /**
@@ -66,11 +67,11 @@ export default function PanelIntro({ view, total, methodologyHref = '/methodolog
         </p>
       )}
       <div style={{ display: 'grid', gap: 6, marginTop: 12 }}>
-        <GradeBadge grade="A" />
-        <GradeBadge grade="B" />
-        <GradeBadge grade="C" />
-        <GradeBadge grade="D" />
-        <GradeBadge grade="E" />
+        <GradeBadge grade="A" t={enLabels} />
+        <GradeBadge grade="B" t={enLabels} />
+        <GradeBadge grade="C" t={enLabels} />
+        <GradeBadge grade="D" t={enLabels} />
+        <GradeBadge grade="E" t={enLabels} />
       </div>
       <p style={{ marginTop: 14 }}>
         <Link href={methodologyHref}>Read the full methodology</Link>

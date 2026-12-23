@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { epicGraph } from '../content/__fixtures__/fixture-epic';
 import { loadContentUncached } from '../content/load';
 import { localizeGraph } from '../content/translations';
-import { FACET_OPTIONS } from './facets';
+import { FACET_VALUES } from './facets';
 import { LINEAGE_NAME_KIND, lineageNameRecords } from './lineage-names';
 import { exactHash, exactKey, lookupValues } from './normalise';
 import { HOUSE_FILTER } from './pagefind';
@@ -45,7 +45,7 @@ describe('search records of name-only lineage members', () => {
       expect(r.filters.exact).toContain(nameOnly);
       for (const other of [title, alias, shared]) expect(r.filters.exact).not.toContain(other);
     }
-    expect(FACET_OPTIONS.kind.map((o) => o.value)).toContain(LINEAGE_NAME_KIND);
+    expect(FACET_VALUES.kind).toContain(LINEAGE_NAME_KIND);
   });
 
   it('is one record for a name several lineages of one house give', () => {
