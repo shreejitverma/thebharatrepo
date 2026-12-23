@@ -1,0 +1,84 @@
+id: event.bhishma-made-commander
+type: event
+kind: event
+names:
+  en: Bhishma is made commander and the armies camp at Kurukshetra
+  iast: Bhīṣmābhiṣecana
+  native: भीष्माभिषेचन
+  alternates:
+    - Bhishma's consecration as commander
+    - Bhishma Abhishechana
+summary: >-
+  In the Udyoga Parvan of the Mahabharata, the Pandavas choose Dhrishtadyumna as commander and camp by the Hiranvati
+  at Kurukshetra. Duryodhana asks Bhishma to lead his army. Bhishma accepts, saying that he will not kill the sons of
+  Pandu but will kill ten thousand warriors a day, and Karna swears not to fight while he lives. Balarama and Rukmin
+  stay out of the war.
+summaries:
+  kids: >-
+    Both armies marched to the plain of Kurukshetra. The Pandavas chose Dhrishtadyumna to lead them. Duryodhana chose
+    his great-uncle Bhishma. Bhishma agreed to lead but said he would never kill the Pandavas. Karna was angry with
+    Bhishma and would not fight as long as he was in command.
+  teen: >-
+    Duryodhana gets his greatest general on conditions that weaken him. Bhishma calls the Pandavas as dear to him as
+    the Kauravas and will spare them; Karna refuses to serve beside him. Balarama loves both Bhima and Duryodhana as
+    pupils and goes on pilgrimage so that he need not watch the Kurus perish.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Asked for a commander, Sahadeva names Virata, Nakula Drupada, Arjuna Dhrishtadyumna and Bhima Shikhandi;
+      Yudhishthira leaves it to Krishna. Later seven commanders are consecrated, with Dhrishtadyumna over all, Arjuna
+      as chief of the commanders and Krishna to guide Arjuna.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.8-37" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-14" }
+  - text: >-
+      Bhishma tells Duryodhana that the Pandavas are to him as the Kauravas are; he will fight as he agreed and kill
+      ten thousand warriors at a time but not the sons of Pandu, and either he or Karna must fight first. Karna says
+      that he will not fight while Bhishma lives.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.153.16-25" }
+  - text: >-
+      When Bhishma is consecrated blood and mud rain from a clear sky, the earth shakes and jackals howl; Duryodhana
+      goes to Kurukshetra with Karna and lays out a camp like Hastinapura.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.153.26-35" }
+  - text: >-
+      Balarama says that he has begged Krishna to treat both sides alike, that Bhima and Duryodhana are both his
+      pupils in the mace, and leaves for the fords of the Sarasvati. Rukmin offers to help Arjuna if he is afraid and
+      is turned away, and Duryodhana refuses him too.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.24-34" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.155.17-36" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.1" }
+sequence: { corpus: mahabharata, book: 5, order: 149 }
+relations:
+  - { kind: related-to, target: text.mahabharata }
+  - { kind: related-to, target: person.bhishma }
+  - { kind: related-to, target: person.duryodhana }
+  - { kind: related-to, target: person.karna }
+  - { kind: related-to, target: person.dhrishtadyumna }
+  - { kind: related-to, target: person.yudhishthira }
+  - { kind: related-to, target: person.krishna }
+  - { kind: related-to, target: person.arjuna }
+  - { kind: related-to, target: person.balarama }
+  - { kind: related-to, target: person.rukmin }
+  - { kind: related-to, target: person.shikhandi }
+  - { kind: related-to, target: polity.kuru-kingdom }
+  - { kind: succeeded, target: event.kunti-meets-karna }
+  - { kind: preceded, target: event.kurukshetra-war }
+tags:
+  - mahabharata
+  - udyoga
+  - war
+  - bhishma
+review:
+  status: draft
+  author: claude-opus-5-6
