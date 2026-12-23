@@ -362,7 +362,8 @@ Steps 1 to 3 change nothing for visitors.
 1. Deploy the current `main` from a laptop, with the commands under step 5 of [One-time setup](#one-time-setup), and confirm that it is the active version: Workers & Pages, `thebharatrepo`, Deployments shows the commit in the version's message.
    Do not wait for a green `deploy-cloudflare` job: while `www` is not on the Worker, its production check fails and it rolls the Worker back to the previous version.
    A merge to `main` before step 4 is rolled back in the same way, so deploy from the laptop again after one.
-   A new Worker also needs `OAUTH_SIGNING_KEY` ([Secrets and owner steps](#secrets-and-owner-steps)), or the OAuth metadata answers 503 and the production check fails even with the hostname attached.
+   A new Worker also needs `OAUTH_SIGNING_KEY` ([Secrets and owner steps](#secrets-and-owner-steps)), or the OAuth metadata answers 503 and the production check cannot pass even with the hostname attached.
+   It does not fail promptly either: the 503 carries `Retry-After: 3600`, which the check's `curl --retry` obeys, so the check waits for hours and `deploy-cloudflare` reaches its 40-minute limit before it can roll back.
 2. Verify on the workers.dev address against `next start`, from a checkout of the deployed commit, with no `CONTENT_ROOTS`:
 
    ```sh
@@ -507,7 +508,7 @@ npx wrangler secret put OAUTH_PREVIOUS_KEYS   # paste: [<output of `npx tsx scri
 npx tsx scripts/oauth-keygen.ts | npx wrangler secret put OAUTH_SIGNING_KEY
 ```
 
-The deploy job does not set or need these secrets; a Worker deployed without them is fully functional except for OAuth.
+The deploy job does not set these secrets, but its production check needs `OAUTH_SIGNING_KEY` ([Attaching the hostname again](#attaching-the-hostname-again), step 1); a Worker deployed without them is fully functional except for OAuth.
 On 2026-12-23 production had both signing keys set (`/.well-known/jwks.json` listed a key and the bot key directory was signed); `wrangler.jsonc` binds no `OAUTH_KV`.
 
 ### DNS-AID
