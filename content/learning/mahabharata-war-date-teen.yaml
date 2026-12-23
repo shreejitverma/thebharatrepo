@@ -1,0 +1,158 @@
+id: learn.mahabharata-war-date-teen
+title: Can the Mahabharata war be dated?
+level: teen
+audience: Ages 13 to 17, in class or at home
+summary: >-
+  The Mahabharata tells of an eighteen-day war at Kurukshetra.
+  People have tried to date it with pottery, old texts, calendar eras and computer models of the sky, and their answers are far apart.
+  This path does not choose between them.
+  Look at the evidence behind each answer, ask what it can show, and find out what would change the picture.
+# No focus: a chosen span would read as the archive's own date for the war. The placement is the span of the steps.
+goals:
+  - Tell apart the date of a poem, the date of a settlement and the date of an event.
+  - State each of the four positions in the archive's debate fairly, with its evidence and an objection to it.
+  - Explain what a piece of evidence shows directly and what has to be added to reach a date for the war.
+  - Describe a discovery that would change the discussion.
+steps:
+  - entity: event.kurukshetra-war
+    title: One question, several answers
+    note: >-
+      The summary gives several dates, and each rests on a different kind of evidence.
+      Make a table with three columns: who proposes the date, what they use, and what that evidence can show.
+      Then open the full entry and follow the link under Debates.
+      The debate page sets out four positions.
+      Keep it open as you work through the steps.
+  - entity: text.mahabharata
+    title: The date of a poem
+    note: >-
+      John Brockington places the compilation of the surviving Sanskrit poem between about 400 BCE and 400 CE.
+      One position in the debate, graded B, argues that a poem that grew over centuries cannot give a calendar date for one battle.
+      The objection is that a long period of growth does not rule out an older memory of a real conflict.
+      Which part of this is about the text, and which is about the war?
+  - entity: polity.kuru-kingdom
+    title: Names in older texts
+    note: >-
+      Late Vedic texts praise the Kuru realm and its king Parikshit, whose name also appears in the epic.
+      Michael Witzel uses them to reconstruct an early Kuru state.
+      This supports the position, graded C, that sets a possible Kuru conflict at about 1200 to 800 BCE.
+      The objection is that royal names could live on in memory while the plot took shape centuries later.
+  - entity: site.hastinapura
+    title: Pottery in the ground
+    note: >-
+      B. B. Lal excavated Hastinapura, a city named in the epic, from 1950 to 1952.
+      He found an Iron Age settlement with Painted Grey Ware, and a flood deposit at its end.
+      Every position in the debate accepts this settlement.
+      Lal linked it to the setting of an early Kuru conflict.
+      What can a layer of pottery tell you about the people who lived there, and what can it leave out?
+  - entity: artifact.aihole-inscription
+    title: A count carved in stone
+    note: >-
+      The poet Ravikirti dated this inscription in two ways.
+      He counted 3,735 years since the Bharata war, and he gave the year as 556 in the Shaka era, which is 634 to 635 CE.
+      Counting back from 634 CE leads to 3102 BCE.
+      The stone shows how the war was dated in Ravikirti's time.
+      What else would you want to know before using it to date the war itself?
+  - entity: event.kali-yuga-epoch
+    title: The turn of an age
+    note: >-
+      Tradition links the war to the start of Kali Yuga.
+      One reckoning puts the war in 3102 BCE, and another counts back 36 years from Krishna's departure to 3138 BCE.
+      Varahamihira's reckoning gives about 2449 BCE.
+      Grade D tells you that these are traditional reckonings.
+      Historians of astronomy object that the 3102 BCE epoch is first recorded in 499 CE and looks like a backward calculation.
+  - article: literature/mahabharata
+    title: Skies on a computer
+    note: >-
+      Read the section on astronomical reconstructions.
+      Treating the epic's sky descriptions as real observations, B. N. Narahari Achar reached 3067 BCE and Ashok K. Bhatnagar 1793 BCE.
+      The objection is that the descriptions conflict, so each model has to choose among them.
+      The debate grades this position E, for speculative.
+      Now complete your table and return to the debate page.
+      Under "What would change this", which discovery would you most like someone to make?
+quiz:
+  - id: poem-date
+    question: Brockington dates the surviving Sanskrit Mahabharata to about 400 BCE to 400 CE. What does this range date?
+    choices:
+      - text: The fighting at Kurukshetra
+        explanation: A poem can tell of things older than itself, so its own date does not carry over to the events in it.
+      - text: The compilation of the poem that survives
+        correct: true
+        explanation: The range comes from studying the text, so it says when the text took shape.
+      - text: The Painted Grey Ware settlement at Hastinapura
+        explanation: Archaeologists date the settlement from its layers. It is older than this range.
+    sources:
+      - { id: src.brockington-1998-sanskrit-epics, locator: "p. 26" }
+  - id: pottery
+    question: What does the Painted Grey Ware layer at Hastinapura show directly?
+    choices:
+      - text: People lived at Hastinapura in the Iron Age.
+        correct: true
+        explanation: Lal recorded the pottery and other remains of a settlement. Every position in the debate accepts this.
+      - text: An army destroyed Hastinapura.
+        explanation: Lal found a flood deposit at the end of this settlement.
+      - text: Yudhishthira ruled at Hastinapura.
+        explanation: The pottery names no ruler. Linking the layer to people in the epic takes a further argument.
+    sources:
+      - { id: src.lal-1955-excavation-hastinapura, locator: "Stratigraphy, Period II; pp. 147-151" }
+  - id: aihole-count
+    question: What is the Aihole inscription direct evidence for?
+    choices:
+      - text: What an eyewitness saw at Kurukshetra
+        explanation: By its own count, the inscription was made 3,735 years after the war.
+      - text: The year in which the Mahabharata was finished
+        explanation: The inscription counts years from the war. It does not say when the poem was completed.
+      - text: How a poet in 634 to 635 CE counted the years since the war
+        correct: true
+        explanation: >-
+          Ravikirti gives the count beside a Shaka year, so we know when he used it.
+          It matches the Kali epoch of 3102 BCE that Aryabhata used.
+    sources:
+      - { id: src.balogh-2026-aihole-inscription, locator: "vv. 33-34" }
+      - { id: src.kielhorn-1900-aihole-inscription, locator: "verses 33-34" }
+  - id: thirty-six-years
+    question: How does one traditional reckoning arrive at 3138 BCE for the war?
+    choices:
+      - text: It counts back 36 years from Krishna's departure at the start of Kali Yuga.
+        correct: true
+        explanation: >-
+          The Mausala Parva places the end of Krishna's clan in the thirty-sixth year after the war.
+          Counting 36 years back from 3102 BCE gives 3138 BCE.
+      - text: It counts 2,526 years back from the Shaka era.
+        explanation: That is Varahamihira's reckoning for Yudhishthira, which gives about 2449 BCE.
+      - text: It adds up the ages of the layers at Hastinapura.
+        explanation: The layers belong to archaeology. This reckoning uses the epic and the Kali epoch.
+    sources:
+      - { id: src.doniger-2022-after-the-war, locator: "Book 16, ch. 1" }
+      - { id: src.bhatnagar-2017-date-mahabharata-war, locator: "section 5, Discussion" }
+  - id: sky-models
+    question: Achar and Bhatnagar both used sky software. What reason does the debate give for their different dates?
+    choices:
+      - text: They worked from two different epics.
+        explanation: Both worked with sky descriptions in the Mahabharata.
+      - text: They chose and interpreted the epic's verses differently.
+        correct: true
+        explanation: >-
+          The debate notes that the omens in the text conflict with one another.
+          Each model has to select or reinterpret verses, and the date depends on those choices.
+      - text: One of them counted years from the Shaka era.
+        explanation: Both dates come from matching descriptions of the sky. The Shaka era belongs to Varahamihira's reckoning.
+    sources:
+      - { id: src.bhatnagar-2017-date-mahabharata-war, locator: "pp. 369-394, sections 5-6" }
+      - { id: src.achar-2018-date-mahabharata-war-correspondence, locator: "pp. 108-115" }
+  - id: shared-ground
+    question: Which statement does the debate page list as accepted by every position?
+    choices:
+      - text: The war took place at the start of Kali Yuga.
+        explanation: This belongs to the traditional reckoning, and even there the dates differ.
+      - text: The sky descriptions were written down by eyewitnesses.
+        explanation: This is an assumption of the astronomical reconstructions, and textual scholars question it.
+      - text: No known inscription from the time of the war directly records it.
+        correct: true
+        explanation: >-
+          The debate page lists this under "What every position accepts".
+          An independently dated inscription that named the Kuru rulers and the conflict would give the discussion an anchor.
+    sources:
+      - { id: src.brockington-1998-sanskrit-epics, locator: "p. 26" }
+      - { id: src.thapar-2002-early-india, locator: "ch. 4, pp. 120-133" }
+tags: [mahabharata, chronology, evidence, debate]
+review: { status: draft, author: "claude-opus-5-6" }
