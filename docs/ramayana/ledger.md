@@ -57,7 +57,7 @@ Every sweep was reviewed by an agent that had not built it, and each method note
 | [`adhyatma`](tellings/adhyatma.md) | Baij Nath, 1913 | 603 | 503 | 472 | 365 | 11 | 96 |
 | [`bhavabhuti-uttararamacarita`](tellings/bhavabhuti-uttararamacarita.md) | Belvalkar, 1915 | 138 | 110 | 56 | 31 | 1 | 24 |
 | [`dasaratha-jataka`](tellings/dasaratha-jataka.md), Jataka 461 | Fausboll, vol. 4 | 30 | 17 | 18 | 6 | 3 | 9 |
-| [`paumacariya`](tellings/paumacariya.md), Vimalasuri, uddesas 1-59 | Jacobi, Part I | 751 | 137 | 451 | 38 | 40 | 373 |
+| [`paumacariya`](tellings/paumacariya.md), Vimalasuri, uddesas 1-59 | Jacobi, Part I | 751 | 138 | 451 | 38 | 40 | 373 |
 
 The vulgate's locators are at sarga level, because its verse numbers drift from the e-texts' by one in places; six unnumbered interpolated sargas are cited to the sarga before them.
 The Raghuvamsha's verse numbers are those of the standard Sanskrit text, since Johnstone's translation prints none.
