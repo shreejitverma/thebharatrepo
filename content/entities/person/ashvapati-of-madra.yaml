@@ -38,6 +38,14 @@ bonds:
     speaker: person.markandeya
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.21-22" }
+  - bond: boon-from
+    target: person.savitri-goddess
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.277.13-20" }
+    note: >-
+      A radiant daughter, by Brahma's word.
 tags:
   - mahabharata
   - sub-tale

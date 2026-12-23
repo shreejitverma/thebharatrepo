@@ -1,0 +1,77 @@
+id: person.usha-daughter-of-bana
+type: person
+kind: person
+names:
+  en: Usha (daughter of Bana)
+  iast: Uṣā Bāṇaputrī
+  native: उषा
+  shared:
+    - Usha
+  qualifier: "asura princess of Shonitapura who loves Aniruddha"
+summary: >-
+  Usha is the daughter of the asura Bana. Uma promises her that the man who comes to her in a dream will be her
+  husband. Her friend, the apsaras Chitralekha, finds out that he is Krishna's grandson Aniruddha and carries
+  him to her through the air, and their secret love brings Krishna's war on her father.
+datings:
+  - { profile: mbh-war, phase: pandava-generation }
+claims:
+  - text: >-
+      Watching Shiva and Uma at play by a river, she wishes for such happiness. Uma tells her that a man will
+      come to her in a dream on the twelfth of Vaishakha and that he will be her husband. It happens as
+      foretold; she wakes weeping, sure that she has disgraced her family, and her friends remind her of the
+      goddess's words.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.9-44" }
+  - text: >-
+      Chitralekha paints the leading gods, asuras, serpents and men in seven days and unrolls the cloth before
+      her, and Usha knows Aniruddha at once. Chitralekha flies to Dvaraka, makes herself unseen and brings him
+      to Usha's rooms.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.61-87" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.1-9" }
+  - text: >-
+      The guards find the two together and Bana sends his army against Aniruddha. After Bana's defeat Krishna
+      has Aniruddha mount Garuda with the danava girl, and they set out for Dvaraka. The critical text describes
+      no wedding, and earlier gives Aniruddha another bride, Rukmin's granddaughter.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 108.10-18" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 113.5-6" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 89.9-12" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.9" }
+relations:
+  - { kind: related-to, target: text.harivamsha, note: "Tells her story (HV 107-108)." }
+bonds:
+  - bond: child-of
+    target: person.bana-son-of-bali
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.9" }
+  - bond: spouse-of
+    target: person.aniruddha
+    status: foretold
+    telling: harivamsha-ce
+    speaker: person.uma
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 107.15" }
+    note: >-
+      Uma says the man of the dream will be Usha's husband; the narrator tells of their secret union (HV
+      108.11-12) and of no wedding.
+tags:
+  - mahabharata
+  - asura
+  - harivamsha
+  - women
+review:
+  status: draft
+  author: claude-opus-5-6

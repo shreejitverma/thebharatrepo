@@ -1,0 +1,100 @@
+id: person.narayana-seer
+type: person
+kind: person
+names:
+  en: Narayana (the seer)
+  iast: Nārāyaṇa (Ṛṣi)
+  native: नारायण
+  shared:
+    - Narayana
+  qualifier: "seer of Badari, son of Dharma, born as Krishna"
+summary: >-
+  Narayana is the seer who practises austerity with Nara at Badari in the Himalaya. The epic holds this seer
+  to be the god Narayana himself, born as a son of Dharma, and says that he was born among men as Krishna.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Bhishma says that Narayana, the self of all, was born in four forms as Dharma's son in a Krita age under
+      the first Manu: Nara, Narayana, Hari and Krishna. The first two went to Badari. Narada, who wonders whom
+      such beings can be worshipping, later stays in their hermitage for a thousand years of the gods.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-20" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.332.25-26" }
+  - text: >-
+      Vyasa tells Ashvatthaman that Narayana stood on Mount Mainaka with his arms raised, living on air, for
+      sixty-six thousand years, and then for twice as long again, until he saw Shiva and praised him. Shiva
+      granted that no being and no weapon would overcome him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.51-78" }
+  - text: >-
+      Krishna tells Arjuna that the lance Rudra threw at Daksha's sacrifice flew on to Badari and struck
+      Narayana on the breast. Rudra attacked, and Narayana seized him by the throat, which has been dark since.
+      Brahma made peace between them, and each kept the other's mark: the lance's scar is the Shrivatsa.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.330.43-65" }
+  - text: >-
+      Bhishma warns Duryodhana that the two seers once passed through Brahma's assembly in their own light, that
+      Indra asked for their help and beat the asuras with them, and that Krishna is this Narayana and Arjuna
+      this Nara.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.2-13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.48.18-20" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.17.18" }
+relations:
+  - { kind: related-to, target: site.badari, note: "The hermitage he shares with Nara." }
+  - { kind: related-to, target: text.narayaniya, note: "The teaching he gives Narada there." }
+bonds:
+  - bond: child-of
+    target: person.dharma
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-9" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.17" }
+  - bond: child-of
+    target: person.dharma
+    role: father
+    parentage: unstated
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.51" }
+  - bond: incarnation-of
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.321.8-9" }
+  - bond: devotee-of
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.62-72" }
+  - bond: boon-from
+    target: person.shiva
+    telling: mbh-ce
+    speaker: person.vyasa
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.172.73-78" }
+    note: >-
+      That nobody and no weapon will overcome him.
+tags:
+  - mahabharata
+  - rishi
+  - badari
+  - vishnu
+  - deity
+review:
+  status: draft
+  author: claude-opus-5-6

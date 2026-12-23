@@ -1,0 +1,73 @@
+id: person.pulaha
+type: person
+kind: person
+names:
+  en: Pulaha
+  iast: Pulaha
+  native: पुलह
+  qualifier: "mind-born son of Brahma, father of the wild animals"
+summary: >-
+  Pulaha is one of the great seers born from the mind of Brahma. The list of births makes him the father of
+  deer, lions, tigers and the kimpurushas, and the Narayaniya counts him among the seven who composed the first
+  treatise on dharma.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      The list of births names six mind-born sons of Brahma: Marichi, Atri, Angiras, Pulastya, Pulaha and Kratu.
+      The offspring of Pulastya are rakshasas, monkeys and kinnaras; those of Pulaha are deer, lions, tigers and
+      kimpurushas.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.4-7" }
+  - text: >-
+      When Parashara burns the rakshasas in a sacrifice to avenge his father, Pulaha comes with Atri, Pulastya
+      and Kratu to save them. Pulastya speaks for them, and Parashara ends the rite.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.172.8-15" }
+  - text: >-
+      Bhishma names him among the seven Chitrashikhandins, who worshipped Narayana for a thousand years of the
+      gods and with one mind made a treatise of a hundred thousand verses on dharma, wealth, pleasure and
+      release.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.322.26-36" }
+  - text: >-
+      In the Harivamsha Sanatkumara says that the prajapati Kardama, whose fathers in heaven are the Susvadhas,
+      sprang from Pulaha.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 13.58-59" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.10" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.29" }
+relations:
+  - { kind: related-to, target: text.narayaniya, note: "Tells of the treatise of the seven seers (12.322)." }
+bonds:
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.10" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.60.4" }
+  - bond: child-of
+    target: person.brahma
+    role: father
+    parentage: emanation
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 1.29" }
+tags:
+  - mahabharata
+  - rishi
+  - prajapati
+review:
+  status: draft
+  author: claude-opus-5-6

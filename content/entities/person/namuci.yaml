@@ -1,0 +1,89 @@
+id: person.namuci
+type: person
+kind: person
+names:
+  en: Namuci
+  iast: Namuci
+  native: नमुचि
+  alternates:
+    - Namuchi
+  qualifier: "asura beheaded by Indra with foam, against a sworn pact"
+summary: >-
+  Namuci is an asura whom Indra swears not to kill with anything wet or dry, by night or by day. Indra keeps the
+  words and breaks the friendship: he makes a mist and cuts off Namuci's head with the foam of water. The head
+  follows him, crying out against him, until he bathes in the river Aruna.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Vaishampayana tells that Namuci, afraid of Indra, had hidden in the rays of the sun, and that Indra made
+      friends with him by the pact and then killed him. The severed head went after Indra, calling him a sinner
+      who had killed a friend. Brahma sent him to the Aruna, where he was freed of the guilt, and the head
+      bathed there too and won undying worlds.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.42.28-37" }
+  - text: >-
+      Duryodhana, urging his father to act against the Pandavas, takes the deed as a model: Indra made a pact of
+      peace and cut off Namuci's head, and that is his approved and lasting way with an enemy.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.50.20" }
+  - text: >-
+      Bhishma repeats a talk in which Indra finds Namuci bound, fallen and without fortune, and asks whether
+      he grieves. Namuci answers that grief wastes the body and pleases enemies, that one ruler alone directs
+      every being, and that he goes where he is sent, as water runs downhill.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.219.1-8" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.3.152" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.77" }
+relations:
+  - { kind: related-to, target: text.mokshadharma-parvan, note: "His talk with Indra is told there (12.219)." }
+bonds:
+  - bond: child-of
+    target: person.danu
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.59.21-22" }
+  - bond: child-of
+    target: person.viprachitti
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 3.75-77" }
+  - bond: kin-of
+    target: person.maya-danava
+    relation: sibling
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.219.39" }
+  - bond: sworn-friend-of
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.42.29-30" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.42.31" }
+  - bond: slain-by
+    target: person.indra
+    telling: mbh-ce
+    speaker: person.indra
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.99.48-49" }
+tags:
+  - mahabharata
+  - asura
+  - danava
+review:
+  status: draft
+  author: claude-opus-5-6

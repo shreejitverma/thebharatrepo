@@ -1,0 +1,68 @@
+id: person.vena
+type: person
+kind: person
+names:
+  en: Vena
+  iast: Vena
+  native: वेन
+  qualifier: "lawless king killed by the seers, father of Prithu"
+summary: >-
+  Vena is a king ruled by love and hate, who breaks the law among his people until the seers kill him with
+  blades of kusha grass charged with mantras. From his body they then churn a successor: Vena's right hand
+  gives them Prithu, whom gods and seers then consecrate as king.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.13" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Bhishma sets the beginning of kingship, with Vena and Prithu, in the Krita age. The text does not say which
+      cycle of ages it means; this range is the Krita (Satya) Yuga of the present, 28th mahayuga in the standard
+      4:3:2:1 scheme. It places the figure's part in the story and is not a date for the text.
+claims:
+  - text: >-
+      Bhishma tells Vena's story when Yudhishthira asks how kingship began. Vena's mother is Sunitha, a
+      mind-born daughter of Death. After killing him the seers churn his right thigh, from which comes a short
+      dark man whom they tell to sit down, and Bhishma derives the Nishadas from him.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.99-103" }
+  - text: >-
+      In the Harivamsha he is the son of Anga and Sunitha. He forbids sacrifice, saying that he is himself the
+      one to worship, the worshipper and the rite. When Marichi and the other seers warn him he laughs and asks
+      who else makes the law.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 5.1-13" }
+  - text: >-
+      There the seers hold him down as he struggles and churn first his left thigh and then his right hand. Once
+      Prithu is born Vena goes to heaven, saved by a good son from the hell called Put.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 5.14-24" }
+  - text: >-
+      The verse genealogy of the Adi Parvan has a Vena among the ten children of Manu, the ancestor of the
+      kings. It does not connect the two.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.70.13-14" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.99" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.19" }
+tags:
+  - mahabharata
+  - king
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

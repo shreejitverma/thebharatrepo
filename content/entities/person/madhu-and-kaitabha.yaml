@@ -1,0 +1,107 @@
+id: person.madhu-and-kaitabha
+type: person
+kind: person
+names:
+  en: Madhu and Kaitabha
+  iast: Madhu-Kaiṭabha
+  native: मधुकैटभ
+  alternates:
+    - Kaitabha
+    - Madhu-Kaitabha
+  shared:
+    - Madhu
+  qualifier: "two danavas whom Vishnu kills at the beginning of creation"
+summary: >-
+  Madhu and Kaitabha are two danavas who come upon Brahma on his lotus while Vishnu sleeps on the waters. In
+  one account they frighten him, in another they steal the Vedas from him. Vishnu kills them both, and Bhishma
+  explains Vishnu's name Madhusudana by the death of Madhu.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.326.94" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Narayana says that he brought back the lost Vedas in a Krita age of old, and the same teaching tells their
+      theft as the deed of Madhu and Kaitabha (12.335). The text does not say which cycle of ages it means; this
+      range is the Krita (Satya) Yuga of the present, 28th mahayuga in the standard 4:3:2:1 scheme. It places
+      the figures' part in the story and is not a date for the text.
+claims:
+  - text: >-
+      Markandeya tells how they frighten Brahma until his shaking of the lotus stalk wakes Vishnu. When he
+      offers them a boon they laugh and offer him one, and he asks to be able to kill them. They agree, if it is
+      done where nothing is covered and if they may become his sons. He finds no uncovered place but his own
+      thighs, and beheads them there with his discus.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.194.13-30" }
+  - text: >-
+      In the Narayaniya they arise from two drops of water on the lotus, Madhu of darkness and Kaitabha of
+      passion. They snatch the Vedas from Brahma and take them to the underworld. Vishnu, with the head of a
+      horse, brings the Vedas back, and when the two come for him he fights and kills them.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.21-27" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.335.52-66" }
+  - text: >-
+      In the Harivamsha the Earth says that they came from Vishnu's ears and that Brahma named them, Madhu for
+      the softer and Kaitabha for the harder. After a fight of thousands of years they ask to die where the
+      earth is not flooded, and to be Vishnu's sons. Their fat covers the earth, which is therefore called
+      Medini.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.14-33" }
+  - text: >-
+      Bhishma, telling Yudhishthira of the creation, names Madhu alone: he is the asura born of darkness whom
+      the god kills to honour Brahma, and gods, danavas and men have called the god Madhusudana since.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.200.14-16" }
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.194.13" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.18" }
+relations:
+  - { kind: related-to, target: artifact.vishnu-arrow-madhu-kaitabha, note: "The Ramayana gives the arrow that was made to kill them." }
+  - { kind: related-to, target: text.narayaniya, note: "Tells their theft of the Vedas (12.335)." }
+bonds:
+  - bond: slain-by
+    target: person.vishnu
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.48.21" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.194.29-30" }
+  - bond: slain-by
+    target: person.vishnu
+    telling: harivamsha-ce
+    speaker: person.bhumi
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 42.30" }
+  - bond: boon-from
+    target: person.vishnu
+    telling: mbh-ce
+    speaker: person.markandeya
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.194.26-28" }
+    note: >-
+      To be killed in an uncovered place, and to become his sons.
+tags:
+  - mahabharata
+  - asura
+  - creation
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

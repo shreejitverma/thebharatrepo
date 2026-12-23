@@ -63,8 +63,7 @@ members:
     link: child
     parent: dharmanetra
     locator: "HV 23.136"
-  - node: kritavirya
-    name: { en: "Kritavirya", iast: "Kṛtavīrya" }
+  - entity: person.kritavirya
     link: child
     parent: kanta-son-of-dharmanetra
     locator: "HV 23.137"
@@ -85,7 +84,7 @@ members:
     locator: "HV 23.137"
   - entity: person.kartavirya-arjuna
     link: child
-    parent: kritavirya
+    parent: person.kritavirya
     locator: "HV 23.137"
   - node: shurasena-son-of-kartavirya
     name: { en: "Shurasena", iast: "Śūrasena" }

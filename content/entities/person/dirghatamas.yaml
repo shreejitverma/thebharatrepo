@@ -1,0 +1,76 @@
+id: person.dirghatamas
+type: person
+kind: person
+names:
+  en: Dirghatamas
+  iast: Dīrghatamas
+  native: दीर्घतमस्
+  qualifier: "blind seer, son of Utathya and Mamata, cursed in the womb"
+summary: >-
+  Dirghatamas, "long darkness", is a seer born blind because he rebuked his uncle Brihaspati from the womb. His
+  own sons set him adrift on the Ganga. King Bali takes him from the river and asks him to give the queen a son,
+  and Bhishma cites the case when the Kuru line is about to end.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Brihaspati forces himself on Mamata, the pregnant wife of his elder brother Utathya. The child in her
+      womb, who has already learned the Veda, tells him that there is no room for two. Brihaspati curses him to
+      enter a long darkness, and he is born blind.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.6-16" }
+  - text: >-
+      His sons, Gautama and others, decide that a blind old man need not be supported, put him in a wooden box
+      and leave him to the Ganga. King Bali finds him floating past and takes him in.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.17-22" }
+  - text: >-
+      Bali asks him to beget sons on the king's wives. Queen Sudeshna, unwilling, sends her nurse's daughter,
+      who bears eleven sons, Kakshivat first, whom the seer claims as his own. When the queen comes herself he
+      touches her limbs, and she bears Anga.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.23-32" }
+  - text: >-
+      Krishna tells Arjuna another end to the story: the blind seer called again and again on the secret name
+      Keshava, got back his sight and was then known as Gautama.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.328.44-50" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.16" }
+relations:
+  - { kind: related-to, target: person.vyasa, note: "Bhishma tells the seer's story to Satyavati before she calls Vyasa (1.98-99)." }
+bonds:
+  - bond: child-of
+    target: person.utathya
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.6-16" }
+  - bond: cursed-by
+    target: person.brihaspati
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.98.14-16" }
+  - bond: cursed-by
+    target: person.brihaspati
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.328.46-48" }
+tags:
+  - mahabharata
+  - rishi
+  - niyoga
+  - angirasa
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,73 @@
+id: person.parvata-seer
+type: person
+kind: person
+names:
+  en: Parvata (the seer)
+  iast: Parvata (Ṛṣi)
+  native: पर्वत
+  shared:
+    - Parvata
+  qualifier: "divine seer, sister's son and companion of Narada"
+summary: >-
+  Parvata is a divine seer, the son of Narada's sister, who travels the worlds with his uncle. The two curse
+  each other over a king's daughter and later take the curses back. Parvata's gift gives King Srinjaya a son
+  whose spittle is gold and who does not live long.
+datings:
+  - { profile: mbh-war, phase: earlier-ages }
+claims:
+  - text: >-
+      Krishna tells how the two agreed to tell each other every wish of their hearts, and how Narada hid his
+      love for King Srinjaya's daughter Sukumari. Parvata saw it and cursed Narada to look like a monkey to
+      his bride and to everybody from the wedding on. Narada cursed him never to reach heaven.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.5-27" }
+  - text: >-
+      Sukumari loved her husband as he was. After wandering the earth Parvata found his uncle in the forest
+      and asked for mercy, and they lifted the curses. When she ran from the shining stranger, Parvata told
+      her that this was Narada, her husband.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.28-41" }
+  - text: >-
+      Narada adds that Srinjaya asked for a son to match Indra. Parvata granted him, but said that the boy
+      would not live long, since the wish was aimed at Indra. Indra's thunderbolt killed the boy in the shape
+      of a tiger, and Narada brought him back to life.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.31.4-41" }
+  - text: >-
+      He comes with Vyasa and Narada to the Pandavas in Kamyaka before their pilgrimage and tells them, with the
+      others, to go with pure minds. Years later he visits the old Dhritarashtra in the forest with Narada.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.91.17-25" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "15.26.1" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.48.8" }
+relations:
+  - { kind: related-to, target: event.pandavas-pilgrimage-with-lomasha, note: "He visits the Pandavas as they set out (3.91.17-25)." }
+bonds:
+  - bond: kin-of
+    target: person.narada
+    relation: maternal-uncle
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.5-6" }
+  - bond: cursed-by
+    target: person.narada
+    telling: mbh-ce
+    speaker: person.krishna
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.30.25-26" }
+    note: >-
+      Never to live in heaven; the two later withdraw their curses (12.30.37).
+tags:
+  - mahabharata
+  - rishi
+review:
+  status: draft
+  author: claude-opus-5-6

@@ -1,0 +1,83 @@
+id: person.vivimshati
+type: person
+kind: person
+names:
+  en: Vivimshati
+  iast: Viviṃśati
+  native: विविंशति
+  alternates:
+    - Vivimsati
+  shared:
+    - Dhartarashtra
+    - Kaurava
+  qualifier: "son of Dhritarashtra, at the dice and in the war"
+summary: >-
+  Vivimshati, a son of Dhritarashtra, is one of the gamblers in the hall, rides on the cattle raid against
+  Matsya and fights through the war. On the eleventh day he takes Bhima's horses, banner and bow from him, and
+  the armies praise him. Sanjaya reports Vivimshati's death without saying who killed him.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Vidura names him among the gamblers waiting for Yudhishthira. When Krishna comes to the Kaurava court as
+      envoy, it is Vivimshati who gives Kritavarman a golden seat.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.52.13" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.92.47" }
+  - text: >-
+      At the cattle raid on Matsya he and Duhsaha rush at Arjuna to save their brother Vikarna. Arjuna wounds
+      both at once and kills their horses, and their men take them away on other chariots.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.56.25-27" }
+  - text: >-
+      On the eleventh day Bhima hits him with twenty arrows and he does not waver, but destroys Bhima's
+      horses, banner and bow, for which the armies honour him. Bhima then strikes down Vivimshati's horses
+      with a mace.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.13.26-28" }
+  - text: >-
+      Sanjaya says that Vivimshati killed Anarta warriors by the hundred and was then killed. Gandhari finds
+      him in the dust ringed by vultures, his smiling face still bright as the moon.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "8.4.7" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "11.19.14-18" }
+origin:
+  mode: pot
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.107.18-24" }
+  note: >-
+    One of the hundred born from the embryos that Vyasa has kept in jars of ghee.
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.4" }
+relations:
+  - { kind: related-to, target: event.arjuna-routs-kurus-at-matsya, note: "Arjuna wounds him and kills his horses (4.56.25-27)." }
+  - { kind: related-to, target: event.gandharvas-capture-duryodhana, note: "The gandharvas carry him off with Chitrasena (3.231.8)." }
+bonds:
+  - bond: child-of
+    target: person.dhritarashtra
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.108.4" }
+  - bond: child-of
+    target: person.gandhari
+    role: mother
+    parentage: birth
+    telling: mbh-ce
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.61" }
+tags:
+  - mahabharata
+  - kuru
+  - kaurava
+review:
+  status: draft
+  author: claude-opus-5-6

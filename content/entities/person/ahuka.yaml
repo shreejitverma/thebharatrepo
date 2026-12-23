@@ -1,0 +1,64 @@
+id: person.ahuka
+type: person
+kind: person
+names:
+  en: Ahuka
+  iast: Āhuka
+  native: आहुक
+  qualifier: "king of the Yadavas, father of Ugrasena and Devaka"
+summary: >-
+  Ahuka is the king at Dvaraka whom Krishna salutes before he goes to war and whose decrees are cried in the
+  city. The Harivamsha makes him a son of Abhijit in the Kukura line and the father of Devaka and Ugrasena. In
+  some passages the name seems to mean Ugrasena himself.
+datings:
+  - { profile: mbh-war, phase: war }
+claims:
+  - text: >-
+      Krishna tells how Ahuka the king kept Dvaraka well guarded against Shalva. In the fight at sea a man
+      calling himself Ahuka's servant brings Krishna a message from the lord of Dvaraka, a friend of Krishna's
+      father, that Vasudeva has been killed; it proves to be one of Shalva's tricks.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.16.23" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.21.7-11" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.10-14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.22.29-30" }
+  - text: >-
+      Krishna complains to Narada that he is ground between his own kinsmen: to have Ahuka and Akrura on one's
+      side is misery, and not to have them is no less. He compares himself to the mother of two gamblers, who
+      hopes that one wins and the other does not lose.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.82.8-11" }
+  - text: >-
+      When the iron club that will destroy the clan is ground to powder and thrown into the sea, it is by
+      Ahuka's order that brewing is forbidden in every house of the city, on pain of impalement.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "16.2.15-20" }
+  - text: >-
+      Old verses quoted in the Harivamsha praise him as a lord who never went out without a white retinue. His
+      two sons by a princess of Kashi are Devaka and Ugrasena. Yet the same work says that Kamsa imprisoned "his
+      father Ahuka", and Sutanu, whom Krishna calls Ahuka's daughter, is Ugrasena's daughter there.
+    grade: D
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.18-25" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.28-29" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 80.4" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 96.26" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.32" }
+corpus:
+  - mahabharata
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.13.32" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 27.18" }
+relations:
+  - { kind: related-to, target: site.dvaraka, note: "He is its king (3.16.23; 3.22.12)." }
+  - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa, note: "He forbids drink in the city when the omen comes (16.2.17-20)." }
+tags:
+  - mahabharata
+  - yadava
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6

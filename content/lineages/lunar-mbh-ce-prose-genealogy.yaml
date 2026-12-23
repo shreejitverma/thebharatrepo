@@ -174,8 +174,7 @@ members:
     link: child
     mother: { name: { en: "Yashodhara", iast: "Yaśodharā" } }
     locator: "1.90.37"
-  - node: ajamidha
-    name: { en: "Ajamidha", iast: "Ajamīḍha" }
+  - entity: person.ajamidha
     link: child
     mother: { name: { en: "Sudeva", iast: "Sudevā" } }
     locator: "1.90.38"
@@ -210,8 +209,7 @@ members:
     link: child
     mother: { name: { en: "Sukumari", iast: "Sukumārī" } }
     locator: "1.90.45"
-  - node: devapi
-    name: { en: "Devapi", iast: "Devāpi" }
+  - entity: person.devapi
     link: child
     mother: { name: { en: "Sunanda", iast: "Sunandā" } }
     locator: "1.90.46"
@@ -270,8 +268,7 @@ members:
     parent: person.dhritarashtra
     mother: { entity: person.gandhari }
     locator: "1.90.61-62"
-  - node: chitrasena-dhritarashtra-son
-    name: { en: "Chitrasena", iast: "Citrasena" }
+  - entity: person.chitrasena-son-of-dhritarashtra
     link: child
     parent: person.dhritarashtra
     mother: { entity: person.gandhari }

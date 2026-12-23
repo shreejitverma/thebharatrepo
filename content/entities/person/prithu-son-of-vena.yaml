@@ -1,0 +1,101 @@
+id: person.prithu-son-of-vena
+type: person
+kind: person
+names:
+  en: Prithu
+  iast: Pṛthu Vainya
+  native: पृथु
+  alternates:
+    - Prithu Vainya
+    - Vainya
+  qualifier: "son of Vena, called the first king, who milked the earth"
+summary: >-
+  Prithu, called Vainya after his father Vena, is churned by the seers from the dead king's right hand, already
+  in armour and armed. Gods and seers consecrate him to rule without favour. He levels the earth and milks from
+  it the grains by which people live, and the epic explains the word for king by the joy he gave them.
+datings:
+  - method: traditional-puranic
+    range:
+      earliest: "3891102 BCE"
+      latest: "2163102 BCE"
+      precision: cosmological
+      circa: true
+    grade: D
+    label: The Mahabharata's setting in a Krita Yuga (Krita of the current mahayuga)
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.13" }
+      - src.wilson-1840-vishnu-purana
+      - src.burgess-1860-surya-siddhanta
+    note: >-
+      Bhishma sets the beginning of kingship, with Vena and Prithu, in the Krita age. The text does not say which
+      cycle of ages it means; this range is the Krita (Satya) Yuga of the present, 28th mahayuga in the standard
+      4:3:2:1 scheme. It places the figure's part in the story and is not a date for the text.
+claims:
+  - text: >-
+      He bows and asks the seers what he is to do. They and the gods make him swear to protect the brahman that
+      is on earth, to put aside likes and dislikes, to punish whoever leaves dharma and never to act on his own
+      whim. He agrees, if the brahmins will help him, and Shukra becomes his priest.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.104-116" }
+  - text: >-
+      Bhishma says that Prithu made the uneven earth level and milked seventeen grains from it. All the people
+      were pleased, rañjita, and so he was called rajan, king. In the tale of the kings that Krishna repeats
+      from Narada, crops grow unploughed in Prithu's reign and the sea stands still for him to cross.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.119" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.126-127" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.29.129-135" }
+  - text: >-
+      Markandeya tells how Atri went to Vainya's horse sacrifice for wealth and praised him as the first of
+      kings and the maker of order. Gautama called it flattery, and the seers put the question to Sanatkumara,
+      who decided for Atri. Vainya gave Atri a thousand servant women and ten crores of gold.
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.183.1-30" }
+  - text: >-
+      In the Harivamsha his people ask him for a living, and he chases the earth, who flees as a cow. She points
+      out that people cannot live without her and agrees to be his daughter. He heaps back the hills with the
+      end of his bow, milks her into his hand, and from him come villages, farming, herding and trade.
+    grade: D
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 5.41-53" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 6.1-15" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 6.40" }
+origin:
+  mode: other
+  telling: mbh-ce
+  sources:
+    - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.104-105" }
+  note: >-
+    Churned by the seers from the right hand of the dead Vena, a full-grown man with armour, sword, bow and
+    arrows.
+attested:
+  - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.166" }
+  - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.22" }
+bonds:
+  - bond: child-of
+    target: person.vena
+    role: father
+    parentage: birth
+    telling: mbh-ce
+    speaker: person.bhishma
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "12.59.99-106" }
+  - bond: child-of
+    target: person.vena
+    role: father
+    parentage: birth
+    telling: harivamsha-ce
+    sources:
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 2.19-22" }
+      - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 5.20-28" }
+tags:
+  - mahabharata
+  - king
+  - harivamsha
+review:
+  status: draft
+  author: claude-opus-5-6
