@@ -8,19 +8,22 @@ names:
   shared:
     - Shankha
     - Vairati
-  qualifier: eldest son of Virata
+  qualifier: Matsya prince, son of Virata and brother of Uttara
 summary: >-
-  Shankha is the eldest son of King Virata of the Matsyas. He arms himself for his father's battle against the
-  Trigartas, fights for the Pandavas in the war, and on the first day attacks Shalya in anger at his brother
-  Uttara's death; Arjuna has to shield him from Bhishma.
+  Shankha is a son of King Virata of the Matsyas, called his eldest in one verse, though another gives that title to
+  his brother Uttara. He arms himself for his father's battle against the Trigartas, fights for the Pandavas in the
+  war, and on the first day attacks Shalya in anger at his brother Uttara's death; Arjuna has to shield him from
+  Bhishma.
 datings:
   - { profile: mbh-war, phase: war }
 claims:
   - text: >-
-      When Virata arms against the Trigarta raid, his eldest son Shankha puts on strong armour with an iron core.
+      When Virata arms against the Trigarta raid, Shankha, here called his eldest son, puts on strong armour with an
+      iron core. A later verse calls Uttara the king's eldest son.
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.30.14" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "4.64.1" }
   - text: >-
       Seeing his brother Uttara killed, Shankha blazes up like fire fed with butter and rushes at Shalya; Bhishma
       comes against him, and Arjuna goes before him to protect him.
