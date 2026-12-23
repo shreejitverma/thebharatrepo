@@ -13,9 +13,9 @@ The sweep is not finished: 30 of 201 chunks are drafted and reviewed, so the fil
 <!-- figures:files -->
 | File | What it holds | Rows | Size |
 |---|---|---|---|
-| `ledger.csv` | One row per named being, group, place, object, tale or event. | 14,445 | 2.71 MB |
-| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 15,419 | 1.91 MB |
-| `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,552 | 0.55 MB |
+| `ledger.csv` | One row per named being, group, place, object, tale or event. | 15,789 | 3.04 MB |
+| `kinship.csv` | One row per distinct kinship or bond statement, with every place that makes it. | 16,587 | 2.06 MB |
+| `lineages.csv` | One row per recited genealogy or list, with its members in order. | 2,867 | 0.62 MB |
 <!-- /figures:files -->
 
 `ledger-stats.md` stands beside them: counts by kind, tier, book and bond, the state of every chunk, and the keys that may be wrong.
@@ -91,14 +91,14 @@ The chunks' notes quote words of the electronic texts, so they stay in the desk'
 | Part | Chunks | Drafted | Reviewed by another model |
 |---|---|---|---|
 | Critical edition, pilot (1.57-1.123) | 1 | 1 | 1 |
-| Critical edition, the rest | 184 | 149 | 29 |
+| Critical edition, the rest | 184 | 184 | 29 |
 | Harivamsha | 16 | 16 | 0 |
 <!-- /figures:progress -->
 
 <!-- figures:summary -->
-The 166 drafted chunks name 14,445 beings, places, things and stories, of which 7,999 are persons, deities or groups.
-They hold 28,252 kinship rows, which make 15,419 distinct statements; a character makes at least one of the rows in 7,840 of them.
-3,572 rows of `ledger.csv` rest on reviewed chunks only, 1,805 on some, and 9,068 on none.
+The 201 drafted chunks name 15,789 beings, places, things and stories, of which 8,701 are persons, deities or groups.
+They hold 30,566 kinship rows, which make 16,587 distinct statements; a character makes at least one of the rows in 8,966 of them.
+3,456 rows of `ledger.csv` rest on reviewed chunks only, 1,905 on some, and 10,428 on none.
 <!-- /figures:summary -->
 
 ### Reviewers
@@ -118,7 +118,8 @@ They hold 28,252 kinship rows, which make 15,419 distinct statements; a characte
 - The models that drafted and reviewed the chunks are not Sanskritists of record.
   A statement taken from the ledger into the archive is read again in the edition, like any other claim.
 - Chunks were drafted side by side, so one being can have two keys and one key can hold two beings.
-  `ledger-stats.md` lists the pairs and keys that look wrong; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
+  The doubtful keys were decided by the verses, never by spelling alone, and two fathers for one man in two passages count as a disagreement of the text, not as two men.
+  `ledger-stats.md` lists the questions the verses leave open and the doubts nobody has read; the checks see shared parents, spouses and killers, spellings, kinds and sexes, and miss a namesake who differs in none of these.
 - `role`, `name_en` and `first_locator` come from single chunks, and the first chunk to give a role is not always the one that matters most.
 - `mentions` depends on how many statements the chunks wrote, so it ranks beings only roughly.
 - `sorensen_headword` and the upaparvan, which the design asks for, are not filled: the cross-check against Sorensen's Index has not been done.
@@ -137,4 +138,9 @@ python3 -B sweep/selftest_assemble.py                     # the script's own tes
 ```
 
 The same input gives the same output, and `ledger-stats.md` carries a digest of the input.
-A decision about a key is recorded in `aliases.csv` (two keys, one being) or `splits.csv` (one key, two beings), and one about a being's record in `entity-map.csv`; the files are then written again.
+A decision about a key is recorded in the desk's `ledger/` directory, each with its reason and the verses it rests on, and the files are then written again:
+
+- `aliases.csv`: two keys are one being, and the first becomes the second.
+- `splits.csv`: one key holds two beings, and the uses of one chunk, or the rows it names, get a key of their own.
+- `identity.csv`: a doubt that was read and changes no key: the key is one being although its rows disagree, two keys stay apart, or the verses leave the question open.
+- `entity-map.csv`: the archive's record of a being, or that it has none.
