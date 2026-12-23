@@ -3,6 +3,8 @@
  * Server only (it reads the content graph).
  */
 
+import { joinList, plural } from '@/i18n/format';
+import type { PageI18n } from '@/i18n/server';
 import { DEFAULT_LOCALE, LOCALES } from '@/i18n/locales';
 import type { LocalizedGraph } from '../content/translations';
 import { langAttr } from '../content/translations';
@@ -26,6 +28,11 @@ export interface PersonRef {
   /** Path of the person's page in the page's language; for a name-only member of a lineage, its place on the lineage's page, if a hub shows that lineage. */
   href?: string;
   lang?: string;
+}
+
+/** "as Lomasha tells it", for one teller or several. */
+export function saidBy(tellers: readonly string[], person: (id: string) => { name: string }, i18n: PageI18n): string {
+  return plural(i18n.locale, tellers.length, i18n.t.epic.telling.tells, { names: joinList(i18n.locale, tellers.map((x) => person(x).name)) });
 }
 
 /** The id of a name-only lineage member's line on the lineage's page. */

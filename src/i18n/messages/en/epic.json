@@ -8,6 +8,10 @@
     "derived": "Derived from the parent and spouse links",
     "derivedVia": "Derived from the parent and spouse links, through {names}",
     "derivedBadge": "derived",
+    "tells": {
+      "one": "as {names} tells it",
+      "other": "as {names} tell it"
+    },
     "derivedHint": ": from the parent links; see the parents’ sources"
   },
   "family": {
@@ -34,6 +38,10 @@
     "none": "{telling} records no family for this person. The other tellings above do.",
     "treeLink": "See the family tree",
     "mini": "Parents, spouses and children as told in {telling}",
+    "miniSpoken": {
+      "one": "Lines with a quotation mark: as {names} tells it, not the narrator.",
+      "other": "Lines with a quotation mark: as {names} tell it, not the narrator."
+    },
     "more": {
       "one": "and {count} more",
       "other": "and {count} more"
@@ -45,6 +53,7 @@
     "combined": "All houses together",
     "combinedLede": "Every house of the {hub} in one tree. Marriages that join two houses are drawn in the accent colour.",
     "houseLede": "The members of this house, the spouses who married into it and every parent the tellings give them.",
+    "spokenNote": "Lines marked with a quotation mark are what a character tells, not the narrator; each names its teller.",
     "familyOf": "Family of {name}",
     "metaTitle": "Family trees of the {hub}",
     "metaHouse": "{house}: family tree",
@@ -61,7 +70,8 @@
       "variant": "In a telling other than the one shown first, numbered by telling",
       "badges": "Tellings of the numbered lines",
       "marriage": "Marriage",
-      "joins": "Marriage joining two houses"
+      "joins": "Marriage joining two houses",
+      "spoken": "Told by a character, not by the narrator: descent or marriage"
     },
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
@@ -82,7 +92,7 @@
     "contestedIn": "contested in {telling}",
     "focusTitle": "Line of descent of {name}",
     "focusLoading": "Reading the line of descent of {name}…",
-    "focusNone": "No recited line or parent reaches {name} in this tree.",
+    "focusNone": "No recited line, and no parent the narrator states, reaches {name}.",
     "focusPage": "Open the page of {name}",
     "focusClose": "Close the line of descent"
   },

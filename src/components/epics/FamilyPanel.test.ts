@@ -14,6 +14,10 @@ import { LOCALE_CODES, type Locale } from '@/i18n/locales';
 import { familyIsEmpty, kinshipOf } from '@/lib/content/kinship';
 import { loadContentUncached, type ContentGraph } from '@/lib/content/load';
 import { primaryTellingOf } from '@/lib/epics/corpus';
+import { hubHears } from '@/lib/epics/houses';
+import { hubData } from '@/lib/epics/hub-data';
+import { HUBS } from '@/lib/epics/hubs';
+import { spokenKin } from '@/lib/epics/spoken';
 import { localizeGraph, type EntityTranslation } from '@/lib/content/translations';
 import { MAIN, epicGraph, f } from '@/lib/content/__fixtures__/fixture-epic';
 import FamilyPanel from './FamilyPanel';
@@ -53,6 +57,61 @@ describe('the family panel', () => {
   it('marks siblings who also share the legal father, and gives a marriage its text', () => {
     expect(groups('garen').get('Siblings')).toEqual(expect.arrayContaining([expect.stringMatching(/^Fixture Ivar half-sibling also of the same legal father/)]));
     expect(groups('calen').get('Spouses')).toEqual(expect.arrayContaining([expect.stringMatching(/^Fixture Elin chosen at a bridegroom choice/)]));
+  });
+
+  it('draws kin only a character gives on lines of their own, names the teller, and keeps them out of the narrated groups', () => {
+    // Fixture Osha: only the god Fixture Jorun says Fixture Calen is his father in law (fixture-osha.yaml). Where a
+    // drawing has no room for him among the narrated kin, its caption explains no line.
+    expect(groups('osha').get('Parents')!.some((s) => s.includes('Fixture Calen'))).toBe(false);
+    expect(groups('osha').get('What characters say')!.some((s) => s.includes('Fixture Calen') && s.includes('said by Fixture Jorun'))).toBe(true);
+    for (const who of ['osha', 'calen', 'garen']) {
+      const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(render(epicGraph(), who, 'en'))![0];
+      expect(figure.includes('Lines with a quotation mark'), who).toBe(figure.includes('spoken-mark'));
+    }
+  });
+
+  it('draws a family for a person known only from what a character says', () => {
+    const graph = epicGraph();
+    const tovan = graph.entities.get(f('tovan'))!;
+    const said = { bond: 'child-of' as const, role: 'father' as const, parentage: 'birth' as const, telling: MAIN, target: f('calen'), speaker: f('jorun'), sources: [{ id: 'src.fixture-epic-edition', locator: '1.1.64' }] };
+    const told = { ...graph, entities: new Map([...graph.entities, [tovan.id, { ...tovan, bonds: [said] }]]) };
+    const html = render(told, 'tovan', 'en');
+    const figure = /<figure class="family-mini">[\s\S]*?<\/figure>/.exec(html)![0];
+    expect(figure).toContain('<title>Fixture Calen, as Fixture Jorun tells it</title>');
+    // One line in each of the two drawings, wide and narrow, each with its mark, and one caption for both.
+    expect([...figure.matchAll(/class="is-spoken"/g)]).toHaveLength(2);
+    expect([...figure.matchAll(/class="spoken-mark"/g)]).toHaveLength(2);
+    expect([...figure.matchAll(/Lines with a quotation mark: as Fixture Jorun tells it, not the narrator\./g)]).toHaveLength(1);
+    expect(render(told, 'tovan', 'hi')).toContain('Fixture Jorun के कथन के अनुसार, कथावाचक के नहीं।');
+  });
+
+  it('gives everyone a character gives kin to a drawing and a link to a tree that draws them, in the real archive', () => {
+    const g = localizeGraph(loadContentUncached(), 'en');
+    const kinship = kinshipOf(g);
+    // Whatever corpus the record lists: Savitri's names the Ramayana, and her kin are told in the Mahabharata.
+    const drawnIn = HUBS.map((h) => ({ hears: hubHears(g, h), drawn: new Set(hubData(g, h).combined.nodes.map((n) => n.id)) }));
+    const people = [...g.entities.values()].filter((e) => e.type === 'person' && drawnIn.some((h) => h.drawn.has(e.id) && Object.values(spokenKin(kinship.get(e.id))).flat().some((l) => h.hears(l.telling))));
+    expect(people.map((e) => e.id)).toContain('person.savitri');
+    expect(people.length).toBeGreaterThan(0);
+    for (const e of people) {
+      const html = renderToStaticMarkup(createElement(FamilyPanel, { g, e, family: kinship.get(e.id)!, primary: primaryTellingOf(g, e)!, i18n: i18n('en') }));
+      expect(html.includes('<figure class="family-mini">'), e.id).toBe(true);
+      const [, path] = /<p class="family__tree"><a[^>]*href="([^"#]*)#focus=/.exec(html) ?? [];
+      const hub = HUBS.find((h) => path?.startsWith(`${h.path}/tree`));
+      expect(hub && hubData(g, hub).combined.nodes.some((n) => n.id === e.id), e.id).toBe(true);
+    }
+  });
+
+  it('marks the line to a box that only counts spoken kin', () => {
+    // Four wives only a character gives: neither drawing has room for all of them, and no line may read as the narrator's.
+    const graph = epicGraph();
+    const tovan = graph.entities.get(f('tovan'))!;
+    const wed = (target: string) => ({ bond: 'spouse-of' as const, telling: MAIN, target: f(target), speaker: f('jorun'), sources: [{ id: 'src.fixture-epic-edition', locator: '1.1.64' }] });
+    const html = render({ ...graph, entities: new Map([...graph.entities, [tovan.id, { ...tovan, bonds: ['elin', 'fara', 'dara', 'zia'].map(wed) }]]) }, 'tovan', 'en');
+    const lines = [...html.matchAll(/<g class="family-mini__lines">([\s\S]*?)<\/g>/g)].flatMap((m) => [...m[1].matchAll(/<path[^>]*>/g)].map((x) => x[0]));
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) expect(l).toContain('is-spoken');
+    expect(html).toMatch(/and \d more, as Fixture Jorun tells it/);
   });
 
   it('tags a marriage text with the language it is written in, translated or not', () => {
