@@ -66,6 +66,7 @@ relations:
   - { kind: related-to, target: person.bhishma }
   - { kind: related-to, target: person.ganga }
   - { kind: part-of, target: event.arjuna-follows-the-sacrificial-horse }
+  - { kind: located-at, target: site.manalura, note: "Called Manipura here (14.77.46; 14.78.2)" }
 tags:
   - mahabharata
   - kuru

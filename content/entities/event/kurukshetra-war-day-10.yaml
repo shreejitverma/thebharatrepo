@@ -85,6 +85,7 @@ relations:
   - { kind: related-to, target: person.shikhandi }
   - { kind: related-to, target: person.drona }
   - { kind: related-to, target: event.bhishma-teaches-from-arrows }
+  - { kind: related-to, target: person.sanjaya, note: "Brings Dhritarashtra the news of the fall (6.14.1-9)" }
 tags:
   - itihasa
   - mahabharata

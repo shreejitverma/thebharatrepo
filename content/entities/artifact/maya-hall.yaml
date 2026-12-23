@@ -41,6 +41,7 @@ relations:
   - { kind: related-to, target: person.yudhishthira, note: "Built for him." }
   - { kind: related-to, target: site.indraprastha, note: "It stands in the city." }
   - { kind: related-to, target: person.vrishaparvan, note: "Its crystal had been his." }
+  - { kind: related-to, target: person.maya-danava, note: "Its builder (2.3.17)" }
 corpus:
   - mahabharata
 attested:

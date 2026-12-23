@@ -76,6 +76,7 @@ relations:
   - { kind: related-to, target: polity.panchala }
   - { kind: related-to, target: polity.matsya }
   - { kind: succeeded, target: event.abhimanyu-weds-uttara }
+  - { kind: located-at, target: site.bairat, note: "The epic setting of Virata's assembly hall (5.1.1)" }
 tags:
   - mahabharata
   - udyoga

@@ -106,6 +106,7 @@ relations:
   - { kind: related-to, target: person.karna }
   - { kind: related-to, target: person.krishna }
   - { kind: related-to, target: person.drona }
+  - { kind: related-to, target: artifact.karna-unfailing-spear, note: "Karna throws it at Ghatotkacha (7.154.53-58)" }
 tags:
   - itihasa
   - mahabharata

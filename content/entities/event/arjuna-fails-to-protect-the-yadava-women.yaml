@@ -71,6 +71,9 @@ relations:
   - { kind: related-to, target: event.dvaraka-submerged }
   - { kind: related-to, target: event.yadavas-destroyed-at-prabhasa }
   - { kind: preceded, target: event.pandavas-final-departure }
+  - { kind: related-to, target: person.vajra-of-indraprastha, note: "Given the rule of Indraprastha (16.8.70)" }
+  - { kind: related-to, target: artifact.gandiva, note: "Arjuna strings it only with effort (16.8.52-53)" }
+  - { kind: related-to, target: site.indraprastha, note: "Where Arjuna settles the survivors under Vajra (16.8.68-70)" }
 tags:
   - mahabharata
   - yadava

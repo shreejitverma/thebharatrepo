@@ -35,6 +35,7 @@ claims:
       - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Pragjyotishapura" }
 relations:
   - { kind: related-to, target: polity.kamarupa-kingdom, note: "The historical kingdom of Assam that later used the name." }
+  - { kind: related-to, target: person.bhagadatta, note: "Its king, who fights Arjuna (2.23.18)" }
 corpus:
   - mahabharata
 attested:

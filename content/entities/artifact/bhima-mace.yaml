@@ -34,6 +34,7 @@ relations:
   - { kind: related-to, target: person.bhima, note: "Its bearer." }
   - { kind: related-to, target: person.duryodhana, note: "Bhima vows to kill him with his mace." }
   - { kind: related-to, target: event.maya-builds-the-hall, note: "Maya brings it for Bhima." }
+  - { kind: related-to, target: person.maya-danava, note: "Brings it from the lake Bindusaras (2.3.5-6; 2.3.18)" }
 corpus:
   - mahabharata
 attested:

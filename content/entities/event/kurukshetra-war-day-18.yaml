@@ -101,6 +101,8 @@ relations:
   - { kind: related-to, target: person.krishna }
   - { kind: related-to, target: person.balarama }
   - { kind: related-to, target: person.susharman }
+  - { kind: related-to, target: site.dvaipayana-lake, note: "Where Duryodhana hides (9.29.53-54)" }
+  - { kind: related-to, target: site.samantapanchaka, note: "Where the mace duel is fought (9.54.5-7)" }
 tags:
   - itihasa
   - mahabharata

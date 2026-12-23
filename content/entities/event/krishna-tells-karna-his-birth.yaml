@@ -71,6 +71,7 @@ relations:
   - { kind: related-to, target: person.draupadi }
   - { kind: related-to, target: event.karna-born, note: "Karna speaks here of that birth." }
   - { kind: succeeded, target: event.krishna-peace-mission }
+  - { kind: related-to, target: person.sanjaya, note: "Reports the talk to Dhritarashtra (5.138.4)" }
 tags:
   - mahabharata
   - udyoga

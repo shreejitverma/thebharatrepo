@@ -62,6 +62,7 @@ relations:
   - { kind: related-to, target: person.indra }
   - { kind: related-to, target: person.takshaka }
   - { kind: preceded, target: event.maya-builds-the-hall }
+  - { kind: related-to, target: person.maya-danava, note: "Spared when Arjuna promises him safety (1.219.35-39)" }
 tags:
   - mahabharata
   - khandava

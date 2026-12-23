@@ -77,6 +77,8 @@ relations:
   - { kind: related-to, target: person.yuyutsu }
   - { kind: related-to, target: person.karna }
   - { kind: preceded, target: event.vidura-enters-yudhishthira }
+  - { kind: related-to, target: person.sanjaya, note: "Goes with the king (15.22.4)" }
+  - { kind: related-to, target: site.kurukshetra, note: "Where they settle in a hermitage (15.25.8-9)" }
 tags:
   - mahabharata
   - kuru

@@ -61,6 +61,7 @@ relations:
   - { kind: related-to, target: person.nahusha }
   - { kind: related-to, target: person.agastya }
   - { kind: related-to, target: person.draupadi }
+  - { kind: located-at, target: site.vishakhayupa, note: "The year in that forest in which the serpent seizes him (3.174.16-18)" }
 tags:
   - mahabharata
   - vana

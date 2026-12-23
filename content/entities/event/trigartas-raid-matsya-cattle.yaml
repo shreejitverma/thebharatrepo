@@ -55,6 +55,7 @@ relations:
   - { kind: related-to, target: person.karna }
   - { kind: related-to, target: polity.matsya }
   - { kind: succeeded, target: event.bhima-kills-kichaka }
+  - { kind: related-to, target: person.susharman, note: "King of the Trigartas, who proposes the raid (4.29.1)" }
 tags:
   - mahabharata
   - virata

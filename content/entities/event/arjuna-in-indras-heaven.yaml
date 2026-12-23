@@ -75,6 +75,8 @@ relations:
   - { kind: related-to, target: person.kubera }
   - { kind: related-to, target: artifact.indras-chariot, note: "The chariot Matali brings down for Arjuna." }
   - { kind: succeeded, target: event.arjuna-receives-pashupata }
+  - { kind: related-to, target: person.chitrasena-gandharva, note: "Teaches Arjuna dance, song and music (3.45.6-8)" }
+  - { kind: related-to, target: person.lomasha, note: "Visits Indra and finds Arjuna on his seat (3.45.9-14)" }
 tags:
   - mahabharata
   - vana

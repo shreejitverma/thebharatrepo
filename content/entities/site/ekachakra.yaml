@@ -35,6 +35,7 @@ relations:
   - { kind: related-to, target: event.house-of-lac, note: "The Pandavas come there after escaping the fire." }
   - { kind: related-to, target: person.vyasa, note: "Lodges them there." }
   - { kind: related-to, target: person.bhima, note: "Frees the town from Baka (1.55.20-21)." }
+  - { kind: related-to, target: person.baka, note: "The rakshasa who takes his meals from the town (1.148.3-7)" }
 corpus:
   - mahabharata
 attested:

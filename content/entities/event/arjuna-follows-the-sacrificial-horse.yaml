@@ -58,6 +58,33 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.71.11" }
 sequence: { corpus: mahabharata, book: 14, order: 71 }
+routes:
+  - label: "Arjuna follows the sacrificial horse, in traditional geography"
+    kind: journey
+    path:
+      - [78.02, 29.17]
+      - [91.7539, 26.1806]
+      - [85.4207, 25.03]
+      - [74.3184, 14.544]
+      - [70.401, 20.888]
+      - [68.9686, 22.2403]
+      - [78.02, 29.17]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "14.72.3-21; 14.74.1; 14.83.1-2; 14.84.12-13; 14.86.1" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Hastinapura" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Pragjyotishapura" }
+      - { id: src.law-1954-historical-geography, locator: "pp. 252-253" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Girivrajapura" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Gokarna" }
+      - { id: src.law-1954-historical-geography, locator: "p. 293" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Dvarika" }
+    note: >-
+      Stops in the text's order: Hastinapura, Pragjyotisha (Guwahati), Rajagriha (Rajgir), Gokarna, Prabhasa,
+      Dvaravati and Hastinapura again. The countries where Arjuna fights without a named town are left out: the
+      Trigartas, the Sindhu country, Chedi with its city Shuktimati, Kashi, Kosala, Dasharna, the Nishadas, the
+      Dravidas and Andhras, Surashtra, the Panjab and Gandhara. So is Manipura, the city of Babhruvahana, whose site is
+      disputed. The horse goes where it likes, and the line between the stops is not a road the text describes.
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: person.arjuna }
@@ -67,6 +94,11 @@ relations:
   - { kind: related-to, target: person.ugrasena-son-of-ahuka }
   - { kind: related-to, target: person.vasudeva-son-of-shura }
   - { kind: part-of, target: event.yudhishthira-horse-sacrifice }
+  - { kind: related-to, target: site.pragjyotisha, note: "Where Bhagadatta's son comes out to fight (14.74.1)" }
+  - { kind: related-to, target: site.girivraja, note: "Called Rajagriha here (14.83.2)" }
+  - { kind: related-to, target: site.gokarna, note: "On the way up the western coast (14.84.12)" }
+  - { kind: related-to, target: site.prabhasa, note: "Passed on the way to Dvaraka (14.84.12)" }
+  - { kind: related-to, target: site.dvaraka, note: "Where Ugrasena and Vasudeva receive him (14.84.13-16)" }
 tags:
   - mahabharata
   - kuru

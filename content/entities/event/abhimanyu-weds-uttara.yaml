@@ -72,6 +72,7 @@ relations:
   - { kind: related-to, target: person.subhadra }
   - { kind: related-to, target: polity.matsya }
   - { kind: succeeded, target: event.arjuna-routs-kurus-at-matsya }
+  - { kind: related-to, target: site.upaplavya, note: "Where the Pandavas settle after the thirteenth year (4.67.14)" }
 tags:
   - mahabharata
   - virata

@@ -75,6 +75,9 @@ relations:
   - { kind: related-to, target: person.gandhari }
   - { kind: related-to, target: person.shiva }
   - { kind: related-to, target: event.abhimanyu-enters-formation, note: "Shiva's grant lets Jayadratha hold back the other Pandavas on that day." }
+  - { kind: related-to, target: person.kotikashya, note: "Sent to ask Draupadi who she is (3.249.6)" }
+  - { kind: related-to, target: person.dhaumya, note: "Rebukes Jayadratha and follows the chariot (3.252.25-27)" }
+  - { kind: located-at, target: site.kamyaka-forest, note: "Where the Pandavas are living and hunting (3.248.1)" }
 tags:
   - mahabharata
   - vana

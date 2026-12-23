@@ -85,5 +85,6 @@ relations:
   - { kind: part-of, target: text.mahabharata, note: "Udyoga Parvan, 5.33-41" }
   - { kind: related-to, target: person.vidura, note: "The speaker" }
   - { kind: related-to, target: person.dhritarashtra, note: "The hearer" }
+  - { kind: related-to, target: person.sanjaya, note: "Whose rebuke, on his return, keeps the king awake (5.33.9)" }
 tags: [mahabharata, niti, ethics, kingship, udyoga-parvan]
 review: { status: draft, author: claude-opus-5-6 }

@@ -62,6 +62,40 @@ corpus:
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.89.1" }
 sequence: { corpus: mahabharata, book: 3, order: 89 }
+routes:
+  - label: "The Pandavas' pilgrimage with Lomasha, in traditional geography"
+    kind: journey
+    path:
+      - [80.4851, 27.3511]
+      - [81.8856, 25.4246]
+      - [85.008, 24.7964]
+      - [88.07, 21.64]
+      - [84.3648, 18.9663]
+      - [72.8195, 19.4204]
+      - [70.401, 20.888]
+      - [76.878, 29.969]
+      - [78.1642, 29.9457]
+      - [79.491, 30.745]
+    grade: D
+    sources:
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "3.93.1-10; 3.114.1-3; 3.114.26; 3.118.8-15; 3.129.11; 3.135.5; 3.145.10-17" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Naimisharanya" }
+      - { id: src.eck-2012-india-sacred-geography, locator: "Chapter 9, section Crossing the Ganga, on to Prayaga" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Gaya" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Sagara-sangama" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Mahendra" }
+      - { id: src.law-1954-historical-geography, locator: "p. 299" }
+      - { id: src.law-1954-historical-geography, locator: "p. 293" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kurukshetra" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Kanakhala" }
+      - { id: src.dey-1927-geographical-dictionary, locator: "s.v. Badarikasrama" }
+    note: >-
+      Stops in the text's order: the Naimisha forest, Prayaga, Gaya, the mouth of the Ganga (Sagar Island), Mount
+      Mahendra, Shurparaka, Prabhasa, Kurukshetra, Kanakhala on the Ganga (beside Haridwar) and Badari. Each point is
+      the place the cited geographers or pilgrimage tradition identify with the station; the text fixes none of them
+      on a map. Stops with no agreed place are left out, among them the Kamyaka forest from which they set out, the
+      Kaushiki, the Payoshni and the Vaidurya mountain by the Narmada. From the Yamuna onward Lomasha also points out
+      places that lie far off, such as Kashmira and Prabhasa again; these are his descriptions, not stops.
 relations:
   - { kind: related-to, target: text.mahabharata }
   - { kind: related-to, target: person.yudhishthira }
@@ -78,6 +112,15 @@ relations:
   - { kind: related-to, target: site.prayaga }
   - { kind: related-to, target: site.himalaya }
   - { kind: succeeded, target: event.arjuna-in-indras-heaven }
+  - { kind: related-to, target: person.lomasha, note: "Guides the journey (3.89.1)" }
+  - { kind: related-to, target: person.dhaumya, note: "Sets out with the brothers (3.91.25)" }
+  - { kind: related-to, target: person.akritavrana, note: "Met on Mount Mahendra (3.115.3)" }
+  - { kind: related-to, target: site.mahendra-mountain, note: "They spend a night there (3.114.26)" }
+  - { kind: related-to, target: site.shurparaka, note: "Reached along the western sea (3.118.8)" }
+  - { kind: related-to, target: site.prabhasa, note: "Where the Vrishnis meet them (3.118.15)" }
+  - { kind: related-to, target: site.kurukshetra, note: "They sleep a night at its gate (3.129.11)" }
+  - { kind: related-to, target: site.gandhamadana-mountain, note: "Where a storm scatters them (3.143.1-6)" }
+  - { kind: related-to, target: site.badari, note: "The jujube tree and hermitage where the climb ends (3.145.10-17)" }
 tags:
   - mahabharata
   - vana

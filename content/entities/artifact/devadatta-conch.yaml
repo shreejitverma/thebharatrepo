@@ -37,6 +37,7 @@ relations:
   - { kind: related-to, target: person.arjuna, note: "Its bearer." }
   - { kind: related-to, target: event.maya-builds-the-hall, note: "Maya brings it for Arjuna." }
   - { kind: related-to, target: event.krishna-teaches-arjuna, note: "Blown as the teaching opens." }
+  - { kind: related-to, target: person.maya-danava, note: "Brings it from the lake Bindusaras for Arjuna (2.3.7; 2.3.18)" }
 corpus:
   - mahabharata
 attested:

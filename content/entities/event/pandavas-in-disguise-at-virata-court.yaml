@@ -88,6 +88,8 @@ relations:
   - { kind: related-to, target: person.uttara-daughter-of-virata }
   - { kind: related-to, target: polity.matsya }
   - { kind: succeeded, target: event.yaksha-questions-yudhishthira }
+  - { kind: related-to, target: person.dhaumya, note: "Advises them on life at a king's court (4.4.6)" }
+  - { kind: located-at, target: site.bairat, note: "The epic setting of Virata's capital (4.5.9)" }
 tags:
   - mahabharata
   - virata
