@@ -287,21 +287,26 @@ test.describe('war', () => {
 });
 
 test.describe('source page', () => {
-  test('lists the bonds, births and formations that cite an edition, each with its telling and place', async ({ page }) => {
+  test('lists each record that cites an edition once, with its statements counted and every place, and folds by type without script', async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    const page = await context.newPage();
     await page.goto('/sources/fixture-epic-edition');
-    const record = (name: string) => page.locator('.cited-by__list > li', { has: page.locator(`> a[href="/archive/${name}"]`) });
-    const slain = record('person/fixture-osha').locator('.cited-by__contexts > li', { hasText: 'slain by' });
-    await expect(slain).toHaveText('Bond slain by Fixture Kesh as told in Fixture epic, main telling (test fixture), cited at 1.1.68');
-    await expect(slain.locator('a')).toHaveAttribute('href', '/archive/person/fixture-kesh');
-    // A bond only foretold says so, and who says it.
-    await expect(record('person/fixture-arv').locator('.cited-by__contexts > li', { hasText: 'slain by' })).toContainText('(foretold, said by Fixture Hesh)');
-    await expect(record('event/fixture-war-day-01').locator('.cited-by__contexts > li', { hasText: 'Fixture wedge' })).toContainText('Battle formation Fixture wedge, cited at 1.1.87');
-    await axeClean(page, '.cited-by');
+    const record = (path: string) => page.locator('.cited-by__compact > li', { has: page.locator(`> a[href="/archive/${path}"]`) });
+    await expect(record('person/fixture-osha')).toHaveCount(1);
+    await expect(record('person/fixture-osha')).toContainText(/\d+ bonds at .*1\.1\.68/);
+    await expect(record('event/fixture-war-day-01')).toContainText(/2 battle formations at 1\.1\.87; 1\.1\.88/);
+    const people = page.locator('details.cited-by__group', { has: page.locator('summary', { hasText: 'People' }) });
+    const open = (await people.getAttribute('open')) !== null;
+    await people.locator('summary').click();
+    if (open) await expect(record('person/fixture-osha')).toBeHidden();
+    else await expect(record('person/fixture-osha')).toBeVisible();
+    await context.close();
   });
 
   test('is in Hindi', async ({ page }) => {
     await page.goto('/hi/sources/fixture-epic-edition');
-    await expect(page.locator('.cited-by__contexts > li', { hasText: 'Fixture Kesh: वध करने वाले' })).toHaveCount(1);
+    await expect(page.locator('.cited-by__compact > li', { hasText: 'Fixture Osha' })).toContainText('उद्धृत स्थल');
+    await axeClean(page, '.cited-by');
   });
 });
 

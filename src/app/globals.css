@@ -3650,27 +3650,23 @@ a.source-record {
   }
 }
 
-.cited-by,
-.source-records {
+.cited-by {
   max-width: 860px;
 }
 
-.cited-by__list,
-.source-records__list {
+.cited-by__list {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
 }
 
-.cited-by__list > li,
-.source-records__list > li {
+.cited-by__list > li {
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.cited-by__list > li > a,
-.source-records__list > li > a {
+.cited-by__list > li > a {
   display: inline-block;
   padding: 2px 0;
   font-weight: 600;
@@ -3678,7 +3674,7 @@ a.source-record {
 
 .cited-by__detail,
 .cited-by__contexts,
-.source-records__summary {
+.cited-by__record-summary {
   margin: 4px 0 0;
   font-size: 0.92rem;
   color: var(--ink-soft);
@@ -3697,6 +3693,33 @@ a.source-record {
   text-transform: uppercase;
   color: var(--ink-faint);
   margin-right: 4px;
+}
+
+.cited-by__group {
+  border-bottom: 1px solid var(--line);
+}
+
+.cited-by__group > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cited-by__compact {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.cited-by__compact > li {
+  padding: 5px 0;
+}
+
+.cited-by__compact > li > a {
+  font-weight: 600;
 }
 
 .cited-by .grade {
@@ -3805,7 +3828,6 @@ a.source-record {
 .dating__sources,
 .biblio li,
 .cited-by,
-.source-records,
 .source-ids {
   overflow-wrap: anywhere;
 }

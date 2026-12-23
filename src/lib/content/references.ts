@@ -98,6 +98,25 @@ export type EntityContext = { index: number; locators: string[] } & (
   | { kind: 'formation'; formation: Battle['formations'][number] }
 );
 
+/** What of one record cites a source: how many of its statements of each kind, and every distinct place they cite. */
+export interface ContextSummary {
+  kind: EntityContext['kind'];
+  count: number;
+  locators: string[];
+}
+
+/** The contexts of a record by kind, in order of first appearance. No place is lost: each kind keeps every distinct locator. */
+export function summarizeContexts(contexts: readonly EntityContext[]): ContextSummary[] {
+  const byKind = new Map<EntityContext['kind'], ContextSummary>();
+  for (const c of contexts) {
+    let s = byKind.get(c.kind);
+    if (!s) byKind.set(c.kind, (s = { kind: c.kind, count: 0, locators: [] }));
+    s.count++;
+    for (const l of c.locators) if (!s.locators.some((seen) => locatorKey(seen) === locatorKey(l))) s.locators.push(l);
+  }
+  return [...byKind.values()];
+}
+
 export interface EntityCitation {
   entity: Entity;
   contexts: EntityContext[];

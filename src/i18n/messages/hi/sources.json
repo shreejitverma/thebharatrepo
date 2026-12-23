@@ -43,12 +43,6 @@
     "listSeparator": ", ",
     "note": "टिप्पणी",
     "citedIn": "अभिलेखागार में उद्धरण",
-    "records": {
-      "heading": "इस स्रोत को उद्धृत करने वाली अभिलेखागार प्रविष्टियाँ",
-      "profile": "{type}। {identifiers}।",
-      "profileBare": "{type}।",
-      "identifierSeparator": "; "
-    },
     "none": "इस स्रोत को 0 प्रविष्टियाँ उद्धृत करती हैं।",
     "summary": "इसे उद्धृत करने वाले: {list} और {last}।",
     "counts": {
@@ -117,6 +111,39 @@
     "correctionCitedAt": "उद्धृत स्थल: {locator}।",
     "level": "{level} स्तर",
     "metaTitle": "{title} ({type}, {detail})",
-    "metaTitleUndated": "{title} ({type})"
+    "metaTitleUndated": "{title} ({type})",
+    "uses": {
+      "dating": {
+        "one": "{count} काल-निर्धारण",
+        "other": "{count} काल-निर्धारण"
+      },
+      "claim": {
+        "one": "{count} दावा",
+        "other": "{count} दावे"
+      },
+      "extent": {
+        "one": "{count} मानचित्र पर विस्तार",
+        "other": "{count} मानचित्र पर विस्तार"
+      },
+      "route": {
+        "one": "{count} मानचित्र पर मार्ग",
+        "other": "{count} मानचित्र पर मार्ग"
+      },
+      "bond": {
+        "one": "{count} नाता",
+        "other": "{count} नाते"
+      },
+      "origin": {
+        "one": "{count} जन्म",
+        "other": "{count} जन्म"
+      },
+      "formation": {
+        "one": "{count} व्यूह",
+        "other": "{count} व्यूह"
+      }
+    },
+    "compact": "हर पंक्ति बताती है कि प्रविष्टि में क्या-क्या इस स्रोत को उद्धृत करता है, और हर उद्धृत स्थल। कथन स्वयं प्रविष्टि में हैं।",
+    "usesAt": "{uses}, उद्धृत स्थल {locators}",
+    "usesSeparator": "। "
   }
 }
