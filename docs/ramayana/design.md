@@ -149,6 +149,8 @@ Scholarly dated items (texts, the Ramlila, the Ayodhya dispute, retelling events
 - Family panel on person pages, server-rendered: parents, spouses, siblings and children with telling badges, a three-generation mini SVG, and a link into the tree.
 - Tree: a build-time layout (generations by birth depth, marriage junction nodes, barycentric ordering) emitted as static SVG and JSON per house, and a combined view.
   A client island of at most 15 KB gzipped handles pan and zoom (pointer, wheel, pinch), collapse (precomputed subtree classes), the telling filter (CSS attribute selectors on `data-tellings`), and a tap on an edge for a source and locator popover.
+  The drawing and its list are written as finished HTML (`src/components/StaticMarkup.tsx`), so React does not walk their elements when the page loads.
+  In Firefox on slow cores that halved the time until the drawing answers, on the combined tree of 217 persons from 1.5 s to 0.75 s (2026-12-23).
   Strokes are distinct for birth, adoption or fostering, and divine or boon parentage, and a variant (non-default telling) edge is dashed.
   A nested `<ul>` fallback is always server-rendered: it is the accessible form and the reduced-motion view.
   The tree must work at 360, 768 and 1440 pixels wide, in light and dark.

@@ -9,6 +9,7 @@ import { tellersOf } from '@/lib/epics/spoken';
 import { nameLines } from '@/lib/epics/text';
 import { EDGE_STYLES, SECONDARY_STYLES, type EdgeStyle, type TreeBond, type TreeEdge, type TreeModel } from '@/lib/epics/tree';
 import { personRef, saidBy, tellingLabeller } from '@/lib/epics/view';
+import StaticMarkup from '@/components/StaticMarkup';
 import Cite from './Cite';
 import SpokenMark, { SpokenMarkShape } from './SpokenMark';
 import TellingFilter from './TellingFilter';
@@ -21,6 +22,8 @@ export const HOUSE_COLOURS = 6;
 /**
  * A family tree: the drawing (static SVG, laid out at build time, made pannable, zoomable and collapsible by a small
  * client island), its key, and the complete nested list that is its accessible form and its reduced-motion view.
+ * The drawing and the list are finished HTML (StaticMarkup): React would otherwise walk their thousands of elements before
+ * the drawing can be moved.
  * The telling filter is CSS only (TellingFilter): every node, line and list line carries the tellings it is in.
  */
 export default function TreeView({ model, g, i18n, houseName, id }: { model: TreeModel; g: LocalizedGraph; i18n: PageI18n; houseName: (house: string) => string; id: string }) {
@@ -56,7 +59,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
         height={model.height}
         labels={{ zoomIn: x.zoomIn, zoomOut: x.zoomOut, fit: x.fit, close: x.close, canvas: x.canvas, keys: x.keys, focusTitle: x.focusTitle, focusLoading: x.focusLoading, focusNone: x.focusNone, focusPage: x.focusPage, focusClose: x.focusClose }}
       >
-        <svg className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={x.canvas}>
+        <StaticMarkup as="svg" className="tree__svg" viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="xMidYMid meet" role="group" aria-label={x.canvas}>
           {hasSpoken ? (
             <defs>
               <g id={markId} className="spoken-mark">
@@ -120,7 +123,7 @@ export default function TreeView({ model, g, i18n, houseName, id }: { model: Tre
               );
             })}
           </g>
-        </svg>
+        </StaticMarkup>
       </TreeIsland>
 
       <section className="tree__legend" aria-labelledby={`${id}-legend`}>
@@ -493,5 +496,9 @@ function TreeList({
         </li>
       );
     });
-  return <ul className="tree-list">{items(roots)}</ul>;
+  return (
+    <StaticMarkup as="ul" className="tree-list">
+      {items(roots)}
+    </StaticMarkup>
+  );
 }
