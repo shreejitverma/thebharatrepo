@@ -160,6 +160,12 @@ bonds:
     note: >-
       Mocked for his monkey-like face, Nandin declares that vanaras of his form will arise to destroy Ravana's
       race.
+  - bond: reborn-as
+    target: person.shishupala
+    telling: shishupalavadha
+    speaker: person.narada
+    sources:
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.66-69" }
 tags:
   - ramayana
   - rakshasa

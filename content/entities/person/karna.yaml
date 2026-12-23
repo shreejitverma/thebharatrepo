@@ -57,10 +57,31 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.138.6-9" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.139.1-17" }
+  - text: >-
+      In the one-act play Karnabhara he drives to his last battle weighed down by his mother's words and his
+      teacher's curse. Indra, dressed as a brahmin, begs a great gift of him, turns down cattle, horses,
+      elephants and gold, and leaves with the armour and earrings. Karna says it is Indra who has been cheated,
+      and he takes the spear sent in return only because a brahmin tells him to.
+    grade: D
+    telling: bhasa-karnabhara
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Karnabhara.7-10" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Karnabhara.15-24" }
+  - text: >-
+      Jinasena's Jain account makes him the son of Pandu and Kunti, conceived before they were married. When
+      Kunti comes to him as the armies meet and asks him to join his brothers, he will not leave his lord on the
+      eve of battle, but he promises to fight other warriors and not them.
+    grade: D
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "45.37" }
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "50.87-101" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.65" }
+  - { telling: bhasa-karnabhara, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Karnabhara.2" }
+  - { telling: jinasena-harivamshapurana, source: src.jinasena-1962-harivamsa-purana, locator: "45.37" }
 bonds:
   - bond: child-of
     target: person.surya
@@ -178,6 +199,21 @@ bonds:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.55.16" }
     note: Named by his epithet Vrisha among the counsellors with whom Duryodhana plots the house of lac.
+  - bond: child-of
+    target: person.pandu
+    role: father
+    parentage: birth
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "45.37" }
+    note: "Conceived before Pandu and Kunti were married."
+  - bond: child-of
+    target: person.kunti
+    role: mother
+    parentage: birth
+    telling: jinasena-harivamshapurana
+    sources:
+      - { id: src.jinasena-1962-harivamsa-purana, locator: "45.37" }
 tags:
   - mahabharata
   - kuru

@@ -1,0 +1,45 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,King Mahakamsa,makākaṃsa,being,human,4.79,,node:mahakamsa-king,3,new,Fausboll prints Makakamsa in the text and the form Maha- in his notes.
+2,Kamsa,kaṃsa,being,human,4.79,,person.kamsa,1,exists,
+3,Upakamsa,upakaṃsa,being,human,4.79,,node:upakamsa,2,new,
+4,Devagabbha,devagabbhā,being,human,4.79,,person.devaki,1,exists,Matched to Devaki by role.
+5,"Nandagopa, the servant",nandagopā,being,human,4.79,,node:nandagopa-servant-of-devagabbha,2,new,A woman here; the Harivamsha has the cowherd Nandagopa.
+6,Andhakavenhu,andhakaveṇhu,being,human,4.79,,node:andhakavenhu,2,new,"Her husband, a slave."
+7,Mahasagara,mahāsāgara,being,human,4.79,,node:mahasagara-king,3,new,
+8,Sagara,sāgara,being,human,4.79,,node:sagara-of-uttaramadhura,3,new,
+9,Upasagara,upasāgara,being,human,4.79,,node:upasagara,1,new,Father of the ten; the epic's Vasudeva by role.
+10,Anjanadevi,añjanadevī,being,human,4.80,,node:anjanadevi,2,new,
+11,Vasudeva,"vāsudeva, kaṇha, kesava",being,human,4.81,,person.krishna,1,exists,
+12,Baladeva,baladeva,being,human,4.81,,person.balarama,1,exists,
+13,Chandadeva,candadeva,being,human,4.81,,node:chandadeva,3,new,
+14,Suriyadeva,suriyadeva,being,human,4.81,,node:suriyadeva,3,new,
+15,Aggideva,aggideva,being,human,4.81,,node:aggideva,3,new,
+16,Varunadeva,varuṇadeva,being,human,4.81,,node:varunadeva,3,new,
+17,Ajjuna,ajjuna,being,human,4.81,,node:ajjuna-brother-of-vasudeva,3,new,Bears the name of Arjuna.
+18,Pajjuna,pajjuna,being,human,4.81,,node:pajjuna-brother-of-vasudeva,3,new,"Bears the name of Pradyumna, Krishna's son in the epic."
+19,Ghata,ghatapaṇḍita,being,human,4.81,,node:ghata-pandita,1,new,The future Buddha.
+20,Ankura,aṃkura,being,human,4.81,,node:ankura-brother-of-vasudeva,2,new,Gives his share to his sister and becomes a trader.
+21,Chanura,cānura,being,human,4.81,,node:chanura,2,new,
+22,Mutthika,muṭṭhika,being,human,4.81,,node:mushtika,2,new,Reborn as a yaksha.
+23,Kalasena,kāḷasena,being,human,4.82,,node:kalasena-of-ayojjha,3,new,
+24,Kanhadipayana,kaṇhadīpāyana,being,rishi,4.83,,person.vyasa,1,exists,
+25,Rohineyya,rohiṇeyya,being,human,4.84,,node:rohineyya-minister,2,new,A minister here; in the epic a name of Balarama.
+26,Jara,jarā,being,human,4.88,,person.jara-the-hunter,2,exists,
+27,Sariputta,sāriputta,being,human,4.89,,node:sariputta,3,new,Vasudeva in his later birth.
+28,Ananda,ānanda,being,human,4.89,,node:ananda,3,new,Rohineyya in his later birth.
+29,The Buddha,satthā,being,human,4.89,,person.gautama-buddha,2,exists,
+30,Asitanjana,asitañjananagara,place,city,4.79,,node:asitanjana,2,new,
+31,Uttaramadhura,uttaramadhurā,place,city,4.79,,site.mathura,2,exists,Northern Madhura.
+32,Govaddhamana,govaḍḍhamāna,place,village,4.80,,node:govaddhamana,2,new,
+33,Ayojjha,ayojjhanagara,place,city,4.82,,site.ayodhya,3,exists,
+34,Dvaravati,dvāravatī,place,city,4.82,,site.dvaraka,1,exists,
+35,Kalamattika forest,kāḷamattikāṭavī,place,forest,4.82,,node:kalamattika-forest,3,new,
+36,The wheel,cakka,object,weapon,4.82,,artifact.sudarshana-chakra,1,exists,
+37,The prophecy and the exchange of children,,event,episode,4.79-81,,node:exchange-of-children,1,new,Ten sons are exchanged for ten daughters.
+38,The wrestling match and the death of Kamsa,,event,episode,4.81-82,,node:kamsa-slain-in-the-arena,1,new,
+39,The capture of Dvaravati,,event,episode,4.82-83,,node:capture-of-dvaravati,1,new,"A city that rises into the air, held down with iron ploughs; not in the epic."
+40,Ghata cures the grief of Vasudeva,,event,episode,4.84-87,,node:ghata-cures-vasudeva,1,new,Not in the epic.
+41,The princes test and kill Kanhadipayana,,event,episode,4.87,,node:princes-kill-kanhadipayana,1,new,"In the epic Samba is dressed as a woman and shown to three seers, who are not harmed (16.2)."
+42,The brothers destroy one another,,event,episode,4.88,,event.yadavas-destroyed-at-prabhasa,1,exists,
+43,Baladeva is eaten by a yaksha,,event,episode,4.88,,node:baladeva-eaten-by-yaksha,1,new,In the epic he sits in yoga and a serpent leaves his mouth (16.5).
+44,Vasudeva dies of the wound of Jara,,event,episode,4.88-89,,event.balarama-and-krishna-depart,1,exists,

@@ -44,10 +44,21 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.42.5-24" }
+  - text: >-
+      In Magha's Shishupalavadha the king of Chedi walks out of the hall after the guest-gift goes to Krishna
+      and arms his allies. The two armies fight a full battle and the two men a duel with divine weapons before
+      the discus takes his head, and a light leaves his body and enters Krishna.
+    grade: D
+    telling: shishupalavadha
+    sources:
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "15.67-71" }
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "18.1" }
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "20.76-79" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "2.33.31" }
+  - { telling: shishupalavadha, source: src.durgaprasad-1905-sisupalavadha, locator: "14.53-88" }
 sequence: { corpus: mahabharata, book: 2, order: 33 }
 relations:
   - { kind: related-to, target: text.mahabharata }

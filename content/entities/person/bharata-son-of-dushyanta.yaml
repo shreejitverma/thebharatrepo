@@ -55,10 +55,20 @@ claims:
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.89.17-19" }
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.90.34" }
+  - text: >-
+      Kalidasa has him grow up in the hermitage of the seer Maricha, where the ascetics call him Sarvadamana,
+      tamer of all, because he bullies the animals. Maricha foretells that he will be called Bharata for
+      supporting the world.
+    grade: D
+    telling: abhijnanashakuntala
+    sources:
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "7.14-15" }
+      - { id: src.kale-1969-abhijnanasakuntalam, locator: "7.33" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.44" }
+  - { telling: abhijnanashakuntala, source: src.kale-1969-abhijnanasakuntalam, locator: "7.14" }
 bonds:
   - bond: child-of
     target: person.dushyanta

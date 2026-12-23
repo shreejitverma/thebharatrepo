@@ -45,11 +45,21 @@ claims:
     sources:
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.19-21" }
       - { id: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 87.1-2" }
+  - text: >-
+      In the first canto of Magha's Shishupalavadha Narada tells Krishna that this king has lived twice before,
+      as Hiranyakashipu, torn open by the man-lion, and as Ravana, killed by Rama, and has now returned like an
+      actor in a new part.
+    grade: D
+    telling: shishupalavadha
+    sources:
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.42-52" }
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.66-73" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.86" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 24.20" }
+  - { telling: shishupalavadha, source: src.durgaprasad-1905-sisupalavadha, locator: "1.69" }
 bonds:
   - bond: kin-of
     target: person.krishna

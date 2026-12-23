@@ -1,0 +1,43 @@
+id: text.shishupalavadha
+type: text
+kind: text
+names:
+  en: Shishupalavadha
+  iast: Māgha-Śiśupālavadha
+  native: शिशुपालवध
+  alternates:
+    - Slaying of Shishupala
+summary: >-
+  The Shishupalavadha is Magha's Sanskrit court poem in twenty cantos on the death of Shishupala at Yudhishthira's
+  Rajasuya. Narada brings Indra's request that Krishna kill the king of Chedi, and the quarrel over the guest-gift grows
+  into a battle between two armies before Krishna's discus ends it.
+summaries:
+  kids: >-
+    King Shishupala insults Krishna at a great sacrifice. In this poem the two sides fight a whole battle before Krishna
+    throws his discus.
+  teen: >-
+    Magha turns a short scene of the Sabha Parvan into twenty cantos of politics, landscape and war. He also gives
+    Shishupala a past as two earlier enemies of the gods, Hiranyakashipu and Ravana.
+datings:
+  - method: textual-internal
+    range: { earliest: 650, latest: 750, precision: decade, circa: true }
+    grade: C
+    label: "A. B. Keith: about 700 CE"
+    sources:
+      - { id: src.keith-1928-history-of-sanskrit-literature, locator: "p. 124" }
+    note: >-
+      Keith joins the poet's grandfather to a king Varmalata known from an inscription of 625 and sees in verse 2.112 an
+      allusion to a commentary of about 700.
+claims:
+  - text: >-
+      Keith points to the first canto, in which Narada asks Krishna in Indra's name to dispose of the Chedi king, as a
+      motif new to the story.
+    grade: B
+    sources:
+      - { id: src.keith-1928-history-of-sanskrit-literature, locator: "p. 125" }
+      - { id: src.durgaprasad-1905-sisupalavadha, locator: "1.41-75" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Source of the plot }
+  - { kind: related-to, target: event.shishupala-slain }
+tags: [mahabharata, retelling, sanskrit, kavya]
+review: { status: draft, author: claude-opus-5-6 }

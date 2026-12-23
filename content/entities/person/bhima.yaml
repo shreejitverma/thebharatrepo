@@ -56,11 +56,19 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "9.57.40-45" }
+  - text: >-
+      In the play Madhyamavyayoga he offers himself to Ghatotkacha in place of a brahmin's son and wrestles with
+      him, knowing him for his own child by Hidimba before the young man knows him.
+    grade: D
+    telling: bhasa-madhyamavyayoga
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.38-50" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.66" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 22.14" }
+  - { telling: bhasa-madhyamavyayoga, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Madhyamavyayoga.24-25" }
 bonds:
   - bond: child-of
     target: person.pandu

@@ -46,11 +46,32 @@ claims:
     grade: D
     sources:
       - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.48.10-14" }
+  - text: >-
+      That Abhimanyu learned the formation in the womb is told in the Bengali Mahabharata of Kashiram Das. He
+      recalls that Krishna drew the way in on the ground for his father, that his mother then asked about the
+      way out, and that his father did not tell her. In the critical text he says only that his father taught
+      him how to break in and that he cannot get out.
+    grade: D
+    telling: kashidasi-mahabharata
+    sources:
+      - { id: src.chattopadhyay-1925-kashidasi-mahabharata, locator: "p. 606" }
+      - { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "7.34.18-19" }
+  - text: >-
+      In the play Pancharatra he fights on the Kaurava side in the raid on Virata's cattle. Bhima, disguised as
+      a cook, lifts him from his chariot, and he is brought before his father, his uncles and his future
+      father-in-law without knowing them.
+    grade: D
+    telling: bhasa-pancharatra
+    sources:
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.2.34-38" }
+      - { id: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.2.43-70" }
 corpus:
   - mahabharata
 attested:
   - { telling: mbh-ce, source: src.sukthankar-1933-mahabharata-critical-edition, locator: "1.1.132" }
   - { telling: harivamsha-ce, source: src.vaidya-1969-harivamsa-critical-edition, locator: "HV 23.121" }
+  - { telling: kashidasi-mahabharata, source: src.chattopadhyay-1925-kashidasi-mahabharata, locator: "p. 606" }
+  - { telling: bhasa-pancharatra, source: src.devadhar-1962-plays-ascribed-to-bhasa, locator: "Pancharatra.1.27-28" }
 bonds:
   - bond: child-of
     target: person.arjuna

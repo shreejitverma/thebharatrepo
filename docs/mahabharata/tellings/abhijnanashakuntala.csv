@@ -1,0 +1,40 @@
+row,name_en,name_telling,kind,subkind,first_locator,ledger_row,entity_or_node,tier,status,notes
+1,Dushyanta,duṣyanta,being,human,1.5,,person.dushyanta,1,exists,
+2,Shakuntala,śakuntalā,being,human,1.4-5,,person.shakuntala,1,exists,In the prologue; in the story at 1.13-14.
+3,Kanva,"kāśyapa, kaṇva",being,rishi,1.12-13,,person.kanva,1,exists,
+4,Anasuya,anasūyā,being,human,1.17-18,,node:anasuya-friend-of-shakuntala,2,new,
+5,Priyamvada,priyaṃvadā,being,human,1.17-18,,node:priyamvada,2,new,
+6,Vishvamitra,kauśika,being,rishi,1.22-23,,person.vishvamitra,2,exists,
+7,Menaka,menakā,being,apsaras,1.22-23,,person.menaka,2,exists,
+8,Gautami,gautamī,being,human,1.22-23,,node:gautami-of-kanvas-hermitage,2,new,
+9,Madhavya,"māḍhavya, vidūṣaka",being,human,2.0-1,,node:madhavya-vidushaka,2,new,The king's jester.
+10,Durvasas,durvāsas,being,rishi,4.1-2,,person.durvasas,1,exists,
+11,Sharngarava,śārṅgarava,being,human,4.4-5,,node:sharngarava,2,new,
+12,Sharadvata,śāradvata,being,human,5.9-10,,node:sharadvata-pupil-of-kanva,3,new,
+13,Hamsapadika,haṃsapadikā,being,human,5.0-1,,node:hamsapadika,3,new,
+14,The fisherman,dhīvara,being,human,6.0-1,,node:fisherman-of-shakravatara,2,new,
+15,Sanumati,sānumatī,being,apsaras,6.1-2,,node:sanumati,2,new,
+16,Indra,"maghavan, ākhaṇḍala",being,deity,6.29-30,,person.indra,2,exists,
+17,Matali,mātali,being,human,6.28-29,,person.matali,2,exists,Indra's charioteer.
+18,Kalanemi,kālanemi,being,asura,6.29-30,,person.kalanemi,3,exists,
+19,Maricha,mārīca,being,rishi,7.10-11,,person.kashyapa,1,exists,"The seer Kashyapa, son of Marichi."
+20,Aditi,"aditi, dākṣāyaṇī",being,deity,7.11-12,,person.aditi,2,exists,
+21,Bharata,"sarvadamana, bharata",being,human,7.14-15,,person.bharata-son-of-dushyanta,1,exists,
+22,Yayati,yayāti,being,human,4.7,,person.yayati,3,exists,
+23,Sharmishtha,śarmiṣṭhā,being,human,4.7,,person.sharmishtha,3,exists,
+24,Puru,pūru,being,human,4.7,,person.puru,3,exists,
+25,Galava,gālava,being,human,7.33-34,,node:galava-pupil-of-maricha,3,new,
+26,Kanva's hermitage,kaṇvāśrama,place,hermitage,1.12-13,,node:hermitage-of-kanva,1,new,
+27,Malini,mālinī,place,river,1.12-13,,node:malini-river,2,new,
+28,Hastinapura,hastināpura,place,city,4.4-5,,site.hastinapura,2,exists,
+29,Shachitirtha,śacītīrtha,place,bathing place,5.21-22,,node:shachitirtha,2,new,
+30,Hemakuta,hemakūṭa,place,mountain,7.8-9,,node:hemakuta,2,new,
+31,The ring,aṅgulīyaka,object,ring,1.27-28,,node:ring-of-dushyanta,1,new,
+32,The meeting and the gandharva marriage,,event,episode,1.12-3.23,,event.shakuntala-at-dushyantas-court,1,exists,
+33,The curse of Durvasas,,event,episode,4.1-2,,node:durvasas-curses-shakuntala,1,new,Not in the epic.
+34,Shakuntala leaves the hermitage,,event,episode,4.5-22,,event.shakuntala-at-dushyantas-court,1,exists,
+35,Shakuntala is refused,,event,episode,5.9-29,,event.shakuntala-at-dushyantas-court,1,exists,The epic says that the king remembered her (1.68.18).
+36,Shakuntala is carried off,,event,episode,5.29-30,,node:shakuntala-carried-off,1,new,In the epic a voice from the sky confirms her claim (1.69.28-33).
+37,The ring is found,,event,episode,6.0-2,,node:ring-is-found,1,new,Not in the epic.
+38,Dushyanta fights for Indra,,event,episode,6.29-7.8,,node:dushyanta-fights-for-indra,2,new,Not in the epic.
+39,Reunion in the hermitage of Maricha,,event,episode,7.9-35,,node:reunion-in-marichas-hermitage,1,new,In the epic the family is united at court.

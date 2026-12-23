@@ -1,0 +1,45 @@
+id: text.venisamhara
+type: text
+kind: text
+names:
+  en: Venisamhara
+  iast: Veṇīsaṃhāra
+  native: वेणीसंहार
+  alternates:
+    - The Binding of the Braid
+summary: >-
+  The Venisamhara is a Sanskrit play in six acts by Bhatta Narayana. It follows the war from the failure of Krishna's
+  embassy to the moment when Bhima, his hands red with Duryodhana's blood, ties up the hair that Draupadi has worn loose
+  since Duhshasana dragged her into the hall.
+summaries:
+  kids: >-
+    In this play Draupadi's hair stays untied until the people who insulted her are defeated. Bhima keeps his promise and
+    ties it up for her.
+  teen: >-
+    Bhatta Narayana turns the whole war into the story of one vow. He also gives the losing side a voice, with Duryodhana's
+    wife Bhanumati, a bitter quarrel between Karna and Ashvatthaman, and two old parents who beg their last son to stop.
+datings:
+  - method: textual-internal
+    range: { earliest: 600, latest: 800, precision: century, circa: true }
+    grade: C
+    label: "A. B. Keith: before 800 CE"
+    sources:
+      - { id: src.keith-1924-sanskrit-drama, locator: "p. 212" }
+    note: >-
+      Keith calls the poet's age unknown and argues that he wrote before 800 CE, because the critics Vamana and
+      Anandavardhana cite him. The lower end of the range follows the seventh-century placement he reports as conjecture.
+claims:
+  - text: >-
+      The play takes its name from its last act, where Bhima binds Draupadi's hair with hands wet with Duryodhana's blood,
+      as he had promised her in the first.
+    grade: A
+    sources:
+      - { id: src.kale-1936-venisamhara, locator: "1.21; 6.40-42" }
+  - text: The second benedictory verse names Radha, whom Krishna follows as she leaves the rasa dance angry and in tears.
+    grade: A
+    sources:
+      - { id: src.kale-1936-venisamhara, locator: "1.2" }
+relations:
+  - { kind: related-to, target: text.mahabharata, note: Source of the plot }
+tags: [mahabharata, retelling, sanskrit, drama]
+review: { status: draft, author: claude-opus-5-6 }
