@@ -11,7 +11,8 @@
  *    payloads (.txt) move with their pages: the browser asks for them at the page's public URL.
  * 3. The 404 page: out/404.html stays (the Worker serves it for every path that matches no file); the export's internal
  *    /_not-found route is removed so that it is not a page. The whole-page segment copies no browser asks for
- *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies.
+ *    (`__next._full.txt`, one per page) are removed too; see removeUnrequestedPayloadCopies. So are the segment files of
+ *    the archive and source pages, which no link prefetches; see removeUnprefetchedSegments.
  * 4. Routing: out/_redirects and out/_headers, and build/cloudflare/routes.json for the Worker; and
  *    build/cloudflare/mcp.json, the verified source identifiers its MCP server reports (src/lib/mcp/).
  * 5. Limits: the largest file is checked against Cloudflare's limit, and the file count against the build's budget,
@@ -154,6 +155,100 @@ export function removeUnrequestedPayloadCopies(outDir: string): number {
   return removed;
 }
 
+/** The file name prefix of a page's per-segment payloads, which the router asks for only to prefetch a link. */
+const SEGMENT_PREFIX = '__next.';
+
+/**
+ * The sections whose pages no link prefetches: the archive (every record, the listings and the index) and the source
+ * records, which are nearly every page of the site. Every <Link> to one of them says `prefetch={false}`, so the
+ * router fetches the page's `<page>.txt` on a click and never asks for its segment files, three per page.
+ * docs/deploy/cloudflare.md, "Which links prefetch", has the reasons and the measurements.
+ */
+export const UNPREFETCHED_SECTIONS: readonly string[] = ['archive', 'sources'];
+
+function isUnprefetched(route: string): boolean {
+  const [first, second] = route.split(/[?#]/)[0].split('/').filter(Boolean);
+  return UNPREFETCHED_SECTIONS.includes(first !== DEFAULT_LOCALE && (LOCALE_CODES as readonly string[]).includes(first) ? second : first);
+}
+
+export interface PayloadLink {
+  href: string;
+  /** False where the link says `prefetch={false}`. */
+  prefetch: boolean;
+}
+
+/**
+ * The site-relative links a page's RSC payload renders with a client component, which on this site is next/link.
+ * A payload is a sequence of rows, `<id>:<JSON>` up to a newline or `<id>:T<hex byte length>,<text>` with none after
+ * it, and an element in it is `["$", "$L<id>" for a client component, key, props]`.
+ */
+export function payloadLinks(payload: Buffer): PayloadLink[] {
+  const links: PayloadLink[] = [];
+  const visit = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      const [mark, type, , props] = value as [unknown, unknown, unknown, { href?: unknown; prefetch?: unknown } | null];
+      if (mark === '$' && typeof type === 'string' && type.startsWith('$L') && typeof props?.href === 'string' && props.href.startsWith('/')) {
+        links.push({ href: props.href, prefetch: props.prefetch !== false });
+      }
+      value.forEach(visit);
+    } else if (value && typeof value === 'object') {
+      Object.values(value).forEach(visit);
+    }
+  };
+  for (let at = 0; at < payload.length; ) {
+    const colon = payload.indexOf(':', at);
+    if (colon === -1) break;
+    if (payload[colon + 1] === 'T'.charCodeAt(0)) {
+      const comma = payload.indexOf(',', colon);
+      at = comma + 1 + Number.parseInt(payload.toString('latin1', colon + 2, comma), 16);
+      continue;
+    }
+    const newline = payload.indexOf('\n', colon);
+    const end = newline === -1 ? payload.length : newline;
+    // A module, hint or marker row has a letter before its value; only a row that is a bare JSON value holds elements.
+    if (payload[colon + 1] === '['.charCodeAt(0) || payload[colon + 1] === '{'.charCodeAt(0)) visit(JSON.parse(payload.toString('utf8', colon + 1, end)));
+    at = end + 1;
+  }
+  return links;
+}
+
+/**
+ * Removes the segment files of every page in UNPREFETCHED_SECTIONS, and returns how many. Without them a prefetch of
+ * such a page would only be a wasted request answered 404 (the click still works, from `<page>.txt`), so first every
+ * page's payload is read, and a link that would prefetch one fails the build with nothing removed. Links that a client
+ * component renders in the browser are not in a payload: e2e/site.spec.ts follows one and fails on any 404.
+ */
+export function removeUnprefetchedSegments(outDir: string): number {
+  const prefetching = new Map<string, string>();
+  const segments: string[] = [];
+  let unprefetched = 0;
+  walk(outDir, (file) => {
+    if (!file.endsWith('.txt')) return;
+    const relative = path.relative(outDir, file).split(path.sep).join('/');
+    if (path.basename(file).startsWith(SEGMENT_PREFIX)) {
+      if (isUnprefetched(relative)) segments.push(file);
+      return;
+    }
+    // A page's payload is beside its HTML; any other .txt (robots.txt, llms.txt) is a public file.
+    if (!fs.existsSync(`${file.slice(0, -'.txt'.length)}.html`)) return;
+    for (const link of payloadLinks(fs.readFileSync(file))) {
+      if (!isUnprefetched(link.href)) continue;
+      if (link.prefetch) prefetching.set(link.href, relative);
+      else unprefetched += 1;
+    }
+  });
+  if (prefetching.size) {
+    const examples = [...prefetching].slice(0, 5).map(([href, page]) => `${href} in ${page}`);
+    fail(`${prefetching.size} page(s) of ${UNPREFETCHED_SECTIONS.join(' and ')} are linked without prefetch={false}, so the browser would ask for segment files this build removes: ${examples.join(', ')}. Add prefetch={false} to the <Link>`);
+  }
+  // Every page links to these sections, so finding no link means the payload format changed and nothing was checked.
+  if (segments.length && !unprefetched) fail('no link to an archive or source page was found in any RSC payload; payloadLinks in scripts/build-cloudflare.ts no longer reads what Next.js writes');
+  for (const file of segments) fs.rmSync(file);
+  // The directory of a page with no page below it held only its segments. Wrangler reads every directory it is given.
+  for (const dir of new Set(segments.map((file) => path.dirname(file)))) if (!fs.readdirSync(dir).length) fs.rmdirSync(dir);
+  return segments.length;
+}
+
 function mib(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MiB`;
 }
@@ -198,6 +293,7 @@ function main() {
   // 3. The export's internal not-found route; 404.html is the page the asset layer serves.
   for (const name of ['_not-found.html', '_not-found.txt', '_not-found']) fs.rmSync(path.join(OUT_DIR, name), { recursive: true, force: true });
   const unrequested = removeUnrequestedPayloadCopies(OUT_DIR);
+  const unprefetched = removeUnprefetchedSegments(OUT_DIR);
 
   for (const file of ['index.html', 'index.txt', '404.html', ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).map((l) => `${l}.html`)]) {
     if (!fs.existsSync(path.join(OUT_DIR, file))) fail(`out/${file} is missing from the export`);
@@ -270,7 +366,7 @@ function main() {
   const rules = redirects.split('\n').filter((l) => l && !l.startsWith('#')).length;
   console.log(
     `build-cloudflare: out/ has ${files} files, ${mib(bytes)} (${top}); largest ${largest.file} ${mib(largest.size)} of ${mib(LIMITS.fileBytes)}; ` +
-      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} removed; ${rules} redirects; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
+      `${unrequested} unrequested ${FULL_PAGE_SEGMENT} and ${unprefetched} unprefetched segment files removed; ${rules} redirects; ${stamp.deployable ? 'deployable' : `not deployable (${reason})`}; ${((performance.now() - started) / 1000).toFixed(1)} s`,
   );
 }
 
