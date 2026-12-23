@@ -21,7 +21,7 @@
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.13" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.3" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.152.23" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "6.16.44" }]
       leaders:
         - person: person.dhrishtadyumna
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           command: { of: host, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.12" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.161.11" }] }
           note: >-
@@ -38,7 +38,7 @@
           note: >-
             Named here as Arjuna's guide and the driver of his horses, not as the head of a division.
         - person: person.drupada
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.19.11" }]
           akshauhinis: { count: 1, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4-5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.13" }] }
@@ -62,7 +62,7 @@
           note: >-
             King of the Chedis, called the son of Shishupala at 5.168.8.
         - person: person.shikhandi
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.1-3" }]
           command: { of: division, sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.154.10-11" }] }
@@ -161,36 +161,36 @@
           note: >-
             He comes with Virata.
         - name: { en: "The king of Kashi", iast: "Kāśya", native: "काशिराज" }
-          realm: { en: "Kashi", iast: "Kāśi", native: "काशि" }
+          realm: { en: "Kashi", iast: "Kāśi", native: "काशी" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.21" }]
-        - name: { en: "Shrenimat", iast: "Śreṇimat", native: "श्रेणिमत्" }
+        - name: { en: "Shrenimat", iast: "Śreṇimat", native: "श्रेणिमान" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
         - name: { en: "Vasudana", iast: "Vasudāna", native: "वसुदान" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.149.58" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.25" }]
-        - name: { en: "Purujit Kuntibhoja", iast: "Purujit Kuntibhoja", native: "पुरुजित् कुंतिभोज" }
+        - name: { en: "Purujit Kuntibhoja", iast: "Purujit Kuntibhoja", native: "पुरुजित कुंतिभोज" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.169.2-5" }]
           note: >-
             The verse speaks of one warrior, the maternal uncle of Bhima.
         - person: person.yudhamanyu
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.3" }]
         - person: person.uttamaujas
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.167.5" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.197.3" }]
         - person: person.satyajit-of-panchala
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.4" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.22-23" }]
           note: >-
             Called a young son of Drupada.
-        - name: { en: "Kshatradharman", iast: "Kṣatradharman", native: "क्षत्रधर्मन्" }
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+        - name: { en: "Kshatradharman", iast: "Kṣatradharman", native: "क्षत्रधर्मा" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.7" }]
           note: >-
@@ -199,11 +199,11 @@
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.56.32" }, { id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10" }]
         - name: { en: "Jayanta", iast: "Jayanta", native: "जयंत" }
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10-11" }]
-        - name: { en: "Amitaujas", iast: "Amitaujas", native: "अमितौजस्" }
-          realm: { en: "Panchala", iast: "Pañcāla", native: "पंचाल" }
+        - name: { en: "Amitaujas", iast: "Amitaujas", native: "अमितौजा" }
+          realm: { en: "Panchala", iast: "Pañcāla", native: "पांचाल" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.168.10-11" }]
         - name: { en: "Aja", iast: "Aja", native: "अज" }
@@ -400,7 +400,7 @@
           realm: { en: "Magadha", iast: "Magadha", native: "मगध" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.24-27" }]
-        - name: { en: "Satyavat, a commander of Duryodhana", iast: "Satyavat", native: "सत्यवत्" }
+        - name: { en: "Satyavat, a commander of Duryodhana", iast: "Satyavat", native: "सत्यवान (दुर्योधन के सेनापति)" }
           telling: mbh-ce
           sources: [{ id: src.sukthankar-1933-mahabharata-critical-edition, locator: "5.164.30-32" }]
         - person: person.alayudha
